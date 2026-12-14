@@ -27,3 +27,11 @@ scenario("CRF 2012 caso alto (2%,30%,70%)", 0.02, 0.30, 0.70)   # 15% dei rispon
 scenario("Venditori (3%,10%, rec. 25%*40%/10%)", 0.03, 0.10, min(1.0, 0.25*0.40/0.10))
 scenario("Venditori prudente (3%,10%,50%)", 0.03, 0.10, 0.50)
 scenario("Salute/bellezza CRF (10%,4%,70%)", 0.10, 0.04, 0.70)
+
+# Aggiunta dopo la revisione (rilievo R11): la stessa indagine CRF misura la quota dei $ di deduzioni
+# CANCELLATA in automatico senza indagine: la fetta piu' grande (71%) e' "Less than 1%" [U2011:354-365;
+# abbinamento etichetta-valore letto da un grafico convertito in testo: probabile, non certo].
+# Tetto massimo del "sotto soglia" (anche se fosse tutto ingiusto e tutto recuperabile):
+ded = VENDITE * 0.02
+for q in (0.01, 0.03):
+    print(f"Sotto soglia cancellato {q:.0%} delle deduzioni (2% vendite): {ded*q/1e3:5.0f} k$ -> fee 25% {ded*q*FEE/1e3:4.1f} k$/anno (tetto)")

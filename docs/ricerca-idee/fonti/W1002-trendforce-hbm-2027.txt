@@ -1,0 +1,193 @@
+URL: https://www.trendforce.com/presscenter/news/20260929-13255.html
+Scaricata: 2026-12-14 02:10 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+HBM Supply Constraints Persist, 2027 Price Outlook Revised Upward with Blended ASP Forecast to Rise 121% YoY, Says TrendForce
+Research Report
+Back
+Research Report
+AI & Smart Terminals
+AI Server / Data Center
+Consumer Electronics
+Robot
+Semiconductors
+Memory & Storage
+Wafer Fabrication / Foundry
+Semiconductor Device
+IC Design
+IC Testing & Packaging
+Optoelectronics & Displays
+Display Panel
+Display Applications
+Specialty LED
+LED Lighting
+LED Display
+Emerging Technologies & Applications
+Green Energy & Storage
+Automotive / EV
+Selected Topics
+Semiconductors
+Telecommunications
+Computer System
+Consumer Electronics
+Automotive / EV
+Green Energy & Storage
+Display Panel & LED
+Economics
+Data Center Tracker
+Membership
+Back
+Semiconductor
+Display
+N
+Optoelectronics
+N
+Green Energy
+ICT Applications Research
+Selected Topics
+Price Trends
+Back
+DRAM
+DRAM Spot Price
+DRAM Contract Price
+Module Spot Price
+GDDR Spot Price
+LPDDR Spot Price
+Mobile DRAM Contract Price
+NAND Flash
+NAND Flash Spot Price
+NAND Flash Contract Price
+Wafer Spot Price
+Memory Card Spot Price
+PC-Client OEM SSD Contract Price
+SSD Street Price
+NAND Flash Wafer Contract Price
+eMMC Spot Price
+eMMC/UFS Contract Price
+TFT-LCD
+Large Size Panel Price
+LCD Smartphone Panel Price
+Street Price
+Large Size Panel Shipment
+PV
+Polysilicon
+Wafer
+Cell
+Module
+PV Glass
+Li-Ion Battery
+Battery Cell & Pack
+Precursor & Cathode Material
+Anode Material
+Separator
+Electrolyte
+Li & Co & Ni
+Other
+Insights
+Back
+Industry Insights
+News
+Press Center
+Roadshow
+Discover
+Back
+DataTrack
+AI Agent
+Careers
+Sign In
+Get Support
+Popular Keywords
+#DRAM
+#Foundry
+#AI Server
+#HBM
+#FOPLP
+#CoWoS
+#NAND Flash
+#Automotive
+#MLCC
+#Server
+#Micro LED
+#IC Design
+Shopping List
+0 items
+Your cart is empty
+Total
+USD 0
+View Cart
+Sign In
+Press Center
+Home
+Press Center
+HBM Supply Constraints Persist, 2027 Price Outlook Revised Upward with Blended ASP Forecast to Rise 121% YoY, Says TrendForce
+29 September 2026
+Semiconductors
+TrendForce
+TrendForce’s latest research reveals that continued expansion in AI server demand is keeping HBM and conventional DRAM in competition for limited advanced-process and wafer capacity. Meanwhile, yields and output for next-generation products will take time to ramp, keeping memory supply tight through 2027.
+Against a backdrop of continued memory price increases, suppliers have also taken a firmer stance on raising HBM prices in 2027. TrendForce has raised its 2027 HBM price outlook to reflect persistent supply constraints, a growing share of higher-priced HBM4, and the gradual ramp-up of HBM4e in 2H27. Blended ASP is now projected to jump 121% YoY.
+Supply and cost constraints drive capacity adjustments, with 8-Hi emerging as a priority option
+TrendForce reports that GPU and ASIC manufacturers are now considering reducing HBM capacity per device. This shift is driven not by waning end-market demand but by limited HBM supply and quickly increasing system costs.
+Compared to earlier plans for 12-Hi HBM modules, 8-Hi configurations use fewer DRAM dies, lowering both the cost per stack and the overall GPU bill of materials. These configurations also enable the same HBM bit output to support more GPUs. Given the ongoing tight HBM supply, 8-Hi setups are expected to be a priority for evaluation by many GPU and ASIC vendors in 2027, balancing performance, supply, and cost.
+However, reducing HBM capacity does not necessarily translate into a lower price per gigabit. Each HBM stack requires one base die, and this cost does not decline proportionally with the number of DRAM layers. An 8-Hi stack has less DRAM capacity over which to spread the base-die cost than a 12-Hi stack, making its per-Gb cost actually higher. TrendForce expects 8-Hi products to carry a roughly 10–20% price premium per Gb over 12-Hi products in 2027.
+Overall, TrendForce expects the HBM market to remain supply-constrained in 2027. With both availability and rising costs shaping purchasing decisions, 8-Hi penetration is expected to increase as more GPU and ASIC vendors evaluate the configuration. However, its higher per-Gb cost relative to 12-Hi will remain an important consideration in specification negotiations and supply-chain planning. As a result, while adjustments to HBM capacity may help alleviate some GPU cost pressure in 2027, they are unlikely to reverse the broader trend of substantial HBM price increases.
+For more information on TrendForce’s semiconductor reports and market data, please visit the
+Report Page
+, leave a
+Message
+, or
+Email
+(SR_MI@trendforce.com) the Sales Department.
+For more on the latest technology industry news and trends, please visit
+News
+.
+Previous Article
+AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists, Says TrendForce
+Next Article
+Japanese and Korean MLCC Makers Cut Consumer Supply to Focus on AI, Chinese Suppliers Enter Global Brand Qualification, Says TrendForce
+Subject
+Press Releases
+Subscribe to Newsletters
+Attribution Guide
+RSS Subscription
+In-Depth Analyses
+Infographics
+Videos
+Related Articles
+Global Top Ten Foundry Revenue Rises 13.9% QoQ in 3Q26 as Advanced-Node Shipments Ramp Up and Mature-Node Price Hikes Take Effect, Says TrendForce
+2026.12.10
+Global Retail SSD Shipments Decline 19% YoY in 2025 as Top Ten Module Makers Capture 95% of Market, Says TrendForce
+2026.12.09
+AI Will Continue to Reshape the Global Tech Landscape in 2027, Says TrendForce
+2026.12.08
+Related Reports
+WW SSD Street Price - Dec. 11, 2026
+2026.12.11
+MLCC Monthly Datasheet Dec. 2026
+2026.12.01
+4Q26 Mobile Datasheet
+2026.11.30
+About Us
+Research Report
+Tags
+Industry Insights
+Terms of Use
+Privacy Policy
+Membership Terms & Conditions
+Careers
+Contact Us
+Subscribe to Industry Insights
+Subscribe
+English
+繁體中文
+简体中文
+© 2026 TrendForce Corp. All rights reserved
+Get in touch with us
+Your Email
+Message
+Send
+Cancel
+Get in touch with us
+Your Email
+Message
+Send
+Cancel

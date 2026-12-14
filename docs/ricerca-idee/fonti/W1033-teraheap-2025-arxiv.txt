@@ -1,0 +1,1168 @@
+URL: https://arxiv.org/pdf/2506.03854v1.pdf
+Scaricata: 2026-12-14 02:13 UTC
+HTTP: 200 application/pdf 
+---
+                                           Analysis of Server Throughput For Managed Big Data Analytics Frameworks.
+
+                                                                                Emmanouil Anagnostakis
+                                             Institute of Computer Science (ICS), Foundation of Research and Technology – Hellas (FORTH)
+                                                               Computer Science Department, University of Crete, Greece
+                                                                                   Polyvios Pratikakis
+                                             Institute of Computer Science (ICS), Foundation of Research and Technology – Hellas (FORTH)
+                                                               Computer Science Department, University of Crete, Greece
+arXiv:2506.03854v1 [cs.DC] 4 Jun 2025
+
+
+
+
+                                                                 Abstract                                     increasing the CPU load. Moving large parts of the heap to
+                                        Managed big data frameworks, such as Apache Spark and                 fast storage, decreases the DRAM GB per core needs and
+                                        Giraph demand a large amount of memory per core to process            increases the utilization of the server. Finally, we also include
+                                        massive volume datasets effectively. The memory pressure              a cost estimation to show that using an approach like Tera-
+                                        that arises from the big data processing leads to high garbage        Heap could reduce monetary cost by up to 50% for running
+                                        collection (GC) overhead. Big data analytics frameworks               big data analytics in a world cluster like Amazon’s EC2 or
+                                        attempt to remove this overhead by offloading objects to stor-        Google Cloud Platform or Microsoft Azure Cloud, which are
+                                        age devices. At the same time, infrastructure providers, trying       available to everyone.
+                                        to address the same problem, attribute more memory to in-
+                                        crease memory per instance leaving cores underutilized. For           1   Introduction
+                                        frameworks, trying to avoid GC through offloading to storage
+                                        devices leads to high Serialiation/Deserialization (S/D) over-        With the exponential growth of data in various fields such as
+                                        head. For infrastructure, the result is that resource usage is        healthcare and social media, managed big data frameworks
+                                        decreased. These limitations prevent managed big data frame-          (e.g, Apache Spark [32] and Apache Giraph [28]) require
+                                        works from effectively utilizing the CPU thus leading to low          large amount of DRAM per core for data processing. During
+                                        server throughput.                                                    the processing, they generate large amount of objects in the
+                                           In this thesis, we conduct a methodological analysis of            managed heap that span multiple computation stages. The
+                                        server throughput for managed big data analytics frameworks.          memory pressure that arises in the managed heap leads to
+                                        More specifically, we examine, whether reducing GC and                frequent garbage collection (GC) cycles. Frequent GCs waste
+                                        S/D can help increase the effective CPU utilization of the            CPU cycles and prevent application execution.
+                                        server. We use a system called TeraHeap (TH) that moves                  On the one hand, to reduce the frequency of GC and opti-
+                                        objects from the Java managed heap (H1) to a secondary                mize performance, big data frameworks offload objects from
+                                        heap over a fast storage device (H2) to reduce the GC over-           the managed heap to storage devices. However, these objects
+                                        head and eliminate S/D over data. We focus on analyzing               need to be serialized to byte streams to be stored in the stor-
+                                        the system’s performance under the co-location of multiple            age device or to be deserialized into memory objects to be
+                                        memory-bound instances to utilize all available DRAM and              loaded back to memory. This practice leads to high serializa-
+                                        study server throughput. Our detailed methodology includes            tion/deserialization overhead. On the other hand infrastructure
+                                        choosing the DRAM budget for each instance and how to                 providers, trying to address the same problem increase mem-
+                                        distribute this budget among H1 and Page Cache (PC). We               ory per framework instance that runs in the server. This leaves
+                                        try two different distributions for the DRAM budget, one              CPU cores underutilized.
+                                        with more H1 and one with more PC to study the needs of                  Co-locating workloads aims to increase available resource
+                                        both approaches. We evaluate both techniques under 3 dif-             utilization thus increasing the throughput in server. In order
+                                        ferent memory-per-core scenarios using Spark and Giraph               to maximize throughput, the number of instances increase
+                                        with native JVM or JVM with TeraHeap. We do this to check             to utilize all available DRAM. The result of this practice is
+                                        throughput changes when memory capacity increases.                    that the underlying machine runs out of memory, while the
+                                           Our experimental results show that increasing memory per           overhead of GC and S/D is still high. The remaining GC
+                                        core does not help reach max server throughput for analytics.         and S/D overheads lead to the problem of wasting the CPU
+                                        Effective solutions for this problem is using systems like Ter-       resources to do unuseful work. This leads to the conclusion
+                                        aHeap that offload objects from the managed heap without              that the avalaible memory per core is not enough for the
+
+
+                                                                                                          1
+Garbage Collector, S/D and the application.                            to the performance. We show performance of both Native
+   The memory per core problem can better be understood                Spark-Giraph and Spark-Giraph with TH in 3 different mem-
+when looking at the resource usage and the characteristics             ory per core scenarios, 4 GB per core, which is the current
+of the servers of big companies e.g. Alibaba and Facebook.             trend and 8 and 16 GB per core as possible future trends. We
+When looking at the results of Alibaba’s traces analyses ( [18],       do this to study the changes to server throughput as memory-
+[14], [13]) we see that memory usage is at an average of 80%,          per-core increases. We evaluate both offloading techniques by
+while CPU usage stays at 40%. This trace clearly shows that            running 2 widely used managed big data frameworks, Apache
+DRAM utilization is high, while the CPU is under-utilized.             Spark and Giraph. We specificaly run 4 different workloads
+In Facebook’s Twine presentation [30], they used a cluster             with Spark with 4 and 8 GB per core. We run 2 different
+of machines where each machine had 40 cores and 80 GB                  workloads with Giraph with 8 and 16 GB per core. We com-
+DRAM. This means that ratio of GB for memory per core                  pare TeraHeap with the native Spark and Giraph distributions
+was 2. The same ratio is shown in Facebook’s Yosemite [16].            under workload co-location and analyze their performance
+This shows that memory capacity for each core is low while             using several metrics like GC, S/D, I/O, CPU cycles and CPU
+DRAM usage is high compared to the CPU usage. Most of                  utilization. Finally, we estimate the cost of running these ex-
+the time many the CPU cores are going to be idle because a             periments in public world clusters like Amazon EC2, Google
+few of them will be enough to carry out the work.                      Cloud Platform (GCP) and Microsoft Azure Cloud to see
+   To address the problem of DRAM capacity limitation, re-             possible benefits of either of the two techniques.
+cent work proposed solutions that extend the managed heaps                Our experimental results show that increasing memory per
+over local flash storage devices (e.g., NVMe SSD) or remote            core does not guarantee reaching max throughput for managed
+memory. On the one hand, TMO [31] offloads cold memory                 big data frameworks. A solution is to move the managed
+to fast storage devices using a memory scheduling mecha-               heap over fast storage devices in order to offload objects like
+nism. On the other hand, CFM [2] utilizes remote DRAM as               TeraHeap and Panthera [15]. Furthermore, reducing GC and
+swap memory in order to increase total memory capacity and             S/D by offloading the heap to fast storage devices improves
+reduce memory pressure. Of both works, only CFM shows                  effective CPU utlization up to 59% in CPU cycles for Spark
+evaluation against managed big data analytics frameworks.              and also leaves place to run more co-located instances in
+However, this evaluation includes only one Spark workload              the server for both frameworks. Finally, we also include a
+and is not focused on analytics.                                       cost estimation to show that reducing GC and S/D could
+   This thesis provides a methodological analysis of server            reduce monetary spendings by up to 50% for running big
+throughput focused on managed big data analytics frame-                data analytics, in a world cluster like EC2, GCP or Microsoft
+works. We investigate the off-heap direction of offloading             Azure Cloud, which are available to the public.
+the objects from the managed heap to fast storage devices.                To summarize, this thesis makes the following contribu-
+Specifically, we use TeraHeap (TH) [21], a secondary man-              tions:
+aged memory-mapped heap over an NVMe storage device,
+which is used to hold the long lived objects instead of the
+                                                                          • A detailed methodology for running co-located Apache
+main managed Java Heap. TeraHeap 1) eliminates Serializa-
+                                                                            Spark and Giraph workloads with or without TeraHeap.
+tion/Deserialization overheads posed by this kind of frame-
+                                                                            We show the interference impact of running multiple
+works when moving data off-heap to/from fast storage devices
+                                                                            co-located managed big data frameworks workloads.
+2) reduces GC pauses drastically over the secondary heap. By
+                                                                            We also show that, increasing DRAM capacity is not
+using TeraHeap, we aim to investigate the impact of reducing
+                                                                            the solution to the problem of server throughput. First,
+GC and S/D to server throughput compared to Native Spark
+                                                                            DRAM density cannot scale further. Therefore, increas-
+and Giraph. We divide all the available DRAM in our machine
+                                                                            ing memory-per-core allows more instances to run in
+to 2,4 and 8 even budgets to run experiments with co-located
+                                                                            the server, but the overheads of GC and S/D remain, be-
+instances. We do this to utilize all available DRAM and then
+                                                                            cause the heap size still is not enough. This leads to the
+check CPU utilization to understand throughput. First, we run
+                                                                            conclusion that these overheads are the obstacle to reach
+each instance isolated to analyze performance and be able to
+                                                                            max throughput. Moreover, decreasing GC and S/D, in-
+study the interference when adding more co-located instances.
+                                                                            creases the number of co-located instances that can be
+We run each individual workload with a different Spark or
+                                                                            executed in the server as well.
+Giraph instance in a cgroup. We do this, to limit the memory
+budget for each instance. Memory budget is the summary of
+Java Heap, IO Cache (Linux Page Cache) and JVM native                     • A cost estimation for running our experiments in real-
+memory. We choose the Java Heap (H1) ratio over the total                   world cloud platforms like Amazon EC2, Google Cloud
+DRAM budget based on RedHat’s decisions for running con-                    Platform and Microsoft Azure. This estimation shows
+tainers as a baseline. We also run experiments with more Page               that decreasing GC and S/D leads to less spendings,
+Cache (PC) ratio than H1 to investigate Page Cache affection                because money is not wasted to overheads.
+
+
+                                                                   2
+2    Background                                                       They count remote memory accesses and context switches
+                                                                      in CPU. Chen et al. in [12] analyze the characteristics of co-
+In this section, we describe how TeraHeap eliminates GC and           located workloads running in containers on the same server
+S/D.                                                                  from the perspective of hardware events. These events include
+   TeraHeap is a system that eliminates S/D and GC over-              inctructions per cycle, branch prediction misses and dTLB
+heads for a large portion of the data in managed big data             misses. They also show the execution time of co-located work-
+analytics frameworks. TeraHeap extends the Java virtual ma-           loads, but they do not provide further analysis or breakdown.
+chine (JVM) to use a second, high-capacity heap (H2) over
+a fast storage device that coexists alongside the regular heap
+(H1). It eliminates S/D by providing direct access to objects         3.2 Other analyses on managed big data frame-
+in H2 and reduces GC by avoiding costly GC scans over ob-                 works
+jects in H2. Frameworks use TeraHeap through its hint-based
+interface without modifications to the applications that run          Here we refer to other evaluation works targetting managed
+on top of them. TeraHeap provides a hint-based interface              big data frameworks. These works do not provide analyses
+that uses key-object opportunism and enables frameworks to            for workload co-location.
+mark objects and indicate when to move them to H2. During                Jiang et al. in [20] study the behavior of Spark Workloads in
+GC, TeraHeap starts from root key-objects and dynamically             comparison to those of Giraph, CloudSuite, SPEC CPU2006,
+identifies the objects to move to H2.                                 TPC-C, and DesktopCloud on system (i.e. disk utilization,
+   Furthermore, TeraHeap presents a unified heap with the             memory bandwidth) and microarchitectural level (instructions
+aggregate capacity of H1 and H2, where scans over H2 during           per cycle). This work also provides an analysis for Spark and
+GC are eliminated, to avoid expensive device I/O. To achieve          Giraph examining the behaviour from a different scope than
+this, TeraHeap organizes H2 into regions with similar-lifetime        ours. However, it does not provide a breakdown to the execu-
+objects. For space reclamation, the collector reclaims H1 ob-         tion time of the workloads (i.e. GC, S/D) or CPU utilization
+jects as usual. For H2 regions, unlike existing region-based          analysis. Ousterhout et al. [25] provide a methodology based
+allocators, TeraHeap resolves the space-performance trade-off         on dynamic logging and profiling for quantifying performance
+for reclaiming space differently. Existing allocators reclaim         bottlenecks in distributed computation frameworks, and use it
+region space eagerly by moving live objects to another re-            to analyze the Spark’s performance. They refer and measure
+gion, which would generate excessive I/O for storage-backed           S/D, GC and CPU utilization but they don’t refer to co-located
+regions. Instead, TeraHeap uses the high capacity of NVMe             workloads or target other frameworks. Batarfi et al. [11] ana-
+SSDs to reclaim entire regions lazily, avoiding slow object           lyze the performance of many graph processing frameworks
+compaction on the storage device.                                     including Giraph. They provide results on RAM usage, CPU
+                                                                      utilization and execution time. However, they investigate a
+                                                                      different aspect from execution time. They break it down to
+3    Related Work                                                     the time taken by each phase of the workload execution. They
+                                                                      also only show results for graph processing and do not target
+We group the related work in the two following categories:
+                                                                      other areas like machine learning as we do. Furthermore, their
+    • Works that examine co-location of workloads                     work is evaluated only aganst Spark.
+
+    • Other analyses on managed big data frameworks
+                                                                      4    Experimental Methodology
+3.1 Works that examine the co-location of
+                                                                      In this section we discuss our methodological decisions.
+    workloads                                                            Our methodology answers the following questions:
+To our best knowledge, there is limited work in investigating
+workload co-location for Managed Big Data Frameworks.                     • What workloads did we choose to run for our experi-
+Here we refer to some works in this area.                                   ments and why?
+   Baig et al. in [1] investigate how Spark-based workloads are
+impacted by the effects of NUMA-placement decisions. This                 • How do we investigate the memory per core problem?
+is something we do not do in our work, because we run our
+experiments in a single NUMA island to avoid NUMA effects                 • How do we choose the configurations for running the
+that could complicate the understanding of GC, S/D and the                  co-located experiments?
+aspects of execution that we investigate. Apart from that dif-
+ference they investigate the performance of co-located spark              • Is cost a contributing factor to pursuing higher through-
+workers where each worker runs in a different NUMA island.                  put for a server?
+
+
+                                                                  3
+4.1     Workloads                                                     is represented as an RDD of feature vectors and labels. The
+                                                                      LogisticRegression workload involves training a logistic re-
+For our experiments with Spark, we selected four specific             gression model on the dataset, using an iterative optimization
+workloads from two different categories of the Spark Bench            algorithm such as gradient descent. The workload is com-
+suite [23]: Page Rank (PR) and Connected Component (CC)               putationally intensive and requires a significant amount of
+from GraphX [4] and Linear Regression (LinR) and Logistic             memory to store the dataset and model parameters, therefore
+Regression (LogR) from MLLib [5]. For Giraph, we choose               a suitable choise for our experiments..
+PageRank and Community detection using label propaga-
+tion (CDLP) from LDBC Graphalytics [19]. The primary
+reason for selecting these workloads for Spark is that they           4.1.4   Connected Component
+represent different types of algorithms: PR and CC are graph-
+                                                                      ConnectedComponent is a graph algorithm that is used to
+based workloads, while LinR and LogR are machine learning
+                                                                      identify the connected components of a graph. It is com-
+workloads. Giraph is a graph processing framework so we
+                                                                      monly used in social network analysis to identify clusters of
+only used graph workloads. All of these workloads are well-
+                                                                      users with similar interests or relationships. In Spark-bench,
+established and commonly used for benchmarking big data
+                                                                      ConnectedComponent is implemented as a graph processing
+analytics systems, making them a suitable choice for our ex-
+                                                                      workload, where the graph is represented as an RDD of edges
+periments. Overall, the selection of these workloads allows us
+                                                                      and vertices. The ConnectedComponent workload involves it-
+to evaluate the performance of Spark and Giraph in a variety
+                                                                      erating over the graph, identifying the connected components
+of contexts. Furthermore, it allows us to provide insights into
+                                                                      of each node, and merging the components as necessary. The
+the performance of both frameworks with or without using
+                                                                      workload is computationally intensive and requires a signifi-
+TeraHeap.
+                                                                      cant amount of memory to store the graph, therefore a suitable
+                                                                      choise for our experiments.
+4.1.1   PageRank
+PageRank is a widely used graph-based algorithm that mea-             4.1.5   Community Detection Label Propagation
+sures the importance of nodes in a network. It has become
+a popular benchmark for evaluating the performance of dis-            The Community Detection using Label Propagation (CDLP)
+tributed systems, including big data analytics systems like           workload, another key component of the Graphalytics bench-
+Apache Spark and Giraph. PageRank is computationally in-              mark, aims to identify communities within a graph based on
+tensive and requires significant memory and I/O resources,            label propagation techniques. The CDLP workload assigns
+making it a suitable workload for evaluating performance of           labels to nodes iteratively, with each node adopting the most
+managed big data frameworks. Additionally, PageRank is a              frequently occurring label among its neighbors. This iterative
+common algorithm in real-world applications, such as search           process propagates labels throughout the graph, eventually
+engines and social networks, making it relevant for practical         converging to stable communities. Community detection is a
+use cases.                                                            fundamental task in graph analysis, enabling researchers to un-
+                                                                      cover groups of nodes that exhibit strong internal connectivity.
+                                                                      It has applications in social network analysis, recommenda-
+4.1.2   LinearRegression                                              tion systems, and anomaly detection. The CDLP workload in
+LinearRegression is a machine learning algorithm that is used         the Graphalytics benchmark provides a standardized evalu-
+to predict numerical values based on input data. It is a well-        ation of graph processing systems’ performance in terms of
+known and widely used algorithm in machine learning, and is           community detection scalability, convergence, and accuracy.
+commonly used for regression analysis in fields such as eco-          By benchmarking CDLP, researchers and practitioners can
+nomics, finance, and engineering. LinearRegression is com-            compare the efficiency and effectiveness of different graph
+putationally intensive and requires significant memory and            processing platforms and algorithms for community detection
+I/O resources, making it a suitable workload for evaluating           tasks.
+the performance of managed big data frameworks.
+                                                                      4.2     Memory per core
+4.1.3   Logistic Regression
+                                                                      We investigate performance in three memory per core scenar-
+LogisticRegression is a machine learning algorithm that is            ios to check if throughput increases as memory availability
+used to model the probability of a binary or categorical out-         increases. Our main focus is 4 GB per core which is the next
+come based on one or more independent variables. It is com-           possible trend in datacenters based on 1. The others are 8 and
+monly used in predictive analytics to classify data based on          16 GB per core which is a possible future trend. For the 4 GB
+historical data. In Spark-bench, LogisticRegression is imple-         per core scenario, we use 32 GB memory with 8 cores. In
+mented as a machine learning workload, where the dataset              this setup, we run 4 workloads with Native Spark and Spark
+
+
+                                                                  4
+                                                                    and leave the rest 8 GB to the OS. In all scenarios, we choose
+Table 1: Configurations. WL = workload, FW = framework,
+                                                                    the number closer to the total DRAM. After having perfomed
+DS = dataset, Mem.= total memory, M/C = memory per core,
+                                                                    these calculations, we run each experiment isolated and break
+Phys. Cores = physical cores
+                                                                    down the execution time to know how each experiment per-
+  WL        FW       DS (GB) Mem. M/C #Phys. Cores
+                                                                    forms isolated. Then we run the co-located experiments and
+   PR      Spark         8       32      4          8               study the interference in execution. For the co-located experi-
+   PR      Spark         8       64      8          8               ments, we run the same workload with the same dataset size
+  LinR     Spark        64       32      4          8               for all instances. We do this for simplicity of explaining the
+  LinR     Spark        64       64      8          8               results. For all experiments, we disable swap memory. We
+  LogR     Spark        64       32      4          8               use cgroups [26] to restrict the DRAM for all processes in a
+  LogR     Spark        64       64      8          8               single instance of Spark and Giraph. For cgroups, we choose
+   CC      Spark         8       32      4          8               as a baseline an 80% of total cgroup DRAM budget for H1 as
+   CC      Spark         8       64      8          8               RedHat does for its cgroup containers from June 2023 [27].
+   PR      Giraph       13       64      8          8               The rest 20% remains to the OS to be used as Page Cache. For
+ CDLP Giraph            13       64      8          8               TeraHeap, we also run experiments with 40% for H1 to inves-
+   PR      Giraph       13      128      16         8               tigate what happens when Page Cache dominates H1. In some
+ CDLP Giraph            13      128      16         8               experiments TeraHeap requires more than 20% for OS so we
+                                                                    make an adjustment to the cgroup budget. For Native Spark
+                                                                    and Giraph, we do not report results for those experiments as
+using TH. Giraph can’t run with 4 GB per core with any of           we saw that Page Cache adjustments make no difference.
+the two configurations. For 8 GB per core, we use 64 GB
+memory with 8 cores. In this setup, we run 4 workloads with
+Native Spark and Spark using TH and 2 workloads with Na-            4.4    Cost estimation
+tive Giraph and Giraph using TH. For the 16 GB memory per
+core, we use 128 GB of memory with 16 cores. For this setup,        Renting servers is a common practice for organizations re-
+we run 2 workloads with Native Giraph and Giraph using              quiring computational resources, and the question arises as to
+TeraHeap. We choose 16 GB per core for Giraph, because it           whether reducing the monetary cost is possible by achieving
+experiences more memory pressure than Spark and it cannot           higher throughput and faster workload completion. The rela-
+even run with 4 GB DRAM per core. For 8 GB memory per               tionship between cost reduction and achieving higher through-
+core we are able to run only a few experiments with TH. This        put on rented servers is indeed significant. By optimizing
+happens, because it does not have a very aggresive memory           server performance, efficiently utilizing resources, implement-
+offloading mechanism and cannot offload the heap properly.          ing workload scheduling, and improving productivity, organi-
+Table 1 summarizes all setups with the coresponding work-           zations can realize cost savings. Achieving higher throughput
+loads and datasets.                                                 and faster workload completion can lead to a reduced rental
+                                                                    duration, minimizing the time and associated costs of server
+                                                                    usage. Efficient resource utilization and workload scheduling
+4.3 Choosing the configurations to run the co-                      contribute to cost reduction by minimizing the number of
+    located experiments                                             servers required and maximizing their utilization. Rental pric-
+                                                                    ing models that take into account resource utilization or data
+To utilize all the available DRAM of the machine, we choose         processed can further reduce costs for organizations achieving
+a simple method. We divide the total DRAM of the machine            higher throughput. Additionally, improved productivity result-
+by the number of co-located workloads we run for each ex-           ing from higher throughput and faster workload completion
+periment. For simplicity and time management, we choose             enhances overall efficiency, allowing organizations to accom-
+the numbers 1,2,4,8. However, there are 2 problems with that        plish more work within the same rental period and reducing
+decision than we need to overcome. The first is that we need        rental expenses. Therefore, pursuing higher throughput and
+a number that is exactly divided by these numbers to give the       faster workload completion offers tangible benefits in terms
+same amount of DRAM to all cgroups. The second is that              of monetary cost reduction for organizations renting servers.
+we need to leave memory to the OS for system tasks that are            We estimate the cost of our experiments in real-world pub-
+executed along with the system reserved memory of 2 GB.             lic clusters, to show that increasing throughput by decreasing
+For the 4 GB memory per core, we utilize 24 out of 32 GB            GC and S/D leads to avoiding wasting money in overheads
+total DRAM and leave the rest 8 GB to the OS for system             when renting servers. We chose a variety of providers like
+reserved memory and system tasks. For the 8 GB memory per           Amazon [3], Google [17] and Microsoft [22]. This way, we
+core scenario, we utilize 56 GB out of 64 GB total DRAM             covered the most known providers and platforms someone
+and leave the rest 8 GB to the OS. For the 16 GB memory             would choose to run their workloads on. We chose 3 machines
+per core scenario we utilize 120 out of 128 GB total DRAM           from each platform identical to the specifications of our 32,
+
+
+                                                                5
+64 and 128 GB DRAM machines. These are the cheapest                    5.3.2   Giraph Configuration
+machines of that particular category offered by the platform.
+We then used the platform’s pricing calculator to estimate             For Giraph, we map TeraHeap to a different NVMe storage
+the cost of renting that machine for the time needed for each          device that the one we use for Zookeeper. TeraHeap works
+configuration to finish execution of all instances. We noticed,        in the same way as in Spark, thus Giraph is unaware of the
+that the price for renting the storage device is really amenable       presence of a second heap.
+to the cost for renting the machine.
+                                                                       5.4     Experiments with single instance
+5     Evaluation                                                       In this section, we run the single instance experiments and
+                                                                       provide an explanation of their performance to use it later to
+In this section we report and analyze our experiments and we           study the interference between single and co-located experi-
+also state our conclusions.                                            ments. These experiments map one to one to the co-located
+                                                                       experiments of the next section. DRAM per core is added to
+                                                                       the figure titles to show relation between this mapping, and
+5.1     Native Spark Configuration                                     not because it has any impact for single instance performance.
+                                                                       For all figures, each configuration is described with memory
+We use Spark v3.3.0 ( [6], [10], [9], [7]) with Kryo Seri-             capacity for H1 + memory for OS in GB and a label that
+alizer [29], a state-of-the-art highly optimized S/D Library           denotes the division of memory e.g. N2 is 1/2 of total DRAM
+for Java that Spark recommends. We run Spark with Native               for Native, N4 is 1/4 of total DRAM for Native. TH H1 de-
+OpenJDK8 [24] as a baseline. We use the Parallel Scavenge              notes 80% memory for H1 and TH PC denotes 40% memory
+garbage collector which is the one TeraHeap is implemented             for H1 to investigate the PC scenario. LinR and LogR ex-
+for. Parallel Scavenge is also the go-to collector for appli-          periments with 10 GB DRAM for H1 and 4 for OS for TH
+cations that need high throughput like Spark. We use one               that do not match the 80% budget baseline are conducted this
+executor with 8 threads for each instance of Spark we de-              way, because the OS needs 1 extra GB for cache. This is not
+ploy on our server [21]. Spark storage level is configured to          an Out of memory (OOM) error for H1 but an adjustment
+MEMORY-AND-DISK to place executor memory (heap) in                     to memory budget. X axis shows each configuration. Y axis
+DRAM and cache RDDs [8] in the on-heap cache, up to 50%                shows execution time in seconds. All missing configurations
+of the total heap size. Any remaining RDDs are serialized in           in the figure are OOM experiments.
+the off-heap cache over an NVMe SSD. This device is also                  Figure 1 shows single instance performance with Page
+used by Spark for shuffling.                                           Rank for Native and TH Spark. These experiments corre-
+                                                                       spond to the co-located runs of figure 13. The first bar shows
+                                                                       performance of Native Spark for 12 GB DRAM. The sec-
+5.2     Native Giraph Configuration                                    ond bar shows execution breakdown of TH Spark for 12 GB
+                                                                       DRAM. This figure shows that Native Spark suffers from GC,
+We run Giraph with Native OpenJDK8 [24] as a baseline.
+                                                                       while TH absorbs this overhead.
+We use the Parallel Scavenge garbage collector. We use one
+                                                                          Figure 2 shows single instance performance with Linear
+executor with 8 threads for each instance of Giraph we deploy
+                                                                       Regression for Native and TH Spark. These experiments cor-
+on our server [21]. Native Giraph offloads messages and edges
+                                                                       respond to the co-located runs of figure 14. The first bar
+to the storage device.
+                                                                       shows performance of Native Spark for 12 GB DRAM. The
+                                                                       second bar shows execution breakdown of TH Spark for 12
+                                                                       GB DRAM. This figure shows that Native Spark suffers from
+5.3 Spark-Giraph configurations for Tera-
+                                                                       GC and S/D, while TH absorbs these overheads.
+    Heap                                                                  Figure 3 shows single instance performance with Logis-
+5.3.1   Spark Configuration                                            tic Regression for Native and TH Spark. These experiments
+                                                                       correspond to the co-located runs of figure 15. The first bar
+The configuration for TeraHeap is pretty much the same as for          shows performance of Native Spark for 12 GB DRAM. The
+Native Spark, with some necessary differences. TeraHeap is             second bar shows execution breakdown of TH Spark for 12
+mapped to a different storage device (NVMe) than that Spark            GB DRAM. This figure shows that Native Spark suffers from
+is using for shuffling. We do this in order for TeraHeap to            GC and S/D, while TH absorbs these overheads.
+utilize its device to its fullest. MMIO allows TeraHeap Spark             Figure 4 shows single instance performance with Con-
+to run in MEMORY-ONLY storage level as Spark remains                   nected Component for Native and TH Spark. These experi-
+unaware of using any device and the OS takes control of the            ments correspond to the co-located runs of figure 16. The first
+I/O.                                                                   bar shows performance of Native Spark for 12 GB DRAM.
+
+
+                                                                   6
+Figure 1: Execution time breakdown for single instances of       Figure 3: Execution time breakdown for single instances of
+Spark Page Rank for the 4 GB memory-per-core scenario.           Spark Logistic Regression for the 4 GB memory-per-core
+                                                                 scenario.
+
+
+
+
+Figure 2: Execution time breakdown for single instances of       Figure 4: Execution time breakdown for single instances of
+Spark Linear Regression for the 4 GB memory-per-core sce-        Spark Connected Component for the 4 GB memory-per-core
+nario.                                                           scenario.
+
+
+
+
+                                                             7
+Figure 5: Execution time breakdown for single instances of       Figure 7: Execution time breakdown for single instances of
+Spark Page Rank for the 8 GB memory-per-core scenario.           Spark Logistic Regression for the 8 GB memory-per-core
+                                                                 scenario.
+
+
+
+
+Figure 6: Execution time breakdown for single instances of       Figure 8: Execution time breakdown for single instances of
+Spark Linear Regression for the 8 GB memory-per-core sce-        Spark Connected Component for the 8 GB memory-per-core
+nario.                                                           scenario.
+
+
+
+
+                                                             8
+Figure 9: Execution time breakdown for single instances of        Figure 11: Execution time breakdown for single instances of
+Giraph Page Rank for the 8 GB memory-per-core scenario.           Giraph Page Rank for the 16 GB memory-per-core scenario.
+
+
+
+
+Figure 10: Execution time breakdown for single instances of       Figure 12: Execution time breakdown for single instances of
+Giraph Community Detection Label Propagation for the 8 GB         Giraph Community Detection Label Propagation for the 16
+memory-per-core scenario.                                         GB memory-per-core scenario.
+
+
+
+
+                                                              9
+The second bar shows execution breakdown of TH Spark for               GB DRAM. When H1 decreases, Native suffers from longer
+12 GB DRAM. This figure shows that Native Spark suffers                and more frequent GC cycles, thus we see an increment to
+from GC, while TH absorbs this overhead.                               Major GC. S/D remains the same. Write traffic remains the
+   Figure 5 shows single instance performance with Page                same because objects in Spark are immutable. The rest four
+Rank for Native and TH Spark. These experiments correspond             bars show performance for TH Spark for 28 (80% and 40%
+to the co-located runs of figure 17. The first two bars show           for H1) and 14 (80% and 40% for H1) GB DRAM. As H1
+performance of Native Spark for 28 and 14 GB DRAM. When                decreases for TeraHeap, we see an increase to Minor GC in
+H1 decreases, Native suffers from longer and more frequent             the last bar. Other time and S/D remain the same.
+GC cycles, thus we see an increment to Major GC. S/D and                  Giraph cannot run at all with 4 GB memory per core.
+other time remain the same as Read/Write traffic remains the              Figures 9 and 10 show performance only for TH with 80%
+same. The rest four bars show performance for TH Spark for             budget for H1, because all other experiments are OOM, thus
+28 (80% and 40% for H1), 14 (80% and 40% for H1) and 7                 we cannot provide a comparison with other experiments.
+(80% for H1) GB DRAM. For TH PC there is no memory                        Figure 11 shows single instance performance with Page
+for the system. As we said in our methodology, for TeraHeap            Rank for Native and TH Giraph. These experiments corre-
+we investigate setups with DRAM budgets where both H1                  spond to the co-located runs of figure 23. The first bar shows
+and PC dominate. As H1 decreases for TeraHeap, we see an               performance of Native Giraph for 60 GB DRAM. The rest
+increase to Major GC in the last 2 bars. Other time and S/D            three bars show performance for TH Giraph for 60 (80% and
+remain the same.                                                       40% for H1) and 30 (80% for H1) GB DRAM. As H1 de-
+   Figure 6 shows single instance performance with Linear              creases for TeraHeap, we see an increase to Major GC and
+Regression for Native and TH Spark. These experiments cor-             Other time. Other time changes by both H1 and Page Cache
+respond to the co-located runs of figure 18. The first two bars        differences. We see that H1 affects writes in a significant way,
+show performance of Native Spark for 28 and 14 GB DRAM.                because objects are mutable in Giraph and decreasing H1
+When H1 decreases, Native suffers from longer and more                 creates more traffic to TeraHeap. Page Cache mostly affects
+frequent GC cycles thus we see an increment to Major GC.               read traffic. These can be seen from the progression of the
+S/D has a slight increase because of increased read traffic            bars in other time.
+caused by memory pressure. Write traffic remains the same                 Figure 12 shows single instance performance with Commu-
+because objects in Spark are immutable. The rest four bars             nity Detection Label Propagation for Native and TH Giraph.
+show performance for TH Spark for 28 (80% and 40% for H1)              These experiments correspond to the co-located runs of figure
+and 14 (71% and 40% for H1) GB DRAM. As H1 decreases                   23. The first bar shows performance of Native Giraph for 60
+for TeraHeap, we see an increase to Major GC in the last 2             GB DRAM. The rest three bars show performance for TH
+bars. Other time shows slight differences because of cache             Giraph for 60 (80% and 40% for H1) and 30 (80% for H1) GB
+size. That can be seen from the second and third bar which             DRAM. As H1 decreases for TeraHeap, we see an increase
+have the same amount for H1 and a big difference in cache.             to Major GC and Other time. Other time changes by both H1
+S/D remains the same.                                                  and Page Cache differences. We see that H1 affects writes
+   Figure 7 shows single instance performance with Logistic            in a significant way, because objects are mutable in Giraph,
+Regression for Native and TH Spark. These experiments cor-             and decreasing H1 creates more traffic to TeraHeap. Page
+respond to the co-located runs of figure 19. The first two bars        Cache mostly affects read traffic. These can be seen from the
+show performance of Native Spark for 28 and 14 GB DRAM.                progression of the bars in other time.
+When H1 decreases Native, suffers from longer and more                    In all Spark experiments we see that, H1 has significant
+frequent GC cycles, thus we see a significant increment to             impact for Native, while for TeraHeapi, H1 is significant too,
+Major GC. S/D has a huge increase of almost 30% because of             but not as significant as for Native. For Native, we saw no
+increased read traffic caused by memory pressure. Write traf-          differences with variable Page Cache sizes for any of the
+fic remains the same because objects in Spark are immutable.           experiments, thus we do not show them here. For TH, PC
+The rest four bars show performance for TH Spark for 28                shows improvements of 5% to 7% for ML workloads, except
+(80% and 40% for H1) and 14 (71% and 40% for H1) GB                    the LinR experiment that maps to the co-located experiment
+DRAM. As H1 decreases for TeraHeap, we see some notable                for 8 GB per core. Number of GCs and Read/Write traffic
+differences to GC. Other time shows differences because of             figures are not included because all preserve the same pattern
+cache size. That can be seen from the second and third bar             described above. For Native Spark the number of GCs and
+which have the same amount for H1 and a big difference in              read traffic increases significantly as H1 decreases. For TH
+cache. S/D remains the same.                                           Spark, number of GCs also increase slightly as H1 decreases
+   Figure 8 shows single instance performance with Con-                and read/write traffic remains the same. Read traffic increases
+nected Component for Native and TH Spark. These experi-                slightly as PC decreases for TH. For Giraph, H1 also affects
+ments correspond to the co-located runs of figure 20. The first        read/write traffic significantly for both Native and TH and PC
+two bars show performance of Native Spark for 28 and 14                decreases read traffic significantly for TH.
+
+
+                                                                  10
+5.5     Experiments with co-located instances
+Here, we look at the co-located experiments of Spark and
+Giraph in all memory per core categories. We run these ex-
+periments to see whether increasing memory-per-core helps
+increasing server throughput by reducing GC and S/D for
+frameworks and increasing number of instances for infras-
+tructure. Any runs that are not shown should be considered
+experiments that run Out of memory (OOM) for H1. We do
+not include them in the figures, because they are exactly the
+same configurations that run OOM in their corresponding
+single instance run. These can be seen in the figures of the
+previous subsection. N2 (T for TeraHeap) means that we have
+a co-located experiment with 2 instances of Native Spark or
+Giraph. Average throughout is the result of the division of the
+result of the multiplication of the number of instances with
+dataset size (same per instance) and the execution time of the
+slowest instance in execution. Realizations on other time are
+included in a different subsection. All results are rounded to
+the upper bound integer except costs, because for monetary
+cost even small amounts are significant. X axis shows each
+configuration. Y axis shows execution time in seconds.
+   We explain each figure from 4 aspects:
+   • The differences in the time breakdown while number of
+     instances increase for each configuration.
+                                                                       Figure 13: Execution time breakdown for co-located instances
+   • A comparison between the different configurations while           of Spark Page Rank in the 4 GB memory-per-core scenario.
+     instances increase.
+   • Interference between the single instance and co-located
+     instances
+   • A comparison between H1 and Page Cache dominating
+     configurations
+   • Realizations on performance difference between differ-
+     ent memory per core scenarios
+
+5.5.1   4 GB DRAM per core
+Figure 13 shows execution time of co-located Native-
+TeraHeap Spark instances running PageRank with 8 GB
+dataset per instance in the 4 GB DRAM per core scenario. In
+the graph, we witness the performance of 2 runs. The first
+run is with 2 co-located Native Spark instances. The other             Figure 14: Execution time breakdown for co-located instances
+run is with 2 co-located TH Spark instances with H1 domi-              of Spark Linear Regression in the 4 GB memory-per-core
+nating Page Cache. We could run the experiment where PC                scenario.
+dominates H1, but we did not, because of lack of time. Each
+instance of the Native run uses 10 GB DRAM for H1 (Java
+Heap) and 2 GB for rest of the services. The TH run uses 9 GB
+DRAM for H1 and 3 GB for Page Cache for each instance.
+   Considering the first aspect, we do not have the needed
+runs to analyze it.
+   From the second aspect, we see that as Native Spark starves
+from more GC and S/D, TeraHeap nearly eliminates these
+overheads. TeraHeap has 32% speedup and 33% more average
+
+
+                                                                  11
+Figure 15: Execution time breakdown for co-located instances        Figure 17: Execution time breakdown for co-located instances
+of Spark Logistic Regression in the 4 GB memory-per-core            of Spark Page Rank in the 8 GB memory-per-core scenario.
+scenario.
+
+
+
+
+Figure 16: Execution time breakdown for co-located instances        Figure 18: Execution time breakdown for co-located instances
+of Spark Connected Component in the 4 GB memory-per-core            of Spark Linear Regression in the 8 GB memory-per-core
+scenario.                                                           scenario.
+
+
+
+
+                                                               12
+Figure 19: Execution time breakdown for co-located instances        Figure 21: Execution time breakdown for co-located instances
+of Spark Logistic Regression in the 8 GB memory-per-core            of Giraph Page Rank in the 8 GB memory-per-core scenario.
+scenario.
+
+
+
+
+                                                                    Figure 22: Execution time breakdown for co-located instances
+Figure 20: Execution time breakdown for co-located instances
+                                                                    of Giraph Community Detection Label Propagation in the 8
+of Spark Connected Component in the 8 GB memory-per-core
+                                                                    GB memory-per-core scenario.
+scenario.
+
+
+
+
+                                                               13
+Figure 23: Execution time breakdown for co-located instances        Figure 25: Native and TeraHeap Spark average throughput
+of Giraph Page Rank in the 16 GB memory-per-core scenario.          as the number of instances increases under 8 GB DRAM per
+                                                                    core running Page Rank.
+
+
+
+
+Figure 24: Execution time breakdown for co-located instances
+of Giraph Community Detection Label Propagation in the 16
+GB memory-per-core scenario.                                        Figure 26: Native and TeraHeap Spark average throughput
+                                                                    as the number of instances increases under 8 GB DRAM per
+                                                                    core running Linear Regression.
+
+
+
+
+                                                               14
+Figure 27: Native and TeraHeap Spark average throughput         Figure 29: Native and TeraHeap Giraph average throughput
+as the number of instances increases under 8 GB DRAM per        as the number of instances increases under 16 GB DRAM per
+core running Logistic Regression.                               core running Page Rank.
+
+
+
+
+Figure 28: Native and TeraHeap Spark average throughput         Figure 30: Native and TeraHeap Giraph average throughput
+as the number of instances increases under 8 GB DRAM per        as the number of instances increases under 16 GB DRAM per
+core running Connected Component.                               core running Page Rank.
+
+
+
+
+                                                           15
+throughput for 2 instances when compared to the correspond-           overheads. TeraHeap has 32% speedup and 33% more average
+ing Native runs.                                                      throughput for 2 instances when compared to the correspond-
+   Figure 14 shows execution time of co-located Native-               ing Native runs.
+TeraHeap Spark instances running LinearRegression with
+8 GB dataset per instance in the 4 GB DRAM per core sce-
+                                                                      5.5.2   8 GB DRAM per core
+nario. In the graph, we witness the performance of 2 runs.
+The first run is with 2 co-located Native Spark instances. The        Figure 17 and 25 show execution time and average through-
+other run is with 2 co-located TH Spark instances with H1             put of co-located Native-TeraHeap Spark instances running
+dominating Page Cache. We could run the experiment where              PageRank with 8 GB dataset per instance in the 8 GB DRAM
+PC dominates H1, but we did not, because of lack of time.             per core scenario. Starting from the left of the graph, the first
+Each instance of the Native run uses 10 GB DRAM for H1                6 bars show the performance of 3 runs. The first run is with
+(Java Heap) and 2 GB for rest of the services. The TH run             2 co-located Native Spark instances. Another run with 2 co-
+uses 8 GB DRAM for H1 and 4 GB for Page Cache for each                located TH Spark instances with H1 dominating Page Cache,
+instance.                                                             and a third run with 2 co-located TH Spark instances where
+   Considering the first aspect, we do not have the needed            Page Cache dominates H1. Each instance of the first 2 runs
+runs to analyze it.                                                   uses 22 GB DRAM for H1 (Java Heap) and 6 GB for rest of
+   From the second aspect, we see that as Native Spark starves        the services. The third run uses 11 GB DRAM for H1 and
+from more GC and S/D, TeraHeap nearly eliminates these                17 GB for Page Cache for each instance. The next 12 bars
+overheads. TeraHeap has 58% speedup and 59% more average              show the performance of another 3 runs. The first run is with
+throughput for 2 instances when compared to the correspond-           4 co-located Native Spark instances. Another run with 4 co-
+ing Native runs.                                                      located TH Spark instances with H1 dominating Page Cache,
+   Figure 15 shows execution time of co-located Native-               and a third run with 4 co-located TH Spark instances where
+TeraHeap Spark instances running PageRank with 8 GB                   Page Cache dominates H1. Each instance of the first run uses
+dataset per instance in the 4 GB DRAM per core scenario. In           11 GB DRAM for H1 (Java Heap) and 3 GB for rest of the
+the graph, we witness the performance of 2 runs. The first            services. The second run uses 11 GB DRAM for H1 and 3
+run is with 2 co-located Native Spark instances. The other            GB for Page Cache for each instance. The third run uses 6 GB
+run is with 2 co-located TH Spark instances with H1 domi-             DRAM for H1 and 8 GB for Page Cache for each instance.
+nating Page Cache. We could run the experiment where PC               The last 8 bars refer to 8 co-located instances of TeraHeap
+dominates H1, but we did not, because of lack of time. Each           Spark only. We were unable to decrease H1 enough to run 8
+instance of the Native run uses 10 GB DRAM for H1 (Java               co-located instances of Native Spark, because JVM runs out
+Heap) and 2 GB for rest of the services. The TH run uses 8 GB         of memory. Each instance of the run uses 4 GB DRAM for
+DRAM for H1 and 4 GB for Page Cache for each instance.                H1 (Java Heap) and 3 GB for Page Cache.
+   Considering the first aspect, we do not have the needed               Considering the first aspect, we see that Minor and Major
+runs to analyze it.                                                   GC increase dramatically for Native Spark along with signifi-
+   From the second aspect, we see that as Native Spark starves        cant increase to Other time. Minor and Major GC differences
+from more GC and S/D, TeraHeap nearly eliminates these                are witnessed, because the heap capacity decreases and that
+overheads. TeraHeap has 58% speedup and 59% more average              causes memory pressure. TeraHeap Spark shows a slight in-
+throughput for 2 instances when compared to the correspond-           crease to Major GC, while the number of instances increases.
+ing Native runs.                                                      This is because of the decreasing heap capacity. We suspect
+   Figure 16 shows execution time of co-located Native-               device throughput reaching its limit with increasing number
+TeraHeap Spark instances running PageRank with 8 GB                   of instances, as the cause to other time for both Native and
+dataset per instance in the 4 GB DRAM per core scenario. In           TH. S/D is completely absorbed by MMIO. For Native Spark
+the graph, we witness the performance of 2 runs. The first            2 co-located instances have 55% speedup in execution time
+run is with 2 co-located Native Spark instances. The other            compared to 4 co-located instances, and provide 20% more
+run is with 2 co-located TH Spark instances with H1 domi-             average throughput. For TH H1 2 co-located instances have
+nating Page Cache. We could run the experiment where PC               40% speedup in execution time compared to 4 co-located
+dominates H1, but we did not, because of lack of time. Each           instances and provide 14% more average throughput. For TH
+instance of the Native run uses 10 GB DRAM for H1 (Java               8 co-located instances have 50 and 83% speedup against 4
+Heap) and 2 GB for rest of the services. The TH run uses 9 GB         and 2 instances accordingly.
+DRAM for H1 and 3 GB for Page Cache for each instance.                   From the second aspect, as instances increase in the server
+   Considering the first aspect, we do not have the needed            the benefit gap between Native and TeraHeap Spark becomes
+runs to analyze it.                                                   bigger. As Native Spark starves from more GC and S/D,
+   From the second aspect, we see that as Native Spark starves        TeraHeap maintains its benefits. TeraHeap has 50 and 25%
+from more GC and S/D, TeraHeap nearly eliminates these                speedup for 2 and 4 instances when compared to the corre-
+
+
+                                                                 16
+sponding Native runs. If we compare TeraHeap 8 instances                run with 2 co-located TH Spark instances with H1 dominat-
+to the 4 instances of Native TeraHeap has 33% worse perfor-             ing Page Cache and a third run with 2 co-located TH Spark
+mance but 33% more average throughput.                                  instances where Page Cache dominates H1. Each instance of
+   Figure 18 and 26 show the execution time and average                 the first 2 runs uses 22 GB DRAM for H1 (Java Heap) and 6
+throughput of co-located Native-TeraHeap Spark instances                GB for rest of the services. The third run uses 11 GB DRAM
+running LinearRegression with 64 GB dataset per instance                for H1 and 17 GB for Page Cache for each instance. The next
+in the 8 GB DRAM per core scenario. Starting from the                   12 bars show the performance of another 3 runs. The first run
+left of the graph, the first 6 bars show the performance of 3           is with 4 co-located Native Spark instances. Another run with
+runs. The first run is with 2 co-located Native Spark instances.        4 co-located TH Spark instances with H1 dominating Page
+Another run with 2 co-located TH Spark instances with H1                Cache and a third run with 4 co-located TH Spark instances
+dominating Page Cache, and a third run with 2 co-located                where Page Cache dominates H1. Each instance of the first
+TH Spark instances where Page Cache dominates H1. Each                  run uses 11 GB DRAM for H1 (Java Heap) and 3 GB for rest
+instance of the first 2 runs uses 22 GB DRAM for H1 (Java               of the services. The second run uses 10 GB DRAM for H1
+Heap) and 6 GB for rest of the services. The third run uses             and 3 GB for Page Cache for each instance. The third run
+11 GB DRAM for H1 and 17 GB for Page Cache for each                     uses 6 GB DRAM for H1 and 7 GB for Page Cache for each
+instance. The rest 12 bars show the performance of another 3            instance.
+runs. The first run is with 4 co-located Native Spark instances.           Considering the first aspect, we see that GC and S/D in-
+Another run with 4 co-located TH Spark instances with H1                crease dramatically for Native Spark along with significant
+dominating Page Cache and a third run with 4 co-located                 increase to Other time. GC differences are witnessed because
+TH Spark instances where Page Cache dominates H1. Each                  the heap capacity decreases, and that causes memory pres-
+instance of the first run uses 11 GB DRAM for H1 (Java Heap)            sure. TeraHeap Spark shows a slight increase to Major GC
+and 3 GB for rest of the services. The second run uses 10 GB            while the number of instances increases. This is because of
+DRAM for H1 and 4 GB for Page Cache for each instance.                  the decreased heap capacity. We suspect device throughput
+The third run uses 6 GB DRAM for H1 and 8 GB for Page                   reaching its limit with increasing number of instances, as the
+Cache for each instance.                                                cause to other time for both Native and TH. S/D is completely
+   Considering the first aspect, we see that GC and S/D in-             absorbed by MMIO. For Native Spark 2 co-located instances
+crease dramatically for Native Spark along with significant             have 62% speedup in execution time compared to 4 co-located
+increase to Other time. GC differences are witnessed because            instances and provide 27% more average throughput. For TH
+the heap capacity decreases, and that causes memory pres-               H1 2 co-located instances have 50% speedup in execution
+sure. TeraHeap Spark shows a slight increase to Major GC                time compared to 4 co-located instances and provides the
+while the number of instances increases. This is because of             same throughput. For TH PC performance is the same with
+the decreased heap capacity. We suspect device throughput               TH H1.
+reaching its limit with increasing number of instances as the              From the second aspect, as instances increase in the server,
+cause to other time for both Native and TH. S/D is completely           the benefit gap between Native and TeraHeap Spark becomes
+absorbed by MMIO. For Native Spark 2 co-located instances               bigger. As Native Spark starves from more GC and S/D,
+have 71% speedup in execution time compared to 4 co-located             TeraHeap maintains its benefits. TeraHeap has 57 and 40%
+instances and provide 46% more average throughput. For TH               speedup and 48% and 66% increased average throughput for
+H1 2 co-located instances have 50% speedup in execution                 2 and 4 instances when compared to the corresponding Native
+time compared to 4 co-located instances, and provide 8%                 runs.
+more average throughput. For TH PC performance is the                      Figure 20 and 28 show execution time and average through-
+same with TH H1.                                                        put of co-located Native-TeraHeap Spark instances running
+   From the second aspect, as instances increase in the server          Connected Component with 8 GB dataset per instance in the
+the benefit gap between Native and TeraHeap Spark becomes               8 GB DRAM per core scenario. Starting from the left of the
+bigger. As Native Spark starves from more GC and S/D, Tera-             graph, the first 6 bars show the performance of 3 runs. The
+Heap maintains its benefits. That is shown by the speedups              first run is with 2 co-located Native Spark instances. Another
+where TeraHeap has 25% and 57% speedup and 48% and                      run with 2 co-located TH Spark instances with H1 dominat-
+66% more average throughput for 2 and 4 instances when                  ing Page Cache and a third run with 2 co-located TH Spark
+compared to the corresponding Native runs.                              instances where Page Cache dominates H1. Each instance of
+   Figures 19 and 27 show execution time and average                    the first 2 runs uses 22 GB DRAM for H1 (Java Heap) and 6
+throughput of co-located Native-TeraHeap Spark instances                GB for rest of the services. The third run uses 11 GB DRAM
+running Logistic Regression with 64 GB dataset per instance             for H1 and 17 GB for Page Cache for each instance. The next
+in the 8 GB DRAM per core scenario. Starting from the left of           12 bars show the performance of another 3 runs. The first run
+the graph, the first 6 bars show the performance of 3 runs. The         is with 4 co-located Native Spark instances. Another run with
+first run is with 2 co-located Native Spark instances. Another          4 co-located TH Spark instances with H1 dominating Page
+
+
+                                                                   17
+Cache and a third run with 4 co-located TH Spark instances             instances increases. This is because of the decreased heap
+where Page Cache dominates H1. Each instance of the first              capacity. We suspect device throughput reaching its limit with
+run uses 11 GB DRAM for H1 (Java Heap) and 3 GB for rest               increasing number of instances, as the cause to other time. For
+of the services. The second run uses 11 GB DRAM for H1                 TH H1, 2 co-located instances have 57% speedup in execution
+and 3 GB for Page Cache for each instance. The third run               time, compared to 4 co-located instances, and provide the
+uses 6 GB DRAM for H1 and 8 GB for Page Cache for each                 same average throughput. For TH PC, 2 co-located instances
+instance.                                                              have 51% speedup in execution time compated to 4 co-located
+   Considering the first aspect, we see that Minor and Major           instances, and provide the same average throughput.
+GC increase dramatically for Native Spark along with signifi-             From the second aspect, TeraHeap is able to scale to 4 in-
+cant increase to Other time. Minor and Major GC differences            stances, while Native runs out of memory. TeraHeap has 11%
+are witnessed because the heap capacity decreases, and that            speedup and 13% more average throughput for 2 instances,
+causes memory pressure. TeraHeap Spark shows a slight in-              when compared to the corresponding Native runs.
+crease to Major GC while the number of instances increases.               Figure 24 and 30 show execution time and average through-
+This is because of the decreasing heap capacity. We suspect            put of multiple Native-TeraHeap Giraph instances running
+device throughput reaching its limit with increasing number            CDLP with 13 GB dataset per instance in the 16 GB DRAM
+of instances, as the cause to other time for both Native and           per core scenario. Starting from the left of the graph, the first
+TH. S/D is completely absorbed by MMIO. For Native Spark               6 bars show the performance of 3 runs. The first run is with
+2 co-located instances have 57% speedup in execution time              2 co-located Native Giraph instances. Another run with 2
+compared to 4 co-located instances and provide 27% more                co-located TH Giraph instances with H1 dominating Page
+average throughput. For TH H1 2 co-located instances have              Cache, and a third run with 2 co-located TH Instances in-
+54% speedup in execution time compared to 4 co-located                 stances where Page Cache dominates H1. Each instance of
+instances and provides 8% less throughput.                             the first 2 runs uses 48 GB DRAM for H1 (Java Heap) and 12
+   From the second aspect, as instances increase in the server,        GB for rest of the services. The third run uses 24 GB DRAM
+the benefit gap between Native and TeraHeap Spark becomes              for H1 and 36 GB for Page Cache for each instance. The rest
+bigger. As Native Spark starves from more GC and S/D,                  4 bars show the performance of another run. The run is with
+TeraHeap maintains its benefits. TeraHeap has 21 and 15%               4 co-located TeraHeap Giraph instances. Each instance uses
+speedup and 10% more throughput for 2 and 4 instances when             24 GB DRAM for H1 (Java Heap) and 6 GB for rest of the
+compared to the corresponding Native runs.                             services.
+                                                                          Considering the first aspect, Native Giraph does not scale
+                                                                       to 4 instances and runs out of memory. TeraHeap Giraph
+5.5.3   16 GB DRAM per core
+                                                                       shows significant increase to Major GC, while the number
+Figures 21 and 22 show execution time only for TH Giraph               of instances increases. This is because of the decreased heap
+with 80% budget for H1, because all other experiments are              capacity. We suspect device throughput reaching its limit with
+OOM thus we cannot provide a comparison with other exper-              increasing number of instances, as the cause to other time.
+iments.                                                                For TH H1, 2 co-located instances have 63% speedup in exe-
+   Figure 23 and 29 show execution time and average through-           cution time, compared to 4 co-located instances and provide
+put of co-located Native-TeraHeap Giraph instances running             27% more average throughput. For TH PC, 2 co-located in-
+Page Rank with 13 GB dataset per instance in the 16 GB                 stances have 61% speedup in execution time, compared to
+DRAM per core scenario. Starting from the left of the graph,           4 co-located instances and 27% more average throughput.
+the first 6 bars show the performance of 3 runs. The first run         From the second aspect, TeraHeap is able to scale to 4 in-
+is with 2 co-located Native Giraph instances. Another run              stances while Native runs out of memory. TeraHeap has 9%
+with 2 co-located TH Giraph instances with H1 dominating               speedup and 7% more average throughput for 2 instances,
+Page Cache, and a third run with 2 co-located TH Instances             when compared to the corresponding Native runs.
+instances where Page Cache dominates H1. Each instance of
+the first 2 runs uses 48 GB DRAM for H1 (Java Heap) and 12             5.5.4   Realizations for other time
+GB for rest of the services. The third run uses 24 GB DRAM
+for H1 and 36 GB for Page Cache for each instance. The rest            For both Spark and Giraph, we suspect device throughput
+4 bars show the performance of another run. The run is with            reaching its limit with increasing number of instances, as the
+4 co-located TeraHeap Giraph instances. Each instance uses             cause to other time for both Native and TH. TH has increased
+24 GB DRAM for H1 (Java Heap) and 6 GB for rest of the                 other time compared to Native, because of the IO granularity
+services.                                                              of entire pages despite Native having increased read traffic to
+   Considering the first aspect Native Giraph does not scale           TH. Native knows exactly what objects to read doing small
+to 4 instances and runs out of memory. TeraHeap Giraph                 reads while TeraHeap brings unuseful objects to memory.
+shows significant increase to Major GC while the number of             For Giraph, TeraHeap has increased read/write traffic, com-
+
+
+                                                                  18
+pared to Native and both the difference in IO methods, and
+read/write traffic leads to increased other time.
+
+5.5.5   Realizations on performance difference between
+                                                                       Table 2: Interference for each configuration with co-located
+        different memory per core scenarios
+                                                                       instances with corresponding single instance experiment. FW
+For Spark we see that 4 GB memory per core is a bound to               = framework, Conf. = configuration, M/C = Memory per core,
+run more than 2 instances. For Giraph, we see than Native is           #I = Number of instances, Interf. = interference
+unable to run any experiments under 4 and 8 GB memory per                  FW           Conf.        M/C (GB) #I Interf. %
+core, while TH is able to run with 2 instances proving that              Spark       PR Native            4         2      19
+lacking enough memory per instance is a bound for execution,             Spark         PR TH              4         2      47
+while avoiding GC and S/D enables execution.                             Spark       PR TH H1             8         2      63
+                                                                         Spark       PR TH PC             8         2      59
+5.5.6   Interference with single instance                                Spark       PR TH H1             8         4      82
+                                                                         Spark       PR TH PC             8         4      84
+Table 2 shows the percentage of interference i.e. speedup                Spark         PR TH              8         8      92
+of single instance against the corresponding co-located ex-              Spark      LINR Native           4         2      45
+periment. For Native Spark for 2 to 4 co-located instances               Spark        LINR TH             4         2      48
+experiments there is 19 to 80% interference. For TeraHeap                Spark      LINR Native           8         2      32
+Spark for 2 to 4 co-located instances experiments there is 32            Spark      LINR Native           8         4      80
+to 84% interference. Both offloading techniques have similar             Spark      LINR TH H1            8         2      52
+interference ranges which are more than 50% in half of the               Spark      LINR TH PC            8         2      53
+experiments. For Native Giraph there is 19% interference for             Spark      LINR TH H1            8         4      78
+PR and 41% for CDLP with 2 co-located instances. The first               Spark      LINR TH PC            8         4      80
+is really reduced compared to the Native Spark 2 co-located              Spark      LINR Native           8         2      49
+instances experiments. For TH Giraph there is 21 to 67 % in-             Spark     LOGR Native            4         2      46
+terference. For 4 co-located instances experiments TH Giraph             Spark       LOGR TH              4         2      48
+has significantly less interference than Spark. In conclusion            Spark     LOGR Native            8         2      45
+we wee that interference increases as number of instances                Spark     LOGR Native            8         4      71
+increases for both Spark and Giraph. Experiments with 2 co-              Spark LOGR TH H1                 8         2      44
+located instances and an interference under 50% have better              Spark LOGR TH PC                 8         2      44
+average throughput than single instance and the same happens             Spark LOGR TH H1                 8         4      73
+for experiments with 4 co-located instances with interference            Spark LOGR TH PC                 8         4      75
+under 25%. The latter never happens.                                     Spark       CC Native            4         2      40
+                                                                         Spark         CC TH              4         2      51
+5.5.7   Does H1 or PageCache offer better performance?                   Spark       CC Native            8         2      56
+                                                                         Spark       CC Native            8         4      75
+We don’t investigate Page Cache-dominated cgroup budgets                 Spark       CC TH H1             8         2      66
+for Native Spark or Giraph, since we have seen that it does not          Spark       CC TH PC             8         2      66
+make a difference. For TeraHeap Spark, Page Cache provides               Spark       CC TH H1             8         4      84
+slightly better average throughput for 2 co-located instances            Spark       CC TH PC             8         4      76
+in ML. In speedup, this is 5% for LinR and 6% for LogR,                  Giraph        PR TH              8         2      37
+while for 4 instances H1 dominates PC. For the Spark GraphX              Giraph      CDLP TH              8         2      27
+experiments, we witness the same average throughput for both             Giraph      PR Native           16         2      19
+2 and 4 co-located instances experiments. For TH Giraph, H1              Giraph      PR TH H1            16         2      21
+dominates PC in terms of average throughput. That is, because            Giraph      PR TH PC            16         2      38
+H1 affects Write traffic in Giraph and Page Cache absorbs                Giraph        PR TH             16         4      55
+mostly reads. In conclusion, based on average throughput, it             Giraph CDLP Native              16         2      41
+seems someone would still choose H1 dominated setups for                 Giraph CDLP TH H1               16         2      45
+TeraHeap as well.                                                        Giraph CDLP TH PC               16         2      30
+                                                                         Giraph      CDLP TH             16         4      67
+5.5.8   Accuracy of experiments
+We repeated all experiments for 8 and 16 memory per core
+with 2 and 4 instances for Spark except with TH PC and
+
+
+                                                                  19
+Table 3: Standard deviation for each configuration and number
+of co-located instances. FW=framework, Conf. = configura-
+tion, M/C = memory per core, #I=number of instances, St.
+dev.=standard deviation
+    FW          Conf.         M/C (GB) #I St. dev. %
+   Spark      PR Native             8        2         2
+   Spark      PR Native             8        4         6
+   Spark      PR TH H1              8        2         1
+   Spark      PR TH H1              8        4         1
+   Spark     LINR Native            8        2         2
+   Spark     LINR Native            8        4         3
+   Spark     LINR TH H1             8        2         1
+   Spark     LINR TH H1             8        4         2
+   Spark    LOGR Native             8        2        10
+   Spark    LOGR Native             8        4         0
+   Spark LOGR TH H1                 8        2         3
+   Spark LOGR TH H1                 8        4         5
+   Spark      CC Native             8        2         2
+   Spark      CC Native             8        4         7
+   Spark      CC TH H1              8        2         3
+   Spark      CC TH H1              8        4         0
+  Giraph      PR TH H1              8        2         6
+  Giraph CDLP Native               16        2         4
+  Giraph CDLP TH H1                16        2         5
+                                                                       Figure 31: Native and TeraHeap Spark total CPU utilization
+                                                                       as the number of instances increases under 8 GB DRAM per
+2 instances for Giraph a second time to estimate standard              core running Page Rank.
+deviation. We left these experiments out because of lack of
+time. Table 3 shows that all experiments have less than 7%
+standard deviation except one experiment with Spark for 10%.
+Also co-located experiments have under 7% difference in-
+between the end of execution of each co-located instance
+except Native Spark CC with 4 co-located instances under 4
+GB DRAM per core with 14%. This is important, because
+when one instance has finished the interference decreases for
+the rest.
+
+5.6 Is the CPU utilization of the application
+    increasing by reducing GC and S/D?
+The main goal for co-locating tasks is to increase the CPU
+utilization and achieve better throughput. In this section, we
+examine if the CPU utilization translates to better application
+                                                                       Figure 32: Native and TeraHeap Spark total CPU utilization
+throughput. CPU utilization is split to 2 parts. User utiliza-
+                                                                       as the number of instances increases under 8 GB DRAM per
+tion includes all CPU cycles that were executed in user-space
+                                                                       core running Linear Regression.
+threads. It includes GC cycles, S/D cycles and cycles for mu-
+tator tasks except I/O. System utilization includes all CPU
+cycles that were executed in kernel-space threads. This in-
+cludes I/O carried out by GC (TeraHeap) and mutator I/O.
+Therefore, we have to focus to User utilization, which includes
+the effective CPU cycles executed by the application. We look
+at the CPU cycles performed by each configuration and com-
+pare it with user and total CPU utilization and then come to
+our conlusion. CPU cycles are calculated using the formula
+
+
+                                                                  20
+Figure 33: Native and TeraHeap Spark total CPU utilization        Figure 35: Native and TeraHeap Giraph total CPU utilization
+as the number of instances increases under 8 GB DRAM per          as the number of instances increases under 8 GB DRAM per
+core running Logistic Regression.                                 core running Page Rank.
+
+
+
+
+Figure 34: Native and TeraHeap Spark total CPU utilization        Figure 36: Native and TeraHeap Giraph total CPU utilization
+as the number of instances increases under 8 GB DRAM per          as the number of instances increases under 8 GB DRAM per
+core running Connected Component.                                 core running Community Detection Label Propagation.
+
+
+
+
+                                                             21
+Figure 37: Native and TeraHeap Spark CPU cycles under 4        Figure 39: Native and TeraHeap Spark CPU cycles under 4
+GB DRAM per core running Page Rank.                            GB DRAM per core running Logistic Regression.
+
+
+
+
+Figure 38: Native and TeraHeap Spark CPU cycles under 4        Figure 40: Native and TeraHeap Spark CPU cycles under 4
+GB DRAM per core running Linear Regression.                    GB DRAM per core running Connected Component.
+
+
+
+
+                                                          22
+Figure 41: Native and TeraHeap Spark CPU cycles under 8        Figure 43: Native and TeraHeap Spark CPU cycles under 8
+GB DRAM per core running Page Rank.                            GB DRAM per core running Logistic Regression.
+
+
+
+
+Figure 42: Native and TeraHeap Spark CPU cycles under 8        Figure 44: Native and TeraHeap Spark CPU cycles under 8
+GB DRAM per core running Linear Regression.                    GB DRAM per core running Connected Component.
+
+
+
+
+                                                          23
+                                                                 Figure 47: Native and TeraHeap Spark average user CPU
+Figure 45: Native and TeraHeap Giraph CPU cycles under 16
+                                                                 utilization as the number of instances increases under 8 GB
+GB DRAM per core running Page Rank.
+                                                                 DRAM per core running Page Rank.
+
+
+
+
+Figure 46: Native and TeraHeap Giraph CPU cycles under
+16 GB DRAM per core running Community Detection Label
+Propagation.                                                     Figure 48: Native and TeraHeap Spark average user CPU
+                                                                 utilization as the number of instances increases under 8 GB
+                                                                 DRAM per core running Linear Regression.
+
+
+
+
+                                                            24
+Figure 49: Native and TeraHeap Spark average user CPU              Figure 51: Native and TeraHeap Giraph average user CPU
+utilization as the number of instances increases under 8 GB        utilization as the number of instances increases under 16 GB
+DRAM per core running Logistic Regression.                         DRAM per core running Page Rank.
+
+
+
+
+Figure 50: Native and TeraHeap Spark average user CPU              Figure 52: Native and TeraHeap Giraph average user CPU
+utilization as the number of instances increases under 8 GB        utilization as the number of instances increases under 16 GB
+DRAM per core running Connected Component.                         DRAM per core running Page Rank.
+
+
+
+
+                                                              25
+(total number of cores * cpu frequency * execution time of
+                                                                       Table 4: Hourly costs for EC2, GCP and AZ=Azure Cloud
+slowest instance * cpu utlization achieved by all instances).
+                                                                        Provider DRAM (GB) Cores # Hourly cost ($)
+   In the figures 37, 38, 39 and 40, we look at the CPU cycles            EC2            128           8          0.67
+under 4 GB memory per core for Spark. We see that TH Spark                EC2             64           8           0.4
+executes in less CPU cycles (56% for LinR,55% for LogR                    EC2             32           8          0.27
+and 16% for CC) except for PageRank, where Native executes                GCP            128           8            –
+in less cycles by 11%. In the same time, it has increased CPU             GCP             64           8          0.36
+utilization compared to Native Spark by 40, 4, 13 and 7 %                 GCP             32           8          0.27
+accordingly. This means that reducing GC and S/D leads                     AZ            128           8          1.05
+to more effective CPU utilization for all workloads except                 AZ             64           8          0.48
+PageRank. For PageRank, TH executes in more cycles thus                    AZ             32           8          0.33
+we cannot be sure about the benefit. In the figures 41, 42, 43
+and 44, we look at the CPU cycles under 8 GB memory per
+core for Spark. For PR, TH Spark executes in less CPU cycles          executes in less cycles, but the execution time is the same
+(6% for T2 H1, 14% for T2 PC, 25% for T4 H1, 21% for T4               and CPU utilization is more for TH H1 so the benefit is not
+PC). For LinR, TH Spark executes in less CPU cycles (23%              clear. To conclude for Native Spark and Giraph, we see in
+for T2 H1, 24% for T2 PC, 58% for T4 H1, 59% for T4 PC).              most scenarios that the increment in CPU utilization is not
+For LogR, TH Spark executes in less CPU cycles (48% for               useful work, but more GC and S/D since the memory for
+T2 H1, 49% for T2 PC, 58% for T4 H1, 53% for T4 PC). For              each instance decreases as the number of co-located instances
+PR, TH Spark executes in less CPU cycles for 4 co-located             increase.
+instances (22% for T4 H1, 21% for T4 PC), while Native
+Spark executes in less CPU cycles for 2 co-located instances
+(7% against both T2 H1 and T2 PC). This means that reducing           5.7 What happens with monetary cost across
+GC and S/D leads to more effective CPU utilization for all                different cloud platforms?
+workloads for 2 and 4 co-located instances except for CC with
+2 co-located instances. In the figures 45 and 46, we look at          Tables 4 shows hourly cost for each machine configuration
+the CPU cycles under 16 GB memory per core for Giraph.                in Amazon Web Services Cloud (EC2), GCP (Google Cloud
+We see that TH Giraph executes in more CPU cycles except              Platform) and Microsoft Azure costs. We witness that Ama-
+for T2 PC in PR with speedup in cycles by 14%. This means             zon and Google providers offer a similar cost for identical
+that reducing GC for Giraph does not necessarily lead to more         machines to our server. Azure is more expensive, especially
+effective CPU utilization.                                            for the 16 GB memory per core machine, which is 36% more
+                                                                      expensive than EC2’s. Google does not offer a 16 GB mem-
+   If we look at the figures 47, 48, 49, 50, 51 and 52, we
+                                                                      ory per core machine. Taking into account that we have an
+witness User utilization for 8 GB memory per core for Spark
+                                                                      hourly cost and that we have an estimation, reducing GC and
+and 16 GB memory per core for Giraph. TH has more User
+                                                                      S/D achieves benefits of up to 50% for running co-located
+utilization in all scenarios. We also include the total CPU
+                                                                      workloads in these clouds. The calculations are very simple
+utilization (User+System) in 31, 32, 33, 34, 35 and 36. For
+                                                                      so we skip them. We multiply hourly cost by number of hours
+4 GB memory per core in Spark and for 8 GB memory per
+                                                                      needed to execute each experiment until all instances finish
+core for Giraph, we do not include user utilization as the
+                                                                      execution. The conclusion is that reducing GC and S/D makes
+number of instances increases, since we cannot run more
+                                                                      a huge difference in the execution time and therefore running
+than 2 instances, especially for Giraph, where Native is not
+                                                                      with TeraHeap decreases the hours needed to rent the ma-
+able to run at all. For Spark, TH increases User and and total
+                                                                      chines. This leads to not wasting money on overheads, but
+CPU utilization accordingly to 8 and 16 GB memory per
+                                                                      using it to do actual work.
+core. By combining cycles and user utilization, we come to
+the conclusion that, since TH has increased User utilization
+in all scenarions, in the ones, where it executes in less CPU         6   Future Work
+cycles it has more effective CPU utilization. That is because
+of reduced GC and S/D. In the scenarios where it executes             While this analysis shows promising results and provides
+in more cycles we cannot say for sure, despite TH having              a methodology for understanding throughput for big data
+more average throughput. However, for Giraph, we see that             analytics workloads on Spark and Giraph clusters, there are
+decreasing GC and S/D, allows us to run more instances in             several avenues for future work to use it on and improve
+the server, because TH needs less memory per instance. In             performance and scalability.
+terms of choosing what is best for TH, H1 or PC, we see from             Firstly, one potential direction for future work is to inves-
+the CPU cycles that for Spark there are no clear benefits for         tigate the use of other types of storage mediums such as the
+any side. For Giraph, in 45 we see that with 4 instances PC           hybrid NVM. This medium could improve the performance
+
+
+                                                                 26
+of Big data analytics further by combining the advantages of           to be executed in the server, because of lower memory per
+memory and storage.                                                    instance needs. Overall, our analysis showed that high CPU
+   Secondly, another area for future work is to develop tech-          utilization does not always mean that useful work is done by
+niques for dynamically adjusting the heap offloading deci-             the CPU. Specificaly for managed big data frameworks like
+sions based on workload characteristics and resource avail-            Spark and Giraph a lot of CPU cycles are wasted on GC and
+ability. For example, the offloading decision can be based on          S/D and even increasing H1 by increasing memory-per-core
+the size of the input data or the availability of DRAM capacity        does not guarantee optimal execution.
+in the cluster. Such techniques can help maximize the per-
+formance gains achieved by offloading while minimizing the
+cost of offloading.
+                                                                       References
+   Thirdly, an interesting direction for future work is to ex-          [1] Marcelo Amaral, Jordà Polo, David Carrera, et al. Per-
+plore the use of heap offloading in environments where Spark-               formance characterization of spark workloads on shared
+Giraph clusters are deployed across multiple machines using                 numa systems. In 2018 IEEE Fourth International Con-
+RDMA to achieve communication between the different ma-                     ference on Big Data Computing Service and Applica-
+chines. This can help utilize the DRAM, CPU and storage                     tions (BigDataService), pages 41–48. IEEE, 2018.
+availability in more than one machine and provide a more
+cost-effective solution for big data processing.                        [2] Emmanuel Amaro, Christopher Branner-Augmon, Zhi-
+   Finally, investigating the power consumption of our experi-              hong Luo, Amy Ousterhout, Marcos K. Aguilera, Auro-
+ments would be very interesting, because we would examine                   jit Panda, Sylvia Ratnasamy, and Scott Shenker. Can far
+the trade-offs between better performance and higher resource               memory improve job throughput? In EuroSys 2020, Her-
+utilization with the cost in power.                                         aklion, Greece. Association for Computing Machinery,
+                                                                            April 2020.
+7   Conclusions                                                         [3] Amazon.    Aws pricing calculator.           https://
+                                                                            calculator.aws/#/, June 2023.
+In this thesis, we conducted an analysis of throughput for
+managed big data analytics frameworks using Apache Spark                [4] Apache. Graphx.        https://spark.apache.org/
+and Giraph under workload co-location. We investigated, if                  graphx/.
+reducing GC and S/D for managed big data frameworks im-
+proves application throughput by using an open-source system            [5] Apache.      Mllib.    https://spark.apache.org/
+TeraHeap. We conducted our experiments under 3 different                    mllib/.
+memory-per-core scenarios, 4, 8 and 16 GB / core, in order
+                                                                        [6] Apache. Building spark (spark 3.4.0 - 2023 up-
+to see if increasing memory capacity helps increasing server
+                                                                            date). https://spark.apache.org/docs/latest/
+throughput. 4 GB / core is the current trend and 8 and 16 GB
+                                                                            building-spark.html, April 2023.
+/ core are possible future trends. For simplicity, we divided
+total DRAM capacity to 2,4 and 8 even memory budgets. We                [7] Apache. Monitoring and instrumentation (spark 3.4.0
+used each budget to run each instance isolated with Native                  - 2023 update). https://spark.apache.org/docs/
+Spark and Giraph and Spark and Giraph using TH to study                     latest/monitoring.html, April 2023.
+the execution breakdown. Then we run experiments with 2,4
+and 8 co-located instances using the above budgets for each             [8] Apache. Rdd programming guide (spark 3.4.0 - 2023 up-
+instance. We ran 4 Spark workloads (PR, LinR, LogR and                      date). https://spark.apache.org/docs/latest/
+CC) in the 4 and 8 GB / core scenario and 2 Giraph work-                    rdd-programming-guide.html", 2023.
+loads (PR, CDLP) in the 8 and 16 GB / core scenario. We
+ran Giraph under 16 GB / core, because it is more memory                [9] Apache. Spark configuration (spark 3.4.0 - 2023 up-
+intensive than Spark. We reported interference with single                  date). https://spark.apache.org/docs/latest/
+instance, execution breakdown (GC, S/D, I/O), user and CPU                  configuration.html, April 2023.
+utilization, CPU cycles and average throughput. We also in-            [10] Apache.    Tuning spark (spark 3.4.0 - 2023 up-
+cluded a cost estimation of the experiments in several public               date). https://spark.apache.org/docs/latest/
+clusters to show that decreasing GC and S/D helps utilizating               tuning.html, April 2023.
+monetary budgets for renting servers more effectively.
+   Our experimental results showed that reducing GC and S/D            [11] Omar Batarfi, Radwa El Shawi, Ayman G Fayoumi,
+for Spark reduces execution time and increases the effective                Reza Nouri, Seyed-Mehdi-Reza Beheshti, Ahmed Bar-
+CPU utilization by the applications threads, where in Giraph                nawi, and Sherif Sakr. Large scale graph processing
+that assumption is not confirmed. Furthermore, decreasing                   systems: survey and an experimental evaluation. Clus-
+GC and S/D allows a higher number of co-located instances                   ter Computing, 18:1189–1213, 2015.
+
+
+                                                                  27
+[12] Wen-Yan Chen, Ke-Jiang Ye, Cheng-Zhi Lu, Dong-Dai                    BC, Canada. Association for Computing Machinery,
+     Zhou, and Cheng-Zhong Xu. Interference analysis of                   March 2023.
+     co-located container workloads: a perspective from hard-
+     ware performance counters. Journal of Computer sci-             [22] Microsoft.    Microsoft azure pricing calculator.
+     ence and Technology, 35:412–417, 2020.                               https://azure.microsoft.com/en-us/pricing/
+                                                                          calculator/, 2023.
+[13] Yue Cheng, Ali Anwar, and Xuejing Duan. Analyz-
+     ing alibaba’s co-located datacenter workloads. In 2018          [23] Yandong Wang Li Zhang Min Li, Jian Tan and Valentina
+     IEEE International Conference on Big Data (Big Data),                Salapura. Spark-bench: A spark benchmarking suite
+     pages 292–297. IEEE, 2018.                                           characterizing large-scale in-memory data analytics. In
+                                                                          Cluster Computing 20, 2575-2589.
+[14] Yue Cheng, Zheng Chai, and Ali Anwar. Characteriz-
+     ing co-located datacenter workloads: An alibaba case            [24] Oracle. Java platform se 8. https://github.com/
+     study. In Proceedings of the 9th Asia-Pacific Workshop               openjdk/jdk8, 2014.
+     on Systems, pages 1–3, 2018.
+                                                                     [25] Kay Ousterhout, Ryan Rasti, Sylvia Ratnasamy, Scott
+[15] Wang et al. Panthera: Holistic memory management                     Shenker, and Byung-Gon Chun. Making sense of perfor-
+     for big data processing over hybrid memories. In PLDI                mance in data analytics frameworks. In 12th {USENIX}
+     2019: Proceedings of the 40th ACM SIGPLAN Confer-                    symposium on networked systems design and implemen-
+     ence on Programming Language Design and Implemen-                    tation ({NSDI} 15), pages 293–307, 2015.
+     tation, 2019. .
+                                                    [26] RedHat.    Introduction to cgroups.   https:
+[16] Facebook.      Facebook’s new front-end server      //access.redhat.com/documentation/en-us/
+     design delivers on performance without suck-        red_hat_enterprise_linux/6/html/resource_
+     ing up power.          https://engineering.fb.      management_guide/ch01.
+     com/2016/03/09/data-center-engineering/
+                                                    [27] RedHat.     Setting the heap to 80% of to-
+     facebook-s-new-front-end-server-design-delivers-on-performance-without-sucking-up-power/.
+                                                         tal dram in cgroup containers.      https://
+[17] Google.     Google cloud platform pricing cal-      developers.redhat.com/articles/2023/03/07/
+     culator.  https://cloud.google.com/products/        overhauling-memory-tuning-openjdk-containers-updates,
+     calculator#id=, 2023.                               2023.
+[18] Jing Guo, Zihao Chang, Sa Wang, Haiyang Ding, Yihui             [28] Ibrahim Abdelaziz Sherif Sakr, Faisal Moeen Orakzai
+     Feng, Liang Mao, and Yungang Bao. Who limits the                     and Zuhair Khayyat. Large-scale graph processing using
+     resource efficiency of my datacenter: An analysis of                 apache giraph (1st ed.). springer publishing company,
+     alibaba datacenter traces. In Proceedings of the Inter-              incorporated.
+     national Symposium on Quality of Service, pages 1–10,
+     2019.                                                           [29] Esoteric Software. Kryo-serializer. https://github.
+                                                                          com/EsotericSoftware/kryo, 2013.
+[19] Alexandru Iosup, Tim Hegeman, Wing Lung Ngai, Stijn
+     Heldens, Arnau Prat-Pérez, Thomas Manhardto, Hassan             [30] Chunqiang Tang, Kenny Yu, Kaushik Veeraraghavan,
+     Chafio, Mihai Capotă, Narayanan Sundaram, Michael                   Jonathan Kaldor, Scott Michelson, Thawan Kooburat,
+     Anderson, et al. Ldbc graphalytics: A benchmark for                  Aravind Anbudurai, Matthew Clark, Kabir Gogia, Long
+     large-scale graph analysis on parallel and distributed               Cheng, et al. Twine: A unified cluster management
+     platforms. volume 9, pages 1317–1328. VLDB Endow-                    system for shared infrastructure. In Proceedings of the
+     ment, 2016.                                                          14th USENIX Conference on Operating Systems Design
+                                                                          and Implementation, pages 787–803, 2020.
+[20] Tao Jiang, Qianlong Zhang, Rui Hou, Lin Chai, Sally A
+     Mckee, Zhen Jia, and Ninghui Sun. Understanding the             [31] Johannes Weiner, Niket Agarwal, Dan Schatzberg, Leon
+     behavior of in-memory computing workloads. In 2014                   Yang, Hao Wang, Blaise Sanouillet, Bikash Sharma,
+     IEEE International Symposium on Workload Character-                  Tejun Heo, Mayank Jain, Chunqiang Tang, and Dim-
+     ization (IISWC), pages 22–30. IEEE, 2014.                            itrios Skarlatos. Tmo: Transparent memory offloading
+                                                                          in datacenters. In ASPLOS ’22, Lausanne, Switzerland.
+[21] Iacovos G. Kolokasis, Anastasios Papagiannis, Polyvios               Association for Computing Machinery, February 2022.
+     Pratikakis, Angelos Bilas, Foivos Zakkak, Giannos Ev-
+     dorou, Shoaib Akram, and Christos Kozanitis. Teraheap:          [32] Matei Zaharia, Reynold S. Xin, Patrick Wendell, Tatha-
+     Reducing memory pressure in managed big data frame-                  gata Das, Michael Armbrust, Ankur Dave, Xiangrui
+     works. In ASPLOS ’23, March 25-29, 2023, Vancouver,                  Meng, Josh Rosen, Shivaram Venkataraman, Michael J.
+
+
+                                                                28
+Franklin, Ali Ghodsi, Joseph Gonzalez, Scott Shenker,
+and Ion Stoica. Apache spark: A unified engine for
+big data processing. In Communications of the ACM.
+Association for Computing Machinery, November 2016.
+
+
+
+
+                                                        29
+

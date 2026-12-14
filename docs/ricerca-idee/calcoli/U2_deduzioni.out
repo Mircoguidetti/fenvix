@@ -4,3 +4,5 @@ CRF 2012 caso alto (2%,30%,70%)        deduzioni  2.00 M$  ingiuste     600 k$  
 Venditori (3%,10%, rec. 25%*40%/10%)   deduzioni  3.00 M$  ingiuste     300 k$  non recuperate      0 k$  -> fee 25%   0.0 k$/anno
 Venditori prudente (3%,10%,50%)        deduzioni  3.00 M$  ingiuste     300 k$  non recuperate    150 k$  -> fee 25%  37.5 k$/anno
 Salute/bellezza CRF (10%,4%,70%)       deduzioni 10.00 M$  ingiuste     400 k$  non recuperate    120 k$  -> fee 25%  30.0 k$/anno
+Sotto soglia cancellato 1% delle deduzioni (2% vendite):    20 k$ -> fee 25%  5.0 k$/anno (tetto)
+Sotto soglia cancellato 3% delle deduzioni (2% vendite):    60 k$ -> fee 25% 15.0 k$/anno (tetto)

@@ -1,0 +1,904 @@
+URL: https://www.elastic.co/docs/deploy-manage/deploy/self-managed/setup-configuration-memory
+Scaricata: 2026-12-14 02:13 UTC
+HTTP: 200 text/html 
+---
+Disable swapping | Elastic Docs
+Docs
+Release notes
+Troubleshoot
+Reference
+Docs
+/
+Deploy and manage
+/
+Deploy
+/
+Self-managed cluster
+/
+Install Elasticsearch
+/
+Important system configuration
+Disable swapping
+Most operating systems try to use as much memory as possible for file system caches and eagerly swap out unused application memory. This can result in parts of the JVM heap or even its executable pages being swapped out to disk.
+Swapping is very bad for performance, for node stability, and should be avoided at all costs. It can cause garbage collections to last for minutes instead of milliseconds and can cause nodes to respond slowly or even to disconnect from the cluster. In a resilient distributed system, it’s more effective to let the operating system kill the node.
+There are three approaches to disabling swapping. The preferred option is to completely disable swap. If this is not an option, whether or not to prefer minimizing swappiness versus memory locking is dependent on your environment.
+Disable all swap files
+Usually Elasticsearch is the only service running on a box, and its memory usage is controlled by the JVM options. There should be no need to have swap enabled.
+On Linux systems, you can disable swap temporarily by running:
+sudo swapoff -a
+This doesn’t require a restart of Elasticsearch.
+To disable it permanently, you will need to edit the
+/etc/fstab
+file and comment out any lines that contain the word
+swap
+.
+On Windows, the equivalent can be achieved by disabling the paging file entirely via
+System Properties → Advanced → Performance → Advanced → Virtual memory
+.
+Configure
+swappiness
+Another option available on Linux systems is to ensure that the sysctl value
+vm.swappiness
+is set to
+1
+. This reduces the kernel’s tendency to swap and should not lead to swapping under normal circumstances, while still allowing the whole system to swap in emergency conditions.
+Enable
+bootstrap.memory_lock
+Another option is to use
+mlockall
+on Linux/Unix systems, or
+VirtualLock
+on Windows, to try to lock the process address space into RAM, preventing any Elasticsearch heap memory from being swapped out.
+Note
+Some platforms still swap off-heap memory when using a memory lock. To prevent off-heap memory swaps,
+disable all swap files
+instead.
+To enable a memory lock, set
+bootstrap.memory_lock
+to
+true
+in
+elasticsearch.yml
+:
+bootstrap.memory_lock: true
+Warning
+mlockall
+might cause the JVM or shell session to exit if it tries to allocate more memory than is available.
+After starting Elasticsearch, you can see whether this setting was applied successfully by checking the value of
+mlockall
+in the output from this request:
+GET _nodes?filter_path=**.mlockall
+If you see that
+mlockall
+is
+false
+, then it means that the
+mlockall
+request has failed. You will also see a line with more information in the logs with the words
+Unable to lock JVM Memory
+.
+The most probable reason, on Linux/Unix systems, is that the user running Elasticsearch doesn’t have permission to lock memory. To change defaults on package-based installations, you can adjust limits by using
+ulimit
+, editing
+/etc/security/limits.conf
+, or through
+systemd
+service overrides, depending on whether limits are applied per session, per user, or for the service.
+You can grant permission to lock memory as follows:
+.zip
+and
+.tar.gz
+Set
+ulimit -l unlimited
+as root before starting Elasticsearch. Alternatively, set
+memlock
+to
+unlimited
+in
+/etc/security/limits.conf
+:
+# allow user 'elasticsearch' mlockall
+elasticsearch soft memlock unlimited
+elasticsearch hard memlock unlimited
+RPM and Debian
+Set
+LimitMEMLOCK
+to
+infinity
+in the
+systemd configuration
+.
+Another possible reason why
+mlockall
+can fail is that
+the JNA temporary directory (usually a sub-directory of
+/tmp
+) is mounted with the
+noexec
+option
+. This can be solved by specifying a new temporary directory for JNA using the
+ES_JAVA_OPTS
+environment variable:
+export ES_JAVA_OPTS="$ES_JAVA_OPTS -Djna.tmpdir=<path>"
+./bin/elasticsearch
+or setting this JVM flag in the jvm.options configuration file.
+Previous
+Configuration methods
+Next
+Increase the file descriptor limit
+View as Markdown
+Report a docs issue
+Edit this page
+Learn how to contribute
+Get started free
+14-day free trial
+All features included
+No setup required
+On this page
+Disable all swap files
+Configure swappiness
+Enable bootstrap.memory_lock
+Deploy and manage
+Elastic fundamentals
+Elastic Stack
+Deploy and manage
+Solutions and use cases
+Manage data
+Explore and analyze
+Manage your Cloud account
+Troubleshoot
+Release notes
+Reference
+Extend and contribute
+Contribute to the docs
+APIs
+Deploy
+Detailed deployment comparison
+Elastic Cloud
+Compare Cloud Hosted and Serverless
+Sign up
+Subscribe from a marketplace
+Upgrade a trial to a marketplace subscription
+AWS Marketplace
+Azure Native Service
+Logs and metrics
+Network security
+Customer-managed encryption keys
+Troubleshooting
+Google Cloud Platform Marketplace
+Heroku
+Install the add-on
+Remove the add-on
+Access the console
+Work with Elasticsearch
+Migrate between plans
+Hardware
+Regions
+Elastic Cloud Serverless
+Create a serverless project
+Regions
+Project settings
+Project connection details
+Manage projects with API
+Serverless FAQ
+Elastic Cloud Hosted
+Create an Elastic Cloud Hosted deployment
+Available stack versions
+Access Kibana
+Plan for production
+Manage deployments
+Configure
+Manage hardware profiles
+Customize instance configuration
+Customize deployment components
+Edit Elastic Stack settings
+Custom endpoint aliases
+Manage Integrations Server
+Switch from APM to Integrations Server
+Find your Cloud ID
+vCPU boosting and credits
+Manage deployments using the Elastic Cloud API
+Keep track of deployment activity
+Restrictions and known problems
+FedRAMP authorized Cloud offerings
+Tools and APIs
+Elastic Cloud Enterprise
+Service-oriented architecture
+Install an orchestrator
+Prepare your environment
+Hardware prerequisites
+Software prerequisites
+System configuration
+Networking prerequisites
+IPv6 support
+Set up IPv6 on AWS
+Users and permissions prerequisites
+High availability
+Separation of roles
+Load balancers
+JVM heap size
+Wildcard DNS record and certificates
+Install ECE
+Identify the deployment scenario
+Configure your operating system
+Ubuntu
+RHEL
+SUSE
+Installation procedures
+Deploy a small installation
+Deploy a medium installation
+Deploy a large installation
+Deploy using Podman
+Migrate ECE to Podman hosts
+Migrating to Podman 5
+Post-installation steps
+Install ECE on additional hosts
+Manage roles tokens
+Ansible playbook
+Statistics collected by Elastic Cloud Enterprise
+Air-gapped install
+With your private Docker registry
+Without a private Docker registry
+Available Docker images
+Configure ECE
+Assign roles to hosts
+System deployments configuration
+Default system deployment versions
+Manage deployment templates
+Tag your allocators
+Edit instance configurations
+Create instance configurations
+Create templates
+Configure default templates
+Configure index management
+Data tiers and autoscaling support
+Integrations server support
+Default instance configurations
+Change the ECE API URL
+Change endpoint URLs
+Enable custom endpoint aliases
+Proxy Protocol
+Manage your allocators capacity
+Configure allocator affinity
+Change allocator disconnect timeout
+Manage Elastic Stack versions
+Log into the Cloud UI
+Manage deployments
+Deployment templates
+Create a deployment
+Access Kibana
+Connect to Elasticsearch
+Configure
+Customize deployment components
+Edit stack settings
+Elasticsearch user settings
+Kibana user settings
+APM user settings
+Enterprise search user settings
+Resize deployment
+Custom endpoint aliases
+Resource overrides
+Advanced cluster configuration
+Search and filter deployments
+Keep track of deployment activity
+Manage Integrations Server
+Enable Integrations Server through the API
+Switch from APM to Integrations Server
+Tools and APIs
+Elastic Cloud on Kubernetes
+Deploy an orchestrator
+Install
+YAML manifests
+Helm chart
+Required RBAC permissions
+Deploy ECK on Openshift
+Deploy the operator
+Deploy an Elasticsearch instance with a route
+Deploy a Kibana instance with a route
+Grant privileged permissions to Beats
+Grant host access permission to Elastic Agent
+Deploy ECK on GKE Autopilot
+Deploy ECK on Google Distributed Cloud air-gapped
+FIPS compatibility
+Wolfi stack images
+Air-gapped environments
+Configure
+Apply configuration settings
+Dynamic namespace handling
+Configure the validating webhook
+Restrict cross-namespace resource associations
+Service meshes
+Istio
+Linkerd
+Webhook namespace selectors
+Manage deployments
+Deploy an Elasticsearch cluster
+Deploy a Kibana instance
+Elastic Stack Helm chart
+Applying updates
+Accessing services
+Configure deployments
+Elasticsearch configuration
+Nodes orchestration
+Storage recommendations
+Node configuration
+Volume claim templates
+Virtual memory
+Settings managed by ECK
+Update strategy
+Pod disruption budget
+Advanced Elasticsearch node scheduling
+Readiness probe
+Pod PreStop hook
+Security context
+Requests routing to Elasticsearch nodes
+Kibana configuration
+Connect to an Elasticsearch cluster
+Advanced configuration
+Background task isolation
+Customize pods
+Propagate labels and annotations
+Pause orchestration
+Manage compute resources
+Recipes
+Connect to external Elastic resources
+Elastic Stack configuration policies
+Orchestrate other Elastic applications
+APM server
+Use an Elasticsearch cluster managed by ECK
+Advanced configuration
+Connect to the APM Server
+Standalone Elastic Agent
+Quickstart
+Configuration
+Configuration examples
+Fleet-managed Elastic Agent
+Quickstart
+Configuration
+Configuration examples
+Known limitations
+Elastic Maps Server
+Deploy Elastic Maps Server
+Map data
+Advanced configuration
+Elastic Maps HTTP configuration
+Beats
+Quickstart
+Configuration
+Configuration examples
+Troubleshooting
+Logstash
+Quickstart
+Configuration
+Securing Logstash API
+Logstash plugins
+Configuration examples
+Update strategy
+Advanced configuration
+Elastic Package Registry
+Create custom images
+Tools and APIs
+Self-managed cluster
+Install Elasticsearch
+Local installation (quickstart)
+Important system configuration
+Elasticsearch service user requirements
+Configuration methods
+Disable swapping
+Increase the file descriptor limit
+Increase virtual memory
+Increase max number of threads
+Ensure JNA temporary directory permits executables
+Decrease the TCP retransmission timeout
+Synchronize system clocks
+Bootstrap checks
+Install on Linux or MacOS
+Install on Windows
+Install with Debian package
+Install with RPM package
+Install with Docker
+Single-node cluster
+Multi-node cluster
+Production settings
+Configure
+Configure Elasticsearch
+Important settings configuration
+Add plugins
+Install Kibana
+Linux and MacOS
+Windows
+Debian
+RPM
+Docker
+Configure Kibana
+Access Kibana
+Air gapped install
+Tools and APIs
+Tutorials
+Install a self-managed Elastic Stack
+Customize TLS certificates for a self-managed Elastic Stack
+Distributed architecture
+Clusters, nodes, and shards
+Node roles
+Reading and writing documents
+Shard allocation, relocation, and recovery
+Shard allocation awareness
+Index-level shard allocation
+Delaying allocation when a node leaves
+The shard request cache
+Discovery and cluster formation
+Discovery
+Quorum-based decision making
+Voting configurations
+Bootstrapping a cluster
+Cluster state
+Cluster fault detection
+Kibana task management
+Production guidance
+Run Elasticsearch in production
+Design for resilience
+Resilience in small clusters
+Resilience in larger clusters
+Resilience in ECH and ECE
+Resilience in Serverless
+Scaling considerations
+Performance optimizations
+General recommendations
+Tune for indexing speed
+Tune for search speed
+Tune approximate kNN search
+Tune for disk usage
+Size your shards
+Run Kibana in production
+High availability and load balancing
+Configure memory
+Manage background tasks
+Traffic scaling considerations
+Optimize Classic Alerting performance
+Reporting production considerations
+Reference architectures
+Hot/Frozen - High Availability
+GenAI Search - High Availability
+Stack settings
+Backup, high availability, and resilience tools
+Snapshot and restore
+Manage snapshot repositories
+Self-managed
+Azure repository
+Google Cloud Storage repository
+S3 repository
+Shared file system repository
+Read-only URL repository
+Source-only repository
+Elastic Cloud Hosted
+AWS S3
+Google Cloud Storage
+Azure Blob Storage
+Access isolation for the found-snapshots repository
+Azure
+AWS and GCP
+Elastic Cloud Enterprise
+AWS S3
+Google Cloud Storage
+Azure Storage repository
+Elastic Cloud on Kubernetes
+Create, monitor and delete snapshots
+Restore a snapshot
+Restore a snapshot across clusters
+Restore snapshot into a new deployment
+Restore snapshot into an existing deployment
+Restore snapshots containing searchable snapshots indices across clusters
+Searchable snapshots
+Restore data to a regular index
+Cross-cluster replication
+Set up cross-cluster replication
+Prerequisites
+Connect to a remote cluster
+Configure privileges for cross-cluster replication
+Create a follower index to replicate a specific index
+Create an auto-follow pattern to replicate time series indices
+Manage cross-cluster replication
+Inspect replication statistics
+Pause and resume replication
+Recreate a follower index
+Terminate replication
+Manage auto-follow patterns
+Create auto-follow patterns
+Retrieve auto-follow patterns
+Pause and resume auto-follow patterns
+Delete auto-follow patterns
+Upgrading clusters
+Uni-directional index following
+Bi-directional index following
+Uni-directional disaster recovery
+Prerequisites
+Failover when clusterA is down
+Failback when clusterA comes back
+Bi-directional disaster recovery
+Initial setup
+Failover when clusterA is down
+Failback when clusterA comes back
+Perform update or delete by query
+Autoscaling
+In ECE and ECH
+In ECK
+Autoscaling deciders
+Trained model autoscaling
+Plugins and custom configuration files
+In ECH
+Provided plugins
+Custom plugins and bundles
+Manage through API
+In ECE
+Provided plugins
+Custom plugins and bundles
+Additional Kibana plugins
+In ECK
+Init containers
+ConfigMaps and Secrets
+Kibana plugins
+In self-managed
+Cloud Connect
+Security
+Secure your orchestrator
+Elastic Cloud Enterprise
+Manage security certificates
+Allow x509 Certificates Signed with SHA-1
+Configure the TLS version
+Migrate ECE on Podman hosts to SELinux enforce
+Elastic Cloud on Kubernetes
+Secure your cluster, deployment, or project
+Self-managed security setup
+Automatic security setup
+Minimal security setup
+Set up transport TLS
+Set up HTTPS
+Configure security in Kibana
+Manage TLS encryption
+Self-managed
+Update TLS certificates
+With the same CA
+With a different CA
+Mutual authentication
+Supported SSL/TLS versions by JDK version
+Enabling cipher suites for stronger encryption
+ECK
+Manage HTTP certificates on ECK
+Manage transport certificates on ECK
+Elasticsearch client certificate authentication
+Elasticsearch PKI authentication
+Fleet Server client certificate authentication
+External CA for TLS
+Network security
+How network security policies work in Cloud
+How IP filtering rules work in ECE
+Add IP filters
+In ECH or Serverless
+In ECE
+In ECK and Self Managed
+Remote cluster filters
+Private connectivity
+AWS PrivateLink
+Azure Private Link
+GCP Private Service Connect
+Claim private connection ownership
+Through the API
+Kubernetes network policies
+Elastic Cloud Static IPs
+Kibana session management
+Encrypt your deployment data
+Use a customer-managed encryption key
+Secure your settings
+Secure settings on ECK
+Secure Kibana saved objects
+Secure other Elastic Stack components
+Securing HTTP client applications
+Limitations
+FIPS compliance
+FIPS compliance for Elasticsearch
+FIPS compliance for Kibana
+FIPS mode for Ingest tools
+Users and roles
+Cloud organization
+Manage users
+User roles and privileges
+Configure SAML SSO
+Okta
+Microsoft Entra ID
+ECE orchestrator
+Manage system passwords
+Manage users and roles
+Native users
+Active Directory
+LDAP
+SAML
+Configure SSO for deployments
+Serverless project custom roles
+Cluster or deployment
+Quickstart
+User authentication
+Authentication realms
+Realm chains
+Security domains
+Internal authentication
+Native
+File-based
+External authentication
+Active Directory
+JWT
+Kerberos
+LDAP
+OpenID Connect
+With Azure, Google, or Okta
+SAML
+With Microsoft Entra ID
+SAML attribute mapping
+SAML signing and encryption
+SAML without Kibana
+PKI
+Custom realms
+Built-in users
+Change passwords
+Orchestrator-managed users
+ECH and ECE
+ECK managed credentials
+Kibana authentication
+Kibana access agreement
+Anonymous access
+Token-based authentication services
+Service accounts
+Manage service accounts
+Authenticate to Kibana APIs
+Internal users
+Operator privileges
+Configure operator privileges
+Operator-only functionality
+Operator privileges for snapshot and restore
+User profiles
+Looking up users without authentication
+Controlling the user cache
+Manage authentication for multiple clusters
+User roles
+Built-in roles
+Defining roles
+Role structure
+For data streams and aliases
+Using Kibana
+Role restriction
+Elasticsearch privileges
+Kibana privileges
+Map users and groups to roles
+Role mapping properties
+Authorization delegation
+Authorization plugins
+Control access at the document and field level
+Submit requests on behalf of other users
+Kibana Spaces
+Select and switch Kibana spaces
+Using Spaces with Fleet
+API keys
+Elasticsearch API keys
+Serverless project API keys
+Elastic Cloud API keys
+Elastic Cloud Enterprise API keys
+Application connections
+OAuth for MCP clients
+Create or edit an OAuth client
+Connect an MCP host
+Revoke or delete a client or connection
+Manage application connections
+Connectors
+Remote clusters
+Security models
+Connection modes
+On Elastic Cloud Hosted
+To the same Elastic Cloud organization
+To a different Elastic Cloud organization
+To Elastic Cloud Enterprise
+To a self-managed cluster
+To Elastic Cloud on Kubernetes
+Strong identity verification
+Manage trusted environments
+Migrate from the CCS deployment template
+On Elastic Cloud Enterprise
+To the same ECE environment
+To a different ECE environment
+To Elastic Cloud
+To a self-managed cluster
+To Elastic Cloud on Kubernetes
+Manage trusted environments
+Migrate from the CCS deployment template
+On self-managed Elastic Stack
+Add remote clusters using API key authentication
+Add remote clusters using TLS certificate authentication
+To Elastic Cloud on Kubernetes
+Migrate from certificate to API key authentication
+On Elastic Cloud on Kubernetes
+To the same ECK environment
+To a different ECK environment
+To an external cluster or deployment
+Cross-project search
+Link and manage projects
+Access and scope
+Monitoring
+AutoOps
+For Elastic Cloud Hosted
+For Elastic Cloud Serverless
+Access AutoOps in your project
+Search Tier view
+Indexing Tier view
+Storage Tier view
+For ECE, ECK, and self-managed clusters
+Connect your cluster
+Metrics storage locations
+Connect your local development cluster
+Configure Elastic agent with custom certificate
+Disable certain types of data collection
+Manage connected cluster users
+Troubleshooting
+Run the Connectivity Check
+Firewalls blocking Elastic Agent
+Connected clusters not appearing with ECK
+Regions
+Views
+Overview
+Deployment or Cluster
+Nodes
+Indices
+Shards
+Template Optimizer
+Events
+Event settings
+Notification settings
+FAQ
+Stack monitoring
+Enable on ECH and ECE
+Enable on ECK
+Self-managed: Elasticsearch
+Collecting monitoring data with Elastic Agent
+Collecting monitoring data with Metricbeat
+Collecting log data with Filebeat
+Monitoring in a production environment
+Legacy collection methods
+Collectors
+Exporters
+Local exporters
+HTTP exporters
+Pausing data collection
+Self-managed: Kibana
+Collect monitoring data with Elastic Agent
+Collect monitoring data with Metricbeat
+Legacy collection methods
+Access monitoring data in Kibana
+Visualizing monitoring data
+Beats metrics
+Elasticsearch metrics
+Kibana metrics
+Integrations Server metrics
+Logstash metrics
+Troubleshooting
+Stack monitoring alerts
+Configuring stack monitoring data streams and indices
+Elastic Agent data streams
+Metricbeat data streams
+Legacy collection indices
+AutoOps vs. Stack Monitoring
+Cloud deployment health
+Performance metrics on Elastic Cloud
+JVM memory pressure indicator
+Query activity
+Kibana task manager monitoring
+Monitoring orchestrators
+ECK operator metrics
+Enabling the metrics endpoint
+Securing the metrics endpoint
+Prometheus requirements
+ECE platform monitoring
+Platform monitoring deployment logs and metrics
+Proxy log fields
+Set the retention period for logging and metrics indices
+Activity logging
+Query logging
+Slow query and index logging
+Stack audit logging
+Enable audit logging
+Configure audit logging
+Elasticsearch audit events ignore policies
+Elasticsearch logfile output
+Audit HTTP request bodies
+Correlate audit events
+Elastic Cloud audit trail
+Kibana user activity
+Serverless log delivery
+Serverless audit trail
+Operational logging
+Elasticsearch log4j configuration
+Update Elasticsearch logging levels
+Elasticsearch deprecation logs
+Kibana logging
+Set global log levels for Kibana
+Advanced Kibana logging settings
+Examples
+Configure Kibana reporting
+Customize Kibana branding
+Manage your Cloud organization
+Manage multiple organizations
+Billing
+Hosted billing dimensions
+Serverless billing dimensions
+Elasticsearch projects
+Vector Database projects
+Observability projects
+Security projects
+Cloud Connect billing dimensions
+Billing models
+Add your billing details
+View your billing history
+Manage budgets and notifications
+Manage your subscription
+Monitor and analyze usage
+Elastic Consumption Units
+Billing FAQ
+Operational emails
+Update billing and operational contacts
+Service status
+Tools and APIs
+Licenses and subscriptions
+Elastic Cloud Enterprise
+Elastic Cloud on Kubernetes
+Self-managed cluster
+Maintenance
+ECE maintenance
+Deployments maintenance
+Pause instance
+Maintenance activities
+Enable maintenance mode
+Scale out your installation
+Move nodes or instances from allocators
+Perform ECE hosts maintenance
+Delete ECE hosts
+Start and stop services
+Start and stop Elasticsearch
+Start and stop Kibana
+Restart an Elastic Cloud Hosted deployment
+Restart an ECE deployment
+Full Cluster restart and rolling restart procedures
+Start and stop routing requests
+Add and remove Elasticsearch nodes on self-managed clusters
+Upgrade
+Plan your upgrade
+Preparation steps
+Upgrade Assistant
+Upgrade your deployment or cluster
+Upgrade from 7.17 to 9.6.0
+Upgrade on Elastic Cloud Hosted
+Upgrade on Elastic Cloud Enterprise
+Upgrade on Elastic Cloud on Kubernetes
+Upgrade Elastic on a self-managed cluster
+Upgrade Elasticsearch
+Upgrade Elasticsearch running on Docker
+Upgrade Kibana
+Saved object migrations
+Roll back to a previous version
+Archived settings
+Reading indices from older versions
+Upgrade Enterprise Search
+Upgrade your ingest components
+Upgrade your ECE or ECK orchestrator
+Upgrade Elastic Cloud Enterprise
+Re-running the ECE upgrade
+Upgrade Elastic Cloud on Kubernetes
+Uninstall
+Uninstall Elastic Cloud Enterprise
+Uninstall Elastic Cloud on Kubernetes
+Delete an orchestrated deployment
+Trademarks
+Terms of Use
+Privacy
+Sitemap
+© 2026 Elasticsearch B.V. All Rights Reserved.
+This content is available in different formats for convenience only. All original licensing terms apply.
+Elasticsearch is a trademark of Elasticsearch B.V., registered in the U.S. and in other countries. Apache, Apache Lucene, Apache Hadoop, Hadoop, HDFS and the yellow elephant logo are trademarks of the Apache Software Foundation in the United States and/or other countries.
+Notice at Collection
+|
+Your Privacy Choices

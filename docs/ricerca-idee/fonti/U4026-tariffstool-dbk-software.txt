@@ -1,0 +1,270 @@
+URL: https://www.tariffstool.com/guides/duty-drawback-software
+Scaricata: 2026-12-14 02:11 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Duty Drawback Software 2026 — What Brokers Use
+Skip to content
+USTR proposed Section 301 excess-capacity tariffs on 14 economies
+· Comments due Jan 5, 2027. Not in effect, and not in the calculator. ·
+Comments due Jan 5, 2027. Not in effect, and not in the calculator.
+Proposed rates →
+Get Refund Help
+Home
+/
+Guides
+/
+Duty Drawback Software 2026 — What Brokers Use
+Duty Drawback Software 2026 — What Brokers Use
+Published
+April 27, 2026
+|
+Updated
+April 27, 2026
+|
+4 min read
+0–100
+2-minute quiz · free · personalized
+What's your Tariff Refund Score?
+The Supreme Court struck down the 2025 IEEPA tariffs and a $166B refund pool is open. See your personalized refund opportunity & filing roadmap.
+Start →
+Illustrative analysis only — not legal, tax, or customs advice. Eligibility and amounts are determined by CBP; filing is handled by licensed professionals.
+Table of Contents
+What Drawback Software Actually Does
+What Brokers Use
+Features That Matter
+Software vs Broker Service
+Red Flags
+Duty drawback software automates the data-heavy parts of running a drawback program: matching imports to exports, calculating refund amounts, generating Form 7551 claims, and filing through the ACE Drawback module. Modern drawback software replaces what used to be done in Excel spreadsheets and standalone broker filings. Here's what brokers actually use, what features distinguish enterprise tools from broker services, and how to decide between buying software or hiring a broker.
+What Drawback Software Actually Does
+Five core functions:
+1.
+Import data ingestion
+— pulls Form 7501 data from your customs broker or ACE directly, indexed by entry number, HTS, entered value, and duty paid.
+2.
+Export data ingestion
+— pulls AES export filings, Bills of Lading, and customer-side export confirmations.
+3.
+Matching engine
+— applies substitution rules, manufacturing BOM logic, or direct-identification matching to link imports to exports.
+4.
+Claim generation
+— prepares CBP Form 7551 drawback entries, calculates refund amounts (capped at 99%), and packages supporting documentation.
+5.
+ACE Drawback filing
+— submits claims directly through the ACE Drawback module and tracks claim status through CBP review.
+What Brokers Use
+The major customs brokerage firms run on a small set of established platforms. The most common platforms for high-volume drawback are CrimsonLogic Drawback, Descartes Customs Compliance, Thomson Reuters OneSource Global Trade Management (specifically the Drawback module), and proprietary in-house systems built by the largest brokerages (Livingston, Expeditors, CH Robinson).
+Mid-market and smaller brokerages typically use third-party platforms or hybrid spreadsheet-plus-ACE workflows. The largest enterprises with in-house customs teams sometimes build their own drawback software for tight integration with ERP and TMS systems.
+Brokers don't generally publish which software they use, but it matters when you're evaluating broker services — ask whether they're filing through a modern matching engine or running spreadsheets. The matching-engine answer is usually faster and cleaner.
+Advertisement
+Features That Matter
+When evaluating drawback software, the features that move the needle:
+Substitution rule support
+— TFTEA-era substitution drawback uses HTSUS-based commercial-interchangeability rules. Software that handles substitution natively saves enormous time.
+Manufacturing drawback BOM linking
+— for manufacturers, the ability to link imported components to specific exported finished goods is critical and harder than it sounds.
+ACE Drawback filing integration
+— direct submission, not export-then-upload.
+Audit trail and document retention
+— drawback claims can be audited up to 5 years after filing. The software should preserve a complete documentation trail.
+Privilege management
+— accelerated payment privilege, waiver tracking, and ruling letter management.
+ERP integration
+— for enterprises, integrating with SAP, Oracle, or NetSuite for inventory and BOM data eliminates the data-quality issues that derail manual drawback programs.
+Software vs Broker Service
+Two reasonable models:
+Buy software, run drawback in-house.
+Works for enterprises with strong customs and IT teams, ongoing drawback volume above ~$500K/year in recoverable duty, and the appetite to manage broker relationships, CBP communication, and audit response internally. Annual software licensing typically runs $25,000-$150,000+ for enterprise platforms.
+Hire a broker, no software.
+Works for any drawback volume from $50K up. The broker provides the software, the expertise, and the CBP relationship. Pricing is typically a percentage of recovery (often 15-30%) or a flat fee per claim. The economics work because you're sharing software cost across the broker's entire client base.
+Hybrid: software you own + broker for filing.
+Less common but useful for enterprises that want to control data and ERP integration but don't want to manage CBP communication directly.
+For most importers under $250K/year in recoverable duty, broker service is the right answer. Above that, the math starts favoring in-house tooling — but only with the headcount to run it.
+Red Flags
+Three patterns to avoid when evaluating drawback software or services:
+1.
+Spreadsheet-only workflows
+— vendors who run drawback exclusively in Excel can't handle volume, can't audit trail cleanly, and tend to lose data over the multi-year drawback cycle.
+2.
+No ACE Drawback filing capability
+— drawback claims have been electronic-only since TFTEA implementation. A platform that requires manual filing is decades behind.
+3.
+No substitution support
+— TFTEA-era substitution drawback is one of the highest-recovery categories. Software that doesn't handle substitution leaves money on the table.
+When evaluating, ask specifically: Does it file directly through ACE Drawback? Does it handle substitution under TFTEA rules? Does it preserve audit-ready documentation for 5+ years?
+Key Takeaway
+Duty drawback software automates the matching, calculation, and filing parts of the drawback process. Major brokers run on platforms like CrimsonLogic, Descartes, Thomson Reuters OneSource, or proprietary in-house systems. Key features: substitution support, manufacturing BOM linking, direct ACE Drawback filing, audit trail, and ERP integration. For most importers, hiring a broker who already runs the software is faster than buying it yourself; for $500K+/year programs, in-house tooling starts to make sense. See /duty-drawback-services for finding a broker who files drawback at scale.
+Calculate Your Import Duty
+Get an instant estimate for your specific product, country, and shipment value.
+Tariff calculator
+Advertisement
+Frequently Asked Questions
+What is the best duty drawback software?
+It depends on volume. The major broker platforms include CrimsonLogic Drawback, Descartes Customs Compliance, Thomson Reuters OneSource (Drawback module), and proprietary systems at the largest brokerages (Livingston, Expeditors, CH Robinson). For most importers under $500K/year in recoverable duty, hiring a broker who runs one of these platforms is more cost-effective than licensing software directly.
+Do I need software for duty drawback?
+Not directly. Most importers work with a licensed customs broker who runs the software. For very high-volume drawback programs ($500K+/year recoverable duty) with strong in-house customs and IT teams, licensing enterprise drawback software directly can make sense. For everyone else, broker service is faster, cheaper, and more flexible.
+How much does duty drawback software cost?
+Enterprise drawback software typically licenses at $25,000-$150,000+ per year, depending on transaction volume, ERP integration scope, and feature set. Mid-market platforms run lower. Most importers pay nothing for software directly because they work with a broker who licenses the platform on their behalf and charges a percentage of recovery (typically 15-30%) or a flat fee per claim.
+Can drawback software file directly with CBP?
+Yes — modern platforms file directly through the ACE Drawback module. Avoid any platform that requires you to manually export claims and upload them; that workflow has been outdated since the TFTEA implementation.
+What features should I look for in drawback software?
+Direct ACE Drawback filing, TFTEA-era substitution rule support, manufacturing drawback BOM linking, multi-year audit trail and document retention, accelerated payment privilege management, and ERP integration if you're enterprise-scale. Spreadsheet-based vendors are red flags — they can't handle the documentation rigor drawback claims require.
+Related Country Pages
+🇨🇳
+China
+Tariffs
+🇲🇽
+Mexico
+Tariffs
+🇨🇦
+Canada
+Tariffs
+🇻🇳
+Vietnam
+Tariffs
+Related Product Pages
+Electronics
+Automobiles & Parts
+Machinery & Equipment
+Tools
+Tariff calculator
+US Tariff Rates by Country
+Landed Cost Calculator
+Country Comparison
+US Parcel Rates (Shippo)
++$25 credit
+Affiliate
+Tariff rates change fast. Stay ahead.
+Free alerts when US import tariff rates change. Join importers and trade professionals who stay informed.
+Get Free Alerts →
+No spam. Unsubscribe anytime.
+More Guides
+13 min read
+US Tariff News — 2026 Trade Policy Updates for Importers
+5 min read
+Duty Drawback Process Flow Chart 2026 — Step-by-Step
+9 min read
+How US Tariffs Work — Import Duties Explained Simply
+12 min read
+Trump's Tariff Policies — What's Still in Effect and What Changed
+15% of CAPE claims rejected. Is yours at risk?
+Get Pre-Filing Audit →
+Top Trading Partners
+China
+Tariffs
+Mexico
+Tariffs
+Canada
+Tariffs
+Japan
+Tariffs
+Germany
+Tariffs
+France
+Tariffs
+Italy
+Tariffs
+Spain
+Tariffs
+Netherlands
+Tariffs
+India
+Tariffs
+Vietnam
+Tariffs
+South Korea
+Tariffs
+UK
+Tariffs
+Taiwan
+Tariffs
+New Zealand
+Tariffs
+Tariff by Product
+Steel & Aluminum
+Electronics
+Automobiles
+Clothing
+Furniture
+Pharmaceuticals
+Food & Agriculture
+Energy & Batteries
+Machinery
+Footwear
+Textiles
+Chemicals
+Tools
+Tariff Calculator
+HTS Code Finder
+Refund Estimator
+Drawback Calculator
+Landed Cost Calculator
+Country Comparison
+Scenario Simulator
+All Tariff Rates
+Guides
+Playbooks
+Subscribe
+About
+Contact / Partnerships
+Resources
+Tariff Refunds
+Duty Drawback Guide
+Find a Customs Broker
+Duty Drawback Services
+Get Filing Help
+Tariff Dividend Check?
+Carrier Refund Tracker
+USPS Duty Rule (Jul 24)
+Developer API
+Tariff Change Log
+Data Changelog
+Tariff Glossary
+Duty Drawback Explained
+CAPE Filing Guide
+CAPE Refund Status
+Guides
+SCOTUS Tariff Ruling
+China Import Duty
+USMCA Explained
+Section 232 Guide
+Tariff Stacking
+Clothing Tariffs
+Cheapest Countries
+Landed Cost Formula
+Section 122 Rates
+De Minimis Ended
+Find Your HTS Code
+Amazon FBA Import Duty
+India Tariff Changes
+Imports by State
+California
+Texas
+New York
+Illinois
+New Jersey
+Georgia
+Florida
+Michigan
+Pennsylvania
+Ohio
+Get notified when tariff rates change
+Subscribe
+A tool by
+Master Plan Bookkeeping
+— accounting, bookkeeping & tax for business owners
+Disclaimer: Tariffs Tool provides estimates for informational purposes only and does not constitute legal, tax, or customs brokerage advice. Actual duty rates may vary based on product classification, trade agreements, and regulatory changes. Consult a licensed customs broker for binding determinations.
+©
+2026
+Tariffs Tool. All rights reserved. | Rate tables
+2026-10-23
+. Changes through
+2026-10-30
+. |
+Methodology
+·
+Privacy Policy
+·
+Terms
+·
+Change log

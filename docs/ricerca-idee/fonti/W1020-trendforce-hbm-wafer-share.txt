@@ -1,0 +1,194 @@
+URL: https://www.trendforce.com/presscenter/news/20260602-13074.html
+Scaricata: 2026-12-14 02:12 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Tight DRAM Supply Gives Suppliers Greater Pricing Power in HBM, with HBM Contract Prices Expected to Surge Multiples Higher in 2027, Says TrendForce
+Research Report
+Back
+Research Report
+AI & Smart Terminals
+AI Server / Data Center
+Consumer Electronics
+Robot
+Semiconductors
+Memory & Storage
+Wafer Fabrication / Foundry
+Semiconductor Device
+IC Design
+IC Testing & Packaging
+Optoelectronics & Displays
+Display Panel
+Display Applications
+Specialty LED
+LED Lighting
+LED Display
+Emerging Technologies & Applications
+Green Energy & Storage
+Automotive / EV
+Selected Topics
+Semiconductors
+Telecommunications
+Computer System
+Consumer Electronics
+Automotive / EV
+Green Energy & Storage
+Display Panel & LED
+Economics
+Data Center Tracker
+Membership
+Back
+Semiconductor
+Display
+N
+Optoelectronics
+N
+Green Energy
+ICT Applications Research
+Selected Topics
+Price Trends
+Back
+DRAM
+DRAM Spot Price
+DRAM Contract Price
+Module Spot Price
+GDDR Spot Price
+LPDDR Spot Price
+Mobile DRAM Contract Price
+NAND Flash
+NAND Flash Spot Price
+NAND Flash Contract Price
+Wafer Spot Price
+Memory Card Spot Price
+PC-Client OEM SSD Contract Price
+SSD Street Price
+NAND Flash Wafer Contract Price
+eMMC Spot Price
+eMMC/UFS Contract Price
+TFT-LCD
+Large Size Panel Price
+LCD Smartphone Panel Price
+Street Price
+Large Size Panel Shipment
+PV
+Polysilicon
+Wafer
+Cell
+Module
+PV Glass
+Li-Ion Battery
+Battery Cell & Pack
+Precursor & Cathode Material
+Anode Material
+Separator
+Electrolyte
+Li & Co & Ni
+Other
+Insights
+Back
+Industry Insights
+News
+Press Center
+Roadshow
+Discover
+Back
+DataTrack
+AI Agent
+Careers
+Sign In
+Get Support
+Popular Keywords
+#DRAM
+#Foundry
+#AI Server
+#HBM
+#FOPLP
+#CoWoS
+#NAND Flash
+#Automotive
+#MLCC
+#Server
+#Micro LED
+#IC Design
+Shopping List
+0 items
+Your cart is empty
+Total
+USD 0
+View Cart
+Sign In
+Press Center
+Home
+Press Center
+Tight DRAM Supply Gives Suppliers Greater Pricing Power in HBM, with HBM Contract Prices Expected to Surge Multiples Higher in 2027, Says TrendForce
+2 June 2026
+Semiconductors
+TrendForce
+Sharp increases in conventional DRAM prices since the second half of 2025 have reflected an increasingly tight supply-demand environment. However, the annual pricing mechanism adopted by the three major suppliers for HBM has prevented contract prices from fully reflecting quarterly market price increases in a timely manner, according to TrendForce’s latest research.
+As the market enters 2Q26, negotiations between buyers and suppliers have shifted toward HBM4 supply agreements for 2027, which is expected to become the market’s mainstream project generation.
+Based on TrendForce’s analysis of per-wafer revenue for HBM and conventional DRAM—estimated using die size, yield rates, and per-Gb pricing—HBM wafer revenue was overtaken by DDR5 64GB RDIMM in 1Q26. This has led HBM profitability to also fall below that of DDR5 64GB RDIMM since 1Q26.
+Consequently, suppliers are expected to adjust production allocation between HBM and conventional DRAM depending on HBM pricing outcomes. This ensures that HBM remains the core memory component supporting AI training and inference infrastructure. The dynamic is also expected to drive broader demand across the AI ecosystem, including RDIMMs, server LPDDR, and conventional DRAM used in edge devices.
+AI ASICs to drive HBM demand growth in 2026; Rubin Ultra and AI ASICs to further accelerate demand in 2027
+Accelerated AI infrastructure deployment is expected to sustain strong HBM demand growth through 2026 and 2027, although the key demand drivers will differ between the two years.
+In 2026, HBM demand growth will primarily be driven by AI ASIC capacity upgrades, with HBM capacity per AI chip increasing significantly from 96GB/192GB to 216GB/288GB. Although HBM capacity per GPU in NVIDIA’s Rubin platform is expected to remain similar to the previous generation, higher shipment volumes will continue lifting overall demand.
+In 2027, NVIDIA’s Rubin Ultra platform is expected to further increase HBM capacity per GPU to 384GB. At the same time, AI ASIC platforms such as Google TPU are projected to further amplify HBM bit demand through rising deployment volumes.
+TrendForce estimates that HBM wafer input among the top three suppliers will account for approximately 18%, 22%, and 30% of total DRAM wafer input by the end of 2025, 2026, and 2027, respectively. Meanwhile, HBM bit supply is expected to represent approximately 8%, 9%, and 13% of total DRAM bit supply during the same period.
+Overall, as HBM generations continue evolving in 2027, with larger die sizes and simultaneously rising demand, the crowding-out effect on conventional DRAM capacity is expected to intensify further. This will provide suppliers with strong justification for raising HBM prices and strengthen their pricing power in HBM negotiations next year.
+For more information on TrendForce’s semiconductor reports and market data, please visit the
+Report Page
+, or
+Email
+(SR_MI@trendforce.com) the Sales Department.
+For more on the latest technology industry news and trends, please visit
+News
+.
+Previous Article
+AI Data Center Expansion to Drive Combined Monthly Capacity of EML and CW-DFB LDs to 50.7 Million Units in 2026, Says TrendForce
+Next Article
+Rapid Contract Price Surge Drives 1Q26 DRAM Industry Up 81% QoQ, Says TrendForce
+Subject
+Press Releases
+Subscribe to Newsletters
+Attribution Guide
+RSS Subscription
+In-Depth Analyses
+Infographics
+Videos
+Related Articles
+Global Top Ten Foundry Revenue Rises 13.9% QoQ in 3Q26 as Advanced-Node Shipments Ramp Up and Mature-Node Price Hikes Take Effect, Says TrendForce
+2026.12.10
+Global Retail SSD Shipments Decline 19% YoY in 2025 as Top Ten Module Makers Capture 95% of Market, Says TrendForce
+2026.12.09
+AI Will Continue to Reshape the Global Tech Landscape in 2027, Says TrendForce
+2026.12.08
+Related Reports
+WW SSD Street Price - Dec. 11, 2026
+2026.12.11
+MLCC Monthly Datasheet Dec. 2026
+2026.12.01
+4Q26 Mobile Datasheet
+2026.11.30
+About Us
+Research Report
+Tags
+Industry Insights
+Terms of Use
+Privacy Policy
+Membership Terms & Conditions
+Careers
+Contact Us
+Subscribe to Industry Insights
+Subscribe
+English
+繁體中文
+简体中文
+© 2026 TrendForce Corp. All rights reserved
+Get in touch with us
+Your Email
+Message
+Send
+Cancel
+Get in touch with us
+Your Email
+Message
+Send
+Cancel

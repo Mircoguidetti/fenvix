@@ -1,0 +1,165 @@
+URL: https://www.notebookcheck.net/CXMT-s-budget-DDR5-RAM-is-now-pricier-than-Samsung-s-as-AI-demand-keeps-memory-prices-climbing.1353077.0.html
+Scaricata: 2026-12-14 02:11 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CXMT’s “budget” DDR5 RAM is now pricier than Samsung’s as AI demand keeps memory prices climbing - Notebookcheck News
+▼
+Reviews
+News
+Videos
+Benchmarks / Tech
+Buyers Guide
+Magazine
+Library
+Search
+Jobs
+...
+Deutsch
+English
+Español
+Français
+Italiano
+Nederlands
+Polski
+Português
+Русский
+Türkçe
+Svenska
+Chinese
+Magyar
+CXMT’s “budget” DDR5 RAM is now pricier than Samsung’s as AI demand keeps memory prices climbing
+ⓘ r/pcmasterrace
+KingBank memory modules using CXMT memory chips
+CXMT's entry was hailed by many in the gaming and server community as a savior and a stabilizing force in a market reeling from rising memory costs. It may prove to be neither of those things if current prices are a clue about its intentions.
+Rahim Amir Noorali
+,
+Published
+07/27/2026
+🇩🇪
+🇪🇸
+...
+🇵🇹
+🇮🇹
+🇳🇱
+🇫🇷
+🇵🇱
+🇹🇷
+🇷🇺
+🇭🇺
+🇨🇳
+🇸🇪
+AI
+Business
+Server/Datacenter
+4
+Reviews
+←
+exclude selected types
+←
+exclude selected tags
+Since late 2025 and into 2026, many PC builders, repair shops, and enthusiasts have been hoping for a way out of the ongoing price‑inflated DRAM crisis that has made it nearly impossible to buy affordable DDR5 RAM. Much of that hope centered on Chinese‑made DRAM, which many believed would finally put an end to the never‑ending spiral of rising memory prices.
+On paper, the logic seemed sound: a new competitor entering the market should stabilize RAM prices across the board by bringing competition to the big three RAM manufacturers Micron, SK Hynix and Samsung. Supply would increase, and prices would fall.
+However, Chinese DRAM manufacturers have entered the market with different intentions. A 64 GB DDR5‑5600 RDIMM built with CXMT’s chips currently costs as much as 18,999 RMB (about $2,800) retail, even more than Samsung’s similar RDIMM with the same specifications, while significantly
+cheaper options already exist
+. Rather than undercutting existing products, CXMT has positioned its modules at a premium price point, a trend that is becoming increasingly common across the industry.
+However, this pattern isn’t subtle anymore. As reported by
+OC3D
+, Lexar’s regional manager for Australia and New Zealand, Chris Xia, warned at COMPUTEX 2026 that any price relief consumers are currently seeing in the market won’t last much longer. He stated candidly, “If you need to buy memory, buy it now. Don’t wait for lower prices, because they won’t appear for the next several years.”
+A 'market stabilizer' might just be wishful thinking
+According to
+Reuters
+, around the same time, reports emerged that CXMT had raised the price of its 64 GB DDR5 server modules above Samsung’s $1,240 benchmark and held firm, even when Chinese smartphone and laptop manufacturer Huawei requested a discount.
+CXMT has slowly tightened its grip and gained leverage in the tech market. Hedge fund manager Yuan Yuwei of Trinity Synergy Investments bluntly summed up the company’s valuation, saying, “The CXMT stock is too expensive and smells of speculation, and it’s hard to say the optimism is sustainable.”
+It’s also worth noting that CXMT still uses older fabrication nodes than Samsung, Micron, and SK Hynix, so the chips in question draw more power and peak at lower performance. Furthermore, CXMT RAM reportedly doesn’t fare well with overclocking, but most server customers will generally be willing to overlook that,prioritizing stable supply in the pipeline.
+With AI data centers and hyperscalers consuming an ever‑growing share of the tech industry’s wafer capacity, CXMT has little incentive to leave money on the table. The company aims to expand its fabrication capacity from 200,000 wafers per month to 600,000 as new plants come online in Hefei and Shanghai. It is also already locking in deals with Chinese PC vendors that run through 2027.
+Anyone hoping CXMT would level the playing field and help bring down RAM prices should temper their expectations. While the company has eased some of the pressure on RAM supply, the benefits have not meaningfully reached the average consumer.
+Source(s)
+Reuters
+|
+OC3D
+|
+Amazon Samsung 64 GB RDIMM
+⟨
+Previous article
+Rockstar confirms GTA 6 PS5 codes are region-locked, Xbox players unaffected
+Next article
+Kimi K3 weights released: China's most powerful agentic AI from Moonshot AI free
+⟩
+Add as a preferred source on Google
+static version
+load dynamic
+Loading Comments
+Comment on this article
+Related Articles
+Micron introduces 64 GB DDR5-8000 memory modules
+12/03/2026
+Acer CEO says memory makers are hyping the 2030 shortage to protect margins, predicts prices fall by mid-2027
+09/23/2026
+Pentagon faces CXMT lawsuit over 'incorrect' military label
+09/01/2026
+China's CXMT makes important breakthrough to produce HBM3E memory chips
+08/31/2026
+Tech layoffs in 2026 have already surpassed last year's total
+08/02/2026
+Manufacturer cuts back on a key component in its tablets to cope with the DRAM crisis
+08/01/2026
+It's official: Qualcomm chip prices are going up on September 1
+07/31/2026
+Samsung officially confirms Galaxy Tab S12 and Galaxy S26 FE
+07/31/2026
+Anthropic's Claude AI shared chats appear in Google searches, raising privacy concerns
+07/28/2026
+How Lenovo is trying to keep this Legion laptop with 32 GB RAM affordable
+07/27/2026
+Fujifilm X100 VI and other cameras are getting more expensive due to DRAM crisis
+07/27/2026
+New Lenovo desktop with up to 256GB RAM and dual RTX 5060 Ti 16G GPUs heads for release in the US
+07/25/2026
+Compact with up to 128 GB of RAM: The Acemagic F9A features AMD Ryzen AI Max+
+07/25/2026
+Vivo and Oppo reject Samsung’s latest DRAM price hike, crisis continues to escalate
+07/21/2026
+Apple MacBook Neo production to be cut by 40% due to DRAM crisis
+07/16/2026
+Immune to DRAM crisis, the original PlayStation gets a massive 8x upgrade 30 years later
+07/09/2026
+DRAM crisis: Analysts expect drastic price drop in 2028
+07/08/2026
+Leak: Samsung 990 SSD makes compromises to lower price despite DRAM crisis
+07/06/2026
+Samsung, Micron, SK Hynix sued over DRAM price-fixing triggering a ‘RAMpocalypse’ as memory prices soar
+07/03/2026
+4GB DDR4 RAM makes a comeback as Goodram launches new SKUs amid soaring DDR5 prices
+06/27/2026
+Affordable Nothing CMF Phone falls victim to DRAM crisis
+06/21/2026
+Show more articles
+Rahim Amir Noorali
+- Tech Writer
+- 1257 articles published on Notebookcheck
+since 2025
+I am a UAE-based tech writer who likes to build and benchmark PCs both professionally and as a hobby. I contribute to multiple tech publications, including TechRadar and Notebookcheck, as well as Game Rant, where I focus primarily on news, commerce, and buying guides.  When I'm not scouring the internet for the latest in tech stories, you will find me playing a game of Civilization or DotA with friends and frenemies alike while dropping recommendations for Apple TV+'s Foundation to everyone I come across.
+contact me via:
+LinkedIn
+>
+Expert reviews and news on laptops, smartphones and tech innovations
+>
+News
+>
+News Archive
+>
+Newsarchive 2026 07
+>  CXMT’s “budget” DDR5 RAM is now pricier than Samsung’s as AI demand keeps memory prices climbing
+Rahim Amir Noorali, 2026-07-27 (Update: 2026-10- 5)
+10
+←
+exclude selected types
+←
+exclude selected tags
+Contact & Imprint
+|
+Team
+|
+Data Privacy Declaration
+| 13.12.2026 19:07
+* If you buy something via one of our affiliate links, Notebookcheck may earn a commission. Thank you for your support!

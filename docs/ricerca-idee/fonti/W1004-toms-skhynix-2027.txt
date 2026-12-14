@@ -1,0 +1,738 @@
+URL: https://www.tomshardware.com/pc-components/dram/sk-hynix-says-2027-will-be-the-worst-year-for-memory-shortage-forecasts-crunch-to-last-until-2030-ceo-shares-grim-outlook-on-the-day-sk-hynix-gets-listed-on-nasdaq
+Scaricata: 2026-12-14 02:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+SK Hynix says 2027 will be the 'worst year' for memory shortage, forecasts crunch to last until 2030 — CEO shares grim outlook on the day SK Hynix gets listed on Nasdaq | Tom's Hardware
+Skip to main content
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+Contact me with news and offers from
+tomshardware
+and other Future brands.
+Sign Up
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Join Tom’s Hardware today
+Upgrade to Tom’s Hardware Premium
+Explore
+GO PREMIUM
+Choose how you want to join Tom’s Hardware
+MEMBER
+Get started with free access to reviews, badges and discussions.
+Become a member
+Premium member
+Unlock exclusive tools and insights for enthusiasts who want more.
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+Become a premium member
+Go beyond the headlines with Tom’s Hardware Premium
+Access Bench, Roadmaps, deep analysis and other exclusive tools.
+Explore PREMIUM
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+of
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+1
+of
+5
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+2
+of
+5
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+3
+of
+5
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+4
+of
+5
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+5
+of
+5
+Explore PREMIUM
+Welcome
+to
+Tom's Hardware club
+!
+Hi
+,
+Your membership journey starts here.
+Keep exploring and earning more as a member.
+MY ACCOUNT
+Earn your first
+badge
+Read 1 article to unlock your first badge.
+Keep earning badges
+Explore ways to get more involved as a member.
+Latest on CPUs
+News, reviews, and technical insights.
+Explore
+GPU Insights
+Reviews, benchmarks, and updates on current GPUs.
+Explore
+See what you’ve unlocked.
+Explore your membership
+benefits.
+Explore
+Unlock Premium
+Limited-time Premium offer
+Cancel anytime
+Explore premium
+Sign Out
+Premium Member
+Hi
+,
+Keep exploring with your premium access.
+GO TO PREMIUM HUB
+Premium Tools
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+My Account
+Sign Out
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+Contact me with news and offers from
+tomshardware
+and other Future brands.
+Sign Up
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Tom's Hardware
+US Edition
+UK
+US
+Australia
+Canada
+RSS
+Sign in
+View Profile
+Sign out
+Search
+Search Tom's Hardware
+Best Picks
+CPU Buying Advice
+CPU Best Picks
+CPU Reviews
+GPU Buying Advice
+GPU Best Picks
+GPU Reviews
+Laptop Buying Advice
+Laptop Best Picks
+Laptop Reviews
+More Buying Advice
+Keyboard Best Picks
+Gaming Monitor Best Picks
+Gaming Headset Best Picks
+3D Printer Best Picks
+Webcam Best Picks
+Mice Best Picks
+How We Test
+CPUs
+CPU Brands
+Nvidia RTX Spark
+AMD Ryzen
+Intel Core Ultra
+Qualcomm Snapdragon X
+Apple Silicon (M-Series)
+Platforms
+X86
+RISC-V
+ARM
+Zen 5
+AM5
+Oryon
+Chipmaking
+DUV
+EUV
+Rare Earth Metals
+Photonics
+GPUs
+GPU Brands
+Nvidia Blackwell
+Nvidia GeForce
+AMD Radeon
+Intel Arc
+Memory Tech
+GDDR7
+GDDR8
+HBM
+AI Architecture
+Nvidia Vera Rubin
+Meta MTIA
+Google TPU
+AMD Instinct
+Microsoft Maia
+Drivers
+PC Components
+Memory
+RAM
+DRAM
+DDR5
+Storage
+HDDs
+SSDs
+Cooling
+Air Cooling
+Liquid Cooling
+Thermal Paste
+Networking
+Routers
+Motherboards
+Overclocking
+PC Cases
+PC Building
+Power Supplies
+News
+Tech Industry News
+CPU News
+GPU News
+Chips Act
+Semiconductors
+Cybersecurity
+Supercomputers
+Quantum Computing
+Company News
+AMD
+Intel
+Nvidia
+Microsoft
+TSMC
+IBM
+ASML
+Newsletters
+Laptops
+Gaming Laptops
+Ultrabooks
+Processors
+Intel Lunar Lake
+Intel Panther Lake
+AMD Strix Point
+AMD Gorgon Point
+Qualcomm Snapdragon X
+Qualcomm Snapdragon X2
+Laptop Brands
+Apple
+Asus
+HP
+Lenovo
+Microsoft
+MSI
+Razer
+Desktops
+PC Building
+PC Cases
+Gaming PCs
+Monitors
+Gaming Monitors
+Peripherals
+Keyboards
+Mice
+3D Printers
+Headphones
+Desktop Brands
+Acer
+Alienware
+Corsair
+CyberPowerPC
+Gigabyte
+MSI
+Software & AI
+Artificial Intelligence
+Machine Learning
+R&D
+Intel Gaudi
+Cerebras
+xAI
+LLMs
+OpenAI
+Anthropic
+DeepSeek
+Gemini
+Grok
+Operating Systems
+Windows
+MacOS
+iOS
+ChromeOS
+Linux
+Software
+Programming
+Applications
+Microsoft Office
+Web Browsers
+Coupons
+Laptop and PC Coupons
+Dell Coupon Codes
+Asus Coupon Codes
+Logitech Promo Codes
+Samsung Promo codes
+Hardware Coupons
+Newegg Promo Codes
+Corsair Discount Codes
+Razer Promo Codes
+Anycubic Discount codes
+Software Coupons
+Bitdefender Coupons
+Simplisafe Coupons
+MacPaw Coupons
+Squarespace Coupon Codes
+Gaming Coupons
+Kinguin Discount Codes
+Loaded Discount Codes
+Logitech G Promo Codes
+SteelSeries Coupons
+More
+Premium
+Forums
+Home
+Best Picks
+View Best Picks
+CPU Buying Advice
+CPU Best Picks
+CPU Reviews
+GPU Buying Advice
+GPU Best Picks
+GPU Reviews
+Laptop Buying Advice
+Laptop Best Picks
+Laptop Reviews
+More Buying Advice
+Keyboard Best Picks
+Gaming Monitor Best Picks
+Gaming Headset Best Picks
+3D Printer Best Picks
+Webcam Best Picks
+Mice Best Picks
+How We Test
+CPUs
+View CPUs
+CPU Brands
+Nvidia RTX Spark
+AMD Ryzen
+Intel Core Ultra
+Qualcomm Snapdragon X
+Apple Silicon (M-Series)
+Platforms
+X86
+RISC-V
+ARM
+Zen 5
+AM5
+Oryon
+Chipmaking
+View Chipmaking
+DUV
+EUV
+Rare Earth Metals
+Photonics
+GPUs
+View GPUs
+GPU Brands
+Nvidia Blackwell
+Nvidia GeForce
+AMD Radeon
+Intel Arc
+Memory Tech
+GDDR7
+GDDR8
+HBM
+AI Architecture
+Nvidia Vera Rubin
+Meta MTIA
+Google TPU
+AMD Instinct
+Microsoft Maia
+Drivers
+PC Components
+View PC Components
+Memory
+RAM
+DRAM
+DDR5
+Storage
+View Storage
+HDDs
+SSDs
+Cooling
+View Cooling
+Air Cooling
+Liquid Cooling
+Thermal Paste
+Networking
+View Networking
+Routers
+Motherboards
+Overclocking
+PC Cases
+PC Building
+Power Supplies
+News
+View News
+Tech Industry News
+View Tech Industry News
+CPU News
+GPU News
+Chips Act
+Semiconductors
+Cybersecurity
+Supercomputers
+Quantum Computing
+Company News
+AMD
+Intel
+Nvidia
+Microsoft
+TSMC
+IBM
+ASML
+Newsletters
+Laptops
+View Laptops
+Gaming Laptops
+Ultrabooks
+Processors
+Intel Lunar Lake
+Intel Panther Lake
+AMD Strix Point
+AMD Gorgon Point
+Qualcomm Snapdragon X
+Qualcomm Snapdragon X2
+Laptop Brands
+Apple
+Asus
+HP
+Lenovo
+Microsoft
+MSI
+Razer
+Desktops
+View Desktops
+PC Building
+View PC Building
+PC Cases
+Gaming PCs
+Monitors
+View Monitors
+Gaming Monitors
+Peripherals
+View Peripherals
+Keyboards
+Mice
+3D Printers
+Headphones
+Desktop Brands
+Acer
+Alienware
+Corsair
+CyberPowerPC
+Gigabyte
+MSI
+Software & AI
+View Software & AI
+Artificial Intelligence
+View Artificial Intelligence
+Machine Learning
+R&D
+Intel Gaudi
+Cerebras
+xAI
+LLMs
+View LLMs
+OpenAI
+Anthropic
+DeepSeek
+Gemini
+Grok
+Operating Systems
+View Operating Systems
+Windows
+MacOS
+iOS
+ChromeOS
+Linux
+Software
+View Software
+Programming
+Applications
+Microsoft Office
+Web Browsers
+Coupons
+View Coupons
+Laptop and PC Coupons
+View Laptop and PC Coupons
+Dell Coupon Codes
+Asus Coupon Codes
+Logitech Promo Codes
+Samsung Promo codes
+Hardware Coupons
+View Hardware Coupons
+Newegg Promo Codes
+Corsair Discount Codes
+Razer Promo Codes
+Anycubic Discount codes
+Software Coupons
+View Software Coupons
+Bitdefender Coupons
+Simplisafe Coupons
+MacPaw Coupons
+Squarespace Coupon Codes
+Gaming Coupons
+View Gaming Coupons
+Kinguin Discount Codes
+Loaded Discount Codes
+Logitech G Promo Codes
+SteelSeries Coupons
+Premium
+Forums
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Become a Member in Seconds
+Unlock instant access to exclusive member features.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+Join the club
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+An account already exists for this email address, please log in.
+Trending
+Go Ad-free
+Gift Guides
+RTX Spark Deals
+AI Data Centers
+TH App
+AMD Venice
+Nova Lake
+Vera Rubin
+RAM Shortage
+Tom's 30th Anniversary
+RAM Combo Deals
+PC Components
+RAM
+DRAM
+SK Hynix says 2027 will be the 'worst year' for memory shortage, forecasts crunch to last until 2030 — CEO shares grim outlook on the day SK Hynix gets listed on Nasdaq
+News
+By
+Jake Roach
+Published
+11 July 2026
+Somehow, the memory shortage could get even worse next year.
+When you purchase through links on our site, we may earn an affiliate commission.
+Here’s how it works
+.
+(Image credit: Getty Images)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Email
+Instagram
+Share this article
+21
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+SK Hynix CEO Kwak Noh-jung says that 2027 will be the "worst year" for the ongoing memory shortage in
+comments shared with Reuters
+. The remark comes on the heels of
+SK Hynix successfully marking
+the largest-ever IPO for a foreign company on the U.S. stock market, raising $26.5 billion. Although Kwak points to next year being the worst for RAM shortages, the executive expects the memory crunch to last until 2030.
+Go deeper with TH Premium: Memory
+(Image credit: SK Hynix)
+AI data centers are swallowing the world's memory and storage supply
+The future of DRAM: From DDR5 to future ICs
+High-bandwidth memory roadmap
+Here's why HBM is coming for your PC's RAM
+"We forecast that next year will be the worst year in the industry's history from the supply perspective," Kwan told Reuters. "We still forecast that customer demand will remain higher than our ​supply capacity even beyond 2030. But we are doing our best to solve the problem."
+In March, SK Group chairman
+Chey Tae-won also suggested shortages
+would last until 2030, and the company has previously
+pointed to 2027 as a key shortage point
+, alongside Samsung. DRAM demand is largely driven by the HBM used in AI accelerators, which require far more sophisticated manufacturing and packaging processes compared to consumer DDR5. On top of advanced manufacturing, HBM also consumes more wafer capacity than DDR5, forcing major memory brands to reallocate supply and double down on an already sticky supply situation.
+Latest Videos From
+Tom's Hardware
+Watch full video here:
+Forecasts like this are tricky. It's in SK Hynix's financial interest for memory shortages to continue, even well beyond 2030. SK Hynix has set a record for quarter-over-quarter revenue, and rival Micron has seen its stock value increase 213% this year, pushing its share price to around $990.
+However, Kwan's remarks aren't just a bid to rally behind SK Hynix stock. Over the past few months,
+we've seen Micron
+and
+SK Hynix ink long-term supply agreements
+(LTAs). These agreements commit supply over multiple years to particular companies and define a price floor and ceiling during the agreement term. Although LTAs don't directly influence market prices, they secure demand, and we've seen a lot of LTAs over the past several months to bind DRAM supply.
+You may like
+Team Group CEO warns memory crisis could reach point where 'even money can't buy goods'
+Acer CEO says memory makers are hyping 2030 shortage fears to protect margins
+Micron projects tightening RAM shortages through 2028 as it generates record profit
+Although memory (and NAND) prices will remain elevated for at least the next several months, we've seen some signs of the market cooling. Earlier this month, a
+TrendForce report showed DRAM contract prices
+up 15% to 18% quarter over quarter for Q3 2026. That's a large increase, but far lower than the QoQ increases we've seen previously.
+We're nearing some semblance of stability in the memory market, just stability at vastly elevated prices. How long that lasts is anyone's guess. Although memory brands like SK Hynix have visibility into market trends, those can rapidly change. Just this year, we've seen a massive pivot toward AI spending going toward CPUs, pushing Intel's stock to record highs while shedding around $1 trillion in Nvidia's market cap; a year ago, that would've been almost impossible to predict.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Follow
+Tom's Hardware on Google News
+, or
+add us as a preferred source
+, to get our latest news, analysis, & reviews in your feeds.
+See all comments (21)
+Jake Roach
+Social Links Navigation
+Senior Analyst, CPUs
+Jake Roach is the Senior CPU Analyst at Tom’s Hardware, writing reviews, news, and features about the latest consumer and workstation processors.
+Read more
+DRAM
+Team Group CEO warns memory crisis could reach point where 'even money can't buy goods'
+DRAM
+Acer CEO says memory makers are hyping 2030 shortage fears to protect margins
+DRAM
+Micron projects tightening RAM shortages through 2028 as it generates record profit
+DRAM
+Electronics manufacturers set up memory 'war rooms' to find, lock in DRAM supplies amid worst shortage in history
+DRAM
+Memory shortage could ease years earlier than RAM makers claim — TrendForce says RAM pricing will stabilize in 2027 and drop in 2028
+RAM
+AI-induced memory shortage is changing how devices are built, Fairphone says memory now 60% of materials cost
+Latest in DRAM
+DDR5
+Testing memory speeds on the Ryzen 9 9900X and Ryzen 7 9800X3D – from JEDEC to 8000 MT/s, is buying faster RAM worth it?
+DDR5
+Score 32GB DDR5 at its lowest price in months and save $160, now $419
+DRAM
+Micron Taiwan union leaders launch indefinite hunger strike targeting Taoyuan City Hall
+DRAM
+Memory shortage could ease years earlier than RAM makers claim — TrendForce says RAM pricing will stabilize in 2027 and drop in 2028
+DRAM
+Electronics manufacturers set up memory 'war rooms' to find, lock in DRAM supplies amid worst shortage in history
+DDR5
+Buying single sticks of DDR5 memory can save you more than buying a kit
+Latest in News
+Data Centers
+Elon Musk plans to build massive 64-foot-tall wall around Colossus AI data center power plant to reduce noise pollution
+Big Tech
+Nvidia to tackle chip smuggling by leasing advanced AI chips to regional cloud providers, rather than selling them
+Applications
+Discord rebuilt using Rust to reduce impact on PC resources and gaming performance
+Linux
+Linux-based media player brings native Dolby Vision and HDR10+ to PCs for 4K viewing
+Retro Gaming
+Developer builds open-source emulator that supports 386, 486, and Pentium-era PCs with automatic game configuration
+Data Centers
+400-megawatt Texas AI data center pauses construction amid uncertainty about electrical grid connection
+21 Comments
+Comment from the forums
+usertests
+If the bubble pops, these predictions could become obsolete instantly. On the other hand, maybe the bubble doesn't pop, the Iran war continues to disrupt supply chains, and China invades Taiwan.
+I picked up another used 64 GB DDR4 under $200 just in case. May you live in an exciting 2027.
+Reply
+pug_s
+Memory always go on boom and bust cycles for the last 2 decades and it is not stopping soon. Maybe there will be an AI bust and prices would drop and SK Hynix will bear the brunt of it.
+Reply
+JayGau
+pug_s
+said:
+Memory always go on boom and bust cycles for the last 2 decades and it is not stopping soon.
+This is not just the result of regular offer and demand boom and bust cycles. It is one the worst computer-component related crysis the world ever faced. And we haven't seen the worst yet. Consumer products like laptops, phones and even cars are still running on old RAM and drive supplies. When manufacturers will have to refill their stock with the current prices it's going to be ugly, if they even manage to refill at all. We need to take into account that this price hike situation started only a few months ago and it wasn't that bad at the beginning.
+At work we have been trying to buy a few dozens of enterprise-grade drives for months without success. Out of stock everywhere (and if a site says it's in stock, once you contact them they say it will take several months before they can start shipping anything). I've never seen a situation like this. Even during the covid crysis it was not that bad.
+Reply
+drea.drechsler
+This isn't too much dis-similar to the predictions I've read being made by Samsung and Micron. I would suppose it's being made with the nature of their short and long-term contracts in mind and therefore made rationally. Especially so considering they have a fiduciary responsibility to their shareholders for rational forecasts.
+But what If the Chinese memory mfr's continue to improve throughout this period and actually become entrenched with fully competitive products? Might CPU mfr's, including AMD and Intel, even have to start optimizing IMC designs around their memory so they can sell their product? I wonder if they (Hynix/Samsung/Micron) will ever recover their market share(s) in consumer & gaming PC market when the bubble does subside. It may be a last hurrah for them.
+Reply
+Gururu
+IPO 101 IMO. What better way to sell your product than to tell the world the supply<<<<demand.
+Reply
+drea.drechsler
+Gururu
+said:
+IPO 101 IMO. What better way to sell your product than to tell the world the supply<<<<demand.
+One better way is to make sure supply actually IS <<<< demand. Like the Hunts did when they cornered the silver market in the 70's.
+Reply
+anemusek
+Admin
+said:
+SK Hynix CEO Kwak Noh-jung says the memory shortage will get even worse in 2027, and claiming the RAM crunch will last at least until the turn of the decade.
+SK Hynix says 2027 will be the 'worst year' for memory shortage, forecasts crunch to last until 2030 — CEO shares grim outlook on the day SK Hynix... : Read more
+Yes, and that's why they took out a high-interest loan on the New York Stock Exchange, i.e. sold ADRs worth over 20 billion...
+Reply
+F1appassionato
+The memory cartel knew this tidal wave of consumption was coming ~5 years ago. That is when they started developing and solidifying their expansion plans. Micron announced their NY fabs in 2022 IIRC and they just poured concrete this week, 3-6 months ahead of schedule. They are aiming for the first fab to be operational by H1 2030, but I honestly think they're going to pull out all of the stops to move that forward in 2029... if they can secure the fab equipment they need.
+This isn't just about AI, this is about everything that uses memory. Just look at Tesla's AI4 vs AI5 AutoPilot hardware. AI4 was 32GB RAM and 256GB storage. AI5 is 192GB RAM and I'm willing to bet storage doubled at minimum. I'd imagine that Waymo uses even more memory as they have a far more comprehensive sensor suite.
+To run on-device AI, every cell phone in the coming years is going to have at minium 16GB memory. The PC industry is going to move towards all unified memory, probably 64GB minimum even on entry level personal laptops / PCs in 2-3 years.
+We are living in a compute limited world for at least the next 5years. Not just memory but practically every modern semi-conductor is in short supply, which is why you see old CPUs on older manufacturing nodes re-entering production. When it takes 3-5 years to plan, build and equip a fab, this is the only stop gap measure you can take to get product to market to fill demand.
+I'm not so sure CXMT going mainstream would help. I think they're just going to occupy the bottom of the market for the most severely budget constrainted consumer products. Do they even have the ability to meet Nvidia's qualification standards? Samsung's HBM didn't for a long time.
+Then there is also whether China invades Taiwan. I believe they will try something in mid-2027. No you have to take 80% of leading edge semi manufacturing capacity off the table. Even with advanced nodes operating in SK, EU and USA, there is nowhere near enough advanced packaging capacity in those countries... I do think South Korea comes out the winner in any Taiwan conflict.
+Reply
+usertests
+anemusek
+said:
+Yes, and that's why they took out a high-interest loan on the New York Stock Exchange, i.e. sold ADRs worth over 20 billion...
+Devil's advocate: they need cash ASAP to expand production, and they truly believe what they are saying about shortages lasting years.
+At the very least, they have a potentially short time window to make massive profits, and if they are late they miss out on some of it.
+Reply
+vanadiel007
+This is what happens when we ship the manufacturing of technology to market's outside of Europe and North America for increased profit margins.
+We learned nothing from Covid, where it was clear that we were unable to manufacture critical components ourselves and relied heavily on foreign manufacturing to meet our needs.
+7 years later and we have the same happening to computer components, because Companies like Intel, Apple, Google have their products assembled offshore using mostly offshore manufacturing facilities and "parts". So does the car industry and so do many others.
+In the end we pay premium prices for those decisions while they collect the extra profit for themselves and their shareholders.
+Reply
+View All 21 Comments
+Show more comments
+Tom's Hardware is part of Future US Inc, an international media group and leading digital publisher.
+Visit our corporate site
+.
+Add as a preferred source on Google
+Terms and conditions
+Contact Future's experts
+Privacy policy
+Cookies policy
+Accessibility Statement
+Advertise with us
+About us
+Coupons
+Careers
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036.

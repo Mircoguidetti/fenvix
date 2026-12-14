@@ -1,0 +1,118 @@
+URL: https://hwbusters.com/news/trendforce-sees-dram-contract-prices-peaking-in-2027-and-falling-from-early-2028-or-sooner-if-servers-stall/
+Scaricata: 2026-12-14 02:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+TrendForce Sees DRAM Contract Prices Peaking in 2027 and Falling From Early 2028, or Sooner if Servers Stall - Hardware Busters
+Skip to content
+Search for:
+Hardware Busters
+More than a YouTube Channel!
+Audio
+CPU
+Cooling
+Chassis
+Free Style
+Gadgets
+Gaming
+GPU
+Mainboards
+Monitors
+Networking
+Systems
+Peripherals
+PSUs
+Storage
+Software
+Quick Tips
+News
+Best Picks
+Home
+News
+TrendForce Sees DRAM Contract Prices Peaking in 2027 and Falling From Early 2028, or Sooner if Servers Stall
+News
+TrendForce Sees DRAM Contract Prices Peaking in 2027 and Falling From Early 2028, or Sooner if Servers Stall
+November 28, 2026
+crmaris
+EN
+|
+简体
+|
+繁體
+本文有中文版
+/ This article is available in Chinese
+×
+TrendForce now expects conventional DRAM contract price increases to fade through 2027 and turn into outright declines from the first quarter of 2028. Its bear case pulls that reversal forward to Q4 2027.
+For most of the past year the memory story has only gone one way: up. Now the research firm whose contract-price figures half the industry quotes says it can see the top. In a note published on November 27,
+TrendForce
+says increases in conventional DRAM contract prices should narrow steadily through 2027, possibly level off in the second half of the year, and then fall in 2028.
+The base case has contract prices “declining across all product categories beginning in 1Q28,” on the condition that server shipment growth slows next year as currently projected. If it does, TrendForce expects the DRAM shortage to ease.
+Demand is doing the work
+This forecast does not rest on a sudden flood of wafers. It rests on buyers getting cautious. According to TrendForce, supply chain players have been reworking their 2027 and 2028 production and sales plans since early in the fourth quarter, which has already produced a slight slowdown in DRAM procurement. Chinese cloud providers began scaling back server DRAM demand at the start of Q4, and so far North American CSPs have largely absorbed the memory that freed up.
+Consumer hardware has far less slack. TrendForce says consumer electronics makers face mounting sales pressure and have little room left to absorb further price increases. Anyone who has priced a DDR5 kit, a prebuilt or a laptop this year knows why: memory has gone from one line on the bill of materials to the line everyone watches.
+Supply keeps growing in the background. The firm expects global DRAM bit output to rise strongly from 2026 through 2028 as manufacturers add capacity and migrate to denser process nodes.
+The bear case arrives sooner
+In the more pessimistic scenario, server OEMs cut procurement further, which triggers inventory reductions up and down the chain. Server shipment growth could then start slowing as early as 2027, and conventional DRAM contract prices would “reverse course and begin declining in 4Q27,” with the drops widening in 2028.
+TrendForce lists the things that could push the market that way. They include reduced investment and possible consolidation among neocloud providers, changes to NVIDIA’s financing of those neoclouds, and power constraints on 2028 data center construction. The effect of the US midterm results on build-out pace is on the list too, as is a tougher BIS export regime. Current rules already restrict advanced AI chips for data centers serving Chinese firms and require approval before foundries make advanced-node chips for Chinese IC designers. TrendForce says that could weigh on Asian DRAM demand growth.
+Not what the memory makers are saying
+That timeline sits awkwardly next to the message from the supply side. As
+Tom’s Hardware
+notes, memory makers have been talking about tightness that runs toward the end of the decade. Prices leveling off in about a year and falling soon after is a very different picture, and one side is going to be wrong.
+A few caveats apply. The note contains no percentages, it covers contract prices rather than retail shelves, and contract cuts take months to filter into module and system pricing. HBM, where much of the industry’s attention and capacity has gone, is not part of the forecast either. Still, for anyone sitting on a RAM upgrade, this is the first serious forecast in a while that puts a date on relief. That date just is not in 2026.
+Advertisements
+Related Posts
+News
+SMIC Co-Founder Puts China Five to Six Years Behind TSMC, and Says the Gap Is Still Growing
+December 13, 2026
+crmaris
+News
+A Dead Proprietary SSD Gets an Open-Source Replacement, and Sony’s VAIO P Boots Again
+December 13, 2026
+crmaris
+Post navigation
+Previous:
+linux-refs Reads Every ReFS Version on Linux, From Server 2012 to Windows 11 Dev Drives, and Claude Helped Write It
+Next:
+Conductive Hair Dye Turns Strands Into Gel-Free EEG Electrodes, but So Far Only in Rats
+Leave a Reply
+Cancel reply
+Your email address will not be published.
+Required fields are marked
+*
+Comment
+*
+Name
+*
+Email
+*
+Save my name, email, and website in this browser for the next time I comment.
+Advertisements
+Links
+About Us
+Aerobatics Atlas – Figures in 3D
+Support us on Patreon
+Join Our Discord
+Privacy Policy
+FastFileSync vs FreeFileSync — Why I Built My Own Sync Tool
+SMIC Co-Founder Puts China Five to Six Years Behind TSMC, and Says the Gap Is Still Growing
+A Dead Proprietary SSD Gets an Open-Source Replacement, and Sony’s VAIO P Boots Again
+Windows 11’s December Update Freezes Task Manager’s CPU Speed Readout, and the Emergency Patch Kept the Bug
+Twelve HDCP 2.x Private Keys Sat in Public Monitor Firmware, and Revoking Them Could Hit 303 Models
+YouTube
+Patreon
+Facebook
+Twitter
+All Rights Reserved 2022.
+The Hardware Busters Team
+Ask Buster
+›
+Buster
+×
+Buster can explain published HWBusters content and public Cybenetics test data, or chat about timeless general topics.
+Ask Buster about a review, a test result, or anything timeless
+Ask
+Buster is an AI assistant. Published-site answers cite their sources; timeless general chat may not. No price, stock, or purchase advice.
+Please consider turning off your adblocker to support our work! We work night and day to offer quality content, and ads help us continue our work!
+Thank you!
+The Hardware Busters Team
+Dismiss
+As an Amazon Associate I earn from qualifying purchases.

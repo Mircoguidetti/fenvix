@@ -13,3 +13,5 @@ docs/mese  40000, KC/doc 8, 0.05$/KC ->     16000 $/mese =     192000 $/anno
 docs/mese  40000, KC/doc 8, 0.50$/KC ->    160000 $/mese =    1920000 $/anno
 D: 3333 fatture, 3% con errore da 200$ ->    20000 $
 D: 3333 fatture, 10% con errore da 200$ ->    66667 $
+D: 3333 fatture, 3% con errore da 138$ (U2017:82) ->    13824 $; fee 25%   3456 $
+D: 3333 fatture, 10% con errore da 138$ (U2017:82) ->    46078 $; fee 25%  11520 $

@@ -1,0 +1,1453 @@
+URL: https://ppri.goeg.at/system/files/inline-files/2025-12_19NBSurvey_MD_IVD_MDAvailabilityStudy.pdf
+Scaricata: 2026-12-14 02:10 UTC
+HTTP: 200 application/pdf 
+---
+    Study supporting the
+    monitoring of the availability
+    of medical devices on the EU market
+    Survey results of the 19th NB survey (MDR/IVDR)
+    with data status 31 December 2025
+    (small and large dataset)
+
+                                              8 May 2026
+1
+    Disclaimer
+• This document was produced in the frame of the SC 2021 P3 03 under the DG SANTE
+  Framework contract (FWC SANTE/2021/OP/0002) for evaluation, impact assessment,
+  monitoring and other related services in relation to health and food policies.
+
+• The information and views set out in this document are those of the author(s) and do not
+  necessarily reflect the official opinion of the Commission/Executive Agency. Neither the
+  Commission/Executive Agency nor any person acting on the Commission’s/Executive
+  Agency’s behalf may be held responsible for the use which may be made of the
+  information contained therein.
+
+• This presentation includes data and knowledge available at the time of the publication.
+  The study-related dashboard contains the latest information und updates (e.g. further
+  insights, retrospective corrections reported by stakeholders). Data discrepancies between
+  this presentation and the regularly updated dashboard are therefore possible.
+
+2
+    Acknowledgements
+
+The study team would like to sincerely thank the following institutions and people for the
+support in the 19th NB survey:
+
+• All 53 notified bodies designated under MDR and/or IVDR that participated in the survey
+  (100% response rate);
+• The Directorate General for Health and Food Safety at the European Commission (DG
+  SANTE) and the European Health and Digital Executive Agency (HaDEA);
+• Members of the MDCG TF on certification capacity monitoring.
+
+
+
+
+3
+         Content
+         About          1. About the study, survey and datasets
+          MD            2. Survey results for medical devices
+          IVD           3. Survey results for in vitro diagnostic medical devices
+MD        IVD           4. Survey results regarding NB staff
+MD        IVD           5. Medical device single audit program and monitoring
+
+          Please cite as: Austrian National Public Health Institute, Areté, Civic Consulting (2026). PowerPoint presentation containing a study overview and survey results of
+          the 19th NB survey for the ʻStudy supporting the monitoring of availability of medical devices on the EU marketʼ. Austrian National Public Health Institute
+          (Gesundheit Österreich GmbH / GÖG). Commissioned by the European Commission within the EU4Health Programme (under specific contract No 2021 P3 03
+          with the European Health and Digital Executive Agency, implementing framework contract No SANTE/2021/OP/0002).
+
+
+
+
+     4
+    List of abbreviations (1)
+Abbreviation   Meaning
+AIMDD          Council Directive 90/385/EEC of 20 June 1990 on the approximation of the laws of the Member States relating to active implantable
+               medical devices
+CE             Conformité Européenne
+DG SANTE       Directorate-General for Health and Food Safety
+EC             European Commission
+EU             European Union
+EURLs          EU reference laboratories
+FTE            Full Time Equivalent
+FWC            Framework contract
+GÖG            Gesundheit Österreich GmbH / Austrian National Public Health Institute
+HaDEA          European Health and Digital Executive Agency
+IVDs           In-vitro diagnostic medical device(s)
+IVDD           Directive 98/79/EC of the European Parliament and of the Council on In Vitro Diagnostic Medical Devices
+IVDR           Regulation (EU) 2017/746 of the European Parliament and of the Council of 5 April 2017 (In Vitro Diagnostic Medical Device Regulation)
+LD             Large dataset
+
+
+
+
+5
+    List of abbreviations (2)
+Abbreviation   Meaning
+MD             Medium dataset
+MDCG           Medical Device Coordination Group
+MDs            Medical device(s)
+MDSAP          Medical device single audit program
+MDD            Council Directive 93/42/EEC of 14 June 1993 concerning medical devices
+MDR            Regulation (EU) 2017/745 of the European Parliament and of the Council of 5 April 2017 (Medical Device Regulation)
+MFs            Manufacturer(s)
+NBs            Notified body / bodies
+QMS            Quality Management System
+SC             Special contract
+SD             Small dataset
+SMCS           Single Market Compliance Space
+SMEs           Small and medium-sized enterprise(s)
+TF             Task Force
+
+
+
+
+6
+                                                                                          About
+
+
+    1. About the study, survey and
+    datasets
+
+•   Study supporting the monitoring of availability of medical devices on the EU market
+
+•   Preliminary notes
+
+•   NB survey overview
+
+•   Dashboard
+
+•   Survey timeline
+
+•   Response rate
+
+
+7
+    Study supporting the monitoring of availability of                                                    About
+
+    medical devices on the EU market
+• Commissioned by: The European Commission’s Directorate-General for Health and Food
+  Safety (DG SANTE) via the European Health and Digital Executive Agency (HaDEA)
+
+• Aim: To support monitoring and analyzing the availability of medical devices on the EU market
+  in the context of the implementation of medical devices and in vitro diagnostic medical devices
+  Regulations from the perspectives of key stakeholders
+
+• Duration: 2 December 2022 – 1 June 2026 (42 months*)
+                                      * Study amendment from 2 December 2025 – 1 June 2026
+
+
+• Study team (contact: medical.devices@goeg.at):
+                Austrian National Public Health Institute (Gesundheit Österreich GmbH / GÖG)  project lead
+                Areté
+                Civic Consulting
+                Supported by experts from the medical devices sector
+8
+                                                                                                                    About
+
+    Preliminary notes
+• Data content:
+     • The following slides show the results of the 19th NB survey conducted at the beginning of 2026 with
+       requested data from notified bodies designated under MDR and/or IVDR until 31 December 2025.
+     • These survey results are also compared with previous survey data (see data sources).
+
+• Data sources:
+     • Data collected between April 2023 and February 2026 by the study team
+     • Data collected between February 2021 and October 2022 by the European Commission
+
+• Datasets:
+     • This presentation contains the results of the small and large datasets collected in January/February 2026.
+      Ⓢ The small dataset is a small set of questions asked to notified bodies every two months.
+        Note: From April to July 2023, it was asked monthly.
+      Ⓛ The large dataset contains additional data asked to notified bodies once or twice a year.
+
+
+
+9
+ NB survey overview                                                                                                                                                                                                                                                       About
+ NB survey                        Survey period                                             Requested dataset*                            Requested data                                                        Response rate
+                                  (survey launch – survey closure)
+
+ 1st NB survey                    03/04/2023 - 05/05/2023                                   SD1 + MD1                                     from designation up to 31/03/2023                                     39 out of 39 NBs (100%)
+ 2nd NB survey                    12/05/2023 - 05/06/2023                                   SD2                                           from designation up to 30/04/2023                                     27 out of 39 NBs (~70%)
+ 3rd NB survey                    05/06/2023 - 19/06/2023                                   SD3                                           from designation up to 31/05/2023                                     22 out of 39 NBs (~56%)
+ 4th NB survey                    03/07/2023 - 28/07/2023                                   SD4 + MD2                                     from designation up to 30/06/2023                                     39 out of 39 NBs (100%)
+ 5th NB survey                    01/09/2023 - 06/10/2023                                   SD5                                           from designation up to 31/08/2023                                     40 out of 40 NBs (100%)
+ 6th NB survey                    03/11/2023 - 22/12/2023                                   SD6 + MD3 + LD1                               from designation up to 31/10/2023                                     41 out of 41 NBs (100%)
+ 7th NB survey                    08/01/2024 - 05/02/2024                                   SD7                                           from designation up to 31/12/2023                                     45 out of 45 NBs (100%)
+ 8th NB survey                    04/03/2024 - 20/03/2024                                   SD8 + MD4                                     from designation up to 29/02/2024                                     45 out of 45 NBs (100%)
+ 9th NB survey                    02/05/2024 - 21/06/2024                                   SD9                                           from designation up to 30/04/2024                                     48 out of 48 NBs (100%)
+ 10th NB survey                   01/07/2024 - 06/08/2024                                   SD10 + MD5                                    from designation up to 30/06/2024                                     50 out of 50 NBs (100%)
+ 11th NB survey                   02/09/2024 - 17/10/2024                                   SD11                                          from designation up to 31/08/2024                                     50 out of 50 NBs (100%)
+ 12th NB survey                   06/11/2024 – 20/12/2024                                   SD12 + MD6 + LD2 +                            from designation up to 31/10/2024                                     51 out of 51 NBs (100%)
+                                                                                            TE1*
+ 13th NB survey                   21/01/2025 – 27/02/2025                                   SD13 + TE2**                                  from designation up to 31/12/2024                                     51 out of 51 NBs (100%)
+ 14th NB survey                   03/03/2025 – 08/04/2025                                   SD14 + MD7                                    from designation up to 28/02/2025                                     51 out of 51 NBs (100%)
+ 15th NB survey                   05/05/2025 – 23/05/2025                                   SD15                                          from designation up to 30/04/2025                                     51 out of 51 NBs (100%)
+ 16th NB survey                   01/07/2025 – 02/09/2025                                   SD16 + MD8 + LD3                              from designation up to 30/06/2025                                     51 out of 51 NBs (100%)                          19h NB survey results
+ 17th NB survey                   01/10/2025 – 04/11/2025                                   SD17                                          from designation up to 30/08/2025                                     51 out of 51 NBs (100%)                           are presented in this
+                                                                                                                                                                                                                                                                      PowerPoint
+ 18th NB survey                   14/11/2025 – 15/12/2025                                   SD18 + MD9                                    from designation up to 31/10/2025                                     52 out of 52 NBs (100%)                               presentation
+ 19th NB survey                   12/01/2026 – 10/02/2026                                   SD19 + LD4                                    from designation up to 31/12/2025                                     53 out of 53 NBs (100%)
+10   Note: SD = small dataset, MD = medium dataset, LD = large dataset
+     * About the targeted evaluation: Evaluations conducted by the European Commission assess how well a specific policy intervention has performed (or is performing) and whether it is still relevant and justified. Evaluations are a key component of the
+     lifecycle of any policy intervention. For the MDR and IVDR, the Commission has a legal obligation to conduct an evaluation of the Regulations by May 2027 (Article 121 MDR/Article 111 IVDR). The Commission has decided to launch a targeted
+     evaluation of the Regulations in 2024. The 12th and 13th NB survey (conducted in the framework of the ‘Study supporting the monitoring of the availability of medical devices on the EU market’) were used to ask NBs questions that are relevant for the
+     Targeted Evaluation.
+                                                                                                        About
+
+ Dashboard
+• NB survey results are presented in the study-related dashboard
+
+• Available at: Study supporting the monitoring of availability of medical devices on the EU market -
+  European Commission (europa.eu)
+
+• Instructions for use for the dashboard
+
+
+
+
+11
+                                                                                                                                                      About
+          Timeline for the 19th NB survey
+          (conducted in January/February 2026 with requested data from designation up to 31/12/2025)
+
+
+
+   53 notified bodies
+ designated under MDR
+      and/or IVDR
+(data status: 8 January 2026)
+                                                                               2 February
+    12 January                             28 January                             2026
+       2026                                    2026                             extended                    10 February 2026
+    survey sent                          initial deadline                       deadline                      survey closed
+
+
+
+
+                          23 January                        29 January                      February 2026                           February/
+                             2026                              2026                           individual                           March 2026
+                          1st friendly                      2nd friendly                     phone calls                          data validation
+                           reminder                          reminder                        and emails
+
+                                                                                                                                    Final result
+  Note: Out of 53 notified bodies, 34 NBs are designated under the MDR only, 18 NBs are
+                                                                                                                                   53 responses
+  designated under both the MDR and IVDR, and 1 NB is designated under the IVDR only.
+                                                                                                                               (100% response rate)
+
+
+
+       12
+ Response rate for the 19th NB survey                                                                                                             About
+ (conducted in January/February 2026 with requested data from designation up to 31/12/2025)
+
+
+53 out of 53 notified bodies replies received (100% response rate)
+Note: Out of 53 notified bodies, 34 NBs are designated under the MDR only, 18 NBs are designated under both the MDR and IVDR, and 1 NB is
+designated under the IVDR only.
+
+
+
+                                 MD                                                                                  IVD
+                           MDR designated                                                                IVDR designated
+60                                                                             20                  19                                19
+                   52                                52
+                                                                               18
+50
+                                                                               16
+40                                                                             14
+                                                                               12
+30                                                                             10
+                                                                                8
+20
+                                                                                6
+10                                                                              4
+                                                                                2
+0                                                                               0
+       Designated NBs under MDR               Replies received                         Designated NBs under IVDR               Replies received
+
+
+                        100% response rate                                                                    100% response rate
+13
+                                                                                                                               MD
+
+
+
+
+     2. Survey results for medical devices
+
+Note:
+
+•    Thousands separators are represented as dots or blank space (not comma) in the graphs.
+
+•    Datasets:
+
+        Ⓢ The small dataset is a small set of questions asked to notified bodies every two months.
+          Note: From April to July 2023, it was asked monthly.
+          The medium dataset is a set of questions asked to notified bodies every four months concerning the activities they have
+
+        Ⓛ The large dataset contains additional data asked to notified bodies once or twice a year.
+          been performing since their designation.
+
+
+14
+                                                                                           MD
+
+
+
+
+     Small dataset Ⓢ
+
+The small dataset is a small set of questions asked to notified bodies every two months.
+
+From April to July 2023, it was asked monthly.
+
+
+
+
+15
+ MDR applications filed and refused, written                                                                                                                                         MD
+
+                                                                                                                                                                                      Ⓢ
+ agreements signed
+ Number of total certification applications lodged so far (from designation up to
+                                                                                                                                                                        31.101
+                                    31/12/2025)
+
+
+
+     Number of written agreements signed (from designation up to 31/12/2025)                                                                     21.791
+
+
+
+
+ Number of applications refused for MDR (from designation up to 31/12/2025)             944
+
+
+                                                                                    0          5.000        10.000        15.000       20.000        25.000    30.000       35.000
+
+ Notes:
+
+ •   Designated NBs for MD: 52
+
+ •   Applications lodged: This number includes all applications lodged (syn. filed) so far according to MDR Annex VII section 4.3 (from the day when the
+     designation became valid, i.e. one day after publication in the Single Market Compliance Space to the date of the survey up to 31/12/2025), i.e.:
+     applications with issued certificates, applications without decisions on the outcome of the conformity assessment activities, applications that were
+     eventually refused or withdrawn by the manufacturer (including transferred applications), applications lodged for changes of existing MDR certificates.
+     Pre-application activities are not included.
+
+ •   Written agreements signed: This refers to the number of written agreements (contracts) between a NB and a manufacturer signed by both parties.
+
+
+
+16
+   MDR number of QMS / product certificates                                                                                                                                          MD
+
+                                                                                                                                                                                      Ⓢ
+   issued
+                    Number of QMS certificates issued
+                        (total and first time only)
+ 12.000                   11.359
+
+
+ 10.000
+
+
+  8.000                                                                                                     Number of product certificates issued
+                                                                  6.060
+                                                                                                                 (total and first time only)
+  6.000                                                                                     7.000
+                                                                                                                    5.802
+                                                                                            6.000
+  4.000                                                                                     5.000
+                                                                                            4.000                                                           3.199
+                                                                                            3.000
+  2.000
+                                                                                            2.000
+                                                                                            1.000
+      0                                                                                        0
+          Total number of QMS certificates issued Total number of QMS certificates issued             Total number of product certificates   Total number of product certificates
+              for MDR (from designation up to         for MDR (from designation up to               issued for MDR (from designation up to issued for MDR (from designation up to
+                       31/12/2025)                  31/12/2025) - thereof first time only                        31/12/2025)                 31/12/2025) - thereof first time only
+
+Note QMS Certificates: This relates to Annex IX Chapter I or Annex XI Part A                Note PRODUCT Certificates: This relates to Annex IX Chapter II, Annex X or
+according to MDR.                                                                           Annex XI Part B according to MDR.
+
+
+
+
+ 17
+                                                                                                                                                                                                                        MD
+
+Survey comparison – March 2023 to December 2025                                                                                                                                                                              Ⓢ
+
+                                                                                                                                                               31.101*
+                                                                                                                                                                31.863
+                                                                                                                                                              30.871                    S#19: from designation up to 31/12/2025
+                                                                                                                                                           29.439
+                                                                                                                                                           29.410                       S#18: from designation up to 31/10/2025
+                                                                                                                                                         28.594
+                                                                                                                                                       27.830*                          S#17: from designation up to 30/08/2025
+                                                                                                                                                        28.512
+Number of total certification applications lodged incl. no. of applications with                                                                      27.315                            S#16: from designation up to 30/06/2025
+                                                                                                                                                    26.497
+                               issued certificates                                                                                            23.553                                    S#15: from designation up to 30/04/2025
+                                                                                                                                        20.704
+                                                                                                                                     19.368                                             S#14: from designation up to 28/02/2025
+                                                                                                                                  17.941
+                                                                                                                               16.664                                                   S#13: from designation up to 31/12/2024
+                                                                                                                             15.530
+                                                                                                                          14.275                                                        S#12: from designation up to 31/10/2024
+                                                                                                                         13.883
+                                                                                                                     12.125                                                             S#11: from designation up to 31/08/2024
+                                                                                                                                                                                        S#10: from designation up to 30/06/2024
+                                                                                                                                          21.791
+                                                                                                                                         21.426                                         S#9: from designation up to 30/04/2024
+                                                                                                                                        21.003
+                                                                                                                                     19.455                                             S#8: from designation up to 29/02/2024
+                                                                                                                                    19.050
+                                                                                                                                   18.476                                               S#7: from designation up to 31/12/2023
+                                                                                                                                  18.173
+                                                                                                                                 17.729                                                 S#6: from designation up to 31/10/2023
+                                                                                                                              16.395
+                                        Number of written agreements signed                                                 15.363                                                      S#5: from designation up to 30/08/2023
+                                                                                                                        13.646
+                                                                                                                     12.324                                                             S#4: from designation up to 30/06/2023
+                                                                                                                   11.708
+                                                                                                                  11.053                                                                S#3: from designation up to 31/05/2023
+                                                                                                                10.132
+                                                                                                              9.422                                                                     S#2: from designation up to 30/04/2023
+                                                                                                            8.564
+                                                                                                            8.343                                                                       S#1: from designation up to 31/03/2023
+                                                                                                           7.970
+
+                                                                                    0         5.000       10.000       15.000       20.000       25.000       30.000      35.000
+
+     Notes:
+     • S = Survey; # = number
+18   • Survey #19: 52 designated NBs for MD
+     • Surveys #2 and #3 did not reach 100% response rate (#2: ~70%; #3: 56%). In this case, for the NBs that did not respond, data from previous surveys were included in the total for each
+        indicator.
+     • * Change in methodology of counting applications by one NB in survey #13 and by one NB in survey #19, resulting in a decrease of total numbers.
+                                                                                                                                                                                                                         MD
+
+Survey comparison – March 2023 to December 2025                                                                                                                                                                                Ⓢ
+
+                                                                                                                                     944                                             S#19: from designation up to 31/12/2025
+                                                                                                                                    918*                                             S#18: from designation up to 31/10/2025
+                                                                                                                                                       1.157                         S#17: from designation up to 30/08/2025
+                                                                                                                                                    1.115                            S#16: from designation up to 30/06/2025
+                                                                                                                                                 1.058                               S#15: from designation up to 30/04/2025
+                                                                                                                                           995                                       S#14: from designation up to 28/02/2025
+                                                                                                                      743*                                                           S#13: from designation up to 31/12/2024
+                                                                                                                              853                                                    S#12: from designation up to 31/10/2024
+                                                                                                                             842                                                     S#11: from designation up to 31/08/2024
+Number of applications refused for MDR                                                                                       834
+                                                                                                                                                                                     S#10: from designation up to 30/06/2024
+                                                                                                                      746
+                                                                                                                                                                                     S#9: from designation up to 30/04/2024
+                                                                                                           638
+                                                                                                                                                                                     S#8: from designation up to 29/02/2024
+                                                                                                        581
+                                                                                                                                                                                     S#7: from designation up to 31/12/2023
+                                                                                              510
+                                                                                                                                                                                     S#6: from designation up to 31/10/2023
+                                                                                             486
+                                                                                                                                                                                     S#5: from designation up to 30/08/2023
+                                                                                         435
+                                                                                         428                                                                                         S#4: from designation up to 30/06/2023
+
+                                                                                        409                                                                                          S#3: from designation up to 31/05/2023
+                                                                                     354                                                                                             S#2: from designation up to 30/04/2023
+                                                                                                                                                                                     S#1: from designation up to 31/03/2023
+
+                                                     0              200              400              600              800            1.000            1.200            1.400
+
+     Notes:
+     • S = Survey; # = number
+19   • Survey #19: 52 designated NBs for MD
+     • Surveys #2 and #3 did not reach 100% response rate (#2: ~70%; #3: 56%). In this case, for the NBs that did not respond, data from previous surveys were included in the total for each
+         indicator.
+     * Change in methodology of counting refused applications compared to previous surveys by NBs in surveys #13 and #18.
+                                                                                                                                                                                                                                 MD
+   Survey comparison – March 2023 to December 2025
+                                                                                                                                                                                                                                  Ⓢ
+                                                                                                                                                   6.060*
+                                                                                                                                                                 7.069                 S#19: from designation up to 31/12/2025
+                                                                                                                                                     6.262
+                                                                                                                         5.117                                                         S#18: from designation up to 31/10/2025
+                                                                                                                       4.900
+                                                                                                                   4.500                                                               S#17: from designation up to 30/08/2025
+                                                                                                                 4.301
+                                                                                                              4.015                                                                    S#16: from designation up to 30/06/2025
+                                                                                                           3.766
+  Number of QMS certificates (first time only)                                                           3.537                                                                         S#15: from designation up to 30/04/2025
+                                                                                                     3.157
+                                                                                                  2.910                                                                                S#14: from designation up to 28/02/2025
+                                                                                                2.690
+                                                                                             2.433
+                                                                                           2.210                                                                                       S#13: from designation up to 31/12/2024
+                                                                                        1.930*
+                                                                                           2.201                                                                                       S#12: from designation up to 31/10/2024
+                                                                                          2.096
+                                                                                        1.943                                                                                          S#11: from designation up to 31/08/2024
+                                                                                                                                                                                       S#10: from designation up to 30/06/2024
+                                                                                                  3.199*
+                                                                                                      3.493                                                                            S#9: from designation up to 30/04/2024
+                                                                                                     3.392
+                                                                                                   3.243                                                                               S#8: from designation up to 29/02/2024
+                                                                                               2.890
+                                                                                              2.812
+                                                                                           2.494                                                                                       S#7: from designation up to 31/12/2023
+                                                                                         2.317
+                                                                                       2.177                                                                                           S#6: from designation up to 31/10/2023
+Number of product certificates (first time only)                                      2.074
+                                                                                   1.785                                                                                               S#5: from designation up to 30/08/2023
+                                                                                 1.632
+                                                                                1.487                                                                                                  S#4: from designation up to 30/06/2023
+                                                                              1.331
+                                                                                   1.829                                                                                               S#3: from designation up to 31/05/2023
+                                                                             1.207
+                                                                            1.123                                                                                                      S#2: from designation up to 30/04/2023
+                                                                           1.056
+                                                                          967                                                                                                          S#1: from designation up to 31/03/2023
+                                                          0          1.000          2.000         3.000         4.000         5.000          6.000         7.000         8.000
+         S = Survey; # = number
+
+         Notes:
+         • Survey #19: 52 designated NBs for MD;
+         • Surveys #2 and #3 did not reach 100% response rate (#2: ~70%; #3: 56%). In this case, for the NBs that did not respond, data from previous surveys were included in the total for each
+   20       indicator.
+         • Increase from survey #1 to #3; in survey #4, the questionnaire was redesigned, and the question on “total number of certificates issued” (in addition to “first time only”) was included in
+            the small dataset. The redesign of the questionnaire helped the NBs to better assess the number of first-time only certificates. Therefore, the numbers of the previous surveys might be
+            an overestimation.
+         • * Change in methodology of counting by a few NBs compared to previous surveys in survey #4 and #19, resulting in a decrease of total numbers.
+                                                                                            MD
+
+
+
+
+     Large dataset Ⓛ
+
+The large dataset contains additional data asked to notified bodies once or twice a year.
+
+
+
+
+21
+                                                                                                                           MD
+
+                                                                                                                            Ⓛ
+ Number of clients for MDR
+                December 2025
+     Total number of clients for MDR: 13.619*
+              (June 2025: 14.003)
+
+
+
+
+                                                                                                 Number of clients based
+          Number of clients based                                             6575;                   in the EU
+             outside the EU                     7044;                         48%
+                                                52%
+
+
+
+                                                Data of 52 NBs designated under MDR
+22                                              3 NBs: values of the 16th NB survey
+                                                * 1 NB changed methodology in counting clients
+                                                Photo credit EU flag: Flaticon.com
+                                                                                                                                                                                                                                                         MD
+
+                                                                                                                                                                                                                                                              Ⓛ
+ Number of clients for MDR by size of enterprise
+                                                                                                                                                                                                   December 2025
+                                                                                                                                                                                        Total number of clients for MDR: 13.619
+
+
+     3000                                                                                                             2734
+                                                                                                          2448
+     2500                                                                    2282                                                                                                                                                   Clients (if specified):
+     2000                                                                                                                                                                                                                           •   10% large companies
+                                                                                                                                                  1512                                                                                  (EU: 8%, outside EU:
+     1500                                                         1413                                                                                                                                                                  12%)
+                                                                                                                                                                                                                                    •   90% SMEs (EU: 92%;
+     1000                             846                                                                                                                      867
+                                                                                                                                                                                                                                        outside EU: 88%)
+                                                                                                53%                                           47%
+                                                                                                                                                                                            730
+                           472                                                                                                                                                                                                      •   36 NBs (73%) indicated
+      500                                                                                                                                                                                              315
+                                                                                                                                                                                                                                        that more than 90% of
+          0                                                                                                                                                                                                                             their clients are SMEs.
+                               large                                 medium                                     small                                   micro                             not specified
+                                                                                                   EU         outside EU
+
+     Notes:
+     Data of 52 NBs designated under MDR; 14 NBs indicated that the provided data is based on estimations (mainly FTE, as data on turnover is not available to them); 2 NBs indicated that the data does not contain all clients;
+     1 NB indicated that the no. is based on the accepted offers (not clients); 1 NB indicated that EU numbers include Turkey & Norway customers.
+
+     Definitions:
+     • Micro enterprise = an enterprise which employs fewer than 10 persons and whose annual turnover and/or annual balance sheet total does not EUR 10 million
+     • Medium enterprise = an enterprise which employs between 51 and 250 persons, and which have an annual turnover not exceeding EUR 50exceed EUR 2 million
+     • Small enterprise = an enterprise which employs between 10 and 50 persons and whose annual turnover and/or annual balance sheet total does not exceed million, and/or an annual balance sheet total not exceeding EUR 43
+23   million.
+     • Large enterprise = an enterprise larger than a medium enterprise.
+     (Source: Extract of Article 2 of the annex to Recommendation 2003/361/EC)
+                                                       MD
+
+ Does your NB take on new clients for MDR?              Ⓛ
+
+                      No; 4;
+                       8%
+
+
+
+
+                                   Yes; 48; 92%
+
+
+
+
+                 Data of 52 NBs designated under MDR
+
+
+
+
+24
+     To MDR: How many of the clients with                                                                                                                MD
+
+     certificates under the Directives completed the                                                                                                        Ⓛ
+     transfer of all devices intended to be certificated?
+                    December 2025
+         Total number of clients for MDR: 13.619
+
+
+             25                                                                                                       •   22 NBs (42%) indicated that less
+                       22 22                                                                                              than 25% of their clients with
+                                                                                                                          certificates under the Directives
+             20
+                                                                                                                          have completed the transfer to
+                  14                                                   14                                                 MDR of all devices intended to be
+             15                                                                                                           certificated
+ no. of NB
+
+
+
+
+                                        10              9 10                                            9             •   7 NBs (14%) indicated that
+             10                  8 7                                                                                      between 76 and 99% of their
+                                                                                7                           7
+                                                    4                       5                                             clients with certificates under the
+             5                                                                                                  3         Directives have completed the
+                                                                                           1 0 0                          transfer to MDR of all devices
+             0                                                                                                            intended to be certificated
+                  Less than      25-50%             51-75%             76-99%            All (100%)   I don't know.   •   No NB indicated that all clients
+                    25%                                                                                                   have completed the transfer of all
+                                                                                                                          devices intended to be certificated.
+                           31/10/2024 (12th NB survey)           30/06/2025 (16th NB survey)
+                                                                                                                      •   Slight improvement can be
+                           31/12/2025 (19th NB survey)                                                                    observed.
+
+                                12th and 16th NB survey: Data of 50 NBs designated under MDR
+25                              19th NB survey: Data of 52 NBs designated under MDR
+ Which MDA codes are covered                                              MD
+
+ by MDR certificates?                                                      Ⓛ
+                                                 Number of NBs
+                                          indicating devices/categories
+
+
+     I: Codes reflecting the design and
+       intended purpose of the device
+
+           MDA = Active devices
+
+
+
+
+26
+ Which MDN codes are covered                                              MD
+
+ by MDR certificates?                                                      Ⓛ
+                                                 Number of NBs
+                                          indicating devices/categories
+
+
+     I: Codes reflecting the design and
+       intended purpose of the device
+
+        MDN = Non-active devices
+
+
+
+
+27
+ Which MDS codes are covered                                       MD
+
+ by MDR certificates?                                               Ⓛ
+                                          Number of NBs
+                                   indicating devices/categories
+
+
+         II Horizontal codes
+
+     MDS = Devices with specific
+          characteristics
+
+
+
+
+28
+ Which MDT codes are covered                                              MD
+
+ by MDR certificates?                                                      Ⓛ
+                                                 Number of NBs
+                                          indicating devices/categories
+
+
+             II Horizontal codes
+
+       MDT = Devices for which specific
+     technologies or processes are used
+
+
+
+
+29
+Technical documentation (TD) – shifting of                                                                       MD
+
+submission from NBs‘ perspective                                                                                  Ⓛ
+                                                                       Percentage of delayed files
+       Do you experience MFs                                  30
+     requesting the delay of the                                                  24
+                                                              25
+     submission of the technical
+        documentation to be                                   20
+
+
+
+
+                                                 No. of NBs
+                                                                                            15
+             reviewed?                                        15
+     No; 4;
+      8%                                                      10
+                                                                        4                              5
+                                                              5
+                                                              0
+                                                                      < 25%     25-50%    51-75%     > 75%
+
+                                      If yes                  Impact on the schedule of NB's activities
+                                   (48/52 NBs)
+                                                                        2; 4%
+                      Yes;
+                       48;                                                                           Strongly
+                      92%                                                                            impacted
+                                                                                21; 44%              Impacted
+                                                                   25; 52%
+          MDR designated NBs: 52                                                                     No impact
+30
+                                                                                                                    MD
+ Shifting of QMS audits from NBs‘ perspective                                                                        Ⓛ
+       Do you experience MFs                                              Percentage of delayed files
+     requesting the delay of the                              25
+       submission of the QMS                                            21
+        audits that cover the                                 20
+       requirements of MDR?
+                                                              15
+
+
+
+
+                                                 No. of Nbs
+                                                              10                     8
+
+                                                              5                                  2
+         No;                                                                                                   0
+          21;                                                 0
+         40%                                                          < 25%      25-50%      51-75%       > 75%
+
+                                      If yes                       Impact on the schedule of NB's activities
+                          Yes;
+                                   (31/52 NBs)
+                           31;
+                          60%
+                                                                                                        Strongly
+                                                                                  7; 23%                impacted
+                                                                     9; 29%
+                                                                                                        Impacted
+
+       MDR designated NBs: 52                                                   15; 48%                 No impact
+31
+                                                                                                                               IVD
+
+
+
+     3. Survey results for
+     in vitro diagnostic medical devices
+
+Note:
+
+•    Thousands separators are represented as dots or blank space (not comma) in the graphs.
+
+•    Datasets:
+
+        Ⓢ The small dataset is a small set of questions asked to notified bodies every two months.
+          Note: From April to July 2023, it was asked monthly.
+          The medium dataset is a set of questions asked to notified bodies every four months concerning the activities they have
+          been performing since their designation.
+        Ⓛ The large dataset contains additional data asked to notified bodies once a year.
+32
+    IVDR applications filed and refused, written                                                                                                                                                           IVD
+                                                                                                                                                                                                            Ⓢ
+    agreements signed
+Number of total certification applications lodged so far (from designation up to
+                                                                                                                                                                                               3.605
+                                   31/12/2025)
+
+
+
+
+     Number of written agreements signed (from designation up to 31/12/2025)                                                                      1.753
+
+
+
+
+Number of applications refused for IVDR (from designation up to 31/12/2025)                          113
+
+
+
+                                                                                               0           500          1.000         1.500         2.000         2.500        3.000   3.500       4.000
+Notes:
+
+•    Designated NBs for IVD: 19
+
+•    Applications lodged: This number includes all applications lodged (syn. filed) so far according to IVDR Annex VII section 4.3 (from the day when the designation
+     became valid, i.e. one day after publication in the Single Market Compliance Space to the date of the survey up to 31/12/2025), i.e.: applications with issued certificates,
+     applications without decisions on the outcome of the conformity assessment activities, applications that were eventually refused or withdrawn by the manufacturer
+     (including transferred applications), applications lodged for changes of existing MDR certificates. Pre-application activities are not included.
+
+•    Written agreements signed: This refers to the number of written agreements (contracts) between a NB and a manufacturer signed by both parties.
+
+
+
+
+33
+  IVDR Number of QMS / product certificates                                                                                                                                          IVD
+                                                                                                                                                                                      Ⓢ
+  issued
+                                                                                                           Number of product certificates issued
+                    Number of QMS certificates issued                                                           (total and first time only)
+                        (total and first time only)                                       1.400
+                                                                                                                   1.235
+1.200
+                                                                                          1.200
+                          976
+1.000                                                                                     1.000                                                             964
+
+ 800                                                                                       800
+
+ 600                                                             536                       600
+
+ 400                                                                                       400
+
+
+ 200                                                                                       200
+
+
+     0                                                                                       0
+         Total number of QMS certificates issuedTotal number of QMS certificates issued             Total number of product certificates    Total number of product certificates
+             for IVDR (from designation up to       for IVDR (from designation up to              issued for IVDR (from designation up to issued for IVDR (from designation up to
+                       31/12/2025)                31/12/2025) - thereof first time only                         31/12/2025)                  31/12/2025) - thereof first time only
+
+Note QMS Certificates: This relates to Annex IX Chapter I or Annex XI                     Note PRODUCT Certificates: This relates to Annex IX Chapter II or Annex X
+according to IVDR.                                                                        according to IVDR.
+
+
+
+
+34
+                                                                                                                                                                                                                            IVD
+   Survey comparison – March 2023 to December 2025                                                                                                                                                                               Ⓢ
+                                                                                                                                                                     3.605
+                                                                                                                                                                    3.531              S#19: from designation up to 31/12/2025
+                                                                                                                                               3.155
+                                                                                                                                            3.011                                      S#18: from designation up to 31/10/2025
+                                                                                                                                       2.742
+                                                                                                                                   2.532                                               S#17: from designation up to 30/08/2025
+                                                                                                                                2.388
+                                                                                                                               2.341                                                   S#16: from designation up to 30/06/2025
+Number of total certification applications lodged incl. no. of                                                              2.181
+                                                                                                                         2.017                                                         S#15: from designation up to 30/04/2025
+           applications with issued certificates                                                                     1.821
+                                                                                                                  1.694                                                                S#14: from designation up to 28/02/2025
+                                                                                                               1.565
+                                                                                                             1.451
+                                                                                                          1.295                                                                        S#13: from designation up to 31/12/2024
+                                                                                                       1.157
+                                                                                                      1.111                                                                            S#12: from designation up to 31/10/2024
+                                                                                                     1.071
+                                                                                                    1.014                                                                              S#11: from designation up to 31/08/2024
+                                                                                                                                                                                       S#10: from designation up to 30/06/2024
+                                                                                                                1.753
+                                                                                                               1.728                                                                   S#9: from designation up to 30/04/2024
+                                                                                                            1.571
+                                                                                                          1.463                                                                        S#8: from designation up to 29/02/2024
+                                                                                                      1.256
+                                                                                                     1.195
+                                                                                                    1.163                                                                              S#7: from designation up to 31/12/2023
+                                                                                                   1.107
+                                                                                                  1.046                                                                                S#6: from designation up to 31/10/2023
+                         Number of written agreements signed                                     1.004
+                                                                                               913                                                                                     S#5: from designation up to 30/08/2023
+                                                                                              845
+                                                                                             785                                                                                       S#4: from designation up to 30/06/2023
+                                                                                            736
+                                                                                           683                                                                                         S#3: from designation up to 31/05/2023
+                                                                                          609
+                                                                                         571                                                                                           S#2: from designation up to 30/04/2023
+                                                                                        543
+                                                                                        521                                                                                            S#1: from designation up to 31/03/2023
+                                                                        0          500         1.000       1.500        2.000       2.500        3.000        3.500       4.000
+
+S = Survey; # = number
+
+Notes:
+• Designated NBs for IVDs: S#1 to S#5: 10; S#6 to S#11: 12; S#12 to S#13: 13; S#14: 14; S#15: 16, S#16: 17, S#17: 18, S#18 & #19: 19
+• Surveys #2 and #3 did not reach 100% response rate (S#2: ~70%; S#3: 56%). In this case, for the NBs that did not respond, data from previous surveys were included in the total for each indicator.
+35
+                                                                                                                                                                                                                            IVD
+   Survey comparison – March 2023 to December 2025                                                                                                                                                                                 Ⓢ
+                                                                                                                                                                                         S#19: from designation up to 31/12/2025
+                                                                                                                                                                           113
+                                                                                                                                                                                         S#18: from designation up to 31/10/2025
+                                                                                                                                                                          111
+                                                                                                                                                                                         S#17: from designation up to 30/08/2025
+                                                                                                                                                                    106
+                                                                                                                                                                   104                   S#16: from designation up to 30/06/2025
+                                                                                                                                                            97                           S#15: from designation up to 30/04/2025
+                                                                                                                                               84                                        S#14: from designation up to 28/02/2025
+                                                                                                                                   72                                                    S#13: from designation up to 31/12/2024
+                                                                                                                                68*                                                      S#12: from designation up to 31/10/2024
+                                                                                                                                     75                                                  S#11: from designation up to 31/08/2024
+   Number of applications refused for IVDR                                                                                 64
+                                                                                                                                                                                         S#10: from designation up to 30/06/2024
+                                                                                                                  55
+                                                                                                                                                                                         S#9: from designation up to 30/04/2024
+                                                                                                          47
+                                                                                                                                                                                         S#8: from designation up to 29/02/2024
+                                                                                                         45
+                                                                                                        44                                                                               S#7: from designation up to 31/12/2023
+
+                                                                                                      41                                                                                 S#6: from designation up to 31/10/2023
+                                                                                                     40                                                                                  S#5: from designation up to 30/08/2023
+                                                                                            35                                                                                           S#4: from designation up to 30/06/2023
+                                                                                          32                                                                                             S#3: from designation up to 31/05/2023
+                                                                                         30                                                                                              S#2: from designation up to 30/04/2023
+                                                                                                                                                                                         S#1: from designation up to 31/03/2023
+                                                         0                  20                  40                  60                 80                  100                120
+S = Survey; # = number
+Notes:
+• Designated NBs for IVDs: S#1 to S#5: 10; S#6 to S#11: 12; S#12 to S#13: 13; S#14: 14; S#15: 16, S#16:16, S#17: 18, S#18 & #19: 19 (1 NB reporting 97 refused applications)
+• Surveys #2 and #3 did not reach 100% response rate (S#2: ~70%; S#3: 56%). In this case, for the NBs that did not respond, data from previous surveys were included in the total for each indicator.
+• * Change in methodology of counting refused applications compared to previous surveys by NBs in survey #12.
+
+36
+                                                                                                                                                                                                                             IVD
+   Survey comparison – March 2023 to December 2025                                                                                                                                                                                   Ⓢ
+                                                                                                                    536*                                                                   S#19: from designation up to 31/12/2025
+                                                                                                                               655
+                                                                                                                              642
+                                                                                                    450                                                                                    S#18: from designation up to 31/10/2025
+                                                                                                   434
+                                                                                                 408                                                                                       S#17: from designation up to 30/08/2025
+                                                                                                390
+                                                                                              368                                                                                          S#16: from designation up to 30/06/2025
+                                                                                            336
+      Number of QMS certificates (first time only)                                        318
+                                                                                        282                                                                                                S#15: from designation up to 30/04/2025
+                                                                                      252
+                                                                                      244                                                                                                  S#14: from designation up to 28/02/2025
+                                                                                     231
+                                                                                   206                                                                                                     S#13: from designation up to 31/12/2024
+                                                                                  190
+                                                                                  183
+                                                                                 177                                                                                                       S#12: from designation up to 31/10/2024
+                                                                                 169
+                                                                                                                                                                                           S#11: from designation up to 31/08/2024
+                                                                                                                                                         964                               S#10: from designation up to 30/06/2024
+                                                                                                                                                      913
+                                                                                                                                                    876
+                                                                                                                                            788                                            S#9: from designation up to 30/04/2024
+                                                                                                                                 712
+                                                                                                                               678                                                         S#8: from designation up to 29/02/2024
+                                                                                                                            629
+                                                                                                                         580                                                               S#7: from designation up to 31/12/2023
+                                                                                                                   523
+   Number of product certificates (first time only)                                                      460
+                                                                                                      416                                                                                  S#6: from designation up to 31/10/2023
+                                                                                                   371
+                                                                                                  347                                                                                      S#5: from designation up to 30/08/2023
+                                                                                         287
+                                                                                        283                                                                                                S#4: from designation up to 30/06/2023
+                                                                                     235
+                                                                                   202
+                                                                                 177                                                                                                       S#3: from designation up to 31/05/2023
+                                                                                 169
+                                                                                                                                                                                           S#2: from designation up to 30/04/2023
+                                                               0                200                400                600                800               1.000             1.200
+
+S = Survey; # = number
+
+Notes:
+• Designated NBs for IVDs: S#1 to S#5: 10; S#6 to S#11: 12; S#12 to S#13: 13; S#14: 14; S#15: 16, S#16: 17, S#17: 18, S#18 & #19: 19
+• Surveys #2 and #3 did not reach 100% response rate (S#2: ~70%; S#3: 56%). In this case, for the NBs that did not respond, data from previous surveys were included in the total for each indicator.
+• * One NB revised its methodology for counting QMS certificates in survey #19, resulting in a decrease of total numbers.
+
+37
+                                                                                            IVD
+
+
+
+
+     Large dataset Ⓛ
+
+The large dataset contains additional data asked to notified bodies once or twice a year.
+
+
+
+
+38
+                                                                                                                                    IVD
+                                                                                                                                     Ⓛ
+ Number of clients for IVDR
+             December 2025
+     Total number of clients: 1.380
+           (June 2025: 1.073)
+
+
+
+
+                                                                                      619; 45%
+
+     Number of clients based                     761; 55%                                                 Number of clients based
+        outside the EU                                                                                         in the EU
+
+
+
+
+                                                   Notes: Data of 17 NBs (out of 19) designated under IVDR;
+                                      1 NB could not provide the data; 1 NB indicated that they do not have IVDR clients yet
+                                                               Photo credit EU flag: Flaticon.com
+39
+                                                                                                                                                                                                                                                    IVD
+                                                                                                                                                                                                                                                        Ⓛ
+ Number of clients for IVDR by size of enterprise
+                                                                                                                                                                                                               December 2025
+                                                                                                                                                                                                        Total number of clients: 1.380
+
+
+     350                                                                                              323
+                                                                                                                  300
+     300
+                                                                          257                                                                                                                                                   Clients:
+     250
+                                                                                                                                                                                                                                •   14% large companies
+                                                                                                                                                                                                                                    (EU: 9%, outside EU:
+     200
+                                                                                                                                                                                                                                    19%)
+                                  141
+     150                                                      131                                                                                                                                                               •   86% SMEs
+                                                                                                                                                                                                                                    (EU: 91%; outside EU:
+     100
+                       58
+                                                                                               53%                                          47%87
+                                                                                                                                                           48
+                                                                                                                                                                                                                                    81%)
+
+     50                                                                                                                                                                                                                         •   9 NBs (53%) indicated
+                                                                                                                                                                                       20          15                               that more than 90% of
+      0                                                                                                                                                                                                                             their clients are SMEs.
+                           large                                 medium                                    small                                   micro                             not specified
+                                                                                                    EU         outside EU
+      Notes:
+      Data of 17 NBs designated under IVDR; 7 NBs indicated that the provided data is based on estimations (mainly FTE, as data on turnover is not available to them); 1 NB indicated that EU numbers include Turkey & Norway
+      customers;
+
+      *Definitions:
+      • Micro enterprise = an enterprise which employs fewer than 10 persons and whose annual turnover and/or annual balance sheet total does not exceed EUR 2 million
+      • Small enterprise = an enterprise which employs between 10 and 50 persons and whose annual turnover and/or annual balance sheet total does not exceed EUR 10 million
+      • Medium enterprise = an enterprise which employs between 51 and 250 persons, and which have an annual turnover not exceeding EUR 50 million, and/or an annual balance sheet total not exceeding EUR 43 million.
+40    • Large enterprise = an enterprise larger than a medium enterprise.
+      (Source: Extract of Article 2 of the annex to Recommendation 2003/361/EC)
+                                                         IVD
+
+ Does your NB take on new clients for IVDR?               Ⓛ
+
+
+                 No; 2; 11%
+
+
+
+
+                                      Yes; 17; 89%
+
+
+
+
+                  Data of 19 NBs designated under IVDR
+
+41
+     To IVDR: How many of the clients with                IVD
+
+     certificates under the Directive completed the         Ⓛ
+     transfer of all devices intended to be certificated?
+                          December 2025
+                   Total number of clients: 1.380
+
+
+
+                  12                                                                                                                               •   10 NBs (53%) indicated that
+                                   10                                                                                                                  less than 25 % of their
+                  10                                                                                                                                   clients with certificates
+                                                                                                                                                       under the Directive have
+                  8                                                                                                                                    completed the transfer to
+     no. of NBs
+
+
+
+
+                           6 6                                                                                                                         IVDR of all devices intended
+                  6                                                                                                                                    to be certificated
+                                                4                                                                                        4
+                  4                                  3 3                 3 3                                                                 3     •   3 NBs (16%) indicated that >
+                                                                   2                                                                                   50% of their clients have
+                  2                                                                              1                                   1                 completed the transfer.
+                                                                                          0          0           0 0 0                             •   No NB indicated that all
+                  0                                                                                                                                    clients have completed the
+                       Less than 25%            25-50%             51-75%                 76-99%               All (100%)          I don't know.       transfer of all devices
+                                     31/10/2024 (12th NB survey)   30/06/2025 (16th NB survey)       31/12/2025 (19th NB survey)                       intended to be certificated.
+
+                  12th NB survey: Data of 13 NBs designated under IVDR
+                  16th NB survey: Data of 17 NBs designated under IVDR
+                  19th NB survey: Data of 19 NBs designated under IVDR
+42
+ Which IVR codes are covered                                                                                                                                                                                  IVD
+
+ by IVDR certificates?                                                                                                                                                                                             Ⓛ
+                               I: Codes reflecting the design and intended purpose of the device
+                                                               IVR
+     Devices for blood grouping, tissue typing, determination of markers of cancer and non-malignant tumours, human genetic testing, determination of markers of infection/immune status, non-
+     infectious diseases, physiological markers, disorders/impairments (exept human genetic testing) and therapeutic measures, control materials without an assigned quantitative or qualitative value,
+     class A devices in sterile condition
+
+                                                                                                                                        Number of NBs                                                    Number of NBs
+                                                                                                                                 indicating devices/categories                                    indicating devices/categories
+
+
+
+
+43
+ Which IVS codes are covered                                                                     IVD
+
+ by IVDR certificates?                                                                            Ⓛ
+
+                II: Horizontal codes
+                         IVS
+     In vitro diagnostic devices with specific characteristics
+                                                                        Number of NBs
+                                                                 indicating devices/categories
+
+
+
+
+44
+ Which IVT codes are covered                                                    IVD
+
+ by IVDR certificates?                                                           Ⓛ
+
+         II: Horizontal codes
+                  IVT
+            In vitro diagnostic devices
+     for which specific technologies are used
+                                                       Number of NBs
+                                                indicating devices/categories
+
+
+
+
+45
+ Which IVP codes are covered                                                              IVD
+ by IVDR certificates?                                                                     Ⓛ
+
+              II: Horizontal codes                               Number of NBs
+                       IVP                                indicating devices/categories
+
+                In vitro diagnostic devices
+     which require specific knowledge in examination
+     procedures for the purpose of product verification
+
+
+
+
+46
+ Which IVD codes are covered                                                                    IVD
+
+ by IVDR certificates?                                                                           Ⓛ
+
+                II: Horizontal codes
+                         IVD
+       In vitro diagnostic devices which require specific              Number of NBs
+                                                                indicating devices/categories
+     knowledge in laboratory and clinical disciplines for the
+                 purpose of product verification
+
+
+
+
+47
+Technical documentation (TD) – shifting of                                                                        IVD
+submission from NBs‘ perspective                                                                                    Ⓛ
+                                                                         Percentage of delayed TD
+     Do you experience MFs                                   8
+                                                                                 7
+     requesting the delay of                                 7
+      the submission of the                                  6
+                                                                     5
+      TD to be reviewed (in                                  5
+
+
+
+
+                                                No. of NBs
+                                                             4
+     comparison to possible
+                                                             3
+       timelines previously
+                                                             2
+             agreed)?                                                                        1               1
+                                                             1
+                                                             0
+                                                                  < 25%       25-50%      51-75%       > 75%
+         No; 5;
+                                     If yes
+         26%                      (14/19 NBs)                    Impact on the schedule of NB's activities
+                                                                              1; 7%
+                    Yes;
+                     14;                                                                              Strongly
+                    74%                                             3; 21%                            impacted
+                                                                                                      Impacted
+
+        IVDR designated NBs: 19                                                10; 72%                No impact
+
+48
+                                                                                                          IVD
+ Shifting of QMS audits from NBs‘ perspective                                                               Ⓛ
+     Do you experience MFs                                     Percentage of delayed QMS audits
+     requesting the delay of                               7
+                                                                  6
+      the submission of the                                6
+     QMS audits that cover                                 5
+       the requirements of
+
+
+
+
+                                              No. of NBs
+                                                           4
+              MDR?                                         3
+                                                           2
+                                                                              1
+                                                           1
+                                                                                       0          0
+                       Yes;                                0
+                        7;          If yes                      < 25%     25-50%    51-75%     > 75%
+                       37%       (7/19 NBs)
+                                                           Impact on the schedule of NB's activities
+           No;                                                        0; 0%
+            12;
+           63%
+                                                                 1; 14%                       Strongly
+                                                                                              impacted
+                                                                                              Impacted
+       IVDR designated NBs: 19
+                                                                          6; 86%              No impact
+
+49
+                                                                                                                               IVD
+
+                                                                                                                               MD
+
+
+
+     4. Survey results regarding NB staff
+
+Note:
+
+•    Thousands separators are represented as dots or blank space (not comma) in the graphs.
+
+•    Datasets:
+
+        Ⓢ The small dataset is a small set of questions (6 indicators) asked to notified bodies every two months.
+          Note: From April to July 2023, it was asked monthly.
+          The medium dataset is a set of questions asked to notified bodies every four months concerning the activities they have
+          been performing since their designation.
+        Ⓛ The large dataset contains additional data asked to notified bodies once a year.
+50
+                                                                                                                                                                                                                        MD
+            Staff: Number of people employed by NBs in the field of
+                                                                                                                                                                                                                        IVD
+            medical devices (MDR & IVDR)                                                                           Note: Out of 53 notified bodies, 34 NBs are designated under the
+
+
+
+                                                                                                                                                                                                                             Ⓛ
+                                                                                                                   MDR only, 18 NBs are designated under both the MDR and IVDR,
+                                                                                                                   and 1 NB is designated under the IVDR only.
+
+
+             December 2025
+                                                                                    MDR and
+                                                                                            Staff working on …
+       Total number of FTEs with                                                       IVDR
+         conformity assessment                                                          19%
+           activities and within
+     administrative and supporting
+             activities: 6.198                                                                                                                                                   Notes:
+            (internal staff and                                                     IVDR                                                                                         • Data status: 31/12/2025
+                                                                                     only                                                                                        • By employee type
+          external contractors;                                                      7%                                                                                          • Counted in Full Time Equivalents (FTE)*
+      - 1% compared to 30/06/25)
+                                                                                                                    MDR
+      - Thereof number of personnel with                                                                            only
+     relevant clinical expertise: 854 FTEs                                                                          74%
+                                                                                                                                 Note: n = 5.671 FTEs
+
+
+
+
+ Employees within conformity assessment activities:                                                    Employees within administrative and supporting activities (in relation to
+ 4.897 FTE (+0,2% compared to 30/06/25)                                                                Regulations): 1.301 (FTE; -7% compared to 30/06/2025)
+      • Internal: 3.765 FTEs (+4%)                                                                         • Internal: 1.274 FTEs (-3%)
+      • External contractors: 1.132 FTEs (-11%)                                                            • External contractors: 27 FTEs (-67%)
+
+Employees within the conformity assessment activities is the personnel referred to in Sections from 3.2.3 to 3.2.7 of Annex VII MDR/IVDR in addition to the personnel referred to in Section 4.4, second paragraph, of Annex VII
+MDR/IVDR ([…individual responsible for ensuring that the assessment of that application is conducted in accordance with the relevant procedures and for ensuring that the appropriate resources including personnel are
+utilised for each of the tasks of the assessment…].
+Other roles would fit under employees within “administrative and supporting activities”, including e.g. commercial operations team, marketing team, sales team, training team etc.
+Data of 53 NBs;
+*Approximation of FTEs as some experts work part-time
+
+         51
+                                                                                             MD
+     5. Medical device single audit
+                                                                                         Ⓛ
+                                                                                             IVD
+
+     program (MDSAP) and
+     monitoring conformity
+     assessment activities
+
+The large dataset contains additional data asked to notified bodies once/twice a year.
+
+
+
+
+52
+Q17
+                                                                                                                             MD
+           Is your organization or a sister company a Medical Device
+           Single Audit Program (MDSAP) auditing organisation?                                                               IVD
+
+
+
+                 MDSAP auditing organisation
+
+
+                                                                      1620 MDR certificates and
+                                                                         226 IVDR certificates
+                                                                    have already been issued on the
+                                                                    basis of the MDSAP/MDR-IVDR
+                                           Yes; 17; 32%                      combined audit
+                                                                  Notes:
+                                                                  •   MDR: Data from 17 NBs (thereof 4 NBs indicated „0“)
+                                                                  •   IVDR: Data from 10 NBs (thereof 5 NBs indicated „0“)
+
+               No; 36; 68%
+
+
+
+
+                Data of 53 NBs designated under MDR and/or IVDR
+
+      53
+Q18
+                                                                                                                         MD
+      System for monitoring the conformity assessment
+                                                                                                                         IVD
+      activities that can provide data on certification timelines
+                    Do you have such a system?
+                                                                               The monitoring system is
+
+                                                                                                               ... part or
+                                                                                                          integrated into the
+                                                             If yes:                                          Enterprise
+                                                                                                              Resource
+                                                  Yes; 17;                                                Planning system.;
+                                                   32%                                                              5;
+                                                                       ... a standalone                            29%
+                                                                            system.;
+                                                                               12;
+                                                                              71%
+                   No; 36;
+                    68%
+
+
+
+
+           Data of 53 NBs designated under MDR and/or IVDR
+
+      54
+Q19
+                                                                                                                       MD
+      System for monitoring the conformity assessment
+                                                                                                                       IVD
+      activities that can provide data on certification costs
+                    Do you have such a system?
+
+
+                                                                             The monitoring system is    ... part or
+                                                                                                        integrated
+                                                                                                          into the
+                                                                                                        Enterprise
+                                               Yes; 16;                                                  Resource
+                                                30%                                                      Planning
+                                                             If yes:                                    system.; 5;
+                                                                                                             31%
+
+                                                                           ... a
+                                                                       standalone
+               No; 37;                                                 system.; 11;
+                70%                                                        69%
+
+
+
+
+           Data of 53 NBs designated under MDR and/or IVDR
+      55
+       Thank you
+       Contact for questions: medical.devices@goeg.at
+       Austrian National Public Health Institute/ Gesundheit Österreich (GÖG)
+
+
+
+
+© European Union 2026
+
+Unless otherwise noted the reuse of this presentation is authorised under the CC BY 4.0 license. For any use or reproduction of elements that are
+not owned by the EU, permission may need to be sought directly from the respective right holders.
+
+ 56
+

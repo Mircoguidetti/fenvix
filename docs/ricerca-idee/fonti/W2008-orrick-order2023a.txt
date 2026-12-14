@@ -1,0 +1,306 @@
+URL: https://www.orrick.com/en/Insights/2024/04/FERC-Order-No-2023-A-Provides-Further-Guidance-on-Interconnection-Queue-Reforms
+Scaricata: 2026-12-14 02:11 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+FERC Order No. 2023-A Provides Further Guidance on Interconnection Queue Reforms, Extends Compliance Deadline
+Toggle navigation
+People
+Practices
+Insights
+Insights
+Technology & Innovation
+Orrick Tech Studio
+Energy & Infrastructure
+Finance
+Life Sciences & HealthTech
+Litigation & IP
+Strategic Advisory & Government Enforcement (SAGE)
+All Insights
+Featured
+Tariff Watch
+AI Law Center
+Online Safety Law Center
+Life Sciences Venture Capital Quarterly Report
+Channels
+Podcasts
+Events
+Careers
+About
+About
+About Us
+News
+Locations
+Innovation
+AI Adoption @Orrick
+Alumni
+Our Culture
+Veterans' Legal Career Fair
+Pro Bono
+Inclusion & Belonging
+Responsible Business @Orrick
+Orrick Tech Studio
+People
+Practices
+Insights
+Careers
+About
+Orrick Tech Studio
+Technology & Innovation
+Energy & Infrastructure
+Finance
+Life Sciences & HealthTech
+Orrick.com
+People
+Orrick.com
+Practices
+Orrick.com
+Insights
+Insights
+Technology & Innovation
+Orrick Tech Studio
+Energy & Infrastructure
+Finance
+Life Sciences & HealthTech
+Litigation & IP
+Strategic Advisory & Government Enforcement (SAGE)
+All Insights
+Featured
+Tariff Watch
+AI Law Center
+Online Safety Law Center
+Life Sciences Venture Capital Quarterly Report
+Channels
+Podcasts
+Events
+Orrick.com
+Careers
+Orrick.com
+About
+About
+About Us
+News
+Locations
+Innovation
+AI Adoption @Orrick
+Alumni
+Our Culture
+Veterans' Legal Career Fair
+Pro Bono
+Inclusion & Belonging
+Responsible Business @Orrick
+Orrick.com
+Orrick Tech Studio
+Orrick.com
+Orrick.com
+Technology & Innovation
+Orrick.com
+Energy & Infrastructure
+Orrick.com
+Finance
+Orrick.com
+Life Sciences & HealthTech
+Technology & Innovation
+Energy & Infrastructure
+Finance
+Life Sciences & HealthTech
+Search entire site
+Submit
+Search entire site
+Home
+Insights
+FERC Order No 2023 A Provides Further Guidance on Interconnection Queue Reforms
+Facebook
+Twitter
+Linkedin
+FERC Order No 2023 A Provides Further Guidance on Interconnection Queue Reforms
+11 minute read        | April.10.2024
+As part of its continuing efforts to streamline the generator interconnection process and address the nationwide backlog of interconnection requests, the Federal Energy Regulatory Commission (FERC) has responded to requests for rehearing and clarification of its final rule on interconnection process reforms in
+Order No. 2023
+.
+In Order No. 2023-A, issued March 21, FERC reaffirms that reforms are needed and upholds the bulk of Order No. 2023. Notably, Order No. 2023-A maintains readiness and site control requirements, elimination of the reasonable efforts standard, and the penalty structures for withdrawal of an interconnection request and delay in issuing an interconnection study.
+In addition, FERC made some clarifications in Order No. 2023-A that provide additional flexibility to interconnection customers, such as additional acceptable forms of financial security and the scope of upgrades subject to the option to build.
+Given some of the confusion raised in requests for rehearing regarding implementation of some more complex reforms, such as the withdrawal penalty structure, transmission providers may need to revisit their compliance proposals in light of the additional guidance provided in Order No. 2023-A.
+FERC issued Order No. 2023-A just two weeks before the April 3 deadline for transmission providers to submit Order No. 2023 compliance proposals. FERC has extended the compliance filing deadline to 30 days after the date Order No. 2023-A is published in the Federal Register, which as of the date of this alert, has not yet occurred.
+FERC Order No. 2023-A: 4 Things to Know
+There is no presumption of compliance.
+The new order maintains a “first-ready, first-served” approach.
+Order No. 2023-A clarified some FERC directives on queue processing.
+FERC upheld providing increased flexibility for technological advancements.
+In More Detail
+1. There is no presumption of compliance.
+Even before FERC issued Order No. 2023, some transmission providers had implemented cluster study processes, an element now required under Order No. ;2023.
+In Order No. 2023-A, FERC clarified that all transmission providers, including those with existing cluster study processes, must evaluate and modify their current
+pro forma
+interconnection procedures and agreements to comply with Order No. 2023.
+However, transmission providers that have already adopted a cluster study process or are undergoing a transition to a cluster study process are not required to implement the transition process laid out in Order No. 2023. This clarification should resolve some concerns of overlapping reforms being implemented within the transition period.
+FERC also clarified that transmission providers are still required to adopt the increased readiness and site control requirements established in Order No. 2023.
+With respect to transmission providers that have already adopted queue reforms, such as PJM, FERC clarified that transmission providers will be expected to explain variances on compliance and provide an “item-by-item justification” for deviations from the
+pro forma
+generator interconnection procedures and agreements.
+2. The new order maintains a “first-ready, first-served” approach.
+In Order No. 2023-A, FERC upheld its directive to replace the sequential interconnection process, which determines queue priority based on the date of the interconnection requests, with a “first-ready, first-served” approach, which prioritizes interconnection requests for customers that meet project development milestones.
+Expanded Rights for Customers to Use Option to Build
+With respect to the definitions of stand-alone network upgrades in the
+pro forma
+Large Generator Interconnection Procedures (LGIP) and the option-to-build section of the
+pro forma
+Large Generator Interconnection Agreement (LGIA), FERC set aside Order No. 2023 and revised the definitions. This will allow interconnection customers to exercise the option to build whether the stand-alone network upgrade is attributable to a single interconnection customer or a network upgrade shared by multiple interconnection customers.
+Expanded Financial Security Options
+FERC decided to allow additional forms of financial security that are reasonably acceptable to the transmission provider for the commercial readiness deposit and study deposits to ensure that interconnection customers do not face unjust and unreasonable or unduly discriminatory hurdles to the interconnection process. FERC found that acceptable forms should include cash, an irrevocable letter of credit and surety bonds.
+Increased Study Deposits
+In Order No. 2023, FERC adopted the below study deposit framework.  It required transmission providers to collect the study deposit once upon entry into the cluster. Given that interconnection customers developing small generating facilities and requesting Network Resource Interconnection Service (NRIS) submit their interconnection requests under the LGIP, FERC clarified that study deposits required for such small generator interconnection (
+i.e.
+, for projects with generating or storage capacities that do not exceed 20 MW) will be equal to those required for large generators that do not exceed 80 MW, as reflected in the table below. FERC also clarified that the $5,000 application fee is nonrefundable.
+Order No. 2023
+Order No. 2023-A
+Size of Proposed Generating Facility
+Amount of Deposit
+Size of Proposed Generating Facility
+Amount of Deposit
+> 20 MW < 80 MW
+$35,000 + $1,000/MW
+< 80 MW
+$35,000 + $1,000/MW
+> 80 MW < 200 MW
+$150,000
+> 80 MW < 200 MW
+$150,000
+> 200 MW
+$250,000
+> 200 MW
+$250,000
+FERC Clarifies Withdrawal Penalties
+In Order No. 2023, FERC adopted withdrawal penalties as part of its strategy to address backlogged interconnection queues caused in part by speculative interconnection requests. In Order No. 2023-A, FERC affirmed that withdrawal penalties assessed to interconnection customers withdrawing from the interconnection queue will decrease the risk of large cost shifts. In addition, FERC clarified that withdrawal penalties cannot exceed the dollar amount collected from interconnection customers. FERC also clarified that withdrawal penalties will not be assessed if the withdrawal does not have a material impact on any interconnection request in the same cluster (materiality determined by transmission provider).
+3. Order No. 2023-A clarified some FERC directives on queue processing.
+Order No. 2023 included reforms to address speculative interconnection requests by imposing more stringent requirements on interconnection customers seeking to enter and remain in the interconnection queue. It also included reforms intended to increase the speed of interconnection queue processing. These reforms included heightened standards for transmission providers to improve the efficiency of interconnection studies and ensure that interconnection customers can interconnect in a timely manner. In Order No. 2023-A, FERC clarified some of its directives with respect to queue processing, as outlined below.
+Elimination of Reasonable Efforts Standard
+Prior to Order No. 2023, transmission providers were only required to use “reasonable efforts” to complete interconnection studies on time. In Order No. 2023, FERC eliminated the reasonable efforts standard and replaced it with firm study deadlines to address the unjust and unreasonable rates resulting from interconnection queue delays and backlogs.
+In Order No. 2023-A, FERC upheld its finding that eliminating the reasonable efforts standard and replacing it with firm study deadlines is warranted. FERC reiterated that while the record reflects that the reasonable efforts standard fails to ensure that transmission providers take adequate steps to ensure study timeliness, the reasonable efforts standard is not the only factor behind delayed interconnection studies.
+Because there were previously no explicit consequences in the
+pro forma
+LGIP for transmission providers that failed to meet study deadlines, and transmission providers had limited incentive to perform interconnection studies in a timely manner and significant discretion to extend their own deadlines, elimination of the reasonable efforts standard and penalty structure (discussed below) is likely to result in a change of pace in study processing. At a minimum, interconnection customers will have more certainty as to when to expect study results.
+Study Deadlines and Delay Penalties
+In Order No. 2023, FERC adopted a 150-calendar day cluster study deadline for performing the stability analyses, power flow analyses and short circuit analyses required in the cluster study process. FERC explained that the 150-day calendar day period balanced the need for transmission providers to have sufficient time to perform cluster studies while providing certainty about the timeline for the interconnection process and ensuring that cluster studies progress in a timely manner. FERC affirmed that the 150-day time frame for completion of cluster studies adopted in Order No. 2023 is just and reasonable. While FERC acknowledged that conducting a cluster study of many interconnection requests may be more complex than studying a single interconnection request on a serial basis, the 150-day time frame is designed to take into account the full package of reforms aimed at improving efficiency of the study process and strikes a reasonable balance of competing interests.
+FERC rejected arguments on rehearing and affirmed its finding that the study delay penalty and appeal structure adopted in Order No. 2023 is just and reasonable. FERC clarified, however, that penalties for delayed studies apply on a per-study basis, per business day that the study is delayed past the tariff-specific deadline, rather than per interconnection customer. As noted in Order No. 2023, delays of cluster studies beyond the tariff-specified deadline will incur a penalty of $1,000 per business day, delays of cluster restudies beyond the tariff-specified deadline will incur a penalty of $2,000 per business day, delays of affected system studies beyond the tariff-specified deadline will incur a penalty of $2,000 per business day, and delays of facilities studies beyond the tariff-specified deadline will incur a penalty of $2,500 per business day.
+FERC clarified that its four-prong waiver analysis will not be the relevant standard in the penalty appeals process. The Commission has granted request for waivers where the applicant acted in good faith and the waiver:
+Is limited in scope.
+Addresses a concrete problem.
+Does not have undesirable consequences, such as harming third parties.
+Instead of that standard, the Commission will evaluate whether good cause exists to grant relief from the study delay penalty and will issue an order granting or denying relief.
+Affected Systems Study Deadlines
+Sometimes, interconnection to a transmission provider’s transmission system triggers the need for upgrades on affected neighboring transmission systems. In Order No. 2023, FERC adopted penalties for transmission providers that delayed preparing affected system studies. In Order No. 2023-A, FERC established deadlines for determining that an affected system study will be needed and when the cost estimate and schedule must be provided. FERC clarified that the affected system transmission provider is required to respond in writing within 20 business days of receipt of the initial notice from the host transmission provider that interconnection requests may impact the affected system transmission provider’s transmission system. From the point of written notification of intent to conduct the affected system study, the affected transmission system transmission provider then has 15 business days to share a nonbinding good-faith estimate of the cost and schedule to complete the affected system study.
+4. FERC upheld providing increased flexibility for technological advancements.
+Colocated Generating Facilities Behind a Single Point of Interconnection
+Developers have long sought to colocate multiple generating facilities behind a single point of interconnection but faced barriers to interconnection under prior interconnection procedures. To accommodate these configurations and to reduce requests in the queue and costs for interconnection customers, FERC adopted reforms in Order No. 2023 to require transmission providers to allow more than one generating facility to colocate on a shared site behind a single point of interconnection and share a single interconnection request.
+On rehearing, transmission providers raised conflict concerns and management challenges, such as when one of multiple interconnection customers withdraw from a single interconnection request. FERC rejected such arguments, stating that transmission providers can address such instances using the existing withdrawal and material modification procedures of the LGIP.
+FERC declined to limit colocated resources sharing an interconnection request to a single interconnection customer. Rather, FERC upheld the requirement in Order No. 2023 that transmission providers must allow more than one generating facility to colocate on a shared site behind a single point of interconnection and share a single interconnection request. Colocated generating facilities can be owned by a single interconnection customer with multiple generating facilities sharing a site, or by multiple interconnection customers that enter into a shared facilities agreement addressing, among other things, shared land rights.
+Storage Operating Assumptions
+With respect to energy storage resources, FERC affirmed that transmission providers are required, upon request of the interconnection customer, to study the proposed charging behavior of energy storage resources. FERC clarified that this requirement does not necessitate transmission providers to develop new base cases for interconnecting storage resources. Rather, the reform requires transmission providers to reflect whether a storage resource will or will not charge in any studies of peak load conditions in the interconnection process.
+What’s Next?
+Even though FERC extended the deadline to submit Order No. 2023 compliance proposals, it is likely that transmission providers will begin filing compliance proposals in the coming weeks. In light of some of the clarifications, and the Commission’s declaration of “no presumption of compliance,” transmission providers that have already prepared or submitted reforms may want to consider additional adjustments.
+While some entities have already submitted interconnection reforms or have adopted cluster study processes, given the Commission’s expectation that all entities will evaluate and modify their current
+pro forma
+interconnection procedures and agreements to comply with Order No. 2023, we can expect further modifications to those preexisting processes in addition to initial compliance proposals in the coming weeks.
+Authors
+A. Cory Lankford
+Partner, Energy & Infrastructure, Infrastructure
+Washington, D.C.
+D
++1 202 339 8620
+E
+[email protected]
+See my bio
+D:
++1 202 339 8620
+E:
+[email protected]
+Practice:
+Energy & Infrastructure
+Infrastructure
+vCard
+See full bio
+A. Cory Lankford
+Partner
+Washington, D.C.
+Recognized by
+Chambers USA, Legal 500
+, and
+Best Lawyers
+, clients praise his sophisticated regulatory expertise and ability to navigate complex challenges.
+Cory's practice focuses on advising  developers of renewable energy and battery storage projects, electric utilities, financial institutions, and corporations pursuing renewable energy goals.  He advises clients on their rights and responsibilities under the Federal Power Act, the Public Utility Regulatory Policies Act, and the Public Utility Holding Company Act.  In addition, he frequently represents clients in proceedings before FERC to obtain and maintain authorization to sell energy, capacity and ancillary services at negotiated or market-based rates and to purchase and sell direct or indirect ownership interests in energy projects.  Drawing from his broad energy regulatory experience, Cory also helps clients develop and implement compliance programs for FERC and North American Electric Reliability Corporation (NERC) requirements .
+Before joining Orrick, Cory served in FERC's Office of the General Counsel, where he led numerous multidisciplinary teams in developing Commission orders addressing Regional Transmission Organizations, open access requirements, transmission, generator interconnection and qualifying facility certification.  His notable achievements include providing legal counsel on rulemakings to revise FERC's
+pro forma
+Open Access Transmission Tariff and in evaluating mandatory reliability standards proposed by NERC and its regional entities.  Cory also collaborated with staff at the U.S. Department of Energy to create the National Action Plan on Demand Response and its Implementation Proposal to Congress.
+Kayla Grant
+Senior Associate, Energy & Infrastructure, Renewable Energy
+Washington, D.C.
+D
++1 202 339 8619
+E
+[email protected]
+See my bio
+D:
++1 202 339 8619
+E:
+[email protected]
+Practice:
+Energy & Infrastructure
+Renewable Energy
+Power
+vCard
+See full bio
+Kayla Grant
+Senior Associate
+Washington, D.C.
+Kayla draws on her prior experience as an attorney in the Office of Administrative Judges and Dispute Resolution at the Federal Energy Regulatory Commission (FERC) to advise clients on FERC litigation, policy, and procedure. Kayla has extensive knowledge in issues arising under the Federal Power Act, the Public Utility Holding Company Act of 2005, Public Utility Regulatory Policies Act, and the Natural Gas Act. She also represents LNG developers and natural gas pipeline companies in all aspects of FERC authorization and certificate matters. Kayla also helps clients navigate FERC-regulated wholesale energy, capacity, and ancillary services markets.
+Kayla is recognized as an Associate to Watch by
+Chambers USA Nationwide
+(2025), where clients describe her as "a real asset" and that her "knowledge of FERC related matters has been very beneficial."
+Related Areas
+Power
+Renewable Energy
+Energy & Infrastructure
+Linkedin
+YouTube
+Twitter
+Facebook
+Instagram
+Search entire site
+Legal Notices
+Privacy Notice
+Cookie Notice
+Attorney Advertising
+Secure Login
+© 2026 Orrick, Herrington & Sutcliffe LLP. All rights reserved.
+Austin
+Beijing
+Boston
+Brussels
+Charlotte
+Chicago
+Düsseldorf
+Houston
+London
+Los Angeles
+Miami
+Milan
+Munich
+New York
+Orange County
+Paris
+Portland
+Rome
+Sacramento
+San Francisco
+Santa Monica
+Seattle
+Silicon Valley
+Singapore
+Tokyo
+Washington, D.C.
+Wheeling, W.V. (GOIC)
+Please read before sending e-mail.
+Please do not include any confidential, secret or otherwise sensitive information concerning any potential or actual legal matter in this e-mail message. Unsolicited e-mails do not create an attorney-client relationship and confidential or secret information included in such e-mails cannot be protected from disclosure. Orrick does not have a duty or a legal obligation to keep confidential any information that you provide to us. Also, please note that our attorneys do not seek to practice law in any jurisdiction in which they are not properly authorized to do so.
+By clicking "OK" below, you understand and agree that Orrick will have no duty to keep confidential any information you provide.
+OK
+Cancel

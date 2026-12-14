@@ -1,0 +1,344 @@
+URL: https://www.techtarget.com/it-infrastructure/news/366638851/Cloud-infrastructure-suffers-AI-growing-pains
+Scaricata: 2026-12-14 02:11 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cloud infrastructure suffers AI growing pains | TechTarget
+Skip to main content
+CONTINUE TO SITE ➞
+Informa TechTarget
+|
+Channel Dive
+CIO Dive
+Computer Weekly
+Dark Reading
+InformationWeek
+Explore our brands
+An Informa TechTarget Publication
+Infrastructure
+AI
+Models, agentic systems & emerging tech
+CIO
+Strategy, leadership & enterprise architecture
+Cybersecurity
+Threat detection, incident response & SecOps
+Data
+Management, governance, resilience & analytics
+Infrastructure
+Data center, storage, network, cloud & app dev
+Topics
+Expert Advice
+Opinion
+Partners
+Webinars
+Sign up
+Sign up
+Search
+Searching our publications…
+People also ask
+Loading questions...
+Application Architecture
+Cloud Computing
+Data Center
+IT Operations
+Networking
+Storage
+Infrastructure
+AI
+Models, agentic systems & emerging tech
+CIO
+Strategy, leadership & enterprise architecture
+Cybersecurity
+Threat detection, incident response & SecOps
+Data
+Management, governance, resilience & analytics
+Infrastructure
+Data center, storage, network, cloud & app dev
+Application Architecture
+Cloud Computing
+Data Center
+IT Operations
+Networking
+Storage
+An article from
+Cloud infrastructure suffers AI growing pains
+Will $5 trillion in AI infrastructure investment be enough? Cloud providers facing that question must also yield a return, prompting questions about pricing hikes for users.
+Published Feb. 6, 2026
+Beth Pariseau
+Lead Editor, Infrastructure News
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+Add us on Google
+Cloud infrastructure providers are making massive investments in AI to meet seemingly insatiable demand, and some have recently raised prices quietly for some services -- will the continued spending spree mean more of the same?
+That was the question some industry watchers were asking this week as Oracle unveiled a plan to finance its
+$300 billion deal with OpenAI
+through a
+$50 billion combination
+of stock sales and debt, while Google execs pledged to double the company's
+capital spending
+to compete in the AI race. These efforts are part of an estimated
+$5 trillion
+in investment J.P. Morgan research expects to be invested globally in AI infrastructure, data centers and power systems by 2030.
+Meanwhile, leaders at enterprise IT vendors and frontier AI companies are wondering aloud whether even that will be enough.
+"People are underestimating the capacity that's going to be needed, even now," said Jeetu Patel, president and chief product officer at Cisco, during an onstage discussion with OpenAI CEO Sam Altman at
+Cisco's AI Summit
+Feb 3. Patel cited the $5 trillion JP Morgan estimate.
+“Maybe, if that really gets spent quickly, that will be enough," Altman replied.
+Patel expressed doubt about that during his introductory remarks at the summit.
+"We just don't have enough power, compute and network bandwidth now, memory [and] data center shells to go out and satiate the needs of AI," he said.
+The current
+pace of AI infrastructure development
+also isn't enough for Amin Vahdat, senior vice president and chief technologist for AI infrastructure at Google. He said during a separate onstage discussion with Patel that enterprise hardware refresh cycles are too slow to keep up with AI's true capabilities -- and are likely to remain that way.
+"If we could only cut down the lead time of hardware design to delivery by a factor of 10 right now, from the time we say, 'Hey, here's an amazing new piece of hardware,' to the time where we have it at scale in the data center, " Vahdat said. "If we could, in a 10-year period, get that down to, let's say, three months … I don't know how to do it. I don't know if anybody does, but if we could get down to three months, from an efficiency, capability and change-the-world perspective, it would be a radically different place."
+Instead, cloud providers such as AWS are not only adding more
+data center space, power and cooling
+to accommodate the latest AI infrastructure hardware, but also maintaining previous generations of hardware for long periods.
+“We actually are completely sold out of and have never retired an
+A100 server
+," said Matt Garman, CEO of AWS, during another onstage discussion at the summit. "Part of where the [AI chip] industry today is getting so much efficiency gain … is [by] reducing the
+floating-point accuracy
+."
+Thus, some customers with high-performance computing workloads can't move to newer generations of Nvidia chips, such as
+Blackwell
+, because their calculations aren't as precise, Garman said.
+"A lot of the world, actually, and some of the old applications rely on that level of precision," he said.
+Garman also predicted that investment in lower-cost AWS Trainium chips will help boost AWS margins and lead to lower customer prices long-term.
+Jeetu Patel, president and chief product officer at Cisco, leads a fireside chat with AWS CEO Matt Garman during Cisco AI Summit.
+'All that spend absolutely puts pressure on margins'
+For some industry observers, however, it's impossible for the scale of vendors' investments not to affect how much they charge for services, at least in the short term.
+That trend we've seen over the last few years of declining prices for cloud services could well be at an end.
+Jim Frey
+Analyst, Omdia
+"Demand is outstripping supply for data center and compute capacity, which is driving massive investments into all supporting technology and systems, and all that spend absolutely puts pressure on margins," said Jim Frey, an analyst at Omdia, a division of Informa TechTarget.  "When demand outstrips supply, prices naturally rise. … We are seeing basic economics at play here."
+The takeaway for IT buyers is to prepare for potential cost increases in cloud infrastructure, Frey said. Enterprises also face rising costs for
+flash data storage
+due to overwhelming AI infrastructure demand in 2026.
+"That trend we've seen over the last few years of declining prices for cloud services could well be at an end, at least while this big wave of buildouts to support AI takes place," Frey said. "Will it ever return? Probably yes, but not for at least a couple more years."
+Another analyst predicted this could accelerate ongoing
+cloud repatriation
+, and boost the adoption of
+FinOps
+and observability tools, along with cloud auto-scaling features, to rein in costs.
+"Can IT buyers fight or resist the price increase? No. Can they better prepare? Yes," said Naveen Chhabra, an analyst at Forrester Research. "Over the past several years, we have seen a lot of waste in cloud spend … because they lack the maturity and controls to make the necessary changes to their infrastructure in a timely manner to control the cloud waste."
+Cloud pricing shifts sway IT decisions
+In the last two months, AWS and Google pricing fluctuations have prompted IT pros to consider how they might offset increased costs.
+In mid-2025, AWS
+slashed prices
+for some of its EC2 instances with Nvidia GPUs by up to 45%, but in early January, it also
+upped the price
+for its EC2 Capacity Blocks for machine learning (ML), which enable users to pay an upfront fee to reserve compute capacity, by about 15%.
+For one AWS customer, the cost of high-end GPU compute was already too high, prompting it to swap out the default Linux memory allocator on smaller, cheaper EC2 instances to keep audio and video encoding workloads there.
+"For anyone using Linux, the memory allocator by default is [The GNU C Library], but we optimized memory usage on those applications using
+jemalloc
+," said Anuj Tyagi, a senior site reliability engineer at a communications company he requested not be named because of policies prohibiting him from representing it in the press. "That reduced the memory usage of the application by half."
+However, memory allocators such as jemalloc,
+TCMalloc
+or
+Mimalloc
+aren't suited to all applications -- they are best for multi-threaded, memory-intensive workloads, including web servers, database or media encoding, Tyagi said.
+Later in January, Google Cloud Platform (GCP)
+doubled the price
+per gibibyte (GiB) for data transfer out of its content data network (CDN) Interconnect, Direct Peering and Carrier Peering network services in North America, from $0.04 per GiB to $0.08 per GB. The pricing change does not apply to general GCP internet rates for Premium and Standard licensing tiers, according to a Google spokesperson.
+"We continue to offer free data transfer for customers exiting Google Cloud, as well as for those performing 'in-parallel' processing, in response to the principles of cloud interoperability and choice outlined in the
+EU Data Act
+," the spokesperson said.
+The spokesperson attributed the pricing change to "significant investments in our global infrastructure to provide high-throughput, low-latency connectivity for our customers."
+The CDN Interconnect and network peering pricing changes will affect customers in specific scenarios, such as those who wish to combine Google's CDN services with third-party providers or establish secure high-speed connections between on-premises and cloud infrastructure.
+"I don't expect a great deal of short-term impact -- because we're all-in on Google Cloud, we don't export much data," said a chief architect at a large technology company in the Southwest, who spoke on condition of anonymity. "But keeping network traffic from a company's internal network from traveling over the public internet on the way to and from Google's network, for customers of Google Workspace, is a common security desire in large corporations, especially more conservative ones."
+Beth Pariseau, a senior news writer for Informa TechTarget, is an award-winning veteran of IT journalism. Have a tip?
+Email her
+.
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+Filed Under:
+Infrastructure
+,
+Cloud Computing
+Continue reading for free
+Sign up for our daily newsletter to access this article.
+YOU MUST AGREE TO OUR TERMS OF USE AND PRIVACY POLICY.
+Read now
+Already a subscriber? Sign in with your email above.
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+All set! You'll get a confirmation email from us shortly.
+TechTarget Infrastructure news delivered to your inbox
+Get the free newsletter read by industry experts
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Editors' pick
+Brand Experience Team/TechTarget
+How CISOs can balance AI innovation and security risk
+AI represents a powerful new tool for cybersecurity professionals, but the technology is not without risk. Discover what CISOs need to know when deciding how to use AI.
+By Damon Garn •
+Feb. 12, 2026
+Keep up with the story. Subscribe to the free TechTarget Infrastructure newsletter
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Get the free Infrastructure newsletter
+Subscribe to TechTarget for top news, trends & analysis
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Most Popular
+Nvidia to retain ownership of AI systems sold to regional cloud providers
+Experts question FAA ground stop narrative as more details emerge
+HashiCorp takes HCP Terraform offline after confirmed intrusion
+HashiCorp tells users to pause upgrades after signing keys stolen
+Webinars
+December 17, 2026, 1:00 PM ET
+Before the Storm Hits: Better Decisions, Faster Recovery
+December 15, 2026, 2:00 PM ET
+Data Quality: The Hidden Risk Behind Your Customer-Facing AI
+December 15, 2026, 1:00 PM ET
+Scaling AI on Open Ethernet: Architecture for Growth with Supermicro, AMD, and Arista
+December 15, 2026, 11:00 AM ET
+AI Readiness for Data Centers
+View all
+What We're Reading
+Channel Dive
+VMware takes Rimini Street to court
+WIRED
+Nvidia Warns Investors of Potential Financial Fallout From Jensen Huang Scandal
+The Verge
+Silicon Valley, is this your king?
+View all
+Partner sites
+Leaders in Tech: Conversations from UAE
+sponsored
+by AWS GITEX
+Discover Your VMware Alternative
+sponsored
+by WindRiver
+Maximize your ROI on cloud spend with Red Hat
+sponsored
+by RedHat
+Accelerate Your Transformation With Lenovo & AMD
+sponsored
+by Lenovo + AMD
+View all
+TechTarget Communities
+AI
+Models, agentic systems & emerging tech
+CIO
+Strategy, leadership & enterprise architecture
+Cybersecurity
+Threat detection, incident response & SecOps
+Data
+Management, governance, resilience & analytics
+Infrastructure
+Data center, storage, network, cloud & app dev
+TechTarget Infrastructure news delivered to your inbox
+Get the free newsletter read by industry experts
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Read next
+Brand Experience Team/TechTarget
+How CISOs can balance AI innovation and security risk
+AI represents a powerful new tool for cybersecurity professionals, but the technology is not without risk. Discover what CISOs need to know when deciding how to use AI.
+By Damon Garn •
+Feb. 12, 2026
+Latest in Infrastructure
+Nvidia to retain ownership of AI systems sold to regional cloud providers
+By Shane Snider
+How much backup autonomy is too much?
+By Damon Garn
+IT predictions we got wrong in 2026
+By Damon Garn
+Explore
+About
+Editorial Team
+Contact Us
+Newsletter
+What We're Reading
+Reach our audience
+Advertising
+Submit an opinion piece
+Related Publications
+Channel Dive
+CIO Dive
+Computer Weekly
+Dark Reading
+InformationWeek
+This website is owned and operated by
+Informa TechTarget
+,
+a global network that informs, influences and connects the world's technology buyers and sellers.
+© 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+Privacy policy
+|
+Terms of use
+|
+Take down policy
+|
+Cookie Preferences / Do Not Sell
+Search
+Searching our publications…
+Home
+Topics
+Application Architecture
+Cloud Computing
+Data Center
+IT Operations
+Networking
+Storage
+Expert Advice
+Opinion
+Partners
+Webinars
+TechTarget Infrastructure news delivered to your inbox
+The free newsletter covering the top industry headlines
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.

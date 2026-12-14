@@ -1,0 +1,209 @@
+URL: https://www.raps.org/resource/eu-commission-proposes-major-reforms-to-mdr.html
+Scaricata: 2026-12-14 02:14 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+EU Commission proposes major reforms to MDR  | RAPS
+Skip to content
+Join
+Login
+Learn & Develop
+Books
+RAPS Library
+Upcoming Events
+Self-Paced Courses
+Certificates In Regulatory
+Courses
+Bundles
+Learning Portal
+Conferences
+RAPS Convergence
+RAPS Euro Convergence
+RAPS Regulatory Intelligence Conference
+RAPS Global Regulatory Strategy Conference
+RAPS Regulatory Intelligence Conference Europe
+RAPS AI in Regulatory Conference
+Conference Series
+Conference Group Rates
+2027 Combination Products in the EU
+MedCon Conference
+Combination Products Summit
+Leadership Programs
+Effective Communication Certificate Program
+Kellogg Executive Development Program
+Advanced Strategic Communication Certificate Program
+eCornell Regulatory Leadership Certificate
+Certificate Programs
+Custom Corporate Training
+Marketplace
+Global Medical Device Regulatory Strategy, Third Edition
+The complete guide to formulating an effective global regulatory strategy for medical devices, created and curated by experts.
+Learn More
+Certify & Advance
+Credentials
+Regulatory Affairs Certification (RAC)
+Regulatory Compliance Certification (RCC)
+Foundation in Regulatory Affairs (FRA)
+Prepare for the RAC Exam
+Prepare for the RCC Exam
+Recertification
+RAC Recertification
+RCC Recertification
+Certificate Programs
+Approved Provider Program
+Credential Holders
+Introducing the FRA credential
+Our new assessment-based certificate is designed for early-career regulatory professionals.
+Learn More
+News & Insights
+Regulatory Focus
+Subscribe to RF Today
+Journal of Regulatory Affairs
+Meet the Editorial Team
+Advertise With Us
+Copyright & Terms
+Press Room
+Call For Authors
+Submission Guidelines
+Editorial Advisory Committee
+Journal of Regulatory Affairs
+A bimonthly, peer-reviewed publication providing in-depth, evidence-based content, exclusive to RAPS members.
+ISSN: 3144-9255 (Online)
+ISSN: 3144-9247 (Print)
+Check it out
+Connect & Engage
+Membership
+Individual Membership
+Enterprise Membership
+Student/Recent Graduate Memberships
+Emerging Markets Membership
+Government/Non-profit Membership
+Lifetime/Retired Memberships
+Welcome TOPRA Members
+About My Membership
+Share Your Membership on Social
+Link to My Enterprise Organization
+Chapters and Local Networking Groups (LNGs)
+Chapter/LNG Events
+Regulatory Exchange (RegEx) Online Community
+Join a RegEx Community
+My Communities
+RegEx Open Forum
+Get Involved
+RAPS Collaborative Communities
+The Mentoring Program
+About RAPS
+Governance
+RAPS Europe
+Contact Us
+Work for RAPS
+Press Room
+RAPS Awards Program
+RAPS Fellows Program
+RAPS Merchandise
+Regulatory Exchange
+Where regulatory professionals collaborate and make connections that last a lifetime.
+Get Involved
+Career & Resources
+Research Reports
+Regulatory Competency Framework
+Scope of Practice
+Workforce Report
+Career Resources
+Student Resources
+Educator Resources
+Career Transitions
+Regulatory Affairs Career Guide
+Academic Programs
+Job Board
+Suppliers Guide
+Success Partners
+Help with your career transition
+Navigating the regulatory job market? These resources can help.
+Learn More
+Join
+Login
+You are here:
+Homepage
+News & Insights Search
+EU Commission proposes major reforms to MDR
+Regulatory News
+18 December 2025
+by Ferdous Al-Faruque
+EU Commission proposes major reforms to MDR
+The European Commission has proposed targeted reforms aimed at simplifying rules for medical devices. The proposed reforms are part of a package of measures put forth by the Commission this week to advance the biotechnology sector, enhance access to cardiovascular treatments, and streamline medical device regulations.
+On 16 December, the Commission proposed a measure to increase investments for biotech products to aid their advancement to market and a plan to address cardiovascular disease in the economic zone. Additionally, it proposed a new regulation to streamline the regulatory pathway for medical devices.
+"Today's proposals will simplify EU rules for medical devices, support the digitalization of procedures, and offer a coherent framework so that companies can respond to changing market conditions and patient needs," said the Commission. "To speed up access to medical devices and guarantee a continuous supply, timelines to complete conformity assessments will be introduced.
+"A stronger role for the European Medicines Agency (EMA) will strengthen coordination at EU level while companies will be offered more scientific, technical and regulatory expertise," it added. "The EMA will also monitor shortages of medical devices, and a list of critical devices will be created."
+The proposed changes include removing detailed qualification requirements for the person responsible for regulatory compliance (PRRC) and easing the requirements for small- and medium-sized enterprises (SMEs) to have a PRRC in place continuously, removing the maximum 5-year period that certificates are valid, allowing more flexibility in the types of clinical data that are qualified, establishing a new standard for 'well-established technologies' that will be regulated more proportionately, and changing classification rules to reduce risk of certain devices.
+The Commission noted that since the Medical Device Regulation (MDR) and In Vitro Diagnostic Regulation (IVDR) were adopted, their implementation deadlines have been repeatedly extended to prevent potential product shortages and allow more time for notified bodies and manufacturers to catch up. However, it said its proposed reforms are intended to address the underlying structural problems with the regulations.
+"This proposal aims to streamline and future-proof the regulatory framework," said the Commission. "Its main objective is to simplify the applicable rules, reduce the administrative burden on manufacturers and enhance the predictability and cost-efficiency of the certification procedure by notified bodies, while preserving a high level of public health protection and patient safety, and thus to help achieve the initial objectives of the Regulations.
+"This proposal is a response to requests from the European Parliament, several Member States, and numerous stakeholders for a simplification of the regulatory framework for medical devices and for measures to ensure the availability of devices," according to the Commission. "A new regulation is needed to remedy the problems that have been identified, which otherwise would have a considerable impact on the medical devices market and, consequently, on the quality of healthcare provided to patients in the EU."
+Among the reforms, the Commission said the proposed changes will reduce administrative burdens and enhance coordination among regulatory actors by creating more efficient reporting requirements, simplifying regulatory rules, and streamlining regulatory procedures. It also said conformity assessments will be more proportionate and targeted, breakthrough technologies will receive additional support, it will provide more legal certainty and predictability to manufacturers, improve coordination on the EU level, and streamline oversight of notified bodies, and reinforce cooperation with international regulators.
+Among the Commission's changes to reduce administrative burdens, it proposed narrowing the scope of summary of safety and (clinical) performance (SS(C)P) that need to be submitted to devices where the notified body must conduct a technical documentation assessment. It said notified bodies would no longer need to submit a separate validation for the devices.
+Furthermore, the Commission proposed reducing the need to submit periodic safety update reports (PSURs) and stated that they would be integrated into their surveillance activities. Additionally, manufacturers would have 30 days to report certain serious incidents instead of 15 days, and notified bodies can agree on a predetermined change control plan (PCCP) with the manufacturer to allow specific changes to their product without prior notification.
+As part of the reforms, the Commission proposed setting maximum timelines for notified bodies to complete their conformity assessments. It also floated reforms aimed at ensuring timely certification for breakthrough medical technologies (Related:
+EU Commission proposes new timelines for notified bodies
+, Regulatory Focus,
+16 December 2025).
+The lobby group Medtech Europe welcomed the proposed reforms while noting that they don't go far enough.
+"The MDR and IVDR have each strengthened the EU regulatory system for medical technologies," said Medtech Europe. "At the same time, their structural deficiencies have led to serious unintended consequences, including certification bottlenecks, reduced availability of products for patients, and unsustainable pressure on (SMEs).
+"Revising what is not working well, while preserving what already functions effectively, is therefore both necessary and timely," the group added.
+While Medtech Europe said the streamlined governance structure proposed by the Commission is a good step, it argued that it missed the opportunity to create a single governance structure. It also praised the proposed regulatory simplifications, but again said they didn't go far enough.
+"Many improvements are proposed to increase system efficiency, including extending the validity of certificates, making reporting more risk-based, simplifying the management of product changes, and enabling more digitalization," said Medtech Europe. "Yet, lack of early clarity on clinical evidence expectations leads to unpredictability, unnecessary rework, and delays in making devices available to patients."
+All the legislative proposals will be submitted to the European Parliament and Council for review and adoption. The Commission stated that it will also collaborate with Member States to initiate the implementation of the proposed reforms.
+EU Commission proposed reforms
+Medtech Europe statement
+Related topics
+Europe
+Medical Devices
+Regulatory Intelligence/Policy
+Return to listing
+Subscribe
+Welcome member!
+Learn more about your benefits
+Quick Links
+Meet the Editorial Team
+Read the
+Journal of Regulatory Affairs
+Call For Authors
+For Authors
+Copyright & Terms of Use
+Editorial Advisory Committee
+Press Room
+Share on social
+Twitter
+LinkedIn
+Facebook
+Recommended content
+11 Dec 2026
+This Week at FDA: Dems target RFK in new Congress, FDA targets GLP-1 telehealth firms, and CDRH has adopted SI
+Welcome to another installment of This Week at FDA, your weekly source for updates – big and small – on FDA, drug and medical device regulation, and what we’re reading from around the web. This week we learned that Senate Democrats are planning a slew of investigations targeting Health and Human Services Secretary Robert Kennedy Jr., FDA is again going after telehealth firms for marketing GLP-1 drugs, and the device center is now calling artificial intelligence (AI) super intelligence (SI).
+This Week at FDA
+11 Dec 2026
+FDA broadens device enforcement beyond individual facilities
+Addressing “systemic noncompliance,” rather than individual site issues, is a new focus of the US Food and Drug Administration (FDA) Center for Devices and Radiological Health, said Keisha Thomas, associate director of the CDRH Office of Product Evaluation and Quality, 10 December at the 2026 Enforcement Conference hosted by the Food and Drug Law Institute (FDLI).
+Regulatory News
+Regulatory Affairs Professionals Society (RAPS)
+5635 Fishers Lane, Suite 400
+Rockville, Maryland 20852
+Telephone:
++1 301 770 2920
+Fax: +1 301 841 7956
+Email:
+[email protected]
+Design & Development by
+Pixl8
+Membership software by
+ReadyMembership
+Marketplace
+Press Room
+About RAPS
+Code of Ethics
+Contact Us
+Work for RAPS
+Advertise
+Privacy Policy
+Terms of Use
+FAQ
+Regulatory Affairs Professionals Society (RAPS)
+© 2026 Regulatory Affairs Professionals Society

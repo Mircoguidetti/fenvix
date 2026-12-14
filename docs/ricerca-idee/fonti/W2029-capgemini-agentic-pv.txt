@@ -1,0 +1,586 @@
+URL: https://www.capgemini.com/in-en/wp-content/uploads/sites/18/2026/06/Agentic-AI-in-Pharmacovigilance.pdf
+Scaricata: 2026-12-14 02:14 UTC
+HTTP: 200 application/pdf 
+---
+Agentic AI in
+   Pharmacovigilance
+   Transforming Drug Safety Operations
+   Through Autonomous Intelligence
+Table of
+    Contents
+
+                                   Executive                                                               Business
+                                   Summary                                                                 Value & ROI
+
+
+
+                                   Introduction &
+                                                                                                           Conclusion
+                                   Background
+
+
+
+                                   What is
+                                                                                                           References
+                                   Agentic AI?
+
+
+
+                                   Agentic AI in
+                                   Pharmacovigilance:
+                                   Transforming Core
+                                   Functions
+
+
+
+
+2   Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+                                    Executive
+                                    Summary
+                                    Pharmacovigilance (PV) is undergoing a profound
+                                    transformation, evolving from a compliance-centered
+                                    function into a strategic, data-driven discipline. Traditionally,
+                                    PV has served as the cornerstone of drug safety, ensuring
+                                    the detection, assessment, and prevention of adverse
+                                    effects throughout a product’s lifecycle. However, the
+                                    landscape is changing rapidly. Regulatory requirements are
+                                    becoming more stringent, and the volume of safety data is
+                                    exploding, as illustrated by more than 2.5 million Individual
+                                    Case Safety Reports (ICSRs) submitted annually to the US
+                                    Food and Drug Administration’s (FDA’s) FAERS database.
+
+                                    This surge in data volume and complexity has pushed PV
+                                    beyond its historical role as a reactive, compliance-driven
+                                    process. Today, it is evolving into a proactive enabler of
+                                    patient safety and a critical component of global health
+                                    strategy. Organizations are seeking advanced technologies
+                                    to manage this data deluge, accelerate signal detection, and
+                                    ensure real-time regulatory compliance.
+
+                                    Agentic AI represents a transformative leap forward. Unlike
+                                    traditional automation or rule-based systems, Agentic AI
+                                    leverages autonomous intelligent agents capable of
+                                    perceiving, reasoning, planning, and acting independently
+                                    across PV workflows. Imagine an autonomous PV analyst
+                                    that never sleeps, continuously monitoring diverse safety
+                                    data streams, adapting to evolving regulatory frameworks,
+                                    and delivering actionable insights with minimal human
+                                    intervention.
+
+                                    This white paper explores how Agentic AI is redefining
+                                    pharmacovigilance by creating an autonomous, intelligent
+                                    safety ecosystem. This paradigm shift enhances operational
+                                    efficiency, strengthens regulatory compliance, and
+                                    ultimately improves patient outcomes. By integrating
+                                    technologies such as natural language processing, machine
+                                    learning, and autonomous decision-making, Agentic AI
+                                    positions PV as a future-ready discipline, one that is
+                                    predictive, adaptive, and strategically aligned with global
+                                    health imperatives.
+
+
+
+
+3   Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+Quantified Business Impact
+Speed and Efficiency                                                       Cost Savings and Proactive Safety
+Agentic AI dramatically accelerates pharmacovigilance                      The financial impact is equally compelling. Organizations can
+workflows by automating repetitive tasks such as data entry,               achieve a 40–60%4 reduction in operational costs within 12
+coding, and narrative generation. Processes that once                      months by scaling PV operations without proportional
+required up to eight hours of manual case processing can                   increases in headcount. At the same time, AI-driven analytics
+now be completed in approximately 30 minutes1- a 94%                       accelerate signal detection by up to 70%5, enabling earlier
+reduction in turnaround time. This efficiency not only clears              identification of emerging risks and proactive intervention,
+backlogs but also enables PV teams to focus on complex                     ultimately safeguarding patient safety and preserving
+medical assessments and strategic risk management.                         market access.
+
+Accuracy and Compliance                                                    Industry Validation
+Beyond speed, Agentic AI significantly enhances data                       A leading pharmaceutical company deployed Agentic AI for
+integrity and regulatory performance. Accuracy rates                       case intake, reducing processing backlogs by 75% within 6
+improve from 60% to 95%2, reducing costly errors and                       months while maintaining 100% regulatory compliance
+rework while strengthening the reliability of safety profiles.             across FDA, EMA, and MHRA submissions.6
+Automated scheduling and proactive alerts ensure 100%
+on-time submissions compared with previous rates of
+around 85%3, eliminating compliance risk and reinforcing
+trust with global health authorities.
+
+
+
+
+4    Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+Introduction &
+Background
+
+The Pharmacovigilance Challenge
+Global Drug Safety Monitoring:
+The Complexity Challenge
+Pharmacovigilance today operates in an environment of
+unprecedented scale and complexity. Regulatory authorities
+such as the US Food and Drug Administration (FDA) receive
+more than 2.5 million Individual Case Safety Reports (ICSRs)
+annually 1 through FAERS alone, a volume that continues to
+grow as global reporting obligations expand. This surge in
+data places immense pressure on PV teams to process,
+validate, and analyze cases quickly without compromising
+accuracy or compliance.
+
+Fragmented Data Sources and Evolving
+Regulations
+Safety information now originates from a wide array of
+sources, including clinical trials, electronic health records
+(EHRs), patient registries, published literature, and even
+social media platforms. Integrating these heterogeneous
+datasets into a coherent and reliable safety narrative
+presents a formidable challenge. Compounding this issue are
+rapidly evolving regulatory frameworks, such as the FDA’s
+2023 discussion paper on AI/ML in drug development and
+European Medicines Agency’s (EMA’s) draft guideline on
+AI-enabled medicines. These developments demand not
+only regulatory compliance but also robust governance,
+transparency and explainability across AI-driven processes.
+
+Compressed Timelines and Operational
+Pressure
+Global PV operations must adhere to stringent regulatory
+timelines, including 15-day expedited reporting for serious
+adverse events and 90-day periodic submissions across
+multiple jurisdictions. These deadlines leave little room for
+manual inefficiencies or data inconsistencies. As a result,
+organizations are increasingly compelled to adopt advanced
+automation and intelligent systems to ensure timely,
+accurate reporting while maintaining full traceability and
+audit readiness.
+
+
+
+
+5    Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+PV Ecosystem Complexity
+
+
+                                                       DATA SOURCES (Input)
+
+                                                                                                                  Regulatory DBs
+     Clinical Trials               EHR Systems              Literature Scanning               Social Media
+                                                                                                                  (FAERS/EudraV)
+
+
+
+
+                                               PAIN POINTS (Processing Layer)
+
+     • Manual data extraction (4-8 hrs/case)                            • Delayed signal detection (weeks-months)
+
+
+     • Inconsistent coding (40% variance)                               • Missed regulatory deadlines (15% non-compliance)
+
+
+
+
+                                                   BUSINESS IMPACT (Output)
+
+     • $2-5M annual operational costs per product                       • Patient safety risks from delayed interventions
+
+
+     • Regulatory penalties & audit ﬁndings
+
+
+The diagram provides a high-level view of the                               The Transformation Imperative
+pharmacovigilance (PV) workflow, illustrating how raw
+safety data moves through successive processing stages                      Traditional PV systems were designed for an era of limited
+and ultimately influences business outcomes. It highlights                  data volumes and predictable regulatory frameworks.
+the interconnected nature of PV operations and explains                     Today, they face an unprecedented challenge of scale and
+why traditional, manual approaches are increasingly                         complexity. With millions of ICSRs, diverse real-world
+unsustainable. At the top, diverse data sources feed into                   evidence sources, and global regulatory variations, manual
+the system, ranging from structured clinical trial records to               and semi-automated processes cannot keep pace. These
+unstructured inputs such as social media content and                        legacy systems struggle with:
+regulatory databases. These inputs then flow through a
+                                                                            • Data Overload: Structured and unstructured safety data
+processing layer where operational pain points emerge,
+                                                                              from EHRs, social media, and clinical trials.
+such as manual data extraction, inconsistent coding, and
+delayed signal detection. Finally, the output layer reflects                • Regulatory Velocity: Frequent updates and expectations
+the consequences of these inefficiencies, such as high                        from regulatory agencies such as the FDA and EMA
+operational costs, compliance risks, and potential patient                    increasingly demanding near real-time compliance.
+safety concerns. This flow underscores the urgent need for
+automation and AI-driven solutions to streamline                            • Operational Bottlenecks: High dependency on human
+processes, improve accuracy, and enable proactive risk                        review, leading to delays and increased risk.
+management.
+
+
+
+
+6    Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+What is
+Agentic AI?
+
+Agentic AI
+Agentic AI refers to autonomous intelligent systems that
+can perceive, reason, plan, and act independently without
+constant human oversight. These systems go beyond
+traditional automation by embedding adaptive
+intelligence. They learn from every interaction, improving
+decision-making over time, and dynamically responding to
+new, evolving scenarios.
+
+An Analogy to Illustrate the Concept
+Imagine a tireless pharmacovigilance analyst who never
+sleeps, processes thousands of safety cases
+simultaneously, and continuously learns from every
+decision. This analyst doesn’t simply follow static rules, it
+adapts instantly to new regulatory requirements, predicts
+emerging risks, and proactively manages compliance
+obligations. Unlike conventional tools, Agentic AI operates
+as a self-directed entity, capable of orchestrating complex
+workflows, prioritizing tasks, and delivering actionable
+insights in real time.
+
+Key Characteristics of Agentic AI
+• Perception: Interprets both structured and
+  unstructured data from multiple sources including
+  ICSRs, EHRs, and social media.
+
+• Reasoning: Applies advanced algorithms to detect
+  patterns, assess risk, and make informed decisions.
+
+• Planning: Strategically organizes tasks to optimize
+  efficiency and regulatory compliance.
+
+• Action: Executes processes autonomously, including
+  case intake, coding, narrative generation, and regulatory
+  submissions.
+
+
+
+
+7    Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+Traditional AI vs Agentic AI
+Understanding the distinction between Traditional AI and                   systems require frequent human oversight and manual
+Agentic AI is essential to appreciating the significant leap in            updates to static models and often struggle to adapt to
+capability and autonomy that Agentic AI brings to                          regulatory changes or variations in data. In contrast, Agentic
+pharmacovigilance. While Traditional AI focuses primarily on               AI enables autonomous decision-making through contextual
+static, rule-based automation, Agentic AI introduces                       reasoning. It orchestrates collaboration among multiple
+adaptive, self-directed intelligence that transforms                       intelligent agents across end-to-end workflows, and
+workflows from rigid processes into dynamic, context-aware                 continuously learns from outcomes and feedback. Rather
+systems.                                                                   than operating under constant human control, Agentic AI
+                                                                           functions with strategic human guidance, dynamically
+The table below compares Traditional AI and Agentic AI                     adapting to evolving regulations and complex data
+across five key capabilities, highlighting a fundamental shift             environments. This evolution positions Agentic AI as a
+in how intelligence is applied and operationalized.                        transformative force, moving beyond automation to enable
+Traditional AI typically relies on rule-based, predefined                  intelligent, self-directed pharmacovigilance operations.
+workflows designed for single-task automation. These
+
+
+
+
+     Capability                             Traditional AI                                                  Agentic AI
+
+
+                                        Rule-based, predeﬁned                               Autonomous decision-making with
+     Operation                                workﬂows                                           contextual reasoning
+
+
+
+                                                                                             Multi-agent orchestration across
+         Scope                          Single-task automation
+                                                                                                  end-to-end workﬂows
+
+
+
+                                         Static models, manual                             Continuous learning from outcomes
+      Learning                                  updates                                              and feedback
+
+
+
+                                                                                                Strategic guidance, minimal
+     Autonomy                         Constant human oversight
+                                                                                                       intervention
+
+
+
+                                                                                            Adapts to regulatory updates and
+    Adaptability                      Rigid, breaks with changes
+                                                                                                     data variations
+
+
+
+
+8    Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+Agentic AI in Pharmacovigilance:
+Transforming Core Functions
+Unified Multi-Agent Architecture
+
+
+
+                               ORCHESTRATION LAYER (Super-Agent)
+                       Workﬂow Coordination • Prioritization • Resource Allocation
+    Operation
+
+
+
+        CASE INTAKE                          SIGNAL                               AGGREGATE                MANAGED
+       & PROCESSING                        MANAGEMENT                             REPORTING                SERVICES
+
+
+
+
+                                                            LEARNING AGENT
+
+                                                Continuous improvement across all functions
+
+
+
+
+The diagram presents a Unified Multi-Agent Architecture
+designed for pharmacovigilance automation. At the top is
+the Orchestration Layer (Super-Agent), which acts as the
+central controller. This layer is responsible for workflow
+coordination, prioritization, and dynamic resource allocation
+across all PV functions. Beneath the Orchestration Layer are
+four specialized functional agents each focused on handling
+distinct tasks: Case Intake & Processing, Signal
+Management, Aggregate Reporting, and Managed
+Services. These agents operate semi-independently but
+remain tightly synchronized through the orchestration layer
+to ensure efficiency and compliance. At the foundation of
+the architecture is a Learning Agent, which continuously
+monitors outcomes and feedback from all functions, driving
+iterative improvements and adaptive intelligence across the
+system. Together, this unified architecture enables
+scalability, real-time decision-making, and proactive risk
+management by combining autonomous execution with
+centralized oversight and continuous learning.
+
+
+
+
+9   Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+Impact Across PV Functions
+
+
+
+     PV Function                  Traditional Process                         Agentic AI Solution            Proven KPI
+
+
+
+                                4-8 hrs manual extraction,                    Automated document             30 min, 95%
+     Case Intake                      60% accuracy                          processing (15+ languages)       accuracy2,3
+
+
+
+
+                                Inconsistent classiﬁcation,                      Global rules engine,        100% on-time
+     Case Triage                    missed deadlines                             auto-prioritization         reporting4
+
+
+
+
+       Signal                    Weekly batch processing,                         24/7 monitoring,          70% faster, 12%
+      Detection                    30% false positives                     statistical analysis (ROR/PRR)   false positives6
+
+
+
+
+       Signal                    Manual literature review,                 Automated context retrieval,     4 weeks earlier
+     Assessment                    subjective causality                      causal inference models        detection24
+
+
+
+
+     Aggregate                    Manual query building,                       NLP query generation,          85% time
+      Reports                       template linking                          auto-template selection         reduction14
+
+
+
+
+                                     Periodic validation,                     Continuous monitoring,        98% duplicate
+     Data Quality                   40% coding variance                     intelligent MedDRA coding       detection15
+
+
+
+
+                                     Reactive tracking,                         Real-time audit trails,       Zero audit
+     Compliance                    15% missed deadlines                           proactive alerts            ﬁndings19
+
+
+
+
+      Managed                       9-5 support, delayed                     24/7 AI Customer Service          60% faster
+      Services                       incident response                           Hub, auto-triage             resolution13
+
+
+
+
+10   Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+Real-World Validation
+The practical impact of
+Agentic AI in PV is evident
+across multiple operational
+domains
+
+Case Study 1 - Case Processing:
+A mid-size pharmaceutical company
+reduced its case backlog from 2,000 to
+200 cases within 4 months, achieving
+94% reduction in case processing
+time.7
+
+Case Study 2 - Signal Management:
+A global pharmaceutical organization
+detected a rare cardiovascular safety
+signal 4 weeks earlier than traditional
+methods would have allowed, enabling
+a proactive label update ahead of
+regulatory inquiry, potentially avoiding
+market restrictions.8
+
+Case Study 3 - Regulatory
+Intelligence: Automated monitoring
+of FDA/EMA/MHRA guidance reduced
+manual effort by 60%, ensuring
+continuous compliance with evolving
+regulatory requirements.
+
+
+
+
+11   Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+Business
+Value & ROI
+
+Three Pillars of Value
+The value of Agentic AI in pharmacovigilance can be                        ensure 100% on-time1 reporting across major agencies such
+understood through three foundational pillars: Operational                 as the FDA, EMA, MHRA, and JPMA. Post-implementation
+Excellence, Regulatory Compliance, and Strategic                           audits report zero critical findings, reflecting robust
+Advantage. Together, these pillars represent a holistic                    governance and traceability. Every AI-assisted action is
+transformation of PV operations.                                           logged, creating complete audit trails for transparency and
+                                                                           inspection readiness. Furthermore, predictive compliance
+Operational Excellence focuses on driving efficiency and                   monitoring prevents 95%9 of potential issues before
+scalability by automating labor-intensive tasks, improving                 submission deadlines, significantly reducing regulatory risk
+data quality, and reducing rework. Regulatory Compliance                   and reinforcing trust with health authorities.
+ensures organizations meet global reporting obligations
+with precision, leveraging proactive alerts, complete
+                                                                           Strategic Advantage
+traceability, and audit-ready workflows to eliminate
+compliance risks. Strategic Advantage goes beyond cost                     Beyond operational gains, Agentic AI delivers measurable
+savings to deliver competitive benefits, accelerating                      business impact. Organizations achieve 40–60% reductions10
+time-to-market, enabling earlier signal detection, and                     in PV operating costs within the first year, translating into
+unlocking significant financial impact. These pillars are                  $2–3 million annual savings11 per product for mid-sized
+interdependent, creating a value framework in which speed,                 pharmaceutical companies. AI-driven signal detection
+accuracy, and foresight converge to strengthen both patient                enables identification of emerging risks up to three to four
+safety and business performance.                                           weeks earlier than traditional approaches, supporting
+                                                                           proactive risk mitigation12 that protects both patient safety
+Operational Excellence                                                     and market access. At the same time, streamlined PV
+                                                                           processes accelerate time-to-market for new therapies,
+Agentic AI delivers a step-change in efficiency by automating              giving companies a competitive edge in an increasingly
+high-volume, repetitive tasks across pharmacovigilance                     dynamic and innovation-driven life sciences landscape.
+workflows. Case processing times shrink by nearly 80%,
+reducing turnaround from eight hours to just 30 minutes.
+                                                                           Industry Benchmark
+This acceleration clears operational backlogs and enables PV
+teams to focus on strategic medical assessments. Data                      Industry benchmarks indicate that organizations
+quality improves by 70%4, thanks to intelligent coding,                    implementing Agentic AI in pharmacovigilance achieve rapid
+validation, and consistency checks across global submissions.              ROI within 8–12 months, driven by headcount optimization
+Enhanced initial quality reduces rework by 50%, saving time                and reduced compliance risk. Automated workflows
+and resources. Critically, scalability becomes achievable, as              consistently deliver 40–60% reduction in operating costs,
+organizations manage up to three times the case volume                     generating $2–3 million in annual savings per product for
+without proportional increases in headcount, ensuring                      mid-sized companies. These gains are attributable to
+resilience during product launches or safety crises.                       autonomous case processing, real-time regulatory
+                                                                           adherence, and proactive risk mitigation, which together
+Regulatory Compliance                                                      help prevent costly penalties and preserve market access.
+                                                                           Earlier signal detection, combined with accelerated PV
+Compliance is non-negotiable in pharmacovigilance, and                     processes, further shortens time to market and strengthens
+Agentic AI enables organizations to stay ahead of evolving                 long‑term competitive positioning.
+requirements. Automated scheduling and proactive alerts
+
+
+
+
+12   Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+Conclusion
+Agentic AI fundamentally transforms pharmacovigilance                      Beyond operational efficiency, Agentic AI positions
+from a labor-intensive, reactive compliance function into a                pharmacovigilance as a strategic differentiator within the
+proactive, intelligent safety ecosystem. By deploying                      life sciences industry. Organizations that embrace this
+autonomous agents that operate continuously across case                    transformation realize measurable benefits including cost
+processing, signal detection, and regulatory reporting,                    reductions, accelerated time-to-market, and enhanced
+organizations shift from managing backlogs to preventing                   regulatory confidence, while building a future-ready safety
+safety issues before they escalate. Technology no longer                   infrastructure. As global regulations continue to evolve and
+simply accelerates existing workflows, it enables entirely                 data volumes surge, the ability to adapt intelligently and act
+new capabilities including predictive signal detection,                    autonomously will define long-term competitive leadership.
+real-time regulatory intelligence, and adaptive compliance
+monitoring. This paradigm shift empowers PV teams to                       The future of pharmacovigilance is autonomous, intelligent,
+focus on strategic medical assessment and risk evaluation                  and proactive. The time to act is now.
+while AI manages operational complexity, ultimately
+delivering faster insights, stronger compliance, and most
+importantly, better patient safety outcomes.
+
+
+
+
+13   Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+References
+1.   FDA FAERS Database (Adverse Event Reporting System                    7.   International Journal of Pharmaceutical Sciences – AI in
+     Overview) :-                                                               Pharmacovigilance (2025) :-
+     https://www.fda.gov/drugs/drug-approvals-and-databases/                    https://www.ijpsjournal.com/assetsbackoffice/uploads/article/Arti
+     fda-adverse-event-reporting-system-faers-database                          ficial+Intelligence+in+Pharmacovigilance.pdf
+2.   Deloitte AI in Pharma Operations Report (2024) :-                     8.   Therapeutic Advances in Drug Safety – AI in Pharmacovigilance
+     https://www.deloitte.com/us/en/insights/industry/life-sciences/            Study (2025) :-
+     ai-and-pharma.html                                                         https://journals.sagepub.com/doi/
+3.   EMA AI in Pharmacovigilance Regulatory Framework Update                    pdf/10.1177/20420986251361435
+     (2024) :-                                                             9.   Deloitte AI Risk and Governance Study (2024) :-
+     https://www.ema.europa.eu/en/documents/presentation/                       https://www.techmonitor.ai/digital-economy/ai-and-automation/
+     presentation-agency-european-union-ai-pharmacovigilance-ema-               data-and-risk-issues-undermine-generative-ai-expansion-deloitte-
+     update-j-durand-l-pinheiro_en.pdf                                          report-reveals
+4.   McKinsey & Company – Generative AI in                                 10. Accenture AI in Biopharma R&D Impact Study (2024) :-
+     Pharmaceuticals (2024) :-                                                  https://www.drugdiscoverytrends.com/accenture-study-ai-
+     https://www.mckinsey.com/industries/life-sciences/our-insights/            reinventing-pharma-research-development/
+     generative-ai-in-the-pharmaceutical-industry-moving-from-hype-        11. McKinsey – AI in Regulatory Submissions & Value Creation
+     to-reality                                                                (2025) :-
+5.   IQVIA – AI in Pharmacovigilance Whitepaper (2025) :-                       https://www.mckinsey.com/industries/life-sciences/our-insights/
+     https://www.iqvia.com/library/white-papers/the-future-of-                  rewiring-pharmas-regulatory-submissions-with-ai-and-zero-based-
+     pharmacovigilance-integrating-ai-with-drug-safety-systems                  design
+6.   AI Applications in Pharmacovigilance – Industry Analysis Report       12. CIOMS Artificial Intelligence in Pharmacovigilance Report
+     (2026) :-                                                                 (2025/2026) :-
+     https://intuitionlabs.ai/articles/ai-pharmacovigilance-drug-safety         https://cioms.ch/wp-content/uploads/2022/05/CIOMS-WG-XIV_
+                                                                                Draft-report-for-Public-Consultation_1May2025.pdf
+
+
+
+
+Author                                                                     Key contributor
+
+                     Ankit Kumar                                                                 Dr Sarika Vanarse
+                     Program Manager                                                             Senior Director
+                     ankit.ah.kumar@capgemini.com                                                sarika.vanarse@capgemini.com
+
+
+
+
+14   Agentic AI in Pharmacovigilance: Transforming Drug Safety Operations Through Autonomous Intelligence
+About Capgemini Invent
+As the digital innovation, design and transformation brand of the Capgemini Group, at Capgemini
+Invent we enable CxOs to envision and shape what’s next for businesses. Located in over 40 studios
+and more than 70 offices around the world, we are a 13,500 strong team of strategists, data
+scientists, product and experience designers, brand experts and technologists who develop new
+digital services, products, experiences and business models for sustainable growth.
+
+
+Capgemini Invent is an integral part of Capgemini, an AI-powered global business and technology
+transformation partner, delivering tangible business value. We imagine the future of organizations
+and make it real with AI, technology and people. With our strong heritage of nearly 60 years, we are a
+responsible and diverse group of over 420,000 team members in more than 50 countries. We deliver
+end-to-end services and solutions with our deep industry expertise and strong partner ecosystem,
+leveraging our capabilities across strategy, technology, design, engineering and business operations.
+The Group reported 2025 global revenues of €22.5 billion.
+
+www.capgemini.com
+
+
+
+
+Make
+it
+real.
+©2026 Capgemini. All rights reserved.
+This presentation contains information that may be privileged or
+confidential and is the property of the Capgemini Group.
+

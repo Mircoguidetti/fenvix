@@ -1,0 +1,173 @@
+URL: https://www.trendforce.com/news/2026/09/29/news-samsung-sees-hbm-taking-nearly-30-of-industry-dram-capacity-in-2027-up-from-20-currently/
+Scaricata: 2026-12-14 02:12 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+[News] Samsung Sees HBM Taking Nearly 30% of Industry DRAM Capacity in 2027, Up From 20% Currently
+Popular Keywords
+#DRAM
+#Foundry
+#AI Server
+#HBM
+#FOPLP
+#CoWoS
+#NAND Flash
+#Automotive
+#MLCC
+#Server
+#Micro LED
+#IC Design
+About Us
+Research Report
+Research Directory
+Semiconductor Research
+Display Research
+Optoelectronics Research
+Green Energy Research
+ICT Applications Research
+AI & Smart Terminals
+AI Server / Data Center
+Consumer Electronics
+Robot
+Semiconductors
+Memory & Storage
+IC Design
+Wafer Fabrication / Foundry
+Semiconductor Device
+IC Testing & Packaging
+Optoelectronics & Displays
+Display Applications
+Display Panel
+LED Lighting
+LED Display
+Specialty LED
+Emerging Technologies & Applications
+Automotive / EV
+Green Energy & Storage
+Selected Topics
+Semiconductors
+Telecommunications
+Computer System
+Consumer Electronics
+Automotive / EV
+Green Energy & Storage
+Display Panel & LED
+Economics
+Selected Topics
+Membership
+Semiconductor Research
+Display Research
+Optoelectronics Research
+Green Energy Research
+ICT Applications Research
+Selected Topics
+Price Trends
+DRAM (Index)
+DRAM Spot Price
+DRAM Contract Price
+Module Spot Price
+GDDR Spot Price
+LPDDR Spot Price
+Mobile DRAM Contract Price
+NAND Flash
+NAND Flash Spot Price
+NAND Flash Contract Price
+Wafer Spot Price
+Memory Card Spot Price
+PC-Client OEM SSD Contract Price
+SSD Street Price
+NAND Flash Wafer Contract Price
+eMMC Spot Price
+eMMC/UFS Contract Price
+TFT-LCD (Index)
+Large Size Panel Price
+LCD Smartphone Panel Price
+Street Price
+Large Size Panel Shipment
+PV
+Polysilicon
+Wafer
+Cell
+Module
+PV Glass
+Li-Ion Battery
+Battery Cell & Pack
+Precursor and Cathode Material
+Anode Material
+Separator
+Electrolyte
+Li & Co & Ni
+Other
+Press Center
+News
+Events
+Contact Us
+AI Agent
+Q&A Assistant
+Beta
+DataTrack
+About TrendForce News
+TrendForce News operates independently from our research team, curating key semiconductor and tech updates to support timely, informed decisions.
+Home
+News
+[News] Samsung Sees HBM Taking Nearly 30% of Industry DRAM Capacity in 2027, Up From 20% Currently
+2026-09-29
+Semiconductors
+editor
+AI-driven HBM demand is set to take up a growing share of global DRAM production capacity. According to
+Reuters
+, Samsung Electronics Executive Vice President Kim Taewoo said HBM is expected to account for nearly 30% of the DRAM industry’s total wafer capacity next year, up from about 20% currently. Kim noted that HBM and conventional DRAM compete for the same wafer capacity, meaning further HBM expansion could constrain conventional DRAM supply, the report adds.
+At the company level, Samsung could also significantly expand its HBM capacity. According to
+Seoul Economic Daily
+, industry estimates suggest that Samsung’s average monthly HBM wafer input could rise nearly 40% from roughly 180,000 wafers this year to around 250,000 in 2027. The report adds that the HBM4 family could account for around 80% of Samsung’s HBM shipments next year, up from roughly 40% this year as HBM4E mass production ramps up.
+The impact on conventional DRAM supply could be amplified by HBM’s greater wafer requirements.
+ijiwei
+notes that HBM consumes roughly three times as much wafer area as conventional DRAM. Put another way, the wafer area occupied by a single HBM die is roughly equivalent to that required for 3GB of DDR5. This means that as HBM’s share of DRAM capacity rises from 20% to 30%, conventional DRAM supply could be displaced at two to three times that pace.
+Persistent Supply Tightness Drives Up 2027 HBM Price Outlook
+These capacity pressures are expected to keep the broader memory market tight. According to
+TrendForce
+, continued growth in AI server demand is keeping HBM and conventional DRAM in competition for limited advanced-node and wafer capacity. With yields and output for next-generation products also taking time to improve, memory supply is expected to remain tight in 2027.
+Against a backdrop of continued memory price increases, TrendForce notes that suppliers have also taken a firmer stance on raising HBM prices in 2027. TrendForce has raised its 2027 HBM price outlook to reflect persistent supply constraints, a growing share of higher-priced HBM4, and the gradual ramp-up of HBM4e in 2H27. Blended ASP is now projected to jump 121% YoY.
+Read more
+HBM Supply Constraints Persist, 2027 Price Outlook Revised Upward with Blended ASP Forecast to Rise 121% YoY, Says TrendForce
+[News] CXMT, YMTC Ramp Memory Capacity, but China’s AI, Cloud Boom Could Soak Up New Supply Through 2027
+(Photo credit: Samsung)
+Please note that this article cites information from
+Reuters
+,
+Seoul Economic Daily
+, and
+ijiwei
+.
+DRAM
+HBM
+Samsung
+Next Article
+[News] China Unveils 15th Five-Year Battery Plan, Targets Initial Large-Scale All-Solid-State Battery Deployment by 2030
+Subject
+Latest
+Semiconductors
+Display
+Optical Semiconductors
+Energy
+Consumer Electronics
+Telecommunications
+Emerging Technologies
+Related Articles
+[News] TSMC Reportedly Eyes Texas Expansion That Could Top US$265B; VIS-NXP Mulls Second Singapore Fab
+2026.09.29
+[News] Micro LED Optical Interconnects Take Center Stage at CIOE 2026
+2026.09.28
+[News] China State-owned Enterprise Restructuring Fund Makes Strategic Investment in Hyper Photonix
+2026.09.28
+About US
+Research Report
+Terms of Use
+Privacy Policy
+Membership Terms & Conditions
+Contact Us
+© 2026 TrendForce Corp. All rights reserved
+Get in touch with us
+Your Email
+Message
+Send
+Cancel

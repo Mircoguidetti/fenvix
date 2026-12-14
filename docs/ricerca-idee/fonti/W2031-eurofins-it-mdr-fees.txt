@@ -1,0 +1,100 @@
+URL: https://cdnmediaassets.eurofins.com/eurofins-european-west/media/uh0lvqon/cp-mdr-mod-002-06-price-list-medical-devices-mdr.pdf
+Scaricata: 2026-12-14 02:14 UTC
+HTTP: 200 application/pdf 
+---
+   List of Standard Fees for Conformity Assessment Activities under the MDR (2017/745) Notified Body
+                            Eurofins Product Testing Italy Srl (Nb. 0477)
+
+                                                  Type of      Factors influencing the                    Fee range                   Cost range*
+                                                    Fee            calculation of fee                    (min - max)                  (min - max)
+Administrative / Annual Fees and other cost
+                                                                                             FTE <10 or Turnover < 2M: 1.500 €
+                                                                                            FTE 10-49 or Turnover 10M: 2.000 €
+Application Fee                                    Flat              Nb. of FTE                                                     1.500 € - 4.000 €
+                                                                                            FTE 50-249 or Turover < 50M: 3.000 €
+                                                                                            FTE ≥ 250 or Turnover > 50M: 4.000 €
+                                                                                             FTE <10 or Turnover < 2M: 1.000 €
+Annual certificate maintenance fee -                                                        FTE 10-49 or Turnover 10M: 1.500 €
+                                                   Flat              Nb. of FTE                                                     1.000 € - 3.000 €
+Certification and Recertification                                                           FTE 50-249 or Turover < 50M: 2.500 €
+                                                                                            FTE ≥ 250 or Turnover > 50M: 3.000 €
+                                                                                              FTE <10 or Turnover < 2M: 750 €
+Annual certificate maintenance fee -Yearly                                                  FTE 10-49 or Turnover 10M: 1.000 €
+                                                   Flat              Nb. of FTE                                                      750 € - 2.000 €
+Surveillances                                                                               FTE 50-249 or Turover < 50M: 1.500 €
+                                                                                            FTE ≥ 250 or Turnover > 50M: 2.000 €
+Certificate issue                                  Flat                  N/A                              500 €                            500€
+Certificate revision                               Flat                  N/A                              350 €                            350€
+Auditing
+                                                                                             FTE <10 or Turnover < 2M: 2.040 €
+Audit (Certification, Re-certification,                       N. of FTE, N. and type of     FTE 10-49 or Turnover 10M: 2.160 €       2.040€-45.600€
+                                                   Daily
+Surveillance)                                                         devices               FTE 50-249 or Turover < 50M: 2.280 €        / per site
+                                                                                            FTE ≥ 250 or Turnover > 50M: 2.280 €
+                                                                                             FTE <10 or Turnover < 2M: 2.040 €
+                                                             N. of devices, device type,    FTE 10-49 or Turnover 10M: 2.160 €
+Unannounced Audit                                  Daily                                                                             4.080€-11.400€
+                                                                   type of process          FTE 50-249 or Turover < 50M: 2.280 €
+                                                                                            FTE ≥ 250 or Turnover > 50M: 2.280 €
+
+Travel time                                       Hourly           Travel duration                        175 €
+Travel costs                                      At cost         Travel expenses                     at cost +10%
+Documentation Review
+                                                              Device classification, Doc.
+Application Review                                Hourly        Complexity & quality                                                  765 € / 3.420€
+                                                              Device classification, Doc.                                               7.140€ / 39.900€
+Technical documentation assessment                Hourly
+                                                                Complexity & quality                                                   (+ resubmissions)
+                                                               Type of change, Doc.                                                 765€ / 39.900€
+Changes assessment                                Hourly
+                                                                Complexity & quality                                               (+ resubmissions)
+                                                              Device classification, Doc.                                               6.120€ / 17.100€
+Clinical evaluation report assessment (CEAR)      Hourly        Complexity & quality                                                   (+ resubmissions)
+Validation of the Summary of Safety and                       Device classification, Doc.
+                                                  Hourly                                                                             2.040€ / 6.840€
+Clinical Performance (SSCP)                                     Complexity & quality
+                                                                                              FTE <10 or Turnover < 2M: 255 €
+Validation of the Summary of Safety and                       Device classification, Doc.
+                                                  Hourly                                     FTE 10-49 or Turnover 10M: 270 €        2.040€ / 6.840€
+Performance (SSP)                                               Complexity & quality
+                                                                                            FTE 50-249 or Turover < 50M: 285 €
+Evaluation/review of the Periodic Safety
+                                                  Hourly      Doc. Complexity & quality     FTE ≥ 250 or Turnover > 50M: 285 €       2.040€ / 6.840€
+Update Report (PSUR)
+                                                                                                                                       2.040€ / 22.800€
+Consultation with medicinal product authorities   Hourly      Doc. Complexity & quality
+                                                                                                                                      (+ resubmissions)
+Consultation with the coordinating competent                                                                                           2.040€ / 22.800€
+                                                  Hourly      Doc. Complexity & quality
+authority for devices utilizing animal tissues                                                                                        (+ resubmissions)
+                                                                                                                                       4.080€ / 22.800€
+Consultations with the expert panels              Hourly      Doc. Complexity & quality
+                                                                                                                                      (+ resubmissions)
+Laboratory testing (including preparation and                                                                                          2.040€ / 22.800€
+reporting but excluding expenditures incurred     Hourly      Doc. Complexity & quality
+                                                                                                                                      (+ resubmissions)
+for external tests)
+Agencies/Authorities Cost                                            Agencies /
+                                                  At cost                                            At Cost +10%
+(EMA, National Competent Authorities,..)                           Authorities Cost
+Reporting
+
+Reporting                                                                                           Included above
+
+
+Special conditions for manufacturers
+                                                                        Audit days, Application Fee and Annual Fees are
+belonging to SME as defined in
+                                                                        dependent on the size (FTE) of the manufacturer
+Recommendation 2003/361/EC
+
+* Min and Max Cost range is a reasonable estimation based on the experiences made so far with the management of the commitments necessary
+to carry out the certification processes. Actual commitments and consequent maximum values may be increased because of many factors not
+predictable (Eg. complexity and quality of the technical documentation, number and variants of device, number and types of findings, number of
+doc. re-verification needed)
+                                                                                                                        CP MDR MOD 002 06
+  Eurofins Product Testing Italy srl
+  Società con socio unico                             Capitale Sociale € 100.000                        Epti@cpt.eurofinseu.com
+  Via Cuorgnè, 21                                     C.F. e P.IVA 01449620010                          https://www.eurofins.it/epti
+  10156 Torino – Italia                               R.E.A. TO 535611                                  Tel. 011.22.22.225 Fax 011.22.22.226
+

@@ -2,3 +2,5 @@ CRF_mediana            perso = 0.0240% delle vendite ->   24000 $ su 100M$, fee2
 CRF_alto               perso = 0.1800% delle vendite ->  180000 $ su 100M$, fee25%   45000 $
 Venditori_prudente     perso = 0.1500% delle vendite ->  150000 $ su 100M$, fee25%   37500 $
 CRF_salute_bellezza    perso = 0.1200% delle vendite ->  120000 $ su 100M$, fee25%   30000 $
+sotto_soglia_1%       tetto = 0.0200% delle vendite ->   20000 $ su 100M$, fee25%    5000 $
+sotto_soglia_3%       tetto = 0.0600% delle vendite ->   60000 $ su 100M$, fee25%   15000 $

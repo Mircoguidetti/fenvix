@@ -1,0 +1,6 @@
+URL: https://docs.hetzner.com/de/general/infrastructure-and-availability/price-adjustment/
+Scaricata: 2026-12-14 02:12 UTC
+HTTP: 404 text/html; charset=utf-8 
+---
+Error
+Cannot GET /de/general/infrastructure-and-availability/price-adjustment/

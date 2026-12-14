@@ -1,0 +1,417 @@
+URL: https://www.whtop.com/plans/hetzner.com/144081
+Scaricata: 2026-12-14 02:13 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Root Server AX102 > hetzner.com, #144081
+Biggest web hosting directory!
+Login
+Signup
+45k user reviews & 1 million votes, over 29k
+web hosting brands & 85k plans since 2004!
+Menu
+WHTop
+≡Directory
+Add Provider
+🎁Coupons
+297
+≠Compare Hosting
+🔝Top Ratings
+📉Best Hosts
+🔨Tools
+📋News
+WHTop
+→
+Web Hosting Companies
+→
+Hetzner
+→ Root Server AX102
+Hetzner Root Server AX102, € 104.00/mo. on Dedicated Hosting
+Root Server AX102
+has been added on Feb 13, 2026
+, Aggregate Rating
+(
+3.6
+out of
+10
+from
+33
+reviews)
+📄 Overview
+📤 Products
+👪 User Reviews
+Hetzner
+Industriestr. 25
+Gunzenhausen
+,
+BY
+91710
+DE
+☎ Phone
++49(0)9831505-0
+[Customer Service]
+☎ Phone
++49(0)911234226-100
+[NBG Technical Support 24x7]
+☎ Phone
++49(0)374574447-100
+[FSN Technical Support 24x7]
+☎ Phone
++358753259-100
+[HEL Technical Support 24x7]
+📧 info@h...
+💡
+Plan Name:
+Root Server AX102
+(sku #
+p144081
+)
+🔧 Category:
+Dedicated Hosting
+/ Linux/Windows
+💰
+Price:
+€
+104.00
+/mo.
+VAT 19%  exc
+💿 Disk Space:
+3750 GB
+📶 Traffic bandwidth:
+unmetered
+💲 Setup Fee:
+€ 269
+💪
+CPU/Cores
+:
+AMD Ryzen 9 7950X3D 16-Core
+🔋
+RAM
+:
+128000 MB
+🔌 Hosted domains
+:
+unlimited
+🆓
+free domains
+:
+0
+📌
+Dedicated IPs
+:
+1
+💳
+Payment Methods
+:
+Credit / Debit / Prepaid Cards
+PayPal
+Wire Transfer
+🔨
+Control Panel
+:
+[In-house]
+🔧
+Category
+:
+Self Managed
+✍️
+Support Options
+:
+Email
+Phone / Toll-Free
+Available 24/7
+🌏
+Server Locations
+:
+Finland
+Germany
+⚑
+Targeting
+:
+AT
+DE
+UK
+US
+🚀
+Uptime
+:
+99.9 %
+See also initial
+Root Server AX102
+plan location on their website!
+*📜 Plan description
+AX102 is an AMD-based dedicated root server option designed for compute-heavy or multi-threaded workloads.
+CPU: AMD Ryzen 9 7950X3D 16-Core
+RAM: 128.0 GB
+Storage: 2x 1.92 TB (Gen4) NVMe SSD, with software RAID1 automation available when using preinstalled operating systems; upgrades and larger NVMe capacities are presented as configurable add-ons.
+This line is positioned for developers and teams that want direct control over the full software stack, including custom kernels, containers, or hypervisor-based setups.
+Preinstalled Linux images are provided, and optional Windows Server 2022 licenses are listed as monthly add-ons for deployments that require a Microsoft environment.
+Energy and sustainability messaging emphasizes operation on 100% green electricity.
+Billing is available on an hourly basis with a monthly maximum, and the setup fee is charged once.
+Connectivity is built around a 1 Gbit/s port (some configurations can be upgraded with a 10G uplink add-on).
+Traffic usage is unlimited and free of charge, with a fair-use note that unlimited traffic does not apply when a 10G uplink add-on is used.
+The service includes full root access plus remote and recovery tooling via an in-house admin interface, including rescue mode, VNC-based installs, and an image installer.
+Operational tools include traffic statistics, reverse DNS administration, and reset capabilities (automatic reset and manual reset service available around the clock).
+Monitoring features include 24h server monitoring with email notifications.
+Support coverage is positioned as basic hardware support (including replacement of defective hardware and reloading a base system), with free phone support, free email support, and 24/7 on-site service in the data center.
+Infrastructure messaging emphasizes 100% green electricity and a network availability target stated as a minimum of 99.9%.
+Payment options referenced for the platform include bank/wire transfer, credit card payments, and PayPal.
+📄 Editorial Review
+Hetzner
+is a privately owned German hosting and infrastructure company established in
+1997
+by
+Martin Hetzner
+. The owner-led business operates primarily through
+Hetzner Online GmbH
+in
+Gunzenhausen, Bavaria, Germany
+, with
+Hetzner Finland Oy
+supporting its Finnish operations. Its development from a small server reseller into one of Europe’s large data-center operators helps explain the breadth of the current platform: low-cost services sit on top of self-operated European facilities, a substantial private network, and an expanding international cloud footprint.
+Martin Hetzner initially resold server capacity located in the United States. The company rented its first data-center space in Nuremberg in 2001 and had reached approximately 200,000 hosted domains and 20,000 servers by 2008. Its first company-owned park opened at
+Falkenstein
+in 2009. A second park followed in
+Nuremberg
+in 2012 on a 40,000-square-meter property designed to accommodate as many as ten data centers; at that point, the operation had about 60,000 servers and 140 employees.
+Expansion into
+Finland
+was planned from 2015 and supported by the 1,100-kilometer C-Lion1 submarine cable, which entered operation in 2016 with a design capacity of 120 Tbit/s. The company introduced its cloud platform in 2018 and exceeded 100,000 instances during the first year. International cloud locations opened in
+Ashburn, Virginia
+in 2021,
+Hillsboro, Oregon
+in 2022, and
+Singapore
+in 2024. By 2025, Hetzner had passed one million active cloud instances and 500,000 server units and had joined the EMAS environmental-management system. In 2026, the group employed more than
+450 people
+while remaining privately controlled.
+The catalog spans
+Dedicated Servers
+,
+Cloud
+,
+Web Hosting
+,
+Managed Servers
+,
+Colocation
+,
+Object Storage
+,
+Storage Box
+,
+Storage Share
+,
+Load Balancers
+,
+Domain Registration
+,
+DNS
+, and
+SSL Certificates
+. The main site supports
+English
+and
+German
+, with product values available in
+EUR
+and
+USD
+. Its responsive interface separates the major service families into detailed configurators, while documentation, more than 350 tutorials, community discussions, and live system status occupy dedicated platforms.
+Dedicated hosting
+covers EX, AX, RX, SX, GPU, and DX systems, supplemented by a server finder and an auction for older or previously used hardware. Representative EX models include EX44, EX63, and EX131. Processor choices range from an Intel Core i5-13500 or Core Ultra 7 265 to a Xeon Gold 6731P. Memory starts at 64 GB DDR4 and reaches 256 GB registered DDR5 ECC, depending on the configuration. NVMe storage ranges from two 512 GB devices to four 7.68 TB data-center-class drives. Standard network access is 1 Gbit/s, while selected higher systems can use a 10 Gbit/s uplink.
+Linux can be installed automatically, and customers may instead use Windows Server 2025, a VNC-based custom installation, or an optional Webmin LAMP environment. The dedicated management layer includes
+hardware monitoring, reset and rescue functions, image installation, reverse DNS, firewall rules, and vSwitch networking
+. IPv4 connectivity and a /64 IPv6 allocation are included. Standard ports generally carry unlimited traffic; the optional 10 Gbit/s uplink has separate traffic conditions. Basic assistance covers defective-hardware replacement and reinstallation of the base system, not ongoing application administration.
+The cloud portfolio
+distinguishes shared-vCPU instances for development, testing, and moderate production workloads from dedicated-vCPU General Purpose machines for sustained compute use, busy databases, machine learning, and high-traffic applications. Core functions include
+private networks, stateful firewalls, snapshots, backups, block volumes, one-click applications, and load balancing
+. A REST API and command-line client support automation, with integrations for Terraform, Ansible, and Kubernetes. Cloud capacity is available in
+Germany
+,
+Finland
+,
+the United States
+, and
+Singapore
+.
+The load-balancing
+service supports TCP, HTTP, HTTPS, and HTTP/2, with TLS termination or pass-through, active and passive health checks, Round Robin and Least Connections algorithms, private-network attachment, and targets drawn from both cloud and dedicated servers. Three load-balancer sizes progress from five services, 25 targets, and ten SSL certificates to 30 services, 150 targets, and 50 certificates; each includes 20 TB of traffic in the applicable regions. A Kubernetes controller allows clusters to provision these resources without manual console work.
+Shared Web Hosting uses S, M, L, and XL packages on German servers. S includes 10 GB storage, one database, one cron job, two PHP processes, 192 MB of PHP memory, and Varnish. M increases this to 50 GB, five databases, five cron jobs, five PHP processes, and 256 MB. L supplies 100 GB, 20 databases, ten cron jobs, ten PHP processes, and 384 MB, and adds Redis, SSH, and Node.js. XL reaches 300 GB, 50 databases, 20 cron jobs, 20 PHP processes, and 512 MB, with telephone support added at this level.
+All four shared tiers
+include unlimited mailboxes, TLS-protected mail transport, spam filtering, virus scanning, SSL, daily backups, and selectable PHP 5, 7, and 8 branches. The data layer supports MariaDB, PostgreSQL, Redis, and phpMyAdmin. WordPress has a one-click installer, and automatic DNS setup simplifies initial activation. Mail accounts can use CalDAV, CardDAV, and iCal in addition to webmail and ordinary SMTP access. Domains are purchased separately rather than automatically bundled with every package.
+Managed hosting
+is divided into virtual MC30 and MC60 systems and dedicated MA80, MA130, and MA200 machines. The range starts at 16 GB RAM and 200 GB virtual storage and reaches 256 GB RAM with two 1.92 TB NVMe drives in RAID 1. Hetzner maintains a Debian-based stack with Apache, MariaDB, PHP, PostgreSQL, Redis, Exim, and Dovecot. It also installs operating-system and software updates, applies security maintenance, monitors the environment around the clock, and retains daily backups for seven or fourteen days according to package. Customers administer accounts and sites through konsoleH but do not receive root access. This model is materially different from an unmanaged VPS: system control is narrower in exchange for provider maintenance.
+Storage products address several distinct workloads. Storage Box is a protocol-rich remote-storage service with 1 TB, 5 TB, 10 TB, and 20 TB capacities, unlimited traffic, ten simultaneous connections, up to 100 subaccounts, and between ten and forty snapshots. It accepts FTP, FTPS, SFTP, SCP, Samba, BorgBackup, Restic, Rclone, rsync, HTTPS, and WebDAV. Customers can place a box in
+Germany
+or
+Finland
+, making it useful for server backups, file exchange, and application archives.
+Storage Share
+is a managed Nextcloud environment in Germany. Its 1 TB, 5 TB, and 10 TB configurations allow three, seven, or ten subdomains, unlimited users, and plan-specific simultaneous-connection limits of 50, 100, or 200. It includes groups, quotas, application support, SSL, a RAID-based backend, and several backups each day. Object Storage instead provides an S3-compatible interface for applications, analytics, backup, archiving, and digital assets. A customer can create up to 100 buckets, each holding as much as 100 TB, with
+object locking, object expiry, versioning, pre-signed URLs, and optional server-side encryption
+. Object Storage runs in Nuremberg, Falkenstein, and Helsinki.
+Free authoritative DNS management is available through a graphical console and API, normally with up to 25 zones. Supported records include A, AAAA, CAA, CNAME, DS, HINFO, HTTPS, MX, NS, PTR, RP, SOA, SRV, SVCB, TLSA, and TXT. DNSSEC remains unavailable, which is a genuine limitation for organizations that require signed zones. SSL products come through
+DigiCert
+and the
+Thawte
+certificate family. The selection covers domain validation, organization validation, wildcard certificates, and extended validation, permits as many as ten SAN entries, and uses one-year terms. Domain-validated certificates can normally be issued in one day, while validated organization and EV products may take two to four weeks.
+📉
+Similar hosting plans from other companies in the same category & country location ≡
+ALL-INKL.COM
+🏆 Semrush Rating
+1,262,055
+▼
+👤 User Rating
+👉 Total Reviews:
+2
+🙌 Average Rating:
+5.5
+/
+10
+👍 Good Reviews
+:
+1
+👎 Bad Reviews
+:
+1
+👈 Official Responses:
+0
+💡 Plan:
+Server L v6
+🔧 Category:
+Dedicated Hosting
+💻 OS Type:
+Linux
+💰 Price:
+€
+99.95
+/mo.
+VAT 19%  inc
+💿 Disk Space:
+1000 GB
+📶 Traffic bandwidth:
+unmetered
+💲 Setup Fee:
+€ 99.95
+📅 Added:
+Aug 6, 2016
+📆 Updated:
+Apr 4, 2026
+🌏 Server in:
+Aggregate Rating
+(
+5.5
+out of
+10
+from
+2
+reviews)
+Server L v6 is the entry managed dedicated server and targets customers who want their own physical machine without the complexity of root administration.
+It is built around an Intel Core i3 with 2 [...]
+csl.de
+🏆 Semrush Rating
+19,677,383
+▼
+💡 Plan:
+Quad-Core Xeon Server
+🔧 Category:
+Dedicated Hosting
+💻 OS Type:
+Linux/Windows
+💰 Price:
+€
+99.00
+📶 Traffic bandwidth:
+unmetered
+💲 Setup Fee:
+free
+📅 Added:
+Dec 6, 2026
+🌏 Server in:
+The dedicated Quad-Core Xeon Server starts at EUR 99.00. CSL provides full and exclusive access to the physical server and uses Thomas-Krenn hardware for its dedicated systems. Standard and [...]
+Sitehotel
+🏆 Semrush Rating
+32,177,929
+▲
+💡 Plan:
+Intel Xeon E-2386G - 32 GB DDR4 - 2 x 500 GB NVMe SSD - 1 Gbit/s unmetered
+🔧 Category:
+Dedicated Hosting
+💻 OS Type:
+Linux/Windows
+💰 Price:
+€
+108.15
+/mo.
+💿 Disk Space:
+1000 GB
+📶 Traffic bandwidth:
+unmetered
+💲 Setup Fee:
+free
+📅 Added:
+Dec 5, 2026
+🌏 Server in:
+This dedicated server has 1 CPU socket populated with Intel Xeon E-2386G. It provides 6 cores and 12 threads in total at 3.5 GHz, 32 GB DDR4 and 2 x 500 GB NVMe SSD. The network port is rated at 1 [...]
+IONOS.de
+🏆 Semrush Rating
+328,371
+▼
+👤 User Rating
+👉 Total Reviews:
+6
+🙌 Average Rating:
+1
+/
+10
+👍 Good Reviews
+:
+0
+👎 Bad Reviews
+:
+6
+👈 Official Responses:
+0
+💡 Plan:
+AE6-32 NVMe M
+🔧 Category:
+Dedicated Hosting
+💻 OS Type:
+Linux/Windows
+💰 Price:
+€
+109.00
+/mo.
+VAT 19%  inc
+💿 Disk Space:
+1000 GB
+📶 Traffic bandwidth:
+unmetered
+💲 Setup Fee:
+€ 109
+📅 Added:
+Sep 30, 2025
+📆 Updated:
+Dec 11, 2026
+🌏 Server in:
+Aggregate Rating
+(
+1
+out of
+10
+from
+6
+reviews)
+The AE6-32 NVMe M is a dedicated IONOS server with a AMD EPYC 4244P (6 C/12 T | 3.8–5.1 GHz), 32 GB RAM and 2 x 512 GB NVMe SSD in Software RAID 1. With RAID 1, the usable capacity is approximately [...]
+© 2004 - 2026
+WHTop
+Contact
+Advertising
+Sitemap
+Facebook
+Twitter
+Blog
+Pinterest
+Linkedin
+RSS
+261211 2312 | 0.02 | 1/8

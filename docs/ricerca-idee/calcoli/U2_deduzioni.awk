@@ -7,4 +7,7 @@ BEGIN {
     p = qd[i] * qi[i] * (1 - qr[i])
     printf "%-22s perso = %.4f%% delle vendite -> %7.0f $ su 100M$, fee25%% %7.0f $\n", nm[i], p*100, p*1e8, p*1e8*0.25
   }
+  # Rilievo R11: tetto della parte cancellata sotto soglia (CRF: per il 71% meno dell'1% dei $; U2011:354-365).
+  # Modo diverso: si parte dal dollaro di VENDITE: 0,02 x q_cancellata.
+  for (q = 0.01; q <= 0.031; q += 0.02) printf "sotto_soglia_%d%%       tetto = %.4f%% delle vendite -> %7.0f $ su 100M$, fee25%% %7.0f $\n", q*100, 0.02*q*100, 0.02*q*1e8, 0.02*q*1e8*0.25
 }

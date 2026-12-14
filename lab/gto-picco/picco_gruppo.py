@@ -166,7 +166,7 @@ def main():
     bdg = pool_bdg2()
     bdg_pulito, tolti = senza_picchi_isolati(bdg)
     print(f"BDG2: edifici con picco isolato (>1,5 x 99,9 percentile) tolti nella sensibilita': {tolti}")
-    righe, campione, per_pool = [], [], []
+    righe, campione, per_pool, tutti = [], [], [], []
 
     casi = [("KIT (15 min, PMI industriali, stesso anno)", kit, False),
             ("BDG2 (1 ora, edifici non resid., stesso sito)", bdg, False),
@@ -180,6 +180,7 @@ def main():
             if df is None:
                 continue
             righe.append(riassunto(df, etichetta, N, adatti))
+            tutti.append(df.assign(caso=etichetta))
             if not norm:
                 campione.append(df.head(40))
                 for nome, sub in df.groupby("pool"):
@@ -193,6 +194,8 @@ def main():
     res.to_csv(os.path.join(QUI, "risultati.csv"), index=False, float_format="%.4f")
     pd.DataFrame(per_pool).to_csv(os.path.join(QUI, "risultati_per_pool.csv"), index=False,
                                   float_format="%.4f")
+    pd.concat(tutti)[["caso", "N", "pool", "r_anno", "r_mese", "r_bolletta"]].to_csv(
+        os.path.join(DATI, "gruppi_tutti.csv"), index=False, float_format="%.6f")
     pd.concat(campione).to_csv(os.path.join(QUI, "campione_gruppi.csv"), index=False,
                                float_format="%.6f")
     cols = ["caso", "N", "gruppi", "r_anno_media", "r_anno_mediana", "r_anno_p10", "r_anno_p90",

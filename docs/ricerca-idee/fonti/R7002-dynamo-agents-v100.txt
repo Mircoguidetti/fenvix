@@ -1,0 +1,426 @@
+URL: https://docs.nvidia.com/dynamo/v1.0.0/user-guides/agents
+Scaricata: 2026-12-14 02:14 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Agents | NVIDIA Dynamo Documentation
+For AI agents: a documentation index is available at the root level at /llms.txt. Append /llms.txt to any URL for a page-level index, or .md for the markdown version of any page.
+Dynamo
+v1.0.0
+v1.0.0
+Stable
+Search
+/
+English
+Home
+Kubernetes Guide
+Local Guide
+Developer Guide
+Use Cases
+Recipes
+Agent Skills
+Reference
+Blog
+Community
+Skip to navigation
+On this page
+Gaps with workload-agnostic inference
+Dynamo as an Agentic Runtime
+Agentic Hints
+Feature matrix
+Using Dynamo from LangChain
+Features (experimental)
+KV cache optimizations
+Speculative prefill
+Latency-sensitivity–aware routing
+See also
+Scroll to top
+User Guides
+Agents
+Workload-aware inference with agentic hints for routing, scheduling, and KV cache Management
+Copy page
+|
+View as Markdown
+|
+Open in Claude
+|
+More actions
+This page is for version v1.0.0.
+For other versions, use one of these documentation indexes:
+- Latest (v1.7.1) (default): https://docs.nvidia.com/dynamo/latest/llms.txt
+- dev: https://docs.nvidia.com/dynamo/dev/llms.txt
+- v1.7.1: https://docs.nvidia.com/dynamo/v1.7.1/llms.txt
+- v1.6.2: https://docs.nvidia.com/dynamo/v1.6.2/llms.txt
+- v1.7.0: https://docs.nvidia.com/dynamo/v1.7.0/llms.txt
+- v1.6.1: https://docs.nvidia.com/dynamo/v1.6.1/llms.txt
+- v1.6.0: https://docs.nvidia.com/dynamo/v1.6.0/llms.txt
+- v1.5.1: https://docs.nvidia.com/dynamo/v1.5.1/llms.txt
+- v1.5.0: https://docs.nvidia.com/dynamo/v1.5.0/llms.txt
+- v1.4.2: https://docs.nvidia.com/dynamo/v1.4.2/llms.txt
+- v1.4.1: https://docs.nvidia.com/dynamo/v1.4.1/llms.txt
+- v1.4.0: https://docs.nvidia.com/dynamo/v1.4.0/llms.txt
+- v1.3.0: https://docs.nvidia.com/dynamo/v1.3.0/llms.txt
+- v1.2.1: https://docs.nvidia.com/dynamo/v1.2.1/llms.txt
+- v1.2.0: https://docs.nvidia.com/dynamo/v1.2.0/llms.txt
+- v1.1.1: https://docs.nvidia.com/dynamo/v1.1.1/llms.txt
+- v1.1.0: https://docs.nvidia.com/dynamo/v1.1.0/llms.txt
+- v1.0.2: https://docs.nvidia.com/dynamo/v1.0.2/llms.txt
+- v1.0.1: https://docs.nvidia.com/dynamo/v1.0.1/llms.txt
+- v1.0.0: https://docs.nvidia.com/dynamo/v1.0.0/llms.txt
+- v0.9.1: https://docs.nvidia.com/dynamo/v-0-9-1/llms.txt
+- v0.9.0: https://docs.nvidia.com/dynamo/v-0-9-0/llms.txt
+- v0.8.1: https://docs.nvidia.com/dynamo/v-0-8-1/llms.txt
+- v0.8.0: https://docs.nvidia.com/dynamo/v-0-8-0/llms.txt
+- v0.7.1: https://docs.nvidia.com/dynamo/v-0-7-1/llms.txt
+- v0.7.0: https://docs.nvidia.com/dynamo/v-0-7-0/llms.txt
+Gaps with workload-agnostic inference
+Agentic LLM inference is
+dominated by KV-cache storage and I/O
+rather than computation; without leveraging the predictable structure of agent lifecycles, we leave significant optimizations on the table.
+Three gaps stand out with current workflows:
+Reactive vs. proactive:
+Current runtimes do not use signals from the harness about what will happen next—e.g. that a “Plan” step is done and “Execute” steps are coming—so they cannot prefetch, pin, or schedule proactively.
+All KV-cache blocks treated equally:
+Generic eviction (e.g. LRU) does not distinguish high-value, long-lived context (system prompt, tool definitions) from ephemeral context (chain-of-thought, scratchpad).
+Workload-agnostic scheduling:
+Agents have predictable structure. Tools and system prompts repeat across turns, shallow vs. deep research have different latency needs, and the orchestrator knows which phase comes next.
+Dynamo as an Agentic Runtime
+Dynamo exposes
+agentic hints
+and uses them at three layers: frontend API, router, and KV cache management. Together, these enable workload-aware inference instead of generic, state-of-the-moment optimization.
+Agentic Hints
+Agentic hints are per-request metadata that the agent client (e.g. Claude Code, Codex,
+NeMo Agent Toolkit
+) sends to Dynamo’s frontend. They are carried in the request body under
+nvext
+on chat completions. The frontend parses them and passes them to the KV router and, where applicable, to the KV cache manager and backends.
+Flow:
+Harness sets hints in the request → Dynamo frontend parses
+nvext
+into routing hints → KV router uses them for queue ordering and worker selection → backends use them for priority scheduling and cache eviction.
+The request body includes
+nvext.agent_hints
+(routing, scheduling) and
+nvext.cache_control
+(TTL-based pinning); the frontend passes the former to the KV router and the latter to the KV block manager for cache pinning, prefetching, and eviction.
+Hint
+Description
+latency_sensitivity
+Router queue priority (requires
+--router-queue-threshold
+). Higher values shift the request earlier in the queue so user-facing turns run before background work.
+priority
+Engine queue ordering and KV cache eviction. Forwarded to the backend for scheduling and priority-based eviction.
+osl
+Expected output sequence length (tokens). Used by the router for output block tracking and load-balancing accuracy when
+--router-track-output-blocks
+is enabled.
+speculative_prefill
+When true, after the assistant turn completes the system prefills the predicted next-turn prefix (conversation history + assistant text, e.g. thinking stripped) to warm the KV cache for the next request.
+program_id
+(Planned) Identifies the agentic program for program-level metrics and cache affinity.
+context_type
+(Planned) Semantic type (e.g. system prompt, tool definition, reasoning branch) for context-aware eviction.
+nvext.cache_control
+(sibling of
+agent_hints
+, not inside it) provides TTL-based KV cache pinning. Pinned prefixes resist eviction for the specified duration. See
+SGLang for Agentic Workloads — Cache Pinning
+.
+Feature matrix
+Feature
+vLLM
+SGLang
+TensorRT-LLM
+Priority-based cache eviction
+🚧
+✅
+🚧
+Cache pinning
+✅
+🚧
+Cache prefetching
+🚧
+Subagent / thinking-aware cache eviction
+🚧
+Speculative prefill
+✅
+✅
+✅
+Latency-sensitivity–aware routing
+✅
+✅
+✅
+🚧 = Work in progress or experimental.
+Using Dynamo from LangChain
+Dynamo is now supported directly in LangChain using the
+NVIDIA AI Endpoints integration
+. Configure the chat model to use the Dynamo endpoint and pass agent hints directly from the LangChain client.
+Features (experimental)
+KV cache optimizations
+Priority-based KV cache eviction:
+Instead of evicting by LRU alone, the backend can evict
+low-priority
+cache entries first when the GPU (and, with HiCache, host) cache is full. The
+priority
+value in
+nvext.agent_hints
+is forwarded to the engine; with SGLang, enable
+--enable-priority-scheduling
+and
+--radix-eviction-policy priority
+.
+Cache pinning (experimental):
+Anthropic’s v1/messages
+includes a
+cache_control
+field that tells servers how long to keep KV cache for specific blocks. Dynamo implements an OSS version with SGLang’s HiCache: users can set
+cache_control
+via the same API as Anthropic or as an
+nvext
+field on chat completions. When set, the Dynamo router calls a hook in HiCache after the request completes to
+pin
+the blocks created by those tokens for the user-specified TTL. Pinned nodes resist eviction (demoting to host memory rather than being deleted).
+In the Nemo Agentic toolkit and Dynamo integration, TTL is dynamically computed as the product of how many times a block is expected to be reused and the time between those requests; the NAT profiler pre-computes these expectations during agent evaluations and stores them in a data structure per agent, then injects
+nvext.cache_control
+with the derived TTL (see
+dynamo_llm.py
+).
+Future work:
+TTL could be determined dynamically by context type—e.g. think tokens or scratchpad content could use a lower TTL than system prompt or tool definitions, so high-value static context is retained longer while ephemeral context expires sooner.
+Cache prefetching (future work):
+Using the predictable agentic lifecycle (e.g. parent-child subagents, known next turn), Dynamo could proactively prefetch or move KV cache to a different worker so that the next request hits warm cache.
+Speculative prefill
+After a turn finishes, the system can send a
+speculative
+max_tokens=1
+prefill with the
+predicted next-turn prefix
+(conversation history + assistant text, e.g. thinking stripped) to the same worker. When the real next request arrives, it hits a warm KV cache. Per-turn TTFT on turns 2+ can drop significantly (e.g. up to ~3× in
+multiturn benchmarks
+). This can be extended so that Dynamo automatically sends tools and system prompt for subagents to a worker in advance, so subagent requests always hit warm cache.
+Latency-sensitivity–aware routing
+When
+--router-queue-threshold
+is set, the router maintains a priority queue. Requests with higher
+latency_sensitivity
+are treated as if they arrived earlier, so they are scheduled ahead of bulk or background work. Under load, this keeps median latency low for user-facing agent turns while background work can tolerate higher latency. For a runnable demo and results, see
+NeMo Agent Toolkit latency sensitivity demo
+.
+See also
+NeMo Agent Toolkit — Dynamo integration
+Context engineering for AI agents (Manus)
+Stateful runtime for agents (OpenAI/Bedrock)
+Claude Code’s Prompt Caching
+Previous
+LoRA Adapters
+Next
+SGLang for Agentic Workloads
+Home
+Kubernetes Guide
+Local Guide
+Developer Guide
+Use Cases
+Recipes
+Agent Skills
+Reference
+Blog
+Community
+Getting Started
+Quickstart
+Introduction
+Local Installation
+Building from Source
+Contribution Guide
+Resources
+Support Matrix
+Feature Matrix
+Release Artifacts
+Examples
+Kubernetes Deployment
+Deployment Guide
+Observability (K8s)
+Multinode
+User Guides
+KV Cache Aware Routing
+Disaggregated Serving
+KV Cache Offloading
+Dynamo Benchmarking
+Multimodal
+Diffusion (Preview)
+Tool Calling
+LoRA Adapters
+Agents
+SGLang for Agentic Workloads
+Observability (Local)
+Fault Tolerance
+Writing Python Workers
+Backends
+SGLang
+TensorRT-LLM
+vLLM
+Components
+Frontend
+Router
+Planner
+Profiler
+KVBM
+Integrations
+LMCache
+SGLang HiCache
+FlexKV
+KV Events for Custom Engines
+Design Docs
+Overall Architecture
+Architecture Flow
+Disaggregated Serving
+Distributed Runtime
+Communication Planes
+Component Design
+Documentation
+Dynamo Docs Guide
+Quickstart
+Introduction
+Local Installation
+Building from Source
+Contribution Guide
+Support Matrix
+Feature Matrix
+Release Artifacts
+Examples
+Deployment Guide
+Detailed Installation Guide
+Deploying Your First Model
+Dynamo Operator
+Service Discovery
+Webhooks
+Minikube Setup
+Managing Models with DynamoModel
+Autoscaling
+Rolling Update
+Inference Gateway (GAIE)
+Snapshot
+Metrics
+Logging
+Operator Metrics
+Multinode Deployments
+Grove
+KV Cache Aware Routing
+Disaggregated Serving
+KV Cache Offloading
+Dynamo Benchmarking
+Multimodal
+Embedding Cache
+Encoder Disaggregation
+Multimodal KV Routing
+Diffusion (Preview)
+FastVideo
+SGLang Diffusion
+TRT-LLM Diffusion
+vLLM-Omni
+Tool Calling
+LoRA Adapters
+Agents
+SGLang for Agentic Workloads
+Observability (Local)
+Prometheus + Grafana Setup
+Metrics
+Metrics Developer Guide
+Health Checks
+Tracing
+Logging
+Fault Tolerance
+Request Migration
+Request Cancellation
+Request Rejection
+Graceful Shutdown
+Testing
+Writing Python Workers
+SGLang
+Reference Guide
+Chat Processor
+Examples
+Disaggregation
+Diffusion
+Observability
+Agentic Workloads
+TensorRT-LLM
+Reference Guide
+Examples
+Prometheus Metrics
+Video Diffusion (Experimental)
+Known Issues and Mitigations
+vLLM
+Frontend
+Frontend Guide
+Router
+Router Guide
+Router Examples
+KV Event Replay — Dynamo vs vLLM
+Planner
+Planner Guide
+Planner Examples
+Profiler
+Profiler Guide
+Profiler Examples
+KVBM
+KVBM Guide
+LMCache
+SGLang HiCache
+FlexKV
+KV Events for Custom Engines
+Overall Architecture
+Architecture Flow
+Disaggregated Serving
+Distributed Runtime
+Discovery Plane
+Request Plane
+Event Plane
+Router Design
+KVBM Design
+Planner Design
+Dynamo Docs Guide
+Latest (v1.7.1)
+dev
+v1.7.1
+v1.6.2
+v1.7.0
+v1.6.1
+v1.6.0
+v1.5.1
+v1.5.0
+v1.4.2
+v1.4.1
+v1.4.0
+v1.3.0
+v1.2.1
+v1.2.0
+v1.1.1
+v1.1.0
+v1.0.2
+v1.0.1
+v1.0.0
+v0.9.1
+v0.9.0
+v0.8.1
+v0.8.0
+v0.7.1
+v0.7.0
+English
+简体中文
+Developer-friendly docs for your API
+Privacy Policy
+|
+Your Privacy Choices
+|
+Terms of Service
+|
+Accessibility
+|
+Corporate Policies
+|
+Product Security
+|
+Contact
+Copyright ©
+2026
+, NVIDIA Corporation.

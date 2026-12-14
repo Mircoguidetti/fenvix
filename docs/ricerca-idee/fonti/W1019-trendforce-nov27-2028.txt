@@ -1,0 +1,196 @@
+URL: https://trendforce.com/presscenter/news/20261127-13327.html
+Scaricata: 2026-12-14 02:12 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028, Says TrendForce
+Research Report
+Back
+Research Report
+AI & Smart Terminals
+AI Server / Data Center
+Consumer Electronics
+Robot
+Semiconductors
+Memory & Storage
+Wafer Fabrication / Foundry
+Semiconductor Device
+IC Design
+IC Testing & Packaging
+Optoelectronics & Displays
+Display Panel
+Display Applications
+Specialty LED
+LED Lighting
+LED Display
+Emerging Technologies & Applications
+Green Energy & Storage
+Automotive / EV
+Selected Topics
+Semiconductors
+Telecommunications
+Computer System
+Consumer Electronics
+Automotive / EV
+Green Energy & Storage
+Display Panel & LED
+Economics
+Data Center Tracker
+Membership
+Back
+Semiconductor
+Display
+N
+Optoelectronics
+N
+Green Energy
+ICT Applications Research
+Selected Topics
+Price Trends
+Back
+DRAM
+DRAM Spot Price
+DRAM Contract Price
+Module Spot Price
+GDDR Spot Price
+LPDDR Spot Price
+Mobile DRAM Contract Price
+NAND Flash
+NAND Flash Spot Price
+NAND Flash Contract Price
+Wafer Spot Price
+Memory Card Spot Price
+PC-Client OEM SSD Contract Price
+SSD Street Price
+NAND Flash Wafer Contract Price
+eMMC Spot Price
+eMMC/UFS Contract Price
+TFT-LCD
+Large Size Panel Price
+LCD Smartphone Panel Price
+Street Price
+Large Size Panel Shipment
+PV
+Polysilicon
+Wafer
+Cell
+Module
+PV Glass
+Li-Ion Battery
+Battery Cell & Pack
+Precursor & Cathode Material
+Anode Material
+Separator
+Electrolyte
+Li & Co & Ni
+Other
+Insights
+Back
+Industry Insights
+News
+Press Center
+Roadshow
+Discover
+Back
+DataTrack
+AI Agent
+Careers
+Sign In
+Get Support
+Popular Keywords
+#DRAM
+#Foundry
+#AI Server
+#HBM
+#FOPLP
+#CoWoS
+#NAND Flash
+#Automotive
+#MLCC
+#Server
+#Micro LED
+#IC Design
+Shopping List
+0 items
+Your cart is empty
+Total
+USD 0
+View Cart
+Sign In
+Press Center
+Home
+Press Center
+Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028, Says TrendForce
+27 November 2026
+Semiconductors
+TrendForce
+TrendForce’s latest memory industry findings indicate that supply chain participants have been reassessing their production and sales plans for 2027 and 2028 since early 4Q26, resulting in a slight slowdown in overall DRAM procurement momentum.
+This growing caution stems from concerns that the outcome of the U.S. midterm elections could affect the pace of future data center development, potential changes to NVIDIA’s financing policies for neocloud providers, and geopolitical restrictions affecting the flow of advanced-node chips and access to leased computing resources.
+Given the uncertainty surrounding the extent to which these developments will affect demand, TrendForce has outlined two scenarios—a base case and a bear case—for DRAM contract price trends over the next two years.
+Under the base case, conventional DRAM contract price increases are expected to narrow progressively throughout 2027, with prices potentially leveling off in the second half of the year before declining in 2028.
+The base case takes several demand-side factors into account. Consumer electronics manufacturers are facing mounting sales pressure and have limited capacity to absorb further price increases. Additionally, Chinese CSPs began scaling back their server DRAM demand in early 4Q26, although North American CSPs have largely absorbed the resulting supply availability.
+Following the U.S. midterm elections, market participants expect a more cautious policy stance toward domestic data center development. Combined with power supply constraints, this could reshape data center construction demand in 2028. Overall server procurement and related DRAM demand could also be affected indirectly if NVIDIA scales back its financing support for neocloud providers.
+Adding to these uncertainties, the U.S. Department of Commerce’s Bureau of Industry and Security (BIS) recently introduced new regulations limiting access to advanced AI chips for data centers that provide substantial computing resources to Chinese companies. Semiconductor foundries must also obtain BIS approval before manufacturing advanced-node chips for Chinese IC design houses. These restrictions could further weigh on DRAM demand growth in Asia.
+On the supply side, TrendForce expects global DRAM bit supply to maintain strong growth from 2026 through 2028 as manufacturers bring additional production capacity online and migrate to more advanced process technologies. If overall server shipments growth slows in 2028 as currently projected, DRAM supply shortages are expected to ease, with contract prices declining across all product categories beginning in 1Q28.
+Under the bear case, TrendForce assumes that server OEMs will further scale back procurement following downward revisions to demand, triggering widespread inventory reductions across the supply chain. Additional downside risks include reduced investment and potential consolidation among neocloud providers, as well as the introduction of more stringent and comprehensive export controls by BIS.
+Under these conditions, overall server shipment growth could begin decelerating as early as 2027, causing conventional DRAM contract prices to reverse course and begin declining in 4Q27, with price declines widening in 2028.
+For more information on TrendForce’s semiconductor reports and market data, please visit the
+Report Page
+, leave a
+Message
+, or
+Email
+(SR_MI@trendforce.com) the Sales Department.
+For more on the latest technology industry news and trends, please visit
+News
+.
+Previous Article
+MLCC Contract Prices Set to Continue Rising in 1Q27 as Consumer Orders Decline and AI Supply Shortages Widen, Says TrendForce
+Next Article
+Global NEV Sales Rise 7.6% YoY in 3Q26 as BEV and PHEV Market Trends Diverge, Says TrendForce
+Subject
+Press Releases
+Subscribe to Newsletters
+Attribution Guide
+RSS Subscription
+In-Depth Analyses
+Infographics
+Videos
+Related Articles
+Global Top Ten Foundry Revenue Rises 13.9% QoQ in 3Q26 as Advanced-Node Shipments Ramp Up and Mature-Node Price Hikes Take Effect, Says TrendForce
+2026.12.10
+Global Retail SSD Shipments Decline 19% YoY in 2025 as Top Ten Module Makers Capture 95% of Market, Says TrendForce
+2026.12.09
+AI Will Continue to Reshape the Global Tech Landscape in 2027, Says TrendForce
+2026.12.08
+Related Reports
+WW SSD Street Price - Dec. 11, 2026
+2026.12.11
+MLCC Monthly Datasheet Dec. 2026
+2026.12.01
+4Q26 Mobile Datasheet
+2026.11.30
+About Us
+Research Report
+Tags
+Industry Insights
+Terms of Use
+Privacy Policy
+Membership Terms & Conditions
+Careers
+Contact Us
+Subscribe to Industry Insights
+Subscribe
+English
+繁體中文
+简体中文
+© 2026 TrendForce Corp. All rights reserved
+Get in touch with us
+Your Email
+Message
+Send
+Cancel
+Get in touch with us
+Your Email
+Message
+Send
+Cancel

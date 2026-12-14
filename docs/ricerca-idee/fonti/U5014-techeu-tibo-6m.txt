@@ -1,0 +1,171 @@
+URL: https://tech.eu/2025/06/30/tibo-energy-raises-eur6m-to-scale-ai-energy-management-platform/
+Scaricata: 2026-12-14 02:12 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Tibo Energy raises €6M to scale AI energy management platform - Tech.eu
+News
+News
+Videos
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Insights
+Tech.eu Insights
+Premium articles
+Reports
+Podcasts
+Funding Explorer
+NOTIFICATIONS
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+Search on Tech.eu...
+News
+News
+Videos
+Insights: Premium articles
+Funding Explorer
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Contact
+Pitch Your Startup
+Advertise
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+FUNDING
+EXPLORER
+Tech.eu Funding Explorer is a free and open platform built to help founders, investors, operators, researchers and ecosystem builders explore European tech funding data more easily.
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports.
+Tech.eu Reports stand out with their comprehensive content and in-depth research reports.
+Tech.eu Events connects the global tech and startup ecosystem through real conversations and meaningful connections at the Tech.eu Summit London.
+RECENT POSTS
+ChainCraft raises €158M, Black Forest Labs buys Mimic Robotics, and challenging an industry built on greenwashing
+From guilds to GPUs, Ghent is getting its glow-up
+Beyond the traditional agency: Superson’s blueprint for the future of work
+Dutch startup noew raises €400K for data-driven supplement personalisation
+Meet the founder challenging healthcare's blind spot when it comes to jaw pain
+Keep the pulse of the technology world with the Tech.eu Newsletter.
+Subscribe
+Dark Theme
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports. Browse popular Insights content.
+Europe’s tech funding cools in April as investors grow more selective
+Fewer deals, bigger bets: Europe’s venture market resets in Q1 2026
+Funding dips, but fundamentals hold: European tech raises €7.5B in March
+February funding rebounds to €7.8B as UK startups capture the lion’s share of European capital
+Cloover’s billion-dollar round headlines a fintech-heavy month led by Germany
+Energy
+Tibo Energy raises €6M to scale AI energy management platform
+Tibo Energy helps businesses unlock additional energy capacity from their existing infrastructure by intelligently managing distributed assets.
+Tamara Djurickovic
+30 June 2025
+1
+Share
+Facebook
+Twitter
+Linkedin
+Share
+1
+Send email
+Copy link
+Tibo Energy
+, a Dutch developer of a next-generation Energy Management System (EMS) for industrial and commercial energy sites, has raised €6 million in seed funding.
+In the Netherlands, grid congestion is already limiting business growth. Companies are facing multi-year delays for grid upgrades, increasing penalties for peak loads, and stalled expansion plans.
+Tibo Energy’s software addresses this by unlocking additional capacity through real-time coordination of local energy assets, without the need for costly grid upgrades.
+The platform combines an intuitive drag-and-drop Energy System Simulator with a real-time EMS powered by “Alice,” its proprietary optimisation algorithm. Alice updates control schedules every five minutes, dynamically managing energy flows using live data, price forecasts, and contract constraints.
+The hardware-agnostic system scales easily across asset types like solar, batteries, and EV chargers. It empowers users to manage energy proactively, anticipating changes rather than just reacting, by steering assets based on predicted prices, grid constraints, and CO₂ intensity to maximise value.
+Remco Eikhout
+, CEO and co-founder of Tibo Energy, thinks that infrastructure limitations shouldn’t hold back the energy transition, commenting:
+With our AI engine Alice at the core, Tibo enables industrial players to leverage unused capacity, predict risks, and optimise in near real-time, whether managing a single battery or a full EnergyHub. This funding helps us bring that flexibility and resilience to more European customers.
+Since launching in late 2023,
+Tibo
+has deployed its EMS on more than 30 industrial sites. Projects include multi-site implementations with Montea, and active EMS control at locations such as Intratuin.
+Customers use the system to coordinate local production and consumption, monitor energy use, and automate decisions that previously required manual input. This leads to tangible results such as avoiding peak load penalties, optimising solar generation, and reducing operational costs.
+Tibo is already in use across sectors such as logistics, retail, and light industry, with partners like Unica, Hoppenbrouwers, and Stantec actively collaborating on EMS project implementations. Geert Oerlemans, Innovation Manager System Integrations & Energy at Hoppenbrouwers, shared:
+Thanks to Tibo Energy, we help customers facing grid congestion or maximum contracted capacity to achieve their sustainability goals.
+The round was led by
+KOMPAS VC
+, with participation from
+Hitachi Ventures
+and
+WEPA Ventures
+, alongside existing investors
+SET Ventures
+and
+Speedinvest
+.
+Sebastian Peck, Partner at KOMPAS VC, added:
+Tibo gives industrial customers the tools to actively manage their energy use, even in constrained environments. With the rise of grid congestion and decentralisation, this kind of intelligence is no longer optional—it’s essential.
+Next to the investment by the Family Venture Capital firm WEPA Ventures, Tibo Energy and WEPA Group entered into a broader industry cooperation to explore innovative industrial energy solutions, highlighting the synergy between family business VC investing and value-added start-up cooperation.
+The new funding will support Tibo’s expansion into Germany and Belgium and enable the growth of the team. The company also plans to enhance its EMS with plug-and-play modules for new use cases, such as fleet charging coordination, e-boiler control, and advanced visualisation through Power BI, providing users with more flexibility to adapt their energy systems to operational demands.
+Tibo Energy
+KOMPAS VC
+Hitachi Ventures
+WEPA Ventures
+SET Ventures
+Speedinvest
+1 like
+Write Comment
+Tibo Energy raises €6M to scale AI energy management platform
+Comments
+Would you like to write the first comment?
+Login to post comments
+Follow the developments in the technology world. What would you like us to deliver to you?
+Weekly Newsletter
+Daily Newsletter
+Event Announcements
+Save my choices
+Your subscription registration has been successfully created.
+Next news
+NEXT
+Skynopy raises €15M for real-time, high-speed satellite ground network
+Paris-based Skynopy, a startup providing ground station services for low Earth orbit…
+Tamara Djurickovic
+News
+News
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Advertise
+Pitch Your Startup
+Contact
+Events
+Cookie Settings
+Privacy Policy
+Terms & Conditions
+A
+webrazzi
+company
+A
+webrazzi
+company
+All Rights Reserved. © 2026

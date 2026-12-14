@@ -1,0 +1,226 @@
+URL: https://solarmagazine.nl/nieuws-zonne-energie/i44257/netbeheerders-betalen-tot-120-euro-per-kilowatt-flexvermogen-zonnepanelen-niet-in-eerste-uitvraag
+Scaricata: 2026-12-14 02:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Netbeheerders betalen tot 120 euro per kilowatt flexvermogen, zonnepanelen niet in eerste uitvraag | Solar & Storage Magazine
+Nieuws
+Laatste nieuws
+Nieuws NL
+Nieuws BE
+Energieopslag
+Elektrisch rijden
+Productzoeker
+Installateurzoeker
+Bedrijvenregister
+Tijdschrift
+Contact
+Licht
+Donker
+© Patrick Herzberg Fotografie | Dreamstime.com
+10 juli 2026
+Netbeheerders betalen tot 120 euro per kilowatt flexvermogen, zonnepanelen niet in eerste uitvraag
+Netbeheerders Enexis, Liander en Stedin hebben de vergoeding en contractvoorwaarden bekendgemaakt voor bedrijven die vanaf dit najaar flexibel vermogen van thuisbatterijen, warmtepompen en laadpalen gaan aanbieden.
+Maak ons je Google-favoriet
+Deel dit artikel:
+De regionale netbeheerders hebben op het inkoopplatform Mercell de inkoopleidraad voor de marktuitvraag ‘KV Flex Slimme Apparaten’ gepubliceerd. Daarin maken de netbeheerders voor het eerst de exacte vergoeding openbaar die marktpartijen ontvangen voor
+het flexibel aansturen van thuisbatterijen, warmtepompen en laadpalen
+bij consumenten en kleinzakelijke klanten.
+2 onderdelen vergoeding
+De vergoeding bestaat uit 2 onderdelen. Het belangrijkste deel is een beschikbaarheidsvergoeding van 60 euro per kilowatt per jaar bij een inzetduur van 2 uur. Daarnaast krijgen marktpartijen een eenmalige kostenvergoeding voor opstart- en investeringskosten, aflopend van 75.000 euro voor de eerste megawatt tot 0 euro vanaf de zesde megawatt, met een maximum van 900.000 euro per marktpartij.
+Inzetduur
+Beschikbaarheidsvergoeding per jaar
+Beschikbaarheidsvergoeding per maand
+2 uur
+60 euro per kilowatt per jaar
+5 euro per kilowatt per jaar
+4 uur
+90 euro per kilowatt per jaar
+7,50 euro per kilowatt per jaar
+6 uur
+120 euro per kilowatt per jaar
+10 euro per kilowatt per jaar
+255 megawatt in 6 gebieden
+De eerste marktuitvraag heeft een omvang van 255 megawatt aan flexibel vermogen, verdeeld over 6 congestiegebieden in het FGU-gebied – de Flevopolder en de provincies Gelderland en Utrecht – en delen van Flevoland en Noord-Brabant Oost. Hier is de druk op het stroomnet het grootst.
+Het grootste deelgebied, Breukelen-Kortrijk, heeft alleen al een behoefte van 66 megawatt. Marktpartijen mogen per congestiegebied maximaal 40 procent van de gevraagde flexibiliteit invullen, om te voorkomen dat de netveiligheid van 1 aanbieder afhankelijk wordt. De netbeheerders willen met deze aanpak een
+aansluitstop
+in de regio proberen te voorkomen.
+De flexbehoefte – in totaal 255 megawatt – is per gebied als volgt:
+Locatie
+Netbeheerder(s)
+Flexbehoefte
+Breukelen-Kortrijk
+Stedin
+66 megawatt
+Zuidelijk Flevoland, Soest, Bunschoten
+Liander en Stedin
+42 megawatt
+Dodewaard
+Liander en Stedin
+54 megawatt
+Doetinchem
+Liander
+24 megawatt
+Dronten, Harderwijk, Hattem-Stedendriehoek
+Liander
+33 megawatt
+Noord-Brabant Oost
+Enexis
+36 megawatt
+De nadere uitsplitsing binnen het gebied Noord-Brabant Oost is als volgt:
+Locatie
+Netbeheerder
+Flexbehoefte
+Eindhoven West
+Enexis
+10,6 megawatt
+Oss Blok A
+Enexis
+4,2 megawatt
+Helmond Zuid Blok A
+Enexis
+5,1 megawatt
+Helmond Zuid Blok B
+Enexis
+8,3 megawatt
+‘s-Hertogenbosch Blok A
+Enexis
+6,9 megawatt
+Uden Blok B
+Enexis
+1,2 megawatt
+Zonnepanelen buiten de boot
+Omvormers van zonnepanelen mogen in deze eerste marktuitvraag geen rol spelen. Slechts 4 typen apparaten zijn toegestaan: thuisbatterijen, hybride warmtepompen, all-electric warmtepompen en thuislaadpunten. Ook elektrische boilers vallen dus buiten de eerste ronde.
+De netbeheerders gaan wel onderzoeken of aanvullende apparaattypen – zoals zonnepaneelomvormers – in een volgende marktuitvraag kunnen worden toegelaten.
+27.000 euro voor 100 thuisbatterijen
+De inkoopleidraad die de 3 regionale netbeheerders gepubliceerd hebben, bevat diverse rekenvoorbeelden, zoals die van een aggregator die een groep van 100 thuisbatterijen samenbrengt. Omdat thuisbatterijen zelf geen vast verbruikspatroon hebben, geldt voor dit apparaattype een baseline-waardering van 0 kilowatt: zonder sturing wordt er dus geen vermogen verwacht. De aggregator kiest er in het voorbeeld voor deze groep batterijen aan te bieden met een vermogen van 450 kilowatt, gedurende een inzetduur van 2 uur per dag. Bij de laagste inzetduur hoort het laagste tarief van 60 euro per kilowatt per jaar. Vermenigvuldigd met de 450 kilowatt komt de aggregator daarmee uit op een beschikbaarheidsvergoeding van 27.000 euro per jaar, ongeacht hoe vaak de batterijen daadwerkelijk worden afgeroepen.
+Inschrijven kan nu al
+Marktpartijen kunnen zich per direct inschrijven via het inkoopplatform Mercell. De aanmeldperiode loopt tot uiterlijk 31 maart 2027, maar een congestiegebied sluit eerder zodra de gevraagde flexibiliteit daar volledig is ingevuld. Dat gebeurt volgens het first-come-first-served-principe.
+De inzet van de flexibiliteit is voorzien vanaf november 2026, de periode waarin de druk op het stroomnet in het gebied doorgaans het grootst is. Marktpartijen die willen deelnemen, moeten hun apparaten en processen dus vóór die datum operationeel hebben. Tot 1 november hanteren de netbeheerders bovendien een coulanceperiode waarin geen consequenties gelden als een partij minder flexibiliteit levert dan afgesproken, met de nadruk op leren en verbeteren.
+De ambitie is om de aanpak na deze eerste ronde stap voor stap uit te breiden naar andere regio’s waar netcongestie speelt.
+Maak Solar & Storage Magazine jouw voorkeursbron in Google
+Met een nieuwe functie van Google bepaal je zelf welke bronnen je als eerste ziet wanneer je zoekt naar nieuws. Volg ons en mis nooit meer het laatste nieuws over zonne-energie en energieopslag.
+Voeg Solar & Storage Magazine toe aan Google
+Meer informatie
+Eerder
+26 juni 2026
+Consumenten krijgen geld voor slim aansturen thuisbatterij en laadpaal
+15 april 2026
+Consumenten en mkb kunnen tot 7,8 gigawatt flexibel vermogen leveren
+Door:
+Edwin van Gastel
+Laatste Nieuws
+12 dec 2026
+Subsidiepot voor warmtepompen en isolatie dreigt deze maand leeg te raken na nieuwe stormloop
+12 dec 2026
+‘Nog steeds voordeel voor sociale huurder na afschaffing salderingsregeling’
+12 dec 2026
+‘Teruggave dubbele energiebelasting op thuisbatterij mag niet afhangen van je energieleverancier’
+12 dec 2026
+Dé-installateur in actie bij incidenten met zonnepanelen: ‘Er is een specialist nodig’
+12 dec 2026
+Project van de week | Ziekenhuis op Bonaire wekt stroom op met 2.191 zonnepanelen
+Bekijk al het nieuws
+Producten
+MI-900 2-in-1
+Sigen 80M1
+Powerbox G3
+SUN2000-5K-LB0
+H02 3-fase
+L3300-OMNI-M7
+Nieuwsbrief
+Meld u aan voor de nieuwsbrief met het laatste nieuws!
+E-mailadres
+Verzenden
+Ja, ik wil de nieuwsbrief ontvangen en heb de
+privacy policy
+gelezen.
+Meest gelezen
+9 dec 2026
+Verzekeraars grijpen in bij stekkerbatterijen, zonder aparte groep geen dekking meer bij uitgangsvermogen boven 800 watt
+Verzekeraars stellen voor het eerst harde eisen aan stekkerbatterijen. Wie een losse thuisbatterij met meer dan 800 watt vermogen niet op een aparte groep aansluit, is bij FBTO en Interpolis niet langer verzekerd tegen schade.
+7 dec 2026
+Kabinet wil weten waar omvormers van batterijen en zonnepanelen vandaan komen en verkent herkomsteisen
+Minister Van Veldhoven verkent of Nederland herkomsteisen voor omvormers kan opnemen in het nationale beleid. Welke omvormers daaronder zouden kunnen vallen, bakende zij tijdens het Kamerdebat niet af.
+7 dec 2026
+Dubbele energiebelasting op thuisbatterij verdwijnt tegelijk met salderingsregeling, maar alleen als energieleverancier meewerkt
+Energieleveranciers mogen vanaf 1 januari 2027, dus zodra de salderingsregeling verdwijnt, stroom die klanten alleen tijdelijk in hun thuisbatterij opslaan buiten de energiebelasting houden. Dat meldt het kabinet, een wetswijziging voor het aanpakken van de dubbele energiebelasting blijkt niet nodig.
+8 dec 2026
+Consumenten laten einddatum energiecontract op grote schaal voorbijgaan en rollen ongemerkt het duurste tarief in
+Ruim een derde van de consumenten laat de einddatum van het energiecontract ongemoeid. Wie niets regelt, rolt het variabele tarief in en dat kost dit jaar volgens Overstappen.nl gemiddeld 820 euro per jaar meer dan een vast contract.
+Vacatures
+Flexpowernet
+Projectcoördinator Flexibel vermogen
+Lucasbolwerk 10, Utrecht
+>32-40 uur
+kWh People voor Repowered
+Business Developer Smart Energy
+Groningen en Amsterdam
+Fulltime (40 uur)
+Bekijk alle vacatures
+Nu in Het Tijdschrift
+Solar & Storage Magazine Marktgids 2027
+De Marktgids 2027 van Solar & Storage Magazine is verschenen. De jaarlijkse bijlage bij de december 2026-editie biedt een totaaloverzicht van de energieopslag- en zonne-energiemarkt. Het tijdschrift is kosteloos te downloaden.
+Bekijk alle magazines
+Dossiers
+De harde cijfers | Marktdata
+Dwangarbeid productie zonnepanelen
+Dynamische energiecontracten
+Importheffingendossier
+Salderingsregeling
+SDE++
+Terugdraaiende teller
+Verbod zonneparken
+Agenda
+16 dec
+2026
+Midea thuisbatterij installatie training
+17 dec
+2026
+Growatt-installatietraining
+25 dec
+2026
+Kennissessie: De Kracht van Slimme zakelijke Energieopslag
+27 - 28 jan 2027
+InterSolution 2027
+16 - 18 mar 2027
+Sustainable Solutions Amsterdam
+Bekijk de volledige agenda
+Nieuws
+Laatste nieuws
+Energieopslag
+Elektrisch rijden
+Tijdschrift
+Snel naar
+Privacy
+Disclaimer
+Nieuwsbrief
+Adverteren
+Abonneren
+Vacatures
+Bedrijvenregister
+Installateurzoeker
+Cookievoorkeuren wijzigen
+English
+Geef ons feedback
+Vertel ons wat je van onze website vindt.
+Tip de redactie
+Geef tips aan ons door.
+Adverteren
+Bekijk hier de mogelijkheden.
+© Dé Duurzame Uitgeverij
+Gelukt!
+Bericht sluiten
+Oeps, daar ging iets fout...
+Bericht sluiten
+Meld u aan voor onze nieuwsbrief
+Blijf op de hoogte van het laatste nieuws!
+E-mailadres
+Verzenden
+Ja, ik wil de nieuwsbrief ontvangen en heb kennis genomen van de
+privacy policy
+.
+Het lijkt erop dat u een adblocker gebruikt
+Beste bezoeker, wij zien dat u gebruikmaakt van software om advertenties te blokkeren. Door het gebruik van deze software kan het zijn dat sommige onderdelen van onze website niet optimaal functioneren.
+Bovendien willen wij u wijzen op het feit dat advertentieopbrengsten het voor de redactie mogelijk maken om u kosteloos dagelijks van het laatste zonne-energienieuws te voorzien.
+Wij willen u daarom vragen om de betreffende software uit te schakelen. Dit heeft geen gevolgen voor uw privacy, omdat de website van Solar & Storage Magazine geen gebruikmaakt van advertentietrackers.
+Ga door zonder adblocker

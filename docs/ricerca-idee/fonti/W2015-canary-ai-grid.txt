@@ -1,0 +1,406 @@
+URL: https://www.canarymedia.com/articles/transmission/ai-tools-clean-power-grid
+Scaricata: 2026-12-14 02:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+These AI tools could help get clean power onto the… | Canary Media
+These AI tools could help get clean power onto the grid faster
+Account
+Donate
+Account
+Donate
+Clean energy journalism for a cooler tomorrow
+Solar
+Wind
+Batteries
+Electrification
+U.S. regions
+Northeast
+Southeast
+Midwest
+West
+Newsletters
+Subscribe to Canary Media newsletters
+You selected
+1
+newsletter
+s
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+This signup form requires necessary cookies.
+Allow marketing cookies to load the newsletter signup form.
+Update cookie preferences
+Events
+Browse all
+White papers
+PV Supply, Technology, and Policy Report
+Northeast Freight Corridor Charging Plan
+Browse all
+Solar
+Wind
+Batteries
+Electrification
+View All Topics
+U.S. regions
+Northeast
+Southeast
+Midwest
+West
+Newsletters
+Events
+White papers
+Canary Media
+About
+Our team
+Careers
+Donate
+Supporters
+Advertise
+View all topics
+Affordability
+Air travel
+Balcony solar
+Batteries
+Canary Media
+Carbon capture
+Carbon removal
+Carbon-free buildings
+Clean aluminum
+Clean energy
+Clean energy jobs
+Clean energy manufacturing
+Clean energy supply chain
+Clean fleets
+Clean industry
+Climate crisis
+Climate justice
+Climatetech finance
+Corporate procurement
+Culture
+Data centers
+Distributed energy resources
+Electric vehicles
+Electrification
+Emissions reduction
+Energy efficiency
+Energy equity
+Energy markets
+Energy storage
+ENN
+EV charging
+Food and farms
+Fossil fuels
+Fun stuff
+Geothermal
+Green steel
+Grid edge
+Guides and how-tos
+Heat pumps
+Hydrogen
+Hydropower
+Just transition
+Land use
+Liquefied natural gas
+Long-duration energy storage
+Marine transport
+Methane
+Nuclear
+Ocean energy
+Offshore wind
+Policy & regulation
+Politics
+Public transit
+Recycling renewables
+Solar
+Sponsored
+Transmission
+Transportation
+Utilities
+Virtual power plants
+Wind
+Workforce diversity
+About
+Our team
+Careers
+Donate
+Supporters
+Advertise
+Search
+These
+AI
+tools could help get clean power onto the grid faster
+As
+AI
+data centers threaten to overwhelm the grid,
+PJM
+and Duke Energy are finding success in using the tech to streamline parts of the interconnection process.
+By
+Jeff  St. John
+2 December 2026
+Link copied to clipboard
+(Joe Raedle/Getty Images)
+Sluggish interconnection queues may be the single biggest barrier to bringing clean energy onto the U.S. power grid.
+AI
+tools could help pick up the pace.
+In the past few months, a major grid operator and a large utility have shared promising results from their experiments using
+AI
+to expedite key parts of the
+interconnection process
+.
+PJM
+Interconnection, the country’s largest and most notoriously backlogged grid operator, was able to speed up an early stage of its interconnection review by sixtyfold through work with the grid-focused Google subsidiary Tapestry. Duke Energy, one of the nation’s biggest utilities, slashed the time required for certain interconnection data tasks from two weeks to a few hours using
+AI
+tools from Amazon Web Services.
+AI
+is being embedded in an increasing number of technologies to solve energy bottlenecks. Startup Gridcare uses
+AI
+to find hidden capacity
+that will allow new data centers to be brought online quickly and without costly grid upgrades, for example. And Open Access Technology International
+enhances the speed and accuracy
+of its software with
+AI
+to manage transmission grids across the country.
+These efforts come as tech giants and
+AI
+labs rush to build out colossal data centers that
+threaten
+to overburden the power grid and generate demand for far
+more fossil-fueled electricity
+. The
+PJM
+and Duke Energy projects suggest that
+AI
+could help accelerate interconnection and get more clean energy online. But for now, the impact of these
+AI
+tools on interconnection is limited — especially when compared with the
+clear negative impact
+the data center boom is having on emissions.
+And, to be clear,
+AI
+is no silver bullet for interconnection. It can help engineers streamline the labor-intensive parts of an interconnection study process, but other significant barriers exist.
+Decades of underinvestment have left swaths of the country’s
+transmission grid unable to support more generation
+without significant upgrades. And the cost of fixing these grid shortcomings
+can trigger lengthy arguments
+between utilities, project developers, state regulators, and regional grid operators over who’s responsible for paying for the work.
+Federally mandated
+grid interconnection
+and
+transmission planning
+reforms over the past half decade haven’t shifted this status quo either. Supporters of the permitting reform bill, which was
+passed by the House of Representatives
+on Tuesday, say its provisions could
+boost grid buildouts and speed interconnection
+.
+“
+There are multiple roadblocks that prevent large-scale integration of generation and load into the system,” said Eknath Vittal, a technical executive at the nonprofit Electric Power Research Institute.
+Nevertheless,
+AI
+tools can produce meaningful time and cost savings — and they are a welcome help for grid engineers who have been overwhelmed by the scale of solar, wind, battery, and data center projects seeking to connect to the grid, Vittal said.
+“
+There’s a lot of prep work that has to happen before you get to the physics-based analysis” of modeling what a grid can handle, he said.
+​
+“
+So when you think about where the
+AI
+and machine learning applications are evolving, that’s one of the key areas.”
+PJM
+and Tapestry take on the interconnection problem
+After working together for a year,
+PJM
+and Tapestry, a
+group within Google
+, have seen the benefits
+AI
+tools can bring to interconnection.
+Specifically, Tapestry’s
+HyperQ interconnection acceleration tool
+was able to
+streamline
+PJM
+’s
+​
+“
+site control” stage
+, which requires studying hundreds of project applications across its
+13
+-state territory to verify their developers have legal rights to build on a specific piece of land.
+That process typically takes
+​
+“
+several weeks,”
+AJ
+Lambert, manager of interconnection planning projects at
+PJM
+, said in a
+video testimonial
+. (Tapestry’s news release noted that traditional methods can take up to two months.) Using HyperQ dramatically sped up that process, Lambert said:
+​
+“
+We’re able to put them in, run it through the model, and have the results when we come to the office the next morning.”
+Site control is just one step in an
+interconnection study process that now takes years
+. After that task is done,
+PJM
+still needs to run many other complicated, physics-based analyses to determine how projects will impact the grid or trigger costly and time-consuming upgrades.
+But site control was a natural place to start using
+AI
+, said Page Crahan, Tapestry’s general manager. That’s because it involves ingesting, analyzing, and verifying tons of data from disparate sources before all those next steps can begin.
+PJM
+desperately needs grid batteries. Here’s a way it could get some.
+California amps up pressure on grid buildouts that take too long
+Senate permitting bill could greatly expand power lines and clean energy
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+This signup form requires necessary cookies.
+Allow marketing cookies to load the newsletter signup form.
+Update cookie preferences
+“
+It’s a big bottleneck in the industry,” and there are only a limited number of planning team members available to do the work, she said.
+​
+“
+We want them spending their time reviewing only applications that can be built.”
+Other technology vendors have taken similar approaches to this kind of workflow automation, Crahan noted. One example is
+GridUnity, which provides grid operators and utilities with software
+that standardizes the confusing array of
+PDF
+forms, spreadsheets, databases, and email messages traditionally used to manage interconnection processes.
+These tools don’t ask planning team members to blindly trust the outputs of
+AI
+platforms, Crahan said. Instead, they offer what she described as a
+​
+“
+super-assistant to bring your engineer analysis much faster and easier than before.” Those planning experts also bring their own expertise to the table, providing feedback to the
+AI
+system
+​
+“
+so your agent pulls the right things out, knows how to consider really unique cases, and delivers something to the engineer that’s valuable to them.”
+Tapestry and
+PJM
+haven’t disclosed what tasks they will be working on next. But
+PJM
+has cited Tapestry’s technology as a resource in a
+plan it filed with federal regulators
+last month to cut interconnection times in half through a series of reforms, including merging interconnection of both large loads (i.e., data centers) and new generation into a single process.
+Duke Energy and Amazon’s Agentic Grid Planning
+Duke Energy has also focused on interconnection bottlenecks in its work with Amazon Web Services to pilot an
+AI
+tool that the cloud computing giant has dubbed
+Agentic Grid Planning
+.
+The utility had already been using
+AWS
+cloud services to build much of its own forecasting and planning software for distribution grid operations, said John Pressley, Duke’s managing director of clean energy digital strategy and engineering. So when the utility launched an effort to enhance its transmission planning processes about two years ago, it decided to
+​
+“
+start with agentic
+AI
+at the center of the solution.”
+In September,
+AWS
+announced
+that it managed to cut the utility’s interconnection data preparation tasks from
+​
+“
+two weeks of manual work to hours.” In simple terms, the
+AI
+system checks thousands of information fields within dozens of documents from energy project developers applying for interconnection to find the nearly inevitable errors that crop up, Pressley said.
+“
+Once agentic
+AI
+gets the data right, our engineers validate that it did it correctly,” he said. That frees up engineers to focus on more challenging tasks.
+​
+“
+They went to engineering school to be engineers, not to clean up data.”
+The utility has primarily been testing this capability on data from previous interconnection studies to ensure it yields useful results, and has just started to apply it to ongoing interconnection processes in parallel with standard approaches, he said. But
+​
+“
+in the coming months, we’ll be adding more and more to it.”
+Duke Energy and
+AWS
+are also looking for ways
+AI
+could help them
+​
+“
+converge” on the best grid interventions to streamline interconnection, said Joseph Santamaria, general manager of
+AWS
+Energy and Utilities.
+Utilities have to examine thousands of scenarios to understand how a new solar or wind farm, battery park, or power plant will affect every part of the transmission grid, he explained. And because every change to the grid will impact every other proposed interconnection, changes all have to be studied as a group — and those studies may need to be redone if projects are withdrawn.
+Agentic grid planning could be a useful tool for managing these complexities, Santamaria said.
+​
+“
+It will look at your specification parameters, your procedures, and say,
+​
+‘
+We recommend a topology.’ And the engineer can say,
+​
+‘
+OK
+, that looks good’ and can check it themselves,” he said.
+Pressley emphasized that Duke Energy’s interconnection engineers have been involved in each step of the
+AI
+program’s evolution. That’s important to build confidence in the accuracy of its outputs. But it’s also a means of training the
+AI
+to meet the engineers’ needs.
+Crahan described a similar process in Tapestry’s work with
+PJM
+. Humans remain the final decision-makers, she stressed, but they also make the
+AI
+systems better over time.
+​
+“
+What we’ve now created with HyperQ is highly domain-specific, trained with the insights of these
+PJM
+planning experts.”
+You can help Canary Media report on the clean energy transition by
+making a tax-deductible donation
+, which is being matched dollar for dollar. As a nonprofit, we rely on readers like you to power our journalism.
+Transmission
+Data centers
+Grid edge
+Utilities
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+This signup form requires necessary cookies.
+Allow marketing cookies to load the newsletter signup form.
+Update cookie preferences
+Jeff St. John
+is chief reporter and policy specialist at Canary Media. He covers innovative grid technologies, rooftop solar and batteries, clean hydrogen, EV charging, and more.
+read next
+Affordability
+Time is running out for Massachusetts’ big energy affordability bill
+Policy & regulation
+Major energy permitting reform bill clears Congress
+Marine transport
+Illinois launches $104M initiative to decarbonize river and lake ports
+Carbon-free buildings
+Big-building decarbonization laws are producing results
+Subscribe to our newsletters
+About
+Our team
+Donate
+Supporters
+Careers
+Events
+White papers
+Advertise
+Contact
+U.S. regions
+Northeast
+Southeast
+Midwest
+West
+Canary Media, Inc. is a nonprofit, tax-deductible 501(c)(3) organization. EIN: 86‑2478288
+Privacy policy
+RSS feed
+© 2026 Canary Media
