@@ -53,8 +53,9 @@ anche lo spegnimento automatico dall'interno della macchina, con "InstanceInitia
 Cercato: documentazione F2, GitHub aws-fpga, re:Post, articoli. Nessuna misura pubblica su F2. Numero più vicino:
 lettura DMA da 64 byte dalla memoria della CPU, mediana 547 ns (Xeon E5) e 1.213 ns (Xeon E3), Neugebauer et al.,
 "Understanding PCIe performance for end host networking", SIGCOMM 2018
-(https://www.cl.cam.ac.uk/teaching/1011/R02/papers/p327-neugebauer.pdf). Tempo disponibile per ciclo RTL:
-14,68 µs (lr10, efficienza media), `lab/rtl-fpga/script/budget_comunicazione.py`, rifatto in awk.
+(https://www.cl.cam.ac.uk/teaching/1011/R02/papers/p327-neugebauer.pdf). Il tempo disponibile per lo scambio
+dipende da efficienza del compilatore, clock e memoria: `lab/rtl-fpga/script/soglia_fase3.py` e `memoria_core.py`.
+(`budget_comunicazione.py` e i suoi 14,68 µs sono superati: non contavano il limite di memoria, revisore esterno giro 2.)
 
 ## 5. Altre verifiche
 

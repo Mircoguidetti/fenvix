@@ -1,7 +1,7 @@
 """Tetto UNICO in euro, IVA compresa, per tutto il piano FPGA (fasi 1-6 e piani B).
 Prezzi: listino ufficiale AWS (Price List Bulk API, us-east-1, 11/12/2026): m7i.4xlarge 0,8064; f2.6xlarge 1,98;
 f2.12xlarge 3,96; f2.48xlarge 15,84; r7i.8xlarge 2,1168; g6.xlarge 0,8048 $/h; EBS gp3 0,08 $/GB-mese; S3 0,023 $/GB-mese.
-Regione: SOLO us-east-1 (a Francoforte le stesse ore costano il 23% in piu').
+Regione: SOLO us-east-1 (a Francoforte le stesse ore costano di piu': tetto_francoforte.py).
 IPv4 pubblico 0,005 $/h (blog AWS). Dominio .com su Route 53: 16 $ (revisione CEO v2, da rileggere sul listino).
 IVA AWS Italia 22% con o senza partita IVA (tabella AWS EMEA). Cambio 1,0820 $/EUR (Banca d'Italia, 11/12/2026).
 Ore: tetto = caso peggiore (sintesi doppie, ore FPGA x1,5), piani B = ore in piu' scritte nel piano (riserva).

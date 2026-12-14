@@ -6,7 +6,7 @@ Per ogni clock f e scambio t: cerca il numero di core N che permette l'efficienz
   calcolo:  I <= N * f * (35,96 - t)       memoria:  I <= (349.082 Kb - 432 Kb * N) * 1024 / 64."""
 T = 1e3 / (3 * 9.27)
 TOT_KB = 340.9 * 1024
-for f in (250, 375, 475):
+for f in (250, 375, 450, 500):
     for t in (2, 5, 10):
         best = (0, 0, 0)
         for N in range(50, 800):

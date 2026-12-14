@@ -92,9 +92,9 @@ vecchio. Ogni data è un impegno: finire molto prima o molto dopo vuol dire che 
 | Fase | Cosa | Traguardo misurabile | Se non passa | Durata | Date | Tetto di spesa |
 |---|---|---|---|---|---|---|
 | 1 | Banco di prova a 0 € su questa macchina: PicoRV32, Rocket piccolo, il Rocket più grande che ci sta in 15 GB; frontend esterno + nostro lettore + nostro divisore | i chip divisi in pezzi danno lo stesso risultato di Verilator ciclo per ciclo | piano B (4b) | 10 giorni | 21/12 - 30/12 | 0 € |
-| 2 | Compilatore + modello software del motore, a 0 € | stesso risultato di Verilator; **primo numero**: velocità stimata su 1 e 8 FPGA, con scambio di 0-15 µs e clock di 250 MHz | piano B (4b) | 4 settimane | 31/12 - 27/1 | 0 € |
+| 2 | Compilatore + modello software del motore, a 0 € | stesso risultato di Verilator; **primo numero**: efficienza del compilatore (traguardo ≤ 4,8) e velocità stimata su 1 e 8 FPGA, con scambio di 0-10 µs e clock di 250-500 MHz | piano B (4b) | 4 settimane | 31/12 - 27/1 | 0 € |
 | 3a | Misura dello scambio tra le 8 FPGA via memoria della CPU, con un piccolo circuito di misura nostro | tempo di uno scambio fra tutte e 8 (anche tra socket diversi), misurato | piano B (4b) | 1 settimana | 28/1 - 3/2 | dentro la fase 3 |
-| 3 | Core del motore in RTL, sintesi per VU47P, prova su 1 FPGA | PicoRV32 e Rocket piccolo sulla FPGA con lo stesso risultato di Verilator; core × MHz misurati sopra la **soglia unica** (sotto) | piano B (4b) | 5 settimane | 4/2 - 10/3 | 3a + 3: vedi sezione 6 |
+| 3 | Core del motore in RTL, sintesi per VU47P, prova su 1 FPGA | PicoRV32 e Rocket piccolo sulla FPGA con lo stesso risultato di Verilator; core e frequenza misurati dentro il **traguardo unico** (sotto) | piano B (4b) | 5 settimane | 4/2 - 10/3 | 3a + 3: vedi sezione 6 |
 | 4 | 8 FPGA e SoC grande | **numero vero** su lr10 contro il miglior Verilator multithread | piano B (4b) | 4 settimane | 11/3 - 7/4 | sezione 6 |
 | 5 | Testbench veri ($display, $finish, memorie da file, sottoinsieme di DPI) | riscv-tests e un benchmark sul SoC grande da riga di comando | piano B (4b) | 3 settimane | 8/4 - 28/4 | sezione 6 |
 | 6 | Prodotto da mostrare: riga di comando, azione CI, pagina con i numeri | un estraneo carica un design pubblico e ottiene risultato e tempo | piano B (4b) | 2 settimane | 29/4 - 12/5 | sezione 6 |
@@ -102,38 +102,35 @@ vecchio. Ogni data è un impegno: finire molto prima o molto dopo vuol dire che 
 **Totale: dal 21/12/2026 al 12/5/2027, circa 4,7 mesi** (20 settimane e 3 giorni). Caso peggiore, se in ogni fase
 serve il piano B più lungo della sezione 4b: 2 + 4 + 4 + 2 + 4 + 3 + 2 = 21 settimane in più, fine il 6/10/2027.
 
-**Soglia unica per 3a e fase 3** (rilievo della revisione eng v2: le due soglie vecchie non stavano insieme). Per il
-3× su lr10: tempo di calcolo + tempo di scambio ≤ 35,96 µs per ciclo RTL. Quindi
-core × MHz per FPGA ≥ 4.025.000 / (35,96 − scambio misurato in µs) con l'efficienza media del compilatore
-(`lab/rtl-fpga/script/soglia_unica.py`, rifatto in awk):
+**Traguardo unico per fase 2, passo 3a e fase 3: calcolo, scambio e memoria insieme** (rilievi del revisore
+esterno, giri 1 e 2). Per il 3× su lr10 ogni ciclo RTL ha 35,96 µs. Con N core per FPGA a f MHz, efficienza del
+compilatore e (cicli del core per istruzione x86 di Verilator) e scambio t:
+- calcolo: le istruzioni per FPGA, 5,12 M × e / 8, devono finire in 35,96 − t µs: N ≥ istruzioni / (f × (35,96 − t));
+- memoria: con la struttura di Manticore ogni core usa 4 BRAM da 36 Kb per i registri e 1 URAM da 288 Kb di
+  scratchpad (arXiv 2301.09413, app. A.7); le istruzioni da 64 bit stanno nel resto dei 340,9 Mb della VU47P (70,9 Mb
+  BRAM + 270,0 Mb URAM, AMD): più core vuol dire meno spazio per le istruzioni.
+Il 3× è possibile solo se il minimo di core per il calcolo sta sotto il massimo per la memoria
+(`lab/rtl-fpga/script/soglia_fase3.py` e `memoria_core.py`, rifatti in awk). Efficienza massima ammessa:
 
-| Scambio misurato | core × MHz | core per FPGA a 250 MHz (clock della shell AWS) |
-|---|---|---|
-| 0 µs | 111.935 | 448 |
-| 2 µs | 118.528 | 474 |
-| 5 µs | 130.014 | 520 |
-| 10 µs | 155.056 | 620 |
-| 14,68 µs | 189.160 | 757 |
-
-Con l'efficienza migliore del compilatore bastano 121-204 core.
-
-**Vincolo di memoria** (rilievo del revisore esterno, giro 1). Con la struttura di Manticore ogni core usa 4 BRAM da
-36 Kb per i registri e 1 URAM da 288 Kb di scratchpad (arXiv 2301.09413, app. A.7); le istruzioni stanno nel resto
-della memoria interna (70,9 Mb BRAM + 270,0 Mb URAM, AMD). Più core = più calcolo ma meno spazio per le istruzioni.
-`lab/rtl-fpga/script/memoria_core.py` (rifatto in awk) cerca il numero di core migliore e dice quale **efficienza del
-compilatore** (cicli del core per istruzione x86 di Verilator) serve al massimo per il 3× su lr10:
-
-| Clock | Scambio 2 µs | Scambio 5 µs | Scambio 10 µs |
+| Clock (guida "F2 Clock Recipes") | Scambio 2 µs | Scambio 5 µs | Scambio 10 µs |
 |---|---|---|---|
-| 250 MHz (clk_main_a0) | ≤ 4,81 (363 core) | ≤ 4,61 (381 core) | ≤ 4,22 (417 core) |
-| 375 MHz (clock extra della shell) | ≤ 5,65 (284 core) | ≤ 5,47 (302 core) | ≤ 5,10 (336 core) |
-| 475 MHz | ≤ 6,10 (243 core) | ≤ 5,93 (259 core) | ≤ 5,59 (290 core) |
+| 250 MHz (clk_main_a0, fisso) | ≤ 4,81 (363 core) | ≤ 4,61 (381 core) | ≤ 4,22 (417 core) |
+| 375 MHz (clock extra) | ≤ 5,65 (284 core) | ≤ 5,47 (302 core) | ≤ 5,10 (336 core) |
+| 450 MHz (clk_extra_b0) | ≤ 6,01 (252 core) | ≤ 5,83 (268 core) | ≤ 5,48 (301 core) |
+| 500 MHz (clk_extra_a3) | ≤ 6,20 (234 core) | ≤ 6,03 (250 core) | ≤ 5,69 (281 core) |
 
 Nei 9 benchmark di Manticore l'efficienza va da 1,71 a 166 (media geometrica 6,29); 5 su 9 stanno sotto 4,81 (vta
-2,27; mc 1,71; noc 4,14; mm 2,54; bc 3,42). È un risultato vicino all'obiettivo, non lontano: **il traguardo della
-fase 2 diventa "efficienza del compilatore ≤ 4,8 sui chip di prova"**; se esce fra 4,8 e 6,1 si usa un clock più
-alto (piano B fase 3-B2). La shell AWS offre clock extra fino a 450-500 MHz (guida "F2 Clock Recipes": clk_extra_a3
-500 MHz, clk_extra_b0 450 MHz); clk_main_a0 è fisso a 250 MHz.
+2,27; mc 1,71; noc 4,14; mm 2,54; bc 3,42). Con l'efficienza media 6,29 e questa struttura di memoria il 3× non c'è a
+nessun clock della shell: serve un compilatore migliore della media di Manticore, oppure un core che usa meno memoria
+(piano B fase 3-B1). È un obiettivo vicino, non lontano: metà dei benchmark pubblicati ci sta già.
+
+I traguardi diventano:
+- **fase 2:** efficienza misurata sui chip di prova ≤ 4,8 (3× a 250 MHz); fra 4,8 e 6,2 il 3× resta possibile con un
+  clock extra della shell (piano B fase 3-B2);
+- **passo 3a:** con l'efficienza misurata in fase 2, lo scambio misurato deve lasciare almeno un clock della tabella
+  in cui il 3× è possibile (`soglia_fase3.py` con i due numeri misurati);
+- **fase 3:** il core sulla FPGA gira alla frequenza f e ci stanno N core, con N fra il minimo e il massimo calcolati
+  da `soglia_fase3.py` con efficienza e scambio misurati.
 
 ## 4b. Se una fase non passa: il piano B
 
@@ -158,7 +155,7 @@ l'ultima voce.
 - B3: motore su GPU partendo da GEM (NVIDIA, codice pubblico; dichiara fino a 64× sul miglior simulatore CPU).
   Prova: 20 h di g6.xlarge a 0,8048 $/h, dentro la riserva. +3-4 settimane.
 
-**Passo 3a, lo scambio fra le 8 FPGA è troppo lento per la soglia unica**
+**Passo 3a, lo scambio fra le 8 FPGA è troppo lento per il traguardo unico**
 - B1: meno dati per scambio (solo i segnali che cambiano, compressi) e un solo trasferimento DMA per FPGA per ciclo.
   +2 settimane nel compilatore e nel runtime, 0 €.
 - B2: meno FPGA per test: f2.12xlarge (2 FPGA, 3,96 $/h): niente scambi tra socket; vale per i SoC che stanno in 2
@@ -168,13 +165,13 @@ l'ultima voce.
   due link da 100 Gbit/s, aperte alla ricerca. Costo: 0 € se l'accesso viene concesso; per un uso commerciale va
   chiesto, e se non viene concesso questo piano B non è disponibile. +3-4 settimane per l'adattatore.
 
-**Fase 3, il core non arriva alla soglia unica**
-- B1: rifare il core per stare nel vincolo di memoria (tabella sopra): per esempio registri in LUT invece che in 4
-  BRAM per core, per liberare memoria per le istruzioni. +1-2 settimane, dentro la riserva (10 sintesi in più).
+**Fase 3, il core non sta dentro il traguardo unico**
+- B1: rifare il core per usare meno memoria: per esempio registri in LUT invece che in 4 BRAM per core, così resta
+  più memoria per le istruzioni e il massimo di core sale. +1-2 settimane, dentro la riserva (10 sintesi in più).
 - B2: core su un clock extra della shell, fino a 450-500 MHz (guida "F2 Clock Recipes"): l'efficienza ammessa sale da
-  4,81 a 5,65 (375 MHz). +1 settimana, dentro le sintesi della riserva.
+  4,81 (250 MHz) a 5,65 (375 MHz) e 6,20 (500 MHz), con scambio di 2 µs. +1 settimana, dentro le sintesi della riserva.
 - B3: parte delle istruzioni nella HBM (460 GB/s per FPGA, AMD). +2 settimane, 5 sintesi da 12 h nella riserva
-  (48,38 $).
+  (50,66 $ con disco e IPv4).
 
 **Fase 4, il numero vero sta sotto 3×**
 - B1: se è vicino (per esempio 2-3×) è già un buon risultato: si mostra così e si lavora sul compilatore (RepCut,
@@ -237,8 +234,8 @@ supera la sua data di più del 20%, lo dico a Mirko subito, con il motivo.
 ## 6. Costi: tetto unico in euro, IVA compresa
 
 **Tetto proposto: 3.500 € IVA compresa per tutto il piano** (fasi 1-6 e tutti i piani B con un costo AWS), **solo
-nella regione us-east-1**: con le stesse ore, a Francoforte il conto sale a 3.947,69 € (revisore esterno, prezzi del
-listino ufficiale nel repo). [deciso da Claude, da rivedere: chiede il sì di Mirko]
+nella regione us-east-1**: con le stesse ore e i prezzi EC2 di Francoforte del listino ufficiale il conto sale ad
+almeno 4.034,47 € (`lab/rtl-fpga/script/tetto_francoforte.py`). [deciso da Claude, da rivedere: chiede il sì di Mirko]
 
 Conto (`lab/rtl-fpga/script/tetto_euro.py`, rifatto in `tetto_euro_awk.sh`, stesso risultato):
 
@@ -276,11 +273,12 @@ Creare account, chiavi, budget e chiedere la quota F2 chiede il sì di Mirko.
 
 ## 7. Rischi principali
 
-1. **Scambio tra le 8 FPGA**: verificato che passa dalla memoria della CPU. Per il 3× su lr10, con l'efficienza media
-   e 475 MHz restano 14,68 µs per lo scambio; a 250 MHz servono più core (soglia unica, sezione 4). Si misura nel
-   passo 3a, prima di spendere per il core e la fase 4. Piani B in 4b.
-2. **Efficienza del compilatore**: da 1,71 a 6,29 cicli per istruzione x86 nei benchmark di Manticore; si misura in
-   fase 2, a 0 €.
+1. **Scambio tra le 8 FPGA**: verificato che passa dalla memoria della CPU. Quanto tempo può durare dipende
+   dall'efficienza del compilatore e dal clock (traguardo unico, sezione 4): con efficienza 4,81 a 250 MHz basta uno
+   scambio di 2 µs; con efficienza 3,42 a 250 MHz ne bastano 10. Si misura nel passo 3a, prima di spendere per il
+   core e la fase 4. Piani B in 4b.
+2. **Efficienza del compilatore**: nei 9 benchmark di Manticore va da 1,71 a 166 (media geometrica 6,29); il 3× chiede
+   ≤ 4,8 a 250 MHz, ≤ 6,2 a 500 MHz. Si misura in fase 2, a 0 €.
 3. **Quota F2**: un account nuovo può avere 0 o pochi vCPU per le F2 (f2.48xlarge ne chiede 192). Si chiede nella
    fase 1; piani B: f2.12xlarge (48 vCPU), il supporto AWS, Spot in us-east-1. Un'altra regione solo se il conto del
    tetto rifatto con i suoi prezzi resta sotto 3.500 €.
@@ -301,7 +299,7 @@ Fonti: memo `docs/memos/rtl-fpga-verifica-14-12.md` (sezioni 1-3) e pagine lette
 | VeriFire (SilverLining EDA) | emulazione su FPGA AWS come servizio | prezzo non pubblico | servizio già in vendita | stesso limite della sintesi a ogni modifica (VeriFire dichiara 30 minuti su F2, design non detto); dichiara "typically 10x" (blog AWS 2025), il metodo spaziale ha numeri pubblicati più alti sui chip grandi (Parendi 85× un core su lr10) |
 | GEM (NVIDIA) | simulazione su GPU dopo una sintesi a porte logiche | gratis (Apache-2.0) + ore GPU | GPU ovunque, "up to 5--40X" (README) e "up to 64×" (pagina NVIDIA) | è l'alternativa più pericolosa: il confronto si fa in fase 4 sugli stessi chip; se perdiamo, il piano B è usarlo (fase 2 B3) |
 | Manticore (EPFL) | stesso metodo nostro, su 1 FPGA | prototipo di ricerca, ultimo aggiornamento 29/01/2024 | - | non legge SystemVerilog vero, un solo clock, non contiene chip grandi (circa 900.000 istruzioni): non è un prodotto |
-| ZeBu, Palladium, Veloce (anche in cloud) | emulatori commerciali | prezzi non pubblici; unico dato: contratto Synopsys mediano 28.000 $/anno (Vendr, prodotti non detti) | maturità, supporto, testbench completi | per una startup da 10-200 ingegneri sono cari e lunghi da adottare; noi siamo a ore, dentro la CI |
+| ZeBu, Palladium, Veloce (anche in cloud) | emulatori commerciali | prezzi non pubblici (cercati: nessun listino dei tre venditori) | maturità, supporto, testbench completi | per una startup da 10-200 ingegneri sono cari e lunghi da adottare; noi siamo a ore, dentro la CI |
 
 ## 7c. Clienti
 
