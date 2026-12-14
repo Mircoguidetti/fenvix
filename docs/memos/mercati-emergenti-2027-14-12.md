@@ -31,13 +31,14 @@ lo stesso in tutti i temi: dove la difesa non è codice, è uno status che costa
 licenze, accreditamenti, contratti con le società elettriche o con gli editori). Dove un fondatore solo ci arriva, è
 solo codice e si copia in settimane.
 
-**La più vicina, una sola: codifica automatica dei ricoveri (modello: Solventum, AKASA) → SDO in ICD-10-IM e CIPI per
+**La più vicina: codifica automatica dei ricoveri (modello: Solventum, AKASA) → SDO in ICD-10-IM e CIPI per
 le 567 case di cura private accreditate italiane.** È buona su due punti e debole su quattro:
 
 - **Cambiamento nuovo, con data certa:** dal 1° gennaio 2027 tutte le SDO passano da ICD-9-CM a ICD-10-IM e CIPI
-  [X4041 art. 1]. CIPI esiste solo in Italia: i prodotti USA (AKASA, Arintra) non la coprono [X4038, X4057].
-- **Scarsità di persone, misurata:** ricodificare una SDO richiede 5-60 minuti negli ospedali pilota; gli uffici
-  codifiche riducono gli altri controlli per mancanza di tempo [X4044, X4052, X4053].
+  [X4041 art. 1]. CIPI esiste solo in Italia: nelle pagine lette di AKASA e Arintra non c'è né CIPI né l'Italia [X4038, X4057] (assenza, non prova).
+- **Scarsità di persone, misurata:** ricodificare una SDO richiede 5-60 minuti negli ospedali pilota; a Piacenza
+  "la rimanente attività di controllo SDO, purtroppo, ha subito una consistente flessione" [X4044 r.52, X4052 r.60,
+  X4053 r.35].
 - **Debole, i soldi del prodotto da copiare:** Solventum, segmento Health Information Systems, 1.360 M$ di ricavi nel 2025
   [X4056 r.367]. Ma Solventum (ex 3M) non è nata nel 2023-2026, e AKASA non dichiara ricavi.
 - **Debole 0, nessuna prova che paghino:** Domus Nova, casa di cura privata tra le sperimentatrici in
@@ -50,10 +51,14 @@ le 567 case di cura private accreditate italiane.** È buona su due punti e debo
 - **Debole 1, la difesa:** le tabelle sono pubbliche, quindi il codice si rifà in settimane [stima]. La difesa sono i
   dati "cartella → codici corretti" che si accumulano con ogni cliente (è quello che fa AKASA [X4057]), più le regole
   dei controlli di ogni regione. Il primo giorno non c'è: si costruisce con i primi clienti.
-- **Debole 2, i soldi per cliente:** i soldi che una casa di cura perde davvero sono gli abbattimenti dei controlli
-  esterni: circa 19.000 € l'anno per casa di cura media, 11 M€ per tutte le 567 [calcolo `X0_sdo_perdita.out`; ipotesi:
+- **Debole 2, i soldi per cliente:** tutti gli abbattimenti dei controlli esterni valgono circa 19.000 € l'anno per casa di cura media, 11 M€ per tutte le 567 [calcolo `X0_sdo_perdita.out`; ipotesi:
   Emilia-Romagna rappresentativa, privati al 28% dei ricoveri come nel 2022 [X4048 r.890]]. Contando anche le
-  riqualificazioni interne si arriva a circa 59.000 € [stesso calcolo], ma quelle spostano soldi nei due sensi. A questo si aggiungono le ore di codifica (331-2.980 ore l'anno per casa di cura a 5-45 minuti per SDO, con
+  riqualificazioni interne si arriva a circa 59.000 € [stesso calcolo], ma quelle spostano soldi nei due sensi.
+  **Ma solo una parte degli abbattimenti dipende dalla codifica:** tra i controlli esterni, quelli sulla codifica
+  (congruenza SDO-cartella, sepsi, DRG maldefiniti, COVID) sono il 27,8% del numero dei controlli, il 36,7% contando i
+  DRG con complicanze; il resto è appropriatezza dei ricoveri, che un assistente di codifica non evita [X4049
+  r.31-47]. Se gli euro si dividono come i controlli (ipotesi: la fonte non dà gli euro per tipo, né la divisione tra
+  pubblico e privato), la parte legata alla codifica è **5.000-7.000 € l'anno per casa di cura** [`X0_sdo_perdita.out`]. A questo si aggiungono le ore di codifica (331-2.980 ore l'anno per casa di cura a 5-45 minuti per SDO, con
   le dimissioni del calcolo X0). Il prezzo che pagano oggi non l'ho trovato.
 - **Cosa la chiude:** il fornitore del gestionale ospedaliero lo dà incluso; AUSL Bologna con Engineering ha già un
   progetto di AI per la codifica SDO [X4051]; la Regione Emilia-Romagna dà CodeFinder di Solventum a tutti [X4043].
@@ -93,12 +98,20 @@ Saidot, Zenity, Lakera, Keycard, Astrix, Reality Defender, GetReal (X3); Basis, 
 Freight Hero, accreditamento al FSE 2.0 come difesa (X4). Delve, nata nel 2023, fa la stessa cosa di Vanta (scheda X3) e ha superato 500
 clienti in due anni [X3004 r.82]: è la prova che in questi mercati il codice da solo non difende.
 
+**Due casi con la stessa forma della SDO (difesa fatta di dati che si accumulano con i clienti), fermi ai ricavi:**
+- **Yottar** (Regno Unito, 2025): capacità di rete per chi chiede 1-5 MW; il primo giorno è copiabile, poi crescono i
+  dati delle connessioni dei clienti; clienti Tesla e NHS; nessun ricavo, pre-seed da 1 M$ [X1041 r.83-90; scheda X1].
+- **Perizie delle GPU date in garanzia** per chi finanzia in Europa H100/A100: i prestatori più rigidi accettano solo
+  GPU nuove [X2031 r.184]; la difesa (archivio delle vendite) il primo giorno non c'è; nessuno della categoria dichiara
+  ricavi [scheda X2].
+La SDO resta davanti perché ha una data di obbligo e una scarsità di persone misurate in fonti italiane.
+
 ## 3. Cosa insegna questo giro
 
 Con il filtro 1 applicato prima di tutto, i prodotti nati nel 2023-2026 che fanno milioni si dividono in due: quelli
 con una difesa fisica, finanziaria o regolatoria (fuori dalla portata di un fondatore solo) e quelli fatti di codice
 (copiabili). L'unico spazio trovato tra i due è dove una regola nuova crea lavoro per persone scarse **e** la difesa
-sono i dati che si raccolgono servendo i clienti: oggi, nei temi guardati, è solo la codifica SDO italiana.
+sono i dati che si raccolgono servendo i clienti: oggi, nei temi guardati, il caso più forte è la codifica SDO italiana (con Yottar e le perizie GPU più indietro).
 
 ## 4. KILL/CONTINUE (proposta, da decidere con Mirko)
 
@@ -128,3 +141,12 @@ come modello un prodotto nato prima del 2023). Altrimenti si ferma.
     buoni ma è debole (corretto: due buoni, quattro deboli). Bassi: Runpod al confine con gli strumenti per
     sviluppatori (scritto); "Delve ha copiato Vanta" non è nella fonte X3004 (riscritto come deduzione della scheda).
     Correzioni del giro 3: giro 4.
+  - giro 4: 0 critici, 0 alti, 1 medio, 1 basso; **pulito**. Medio: i 19.000 € non sono tutti errori di codifica
+    (corretto: la parte legata alla codifica è 5.000-7.000 €, calcolo X0). Basso: la riduzione degli altri controlli
+    è solo in X4053 (corretto). Correzioni del giro 4: giro 5.
+  - giro 5: 0 critici, 0 alti, 1 medio, 1 basso; **pulito**. Medio: "una sola" non era fedele alle schede (Yottar e
+    perizie GPU hanno la stessa forma; aggiunti in sezione 2). Basso: "i prodotti USA non coprono CIPI" era
+    un'assenza nelle pagine lette, non una prova (riscritto).
+- **Esito dell'ultimo giro: pulito.** Giri: 5 (rilievi critici/alti/medi/bassi: giro 1 0/1/0/2, giro 2 0/0/1/2,
+  giro 3 0/0/1/2, giro 4 0/0/1/1, giro 5 0/0/1/1). Le correzioni del giro 5 **non sono state rilette** da un
+  revisore: con il limite di 5 giri di CLAUDE.md mi fermo qui e lo dichiaro.
