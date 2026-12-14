@@ -1,0 +1,4 @@
+# fonte: AWS Price List Bulk API, AmazonEC2 versione 20261211174825
+US East (N. Virginia) | EBS:VolumeUsage.gp3 | 0.0800000000 | GB-Mo | $0.08 per GB-month of General Purpose (gp3) provisioned storage - US East (N. Virginia)
+# fonte: AWS Price List Bulk API, AmazonS3 versione 20261214192436
+US East (N. Virginia) | TimedStorage-ByteHrs | 0.0230000000 | GB-Mo | $0.023 per GB - first 50 TB / month of storage used

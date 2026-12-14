@@ -1,0 +1,5 @@
+obiettivo 27.81 kHz = 35.96 us per ciclo RTL
+lr10 media     calcolo  21.28 us/ciclo -> per lo scambio restano  14.68 us
+lr10 migliore  calcolo   5.78 us/ciclo -> per lo scambio restano  30.18 us
+sr15 media     calcolo  19.03 us/ciclo -> per lo scambio restano  16.93 us
+sr15 migliore  calcolo   5.17 us/ciclo -> per lo scambio restano  30.79 us

@@ -1,0 +1,6 @@
+fase 3 core su 1 FPGA + misura scambio    base   303.59 $   tetto   546.79 $   tetto cumulato   546.79 $
+fase 4 otto FPGA, SoC grande              base   610.47 $   tetto   982.85 $   tetto cumulato  1529.64 $
+fase 5 testbench                          base   159.88 $   tetto   247.76 $   tetto cumulato  1777.39 $
+fase 6 prodotto da mostrare               base   178.73 $   tetto   258.09 $   tetto cumulato  2035.49 $
+S3 50 GB x 7 mesi 8.05 $
+TOTALE base 1260.72 $   TETTO 2043.54 $

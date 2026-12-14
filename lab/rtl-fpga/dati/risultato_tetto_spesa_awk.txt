@@ -1,0 +1,5 @@
+fase 3 base 303.59 tetto 546.79
+fase 4 base 610.47 tetto 982.85
+fase 5 base 159.88 tetto 247.76
+fase 6 base 178.73 tetto 258.09
+TOTALE base 1260.72 TETTO 2043.54
