@@ -1,0 +1,5 @@
+URL: https://www.uber.com/blog/ubers-strategy-to-upgrading-2m-spark-jobs/
+Scaricata: 2026-12-14 09:56 UTC
+HTTP: 406 text/plain; charset=utf-8 
+---
+Not Acceptable

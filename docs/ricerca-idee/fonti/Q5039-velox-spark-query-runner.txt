@@ -1,0 +1,4 @@
+URL: https://facebookincubator.github.io/velox/develop/testing/spark-query-runner.html
+Scaricata: 2026-12-14 09:57 UTC
+HTTP: 404 text/html; charset=utf-8 
+---

@@ -1,0 +1,360 @@
+URL: https://spot.io/case-study/how-lingk-migrated-from-emr-to-spark-on-kubernetes
+Scaricata: 2026-12-14 09:58 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Hybrid IT Management Software Solutions | Flexera
+Skip to main content
+Menu
+Ask
+How do I identify wasted cloud spend?
+How Does Flexera One FinOps help control AI spend?
+How do I reduce Kubernetes costs?
+How do I implement cloud cost governance?
+What business value does Flexera One Data Cloud Optimization deliver?
+How do I allocate cloud costs to business units?
+How does Flexera provide optimization recommendations?
+Main navigation v2
+Platform
+Back
+Platform
+Flexera One
+The unified platform for IT visibility, cost optimization and risk management across cloud, SaaS and on-prem.
+See How It Works
+Solution Areas
+Column 1
+AI Cost Management
+The only AI Cost Management solution spanning apps, agents, models, data and compute
+FinOps
+The only platform that spans every technology category and autonomously optimizes cloud workloads and commitment discounts
+SaaS Management
+Flexera’s market-leading SaaS management solution to detect known and shadow SaaS and AI waste
+IT Asset Management
+The most accurate and complete system of record for reducing compliance risk and improving vendor renewal outcomes
+Technology vendors supported
+The Flexera One platform provides visibility and control across your entire technology ecosystem.
+See All Vendors
+See All Products
+Solutions
+Back
+Solutions
+AI Cost Management
+Column 1
+AI Apps & Agents
+Visibility of your AI consumption across apps and agents
+AI Models & Tokenomics
+Allocate and track AI usage across vendors, models and projects
+AI Data Cloud Management
+Optimize AI data cloud spend with visibility and control
+AI Cost Management
+Manage and optimize AI compute for performance and cost efficiency
+FinOps
+Column 2
+Cloud Cost Optimization
+Multi-cloud and multi-tenant visibility to forecast and control spend
+Rate Optimization
+Autonomous discount management of RIs, SPs and CUDs
+Data Cloud Optimization
+Visibility and rightsizing for Databricks and Snowflake
+Workload Optimization
+Autonomous rightsizing, autoscaling and spot management for VMs and K8s
+SaaS & IT Asset Management
+Column 3
+SaaS Management
+Reduce SaaS spend and find shadow AI
+IT Asset Management
+Spend less on contract renewals and vendor audits
+Lifecycle & Risk Management
+Strengthen compliance, reduce tech debt, risks and redundancies
+Cloud License Management
+Find where you are overpaying for cloud licenses
+Flexera’s 2026 AI Innovation Roadmap
+Discover how Flexera One restores clarity and control so you can unlock the full value of your technology investments.
+Watch Now
+Ask Flexera
+Customers
+Back
+Customers
+Driven by Results
+Column 1
+Customer Support
+Learn how Flexera supports customers throughout their journey
+Case Studies
+See how organizations use Flexera to reduce cost and risk
+By Industry
+Column 2
+Financial Services
+Gain full visibility and control across your technology estate
+Healthcare and Insurance
+Gain full visibility across your technology estate
+High Tech
+Get full visibility across cloud, SaaS and AI so engineering moves fast
+Column 3
+Manufacturing
+Get full visibility across software, Saas, cloud and AI—globally
+Public Sector
+Get the precise, accurate, comprehensive insights needed
+Trade and Transportation
+Connect technology spend to operations so you can optimize costs
+Flexera Live
+Flexera Live is a one-day, in-person roadshow for ITAM and FinOps leaders seeking clarity across SaaS, cloud, and technology spend. Connect with peers, explore best practices, and learn how to drive smarter business decisions.
+Register Now
+Resources
+Back
+Resources
+Learn & Explore
+Column 1
+Blog
+Insights and perspectives on IT, cloud, and SaaS management
+White Papers & Reports
+In-depth research and strategic guidance
+Webinars
+On-demand sessions with experts and practitioners
+Demos & Trials
+Experience Flexera solutions firsthand with guided demos and product trials
+Column 2
+Videos
+Watch product overviews, expert insights, and customer stories
+Events
+Upcoming conferences, webinars, and live sessions
+Datasheets
+Product and capability overviews at a glance
+View All Resources
+Customer Resources
+Column 3
+Community
+Documentation
+Learning Center
+Flexera 2026 State of ITAM Report: Insights from 500+ ITAM professionals
+See how IT teams manage rising costs, reduce audit risk and navigate AI adoption—and where to focus next to improve visibility and drive value.
+View Report
+Company
+Back
+Company
+Inside Flexera
+Column 1
+About Us
+Learn about Flexera’s mission and history
+Leadership
+Meet the team guiding Flexera’s strategy
+Careers
+Explore opportunities to join Flexera
+Partners
+Technology and strategic partner ecosystem
+Column 2
+Press Center
+News, announcements, and media resources
+Social Responsibility
+Advancing environmental, social and governance commitments
+Belonging and Inclusion
+Ensuring every employee feels they can bring their whole self to work
+Column 3
+ROI & Business Value
+Quantify the financial impact of Flexera solutions
+Analyst Recognition
+Independent validation from leading industry analysts
+Flexera 2026 AI Pulse Report
+AI is everywhere. Control isn’t. Discover what it takes to manage AI at scale in the
+Flexera 2026 AI Pulse Report
+.
+Read the Report
+External Links
+Login
+Community
+Flexera One Login
+Snow Atlas Login
+Data Cloud Optimization Login
+Spot Login
+Partner Portal
+Community
+Contact
+Book a demo
+How can we help?
+Ask
+How do I identify wasted cloud spend?
+How Does Flexera One FinOps help control AI spend?
+How do I reduce Kubernetes costs?
+How do I implement cloud cost governance?
+What business value does Flexera One Data Cloud Optimization deliver?
+How do I allocate cloud costs to business units?
+How does Flexera provide optimization recommendations?
+See Everything, Control Everything
+Visibility and management across AI, SaaS, cloud, software and hardware.
+Learn more
+Contact us
+Stop Chasing AI Costs Across Vendors
+See AI costs, consumers and spend trends in a single platform with Flexera One AI Cost Management.
+Learn more
+Contact us
+Incomplete and Disparate Data Leads to Unreliable ServiceNow Automation
+Learn how Flexera provides the knowledge layer that makes ServiceNow work.
+Learn more
+Contact us
+Remote video URL
+One intelligent platform. Complete technology control.
+The visibility, control, and governance you need to optimize spend, reduce risk, and drive business results. Traditional silos between IT management, SaaS management and Financial Operations are disappearing. AI is an accelerant. Every team needs the same trusted view to manage it.
+Flexera One creates a shared knowledge layer
+It centralizes all technology and business data in one clean, standardized view and then enriches it with your business context including spend, contracts, adoption and risk.
+The Flexera One platform provides solutions for every major technology management discipline including:
+AI, FinOps, SaaS and IT Asset Management.
+Flexera One AI Cost Management
+Full visibility of the AI technology stack
+AI is the fastest-growing spend line item in your tech budget, and the hardest to see. Flexera One gives you a complete view of every model, agent, token, and API call across your business, with the cost and usage data to back it up. Know what your AI is doing, what it's costing and where to invest next.
+View our solutions
+Flexera One FinOps
+Autonomous cloud cost optimization
+Cloud spend moves faster than any team can manually manage. Flexera One automates the work, surfacing waste, flagging anomalies, and recommending optimizations across every cloud provider. Ask your cloud anything and get answers in seconds, not spreadsheets, so your FinOps team can focus on strategy instead of cost reports.
+View our solutions
+Flexera One SaaS Management
+See every SaaS app, seat and dollar spent
+Most enterprises pay for two to three times more SaaS than they use. Flexera One finds every app, including the ones no one told IT about, and shows you exactly who’s using what. Reclaim unused seats, renegotiate with evidence, and shut down shadow SaaS before the next renewal cycle.
+View our solutions
+Flexera One IT Asset Management
+Compliance and audits answered with a simple AI chat
+Audits, renewals, and license decisions used to take weeks. Now they take a question. With a natural language interface, Flexera One lets you ask your IT estate anything and get instant answers backed by clean, normalized data. Withstand every audit, gain leverage at every negotiation, and turn ITAM from a back-office function into a strategic advantage.
+View our solutions
+Flexera Knowledge Layer: Contextual, canonical, complete.
+Flexera grounds our knowledge layer in a real-time view of your technology assets and data and enriches that view with Flexera’s our proprietary data-catalog, Technopedia.
+From AI agents and models to SaaS, cloud, software, and hardware, this provides a foundation of trusted data that every team, every decision and every Flexera module is built on.
+See how it works
+See why thousands of the world’s largest companies choose Flexera
+427
+%
+average
+ROI
+$
+3
+M
+average savings
+per customer
+60
+%
+of Fortune 500
+trust Flexera
+Don’t just take our word for it
+Real success stories solving real-world problems
+Carlsberg increased efficiency and
+saved $400,000
+within the first year.
+Learn more
+View all stories
+Remote video URL
+Flexera gives me the necessary data quality to provide the financial transparency and overview required in a global software lifecycle management department.
+Image
+Melanie Nash
+Senior Software Contract Manager, Carlsberg
+Flexera One helps Northern Trust advance strategic business goals.
+Learn more
+View all stories
+Remote video URL
+With business adapters sharing data between the tools that drive the engine of these four disciplines, each  set of stakeholders is assured the data they’re using is accurate and consistent across business units.
+Image
+Jeffrey West
+Senior Vice President, Technology Business Management, Northern Trust
+Imperial War Museums breaks down organizational silos through data transparency.
+View all stories
+Remote video URL
+It’s helped us to work with internal teams inside IT, but also the business as a whole to understand our true footprint of usage of technology, because it’s no longer software, it’s no longer SaaS... It’s actually technology asset management as a whole. And that’s where technology intelligence needs to come in and get appropriate insights out of it.
+Image
+Cameron Ritchie
+Founding Director of Radzik Services, technology consultant to Imperial War Museums
+Bayer AG teams with Flexera to turn cloud complexity into cost savings.
+See more stories
+Remote video URL
+One of the first things we realized was how effectively we were able to work with Flexera and its teams. This active collaboration and communication really fosters a solid and production partnership, which helped us to achieve our goals and as a result really significantly helped us to optimize our cloud spend and realize savings.
+Image
+Sasha Ludwig
+Cloud Financial Operations Engineer, Bayer AG
+Industry insights
+Resources to help you stay a step ahead
+Report
+Flexera 2026 State of ITAM Report: Insights from 500+ ITAM professionals
+Get the Flexera 2026 State of ITAM Report to see how IT teams manage rising costs, reduce audit risk and navigate AI adoption—and where to focus next to improve visibility and drive value.
+Report
+Flexera 2026 AI Pulse Report
+AI is everywhere. Control isn’t. The 2026 AI Pulse Report—backed by Flexera research.
+Report
+Flexera 2026 State of the Cloud Report—15th edition
+See how cloud leaders and practitioners navigate AI, governance and hybrid complexity.
+Report
+Flexera 2026 IT Priorities Report
+AI ROI, sustainability, cost and risk: Discover the latest IT trends shaping tomorrow’s IT landscape in Flexera’s 2026 IT Priorities Report.
+Industry report
+The 2026 Gartner® Magic Quadrant™ for SaaS Management Platforms
+For the second year in a row, Flexera has been named a leader in the 2026 Gartner® Magic Quadrant™ for SaaS Management Platforms. Find out why.
+Infographic
+AI Cost Management
+Gain visibility into AI spending, control costs and govern AI investments with confidence.
+Let’s get started
+Our team is standing by to discuss your requirements and deliver a demo of our industry-leading platform.
+Book a demo
+Chat with an expert
+Frequently asked questions
+Trusted answers for your technology questions
+How can I optimize my IT spend?
+Managing your sprawling hybrid IT portfolio creates a unique challenge when overseeing the associated spend. We help you gain visibility and use actionable insights to improve your ROI by maximizing usage of existing resources across your cloud, SaaS, containers, desktop and data center.
+How can I identify unknown, vulnerable, unused or obsolete assets in my IT environment?
+When you’re unable to identify unknown, vulnerable, unused or obsolete software and hardware, you incur tech debt and create security or compliance risks—and that can cause major issues for your organization. With Flexera, you can proactively manage software vulnerability and obsolescence risk in your IT environment, prioritize remediation of end-of-life and vulnerable technology, and enable business transformation and modernization.
+What can I do about shadow IT?
+You can’t manage what you can’t see—and shadow IT causes wasted time, inconsistent business approaches, wasted investments, inefficiencies, and a higher incidence of compliance and security risk. With Flexera, shine a light on shadow IT activity across software, SaaS (including generative AI applications), cloud, containers and more. Reduce the operational expense of your tech investments, select and fund revenue-increasing initiatives and increase the success rate of initiatives like cloud migration, data center consolidation and IT transformation.
+How can I rein in unbudgeted spending?
+If you’re not proactively calculating your license positions and IT spend, your organization is at risk for unbudgeted true-up expenses and audits. Plus, with the explosion of cloud, you may struggle with runaway costs and out-of-balance spending. Flexera offers a unique approach to your organization’s hybrid ITAM and FinOps journey that enables IT, operations, procurement, cloud centers of excellence, enterprise architects and FinOps teams to work collaboratively with business units and resource owners to gain visibility and identify areas of savings opportunities.
+How can I identify and remediate waste?
+Wasted spend across desktop, data center, SaaS and IaaS/PaaS remains high among enterprises, around an average 20-30%*. Flexera helps you see the technology you’re using, so you can eliminate unused subscriptions and rationalize applications and vendors based on trusted, actionable data. With Flexera, you get the insights you need to purchase only the technology necessary.
+*Source: Flexera 2025 State of ITAM Report
+How can I gain control over cloud costs?
+Without proper governance of your cloud instances, you run the risk of compliance issues and could end up with surprising or costly bills. With Flexera, you get a standard approach to managing, optimizing and scaling your cloud environment responsibly, including spend approvals and automated governance. Flexera is also a member of the FinOps Foundation and its technology is enabled to deliver capabilities to keep you at the forefront of cloud financial management best practices.
+What can I do about my unreliable CMDB data?
+Getting accurate information on your IT environment has proven to be difficult with your current CMDB data. With Flexera, you can clean, normalize, standardize and enrich your data automatically. Using curated content from Technopedia, the world’s largest and most comprehensive technology data reference catalog, enhance your CMDB data and discover complete, accurate details on your technology environment.
+How do I determine the environmental impact of my IT footprint?
+You need to regularly report on environmental, social and corporate governance initiatives, but you lack the visibility and understanding of how your IT environment is driving sustainability initiatives. Flexera provides critical insights on carbon emissions, hardware power ratings, energy consumption and asset lifecycles including end of life or support data so you can accurately report on your IT sustainability position.
+Footer Menu
+Column
+Business challenge
+Software renewals and audits
+Software license management and optimization
+SaaS spend management
+IT asset lifecycle management
+CMDB data quality
+Accurate IT inventory
+Security and regulatory risk management
+Sustainable IT
+AI-powered transformation
+Public sector
+Column
+Spend management by vendor
+IBM
+Oracle
+Microsoft
+SAP
+VMware
+ServiceNow
+AWS
+Salesforce
+BMC
+Adobe
+Column
+Products
+Flexera One
+Snow Atlas
+Application Readiness
+Security
+Integrations
+All products
+FAQ hub
+Column
+Company
+About
+Careers
+Contact us
+Contact support
+Leadership
+Media / press center
+Partners
++1.800.374.4353
+© 2026 Flexera. All Rights Reserved.
+Footer
+Privacy policy
+Terms and conditions
+Impressum
+×
+...

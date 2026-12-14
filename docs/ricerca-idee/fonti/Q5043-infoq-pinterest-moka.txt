@@ -1,0 +1,410 @@
+URL: https://infoq.com/news/2025/07/pinterest-spark-kubernetes
+Scaricata: 2026-12-14 09:57 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+From Hadoop to Kubernetes: Pinterest’s Scalable Spark Architecture on AWS EKS - InfoQ
+BT
+InfoQ Software Architects' Newsletter
+A monthly overview of things you need to know as an architect or aspiring architect.
+View an example
+Enter your e-mail address
+Select your country
+Select a country
+I consent to InfoQ.com handling my data as explained in this
+Privacy Notice
+.
+We protect your privacy.
+Close
+QCon AI New York (December 15-16, 2026): Learn how senior engineers are building AI systems that hold up in production.
+Register Now
+Close
+Toggle Navigation
+Facilitating the Spread of Knowledge and Innovation in Professional Software Development
+English edition
+English edition
+Chinese edition
+Japanese edition
+French edition
+Write for InfoQ
+Search
+Register
+Sign in
+Unlock the full InfoQ experience
+Unlock the full InfoQ experience by logging in! Stay updated with your favorite authors and topics, engage with content, and download exclusive resources.
+Log In
+or
+Don't have an InfoQ account?
+Register
+Stay updated on topics and peers that matter to you
+Receive instant alerts on the latest insights and trends.
+Quickly access free resources for continuous learning
+Minibooks, videos with transcripts, and training materials.
+Save articles and read at anytime
+Bookmark articles to read whenever youre ready.
+Logo - Back to homepage
+News
+Articles
+Presentations
+Podcasts
+Guides
+Topics
+Development
+Java
+Kotlin
+.Net
+C#
+Swift
+Go
+Rust
+JavaScript
+Featured in  Development
+Not Just I/O: Using Async/Await for Computational Scheduling
+Orson Peters shares how Polars challenges standard systems dogma by applying async/await to compute-heavy workloads. He discusses isolating CPU and I/O into two distinct executors, implementing custom user-space scheduling primitives, and leveraging morsel-driven parallelism with LIFO task queues to maximize cache locality and achieve predictable, high-throughput data processing.
+All in  development
+Architecture & Design
+Architecture
+Enterprise Architecture
+Scalability/Performance
+Design
+Case Studies
+Microservices
+Service Mesh
+Patterns
+Security
+Featured in  Architecture & Design
+Engineering Trust into AI-Led Modernization: Evidence-Based Analysis, Explicit Standards and Bounded Agent Loops
+Generating code faster doesn't make it trustworthy. Reliability in AI-led legacy modernization requires pairing evidence-based architecture analysis and explicit standards with deterministic controls. Through a real-world ORM migration case study, this article details how AST parsers, automated test gates, circuit breakers, and file-by-file rollback loops keep AI agents predictable.
+All in  architecture-design
+AI Infrastructure
+Big Data
+Machine Learning
+NoSQL
+Database
+Data Analytics
+Streaming
+Featured in  AI, ML & Data Engineering
+Article Series: Engineering on Shifting Ground: Building Dependable AI Systems
+This series presents QCon AI Engineering capstone projects on building dependable AI systems despite variable outputs and changing models. Three articles cover adverse drug event extraction, suspicious activity report drafting, and Form I-9 reviews. They address reliability checks, evidence grounding, release gates, human review, and tamper-evident decision records.
+All in  ai-ml-data-eng
+Culture & Methods
+Agile
+Diversity
+Leadership
+Lean/Kanban
+Personal Growth
+Scrum
+Sociocracy
+Software Craftmanship
+Team Collaboration
+Testing
+UX
+Featured in  Culture & Methods
+The Hidden Power of Boring Problems
+Yinka Omole discusses why predictions of programming's demise miss the mark. Drawing lessons from Postgres, WhatsApp, and Netscape, he explains how senior engineers and architects can leverage innovation tokens, resist hype-driven rewrites, and invest in durable problem layers - like state machines and idempotency - that compound career leverage and technical resilience across shifting paradigms.
+All in  culture-methods
+DevOps
+Infrastructure
+Continuous Delivery
+Automation
+Containers
+Cloud
+Observability
+Featured in  DevOps
+AI-Assisted Software Delivery: from Code to Production
+The panelists explore how engineering teams adapt delivery architectures, pipelines, security, and governance for AI-assisted development. They share practical strategies for verifying AI-generated code, solving testing and deployment bottlenecks, maintaining human oversight, and measuring AI’s true impact on software velocity, quality, reliability, and operational cost.
+All in  devops
+Events
+Helpful links
+About InfoQ
+InfoQ Editors
+Write for InfoQ
+About C4Media
+Diversity
+Choose your language
+En
+中文
+日本
+Fr
+Jan
+12,
+2027
+High-Performing Teams Certification
+Compare team design, delivery flow, AI roles, and metrics with experienced practitioners.
+Online. Register Now.
+Jan
+21,
+2027
+AI Engineering Certification
+Work through your production AI decisions with senior engineers from other companies. Apply their perspectives to challenges from your own work.
+Online. Register Now.
+Jan
+22,
+2027
+AI Engineering Certification
+Building RAG pipelines or AI agents? Work through retrieval, context, evals, and reliability decisions with experienced practitioners.
+Online. Register Now.
+Jan
+22,
+2027
+Architect Certification
+Distributed systems, decentralized decisions, platform engineering, and AI architecture.
+Online. Register Now.
+Dec
+15-16,
+2026
+QCon AI New York
+Production AI across agents, context, evals, security, and infrastructure, from the senior engineers building it.
+Register.
+Apr
+13-16,
+2027
+QCon London
+What early-adopter teams have proven in production, across 15 engineering tracks.
+Register. Early bird ends Jan 12.
+Jul
+8-9,
+2027
+QCon AI Boston
+Learn from the decisions and trade-offs behind AI systems already running in production.
+Register. Early bird ends Jan 12.
+InfoQ Homepage
+News
+From Hadoop to Kubernetes: Pinterest’s Scalable Spark Architecture on AWS EKS
+Architecture & Design
+QCon Architect Certification (online, Jan 22): Strengthen how you make & communicate architecture decisions.
+From Hadoop to Kubernetes: Pinterest’s Scalable Spark Architecture on AWS EKS
+Jul 28, 2025
+2
+min read
+by
+Eran Stiller
+Follow us on
+Youtube
+232K Followers
+Linkedin
+26K Followers
+Instagram
+New
+RSS
+19K Readers
+X
+57.1k Followers
+Facebook
+21K Likes
+Bluesky
+New
+Listen to this article -
+0:00
+Audio ready to play
+Your browser does not support the audio element.
+0:00
+0:00
+Normal
+1.25x
+1.5x
+Like
+Reading list
+Pinterest recently
+replaced its Hadoop-based data platform with Moka
+, a Kubernetes-native system running Spark on AWS EKS. Moka enables containerized job isolation, supports ARM-based instances, improves scheduling via YuniKorn, and simplifies deployment, while reducing infrastructure costs and increasing efficiency across data processing workloads.
+Pinterest made a strategic decision to transition from a legacy
+Hadoop
+-based architecture to a
+Spark
+-on-
+Kubernetes
+model, better aligning with modern infrastructure practices. It chose Kubernetes for its native support for container orchestration and security, as well as its flexibility in deploying on mixed instance types, such as ARM and x86:
+Armed with these requirements, we performed a comprehensive evaluation of running Spark on various platforms during 2022. We leaned towards Kubernetes-focused frameworks for the following advantages they offered: Container-based isolation and security as first-class platform citizens, ease of deployment, built-in frameworks, and performance tuning options.
+In addition, Moka introduced key cost and efficiency improvements over the legacy platform. By leveraging container-based isolation, Pinterest consolidated workloads with different security requirements onto shared clusters, thereby reducing the need for multiple clusters.
+Pinterest's engineers also acknowledge that the "greater isolation provided by a container-based system allowed removal of dedicated yet underutilized Hadoop environments in favor of running jobs with differing security requirements on the same Moka cluster." The platform's support for
+ARM-based instances
+and opportunistic autoscaling, scaling up clusters during off-peak hours, further contributed to infrastructure cost savings.
+Replacing Hadoop required re-engineering several critical components tied to job submission, scheduling, storage, and observability - "Over the years, Hadoop and Monarch [Pinterest's Hadoop platform] have come to encompass a tremendous amount of functionality. Building an alternative implies developing replacements...". Pinterest developed new services, such as Archer for job submission, adopted
+Apache YuniKorn
+for queue-based scheduling, migrated storage from
+HDFS
+to
+S3
+, and integrated the
+Apache Celeborn
+Remote Shuffle Service to maintain performance at scale.
+Initial Moka High Level Design (
+Source
+)
+In Moka's initial design,
+Spinner
+, Pinterest's
+Airflow
+-based orchestration system, breaks down scheduled workflows into individual job submissions and sends them to Archer, the EKS job submission service. Archer translates each job into a Kubernetes custom resource and submits it to a Spark-enabled EKS cluster. Archer handles job queuing, status tracking, and integration with the Kubernetes API, enabling reliable deployment and efficient resource routing across clusters while maintaining compatibility with existing workflows.
+Spark Operator (
+Source
+)
+Pinterest's engineers chose to utilize
+Spark Operator
+for native execution of Spark on Kubernetes and Apache YuniKorn for batch scheduling. The Spark Operator exposes the SparkApplication
+Custom Resource Definition
+(CRD), allowing for the declarative definition of Spark applications and leaving the Spark Operator to handle all the underlying submission details. Internally, Spark Operator still utilizes the native
+spark-submit
+command.
+Moka Resource Management (
+Source
+)
+YuniKorn offers queue-based scheduling, application quotas, and preemption, and enables Pinterest to enforce resource isolation across teams and dynamically prioritize jobs based on workload tiers and business criticality.
+Once YuniKorn schedules jobs,
+SparkSQL
+jobs connect to the
+Hive Metastore
+, and workloads are executed using container images from AWS ECR. During execution, Archer tracks job status, and the system uploads logs to S3 and metrics to internal dashboards. Users can access running job UIs via network proxies and retrieve historical logs through the Spark History Server, all of which are surfaced via the read-only Moka UI.
+About the Author
+Eran Stiller
+Show more
+Show less
+Rate this Article
+Adoption
+Style
+Author Contacted
+This content is in the
+DevOps
+topic
+Related Topics:
+Architecture & Design
+DevOps
+AI, ML & Data Engineering
+Apache Hadoop
+Kubernetes
+Apache Spark
+Cost Optimization
+Related Editorial
+Related Sponsors
+The Agentic AI Threat: Why Your Java Patching Strategy Is No Longer Enough
+Related Sponsor
+Explore how Azul helps Java teams reduce JVM vulnerability risk, strengthen application security, and prepare their Java environments for agentic AI. Discover practical strategies for securing Java workloads while maintaining performance and reliability.
+Learn more
+.
+The InfoQ
+Newsletter
+A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers.
+View an example
+Enter your e-mail address
+Select your country
+Select a country
+I consent to InfoQ.com handling my data as explained in this
+Privacy Notice
+.
+We protect your privacy.
+Development
+C++26 Draft Reopened over Contracts Objections, Now Finalized Again
+Not Just I/O: Using Async/Await for Computational Scheduling
+Google Open-Sources ABFS to Accelerate Development in Large Git Repositories
+Architecture & Design
+Engineering Trust into AI-Led Modernization: Evidence-Based Analysis, Explicit Standards and Bounded Agent Loops
+Canva Adds Adaptive Backpressure to Queue Workers to Limit Dependency Overload
+Architecture as Code for the Agentic AI Era: Lessons from FINOS CALM
+Culture & Methods
+How Software Developers Can Invest in Fundamentals to Grow and Remain Effective
+Getting Heard When Reporting Bugs to Make an Impact
+The Hidden Power of Boring Problems
+AI, ML & Data Engineering
+DuckLabs Extends DuckDB across Many Nodes with DuckDB Scales
+Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses
+Hugging Face Introduces Container Repos to Host OCI Images alongside Models
+DevOps
+Kinference Adds Policy-Driven Inference Control to Kubernetes
+Cloudsmith Launches AI Skills Registry for Agent Skills Governance
+GitLab 19.6 Expands Agentic Development with Greater AI Governance and Automated Security
+The InfoQ
+Newsletter
+A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers.
+View an example
+Get a quick overview of content published on a variety of innovator and early adopter technologies
+Learn what you don’t know that you don’t know
+Stay up to date with the latest information from the topics you are interested in
+Enter your e-mail address
+Select your country
+Select a country
+I consent to InfoQ.com handling my data as explained in this
+Privacy Notice
+.
+We protect your privacy.
+Building AI systems for production?
+Test your approach against the decisions and trade-offs of senior practitioners running agents, evals, model serving, and AI-assisted engineering in production.
+See what worked, what failed, and what they would do differently. Bring those lessons back to your team to make better-informed architecture and delivery decisions.
+REGISTER NOW
+QCon AI New York · December 15–16, 2026
+Menu
+Home
+About InfoQ
+Create account
+About C4Media
+Log In
+Media Kit
+QCon Conferences
+Events
+Diversity
+Write for InfoQ
+InfoQ Editors
+InfoQ Developer Marketing Blog
+Online Certifications
+QCon High-Performing Teams Certification
+Next cohort: Jan 12, 2027
+QCon AI Engineering Certification
+Next cohort: Jan 21, 2027 · Americas
+QCon AI Engineering Certification
+Next cohort: Jan 22, 2027 · EMEA
+QCon Architect Certification
+Next cohort: Jan 22, 2027
+QCon AI Engineering Certification
+Next cohort: Feb 27, 2027 · Americas
+All certifications
+→
+QCon Conferences
+QCon AI New York 2026
+Dec 15–16, 2026 · New York
+QCon London 2027
+Apr 13–16, 2027 · London
+QCon AI Boston 2027
+Jul 8–9, 2027 · Boston
+QCon San Francisco 2027
+Nov 15–19, 2027 · San Francisco
+All conferences
+→
+Podcasts and Newsletters
+The InfoQ Podcast
+Listen
+→
+Engineering Culture Podcast
+Listen
+→
+The Software Architects’ Newsletter
+Subscribe
+→
+Follow us on
+YouTube
+232K Followers
+LinkedIn
+26K Followers
+Instagram
+New
+X
+57K Followers
+Facebook
+21K Likes
+Bluesky
+New
+RSS
+19K Readers
+Contact
+General Feedback
+feedback@infoq.com
+Advertising
+sales@infoq.com
+Editorial
+editors@infoq.com
+Marketing
+marketing@infoq.com
+InfoQ.com and all content copyright © 2006-2026 C4Media Inc.
+Privacy Notice
+Terms and Conditions
+Cookie Policy
+Cookie Settings
+BT

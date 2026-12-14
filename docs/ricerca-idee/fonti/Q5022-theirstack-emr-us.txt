@@ -1,0 +1,637 @@
+URL: https://theirstack.com/en/technology/amazon-emr/us
+Scaricata: 2026-12-14 09:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Companies that use Amazon EMR in United States (3,272) | TheirStack.com
+Skip to main content
+TheirStack
+Data
+Jobs
+Real-time, deduplicated job postings data
+290M
+total listings
+Search
+API
+Dataset
+Signals
+Technographics
+Tech stacks of 7.5M companies, read from job posts
+63M
+total signals
+Search
+API
+Dataset
+Signals
+Buying Intents
+Buying intent signals for 13M companies
+389M
+total signals
+Search
+API
+Dataset
+Signals
+Solutions
+By your use case
+By your business
+Outbound
+Find companies to sell to from public signals.
+Sales intelligence software
+Add job and tech data to your product.
+Enrichment
+Add tech stacks and hiring data to your accounts.
+Marketing & sales agencies
+Find leads for every client you serve.
+Embedded data
+Build our data into your product.
+Job boards
+Fill your board with fresh job listings.
+Market research
+Study hiring and technology trends.
+Recruitment agencies
+Spot open roles to fill for clients.
+Job boards
+Stock your board with fresh listings.
+Investors
+Track portfolios and source deals.
+All use cases
+→
+All businesses
+→
+Signals
+Technographics
+The tools and technologies a company uses.
+Jobs and hiring
+The roles a company is hiring for, where and how fast.
+Buying intent
+The pains, projects and needs a company describes in its job ads.
+All signals
+→
+Pricing
+Resources
+Docs
+Learn how to maximize our platform
+API Reference
+Explore endpoints, parameters, and response schemas
+Product Updates
+Stay up to date with our latest changes
+Blog
+Read our latest announcements and case studies
+Free tools
+Free calculators and lookups, no account needed
+Resources
+Guides, comparisons, and alternatives
+Sign up for free
+Log in
+Sign up for free
+Companies that use Amazon EMR
+Home
+Technologies
+Big Data Infrastructure
+Companies that use Amazon EMR
+United States
+Companies that use Amazon EMR in United States
+It is used in a variety of applications, including log analysis, data warehousing, machine learning, financial analysis, scientific simulation, and bioinformatics.
+Big Data Infrastructure
+aws.amazon.com/elasticmapreduce
+3,272
+companies
+See all
+Get alerted
+List of companies using Amazon EMR in United States
+curl --request POST \
+--url "https://api.theirstack.com/v1/companies/search" \
+--header "Accept: application/json" \
+--header "Content-Type: application/json" \
+--header "Authorization: Bearer <api_key>" \
+-d "{
+\"company_technology_slug_or\": [
+\"amazon-emr\"
+],
+\"company_country_code_or\": [
+\"US\"
+]
+}"
+Technology
+is any of
+Amazon EMR
+Country
+is any of
+United States
+MCP
+API
+Export
+Company
+Country
+Industry
+Employees
+Revenue
+Technologies
+JPMorgan Chase
+United States
+Financial Services
+308k
+$122B
+Amazon EMR
+The confidence of
+JPMorgan Chase
+using
+Amazon EMR
+is
+high
+The
+technology
+was mentioned in
+1,458
+job postings
+between
+Mar 10, 2023
+and
+Dec 07, 2026
+.
+Amazon Web Services (AWS)
+United States
+IT Services and IT Consulting
+146k
+Amazon EMR
+The confidence of
+Amazon Web Services (AWS)
+using
+Amazon EMR
+is
+high
+The
+technology
+was mentioned in
+1,144
+job postings
+between
+Oct 19, 2023
+and
+Dec 09, 2026
+.
+Booz Allen Hamilton
+United States
+IT Services and IT Consulting
+40k
+$8.1B
+Amazon EMR
+The confidence of
+Booz Allen Hamilton
+using
+Amazon EMR
+is
+high
+The
+technology
+was mentioned in
+656
+job postings
+between
+Mar 05, 2022
+and
+Dec 08, 2026
+.
+Ameriprise Financial Services, LLC
+United States
+Financial Services
+18k
+$14B
+Amazon EMR
+The confidence of
+Ameriprise Financial Services, LLC
+using
+Amazon EMR
+is
+high
+The
+technology
+was mentioned in
+339
+job postings
+between
+Mar 10, 2022
+and
+Oct 15, 2026
+.
+Amazon Web Services, Inc.
+United States
+IT Services and IT Consulting
+1.5M
+$3M
+Amazon EMR
+The confidence of
+Amazon Web Services, Inc.
+using
+Amazon EMR
+is
+high
+The
+technology
+was mentioned in
+236
+job postings
+between
+Jan 05, 2020
+and
+Oct 16, 2026
+.
+Steampunk, Inc.
+United States
+IT Services and IT Consulting
+781
+Amazon EMR
+The confidence of
+Steampunk, Inc.
+using
+Amazon EMR
+is
+high
+The
+technology
+was mentioned in
+234
+job postings
+between
+Mar 08, 2022
+and
+Dec 08, 2026
+.
+S&P Global
+United States
+Financial Services
+44k
+$12B
+Amazon EMR
+The confidence of
+S&P Global
+using
+Amazon EMR
+is
+high
+The
+technology
+was mentioned in
+216
+job postings
+between
+Jul 09, 2021
+and
+Nov 26, 2026
+.
+Virtusa
+United States
+IT Services and IT Consulting
+18k
+Amazon EMR
+The confidence of
+Virtusa
+using
+Amazon EMR
+is
+high
+The
+technology
+was mentioned in
+209
+job postings
+between
+Dec 03, 2021
+and
+Nov 18, 2026
+.
+UST
+United States
+IT Services and IT Consulting
+41k
+$1.5B
+Amazon EMR
+The confidence of
+UST
+using
+Amazon EMR
+is
+high
+The
+technology
+was mentioned in
+182
+job postings
+between
+Mar 17, 2022
+and
+Dec 08, 2026
+.
+EXL
+United States
+Business Consulting and Services
+70k
+Amazon EMR
+The confidence of
+EXL
+using
+Amazon EMR
+is
+high
+The
+technology
+was mentioned in
+164
+job postings
+between
+Oct 06, 2022
+and
+Dec 08, 2026
+.
+JPMorgan Chase
+Employees
+308k
+·
+Revenue
+$122B
+·
+Financial Services
+Amazon EMR
+High confidence
+Amazon Web Services (AWS)
+Employees
+146k
+·
+IT Services and IT Consulting
+Amazon EMR
+High confidence
+Booz Allen Hamilton
+Employees
+40k
+·
+Revenue
+$8.1B
+·
+IT Services and IT Consulting
+Amazon EMR
+High confidence
+Ameriprise Financial Services, LLC
+Employees
+18k
+·
+Revenue
+$14B
+·
+Financial Services
+Amazon EMR
+High confidence
+Amazon Web Services, Inc.
+Employees
+1.5M
+·
+Revenue
+$3M
+·
+IT Services and IT Consulting
+Amazon EMR
+High confidence
+Steampunk, Inc.
+Employees
+781
+·
+IT Services and IT Consulting
+Amazon EMR
+High confidence
+S&P Global
+Employees
+44k
+·
+Revenue
+$12B
+·
+Financial Services
+Amazon EMR
+High confidence
+Virtusa
+Employees
+18k
+·
+IT Services and IT Consulting
+Amazon EMR
+High confidence
+UST
+Employees
+41k
+·
+Revenue
+$1.5B
+·
+IT Services and IT Consulting
+Amazon EMR
+High confidence
+EXL
+Employees
+70k
+·
+Business Consulting and Services
+Amazon EMR
+High confidence
+Showing
+10
+of
+3,272
+results
+Page
+1
+of
+328
+Go to first page
+Go to previous page
+Go to next page
+Go to last page
+Download list of 3,272 companies using Amazon EMR in United States. This curated list is available for download and comes enriched with vital company specifics, including industry classification, organizational size, geographical location, funding rounds, and revenue figures, among others.
+Other countries with companies using Amazon EMR
+(
+10
+)
+United States
+3,280
+India
+381
+United Kingdom
+334
+Brazil
+187
+France
+179
+Spain
+177
+Canada
+169
+Australia
+105
+Germany
+94
+Singapore
+70
+Amazon EMR customers by continents
+(
+5
+)
+North America
+3,483
+Europe
+1,133
+Asia
+671
+South America
+228
+Oceania
+111
+Amazon EMR customers by economic zones
+(
+29
+)
+AUKUS
+3,719
+AMER
+3,711
+EMEA
+1,277
+EEA
+754
+APAC
+686
+ASEAN+6
+661
+ASEAN+5
+655
+CANZUK
+614
+B BRICS
+604
+BASIC
+604
+BRIC
+571
+IMEA
+476
+ANZUK
+445
+FRITES
+390
+LATCAR
+262
+LATAM
+257
+PIGS
+238
+FRIT
+213
+ASEAN+3
+169
+M MIKTA
+151
+SEA
+129
+ANZ
+111
+MENA
+103
+MEP
+102
+ASIAN TIGERS
+91
+CIVETS
+84
+VISTA
+84
+MEA
+59
+Tiger Cub Economies
+59
+Amazon EMR alternatives and competitors
+(
+9
+)
+Vertica
+2,125
+Treasure Data
+657
+Google Cloud Dataproc
+190
+GridGain
+159
+Qubole
+118
+Apache Bigtop
+20
+BlueData
+7
+.NET for Apache Spark
+0
+Pivotal HDB
+0
+Technology Usage Statistics and Market Share
+How to target Amazon EMR users
+How to customize this list?
+You can customize this data to your needs by filtering for geography, industry, company size, revenue, technology usage, job postions and more. You can download the data in Excel or CSV format.
+How to be alerted when companies adopt this technology?
+You can get alerts for this data. You can get started by selecting the technology you are interested in and then you will receive alerts in your inbox when there are new companies using that technology.
+How to import this data to my CRM?
+You can send these companies straight to HubSpot (beta) or GoHighLevel (private beta), export them to CSV or Excel for any other CRM, or pull them through the API and webhooks.
+Footer
+English
+Solutions
+By your use case
+Outbound
+Enrichment
+Embedded data
+Market research
+Job boards
+By your business
+Sales intelligence software
+Marketing & sales agencies
+Job boards
+Recruitment agencies
+Investors
+All businesses
+Jobs
+Jobs Lookup
+Job Postings API
+Jobs Dataset
+Hiring Signals
+Job Posting MCP
+Technographics
+Technology Lookup
+Technographics API
+Technographics Dataset
+Technographic Signals
+Technographics MCP
+Buying Intents
+Buying Intent Lookup
+Buying Intents API
+Buying Intents Dataset
+Buying Intent Signals
+Buying Intent MCP
+Directory
+Technologies
+Technology Categories
+Companies
+Buying Intents
+About Our Data
+Job Postings Data by Country
+Developers
+Docs
+API Reference
+llms.txt
+llms-full.txt
+Learn
+Blog
+Resources
+Company
+About Us
+Careers
+Affiliate Program
+Contact
+©
+2026
+TheirStack. All rights reserved.
+Terms of Service
+Privacy Policy
+Cookie Policy
+Accessibility

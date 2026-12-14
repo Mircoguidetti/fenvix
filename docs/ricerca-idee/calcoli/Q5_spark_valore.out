@@ -1,0 +1,59 @@
+P1. prezzo vCPU-ora solo EC2 r5d.4xlarge: 0.072000 $
+P2. prezzo vCPU-ora EC2+EMR r5d.4xlarge: 0.088875 $
+P3. sovrapprezzo EMR sulle macchine: 23.4%
+S0. core-ore/anno M1 = 6333333, M2 = 8760000, G1 = 175200000
+S. M1 aerea (Onehouse), EC2: spesa 456000 $/anno
+S. M1 aerea (Onehouse), EC2+EMR: spesa 562875 $/anno
+S. M2 1000 core (Acceldata), EC2: spesa 630720 $/anno
+S. M2 1000 core (Acceldata), EC2+EMR: spesa 778545 $/anno
+S. M3 fintech (Onehouse), IPOTESI 45%: spesa 1777778 $/anno
+S. G1 SF Tech 20000 core, EC2: spesa 12614400 $/anno
+S. G2 Onehouse decine di M$ (minimo): spesa 10000000 $/anno
+X1. Acceldata: 150000 $ / (8000 core-ore/giorno * 365) = 0.0514 $/core-ora
+X1. Acceldata: 300000 $ / (12000 core-ore/giorno * 365) = 0.0685 $/core-ora
+A1. speedup 1.57 -> ore risparmiate sul lavoro accelerato 36.31%
+A1. speedup 1.63 -> ore risparmiate sul lavoro accelerato 38.65%
+V. valore per cliente: segmento | quota | speedup | risparmio $/anno | a noi 25% $/anno
+V. M1 aerea (Onehouse), EC2 | 50% | 1.57 | 82777 | 20694
+V. M1 aerea (Onehouse), EC2 | 50% | 1.63 | 88123 | 22031
+V. M1 aerea (Onehouse), EC2 | 90% | 1.57 | 148999 | 37250
+V. M1 aerea (Onehouse), EC2 | 90% | 1.63 | 158621 | 39655
+V. M1 aerea (Onehouse), EC2+EMR | 50% | 1.57 | 102178 | 25544
+V. M1 aerea (Onehouse), EC2+EMR | 50% | 1.63 | 108776 | 27194
+V. M1 aerea (Onehouse), EC2+EMR | 90% | 1.57 | 183920 | 45980
+V. M1 aerea (Onehouse), EC2+EMR | 90% | 1.63 | 195798 | 48949
+V. M2 1000 core (Acceldata), EC2 | 50% | 1.57 | 114494 | 28623
+V. M2 1000 core (Acceldata), EC2 | 50% | 1.63 | 121888 | 30472
+V. M2 1000 core (Acceldata), EC2 | 90% | 1.57 | 206089 | 51522
+V. M2 1000 core (Acceldata), EC2 | 90% | 1.63 | 219398 | 54849
+V. M2 1000 core (Acceldata), EC2+EMR | 50% | 1.57 | 141328 | 35332
+V. M2 1000 core (Acceldata), EC2+EMR | 50% | 1.63 | 150455 | 37614
+V. M2 1000 core (Acceldata), EC2+EMR | 90% | 1.57 | 254391 | 63598
+V. M2 1000 core (Acceldata), EC2+EMR | 90% | 1.63 | 270819 | 67705
+V. M3 fintech (Onehouse), IPOTESI 45% | 50% | 1.57 | 322718 | 80679
+V. M3 fintech (Onehouse), IPOTESI 45% | 50% | 1.63 | 343558 | 85890
+V. M3 fintech (Onehouse), IPOTESI 45% | 90% | 1.57 | 580892 | 145223
+V. M3 fintech (Onehouse), IPOTESI 45% | 90% | 1.63 | 618405 | 154601
+V. G1 SF Tech 20000 core, EC2 | 50% | 1.57 | 2289875 | 572469
+V. G1 SF Tech 20000 core, EC2 | 50% | 1.63 | 2437752 | 609438
+V. G1 SF Tech 20000 core, EC2 | 90% | 1.57 | 4121775 | 1030444
+V. G1 SF Tech 20000 core, EC2 | 90% | 1.63 | 4387954 | 1096988
+V. G2 Onehouse decine di M$ (minimo) | 50% | 1.57 | 1815287 | 453822
+V. G2 Onehouse decine di M$ (minimo) | 50% | 1.63 | 1932515 | 483129
+V. G2 Onehouse decine di M$ (minimo) | 90% | 1.57 | 3267516 | 816879
+V. G2 Onehouse decine di M$ (minimo) | 90% | 1.63 | 3478528 | 869632
+C1. nostra fee per vCPU-ora di partenza (EC2), quota 50%, speedup 1.57: 0.00327 $ = 1.31 volte Lightning
+C1. nostra fee per vCPU-ora di partenza (EC2), quota 50%, speedup 1.63: 0.00348 $ = 1.39 volte Lightning
+C1. nostra fee per vCPU-ora di partenza (EC2), quota 90%, speedup 1.57: 0.00588 $ = 2.35 volte Lightning
+C1. nostra fee per vCPU-ora di partenza (EC2), quota 90%, speedup 1.63: 0.00626 $ = 2.50 volte Lightning
+C2. Dataproc serverless premium/standard = 1.4833
+C3. Photon (IPOTESI 2,9X anche su Jobs): costo orario x 1.9516 -> speedup minimo 1.9516
+C4. DataPelago listino Marketplace: 1200000 $/anno (quantita' di vCPU-ore inclusa non scritta)
+C5. EMR 7.1 contro Spark 3.5.1 (AWS, TPC-DS 3TB): costo 2.7966 volte, tempo 0,51 h contro 1,76 h = 3.4510 x
+C6. tempo: 4,5 / 1,63 = 2.7607 ; 3,451 / 1,63 = 2.1172 ; costo: 2,797 / 1,63 = 1.7157 (setup diversi: solo indicazione)
+N0. quota clienti Databricks sopra 1 M$/anno: 5.00%
+N. EMR Enlyft: 3525 aziende -> se vale la stessa quota (IPOTESI): 176 sopra 1 M$/anno
+N. EMR Sumble: 9660 aziende -> se vale la stessa quota (IPOTESI): 483 sopra 1 M$/anno
+N. EMR 6sense: 9813 aziende -> se vale la stessa quota (IPOTESI): 491 sopra 1 M$/anno
+N. Dataproc 6sense: 2648 aziende -> se vale la stessa quota (IPOTESI): 132 sopra 1 M$/anno
+N. Cloudera 6sense: 8677 aziende -> se vale la stessa quota (IPOTESI): 434 sopra 1 M$/anno

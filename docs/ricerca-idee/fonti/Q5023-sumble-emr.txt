@@ -1,0 +1,131 @@
+URL: https://sumble.com/tech/aws-emr.md
+Scaricata: 2026-12-14 09:55 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+# Companies using AWS EMR
+9,660 companies use AWS EMR, based on their job posts and their employees' public profiles. Its share of job posts held steady in the three months to August 2026; 2,465 job posts named it from October 2025 to August 2026. It comes up most in Data Engineer job posts.
+Data as of December 10, 2026. Source: Sumble.
+## Which companies name AWS EMR in the most job posts?
+Booz Allen Hamilton leads with 1,124 job posts naming AWS EMR, followed by Amazon and JPMorganChase. Of the five companies in the table, Amazon has the most employees who list it on their profiles: 861.
+| Company | Job posts | People | Recent job post |
+|---|---:|---:|---|
+| [Booz Allen Hamilton](https://sumble.com/orgs/booz-allen-hamilton) | 1,124 | 19 | "Experience with distributed data or computing tools, including Spark, Databricks, Hadoop, Hive, AWS EMR, or Kafka" (data engineer, senior, Dec 8, 2026) |
+| [Amazon](https://sumble.com/orgs/amazon) | 848 | 861 | "You will design and operate high-scale Java services on AWS-native infrastructure (Spark, EMR Serverless, Kinesis, Step Functions), processing petabytes of data daily at 99.9% availability." (Software Development Engineer, Ads AI Core Infra, Ads Datalake (Advertising Core Infra), Dec 6, 2026) |
+| [JPMorganChase](https://sumble.com/orgs/jpmorgan-chase) | 337 | 324 | "Strong Amazon Web Services production experience, including Elastic MapReduce, Lambda, Elastic Container Service, and DynamoDB." (Director of Software Engineering, Nov 5, 2026) |
+| [Amazon Web Services (AWS)](https://sumble.com/orgs/amazon-web-services) | 288 | 506 | "You are an expert with SQL, ETL, and data processing, with experience leveraging cloud-based data services such as AWS EMR, Glue, Redshift, and Lambda." (Senior Data Engineer, AWS Analytics Engineering, Dec 2, 2026) |
+| [EPAM Systems](https://sumble.com/orgs/epam-systems) | 225 | 102 | "Familiarity with cloud-native technologies such as Databricks, Azure Data Factory, AWS Glue, AWS EMR, Athena, GCP Dataproc, or GCP Dataflow" (Data Software Engineer, Sep 7, 2026) |
+## Is hiring for AWS EMR growing?
+AWS EMR holds a steady place in hiring. 1.4 in every 10,000 job posts named it from June to August 2026, against 1.3 from March to May. From October to December 2025 it was 1.2.
+| Month | Job posts naming it | All job posts | Per 10,000 job posts |
+|---|---:|---:|---:|
+| Oct 2025 | 149 | 1,413,187 | 1.1 |
+| Nov 2025 | 226 | 1,821,705 | 1.2 |
+| Dec 2025 | 156 | 1,235,891 | 1.3 |
+| Jan 2026 | 195 | 1,827,433 | 1.1 |
+| Feb 2026 | 211 | 1,856,488 | 1.1 |
+| Mar 2026 | 221 | 1,850,278 | 1.2 |
+| Apr 2026 | 248 | 1,728,762 | 1.4 |
+| May 2026 | 260 | 1,821,668 | 1.4 |
+| Jun 2026 | 268 | 1,909,469 | 1.4 |
+| Jul 2026 | 262 | 1,815,213 | 1.4 |
+| Aug 2026 | 269 | 1,836,221 | 1.5 |
+## How many companies named AWS EMR in a job post for the first time in recent months?
+AWS EMR showed up in job posts at 92 companies for the first time from June to August 2026, and 80 in the three months before. From October 2025 to August 2026, 277 companies named it in a job post for the first time.
+| Period | Companies naming it in a job post for the first time |
+|---|---:|
+| March to May 2026 | 80 |
+| June to August 2026 | 92 |
+| October 2025 to August 2026 | 277 |
+Companies whose first job post naming it appeared in that period. Recruiters, staffing firms and job boards are left out.
+## How do we know which companies use AWS EMR?
+Most of these companies come from employees' profiles: 75% have no job post naming AWS EMR. 2,454 name it in their own job posts.
+| How we know | Companies | Share |
+|---|---:|---:|
+| Job posts name AWS EMR | 2,454 | 25% |
+| Employees' profiles list AWS EMR | 7,206 | 75% |
+## What size are the companies that use AWS EMR?
+By size, the biggest group of AWS EMR users is companies with 50 to 999 employees, at 43%. 1,735 of its companies have more than 5,000 employees.
+| Size | Share | Typical tech page |
+|---|---:|---:|
+| Under 50 employees | 19% | 22% |
+| 50 to 999 | 43% | 38% |
+| 1,000 to 5,000 | 20% | 17% |
+| Over 5,000 | 18% | 23% |
+## Where are AWS EMR companies based?
+AWS EMR is concentrated in the United States, home to 54% of the companies that use it. India is second, at 8.5%.
+| Country | Companies | Share | Typical tech page |
+|---|---:|---:|---:|
+| United States | 4,962 | 54% | 43% |
+| India | 788 | 8.5% | 6.9% |
+| United Kingdom | 473 | 5.1% | 6.4% |
+| Brazil | 377 | 4.1% | 2.8% |
+| Canada | 310 | 3.4% | 3.6% |
+| France | 231 | 2.5% | 4.5% |
+## Which teams work with AWS EMR?
+Data engineering teams are by far the most common home for AWS EMR, at 106 companies. Data platform and data science teams come next, at 32 and 27 companies.
+| Team | Companies |
+|---|---:|
+| Data engineering | 106 |
+| Data platform | 32 |
+| Data science | 27 |
+| Data | 23 |
+| Data & analytics | 20 |
+| Technology | 19 |
+## Which roles mention AWS EMR most?
+Data Engineer roles make up 46% of the job posts that name AWS EMR. The top four roles cover 65% of these job posts.
+| Role | Share | Oct 2025 to Aug 2026 | Mar to May 2026 | Jun to Aug 2026 |
+|---|---:|---:|---:|---:|
+| Data Engineer | 46% | 1,126 | 312 | 389 |
+| Software Engineer | 11% | 274 | 81 | 68 |
+| Data Architect | 4.3% | 106 | 29 | 28 |
+| Data Scientist | 3.9% | 96 | 31 | 41 |
+| Cloud Engineer | 3.2% | 80 | 16 | 26 |
+| AI Engineer | 2.7% | 67 | 23 | 12 |
+## Which companies started naming AWS EMR in job posts recently?
+From April to August 2026, 116 companies with 50 or more employees posted their first job naming AWS EMR: 72 commercial, 23 mid-market and 21 enterprise. Among the new commercial companies, Extractta posted the most jobs naming it: 6.
+| Group | Company | Job posts, April to August 2026 |
+|---|---|---:|
+| Commercial | [Extractta](https://sumble.com/orgs/extractta) | 6 |
+| Commercial | [Scrumconnect Consulting](https://sumble.com/orgs/scrumconnect) | 4 |
+| Commercial | [IOON](https://sumble.com/orgs/ioontechnologies) | 4 |
+| Commercial | [SOTATEK., JSC](https://sumble.com/orgs/sotatek) | 3 |
+| Commercial | [Lumenalta](https://sumble.com/orgs/clevertech) | 3 |
+| Mid-market | [BetMGM](https://sumble.com/orgs/linkedin-com-company-bet-mgm) | 3 |
+| Mid-market | [FOURSYS](https://sumble.com/orgs/foursys) | 3 |
+| Mid-market | [Babel](https://sumble.com/orgs/babel) | 2 |
+| Mid-market | [Vertafore](https://sumble.com/orgs/vertafore) | 2 |
+| Mid-market | [DWP Digital](https://sumble.com/orgs/dwpdigital) | 2 |
+| Enterprise | [Crédit Agricole CIB](https://sumble.com/orgs/credit-agricole-cib) | 4 |
+| Enterprise | [Goldman Sachs](https://sumble.com/orgs/goldman-sachs) | 3 |
+| Enterprise | [Google](https://sumble.com/orgs/google) | 2 |
+| Enterprise | [ServiceNow](https://sumble.com/orgs/servicenow) | 2 |
+| Enterprise | [NTT DATA, Inc.](https://sumble.com/orgs/ntt-global-data-centers-cbj1) | 2 |
+Companies that named AWS EMR in a job post for the first time between April and August 2026, ranked by their job posts in those months. AI-native companies get a group of their own, whatever their size. Recruiters and job boards are left out.
+## What else do AWS EMR companies use?
+Compared with companies of the same size, AWS EMR companies stand out for using AWS Glue Data Catalog and Azure HDInsight. Next is Apache Hudi: 8.5% of these companies use it, against 0.35% of similar ones.
+| Tool | Companies | Also name it | Typical | Times as common |
+|---|---:|---:|---:|---:|
+| AWS Glue Data Catalog | 103 | 7.1% | 0.14% | 50 times |
+| Azure HDInsight | 83 | 5.8% | 0.23% | 25 times |
+| Apache Hudi | 122 | 8.5% | 0.35% | 24 times |
+| Apache Oozie | 95 | 6.6% | 0.28% | 23 times |
+| AWS MSK | 186 | 13% | 0.57% | 23 times |
+| GCP Dataproc | 203 | 14% | 0.66% | 21 times |
+| AWS Step Functions | 512 | 36% | 1.7% | 21 times |
+| AWS Neptune | 119 | 8.3% | 0.43% | 19 times |
+Shares are out of the 1,441 companies whose job posts name AWS EMR, not counting firms whose job posts name almost every technology.
+## Which project themes come up in AWS EMR job posts?
+Digital transformation is the broadest theme in AWS EMR job posts (1,637); the most common specific one is Data Infrastructure Migration, at 946. After that comes Cloud Cost Optimization, with 577.
+| Project theme | Job posts |
+|---|---:|
+| Digital Transformation | 1,637 |
+| Data Infrastructure Migration | 946 |
+| Cloud Cost Optimization | 577 |
+| Cloud Migration | 360 |
+- "Design, develop, deploy, and optimize large-scale data processing workloads using AWS EMR and Apache Spark" (Web Spiders, Senior AWS EMR Engineer, Dec 9, 2026)
+## About this data
+Sumble built this page. Sumble gives sales, marketing and other GTM teams technographics and hiring signals for the companies they sell to: the technologies each company uses, which teams are hiring and for what, and who reports to whom. That helps a team know who to contact, why now, and what to say.
+Sumble covers more than 3.6 million companies, 93 million job posts collected since 2022 and 194 million employee profiles, and tracks more than 37,000 technologies. It finds which technologies a company uses by reading its job posts and its employees' public profiles.
+Sumble has a free plan, and the same data is available through its API and MCP server.
+A company counts when its own job posts or its employees' public profiles name the technology. Hiring is that technology's share of all job posts collected each month. Quotes are copied word for word from the companies' job posts.
+Every figure on this page comes from Sumble's own analysis, and you won't find it outside Sumble.

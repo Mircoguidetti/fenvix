@@ -1,0 +1,17174 @@
+URL: https://azure.microsoft.com/en-us/pricing/details/databricks/
+Scaricata: 2026-12-14 09:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Azure Databricks Pricing | Microsoft Azure
+This browser is no longer supported.
+Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+Download Microsoft Edge
+More information
+Skip to main content
+Azure
+Get to know Azure
+Microsoft as Customer Zero
+View all products (200+)
+Microsoft Foundry
+Azure Copilot
+GitHub Copilot
+Azure Kubernetes Service (AKS)
+Azure Cosmos DB
+Azure Database for PostgreSQL
+Azure Arc
+Microsoft Fabric
+Linux virtual machines in Azure
+Foundry Models
+Foundry Agent Service
+Foundry IQ
+Foundry Tools
+Foundry Safety
+Continuous improvement in Microsoft Foundry
+Azure OpenAI in Foundry Models
+Azure Speech in Foundry Tools
+Azure Machine Learning
+View all databases
+Azure Cosmos DB
+Azure DocumentDB
+Azure SQL
+Azure Database for PostgreSQL
+Azure Managed Redis
+Microsoft Fabric
+Azure Databricks
+Linux virtual machines in Azure
+Windows Server on Azure
+Azure Functions
+Azure Virtual Machine Scale Sets
+Azure API Management
+Azure Container Apps
+Azure Kubernetes Service (AKS)
+Azure Kubernetes Fleet Manager
+Azure Container Registry
+Azure Red Hat OpenShift
+Azure Container Instances
+Azure Container Storage
+Azure Arc
+Azure Local
+Microsoft Defender for Cloud
+Azure Monitor
+Microsoft Sentinel
+Azure Catalyst
+View all solutions (40+)
+Cloud solutions for small and medium businesses
+Cloud migration and modernization center
+Data analytics for AI
+Azure Databases
+AI apps and agents
+Microsoft Marketplace
+Microsoft Sovereign Cloud
+AI apps and agents
+Responsible AI with Azure
+AI Infrastructure
+Data analytics for AI
+Machine learning operations (MLOps)
+Low-code application development on Azure
+Integration Services
+Serverless computing
+DevOps
+Migration and modernization center
+.NET apps migration
+Databases on Azure
+Linux on Azure
+Oracle on Azure
+SAP on the Microsoft Cloud
+Adaptive cloud
+High-performance computing (HPC)
+Infrastructure as a service (IaaS)
+Resiliency
+Azure Essentials
+Frontier Accelerate for Azure
+FinOps on Azure
+Microsoft Marketplace
+Azure pricing overview
+Create an Azure account
+Free Azure services
+Flexible purchase options
+Pricing calculator
+FinOps on Azure
+Maximize ROI from AI
+Azure savings plans
+Azure reservations
+Azure Hybrid Benefit
+Virtual Machines
+Azure SQL
+Microsoft Foundry
+Microsoft Fabric
+Azure Kubernetes Service (AKS)
+Microsoft Defender for Cloud
+View more
+Software Development Companies
+Microsoft Marketplace
+Find a partner
+Resources for Azure partners
+Get started with Azure
+Customer stories
+Analyst reports, white papers, and e-books
+Videos
+Learn more about cloud computing
+Documentation
+Explore Azure portal
+Developer resources
+Quickstart templates
+Resources for startups
+Developer community
+Students
+Azure for partners
+Blog
+Events and Webinars
+Learn
+Support
+Contact Sales
+Get started with Azure
+Sign in
+Home
+Azure pricing
+Azure Databricks pricing
+Azure Databricks pricing
+Request a pricing quote
+Try Azure for free
+Overview
+Pricing table
+Purchase options
+Resources
+FAQ
+Azure Databricks
+More
+Free account
+Enable data, analytics, and AI use cases on an open data lake
+Designed in collaboration with Microsoft and the creators of Apache Spark, Azure Databricks combines the best of Databricks and Azure to help customers accelerate innovation by enabling data science with a high-performance analytics platform that is optimized for Azure. It features out-of-the-box Azure Active Directory integration, native data connectors, integrated billing, and compliance (coming soon). One-click set up, streamlined workflows, and an interactive workspace enables collaboration among data scientists, engineers, and business analysts.
+Please note: Azure Databricks standard tier will be retired on  October 1, 2026. Learn more.
+Explore pricing options
+Pay as you go
+Pay for compute capacity by the second, with no long-term commitments or upfront payments. Increase or decrease consumption on demand.
+Learn more
+Azure savings plan for compute
+Save money across select compute services globally by committing to spend a fixed hourly amount for 1 or 3 years, unlocking lower prices until you reach your hourly commitment. Suited for dynamic workloads while accommodating for planned or unplanned changes.
+Learn more
+Reserved Instances
+Azure Reserved Virtual Machine Instances provide significant cost reduction, compared to pay-as-you-go rates, when you commit to one-year or three-year terms. Suited for stable, predictable workloads with no planned changes.
+Learn more
+Spot
+Buy unused Azure compute capacity at deep discounts to run interruptible workloads.
+Learn more
+Apply filters to customize pricing options to your needs.
+Prices are estimates only and are not intended as actual price quotes. Actual pricing may vary depending on the type of agreement entered with Microsoft, date of purchase, and the currency exchange rate. Prices are calculated based on US dollars and converted using London closing spot rates that are captured in the two business days prior to the last business day of the previous month end. If the two business days prior to the end of the month fall on a bank holiday in major markets, the rate setting day is generally the day immediately preceding the two business days. This rate applies to all transactions during the upcoming month. Sign in to the
+Azure pricing calculator
+to see pricing based on your current program/offer with Microsoft. Contact an
+Azure sales specialist
+for more information on pricing or to request a price quote. See
+frequently asked questions
+about Azure pricing.
+Workload:
+All-Purpose Compute
+All-Purpose Compute with Photon
+Interactive Serverless Compute
+Jobs Compute
+Jobs Compute with Photon
+Jobs Light Compute
+SQL Compute
+Lakeflow Spark Declarative Pipelines
+Serverless SQL
+SQL Pro Compute
+Serverless Real-Time Inference
+Model Training
+Automated Serverless Compute
+Tier:
+Premium
+Region:
+Central US
+East US
+East US 2
+North Central US
+South Central US
+West Central US
+West US
+West US 2
+West US 3
+UK South
+UK West
+UAE Central
+UAE North
+Taiwan North
+Switzerland North
+Switzerland West
+Sweden Central
+Sweden South
+Spain Central
+Qatar Central
+Poland Central
+Norway East
+Norway West
+New Zealand North
+Mexico Central
+Malaysia West
+Korea Central
+Korea South
+Japan East
+Japan West
+Italy North
+Israel Central
+Indonesia Central
+Central India
+India South Central
+South India
+West India
+Germany North
+Germany West Central
+France Central
+France South
+North Europe
+West Europe
+Denmark East
+Chile Central
+Canada Central
+Canada East
+Brazil South
+Brazil Southeast
+Belgium Central
+US Gov Arizona
+US Gov Texas
+US Gov Virginia
+Austria East
+Australia Central
+Australia Central 2
+Australia East
+Australia Southeast
+East Asia
+Southeast Asia
+South Africa North
+South Africa West
+Currency:
+United States – Dollar ($) USD
+Australia – Dollar ($) AUD
+Brazil – Real (R$) BRL
+Canada – Dollar ($) CAD
+Denmark – Krone (kr) DKK
+Euro Zone – Euro (€) EUR
+India – Rupee (₹) INR
+Japan – Yen (¥) JPY
+Korea – Won (₩) KRW
+New Zealand – Dollar ($) NZD
+Norway – Krone (kr) NOK
+Russia – Ruble (руб) RUB
+Sweden – Krona (kr) SEK
+Switzerland – Franc (chf) CHF
+Taiwan – Dollar (NT$) TWD
+United Kingdom – Pound (£) GBP
+Display pricing by:
+Hour
+Month
+Pricing options:
+Savings plan (1 & 3 year)
+Reserved instances (1 & 3 year)
+1 year (Reserved instances & Savings plan)
+3 year (Reserved instances & Savings plan)
+US government entities are eligible to purchase Azure Government services from a licensing solution provider with no upfront financial commitment, or directly through a pay-as-you-go online subscription.
+Learn more
+Important—The price in R$ is merely a reference; this is an international transaction and the final price is subject to exchange rates and the inclusion of IOF taxes. An eNF will not be issued.
+US government entities are eligible to purchase Azure Government services from a licensing solution provider with no upfront financial commitment, or directly through a pay-as-you-go online subscription.
+Learn more
+Important—The price in R$ is merely a reference; this is an international transaction and the final price is subject to exchange rates and the inclusion of IOF taxes. An eNF will not be issued.
+SQL Compute Cluster
+Cluster Size
+DBU Count
+PAYG Total DBU Price
+PAYG Total VM Price
+PAYG Total Price
+2X-Small
+4
+$-
+$-
+$-
+X-Small
+6
+$-
+$-
+$-
+Small
+12
+$-
+$-
+$-
+Medium
+24
+$-
+$-
+$-
+Large
+40
+$-
+$-
+$-
+X-Large
+80
+$-
+$-
+$-
+2X-Large
+144
+$-
+$-
+$-
+3X-Large
+272
+$-
+$-
+$-
+4X-Large
+528
+$-
+$-
+$-
+Premium tier features
+Feature
+All-Purpose Compute
+Jobs Compute
+Jobs Light Compute
+Interactive workloads to analyze data collaboratively with notebooks
+Automated workloads to run fast and robust jobs via API or UI
+Automated workloads to run robust jobs via API or UI
+Includes standard features
+Includes standard features
+Includes standard features
+Role-based access control for notebooks, clusters, jobs, and tables
+Available
+Available
+Available
+JDBC/ODBC Endpoint Authentication
+Available
+Available
+Available
+Audit logs
+Available
+Available
+Available
+All Standard Plan Features
+Available
+Available
+Available
+Azure AD credential passthrough
+Available
+Available
+Not available
+Conditional Authentication
+Available
+Not available
+Not available
+Cluster Policies (preview)
+Available
+Available
+Available
+IP Access List (preview)
+Available
+Available
+Available
+Token Management API (preview)
+Available
+Available
+Available
+Lakeflow Spark Declarative Pipelines Features
+Feature
+Classic Core
+Classic Pro
+Classic Advanced
+Serverless
+Basic Capabilities
+Available
+Available
+Available
+Available
+Change Data Capture
+Not available
+Available
+Available
+Available
+Data Quality
+Not available
+Not available
+Available
+Available
+Photon
+Available as an option. DBU emission rate 2.9X vs non-Photon
+Available
+Enzyme(Incremental Refresh of Materialized Views)
+Not available
+Not available
+Not available
+Available
+Stream Pipelining(Streaming Acceleration)
+Not available
+Not available
+Not available
+Available
+Enhanced Security & Compliance Add-on
+For customers processing regulated data, this Azure Databricks offering provides enhanced security and controls for their compliance needs. It is offered
+at 10% of list price added to the Azure Databricks product spend in a selected workspace
+. The Enhanced Security and Compliance offering is only available on Azure Databricks Premium Tier workspace and includes the following capabilities:
+Features
+Enhanced Security Monitoring
+Available
+Compliance Security Profile (required for PCI-DSS, recommended for HIPAA. See
+Compliance documentation
+for details)
+Available
+Mission Critical Add-on
+For mission-critical workloads that require business continuity, this Azure Databricks add-on provides Managed Disaster Recovery together with Enhanced Security and Compliance. Managed Disaster Recovery automatically replicates data, Unity Catalog, and workspace assets between regions, with fast failover and failback and stable URLs to recover from regional outages. It is offered at 30%
+*
+of list price added to the Azure Databricks product spend in a selected workspace. The Mission Critical add-on is only available on Azure Databricks Premium Tier workspace and includes the following capabilities:
+Features
+Managed Disaster Recovery
+Available
+Enhanced Security and Compliance
+Available
+*
+Promotional discount: 50% off until June 30, 2027
+Workloads
+Azure Databricks offers three distinct workloads on several
+VM Instances
+tailored for your data analytics workflow—the Jobs Compute and Jobs Light Compute workloads make it easy for data engineers to build and execute jobs, and the All-Purpose Compute workload makes it easy for data scientists to explore, visualize, manipulate, and share data and insights interactively.
+Pay As You Go
+Azure Databricks bills* you for virtual machines (VMs) provisioned in clusters and Databricks Units (DBUs) based on the VM instance selected. A DBU is a unit of processing capability, billed on a per-second usage. The DBU consumption depends on the size and type of instance running Azure Databricks. Feature availability may vary by region, for more information please review our
+documentation
+.
+Workload
+Premium Tier Prices
+Interactive Serverless Compute
+***
+$-
+/DBU-hour
+All-Purpose Compute
+**
+$-
+/DBU-hour
+Automated Serverless Compute
+***
+$-
+/DBU-hour
+Jobs Compute
+**
+$-
+/DBU-hour
+Jobs Light Compute
+$-
+/DBU-hour
+SQL Compute
+$-
+/DBU-hour
+SQL Pro Compute
+$-
+/DBU-hour
+Serverless SQL
+***
+$-
+/DBU-hour
+Lakehouse RT
+*******
+$-
+/DBU-hour
+Serverless Real-Time Inference
+******
+$-
+/DBU-hour
+Model Serving for Anthropic
+$-
+/DBU-hour
+Model Training
+***
+$-
+/DBU-hour
+Databricks Storage Unit
+$-
+/DSU
+Database Serverless Compute
+****
+$-
+/DBU-hour
+Managed Disaster Recovery
+*****
+$-
+/GB
+*
+In addition to virtual machines, Azure Databricks will also bill for managed, disk, blob storage, Public IP Address.
+**
+Enabling Photon will increase DBU count.
+***
+In addition to DBU, data transfer, NAT gateway, and Private Endpoint per-hour usage will also be billed. Data processing charges to your resources over Private Link are waived indefinitely.
+****
+Limited time promotional price – save 50% (offer expires January 31, 2027).
+*****
+Requires the Mission Critical add-on. Cross-region data transfer is billed separately.
+******
+Genie provides 150 DBUs of free usage every month and is subject to a limited time promotional price of 25% (offer expires Jan 31, 2027).
+*******
+Lakehouse RT offers a Promotion of 30% fewer DBUs until January 31,2027.
+SQL Pro Compute
+Cluster Size
+DBU Count
+PAYG Total DBU Price
+PAYG Total VM Price
+PAYG Total Price
+2X-Small
+4
+$-
+$-
+$-
+X-Small
+6
+$-
+$-
+$-
+Small
+12
+$-
+$-
+$-
+Medium
+24
+$-
+$-
+$-
+Large
+40
+$-
+$-
+$-
+X-Large
+80
+$-
+$-
+$-
+2X-Large
+144
+$-
+$-
+$-
+3X-Large
+272
+$-
+$-
+$-
+4X-Large
+528
+$-
+$-
+$-
+Lakeflow Spark Declarative Pipelines
+Workload
+Classic Core
+Classic Pro
+Classic Advanced
+Serverless
+Price per DBU-hour
+*
+$-
+$-
+$-
+$-
+*Enabling Photon will increase DBU count. Lakeflow Spark Declarative Pipelines is available only in the Premium tier.
+Serverless SQL
+Cluster Size
+Number of DBUs
+Total DBU Price
+2X-Small
+4
+$-
+X-Small
+6
+$-
+Small
+12
+$-
+Medium
+24
+$-
+Large
+40
+$-
+X-Large
+80
+$-
+2X-Large
+144
+$-
+3X-Large
+272
+$-
+4X-Large
+528
+$-
+Databricks Unit pre-purchase plan
+You can get up to 37% savings over pay-as-you-go DBU prices when you pre-purchase Azure Databricks Units (DBU) as Databricks Commit Units (DBCU) for either 1 or 3 years. A Databricks Commit Unit (DBCU) normalizes usage from Azure Databricks workloads and tiers into to a single purchase. Your DBU usage across those workloads and tiers will draw down from the Databricks Commit Units (DBCU) until they are exhausted, or the purchase term expires. The draw down rate will be equivalent to the price of the DBU, as per the table above.
+The purchase tiers and discounts for DBCU purchases are shown below:
+1-year pre-purchase plan
+Databricks commit unit (DBCU)
+Price (with discount)
+Discount
+12,500
+$-
+$-
+25,000
+$-
+$-
+50,000
+$-
+$-
+100,000
+$-
+$-
+200,000
+$-
+$-
+350,000
+$-
+$-
+500,000
+$-
+$-
+750,000
+$-
+$-
+1,000,000
+$-
+$-
+1,500,000
+$-
+$-
+2,000,000
+$-
+$-
+3-year pre-purchase plan
+Databricks commit unit (DBCU)
+Price (with discount)
+Discount
+37,500
+$-
+$-
+75,000
+$-
+$-
+150,000
+$-
+$-
+300,000
+$-
+$-
+600,000
+$-
+$-
+1,050,000
+$-
+$-
+1,500,000
+$-
+$-
+2,250,000
+$-
+$-
+3,000,000
+$-
+$-
+4,500,000
+$-
+$-
+6,000,000
+$-
+$-
+Instances
+General purpose
+DSv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DS3 v2
+4
+14.00 GiB
+0.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS4 v2
+8
+28.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS5 v2
+16
+56.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D3 v2
+4
+14.00 GiB
+0.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D4 v2
+8
+28.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D5 v2
+16
+56.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dsv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4s v3
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D8s v3
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D16s v3
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D32s v3
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D64s v3
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv3 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D8 v3
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D16 v3
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D32 v3
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D64 v3
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dasv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D8as v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16as v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32as v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48as v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64as v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96as v4
+96
+384.00 GiB
+18.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dav4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4a v4
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8a v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16a v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32a v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48a v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64a v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96a v4
+96
+384.00 GiB
+18.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddsv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ds v4
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ds v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ds v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ds v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ds v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ds v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ads v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ads v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ads v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ads v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ads v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ads v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ads v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4as v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8as v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16as v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32as v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48as v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64as v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96as v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ds v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ds v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ds v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ds v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ds v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ds v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ds v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4d v4
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8d v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16d v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32d v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48d v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64d v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4s v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8s v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16s v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32s v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48s v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64s v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96s v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dpdsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4pds v6
+4
+16.00 GiB
+1.03
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8pds v6
+8
+32.00 GiB
+2.06
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16pds v6
+16
+64.00 GiB
+4.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32pds v6
+32
+128.00 GiB
+8.24
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48pds v6
+48
+192.00 GiB
+12.36
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64pds v6
+64
+256.00 GiB
+16.47
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96pds v6
+96
+384.00 GiB
+24.71
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dpsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ps v6
+4
+16.00 GiB
+1.03
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ps v6
+8
+32.00 GiB
+2.06
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ps v6
+16
+64.00 GiB
+4.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ps v6
+32
+128.00 GiB
+8.24
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ps v6
+48
+192.00 GiB
+12.36
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ps v6
+64
+256.00 GiB
+16.47
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ps v6
+96
+384.00 GiB
+24.71
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Memory optimized
+DSv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DS12 v2
+4
+28.00 GiB
+1.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS13 v2
+8
+56.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS14 v2
+16
+112.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS15 v2
+20
+140.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D12 v2
+4
+28.00 GiB
+1.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D13 v2
+8
+56.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D14 v2
+16
+112.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D15 v2
+20
+140.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Easv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4as v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8as v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16as v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20as v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32as v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48as v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64as v4
+64
+512.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96as v4
+96
+672.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Easv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4as v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8as v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16as v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20as v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32as v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48as v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64as v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96as v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ads v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ads v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ads v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ads v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ads v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ads v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ads v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ads v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eadsv7 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ads v7
+4
+32.00 GiB
+2.06
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E8ads v7
+8
+64.00 GiB
+4.11
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E16ads v7
+16
+128.00 GiB
+8.22
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E32ads v7
+32
+256.00 GiB
+16.44
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E48ads v7
+48
+384.00 GiB
+24.66
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E64ads v7
+64
+512.00 GiB
+32.88
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8s v3
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E16s v3
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E32s v3
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E64s v3
+64
+432.00 GiB
+16.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ev3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8 v3
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E16 v3
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E32 v3
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E64 v3
+64
+432.00 GiB
+16.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eav4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4a v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8a v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16a v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20a v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32a v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48a v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64a v4
+64
+512.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96a v4
+96
+672.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ds v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v4
+64
+504.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E80ids v4
+80
+504.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ds v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ds v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E2ds v6
+2
+16.00 GiB
+0.77
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E4ds v6
+4
+32.00 GiB
+1.54
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v6
+8
+64.00 GiB
+3.08
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v6
+16
+128.00 GiB
+6.16
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v6
+20
+160.00 GiB
+7.70
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v6
+32
+256.00 GiB
+12.32
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v6
+48
+384.00 GiB
+18.48
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v6
+64
+512.00 GiB
+24.64
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ds v6
+96
+768.00 GiB
+36.96
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E128ds v6
+128
+1,024.00 GiB
+49.28
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4d v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8d v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16d v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20d v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32d v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48d v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64d v4
+64
+504.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4s v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8s v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16s v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20s v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32s v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48s v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64s v4
+64
+504.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E80is v4
+80
+504.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Epdsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4pds v6
+4
+32.00 GiB
+1.42
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8pds v6
+8
+64.00 GiB
+2.83
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16pds v6
+16
+128.00 GiB
+5.67
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32pds v6
+32
+256.00 GiB
+11.33
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48pds v6
+48
+384.00 GiB
+17.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64pds v6
+64
+512.00 GiB
+22.67
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96pds v6
+96
+672.00 GiB
+34.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Epsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ps v6
+4
+32.00 GiB
+1.42
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ps v6
+8
+64.00 GiB
+2.83
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ps v6
+16
+128.00 GiB
+5.67
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ps v6
+32
+256.00 GiB
+11.33
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ps v6
+48
+384.00 GiB
+17.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ps v6
+64
+512.00 GiB
+22.67
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ps v6
+96
+672.00 GiB
+34.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4s v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8s v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16s v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20s v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32s v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48s v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64s v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96s v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Storage optimized
+Ls series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L4s
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+L8s
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+L16s
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+L32s
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Lasv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8as v3
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L16as v3
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L32as v3
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L48as v3
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L64as v3
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L80as v3
+80
+640.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Lsv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8s v3
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L16s v3
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L32s v3
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L48s v3
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L64s v3
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L80s v3
+80
+640.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+GPU
+NC Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC12
+12
+112.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC24
+24
+224.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NC A100 v4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC24ads A100 v4
+24
+220.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC48ads A100 v4
+48
+440.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC96ads A100 v4
+96
+880.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCads H100 v5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC40ads H100 v5
+40
+320.00 GiB
+13.06
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC80adis H100 v5
+80
+640.00 GiB
+26.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCas_T4_v3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC4as T4 v3
+4
+28.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC8as T4 v3
+8
+56.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC16as T4 v3
+16
+110.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC64as T4 v3
+64
+440.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCsv3-Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC6s v3
+6
+112.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC12s v3
+12
+224.00 GiB
+10.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC24s v3
+24
+448.00 GiB
+20.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ND A100 v4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+ND96asr A100 v4
+96
+900.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NDsr H100 v5 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+ND96isr H100 v5
+96
+1,900.00 GiB
+13.06
+$-
+$-
+– –
+– –
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NVads A10 v5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NV36ads A10 v5
+36
+440.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NV36adms A10 v5
+36
+880.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NV72ads A10 v5
+72
+880.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Confidential Compute
+DCasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DC4as v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC8as v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC16as v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC32as v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+DCadsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DC2ads v6
+2
+8.00 GiB
+0.64
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC4ads v6
+4
+16.00 GiB
+1.28
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC8ads v6
+8
+32.00 GiB
+2.55
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC16ads v6
+16
+64.00 GiB
+5.10
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC32ads v6
+32
+128.00 GiB
+10.20
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC48ads v6
+48
+192.00 GiB
+15.30
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC64ads v6
+64
+256.00 GiB
+20.40
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC96ads v6
+96
+384.00 GiB
+30.60
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC8as v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16as v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32as v5
+32
+192.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC8ads v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16ads v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32ads v5
+32
+192.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECadsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC2ads v6
+2
+16.00 GiB
+0.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC4ads v6
+4
+32.00 GiB
+1.76
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC8ads v6
+8
+64.00 GiB
+3.51
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16ads v6
+16
+128.00 GiB
+7.02
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32ads v6
+32
+192.00 GiB
+14.04
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC48ads v6
+48
+256.00 GiB
+21.06
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC64ads v6
+64
+384.00 GiB
+28.08
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC96ads v6
+96
+672.00 GiB
+42.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Instances
+General purpose
+DSv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DS3 v2
+4
+14.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS4 v2
+8
+28.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS5 v2
+16
+56.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D3 v2
+4
+14.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D4 v2
+8
+28.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D5 v2
+16
+56.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dsv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4s v3
+4
+16.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D8s v3
+8
+32.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D16s v3
+16
+64.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D32s v3
+32
+128.00 GiB
+12.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D64s v3
+64
+256.00 GiB
+24.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv3 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D8 v3
+8
+32.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D16 v3
+16
+64.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D32 v3
+32
+128.00 GiB
+12.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D64 v3
+64
+256.00 GiB
+24.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dasv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D8as v4
+8
+32.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16as v4
+16
+64.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32as v4
+32
+128.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48as v4
+48
+192.00 GiB
+18.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64as v4
+64
+256.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96as v4
+96
+384.00 GiB
+36.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dav4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4a v4
+4
+16.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8a v4
+8
+32.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16a v4
+16
+64.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32a v4
+32
+128.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48a v4
+48
+192.00 GiB
+18.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64a v4
+64
+256.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96a v4
+96
+384.00 GiB
+36.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddsv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ds v4
+4
+16.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ds v4
+8
+32.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ds v4
+16
+64.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ds v4
+32
+128.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ds v4
+48
+192.00 GiB
+18.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ds v4
+64
+256.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ads v5
+4
+16.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ads v5
+8
+32.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ads v5
+16
+64.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ads v5
+32
+128.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ads v5
+48
+192.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ads v5
+64
+256.00 GiB
+32.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ads v5
+96
+384.00 GiB
+48.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4as v5
+4
+16.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8as v5
+8
+32.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16as v5
+16
+64.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32as v5
+32
+128.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48as v5
+48
+192.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64as v5
+64
+256.00 GiB
+32.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96as v5
+96
+384.00 GiB
+48.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ds v5
+4
+16.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ds v5
+8
+32.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ds v5
+16
+64.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ds v5
+32
+128.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ds v5
+48
+192.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ds v5
+64
+256.00 GiB
+32.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ds v5
+96
+384.00 GiB
+48.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4d v4
+4
+16.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8d v4
+8
+32.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16d v4
+16
+64.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32d v4
+32
+128.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48d v4
+48
+192.00 GiB
+18.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64d v4
+64
+256.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4s v5
+4
+16.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8s v5
+8
+32.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16s v5
+16
+64.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32s v5
+32
+128.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48s v5
+48
+192.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64s v5
+64
+256.00 GiB
+32.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96s v5
+96
+384.00 GiB
+48.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dpdsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4pds v6
+4
+16.00 GiB
+2.06
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8pds v6
+8
+32.00 GiB
+4.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16pds v6
+16
+64.00 GiB
+8.24
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32pds v6
+32
+128.00 GiB
+16.48
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48pds v6
+48
+192.00 GiB
+24.72
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64pds v6
+64
+256.00 GiB
+32.94
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96pds v6
+96
+384.00 GiB
+49.42
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Memory optimized
+DSv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DS12 v2
+4
+28.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS13 v2
+8
+56.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS14 v2
+16
+112.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS15 v2
+20
+140.00 GiB
+10.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D12 v2
+4
+28.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D13 v2
+8
+56.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D14 v2
+16
+112.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D15 v2
+20
+140.00 GiB
+10.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Easv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8as v4
+8
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Easv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4as v5
+4
+32.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8as v5
+8
+64.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16as v5
+16
+128.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20as v5
+20
+160.00 GiB
+14.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32as v5
+32
+256.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48as v5
+48
+384.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64as v5
+64
+512.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96as v5
+96
+672.00 GiB
+66.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ads v5
+4
+32.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ads v5
+8
+64.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ads v5
+16
+128.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ads v5
+20
+160.00 GiB
+14.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ads v5
+32
+256.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ads v5
+48
+384.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ads v5
+64
+512.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ads v5
+96
+672.00 GiB
+66.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eadsv7 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ads v7
+4
+32.00 GiB
+4.12
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E8ads v7
+8
+64.00 GiB
+8.22
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E16ads v7
+16
+128.00 GiB
+16.44
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E32ads v7
+32
+256.00 GiB
+32.88
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E48ads v7
+48
+384.00 GiB
+49.32
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E64ads v7
+64
+512.00 GiB
+65.76
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8s v3
+8
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ev3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8 v3
+8
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eav4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4a v4
+4
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8a v4
+8
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16a v4
+16
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20a v4
+20
+160.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32a v4
+32
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48a v4
+48
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64a v4
+64
+512.00 GiB
+32.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96a v4
+96
+672.00 GiB
+48.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ds v4
+4
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v4
+8
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v4
+16
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v4
+20
+160.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v4
+32
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v4
+48
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v4
+64
+504.00 GiB
+32.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E80ids v4
+80
+504.00 GiB
+40.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ds v5
+4
+32.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v5
+8
+64.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v5
+16
+128.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v5
+20
+160.00 GiB
+14.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v5
+32
+256.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v5
+48
+384.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v5
+64
+512.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ds v5
+96
+672.00 GiB
+66.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E2ds v6
+2
+16.00 GiB
+1.54
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E4ds v6
+4
+32.00 GiB
+3.08
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v6
+8
+64.00 GiB
+6.16
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v6
+16
+128.00 GiB
+12.32
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v6
+20
+160.00 GiB
+15.40
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v6
+32
+256.00 GiB
+24.64
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v6
+48
+384.00 GiB
+36.96
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v6
+64
+512.00 GiB
+49.28
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ds v6
+96
+768.00 GiB
+73.92
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E128ds v6
+128
+1,024.00 GiB
+98.56
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4d v4
+4
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8d v4
+8
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16d v4
+16
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20d v4
+20
+160.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32d v4
+32
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48d v4
+48
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64d v4
+64
+504.00 GiB
+32.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4s v4
+4
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8s v4
+8
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16s v4
+16
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20s v4
+20
+160.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32s v4
+32
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48s v4
+48
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64s v4
+64
+504.00 GiB
+32.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E80is v4
+80
+504.00 GiB
+40.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Epdsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4pds v6
+4
+32.00 GiB
+2.84
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8pds v6
+8
+64.00 GiB
+5.66
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16pds v6
+16
+128.00 GiB
+11.34
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32pds v6
+32
+256.00 GiB
+22.66
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48pds v6
+48
+384.00 GiB
+34.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64pds v6
+64
+512.00 GiB
+45.34
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96pds v6
+96
+672.00 GiB
+68.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4s v5
+4
+32.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8s v5
+8
+64.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16s v5
+16
+128.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20s v5
+20
+160.00 GiB
+14.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32s v5
+32
+256.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48s v5
+48
+384.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64s v5
+64
+512.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96s v5
+96
+672.00 GiB
+66.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Storage optimized
+Ls series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8s
+8
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Lasv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8as v3
+8
+64.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L16as v3
+16
+128.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L32as v3
+32
+256.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L48as v3
+48
+384.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L64as v3
+64
+512.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L80as v3
+80
+640.00 GiB
+55.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Lsv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8s v3
+8
+64.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L16s v3
+16
+128.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L32s v3
+32
+256.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L48s v3
+48
+384.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L64s v3
+64
+512.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L80s v3
+80
+640.00 GiB
+55.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+GPU
+NC Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC12
+12
+112.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC24
+24
+224.00 GiB
+12.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCads H100 v5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC40ads H100 v5
+40
+320.00 GiB
+26.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC80adis H100 v5
+80
+640.00 GiB
+52.24
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCas_T4_v3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC4as T4 v3
+4
+28.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC8as T4 v3
+8
+56.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC16as T4 v3
+16
+110.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC64as T4 v3
+64
+440.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCsv3-Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC6s v3
+6
+112.00 GiB
+10.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC12s v3
+12
+224.00 GiB
+20.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC24s v3
+24
+448.00 GiB
+40.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ND A100 v4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+ND96asr A100 v4
+96
+900.00 GiB
+88.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NDsr H100 v5 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+ND96isr H100 v5
+96
+1,900.00 GiB
+26.12
+$-
+$-
+– –
+– –
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Confidential Compute
+DCasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DC4as v5
+4
+16.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC8as v5
+8
+32.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC16as v5
+16
+64.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC32as v5
+32
+128.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+DCadsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DC2ads v6
+2
+8.00 GiB
+1.28
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC4ads v6
+4
+16.00 GiB
+2.56
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC8ads v6
+8
+32.00 GiB
+5.10
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC16ads v6
+16
+64.00 GiB
+10.20
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC32ads v6
+32
+128.00 GiB
+20.40
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC48ads v6
+48
+192.00 GiB
+30.60
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC64ads v6
+64
+256.00 GiB
+40.80
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC96ads v6
+96
+384.00 GiB
+61.20
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC8as v5
+8
+64.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16as v5
+16
+128.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32as v5
+32
+192.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC8ads v5
+8
+64.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16ads v5
+16
+128.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32ads v5
+32
+192.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECadsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC2ads v6
+2
+16.00 GiB
+1.76
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC4ads v6
+4
+32.00 GiB
+3.52
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC8ads v6
+8
+64.00 GiB
+7.02
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16ads v6
+16
+128.00 GiB
+14.04
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32ads v6
+32
+192.00 GiB
+28.08
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC48ads v6
+48
+256.00 GiB
+42.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC64ads v6
+64
+384.00 GiB
+56.16
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Instances
+General purpose
+DSv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DS3 v2
+4
+14.00 GiB
+0.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS4 v2
+8
+28.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS5 v2
+16
+56.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D3 v2
+4
+14.00 GiB
+0.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D4 v2
+8
+28.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D5 v2
+16
+56.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dsv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4s v3
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D8s v3
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D16s v3
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D32s v3
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D64s v3
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv3 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D8 v3
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D16 v3
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D32 v3
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D64 v3
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dasv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D8as v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16as v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32as v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48as v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64as v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96as v4
+96
+384.00 GiB
+18.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dav4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4a v4
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8a v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16a v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32a v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48a v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64a v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96a v4
+96
+384.00 GiB
+18.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddsv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ds v4
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ds v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ds v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ds v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ds v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ds v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ads v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ads v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ads v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ads v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ads v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ads v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ads v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4as v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8as v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16as v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32as v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48as v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64as v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96as v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ds v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ds v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ds v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ds v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ds v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ds v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ds v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4d v4
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8d v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16d v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32d v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48d v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64d v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4s v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8s v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16s v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32s v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48s v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64s v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96s v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dpdsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4pds v6
+4
+16.00 GiB
+1.03
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8pds v6
+8
+32.00 GiB
+2.06
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16pds v6
+16
+64.00 GiB
+4.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32pds v6
+32
+128.00 GiB
+8.24
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48pds v6
+48
+192.00 GiB
+12.36
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64pds v6
+64
+256.00 GiB
+16.47
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96pds v6
+96
+384.00 GiB
+24.71
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dpsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ps v6
+4
+16.00 GiB
+1.03
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ps v6
+8
+32.00 GiB
+2.06
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ps v6
+16
+64.00 GiB
+4.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ps v6
+32
+128.00 GiB
+8.24
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ps v6
+48
+192.00 GiB
+12.36
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ps v6
+64
+256.00 GiB
+16.47
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ps v6
+96
+384.00 GiB
+28.08
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Memory optimized
+DSv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DS12 v2
+4
+28.00 GiB
+1.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS13 v2
+8
+56.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS14 v2
+16
+112.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS15 v2
+20
+140.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D12 v2
+4
+28.00 GiB
+1.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D13 v2
+8
+56.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D14 v2
+16
+112.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D15 v2
+20
+140.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Easv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4as v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8as v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16as v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20as v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32as v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48as v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64as v4
+64
+512.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96as v4
+96
+672.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Easv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4as v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8as v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16as v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20as v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32as v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48as v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64as v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96as v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ads v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ads v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ads v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ads v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ads v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ads v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ads v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ads v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eadsv7 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ads v7
+4
+32.00 GiB
+2.06
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E8ads v7
+8
+64.00 GiB
+4.11
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E16ads v7
+16
+128.00 GiB
+8.22
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E32ads v7
+32
+256.00 GiB
+16.44
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E48ads v7
+48
+384.00 GiB
+24.66
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E64ads v7
+64
+512.00 GiB
+32.88
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8s v3
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E16s v3
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E32s v3
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E64s v3
+64
+432.00 GiB
+16.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ev3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8 v3
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E16 v3
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E32 v3
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E64 v3
+64
+432.00 GiB
+16.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eav4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4a v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8a v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16a v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20a v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32a v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48a v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64a v4
+64
+512.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96a v4
+96
+672.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ds v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v4
+64
+504.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E80ids v4
+80
+504.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ds v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ds v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E2ds v6
+2
+16.00 GiB
+0.77
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E4ds v6
+4
+32.00 GiB
+1.54
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v6
+8
+64.00 GiB
+3.08
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v6
+16
+128.00 GiB
+6.16
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v6
+20
+160.00 GiB
+7.70
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v6
+32
+256.00 GiB
+12.32
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v6
+48
+384.00 GiB
+18.48
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v6
+64
+512.00 GiB
+24.64
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ds v6
+96
+768.00 GiB
+36.96
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E128ds v6
+128
+1,024.00 GiB
+49.28
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4d v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8d v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16d v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20d v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32d v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48d v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64d v4
+64
+504.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4s v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8s v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16s v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20s v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32s v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48s v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64s v4
+64
+504.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E80is v4
+80
+504.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Epdsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4pds v6
+4
+32.00 GiB
+1.42
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8pds v6
+8
+64.00 GiB
+2.83
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16pds v6
+16
+128.00 GiB
+5.67
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32pds v6
+32
+256.00 GiB
+11.33
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48pds v6
+48
+384.00 GiB
+17.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64pds v6
+64
+512.00 GiB
+22.67
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96pds v6
+96
+672.00 GiB
+34.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Epsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ps v6
+4
+32.00 GiB
+1.42
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ps v6
+8
+64.00 GiB
+2.83
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ps v6
+16
+128.00 GiB
+5.67
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ps v6
+32
+256.00 GiB
+11.33
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ps v6
+48
+384.00 GiB
+17.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ps v6
+64
+512.00 GiB
+22.67
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ps v6
+96
+672.00 GiB
+34.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4s v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8s v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16s v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20s v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32s v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48s v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64s v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96s v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Storage optimized
+Ls series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L4s
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+L8s
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+L16s
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+L32s
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Lasv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8as v3
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L16as v3
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L32as v3
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L48as v3
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L64as v3
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L80as v3
+80
+640.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Lsv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8s v3
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L16s v3
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L32s v3
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L48s v3
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L64s v3
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L80s v3
+80
+640.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+GPU
+NC Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC12
+12
+112.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC24
+24
+224.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NC A100 v4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC24ads A100 v4
+24
+220.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC48ads A100 v4
+48
+440.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC96ads A100 v4
+96
+880.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCads H100 v5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC40ads H100 v5
+40
+320.00 GiB
+13.06
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC80adis H100 v5
+80
+640.00 GiB
+26.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCas_T4_v3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC4as T4 v3
+4
+28.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC8as T4 v3
+8
+56.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC16as T4 v3
+16
+110.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC64as T4 v3
+64
+440.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCsv3-Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC6s v3
+6
+112.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC12s v3
+12
+224.00 GiB
+10.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC24s v3
+24
+448.00 GiB
+20.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ND A100 v4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+ND96asr A100 v4
+96
+900.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NDsr H100 v5 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+ND96isr H100 v5
+96
+1,900.00 GiB
+13.06
+$-
+$-
+– –
+– –
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NVads A10 v5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NV36ads A10 v5
+36
+440.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NV36adms A10 v5
+36
+880.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NV72ads A10 v5
+72
+880.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Confidential Compute
+DCasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DC4as v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC8as v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC16as v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC32as v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+DCadsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DC2ads v6
+2
+8.00 GiB
+0.64
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC4ads v6
+4
+16.00 GiB
+1.28
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC8ads v6
+8
+32.00 GiB
+2.55
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC16ads v6
+16
+64.00 GiB
+5.10
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC32ads v6
+32
+128.00 GiB
+10.20
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC48ads v6
+48
+192.00 GiB
+15.30
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC64ads v6
+64
+256.00 GiB
+20.40
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC96ads v6
+96
+384.00 GiB
+30.60
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC8as v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16as v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32as v5
+32
+192.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC8ads v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16ads v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32ads v5
+32
+192.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECadsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC2ads v6
+2
+16.00 GiB
+0.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC4ads v6
+4
+32.00 GiB
+1.76
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC8ads v6
+8
+64.00 GiB
+3.51
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16ads v6
+16
+128.00 GiB
+7.02
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32ads v6
+32
+192.00 GiB
+14.04
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC48ads v6
+48
+256.00 GiB
+21.06
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC64ads v6
+64
+384.00 GiB
+28.08
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC96ads v6
+96
+672.00 GiB
+42.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Instances
+General purpose
+DSv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DS3 v2
+4
+14.00 GiB
+1.88
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS4 v2
+8
+28.00 GiB
+3.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS5 v2
+16
+56.00 GiB
+7.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D3 v2
+4
+14.00 GiB
+1.88
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D4 v2
+8
+28.00 GiB
+3.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D5 v2
+16
+56.00 GiB
+7.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dsv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4s v3
+4
+16.00 GiB
+1.88
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D8s v3
+8
+32.00 GiB
+3.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D16s v3
+16
+64.00 GiB
+7.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D32s v3
+32
+128.00 GiB
+15.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D64s v3
+64
+256.00 GiB
+30.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv3 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D8 v3
+8
+32.00 GiB
+3.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D16 v3
+16
+64.00 GiB
+7.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D32 v3
+32
+128.00 GiB
+15.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D64 v3
+64
+256.00 GiB
+30.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dasv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D8as v4
+8
+32.00 GiB
+3.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16as v4
+16
+64.00 GiB
+7.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32as v4
+32
+128.00 GiB
+15.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48as v4
+48
+192.00 GiB
+22.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64as v4
+64
+256.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96as v4
+96
+384.00 GiB
+45.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dav4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4a v4
+4
+16.00 GiB
+1.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8a v4
+8
+32.00 GiB
+3.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16a v4
+16
+64.00 GiB
+7.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32a v4
+32
+128.00 GiB
+15.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48a v4
+48
+192.00 GiB
+22.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64a v4
+64
+256.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96a v4
+96
+384.00 GiB
+45.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddsv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ds v4
+4
+16.00 GiB
+1.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ds v4
+8
+32.00 GiB
+3.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ds v4
+16
+64.00 GiB
+7.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ds v4
+32
+128.00 GiB
+15.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ds v4
+48
+192.00 GiB
+22.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ds v4
+64
+256.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ads v5
+4
+16.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ads v5
+8
+32.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ads v5
+16
+64.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ads v5
+32
+128.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ads v5
+48
+192.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ads v5
+64
+256.00 GiB
+40.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ads v5
+96
+384.00 GiB
+60.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4as v5
+4
+16.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8as v5
+8
+32.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16as v5
+16
+64.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32as v5
+32
+128.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48as v5
+48
+192.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64as v5
+64
+256.00 GiB
+40.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96as v5
+96
+384.00 GiB
+60.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ds v5
+4
+16.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ds v5
+8
+32.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ds v5
+16
+64.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ds v5
+32
+128.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ds v5
+48
+192.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ds v5
+64
+256.00 GiB
+40.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ds v5
+96
+384.00 GiB
+60.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4d v4
+4
+16.00 GiB
+1.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8d v4
+8
+32.00 GiB
+3.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16d v4
+16
+64.00 GiB
+7.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32d v4
+32
+128.00 GiB
+15.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48d v4
+48
+192.00 GiB
+22.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64d v4
+64
+256.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4s v5
+4
+16.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8s v5
+8
+32.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16s v5
+16
+64.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32s v5
+32
+128.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48s v5
+48
+192.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64s v5
+64
+256.00 GiB
+40.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96s v5
+96
+384.00 GiB
+60.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dpdsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4pds v6
+4
+16.00 GiB
+2.58
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8pds v6
+8
+32.00 GiB
+5.15
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16pds v6
+16
+64.00 GiB
+10.30
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32pds v6
+32
+128.00 GiB
+20.60
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48pds v6
+48
+192.00 GiB
+30.90
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64pds v6
+64
+256.00 GiB
+41.18
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96pds v6
+96
+384.00 GiB
+61.78
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Memory optimized
+DSv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DS12 v2
+4
+28.00 GiB
+2.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS13 v2
+8
+56.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS14 v2
+16
+112.00 GiB
+10.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS15 v2
+20
+140.00 GiB
+12.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D12 v2
+4
+28.00 GiB
+2.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D13 v2
+8
+56.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D14 v2
+16
+112.00 GiB
+10.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D15 v2
+20
+140.00 GiB
+12.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Easv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8as v4
+8
+64.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Easv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4as v5
+4
+32.00 GiB
+3.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8as v5
+8
+64.00 GiB
+6.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16as v5
+16
+128.00 GiB
+13.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20as v5
+20
+160.00 GiB
+17.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32as v5
+32
+256.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48as v5
+48
+384.00 GiB
+41.25
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64as v5
+64
+512.00 GiB
+55.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96as v5
+96
+672.00 GiB
+82.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ads v5
+4
+32.00 GiB
+3.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ads v5
+8
+64.00 GiB
+6.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ads v5
+16
+128.00 GiB
+13.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ads v5
+20
+160.00 GiB
+17.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ads v5
+32
+256.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ads v5
+48
+384.00 GiB
+41.25
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ads v5
+64
+512.00 GiB
+55.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ads v5
+96
+672.00 GiB
+82.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eadsv7 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ads v7
+4
+32.00 GiB
+4.12
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E8ads v7
+8
+64.00 GiB
+8.22
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E16ads v7
+16
+128.00 GiB
+16.44
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E32ads v7
+32
+256.00 GiB
+32.88
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E48ads v7
+48
+384.00 GiB
+49.32
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E64ads v7
+64
+512.00 GiB
+65.76
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8s v3
+8
+64.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ev3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8 v3
+8
+64.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eav4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4a v4
+4
+32.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8a v4
+8
+64.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16a v4
+16
+128.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20a v4
+20
+160.00 GiB
+12.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32a v4
+32
+256.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48a v4
+48
+384.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64a v4
+64
+512.00 GiB
+40.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96a v4
+96
+672.00 GiB
+60.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ds v4
+4
+32.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v4
+8
+64.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v4
+16
+128.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v4
+20
+160.00 GiB
+12.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v4
+32
+256.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v4
+48
+384.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v4
+64
+504.00 GiB
+40.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E80ids v4
+80
+504.00 GiB
+50.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ds v5
+4
+32.00 GiB
+3.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v5
+8
+64.00 GiB
+6.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v5
+16
+128.00 GiB
+13.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v5
+20
+160.00 GiB
+17.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v5
+32
+256.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v5
+48
+384.00 GiB
+41.25
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v5
+64
+512.00 GiB
+55.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ds v5
+96
+672.00 GiB
+82.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E2ds v6
+2
+16.00 GiB
+1.93
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E4ds v6
+4
+32.00 GiB
+3.85
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v6
+8
+64.00 GiB
+7.70
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v6
+16
+128.00 GiB
+15.40
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v6
+20
+160.00 GiB
+19.25
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v6
+32
+256.00 GiB
+30.80
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v6
+48
+384.00 GiB
+46.20
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v6
+64
+512.00 GiB
+61.60
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ds v6
+96
+768.00 GiB
+92.40
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E128ds v6
+128
+1,024.00 GiB
+123.20
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4d v4
+4
+32.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8d v4
+8
+64.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16d v4
+16
+128.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20d v4
+20
+160.00 GiB
+12.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32d v4
+32
+256.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48d v4
+48
+384.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64d v4
+64
+504.00 GiB
+40.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4s v4
+4
+32.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8s v4
+8
+64.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16s v4
+16
+128.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20s v4
+20
+160.00 GiB
+12.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32s v4
+32
+256.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48s v4
+48
+384.00 GiB
+30.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64s v4
+64
+504.00 GiB
+40.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E80is v4
+80
+504.00 GiB
+50.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Epdsv6 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4pds v6
+4
+32.00 GiB
+3.55
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8pds v6
+8
+64.00 GiB
+7.08
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16pds v6
+16
+128.00 GiB
+14.18
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32pds v6
+32
+256.00 GiB
+28.33
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48pds v6
+48
+384.00 GiB
+42.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64pds v6
+64
+512.00 GiB
+56.68
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96pds v6
+96
+672.00 GiB
+85.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4s v5
+4
+32.00 GiB
+3.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8s v5
+8
+64.00 GiB
+6.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16s v5
+16
+128.00 GiB
+13.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20s v5
+20
+160.00 GiB
+17.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32s v5
+32
+256.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48s v5
+48
+384.00 GiB
+41.25
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64s v5
+64
+512.00 GiB
+55.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96s v5
+96
+672.00 GiB
+82.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Storage optimized
+Ls series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8s
+8
+64.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Lasv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8as v3
+8
+64.00 GiB
+6.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L16as v3
+16
+128.00 GiB
+13.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L32as v3
+32
+256.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L48as v3
+48
+384.00 GiB
+41.25
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L64as v3
+64
+512.00 GiB
+55.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L80as v3
+80
+640.00 GiB
+68.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Lsv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8s v3
+8
+64.00 GiB
+6.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L16s v3
+16
+128.00 GiB
+13.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L32s v3
+32
+256.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L48s v3
+48
+384.00 GiB
+41.25
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L64s v3
+64
+512.00 GiB
+55.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L80s v3
+80
+640.00 GiB
+68.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+GPU
+NC Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC12
+12
+112.00 GiB
+7.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC24
+24
+224.00 GiB
+15.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCads H100 v5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC40ads H100 v5
+40
+320.00 GiB
+32.65
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC80adis H100 v5
+80
+640.00 GiB
+65.30
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCas_T4_v3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC4as T4 v3
+4
+28.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC8as T4 v3
+8
+56.00 GiB
+3.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC16as T4 v3
+16
+110.00 GiB
+6.25
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC64as T4 v3
+64
+440.00 GiB
+25.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCsv3-Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC6s v3
+6
+112.00 GiB
+12.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC12s v3
+12
+224.00 GiB
+25.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC24s v3
+24
+448.00 GiB
+50.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ND A100 v4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+ND96asr A100 v4
+96
+900.00 GiB
+110.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NDsr H100 v5 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+ND96isr H100 v5
+96
+1,900.00 GiB
+32.65
+$-
+$-
+– –
+– –
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Confidential Compute
+DCasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DC4as v5
+4
+16.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC8as v5
+8
+32.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC16as v5
+16
+64.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC32as v5
+32
+128.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+DCadsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DC2ads v6
+2
+8.00 GiB
+1.28
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC4ads v6
+4
+16.00 GiB
+2.56
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC8ads v6
+8
+32.00 GiB
+5.10
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC16ads v6
+16
+64.00 GiB
+10.20
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC32ads v6
+32
+128.00 GiB
+20.40
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC48ads v6
+48
+192.00 GiB
+30.60
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC64ads v6
+64
+256.00 GiB
+40.80
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC96ads v6
+96
+384.00 GiB
+61.20
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC8as v5
+8
+64.00 GiB
+6.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16as v5
+16
+128.00 GiB
+13.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32as v5
+32
+192.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC8ads v5
+8
+64.00 GiB
+6.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16ads v5
+16
+128.00 GiB
+13.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32ads v5
+32
+192.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECadsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC2ads v6
+2
+16.00 GiB
+1.76
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC4ads v6
+4
+32.00 GiB
+3.52
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC8ads v6
+8
+64.00 GiB
+7.02
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16ads v6
+16
+128.00 GiB
+14.04
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32ads v6
+32
+192.00 GiB
+28.08
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC48ads v6
+48
+256.00 GiB
+42.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC64ads v6
+64
+384.00 GiB
+56.16
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC96ads v6
+96
+672.00 GiB
+84.24
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Instances
+General purpose
+DSv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DS3 v2
+4
+14.00 GiB
+0.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS4 v2
+8
+28.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS5 v2
+16
+56.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D3 v2
+4
+14.00 GiB
+0.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D4 v2
+8
+28.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D5 v2
+16
+56.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dsv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4s v3
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D8s v3
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D16s v3
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D32s v3
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D64s v3
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv3 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D8 v3
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D16 v3
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D32 v3
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D64 v3
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dasv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D8as v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16as v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32as v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48as v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64as v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96as v4
+96
+384.00 GiB
+18.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dav4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4a v4
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8a v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16a v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32a v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48a v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64a v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96a v4
+96
+384.00 GiB
+18.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddsv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ds v4
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ds v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ds v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ds v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ds v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ds v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ads v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ads v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ads v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ads v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ads v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ads v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ads v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4as v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8as v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16as v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32as v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48as v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64as v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96as v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4ds v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8ds v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16ds v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32ds v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48ds v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64ds v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96ds v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ddv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4d v4
+4
+16.00 GiB
+0.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8d v4
+8
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16d v4
+16
+64.00 GiB
+3.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32d v4
+32
+128.00 GiB
+6.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48d v4
+48
+192.00 GiB
+9.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64d v4
+64
+256.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D4s v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D8s v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D16s v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D32s v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D48s v5
+48
+192.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D64s v5
+64
+256.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+D96s v5
+96
+384.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Memory optimized
+DSv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DS12 v2
+4
+28.00 GiB
+1.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS13 v2
+8
+56.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS14 v2
+16
+112.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+DS15 v2
+20
+140.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Dv2 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+D12 v2
+4
+28.00 GiB
+1.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D13 v2
+8
+56.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D14 v2
+16
+112.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+D15 v2
+20
+140.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Easv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4as v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8as v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16as v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20as v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32as v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48as v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64as v4
+64
+512.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96as v4
+96
+672.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Easv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4as v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8as v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16as v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20as v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32as v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48as v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64as v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96as v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ads v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ads v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ads v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ads v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ads v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ads v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ads v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ads v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eadsv7 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ads v7
+4
+32.00 GiB
+2.06
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E8ads v7
+8
+64.00 GiB
+4.11
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E16ads v7
+16
+128.00 GiB
+8.22
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E32ads v7
+32
+256.00 GiB
+16.44
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E48ads v7
+48
+384.00 GiB
+24.66
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+E64ads v7
+64
+512.00 GiB
+32.88
+$-
+$-
+– –
+– –
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8s v3
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E16s v3
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E32s v3
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E64s v3
+64
+432.00 GiB
+16.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Ev3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E8 v3
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E16 v3
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E32 v3
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+E64 v3
+64
+432.00 GiB
+16.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Eav4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4a v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8a v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16a v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20a v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32a v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48a v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64a v4
+64
+512.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96a v4
+96
+672.00 GiB
+24.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ds v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v4
+64
+504.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E80ids v4
+80
+504.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4ds v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8ds v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16ds v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20ds v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32ds v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48ds v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64ds v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96ds v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Edv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4d v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8d v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16d v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20d v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32d v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48d v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64d v4
+64
+504.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4s v4
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8s v4
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16s v4
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20s v4
+20
+160.00 GiB
+5.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32s v4
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48s v4
+48
+384.00 GiB
+12.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64s v4
+64
+504.00 GiB
+16.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E80is v4
+80
+504.00 GiB
+20.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Esv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+E4s v5
+4
+32.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E8s v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E16s v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E20s v5
+20
+160.00 GiB
+7.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E32s v5
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E48s v5
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E64s v5
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+E96s v5
+96
+672.00 GiB
+33.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Storage optimized
+Ls series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L4s
+4
+32.00 GiB
+1.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+L8s
+8
+64.00 GiB
+2.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+L16s
+16
+128.00 GiB
+4.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+L32s
+32
+256.00 GiB
+8.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Lasv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8as v3
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L16as v3
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L32as v3
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L48as v3
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L64as v3
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L80as v3
+80
+640.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Lsv3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+L8s v3
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L16s v3
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L32s v3
+32
+256.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L48s v3
+48
+384.00 GiB
+16.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L64s v3
+64
+512.00 GiB
+22.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+L80s v3
+80
+640.00 GiB
+27.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+GPU
+NC Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC12
+12
+112.00 GiB
+3.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC24
+24
+224.00 GiB
+6.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCas_T4_v3 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC4as T4 v3
+4
+28.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC8as T4 v3
+8
+56.00 GiB
+1.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC16as T4 v3
+16
+110.00 GiB
+2.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+NC64as T4 v3
+64
+440.00 GiB
+10.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NCsv3-Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+NC6s v3
+6
+112.00 GiB
+5.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC12s v3
+12
+224.00 GiB
+10.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+NC24s v3
+24
+448.00 GiB
+20.00
+$-
+$-
+$-
+$-
+– –
+– –
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ND A100 v4 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+ND96asr A100 v4
+96
+900.00 GiB
+44.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+NDsr H100 v5 Series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+ND96isr H100 v5
+96
+1,900.00 GiB
+13.06
+$-
+$-
+– –
+– –
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Confidential Compute
+DCasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DC4as v5
+4
+16.00 GiB
+1.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC8as v5
+8
+32.00 GiB
+2.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC16as v5
+16
+64.00 GiB
+4.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC32as v5
+32
+128.00 GiB
+8.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+DCadsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+DC2ads v6
+2
+8.00 GiB
+0.64
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC4ads v6
+4
+16.00 GiB
+1.28
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC8ads v6
+8
+32.00 GiB
+2.55
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC16ads v6
+16
+64.00 GiB
+5.10
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC32ads v6
+32
+128.00 GiB
+10.20
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC48ads v6
+48
+192.00 GiB
+15.30
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC64ads v6
+64
+256.00 GiB
+20.40
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+DC96ads v6
+96
+384.00 GiB
+30.60
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECasv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC8as v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16as v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32as v5
+32
+192.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECadsv5 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC8ads v5
+8
+64.00 GiB
+2.75
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16ads v5
+16
+128.00 GiB
+5.50
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32ads v5
+32
+192.00 GiB
+11.00
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+ECadsv6 series
+Instance
+vCPU(s)
+RAM
+DBU Count
+DBU Price
+Pay As You Go Total Price
+1 Year Savings Plan (% Savings) Total Price
+3 Year Savings Plan (% Savings) Total Price
+1 Year Reserved VM (% Savings) Total Price
+3 Year Reserved VM (% Savings) Total Price
+Spot (% Savings) Total Price
+EC2ads v6
+2
+16.00 GiB
+0.88
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC4ads v6
+4
+32.00 GiB
+1.76
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC8ads v6
+8
+64.00 GiB
+3.51
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC16ads v6
+16
+128.00 GiB
+7.02
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC32ads v6
+32
+192.00 GiB
+14.04
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC48ads v6
+48
+256.00 GiB
+21.06
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC64ads v6
+64
+384.00 GiB
+28.08
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+EC96ads v6
+96
+672.00 GiB
+42.12
+$-
+$-
+$-
+$-
+$-
+$-
+$-
+Total price includes both Virtual Machines compute price and DBU price. Visit the
+Virtual Machine
+pricing page for compute pricing
+Azure pricing and purchasing options
+Connect with us directly
+Get a walkthrough of Azure pricing. Understand pricing for your cloud solution, learn about cost optimization and request a custom proposal.
+Talk to a sales specialist
+See ways to purchase
+Purchase Azure services through the Azure website, a Microsoft representative, or an Azure partner.
+Explore your options
+Additional resources
+Azure Databricks
+Learn more about Azure Databricks features and capabilities.
+Pricing calculator
+Estimate your expected monthly costs for using any combination of Azure products.
+SLA
+Review the Service Level Agreement for Azure Databricks.
+Documentation
+Review technical tutorials, videos, and more Azure Databricks resources.
+Frequently asked questions
+Frequently asked questions about Azure pricing
+What is a DBU?
+A Databricks unit (“DBU”) is a unit of processing capability per hour, billed on per-second usage.
+What's the difference between Jobs Compute and All-Purpose Compute workloads?
+The Jobs Compute workload is defined as a job that both starts and terminates the cluster on which it runs. For example, a workload may be triggered by the Databricks job scheduler, which launches a new Apache Spark cluster solely for the job and automatically terminates the cluster after the job is complete.
+The All-Purpose Compute workload is any workload that is not an automated workload, for example, running a command within Databricks notebooks. These commands run on Apache Spark clusters that may persist until manually terminated. Multiple users can share a cluster to perform interactive analysis collaboratively.
+Could you give me an example on how billing works?
+Depending on the type of workload your cluster runs, you will either be charged for Jobs Compute or All-Purpose Compute workload. For example, if the cluster runs workloads triggered by the Databricks jobs scheduler, you will be charged for the Jobs Compute workload. If your cluster runs interactive features such as ad-hoc commands, you will be billed for All-Purpose Compute workload.
+If you run Premium tier cluster for 100 hours in East US 2 with 10 DS13v2 Pay as You Go instances, the billing would be the following for All-Purpose Compute workload:
+VM cost for 10 DS13v2 instances —100 hours x 10 instances x
+$0.598
+/hour =
+$598
+DBU cost for All-Purpose Compute workload for 10
+DS13v2 instances —100 hours x
+The total cost would therefore be
+$598
+(VM Cost) +
+$1100
+(DBU Cost) =
+$1698
+.
+If you run Premium tier cluster for 100 hours in East US 2 with 10 DS13v2 Pay as You Go instances, the billing would be the following for Jobs Compute workload:
+VM cost for 10 DS13v2 instances —100 hours x 10 instances x
+$0.598
+/hour =
+$598
+DBU cost for Jobs Compute workload for 10
+DS13v2 instances —100 hours x
+The total cost would therefore be
+$598
+(VM Cost) +
+$600
+(DBU Cost) =
+$1198
+.
+If you run Premium tier cluster for 100 hours in East US 2 with 10 DS13v2 Pay as You Go instances, the billing would be the following for Jobs Light Compute workload:
+VM cost for 10 DS13v2 instances —100 hours x 10 instances x
+$0.598
+/hour =
+$598
+DBU cost for Jobs Light Compute workload for 10
+DS13v2 instances —100 hours x
+The total cost would therefore be
+$598
+(VM Cost) +
+$440
+(DBU Cost) =
+$1038
+.
+In addition to VM and DBU charges, you may also be charged for managed disks, public IP address, or any other resource such as Azure Storage, Azure Cosmos DB depending on your application. The VMs provisioned for any cluster will be charged from the VM "Starting" phase until the cores are no longer allocated to the virtual machine. Visit the
+Virtual Machine
+pricing page for details and compute pricing.
+If my cluster ran for less than an hour, how much will I get billed?
+We charge for the number of minutes your cluster is running rounded to the nearest minute, not hour.
+How does Serverless Real-Time Inference billing work?
+Each level of provisioned concurrency is charged at 1 DBU/hr and can serve 1 request at a time. Autoscaling increases and decreases provisioned concurrency in multiples of 4.
+There is also a launch charge which incurs 2 DBUs per launch when scale from zero is enabled and the endpoint begins to receive traffic. Launch charges will incur a maximum of 4 DBUs per hour. See examples below and refer to
+our documentation
+for details:
+Example 1: Always-on production use case (2-hour run)
+200
+peak queries per second (qps)
+Model execution latency is 0.1 seconds
+Required concurrency: (200 qps x 0.10s latency) = 20 DBUs
+Serving Time: (20 DBUs x 2hr) = 40 DBUs
+Total Cost: (
+$-
+/DBU-Hour x 40 DBUs) =
+$-
+Example 2: Internal-only use case that starts and runs for 2 hours
+0.54
+peak queries per second (qps)
+Model execution latency is 1 second
+Required concurrency: (0.54 qps x 1.00s latency) = 4 DBUs
+Launch + Serving Time: (2 DBUs + 4 DBUs x 2hr) = 10 DBUs
+Total Cost: (
+$-
+/DBU-Hour x 10 DBUs) =
+$-
+Notes:
+The examples above are baseline configurations. Example 2 requires a launch charge from cold start.
+Users may also select “scale to zero” or “very latency sensitive” options, which would change DBU emissions.
+These two-hour examples assume 115 min uptime and 5 min cooldown.
+Can you give me an example of how Instance Pools are charged?
+Say you have an instance pool with 10 DS13v2 instances and an Idle Instance Auto Termination value of 60 minutes. This pool is attached to a Premium tier cluster in East US 2 using a Jobs Compute workload.
+Job A is scheduled to run at 8:00 AM and starts the cluster with all 10 instances used and takes 40 minutes to complete. Job B is scheduled to run at 9:00 AM and takes 30 minutes to complete with all 10 instances used. If no other jobs run, those instances are terminated 60 minutes after job B ends. The billing for this workload would be the following:
+DBU cost for Jobs Compute workload for 10 DS13v2 instances – 1 hour and 10 minutes x 10 instances x 2.0 DBU per node x
+$0.3
+/DBU-hour =
+$7
+VM cost for 10 DS13v2 instances — 2 hours 30 minutes x 10 instances x
+$0.598
+/hour =
+$14.95
+The total cost would therefore be
+$7
+(DBU Cost) +
+$14.95
+(VM Cost) =
+$21.95
+Azure Databricks does not charge DBUs while instances are idle in the pool. Instance provider billing does still apply when a VM instance is idle. Visit the
+Virtual Machine pricing page
+for compute pricing. In addition to VM and DBU charges, you may also be charged for managed disks, public IP address, or any other resource such as Azure Storage, Azure Cosmos DB depending on your application. Prices stated in this example are estimates used to illustrate the billing logic.
+Is the Standard Tier being retired?
+Yes. Azure Databricks standard tier will be retired on October 1, 2026. New standard tier workspace creation will not be supported after April 1, 2026.
+Learn more.
+Talk to a sales specialist for a walk-through of Azure pricing. Understand pricing for your cloud solution.
+Request a pricing quote
+Get free cloud services and a
+$200
+credit to explore Azure for 30 days.
+Try Azure for free
+Added to estimate.
+Press 'v' to view on calculator
+View on calculator
+Chat with Sales
+Can we help you?
+Chat Now
+No thanks
+What is Azure?
+Get started with Azure
+Global infrastructure
+Datacenter regions
+Trust your cloud
+Azure Essentials
+Customer stories
+Products
+Azure pricing
+Free Azure services
+Flexible purchase options
+FinOps on Azure
+Maximize ROI from AI
+Solutions
+Resources for accelerating growth
+Solution architectures
+Support
+Azure demo and live Q&A
+Software Development Companies
+Microsoft Marketplace
+Find a partner
+Documentation
+Blog
+Developer resources
+Students
+Events and Webinars
+Analyst reports, white papers, and e-books
+Videos
+What is cloud computing?
+What is multicloud?
+What is machine learning?
+What is deep learning?
+What is AIaaS?
+What are LLMs?
+What is a container?
+What is RAG?
+English (United States)
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads

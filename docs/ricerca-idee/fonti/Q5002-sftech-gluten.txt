@@ -1,0 +1,212 @@
+URL: https://www.besthub.dev/articles/how-sf-tech-cut-10-000-cpu-cores-with-apache-gluten-a-deep-dive-d9e63d22dd9f
+Scaricata: 2026-12-14 09:53 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How SF Tech Cut 10,000 CPU Cores with Apache Gluten – A Deep Dive
+Skip to content
+Checking your reading list…
+Retry
+Search BestHub
+Search articles
+⌘K / Ctrl K
+Sign in
+Stay curious. Build better.
+Browse BestHub
+Home
+Discover
+Collections
+Trends
+Ranking
+Membership
+Weekly
+Explore categories
+Artificial Intelligence
+Backend Development
+Mobile Development
+Product Management
+Cloud Native
+Frontend Development
+More categories
+Fundamentals
+Big Data
+Cloud Computing
+Game Development
+R&D Management
+Operations
+Databases
+Information Security
+Blockchain
+User Experience Design
+Interview Experience
+Industry Insights
+View all categories →
+More to explore
+Tags
+The Brief
+Article archive
+RSS feed
+Privacy & terms
+Community guidelines
+Status
+Appearance
+Choose how BestHub looks on this device.
+System
+Light
+Dark
+Changes apply immediately.
+Search articles
+Search articles
+Search
+→
+These conditions need attention. Return to Discover to repair them, or start a new search.
+Start a new search
+Suggested searches
+golang
+distributed systems
+kubernetes
+raft
+observability
+platform engineering
+In focus
+Big Data
+Agentic Lake: Alibaba Cloud's OpenLake Architecture Makes Data AI-Agent Ready
+Read story
+↗
+Big Data
+Paimon Multimodal Time Alignment & On-Demand Video Frame Extraction
+Read story
+↗
+↑
+↓
+Select
+↵
+Open
+Browse
+Browse categories
+Collections
+Trends
+Open Discover
+→
+Sign in to search
+Sign in to see matching articles. Your search will be ready when you return.
+Sign in to search
+Continue editing
+Home
+/
+Categories
+/
+Big Data
+/
+How SF Tech Cut 10,000 CPU Cores with Apache Gluten – A Deep Dive
+Save
+—
+Rate
+Rate this article
+✕
+—
+No ratings yet
+Finish the article to rate it.
+Sign in to rate →
+Useful
+0
+Share
+Share this article
+✕
+Copy link
+Contents
+Big Data
+3 min read
+·
+Published Sep 29, 2025 · 19:01 UTC
+Sep 29 · 19:01 UTC
+How SF Tech Cut 10,000 CPU Cores with Apache Gluten – A Deep Dive
+This article details how SF Technology adopted Apache Gluten with Velox to accelerate Spark queries, describing the architecture, task lifecycle, management framework, simulation system, unified SQL, fallback mechanisms, dynamic memory tuning, columnar shuffle, and future plans that together saved over 10,000 CPU cores and reduced operator fallback rates to around 4%.
+Advertisement
+Since January 2024, SF Technology has been using Apache Gluten + Velox to accelerate Spark queries, deploying more than 16,000 Gluten tasks, saving over 10,000 CPU cores, and achieving performance improvements of more than 50% compared with native Spark while reducing operator fallback rates to about 4%.
+Gluten works by injecting multiple rules into Spark, converting Spark’s physical plan to a Substrait plan, and passing it via JNI to a native engine (Velox or ClickHouse). The native engine executes the plan and returns columnar batches to Spark. This architecture yields 2‑14× speedups in TPC‑H benchmarks.
+Free account · Unlock full story
+Read the full article.
+Sign in free to continue reading, bookmark stories, rate articles, and join the engineering discussion.
+Continue reading
+→
+Back to preview
+Reader activity
+0
+Useful
+18
+Views
+3 min
+Read
+—
+No ratings
+Article tags
+#
+Performance
+#
+Apache Spark
+#
+Velox
+#
+Gluten
+About this article
+For attribution, corrections or content rights, contact
+In this story
+Overview
+Article details
+Discussion
+Keep reading
+Trending · 30d
+01
+#Java
+·
+9
+Try-Catch Inside or Outside For Loop? Java Exception Handling & Performance Explained
+02
+#Performance
+·
+5
+Next.js 16.5 Introduces Go Routes: 4.3x Throughput by Bypassing Node.js
+03
+#Migration
+·
+5
+uni-app Ends App Maintenance in 2027, Shifts to JS/TS Vapor Mode
+More in Big Data
+All →
+Big Data
+3 min read
+·
+Dec 11
+Agentic Lake: Alibaba Cloud's OpenLake Architecture Makes Data AI-Agent Ready
+Big Data
+10 min read
+·
+Dec 11
+Paimon Multimodal Time Alignment & On-Demand Video Frame Extraction
+Discussion
+Continue reading this article to join the discussion.
+Sign in to continue
+Best Hub for Dev. Power Your Build.
+Original technical writing, practical knowledge, and thoughtful engineering discussion.
+System status
+RSS
+@BestHub_Dev
+Explore
+Discover
+Collections
+Categories
+Tags
+Signals
+Trends
+Ranking
+The Brief
+Archive
+Trust & Info
+Community guidelines
+Privacy & terms
+Privacy preferences
+Status
+© 2026 BestHub · besthub.dev
+RSS Feed
+·
+Back to top ↑

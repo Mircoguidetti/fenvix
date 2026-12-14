@@ -1,0 +1,1318 @@
+URL: https://www.onehouse.ai/blog/announcing-spark-and-sql-on-the-onehouse-compute-runtime-with-quanton
+Scaricata: 2026-12-14 09:54 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Announcing Apache Spark™ and SQL on the Onehouse Compute Runtime with Quanton
+Introducing Onehouse Autopilot to run your data platform for you.
+Check out the demos
+Menu
+Product
+Agent Data Layer
+Vector Search
+Vector and text search on your open tables
+AI Gateway
+Route model calls and log every agent trace
+Training Data
+Curate post-training datasets from agent runs
+Semantic Layer
+Certified metrics that turn questions into SQL
+Unstructured Data
+Documents and media as rows in open tables
+Core Lakehouse Services
+OneFlow Ingestion
+CDC and streams land in open tables in seconds
+Apache Spark™ & SQL
+7x faster reads, 6x faster writes than open-source Spark
+Table Optimizer
+Up to 12x faster queries, 2–4x less compute
+Lakegres™
+Interactive SQL over Postgres, on open tables
+Data Governance
+One set of policies for tables, catalogs and models
+Powered by Quanton
+Operated by Autopilot
+Deployment Options
+Onehouse in Your Cloud
+Deploy the Onehouse platform in your own VPC, on any cloud
+Onehouse on Your Kubernetes
+Run the full platform on-prem, on NeoClouds, or wherever your data lives
+Quanton K8s Operator
+Engine unbundled, run fast Spark & SQL on your Kubernetes infrastructure
+Open-source
+Apache XTable™ (Incubating)
+Apache Hudi™
+Cost Analyzer for Apache Spark™
+Solutions
+Cut AWS EMR Costs by 60%+
+Lakehouse for Snowflake
+Open Databricks Alternative
+Make Your Data AI-Ready
+Open Table Formats, Made Easy
+Try the Free Cost Analyzer for Apache Spark™
+Find hidden compute waste and cut Spark spend by 60%+
+Learn
+Platform Guide
+Resources
+Webinars
+Events
+Docs
+Spark Performance Tuning for Production Job
+Blog
+About Us
+Company
+In the news
+Careers
+Contact us
+Search
+Try Onehouse free
+May 20, 2025
+Announcing Apache Spark
+™
+and SQL on the Onehouse Compute Runtime with Quanton
+Written by:
+Rajesh Mahindra, Andy Walner and Vinoth Chandar
+We’re introducing our new query execution engine -
+QuantonTM
+, purpose-built to run ETL workloads efficiently with
+2-3x better price-performance
+. Users can run existing
+Apache SparkTM and SQL jobs
+on new cluster types on the
+Onehouse Compute Runtime
+, powered by Quanton. We guarantee
+50% savings
+for existing Apache HudiTM users, through a simple drop-in replacement for AWS EMR. You can also build your Apache IcebergTM lakehouse with ease or offload expensive ETL workloads from your warehouses at half the cost. Try our free
+cost savings estimator
+tool and check out our benchmarks.
+‍
+Introduction
+From day one, Onehouse has been committed to a bold, yet pragmatic vision: a
+Universal Data Lakehouse
+— one that embraces openness at every layer and offers the flexibility to bring your own engines, catalogs, and tools without vendor lock-in. Over the past year, we’ve steadily delivered on this vision: championing open table format
+interoperability
+with
+Onetable
+, unlocking
+multiple catalogs
+with OneSync™, automating performance tuning across engines with
+Table Optimizer
+, delivering a specialized
+Onehouse Compute Runtime
+to accelerate core lakehouse workloads, and most recently launching
+Open Engines
+™, our initiative to decouple and modularize compute around best-of-breed technologies.
+Now, we’re excited to announce the next step in this journey:
+support for Apache Spark
+™
+and SQL workloads on the Onehouse Compute Runtime (OCR)
+— powered by our new query execution engine,
+Quanton
+. This now makes Onehouse a complete solution for running any workload -
+ingestion, data transformation, table optimization, query engines and catalog management
+- with incredible
+price/performance
+while remaining truly
+open, flexible and modular
+in your data platform choices.
+Starting today, Onehouse users can create
+new Spark and SQL cluster types
+on top of
+Onehouse Compute Runtime
+, which brings benefits like fast lakehouse I/O, best-in-class cluster management and efficient auto-scaling capabilities. Users can then author Spark and SQL pipelines that natively read/write data on popular open file formats and lakehouse table formats (
+Apache Hudi
+™,
+Apache Iceberg
+™,
+Delta Lake
+). Users can also enjoy improved read/write performance, compatibility and interoperability through
+Hudi pluggable table format support
+and
+Apache XTable™ (Incubating)
+.
+Target Use Cases
+There are already many options for running SQL and Spark jobs. Naturally, we are often asked about the target use cases, where these new Onehouse capabilities can bring night-and-day improvements and add value in speed, simplicity, and costs. Below are just a few of the leading use cases where Onehouse SQL and Spark jobs can help:
+Hudi - Spark jobs cost reduction
+Challenge: You’re already running Hudi pipelines with AWS EMR or OSS Spark. But your costs are already too high and continue to increase. We have worked with users who spend tens of millions of dollars a year running their pipelines and are looking for a way to reduce these costs.
+Value: We
+guarantee a >50% cost reduction
+in your Spark infrastructure costs, by simply pointing your existing Hudi/Spark jobs to Onehouse with no code changes. Onehouse also opens up your Hudi data to the entire cloud data ecosystem and uplevels
+table management
+.
+Data Warehouse - SQL ETL cost reduction
+Challenge: More than 50% of cloud data warehouse spend is on ETL pipelines, and less than 50% is on interactive querying. And warehouse costs typically increase every year with growing data volumes and use cases.
+Value: We
+guarantee a >50% cost reduction on the ETL portion
+of your cloud data warehouse spend. Simply run your existing SQL transformations or dbt models on Onehouse instead of your cloud data warehouse. Onehouse will present the new tables in open table formats such as Iceberg that are compatible with your existing data warehouse. Your warehouse can query the Onehouse tables directly, performing on par with native warehouse tables. And, as an added bonus, your data on Onehouse is now open and can be shared and read with other query engines such as Databricks, Trino, Ray, and many others.
+New Iceberg lakehouse
+Challenge: You’re implementing an Iceberg-based lakehouse but have trouble operationalizing it for your company or can’t achieve the required performance.
+Value: You can run your Spark/Iceberg pipelines on Onehouse to reduce pipeline costs by 50%. Onehouse also offers fully-managed ingestion and continuous table optimization for your tables to ensure high performance and make your journey simpler. You can query these tables with Snowflake, Databricks, Trino, Athena, and more right within Onehouse using
+Open Engines
+or any engine of your choice.
+Why Spark/SQL on Onehouse?
+The growing need to make Spark efficient
+Spark remains the most popular engine for
+ETL
+and data pipelines on the lakehouse, due to its broad support for data formats, rich APIs for Scala/Python/SQL/Java, an ecosystem of libraries such as MLLib and being battle-tested at scale across thousands of companies. Over the years, the combination of Spark and lakehouse formats such as Hudi, Iceberg, and Delta Lake has defined the “data lakehouse stack”.
+But aren’t there plenty of Spark runtimes or warehouses in the market? So, why do we need one more?  Maybe these are some questions that pop into your head as you are reading this. We believe the existing Spark runtimes or SQL warehouses don’t fully utilize or integrate deeply enough with lakehouse storage for the newer demands modern data pipelines have - from achieving near real-time data freshness in your Spark pipelines or executing SQL ETLs for modelling a star-schema while minimizing I/O. It’s important to understand that most of them were built before the rise of data lakehouse storage and open table formats. They merely treat the open tables as simply reading/writing tables in a “different” format than, say, Apache Parquet or Apache ORC. We are filling this gap today.
+ETL/ELT costs on warehouses remain largely untamed
+According to Databricks, these ETL/ELT workloads amount to more than
+50% of cloud warehousing
+costs
+, often responsible for the lion’s share of your cloud data costs. Yet many data teams remain unfocused on ETLs as a cost-optimization area and instead focus squarely on interactive query performance due to it being more end-user-facing. Offloading ETL pipelines from proprietary data warehouses to an open lakehouse architecture has
+saved
+organizations millions of dollars annually in cloud compute and storage costs. This shift is driven not only by the high price points, closed storage and tightly-coupled compute models of warehouses, but also by the increasingly powerful capabilities in open data lakehouse formats. With features such as
+incremental data processing
+, record-level updates and deletes, incremental clustering, and asynchronous compaction, users can significantly lower I/O costs, reduce job runtimes, and tightly control data freshness — all while keeping data in affordable object storage in open formats. These capabilities allow organizations to run high-throughput ETL jobs at a fraction of the cost, without compromising SLAs or flexibility.
+Strengthening the Open Data Lakehouse
+Centralizing Spark and SQL ETL pipelines within Onehouse enables organizations to embrace a
+genuinely open and modular data architecture
+that decouples compute logic from being tightly tied to any single data warehouse or proprietary runtime. By leveraging Onehouse’s support for open table formats and interoperable catalogs via OneSync™, companies can leverage the same transformation output across multiple engines — from Spark to Trino to Snowflake to Ray — without rewriting pipelines or duplicating infrastructure. This consolidation not only simplifies orchestration and governance (e.g., GDPR deletes performed once), but also
+breaks the cycle of vendor lock-in
+by ensuring your data and logic remain portable and engine-agnostic.
+Onehouse is the most open cloud data platform in the market today, with support for open table formats, open/closed data catalogs and open/closed compute engines. Combined with using 100% open-source compatible Spark/SQL interfaces on top of Quanton, your ETL logic remains portable outside of Onehouse and avoids lock-ins even to Onehouse itself. The interoperability also allows users to selectively move their more expensive ETLs off data warehouses to Quanton, while leaving the rest of the ETLs and queries unchanged.
+The Difference:
+Quanton
+Query Execution Engine
+Now that you understand the motivation for Spark and SQL inside Onehouse, let’s also discuss how our radical new approach also comes with 2-3x price-performance advantages.
+Most query engines in the market
+are generic and stateless, in the sense that they have a singular focus on optimizing compute for query execution using standard techniques such as vectorized query execution to unlock hardware acceleration, better query planning/optimization based on statistics or rules, and intelligent selection of join algorithms. We incorporate these standard techniques as well, but these approaches still lack a deeper integration into lakehouse storage to understand how data is evolving as writes happen. This results in the engine performing work proportional to the size of the tables involved, regardless of the actual differential work necessary for the relational operator being executed. Quanton intelligently exploits a key observation in ETL workload patterns to minimize the
+quantum
+of work performed in each ETL run, instead of naively attempting to run as fast as possible.
+Specifically, we recognize that a lot of ETL computations repetitively run the same SQL query plan over and over on the same set of input tables. The ETL transformation logic does not change much in stable state data pipelines in production (compared to ad hoc queries or exploratory data science analysis, which can change rapidly as data analysts/data scientists explore the data). Most ETL pipelines incorporate schema changes or business logic changes once every few weeks, while repeatedly running the same underlying SQL plan every few hours or minutes depending on needs. This presents us with ample opportunity to amortize compute, network and storage resources across each run of the ETL pipeline. Quanton precisely performs only the minimal necessary work in each run of the ETL pipeline, while still generating the same output into the target table. Based on this principle, Quanton is able to scale costs across scan (Extraction), Transformation and write (Load) stages proportional to the actual relational operation being performed.
+Our vision is to be able to accelerate existing batch SQL/Spark workloads in place, using Quanton, without needing specialized streaming systems for lower latency or porting code/SQL over to newer processing models. We are seeing some impressive results (sections below) already with the early versions of Quanton and the engine is under very active development at Onehouse to unlock even greater speed/efficiency. We will be unwrapping more pieces of the Quanton engine in the coming months with technical deep dives and whitepapers on relevant topics, along with our relative progress on compute efficiency and performance.
+Spark On Onehouse
+Creating Spark Clusters
+Launching Spark workloads with Quanton on the Onehouse Compute Runtime (OCR) is straightforward. Simply define a
+Cluster
+, with a type of either ‘Spark’ for general Spark code workloads or ‘SQL’ for Spark SQL, to instantly provision autoscaling compute resources. That’s it. Quanton does not need special clusters with special pricing, it’s just enabled by default.
+Next, define a
+Job
+by referencing your existing JAR or Python files on cloud storage, specifying the same parameters you would use for a spark-submit on any other Apache Spark platform.
+Trigger Job Runs easily and gain real-time insights through live monitoring and comprehensive logs available directly in the Onehouse console.
+These functionalities are also available through APIs, making the platform extensible for any existing or future tools you’d like to use for your Spark workflows.
+Comparison with Legacy Spark Runtimes like AWS EMR
+After years of running Apache Spark jobs and
+supporting
+users of platforms such as AWS EMR, we developed Onehouse as the Spark platform we always dreamed of: a runtime and engine deeply integrated with data lakehouse storage for optimal performance and a seamless developer experience.
+We believe that every team running a data lakehouse should experience it on a compute platform explicitly crafted with a deep understanding of these emerging lakehouse workloads.
+Feature
+Onehouse
+Legacy Apache Spark Platforms (like AWS EMR)
+Spark Compute
+✅ Purpose-built and lakehouse-optimized Spark runtime (2-10x better cost/perf).
+⚠️ General-purpose Spark, no specialized lakehouse optimizations.
+Cluster Scaling
+✅ Adaptive, serverless auto-scaling; Minimizes resource wastage with workload awareness. Scales up in time to meet spiky workloads.
+⚠️ Basic OSS Spark auto-scaling from OSS Spark; prone to overprovisioning and waste.
+Table Management
+✅ Automated table services with built-in lock provider, compaction, clustering, and indexing. Async table optimizations for zero latency impact on writers.
+⚠️ Manually-configured inline table services that bottleneck write performance and require external integration for lock provider.
+Monitoring & Debugging
+✅ Rich dashboards/alerts for pipeline health, data quality, lag, and performance bottlenecks.
+⚠️ Vanilla Spark monitoring lacks details needed to debug and optimize lakehouse workloads.
+Cost Transparency
+✅ Granular, job-level cost insights to optimize spend proactively.
+⚠️ High-level cluster costs, unclear job attribution.
+Interoperability
+✅ Avoid vendor lock-in with automatic multi-catalog sync and multi-format compatibility.
+⚠️ Stuck within a single vendor ecosystem, typically with a single catalog and table format.
+Support
+✅ 24×7 specialized data lakehouse and Spark expertise by the pioneers and maintainers of open source.
+⚠️ Generic 24×7 Spark support; limited depth for complex lakehouse issues.
+Scalable, Serverless Compute Across ALL YOUR Clouds
+Jobs run on the Onehouse Compute Runtime (OCR) dramatically reduce the manual effort in getting your pipelines running reliably and efficiently. On OCR, your Spark configurations are simplified with optimal defaults that dynamically adapt to your workloads. Clusters automatically scale up and down, leveraging a deep integration between Spark and lakehouse storage/compute for optimal resource utilization. By fully managing these clusters in a serverless fashion, we minimize the ongoing effort typically involved in cluster management and upgrades. Last but not the least, compute runs within your own private networks, allowing you to keep data secure and take advantage of existing discounts such as reserved instances.
+Deep storage integration
+When it comes to storage, Onehouse keeps your tables running optimally. After a Onehouse job creates a new Hudi, Iceberg, or Delta Lake table, automatic asynchronous
+table services
+optimize your data, ultimately reducing query duration and compute bills. A lock provider is built into the platform, removing any need for you to manage external services for coordinating writes to your tables. Jobs marry the compute and storage layers, automatically applying configurations for your lock provider, indexes, and more for the most cohesive developer experience on the data lakehouse.
+Simplified Monitoring & Debugging
+Jobs on Onehouse are dead-simple to monitor and debug. Onehouse exposes the Job status and driver logs through the UI, and provides access to the Spark UI directly in your browser. Everything you need to know about your Spark jobs is a click away.
+E2E Observability & Cost Transparency
+Observability is ingrained from the engine layer down through storage, enabling you to easily uncover performance bottlenecks whether they come from sub-optimal Spark configurations or data skew in your tables. Clusters can be tracked from a single pane of glass, allowing you to easily understand the costs per job and quickly get ahead of out-of-control compute or insufficient resources for bursty workloads.
+Interoperability and Compatibility
+All of these capabilities are packaged into a modern, interoperable platform to maintain ongoing compatibility with all your other tools and engines. When you write to tables with Jobs, Onehouse syncs those changes across all your catalogs with OneSync and orchestrates metadata translations with XTable for compatibility across all formats (Apache Hudi, Apache Iceberg, Delta Lake, and emerging lakehouse formats in the future).
+Expert Support
+Lastly, and maybe most importantly, Onehouse Jobs is backed by a team that has operated the world’s most demanding data lakehouse workloads at planet-scale (such as
+Apache Hudi at Uber
+). We offer expert support to help with everything from choosing the right indexes to modeling data to understanding deep out-of-memory (OOM) errors.
+SQL on Onehouse
+Creating SQL Endpoints
+Onehouse SQL extends the benefits of our compute platform to your SQL workflows, providing familiar Spark SQL interfaces with enhanced performance and ease of use. Simply create a SQL Cluster, then connect via JDBC from your preferred SQL client.
+Better yet, leverage Onehouse’s built-in SQL Editor designed for lakehouse workloads. It suggests and highlights lakehouse-specific SQL syntax such as  PARTITION BY and CREATE INDEX, streamlining query development and execution directly in the browser.
+Ecosystem Integrations
+Working with the Quanton engine is seamless, thanks to SQL and Spark’s rich ecosystem and the integrations we’ve built into the Onehouse platform. Onehouse provides Spark and SQL compatibility, allowing you to use your data with any tool or library in the ecosystem. Below are some of the most commonly-used integrations:
+Category
+Common Product Integrations
+Orchestration & Workflows
+Dbt (data build tool)
+Apache Airflow
+Dagster
+Astronomer
+SQL Clients
+DBeaver
+DBVisualizer
+Hex
+DataGrip
+Jupyter
+Observability
+Grafana
+OpenLineage
+Prometheus
+LakeView
+Spark Libraries
+PySpark
+Pandas
+MLLib
+Spark Streaming
+Use Case: Orchestrate Jobs or SQL with Airflow
+With minimal changes to your existing workflows, you can use Onehouse Airflow operators to orchestrate Spark Jobs and Clusters. This means leveraging your existing Airflow knowledge and infrastructure to quickly gain the performance benefits of Quanton and OCR.
+from
+datetime
+import
+datetime
+from
+airflow
+import
+DAG
+from
+airflow.utils.helpers
+import
+chain
+from
+airflow.providers.onehouse.operators.jobs
+import
+(
+OnehouseCreateJobOperator, OnehouseRunJobOperator, OnehouseDeleteJobOperator
+)
+from
+airflow.providers.onehouse.sensors.onehouse
+import
+OnehouseJobRunSensor
+with
+DAG
+(
+"quanton_spark_job"
+,
+default_args=default_args,
+start_date=
+datetime
+(
+2025
+,
+4
+,
+28
+),
+schedule_interval=
+None
+,
+catchup=
+False
+,
+tags=[
+"onehouse"
+,
+"real"
+,
+"test"
+],
+)
+as
+dag:
+create, run, wait, delete = (
+OnehouseCreateJobOperator
+(
+task_id=
+"create"
+,
+job_name=job_name,
+job_type=
+"PYTHON"
+,
+parameters=[{{ create_job_params }}],
+cluster=
+"Apache Spark"
+,
+conn_id=
+"onehouse_default"
+,
+),
+OnehouseRunJobOperator
+(
+task_id=
+"run"
+,
+job_name=
+"
+{{
+ti.xcom_pull('create')
+}}
+"
+,
+conn_id=
+"onehouse_default"
+,
+),
+OnehouseJobRunSensor
+(
+task_id=
+"wait"
+,
+job_name=
+"
+{{
+ti.xcom_pull('create')
+}}
+"
+,
+job_run_id=
+"
+{{
+ti.xcom_pull('run')
+}}
+"
+,
+conn_id=
+"onehouse_default"
+,
+poke_interval=
+30
+,
+timeout=
+3600
+,
+),
+OnehouseDeleteJobOperator
+(
+task_id=
+"delete"
+,
+job_name=
+"
+{{
+ti.xcom_pull('create')
+}}
+"
+,
+conn_id=
+"onehouse_default"
+,
+),
+)
+chain
+(create, run, wait, delete)
+Use Case: Run dbt Pipelines
+Point existing DBT workloads to Onehouse as the execution engine by updating your JDBC connection, instantly benefiting from enhanced performance and simplified management.
+Putting to the test against the best
+Last week, we laid out a
+thorough benchmarking framework
+for ETL price-performance, grounded on established industry benchmarks like tpc-ds. We also made it meaningful by incorporating real-world L workload patterns using our open-source tool
+Lake Loader
+. We also provided a practical methodology to normalize the performance of each data platform, based on its price point. We strapped Quanton to the same benchmarking apparatus we advocated for and measured the price/performance of running the ETL workloads.
+Initially, we were tempted to compare Quanton against OSS Spark, like many other benchmarks out there. However, given that the data platforms in the earlier blog have already clearly established better price/performance compared to OSS Spark, it would be more beneficial for users to compare Quanton against them instead.
+Figure: Shows price of running the same ETL workloads across: Databricks Classic All-purpose cluster with Photon, Snowflake medium warehouse (Gen 2 and older), AWS EMR serverless cluster, Databricks Classic Jobs Compute, Databricks SQL Serverless medium cluster and Onehouse cluster. ETL job compute time spent 60% in ET, 10% in L-EVENT, 20% L-FACT, 10% L-DIM
+We used enterprise versions across Snowflake and Databricks to have comparable functionality. EMR, Databricks and Onehouse use the latest cost-effective Graviton CPU architecture on AWS wherever it’s possible for the users to configure. We enabled photon for all Databricks runs. Snowflake Gen 2 clusters are consistently faster than the current generation. However, they are currently priced higher, affecting the total price/performance in our tests. Snowflake and Databricks cluster sizes were “medium” wherever applicable.
+For the L part of the benchmarking, we measured the ETL load times after 25 rounds of incremental loads, to get a stable state performance after giving enough time for the table size and overhead to build up. We believe the results above are only a conservative estimate for Quanton’s speedup, given that  ETL pipelines are scheduled to run for days and months continuously, as opposed to a few hours of test rounds in this experiment. Specifically, many of the compared data platforms become increasingly slower with table sizes (which only grow if run for days). In contrast, Quanton is specifically designed to scale more closely to the quantum of work, transformation and loading performed in the ETL runs.
+Based on these results, Quanton unlocks a wide range of
+62%-268%
+ETL cost efficiency
+compared to other data platforms. To put this into a real-world scenario, if you are currently spending
+$1 million
+on a data platform, Onehouse can achieve the same performance at costs ranging from
+$272K-$617K
+, generating new budgets for your data + AI workloads, freeing up your precious engineering resources or simply putting money back into your pockets.
+Figure: Ingestion Price/Performance; for workload with ET=0. And L workloads are split 50% EVENT, 30% FACT and 20% DIM
+As you know, your mileage will vary based on your actual workloads. The figure above shows the much higher gains Quanton can unlock when running ingestion workloads. Below, we’ve included the calculator we showed in the earlier benchmarking blog, and Onehouse has now been added so users can explore different combinations of workloads easily.
+ETL TCO Calculator TCO Calculator
+Adjust the sliders below to see how your workload patterns affect costs.
+ET/L Workload Split ET Workload  % L Workload  % L Workload Breakdown L EVENT Table  % L FACT Table  % L DIM Table  % Total Cost of Ownership Onehouse Quanton Total Cost $0.00 ET $0.00 L EVENT $0.00 L FACT $0.00 L DIM $0.00 Show baseline costs ET $0.00 L EVENT $0.50 L FACT $0.50 L DIM $0.00 Databricks Photon Jobs Compute SQL Serverless Total Cost $0.00 ET $0.00 L EVENT $0.00 L FACT $0.00 L DIM $0.00 Show baseline costs ET $12.00 L EVENT $6.00 L FACT $8.00 L DIM $9.00 Total Cost $0.00 ET $0.00 L EVENT $0.00 L FACT $0.00 L DIM $0.00 Show baseline costs ET $0.00 L EVENT $0.00 L FACT $0.00 L DIM $0.00 Snowflake Medium Gen 2 Standard Total Cost $0.00 ET $0.00 L EVENT $0.00 L FACT $0.00 L DIM $0.00 Show baseline costs ET $0.00 L EVENT $0.50 L FACT $0.50 L DIM $0.00 Total Cost $0.00 ET $0.00 L EVENT $0.00 L FACT $0.00 L DIM $0.00 Show baseline costs ET $0.00 L EVENT $0.50 L FACT $0.50 L DIM $0.00 EMR Spark Serverless Total Cost $0.00 ET $0.00 L EVENT $0.00 L FACT $0.00 L DIM $0.00 Show baseline costs ET $10.00 L EVENT $5.00 L FACT $6.50 L DIM $7.50 Note: These dollar amounts represent relative costs, normalized against Onehouse Spark/SQL. They are not actual workload costs.
+All that being said, we also understand and appreciate that users ultimately care about performance on their own data and workloads. To help with this, we have also developed and open-sourced a Spark cost analysis tool that runs against your existing Spark history server. The tool analyzes the Spark stages and splits them into E/T/L workload phases. Based on this analysis, Onehouse can provide FREE customized impact estimates for your workloads.
+‍
+Download the Spark Cost Analysis Tool
+Conclusion
+In summary, ETL workloads are among the most compute-intensive and expensive in your data stack, representing
+the single largest line item in your cloud compute bill
+. With
+Spark Jobs and SQL now available on Onehouse via Quanton
+, we aim to help companies perform their core ingest and ETL transformations in the most cost-effective way there is today.
+Quanton is uniquely engineered to process only the
+smallest quantum
+of data necessary. By deeply integrating innovations such as intelligent lakehouse I/O, efficient serverless cluster management, and a uniquely ETL-aware execution model, Quanton ensures you touch only the minimal data required, delivering at least 2-3x better cost/performance than leading market solutions.
+This means you can seamlessly consolidate your existing Spark and SQL workloads onto an optimized, fully interoperable data platform—without worrying about vendor lock-in. Onehouse not only simplifies your operational overhead but also unlocks significant budget savings, allowing your team to reinvest those savings into new initiatives and innovations. For Hudi users, you can simply run your Streamer tool and Spark jobs on Onehouse to realize dead-simple cost savings.
+Curious to understand how Onehouse can help you reduce costs in your environment? Check out the resources below to get your own cost evaluation:
+Spark Cost Analyzer
+: Point this tool at your Spark history server to analyze past jobs and produce a detailed report with quantified optimization opportunities.
+30 Minutes for 30% Savings
+: Give us 30 minutes of your time, and we’ll show you how Onehouse can save you at least 30% on your ETL pipeline costs, guaranteed!
+Authors
+Rajesh Mahindra
+Head of Data Infrastructure
+Rajesh is a founding engineer and currently leads the data infrastructure teams at Onehouse. He leads the development of Quanton, the fastest Spark engine on the planet, which powers the Onehouse Lakehouse platform. He also leads the development of Lakegres, an interactive query engine for lakehouse analytics that delivers queries up to 10× faster than Trino and Presto. Previously, he was a technical lead manager at Uber and began his career at NEC Laboratories America.
+Andy Walner
+Product Manager
+Andy is a Product Manager at Onehouse, designing the next-generation data platform to power analytics & AI. Before Onehouse, Andy developed ads and MLOps products at Google, and served as the Founding Product Manager for an AI startup backed by Y Combinator. He previously graduated from University of Michigan with a degree in Computer Science & Engineering.
+Vinoth Chandar
+‍CEO
+Onehouse founder/CEO; Original creator and PMC Chair of Apache Hudi. Experience includes Confluent, Uber, Box, LinkedIn, Oracle. Vinoth's work spans relational databases at Oracle, distributed NoSQL systems at LinkedIn, streaming systems with Kafka and kSQL at Confluent, and the invention of the lakehouse architecture with Apache Hudi at Uber. At Onehouse, he is pushing lakehouse architecture further with the Quanton execution engine and Lakegres. He is now building the database for AI.
+Read More:
+Announcements
+Open-sourcing SpurDB: a database for agent traces on object storage
+Praveen Gajulapalli, Rajesh Mahindra and Vinoth Chandar
+December 10, 2026
+Feature Comparison
+Quanton vs AWS EMR for Apache Iceberg™ with Apache Spark 4.1
+Sagar Lakshmipathy and Rajesh Mahindra
+December 9, 2026
+Quanton
+Spark out of memory error: How to tell driver OOM from executor OOM and fix each
+Shashank Mishra
+December 9, 2026
+Feature Comparison
+Apache Spark alternatives: 8 engines compared by workload
+Bhavani Sudha Saktheeswaran
+December 8, 2026
+Product
+Self-serve dashboards for analysts, with Managed Apache Superset™
+Manohar Pothapragada and Deepak Panda
+December 8, 2026
+Open Source
+Apache Parquet vs Lance for Multi-modal Lakehouses
+Rajesh Mahindra and Vinoth Chandar
+December 7, 2026
+Thoughts
+A duck with scales: our teardown of AWS Athena on DuckDB
+Sagar Lakshmipathy
+December 6, 2026
+Quanton
+Spark adaptive query execution: What AQE does and doesn't fix
+Shashank Mishra
+December 3, 2026
+Product
+Write once, query anywhere with Onehouse OneSync
+Deepak Panda and Manohar Pothapragada
+December 3, 2026
+Quanton
+Spark write Parquet taking a long time: How to find and fix the slow step
+Shashank Mishra
+December 2, 2026
+Quanton
+Spark configuration: Where to set it and what overrides what
+Shashank Mishra
+December 1, 2026
+Product
+Move your EMR Spark job to Onehouse without rewriting it
+Deepak Panda and Manohar Pothapragada
+November 30, 2026
+Feature Comparison
+Snowflake vs Databricks vs Onehouse: Compared as Open Lakehouses
+Vinoth Chandar
+November 29, 2026
+Case Study
+How ETS made Onehouse its standard ingestion layer on AWS, starting with Oracle CDC and legacy Hudi tables
+Chapman Ng (ETS), Saikumar Neerukonda (ETS), Somasundaram Kothacheruvu (ETS) and Sagar Lakshmipathy (Onehouse)
+November 27, 2026
+Case Study
+Uber's benchmark of Quanton on large Apache Spark write jobs
+Jeremy Crookston
+November 25, 2026
+Case Study
+Powering Cardlytics Purchase Intelligence at Petabyte Scale: Our Architectural Journey with Onehouse
+Upendra Lingareddygari (Cardlytics) and Rajesh Mahindra (Onehouse)
+November 23, 2026
+Quanton
+Spark SQL join slow: How to find the cause and what to do when tuning runs out
+Shashank Mishra
+November 23, 2026
+Product
+Onehouse clusters: the right compute for each workload, and how to size it
+Manohar Pothapragada and Deepak Panda
+November 20, 2026
+Quanton
+SCD Type 2 on the lakehouse: How to build history tables that stay fast as they grow
+Shashank Mishra
+November 20, 2026
+Quanton
+Kubernetes autoscaling for Apache Spark™: Karpenter vs. Cluster Autoscaler for Spark jobs
+Shashank Mishra
+November 19, 2026
+Announcements
+Onehouse semantic layer: Teaching AI agents what your tables and metrics mean
+Archana Purohit, Roushan Kumar and Vishal Kumar
+November 18, 2026
+Announcements
+Look ma, no vector database: lake-scale vector search on open table formats
+Vinish Reddy Pannala and Chinmay Chiplunkar
+November 18, 2026
+Announcements
+Announcing unstructured data processing: documents, images and video as open tables for your agents
+Davis Zhang, Surya Dhaneshwar and Vinoth Chandar
+November 17, 2026
+Product
+Fix slow Apache Iceberg™ queries caused by small files, with Table Optimizer
+Manohar Pothapragada and Deepak Panda
+November 16, 2026
+Product
+See how much of your Spark compute sits idle
+Deepak Panda and Manohar Pothapragada
+November 14, 2026
+Feature Comparison
+Onehouse vs Starburst Enterprise vs Cloudera: On-Prem Data Lakehouse Feature Comparison
+Vinoth Chandar
+November 12, 2026
+Quanton
+How to read the Spark UI: A tab-by-tab guide for debugging Spark jobs
+Shashank Mishra
+November 12, 2026
+Product
+Postgres analytics: How far Postgres scales, and how to keep AI agents off your production database
+Bhavani Sudha Saktheeswaran
+November 11, 2026
+Product
+Query lakehouse tables from a Python client with Lakegres
+Deepak Panda and Manohar Pothapragada
+November 11, 2026
+Quanton
+Spark Catalyst optimizer: How to read query plans with explain()
+Shashank Mishra
+November 7, 2026
+Quanton
+Spark History Server: How to debug a Spark job after it finished
+Shashank Mishra
+November 7, 2026
+Product
+Announcing Notification Rules: Route Lakehouse Alerts by Resource, Event and Owner
+Chetan Vekariya
+November 6, 2026
+Product
+Near real-time Oracle CDC, without pipeline firefighting
+Manohar Pothapragada and Deepak Panda
+November 6, 2026
+Product
+Postgres MCP servers for AI agents: How to give agents Postgres access without risking production
+Bhavani Sudha Saktheeswaran
+November 6, 2026
+Product
+Setting up Onehouse on any Kubernetes, with Autosetup
+Deepak Panda and Manohar Pothapragada
+November 3, 2026
+Quanton
+FetchFailedException: why Spark stages fail and how to fix them
+Shashank Mishra
+November 3, 2026
+Quanton
+Databricks TCO: How to measure the total cost and lower it
+Bhavani Sudha Saktheeswaran
+October 30, 2026
+Feature Comparison
+EMR vs Databricks for Spark workloads: Cost, performance, and lock-in compared
+Bhavani Sudha Saktheeswaran
+October 30, 2026
+Product
+MySQL CDC to Parquet tables on S3, with Kafka set up for you
+Manohar Pothapragada and Deepak Panda
+October 30, 2026
+Quanton
+AWS EMR cost optimization: How to cut your EMR bill on EC2, EKS and Serverless
+Bhavani Sudha Saktheeswaran
+October 29, 2026
+Quanton
+Databricks performance tuning: What you can fix, and what you can't
+Vinoth Chandar
+October 29, 2026
+Product
+Quarantine bad records without stopping your Postgres CDC pipeline
+Deepak Panda and Manohar Pothapragada
+October 28, 2026
+Quanton
+How to access the Spark UI on Amazon EMR
+Shashank Mishra
+October 27, 2026
+Quanton
+How to access the Spark UI on Databricks
+Shashank Mishra
+October 27, 2026
+Solutions
+NetApp + Onehouse: Unifying Data From BI to AI, Across Datacenters, Hyperscalers and Neoclouds
+Karthikeyan Nagalingam (NetApp)
+October 27, 2026
+Quanton
+Spark memory management: A sizing guide for executor memory
+Shashank Mishra
+October 26, 2026
+Product
+Postgres CDC to Parquet tables on S3, with PII masking, in a few clicks
+Deepak Panda and Manohar Pothapragada
+October 22, 2026
+Product
+Postgres schema evolution without pipeline changes
+Deepak Panda and Manohar Pothapragada
+October 22, 2026
+Feature Comparison
+The best Spark accelerators in 2026, compared
+Bhavani Sudha Saktheeswaran
+October 21, 2026
+Quanton
+How to Run Apache Spark on Kubernetes: A Step-by-Step Guide
+Vinoth Chandar
+October 21, 2026
+Quanton
+Spark shuffle, explained: how it works and how to tune it
+Shashank Mishra
+October 16, 2026
+Quanton
+Databricks DBU cost: What a DBU costs and what drives your bill
+Bhavani Sudha Saktheeswaran
+October 15, 2026
+Quanton
+Spark repartition vs coalesce: differences, shuffle cost, and when to use each
+Shashank Mishra
+October 15, 2026
+Thoughts
+Why Iceberg Still Is Not the Default on Snowflake, BigQuery and Redshift, Heard Directly From the Snowflake Field
+Vinoth Chandar
+October 14, 2026
+Quanton
+Amazon EMR pricing, explained: what you pay on EC2, EKS, and Serverless
+Bhavani Sudha Saktheeswaran
+October 9, 2026
+Quanton
+How Apache Gluten works, and what to watch for
+Bhavani Sudha Saktheeswaran
+October 9, 2026
+Thoughts
+Snowflake, BigQuery, Redshift: If Iceberg Is the Future, Why Is Closed Format Still Your Default?
+Vinoth Chandar
+October 7, 2026
+Quanton
+Apache DataFusion Comet: what it accelerates, and what it doesn't
+Bhavani Sudha Saktheeswaran
+October 5, 2026
+Announcements
+Introducing Onehouse AI Gateway: Routing Without Chains and Tolls, Wherever Your Models Run and Data Lives
+Vinoth Chandar
+September 30, 2026
+Quanton
+What is Databricks Photon? A plain-English guide to the engine (and when it's worth turning on)
+Bhavani Sudha Saktheeswaran
+September 30, 2026
+Announcements
+Announcing AI training data pipelines on Onehouse: feeding open data to open models
+Vinoth Chandar
+September 17, 2026
+Quanton
+Databricks Cost Optimization: How to Find the Spark Compute You're Wasting
+Bhavani Sudha Saktheeswaran
+July 16, 2026
+Quanton
+Spark Analyzer: Measuring Wasted Executor Time in Spark Jobs
+Bhavani Sudha Saktheeswaran
+July 16, 2026
+Quanton
+Spark Data Skew: How to Detect It and Fix It
+Bhavani Sudha Saktheeswaran
+July 16, 2026
+Quanton
+Spark Dynamic Allocation: How It Works, When It Backfires, and How to Tune It
+Bhavani Sudha Saktheeswaran
+July 16, 2026
+Quanton
+How to Catch Spark Performance Regressions Across Runs
+Bhavani Sudha Saktheeswaran
+July 16, 2026
+Quanton
+Spark Performance Tuning: Why Is Your Apache Spark Job Slow — and How Do You Fix It?
+Bhavani Sudha Saktheeswaran
+July 16, 2026
+Onehouse LakeBase is now Lakegres™
+Vinoth Chandar
+July 2, 2026
+Thoughts
+Databricks Iceberg Support Has a Catch. It's Called Unity Catalog.
+Kyle Weller
+June 11, 2026
+Product
+Real Apache Spark. Inside Snowflake.
+Kyle Weller
+June 4, 2026
+Announcements
+Introducing the Quanton Kubernetes Operator for Apache Spark™
+Vinoth Chandar
+March 24, 2026
+Announcing OneSync™ Permissions: Unified Access Control Across All Your Data Catalogs
+Andy Walner, Kyle Weller and Roushan Kumar
+March 13, 2026
+Bringing Onehouse Cloud to Microsoft Azure
+Manohar Kiran, Kyle Weller and Nilesh Mahajan
+March 10, 2026
+Announcements
+Announcing Onehouse Lakegres™:  database speeds finally on the lakehouse
+Vinoth Chandar
+February 17, 2026
+Onehouse 2025 Year in Review
+Vinoth Chandar
+January 15, 2026
+Choosing Between a Database and a Data Lake
+Ahilya Kulkarni and Shiyan Xu
+January 8, 2026
+Orchestrating Spark Pipelines on Onehouse with Apache Airflow
+Andy Walner and Sagar Lakshmipathy
+December 17, 2025
+Designing Your Data Lakehouse Tables for Fast Queries
+Andy Walner
+December 10, 2025
+Inflated data lakehouse costs and latencies? - Blame S3’s choice of HTTP/1.1
+Rajesh Mahindra
+December 3, 2025
+Feature Comparison
+Onehouse Quanton vs the latest AWS EMR for Apache Spark™ Workloads
+Kyle Weller
+December 2, 2025
+Introducing Onehouse Notebooks – Interactive PySpark at 4x Price-Performance
+Andy Walner, Divik Mittal and Praveen Gajulapalli
+December 1, 2025
+Announcements
+Apache Iceberg™ on Quanton: 7x faster reads, 4x faster writes
+Kyle Weller and Rajesh Mahindra
+November 12, 2025
+Securing Your Data Lakehouse: Best Practices for Data Encryption, Access Control, and Compliance
+Amakiri Welekwe and Shiyan Xu
+November 6, 2025
+Choosing the Right Data Ingestion Method: Batch, Streaming, and Hybrid Approaches
+Gaurav Thalpati and Bhavani Sudha Saktheeswaran
+October 28, 2025
+Optimizing Performance in Open Source Data Warehouses: Query Tuning, Data Partitioning, and Caching Strategies
+Roel Peters and Shiyan Xu
+October 23, 2025
+Data Lake vs. Warehouse vs. Lakehouse
+Alen Kalac and Shiyan Xu
+October 16, 2025
+Data Architecture Survey Report: The Lakehouse Is Your Data Foundation for AI
+Gaetan Castelein
+October 9, 2025
+Feature Comparison
+Apache Kafka® (Kafka Connect) vs. Apache Flink® vs. Apache Spark™: Choosing the Right Ingestion Framework
+Shiyan Xu
+October 3, 2025
+Feature Comparison
+Apache Iceberg™ vs Delta Lake vs Apache Hudi™ - Feature Comparison Deep Dive
+Kyle Weller
+October 2, 2025
+How to Save Apache Iceberg™ from Chilly Meltdown When Dimensions Too Hot to Handle
+Shiyan Xu
+September 26, 2025
+Meet Cost Analyzer – a free tool to unearth Apache Spark™ bottlenecks
+Chandra Krishnan and Shubham Patel
+September 25, 2025
+Why the Apache Spark™ Default Autoscaler Fails Your Lakehouse (and How We Fixed It)
+Rajesh Mahindra
+September 17, 2025
+Protecting Your Data Lake from Internal and External Threats: Security Strategies
+Thinus Swart & Shiyan Xu
+September 9, 2025
+Introducing Onehouse OneFlow: Ingest once, query anywhere
+Andy Walner, Jyasveer Gotta and Vishal Kumar
+August 1, 2025
+AWS S3 Tables : After the 10x Priceberg Plunge
+Vinish Reddy Pannala and Kyle Weller
+July 16, 2025
+S3 Managed Tables, Unmanaged Costs: The 20x Surprise with AWS S3 Tables
+Vinish Reddy Pannala and Kyle Weller
+July 8, 2025
+From the trenches: Managing Apache Iceberg metadata for near-real-time workloads
+Vinish Reddy Pannala
+May 29, 2025
+Announcements
+Announcing Apache Spark™ and SQL on the Onehouse Compute Runtime with Quanton
+Rajesh Mahindra, Andy Walner and Vinoth Chandar
+May 20, 2025
+Measuring ETL Price-Performance On Cloud Data Platforms
+Daniel Lee, Rajesh Mahindra and Vinoth Chandar
+May 15, 2025
+Towards Open Data - Part 1: Cloud Warehouses Now Love Open Formats
+Dipankar Mazumdar and Vinoth Chandar
+April 28, 2025
+Announcements
+Announcing Open Engines™: Flipping defaults to “open” for both data and compute
+Vinoth Chandar
+April 17, 2025
+Feature Comparison
+Apache Flink™ vs Apache Kafka™ Streams vs Apache Spark™ Structured Streaming  — Comparing Stream Processing Engines
+Sagar Lakshmipathy
+April 17, 2025
+Feature Comparison
+ClickHouse vs StarRocks vs Presto vs Trino vs Apache Spark™ — Comparing Analytics Engines
+Chandra Krishnan
+April 17, 2025
+Feature Comparison
+Ray vs Dask vs Apache Spark™ — Comparing Data Science & Machine Learning Engines
+Andy Walner
+April 17, 2025
+Data Deduplication Strategies in an Open Lakehouse Architecture
+Dipankar Mazumdar and Aditya Goenka
+March 20, 2025
+The Open Table Format War: Merely a Battle on the Path to Engineering a Truly Open Data Platform
+Pauline Brown
+March 12, 2025
+ACID Transactions in an Open Data Lakehouse
+Dipankar Mazumdar
+February 20, 2025
+Open Source
+Using Apache Hudi™ Data with Apache Iceberg™ and Delta Lake
+Bhavani Sudha Saktheeswaran
+February 13, 2025
+Moving Beyond Lambda: The Unified Apache Beam Model for Simplified Data Processing
+Ryan Garrett
+January 30, 2025
+What is Clustering in an Open Data Lakehouse?
+Dipankar Mazumdar
+January 23, 2025
+Introducing Onehouse Compute Runtime to Accelerate Lakehouse Workloads Across All Engines
+Kyle Weller and Rajesh Mahindra
+January 16, 2025
+Accelerating Lakehouse Table Performance - The Complete Guide
+Chandra Krishnan
+January 9, 2025
+Product
+Unbundling Your Data Platform: How Open Data Lakehouses are Changing the Game
+Ryan Garrett
+January 2, 2025
+Top 5 tips for scaling Apache Spark™
+Andy Walner
+December 19, 2024
+Amazon S3 Data Lakes: A Complete Guide
+Po Hong
+December 17, 2024
+Data Infrastructure Transformation at Scale: Conductor's Success with Onehouse
+Pauline Brown
+December 12, 2024
+Product
+Introducing LakeView Insights and New Deployment Models
+Andy Walner
+December 11, 2024
+Feature Comparison
+Comprehensive Data Catalog Comparison
+Kyle Weller
+December 10, 2024
+AWS re:Invent Recap 2024: AI & Open Table Formats
+Andy Walner
+December 9, 2024
+Open Source Data Summit 2024 Draws Data Engineers and Data Architects
+Floyd Smith
+November 26, 2024
+Solutions
+How to Optimize Performance for Your Open Data Lakehouse
+Dipankar Mazumdar
+November 7, 2024
+Product
+Conductor Unlocks the Power of Open Data Architectures with Onehouse
+Floyd Smith
+October 31, 2024
+Product
+Leveling Up the Data Lakehouse with LakeView and Table Optimizer
+Floyd Smith
+October 24, 2024
+Product
+Open Table Formats and the Open Data Lakehouse, In Perspective
+Dipankar Mazumdar
+October 7, 2024
+Solutions
+Why Data Architecture Should Guide Your Query Engine Decision
+Po Hong
+September 26, 2024
+Announcements
+The Onehouse Data Integration Datasheet: Your Guide to Seamless Data Connectivity
+Pauline Brown
+September 23, 2024
+Case Study
+Apna Unlocks AI Job Matching for 50 Million Users With Confluent & Onehouse
+Floyd Smith
+September 19, 2024
+Product
+Table Optimizer: The Optimal Way to Execute Table Services
+Lin Liu
+September 11, 2024
+Solutions
+Breaking Free from Data Lock-In with Snowflake & Onehouse
+Pauline Brown
+August 29, 2024
+Announcements
+Announcing: AI Vector Embeddings Generator for the Lakehouse
+Chandra Krishnan and Ryan Garrett
+August 22, 2024
+Case Study
+NOW Insurance Uses Data and AI to Revolutionize an Industry
+Floyd Smith
+August 16, 2024
+Solutions
+Onehouse Analytics Engine Guide
+Po Hong and Floyd Smith
+August 7, 2024
+Case Study
+Solving Data Challenges: Olameter and Onehouse Team Up for Enhanced Predictive Maintenance
+Pauline Brown
+August 5, 2024
+Announcements
+Onehouse Achieves PCI Compliance Certification
+Ryan Garrett
+July 30, 2024
+Open Source
+Open Data Foundations with Apache XTable: Hudi, Delta, and Iceberg Interoperability
+Floyd Smith
+July 8, 2024
+Announcements
+Introducing Onehouse LakeView
+Andy Walner and Sampan Nayak
+June 26, 2024
+Solutions
+Introducing Onehouse Table Optimizer
+Kyle Weller and Lin Liu
+June 26, 2024
+Announcements
+Raising our Series B and Our Quest For the Most Open and Interoperable Data Platform
+Vinoth Chandar
+June 26, 2024
+Open Source
+How to use Apache Hudi™ with Databricks
+Sagar Lakshmipathy
+June 18, 2024
+Solutions
+Managing AI Vector Embeddings with Onehouse
+Chandra Krishnan
+June 13, 2024
+Open Source
+Apache Hudi™ - The Open Data Lakehouse Platform We Need
+Vinoth Chandar
+June 7, 2024
+Open Source
+The Universal Data Lakehouse: User Journeys From the World's Largest Data Lakehouse Builders
+Floyd Smith
+June 4, 2024
+Running Apache Hudi™ on Databricks
+Sagar Lakshmipathy
+May 22, 2024
+Announcements
+Announcing OneSync™ - Multi-Catalog Sync with Snowflake, Databricks, BigQuery
+Kyle Weller
+May 20, 2024
+Open Source
+Optimizing JobTarget’s Data Lake: Migrating to Hudi, a Serverless Architecture, and Templated Glue Jobs‍
+Floyd Smith
+May 13, 2024
+Open Source
+Data Warehouse vs. Data Lake vs. Data Lakehouse
+Floyd Smith
+May 2, 2024
+Product
+Onehouse Custom Transformations QuickStart
+Chandra Krishnan
+May 1, 2024
+Open Source
+Dremio Lakehouse Analytics with Hudi and Iceberg using XTable
+Dipankar Mazumdar & Alex Merced
+April 23, 2024
+Product
+Schema Evolution on the Data Lakehouse
+Andy Walner
+April 19, 2024
+Open Source
+Scaling and Governing Robinhood’s Data Lakehouse
+Floyd Smith
+April 17, 2024
+Case Study
+NOW Insurance's Technical Evolution with Onehouse
+Floyd Smith
+April 3, 2024
+Open Source
+Panel: OSS in Today's Data Architectures
+Floyd Smith
+April 2, 2024
+Open Source
+Diving into Uber's Cutting-Edge Data Infrastructure
+Floyd Smith
+March 14, 2024
+Product
+What is a Data Lakehouse?
+Ryan Garrett
+March 4, 2024
+Open Source
+Notion's Journey Through Different Stages of Data Scale
+Floyd Smith
+February 16, 2024
+Open Source
+Enabling Walmart's Data Lakehouse With Apache Hudi™
+Floyd Smith
+February 5, 2024
+Open Source
+Apache Hudi™ 1.0 Preview: A Database Experience on the Data Lake
+Floyd Smith
+January 26, 2024
+Product
+Using Onehouse CDC Streaming for Real-Time Retargeting
+Po Hong
+January 19, 2024
+Product
+2023: A Breakthrough Year for Onehouse and the Universal Data Lakehouse
+Floyd Smith
+December 22, 2023
+Case Study
+Overhauling Data Management at Apna
+Floyd Smith
+December 13, 2023
+Solutions
+Onehouse Offers First Turnkey End-to-End CDC Ingestion Lakehouse
+Kyle Weller
+November 30, 2023
+Announcements
+The First Open Source Data Summit is a Hit!
+Floyd Smith
+November 16, 2023
+Announcements
+OneTable is Now Open Source
+Kyle Weller and Tim Brown
+November 15, 2023
+Open Source
+On “Iceberg and Hudi ACID Guarantees”
+Vinoth Chandar
+November 9, 2023
+Solutions
+Maximizing Change Data Capture
+Floyd Smith
+November 3, 2023
+Product
+It’s Time for the Universal Data Lakehouse‍
+Vinoth Chandar
+October 20, 2023
+Product
+Eliminate Tedious Data Management with Onehouse and CelerData
+Kyle Weller
+September 14, 2023
+Open Source
+Lakehouse or Warehouse? Part 2 of 2
+Floyd Smith
+September 12, 2023
+Open Source
+Lakehouse or Warehouse? Part 1 of 2
+Floyd Smith
+September 6, 2023
+Announcements
+It’s Official: Onehouse is Now SOC 2 Type II Certified
+Floyd Smith
+August 29, 2023
+Product
+Building a near real-time data lake with Onehouse and Starburst
+Kyle Weller and Matt Fuller
+August 10, 2023
+Residents
+Meet the Residents of Onehouse - Andy Walner!
+Andy Walner
+July 26, 2023
+Open Source
+Apply Pre-Commit Validation for Data Quality in Apache Hudi™
+Aditya Goenka
+July 20, 2023
+Solutions
+The Ultimate Data Lakehouse for Streaming Data Using Onehouse + Confluent
+Andy Walner
+July 18, 2023
+Open Source
+Knowing Your Data Partitioning Vices on the Data Lakehouse
+Bhavani Sudha Saktheeswaran
+July 12, 2023
+Announcements
+The Road to an Open and Interoperable Lakehouse
+Kyle Weller
+July 10, 2023
+Solutions
+Integrating Onehouse with the Amazon Sagemaker Machine Learning Ecosystem
+Chandra Krishnan
+July 7, 2023
+Solutions
+Optimize Costs by Migrating ELT from Cloud Data Warehouses to Data Lakehouses
+Po Hong
+June 30, 2023
+Open Source
+Exploring New Frontiers: How Apache Flink™, Apache Hudi™ and Presto Power New Insights at Scale
+Nadine Farah
+June 16, 2023
+Product
+Building a Data Lakehouse: Managed vs. Do-it-Yourself
+Andy Walner
+June 8, 2023
+Product
+Onehouse's privacy first data architecture
+Saurabh Jain
+June 1, 2023
+Open Source
+Hudi Metafields demystified
+Bhavani Sudha Saktheeswaran
+May 19, 2023
+Solutions
+Instantly unlock your CDC PostgreSQL data on a data lakehouse using Onehouse
+Po Hong
+May 17, 2023
+Open Source
+Top 3 Things You Can Do to Get Fast Upsert Performance in Apache Hudi™
+Nadine Farah
+May 10, 2023
+Solutions
+Powering Real-Time Analytics with Confluent Kafka and Onehouse
+Andy Walner
+May 5, 2023
+Open Source
+An Introduction to the Hudi and Flink Integration
+Danny Chan
+May 2, 2023
+Product
+Onehouse Product Demo - Building a data lake for Github analytics at scale
+Po Hong
+April 21, 2023
+Open Source
+Getting Started: Incrementally process data with Apache Hudi™
+Raymond Xu
+April 18, 2023
+Announcements
+Onehouse Now Available in AWS Marketplace
+Kyle Weller
+April 13, 2023
+Open Source
+Getting Started: Manage your Hudi tables with the admin Hudi-CLI tool
+Sivabalan Narayanan
+February 22, 2023
+Announcements
+Announcing Our Series A Funding
+Vinoth Chandar
+February 2, 2023
+Announcements
+Announcing Onetable
+Tim Brown
+February 2, 2023
+Residents
+Meet the Residents of Onehouse - Jeremy Crookston!
+Jeremy Crookston
+January 6, 2023
+Open Source
+Apache Hudi™ 2022 - A year in Review
+Sivabalan Narayanan
+December 29, 2022
+Open Source
+Comparing Apache Hudi's™ MOR and COW Tables: Use Cases from Uber and Shopee
+Andy Walner
+December 27, 2022
+Open Source
+How Apache Hudi™ Simplifies MPP Data Warehouse Migrations
+Po Hong
+September 27, 2022
+Residents
+Meet the Residents of Onehouse - Darshika Khandelwal!
+Darshika Khandelwal
+August 30, 2022
+Residents
+Meet the Residents of Onehouse - Po Hong!
+Po Hong
+July 28, 2022
+Open Source
+Apache Hudi™ on Microsoft Azure
+Kyle Weller
+July 14, 2022
+Feature Comparison
+Apache Hudi™ vs Delta Lake - Transparent TPC-DS Data Lakehouse Performance Benchmarks
+Alexey Kudinkin
+June 29, 2022
+Open Source
+Hudi’s Column Stats Index and Data Skipping feature help speed up queries by an orders of magnitude!
+Alexey Kudinkin
+June 9, 2022
+Open Source
+Asynchronous Indexing using Hudi
+Sagar Sumit
+June 1, 2022
+Open Source
+Introducing Multi-Modal Index for the Lakehouse in Apache Hudi™
+Sivabalan Narayanan and Ethan Guo
+May 17, 2022
+Solutions
+Apache Hudi™ Native AWS Integrations
+Kyle Weller
+April 13, 2022
+Open Source
+Hudi Sink Connector for Kafka
+Rajesh Mahindra and Ethan Guo
+March 1, 2022
+Product
+Automagic Data Lake Infrastructure
+Kyle Weller
+February 21, 2022
+Announcements
+Introducing Onehouse
+Vinoth Chandar
+February 2, 2022
+Announcements
+Onehouse Commitment to Openness
+Vinoth Chandar
+February 2, 2022
+Announcements
+Onehouse 介绍
+Vinoth Chandar translated by Ethan Guo
+February 2, 2022
+Open Source
+Apache Hudi™ - 2021 a Year in Review
+Vinoth Chandar
+January 6, 2022
+Open Source
+Apache Hudi™ Z-Order and Hilbert Space Filling Curves
+Alexey Kudinkin and Tao Meng
+December 29, 2021
+Open Source
+Data Lakehouse Concurrency Control: Are we too optimistic?
+Vinoth Chandar
+December 16, 2021
+Open Source
+Building an ExaByte-level Data Lake Using Apache Hudi™ at ByteDance
+Ziyue Guan (translated to English by Ethan Guo)
+September 1, 2021
+Open Source
+Reliable ingestion from AWS S3 using Apache Hudi™
+Sagar Sumit
+August 23, 2021
+Load More
+Subscribe to the Blog
+Be the first to hear about news and product updates
+We are hiring diverse, world-class talent —
+join us in building the future
+150 Mathilda Place, Suite 106 Sunnyvale, CA 94086
+Product
+Onehouse Cloud
+Autopilot
+Quanton K8s Operator
+OneFlow Data Ingestion
+Lakegres™
+SQL and Spark Jobs
+Lakehouse Table Optimizer
+Data Governance
+AI Gateway
+Semantic Layer
+Unstructured Data
+Cost Analyzer for Apache Spark™
+Security
+Solutions
+Cut AWS EMR costs by 60%+
+Lakehouse for Snowflake
+Open Databricks Alternative
+Make Your Data AI-Ready
+Open Table Formats
+Learn
+Platform Guide
+Docs
+Blog
+Resources
+Webinars
+Events
+About Onehouse
+Company
+In the news
+Careers
+Contact us
+We use cookies and analytics, including Google Analytics and HubSpot, to understand website traffic and improve the site. See our Privacy Notice and Cookie Notice.
+© 2026 Onehouse. All rights reserved.
+Apache®, Apache Hudi™, Apache Iceberg™, Apache Spark™, Apache Flink™, Apache XTable™, Apache Parquet™, Apache Kafka™, Apache Gluten™, Apache DataFusion™, and other Apache project names referenced on this site are trademarks of the
+Apache Software Foundation

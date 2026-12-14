@@ -1,0 +1,934 @@
+URL: https://www.acceldata.io/blog/odp-apache-spark-with-gluten-velox
+Scaricata: 2026-12-14 09:53 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Accelerate Apache Spark on ODP with Gluten & Velox | Acceldata
+Explore the future of AI-Native Data Management at
+Autonomous 26
+| May 19 -->
+Save your spot
+Explore the #1 most-read Gartner Emerging Market Quadrant, and see why Acceldata is an AI FinOps Pace Setter →
+Why Acceldata
+Products
+Industry
+Resources
+Company
+Book a Demo
+Book a Demo
+Platform Overview
+Data & AI Observability
+Agentic Data Engineering
+Data Warehousing
+Agentic Runtime
+Agentic Data Management
+Hadoop Modernization
+Platform Overview
+Everything you need to build, govern, and scale data and AI workloads—one unified platform.
+xLake Architecture
+CAPABILITIES
+xLake Architecture
+Build and run intelligent data and AI pipelines at scale.
+xObserve
+Observe cloud, hybrid and on-premise data.
+xReasoning
+A reasoning engine that understands your data estate continuously.
+xGovern
+Discover and manage data assets through a central catalog.
+xRoute
+Automate workflows with scheduling, dependencies, and retries.
+OS Foundry
+Built with proven and stable open source components.
+Manage your data estate under one platform
+Explore Integrations
+Data & AI Observability
+Monitor, detect, and resolve data and AI issues with end-to-end observability across pipelines.
+Explore
+Data Observability
+Data Quality Policies
+Set rules once and enforce them automatically across every data asset.
+Data Reconciliation
+Catch and fix data mismatches across data systems upstream/ downstream.
+Anomaly Detection
+Surface statistical outliers in production pipelines before they become incidents.
+Data Profiling
+Understand data freshness, completeness, and distribution without writing queries.
+Alerts & Notifications
+Get instant alerts with enough context to act, not just react.
+Data Lineage
+Trace end to end data flow across the entire pipeline.
+Use Cases
+From data quality to incident response—keep every pipeline trustworthy at scale.
+AI Observability
+Agent & LLM Tracing
+End-to-end traces across prompts, models, retrieval, and tools.
+Prompt & Evaluation Management
+Version, evaluate, and optimize prompts before they ship.
+AI Guardrails & Governance
+PII controls, RBAC, audit trails, and policy enforcement for production AI.
+Prod Monitoring & Dataset Flywheel
+Continuously score production AI and turn failures into stronger test coverage.
+Hadoop Observability
+End to End visibilty
+See clusters, jobs, queues, users, and cost in one place.
+Faster RCA
+Find issues faster across infrastructure, services, and jobs.
+AI Powered Optimization
+Reduce waste and improve performance on existing infrastructure.
+Yarn Optimization
+Reclaim capacity, boost throughput, and reduce queue pressure.
+Guided Automation
+Turn repeat issues into guided, repeatable actions.
+Cost Visibility
+Connect LLMs to distributed enterprise data with governed, unified control.
+Use Cases
+From firefighting to rising cost—see how you can solve your specific challenge.
+Agentic Data Engineering
+Build, orchestrate, and run data pipelines with intelligent agents that automate the entire engineering workflow.
+Explore ADE
+CAPABILITIES
+AI Pipelines
+Design and run autonomous HITL workflows orchestrated by multi-agent AI systems.
+Federated Queries
+Gain insights through intuitive visualizations of data and agent activity.
+Pipeline Orchestration
+Connect LLMs to distributed enterprise data with governed, unified control.
+Running Jobs
+Enable data and AI teams to act on shared context without switching tools.
+Use Cases
+Automate the full data engineering lifecycle with intelligent agents that build, run, and maintain your pipelines.
+Explore Use Cases
+Data Warehousing
+Query your lakehouse in-place with Velox-accelerated performance. 10x faster than traditional warehouses.
+Explore Data Warehousing
+CAPABILITIES
+Unified Analytical Layer
+One execution surface across all enterprise data.
+Compute Where Data Lives
+Push execution to the data, not the other way around.
+Distributed Execution
+Run across cloud, on-prem, and edge seamlessly.
+Open Data Architecture
+Iceberg, Delta, Hudi, Parquet—no lock-in.
+Centralized Governance
+One policy model across every format and engine.
+AI-Native Applications
+Power copilots and autonomous apps on governed data.
+Agentic Runtime
+Distributed training, high-throughput inference, and GPU notebooks—everything you need for production AI.
+Explore
+CAPABILITIES
+Unified Execution Runtime
+One operational layer for agents in any framework.
+Centralized Governance
+Identity-aware policies across every agent and tool.
+Sandboxed Execution
+Isolated runtimes with policy-aware boundaries.
+Scalable Deployment
+Cloud, on-prem, and hybrid without re-platforming.
+Agent Frameworks
+LangGraph, CrewAI, AutoGen, OpenAI SDK, and more.
+Autonomous Applications
+Copilots, agents, and multi-agent systems on governed data.
+Agentic Data Management
+Build, deploy, and manage intelligent agents to automate and optimize data operations.
+Explore ADM
+CAPABILITIES
+Agentic Workflows
+Design and run autonomous HITL workflows orchestrated by multi-agent AI systems.
+Visualization
+Gain insights through intuitive visualizations of data and agent activity.
+MCP-DC
+Connect LLMs to distributed enterprise data with governed, unified control.
+Team Collaboration
+Enable data and AI teams to act on shared context without switching tools.
+Agent Validation
+Ensure agent accuracy and reliability with built-in validation.
+Agents
+Data Quality
+Continuously monitor and improve data accuracy and reliability.
+Data Pipeline
+Automate pipeline creation, monitoring, and optimization workflows.
+Data Catalog
+Organize and discover data assets with intelligent cataloging.
+Data Reconciliation
+Detect and resolve data inconsistencies across systems.
+Incident Management
+Identify, alert, and resolve data incidents in real time.
+Use Cases
+From pipeline automation to incident response—deploy intelligent agents that keep data operations running themselves.
+Explore Use Cases
+Open Data Platform
+An open-source data platform for Hadoop modernization, flexibility and control.
+Explore
+Hadoop Observability
+AI-powered observability and optimization for Hadoop and big data environments.
+Explore
+CAPABILITIES
+Open Source Foundation
+Build on open-source Hadoop with more flexibility and control.
+Flexible Deployment
+Run on-prem, in the cloud, in hybrid environments, or on Kubernetes.
+Phased Migration
+Modernize with in-place, sidecar, or forklift migration paths.
+Vendor Indepedence
+Reduce lock-in and take control of your platform direction.
+Curated Open Stack
+Run a validated, production-ready open stack from storage to data science.
+Spark Acceleration
+Improve Spark performance with Gluten + Velox support.
+Use Cases
+From modernizing legacy Hadoop to migrating off Cloudera—see how you can solve your specific challenge.
+CAPABILITIES
+End to End visibilty
+See clusters, jobs, queues, users, and cost in one place.
+Faster RCA
+Find issues faster across infrastructure, services, and jobs.
+AI Powered Optimization
+Reduce waste and improve performance on existing infrastructure.
+Yarn Optimization
+Reclaim capacity, boost throughput, and reduce queue pressure.
+Guided Automation
+Turn repeat issues into guided, repeatable actions.
+Cost Visibility
+Connect LLMs to distributed enterprise data with governed, unified control.
+Use Cases
+From firefighting to rising cost—see how you can solve your specific challenge.
+Use Cases
+From modernizing legacy Hadoop to migrating off Cloudera—see how you can solve your specific challenge.
+Explore Use Cases
+Products
+See ADM in Action
+Experience how ADM automates data workflows and improves operational efficiency.
+Take Product Tour
+Industries
+Browse solutions to help you solve the
+complex business challenges unique to
+your industry.
+Financial Services
+Ensure data reliability, compliance, and risk visibility.
+Consumer Packaged Goods(CPG)
+Optimize supply chains with trusted data insights.
+Manufacturing
+Improve efficiency with real-time data monitoring.
+Retail
+Enhance experiences with accurate, timely data.
+Life Sciences
+Ensure data integrity across research workflows.
+Insurance
+Improve risk and claims with reliable data.
+The Acceldata Difference for Financial Services
+"With Acceldata, we can see patterns in our data that we didn't have the time or ability to see before so we can identify risk earlier and stop problems before they become bigger problems."
+‍
+— SVP, Consumer Data Products, Top National Consumer Bank
+4+ hrs → 15 min
+to validate critical lending data
+Learn More
+The Acceldata Difference for Consumer Packaged Goods
+"Automated SQL generation could take us from about 20 data quality rules a month to 100 or 200; shortening turnaround times and reducing our dependence on technical teams."‍
+— Product Manager, World's Largest Food and Beverage Company
+30+
+enterprise data products with unified health visibility
+Learn More
+The Acceldata Difference for Manufacturing
+"FP&A and Supply Chain have greater visibility into forecast scenarios with integrated Salesforce data. This allows Data SMEs to focus on supporting growing business needs instead of firefighting issues."
+‍
+— VP of AI and Data Analytics, Global Manufacturing Provider
+20% → 90%
+‍
+sales forecast confidence score
+Learn More
+The Acceldata Difference for Financial Services
+"With Acceldata, we can see patterns in our data that we didn't have the time or ability to see before so we can identify risk earlier and stop problems before they become bigger problems."
+‍
+— SVP, Consumer Data Products, Top National Consumer Bank
+4+ hrs → 15 min
+to validate critical lending data
+Learn More
+The Acceldata Difference for Life Sciences
+"As we continue to scale our R&D domains, Acceldata's consistent baseline quality metrics has helped us certify data products sooner and give agentic AI pipelines faster access to trusted, governed data."
+‍
+— Enterprise Data Governance & Global MDM Lead, Top Global Biopharma Company
+36 mos → 12 mos
+to clinical candidate selection
+Learn More
+The Acceldata Difference for Financial Services
+"With Acceldata, we can see patterns in our data that we didn't have the time or ability to see before so we can identify risk earlier and stop problems before they become bigger problems."
+‍
+— SVP, Consumer Data Products, Top National Consumer Bank
+4+ hrs → 15 min
+to validate critical lending data
+Learn More
+Resources
+Browse materials to help you access the tools, guides, and insights essential to your workflows.
+Acceldata’s ODP Spark with Gluten Velox
+Experience how ADM automates data workflows and improves operational efficiency.
+Download Whitepaper
+New
+Resource Library
+Access guides, tools, and insights for data operations.
+Customer Support
+Get help and resolve issues with expert support.
+Blog
+Read insights, trends, and updates on data and AI.
+Demos
+Explore product capabilities through interactive demos.
+Open Source
+Discover open source tools and community contributions.
+Documentation
+Access technical docs, guides, and product references.
+Trust Center
+Review security, compliance, and data protection practices.
+Customer Stories
+See how customers succeed with Acceldata solutions.
+ROI Calculator
+Estimate value and cost savings from data observability.
+Acceldata Named a Leader in the 2026 ISG Buyers Guide™ for Data Quality and Data Observability
+Access Report
+New
+Company
+Learn about our mission, leadership, and vision driving modern data operations forward.
+Acceldata Named to Forbes List of America’s Best Startup Employers
+Continued recognition validates commitment to inclusive culture and AI-driven innovation
+Read the article
+About us
+Learn about our mission, vision, and company journey.
+Leadership
+Meet the leaders driving innovation and strategy.
+Why Acceldata
+Discover what sets our platform and approach apart.
+Customer Stories
+See how customers succeed with our data solutions.
+Newsroom
+Read the latest company news and announcements.
+Partners
+Explore our partner ecosystem and collaborations.
+Events
+Join events, webinars, and industry sessions.
+Podcasts
+Listen to expert conversations on data and AI.
+Analyst Corner
+Access analyst insights and industry perspectives.
+Careers
+Explore opportunities and grow your career with us.
+Contact us
+Get in touch with our team for support or inquiries.
+Pricing
+Explore pricing options for our products and solutions.
+Gartner® Report: Govern AI Data Sovereignty
+Gartner® explains why residency alone no longer adds up to sovereignty, and what control looks like now. Get the report.
+Access Report
+New
+Products
+Industry
+Resources
+Company
+Back
+Platform Overview
+Data & AI Observability
+Agentic Data Management
+Agentic Data Engineering
+Data Warehousing
+Data Science
+Data Platform Modernization
+Back
+Industries
+Browse solutions to help you solve the
+complex business challenges unique to
+your industry.
+Explore Case Studies
+Financial Services
+Ensure data reliability, compliance, and risk visibility.
+Consumer Packaged Goods(CPG)
+Optimize supply chains with trusted data insights.
+Manufacturing
+Improve efficiency with real-time data monitoring.
+Retail
+Enhance experiences with accurate, timely data.
+Life Sciences
+Ensure data integrity across research workflows.
+Insurance
+Improve risk and claims with reliable data.
+The Acceldata Difference for Financial Services
+"With Acceldata, we can see patterns in our data that we didn't have the time or ability to see before so we can identify risk earlier and stop problems before they become bigger problems."
+‍
+— SVP, Consumer Data Products, Top National Consumer Bank
+4+ hrs → 15 min
+to validate critical lending data
+Learn More
+Back
+Resources
+Browse materials to help you access the tools, guides, and insights essential to your workflows.
+Acceldata’s ODP Spark with Gluten Velox
+Experience how ADM automates data workflows and improves operational efficiency.
+Download Whitepaper
+New
+Resource Library
+Access guides, tools, and insights for data operations.
+Customer Support
+Get help and resolve issues with expert support.
+Blog
+Read insights, trends, and updates on data and AI.
+Demos
+Explore product capabilities through interactive demos.
+Open Source
+Discover open source tools and community contributions.
+Documentation
+Access technical docs, guides, and product references.
+Trust Center
+Review security, compliance, and data protection practices.
+Customer Stories
+See how customers succeed with Acceldata solutions.
+ROI Calculator
+Estimate value and cost savings from data observability.
+Acceldata Named a Leader in the 2026 ISG Buyers Guide™ for Data Quality and Data Observability
+Access Report
+New
+Back
+Company
+Learn about our mission, leadership, and vision driving modern data operations forward.
+Acceldata Named to Forbes List of America’s Best Startup Employers
+Continued recognition validates commitment to inclusive culture and AI-driven innovation
+Read the article
+About us
+Learn about our mission, vision, and company journey.
+Leadership
+Meet the leaders driving innovation and strategy.
+Why Acceldata
+Discover what sets our platform and approach apart.
+Customer Stories
+See how customers succeed with our data solutions.
+Newsroom
+Read the latest company news and announcements.
+Partners
+Explore our partner ecosystem and collaborations.
+Events
+Join events, webinars, and industry sessions.
+Podcasts
+Listen to expert conversations on data and AI.
+Analyst Corner
+Access analyst insights and industry perspectives.
+Careers
+Explore opportunities and grow your career with us.
+Contact us
+Get in touch with our team for support or inquiries.
+Pricing
+Explore pricing options for our products and solutions.
+Gartner® Report: Govern AI Data Sovereignty
+Gartner® explains why residency alone no longer adds up to sovereignty, and what control looks like now. Get the report.
+Access Report
+New
+Back
+Platform Overview
+Everything you need to build, govern, and scale data and AI workloads—one unified platform.
+xLake Architecture
+CAPABILITIES
+xLake Architecture
+Build and run intelligent data and AI pipelines at scale.
+xObserve
+Observe cloud, hybrid and on-premise data.
+xReasoning
+A reasoning engine that understands your data estate continuously.
+xGovern
+Discover and manage data assets through a central catalog.
+xRoute
+Automate workflows with scheduling, dependencies, and retries.
+OS Foundry
+Built with proven and stable open source components.
+Manage your data estate under one platform
+Explore Integrations
+Back
+Data & AI Observability
+Monitor, detect, and resolve data and AI issues with end-to-end observability across pipelines.
+Explore
+Data Observability
+Data Quality Policies
+Set rules once and enforce them automatically across every data asset.
+Data Reconciliation
+Catch and fix data mismatches across data systems upstream/ downstream.
+Anomaly Detection
+Surface statistical outliers in production pipelines before they become incidents.
+Data Profiling
+Understand data freshness, completeness, and distribution without writing queries.
+Alerts & Notifications
+Get instant alerts with enough context to act, not just react.
+Data Lineage
+Trace end to end data flow across the entire pipeline.
+Use Cases
+From data quality to incident response—keep every pipeline trustworthy at scale.
+AI Observability
+Agent & LLM Tracing
+End-to-end traces across prompts, models, retrieval, and tools.
+Prompt & Evaluation Management
+Version, evaluate, and optimize prompts before they ship.
+AI Guardrails & Governance
+PII controls, RBAC, audit trails, and policy enforcement for production AI.
+Prod Monitoring & Dataset Flywheel
+Continuously score production AI and turn failures into stronger test coverage.
+Hadoop Observability
+End to End visibilty
+See clusters, jobs, queues, users, and cost in one place.
+Faster RCA
+Find issues faster across infrastructure, services, and jobs.
+AI Powered Optimization
+Reduce waste and improve performance on existing infrastructure.
+Yarn Optimization
+Reclaim capacity, boost throughput, and reduce queue pressure.
+Guided Automation
+Turn repeat issues into guided, repeatable actions.
+Cost Visibility
+Connect LLMs to distributed enterprise data with governed, unified control.
+Use Cases
+From firefighting to rising cost—see how you can solve your specific challenge.
+Back
+Agentic Data Management
+Build, deploy, and manage intelligent agents to automate and optimize data operations.
+Explore ADM
+CAPABILITIES
+Agentic Workflows
+Design and run autonomous HITL workflows orchestrated by multi-agent AI systems.
+Visualization
+Gain insights through intuitive visualizations of data and agent activity.
+MCP-DC
+Connect LLMs to distributed enterprise data with governed, unified control.
+Team Collaboration
+Enable data and AI teams to act on shared context without switching tools.
+Agent Validation
+Ensure agent accuracy and reliability with built-in validation.
+Agents
+Data Quality
+Continuously monitor and improve data accuracy and reliability.
+Data Pipeline
+Automate pipeline creation, monitoring, and optimization workflows.
+Data Catalog
+Organize and discover data assets with intelligent cataloging.
+Data Reconciliation
+Detect and resolve data inconsistencies across systems.
+Incident Management
+Identify, alert, and resolve data incidents in real time.
+Use Cases
+From pipeline automation to incident response—deploy intelligent agents that keep data operations running themselves.
+Explore Use Cases
+Back
+Agentic Data Engineering
+Build, orchestrate, and run data pipelines with intelligent agents that automate the entire engineering workflow.
+Explore ADE
+CAPABILITIES
+AI Pipelines
+Design and run autonomous HITL workflows orchestrated by multi-agent AI systems.
+Federated Queries
+Gain insights through intuitive visualizations of data and agent activity.
+Pipeline Orchestration
+Connect LLMs to distributed enterprise data with governed, unified control.
+Running Jobs
+Enable data and AI teams to act on shared context without switching tools.
+Use Cases
+Automate the full data engineering lifecycle with intelligent agents that build, run, and maintain your pipelines.
+Explore Use Cases
+Back
+Data Warehousing
+Query your lakehouse in-place with Velox-accelerated performance. 10x faster than traditional warehouses.
+Explore Data Warehousing
+CAPABILITIES
+Unified Analytical Layer
+One execution surface across all enterprise data.
+Compute Where Data Lives
+Push execution to the data, not the other way around.
+Distributed Execution
+Run across cloud, on-prem, and edge seamlessly.
+Open Data Architecture
+Iceberg, Delta, Hudi, Parquet—no lock-in.
+Centralized Governance
+One policy model across every format and engine.
+AI-Native Applications
+Power copilots and autonomous apps on governed data.
+Back
+Agentic Runtime
+Distributed training, high-throughput inference, and GPU notebooks—everything you need for production AI.
+Explore
+CAPABILITIES
+Unified Execution Runtime
+One operational layer for agents in any framework.
+Centralized Governance
+Identity-aware policies across every agent and tool.
+Sandboxed Execution
+Isolated runtimes with policy-aware boundaries.
+Scalable Deployment
+Cloud, on-prem, and hybrid without re-platforming.
+Agent Frameworks
+LangGraph, CrewAI, AutoGen, OpenAI SDK, and more.
+Autonomous Applications
+Copilots, agents, and multi-agent systems on governed data.
+Back
+Open Data Platform
+An open-source data platform for Hadoop modernization, flexibility and control.
+Explore
+Hadoop Observability
+AI-powered observability and optimization for Hadoop and big data environments.
+Explore
+CAPABILITIES
+Open Source Foundation
+Build on open-source Hadoop with more flexibility and control.
+Flexible Deployment
+Run on-prem, in the cloud, in hybrid environments, or on Kubernetes.
+Phased Migration
+Modernize with in-place, sidecar, or forklift migration paths.
+Vendor Indepedence
+Reduce lock-in and take control of your platform direction.
+Curated Open Stack
+Run a validated, production-ready open stack from storage to data science.
+Spark Acceleration
+Improve Spark performance with Gluten + Velox support.
+Use Cases
+From modernizing legacy Hadoop to migrating off Cloudera—see how you can solve your specific challenge.
+CAPABILITIES
+End to End visibilty
+See clusters, jobs, queues, users, and cost in one place.
+Faster RCA
+Find issues faster across infrastructure, services, and jobs.
+AI Powered Optimization
+Reduce waste and improve performance on existing infrastructure.
+Yarn Optimization
+Reclaim capacity, boost throughput, and reduce queue pressure.
+Guided Automation
+Turn repeat issues into guided, repeatable actions.
+Cost Visibility
+Connect LLMs to distributed enterprise data with governed, unified control.
+Use Cases
+From firefighting to rising cost—see how you can solve your specific challenge.
+Use Cases
+From modernizing legacy Hadoop to migrating off Cloudera—see how you can solve your specific challenge.
+Explore Use Cases
+Accelerating Apache Spark With Gluten and Velox for Big Data at Scale
+October 28, 2025
+Table of Contents
+Text Link
+Author
+Senthil Kumar Balaguru
+Senior Staff Engineer, Acceldata
+Executive Summary
+As organizations process ever-growing data volumes, the demand for
+faster insights
+is relentless. Apache Spark has become the de facto standard for distributed analytics, but its
+row-based execution model
+often becomes a performance bottleneck at scale.
+Acceldata’s ODP Spark with Gluten + Velox
+delivers a breakthrough by combining:
+Gluten
+Velox
+Key performance gains
+on TPC-DS 100 GB benchmarks:
+✅ 1–3× faster query execution
+✅ 20–30 % fewer CPU cycles per row
+✅ 15–20 % lower memory allocation pressure
+✅ Reduced shuffle and I/O overhead
+‍
+Quantified ROI Example
+(1000-core Spark cluster)
+Metric
+Without Gluten
+With Gluten
+Annual Savings
+Compute hours/day
+24,000
+12,000–16,000
+$150K–$300K (AWS EC2 rates)
+Failed jobs due to
+OOM
+5–10%
+2–3%
+$50K–$100K (engineering time + re-runs)
+Time-to-insight
+4 hours
+1.5–2 hours
+Intangible (faster decisions)
+Infrastructure scaling needs
+Year 2
+Year 3–4
+$500K–$1M (deferred CapEx)
+And the best part? These improvements require
+no changes to your existing Spark applications
+.
+The Problem: Spark’s Row-Based Execution
+Traditional Spark processes data
+one row at a time
+inside the JVM. While flexible, this model introduces:
+High function call overhead
+JVM GC pressure from frequent object creation
+Poor CPU cache utilization
+Limited opportunities for SIMD/vectorization
+This results in suboptimal performance for analytical workloads such as aggregations, joins, and window functions on large datasets.
+Could Spark overhead be hiding a larger cost problem?
+Review where performance bottlenecks and resource waste are hard to track.
+Get the Hadoop Checklist
+×
+Free checklist
+The Hadoop Observability Budget Drain Checklist
+Enter your email and we'll open it right away.
+✓
+You're all set.
+The checklist should have opened in a new tab. If it didn't, use the link below.
+Open the checklist
+The Solution: Vectorized Execution with Gluten + Velox
+Vectorized execution processes data in
+columnar batches
+rather than rows, unlocking:
+SIMD (Single Instruction, Multiple Data) acceleration
+Improved CPU cache locality
+Reduced function call overhead
+Native (C++) execution performance
+‍
+Gluten Framework
+Gluten acts as a
+bridge between Spark and native engines
+, replacing parts of Spark’s physical plan while maintaining full API compatibility.
+Highlights:
+Catalyst integration for rule-based plan transformation
+Extensible backend support (Velox, ClickHouse, Arrow)
+Apache Arrow-based zero-copy columnar data exchange
+‍
+Velox Execution Engine
+Velox is the native vectorized runtime originally developed by Meta for Presto. It provides:
+Columnar batch processing (1024–4096 rows per batch)
+SIMD-enabled expression evaluation and subexpression elimination
+NUMA-aware memory management
+Vectorized operators for joins, aggregates, and window functions
+‍
+Could vectorized Spark make your queries run faster?
+See the Gluten + Velox architecture and benchmark results behind faster joins and aggregations.
+Get My Spark Performance Whitepaper
+Benchmark Results: TPC-DS on 100 GB
+Query Type
+Avg Speedup
+Peak Improvement
+Key Benefit
+Advanced Analytics
+1.46×
+3.72× (Q93)
+Complex window functions
+Aggregation-Heavy
+1.23×
+1.92× (Q5)
+Vectorized aggregation
+Join-Intensive
+1.21×
+1.87× (Q29)
+Columnar hash joins
+Window Functions
+1.27×
+2.19× (Q51)
+SIMD string operations
+‍
+Resource Utilization Gains
+:
+CPU:
+20–30 % fewer cycles per row; better instruction cache hit rate
+Memory:
+15–20 % lower allocation pressure; reduced JVM GC
+I/O:
+better predicate pushdown, improved compression, lower shuffle volume
+Implementation Guide
+Cluster & Storage Requirements
+Native Velox libraries deployed on all executors
+glibc ≥ 2.28, libstdc++ ≥ 11.2
+Parquet/ORC columnar storage formats
+Modern CPUs with SIMD support
+‍
+Key Spark Configuration
+These settings are ideal for
+TPC-DS style OLAP workloads
+on multi-socket servers.
+Real-World ROI Example
+Metric
+Without Gluten
+With Gluten Velox
+Annual Savings
+Compute hours/day
+24 000
+12 000–16 000
+$150 K–$300 K
+OOM
+failure rate
+5–10 %
+2–3 %
+$50 K–$100 K
+Time-to-insight
+4 h
+1.5–2 h
+Intangible
+Infra scaling needs
+Year 2
+Year 3–4
+$500 K–$1 M
+‍
+Tuning Velox for Peak Performance
+Vector batch size
+tuned to CPU L1 cache for better locality
+Memory pools
+adjusted for OLAP vs streaming workloads
+NUMA awareness
+enabled to reduce cross-socket memory access
+Built-in
+monitoring scripts
+for perf counters, memory usage, and Spark executor stats
+‍
+Deployment & Compatibility
+No application code changes needed — unsupported queries fall back to JVM.
+Best performance on Parquet; ORC partially supported; JSON/CSV may fall back.
+Structured Streaming not yet supported.
+‍
+Monitoring tips:
+Spark UI →
+SQL Plan Tab
+: look for operators like
+VeloxHashAggregateExec
+,
+VeloxProjectExec
+Stage & task metrics show distinctive CPU and memory patterns for native execution
+‍
+Roadmap
+Gluten + Velox is evolving rapidly:
+Broader SQL function coverage
+Streaming support under development
+GPU acceleration integration
+Advanced compression & query compilation optimizations
+Deep Iceberg, Delta Lake, and Hudi support
+‍
+Conclusion
+Acceldata ODP Spark with Gluten Velox
+marks a new era of
+vectorized, native execution
+for Spark. Enterprises can expect:
+1–3× performance improvements
+on analytical queries
+Significant infrastructure savings
+Better CPU, memory, and I/O efficiency
+No application code rewrites
+Gluten/Velox is production-ready today for OLAP workloads and is rapidly expanding its capabilities — positioning itself as the
+next-generation execution engine
+for Spark analytics.
+Our whitepaper,
+Download the full whitepaper here
+, provides an in-depth explanation of how our Spark engine is powered by Gluten + Velox and the tangible benefits it delivers for our customers.
+‍
+References
+Apache Spark Official Documentation
+Gluten Project Repository
+Velox Library Documentation
+TPC-DS Benchmark Specification
+Increase Spark Performance with Intel CPUs and Gluten
+Velox: Meta's Unified Execution Engine
+‍
+Explore ODP
+Download Whitepaper
+NEW GARTNER® REPORT
+Emerging Market Quadrant for AI FinOps Tools
+See why Acceldata is named a Pace Setter.
+Get the Report
+About Author
+Senthil Kumar Balaguru
+Similar posts
+Somjit Chatterjee
+Acceldata Pulse 4.2.0 is now available
+December 7, 2026
+10 Min Read
+Venkataraman Mahalingam
+Best Databricks Competitors & Alternatives in 2027
+December 4, 2026
+10 Min Read
+Venkataraman Mahalingam
+Best LangSmith Alternatives in 2027: Open-Source vs Hosted LLM Eval Stacks
+December 3, 2026
+10 Min Read
+Platform
+Platform Overview
+xLake Architecture
+xObserve
+xReasoning
+xGovern
+xRoute
+OS Foundry
+Integrations
+Products
+Data & AI Observability
+Agentic Data Engineering
+Cost Optimization
+Data Warehousing
+Agentic Runtime
+Agentic Data Management
+Data Platform Modernization
+Agents
+Data Quality
+Data Lineage
+Data Profiling
+Data Pipeline Health
+Compare Acceldata
+Acceldata vs Cloudera
+Acceldata vs Monte Carlo Data
+Acceldata vs Bigeye
+Acceldata vs DQ Labs
+Acceldata vs Anomalo
+Acceldata vs Slingshot
+Acceldata + Collibra
+By Industry
+Financial Services
+Manufacturing
+Consumer Packaged Goods(CPG)
+Retail
+Life Sciences
+Insurance
+By Data Platform
+Snowflake
+Databricks
+AWS
+Hadoop
+GCP
+Azure
+By Data Platform
+Snowflake
+Databricks
+AWS
+Hadoop
+GCP
+Azure
+By Persona
+Data Engineer
+Data Executive
+Platform Engineer
+Database Admin
+FinOps
+By Initiative
+Data Quality & Reliability
+Data Reconciliation
+FinOps/Cost Management
+AI & LLM
+Resources
+Resource Library
+Blog
+Demos
+Documentation
+Customer Stories
+Customer Support
+Open Source
+Trust Center
+ROI Calculator
+Data Articles
+Company
+About us
+Why Acceldata
+Customer Stories
+Newsroom
+Partners
+Events
+Analyst Corner
+Careers
+Open Interview Process
+Contact Us
+in
+Data & AI Platform for the Autonomous Enterprise
+Copyright © Acceldata 2026. All rights reserved.
+Privacy Policy
+Cookies
+Your Privacy Choices
+SaaS Terms
+Terms of use
+Bug Bounty

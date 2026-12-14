@@ -1,0 +1,422 @@
+URL: https://community.databricks.com/t5/data-engineering/inconsistent-decimal-comparison-behavior-between-sql-warehouse/td-p/122378
+Scaricata: 2026-12-14 09:56 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Inconsistent Decimal Comparison Behavior Between S... - Databricks Community - 122378
+registration-reminder-modal
+Learning & Certification
+Certifications
+Learning Paths
+Databricks Product Tours
+Get Started Guides
+Free Instructor-Led Training
+Discussions
+Databricks Platform Discussions
+Administration & Architecture
+Data Engineering
+Data Governance
+Generative AI
+Machine Learning
+Warehousing & Analytics
+Community Discussions
+Certifications
+Training offerings
+Get Started Discussions
+Databricks Free Edition Help
+Resources
+Get Started Resources
+Announcements
+Community Articles
+Databricks TV
+Learning Events
+MVP Articles
+Product Platform Updates
+Support FAQs
+Technical Blog
+Community Events
+BrickTalks TV
+Lakebase Hub
+Lakebase Articles
+Lakebase Blogs
+Lakebase Discussions
+Groups
+Databricks Academy Learners
+Databricks Academy Learners
+Forum
+Regional and Interest Groups
+Private Groups
+Databricks Asia Pacific Community
+India Partner Ecosystem
+India Partner Sellers
+Partner Champions India
+Partner Community
+Community Cove
+Databricks Community Champions
+Khoros Community Forums Support (Not for Databricks Product Questions)
+Databricks Community Code of Conduct
+DAIS 2026
+Genie Hub
+Register to join the community
+Databricks Community
+Learning & Certification
+Certifications
+Learning Paths
+Databricks Product Tours
+Get Started Guides
+Free Instructor-Led Training
+Register to join the community
+Discussions
+Databricks Platform Discussions
+Administration & Architecture
+Data Engineering
+Data Governance
+Generative AI
+Machine Learning
+Databricks Platform Discussions
+Warehousing & Analytics
+Community Discussions
+Certifications
+Training offerings
+Get Started Discussions
+Databricks Free Edition Help
+Register to join the community
+Resources
+Lakebase Hub
+Lakebase Articles
+Lakebase Blogs
+Lakebase Discussions
+Get Started Resources
+Announcements
+Community Articles
+Databricks TV
+Learning Events
+MVP Articles
+Product Platform Updates
+Support FAQs
+Technical Blog
+Community Events
+BrickTalks TV
+Register to join the community
+Groups
+Databricks Academy Learners
+Databricks Academy Learners
+Forum
+Private Groups
+Databricks Asia Pacific Community
+India Partner Ecosystem
+India Partner Sellers
+Partner Champions India
+Regional and Interest Groups
+Partner Community
+Register to join the community
+Community Cove
+Databricks Community Champions
+Khoros Community Forums Support (Not for Databricks Product Questions)
+Databricks Community Code of Conduct
+DAIS 2026
+Register to join the community
+Genie Hub
+cancel
+Turn on suggestions
+Auto-suggest helps you quickly narrow down your search results by suggesting possible matches as you type.
+Showing results for
+Search instead for
+Did you mean:
+Help
+Login/
+Register
+Data Engineering
+Join discussions on data engineering best practices, architectures, and optimization strategies within the Databricks Community. Exchange insights and solutions with fellow data engineers.
+All community
+This category
+This board
+Knowledge base
+Users
+Products
+cancel
+Turn on suggestions
+Auto-suggest helps you quickly narrow down your search results by suggesting possible matches as you type.
+Showing results for
+Search instead for
+Did you mean:
+Databricks Community
+Data Engineering
+Inconsistent Decimal Comparison Behavior Between S...
+Options
+Subscribe to RSS Feed
+Mark Topic as New
+Mark Topic as Read
+Float this Topic for Current User
+Bookmark
+Subscribe
+Mute
+Printer Friendly Page
+Inconsistent Decimal Comparison Behavior Between SQL Warehouse (Photon) and Spark Clusters
+maarko
+New Contributor II
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎06-20-2025
+09:46 AM
+- edited
+‎06-20-2025
+09:55 AM
+I'm seeing non-deterministic behavior when running the same query in SQL Warehouse (Photon) vs. interactive/job clusters (non-Photon), specifically involving a LEFT OUTER JOIN and a DECIMAL comparison in a WHERE clause.
+I have two views:
+View A: contains COL1 → DECIMAL(21,5)
+View B: contains COL2 → DECIMAL(38,6)
+I’m joining them on two keys and comparing the decimal values in a filter:
+sql
+SELECT
+...
+FROM
+A
+LEFT
+OUTER
+JOIN
+B
+ON
+A.key1
+=
+B.key1
+AND
+A.key2
+=
+B.key2
+WHERE
+A.COL1
+!=
+B.COL2
+Unexpected Behavior
+When I run this in
+SQL Warehouse (Photon)
+: I get a consistent and correct result.
+When I run the exact same query in a
+non-Photon interactive or job cluster
+:
+I get
+inconsistent results across runs
+The output row count changes on each run
+When I
+narrow the filter to a specific key
+, e.g., EAN_CODE = '1234567890', the result is correct — but on the full dataset, results are wrong or unstable
+What I’ve Tried
+Casting both columns to the same type
+:
+sql
+WHERE
+CAST
+(A.COL1
+AS
+DECIMAL
+(
+38
+,
+6
+))
+!=
+CAST
+(B.COL2
+AS
+DECIMAL
+(
+38
+,
+6
+))
+→ Still inconsistent
+Comparing as strings
+:
+sql
+WHERE
+CAST
+(A.COL1
+AS
+STRING)
+!=
+CAST
+(B.COL2
+AS
+STRING)
+→ Still inconsistent
+Checked intermediate output (before WHERE filter)
+:
+Joins return expected row count consistently
+The issue starts only
+when COL1 != COL2 filter is applied
+Tried limiting to one EAN_CODE
+:
+Correct behavior with expected results
+Problem only occurs with full data volume
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+All forum topics
+Previous Topic
+Next Topic
+1 REPLY
+1
+lingareddy_Alva
+Esteemed Contributor
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎06-22-2025
+09:39 AM
+- edited
+‎06-22-2025
+09:39 AM
+Hi
+@maarko
+This is a fascinating issue that points to several potential causes related to differences between
+Photon and standard Spark execution engines, particularly around decimal handling and parallelism.
+Root Causes
+1. Decimal Precision and Scale Handling
+The different decimal types (21,5) vs (38,6) can cause implicit conversions that behave differently between Photon and standard Spark. Even after explicit casting, the underlying comparison logic may differ.
+2. Parallel Execution Non-Determinism
+Non-Photon clusters use standard Spark's parallel execution, which can introduce non-deterministic behavior when:
+- Hash-based operations encounter hash collisions
+- Floating-point arithmetic operations are reordered
+- Memory pressure causes different execution paths
+3. NULL Handling in LEFT OUTER JOIN
+With LEFT OUTER JOIN, B.COL2 can be NULL for unmatched rows.
+The comparison A.COL1 != B.COL2 behaves differently when NULLs are involved, and this handling might differ between engines.
+Recommended Solutions
+Solution 1: Explicit NULL Handling
+Solution 2: Use COALESCE for Consistent Comparison
+Solution 3: Deterministic Ordering
+Solution 4: Repartition for Consistency
+LR
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Post Reply
+Preview
+Exit Preview
+never-displayed
+Additional options
+Associated Products
+You do not have permission to remove this product association.
+Announcements
+Love our content but not a Community member yet? Join for a chance to win Databricks swag!
+419
+Views
+1
+replies
+9
+kudos
+on Thursday
+🌟 Community Pulse: Your Weekly Roundup! November 30 – December 06, 2026
+267
+Views
+0
+replies
+1
+kudos
+on Wednesday
+🏆 We're nominated! Help Databricks Community win Customer Support Community of the Year!
+295
+Views
+0
+replies
+3
+kudos
+on Tuesday
+Databricks Community Champion - November 2026 - Sai Saran
+638
+Views
+7
+replies
+7
+kudos
+on Tuesday
+Solution Accelerator Series | Digital Pathology Image Analysis
+205
+Views
+0
+replies
+1
+kudos
+on Tuesday
+Related Content
+Databricks Unity Catalog Foreign Catalog – Timezone Mismatch with AWS RDS PostgreSQL Affecting Query
+in
+Data Engineering
+10-24-2026
+ANALYZE TABLE ... COMPUTE STATISTICS FOR ALL COLUMNS silently does not update column stats on DBR 15
+in
+Data Engineering
+06-08-2026
+Auto Loader with ignoreMissingFiles and useManagedFileEvents fails on Classic Compute
+in
+Data Engineering
+04-15-2026
+Ethical Data Governance
+in
+Generative AI
+03-26-2026
+Product
+Expand View
+Collapse View
+Platform Overview
+Pricing
+Open Source Tech
+Try Databricks
+Demo
+Learn & Support
+Expand View
+Collapse View
+Documentation
+Glossary
+Training & Certification
+Help Center
+Legal
+Online Community
+Solutions
+Expand View
+Collapse View
+By Industries
+Professional Services
+Company
+Expand View
+Collapse View
+Company
+About Us
+Careers at Databricks
+Diversity and Inclusion
+Company Blog
+Contact Us
+See Careers
+at Databricks
+Databricks Inc.
+160 Spear Street, 13th Floor
+San Francisco, CA 94105
+1-866-330-0121
+© Databricks 2026. All rights reserved.
+Apache, Apache Spark, Spark and the Spark logo are trademarks of the Apache Software Foundation.
+Privacy Notice
+|
+Terms of Use
+|
+Your Privacy Choices
+|
+Your California Privacy Rights
