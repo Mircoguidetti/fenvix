@@ -1,0 +1,13 @@
+B) Cluster da 50 host: spesa ferro annua = 300000 $
+   basso: 5.0 host liberati, 30000 $/anno di risparmio, a noi 7500 $/anno = 150 $/host
+   medio: 10.0 host liberati, 60000 $/anno di risparmio, a noi 15000 $/anno = 300 $/host
+   alto: 16.5 host liberati, 99000 $/anno di risparmio, a noi 24750 $/anno = 495 $/host
+C) Turbonomic HorizonIQ: 300 VM x 135 = 40500 $/anno su 19 host = 2132 $/host
+   Turbonomic Denver: 1500 VM x 135 = 202500 $/anno su 40 host = 5062 $/host
+   VCF listino: 2 CPU x 16 core x 350 = 11200 $/host; reale 5920-8800
+D) Budget liberato verso Proxmox Standard (2 x 550): 4820-10100 per host
+E) Crescita host Proxmox apr 2025 -> nov 2026: 1.1 M
+F) basso: per 1 M$ servono 6667 host, 133 clienti da 50 host
+F) medio: per 1 M$ servono 3333 host, 67 clienti da 50 host
+F) alto: per 1 M$ servono 2020 host, 40 clienti da 50 host
+   quota sui 2,6 M host Proxmox (medio): 0.1282%

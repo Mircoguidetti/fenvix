@@ -1,0 +1,311 @@
+URL: https://www.ciodive.com/news/broadcom-vmware-migrations-costs-cloudbolt-report/812869/
+Scaricata: 2026-12-14 14:12 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+VMware customers shrink deployments in lieu of full-scale migrations | CIO Dive
+Skip to main content
+Don't miss tomorrow's tech industry news
+Let CIO Dive's free newsletter keep you informed, straight from your inbox.
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Informa TechTarget
+|
+Channel Dive
+Cybersecurity Dive
+InformationWeek
+TechTarget CIO
+Explore our brands
+An Informa TechTarget Publication
+Deep Dive
+Opinion
+Library
+Events
+Press Releases
+Topics
+Sign up
+Search
+Sign up
+Search
+Searching our publications…
+People also ask
+Loading questions...
+IT Strategy
+Cloud
+Security
+Big Data
+AI
+Software
+Leadership
+An article from
+Dive Brief
+VMware customers shrink deployments in lieu of full-scale migrations
+While a mass exodus from the virtualization software never materialized after Broadcom bought the company, scale-backs are underway, according to a CloudBolt report.
+Published Feb. 23, 2026
+By
+Kelly Teal
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Add us on Google
+Getty Images
+First published on
+Dive Brief:
+The immediate VMware exodus many expected after the virtualization software provider’s acquisition by Broadcom in November 2024 was less dramatic than predicted. However, a more deliberate move to gradually scale back existing deployments has gained momentum, according to
+a CloudBolt Software survey
+of 302 IT decision-makers in North America.
+Most respondents — 86% — said their organizations were actively reducing their VMware footprints. Just over half planned phased, partial transitions, tapering off their dependence rather than embarking on a full migration.
+“Two years ago, the market was dominated by knee-jerk speculation and worst-case projections,” CloudBolt CMO Mark Zembal said in a release accompanying the Feb. 17 report. “The fear has cooled, but the pressure hasn’t, and most teams are now making practical moves to build leverage and optionality — even if for some that includes the realization that a portion of their estate never moves off VMware.”
+Dive Insight:
+Two years ago, upon the closure of Broadcom’s
+$61 billion
+acquisition of VMware, the industry braced for a mass exodus of customers from the legacy virtualization provider.
+But those huge migrations didn’t happen. At least, not all at once. Instead, something more measured — and arguably more consequential — has unfolded: a slow, deliberate unraveling of VMware dependence, which Broadcom appears to have anticipated from the start.
+In a follow-up to a 2024 baseline survey to assess VMware customer sentiment, CloudBolt found that industry panic has given way to practical adaptation. Enterprises needed time to process profound changes to the VMware product line, pricing structures and partner programs, the cloud cost management software company noted. Most customers were locked into contracts and infrastructure
+they couldn’t just abandon
+.
+As Broadcom pared VMware’s expansive portfolio down to a small number of product bundles, replaced perpetual licenses with subscriptions and
+pushed adoption of its VMware Cloud Foundation
+private cloud,
+costs increased
+, but not as sharply as some expected.
+In 2024, 73% of organizations expected VMware costs to more than double under Broadcom. Only 14% reported cost increases exceeding 100%, CloudBolt found. More common among respondents were increases in the 25% to 49% range.
+Costs aren’t the only pain point.
+“The change from ongoing licenses to all-or-nothing subscription bundles has transformed our predictable capex into a volatile opex liability,” one respondent told CloudBolt.
+“We have observed a 400% to 700% increase in costs in certain enterprise cases.”Usage costs remain a concern, CloudBolt found, with 85% of IT leaders shaping VMware strategies around the expectation of future price increases.
+“The process of unwinding a decade of process dependencies is taking 18 to 24 months,” one respondent noted. “This sideways abstraction is far more complex than a standard cloud lift-and-shift.”
+Complete exits have been rare. Only 4% of respondents had fully migrated off VMware. Roughly two in five said they continue to use VMware as they shrink their estates.
+CloudBolt’s findings suggest Broadcom’s strategy is functioning as CEO Hock Tan intended. Instead of preserving universal customer retention, the tech giant had prepared to absorb churn in order to maximize revenue from large organizations.
+Broadcom grew its software segment revenue 26% year over year to $27 billion in its 2025 fiscal year, largely on the back of “strong adoption of VMware Cloud Foundation,” Tan said during
+a December earnings call
+. While AI-fueled hardware sales remained Broadcom’s dominant segment, software accounted for 42% of the company's FY2025 revenue.
+Fallout from the acquisition, however, remains disruptive, according to the CloudBolt report. While 60% of respondents said they’re more confident in their VMware strategy now than in 2024, nearly two-thirds acknowledged changing their strategy at least twice since the transaction closed.
+Customers who are planning migrations away from VMware have several strategies in mind, CloudBolt found. Almost three-quarters are moving to public cloud infrastructure, far outpacing transitions to alternative hypervisors. Hyper-V and Azure Stack emerged as secondary destinations, while SaaS replacements ranked third.
+“Organizations aren’t finding easy escapes,” CloudBolt said.
+The top deal-breakers have been the complexity and risk of migration, higher-than-expected costs, and technical limitations.
+VMware strategy has become an increasingly visible boardroom concern. A significant chunk — 41% — of respondents said they’re under more pressure from CEOs and CFOs over concerns about VMware costs, risks, and platform flexibility.
+“The panic phase is over,” CloudBolt CEO Rod Squires said. “Now it’s execution: reducing dependency, managing dual realities during transition, and building optionality before the next renewal decision tightens the window — and slams the budget.”
+CloudBolt’s findings point to a longer-term reshaping of the virtualization market. VMware market share could decline from roughly 70% in 2024 to around 40% by 2029, the report said, citing a Gartner analysis. Dramatic exits are unlikely to drive the attrition, the data suggest. Rather, the shifts – and the concomitant channel partner opportunities – will come as organizations steadily move workloads across successive renewal cycles.
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Filed Under:
+IT Strategy
+,
+Software
+CIO Dive news delivered to your inbox
+Get the free daily newsletter read by industry experts
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Editors' picks
+Christopher Furlong / Staff via Getty Images
+How Unilever tailors AI focus to business outcomes
+“AI loves context, context loves data, that’s where we start,” said Allen Bates, SVP, chief digital and information officer, Unilever North America.
+By Makenzie Holland •
+Oct. 13, 2026
+Sean Gallup via Getty Images
+Expedia’s AI chief: Models are fungible, data isn’t
+Ten months into his role, Xavier Amatriain details why the organization aims to keep flexible with the AI models it deploys  — and its tech team.
+By Paige Gross •
+Oct. 16, 2026
+Get the free newsletter
+Subscribe to CIO Dive for top news, trends & analysis
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Take your
+knowledge further with
+Sign up for the free
+newsletter.
+Interested? Explore more of what
+has to offer.
+One-click newsletter signup
+You're all set
+Thanks for signing up!
+Please keep an eye out for a confirmation email from
+[email protected]
+To ensure we make it into your inbox regularly,
+add us to your allow list, mark us as a safe sender, or add us to your address book.
+Check out more from
+Most Popular
+How CIOs can gain visibility into AI ROI
+Why Estée Lauder is building a unified data hub
+TD Bank, Yum Brands appoint chief AI officers
+How Citi, Ally and Charles Schwab gain value from AI investments
+Library resources
+Webinar - on demand
+Why AI governance has to be built in
+Custom content for
+Pegasystems Inc.
+Webinar - on demand
+Closing the IT/OT Gap: Building Visibility Both Teams Can Trust
+Custom content for
+Tanium
+Webinar - on demand
+Controlling AI Spend:  Lessons from 1Password
+Custom content for
+1Password
+View all
+Company Announcements
+View all
+|
+Post a press release
+What We're Reading
+CFO Dive
+Nvidia CFO gets $20.2M in awards for 11-day interim CEO stint
+AP News
+Maryland declares emergency over cyberattacks targeting states
+The New York Times
+The Chips at the Center of Everything
+View all
+Events
+View all
+|
+Promote an event
+Industry Intel
+Fuel Autonomous Networks with Trusted Data
+Webinar - on demand
+•
+Provided by Splunk
+A Peak Behind the Curtain of the Underground Criminal Economy
+Webinar - on demand
+•
+Provided by Akamai
+AI for professional services: Turn firm expertise into faster client delivery
+Webinar - on demand
+•
+Provided by Glean
+CIO Dive news delivered to your inbox
+Get the free daily newsletter read by industry experts
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Company Announcements
+View all
+|
+Post a press release
+GovAI raises $18M to bring AI Agents to local governments across North America
+From GovAI
+December 02, 2026
+Exalate Strengthens Governance of Enterprise Integrations Across Company Boundaries
+From Exalate
+December 01, 2026
+Modern data platforms are not making companies AI-ready, N-iX Data Index 2027
+From N-iX ltd.
+November 24, 2026
+Exalate Publishes Field Report on Enterprise Integration Across Teams and Companies
+From Exalate
+November 24, 2026
+Editors' picks
+Christopher Furlong / Staff via Getty Images
+How Unilever tailors AI focus to business outcomes
+“AI loves context, context loves data, that’s where we start,” said Allen Bates, SVP, chief digital and information officer, Unilever North America.
+By Makenzie Holland •
+Oct. 13, 2026
+Sean Gallup via Getty Images
+Expedia’s AI chief: Models are fungible, data isn’t
+Ten months into his role, Xavier Amatriain details why the organization aims to keep flexible with the AI models it deploys  — and its tech team.
+By Paige Gross •
+Oct. 16, 2026
+Latest in IT Strategy
+AWS tackles agentic AI costs with tokenomics framework
+By Makenzie Holland
+Attackers pounce on critical Microsoft vulnerability within hours of disclosure
+By David Jones
+How CIOs can gain visibility into AI ROI
+By Paige Gross
+Agentic AI calls for new operating models: Forrester
+By Paige Gross
+Explore
+About
+Editorial Team
+Contact Us
+Newsletter
+Purchase Licensing Rights
+Press Releases
+What We're Reading
+Reach our audience
+Advertising
+Post a press release
+Submit an opinion piece
+Promote an event
+Related Publications
+Channel Dive
+Cybersecurity Dive
+InformationWeek
+TechTarget CIO
+This website is owned and operated by
+Informa TechTarget
+,
+a global network that informs, influences and connects the world's technology buyers and sellers.
+© 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+Privacy policy
+|
+Terms of use
+|
+Take down policy
+|
+Cookie Preferences / Do Not Sell
+Search
+Searching our publications…
+Home
+Topics
+IT Strategy
+Cloud
+Security
+Big Data
+AI
+Software
+Leadership
+Deep Dive
+Opinion
+Library
+Events
+Press Releases
+Get CIO Dive in your inbox
+The free newsletter covering the top industry headlines
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.

@@ -1,0 +1,90 @@
+URL: https://idtechwire.com/iproov-faces-shrinking-runway-in-latest-filings/
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html 
+---
+iProov Faces Shrinking Runway in Latest Filings - ID Tech
+Newsletter
+Contact Us
+Our Services
+Learn
+News
+Featured Articles
+Interviews
+Thought Leadership
+Podcasts
+Webinars
+Year in Review
+Deepfakes & AI
+Companies
+Podcasts
+Events
+Features
+News
+iProov Faces Shrinking Runway in Latest Filings
+ID Tech Editorial Team
+·
+October 24, 2025
+·
+3 min read
+After being incorporated in 2011, London-based face biometrics provider iProov Limited’s 2024 financials,
+recently filed with UK Companies House
+, highlighted ongoing challenges in managing cash reserves. While revenues continued to grow in 2024, iProov only narrowed its losses compared to the previous year. The filings show that its cash position, initially bolstered by a 2021 venture capital raise, has continued to decline amid a highly competitive landscape.
+The financial statements reveal a notable drop in cash and cash equivalents, ending the year at £21.1 million, down about 35 percent from £32.2 million in 2023 and well below the £54.3 million recorded in 2021. iProov’s net current assets, which are a proxy for liquidity (current assets less current liabilities), declined to £13.3 million in 2024 from £19.5 million in 2023. This is an important metric in the context of any ongoing business iProov may have
+with U.S. government agencies
+. Receivables are not guaranteed to be paid on a timely basis or paid at all during a government shutdown, and there is also the added uncertainty of additional tariffs.
+On a positive note, revenues grew to £28.3 million in 2024, with a net loss for the year of £5.6 million, an improvement over the £9.6 million loss in 2023 and the £7.8 million loss in 2022. The report showed that elevated administrative and operating expenses continue to pressure margins.
+The report also notes a change in auditors, from BDO LLP to Azets Audit Services for the 2024 accounts, alongside share allotments in late 2024 and early 2025 that indicate efforts to bolster liquidity. Directors emphasize that the company has adequate working capital to operate for the foreseeable future, supported by financial modeling that extends at least 12 months from the accounts’ approval date, even under downside scenarios.
+iProov provides facial liveness and authentication technologies, offering what it positions as high-assurance solutions for digital identity verification. The firm reports continued platform adoption among financial services, government, and enterprise clients, driven by heightened demand for defenses against fraud and synthetic identities. While 2024 delivered revenue growth, achieving profitability remains elusive, and its cash balance continues to decline.
+In the UK’s digital identity market, iProov faces competition from established players like Onfido, Yoti, and GB Group, as well as US firms including Incode, FaceTec, IDEMIA, Jumio, and Mitek. FaceTec, for example, is a U.S.-based vendor founded in 2013 that focuses on
+3D liveness detection and identity verification software
+, and is reportedly set to reach over $75 million in revenue in 2025 with a team of just 60 employees. In its own voluntary disclosures, the software-focused private firm has positioned itself as one of the most efficient and profitable companies in the identity verification space.
+iProov’s service-based competitors share similar hurdles in the resource-intensive biometric sector, where compliance costs and innovation demands are high. As investors increasingly prize profitability in the biometrics and digital identity space, iProov’s results after 13 years in business illustrate how difficult it can be to achieve financial endurance when providing a high-incremental-cost service – a balance many in the space are navigating carefully.
+–
+By the ID Tech Editorial Team
+Tags:
+authentication technology
+biometrics
+digital identity
+FaceTec
+Financial Filings
+IDEMIA
+iProov
+Related Articles
+DHS Adds Thales, IDEMIA NSS and Archer to $440.7 Million Biometric Capture Device Contract
+December 11, 2026
+EU Council and Parliament Reach Provisional Deal on European Business Wallets
+December 11, 2026
+Unico Announces Global Launch of Human Token, Which Turns a Selfie Into a Reusable Identifier
+December 11, 2026
+Partners
+FaceTec
+’s patented, industry-leading 3D Face Verification and Reverification software anchors digital identity, creating a chain of trust from user onboarding to ongoing authentication on all modern smart devices and webcams. FaceTec’s 3D FaceMaps™ finally make trusted, remote identity verification possible. As the only technology backed by a persistent spoof bounty program and NIST/iBeta Certified Liveness Detection, FaceTec is the global standard for 3D Liveness and Face Matching with millions of users on six continents in financial services, border security, transportation, blockchain, e-voting, social networks, online dating and more.
+www.facetec.com
+Unico
+is a global identity network that forges trust between people & companies. We identify people globally so they can have safe, efficient and private digital access to services around the world. Unico is present in over 20 countries, and serves 165 million users with over 1.5 billion identity verifications every year. We are the leading global identity network.
+www.unico.io
+Innovatrics
+is an EU-based provider of trusted biometric solutions for governments and enterprises. Our algorithms consistently rank among the fastest and most accurate in fingerprint, face, and iris recognition. Since 2004, we have partnered with all types of organisations to build trusted and flexible biometric identification solutions. Our solutions are used in more than 80 countries, benefiting over a billion people worldwide.
+www.innovatrics.com
+Identity Week
+aims to be a significant identity industry catalyst. It’s our mission is to help accelerate the move towards a world where trusted identity solutions enable governments and commercial organisations to provide citizens, employees, customers and consumers with a multitude of opportunities to transact in a seamless, yet secure manner. All the while preventing the efforts of those intent on doing harm.
+identityweek.net
+The Biometric Digital Identity Prism is a market landscape framework designed to help influencers and decision makers understand, innovate, and implement digital identity technologies and solutions. This innovative framework for understanding and evaluating the rapidly evolving biometric digital identity marketplace is the only market model that is truly biometric-centric based on the foundational conviction that in the age of digital transformation the only true, reliable link between humans and their digital data is biometrics.
+www.the-prism-project.com
+Recent Posts
+ID Tech Digest – December 11, 2026
+DHS Adds Thales, IDEMIA NSS and Archer to $440.7 Million Biometric Capture Device Contract
+EU Council and Parliament Reach Provisional Deal on European Business Wallets
+Unico Announces Global Launch of Human Token, Which Turns a Selfie Into a Reusable Identifier
+Nigeria Confirms 2025 Immigration Breach as UK Investigates Possible Exposure of British Passport Data
+Biometric Associations
+About Us
+Company Directory
+Advertise With Us
+Contact Us
+Newsletter
+Privacy Policy
+Terms of Use
+Archives
+Your Privacy Choices
+Copyright © 2026 Verse Media

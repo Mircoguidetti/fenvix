@@ -1,0 +1,220 @@
+URL: https://storagereview.com/news/proxmox-virtual-environment-9-2-released-with-dynamic-load-balancer-and-expanded-sdn-features
+Scaricata: 2026-12-14 14:12 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Proxmox Virtual Environment 9.2 Released With Dynamic Load Balancer And Expanded SDN Features - StorageReview.com
+≡ Menu
+Home
+Storage Reviews
+End User Reviews
+Enterprise Reviews
+Ubiquiti Reviews
+SR Merch
+Leaderboards
+Best Storage Arrays
+Best Enterprise SSDs
+Best Servers
+Best Enterprise GPUs
+Best Desktops for Local AI
+Best Laptops for Local AI
+Best Local LLM Tools
+Agentic AI Hardware
+Best SSDs & Hard Drives
+Best Portable SSDs
+Best Business Laptops
+Best Mobile Workstations
+Best Desktop Workstations
+Best Mini PCs
+Best Laptop Battery Life
+Storage Reference Guide
+About SR
+Work With Us
+StorageReview.com Sweepstakes Rules and Regulations
+Search
+Home
+»
+News
+»
+Proxmox Virtual Environment 9.2 Released With Dynamic Load Balancer And Expanded SDN Features
+Proxmox Virtual Environment 9.2 Released With Dynamic Load Balancer And Expanded SDN Features
+by
+Lyle Smith
+on
+May 21, 2026
+Enterprise
+◇
+Software
+Proxmox has released Proxmox VE 9.2, the newest version of its open-source virtualization platform for enterprise deployments. The update introduces a dynamic load balancer, broader software-defined networking capabilities, and more detailed controls for custom CPU models, while also updating the platform’s underlying software stack.
+The release is primarily focused on improving how clusters distribute workloads and how administrators manage maintenance and networking tasks across larger environments. Several of the new additions are designed to reduce manual intervention during routine operations while maintaining administrative controls.
+Dynamic Load Balancer Introduced For Cluster Resource Management
+One of the bigger additions in version 9.2 is the new Dynamic Load Balancer, which works through the cluster resource scheduler to make workload placement decisions based on current node and guest utilization. Rather than relying only on static placement logic, the scheduler can now account for real-time resource usage across the cluster.
+The load balancer can automatically migrate guests managed through the High Availability stack to reduce imbalances between cluster nodes. The system still follows administrator-defined HA rules, allowing organizations to maintain existing placement and availability policies while improving resource distribution.
+Administrators also receive several configuration options that control how sensitive the load balancer is and how aggressively it reacts to imbalances. This gives teams more flexibility when tuning the behavior of clusters that run mixed or highly variable workloads.
+SDN Stack Expanded With New Networking Protocols
+Proxmox VE 9.2 expands the platform’s software-defined networking stack with additional protocols and routing controls intended for newer network architectures.
+The SDN layer now includes native support for WireGuard and BGP. Route maps and prefix lists have also been added for BGP and EVPN filtering, giving administrators more granular control over route redistribution policies. Additional networking improvements include OSPF route redistribution, more configuration options for EVPN controllers, and IPv6 underlay support for EVPN deployments.
+Custom CPU Model Management Added to the Web Interface
+Administrators working with specialized workloads now have a dedicated interface for managing custom CPU models directly from the Datacenter section of the web interface. The new controls allow custom CPU profiles to be created, edited, and removed without relying on separate manual configuration steps.
+The update also introduces an integrated CPU flags selector that displays supported CPU flags across cluster nodes. This helps identify compatibility differences before workloads are deployed, reducing issues related to inconsistent CPU feature exposure across systems in the same cluster.
+HA Arm and Disarm Controls Simplify Maintenance Windows
+Version 9.2 also improves maintenance workflows by adding HA Arm and Disarm functionality. Administrators can temporarily suspend the HA stack across the cluster during planned maintenance, preventing unwanted HA actions such as node fencing.
+The platform preserves HA resource states during these cycles, allowing workloads to return to their earlier placement and operating state once the maintenance window is complete. This should help reduce the amount of manual cleanup or reconfiguration needed after maintenance tasks are finished.
+Updated Core Software Stack and Ceph Support
+Proxmox Virtual Environment 9.2 is based on Debian 13.5 “Trixie” and uses Linux kernel 7.0 as the stable default. The release also updates several core components, including QEMU 11.0, LXC 7.0, and ZFS 2.4.
+Storage support has also been expanded, with Ceph Tentacle 20.2 now offered as a stable option alongside Ceph Squid 19.2. These updates continue the platform’s focus on integrating compute, storage, and backup management into a single virtualization environment.
+Availability and Support
+Proxmox Virtual Environment 9.2 is now available as open-source software on the company’s website. The platform can be deployed using a full ISO installer for bare-metal systems, and existing installations can be upgraded through the standard APT package management system. Proxmox VE can also be installed on top of an existing Debian setup.
+For enterprise deployments, Proxmox offers support subscriptions that include access to stable updates and direct technical assistance. Pricing for these plans starts at EUR 120 per year and CPU.
+Proxmox Virtual Environment 9.2
+Engage with StorageReview
+Newsletter
+|
+YouTube
+| Podcast
+iTunes
+/
+Spotify
+|
+Instagram
+|
+Twitter
+|
+TikTok
+|
+RSS Feed
+Lyle Smith
+Lyle is a writer for StorageReview, covering a broad set of end user and enterprise IT topics.
+Previous post:
+Western Digital Adds Post-Quantum Cryptography to Ultrastar UltraSMR HDDs
+Next post:
+Object First Reports Strong Q1 2026 Growth as Immutable Backup Gains Traction
+Trusted Vendors
+Products and solutions from our affiliate partners:
+Ubiquiti
+Newegg
+Amazon
+Newsletter
+Subscribe to the StorageReview newsletter to stay up to date on the latest news and reviews. We promise no spam!
+1
+Leave this field empty if you’re human:
+Advertisement
+Content Categories
+End User
+Client Accessories
+Client HDD
+Client SSD
+Desktop Storage (External)
+HDD
+Memory Card
+NAS
+PCIe Storage
+Portable Storage
+Power
+Software
+Workstation
+Enterprise
+Accessories
+AI
+Cloud
+Data Protection
+Enterprise Storage
+HDD
+HomeLab
+Hyperconverged
+In the Lab
+Medium NAS
+Networking
+Power Management
+Server
+Server Rack
+Small NAS
+Software
+SSD
+Storage Adapters
+Thin Client
+Uncategorized
+Facebook
+X
+Instagram
+LinkedIn
+YouTube
+Email
+Spotify
+Reddit
+Discord
+RSS
+TikTok
+Copyright © 1998-2026 Flying Pig Ventures, LLC Cincinnati, Ohio. All rights reserved.
+Manage your privacy
+To provide the best experiences, we and our partners use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us and our partners to process personal data such as browsing behavior or unique IDs on this site and show (non-) personalized ads. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+Click below to consent to the above or make granular choices. Your choices will be applied to this site only. You can change your settings at any time, including withdrawing your consent, by using the toggles on the Cookie Policy, or by clicking on the manage consent button at the bottom of the screen.
+Functional
+Functional
+Always active
+The technical storage or access is strictly necessary for the legitimate purpose of enabling the use of a specific service explicitly requested by the subscriber or user, or for the sole purpose of carrying out the transmission of a communication over an electronic communications network.
+Preferences
+Preferences
+The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user.
+Statistics
+Statistics
+The technical storage or access that is used exclusively for statistical purposes.
+The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you.
+Marketing
+Marketing
+The technical storage or access is required to create user profiles to send advertising, or to track the user on a website or across several websites for similar marketing purposes.
+Statistics
+Marketing
+Features
+Always active
+Special features
+Special purposes
+Always active
+Manage options
+Manage services
+Manage {vendor_count} vendors
+Read more about these purposes
+Accept
+Deny
+Manage options
+Save preferences
+Manage options
+{title}
+{title}
+{title}
+Manage your privacy
+To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+Functional
+Functional
+Always active
+The technical storage or access is strictly necessary for the legitimate purpose of enabling the use of a specific service explicitly requested by the subscriber or user, or for the sole purpose of carrying out the transmission of a communication over an electronic communications network.
+Preferences
+Preferences
+The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user.
+Statistics
+Statistics
+The technical storage or access that is used exclusively for statistical purposes.
+The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you.
+Marketing
+Marketing
+The technical storage or access is required to create user profiles to send advertising, or to track the user on a website or across several websites for similar marketing purposes.
+Statistics
+Marketing
+Features
+Always active
+Special features
+Special purposes
+Always active
+Manage options
+Manage services
+Manage {vendor_count} vendors
+Read more about these purposes
+Accept
+Deny
+Manage options
+Save preferences
+Manage options
+{title}
+{title}
+{title}
+Manage consent
+Manage consent

@@ -1,0 +1,191 @@
+URL: https://www.ycombinator.com/companies/stoa
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Stoa: The market behind AI hardware. | Y Combinator
+Open menu
+About
+What Happens at YC?
+Apply
+YC Interview Guide
+FAQ
+People
+YC Software
+YC Blog
+Companies
+Startup Directory
+Founder Directory
+Launch YC
+Library
+Partners
+Resources
+Startup School
+Newsletter
+Requests for Startups
+For Investors
+Verify Founders
+Hacker News
+Bookface
+SAFE
+Find a Co-Founder
+Events
+Startup Jobs
+Log in
+Apply
+Home
+›
+Companies
+›
+Stoa
+Stoa
+The market behind AI hardware.
+Summer 2026
+Active
+Fintech
+Hardware
+Marketplace
+Infrastructure
+AI
+San Francisco
+Company
+Jobs
+5
+https://www.stoaexchange.com
+The market behind AI hardware.
+Stoa provides pricing and trading infrastructure for AI hardware, live with an RFQ marketplace where companies buy and sell GPUs through vetted dealers real-time.
+Active Founders
+Berat Celik
+Founder/CEO
+CEO of Stoa. Repeat founder who walked away from xAI to build Stoa. UBC, computer science and economics; Cornell M.Eng., computer science.
+Berat Celik
+Founder/CEO
+CEO of Stoa. Repeat founder who walked away from xAI to build Stoa. UBC, computer science and economics; Cornell M.Eng., computer science.
+Eren Berke Saglam
+Founder/CFO
+CFO of Stoa. Traded interest rates derivatives at Citi. Dartmouth salutatorian, computer science and economics.
+Eren Berke Saglam
+Founder/CFO
+CFO of Stoa. Traded interest rates derivatives at Citi. Dartmouth salutatorian, computer science and economics.
+Kaan Yigit
+Founder/CTO
+CTO of Stoa. Worked as a quantitative developer at Uniper, building the trading systems behind financial oil and gas books. UIUC, computer science.
+Kaan Yigit
+Founder/CTO
+CTO of Stoa. Worked as a quantitative developer at Uniper, building the trading systems behind financial oil and gas books. UIUC, computer science.
+Company Launches
+Stoa: The market behind AI hardware
+See original launch post
+TL;DR:
+AI hardware trades over phone calls and forwarded spreadsheets. No venue, no price to mark against: lenders mark billions in GPU collateral off appraisals. We're building Stoa, an RFQ marketplace where buyers and sellers get firm quotes within 48 hours, and settled trades build the prices the market can mark, finance, and hedge against.
+https://youtu.be/zbD21BgAo88
+GPU deals close in group chats. We know because we've been in them.
+A price arrives as a voice note. Someone forwards an inventory list, then it gets forwarded again, and soon three brokers are offering the same machines. Nobody knows who actually owns what or whether any quote is firm.
+The market behind those chats is worth hundreds of billions of dollars a year. Lenders mark billions in GPU collateral off appraisals, not trades.
+We're Berat, Eren, and Kaan. We're building Stoa.
+AI hardware is becoming an asset class, but its market is missing the basics: a venue where hardware can trade, prices that buyers, sellers, and lenders can mark against, and eventually financing and hedging built on those prices. We're starting with the venue: an RFQ marketplace for GPUs. It gets buyers and sellers firm quotes, and every bid and settlement builds the history the rest needs.
+Here's how it works
+Post what you want to buy or sell: B300s, H200s, H100s, a bare card or a full cluster, new or secondary.
+Vetted dealers bid blind with firm quotes. Instead of spending weeks calling around, you get through the RFQ in 48 hours.
+We handle the unglamorous parts too: KYB and counterparty checks, contracts, shipping, and settlement.
+In our first month, $300M+ in RFQs ran through the book.
+Why the marketplace comes first
+Ask what an H100 is worth and everyone you call gives you a different answer.
+On Stoa, dealers quote against the same RFQ without seeing each other's bids. Because every RFQ, firm quote, award, and settlement runs through us, we see what the hardware actually trades for.
+A quote is an opinion. A settled trade is a receipt.
+That transaction history becomes prices buyers, sellers, and lenders can mark against. Once marks are grounded in settled trades, financing and hedging can follow.
+Platts started printing oil prices in a magazine. Kelley Blue Book began as one dealer's published list of what he'd pay for cars. GPU inventory is still being passed around in forwarded spreadsheets, and Blackwell upgrades are now pushing H100 fleets into the secondary market.
+Someone is going to be the price.
+The team
+We've known each other for more than ten years. We have founded companies, traded interest rate derivatives, and built trading and pricing infrastructure for oil and gas. Now we're building it for AI hardware.
+Buying or selling?
+If you're buying GPUs or compute, or you're sitting on hardware, sign up at
+stoaexchange.com
+.
+Schedule a call:
+https://stoa.cal.com/stoa/intro
+Email us:
+founders@stoaexchange.com
+Text or call us:
++1 510 605 3844
+And if you know infrastructure heads at neoclouds or data centers, hyperscaler capex teams, dealers, ITADs, or credit desks lending against GPUs, please send this their way.
+Berat, Eren & Kaan
+Jobs at
+Stoa
+View all jobs
+Member of Technical Staff
+San Francisco, CA, US
+$120K - $300K
+0.10% - 2.00%
+Any (new grads ok)
+Apply Now ›
+Trader, Compute Markets
+San Francisco, CA, US
+$100K - $200K
+0.10% - 2.00%
+Any (new grads ok)
+Apply Now ›
+Chief of Staff
+San Francisco, CA, US
+$90K - $170K
+0.10% - 0.50%
+Any (new grads ok)
+Apply Now ›
+Counsel, Compute Markets
+Remote
+$75 - $150 / hourly
+3+ years
+Apply Now ›
+GTM, Compute Markets
+San Francisco, CA, US / Remote (US)
+$80K - $135K
+0.10% - 0.50%
+Any (new grads ok)
+Apply Now ›
+Stoa
+Founded:
+2026
+Batch:
+Summer 2026
+Team Size:
+3
+Status:
+Active
+Location:
+San Francisco
+Primary Partner:
+Jon Xu
+Footer
+Y Combinator
+Make something people want.
+Programs
+YC Program
+Startup School
+Work at a Startup
+Co-Founder Matching
+Resources
+Startup Directory
+Startup Library
+Investors
+Demo Day
+SAFE
+Hacker News
+Launch YC
+YC Deals
+Company
+YC Blog
+Contact
+Press
+People
+Careers
+Privacy Policy
+Notice at Collection
+Security
+Terms of Use
+Twitter
+Facebook
+Instagram
+LinkedIn
+Youtube
+©
+2026
+Y Combinator

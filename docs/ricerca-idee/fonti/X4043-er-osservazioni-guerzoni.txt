@@ -1,0 +1,116 @@
+URL: https://salute.regione.emilia-romagna.it/siseps/sanita/sdo/files/11-osservazioni-alle-presentazioni-delle-aziende-sanitarie-guerzoni-e1m2.pdf
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 application/pdf 
+---
+Area Monitoraggio e Modellistica dell’Offerta Programmata - Direzione Generale cura della persona, salute e welfare
+
+
+
+
+                               Introduzione a
+                              ICD-10-IM e CIPI
+                                             Franco Guerzoni
+Osservazioni alle presentazioni
+Ricerca dei codici diagnosi
+Diagnosi
+• Alla data odierna non è ancora disponibile l'indice alfabetico di ICD-10-IM, ma solo l'indice
+  alfabetico di ICD-10
+• Sono invece stati resi disponibili dal Ministero:
+  • L'elenco sistematico aggiornato e valido sino al dicembre 2026
+  • La lista dei codici ICD-10-IM valida sino al 31 dicembre 2026, utilizzabile anche per la transcodifica
+    da ICD-10-IM a ICD-9-CM
+  • È atteso un aggiornamento finale dei codici ICD10IM per l'inizio del mese di dicembre 2026
+• La Regione ha reso disponibile l'applicativo "CodeFinder®" della Solventum, aggiornato alla
+  versione gamma 2.0, in via di completamento
+Ricerca dei codici procedura/intervento
+Procedure/Interventi
+• Alla data odierna non sono disponibili i manuale contenenti l'indice alfabetico e/o l'elenco
+  sistematico di CIPI
+• Sono invece stati resi disponibili dal Ministero:
+  • La guida alla CIPI, versione 10.0, aggiornata a dicembre 2025
+  • La tabella dei codici CIPI valida sino al 31 dicembre 2026, utilizzabile anche per la transcodifica da
+    ICD-10-IM a ICD-9-CM
+  • È atteso un aggiornamento finale dei codici CIPI per l'inizio del mese di dicembre 2026
+
+
+• La Regione ha reso disponibile l'applicativo "CodeFinder®" della Solventum, aggiornato alla
+  versione gamma 2.1, in via di completamento
+Manuali elettronici navigabili
+Link applicativo: https://rer-webcodefinder-icd10-cipi.lepida.it/codefinder/login
+Elenco preferiti
+Ipotesi 1: elencazione delle condizioni che si incontrano più frequentemente (diagnosi
+principale, eventuali complicanze, interventi e procedure); selezione dei soli codici di interesse
+per il caso indice
+Elenco preferiti
+Ipotesi 2: elencazione delle diverse opzioni (diagnosi, interventi e procedure); selezione dei
+codici che di volta in volta si adattano al caso indice
+Codifica vs transcodifica
+Linee guida di codifica
+Linee guida di codifica
+Le linee guida regionali di codifica sono state
+formulate per dare risposte "aggiornate" a
+tecniche innovative, utilizzando strumenti
+obsoleti (codici ICD-9-CM aggiornati al 2007)
+1. Lavorano in ICD-9-CM (al momento della
+   loro stesura non era previsto il passaggio
+   a ICD-10-IM e CIPI)
+2. Si usano su una SDO che sino al
+   31/12/2026 utilizzerà codici ICD-9-CM
+3. Le schede che codifichiamo oggi in ICD-
+   10-IM/CIPI hanno una SDO corrispettiva
+   in ICD-9-CM che alimenta la banca dati
+   regionale
+Linee guida di codifica
+Nell'uso quotidiano di ICD-10-IM/CIPI le ultime linee guida regionali di codifica non
+rappresentano uno standard da rispettare; al massimo uno spunto dal quale avviare la
+riflessione (quali criteri che hanno orientato la scelta, quali variabili sono state considerate di
+rilievo, …)
+• "Sperimentare" un nuovo sistema di classificazione non significa "esercitarsi a tradurre" da
+  ICD-9-CM a ICD-10-IM/CIPI
+• I codici ICD-10-IM/CIPI (rispetto a ICD-9-CM) accorpano o separano condizioni diverse,
+  definiscono diversamente alcune condizioni, innovano …)
+Linee guida di codifica
+La finalità della codifica sperimentale in ICD-10-IM/CIPI non è quella di ricreare la copia della
+SDO in ICD-9-CM
+
+
+La codifica in ICD-9-CM non rappresenta uno standard da emulare / riprodurre.
+L'obiettivo della sperimentazione è produrre una banca dati in ICD-10-IM/CIPI
+(successivamente) confrontabile con quella creata in ICD-9-CM; il confronto tra i due archivi
+dovrà fare emergere le differenze (di codifica e di attribuzione finale al DRG) che
+permetteranno, successivamente, di tarare al meglio il sistema di classificazione (sia ICD-10-
+IM/CIPI che DRG o it.DRG)
+Linee guida di codifica
+Linee guida di codifica
+Il nuovo sistema di classificazione ICD-10-IM/CIPI prevede necessariamente la formulazione di
+nuove linee guida di codifica.
+Tale attività, nei piani del Ministero, sarà portata a termine da diversi gruppi di lavoro costituiti
+da professionisti identificati dalle Regioni e coordinati dal Ministero stesso. Il prodotto finale si
+applicherà alle SDO compilate utilizzando i nuovi sistemi di classificazione ICD-10-IM/CIPI.
+La Regione Emilia-Romagna valuterà la possibilità di affiancare alle Linee Guida Ministeriali
+eventuali indicazioni aggiuntive.
+
+
+Va comunque infine precisato che le Linee Guida di codifica non sono uno strumento
+utilizzabile per la pianificazione tariffaria. Le LG specificano i codici da utilizzare per tracciare
+in banca dati determinate manovre o condizioni di interesse, indipendentemente dalla tariffa.
+L'obiettivo di adeguare la tariffa di determinate prestazioni è perseguito attraverso altri
+strumenti (generalmente la Delibera Tariffaria).
+Verbalizzazione
+Verbalizzazione
+Piano annuale dei controlli (pac) di cui alla delibera della Giunta Regionale N. 354/2012 - anno
+2025 (determinazione num. 9629 del 21/05/2025 Bologna)
+
+
+                  MODALITA’ DI REALIZZAZIONE DEI CONTROLLI SANITARI
+L’oggetto del controllo del ricovero ospedaliero è la cartella clinica. Per ciascuna cartella
+controllata, anche nel caso di casistiche omogenee, deve essere redatto verbale a seconda
+della tipologia qualitativa del controllo stesso, riguardante la qualità documentale oppure
+l’appropriatezza organizzativa e di codifica.
+Il verbale deve essere compilato anche in caso di controllo interno e deve contenere almeno i
+seguenti elementi (requisiti formali): <… omissis…>
+I verbali sia per i controlli interni che esterni possono essere compilati e conservati in modalità
+digitale, secondo quanto definito dalle vigenti disposizioni di legge.
+Verbalizzazione
+Specifiche funzionali flusso SDO, versione 1.17 del 02/03/2026
+

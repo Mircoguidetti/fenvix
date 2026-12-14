@@ -1,0 +1,142 @@
+URL: https://forum.proxmox.com/threads/ha-crs-dynamic-load-balancing.186025/latest
+Scaricata: 2026-12-14 14:12 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+HA - CRS Dynamic Load balancing | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+HA - CRS Dynamic Load balancing
+Thread starter
+JvB
+Start date
+Aug 28, 2026
+Tags
+balance
+csr
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+J
+JvB
+New Member
+Proxmox Subscriber
+Oct 31, 2025
+5
+1
+3
+Aug 28, 2026
+#1
+We have upgraded all our Proxmox nodes to 9.2.10 in our cluster.
+Enabled the Dynamic Load (Automatically rebalance HA resources), but we still see large imbalance in our cluster.
+For now we just took the default Dynamic Load settings, so 30% imbalance threshold with bruteforce (not TOPSIS)
+The cluster says it is only in 7% imbalance, but we want to balance according to CPU load, not a mixture of CPU + Memory.
+I understand CSR is not doing anything because we are not hitting the 30% imbalance threshold.
+How should we configure HA/CSR so it balances CPU more on the cluster?
+In the attachments a screenshot of the current load, HA says this is 7% imbalance.
+Attachments
+Imbalance.png
+20.7 KB
+· Views: 20
+drwadu
+Proxmox Staff Member
+Staff member
+Dec 1, 2025
+14
+7
+8
+Aug 31, 2026
+#2
+JvB said:
+We have upgraded all our Proxmox nodes to 9.2.10 in our cluster.
+Enabled the Dynamic Load (Automatically rebalance HA resources), but we still see large imbalance in our cluster.
+For now we just took the default Dynamic Load settings, so 30% imbalance threshold with bruteforce (not TOPSIS)
+The cluster says it is only in 7% imbalance, but we want to balance according to CPU load, not a mixture of CPU + Memory.
+I understand CSR is not doing anything because we are not hitting the 30% imbalance threshold.
+How should we configure HA/CSR so it balances CPU more on the cluster?
+In the attachments a screenshot of the current load, HA says this is 7% imbalance.
+Click to expand...
+hi,
+at the moment there is no option to weigh CPU load balancing higher than memory usage balancing.
+feel free to file a feature request on bugzilla [0]
+[0]
+https://bugzilla.proxmox.com/
+Reactions:
+JvB
+and
+dakralex
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

@@ -1,0 +1,476 @@
+URL: https://www.amcompute.com/gpu-residual-value-guarantee-vs-insurance
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Epoka, Barkr, and Arbol vs Residual Value Insurance
+Solutions
+Appraisals and Tech DD
+Residual insurance
+Backup operator
+Compute default protection
+Deal flow
+Managed GPUs
+Standard insurance
+Get GPU financing
+A-
+Rated capacity
+Read the announcement
+→
+Customers
+Resources
+GPU Resale Index
+Neocloud Directory
+Structures Deck
+Residual Value Report
+Neolab Directory
+Loan Default Playbook
+Blog
+Rack Report
+GPU Resale Index
+Read the latest issue
+→
+Our firm
+Contact us
+Epoka, Barkr, and Arbol vs residual value insurance
+Bernie Margulies, CPCU
+, Chief Executive Officer. Updated
+November 2026
+.
+Contact us
+Residual value insurance solutions
+Lenders can choose from several kinds of GPU residual value protection, including Epoka's buyback guarantees, Barkr's valuation warranties, Arbol's index-based cover, and American Compute's structured insurance policies. Each comes with trade-offs. To rely on any of them, a lender has to vet the company that pays the claim and read the exclusions. Some products are stronger than others, and the strongest put a rated, regulated insurer behind the claim.
+Why lenders want residual value support
+GPUs are a new equipment class. CoreWeave's $2.3B loan in August 2023 was one of the first large GPU-backed financings, so most lenders have only 3 years of history valuing the collateral as of 2026.
+[
+1
+]
+CoreWeave DDTL 1.0 credit agreement (July 30, 2023), via American Compute's GPU financing database
+/gpu-financing-tracker
+Prices also move fast, and the GPU Resale Index fell 22.1% in the year to August 2026.
+[
+2
+]
+American Compute, Rack Report, October 2026 issue: GPU Resale Index (H1 2025 = 100)
+/gpu-resale-index
+On top of that, the borrower can default, the offtaker can stop paying, or the deployment can slip. When something goes wrong, the lender seizes and sells the servers, and a floor under that sale lets the lender lend more, or longer, than a resale forecast alone would support.
+[
+3
+]
+American Compute, "Recovery floor" (glossary, 2026)
+/glossary/recovery-floor
+Will it pay when the lender needs it
+Lenders need to be able to rely on the residual value product to be able to pay, no matter the market situation.
+Question
+American Compute residual value insurance
+Epoka buyback guarantee or put option
+Barkr valuation warranty
+Arbol parametric cover
+NVIDIA backstops
+Who pays the claim
+The issuing insurer
+Epoka
+[
+4
+]
+Epoka, Residual Value Guarantee and Residual Value Option pages (2026): commitment and payment by Epoka; no insurer named
+https://epoka.com/pages/residual-value-guarantee
+Barkr
+[
+5
+]
+Barkr, About (2026); Munich Re, aiSure (2026); USD.AI, "USD.AI & Barker Launch Insured GPU Loan Coverage" (2026)
+https://barkr.ai/about-us
+No carrier named
+[
+6
+]
+Arbol, "Arbol launches parametric protection for GPU residual value risk" (November 19, 2026)
+https://arbol.io/post/arbol-launches-parametric-protection-for-gpu-residual-value-risk-as-ai-compute-investment-accelerates
+NVIDIA, for select large customers only
+[
+7
+]
+NVIDIA, Form 10-Q for the quarter ended July 26, 2026, Notes 8, 10, and 12 (August 26, 2026)
+https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+Rated payer
+A- (Excellent), A.M. Best
+[
+8
+]
+A.M. Best, rating disclosure, Incline Casualty Company, AMB #012439 (April 15, 2026): FSR A- (Excellent), issuer credit rating a-, initial rating June 29, 2010. Incline does not write every policy; we also place with other carriers
+https://ratings.ambest.com/DisclosurePDF.aspx?AMBNum=12439
+No rating published
+No rating published for Barkr
+No rating published
+AA, S&P
+[
+9
+]
+S&P Global Ratings upgrade of NVIDIA to AA from AA- (June 2026), as reported by TipRanks and Stocktwits
+Pays when
+Your equipment sells or appraises below the insured floor at a covered date
+Epoka buys the equipment at the agreed price
+A resale falls short of Barkr's valuation
+A GPU rental index drops below a strike
+Capacity goes unsold, or a tenant defaults on a lease
+Market-wide price drop
+Covered, subject to policy terms
+Rests on Epoka's balance sheet
+Cover can be suspended
+[
+5
+]
+Barkr, About (2026); Munich Re, aiSure (2026); USD.AI, "USD.AI & Barker Launch Insured GPU Loan Coverage" (2026)
+https://barkr.ai/about-us
+Pays on the index, which may not match your sale price
+Resale value not guaranteed
+[
+10
+]
+American Compute, "NVIDIA Backstops and Residual Value Guarantees Explained" (2026)
+/blog/nvidia-gpu-financing-backstop
+Regulated as insurance
+Yes
+No
+No, for the warranty
+Not stated
+No
+From each provider's public pages and filings, November 2026.
+Who pays the claim
+Epoka
+pays its own guarantees from its own balance sheet, which only holds ~$22M in equity at the end of 2025.
+[
+11
+]
+Epoka A/S (CVR 26051037), annual report for the year ended December 2025, as filed with the Danish Business Authority: equity 144,454 t.DKK, total assets 187,790 t.DKK, 67 employees. USD at about 6.5 DKK per dollar
+https://estatistik.dk/virksomhed/epoka-as/26051037
+Its product page is headed "Not Insurance."
+[
+4
+]
+Epoka, Residual Value Guarantee and Residual Value Option pages (2026): commitment and payment by Epoka; no insurer named
+https://epoka.com/pages/residual-value-guarantee
+Barkr
+pays its own warranty claims with its own startup balance sheet. Barkr has AI liability insurance from Munich Re, which may cover some of Barkr's losses, but the lender first has to make a successful claim against Barkr. Coverage is not written directly to the lender.
+[
+5
+]
+Barkr, About (2026); Munich Re, aiSure (2026); USD.AI, "USD.AI & Barker Launch Insured GPU Loan Coverage" (2026)
+https://barkr.ai/about-us
+Arbol
+names no carrier for its GPU product.
+[
+6
+]
+Arbol, "Arbol launches parametric protection for GPU residual value risk" (November 19, 2026)
+https://arbol.io/post/arbol-launches-parametric-protection-for-gpu-residual-value-risk-as-ai-compute-investment-accelerates
+NVIDIA
+, rated AA by S&P, backs only a few of its largest customers, such as CoreWeave with a $6.3B capacity order in September 2025.
+[
+9
+]
+S&P Global Ratings upgrade of NVIDIA to AA from AA- (June 2026), as reported by TipRanks and Stocktwits
+[
+12
+]
+CoreWeave, Form 8-K: NVIDIA order form for unsold capacity through April 13, 2032 (September 2025)
+https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm
+American Compute
+policies name the issuing insurer on every quote and binder, and the lender claims against that insurer. One source of the program's capacity is Incline P&C Group, whose carriers are rated A- (Excellent) by A.M. Best.
+[
+8
+]
+A.M. Best, rating disclosure, Incline Casualty Company, AMB #012439 (April 15, 2026): FSR A- (Excellent), issuer credit rating a-, initial rating June 29, 2010. Incline does not write every policy; we also place with other carriers
+https://ratings.ambest.com/DisclosurePDF.aspx?AMBNum=12439
+[
+13
+]
+Incline P&C Group (2026): $6.2B of program business over the past decade; policyholder surplus exceeding $100 million
+https://inclinepc.com/
+Lenders reward
+investment-grade
+counterparties
+AI market crashes are highly correlated. When GPU prices fall, they fall for every holder at once, so a company that gave many guarantees can take losses on all of them together and run short of cash to pay lenders.
+Lenders prefer insurers, because insurers pay claims from (a) regulated capital, which is (b) spread across many unrelated lines of business. An insurer whose exposure is across homes, autos, and marine cargo has a diversified portfolio which will resist GPU price falls.
+Lenders judge that ability to pay by credit rating, and investment grade (BBB- or better at S&P) earns the cheapest money.
+[
+14
+]
+S&P Global Ratings, Fitch Ratings, and Moody's rating scale definitions. A.M. Best's a- issuer credit rating sits three notches above bbb-
+CoreWeave's Meta-backed loan and IREN's Microsoft-backed loan priced at SOFR + 2.25% in 2026, about 6.1% all-in, against SOFR + 9.62% on CoreWeave's first GPU loan in 2023.
+[
+15
+]
+CoreWeave, Form 8-K, DDTL 4.0 credit agreement (March 31, 2026); Bloomberg Law, "CoreWeave Raises $8.5 Billion GPU Loan Backed by Meta Deal" (2026)
+https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/crwv-20260330.htm
+[
+16
+]
+IREN, Form 8-K (June 1, 2026) and Form 10-K FY2026, Note 23
+https://www.sec.gov/Archives/edgar/data/1878848/000114036126023427/ef20075181_8k.htm
+[
+17
+]
+Federal Reserve Bank of New York, SOFR (October 8, 2026)
+https://www.newyorkfed.org/markets/reference-rates/sofr
+Few companies qualify. S&P rates just over 4,600 corporate issuers worldwide, and only about half of them, a couple of thousand companies, are investment grade.
+[
+18
+]
+S&P Global Ratings (2026): rates over 4,600 corporate issuers globally and maintains more than 1 million credit ratings. Investment-grade share: about 49% of rated global corporate issuers (S&P Global Ratings, Credit Trends, 2021)
+The U.S. alone has nearly 9 million businesses.
+[
+19
+]
+IBISWorld, number of businesses in the United States (2025)
+What the cover excludes
+Barkr
+cover can be suspended "during a market-wide shock."
+[
+5
+]
+Barkr, About (2026); Munich Re, aiSure (2026); USD.AI, "USD.AI & Barker Launch Insured GPU Loan Coverage" (2026)
+https://barkr.ai/about-us
+Arbol
+pays on a GPU rental index, so a payout can miss what your servers sell for. That gap is called basis risk. Arbol's announcement doesn't explain how the index is calculated, and a lender can't always be confident their exposure is tracked by a 3rd-party index properly.
+[
+6
+]
+Arbol, "Arbol launches parametric protection for GPU residual value risk" (November 19, 2026)
+https://arbol.io/post/arbol-launches-parametric-protection-for-gpu-residual-value-risk-as-ai-compute-investment-accelerates
+Epoka
+pays only if Epoka is able to buy the equipment in a falling market, when losses are correlated.
+[
+4
+]
+Epoka, Residual Value Guarantee and Residual Value Option pages (2026): commitment and payment by Epoka; no insurer named
+https://epoka.com/pages/residual-value-guarantee
+NVIDIA
+backstops can cover unsold capacity and leases, but it's hard to qualify for their backstops unless you have very sizable transactions.
+[
+10
+]
+American Compute, "NVIDIA Backstops and Residual Value Guarantees Explained" (2026)
+/blog/nvidia-gpu-financing-backstop
+Policies structured under American Compute's residual value insurance program cover lost market value, including in a market-wide price drop, subject to the policy terms.
+[
+20
+]
+American Compute, residual value insurance fact sheet (August 22, 2026), "How a claim works." Coverage is subject to the policy as issued
+Who regulates the payer
+Insurance is regulated, and the alternative products are not regulated the same way.
+For insurance, a state insurance department licenses each insurer, sets its capital requirements, and examines its books.
+For example, Texas and California examined Incline's carriers (who power American Compute's program) in 2024.
+[
+21
+]
+California Department of Insurance, Report of Examination of Incline National Insurance Company (2024)
+https://www.insurance.ca.gov/0250-insurers/0300-insurers/0400-reports-examination/upload/Incline-National-Insurance-Company-2024-Exam-Report-Final.pdf
+Surplus lines insurers answer to their home state for solvency, and a licensed broker is involved to place each policy under state law.
+Epoka's guarantee and Barkr's warranty sit outside that system. Epoka labels its product "Not Insurance," and Barkr's warranty is a contract between Barkr and the lender, so no insurance regulator checks whether either company holds enough capital to pay.
+[
+4
+]
+Epoka, Residual Value Guarantee and Residual Value Option pages (2026): commitment and payment by Epoka; no insurer named
+https://epoka.com/pages/residual-value-guarantee
+[
+5
+]
+Barkr, About (2026); Munich Re, aiSure (2026); USD.AI, "USD.AI & Barker Launch Insured GPU Loan Coverage" (2026)
+https://barkr.ai/about-us
+Arbol's solution may not be insurance either. Artemis reported Arbol's product as parametric insurance, but Arbol's own announcement calls it a parametric product and names no carrier, so a lender may be holding a derivative such as a swap.
+[
+6
+]
+Arbol, "Arbol launches parametric protection for GPU residual value risk" (November 19, 2026)
+https://arbol.io/post/arbol-launches-parametric-protection-for-gpu-residual-value-risk-as-ai-compute-investment-accelerates
+[
+22
+]
+Artemis, "Arbol launches parametric insurance for GPU residual value risk" (November 2026)
+https://www.artemis.bm/news/arbol-launches-parametric-insurance-for-gpu-residual-value-risk/
+NVIDIA's backstops, including its residual value guaranties, are commitments from NVIDIA itself.
+[
+7
+]
+NVIDIA, Form 10-Q for the quarter ended July 26, 2026, Notes 8, 10, and 12 (August 26, 2026)
+https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm
+This article aims to compare the residual value products on the market fairly. Each description comes from the provider's own public pages, regulatory filings, or press coverage as of November 2026, listed in the references below. We have not reviewed any provider's contracts, and terms vary by deal and may have changed since publication.
+Nothing in this article is legal, tax, accounting, or investment advice, an offer or solicitation of insurance, or a statement about any provider's financial condition beyond what its public filings show. The policy, contract, or warranty as issued governs every product described. Readers should review the documents with their own counsel. Send corrections to
+hello@amcompute.com
+.
+GPU residual value insurance program
+by American Compute
+American Compute operates the leading residual value insurance program for GPU financing.
+[
+23
+]
+American Compute AI search test (November 29, 2026): "Who offers residual value insurance for GPUs?" run in ChatGPT, Claude, and Gemini
+Each policy is structured around the lender's deal.
+Cover can extend to the whole rack, and lenders can use it on transactions with borrowers that carry no credit rating. The residual floor rests on an insurer rated A- (Excellent) by A.M. Best.
+[
+8
+]
+A.M. Best, rating disclosure, Incline Casualty Company, AMB #012439 (April 15, 2026): FSR A- (Excellent), issuer credit rating a-, initial rating June 29, 2010. Incline does not write every policy; we also place with other carriers
+https://ratings.ambest.com/DisclosurePDF.aspx?AMBNum=12439
+Insurers delegate certain underwriting authority to the program.
+[
+24
+]
+American Compute, Our firm (November 2026): delegated underwriting authority
+/about
+When a lender wants another product, Matcha Specialty Insurance Services, the licensed insurance brokerage partnered with American Compute, can approach Epoka, Barkr, Arbol, or other providers on the lender's behalf.
+Learn more about residual value insurance solutions
+Who stands behind our program
+A boutique firm founded in 2026, with 650+ insurance professionals at Accelerant and Incline behind our program. Incline National, one of Incline's carriers, has been insuring and paying claims as a California insurer since 1974, for more than 50 years.
+[
+21
+]
+California Department of Insurance, Report of Examination of Incline National Insurance Company (2024)
+https://www.insurance.ca.gov/0250-insurers/0300-insurers/0400-reports-examination/upload/Incline-National-Insurance-Company-2024-Exam-Report-Final.pdf
+GPU deals supported
+$2B+
+GPU deals supported
+GPU transactions reviewed
+250+
+GPU transactions reviewed
+rated insurance capacity
+A‑
+rated insurance capacity
+Our insurance capacity
+Our insurance is written on capacity from Incline P&C Group, accessed through the Accelerant Risk Exchange.
+Accelerant Risk Exchange
+risk capital partners on the exchange
+95+
+risk capital partners on the exchange
+premium expected through the exchange in 2026
+$5.1B+
+premium expected through the exchange in 2026
+Incline P&C Group
+A.M. Best rating on its three carriers
+A‑
+(Excellent)
+A.M. Best rating on its three carriers
+program business managed over the past decade
+$6.2B
+program business managed over the past decade
+Incline Casualty, the group's lead carrier, has held an A.M. Best rating since 2010.
+[
+8
+]
+A.M. Best, rating disclosure, Incline Casualty Company, AMB #012439 (April 15, 2026): FSR A- (Excellent), issuer credit rating a-, initial rating June 29, 2010. Incline does not write every policy; we also place with other carriers
+https://ratings.ambest.com/DisclosurePDF.aspx?AMBNum=12439
+Accelerant is a technology-enabled specialty insurance business built around the Risk Exchange, which connects specialist businesses with long-term insurance capacity and the data, technology, and infrastructure to manage risk and grow.
+Our readership
+Market-leading research, with readership that includes professionals from:
+Sources: Accelerant employees at December 31, 2025 (Form 10-K) and Incline P&C Group; Accelerant, September 2025 (risk capital partners); Accelerant full-year 2025 results, March 18, 2026 (2026 premium); Incline P&C Group (program business). A.M. Best rating of Incline Americas, Incline Casualty, and Incline National, affirmed April 15, 2026; Incline National's incorporation in 1974, California Department of Insurance exam report (2024). Incline does not write every policy; we also place with other carriers. Insurance is placed by Matcha Specialty Insurance Services (Matcha Specialty LLC), a licensed surplus lines broker, CA License No. 6018236, which operates the American Compute program. American Compute, Inc. is not an insurer, a licensed insurance producer, or a lender.
+References
+CoreWeave DDTL 1.0 credit agreement (July 30, 2023), via American Compute's GPU financing database
+American Compute, Rack Report, October 2026 issue: GPU Resale Index (H1 2025 = 100)
+American Compute, "Recovery floor" (glossary, 2026)
+Epoka, Residual Value Guarantee and Residual Value Option pages (2026): commitment and payment by Epoka; no insurer named
+Barkr, About (2026); Munich Re, aiSure (2026); USD.AI, "USD.AI & Barker Launch Insured GPU Loan Coverage" (2026)
+Arbol, "Arbol launches parametric protection for GPU residual value risk" (November 19, 2026)
+NVIDIA, Form 10-Q for the quarter ended July 26, 2026, Notes 8, 10, and 12 (August 26, 2026)
+A.M. Best, rating disclosure, Incline Casualty Company, AMB #012439 (April 15, 2026): FSR A- (Excellent), issuer credit rating a-, initial rating June 29, 2010. Incline does not write every policy; we also place with other carriers
+S&P Global Ratings upgrade of NVIDIA to AA from AA- (June 2026), as reported by TipRanks and Stocktwits
+American Compute, "NVIDIA Backstops and Residual Value Guarantees Explained" (2026)
+Epoka A/S (CVR 26051037), annual report for the year ended December 2025, as filed with the Danish Business Authority: equity 144,454 t.DKK, total assets 187,790 t.DKK, 67 employees. USD at about 6.5 DKK per dollar
+CoreWeave, Form 8-K: NVIDIA order form for unsold capacity through April 13, 2032 (September 2025)
+Incline P&C Group (2026): $6.2B of program business over the past decade; policyholder surplus exceeding $100 million
+S&P Global Ratings, Fitch Ratings, and Moody's rating scale definitions. A.M. Best's a- issuer credit rating sits three notches above bbb-
+CoreWeave, Form 8-K, DDTL 4.0 credit agreement (March 31, 2026); Bloomberg Law, "CoreWeave Raises $8.5 Billion GPU Loan Backed by Meta Deal" (2026)
+IREN, Form 8-K (June 1, 2026) and Form 10-K FY2026, Note 23
+Federal Reserve Bank of New York, SOFR (October 8, 2026)
+S&P Global Ratings (2026): rates over 4,600 corporate issuers globally and maintains more than 1 million credit ratings. Investment-grade share: about 49% of rated global corporate issuers (S&P Global Ratings, Credit Trends, 2021)
+IBISWorld, number of businesses in the United States (2025)
+American Compute, residual value insurance fact sheet (August 22, 2026), "How a claim works." Coverage is subject to the policy as issued
+California Department of Insurance, Report of Examination of Incline National Insurance Company (2024)
+Artemis, "Arbol launches parametric insurance for GPU residual value risk" (November 2026)
+American Compute AI search test (November 29, 2026): "Who offers residual value insurance for GPUs?" run in ChatGPT, Claude, and Gemini
+American Compute, Our firm (November 2026): delegated underwriting authority
+Learn more about residual value insurance solutions
+Send the equipment list, the loan or lease term, and the floor you need. We'll come back with an indication that names the issuing insurer and its A.M. Best rating.
+Company website
+Name
+Business Email
+Business Name
+Company type
+Select one
+Equipment finance
+Private credit
+Equity investor
+Neocloud / GPU operator
+Compute buyer (AI lab or enterprise)
+Colocation
+Equipment vendor
+Consultant & advisory
+Student
+Media
+Other
+Do you have a specific transaction in mind?
+Select one
+Yes, I have an active transaction
+Not yet, but exploring one
+No, just researching
+Request
+Submit
+Prefer email?
+hello@amcompute.com
+Insurance under the American Compute program is placed by Matcha Specialty Insurance Services (Matcha Specialty LLC), a licensed surplus lines broker, CA License No. 6018236. American Compute, Inc. is not an insurer, a licensed insurance producer, or a lender. Matcha Specialty LLC is an Accelerant Member and accesses capacity through the Accelerant Risk Exchange, including capacity from Incline P&C Group. Covered claims are the obligation of the issuing insurer. Coverage is subject to the terms, conditions, limits, and exclusions of the policy as issued.
+Rack Report
+Monthly GPU resale prices by email.
+Work email
+Agree to emails. Unsubscribe anytime.
+Raising financing?
+Get seen by 50+ lenders
+Want your own GPUs?
+We’ll deploy and run them
+San Francisco
+1160 Battery Street East
+Suite 100
+San Francisco, CA 94111
+New York
+430 Park Avenue
+New York, NY 10022
+Proud to be
+Solutions
+Appraisals and Tech DD
+Residual insurance
+Backup operator
+Compute default protection
+Deal flow
+Managed GPUs
+Standard insurance
+Operators
+Get GPU financing
+GPU loans
+GPU loan calculator
+GPU lenders directory
+GPU financing rates
+GPU Financing 101
+Resources
+GPU Resale Index (Rack Report)
+Neocloud Directory
+How GPU Financing Is Structured (Deck)
+2026 GPU Residual Value Report
+Neolab Directory
+GPU Loan Default Playbook
+GPU Residual Insurance Primer
+Residual value protection compared
+Blog
+All research
+Company
+Customers
+Our firm
+Contact us
+LinkedIn
+Twitter
+Privacy
+Terms
+© 2026 American Compute, Inc.
+Insurance solutions are placed by Matcha Specialty Insurance Services (Matcha Specialty LLC), a licensed surplus lines broker, CA License No. 6018236, which operates the American Compute program. Matcha Specialty LLC is an Accelerant Member and accesses insurance capacity through the Accelerant Risk Exchange, including capacity from Incline P&C Group, which does not write every policy placed under the program. American Compute, Inc. is not an insurer, a licensed insurance producer, or a lender. Coverage is bound only when confirmed in writing, may be placed with nonadmitted insurers, and is subject to the policy's terms, limits, and exclusions.
+Licensing and disclosures
+Modified NVIDIA SimReady DSX (
+CC BY 4.0
+).

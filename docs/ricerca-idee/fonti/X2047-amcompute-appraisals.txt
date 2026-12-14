@@ -1,0 +1,316 @@
+URL: https://www.amcompute.com/solutions/appraisals-diligence
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+GPU Appraisal, Valuation & Due Diligence | American Compute
+Solutions
+Appraisals and Tech DD
+Residual insurance
+Backup operator
+Compute default protection
+Deal flow
+Managed GPUs
+Standard insurance
+Get GPU financing
+A-
+Rated capacity
+Read the announcement
+→
+Customers
+Resources
+GPU Resale Index
+Neocloud Directory
+Structures Deck
+Residual Value Report
+Neolab Directory
+Loan Default Playbook
+Blog
+Rack Report
+GPU Resale Index
+Read the latest issue
+→
+Our firm
+Contact us
+Appraisals & Technical Due Diligence
+Technical Advisory for
+GPU Lenders and Investors
+American Compute supports private credit funds, equipment lenders, and infrastructure investors across the entire GPU deal lifecycle with custom deployment diligence and consulting.
+Contact us
+Team
+Overview
+Overview
+American Compute is the lender’s technical advisor on GPU deployments.
+We appraise the servers and racks that secure a loan or lease, and review the deployment around them: the contracts, the path to customer acceptance, the site, and what a lender recovers if the borrower fails.
+Our values come from completed resale transactions, not asking prices, and we publish them every month in the
+Rack Report
+. We report a base value and a current market value, as aircraft are appraised, with fair market, orderly, and forced liquidation values on request.
+Each review is scoped to the lender’s risks. Findings are rated by severity, with an early call on red flags, so a deal that will not work can stop early. During the loan we mark the collateral monthly or quarterly against the loan balance.
+$2B+
+of H200, B300, and GB300 deployments reviewed
+76,000+
+completed resale transactions in our database
+600,000+
+secondary-market data points
+Protect value at every stage of your GPU financing
+Our team is ready to help you value GPU collateral and diligence the deployment behind it. Get in touch today.
+Contact us
+About the firm
+Services
+How we support lenders and investors
+We provide technical due diligence and valuation support tailored to each deal, from the term sheet to the last tranche:
+Appraisal
+Base value and current market value of the servers and racks, with fair market, orderly, and
+forced liquidation values
+on request.
+Purchase price review
+The purchase orders checked against
+what the market pays
+for the same build.
+Serial number verification
+The vendor’s shipping records checked against the asset list, with a short guide for checking serials on site.
+Contract review
+The customer contract and the data center lease, read against the purchase orders: pricing, term, acceptance, delay and termination rights, and the right to remove the equipment.
+Our checklist
+.
+Supplier and installer review
+Who is responsible for each step from delivery to customer acceptance, where the gaps between contracts are, and who answers if a step fails.
+Existing report review
+Technical reports already done on the installation, read against the documents, so we build on them rather than repeat them.
+Time to go live
+The days to install, test, and reach customer acceptance, against similar deployments, and what could delay it.
+Site assessment
+Power and cooling, liquid cooling included, against the site’s documented capacity and
+outage history
+.
+Market scenarios
+Stress cases for the achievable rental price and time to rent at 3, 6, and 12 months, including newer chips arriving and contracts coming up for renewal.
+Recovery planning
+What it takes to bring in a
+new operator
+or customer, the rates to re-let the GPUs, and the time and cost to remove and resell them.
+Lender access review
+How much of the service runs on the borrower’s own software, and the accounts, passwords, and software a lender would need to step in.
+Collateral monitoring
+The collateral
+marked monthly or quarterly
+against the loan balance, with the first draw’s review reused for every later tranche.
+Related services
+GPU valuations
+Collateral monitoring
+Backup operator
+Residual value insurance
+Compute default protection
+Deal flow
+Site assessment
+Due diligence checklist
+Case studies
+How we’ve helped lenders succeed
+Technical due diligence
+|
+NVIDIA B300 operator
+How an alternative credit fund tested a B300 operator before it lent
+The fund was asked to lend against a cluster of NVIDIA B300 servers run by a young operator, repaid from a compute contract. The loan rested on three things: the servers, the site that powers and cools them, and the contracts that pay for them.
+Read more
+Collateral appraisal
+|
+NVIDIA B300 cluster
+How a senior lender evaluated FLV and OLV for the GPUs behind its loan
+A senior loan against GPUs is secured by equipment that loses value with every new NVIDIA generation. The lender needed to know what its collateral was worth on day one, and how that value would move against the loan balance over the term.
+Read more
+Why American Compute?
+Values based on real resale data
+Our values come from 76,000+ completed resale transactions and 600,000+ secondary-market data points, published monthly in the Rack Report, not from asking prices or vendor quotes.
+Support across the full deal cycle
+From purchase price and contract review before closing to monthly or quarterly marks and recovery planning after it, with the first draw’s review reused for every later tranche.
+Deep GPU infrastructure expertise
+We have reviewed over $2B of H200, B300, and GB300 deployments, from the servers and networking to the site’s power and cooling.
+Lender-focused approach
+Each review is scoped to the lender’s risks, with findings rated by severity and an early call on red flags, so a deal that will not work can stop early.
+Underwriting discipline
+Our team pairs insurance underwriting, including a Chartered Property Casualty Underwriter, with the engineers who built our resale database and valuation models.
+Insights
+Insight across the GPU financing lifecycle
+December 8, 2026
+|
+Rack Report
+The Rack Report,
+December 2026
+Resale prices for every component in the rack, from completed transactions, every month.
+Deck
+|
+72 slides
+How GPU Financing Is Structured
+Every party, payment, and risk in a GPU deal, one structure diagram per slide.
+September 22, 2026
+|
+Guide
+GPU Deployment and Schedule Risk
+August 21, 2026
+|
+Guide
+How to Read the BOM
+All research
+Our readership
+Market-leading research, with readership that includes professionals from:
+Team
+Talk to our team
+Brenden Reeves
+Head of Appraisal and Due Diligence
+New York
+brenden@amcompute.com
++1 541.610.5881
+Bernie Margulies
+Head of Lender Relations and Risk Underwriting
+San Francisco
+bernie@amcompute.com
++1 551.330.2708
+Early in a GPU deal?
+We can help you vet the project, appraise the equipment, and evaluate the risk options.
+San Francisco
+1160 Battery Street East
+Suite 100
+San Francisco, CA 94111
+New York
+430 Park Avenue
+New York, NY 10022
+Company website
+Name
+Business Email
+Business Name
+Company type
+Select one
+Equipment finance
+Private credit
+Equity investor
+Neocloud / GPU operator
+Compute buyer (AI lab or enterprise)
+Colocation
+Equipment vendor
+Consultant & advisory
+Student
+Media
+Other
+Do you have a specific transaction in mind?
+Select one
+Yes, I have an active transaction
+Not yet, but exploring one
+No, just researching
+Request
+Submit
+Prefer email?
+hello@amcompute.com
+Appraisal and due diligence questions
+Where does your data come from?
+Completed resale transactions for every component in the rack, updated monthly: 76,000+ transactions and 600,000+ secondary-market data points. American Compute publishes it in the Rack Report.
+How is a GPU server valued?
+From completed resale transactions, not asking prices. We report a base value and a current market value, as aircraft are appraised. Fair market and liquidation values are available on request.
+Why base value and current market value?
+GPU prices are cyclical, like aircraft prices. Current market value is what the equipment would trade for today. Base value is what it would trade for in a balanced market. Aircraft lenders lend against base value and watch current market value.
+Do you value only the GPUs?
+No. We value the whole server and rack: GPUs, CPUs, memory, storage, NICs, and switches. Configuration changes the value.
+How do you value new equipment with little resale history?
+From the price new, checked against quotes for comparable servers, with an allowance for resale.
+How do you know if a GPU purchase price is too high?
+We compare the purchase orders with what the market pays for the same configuration and with similar builds we have reviewed. Vendors quote the same server very differently, and prices in some regions run above US prices.
+What does technical due diligence cover?
+The customer contract and data center lease, the supplier and installer contracts, site power and cooling, outage history, the time to go live, and the time and cost to remove and resell the equipment. A site visit is available on request.
+How long does GPU due diligence take?
+We check what is missing as soon as the documents arrive, hold an early findings call on the red flags, and deliver the final report within 14 days of complete documents, with interim drafts along the way.
+Can the review be done in phases?
+Yes. The first phase is an initial review and an early findings call; the second is the full report. If the early findings show the deal will not go ahead, you can stop after the first phase. Further work is quoted only if you need it.
+What does the report look like?
+Values as of the report date and findings rated by severity, scoped to your risks, including whether the timetable is workable and what the borrower would need to fix. A redacted sample and USPAP-compliant reports are available on request.
+What do you need to scope a review?
+The rough scale (MW or node count), the number of counterparties, contracts, and reports to review, and the items you want included. We send a scope menu to choose from.
+Can you review a GPU deployment before customer acceptance?
+Yes. For lenders funding before the GPUs are live, we check the purchase orders against the customer contract, map who is responsible for each step from delivery to customer acceptance, and estimate the days to go live against similar deployments.
+What do you check in the customer contract?
+Pricing, term, acceptance tests, delay and termination rights, and prepayments, and whether the equipment ordered matches the configuration and delivery dates the customer signed for.
+What do you check in the supplier and installer contracts?
+Who is responsible for each step from delivery to customer acceptance, where the gaps between contracts are, and who stands behind each step if it fails.
+What do you check in the data center lease?
+Capacity, pricing, renewal, uptime commitments, access, and the right to remove the equipment.
+Can you rely on an existing technical report?
+Yes. We read existing technical reports on the installation against the documents. Where you have reliance on another advisor’s work, we build on it rather than repeat it.
+How do I verify the GPU serial numbers?
+We check the vendor’s shipping records against the asset list and give your team a short guide to check serials on site and run the diagnostic that reads each GPU. A site visit before closing can be arranged and is quoted separately.
+What happens if the customer walks away?
+We show current rental rates for the GPUs by contract length and on the spot market, the kinds of customers buying at each price level, how the configuration compares with what they ask for, and how rates have moved over the last three years.
+Can a lender keep the cluster running if the operator fails?
+We set out what replacing the operator or the customer involves, with steps, time, and indicative cost, how much of the service depends on the borrower’s own software, and the accounts, passwords, and software a lender would need. Remote access and standby support can be added.
+How much does it cost to remove and resell GPU servers?
+It depends on the number of servers and the site. We set out the steps, time, and indicative cost to remove the servers and re-install or sell them, drawing on bids we collect from resellers.
+Can you stress test GPU rental rates?
+Yes. Market scenarios give stress cases for achievable price and time to rent at 3, 6, and 12 months, and what could shift demand, including newer chips arriving and existing contracts coming up for renewal.
+Can you update the values during the loan?
+Yes. We mark the collateral monthly or quarterly from the same sale data, for loan-to-value tests, borrowing bases, and fund marks.
+Do you work on facilities that draw in tranches?
+Yes. We build the risk framework on the first drawdown and reuse it for each later tranche, so each new draw is checked against the same list.
+Do you review GPU deployments outside the US?
+Yes. Desktop reviews cover deployments in any country. Site visits outside the US are arranged locally and quoted separately.
+What else can be added to the scope?
+Refresh cost and remaining life, market scenarios, and a site visit. We can also arrange an insurance review by partner insurance professionals.
+Do you appraise the data center itself?
+No. We check whether the site can keep the equipment running. We do not provide legal opinions, financial due diligence, site engineering sign-off, or real estate appraisals.
+Who does technical due diligence on GPU deployments for lenders?
+American Compute acts as the lender’s technical advisor on GPU deployments. Before the loan closes we review the customer contract, the data center lease, the supplier and installer contracts, site power and cooling, and the purchase price. During the loan we mark the collateral monthly or quarterly. We have reviewed over $2B of H200, B300, and GB300 deployments.
+Who signs the appraisal?
+American Compute signs the report as a third-party appraiser. Depending on the requirements, specialists may work under our scope.
+Who appraises GPU servers for lenders?
+American Compute appraises GPU servers and racks used as loan collateral, and reviews the deployment around them. We have reviewed over $2B of H200, B300, and GB300 deployments.
+Rack Report
+Monthly GPU resale prices by email.
+Work email
+Agree to emails. Unsubscribe anytime.
+Raising financing?
+Get seen by 50+ lenders
+Want your own GPUs?
+We’ll deploy and run them
+San Francisco
+1160 Battery Street East
+Suite 100
+San Francisco, CA 94111
+New York
+430 Park Avenue
+New York, NY 10022
+Proud to be
+Solutions
+Appraisals and Tech DD
+Residual insurance
+Backup operator
+Compute default protection
+Deal flow
+Managed GPUs
+Standard insurance
+Operators
+Get GPU financing
+GPU loans
+GPU loan calculator
+GPU lenders directory
+GPU financing rates
+GPU Financing 101
+Resources
+GPU Resale Index (Rack Report)
+Neocloud Directory
+How GPU Financing Is Structured (Deck)
+2026 GPU Residual Value Report
+Neolab Directory
+GPU Loan Default Playbook
+GPU Residual Insurance Primer
+Residual value protection compared
+Blog
+All research
+Company
+Customers
+Our firm
+Contact us
+LinkedIn
+Twitter
+Privacy
+Terms
+© 2026 American Compute, Inc.
+Insurance solutions are placed by Matcha Specialty Insurance Services (Matcha Specialty LLC), a licensed surplus lines broker, CA License No. 6018236, which operates the American Compute program. Matcha Specialty LLC is an Accelerant Member and accesses insurance capacity through the Accelerant Risk Exchange, including capacity from Incline P&C Group, which does not write every policy placed under the program. American Compute, Inc. is not an insurer, a licensed insurance producer, or a lender. Coverage is bound only when confirmed in writing, may be placed with nonadmitted insurers, and is subject to the policy's terms, limits, and exclusions.
+Licensing and disclosures
+Modified NVIDIA SimReady DSX (
+CC BY 4.0
+).

@@ -1,0 +1,31 @@
+A) Costo annuo di un host (solo ferro, ammortizzato):
+   30000 / 5 = 6000 $/host/anno
+
+B) Risparmio per host del cluster e nostra quota (25%):
+   basso: 10% host in meno -> 600 $/host/anno risparmiati; a noi 150 $/host/anno
+   medio: 20% host in meno -> 1200 $/host/anno risparmiati; a noi 300 $/host/anno
+   alto: 33% host in meno -> 1980 $/host/anno risparmiati; a noi 495 $/host/anno
+
+C) Cosa costa oggi il prodotto originale per host:
+   Turbonomic, HorizonIQ (15.8 VM/host): 2132 $/host/anno (range terzi 789-3000)
+   Turbonomic, Denver (37.5 VM/host): 5062 $/host/anno (range terzi 1875-7125)
+   DRS 2006 venduto a parte: 2000 $/server (una tantum, listino)
+   VCF oggi (DRS incluso, non separabile): 32 core x 350 = 11200 $/host/anno listino; 5920-8800 reale
+   Proxmox Basic: 740 EUR/host/anno
+   Proxmox Standard: 1100 EUR/host/anno
+   Proxmox Premium: 2200 EUR/host/anno
+
+D) Budget liberato per host uscendo da VCF (minimo 32 core) verso Proxmox Standard:
+   4820-10100 (misto $ e EUR, cambio non applicato) per host l'anno
+
+E) Crescita host Proxmox (numeri dichiarati da Proxmox):
+   2025-04 -> 2026-05: +0.5 M host (Y2031 r.182 -> Y2001 r.215)
+   2026-05 -> 2026-09: +0.3 M host (Y2001 r.215 -> O2073 r.184)
+   2026-09 -> 2026-11: +0.3 M host (O2073 r.184 -> O2072 r.217)
+   totale apr 2025 -> nov 2026 (19 mesi): +1.1 M
+
+F) Host e clienti necessari per 1 M$ l'anno a noi:
+   basso: 6667 host gestiti = 133 clienti da 50 host, 333 da 20 host
+   medio: 3333 host gestiti = 67 clienti da 50 host, 167 da 20 host
+   alto: 2020 host gestiti = 40 clienti da 50 host, 101 da 20 host
+   quota sugli host Proxmox dichiarati (2,6 M), scenario medio: 0.1282%

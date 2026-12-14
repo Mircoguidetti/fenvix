@@ -1,0 +1,120 @@
+URL: https://docs.aws.amazon.com/codebuild/latest/userguide/gitlab-runner-questions.html
+Scaricata: 2026-12-14 14:12 UTC
+HTTP: 200 text/html 
+---
+About the CodeBuild-hosted GitLab runner - AWS CodeBuild
+View a markdown version of this page
+About the CodeBuild-hosted GitLab runner - AWS CodeBuild
+Documentation
+AWS CodeBuild
+User Guide
+What source types are supported for CodeBuild-hosted GitLab runners?
+When should I include the image and instance overrides in the label?
+Can I use CloudFormation for this feature?
+How can I mask secrets when using this feature?
+Can I receive GitLab webhook events from multiple projects within a single group?
+Can I execute a job in docker executor for the self-managed runner? For example, I want to run a pipeline job on a specific image to maintain the same build environment in a separate and isolated container.
+What executor does the self-managed runner in CodeBuild run with?
+Can I provide buildspec commands along with the self-managed runner?
+Which regions support using a CodeBuild-hosted GitLab runner?
+Which platforms support using a CodeBuild-hosted GitLab runner?
+About the CodeBuild-hosted GitLab runner
+The following are some common questions about the CodeBuild-hosted GitLab
+runner.
+What source types are supported for CodeBuild-hosted GitLab runners?
+CodeBuild-hosted GitLab runners are supported for the
+GITLAB
+and
+GITLAB_SELF_MANAGED
+source type.
+When should I include the image and instance overrides in the label?
+You can include the image and instance overrides in the label in order to specify
+a different build environment for each of your GitLab CI/CD pipeline jobs. This can
+be done without the need to create multiple CodeBuild projects or webhooks.
+Can I use CloudFormation for this feature?
+Yes, you can include a filter group in your CloudFormation template that specifies a GitLab workflow job event filter in your project webhook.
+Triggers:
+Webhook: true
+FilterGroups:
+- - Type: EVENT
+Pattern: WORKFLOW_JOB_QUEUED
+For more information, see
+Filter GitLab webhook events (CloudFormation)
+.
+If you need help setting up project credentials in your CloudFormation template, see
+AWS::CodeBuild::SourceCredential
+in the
+AWS CloudFormation User Guide
+for more information.
+How can I mask secrets when using this feature?
+By default, secrets that are printed in the log are not masked. If you would like to mask your secrets,
+you can do so by updating your CI/CD environment variable settings:
+To mask secrets in GitLab
+In your
+GitLab Settings
+, choose
+CI/CD
+.
+In
+Variables
+, choose
+Edit
+for the secret you'd like to mask.
+In
+Visibility
+, select
+Mask variable
+, and then choose
+Update variable
+to save your changes.
+Can I receive GitLab webhook events from multiple projects within a single group?
+CodeBuild supports group webhooks, which receive events from a specified GitLab group.
+For more information, see
+GitLab group webhooks
+.
+Can I execute a job in docker executor for the self-managed runner? For example, I want to run a pipeline job on a specific image to maintain the same build environment in a separate and isolated container.
+You can run the GitLab self-managed runner in CodeBuild with a specific image by
+creating the project
+with a custom image
+or
+overriding the image
+in your
+.gitlab-ci.yml
+file.
+What executor does the self-managed runner in CodeBuild run with?
+The self-managed runner in CodeBuild runs with the shell executor, where the build runs locally along with the
+GitLab runner that is running inside the docker container.
+Can I provide buildspec commands along with the self-managed runner?
+Yes, it is possible to add buildspec commands along with self-managed runner. You can provide the buildspec.yml file
+in your GitLab repository and use the
+buildspec-override:true
+tag in the
+Tags
+section of the job. For more information, see
+Buildspec file name and storage location
+.
+Which regions support using a CodeBuild-hosted GitLab runner?
+CodeBuild-hosted GitLab runners are supported in all CodeBuild regions. For more
+information about AWS Regions where CodeBuild is available, see
+AWS Services by Region
+.
+Which platforms support using a CodeBuild-hosted GitLab runner?
+CodeBuild-hosted GitLab runners are supported on both Amazon EC2 and
+AWS Lambda
+compute. You can use the following platforms:
+Amazon Linux 2, Amazon Linux 2023, Ubuntu, and Windows Server Core 2019. For more information,
+see
+EC2 compute images
+and
+Lambda compute images
+.
+Document Conventions
+GitLab runners
+Tutorial: Configure a
+CodeBuild-hosted GitLab runner
+Did this page help you? - Yes
+Thanks for letting us know we're doing a good job!
+If you've got a moment, please tell us what we did right so we can do more of it.
+Did this page help you? - No
+Thanks for letting us know this page needs work. We're sorry we let you down.
+If you've got a moment, please tell us how we can make the documentation better.

@@ -1,0 +1,130 @@
+URL: https://thenextweb.com/news/nvidia-insurers-ai-chip-loans-neoclouds-ft
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Nvidia talks to insurers about loans backed by its AI chips, FT reports
+Skip to content
+Toggle Navigation
+News
+Events
+TNW Conference
+All Events
+Newsletters
+Advertise with us
+Jobs
+Contact
+News
+News
+News
+News
+Latest
+Deep tech
+Sustainability
+Ecosystems
+Data and security
+Fintech and ecommerce
+Future of work
+More
+Startups and technology
+Investors and funding
+Government and policy
+Corporates and innovation
+This article was published on
+September 29, 2026 GMT
+Nvidia
+Nvidia talks to insurers about loans backed by its AI chips, FT reports
+Nvidia has talked to insurers about sharing the risk of loans backed by its AI chips, the FT reports. One idea would cover loans to neoclouds.
+September 29, 2026 - 4:25 pm GMT
+Add as a preferred source
+Read more TNW news
+Credit: Samuel Boivin via Shutterstock
+Nvidia has talked to insurers about taking on some of the risk of loans backed by its AI chips, the
+Financial Times reported
+on Tuesday. The talks are at an early stage and may not lead to any deals, according to the FT. TNW has not independently verified the report.
+One idea would insure loans to smaller cloud providers, known as neoclouds, that pledge Nvidia chips as collateral. If a borrower defaults and the resold chips fetch less than the debt, the cover would protect the lender.
+Nvidia is working with reinsurance broker Howden Re on one possible structure, the FT reported. It has given at least one insurer data on how fast its chips lose value and on the expected future value of computing power.
+Nvidia has also considered joining groups of insurers, hedge funds and asset managers to back financing deals. Insurers could in turn pass some of the risk on to hedge funds and other investors, according to the FT.
+‘An investable asset class’
+Nvidia has made the case that lenders can treat its hardware like any other asset.
+“AI infrastructure is an investable asset class because it’s uniquely productive, durable and fungible,” Nvidia has said, as quoted on the FT News Briefing podcast.
+On the same podcast, the FT’s insurance correspondent Lee Harris said start-ups are now selling “residual value insurance”. It protects big chip buyers against the risk that their chips lose value faster than expected.
+Many large traditional insurers are already at their limit for exposure to AI companies, Harris said. The global insurance industry is small next to the scale of AI investment.
+Chips as collateral
+The report came a day after Nvidia
+added a record $150bn
+to its share buyback. In August, the neocloud Lambda
+borrowed $917m
+to buy chips from Nvidia, which invests in it. It later signed
+$1bn of private debt
+for another Nvidia chip deal.
+Story by
+Cristian Dina
+Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing hi
+(show all)
+Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing himself as one of the most connected and respected voices in the ecosystem. At just 23 years old, Cristian was included in the Forbes 30 Under 30 2025 list, representing a new generation of tech builders, bold thinkers who move fast, build with purpose, and create real impact.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Published
+September 29, 2026 - 4:25 pm UTC
+Back to top
+Get more TNW on Google
+Add as a preferred source
+Read more TNW news
+Follow on Google
+@thenextweb
+Story by a
+Cristian Dina
+Popular articles
+1
+Microsoft puts Word, Excel and PowerPoint inside Copilot at Ignite
+2
+Trump’s accounts traded up to $97.5M in Nvidia stock, CNBC finds
+3
+US official rushed Nvidia H200 approvals for China, The Information reports
+4
+Nvidia spent $58.1bn on stakes in other companies in nine months
+5
+Musk compares Jensen Huang’s exit from Nvidia to dropping Michael Jordan
+Get the TNW newsletter
+✕
+Close
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Related Articles
+microsoft
+Microsoft puts Word, Excel and PowerPoint inside Copilot at Ignite
+nvidia
+Trump’s accounts traded up to $97.5M in Nvidia stock, CNBC finds
+government-policy
+US official rushed Nvidia H200 approvals for China, The Information reports
+nvidia
+Nvidia spent $58.1bn on stakes in other companies in nine months
+nvidia
+Musk compares Jensen Huang’s exit from Nvidia to dropping Michael Jordan
+The heart of tech
+More TNW
+Media
+Events
+Newsletters
+About TNW
+Advertise with us
+Terms & Conditions
+Cookie Statement
+Privacy Statement
+Consent Preferences
+A Tekpon Company
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

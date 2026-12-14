@@ -1,0 +1,198 @@
+URL: https://www.ingenio-web.it/articoli/digital-twin-ekore-qualificazione-acn-pa/
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Gestione energetica degli edifici pubblici: EKORE qualificata ACN | Ingenio
+Passa al menu
+Passa al contenuto
+Legge di Bilancio 2026
+Condoni e Sanatorie
+Terzo Condono Edilizio
+Ecobonus
+Piano Casa 2026
+T.U. Edilizia
+Tutti
+i topic
+Home
+Menu
+Cerca su Ingenio
+Iscriviti
+Accedi
+Menu
+Home
+Che cosa è INGENIO
+La presentazione di INGENIO
+La piattaforma editoriale di INGENIO
+Gli ambiti di approfondimento
+FAQ su INGENIO
+REGOLAMENTO per l'uso l'AI su INGENIO
+Le AREE TEMATICHE di INGENIO
+HOMEPAGE INGENIO
+Newsletter di INGENIO
+I DOSSIER di INGENIO
+La Gazzetta di Ingenio
+3 cose sul COMFORT
+3 cose sul CALCESTRUZZO
+I Comitati di INGENIO
+Le Collaborazioni di INGENIO
+Le Media Partnership di INGENIO
+Fare pubblicità con INGENIO
+Il mediakit di Ingenio
+Il Club Ingenio
+L'opzione Exclusive per il CLUB INGENIO
+Supporto Editoriale
+Le campagne DISPLAY
+Sponsorizzare i TOPICS di Ingenio
+Soluzioni per piccole aziende
+Contatti
+Iscriviti
+Accedi
+Normativa e Professione
+Architettura e Design
+Comfort, Finiture e Interni
+Digitale
+Infrastrutture e Mobilità
+Ingegneria Strutturale
+Nuove Costruzioni
+Restauro e Conservazione
+Ristrutturare
+Sicurezza
+Vivere Sostenibile
+Calcestruzzo
+Tempo di lettura stimato:
+3 min
+HARPACEAS SRL
+Data Pubblicazione:
+17.06.2026
+Digital Twin per PA: EKORE ottiene la qualificazione ACN e accelera la gestione intelligente degli edifici pubblici
+Il Digital Twin EKORE ha ottenuto la qualificazione ACN, requisito che ne consente l’impiego nei processi cloud della Pubblica Amministrazione. La piattaforma SaaS integra dati energetici, IoT e BIM per monitorare edifici, individuare anomalie e supportare la gestione degli asset pubblici.
+Autore:
+HARPACEAS SRL
+Sommario
+Monitoraggio energetico degli edifici pubblici: EKORE Digital Twin qualificata ACN
+FAQ
+Aggiungi Ingenio alle tue fonti preferite
+Direttamente su Google, senza notifiche o iscrizioni
+Aggiungi Ingenio su Google
+L’articolo
+EKORE Digital Twin Solution
+è una
+piattaforma SaaS
+qualificata dall’Agenzia per la
+Cybersicurezza Nazionale
+e inserita nel Catalogo dei servizi cloud destinati alla Pubblica Amministrazione. Il sistema centralizza dati energetici e informazioni provenienti da edifici, impianti, dispositivi IoT e modelli BIM, consentendo il monitoraggio di patrimoni multi-edificio, l’individuazione di anomalie e l’analisi predittiva dei consumi. La soluzione si rivolge a enti pubblici, gestori immobiliari ed Energy Manager che devono governare asset complessi attraverso dati accessibili, integrati e aggiornati.
+Monitoraggio energetico degli edifici pubblici: EKORE Digital Twin qualificata ACN
+Harpaceas
+ed
+EKORE
+annunciano che la
+piattaforma Digital Twin di EKORE
+ha ottenuto la qualificazione dell’Agenzia per la
+Cybersicurezza Nazionale (ACN)
+, entrando ufficialmente nel Catalogo dei Servizi Cloud qualificati per la Pubblica Amministrazione italiana.
+La qualificazione rappresenta un passaggio rilevante nel percorso di digitalizzazione degli asset immobiliari e infrastrutturali pubblici, che consente alla soluzione di essere adottata dalle amministrazioni nel rispetto dei requisiti normativi e di sicurezza previsti dal regolamento cloud nazionale.
+EKORE certificata ACN. (Harpaceas)
+Una piattaforma progettata per la gestione intelligente degli asset pubblici
+La
+piattaforma EKORE Digital Twin
+è erogata in modalità SaaS e supporta enti pubblici e operatori nella gestione e ottimizzazione energetica dei patrimoni immobiliari, attraverso raccolta, analisi e integrazione dei dati di consumo.
+Il sistema consente:
+monitoraggio centralizzato multi-edificio
+analisi predittiva dei consumi e rilevazione di      anomalie
+supporto decisionale tramite algoritmi di machine      learning e strumenti di reportistica avanzata
+integrazione con sistemi
+IoT, BIM e altre fonti      dati.
+L’architettura cloud-native garantisce accesso via web sicuro e scalabile, in linea con gli standard richiesti per i servizi destinati alla Pubblica Amministrazione.
+Qualificazione ACN: requisito abilitante per il mercato pubblico
+La qualificazione ACN rappresenta oggi il requisito fondamentale per i fornitori di servizi cloud che intendono operare con la Pubblica Amministrazione, attestando il rispetto di criteri stringenti in termini di sicurezza, affidabilità e conformità normativa.  All’interno della
+Strategia Cloud Italia
+, infatti, le amministrazioni sono chiamate ad adottare soluzioni cloud qualificate, secondo un modello “cloud-first” orientato alla sicurezza e al controllo dei dati.
+Il ruolo della partnership
+In questo contesto, la collaborazione tra EKORE e
+Harpaceas
+si inserisce nel percorso di diffusione di soluzioni digitali per la gestione degli asset.
+Grazie a questa sinergia, la
+piattaforma Digital Twin
+viene proposta come soluzione integrata per il monitoraggio, l’analisi e l’ottimizzazione dei patrimoni, supportando processi decisionali più informati e sostenibili lungo l’intero ciclo di vita degli edifici.
+Per maggiori informazioni sulle potenzialità dei software.
+CONTATTA HARPACEAS
+FAQ TECNICHE: Digital Twin EKORE qualificato ACN per gli asset della PA
+Che cos’è EKORE Digital Twin Solution?
+È una piattaforma software erogata in modalità SaaS per la raccolta, l’integrazione e l’analisi dei dati relativi a edifici e patrimoni immobiliari. Può aggregare dati energetici, informazioni impiantistiche, dispositivi IoT e modelli BIM.
+Il sistema restituisce indicatori, report e analisi utili alla gestione tecnica ed energetica degli asset.
+In quali contesti può essere utilizzata dalla Pubblica Amministrazione?
+La piattaforma può essere applicata a edifici amministrativi, scuole, strutture sanitarie, impianti sportivi, immobili demaniali e patrimoni distribuiti. Il monitoraggio multi-edificio consente di confrontare consumi e anomalie tra immobili differenti.
+Che cosa attesta la qualificazione ACN?
+La qualificazione riguarda la conformità del servizio cloud ai requisiti previsti dal Regolamento ACN per le infrastrutture digitali e i servizi cloud della PA. Il Regolamento disciplina classificazione, qualificazione, adeguamento e misure tecnico-organizzative applicabili ai servizi destinati alle amministrazioni.
+Non deve essere descritta come certificazione generale del prodotto o garanzia automatica delle sue prestazioni energetiche.
+Quali vantaggi offre un Digital Twin nella gestione degli asset pubblici?
+Un Digital Twin consente di riunire dati provenienti da edifici, impianti e sistemi informativi in un ambiente unitario.
+Può supportare il confronto tra consumi reali e attesi, l’identificazione delle anomalie e la programmazione degli interventi.
+I benefici economici ed energetici devono essere misurati su casi applicativi documentati:
+[Integrare esempio applicativo]
+.
+Come si integra la piattaforma con IoT e BIM?
+L’integrazione IoT permette di acquisire dati da contatori, sensori e sistemi di supervisione compatibili.
+L’integrazione BIM può collegare dati operativi e documentali agli elementi digitali dell’immobile.
+Condividi articolo su:
+Facebook
+LinkedIn
+X
+WhatsApp
+Leggi anche
+AI - Intelligenza Artificiale
+AI nel calcolo strutturale e geotecnico: tempi, dati, modelli e controllo tecnico
+Leggi
+Digital Twin
+L'integrazione dei dati geospaziali per la creazione di gemelli digitali nel settore delle costruzioni
+Leggi
+Costruzioni in Muratura
+Leggi costitutive avanzate per l'analisi statica non lineare di strutture in muratura
+Leggi
+Software Strutturali
+Tecnologie e strumenti digitali per la progettazione strutturale: tendenze e soluzioni per affrontare le complessità costruttive
+Leggi
+HARPACEAS SRL
+Da oltre 30 anni Harpaceas è il partner ideale per la trasformazione digitale del mondo delle costruzioni.
+Fondata nel 1990 a Milano, contribuisce alla digitalizzazione della filiera delle costruzioni, offrendo al mercato tecnologie e servizi specialistici, supporto e formazione.
+Nel corso degli anni, alla vendita e al supporto di software di modellazione BIM e per il calcolo strutturale e geotecnico, si sono aggiunti all’offerta di Harpaceas i servizi di consulenza strategica, formazione e system integration.
+Tutto ciò è stato possibile grazie a competenze ed esperienze maturate affiancando i clienti nelle loro attività quotidiane e anche attraverso la partecipazione a tavoli normativi sulla digitalizzazione, progetti di ricerca nazionali e internazionali e all’attivazione di partnership strategiche.
+La proposta di Harpaceas è in grado di soddisfare concretamente le richieste degli operatori dei settori delle Costruzioni, Infrastrutture ed Energia introducendo metodologie e processi a livello tecnico e manageriale, con particolare attenzione ai temi della sicurezza e sostenibilità e dell’evoluzione tecnologica attraverso soluzioni IoT, Blockchain e AI.
+Per queste ragioni, oltre 2.500 clienti tra aziende, sia pubbliche che private, e liberi professionisti scelgono ogni giorno di affidarsi alle competenze dei professionisti Harpaceas.
+Contatti
+Via
+Viale Giulio Richard, 3A - 20143 Milano
+Tel.
+02 891741
+Mail
+info@harpaceas.it
+Web
+www.harpaceas.it/
+LinkedIn
+LinkedIn
+YouTube
+YouTube
+Instagram
+Instagram
+VISITA IL SITO
+SCOPRI LE ULTIME NEWS
+ingenio-web.it
+Il Portale di Informazione Tecnico Progettuale al servizio degli Architetti, Geometri, Geologi, Ingegneri, Periti, professione tecnica, Albo Professionale, Tariffe Professionali, Norme Tecniche, Inarcassa, Progetto Strutturale, Miglioramento Sismico, Progetto Architettonico, Urbanistica, Efficienza Energetica, Energie rinnovabili, Recupero, Riuso, Ristrutturazioni, Edilizia Libera, Codice Appalti, Progetto Impianti termotecnici, Modellazione Digitale e BIM, Software Tecnico, IOT, ICT, Illuminotecnica, Sicurezza del lavoro, Sicurezza Antincendio, Tecnologie Costruttive, Ingegneria Forense, CTU e Perizie, Valutazioni Immobiliari, Certificazioni.
+INGENIO-WEB.IT
+è una testata periodica di IMREADY Srl registrata presso la Segreteria di Stato per gli Affari Interni di San Marino con protocollo n. 638/75/2012 del 27/4/2012. Direttore Responsabile: Andrea Dari.
+IMREADY Srl
+, Strada Cardio, 4 - 47891 Galazzano (RSM)
+Tel.
+0549 909090 -
+Mail
+info@ingenio-web.it
+Copyright © 2026 www.ingenio-web.it · SM 21162 · ISSN 2307-8928
+Sito web by Kuma
+·
+Software by Librasoft
+·
+Crediti
+·
+Termini di Servizio
+·
+Privacy/Cookie

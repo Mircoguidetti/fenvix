@@ -1,0 +1,256 @@
+URL: https://www.computerworld.com/article/1650070/vmware-inc-s-vmware-drs-server-shifter.html
+Scaricata: 2026-12-14 14:16 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+VMware Inc.’s VMware DRS Server Shifter – Computerworld
+Topics
+Latest
+Newsletters
+Resources
+Buyer’s Guides
+Events
+Editions
+Search
+Menu
+Topics
+Close
+Analytics
+Android
+Apple
+Artificial Intelligence
+Augmented Reality
+Careers
+Cloud Computing
+Collaboration Software
+Commercial Content
+Computers and Peripherals
+Data Center
+Emerging Technology
+Enterprise Applications
+Enterprise Buyer’s Guides
+Generative AI
+Hybrid and Remote Work
+Industry
+IT Leadership
+IT Management
+IT Operations
+Mobile
+Networking
+Office Suites
+Open Source
+Operating Systems
+Productivity Software
+Security
+Vendors and Providers
+Windows
+Back
+Close
+Search
+US
+-
+EN
+Topics
+News
+Features
+Opinion
+How-To
+Videos
+Blogs
+Buyer’s Guides
+BrandPosts
+Podcasts
+Events
+Newsletters
+Resources
+Topics
+Topics
+Analytics
+Android
+Apple
+Artificial Intelligence
+Augmented Reality
+Careers
+Cloud Computing
+Collaboration Software
+Commercial Content
+Computers and Peripherals
+Data Center
+Emerging Technology
+Enterprise Applications
+Enterprise Buyer’s Guides
+Generative AI
+Hybrid and Remote Work
+Industry
+IT Leadership
+IT Management
+IT Operations
+Mobile
+Networking
+Office Suites
+Open Source
+Operating Systems
+Productivity Software
+Security
+Vendors and Providers
+Windows
+Americas
+United States
+Asia
+India
+Korea (대한민국)
+Europe
+Germany (Deutschland)
+Netherlands
+Poland (Polska)
+Spain (España)
+Sweden (Sverige)
+United Kingdom
+Oceania
+Australia
+New Zealand
+Home
+Networking
+by Drew Robb
+VMware Inc.’s VMware DRS Server Shifter
+feature
+Aug 21, 2006
+3 mins
+This resource manager helps balance the workload of virtual data centers -- without administrators.
+Virtualization lets companies more efficiently use their data center hardware. But just as important is better utilization of the human resources that manage those data centers.
+To lighten the load, VMware Inc. in Palo Alto, Calif., released its Distributed Resource Scheduler last October as part of its VirtualCenter 3 management software. DRS automatically balances the workload among pools of virtual servers, allowing servers to operate at 80% or greater utilization.
+VMware Inc.
+www.vmware.com
+PRODUCT:
+Distributed Resource Scheduler
+KEY DEVELOPERS:
+The VMware research and development team
+Once policies are established, DRS manages performance, automatically provisions virtual servers, balances loads and activates fail-over without administrator action. Developers spent about three years testing and refining DRS.
+“The more that companies use virtualization in production, the more that DRS will be used, or at least looked at, to manage resource allocation of virtual machines,” says Stephen Elliot, an analyst at IDC.
+Initially, VMware focused on creating a tool that would allow resources to be dynamically shared across multiple virtual machines on a single physical server, with the eventual goal of managing the entire virtual infrastructure.
+“The vision was always to create a highly distributed resource management system where, instead of pegging workloads to specific machines, you could set up a global resource policy for each workload, and the system would enforce that policy across a group of physical machines,” says Karthik Rau, VMware’s senior director of infrastructure products and solutions.
+The first challenge was to develop a tool that could shift workloads among physical servers on the fly.
+“When we released VirtualCenter with VMotion, we added one of the key missing pieces to complete the vision: the ability to nondisruptively move workloads between physical machines,” Rau says. “With these added capabilities, the team focused on building a true distributed resource manager for the VMware virtual infrastructure, and that turned into VMware DRS.”
+One hurdle that needed to be cleared was establishing the right algorithms so that resources weren’t being consumed moving virtual machines around when it wasn’t really necessary, a scenario that would worsen rather than improve performance. The user interface also went through several versions. The product bounced back and forth through a process of design, internal testing and beta testing by 6,000 customers before it was finally ready for a production release.
+Using DRS, a manager can group all of the physical servers into a single resource pool and establish policies extending across all of them.
+For example, a company’s finance department might be allocated a 20% share of the resource pool. If the company has 10 servers running under DRS, the finance department would get the equivalent of two physical servers, though the work would actually be performed by virtual machines running on any of the 10 physical servers.
+If a physical server was brought down for maintenance or a new box was added to the server pool, DRS would expand or contract the department’s resources accordingly to keep it at 20% of the current resource pool. Or, if a department was releasing a new product, it could be assigned a higher percentage of the server resources during the release period.
+A final version of DRS came out in June as part of VMware Infrastructure 3 Enterprise Edition. It can also be purchased at a list price of $2,000 on a price-per-server basis.
+See the complete Computerworld Horizon Awards special report
+.
+Robb is a
+Computerworld
+contributing writer.
+Networking
+Enterprise Applications
+IT Leadership
+Show me more
+Popular
+Articles
+Podcasts
+Videos
+news analysis
+Semiconductor and tech infrastructure jobs boost US tech employment in November
+By Agam Shah
+Dec 14, 2026
+5 mins
+IT Jobs
+IT Skills and Training
+Technology Industry
+opinion
+December 2026 Patch Tuesday: 1,513 CVEs, 1 exploited, 1 on CISA's list
+By Greg Lambert
+Dec 14, 2026
+10 mins
+Browser Security
+Microsoft 365
+Microsoft Office
+news
+Azure outage hits MongoDB, Snowflake, and others as cloud redundancy falls short
+By Gyana Swain
+Dec 14, 2026
+6 mins
+Cloud Computing
+IaaS
+Microsoft Azure
+podcast
+Sam Altman's RAM Backlash and Big Tech's Ownership Problem
+Nov 5, 2026
+28 mins
+Artificial Intelligence
+Generative AI
+podcast
+NVIDIA's AI Gamble, Tesla's Flying Roadster and Flock's Privacy Problems
+Oct 23, 2026
+28 mins
+Automotive Industry
+Generative AI
+Physical Security
+podcast
+Can your tech stack actually handle AI?
+Aug 11, 2026
+30 mins
+Artificial Intelligence
+Enterprise Architecture
+Generative AI
+video
+When technology serves corporate profits instead of customers
+Dec 10, 2026
+40 mins
+Banking
+Data Privacy
+Marketing and Advertising Industry
+video
+How Nvidia’s AI dominance and GTA 6's success expose the risks of technology’s biggest bets
+Dec 3, 2026
+39 mins
+Artificial Intelligence
+Gaming PCs
+Nvidia
+video
+Why recent major outages are exposing our dependence on technology
+Nov 18, 2026
+27 mins
+Banking
+Microsoft 365
+Microsoft Outlook
+About
+About Us
+Advertise
+Contact Us
+Editorial Ethics Policy
+Foundry Careers
+Reprints
+Newsletters
+Add Computerworld as a Preferred Source in Google Search
+Policies
+Terms of Service
+Privacy Policy
+Cookie Policy
+Copyright Notice
+Member Preferences
+About AdChoices
+Your California Privacy Rights
+Privacy Settings
+Licensing & Eprints
+More
+News
+Features
+Opinion
+How-To
+Blogs
+BrandPosts
+Events
+Podcasts
+Videos
+Buyer’s Guides
+Our Network
+CIO
+CSO
+InfoWorld
+Network World
+Facebook
+X
+YouTube
+Google News
+LinkedIn
+© 2026  FoundryCo, Inc. All Rights Reserved.

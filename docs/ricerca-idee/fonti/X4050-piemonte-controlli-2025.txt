@@ -1,0 +1,3376 @@
+URL: https://www.regione.piemonte.it/governo/bollettino/abbonati/2025/44/attach/dda1410000631_11200.pdf
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 200 application/pdf 
+---
+REGIONE PIEMONTE BU44 30/10/2025
+
+Codice A1414E
+D.D. 22 ottobre 2025, n. 631
+Attività di controllo in merito alla qualità ed appropriatezza delle prestazioni sanitarie
+erogate dalle strutture pubbliche e private accreditate. Piano Annuale dei Controlli.
+
+
+
+
+ATTO DD 631/A1400B/2025                              DEL 22/10/2025
+
+
+DETERMINAZIONE DIRIGENZIALE
+A1400B - SANITA'
+
+
+OGGETTO: Attività di controllo in merito alla qualità ed appropriatezza delle prestazioni sanitarie
+         erogate dalle strutture pubbliche e private accreditate. Piano Annuale dei Controlli.
+
+Visto l’articolo 88 della legge 23 dicembre 2000 n. 388, al comma 2 come modificato dal DL 25
+agosto 2008, n. 112, convertito in Legge 6 agosto 2008, n. 133, che dispone: “Al fine di realizzare
+gli obiettivi di economicità nell'utilizzazione delle risorse e di verifica della qualità dell'assistenza
+erogata, secondo criteri di appropriatezza, le regioni assicurano, per ciascun soggetto erogatore,
+un controllo analitico annuo di almeno il 10 per cento delle cartelle cliniche e delle corrispondenti
+schede di dimissione, in conformità a specifici protocolli di valutazione. L'individuazione delle
+cartelle e delle schede deve essere effettuata secondo criteri di campionamento rigorosamente
+casuali. Tali controlli sono estesi alla totalità delle cartelle cliniche per le prestazioni ad alto
+rischio di inappropriatezza individuate delle regioni tenuto conto di parametri definiti con decreto
+del Ministro del lavoro, della salute e delle politiche sociali, d'intesa con il Ministero dell'economia
+e delle finanze”, ed al comma 3, che afferma “Le regioni applicano abbattimenti sulla
+remunerazione complessiva dei soggetti erogatori presso i quali si registrino frequenze di ricoveri
+inappropriati superiori agli standard stabiliti dalla regione stessa”.
+
+Visti gli articoli 2 e 3 del decreto del Ministero della Salute 10 dicembre 2009 in cui sono indicati,
+rispettivamente, i parametri minimi per l’individuazione dei ricoveri a rischio di inappropriatezza e
+il volume minimo di cartelle da controllare, corrispondente al 2,5% a livello complessivo regionale
+del totale delle cartelle.
+
+Vista la DGR del 11 novembre 2013, n. 35-6651, recante in oggetto “Organizzazione delle attività
+di controllo analitico delle cartelle cliniche e delle schede di dimissione ospedaliera ai sensi
+dell'art. 79, comma 1 septies del D.L. 112 del 2008 convertito con modificazioni, dalla legge n 133
+del 6.8.2008 e conseguenti modalità di revisione tariffaria. Modificazioni delle DDGR 5.9.2011 n.
+19-2561 e 1.2.2010 n. 7-13150”, che declina a livello regionale quanto stabilito dai sopra citati
+provvedimenti nazionali.
+
+Vista la DGR del 25 febbraio 2022, n. 14-4699, che rimodula l’organizzazione delle attività di
+controllo previste dalla DGR del 11 novembre 2013, n. 35-6651, e che demanda l’emanazione del
+Piano Annuale dei Controlli alla Direzione Sanità e Welfare.
+Preso atto dell’elenco dei DRG ad alto rischio di inappropriatezza individuati dal DPCM 12 gennaio
+2017, peraltro già utilizzati nei criteri di appropriatezza individuati dalla DGR del 3 agosto 2011, n.
+4-2495.
+
+Considerata la comunicazione del Ministero della Salute - Dipartimento della programmazione, dei
+dispositivi medici, del farmaco e delle politiche in favore del Servizio Sanitario Nazionale - alla
+Commissione Salute della Conferenza delle Regioni e Province Autonome, prot. 1429, nella quale
+si afferma che: “questo Dipartimento ha dato avvio ad un programma operativo per la tempestiva
+transizione dei sistemi informativi sanitari nazionali verso standard di codifica più aggiornati. Tale
+programma prevede:
+1. la transizione dallo standard ICD-9-CM v.2007, attualmente in uso per la codifica delle diagnosi
+contenute nella scheda di dimissione ospedaliera ed in altri flussi informativi NSIS, allo standard
+ICD-10-IM (Italian Modification), modifica clinica di ICD-10 v. 2019;
+2. la transizione dallo standard ICD-9-CM v.2007, attualmente in uso per la codifica delle
+procedure e degli interventi chirurgici contenuti nella scheda di dimissione ospedaliera ed in altri
+flussi informativi NSIS, allo standard CIPI v.2025 (Classificazione Italiana Procedure e Interventi
+chirurgici), espansione di ICD-9-CM. […] Essendo attualmente in fase conclusiva i lavori tecnici
+per la definizione dei richiamati nuovi standard di codifica delle diagnosi (ICD-10-IM) e delle
+procedure e interventi chirurgici (CIPI) e ritenendo utile avviare a breve la sperimentazione sul
+campo (field test) e le attività di formazione che precederanno la loro adozione sul territorio
+nazionale all’interno dei sistemi informativi sanitari (NSIS)”.
+
+Tenuto conto delle segnalazioni pervenute dai Nuclei di Controllo delle Aziende Sanitarie
+Regionali.
+
+La Commissione Tecnica Regionale (CTR) prevista dalla DGR del 25 febbraio 2022, n. 14-4699, la
+cui composizione è stata da ultimo aggiornata con la DD 233 del 2 aprile 2024, ha valutato i
+risultati dei controlli dell’anno precedente, effettuati in base al Piano dei Controlli definito ed
+approvato con DD 582 del 30 agosto 2024, disponibili nella Relazione sui controlli di terzo livello
+dell’anno 2024, in allegato alla presente Determinazione quale parte integrante e sostanziale, che si
+propone alla approvazione.
+
+La stessa Commissione Tecnica Regionale (CTR) ha predisposto il Piano Annuale dei Controlli – la
+cui durata deve tenere conto della transizione delle codifiche delle prestazioni sanitarie dallo
+standard internazionale ICD-9-CM a quello ICD-10-IM, fatte salve modifiche ed integrazioni, e
+comunque produce i suoi effetti fino all’approvazione di quello successivo – posto in allegato alla
+presente Determinazione quale parte integrante e sostanziale, che si propone alla approvazione.
+
+Attestata la regolarità amministrativa del presente provvedimento, ai sensi della DGR n. 8-8111 del
+25 gennaio 2024;
+
+
+                                          IL DIRETTORE
+Richiamati i seguenti riferimenti normativi:
+
+    •   L. 23 dicembre 2000 n. 388;
+    •   DPCM 12 gennaio 2017;
+    •   DM 10 dicembre 2009;
+    •   LR 1 agosto 2024, n. 20;
+      •    DGR 11 novembre 2013, n. 35-6651;
+      •    DGR 11 gennaio 2019, n. 23-8286;
+      •    DGR 25 febbraio 2022, n. 14-4699;
+      •    DGR 2 agosto 2024, n. 46-117;
+      •    DD n. 582 del 30 agosto 2024;
+      •    DD n. 992 del 24 dicembre 2024;
+
+                                                 determina
+
+1. di approvare la “Relazione sui controlli di terzo livello dell’anno 2024” come riportato in
+premessa, di cui all’allegato 1 al presente atto quale parte integrante e sostanziale;
+
+2. di approvare il documento tecnico “Piano Annuale dei Controlli“ come riportato in premessa, di
+cui all’allegato 2 al presente atto quale parte integrante e sostanziale;
+
+3. di stabilire che il nuovo sistema dei controlli di cui al documento in allegato 2 sia applicato a
+partire dai dimessi dal 31 ottobre 2025;
+
+4. di dare atto che dal presente provvedimento non derivano oneri aggiuntivi a carico del bilancio
+regionale.
+
+La presente determinazione verrà pubblicata sul B.U. della Regione Piemonte ai sensi dell'art. 61
+dello Statuto e dell'art. 5 della L.R. 22/2010.
+
+Avverso la presente determinazione è ammesso ricorso entro il termine di 60 giorni innanzi al
+T.A.R.
+
+Il funzionario estensore
+Dott. Flavio Agosto
+
+
+
+
+                                 IL DIRETTORE (A1400B - SANITA')
+                                 Firmato digitalmente da Antonino Sottile
+
+
+Si dichiara che sono parte integrante del presente provvedimento gli allegati riportati a seguire 1,
+archiviati come file separati dal testo del provvedimento sopra riportato:
+
+ 1.       RELAZIONE_CONTROLLI_2024.pdf
+          PAC_2025-2026_v05.pdf
+ 2.
+                                                                                              Allegato
+
+
+
+1 L'impronta degli allegati rappresentata nel timbro digitale QRCode in elenco è quella dei file pre-esistenti
+  alla firma digitale con cui è stato adottato il provvedimento
+                      Direzione Sanità
+   Settore Rapporti con erogatori sanitari e socio-sanitari
+
+
+
+
+RELAZIONE SUI CONTROLLI DI TERZO LIVELLO DELL’ANNO 2024
+                                                                      Sommario
+
+
+
+Dati generali sui controlli..................................................................................................................................3
+
+    Controlli di qualità e appropriatezza su cartelle cliniche-SDO relativi a prestazioni ad alto rischio di
+    inappropriatezza..........................................................................................................................................5
+
+    Controlli di qualità e appropriatezza su cartelle cliniche-SDO con criterio di casualità...............................9
+Dati generali sui controlli
+
+I risultati dell’attività di controllo per l’anno 2024 sono suddivisi nelle due categorie sottostanti, riferite alle
+diverse modalità di estrazione del campione di Schede di Dimissione Ospedaliera-SDO controllate:
+
+ controlli di qualità e appropriatezza su cartelle cliniche-SDO relativi a prestazioni ad alto rischio di
+inappropriatezza;
+
+ controlli di qualità e appropriatezza su cartelle cliniche-SDO con criterio di casualità.
+
+Come si evince dalla tabella sottostante, nella quale si riportano i volumi di SDO interessate ai controlli,
+complessivamente sono state oggetto di verifica 80.888 SDO, di cui 65.344 confermate, 15.348 variate, e
+soltanto 196 non reinviate.
+
+
+   Tipo controllo           Confermate                   Variate              Non reinviate           Totale
+
+APPROPRIATEZZA                 15.990                     3.685                     57               19.732
+
+CASUALITA’                     49.354                    11.663                    139               61.156
+
+Totale                         65.344                    15.348                    196               80.888
+
+
+
+
+                                                 APPROPRIATEZZA 2024 non
+                            APPROPRIATEZZA            inviate; 57; 0%
+                           2024 Variate; 3685;
+                                 19%
+
+
+
+
+                                                                           APPROPRIATEZZA
+                                                                           2024 Confermate;
+                                                                              15990; 81%
+                                          CASUALE 2024 non inviate; 139;
+                                                      0%
+                           CASUALE 2024
+                         Variate; 11663; 19%
+
+
+
+
+                                                                      CASUALE 2024 Con-
+                                                                      fermate; 49354; 81%
+
+
+
+
+Rispetto ai valori del 2023, laddove le schede sottoposte al controlli di appropriatezza che non hanno subito
+variazioni sono state il 83%, quelle variate sono state il 18% e quelle non inviate sono state il 1%, su questo
+tipo di campione si nota una minima tendenza di crescita sulle variate, e una riduzione ulteriore di quelle
+non reinviate. Parimenti, nei controlli di casualità, nel 2023 le schede confermate sono state il 80%, le
+variate il 20% e quelle non inviate lo 0%, laddove si conferma una tendenza agli scostamenti, con
+l’annualità in esame, molto bassa.
+
+
+La presente relazione riassume nelle pagine seguenti, in forma di tabelle e di grafici, i report dei dati estratti
+dal flusso SDO e dalla piattaforma sdo3liv.
+Controlli di qualità e appropriatezza su cartelle cliniche-SDO relativi a prestazioni ad alto
+rischio di inappropriatezza
+
+
+Per quanto riguarda i criteri relativi a qualità e appropriatezza, il controllo con il maggior numero di SDO
+verificate è stato A4a–Ricoveri DH diagnostici o RO brevi mentre quello con il minor numero è A18-Ricoveri
+con allettamento in DP.
+
+
+
+
+                                                 A18 - Ricoveri con allettamento in DP
+
+                                                       AP2 - Ricoveri RRF in reparti 02
+
+  A16 - Ricoveri in acuzie relativi a intervento per varici arti inferiori asintomatiche
+                                                                                                                         Conf        var       NON_REINV
+                          AP8 - Ricoveri in 56 o 60 con diagnosi principale di tumore
+
+                                               A17 - Ablazione transcatetere cardiaca
+
+                                                A19 - Ricoveri con DRG 567 o DRG 569
+
+                                            A1d - Ricoveri di Meniscectomia età > 55
+
+                              AP5 - Ricoveri successivi in postacuzie diversa stuttura
+
+                     A8m - Ricoveri relativi a DRG medici a rischio inappropriatezza
+
+                   A8c - Ricoveri relativi a DRG chirurgici a rischio inappropriatezza
+
+                                                  AP7 - Ricoveri in disciplina 56 o 60
+
+                                                         A3. - Ricoveri di Parti cesarei
+
+                              AP3 - Ricoveri successivi in postacuzie stessa struttura
+
+                                      A11 - Ricoveri ordinari successivi entro 8-30 gg
+
+                                          A7b - Ricoveri chirurgici programmati brevi
+
+                 A2d - Ricoveri relativi a DRG con Tasso di Ospedalizzazione elevato
+
+                                                     A12 - Ricoveri DRG ad alto costo
+
+                                           A6. - Ricoveri per malattie cutanee 1-3 gg
+
+        A14 - Ricoveri in acuzie con DRG alta complessità in mobilità interregionale
+
+                     A4a - Ricoveri DH diagnostici o RO brevi - SDO con DRG medico
+
+                                                                                           -   500    1.000      1.500      2.000          2.500   3.000   3.500   4.000
+
+
+
+
+Nella tabella sottostante si riportano i primi 5 controlli con maggior la percentuale di SDO variate rispetto
+al numero di SDO controllate.
+
+
+
+
+Primi 5 controlli con la % MAGGIORE di SDO variate rispetto                                      SDO Controllate                    SDO Variate             % Variate
+                al numero di SDO controllate                                                    Num           Valore         Num              Valore       Num     Valore
+A17 - Ablazione transcatetere cardiaca                                                          315       3.364.577             152          722.456       48%      21%
+A16 - Ricoveri in acuzie relativi a intervento per varici arti
+inferiori asintomatiche                                                                         135           210.330           61            95.038       45%      45%
+A8m - Ricoveri relativi a DRG medici a rischio
+inappropriatezza                                                                                596           662.059           226          357.072       38%      54%
+AP8 - Ricoveri in 56 o 60 con diagnosi principale di tumore                                     296       1.329.394             83           290.769       28%      22%
+A8c - Ricoveri relativi a DRG chirurgici a rischio
+inappropriatezza                                                                                694       1.125.740             189          449.712       27%      40%
+Di seguito, la rappresentazione grafica dei dati sopra riprtati.
+
+
+
+
+                               A17 - Ablazione A16 - Ricoveri in A8m - Ricoveri AP8 - Ricoveri in                        A8c - Ricoveri
+                                transcatetere   acuzie relativi a     relativi a DRG 56 o 60 con dia-                    relativi a DRG
+                                   cardiaca      intervento per medici a rischio gnosi principale                        chirurgici a ri-
+                                               varici arti inferio- inappropriatezza    di tumore                        schio inappro-
+                                               ri asintomatiche                                                             priatezza
+
+
+                      Serie1 0,482539682539 0,451851851851 0,379194630872 0,280405405405 0,272334293948
+                                   683            852            483            405            127
+
+
+
+
+Nella tabella sottostante si riportano i primi 5 controlli con la minor percentuale di SDO variate rispetto al
+numero di SDO controllate.
+
+
+Primi 5 controlli con la % MINORE di SDO variate rispetto al                       SDO Controllate                    SDO Variate                   % Variate
+                  numero di SDO controllate                                      Num            Valore          Num            Valore          Num       Valore
+AP5 - Ricoveri successivi in postacuzie diversa struttura                         569         3.103.467          68            450.865             12%    15%
+A18 - Ricoveri con allettamento in DP                                             27            59549             3             2.963              11%     5%
+AP7 - Ricoveri in disciplina 56 o 60                                              866         3.601.709          82            399.321             9%     11%
+A6. - Ricoveri per malattie cutanee 1-3 gg                                      1.789         3.058.758         127            241.941             7%      8%
+AP2 - Ricoveri RRF in reparti 02                                                  43            78.116            1             4.582              2%      6%
+
+
+
+
+Di seguito, la rappresentazione grafica dei dati sopra riportati.
+
+
+
+
+                      AP5 - Ricoveri succes-    A18 - Ricoveri con al- AP7 - Ricoveri in disci- A6. - Ricoveri per ma-     AP2 - Ricoveri RRF in
+                       sivi in postacuzie di-     lettamento in DP         plina 56 o 60         lattie cutanee 1-3 gg           reparti 02
+                           versa stuttura
+             Serie1    0,119507908611599        0,111111111111111       0,0946882217090069      0,0709893795416434        0,0232558139534884
+Ulteriore analisi utile alla valutazione dei controlli effettuati è relativa alla percentuale di SDO variate
+rispetto alle 3.685 cartelle totali oggetto di variazione a seguito di segnalazione.
+
+
+
+Si riportano in tabella sottostante i primi 5 controlli con la maggiore percentuale sul totale di SDO variate.
+
+
+ Primi 5 controlli con la % MAGGIORE di SDO variate                                                             % Variate
+                                                         SDO Controllate              SDO Variate
+     rispetto al numero totale di variate (3.685)      Num          Valore        Num         Valore          Num    Valore
+
+A4a - Ricoveri DH diagnostici o RO brevi - SDO con
+DRG medico                                             3.521       887.038         730        219.537     19,8%        1%
+
+A12 - Ricoveri DRG ad alto costo                       1.591      31.227.344       345       6.429.913        9,4%    34%
+
+A2d - Ricoveri relativi a DRG con Tasso di
+Ospedalizzazione elevato                               1.480       6.573.699       330       1.407.273        9%       8%
+
+A14 - Ricoveri in acuzie con DRG alta complessità in
+mobilità interregionale                                2.204      19.392.886       318       2.659.447        8,6%    14%
+
+A8m - Ricoveri relativi a DRG medici a rischio
+inappropriatezza                                        596        662.059         226        357.072         6,1%     2%
+
+
+Totale complessivo controlli                           19.732    102.742.249      3.685     18.680.821    18,7%       18%
+
+
+
+
+Di seguito la rappresentazione grafica.
+
+
+
+
+                       A4a - Ricoveri  A12 - Ricoveri   A2d - Ricoveri A14 - Ricoveri in A8m - Ricoveri
+                      DH diagnostici o DRG ad alto co-  relativi a DRG   acuzie con DRG      relativi a DRG
+                       RO brevi - SDO       sto          con Tasso di   alta complessità medici a rischio
+                      con DRG medico                   Ospedalizzazione in mobilità inter- inappropriatezza
+                                                           elevato          regionale
+
+               Serie1 0,198100407055 0,093622795115 0,089552238805 0,086295793758 0,061329715061
+                            631           3324           9701           4803           0583
+Si riportano in tabella sottostante i primi 5 controlli con la minor percentuale sul totale di SDO variate.
+
+
+
+
+Primi 5 controlli con la % MINORE di SDO variate rispetto              SDO Controllate                 SDO Variate           % Variate
+           al numero totale di variate (3.685)                       Num          Valore         Num           Valore      Num     Valore
+
+AP7 - Ricoveri in disciplina 56 o 60                                  866       3.601.709         82          399.321      2,2%     2%
+
+AP5 - Ricoveri successivi in postacuzie diversa stuttura              569       3.103.467         68          450.865      1,8%     2%
+
+A16 - Ricoveri in acuzie relativi a intervento per varici arti
+inferiori asintomatiche                                               135        210.330          61           95.038      1,7%     1%
+
+A18 - Ricoveri con allettamento in DP                                 27         59.549            3           2.963       0,1%     0%
+
+AP2 - Ricoveri RRF in reparti 02                                      43         78.116            1           4.582        0%      0%
+
+Totale complessivo controlli                                        19.732     102.742.249      3.685        18.680.821    18,7%    18%
+
+
+
+
+Di seguito la rappresentazione grafica.
+
+
+
+
+                       AP7 - Ricoveri in     AP5 - Ricoveri      A16 - Ricoveri in A18 - Ricoveri con AP2 - Ricoveri RRF
+                       disciplina 56 o 60   successivi in po-     acuzie relativi a    allettamento in  in reparti 02
+                                            stacuzie diversa       intervento per             DP
+                                                stuttura         varici arti inferiori
+                                                                   asintomatiche
+
+               Serie1 0,0222523744911 0,0184531886024 0,0165535956580 0,0008141112618 0,0002713704206
+                            805             423             733            72456           24152
+Controlli di qualità e appropriatezza su cartelle cliniche-SDO con criterio di casualità
+
+
+Il controllo con il maggior numero di SDO verificate (escluso il campione casuale puro C11) è il C2–Ricoveri
+brevi con DRG complicato mentre quello con il minor numero è C7o- Ricoveri TSO non in psichiatria.
+
+                          C7o - Ricoveri TSO non in psichiatria
+ C15 - Ricoveri con Artroplastica e durata minore di 15 minuti
+                  PA9 - Ricoveri in disciplina 56 dimessi lunedì
+       C7n - Ricoveri con DRG Chemioterapia senza procedure
+                       PA1 - Ricoveri brevi in RO in postacuzie
+                  PA4 - Ricoveri in postacuzie senza interventi
+                        C18 - Ricoveri con codifica DP inadatta
+                   C7r - Ricoveri di Neonato patologico < 4 gg
+      C7h - Ricoveri relativi a tumori di natura non specificata
+       C22 - Ricovero Covid con DP a rischio inappropriatezza
+                         C7t - Ricoveri di Neonato sano > 4 gg
+                        C7p - Ricovero urgente con V64_ in DP
+                       C13 - Ricoveri con Artrodesi vertebrale
+            C4c - Ricoveri chirurgici programmati in RO di 2 gg
+           C10 - Ricoveri DH non terapeutico senza procedure
+      C7i - Ricoveri relativi con postumi in Diagnosi Principale
+                                  PA8 - Ricoveri Covid in 56-60
+    C7g - Ricoveri relativi a tumori di comportamento incerto
+                   C23 - Ricoveri ordinari consecutivi in acuzie
+C14 - Ricoveri con Artroplastica di anca o ginocchio in elezione
+                    C9. - Ricoveri con DRG anomali-incoerenti
+                                    C4b - Ricoveri con DRG 234
+                        PA6 - Ricoveri in postacuzie oltre sogli
+          C4a - Ricoveri brevi con DRG chirurgico a basso peso
+                       C2. - Ricoveri brevi con DRG complicato
+
+
+                                                               -   Conf   var      4.000
+                                                                                NON_REINV                     8.000
+
+
+
+
+Si riportano in tabella sottostante i primi 5 controlli con la maggior percentuale di SDO variate rispetto al
+numero di SDO controllate.
+
+
+
+
+   Primi 5 controlli con la % MAGGIORE di SDO variate                      SDO Controllate       SDO Variate            % Variate
+           rispetto al numero di SDO controllate                          Num       Valore     Num      Valore        Num      Valore
+  C7n - Ricoveri con DRG Chemioterapia senza
+  procedure                                                                79      123.573     68       106.430       86,1%    86%
+  C7o - Ricoveri TSO non in psichiatria                                     7       22.118      6        21.333       85,7%    96%
+  C7i - Ricoveri relativi con postumi in Diagnosi
+  Principale                                                              594      1.565.937   472     1.262.814      79,5%    81%
+  PA4 - Ricoveri in postacuzie senza interventi                           148       573.678    116      526.730       78,4%    92%
+  C7h - Ricoveri relativi a tumori di natura non
+  specificata                                                             283      893.469     207      665.256       73,1%    74%
+Di seguito la rappresentazione grafica.
+
+
+
+
+                        C7n - Ricoveri      C7o - Ricoveri      C7i - Ricoveri re- PA4 - Ricoveri in C7h - Ricoveri
+                      con DRG Chemio-      TSO non in psi-     lativi con postumi postacuzie senza relativi a tumori
+                        terapia senza         chiatria          in Diagnosi Prin-    interventi      di natura non
+                         procedure                                    cipale                          specificata
+
+              Serie1 0,8607594936708 0,8571428571428 0,7946127946127 0,7837837837837 0,7314487632508
+                            86              57              95              84              83
+
+
+
+
+Si riportano in tabella sottostante i primi 5 controlli con la minor percentuale di SDO variate rispetto al
+numero di SDO controllate.
+
+
+    Primi 5 controlli con la % MINORE di SDO variate                  SDO Controllate              SDO Variate               % Variate
+          rispetto al numero di SDO controllate                    Num           Valore         Num       Valore           Num Valore
+PA6 - Ricoveri in postacuzie oltre soglia                          2.010      21.040.146        296     2.976.938          14,7% 14%
+PA8 - Ricoveri Covid in 56-60                                       795        4.147.577         92      515.021           11,6% 12%
+C11 - Ricoveri scelti casualmente non compresi nelle
+altre selezioni per reparto.                                      30.872       112.944.542      3.423      13.498.804      11,1%   12%
+C14 - Ricoveri con Artroplastica di anca o ginocchio in
+elezione                                                           1.661       14.128.771        167        1.432.188      10,1%   10%
+PA9 - Ricoveri in disciplina 56 dimessi lunedì                       61         297.581           6           25.235        9,8%    8%
+
+
+
+Di seguito la rappresentazione grafica.
+
+
+
+
+                   PA6 - Ricoveri in     PA8 - Ricoveri         C11 - Ricoveri   C14 - Ricoveri con    PA9 - Ricoveri in
+                   postacuzie oltre      Covid in 56-60      scelti casualmente Artroplastica di       disciplina 56 di-
+                        sogli                                non compresi nel- anca o ginocchio         messi lunedì
+                                                              le altre selezioni    in elezione
+                                                                per reparto.
+
+          Serie1 0,1472636815920       0,1157232704402       0,1108771702513    0,1005418422636       0,0983606557377
+                        4                     52                    6                  97                   049
+Ulteriore analisi utile alla valutazione dei controlli effettuati è relativa alla percentuale di SDO variate
+rispetto alle 11.663 cartelle totali oggetto di variazione a seguito di segnalazione.
+
+
+Si riportano in tabella sottostante i primi 5 controlli con la maggiore percentuale sul totale di SDO variate.
+
+
+
+
+    Primi 5 controlli con la % MAGGIORE di SDO                 SDO Controllate                SDO Variate              % Variate
+ variate rispetto al numero totale di variate (3.685)        Num            Valore        Num         Valore         Num     Valore
+C11 - Ricoveri scelti casualmente non compresi
+nelle altre selezioni per reparto.                           30.872      112.944.542      3.423     13.498.804       29,3%   32,3%
+C2. - Ricoveri brevi con DRG complicato                      11.437      28.596.422       2.204      4.756.508       18,9%   11,4%
+C9. - Ricoveri con DRG anomali-incoerenti                    1.700        9.023.592       1.226      6.286.044       10,5%   15,0%
+C7g - Ricoveri relativi a tumori di comportamento
+incerto                                                      1.208        3.836.581        870       2.803.457       7,5%     6,7%
+C4a - Ricoveri brevi con DRG chirurgico a basso
+peso                                                         3.655        8.448.708        811       2.131.279       7,0%     5,1%
+Totale complessivo                                           61.156      226.734.536     11.663     41.804.695       19,1%   18,4%
+
+
+
+
+Di seguito la rappresentazione grafica.
+
+
+
+
+                         C11 - Ricoveri     C2. - Ricoveri    C9. - Ricoveri con C7g - Ricoveri re- C4a - Ricoveri
+                       scelti casualmen-    brevi con DRG     DRG anomali-in- lativi a tumori di    brevi con DRG
+                        te non compresi      complicato            coerenti       comportamento chirurgico a basso
+                        nelle altre sele-                                             incerto            peso
+                       zioni per reparto.
+               Serie1 0,2934922404184 0,1889736774414 0,1051187516076 0,0745948726742 0,0695361399296
+                             17              82              48             691             922
+Infine, si riportano in tabella sottostante i primi 5 controlli con la maggiore percentuale sul totale di SDO
+variate.
+
+
+
+
+ Primi 5 controlli con la % MINORE di SDO variate             SDO Controllate                   SDO Variate               % Variate
+    rispetto al numero totale di variate (3.685)         Num           Valore             Num           Valore          Num     Valore
+ C7r - Ricoveri di Neonato patologico < 4 gg             257           949.222             50          137.989          0,4%     0,3%
+ PA1 - Ricoveri brevi in RO in postacuzie                125           41.404              29           13.610          0,2%     0,0%
+ PA9 - Ricoveri in disciplina 56 dimessi lunedì           61           297.581              6           25.235          0,1%     0,1%
+ C7o - Ricoveri TSO non in psichiatria                    7            22.118               6           21.333          0,1%     0,1%
+ C15 - Ricoveri con Artroplastica e durata minore di
+ 15 minuti                                                16           22.824               4            5.964          0,0%     0,0%
+ Totale complessivo                                     61.156       226.734.536         11.663       41.804.695        19,1%   18,4%
+
+
+
+
+Di seguito la rappresentazione grafica.
+
+
+
+
+                         C7r - Ricoveri di PA1 - Ricoveri PA9 - Ricoveri in      C7o - Ricoveri      C15 - Ricoveri
+                          Neonato pato- brevi in RO in po- disciplina 56 di-     TSO non in psi-    con Artroplastica
+                           logico < 4 gg     stacuzie        messi lunedì           chiatria        e durata minore
+                                                                                                      di 15 minuti
+
+                 Serie1 0,0042870616479 0,0024864957558 0,0005144473977 0,0005144473977 0,0003429649318
+                              465             0897            5358            5358            3572
+                   Direzione Sanità
+Settore rapporti con erogatori sanitari e socio-sanitari
+
+
+
+
+          PIANO ANNUALE DEI CONTROLLI
+
+
+
+
+                           1
+                                                                               Sommario
+
+
+Oggetto e scopo dei controlli.......................................................................................................................................4
+    Glossario.................................................................................................................................................................4
+Responsabilità e compiti..............................................................................................................................................5
+    Aziende Sanitarie Regionali....................................................................................................................................5
+    Nuclei di Controllo..................................................................................................................................................5
+    Strutture di ricovero...............................................................................................................................................6
+    Segnalazioni di problemi, quesiti e comunicazioni.................................................................................................6
+Modalità operative dei controlli..................................................................................................................................7
+    Indicazioni di codifica, correzioni, abbattimenti e valorizzazioni............................................................................8
+    Contestazioni..........................................................................................................................................................8
+    Controlli esterni......................................................................................................................................................8
+Scadenze di acquisizione ed invio delle SDO................................................................................................................9
+Tipologia dei controlli................................................................................................................................................10
+    Controlli di qualità e appropriatezza su cartelle cliniche-SDO relativi a prestazioni ad alto rischio di
+    inappropriatezza.................................................................................................................................................. 10
+    Controlli di qualità e appropriatezza su cartelle cliniche-SDO con criterio di casualità........................................10
+    Livelli e numerosità dei controlli..........................................................................................................................10
+Abbattimenti tariffari.................................................................................................................................................12
+    Abbattimenti automatici-differiti..........................................................................................................................12
+Esiti dei controlli di terzo livello.................................................................................................................................13
+    Disposizioni operative per gli abbattimenti post-controlli di terzo livello.............................................................14
+Elenco dei controlli.................................................................................................................................................... 15
+    Controlli di qualità e appropriatezza su cartelle cliniche-SDO relativi a prestazioni ad alto rischio di
+    inappropriatezza.................................................................................................................................................. 16
+    Controlli di qualità e appropriatezza su cartelle cliniche-SDO con criterio di casualità........................................17
+Regole generali.......................................................................................................................................................... 18
+Schede controlli di appropriatezza.............................................................................................................................19
+        A1d – Meniscectomia età >55 anni.................................................................................................................19
+        A2d – DRG con tasso ospedalizzazione elevato..............................................................................................20
+        A3 – Parti cesarei............................................................................................................................................21
+        A4a – RO medici 1 gg e DH diagnostici............................................................................................................22
+        A6 – Ricoveri per malattie cutanee 1-3 gg......................................................................................................23
+        A7b – Ricoveri chirurgici programmati brevi...................................................................................................24
+        A8c – DRG chirurgici a rischio inappropriatezza..............................................................................................25
+        A8m – DRG medici a rischio inappropriatezza................................................................................................28
+        A9 – Uso codici diagnosi tumore in acuzie......................................................................................................29
+        A11 – Ricoveri ordinari successivi 8-30 gg.......................................................................................................30
+        A12 – DRG alto costo......................................................................................................................................31
+        A13 – Interventi eseguibili in regime ambulatoriale.......................................................................................32
+        A14 – DRG alta complessità in mobilità interregionale...................................................................................33
+        A15 – Laser terapia per varici arti inferiori......................................................................................................36
+        A16 – Intervento per varici arti inferiori asintomatiche..................................................................................37
+        A17 – Ablazione transcatetere cardiaca..........................................................................................................38
+        A18 – Ricoveri con allettamento in DP............................................................................................................39
+        A19 – Ricoveri con DRG 567 o DRG 569..........................................................................................................40
+        A20 – Ricoveri con impianto PM leadless.......................................................................................................41
+        A21 – Ricoveri di IVG (I e II Step).....................................................................................................................42
+        AP2 – Ricoveri RRF in reparti 02......................................................................................................................43
+        AP3 – Ricoveri successivi in post acuzie stessa struttura................................................................................44
+        AP5 – Ricoveri successivi in post acuzie diversa struttura...............................................................................45
+        AP7 – Verifica provenienza ricoveri in disciplina 56 o 60................................................................................46
+        AP8 – Diagnosi principale di tumore in disciplina 56 o 60...............................................................................47
+        AP9 – Ricoveri consecutivi con reparto scambiatore......................................................................................48
+
+                                                                                      2
+Schede controlli casuali..............................................................................................................................................49
+        C2 – Ricoveri brevi con DRG complicato.........................................................................................................49
+        C4a – Ricoveri brevi con DRG chirurgico basso peso.......................................................................................50
+        C4b – DRG 234................................................................................................................................................51
+        C4c – Ricoveri chirurgici programmati in RO di 2 gg.......................................................................................52
+        C7g – Tumori a comportamento incerto.........................................................................................................54
+        C7h – Tumori di natura non specificata..........................................................................................................55
+        C7i – Postumi in diagnosi principale...............................................................................................................56
+        C7n – DRG 410-412 senza chemioterapia.......................................................................................................57
+        C7o – TSO non in disciplina 40........................................................................................................................58
+        C7p – Ricovero con DP V64.............................................................................................................................59
+        C7r – Neonato patologico con degenza <4 gg.................................................................................................60
+        C7t – Neonato sano con degenza >4 gg..........................................................................................................61
+        C9 – DRG anomali-incoerenti..........................................................................................................................62
+        C10 – DH senza procedure..............................................................................................................................63
+        C11 – Casuale puro senza stratificazioni.........................................................................................................64
+        C13 – Artrodesi vertebrale..............................................................................................................................65
+        C14 – Artroprotesi di anca o ginocchio in elezione.........................................................................................66
+        C15 – Artroplastica e durata intervento ≤30 minuti........................................................................................67
+        C18 – Codice DP inadatto................................................................................................................................68
+        C22 – Ricovero Covid-19 con DP a rischio inappropriatezza...........................................................................69
+        C23 – Ricoveri ordinari consecutivi in acuzie..................................................................................................70
+        PA1 – Ricoveri ordinari brevi in post acuzie....................................................................................................71
+        PA4 – Ricoveri in post acuzie senza interventi................................................................................................72
+        PA6 – Ricoveri in post acuzie oltre soglia........................................................................................................73
+        PA8 – Riabilitazione in disciplina 56 e 60 con diagnosi di malattia critica.......................................................74
+        PA9 – Ricovero in disciplina 56 dimessi lunedì................................................................................................75
+Schede controlli NCAO...............................................................................................................................................76
+Attività Ambulatoriale................................................................................................................................................77
+    Tipologia dei Controlli..........................................................................................................................................77
+    Controlli su specifiche prestazioni di Chirurgia Ambulatoriale Complessa...........................................................77
+    Criteri di appropriatezza.......................................................................................................................................77
+Analisi e controllo Mobilità Passiva Aziendale...........................................................................................................78
+    Azioni di analisi/verifica /monitoraggio sul fronte della domanda (appropriatezza prescrittiva, percorsi,
+    accessibilità) e sul fronte dell’offerta (capacità produttiva).................................................................................79
+
+
+
+
+                                                                                   3
+Oggetto e scopo dei controlli
+L’attività di controllo analitico delle Cartelle Cliniche e delle Schede di Dimissione Ospedaliera-SDO ha
+quale scopo prioritario la tutela della salute dei cittadini, sia per quanto attiene alle concrete esigenze di
+rischio e di cura del paziente, e sia sotto un profilo organizzativo, per la somministrazione di interventi in
+modo efficace, efficiente e sicuro; altresì, è sempre tenuto in considerazione l’uso razionale delle risorse
+per rendere il sistema sanitario efficiente e sostenibile nel tempo.
+
+Glossario
+ Strutture private     Si intendono sia le strutture di ricovero equiparate, sia gli IRCCS privati, sia le
+ accreditate           strutture private accreditate.
+
+ ASR                   Aziende sanitarie regionali, ossia aziende sanitarie locali e aziende ospedaliere.
+
+ NCA                   Nucleo di Controllo aziendale (DGR 14-4699 del 25/02/2022) assume i compiti
+                       dei precedenti NCI e NCRE.
+
+ NCAO                  Nucleo di Controllo di area omogenea di programmazione, composto da
+                       membri dei NCA.
+
+ CTR                   La Commissione Tecnica Regionale è nominata dalla direzione sanità e prevista
+                       dalla DGR n. 7-13150/2010, come integrata dalla DGR n. 19-2561/2011, e dalla
+                       DGR 14-4699 del 25/02/2022.
+
+ DP                    Diagnosi principale
+
+ DS                    Diagnosi secondaria
+
+ SDO                   Scheda di dimissione ospedaliera
+
+ Cartella clinica-CC   Insieme di tutta la documentazione clinica relativa al singolo ricovero,
+                       compresa la “cartella infermieristica” e le eventuali schede accessorie.
+
+ Inappropriatezza      Erogazione di una prestazione nel livello assistenziale superiore, con maggior
+ organizzativa         onere per il SSR, senza valide motivazioni cliniche.
+
+ Inappropriatezza      Erogazione di una prestazione non supportata da EBM, linee guida, buona
+ clinica               prassi, ecc.
+
+ CT                    Chemioterapia
+
+ Età al ricovero       È la differenza in anni tra data di ricovero e data di nascita.
+
+ RO-DH-DS              Ricoveri in regime 1 – ordinario, 2 – day hospital, 3 – day surgery con
+                       pernottamento
+
+ Acquisite a sistema   SDO inviate al CSI che hanno superato i controlli e risultano prive di errori
+                       formali. Le SDO errate non sono acquisite a sistema (per ogni invio o supporto
+                       il CSI segnala immediatamente alla struttura inviante quali sono le SDO errate
+                       ed il tipo di errore).
+
+ Competenza            Con “competenza” o “anno di competenza” si intende l’anno di chiusura della
+ (anno di)             SDO che coincide con l’anno della data di dimissione.
+
+
+
+                                                          4
+Responsabilità e compiti
+Aziende Sanitarie Regionali
+I Direttori Sanitari delle ASR hanno la responsabilità di far in modo che l’attività di controllo analitico
+delle cartelle cliniche e delle schede di dimissione ospedaliera-SDO sia attuata puntualmente e
+correttamente.
+
+Inoltre, le ASR hanno il dovere di:
+     mettere a disposizione dei Nuclei di Controllo le risorse necessarie allo svolgimento della loro
+         attività;
+     verificare che le modifiche delle SDO stabilite dai Nuclei di Controllo corrispondano al flusso
+         informativo rinviato al CSI (ricoveri propri e delle strutture private accreditate presenti nel
+         territorio dell’ASL);
+     attuare le conseguenze economiche delle verifiche di terzo livello;
+     estendere i controlli in caso emergano fenomeni di inappropriatezza od opportunismo.
+
+Nuclei di Controllo
+La DGR 14-4699 del 25 febbraio 2022 rimodula l’organizzazione ed i compiti dei Nuclei di Controllo come
+schematizzato di seguito.
+
+           Nucleo di Controllo                                  Ambito di attività
+
+      NCA di ASL                      Controllo cartelle-SDO
+                                           delle proprie strutture di ricovero
+                                           delle strutture private accreditate presenti nel territorio
+                                               dell’ASL
+
+      NCA di ASO                      Controllo delle cartelle-SDO delle proprie strutture di ricovero
+
+      NCAO                            Controllo di un campione di cartelle-SDO delle aziende ospedaliere
+                                      presenti nell’area omogenea.
+
+
+I Nuclei di Controllo devono:
+     attuare i controlli analitici su tutte le cartelle cliniche individuate dalla Regione, verificando la
+         congruità del loro contenuto con i dati inseriti nella SDO, la qualità della documentazione clinica,
+         la presenza dei necessari documenti autorizzativi;
+     decidere le necessarie correzioni dei dati inseriti nelle SDO e applicare gli eventuali
+         abbattimenti;
+     redigere il verbale, contenente l’esito della verifica per ciascun ricovero, da tenere agli atti
+         presso l’ASR;
+     inviare alla direzione aziendale una relazione annuale sull’attività di controllo, circostanziando
+         eventuali fenomeni di inappropriatezza o di comportamento opportunistico che possano
+         indicare la necessità di ulteriori controlli su un numero maggiore di ricoveri. Nel caso dei Nuclei
+         di Controllo di area omogenea di programmazione, la relazione annuale sui controlli esterni
+         presso le aziende ospedaliere deve essere inviata a tutti i direttori generali delle ASR facenti
+         parte dell’area omogenea di programmazione.
+
+Allo scopo di verificare anche le specifiche prestazioni erogate solo da alcune strutture specializzate, i
+Nuclei di Controllo possono chiedere al CSI un campione ad hoc per tali prestazioni.
+
+
+                                                       5
+Strutture di ricovero
+Le Strutture di ricovero, pubbliche e private accreditate, devono modificare le SDO campionate come
+deciso dal Nucleo di Controllo durante la verifica e rinviare le SDO secondo il calendario stabilito nel
+presente documento. Le Strutture di ricovero devono tenere presente che non sarà riconosciuto alcun
+valore al ricovero se:
+     la SDO non viene corretta come richiesto dal Nucleo di Controllo;
+     le SDO campionate non sono rinviate e acquisite dal CSI.
+
+
+
+Segnalazioni di problemi, quesiti e comunicazioni
+I Nuclei di Controllo e le Strutture di ricovero, pubbliche e private accreditate, possono segnalare
+problemi, sottoporre quesiti e comunicazioni di vario tipo alla Direzione Regionale ed alla Commissione
+Tecnica Regionale inviando email a regole.soggettierogatori@regione.piemonte.it e al Funzionario
+regionale referente per i controlli SDO.
+
+
+
+
+                                                    6
+Modalità operative dei controlli
+Per le attività di controllo esterne, presso le strutture private accreditate e presso le aziende
+ospedaliere, i Nuclei di Controllo devono inviare una comunicazione, contenente l’elenco dei casi da
+sottoporre a controllo, con un preavviso di almeno 15 giorni, salvo diverso accordo tra le parti.
+
+I controlli esterni dovranno essere effettuati sempre alla presenza di almeno due componenti del Nucleo
+di Controllo, con il concorso di uno o più rappresentanti della struttura oggetto della verifica, in presenza
+durante l’ispezione, per assicurare trasparenza, fornire chiarimenti immediati e avere la possibilità di
+presentare osservazioni ed obiezioni.
+
+Sia per i controlli esterni che per quelli interni, l’attività di verifica deve essere verbalizzata e firmata
+congiuntamente dai componenti del Nucleo di Controllo e dai rappresentanti delle strutture di ricovero.
+A seconda delle necessità e delle modalità organizzative, per ciascun periodo di estrazione, possono
+essere redatti un unico verbale cumulativo o più verbali settoriali.
+
+Le strutture di ricovero oggetto di verifica dovranno, con le modalità previste dal Nucleo di Controllo:
+     predisporre tutta la documentazione necessaria per il buon esito delle attività;
+     mettere a disposizione locali idonei (clima, illuminazione, confort);
+     fornire un collegamento a internet.
+
+Si ricorda che le strutture di ricovero hanno mensilmente evidenza dei ricoveri oggetto di controllo
+grazie alle “segnalazioni” da parte del CSI in risposta agli invii delle SDO da parte delle strutture stesse
+(es. 123456789_DIPX_20220101-20220131_02.xml scaricabile dalla piattaforma SDS).
+
+Gli esiti dei controlli devono essere registrati mediante l’applicativo ‘SDO3liv’, reperibile presso il
+seguente indirizzo web:
+
+   https://servizi.regione.piemonte.it/catalogo/sdo3liv-controlli-monitoraggi-sdo-iii-livello
+
+Nella stessa pagina web sono scaricabili il manuale d’uso ed il modulo per la richiesta delle credenziali.
+
+Successivamente alla chiusura definitiva dei verbali (click sul tasto virtuale “salva seduta”), il CSI
+provvederà ad effettuare il ricalcolo del valore post verifica.
+
+Con l’avvio della citata piattaforma non sarà più necessario inviare alcun file Excel alla casella di posta
+regionale perché le registrazioni sono acquisite a sistema e quindi subito a disposizione
+dell’Amministrazione Regionale.
+
+Resta invariato l’obbligo del ri-invio delle SDO campionate, qualunque sia stato l’esito della verifica.
+
+Accedendo all’applicativo web, le strutture di ricovero potranno reperire in tempo reale le SDO oggetto
+di verifica, cioè ben prima di ricevere la comunicazione dal Nucleo di Controllo, e procedere
+autonomamente ad una analisi preliminare e annotare osservazioni e considerazioni in un apposito
+campo a scrittura libera.
+
+Sia nell’ambito della revisione autonoma da parte della struttura di ricovero che durante la verifica con il
+Nucleo di Controllo, si ricorda che la scelta dei codici di identificazione delle diagnosi e degli interventi
+deve essere conforme a quanto previsto dalle Linee guida nazionali e regionali, dal manuale ICD9CM e,
+per gli altri aspetti della compilazione delle SDO, devono essere seguite le regole previste dal documento
+“Flusso informativo ricoveri ospedalieri” periodicamente aggiornato dall’Assessorato alla Sanità.
+
+                                                       7
+Indicazioni di codifica, correzioni, abbattimenti e valorizzazioni
+Le Strutture di ricovero, pubbliche e private accreditate, devono modificare le SDO campionate come
+deciso dal Nucleo di Controllo durante la verifica, anche se non concordano con quanto stabilito dallo
+stesso. Il ricovero è valorizzato alla luce delle modifiche richieste dal Nucleo di Controllo, il quale decide
+gli abbattimenti ritenuti opportuni, che sono applicati dalla Azienda secondo le modalità definite nella
+sezione dedicata del presente documento.
+Qualora sia presentato alla Direzione Sanità un quesito sulla codifica più appropriata per una
+prestazione, oppure la stessa Direzione Regionale invii nota di indicazione di codifica, tale disposizione si
+applica sulle SDO corrispondenti al periodo di scadenza della competenza considerato.
+
+
+Contestazioni
+Nel caso in cui, durante la verifica da parte del Nucleo Aziendale, sorga una contestazione sulla
+correzione della SDO come richiesto dal citato Organo di controllo, deve essere esperito il procedimento
+di risoluzione delle contestazioni, come previsto dalla DGR 14-4699 del 25 febbraio 2022.
+In particolare, dopo aver concluso il livello locale - come disposto dalla citata DGR - senza aver raggiunto
+un accordo, su richiesta formale della Struttura sottoposta a verifica il Nucleo di Controllo attiva il
+secondo livello, inviando comunicazione alla Direzione regionale. Tale nota dovrà specificare l’oggetto
+della contestazione, e recare in allegato il verbale del primo livello, il verbale di verifica del Nucleo di
+Controllo ed eventuali altri documenti utili per la soluzione.
+Alla fine del procedimento, verrà emesso dalla Direzione un verbale con esplicitazione dell’esito, che
+verrà sottoscritto per accettazione dalle parti.
+
+
+Controlli esterni
+Per i controlli esterni, che devono essere effettuati dal NCAO, nell’ambito del campione estratto
+mediante i criteri di appropriatezza, è individuato un gruppo di 20 cartelle-SDO per periodo di
+competenza per ciascun istituto di ricovero facente parte delle aziende ospedaliere.
+
+
+
+
+                                                      8
+Scadenze di acquisizione ed invio delle SDO
+Per tutte le strutture di ricovero, senza alcuna esclusione o eccezione, le scadenze di invio dei risultati
+dell’attività di controllo interna ed esterna, per ciascun anno, sono stabilite con apposita DGR regionale.
+Tali scadenze possono essere prorogate in caso di eventi eccezionali e imprevisti con apposita nota
+regionale.
+
+Tutte le SDO campionate, dopo aver effettuato le eventuali correzioni stabilite dai Nuclei di Controllo,
+devono essere rinviate ed acquisite a sistema entro le scadenze previste.
+
+L’invio deve essere effettuato da parte delle rispettive strutture di ricovero.
+Pertanto, saranno valorizzate a zero tutte le SDO che:
+     non sono rinviate entro le scadenze previste;
+     non sono acquisite a sistema regionale entro le scadenze previste (il CSI per ogni invio
+         restituisce alla struttura le segnalazioni del caso).
+
+Quindi, le strutture non devono solo rinviare le SDO entro le scadenze previste, bensì assicurarsi che
+siano anche acquisite a sistema, ossia abbiano superato i controlli automatici logico-formali.
+
+
+Le scadenze per la competenza 2025 sono sempre disponibili in consultazione sull’applicativo:
+
+         Campionamento SDO         Acquisizione SDO nel database CSI          Scadenza
+
+        Primo periodo                   01.02.2025 – 30.04.2025              31/07/2025
+        Secondo periodo                 01.05.2025 – 31.07.2025              31/10/2025
+        Terzo periodo                   01.08.2025 – 30.11.2025              27/01/2026
+        Quarto periodo                  01.12.2025 – 27.01.2026              28/02/2026
+
+
+
+
+                                                     9
+Tipologia dei controlli
+Il controllo analitico annuale delle cartelle cliniche e delle relative SDO riguarda un campione annuale
+pari ad almeno il 2,5% della produzione regionale, per quanto riguarda la congruità e l’appropriatezza, e
+almeno il 10% per ogni struttura mediante un criterio casuale.1
+
+Controlli di qualità e appropriatezza su cartelle cliniche-SDO relativi a prestazioni ad
+alto rischio di inappropriatezza
+Per allestire il campione di cartelle-SDO contenenti prestazioni ad alto rischio di inappropriatezza,
+devono essere presi in considerazione almeno i seguenti parametri2:
+      elevato scostamento del numero di ricoveri in determinate aree rispetto alla media regionale;
+      singoli ricoveri con tariffa elevata
+      gruppi di ricoveri con tariffa elevata
+      elevata produzione sbilanciata rispetto ad altre strutture o aree territoriali
+      DRG ad alto rischio di inappropriatezza3
+      elevati volumi di DH diagnostici
+      elevata percentuale di tagli cesarei
+      congruità tra cartella clinica e SDO
+I criteri di appropriatezza devono assicurare il controllo di almeno il 2,5%4 della produzione di ricoveri
+regionale (quindi per alcune strutture è individuata una quota superiore al 2,5% e per altre una
+inferiore) e il controllo analitico deve riguardare tutte le cartelle-SDO così individuate. 5
+Nei controlli di qualità e appropriatezza rientrano anche i controlli di congruità tra cartella clinica e
+relativa SDO.6
+
+Controlli di qualità e appropriatezza su cartelle cliniche-SDO con criterio di casualità
+Il campionamento casuale deve riguardare almeno il 10% delle dimissioni da ogni struttura (individuata
+dal codice HSP11).7
+
+Livelli e numerosità dei controlli
+I controlli sono articolati in tre livelli e imperniati su tre dimensioni, come illustrato nel prospetto
+seguente.
+
+             Dimensione                      Primo livello                Secondo livello       Terzo livello
+    Qualità dei dati                  100% delle SDO                100% delle SDO
+    Appropriatezza                                                                          Minimo 2,5%
+    Selezione casuale                                                                       Minimo 10%
+
+I controlli di primo e secondo livello sono attuati informaticamente da parte del CSI mediante algoritmi
+che valutano la correttezza dei dati.
+I controlli di primo livello sono incentrati sulla correttezza logico-formale dei dati inseriti nella SDO (il
+loro codice identificativo inizia con la lettera “F” o “N”), mentre quelli di secondo livello vertono su
+
+1
+        DL 112 26/06/2008 e DM 10/12/2009
+2
+        Art. 2 DM 10/12/2009
+3
+        L’ultimo elenco aggiornato è contenuto nel DPCM 12/01/2017
+4
+        Art. 3 DM 10/12/2009
+5
+        Comma 2 art. 88 L. 23/12/2000 n. 388 come modificato dal D.L. 112 25/06/2008
+6
+        Art. 1 DM 10/12/2009
+7
+        Comma 2 art. 88 L. 23/12/2000 n. 388 come modificato dal D.L. 112 25/06/2008
+
+                                                             10
+aspetti di appropriatezza e congruenza dei dati (il loro codice identificativo inizia con la lettera “L”).
+Tutti i controlli di primo e secondo livello sono bloccanti, ossia la SDO non viene valorizzata se gli errori
+non sono corretti dalla struttura erogatrice.
+Le loro specifiche sono dettagliate nel Disciplinare Tecnico (cosiddetto “Verdone”) reperibile al seguente
+indirizzo web:
+        https://www.servizi.piemonte.it/srv/flussi-informativi-regionali/sdo.shtml
+I controlli di terzo livello riguardano, pertanto, solo le SDO che hanno superato i controlli di primo e
+secondo livello e che, perciò, risultano acquisite sul sistema regionale.
+I controlli di terzo livello sono suddivisi in due gruppi:
+      appropriatezza, identificati da un codice alfanumerico che inizia con “A”,
+      casuali, identificati da un codice alfanumerico che inizia con “C” oppure con “P”.
+I criteri di appropriatezza e casuali, a seconda delle necessità, prevedono una elaborazione-estrazione
+mensile o annuale.
+Il campione delle cartelle-SDO individuato complessivamente dai controlli di appropriatezza è pari ad
+almeno il 2,5% del totale dei dimessi regionali, mentre quello estratto dai controlli casuali ammonta ad
+almeno il 10% per struttura. Tuttavia, qualora il Nucleo di Controllo riscontri elementi di criticità, è sua
+facoltà richiedere un ampliamento del campione delle schede da verificare.
+
+
+
+
+                                                     11
+Abbattimenti tariffari
+Gli abbattimenti tariffari sono una rimodulazione del valore economico della SDO e sono di due tipi
+     a automatici-differiti
+     b in seguito ai controlli di terzo livello, esplicitati nella sezione “Esiti dei controlli di terzo livello”.
+
+Abbattimenti automatici-differiti
+In sintesi, gli abbattimenti automatici-differiti sono applicati al termine dell’anno di competenza nella
+fase definita “Chiusura contabile” e riguardano:
+    1   i ricoveri in DH con somministrazione di farmaci chemioterapici ad alto costo segnalati nel file F
+        (DGR n. 97-13750 del 29/03/2010)
+    2   i ricoveri a rischio di inappropriatezza, con abbattimento totale della tariffa per i ricoveri che
+        superano la soglia di accettabilità prevista dalle DGR n. 4-2495 del 03/08/2011 (gli stessi DRG
+        previsti dal DPCM 12/01/2017), DGR n. 33-5087 del 18.12.2012, DGR n. 19-5465 del
+        04/03/2013, DGR n. 14-7092 del 10/02/2014
+    3   i ricoveri di post acuzie con transito in DEA per i quali è necessario operare il cumulo delle
+        giornate di degenza di ciascun episodio per il corretto calcolo dei giorni oltre soglia (DGR n. 17-
+        4167del 07/11/2016)
+    4   i ricoveri in post acuzie con verifica della continuità
+    5   i ricoveri ripetuti (la tariffa del secondo ricovero è abbattuta del 20%)
+    6   i ricoveri sovrapposti
+    7   altri abbattimenti (specifici, definiti da provvedimenti regionali ad hoc)
+    8   regressione economica derivante dalla DGR n. 73-5504 del 03/08/2017 e s.m.i.
+Il Disciplinare Tecnico di riferimento (cosiddetto “Verdone della Valorizzazione”) e relativi allegati sono
+pubblicati nella sezione di Sistema Piemonte dedicata alle SDO al seguente indirizzo:
+        https://www.servizi.piemonte.it/srv/flussi-informativi-regionali/sdo.shtml
+
+
+
+
+                                                         12
+Esiti dei controlli di terzo livello
+Gli esiti dei controlli attualmente previsti, in base alla DGR n. 35-6651 dell’11/11/2013, sono:
+
+              Esito                                                  Descrizione
+
+ Nessuno                          Non è necessaria alcuna correzione della SDO e non vi sono elementi per
+                                  adottare un abbattimento.
+
+ Rivalorizzazione                 In caso di correzione dei dati clinici nella SDO.
+
+ Applicazione della tariffa del   Al ricovero ordinario viene applicata la tariffa del day surgery se la tipologia
+ day surgery                      dell’intervento e il quadro clinico erano compatibili con tale regime.
+
+ Applicazione della tariffa       Viene applicata la tariffa delle prestazioni ambulatoriali corrispondenti se il
+ ambulatoriale                    regime di ricovero (ordinario, diurno, ODS) risulta inappropriato, sia in
+                                  rapporto alla tipologia delle prestazioni erogate, sia al quadro clinico.
+
+ Abbattimento giornate di         Riguarda solo le singole giornate di post acuzie che risultano inappropriate
+ degenza                          (ricoveri con remunerazione a diaria).
+
+ Abbattimento del 40%             Tale abbattimento sulla tariffa dell’intero ricovero è previsto in caso di
+                                  inappropriatezza clinica (acuzie) o per la inadeguatezza dei livelli di assistenza
+                                  (post acuzie).
+
+ Abbattimento del 100%            La tariffa è abbattuta totalmente in caso di:
+                                        carenza della documentazione clinica (es. cartella irreperibile,
+                                            mancanza di intere parti, verbale operatorio non firmato e/o
+                                            lacunoso)
+                                        mancata esecuzione dell’intervento programmato (lacuna gestionale
+                                            nella fase pre ricovero)
+                                        mancato adempimento del debito informativo (mancato
+                                            rinvio/aquisizione a sistema della SDO, SDO non conforme a modifica
+                                            di NCA/NCAO)
+
+
+Gli esiti sono mutualmente esclusivi, ossia si può applicare un solo tipo di abbattimento per SDO, ma
+possono coesistere correzione e abbattimento.
+
+L’abbattimento delle singole giornate di degenza si applica solo ai ricoveri di post acuzie quando una o
+più giornate risultano inappropriate.
+
+Se l’inappropriatezza riguarda l’intero ricovero di post acuzie, il Nucleo di Controllo deve scegliere una
+delle altre opzioni di abbattimento.
+
+
+
+
+                                                        13
+Disposizioni operative per gli abbattimenti post-controlli di terzo livello
+Con riferimento alla Deliberazione della Giunta Regionale 20 luglio 2015, n. 118-1875, laddove afferma
+che “le ASR devono quindi approvare entro i termini previsti dalla richiesta regionale il risultato definitivo
+dei controlli e applicare l'eventuale abbattimento tariffario” e, da ultimo, il dettato della DGR 14-4699
+del 25 febbraio 2022 laddove, nelle linee guida per i controlli sulle attività sanitarie, dispone: “per
+quanto riguarda le verifiche sulle strutture private accreditate, comprese quelle accreditate e gli IRCCS,
+sono le ASL ad essere responsabili dell’applicazione degli effetti economici degli eventuali abbattimenti”,
+è assegnata alle Aziende la responsabiltà di operare gli adeguamenti alle valorizzazioni delle SDO previsti
+a seguito dei controlli di III livello, anche in considerazione della prescrizione quinquennale sulla
+esigibilità di tali crediti.
+Per supportare le Aziende nei calcoli per gli anni precedenti, il CSI Piemonte rende disponibile, sulla
+Piattaforma per l'Analisi Dati Decisionali Integrati della Sanità-PADDI, i seguenti file in formato foglio di
+calcolo:
+- i dati risultanti dagli abbattimenti effettuati in sede di controllo, riferiti agli anni 2023 e 2024, da
+quando è attiva la piattorma dedicata ai controlli di terzo livello;
+- i dati delle schede non rinviate per gli anni antecedenti.
+Restano a cura delle Direzioni delle Aziende le ulteriori ed eventuali variazioni del caso anche per le
+schede clinicamente incoerenti, che sono valutate dal personale medico del Nucleo di Controllo.
+Quando dai controlli di terzo livello emergano delle SDO per le quali sia necessario modificare il valore
+della remunerazione, l’Azienda che applica l’abbattimento formalizza l’esito definitivo del controllo, i dati
+degli abbattimenti e gli eventuali scostamenti dai valori dei file pubblicati dal CSI Piemonte con atto
+amministrativo, e decide a proprio giudizio se richiedere alla struttura in esame le relative note di
+credito oppure operare in compensazione con altre partite, ivi compresi gli anticipi dell’anno successivo,
+fermo restando quanto stabilito con Deliberazione della Giunta Regionale sulle regole di finanziamento
+delle prestazioni in accreditamento, e con Determinazione Dirigenziale sui saldi annuali.
+
+
+
+
+                                                     14
+Elenco dei controlli
+I controlli di qualità e appropriatezza su cartelle cliniche-SDO relativi a prestazioni ad alto rischio di
+inappropriatezza sono configurati in modo da individuare situazioni a rischio di inappropriatezza
+organizzativa o clinica e l’estrazione riguarda almeno il 2,5% del totale delle SDO regionali.
+
+Per i controlli di qualità e appropriatezza su cartelle cliniche-SDO con criteri di casualità
+l’individuazione del campione avviene in modo tale da coinvolgere tutti i reparti di ricovero di ciascuna
+struttura, raggiungendo un totale di almeno il 10% per struttura.
+Prima di attuare l’estrazione casuale, le SDO sono stratificate in base a situazioni di particolare interesse
+regionale.
+
+I controlli sono descritti in dettaglio nelle schede nelle pagine seguenti.
+
+Sulla scorta dell’analisi dell’esperienza degli anni precedenti, sono adottati i seguenti controlli, tutti
+elaborabili mensilmente.
+
+Sono evidenziati i controlli che hanno subito modifiche e quelli introdotti ex novo.
+
+
+
+
+                                                      15
+Controlli di qualità e appropriatezza su cartelle cliniche-SDO relativi a prestazioni ad
+alto rischio di inappropriatezza
+
+                                       Controllo                            Variazioni
+ A1d – Meniscectomia età >55 anni
+ A2d – DRG con tasso ospedalizzazione elevato
+ A3 – Parti cesarei
+ A4a – RO medici 1 gg e DH diagnostici
+ A6 – Ricoveri per malattie cutanee 1-3 gg
+ A7b – Ricoveri chirurgici programmati brevi
+ A8c – DRG chirurgici a rischio inappropriatezza
+ A8m – DRG medici a rischio inappropriatezza
+ A9 – Uso codici diagnosi tumore in acuzie
+ A11 – Ricoveri ordinari successivi 8-30 gg
+ A12 – DRG alto costo
+ A13 – Interventi eseguibili in regime ambulatoriale
+ A14 – DRG alta complessità in mobilità interregionale
+ A15 – Laser terapia per varici arti inferiori
+ A16 – Intervento per varici arti inferiori asintomatiche
+ A17 – Ablazione transcatetere cardiaca
+ A18 – Ricoveri con allettamento in DP
+ A19 - Ricoveri con DRG 567 o DRG 569
+ A20 – Ricoveri con impianto PM leadless                                     Nuovo
+ A21 – Ricoveri di IVG (I e II Step)                                         Nuovo
+ AP2 – Ricoveri RRF in reparti 02
+ AP3 – Ricoveri successivi in post acuzie stessa struttura
+ AP5 – Ricoveri successivi in post acuzie diversa struttura
+ AP7 – Verifica provenienza ricoveri in disciplina 56 o 60
+ AP8 – Diagnosi principale di tumore in disciplina 56 o 60
+ AP9 – Ricoveri consecutivi con reparto scambiatore
+
+
+
+
+                                                         16
+Controlli di qualità e appropriatezza su cartelle cliniche-SDO con criterio di casualità
+
+                                        Controllo                                        Variazioni
+ C2 – Ricoveri brevi con DRG complicato
+ C4a – Ricoveri brevi con DRG chirurgico basso peso
+ C4b – DRG 234
+ C4c – Ricoveri chirurgici programmati in RO di 2 gg
+ C7g – Tumori a comportamento incerto
+ C7h – Tumori di natura non specificata
+ C7i – Postumi in diagnosi principale
+ C7n – DRG 410-412 senza chemioterapia
+ C7o – TSO non in disciplina 40
+ C7p – Ricovero con DP V64
+ C7r – Neonato patologico con degenza <4 gg
+ C7t – Neonato sano con degenza >4 gg
+ C9 – DRG anomali-incoerenti
+ C10 – DH senza procedure
+ C11 – Casuale puro senza stratificazioni
+ C13 – Artrodesi vertebrale                                                              Modificato
+ C14 – Artroprotesi di anca o ginocchio in elezione
+ C15 – Artroplastica e durata intervento ≤30 minuti
+ C18 – Codice DP inadatto
+ C19 – Ricoveri con Classe Priorità (1, 2, 3) per il recupero delle Liste di Attesa       Eliminato
+ C22 – Ricovero Covid-19 con DP a rischio inappropriatezza
+ C23 – Ricoveri ordinari consecutivi in acuzie
+ PA1 – Ricoveri ordinari brevi in post acuzie
+ PA4 – Ricoveri in post acuzie senza interventi
+ PA6 – Ricoveri in post acuzie oltre soglia
+ PA8 – Riabilitazione in disciplina 56 e 60 con diagnosi di malattia critica
+ PA9 – Ricovero in disciplina 56 dimessi lunedì
+
+Le segnalazioni pervenute circa l’inappropriatezza di codifica e l’osservazione di alcuni comportamenti
+possibilmente anomali hanno indotto a modificare alcuni controlli esistenti e a crearne di nuovi:
+
+       A20 – Ricoveri con impianto PM leadless:
+        Nuovo → introdotto per verificare l'appropriatezza clinica nella scelta del PM leadless rispetto al
+        PM tradizionale
+       A21 – Ricoveri di IVG (I e II Step)
+        Nuovo → introdotto per verificare l'appropriatezza del percorso di ricovero per IVG
+        programmate, con attenzione all'utilizzo improprio del canale urgente (DEA) in sostituzione del
+        ricovero programmato
+       C13 – Artrodesi vertebrale
+        Modificato → inserita, tra le indicazioni per la valutazione, la coerenza anatomica tra quanto
+        riportato dall’atto operatorio e la codifica
+       C19 – Ricoveri con Classe Priorità (1, 2, 3) per il recupero delle Liste di Attesa
+        Eliminato → per cessazione del finanziamento della prestazione
+
+
+
+
+                                                           17
+Regole generali
+Per tutte le cartelle individuate, a prescindere dal criterio di campionamento (o controllo) e dalle
+indicazioni riportate nella scheda:
+
+       verificare che nella SDO i codici diagnosi e intervento siano coerenti con il quadro clinico
+        descritto in cartella;
+       verificare che nella SDO la scelta dei codici diagnosi e intervento rispetti le indicazioni
+            o delle Linee Guida Ministeriali
+            o del Manuale ICD-9-CM
+            o delle Linee Guida SDO regionali
+       verificare che gli altri dati nella SDO siano corretti (es. data e ora di ricovero, dimissione,
+        intervento)
+       verificare l’appropriatezza clinica e organizzativa
+       verificare la qualità della documentazione clinica
+
+In particolare, a supporto dell’attività di codifica e di controllo si richiamano le “Linee guida per la
+codificazione delle informazioni cliniche rilevate attraverso le schede di dimissione ospedaliera con il
+sistema di classificazione internazionale delle malattie ICD9CM versione 2007” approvate dalla Direzione
+Sanità con Determinazione Dirigenziale n. 992 del 24 dicembre 2024.
+
+Il presente Piano Annuale dei Controlli, la cui durata deve tenere conto della transizione delle codifiche
+delle prestazioni sanitarie dallo standard internazionale ICD-9-CM a quello ICD-10-IM, fatte salve
+modifiche ed integrazioni, produce i suoi effetti fino all’approvazione di quello successivo.
+
+
+
+
+                                                      18
+Schede controlli di appropriatezza
+
+Controllo            A1d – Meniscectomia età >55 anni
+Codice               A1d
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Interventi di meniscectomia in soggetti di età superiore a 55 anni per patologia
+                     non traumatica.
+Razionale            Verifica dell’appropriatezza.
+Quesito              Controllare la corretta codificazione della SDO e descrivere brevemente le
+                     motivazioni all’intervento in riferimento alle indicazioni di EBM e linee guida. In
+                     particolare, appurare:
+                           l’origine traumatica o meno
+                           il tipo di lesione meniscale
+                           la sintomatologia
+                           il grado di disabilità
+                           durata della terapia conservativa
+Criteri di                 Reparti per acuti
+estrazione                 Età al ricovero superiore a 55 anni
+                           Codice intervento 80.6 in qualsiasi posizione
+                           Regime =
+                                   o 1 (RO) e con degenza inferiore a 4 giorni
+                                   o oppure 2 (DH) o 3 (DS)
+
+                     Escludere le SDO con codici diagnosi (in qualsiasi posizione): 800 – 999
+                     (traumatismi o avvelenamenti)
+Dimensione del       Massimo di 10 SDO al mese per reparto di dimissione.
+campione
+                     Se i casi riscontrati clinicamente inappropriati durante la verifica superano il
+                     10% del campione annuale, le Aziende hanno l’obbligo di estendere la verifica
+                     all’intera casistica.
+Indicazioni per la   Verificare l’evidenza di:
+valutazione                 lesione meniscale (RMN e verbale operatorio, tenendo presente che
+                                talora la RMN risulta falsamente negativa/positiva)
+                            la sintomatologia (evidenza documentale)
+                            il grado di disabilità (evidenza documentale)
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Se la durata dell’intervento è inferiore o uguale a 30 minuti deve essere
+gli abbattimenti     applicata la corrispondente tariffa ambulatoriale, salvo la presenza di fattori
+                     clinici controindicanti il regime ambulatoriale o l’impossibilità alla erogazione
+                     in regime ambulatoriale.
+
+                     Abbattimento 40% in caso di inappropriatezza clinica.
+
+
+
+
+                                                  19
+Controllo            A2d – DRG con tasso ospedalizzazione elevato
+Codice               A2d
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DRG (chirurgici e non chirurgici) appartenenti a MDC i cui tassi di
+                     ospedalizzazione nell’anno precedente, relativamente all'ASL di residenza,
+                     siano superiori del 50% al valore medio regionale.
+Razionale            Verifica dell’appropriatezza.
+Quesito              Verificare la correttezza della codificazione e descrivere brevemente le
+                     motivazioni al ricovero.
+Criteri di                    Reparti per acuti
+estrazione                 DRG individuati dalla Regione in base al tasso di ospedalizzazione per
+                            ASL di residenza
+Dimensione del       Massimo di 10 SDO al mese per reparto di dimissione.
+campione
+                     Se i casi riscontrati inappropriati durante la verifica superano il 5% del
+                     campione annuale, le Aziende hanno l’obbligo di estendere la verifica all’intera
+                     casistica.
+Indicazioni per la   Verificare l’appropriatezza clinica e organizzativa.
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattimento 40% in caso di inappropriatezza clinica od organizzativa.
+gli abbattimenti
+
+
+
+
+                                                   20
+Codice               A3 – Parti cesarei
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri per parto mediante taglio cesareo
+Razionale            Verificare la correttezza della codifica e l’appropriatezza all’indicazione al taglio
+                     cesareo. Il campionamento è svincolato dal calcolo degli indicatori regionali e
+                     PNE.
+Quesito                    Se è utilizzato come diagnosi principale il codice 66971 (TC senza
+                            menzione dell’indicazione), che secondo le linee guida SDO regionali
+                            esprime convenzionalmente la scelta del TC per volontà della donna,
+                            senza diagnosi secondarie di gravidanza patologica, dichiarare se è
+                            presente in cartella una documentazione relativa ai colloqui
+                            informativi sulla scelta consapevole della modalità di parto effettuati
+                            durante il percorso nascita.
+                         Se sono utilizzate diagnosi 65631 (sofferenza fetale) e/o 65971
+                            (anomalie del battito o della frequenza cardiaca), verificare se esiste
+                            documentazione in cartella di un tracciato cardiotocografico e
+                            rispondere affermativamente o negativamente; se la risposta è
+                            affermativa descrivere sinteticamente il referto indicando, ove esista,
+                            lo score.
+                         Se è utilizzata diagnosi 65341 (sproporzione fetopelvica): occorre
+                            dettagliare il caso clinico relativamente alla complicanza indicata nella
+                            SDO e il peso del neonato.
+                         Se è utilizzata diagnosi 66001 (posizione anomala del feto): occorre
+                            dettagliare il caso clinico relativamente alla complicanza indicata nella
+                            SDO.
+                         Se sono utilizzati altri codici di gravidanza patologica: dettagliare il
+                            caso clinico relativamente alle complicanze indicate nella SDO.
+Criteri di           DRG 370 e 371 (Parto cesareo)
+estrazione
+Dimensione del       Massimo di 10 SDO al mese per reparto di dimissione.
+campione
+                     Se i casi riscontrati inappropriati durante la verifica superano il 5% del
+                     campione annuale, le Aziende hanno l’obbligo di estendere la verifica all’intera
+                     casistica.
+Indicazioni per la   Evidenza documentale
+valutazione                delle indicazioni al TC per patologia
+                          della esplicita richiesta della donna
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     In assenza di criteri di appropriatezza su menzionati, abbattimento 40% per
+gli abbattimenti     inappropriatezza.
+
+
+
+
+                                                  21
+Controllo            A4a – RO medici 1 gg e DH diagnostici
+Codice               A4a
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DH diagnostici o RO brevi con DRG medico
+Razionale            Verificare l’appropriatezza organizzativa del regime di erogazione.
+Quesito              Motivare brevemente la scelta del regime di ricovero anziché ambulatoriale.
+Criteri di                    Reparti per acuti
+estrazione                    DRG M
+                              Regime = 1 (RO) e degenza <2 gg
+                               oppure
+                               Regime = 2 (DH) e Motivo ricovero diurno 1, ricovero diagnostico
+                              Età maggiore di 14 anni
+
+                     Escludere le SDO con
+                           codici V64_ in diagnosi principale (per le SDO con codice V64_ vi sono
+                             controlli specifici)
+                           codice coronarografia (88.55, 88.56, 88.57)
+                           modalità di dimissione = 01 (deceduto), 05 (volontaria), 06 – 07 - 08
+                             (trasferimento)
+Dimensione del       Viene sottoposto a verifica un campione delle cartelle così individuate pari al
+campione             20% per ciascuna struttura (HSP11).
+
+                     Le Aziende hanno l’obbligo di estendere la verifica all’intera casistica, se i casi
+                     riscontrati inappropriati durante la verifica superano il 10% del campione.
+Indicazioni per la   Verificare la presenza o meno di condizioni cliniche di entità tale da impedire
+valutazione          l’erogazione in regime ambulatoriale.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     In assenza di validi motivi, abbattimento del 40% per inappropriatezza.
+gli abbattimenti
+
+
+
+
+                                                  22
+Controllo            A6 – Ricoveri per malattie cutanee 1-3 gg
+Codice               A6
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri per malattie della cute e del tessuto sottocutaneo 1-3 gg.
+Razionale            Verificare appropriatezza organizzativa.
+Quesito              Verificare l’appropriatezza del regime assistenziale adottato
+Criteri di                   Disciplina di dimissione: acuzie
+estrazione                   Regime: 1 (RO) con degenza 1-3 gg oppure 2 (DH) o 3 (DS)
+                             Almeno uno dei seguenti codici intervento in qualsiasi posizione: 86.3,
+                              86.01, 86.09, 86.22, 86.25, 86.26, 86.28, 86.59
+                              86.4
+                             Eventuali altre procedure dovranno essere NON chirurgiche: 8701-
+                              8773, 8776-9219, 9301-9309, 9401-9419, 9451-9459, 9501-9549
+
+                     Escludere le SDO con
+                           modalità di dimissione = 01 (deceduto), 05 (volontaria), 06 – 07 – 08
+                               (trasferimenti)
+Dimensione del       Tutti i casi
+campione
+Indicazioni per la   Il ricovero risulta appropriato se sono presenti condizioni cliniche di entità tale
+valutazione          da impedire l’erogazione in regime ambulatoriale.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattere il valore alla corrispondente prestazione ambulatoriale, salvo vi
+gli abbattimenti     siano validi motivi clinici.
+
+
+
+
+                                                  23
+ Controllo               A7b – Ricoveri chirurgici programmati brevi
+ Codice                  A7b
+ Tipo controllo          Appropriatezza
+ Elaborazione            Controllo Automatico in fase di elaborazione del supporto
+ Descrizione             Ricoveri ordinari programmati brevi con DRG chirurgico
+ Razionale               Valutare l’appropriatezza organizzativa
+ Quesito                 Verificare l’esattezza delle date di ricovero e intervento e le codifiche.
+                         Giustificare la necessità di pernottamento pre intervento oppure la degenza
+                         postintervento se superiore alla prima giornata.
+ Criteri di                       Reparti per acuti
+ estrazione                       Regime = 1 (RO)
+                                  Tipo ricovero ordinario 1 o 4
+                                  Durata <=3 gg
+                                  Tipo DRG = ‘C’
+                                  Differenza tra la data di ricovero e la più recente tra le date di
+                                   procedura > =1
+
+                         Escludere le SDO con
+                               modalità di dimissione = 01 (deceduto), 05 (volontaria), 06 – 07 – 08
+                                   (trasferimenti))
+ Dimensione del          Tutti i casi.
+ campione
+ Indicazioni per la      Verificare l’appropriatezza clinica della giornata pre operatoria e/o delle
+ valutazione             giornate post operatorie.
+ Documentazione          Cartella clinica
+ da verificare
+ Suggerimenti per        In assenza di validi motivi che rendano appropriate le giornate pre operatorie
+ gli abbattimenti        e/o post operatorie, applicare la tariffa del day surgery.
+
+Nota: non sono stati esclusi i DRG con tariffa in day surgery uguale a zero al fine di includere i casi con
+possibile errore di codifica o di codifica opportunistica.
+
+
+
+
+                                                       24
+Controllo            A8c – DRG chirurgici a rischio inappropriatezza
+Codice               A8c
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DRG chirurgici a rischio di inappropriatezza in ricovero ordinario programmato
+Razionale            Verifica dell’appropriatezza.
+Quesito              Giustificare la scelta del regime con elementi di cui vi sia evidenza in cartella
+                     clinica.
+Criteri di                    Reparti per acuti
+estrazione                    DRG chirurgici ad alto rischio di inappropriatezza (v. elenco nazionale)
+                              Regime = 1 (RO)
+                              Tipo ricovero ordinario = 1 o 4 (ricovero programmato)
+
+                     Escludere le SDO con
+                           modalità di dimissione 01 – deceduto
+Dimensione del       Estrarre un campione pari al 20% per ogni reparto di dimissione.
+campione
+                     Se nella struttura (HSP11) la percentuale di questi casi calcolata su tutti i
+                     ricoveri ordinari con DRG chirurgico è >=10%, estrarre tutte le SDO.
+Indicazioni per la   Verificare l’appropriatezza clinica ed organizzativa.
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattimento 40% in caso di inappropriatezza oppure applicazione della tariffa
+gli abbattimenti     day surgery oppure applicazione della tariffa ambulatoriale.
+
+
+
+
+                                                  25
+Elenco DRG chirurgici ad alto rischio di inappropriatezza (allegato 6 DPCM 12/01/2017).
+
+  DRG                                                  Descrizione DRG
+  006    Decompressione del tunnel carpale
+  008    Interventi su nervi periferici e cranici e altri interventi su sistema nervoso senza CC
+  036    Interventi sulla retina
+  038    Interventi primari sull'iride
+  039    Interventi sul cristallino con o senza vitrectomia
+  040    Interventi sulle strutture extraoculari eccetto l'orbita, età > 17 anni
+  041    Interventi sulle strutture extraoculari eccetto l'orbita, età < 18 anni
+  042    Interventi sulle strutture intraoculari eccetto retina, iride e cristallino (eccetto trapianti di cornea)
+  051    Interventi sulle ghiandole salivari eccetto sialoadenectomia
+  055    Miscellanea di interventi su orecchio, naso, bocca e gola
+  059    Tonsillectomia e/o adenoidectomia, età > 17 anni
+  060    Tonsillectomia e/o adenoidectomia, età < 18 anni
+  061    Miringotomia con inserzione di tubo, età > 17 anni
+  062    Miringotomia con inserzione di tubo, età < 18 anni
+  119    Legatura e stripping di vene
+  158    Interventi su ano e stoma senza CC
+  160    Interventi per ernia, eccetto inguinale e femorale, età > 17 anni senza CC (eccetto ricoveri 0-1 giorno)
+  162    Interventi per ernia inguinale e femorale, età > 17 anni senza CC (eccetto ricoveri 0-1 giorno)
+  163    Interventi per ernia, età < 18 anni (eccetto ricoveri 0-1 giorno)
+  168    Interventi sulla bocca con CC
+  169    Interventi sulla bocca senza CC
+  227    Interventi sui tessuti molli senza CC
+  228    Interventi maggiori sul pollice o sulle articolazioni o altri interventi mano o polso con CC
+  229    Interventi su mano o polso eccetto interventi maggiori sulle articolazioni, senza CC
+  232    Artroscopia
+  262    Biopsia della mammella e escissione locale non per neoplasie maligne (codici intervento 85.20 e 85.21)
+  266    Trapianti di pelle e/o sbrigliamenti eccetto per ulcere della pelle/cellulite senza CC
+  268    Chirurgia plastica della pelle, del tessuto sottocutaneo e della mammella
+  270    Altri interventi su pelle, tessuto sottocutaneo e mammella senza CC
+  339    Interventi sul testicolo non per neoplasie maligne, età > 17 anni
+  340    Interventi sul testicolo non per neoplasie maligne, età < 18 anni
+  342    Circoncisione, età > 17 anni
+  343    Circoncisione, età < 18 anni
+  345    Altri interventi sull'apparato riproduttivo maschile eccetto per neoplasie maligne
+  360    Interventi su vagina, cervice e vulva
+  362    Occlusione endoscopica delle tube
+  364    Dilatazione e raschiamento, conizzazione eccetto per neoplasie maligne
+  377    Diagnosi relative a postparto e postaborto con intervento chirurgico
+  381    Aborto con dilatazione e raschiamento, mediante aspirazione o isterotomia
+  503    Interventi sul ginocchio senza diagnosi principale di infezione
+  538    Escissione locale e rimozione di mezzi di fissazione interna eccetto anca e femore senza CC
+
+
+
+
+                                                           26
+Tabella per l’eventuale applicazione della tariffa ambulatoriale
+
+                                 DRG chirurgici a rischio di inappropriatezza
+                                   (allegati 6A e 6B DPCM 12/01/2017)
+ 006 - Decompressione del tunnel carpale
+ 008 - Interventi su nervi periferici e cranici e altri interventi su sistema nervoso senza CC
+ 039 - Interventi sul cristallino con o senza vitrectomia
+ 119 - Legatura e stripping di vene
+ 160 - Interventi per ernia, eccetto inguinale e femorale, età > 17 anni senza CC
+ 162 - Interventi per ernia inguinale e femorale, età > 17 anni senza CC
+ 225 - Interventi sul piede
+ 227 - Interventi sui tessuti molli senza CC
+ 228 - Interventi maggiori sul pollice o sulle articolazioni o altri interventi mano o polso con CC
+ 229 - Interventi su mano o polso eccetto interventi maggiori sulle articolazioni, senza CC
+ 232 - Artroscopia
+ 342 - Circoncisione, età > 17 anni
+ 343 - Circoncisione, età < 18 anni
+ 503 - Interventi sul ginocchio senza diagnosi principale di infezione
+ 538 - Escissione locale e rimozione di mezzi di fissazione interna eccetto anca e femore senza CC
+
+
+
+
+                                                          27
+Controllo            A8m – DRG medici a rischio inappropriatezza
+Codice               A8m
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DRG medici a rischio di inappropriatezza in ricovero ordinario programmato
+Razionale            Verifica dell’appropriatezza.
+Quesito              Giustificare la scelta del regime con elementi di cui vi sia evidenza in cartella
+                     clinica.
+Criteri di                   Reparti per acuti
+estrazione                   DRG medici ad alto rischio di inappropriatezza (v. elenco nazionale)
+                             Regime = 1 (RO)
+                             Tipo ricovero ordinario = 1 o 4 (ricovero programmato)
+
+                     Escludere le SDO con
+                           modalità di dimissione = 01 – deceduto
+Dimensione del       Estrarre un campione pari al 20% per ogni reparto di dimissione.
+campione
+                     Se nella struttura (HSP11) la percentuale di questi casi calcolata su tutti i
+                     ricoveri ordinari con DRG medico è >=10%, estrarre tutte le SDO.
+Indicazioni per la   Verificare l’appropriatezza clinica ed organizzativa.
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattimento 40% in caso di inappropriatezza oppure applicazione della tariffa
+gli abbattimenti     DH oppure applicazione della tariffa ambulatoriale.
+
+
+
+
+                                                  28
+Controllo            A9 – Uso codici diagnosi tumore in acuzie
+Codice               A9
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri sia ordinari sia diurni in cui la codifica di tumore compare per la terza
+                     volta nella storia del medesimo paziente.
+Razionale            Verifica dell’appropriatezza di codifica. In genere i tumori in diagnosi principale
+                     determinano, a parità di procedure, DRG meglio remunerati.
+
+                     La codifica di tumore in posizione principale è prevista per i ricoveri in cui
+                     venga fatta diagnosi (presenza istologico) oppure in cui l’intervento è volto ad
+                     asportare la massa (nuovamente istologico).
+
+                     Senza istologico la codifica di tumore è eccezionale.
+
+                     È previsto, per esempio, il ricorso ai codici V di “anamnesi di ...” nel caso in cui
+                     un portatore di tumore venga ricoverato per altri trattamenti (es. resezione
+                     intestinale palliativa per occlusione da massa tumorale in cui il trattamento
+                     chirurgico non è finalizzato all’asportazione del tumore ma alla sola
+                     ricanalizzazione del paziente).
+Quesito              Nei ricoveri segnalati (sia il ricovero oggetto della segnalazione sia i due
+                     precedenti intestati al medesimo paziente) verificare se si sia sempre
+                     effettivamente fatto diagnosi o trattamento di tumore (presenza istologico).
+
+Criteri di           SDO di ricoveri ordinari e diurni, intestate ad un paziente, a cui in precedenza,
+estrazione           per almeno due volte (in due SDO), sono state codificate diagnosi di tumore
+                     (codici categoria 140 – 208)
+
+                     Oltre alla SDO dell’anno in corso appena estratta, si deve indicare i numeri SDO
+                     dei precedenti ricoveri per tumore che devono sottostare al medesimo
+                     controllo.
+
+                             Stesso paziente
+                             Stessa categoria di codice diagnosi di tumore presente in posizione
+                              principale in tre o più ricoveri consecutivi
+Dimensione del       Estrarre un campione pari al 20% per ogni reparto di dimissione.
+campione
+                     Se nella struttura (HSP11) la percentuale di questi casi calcolata su tutti i
+                     ricoveri ordinari con DRG chirurgico è >=10%, estrarre tutte le SDO.
+Indicazioni per la   Esulano dal controllo codifiche di diagnosi e trattamenti di tumori di natura
+valutazione          diversa e delle MTS nel medesimo paziente.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     La correzione con ricodifica appropriata determina una rivalorizzazione
+gli abbattimenti     automatica del ricovero perché cambia il DRG (no abbattimento).
+
+                     Nel caso la codifica inappropriata sia relativa alle SDO di uno dei ricoveri
+                     precedenti (non più abbattibili) l’abbattimento potrà essere ribaltato sulla SDO
+                     dell’anno in corso senza peraltro effettuare alcuna correzione di codifica.
+
+
+
+
+                                                   29
+Controllo            A11 – Ricoveri ordinari successivi 8-30 gg
+Codice               A11
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri RO successivi in acuzie dopo 8-30 gg nella stessa struttura (HSP11)
+Razionale            Verifica dell’appropriatezza clinica e/o organizzativa ospedaliera o territoriale
+Quesito              Verificare i motivi che hanno procurato la necessità di ricovero successivo nel
+                     breve termine per lo stesso paziente e descrivere brevemente le motivazioni.
+Criteri di                    Reparti per acuti
+estrazione                    Regime = 1 (RO)
+                              Ricoveri con stesso codice fiscale e stesso HSP 11 con intervallo 8-30
+                               giorni tra data ricovero successivo e data ricovero precedente
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Verificare se si tratta di:
+valutazione                una “dimissione precoce” dal primo ricovero;
+                           uno “spezzettamento” legato a fenomeni disorganizzativi-
+                               opportunistici
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale ricodifica, motivazione del ricovero, oppure abbattimento del 40% in
+gli abbattimenti     caso di inappropriatezza organizzativa.
+
+
+
+
+                                                  30
+Controllo            A12 – DRG alto costo
+Codice               A12
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri con DRG ad alto costo
+Razionale            Verifica della corretta codifica in relazione alla tariffa elevata.
+Quesito              Verificare la durata della degenza e il numero di giornate-accessi in caso di DH.
+                     Se DRG con CC:
+                           indicare sommariamente le condizioni che hanno determinato la
+                              scelta dei codici diagnosi
+                           verificare che la DP sia effettivamente la principale responsabile del
+                              bisogno di trattamento e/o di indagini diagnostiche
+                           verificare che le diagnosi secondarie corrispondano ai criteri di
+                              individuazione stabiliti dalle linee guida SDO regionali.
+Criteri di                 Reparti per acuti
+estrazione                 Regime = qualsiasi
+                           DRG ad alto costo: 001, 104, 105, 106, 108, 110, 302, 386, 387, 473,
+                              484, 485, 486, 488, 496, 497, 504, 506, 515, 528, 531, 535, 536, 541,
+                              542, 543, 546, 547, 548, 549, 550, 565, 573, 575, 578
+
+                     Escludere le SDO con
+                           reparto 97 (detenuti)
+Dimensione del       Con i criteri indicati sopra estrarre le SDO relative a:
+campione                   se totale SDO per DRG <10 allora tutte
+                           se totale SDO per DRG >=10 e < 20 allora il 20%
+                           se totale SDO per DRG >20 allora il 10%
+
+                     Estrarre al massimo 200 SDO per struttura (stesso codice HSP11).
+
+                     Le Aziende hanno l’obbligo di estendere la verifica all’intera casistica, se i casi
+                     riscontrati inappropriati durante la verifica superano il 10% del campione.
+Indicazioni per la   Verificare la congruenza tra cartella clinica e informazioni inserite nella SDO.
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Seguire le regole generali.
+gli abbattimenti
+
+
+
+
+                                                   31
+ Controllo               A13 – Interventi eseguibili in regime ambulatoriale
+ Codice                  A13
+ Tipo controllo          Appropriatezza
+ Elaborazione            Controllo Automatico in fase di elaborazione del supporto
+ Descrizione             Interventi praticati in day surgery con/senza pernottamento eseguibili in
+                         regime ambulatoriale
+ Razionale               Verifica dell’appropriatezza clinica e/o organizzativa
+ Quesito                 Giustificare la scelta del regime con elementi di cui vi sia evidenza in cartella
+                         clinica.
+ Criteri di                    Reparti per acuti
+ estrazione                    Regime = 2 (DH), 3 (DS)
+                               Motivo ricovero diurno = 5, 6
+                               Tipo DRG C
+                               Solo interventi eseguibili ambulatorialmente (v. tabella di riferimento)
+                               Durata intervento =<30 minuti
+                               Inizio intervento antecedente le ore 15
+ Dimensione del          Tutti i casi.
+ campione
+ Indicazioni per la      Verificare la presenza di fattori clinici che giustifichino il regime diurno.
+ valutazione
+ Documentazione          Cartella clinica
+ da verificare
+ Suggerimenti per        Applicazione della corrispondente tariffa ambulatoriale in caso di
+ gli abbattimenti        inappropriatezza organizzativa (più codici ICD9CM sono riconducibili ad
+                         un'unica prestazione ambulatoriale).
+
+Tabella di riferimento
+
+                                DRG chirurgici a rischio di inappropriatezza
+                                  (allegati 6A e 6B DPCM 12/01/2017)
+ 38.59 Legatura e stripping di vene varicose dell’arto inferiore (femorale poplitea, safena, tibiale)
+ 82.91 Lisi di aderenze della mano (liberazione di aderenze di fascia, muscolo, tendine della mano)
+ 0831 Correzione di blefaroptosi con intervento sui muscoli frontali, con sutura
+ 0833 Correzione di blefaroptosi con resezione o avanzamento del muscolo elevatore o sua aponeurosi
+ 0838 Correzione di retrazione della palpebra
+ 0844 Riparazione di entropion o ectropion con ricostruzione della palpebra
+ 7756 Riparazione di dito a martello
+ 7860 Rimozione di dispositivo impiantato, sede non specificata
+ 7861 Rimozione di dispositivo impiantato da scapola, clavicola e torace (coste e sterno)
+ 7862 Rimozione di dispositivo impiantato dall'omero
+ 7863 Rimozione di dispositivo impiantato da radio e ulna
+ 7864 Rimozione di dispositivo impiantato da carpo e metacarpo
+ 7865 Rimozione di dispositivo impiantato dal femore
+ 7866 Rimozione di dispositivo impiantato dalla rotula
+ 7867 Rimozione di dispositivo impiantato da tibia e fibula
+ 7868 Rimozione di dispositivo impiantato da tarso e metatarso
+ 7869 Rimozione di dispositivo impiantato da altre ossa
+
+
+
+
+                                                       32
+ Controllo                 A14 – DRG alta complessità in mobilità interregionale
+ Codice                    A14
+ Tipo controllo            Appropriatezza
+ Elaborazione              Controllo Automatico in fase di elaborazione del supporto
+ Descrizione               Ricoveri afferenti a DRG ad alta complessità con degenza inferiore a 4 giorni
+                           per residenti in altre regioni italiane.
+ Razionale                 Verifica dell’appropriatezza (Accordo interregionale per la compensazione
+                           della mobilità sanitaria).
+ Quesito                   Valutare la coerenza dei codici diagnosi e intervento con il quadro clinico e se
+                           vi siano fenomeni di sovra codifica.
+ Criteri di                       Reparti per acuti
+ estrazione                       DRG alta complessità (vedi tabella)
+                                  Giornate di degenza <4
+                                  Regione di residenza 020–200
+
+                           Escludere modalità di dimissione 01 (deceduto) e 06 (trasferimento ad altra
+                           struttura di acuzie).
+ Dimensione del            Tutti i casi.
+ campione
+ Indicazioni per la        Verificare la coerenza tra:
+ valutazione                    1 codici diagnosi e quadro clinico descritto in cartella;
+                                2 codice intervento e verbale operatorio ed evidenza di eventuali
+                                     dispositivi impiantati;
+                                3 organo-apparato (MDC) oggetto dell’intervento e reparto di
+                                     dimissione.
+ Documentazione            Cartella clinica
+ da verificare
+ Suggerimenti per          Applicazione della corrispondente tariffa ambulatoriale in caso di
+ gli abbattimenti          inappropriatezza organizzativa (più codici ICD9CM sono riconducibili ad
+                           un'unica prestazione ambulatoriale), oppure applicazione della tariffa DH,
+                           oppure applicazione l’abbattimento del 40%.
+
+Elenco DRG alta complessità
+
+ MDC       DRG        Tipo                                        Descrizione
+   1         001       C      Craniotomia, età > 17 anni con CC
+   1         002       C      Craniotomia, età > 17 anni senza CC
+   1         003       C      Craniotomia, età < 18 anni
+   1         007       C      Interventi su nervi periferici e cranici e altri interventi su sistema nervoso con CC
+   1         528       C      Interventi vascolari intracranici con diagnosi principale di emorragia
+   1         529       C      Interventi di anastomosi ventricolare con CC
+   1         530       C      Interventi di anastomosi ventricolare senza CC
+   1         531       C      Interventi sul midollo spinale con CC
+   1         532       C      Interventi sul midollo spinale senza CC
+   1         543       C      Craniotomia con impianto di dispositivo maggiore o diagnosi principale di patologia
+                              acuta complessa del sistema nervoso centrale
+   3         049       C      Interventi maggiori sul capo e sul collo
+   4         075       C      Interventi maggiori sul torace
+   4         076       C      Altri interventi sull'apparato respiratorio con CC
+   4         565       M      Diagnosi relative all'apparato respiratorio con respirazione assistita ≥ 96 ore
+   5         104       C      Interventi sulle valvole cardiache e altri interventi maggiori cardiotoracici con
+                              cateterismo cardiaco
+   5         105       C      Interventi sulle valvole cardiache e altri interventi maggiori cardiotoracici senza
+
+
+                                                         33
+MDC   DRG   Tipo                                      Descrizione
+                   cateterismo cardiaco
+ 5    106    C     Bypass coronarico con PTCA
+ 5    108    C     Altri interventi cardiotoracici
+ 5    110    C     Interventi maggiori sul sistema cardiovascolare con CC
+ 5    111    C     Interventi maggiori sul sistema cardiovascolare senza CC
+ 5    515    C     Impianto di defibrillatore cardiaco senza cateterismo cardiaco
+ 5    525    C     Impianto di altro sistema di assistenza cardiaca
+ 5    535    C     Impianto di defibrillatore cardiaco con cateterismo cardiaco con infarto miocardico
+                   acuto, insufficienza cardiaca o shock
+ 5    536    C     Impianto di defibrillatore cardiaco con cateterismo cardiaco senza infarto
+                   miocardico acuto, insufficienza cardiaca o shock
+ 5    547    C     Bypass coronarico con cateterismo cardiaco con diagnosi cardiovascolare maggiore
+ 5    548    C     Bypass coronarico con cateterismo cardiaco senza diagnosi cardiovascolare
+                   maggiore
+ 5    549    C     Bypass coronarico senza cateterismo cardiaco con diagnosi cardiovascolare
+                   maggiore
+ 5    550    C     Bypass coronarico senza cateterismo cardiaco senza diagnosi cardiovascolare
+                   maggiore
+ 5    551    C     Impianto di pacemaker cardiaco permanente con diagnosi cardiovascolare
+                   maggiore o di defibrillatore automatico (AICD) o di generatore di impulsi
+ 6    146    C     Resezione rettale con CC
+ 6    147    C     Resezione rettale senza CC
+ 6    149    C     Interventi maggiori su intestino crasso e tenue senza CC
+ 6    156    C     Interventi su esofago, stomaco e duodeno, età < 18 anni
+ 6    569    C     Interventi maggiori su intestino crasso e tenue con CC con diagnosi gastrointestinale
+                   maggiore
+ 6    570    C     Interventi maggiori su intestino crasso e tenue con CC senza diagnosi
+                   gastrointestinale maggiore
+ 7    191    C     Interventi su pancreas, fegato e di shunt con CC
+ 7    192    C     Interventi su pancreas, fegato e di shunt senza CC
+ 7    193    C     Interventi sulle vie biliari eccetto colecistectomia isolata con o senza esplorazione
+                   del dotto biliare comune con CC
+ 8    471    C     Interventi maggiori bilaterali o multipli sulle articolazioni degli arti inferiori
+ 8    491    C     Interventi su articolazioni maggiori e reimpianti di arti superiori
+ 8    496    C     Artrodesi vertebrale con approccio anteriore/posteriore combinato
+ 8    497    C     Artrodesi vertebrale eccetto cervicale con CC
+ 8    498    C     Artrodesi vertebrale eccetto cervicale senza CC
+ 8    519    C     Artrodesi vertebrale cervicale con CC
+ 8    520    C     Artrodesi vertebrale cervicale senza CC
+ 8    544    C     Sostituzione di articolazioni maggiori o reimpianto degli arti inferiori
+ 8    545    C     Revisione di sostituzione dell'anca o del ginocchio
+ 8    546    C     Artrodesi vertebrale eccetto cervicale con deviazione della colonna vertebrale o
+                   neoplasia maligna
+10    286    C     Interventi sul surrene e sulla ipofisi
+11    302    C     Trapianto renale
+11    303    C     Interventi su rene e uretere per neoplasia
+11    304    C     Interventi su rene e uretere, non per neoplasia con CC
+11    573    C     Interventi maggiori sulla vescica
+13    353    C     Eviscerazione pelvica, isterectomia radicale e vulvectomia radicale
+13    357    C     Interventi su utero e annessi per neoplasie maligne dell'ovaio o degli annessi
+15    386    M     Neonati gravemente immaturi o con sindrome da distress respiratorio
+15    387    M     Prematurità con affezioni maggiori
+17    401    C     Linfoma e leucemia non acuta con altri interventi chirurgici con CC
+17    403    M     Linfoma e leucemia non acuta con CC
+17    405    M     Leucemia acuta senza interventi chirurgici maggiori, età < 18 anni
+17    406    C     Alterazioni mieloproliferative o neoplasie poco differenziate con interventi maggiori
+
+                                              34
+MDC   DRG   Tipo                                       Descrizione
+                   con CC
+17    473    M     Leucemia acuta senza interventi chirurgici maggiori, età > 17 anni
+17    539    C     Linfoma e leucemia con interventi chirurgici maggiori con CC
+18    575    M     Setticemia con ventilazione meccanica ≥ 96 ore, età > 17 anni
+18    578    C     Malattie infettive e parassitarie con intervento chirurgico
+21    442    C     Altri interventi chirurgici per traumatismo con CC
+22    504    C     Ustioni estese o ustioni a tutto spessore con ventilazione meccanica ≥ 96 ore con
+                   innesto di cute
+22    505    M     Ustioni estese o ustioni a tutto spessore con ventilazione meccanica ≥ 96 ore senza
+                   innesto di cute
+22    506    C     Ustioni estese a tutto spessore con innesto di cute o lesione da inalazione con CC o
+                   trauma significativo
+22    507    C     Ustioni estese a tutto spessore con innesto di cute o lesione da inalazione senza CC
+                   o trauma significativo
+22    508    M     Ustioni estese a tutto spessore senza innesto di cute o lesione da inalazione con CC
+                   o trauma significativo
+22    509    M     Ustioni estese a tutto spessore senza innesto di cute o lesione da inalazione senza
+                   CC o trauma significativo
+ 24   484    C     Craniotomia per traumatismi multipli rilevanti
+ 24   485    C     Reimpianto di arti, interventi su anca e femore per traumatismi multipli rilevanti
+ 24   486    C     Altri interventi chirurgici per traumatismi multipli rilevanti
+ 25   488    C     H.I.V. associato ad intervento chirurgico esteso
+PRE   103    C     Trapianto di cuore o impianto di sistema di assistenza cardiaca
+PRE   480    C     Trapianto di fegato e/o trapianto di intestino
+PRE   481    C     Trapianto di midollo osseo
+PRE   495    C     Trapianto di polmone
+PRE   512    C     Trapianto simultaneo di pancreas/rene
+PRE   513    C     Trapianto di pancreas
+PRE   541    C     Ossigenazione extracorporea a membrane o tracheostomia con ventilazione
+                   meccanica ≥ 96 ore o diagnosi principale non relativa a faccia, bocca e collo con
+                   intervento chirurgico maggiore
+PRE   542    C     Tracheostomia con ventilazione meccanica ≥ 96 ore o diagnosi principale non
+                   relativa a faccia, bocca e collo senza intervento chirurgico maggiore
+
+
+
+
+                                              35
+Controllo            A15 – Laser terapia per varici arti inferiori
+Codice               A15
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Rispetto delle linee guida SDO regionali circa la codifica della laser terapia per
+                     le varici dell’arto inferiore.
+Razionale            Verifica del rispetto delle linee guida SDO regionali
+Quesito              Valutare la correttezza di codifica rispetto a quanto stabilito dalle linee guida
+                     SDO regionali
+Criteri di                Reparti per acuti
+estrazione                Diagnosi principale: 454x
+                          Intervento: 3999 in qualsiasi posizione
+                          DRG: 479
+                          Degenza: <3 giorni
+
+                     Escludere onere degenza 4 (solventi).
+Dimensione del       Max 5 casi al mese per struttura.
+campione
+                     Le Aziende hanno l’obbligo di estendere la verifica all’intera casistica, se i casi
+                     riscontrati inappropriati durante la verifica superano il 10% del campione.
+Indicazioni per la   Per l’occlusione laser percutanea delle vene varicose le linee guida regionali di
+valutazione          codifica stabiliscono che deve essere usato il codice intervento 38.89.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Seguire le regole generali.
+gli abbattimenti
+
+
+
+
+                                                   36
+Controllo            A16 – Intervento per varici arti inferiori asintomatiche
+Codice               A16
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Rispetto delle linee guida SDO regionali circa la codifica.
+Razionale            Verificare l’appropriatezza di codifica e del regime di trattamento.
+Quesito              Il codice diagnosi 4549 (varici arti inferiori asintomatiche) di per sé non sembra
+                     giustificare ‘intervento. Valutare se il quadro clinico sia in realtà patologico
+                     oppure se l’intervento sia stato eseguito prevalentemente per motivi estetici.
+Criteri di                 Reparti per acuti
+estrazione                 Diagnosi principale: 4549
+                           DRG: 119
+                           Regime: 1, 2, 3
+                           Degenza: <3 giorni
+
+                     Escludere onere degenza 4 (solventi).
+Dimensione del       Max 5 casi al mese per struttura.
+campione
+                     Le Aziende hanno l’obbligo di estendere la verifica all’intera casistica, se i casi
+                     riscontrati inappropriati durante la verifica superano il 10% del campione.
+Indicazioni per la   Valutare la coerenza tra quadro clinico e diagnosi principale e, se il caso,
+valutazione          correggere con un codice diagnosi più specifico.
+                     Verificare se l’intervento è stato eseguito per motivi estetici.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Correzione in caso di errore di codifica.
+gli abbattimenti
+                     Abbattimento del 100% se l’intervento è stati eseguito per motivi estetici,
+                     poiché non rientra nei LEA.
+
+
+
+
+                                                  37
+Controllo            A17 – Ablazione transcatetere cardiaca
+Codice               A17
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri per ablazioni con diagnosi: '4273n' Fibrillazione e flutter atriali
+Razionale            Verificare l’appropriatezza della codifica in merito all’utilizzo di codici non
+                     specifici da riservare a procedure a cielo aperto
+Quesito              Descrivere la modalità della procedura descritta in cartella clinica se
+                     endovascolare/percutanea o se eseguita con tecnica chirurgica (in sala
+                     operatoria) approccio a cielo aperto
+Criteri di                    Reparti per acuti
+estrazione                    Qualsiasi regime di ricovero
+                              Diagnosi Principale: '4273n' e Intervento: 37.26, 37.33, 37.34, 35.41,
+                               38.65, 35.98, 37.99
+Dimensione del       Tutti i casi
+campione
+Indicazioni per la   Vedi quesito.
+valutazione
+Documentazione       Verificare cartella clinica:
+da verificare              Referto di sala operatoria/atto operatorio
+                              Referto della procedura
+                           Lettera di dimissione
+Suggerimenti per     Correzione della codifica della SDO nel caso di procedura
+gli abbattimenti     endovascolare/percutanea in presenza di codici di procedura a cielo aperto:
+                     rivalorizzazione dopo correzione della codifica
+
+
+
+
+                                                  38
+Controllo               A18 – Ricoveri con allettamento in DP
+Codice                  A18
+Tipo controllo          Appropriatezza
+Elaborazione            Controllo Automatico in fase di elaborazione del supporto
+Descrizione             Ricoveri con DP V49.84
+Razionale               Verifica dell’appropriatezza clinica e/o organizzativa
+Quesito                 Verificare l'appropriatezza clinico-organizzativa dei ricoveri
+Criteri di estrazione            DP = V49.84
+Dimensione del          Tutti i casi
+campione
+Indicazioni per la      Vedi quesito.
+valutazione
+Documentazione da       Verificare:
+verificare                    la documentazione autorizzativa
+                            le indicazioni al trattamento in regime di ricovero
+Suggerimenti per        Abbattimento del 40% in caso di inappropriatezza clinica e/o organizzativa
+gli abbattimenti
+
+
+
+
+                                                    39
+Controllo               A19 – Ricoveri con DRG 567 o DRG 569
+Codice                  A19
+Tipo controllo          Appropriatezza
+Elaborazione            Controllo Automatico in fase di elaborazione del supporto
+Descrizione             Ricoveri acuzie con DRG 567 o DRG 569
+Razionale               Verificare l’appropriatezza di codifica e del regime di trattamento.
+Quesito                 Verificare l'appropriatezza clinico-organizzativa dei ricoveri
+Criteri di estrazione       Reparti per acuti
+                            DRG 567, 569
+Dimensione del          Max 5 casi al mese per struttura.
+campione
+                        Le Aziende hanno l’obbligo di estendere la verifica all’intera casistica, se i casi
+                        riscontrati inappropriati durante la verifica superano il 10% del campione
+Indicazioni per la      Vedi quesito.
+valutazione
+Documentazione da       Verificare:
+verificare                    la documentazione della cartella clinica
+                                la correttezza di codifica relativa alle diagnosi gastrointestinali
+                                 maggiori
+Suggerimenti per        Seguire le regole generali
+gli abbattimenti
+
+
+
+
+                                                    40
+Controllo               A20 – Ricoveri con impianto PM leadless
+Codice                  A20
+Tipo controllo          Appropriatezza
+Elaborazione            Controllo Automatico in fase di elaborazione del supporto
+Descrizione             Ricoveri acuzie con impianto PM leadless
+Razionale               Verificare l'appropriatezza clinica nella scelta del PM leadless rispetto al PM
+                        tradizionale.
+Quesito                 Descrivere quali dei primi tre criteri di inclusione indicati dalle Linee Guida
+                        siano presenti, in associazione con la "necessità di stimolazioni cardiache poco
+                        frequenti"
+Criteri di estrazione         Reparti per acuti
+                              RO
+                              DRG 110, 111
+                              Intervento: 37.71 e 37.99 in presenza di 37.81 oppure di 37.82,
+Dimensione del          Tutti i casi
+campione
+Indicazioni per la      Vedi quesito.
+valutazione
+Documentazione da       Verificare:
+verificare                    la documentazione della cartella clinica
+                                 l’atto operatorio
+                              la lettera di dimissione.
+Suggerimenti per        Correzione della codifica della SDO.
+gli abbattimenti        Valorizzazione come PM tradizionale in assenza dei primi tre criteri di
+                        inclusione per PM leadless (eliminazione cod. 37.99).
+
+
+
+
+                                                      41
+Controllo               A21 – Ricoveri di IVG (I e II Step)
+Codice                  A21
+Tipo controllo          Appropriatezza
+Elaborazione            Controllo Automatico in fase di elaborazione del supporto
+Descrizione             Verifica dell'appropriatezza del percorso di ricovero per IVG programmate, con
+                        attenzione all'utilizzo improprio del canale urgente (DEA) in sostituzione del
+                        ricovero programmato.
+Razionale               Verifica dell'appropriatezza organizzativa e del regime. Rilevare e contenere
+                        l'uso del canale di accesso urgente (DEA) per ricoveri di IVG programmabili,
+                        configurando un'inappropriatezza che conduce a un errato calcolo delle
+                        effettive prestazioni erogate dal DEA e a un'alterazione della sua funzione
+                        d'urgenza.
+Quesito                 Controllare la corretta applicazione della normativa e delle procedure. In
+                        particolare, verificare se l'accesso tramite DEA sia motivato da una reale
+                        urgenza clinica o se sia stato utilizzato per ricoveri programmati.
+Criteri di estrazione         Reparti per acuti
+                              RO con degenza minore di 4 giorni oppure DH oppure ODS
+                              Ricovero urgente
+                              Intervento specifico per IVG (69.0-69.5) in qualsiasi posizione
+                        Escludere:
+                              Diagnosi specifiche riferite ad aborto spontaneo / terapeutico
+                              Data ricovero sabato o domenica
+Dimensione del          Al massimo 10 SDO al mese per struttura
+campione
+Indicazioni per la      Vedi quesito.
+valutazione
+Documentazione da       Verificare:
+verificare                    la documentazione della cartella clinica
+                                 la documentazione del Pronto Soccorso/DEA
+                                 il foglio di prericovero.
+                             la programmazione
+Suggerimenti per        Abbattimento 40% in caso di inappropriatezza organizzativa (ricovero
+gli abbattimenti        programmato instradato impropriamente tramite DEA) o di regime.
+
+
+
+
+                                                     42
+Controllo               AP2 – Ricoveri RRF in reparti 02
+Codice                  AP2
+Tipo controllo          Appropriatezza
+Elaborazione            Controllo Automatico in fase di elaborazione del supporto
+Descrizione             Ricoveri RRF in DH effettuati in reparti ‘02’ Day Hospital Multispecialistico
+Razionale               Verifica dell’appropriatezza clinica e/o organizzativa
+Quesito                 Verificare l'appropriatezza clinico-organizzativa dei ricoveri RRF
+Criteri di estrazione            Reparto 02 con disciplina effettiva 56
+Dimensione del          Tutti i casi
+campione
+Indicazioni per la      Vedi quesito.
+valutazione
+Documentazione da       Verificare:
+verificare                    la documentazione autorizzativa
+                                 le indicazioni al trattamento in regime di ricovero
+                             l’impossibilità di un trattamento in regime ambulatoriale
+Suggerimenti per        Abbattimento del 40% in caso di inappropriatezza clinica.
+gli abbattimenti        Applicazione della corrispondente tariffa ambulatoriale in caso di
+                        inappropriatezza organizzativa
+
+
+
+
+                                                    43
+Controllo            AP3 – Ricoveri successivi in post acuzie stessa struttura
+Codice               AP3
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri successivi in reparti di post acuzie (discipline 56, 60) dello stesso
+                     paziente nella stessa struttura (HSP11)
+Razionale            Verificare l’appropriatezza della successione dei ricoveri.
+Quesito              Motivare la successione di ricoveri in post acuzie, precisando le indicazioni alla
+                     prosecuzione dei trattamenti. Le strutture private accreditate devono anche
+                     indicare gli estremi dell’autorizzazione al trasferimento-prosecuzione.
+Criteri di                    Regime = 1 (RO)
+estrazione                    Reparto = 56 e 60
+                              differenza data ricovero episodio successivo – data dimissione
+                               episodio precedente =<1 da reparti 56-60
+
+                     Escludere le SDO con
+                           Reparto 56.4 e 60.4 (riabilitazione psichiatrica)
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Verificare l’appropriatezza clinico-organizzativa della successione dei ricoveri.
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattimento del 40% in caso di inappropriatezza e qualora fosse necessario è
+gli abbattimenti     possibile procedere con l’abbattimento del precedente
+
+
+
+
+                                                  44
+Controllo            AP5 – Ricoveri successivi in post acuzie diversa struttura
+Codice               AP5
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri successivi in reparti di post acuzie in strutture diverse
+Razionale            Verificare l’appropriatezza della successione dei ricoveri.
+Quesito              Verificare l'appropriatezza clinica e/o organizzativa della successione dei
+                     ricoveri in post acuzie.
+                     Le strutture private accreditate devono anche indicare gli estremi
+                     dell’autorizzazione al trasferimento-prosecuzione.
+Criteri di                    Regime = 1 (RO)
+estrazione                    Reparto = 56 o 60
+                              Differenza data ricovero episodio successivo – data dimissione
+                               episodio precedente =<16 gg da reparti 56-60
+                              Le due SDO sono in strutture diverse (diverso HSP11)
+
+                     Escludere le SDO con
+                           Reparto 56.4 e 60.4 (riabilitazione psichiatrica)
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Verificare l’appropriatezza clinico-organizzativa della successione dei ricoveri.
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattimento del 40% in caso di inappropriatezza.
+gli abbattimenti
+
+
+
+
+                                                  45
+Controllo            AP7 – Verifica provenienza ricoveri in disciplina 56 o 60
+Codice               AP7
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri in post acuzie non in connessione diretta con un precedente ricovero
+                     in acuzie
+Razionale            Verifica dell’appropriatezza clinica e/o organizzativa
+Quesito              Esplicitare le indicazioni cliniche e motivare la scelta del regime assistenziale.
+Criteri di                    Reparto 56 o 60
+estrazione                    Regime = 1 (RO), 2 (DH)
+                              Provenienza
+                                    03 = paziente inviato all'istituto di cura con proposta di un
+                                     medico
+                                    04 = ricovero precedentemente programmato dallo stesso
+                                     istituto di cura
+                                    06 = paziente trasferito da un istituto di cura privato
+                                     accreditato
+                                    07 = paziente trasferito da un istituto di cura privato non
+                                     accreditato
+                                    08 = paziente trasferito da altro tipo di attività di ricovero (…) o
+                                     da altro regime di ricovero (…) nello stesso istituto di cura
+                                    10 = paziente proveniente da struttura residenziale territoriale
+                                     (…)
+                                    20 = provenienza CAVS
+
+                     Escludere le SDO con reparto di dimissione di riabilitazione psichiatrica o di
+                     lungodegenza psichiatrica.
+Dimensione del       Sono sottoposti a verifica il 20% dei casi per struttura.
+campione
+                     Le Aziende hanno l’obbligo di estendere la verifica all’intera casistica, se i casi
+                     riscontrati inappropriati durante la verifica superano il 10% del campione.
+Indicazioni per la   Verificare:
+valutazione                la documentazione autorizzativa
+                              le indicazioni al trattamento in regime di ricovero
+                              l’impossibilità di un trattamento in altro regime (residenziale,
+                               semiresidenziale, ambulatoriale)
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattimento del 100% in caso di inappropriatezza clinica e del 40% se vi è
+gli abbattimenti     inappropriatezza organizzativa.
+
+
+
+
+                                                   46
+Controllo            AP8 – Diagnosi principale di tumore in disciplina 56 o 60
+Codice               AP8
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri riabilitativi (disciplina 56) e ricoveri in lungodegenza (disciplina 60) con
+                     diagnosi principale di tumore.
+Razionale            Verifica dell’appropriatezza di codifica
+Quesito              Esplicitare le indicazioni cliniche e motivare la scelta del regime assistenziale.
+Criteri di                    Reparto 56 o 60
+estrazione                    Regime = 1 (RO), 2 (DH)
+                              Diagnosi principale di tumore maligno (dalla categoria 140 alla 208)
+
+                     Escludere le SDO con
+                           Reparto 56.4 (riabilitazione psichiatrica)
+Dimensione del       Sono sottoposti a verifica il 20% dei casi per struttura. Le Aziende hanno
+campione             l’obbligo di estendere la verifica all’intera casistica, se i casi riscontrati
+                     inappropriati durante la verifica superano il 10% del campione.
+Indicazioni per la   Verificare:
+valutazione                la documentazione autorizzativa
+                              le indicazioni al trattamento riabilitativo (il razionale circa la necessità
+                               del ricovero riabilitativo)
+                              la non eseguibilità in regime ambulatoriale
+                              la congruenza e appropriatezza del codice diagnosi inserito in
+                               posizione principale, poiché i codici di neoplasia sono tipicamente
+                               codici di acuzie
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Seguire le regole generali.
+gli abbattimenti
+
+
+
+
+                                                   47
+Controllo            AP9 – Ricoveri consecutivi con reparto scambiatore
+Codice               AP9
+Tipo controllo       Appropriatezza
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Pacchetti di tre o più ricoveri consecutivi con l’utilizzo di un reparto
+                     scambiatore avente disciplina 56 o 60.
+Razionale            Individuare comportamenti opportunistici (Accordo interregionale per la
+                     compensazione della mobilità sanitaria).
+Quesito              Verificare l’appropriatezza clinico-organizzativa dei ricoveri consecutivi.
+Criteri di           Criteri di inclusione
+estrazione                 Stesso paziente
+                           Stessa struttura (stesso HSP11)
+                           Primo ricovero in acuzie
+                           Secondo ricovero entro 0-1 giorno in disciplina 56 o 60
+                           Terzo ricovero entro 0-1 giorno in acuzie
+
+                     Criteri di esclusione
+                           Età <40 anni al momento del ricovero
+                           Regime diurno
+                           Disciplina di dimissione da acuzie 40
+                           DRG chirurgici e DRG medici 505, 565, 566, 575, 576 (respirazione
+                               assistita/ventilazione meccanica)
+                           Diagnosi principale di tumore maligno (dalla categoria 140 alla 208)
+
+Dimensione del       Sono sottoposti a verifica il 20% dei casi per struttura.
+campione
+                     Le Aziende hanno l’obbligo di estendere la verifica all’intera casistica, se i casi
+                     riscontrati inappropriati durante la verifica superano il 10% del campione.
+Indicazioni per la   Vedi quesito.
+valutazione
+Documentazione       Cartella clinica.
+da verificare
+Suggerimenti per     Seguire le regole generali.
+gli abbattimenti
+
+
+
+
+                                                   48
+Schede controlli casuali
+
+Controllo            C2 – Ricoveri brevi con DRG complicato
+Codice               C2
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DRG con complicanze, RO di durata 1-3 gg, o DH, in reparto per acuti
+Razionale            Verifica appropriatezza di codifica.
+Quesito              Verificare che le diagnosi trovino corrispondenza nelle evidenze in cartella
+                     clinica e siano codificate secondo le linee guida SDO regionali.
+                     In presenza della sola DP verificare che questa sia effettivamente la principale
+                     responsabile del bisogno di trattamento e/o di indagini diagnostiche.
+                     Occorre ricordare che le diagnosi secondarie devono essere indicate solo per
+                     descrivere:
+                           le condizioni documentate che coesistono al momento del ricovero o
+                               che si sviluppano in seguito [prima condizione]
+                           e che influenzano il trattamento ricevuto e/o la durata della degenza
+                               [seconda condizione]
+                     Le diagnosi secondarie sono condizioni che influenzano l’assistenza erogata al
+                     paziente in termini di trattamento terapeutico, procedure diagnostiche
+                     eseguite, durata della degenza, assistenza infermieristica e monitoraggio
+                     clinico diversa da quelle determinate per la DP.
+                     Si precisa che le diagnosi anamnestiche non devono essere indicate se non
+                     sono causa di trattamenti durante il ricovero. Indicare sommariamente le
+                     condizioni che hanno determinato la scelta della codificazione delle diagnosi
+                     secondarie.
+Criteri di                 Reparti per acuti
+estrazione                 DRG complicati
+                           Regime = 1 (RO) con degenza <= 3
+                               oppure
+                               Regime = 2 (DH)
+                           Programmati
+
+                     Escludere le SDO con
+                           DRG 323 (litotripsia), Reparto 97 (detenuti),
+                           modalità di dimissione = 01 (deceduti), 05 (volontaria), 06 – 07 – 08
+                               (trasferimenti)
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Verificare la congruenza tra cartella clinica e informazioni inserite nella SDO.
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Rivalorizzazione dopo eventuali correzioni di diagnosi e/o interventi.
+gli abbattimenti
+
+
+
+
+                                                  49
+Controllo            C4a – Ricoveri brevi con DRG chirurgico basso peso
+Codice               C4a
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DRG chirurgici a basso peso – casi DH RO 1 giorno, RO 2 giorni, RO => 2 giorni
+Razionale            Verifica appropriatezza organizzativa.
+Quesito              Motivare brevemente la durata del ricovero e, per i ricoveri inferiori a 3 giorni,
+                     la scelta del regime assistenziale.
+Criteri di                    Reparti per acuti
+estrazione                    DRG chirurgici
+                              Regime = 2 (DH) e 1 (RO) della durata 0-1 giorno con DRG ('261'; '262';
+                               '537'; '538')
+                               oppure
+                              Regime = 1 (RO) di 2 giorni con DRG ('053'; '054'; '056'; '224'; '225';
+                               '228'; '232'; '503')
+                               oppure
+                              Regime = 1 (RO) di 2 o più giorni DRG (260; 261; 262; 266; 268; 270;
+                               537; 538)
+                              Programmati
+
+                     Escludere le SDO con
+                           modalità di dimissione = 01 (deceduti), 06 – 07 – 08 (trasferimenti)
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Verificare l’appropriatezza organizzativa: RO anziché DH, DH anziché
+valutazione          ambulatoriale.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     In presenza di inappropriatezza organizzativa
+gli abbattimenti           per i ricoveri ordinari applicazione della tariffa prevista per il day
+                              surgery
+                           per i DH attribuzione della tariffa della prestazione ambulatoriale
+                              corrispondente.
+
+
+
+
+                                                  50
+Controllo            C4b – DRG 234
+Codice               C4b
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DRG 234 (Altri interventi su sistema muscolo-scheletrico e tessuto connettivo
+                     senza CC)
+Razionale            Verifica appropriatezza codifica.
+Quesito                    1   Descrivere brevemente l’intervento effettuato e l’indicazione alla sua
+                               effettuazione.
+                           2   Motivare la scelta del regime assistenziale.
+Criteri di                 Regime qualsiasi
+estrazione                 DRG 234
+                           Reparti per acuti
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Verificare l’appropriatezza organizzativa: RO anziché DH, DH anziché
+valutazione          ambulatoriale.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     In presenza di inappropriatezza organizzativa
+gli abbattimenti           per i ricoveri ordinari applicazione della tariffa prevista per il day
+                              surgery
+                           per i DH attribuzione della tariffa della prestazione ambulatoriale
+                              corrispondente.
+
+
+
+
+                                                  51
+Controllo                C4c – Ricoveri chirurgici programmati in RO di 2 gg
+Codice                   C4c
+Tipo controllo           Casuale
+Elaborazione             Controllo Automatico in fase di elaborazione del supporto
+Descrizione              Ricoveri ordinari programmati brevi con DRG chirurgico
+Razionale                Valutare l’appropriatezza organizzativa
+Quesito                  Verificare l’esattezza delle date di ricovero e di intervento e le codifiche.
+                         Giustificare la necessità di regime ordinario e non di day surgery, la necessità
+                         del pernottamento di 2 giornate
+Criteri di estrazione             Reparti per acuti
+                                  Regime = 1 (RO)
+                                  Tipo ricovero ordinario 1 o 4
+                                  Durata =2 gg
+                                  Tipo DRG = ‘C’ ad alto rischio inappropriatezza (vedi elenco nazionale)
+
+                         Escludere le SDO con
+                               modalità di dimissione = 01 (deceduto), 05 (volontaria), 06 – 07 – 08
+                                   (trasferimenti))
+Dimensione del           Tutti i casi.
+campione
+Indicazioni per la       Verificare l’appropriatezza clinica della giornata pre operatoria e/o delle
+valutazione              giornate post operatorie.
+Documentazione da        Cartella clinica
+verificare
+Suggerimenti per gli     In assenza di validi motivi che rendano appropriate le giornate pre operatorie
+abbattimenti             e/o post operatorie, applicare la tariffa del day surgery.
+
+Nota: non sono stati esclusi i DRG con tariffa in day surgery uguale a zero al fine di includere i casi con
+possibile errore di codifica o di codifica opportunistica.
+
+
+
+
+                                                      52
+Elenco DRG chirurgici ad alto rischio di inappropriatezza (allegato 6 DPCM 12/01/2017).
+
+  DRG                                                  Descrizione DRG
+  006    Decompressione del tunnel carpale
+  008    Interventi su nervi periferici e cranici e altri interventi su sistema nervoso senza CC
+  036    Interventi sulla retina
+  038    Interventi primari sull'iride
+  039    Interventi sul cristallino con o senza vitrectomia
+  040    Interventi sulle strutture extraoculari eccetto l'orbita, età > 17 anni
+  041    Interventi sulle strutture extraoculari eccetto l'orbita, età < 18 anni
+  042    Interventi sulle strutture intraoculari eccetto retina, iride e cristallino (eccetto trapianti di cornea)
+  051    Interventi sulle ghiandole salivari eccetto sialoadenectomia
+  055    Miscellanea di interventi su orecchio, naso, bocca e gola
+  059    Tonsillectomia e/o adenoidectomia, età > 17 anni
+  060    Tonsillectomia e/o adenoidectomia, età < 18 anni
+  061    Miringotomia con inserzione di tubo, età > 17 anni
+  062    Miringotomia con inserzione di tubo, età < 18 anni
+  119    Legatura e stripping di vene
+  158    Interventi su ano e stoma senza CC
+  160    Interventi per ernia, eccetto inguinale e femorale, età > 17 anni senza CC (eccetto ricoveri 0-1 giorno)
+  162    Interventi per ernia inguinale e femorale, età > 17 anni senza CC (eccetto ricoveri 0-1 giorno)
+  163    Interventi per ernia, età < 18 anni (eccetto ricoveri 0-1 giorno)
+  168    Interventi sulla bocca con CC
+  169    Interventi sulla bocca senza CC
+  227    Interventi sui tessuti molli senza CC
+  228    Interventi maggiori sul pollice o sulle articolazioni o altri interventi mano o polso con CC
+  229    Interventi su mano o polso eccetto interventi maggiori sulle articolazioni, senza CC
+  232    Artroscopia
+  262    Biopsia della mammella e escissione locale non per neoplasie maligne (codici intervento 85.20 e 85.21)
+  266    Trapianti di pelle e/o sbrigliamenti eccetto per ulcere della pelle/cellulite senza CC
+  268    Chirurgia plastica della pelle, del tessuto sottocutaneo e della mammella
+  270    Altri interventi su pelle, tessuto sottocutaneo e mammella senza CC
+  339    Interventi sul testicolo non per neoplasie maligne, età > 17 anni
+  340    Interventi sul testicolo non per neoplasie maligne, età < 18 anni
+  342    Circoncisione, età > 17 anni
+  343    Circoncisione, età < 18 anni
+  345    Altri interventi sull'apparato riproduttivo maschile eccetto per neoplasie maligne
+  360    Interventi su vagina, cervice e vulva
+  362    Occlusione endoscopica delle tube
+  364    Dilatazione e raschiamento, conizzazione eccetto per neoplasie maligne
+  377    Diagnosi relative a postparto e postaborto con intervento chirurgico
+  381    Aborto con dilatazione e raschiamento, mediante aspirazione o isterotomia
+  503    Interventi sul ginocchio senza diagnosi principale di infezione
+  538    Escissione locale e rimozione di mezzi di fissazione interna eccetto anca e femore senza CC
+
+
+
+
+                                                           53
+Controllo            C7g – Tumori a comportamento incerto
+Codice               C7g
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Tumori di comportamento incerto (Diagnosi Principale 235.nn - 238.nn).
+Razionale            Verifica qualità della codifica.
+Quesito              Verificare la corrispondenza della diagnosi principale sulla base della
+                     documentazione clinica (es.: esame istologico) controllando la specifica
+                     attribuzione del codice di diagnosi. I codici 235.nn - 238.nn non servono per
+                     indicare l’assenza del referto istologico al momento della dimissione e
+                     compilazione della SDO.
+Criteri di                    Reparti per acuti
+estrazione                    Diagnosi principale 235nn - 238nn
+
+                     Escludere le SDO con
+                           codici di diagnosi principale: 23770, 23771, 23772, 2384, 2385, 2386,
+                               23871, 23872, 23873, 23874, 23875, 23876, 23879
+                           modalità dimissione 01 - deceduto
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Verificare la coerenza tra codice diagnosi e referto istologico.
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale correzione.
+gli abbattimenti
+
+
+
+
+                                                   54
+Controllo            C7h – Tumori di natura non specificata
+Codice
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Tumori di natura non specificata (Diagnosi Principale 239.nn)
+Razionale            Verifica della qualità della codifica.
+Quesito              Verificare e, se necessario, correggere il codice diagnosi principale sulla base
+                     della documentazione clinica (es.: esame istologico).
+                     I codici 239.nn non servono per indicare l’assenza del referto istologico al
+                     momento della dimissione e compilazione della SDO.
+Criteri di                    Reparti per acuti
+estrazione                    Diagnosi principale 239.nn
+
+                     Escludere le SDO con
+                           modalità dimissione: 01 (deceduto), 05 (volontaria), 06 – 07 - 08
+                               (trasferimento)
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   I codici 239.nn possono essere utilizzati solo se, in mancanza di un referto
+valutazione          istologico, gli esami diagnostici depongono per la presenza di una neoplasia.
+
+                     Verificare la coerenza tra codice diagnosi e referto istologico (se presente).
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale correzione.
+gli abbattimenti
+
+
+
+
+                                                   55
+Controllo            C7i – Postumi in diagnosi principale
+Codice               C7i
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Postumi in Diagnosi Principale (DP)
+Razionale            Verifica della qualità della codifica.
+Quesito              Verificare se è stata selezionata correttamente la diagnosi principale secondo
+                     le linee guida.
+Criteri di                    Reparti per acuti
+estrazione                    DP 1370, 1371, 1372, 1373, 1374, 138, 1390, 1391, 1398, 2681, 326,
+                               36650, 36651, 36652, 36653, 4297, 4380, 43810, 43811, 43812,
+                               43819, 43820, 43821, 43822, 43830, 43831, 43832, 43840, 43841,
+                               43842, 5728, 9050, 9051, 9052, 9053, 9054, 9055, 9056, 9057, 9058,
+                               9059, 9060, 9061, 9062, 9063, 9064, 9065, 9066, 9067, 9068, 9069,
+                               9070, 9071, 9072, 9073, 9074, 9075, 9079, 9080, 9081, 9082, 9083,
+                               9084, 9085, 9086, 9089, 9090, 9091, 9092, 9093, 9094, 9095, 9099
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Vedere linee guida SDO regionali.
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Correzione SDO.
+gli abbattimenti
+
+
+
+
+                                                   56
+Controllo            C7n – DRG 410-412 senza chemioterapia
+Codice               C7n
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DRG Chemioterapia senza procedure
+Razionale            Verifica della qualità della codifica.
+Quesito              Pur in presenza di una DP attinente alla chemioterapia (codici V5811, V5812 e
+                     V672), non sono presenti codici intervento relativi alla chemioterapia.
+                     Verificare se sono stati omessi tali codici intervento.
+                     Se non fosse stata praticata la CT, è necessario rivedere la DP.
+Criteri di                 Reparti per acuti
+estrazione                 DRG 410, 492
+                           Senza procedure 9925, 9928 in alcuna posizione
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   V. quesito
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale correzione della SDO.
+gli abbattimenti
+                     Se sono state erogate solo prestazioni “ambulatoriali”, abbattimento del 40%.
+
+
+
+
+                                                   57
+Controllo            C7o – TSO non in disciplina 40
+Codice
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          TSO non in psichiatria
+Razionale            Verifica della qualità della codifica.
+Quesito              Verificare l’esattezza
+                           del valore “3” presente nel campo “Tipo ricovero ordinario”
+                           del reparto di ricovero.
+                     Se non vi sono errori, motivare la situazione che ha determinato il ricovero in
+                     reparto diverso da psichiatria.
+Criteri di                 Reparti per acuti
+estrazione                 Tutte le discipline meno 40
+                           Tipo ricovero ordinario = 3 - TSO (Trattamento Sanitario Obbligatorio)
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   V. quesito
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale correzione della SDO.
+gli abbattimenti
+
+
+
+
+                                                   58
+Controllo            C7p – Ricovero con DP V64
+Codice               C7p
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricovero con V64_ in DP
+Razionale            Verifica della qualità della codifica.
+Quesito              Verificare la presenza di errori di compilazione e specificare perché non è stato
+                     eseguito l’intervento.
+Criteri di                    Reparti per acuti
+estrazione                    Diagnosi principale = V64_
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Per i ricoveri urgenti da PS, il codice diagnosi V64._, indicante la mancata
+valutazione          esecuzione del necessario intervento chirurgico, deve essere messo in DS,
+                     mentre la patologia per la quale era necessario l’intervento chirurgico deve
+                     essere messa in DP (v. linee guida SDO regionali).
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Correzione SDO.
+gli abbattimenti
+
+
+
+
+                                                   59
+Controllo            C7r – Neonato patologico con degenza <4 gg
+Codice               C7r
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Dimesso patologico dal Nido con degenza inferiore 4 gg
+Razionale            Verifica della qualità della codifica.
+Quesito              Verificare la corretta codificazione della SDO ed esplicitare le motivazioni della
+                     durata del ricovero.
+Criteri di                    Disciplina di dimissione = 31
+estrazione                    DRG 389-390
+                              Durata ricovero < 4gg
+
+                     Escludere le SDO con
+                           modalità dimissione = 01 (deceduto), 05 (volontaria), 06 – 07 - 08
+                               (trasferimento)
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Verificare la coerenza della codifica delle diagnosi e degli interventi con il
+valutazione          quadro clinico e le linee guida SDO regionali.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale correzione SDO.
+gli abbattimenti
+
+
+
+
+                                                   60
+Controllo            C7t – Neonato sano con degenza >4 gg
+Codice               C7t
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Neonato sano (DRG 391) con degenza >4 gg
+Razionale            Verifica della qualità della codifica.
+Quesito              Verificare la corretta codificazione della SDO ed esplicitare le motivazioni della
+                     durata del ricovero.
+Criteri di                    Disciplina di dimissione = 31 o 62
+estrazione                    DRG 391
+                              Durata ricovero >4gg
+
+                     Esclusioni: nessuna
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   V. quesito
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale correzione SDO.
+gli abbattimenti
+
+
+
+
+                                                   61
+Controllo            C9 – DRG anomali-incoerenti
+Codice               C9
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DRG cosiddetti "anomali" (469 e 470) o “mal definiti” o “incoerenti” (424, 468,
+                     476, 477).
+Razionale            Verifica della qualità della codifica.
+Quesito              Verificare la corretta codificazione della SDO in relazione alle indicazioni delle
+                     linee Guida per la corretta codificazione
+Criteri di                 Reparti per acuti
+estrazione                 Regime qualsiasi
+                           DRG 424, 468, 469, 470, 476, 477
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Verificare la coerenza della codifica delle diagnosi e degli interventi con il
+valutazione          quadro clinico e le linee guida SDO regionali
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale correzione SDO.
+gli abbattimenti
+
+
+
+
+                                                  62
+Controllo            C10 – DH senza procedure
+Codice               C10
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DH non terapeutico senza procedure
+Razionale            Verifica della qualità della codifica.
+Quesito              Verificare se sono stati omessi codici intervento e correggere di conseguenza la
+                     SDO, variando, se necessario, il “Motivo ricovero DH”.
+Criteri di                 Reparti per acuti
+estrazione                 Regime = 2 (DH)
+                           Motivo ricovero diurno diverso da 3 (terapeutico)
+                           Nessuna procedura né principale né secondaria
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Se non è stata erogata alcuna prestazione, verosimilmente il DH è
+valutazione          inappropriato.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Se non è stata erogata alcuna prestazione, abbattimento 100%;
+gli abbattimenti     Se sono state erogate solo prestazioni “ambulatoriali”, abbattimento del 40%.
+
+
+
+
+                                                   63
+Controllo            C11 – Casuale puro senza stratificazioni
+Codice               C11
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri scelti casualmente non compresi nelle altre selezioni per reparto.
+Razionale            Campionamento casuale volto a garantire una verifica di un campione di tutti i
+                     reparti
+Quesito              Verificare la corrispondenza fra SDO e cartella clinica in relazione alle Linee
+                     guida.
+                     In particolare, in presenza di DRG "con cc" verificare se le diagnosi secondarie
+                     indicate corrispondono ai criteri di individuazione delle Linee Guida Regionali.
+                     In presenza della sola DP verificare che questa sia effettivamente la principale
+                     responsabile del bisogno di trattamento e/o di indagini diagnostiche.
+                     In particolare per le diagnosi secondarie occorre ricordare che le stesse vanno
+                     indicate solo per descrivere le condizioni documentate che coesistono al
+                     momento del ricovero o che si sviluppano in seguito [prima condizione] e che
+                     influenzano il trattamento ricevuto e/o la durata della degenza [seconda
+                     condizione] e quindi sono condizioni che influenzano l'assistenza erogata al pz
+                     in termini di trattamento terapeutico, procedure diagnostiche eseguite, durata
+                     della degenza, assistenza infermieristica e monitoraggio clinico diversa da
+                     quelle determinate per la D.P.
+                     Per i ricoveri in post acuzie verificare inoltre, nei casi previsti dalla
+                     regolamentazione regionale, la presenza della documentazione autorizzativa al
+                     ricovero.
+Criteri di           Campionamento casuale (esclusi i casi già trovati con altri criteri di selezione)
+estrazione                 per tutti i ricoveri
+                           in ogni reparto
+Dimensione del       Il campione è dimensionato in modo tale da far sì che le SDO estratte con tutti i
+campione             controlli casuali sia pari ad almeno il 10% per HSP11 bis e 5% per reparto.
+Indicazioni per la   Verificare la coerenza della codifica delle diagnosi e degli interventi con il
+valutazione          quadro clinico e le linee guida SDO regionali.
+                     Valutare l’appropriatezza del ricovero.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale correzione della SDO e/o abbattimento seguendo le regole generali.
+gli abbattimenti
+
+
+
+
+                                                  64
+Controllo            C13 – Artrodesi vertebrale
+Codice               C13
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Interventi programmati per artrodesi vertebrale
+Razionale            Verifica dell’appropriatezza clinica e/o organizzativa
+Quesito              Esplicitare le indicazioni all’intervento chirurgico di artroprotesi (di cui deve
+                     esservi evidenza in cartella clinica)
+Criteri di                    Reparti per acuti
+estrazione                    Regime = 1 (RO)
+                              Tipo ricovero ordinario = 1 o 4 (ricovero programmato)
+                              DRG 496, 498, 519, 520, 546
+
+                     Con i criteri indicati sopra estrarre le SDO relative a:
+                          se totale SDO per DRG <10 allora tutte
+                          se totale SDO per DRG >=10 e < 20 allora il 20%
+                          se totale SDO per DRG >20 allora il 10%
+Dimensione del       Estrarre al massimo 200 SDO per struttura (stesso codice HSP11).
+campione
+Indicazioni per la   Verificare:
+valutazione                le indicazioni all’intervento chirurgico
+                           la corrispondenza dei codici intervento con il verbale operatorio
+                           la coerenza del codice diagnosi principale con il quadro clinico (es.
+                               737.32 scoliosi idiopatica progressiva vs. altri tipi di scoliosi)
+                           la coerenza anatomica tra quanto riportato dall’atto operatorio e la
+                               codifica
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale correzione della SDO.
+gli abbattimenti     Abbattimento del 40% per inappropriatezza clinica.
+
+
+
+
+                                                  65
+Controllo            C14 – Artroprotesi di anca o ginocchio in elezione
+Codice               C14
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Interventi chirurgici programmati di artroprotesi di anca o ginocchio
+Razionale            Verifica dell’appropriatezza clinica e/o organizzativa e della qualità della
+                     codifica
+Quesito              Esplicitare le indicazioni all’intervento chirurgico di artroprotesi (di cui deve
+                     esservi evidenza in cartella clinica) e correggere eventuali errori o lacune di
+                     codifica della SDO.
+Criteri di                Reparti per acuti
+estrazione                Regime = 1 (RO)
+                          Tipo ricovero ordinario = 1 o 4 (ricovero programmato)
+                          DRG 544
+Dimensione del       Sono sottoposti a verifica il 10% dei casi per struttura (HSP11)
+campione
+Indicazioni per la   Verificare la presenza in cartella dell’evidenza di:
+valutazione                sintomatologia (dolore cronico intrattabile, disabilità, ecc.)
+                           radiologica di artrosi medio-grave
+                           fallimento terapia conservativa
+                     Per la PTA verificare, inoltre, la presenza nella SDO dei codici relativi al tipo di
+                     protesi impiantata (00.74 — 00.77).
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale correzione della SDO. Abbattimento del 40% per inappropriatezza
+gli abbattimenti     clinica.
+
+
+
+
+                                                   66
+Controllo            C15 – Artroplastica e durata intervento ≤30 minuti
+Codice
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          DH-DS con codice di intervento di artroplastica e durata intervento ≤30 minuti
+Razionale            Verifica dell’appropriatezza di codifica e organizzativa
+Quesito              Verificare la corrispondenza tra codici intervento e verbale operatorio e
+                     l’appropriatezza del regime di erogazione
+Criteri di                  Reparti per acuti
+estrazione                  Regime = 2 (DH), 3 (DS)
+                            Codice intervento 81.71 – 81.79 (artroplastica articolazioni mano) in
+                             qualsiasi posizione
+                          Durata intervento ≤30 minuti
+Dimensione del       Sono sottoposti a verifica il 20% dei casi per struttura.
+campione
+Indicazioni per la   Verificare l’evidenza nel verbale operatorio di un rimaneggiamento della parte
+valutazione          articolare.
+                     La riparazione-rimodellamento della componente osteo-tendinea deve essere
+                     indicata con codici diversi da 81.71 – 81.79.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuali:
+gli abbattimenti          correzione SDO
+                          applicazione della tariffa ambulatoriale (più codici ICD9CM sono
+                             riconducibili ad un'unica prestazione ambulatoriale)
+
+
+
+
+                                                  67
+Controllo            C18 – Codice DP inadatto
+Codice               C18
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri con codifica diagnosi principale dubbia
+Razionale            Verifica della qualità della codifica.
+Quesito              Il codice diagnosi inserito in posizione principale non appare indicato in
+                     quanto:
+                           il codice inserito deve essere usato solo come diagnosi secondaria (v.
+                               manuale ICD-9CM)
+                           il codice inserito corrisponde ad una manifestazione-sintomo, per cui
+                               deve essere rimpiazzato dal codice della patologia
+                           il codice inserito si riferisce ad un quadro clinico che potrebbe non
+                               giustificare il ricovero.
+Criteri di                 Reparti per acuti
+estrazione                 Ricoveri con diagnosi principale presente in elenco fornito
+                           Disciplina reparto dimissione 02, 36, 37.
+Dimensione del       Estrarre al massimo 150 SDO per struttura (HSP11)
+campione
+Indicazioni per la   Verificare che il codice inserito in DP sia conforme alle indicazioni del manuale
+valutazione          ICD9CM e delle linee guida SDO regionali.
+                     Valutare l’appropriatezza del ricovero.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale ricodifica e motivazione del ricovero, oppure abbattimento del 40%
+gli abbattimenti     in caso di inappropriatezza organizzativa.
+
+
+
+
+                                                   68
+Controllo            C22 – Ricovero Covid-19 con DP a rischio inappropriatezza
+Codice               C22
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri in acuzie covid-19 con diagnosi principale 043.xx
+Razionale            Verificare l’appropriatezza di codifica
+Quesito              Esplicitare le indicazioni cliniche e motivare la scelta del regime assistenziale
+Criteri di                 DP = 043.xx
+estrazione                 Reparti per acuti
+                           Regime = 1 (RO)
+                           Degenza >=5
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   I codici diagnosi 043.xx sono accettabili in diagnosi principale nel caso di:
+valutazione                di infezione da SARS-Cov-2 e complicazione settica (995.91 o 995.92)
+                              covid-19 pauci-asintomatico e ricovero prudenziale per le comorbilità
+                               di cui è affetto il paziente
+
+                     Vedere Nota Regionale 6814 del 23/02/2021.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Eventuale ricodifica e motivazione del ricovero, oppure abbattimento del 40%
+gli abbattimenti     in caso di inappropriatezza organizzativa.
+
+
+
+
+                                                  69
+Controllo            C23 – Ricoveri ordinari consecutivi in acuzie
+Codice               C23
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri ordinari consecutivi entro 0-1 giorno in acuzie
+Razionale            Individuare comportamenti opportunistici (Accordo interregionale per la
+                     compensazione della mobilità sanitaria)
+Quesito              Valutare se vi sia un artificioso spezzettamento in due ricoveri di un unico
+                     episodio di cura.
+Criteri di                 Stesso paziente
+estrazione                 Stesso HSP11
+                           Regime ordinario
+                           Discipline di acuzie
+                           Intervallo tra i due ricoveri di 0-1 giorno
+
+                     Campionare entrambi i ricoveri.
+Dimensione del       Massimo 20 “consecutio” al mese.
+campione
+Indicazioni per la   Verificare:
+valutazione               1 l’esattezza delle date di ammissione e dimissione;
+                          2 la presenza di un artificioso spezzettamento di un unico episodio di
+                               cura.
+Documentazione       Cartella clinica.
+da verificare
+Suggerimenti per     Se confermato l’artificioso spezzettamento, abbattere del 100% uno dei due
+gli abbattimenti     ricoveri.
+
+
+
+
+                                                 70
+Controllo            PA1 – Ricoveri ordinari brevi in post acuzie
+Codice               PA1
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri brevi in regime ordinario in reparti di riabilitazione (56) o
+                     lungodegenza (60)
+Razionale            Verifica della qualità di codifica e dell’appropriatezza.
+Quesito              Verificare le date di ricovero e dimissione e modalità di dimissione.
+                     Descrivere il trattamento effettuato in relazione alla breve durata della
+                     degenza e al percorso terapeutico previsto.
+Criteri di                 Regime RO
+estrazione                 Reparto = 56 e 60
+                           Giornate <= 3
+
+                     Escludere le SDO con
+                           Reparto 56.4 e 60.4 (riabilitazione psichiatrica)
+                           Modalità di dimissione = 01 (deceduto), 05 (volontaria), 06-07-08
+                               (trasferimento)
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   Verificare l’esattezza dei dati nella SDO e, se confermata la brevità, verificare
+valutazione          l’appropriatezza del ricovero.
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattimento del 40% in caso di inappropriatezza.
+gli abbattimenti
+
+
+
+
+                                                  71
+Controllo            PA4 – Ricoveri in post acuzie senza interventi
+Codice               PA4
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri in reparti di post acuzie (codici disciplina 28, 56, 60 e 75) senza alcun
+                     intervento/procedura
+Razionale            Verifica appropriatezza della codifica e delle prestazioni riabilitative erogate.
+Quesito              Verificare la corretta codificazione e inserire i codici di prestazioni/interventi.
+Criteri di                    Reparto 28-56-75-60
+estrazione                    SDO senza interventi/procedure
+Dimensione del       Tutti i casi.
+campione
+Indicazioni per la   V. quesito
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Correzione della SDO.
+gli abbattimenti     Abbattimento delle giornate in cui manchi l’evidenza dell’attività fisioterapica
+                     prevista dal PRI o di fattori controindicanti la fisioterapia.
+
+
+
+
+                                                   72
+Controllo            PA6 – Ricoveri in post acuzie oltre soglia
+Codice               AP6
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri post acuzie (discipline 56, 60 e 75) con superamento dei giorni soglia
+                     e/o superiori a 365 giorni.
+Razionale            Verifica dell’appropriatezza.
+Quesito              Verificare l'appropriatezza clinica e/o organizzativa delle giornate di degenza.
+Criteri di                    Disciplina di dimissione: 56, 60, 75
+estrazione                    Regime: 1 (RO)
+                              Degenza con superamento dei giorni soglia o superiore a 365 giorni
+
+                     Escludere le SDO con
+                           ricoveri con diagnosi secondaria V62.5 (Disposti da Autorità
+                               Giudiziaria)
+                           ricoveri in reparti di postacuzie neuropsichiatrica
+Dimensione del       Estrazione di un max. di 50 SDO per struttura in caso di superamento della
+campione             soglia e di tutti i casi oltre 365 giorni.
+Indicazioni per la   V. quesito
+valutazione
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattimento delle giornate per le quali in cartella clinica manchi l’evidenza
+gli abbattimenti     dell’attività fisioterapica prevista dal PRI, escludendo quelle ove vi siano
+                     comprovati fattori controindicanti l’effettuazione della terapia riabilitativa.
+
+
+
+
+                                                  73
+Controllo            PA8 – Riabilitazione in disciplina 56 e 60 con diagnosi di malattia critica
+Codice               PA8
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri riabilitativi con diagnosi 359.81 Miopatia in malattia critica, 357.82
+                     Polineuropatia in malattia critica, V12.04 Anamnesi personale di malattia da
+                     SARS-CoV-2
+Razionale            Verifica dell’appropriatezza di codifica
+Quesito              Esplicitare le indicazioni cliniche e motivare la scelta del regime assistenziale.
+Criteri di                    Reparto 56 o 60
+estrazione                    Regime = 1 (RO), 2 (DH)
+                              Provenienza qualsiasi
+                              Diagnosi in qualsiasi posizione: 359.81, 357.82, V12.04
+
+                     Escludere le SDO con
+                           ricoveri in reparti di postacuzie neuropsichiatrica
+
+Dimensione del       Sono sottoposti a verifica il 20% dei casi per struttura.
+campione
+Indicazioni per la   Verificare:
+valutazione                la documentazione autorizzativa
+                           il razionale circa la necessità del ricovero riabilitativo
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattimento del 100% in caso di inappropriatezza clinica e del 40% se vi è
+gli abbattimenti     inappropriatezza organizzativa.
+
+
+
+
+                                                  74
+Controllo            PA9 – Ricovero in disciplina 56 dimessi lunedì
+Codice               PA9
+Tipo controllo       Casuale
+Elaborazione         Controllo Automatico in fase di elaborazione del supporto
+Descrizione          Ricoveri RRF di I e II livello in RO con dimissione il lunedì
+Razionale            Verifica dell’appropriatezza organizzativa
+Quesito              Esplicitare le indicazioni cliniche e motivare la scelta del regime assistenziale.
+Criteri di                    Reparto 56
+estrazione                    Regime = 1 (RO)
+                              Giorno di dimissione = lunedì
+
+                     Escludere le SDO con
+                           ricoveri in reparti di postacuzie neuropsichiatrica
+                           modalità dimissione=’01’, ‘05’, ‘06’
+
+Dimensione del       Tutti i casi
+campione
+Indicazioni per la   Verificare:
+valutazione                la documentazione autorizzativa
+                           il razionale circa la necessità della permanenza in assenza di
+                               procedure riabilitative effettuate nel week end
+Documentazione       Cartella clinica
+da verificare
+Suggerimenti per     Abbattimento delle giornate considerate inappropriate e del 40% se vi è
+gli abbattimenti     inappropriatezza organizzativa.
+
+
+
+
+                                                   75
+Schede controlli NCAO
+Fermo restando quanto disposto al punto “Nuclei di Controllo”, le schede di controllo per i
+NCAO sono:
+
+       A12 - DRG alto costo
+       A14 - DRG alta complessità in mobilità interregionale
+       A17 - Ablazione transcatetere cardiaca
+       A19 - Ricoveri con DRG 567 o DRG 569
+       C2 - Ricoveri brevi con DRG complicato
+
+Il campionamento per i NCAO sarà pari a circa 20 SDO per ciascuno dei quattro periodi di
+controllo, con possibilità di estensione o integrazione a seguito di richiesta dettagliata.
+In analogia con il Nucleo di Controllo Aziendale, il NCAO trasmette alle Direzioni Generali delle
+Aziende di riferimento ed alla Commissione Tecnica Regionale la reportistica sugli esiti dei
+controlli, evidenziando eventuali criticità.
+
+
+
+
+                                                76
+Attività Ambulatoriale
+L’attività di controllo sulle prestazioni ambulatoriali è finalizzata a:
+
+       verifica della correttezza della compilazione delle ricette
+       accertare l’attivazione di tutti i processi necessari a garantire il rispetto dei tempi
+        massimi di attesa per codici di priorità
+       accertare la corretta indicazione sulla ricetta delle esenzioni per patologia in relazione
+        alle prestazioni prescritte e la corretta erogazione delle prestazioni.
+
+
+Tipologia dei Controlli
+I controlli saranno effettuati su impegnativa cartacea o sul tracciato informatico della stessa, e
+riguarderanno:
+     la verifica dell’attribuzione della classe di priorità e del sospetto diagnostico al momento
+        della prescrizione
+     la prescrizione che riporta esenzione dalla partecipazione alla spesa per patologia
+        incongruente rispetto alla diagnosi enunciata
+     la verifica sulle prescrizioni con indicazioni diagnostiche generiche, prive di ulteriori
+        specificazioni, che non consentano di valutare l’appropriatezza delle prestazioni
+        richieste in relazione al quesito, o la motivazione clinica (per es. “accertamenti”,
+        “procedure di prevenzione”, “controllo periodico”, ecc)
+     le prescrizioni di prestazioni totalmente escluse dai LEA;
+
+
+Controlli su specifiche prestazioni di Chirurgia Ambulatoriale Complessa
+In particolare i NCA procederanno a verificare un campione di cartelle di Chirurgia Ambulatoriale
+Complessa per valutare l'appropriatezza prescrittiva, di codifica e di regime assistenziale.
+
+Criteri di appropriatezza
+Si fa riferimento ai criteri che possono indurre a preferire un setting di ricovero diurno in
+alternativa al regime ambulatoriale:
+
+       Paziente con deterioramento cognitivo significativo e documentato (es. invalidità civile
+        del 100%, assegno di accompagnamento, valutazione multidimensionale, geriatrica di
+        base, referto geriatrico …)
+       Paziente non collaborante, mancante di assistenza familiare o sociale, necessitante di
+        assistenza dedicata (minori o grandi anziani non autosufficienti)
+       Anestesia spinale o generale
+       Necessità di monitoraggio del paziente superiore alle 3 ore.
+       Prestazione che richiede multidisciplinarità-multiprofessionalità da parte degli operatori.
+       Tempo chirurgico effettivo in sala operatoria superiore a 30 minuti
+
+
+
+
+                                                   77
+Analisi e controllo Mobilità Passiva Aziendale
+Con DGR 35-8651 del 27 maggio 2024, la Regione Piemonte ha approvato il “Programma
+operativo regionale per il miglioramento dei processi della mobilità sanitaria interregionale per i
+ricoveri ospedalieri” in attuazione delle previsioni di cui all’articolo 1, comma 494, della legge 30
+Dicembre 2020, n.178.
+
+Il piano definisce, a livello regionale, un sistema di armonizzazione dei flussi dei pazienti e
+dell’erogazione dei ricoveri in ambito ospedaliero, anche al fine di migliorare i processi di
+mobilità sanitaria interregionale e si basa sulla metodologia formulata dal Ministero della Salute,
+in collaborazione con AGENAS.
+
+Lo strumento attuativo del Programma operativo, finalizzato, ad impostare le relative azioni di
+miglioramento si basa sull’analisi delle potenziali cause di migrazione delle persone assistite e
+sulla stima della mobilità potenzialmente recuperabile.
+
+La DGR 35-8651 del 27 maggio 2024, prevede nel monitoraggio del piano attuativo del
+programma operativo il coinvolgimento della Commissione Tecnica Regionale e degli NCA con il
+compito di effettuare delle verifiche in termini di volumi, appropriatezza e valorizzazione e di
+analisi delle modalità di committenza e prescrittive da parte delle ASL e dei diversi professionisti
+della Regione Piemonte nei confronti delle Strutture erogatici extraregionali.
+
+Alla luce del “Programma regionale per il miglioramento dei processi della mobilità sanitaria
+interregionale per i ricoveri ospedalieri” e del modello dei controlli delle attività di ricovero nella
+Regione Piemonte si definiscono i contenuti dei report con le informazioni desumibili dal flusso
+regionale di mobilità passiva degli anni precedenti utili ad individuare dei campioni di prestazioni
+prioritarie per singola Azienda Sanitaria sulla base della residenza:
+
+       individuazione dei primi 15 DRG di ricovero (ordinario/DH/DS) programmato per
+        ciascuna ASL con la maggior fuga negli anni 2022 - 2023 suddivisi per sottocategorie
+        (DRG di alta complessità, DRG di media o bassa complessità, DRG a rischio
+        inappropriatezza)
+       per ciascun DGR vengono elaborate le seguenti informazioni per gli anni 2022 e 2023:
+            o valore indice di fuga
+            o informazioni relative alla fuga (regione, istituto, importo)
+            o informazioni per gli stessi DRG relative alla produzione regionale per i residenti
+                con il dettaglio degli erogatori raggruppati per ASL, AO/AOU dell’area, e
+                erogatori privati accreditati dell’Area.
+
+La reportistica sarà messa a disposizione per Area Funzionale Omogenea con il dettaglio per
+singola ASL e sarà reperibile su Paddi.
+
+Al fine di analizzare le fughe è necessario individuare il momento del percorso di cura in cui il
+paziente si rivolge a strutture extra Regione in modo da analizzare le cause specifiche correlate
+attraverso la ricostruzione della sequenza cronologica degli eventi del percorso assistenziale del
+singolo assistito. E’ inoltre necessario correlare la domanda di prestazioni con la rete di offerta.
+
+                                                  78
+Azioni di analisi/verifica /monitoraggio sul fronte della domanda
+(appropriatezza prescrittiva, percorsi, accessibilità) e sul fronte dell’offerta
+(capacità produttiva)
+
+I NCA procederanno , con riferimento ai DRG a maggior indice di fuga a verificare ed analizzare:
+
+
+       le informazioni di dettaglio, messe a disposizione dal CSI, di un campione di SDO,
+        soprattutto in termini di concentrazioni anomale di procedure nei confronti di
+        determinate Strutture erogatici extraregionali;
+
+       le modalità di committenza e prescrittive da parte delle ASL e dei diversi professionisti
+        della Regione Piemonte;
+
+       la media/tipologia di prestazioni ambulatoriali per branca erogate ai pazienti che hanno
+        fatto il ricovero fuori regione con l’indicazione dell’azienda erogante (se privata
+        pubblica regione o fuori regione);
+
+       i tempi di attesa aziendali dei ricoveri peri i DRG individuati e i tempi di attesa della
+        visita correlata della stessa disciplina/branca;
+
+       la capacità produttiva dei presidi di ASL e delle strutture pubbliche e private accreditate
+        che insistono nell’area Area Funzionale Omogenea, anche attraverso l’analisi del livello
+        di occupazione dei posti letto delle discipline interessate e, nel caso di prestazioni
+        chirurgiche, del livello di saturazione delle sedute operatorie;
+
+       la produzione per singolo DRG delle AO/AOU e delle strutture private accreditate che
+        insistono sul proprio territorio dettagliata per residenza:
+                     stessa ASL,
+                     altre ASL dell’area,
+                     fuori area,
+                     fuori regione.
+
+Nel caso di casistiche per residenti fuori area e fuori regione significative si potranno attuare
+degli ulteriori confronti/controlli che potranno portare a delle proposte di modifiche
+accordi/contrattuali con le strutture erogatrici pubbliche e private.
+
+
+
+
+                                               79
+

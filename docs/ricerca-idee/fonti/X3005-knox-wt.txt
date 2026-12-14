@@ -1,0 +1,397 @@
+URL: https://washingtontechnology.com/companies/2026/03/how-knox-systems-aims-help-others-crack-fedramp-bottleneck/412184
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How Knox Systems helps others crack the FedRAMP bottleneck - Washington Technology
+Continue to the site
+→
+Skip to Content
+Notice at Collection
+Your Privacy Choices
+Exercise Your Privacy Rights
+WT 360: Everfox’s roadmap for securing data and systems in the AI age
+BAE fights loss of nuclear missile support work to Amentum
+DHS picks 14 for $441M biometric tech supply contract
+The biggest obstacle to Trump's acquisition reforms? The loss of federal workers, industry group says
+When defense acquisition changes, contractors must change too
+sponsor content
+Commercial autonomy is accelerating military capability
+WT 360: Everfox’s roadmap for securing data and systems in the AI age
+BAE fights loss of nuclear missile support work to Amentum
+DHS picks 14 for $441M biometric tech supply contract
+The biggest obstacle to Trump's acquisition reforms? The loss of federal workers, industry group says
+When defense acquisition changes, contractors must change too
+sponsor content
+Commercial autonomy is accelerating military capability
+For the market disruptors
+Opinion
+Podcasts
+Rankings
+Events
+Insights
+Search Federal Contracts
+Go
+M & A
+People
+Contracts
+Business Beat
+John Hillen
+Robert Lohfeld
+Bill Scheessele
+Stan Soloway
+Webcasts
+Whitepapers
+Podcasts
+About
+Newsletters
+Advertise
+Log In
+Become an Insider
+Account
+Sign Out
+Go
+Trending
+Contracts
+Top 100
+WT 360
+Companies
+General Dynamics
+Transactions
+Defense IT
+Log In
+Become an Insider
+Account
+Sign Out
+Opinion
+Podcasts
+Rankings
+Events
+Insights
+Search Federal Contracts
+About
+Newsletters
+Advertise
+Notice at Collection
+Your Privacy Choices
+Exercise Your Privacy Rights
+close
+Log In
+Email Address
+Password
+Forgot your password?
+Not a member? Sign up now!
+WT 360: Everfox’s roadmap for securing data and systems in the AI age
+BAE fights loss of nuclear missile support work to Amentum
+DHS picks 14 for $441M biometric tech supply contract
+The biggest obstacle to Trump's acquisition reforms? The loss of federal workers, industry group says
+When defense acquisition changes, contractors must change too
+[SPONSORED]
+Commercial autonomy is accelerating military capability
+How Knox Systems helps others crack the FedRAMP bottleneck
+"We are on a mission to get more cutting-edge technology into the hands of the government,” said Knox Systems CEO Irina Denisenko.
+Knox Systems
+Sign up for our newsletter
+email
+Register for Newsletter
+Stay Connected
+Find opportunities — and
+win them
+.
+Search Federal Contracts
+By
+Nick Wakeman
+,
+Editor-in-Chief, Washington Technology
+By
+Nick Wakeman
+|
+March 17, 2026
+The startup secures $25M in Series A capital for its strategy to get companies authorized within 90 days.
+Companies
+Cybersecurity
+Knox Systems has made a lot of noise since it emerged from stealth mode in May of last year.
+The company closed its $6.5 million seed funding round with contributions from Felicis, Ridgeline and Firsthand VC.
+Now Knox is announcing a $25 million Series A round led by B Capital. Other participants included Microsoft’s venture fund, Okta Ventures, MongoDB Ventures. Hearst Ventures and Benchstrength.
+But what’s even more noteworthy is what Knox was up to between May and Wednesday – launch a FedRAMP authorization platform that helps companies get their product authorized in 90 days.
+Currently, there are less than 500 FedRAMP approved products and even fewer products with the Defense Information Systems Agency Impact Level approval. The FedRAMP process can cost millions and take years.
+“It is a very high standard to meet, both from a cybersecurity perspective as well as a compliance perspective,” said Irina Denisenko, Knox's founder and CEO. “Plus you need to get a federal sponsor, at least one and when you ask an agency to sponsor you, the CISO or CIO of that agency is personally taking on the cyber risk of that vendor.”
+Should there be a breach, it is the chief information security officer or chief information officer of that agency that goes before a House or Senate subcommittee for a dressing down. Often they get fired, she said.
+Through its heritage of supporting FedRAMP authority for Adobe, Knox holds 15 FedRAMP ATOs with a 16th in the works.
+Knox then opened its ATOs to commercial companies with cloud-based offerings that want to enter the federal market, but find the FedRAMP requirements too daunting to go it alone.
+“I’m very excited to report that we have gotten over 20 companies FedRAMPed or in the process and listed in the next few weeks,” she said.
+This includes companies such as Celonis, a process intelligence company; Outsystems, a low code-no code development platform; and Procurement Sciences, which has contracting and business development tools.
+Denisenko compared what Knox does to owning a condo complex. You buy a unit instead of going through the investment of buying property, getting building permits, hiring a builder and going through layers of inspections.
+The building – in this case Knox – provides the infrastructure, security and compliance with the rules and regulations.
+“We sit on all three big hyperscalers. Our customers come to us, we deploy them into a single tenant subaccount,” she said. “The key is that [their product] has to be up to the standards of FedRAMP.”
+By coming into Knox’s environment, they are inheriting the security controls that Knox is running. Knox scans its environment every six hours for vulnerabilities, conducts penetration testing, does static code analysis and conducts infrastructure as code scanning.
+“All of that culminates in an understanding of FedRAMP compliance at the code level every six hours,” she said. “What that means is we are running true continuous monitoring, and we are then ensuring that either we or our customer remediates every single one of those findings.”
+Knox charges $500,000 per year for the service plus pass-through hosting costs, compared to the $3 million-plus it can cost to get FedRAMP on your own. There also are the years of effort.
+“Celonis had been trying to get on FedRAMP for years before they started working with us last summer,” Denisenko said.
+"By partnering with Knox, we achieved authorization in less than 90 days. This allows us to get our technology into the hands of government leaders immediately, giving them the insights they need when they matter most," said Aubrey Vaughan, vice president of strategy and business development, public sector at Celonis.
+“They actually had done all the technical work, but they just couldn’t get a sponsor,” Denisenko said.
+Since getting their FedRAMP certification in August, Celonis has deployed their product at multiple agencies.
+“That’s unprecedented time to value and mission outcome,” Denisenko said. “Celonis is a big company with plenty of resources.”
+Palantir is the only company that offers a similar service and Celonis could not go to them because the two companies compete with each other.
+Denisenko said that is a selling point for Knox because the company is a neutral player and does not compete with its customers.
+The opportunity appears large because relatively few companies have a FedRAMP certification.
+As Denisenko said, less than 500 applications have been approved. Compare that to the 10,000 applications available in the commercial market.
+“We are on a mission to get more cutting-edge technology into the hands of the government,” she said. “And it's particularly relevant at this moment in time because obviously we've got an administration right now who is heavily leaning in on using modern technology.”
+Share This:
+NEXT STORY:
+AeroVironment acquires fellow unmanned aircraft maker for $200M
+WT 360: After the midterms and General Dynamics’ leadership moves bookend our agenda
+Cyber auditor sues Pentagon over pause on CMMC audit requirements
+General Dynamics lost SOCOM logistics award by $300K after raising its bid $8M
+Amentum wins $5.2B nuclear missile engineering task order
+WT 360: Sigma Defense’s blueprints for decision dominance and comparative advantage
+sponsor content
+Federal Retirement Checklist: 7 Key Benefits You Can’t Afford To Ignore
+WT 360: After the midterms and General Dynamics’ leadership moves bookend our agenda
+Cyber auditor sues Pentagon over pause on CMMC audit requirements
+General Dynamics lost SOCOM logistics award by $300K after raising its bid $8M
+Amentum wins $5.2B nuclear missile engineering task order
+WT 360: Sigma Defense’s blueprints for decision dominance and comparative advantage
+sponsor content
+Federal Retirement Checklist: 7 Key Benefits You Can’t Afford To Ignore
+About
+Contact Us
+Advertise
+Newsletter
+WT Insider
+Privacy Policy
+Terms and Conditions
+Insider Customer Service
+(202) 891-6234
+or email
+washingtontechnology@subscription-team.com
+Government Executive
+NextGov/FCW
+Defense One
+Route Fifty
+GovTribe
+More
+© 2026 by Government Media Executive Group LLC. All rights reserved.
+Back to top
+Almost There!
+Help us tailor content specifically for you:
+Full Name
+*
+I Work For...
+*
+— select —
+Department of Defense (Civilian)
+Department of Defense (Military)
+Federal Government
+State/Local Government
+Government Contractor
+Private Sector
+Retired
+Agency/Department
+*
+— select —
+Department of the Air Force
+Department of the Army
+Department of the Navy
+Joint Chiefs of Staff
+National Intelligence Agency
+Office of the Secretary of Defense
+Other Defense Agency
+Agency/Department
+*
+— select —
+Air Force
+Army
+Coast Guard
+Navy
+Marines
+Agency/Department
+*
+— select —
+Department of Agriculture
+Department of Commerce
+Department of Education
+Department of Energy
+Department of HHS
+Department of Homeland Security
+Department of HUD
+Department of Interior
+Department of Justice
+Department of Labor
+Department of State
+Department of Transportation
+Department of Treasury
+Department of Veterans Affairs
+EPA
+Executive Office of the President/Vice President
+Federal Bureau of Investigation
+Federal Communications Commission
+Federal Trade Commission
+GSA
+Judiciary Branch
+Legislative Branch
+NASA
+National Institute of Health
+OMB
+OPM
+SSA
+USPS
+Other Agency
+Agency/Department
+*
+— select —
+Government Association
+County
+Municipal
+Special District
+State
+Agency/Department
+*
+— select —
+Organization Function
+*
+— select —
+Elected Official/Legislative/Executive Office
+Environment/Energy
+Finance/Budget
+Health & Human Services
+Public Safety/Emergency Services/Law Enforcement
+Technology
+Transportation/Utilities/Infrastructure
+Other
+Please Provide Your Org.'s Name
+*
+Industry
+*
+— select —
+Job Title
+*
+Job Function
+*
+— select —
+Agency Leadership
+Business & Operations
+Communications & Marketing
+Financial/Contract Management
+Human Resource Management
+Technology Management
+Country
+*
+United States
+EEA (European Economic Area)
+Canada
+Other
+Country Name
+*
+Postal code
+*
+Phone Number
+Yes, I want to receive occasional updates from partners
+I agree to the use of my personal data by Government Executive
+Media Group and its partners to serve me targeted ads.
+Learn more
+.
+Thank you!
+Thank you for subscribing! Please check out our other newsletter offerings on our
+Newsletter page.
+Close
+×
+Get the must-read daily newsletter covering Washington Technology community.
+Sign Up for Washington Technology Daily
+My email is ...
+I work for ...
+--select--
+Department of Defense (Civilian)
+Department of Defense (Military)
+Federal Government
+State/Local Government
+Government Contractor
+Private Sector
+Retired
+Also get our Events Newsletters, and stay up to date on all our in-person and virtual offerings.
+Sign up
+Privacy Policy
+Almost There!
+Help us tailor content specifically for you:
+Full Name
+Agency/Department
+--select--
+Department of the Air Force
+Department of the Army
+Department of the Navy
+Joint Chiefs of Staff
+National Intelligence Agency
+Office of the Secretary of Defense
+Other Defense Agency
+Air Force
+Army
+Coast Guard
+Navy
+Marines
+Department of Agriculture
+Department of Commerce
+Department of Education
+Department of Energy
+Department of HHS
+Department of Homeland Security
+Department of HUD
+Department of Interior
+Department of Justice
+Department of Labor
+Department of State
+Department of Transportation
+Department of Treasury
+Department of Veterans Affairs
+EPA
+Executive Office of the President/Vice President
+Federal Bureau of Investigation
+Federal Communications Commission
+Federal Trade Commission
+GSA
+Judiciary Branch
+Legislative Branch
+NASA
+National Institute of Health
+OMB
+OPM
+SSA
+USPS
+Other Agency
+Government Association
+County
+Municipal
+Special District
+State
+Organization Function
+--select--
+Elected Official/Legislative/Executive Office
+Environment/Energy
+Finance/Budget
+Health & Human Services
+Public Safety/Emergency Services/Law Enforcement
+Technology
+Transportation/Utilities/Infrastructure
+Other
+Organization Name
+Job Function
+--select--
+Agency Leadership
+Business & Operations
+Communications & Marketing
+Financial/Contract Management
+Human Resource Management
+Technology Management
+Phone number
+Zip code
+Country
+United States
+EEA (European Economic Area)
+Canada
+Other
+Country Name
+Yes, Washington Technology can email me on behalf of carefully selected companies and organizations.
+I agree to the use of my personal data by Government Executive Media Group and its partners to serve me targeted ads.
+Learn more
+.
+Submit
+More from Washington Technology
+Privacy Policy

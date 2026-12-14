@@ -1,0 +1,7 @@
+1. RunsOn: 1200 aziende, 50700 EUR/mese -> 608400 EUR/anno
+   medio per azienda = 42.2 EUR/mese
+2. Europa: 0.77 M job/giorno (=5.37 M/settimana)
+3. crescita picco: 21.9% al mese per 10 mesi -> 7.24 volte
+4. scikit-learn: < 57692 secondi GPU/mese (= 962 minuti)
+5. risparmio 650 $/mese, spesa prima 985 $/mese
+6. RunsOn 45.7 $/mese; Blacksmith 417-833 $/mese; rapporto 9.1-18.2

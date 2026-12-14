@@ -1,0 +1,257 @@
+URL: https://proxmox.com/en/about/company-details/press-releases/proxmox-datacenter-manager-1-2
+Scaricata: 2026-12-14 14:15 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Proxmox Datacenter Manager 1.2 streamlines multi-cluster operations with remote folders, guest consoles, and bulk actions
+Search
+Select your language
+English
+German
+Home
+Products
+Proxmox Virtual Environment
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Proxmox Backup Server
+Overview
+Features
+Get Started
+Requirements
+Pricing
+Proxmox Mail Gateway
+Overview
+Features
+Get Started
+Requirements
+Virtual Appliance
+Pricing
+Proxmox Datacenter Manager
+Overview
+Benefits
+Features
+Downloads
+Proxmox Virtual Environment
+ISO
+Documentation
+Agreements
+Proxmox Backup Server
+ISO
+Documentation
+Agreements
+Proxmox Mail Gateway
+ISO
+Documentation
+Agreements
+Proxmox Datacenter Manager
+ISO
+Documentation
+Services
+Support & Services
+Enterprise Support Services
+Online Support Services
+Customer Portal
+Community Forum
+Training
+Training
+Course Catalog
+Videos
+FAQ
+Partners
+Find a Partner
+Explore
+Reseller Partner
+Success Stories
+All Partners
+Not yet a Partner?
+Become a partner
+About
+About us
+Company
+Careers
+Events
+Success Stories
+Open Source
+Community
+Developers
+Bug and feature requests
+Source Code (Git)
+Company Details
+Press Releases
+Media Kit
+In the News
+Newsletter
+Contact us →
+Get Help
+Customer Portal
+Community Forum
+Support
+Contact Us
+Buy now
+Search
+Select your language
+English
+German
+Home
+Products
+Proxmox Virtual Environment
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Proxmox Backup Server
+Overview
+Features
+Get Started
+Requirements
+Pricing
+Proxmox Mail Gateway
+Overview
+Features
+Get Started
+Requirements
+Virtual Appliance
+Pricing
+Proxmox Datacenter Manager
+Overview
+Benefits
+Features
+Downloads
+Proxmox Virtual Environment
+ISO
+Documentation
+Agreements
+Proxmox Backup Server
+ISO
+Documentation
+Agreements
+Proxmox Mail Gateway
+ISO
+Documentation
+Agreements
+Proxmox Datacenter Manager
+ISO
+Documentation
+Services
+Support & Services
+Enterprise Support Services
+Online Support Services
+Customer Portal
+Community Forum
+Training
+Training
+Course Catalog
+Videos
+FAQ
+Partners
+Find a Partner
+Explore
+Reseller Partner
+Success Stories
+All Partners
+Not yet a Partner?
+Become a partner
+About
+About us
+Company
+Careers
+Events
+Success Stories
+Open Source
+Community
+Developers
+Bug and feature requests
+Source Code (Git)
+Company Details
+Press Releases
+Media Kit
+In the News
+Newsletter
+Contact us →
+Proxmox Datacenter Manager 1.2 streamlines multi-cluster operations with remote folders, guest consoles, and bulk actions
+December 02, 2026
+Download:
+English
+German
+VIENNA, Austria – December 2, 2026 –
+Enterprise software provider Proxmox Server Solutions GmbH today announced the availability of Proxmox® Datacenter Manager 1.2, its centralized management platform for distributed Proxmox infrastructures. Designed for organizations managing multiple clusters or geographically dispersed data centers, the platform now organizes remotes in folders with delegated access control. It also adds guest consoles, bulk actions, and basic guest configuration, so more routine work can stay in one interface instead of switching between individual Proxmox VE web interfaces.
+Remote folders and delegated access
+Environments with many remotes get a clear structure: remotes can be grouped into folders up to three levels deep. Each folder page summarizes its remotes, nodes, guests, usage, and datastores, and offers scoped tabs and Markdown notes. Saved views can be limited to a folder, so a team can work with a view of just its own part of the infrastructure.
+Permissions follow the folder structure, with more specific entries, including the new NoAccess role, taking precedence. A new privilege for guest power actions lets operators start, shut down, reboot, or stop guests without console, snapshot, or configuration access, so teams can delegate routine work without granting unnecessary permissions.
+Console access, bulk actions, and guest configuration
+Administrators can troubleshoot a guest without leaving Proxmox Datacenter Manager. A virtual machine's graphical (noVNC) or serial (xterm.js) console and a container's console open from the
+Console
+tab, or in a separate window that stays visible while they work elsewhere. Console access requires Proxmox VE 9.1 or newer on the guest's node.
+For planned maintenance windows,
+Bulk Actions
+turn guest-by-guest handling into one workflow. Administrators filter guests across a list, remote, node, or view, then start or shut down the selection, hibernate running virtual machines, or move guests to another node of the same remote. For a single guest, the
+Config
+tab now supports editing common settings such as name, CPU, memory, startup settings, and protection. It shows pending changes that can be reverted until the next cold start, which keeps quick adjustments less risky.
+Update tracking, Ceph maintenance, and backup health
+Update History
+shows which packages changed and the terminal output of each APT run on the Proxmox Datacenter Manager host and on Proxmox VE and Proxmox Backup Server nodes that provide it, so teams can see what an upgrade did without a shell. Before an upgrade, changelogs for pending updates can be reviewed, grouped by source package. On the host, the new
+Access Log
+lets administrators filter or follow API requests and count failures by client or user, which helps to find clients with failing requests.
+For Ceph clusters, administrators can set or clear global OSD flags such as
+noout
+, which keeps Ceph from rebalancing data while OSDs are briefly down, and mark OSDs
+in
+or
+out
+. This works even if an OSD's own node is down, as long as another cluster member is online, so planned maintenance can be prepared from one central interface. Proxmox Backup Server datastore overviews now show critical operational metrics at a glance, including mount status, errors, the last garbage collection, and the estimated time until full, which gives early warning before a datastore runs out of space.
+Enhanced dashboard and remote management
+The default dashboard adds a
+Remote Updates
+overview, a new Ceph Clusters widget brings cluster health to custom views, and the map can show running migrations between remotes. The remotes list shows the last known connection status, while
+Details
+shows the last error and the last successful metric collection, which speeds up the diagnosis of an unreachable remote. Remotes can be temporarily disabled during maintenance to pause polling without losing their configuration. With Proxmox VE 9.3 or newer, Proxmox Datacenter Manager identifies remotes with the same cluster ID, and once that ID is known, the add-remote wizard refuses to add the cluster again under another address, which keeps the inventory clean.
+Some features have further privilege and version requirements, which are listed in the
+release notes
+.
+Availability
+Proxmox Datacenter Manager 1.2 is open-source software and immediately available for download at the official website. Users can obtain a complete installation image via ISO download, which contains the full feature set and can be installed quickly on bare-metal systems using an intuitive installation wizard. Distribution upgrades from older versions of Proxmox Datacenter Manager are possible using the standard APT package management system. Furthermore, it is also possible to install it on top of an existing Debian installation. Version 1.2 is based on Debian 13.8 “Trixie” with Linux kernel 7.0 as stable default (and kernel 7.3 as opt-in) and ZFS 2.4.
+For enterprise environments, customers with active Enterprise support plans for their managed Proxmox Virtual Environment and Proxmox Backup Server remotes also gain access to Proxmox Datacenter Manager updates and enterprise support.
+Resources:
+ISO Image Download:
+https://www.proxmox.com/downloads
+Forum Announcement:
+https://forum.proxmox.com/
+###
+About Proxmox Datacenter Manager
+Proxmox Datacenter Manager is a centralized open-source management layer for distributed, large-scale Proxmox infrastructures. As a core building block of the expanding Proxmox ecosystem, it unifies independent Proxmox Virtual Environment clusters and Proxmox Backup Server instances across multiple sites and data centers into a single control plane. The web interface provides consolidated dashboards for real-time health, performance, and capacity tracking of nodes, virtual machines, containers, and storage. IT teams can centrally manage guest lifecycles, perform migrations, and execute global updates across connected remotes. Developed by Proxmox Server Solutions GmbH, the software is written in Rust, based on Debian, and released under the GNU AGPLv3.
+About Proxmox Server Solutions GmbH
+Proxmox Server Solutions provides powerful, intuitive open-source server software that guarantees vendor independence and minimizes total cost of ownership. Enterprises of all sizes rely on the company’s reliable vendor support, certified training services, and a rapidly growing global network of 3,600 integration partners to ensure business continuity. More than 60,000 enterprises worldwide hold active Proxmox support plans to secure their mission-critical IT. Established in 2005, Proxmox Server Solutions GmbH is headquartered in Vienna, Austria, with its subsidiary Proxmox North America Inc. based in Kingston, Ontario.
+Contact: Daniela Häsler, Proxmox Server Solutions GmbH, press@proxmox.com
+Products
+Proxmox Virtual Environment
+Proxmox Datacenter Manager
+Proxmox Backup Server
+Proxmox Mail Gateway
+Downloads
+Support
+Resources
+Community
+Developers
+Success Stories
+Press Room
+Videos
+Training
+Newsletter
+Email
+*
+I agree with the
+privacy policy
+*
+Subscribe
+About Proxmox
+Careers
+Contact Us
+Legal
+Sitemap
+Privacy Policy
+Copyright © 2004 - 2026 Proxmox Server Solutions GmbH. All rights reserved.

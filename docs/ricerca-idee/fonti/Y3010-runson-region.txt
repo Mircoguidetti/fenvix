@@ -1,0 +1,206 @@
+URL: https://runs-on.com/blog/
+Scaricata: 2026-12-14 14:20 UTC
+HTTP: 200 text/html 
+---
+Blog - RunsOn
+runs
+-
+on
+:
+v3.8
+changelog
+pricing
+benchmarks
+docs
+blog
+1.4k
+search
+⌘
+K
+Quickstart →
+runs
+-
+on
+:
+Search docs
+⌘
+K
+Pricing
+Benchmarks
+Docs
+Blog
+Changelog
+Troubleshooting
+GitHub
+Install in 10 min
+The
+blog
+.
+Notes on running GitHub Actions in your own AWS account: engineering, benchmarks and releases.
+Follow along via
+RSS
+.
+Latest
+Nov 28, 2026 · 5 min read
+PostHog's Docker build: 20 minutes on GitHub, 5 with a sticky disk
+I rebuilt PostHog's Docker image after a one-line change with five BuildKit caches. GitHub took 19m36s. A sticky disk on RunsOn took 5m32s.
+Read the post →
+Nov 23, 2026 · Engineering
+There are 9 individual things to cache in CI (you might only know 1)
+actions/cache only covers your dependencies. A CI job has 9 steps worth caching, from the runner binary to Docker layers, and each one needs a different approach.
+Nov 4, 2026 · Engineering
+Bazel remote cache in the runner agent: design & results
+RunsOn v3.6.0 serves a Bazel remote cache from the runner agent, backed by your S3 bucket: the design, a 161-crate Rust benchmark, and what it changed.
+Oct 22, 2026 · Engineering
+Run your GitHub Actions jobs in the AWS region you choose
+RunsOn runs your CI in your AWS account, in the region you deploy it to. Last week, 24.4 million jobs ran across 16 AWS regions. Here is the map.
+Jobs in a single day
+Each record has its own post.
+200k
+Nov 24
+400k
+Jun 25
+600k
+Aug 25
+990k
+Jan 26
+1.36M
+Mar 26
+1.64M
+May 26
+2.13M
+Jul 26
+2.87M
+Sep 26
+3.21M
+Sep 26
+7.17M
+Nov 26
+Everything else
+2026
+Oct 16
+Send RunsOn telemetry to Pydantic Logfire
+Oct 12
+Disks? Where we're going, we don't need disks
+Oct 6
+AWS CodeBuild vs RunsOn for GitHub Actions: benchmarks
+Sep 30
+Trace GitHub Actions jobs with OpenTelemetry and RunsOn
+Sep 24
+From 24 minutes to 10: faster FreeCAD builds on Linux and Windows
+Sep 24
+How we test RunsOn on real repos
+Sep 24
+RunsOn pays for itself at 22 jobs a day
+Sep 14
+Making Rust build faster on RunsOn
+Sep 8
+Taking Omarchy's nightly ISO build from 13 minutes to under 5
+Aug 4
+RunsOn v2 is being deprecated
+Aug 3
+Sticky disks: native-speed GitHub Actions caches on EBS
+Aug 3
+What's new in RunsOn v3.2
+Jun 11
+M9g ARM64 runners: ~30% faster single-thread than Graviton4
+Jun 5
+Tier-based pricing for Flex and Fleet
+Jun 1
+Introducing RunsOn Fleet: scale-set mode for GitHub Actions
+Apr 29
+What's new in RunsOn v3
+Apr 28
+The road to RunsOn v3: leaving App Runner for ECS/Fargate
+Mar 12
+RunsOn is finally on Terraform/OpenTofu
+Mar 12
+How building a Terraform module made me love CloudFormation
+Feb 9
+BuildJet is shutting down. Don't just swap in another hosted runner
+Feb 4
+From freelancer to 1.5% of GitHub Actions jobs: building RunsOn
+2025
+Dec 17
+GitHub self-hosted runner fee ($0.002/min): 2026 status
+Aug 4
+Cloud-init tips and tricks for EC2 instances
+Jul 25
+Your CI runners are shared mutable state
+May 27
+The true cost of self-hosted GitHub Actions runners
+May 15
+v2.8.2: EFS shared volumes, ephemeral registry, and YOLO mode (tmpfs)
+Feb 27
+StepSecurity partnership: Harden-Runner on RunsOn runners
+Feb 1
+v2.6.5 - Optimized GPU images, VpcEndpoint stack parameter, tags for custom runners
+2024
+Sep 6
+Podcast Nom d'un Pipeline: faire des économies avec ses propres runners
+May 17
+GitHub Actions are slow and expensive, what are the alternatives?
+Feb 2
+How to verify that VPC traffic to S3 is going through your S3 gateway?
+Jan 31
+GitHub Actions runner images (AMI) for AWS EC2
+Jan 19
+Use GitHub App manifests to simplify your App registration flow
+2023
+Dec 8
+How to setup docker with NVIDIA GPU support on Ubuntu 22
+Nov 27
+Automatically cleanup outdated AMIs in all AWS regions
+Nov 14
+How to set up a self-hosted GitHub Actions runner with cloud-init
+Self-hosted GitHub Actions runners, in your own AWS account.
+Bootstrapped and self-funded: no VC, just paying customers.
+Quickstart →
+star on github
+Product
+quickstart
+self-hosted runners
+pricing
+github enterprise
+changelog
+blog
+testimonials
+Docs
+docs home
+runners
+magic cache
+security
+troubleshooting
+Compare
+benchmarks
+customer stories
+vs hosted runners
+vs ARC
+vs Blacksmith
+vs WarpBuild
+vs CodeBuild
+vs Namespace
+vs Depot
+vs terraform-aws-github-runner
+vs CircleCI
+vs Buildkite
+calculator
+Free tools
+bill bonsai
+state of actions
+actions lens
+github actions guide
+all tools
+© 2026 RunsOn
+·
+about
+·
+support
+·
+legal
+·
+built by
+Cyril Rohr
+ask AI about RunsOn
+runs-on
+:

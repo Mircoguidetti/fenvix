@@ -1,0 +1,299 @@
+URL: https://sacra.com/research/coreweave-of-europe/
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CoreWeave of Europe | Sacra
+Features
+Customers
+Docs
+Pricing
+Unlock
+Full Access
+Sign In
+Your Feed
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+About
+Features
+Customers
+Docs
+Pricing
+Community
+New Chat
+Your Feed
+Briefings
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+Community
+Fluidstack
+#ai
+#cloud-gpus
+CoreWeave of Europe
+Save
+Jan-Erik Asplund
+Published Sep 07th, 2025
+View PDF
+Embed PDF
+Highlight
+Unhighlight
+TL;DR: After launching in 2017 as an “Airbnb for bandwidth”,
+Fluidstack is now building the largest national sovereign AI cluster in Europe for the French government.
+The aspiring “
+CoreWeave of Europe
+” hit a
+Sacra-estimated $180M in annual recurring revenue (ARR) in 2024, up 620% YoY
+. For more, check out our
+full report
+and
+dataset
+.
+We
+previously covered Fluidstack in December 2024
+.
+Founded in 2017 as an "Airbnb for bandwidth,"
+Fluidstack
+pivoted in 2021 into a platform marketplace connecting AI startups with underutilized GPUs—as demand for compute exploded in the years post-ChatGPT,
+Fluidstack launched Private Cloud to serve dedicated GPUs to larger customers like Meta.
+Now, the startup is partnering with the French government to build out the largest AI datacenter on the continent.
+In February 2025,
+Fluidstack
+signed a memorandum of understanding (MoU) with the French government to provide the
+GPUs for a €42 billion ($46B) nuclear-powered data center housing 500,000 chips
+in what will become Europe’s largest national sovereign AI cluster
+.
+The 1 gigawatt, decarbonized data center represents Europe’s answer to xAI's Memphis Colosseum
+(100,000 GPUs) and
+OpenAI
+'s $500B Stargate project, and is expected to go live in 2026 with full integration into the French nuclear grid via partnership with state electricity operator RTE.
+With its
+~85% gross margin Private Cloud business growing to 62% of revenue
+($112M ARR) and expected to rise to 93% by 2027 while its platform marketplace model falls to 38% of revenue at 13% gross margins ($68M ARR), Sacra estimates
+Fluidstack
+hit
+$180M in annualized revenue at the end of 2024, up 620% YoY
+.
+Fluidstack
+’s customer mix began with serving short-term GPU rentals to AI startups like
+Character.ai
+($193M raised) and
+Poolside
+($626M raised) and is now shifting towards platforms like Meta and nation-states,
+turning it from a low-margin broker to a high-margin compute utility.
+After securing approval from Macquarie and other lenders to
+borrow up to $10B against the 100,000 GPUs on its platform
+—more debt capacity than
+CoreWeave
+raised in its entire pre-IPO lifetime ($8.1B)—
+Fluidstack
+now has the collateral & financing necessary to compete with cash-rich hyperscalers (which currently dominate ~80% of the European cloud market) and
+stake a claim to being the “CoreWeave for Europe"
+. In a Europe where regulatory pressure for data sovereignty and reduced American cloud dependence is intensifying while
+CoreWeave
+&
+Crusoe
+are at capacity serving
+OpenAI
+,
+Fluidstack has the opportunity to seize leadership of the cloud GPU market in the EU.
+For more, check out this other research from our platform:
+Fluidstack
+(
+dataset
+)
+Crusoe
+(
+dataset
+)
+CoreWeave
+(
+dataset
+)
+Lambda Labs
+(
+dataset
+)
+Together AI
+(
+dataset
+)
+CoreWeave: the $465M/year cloud GPU startup growing 1,760% YoY
+GPU clouds growing 1,000% YoY
+Samiur Rahman, CEO of Heyday, on building a production-grade AI stack
+Scale
+(
+dataset
+)
+OpenAI
+(
+dataset
+)
+Anthropic
+(
+dataset
+)
+Geoff Charles, VP of Product at Ramp, on Ramp's AI flywheel
+Mike Knoop, co-founder of Zapier, on Zapier's LLM-powered future
+Oscar Beijbom, co-founder and CTO of Nyckel, on the opportunites in the AI/ML tooling market
+Cristóbal Valenzuela, CEO of Runway, on the state of generative AI in video
+Thilo Huellmann, CTO of Levity, on using no-code AI for workflow automation
+Dave Rogenmoser, CEO and co-founder of Jasper, on the generative AI opportunity
+Chris Lu, co-founder of Copy.ai, on the future of generative AI
+Read more from
+Fluidstack
+Save
+Fluidstack
+Fluidstack revenue, growth, and valuation
+#cloud-gpus
+#ai
+Unlocked Report
+Continue Reading
+Save
+Fluidstack
+Fluidstack at $180M ARR
+#ai
+#cloud-gpus
+Free Report
+Continue Reading
+Read more from
+#ai
+Save
+Glean
+Glean revenue, growth, and valuation
+#ai
+#b2b
+Unlocked Report
+Continue Reading
+Save
+OpenAI
+OpenAI revenue, growth, and valuation
+#ai
+#ai-models
+Unlocked Report
+Continue Reading
+Save
+Higgsfield
+Higgsfield revenue, growth, and valuation
+#ai
+#generative-ai
+Unlocked Report
+Continue Reading
+Read more from
+#cloud-gpus
+Save
+Crusoe
+Crusoe revenue, growth, and valuation
+#ai
+#cloud-gpus
+Unlocked Report
+Continue Reading
+Save
+River
+River revenue, growth, and valuation
+#ai
+#cloud-gpus
+Unlocked Report
+Continue Reading
+Save
+Higgsfield
+Fal.ai
+U.S. portal to Chinese video models
+#ai
+#cloud-gpus
+#business-video
+Free Report
+Continue Reading
+Create a free account, or log in.
+Gain access to limited free reports, models, datasets, interviews and memos.
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Free article limit reached.
+Upgrade your account to get unlimited access to all reports, interviews, and community features.
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Upgrade your account to get unlimited access to all reports, interviews, and community features
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Sign up or log in to your Standard account to get unlimited access to all reports, interviews, and community features
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Drop files to attach
+Add files
+Skills
+›
+View PDF
+Embed PDF
+Featuring
+Fluidstack
+New York, United States
+GPU rental service connecting AI startups with underutilized data center compute capacity
+Listed In
+#ai
+#cloud-gpus
+Embed Document PDF
+Embed code is missing!
+Embed options
+Height
+Width
+By embedding Sacra content on your site, you are agreeing to
+Sacra Terms of Service
+Copy
+The private markets research you need to be a better investor.
+Privacy Policy
+|
+Terms of Service
+Sacra 2025 © All Rights Reserved
+Home
+Features
+Customers
+Pricing
+About
+Sign Up
+Login
+Support
+Companies
+Categories
+Reports
+Q&A
+Search
+Docs
+Integrations
+Join the Sacra community and get private markets research and data straight to your inbox.
+Join

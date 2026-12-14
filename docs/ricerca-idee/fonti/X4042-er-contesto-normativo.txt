@@ -1,0 +1,109 @@
+URL: https://salute.regione.emilia-romagna.it/siseps/sanita/sdo/files/1-contesto-normativo-barbagallo.pdf
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 application/pdf 
+---
+Area Monitoraggio e Modellistica dell’Offerta Programmata - Direzione Generale cura della persona, salute e welfare
+
+
+
+
+                         Contesto normativo
+                                        Venerando Barbagallo
+    Sistemi di classificazione
+
+
+
+
+Dal 1/01/2001 al 31/12/2005   Dal 1/01/2006 al 31/12/2008        Dal 1/01/2009
+ Versione ICD-9-CM-1997        Versione ICD-9-CM-2002       Versione ICD-9-CM-2007
+2009   2026 2027
+Progetto It.DRG
+Avviato nel 2011 con l’obiettivo di sviluppare un nuovo sistema di classificazione e
+valorizzazione dei ricoveri
+Linee di attività
+1. Il nuovo sistema di classificazione e codifica delle diagnosi (ICD-10)
+2. Il sistema di classificazione e codifica delle procedure e degli interventi (CIPI)
+3. Le nuove classi di ricoveri, ovvero i gruppi It.DRG
+4. I costi e pesi relativi
+Passaggio da ICD9 CM 2007 a ICD10 IM e CIPI
+                  ✓E’ necessario                         Non si può rimandare
+
+
+
+
+                  ✓E’ complesso                              Sfida culturale,
+                                                         organizzativa e tecnica
+
+
+
+                                                   Coinvolge ministero, regioni
+                  ✓E’ un lavoro di squadra             e aziende sanitarie
+
+                                     Opportunità di
+                                   crescita per il SSN
+Dopo 18 anni: ICD10 IM e CIPI
+I flussi informativi interessati
+                                                 SDO
+                                                  PS
+                                                 SISM
+        Passaggio                                SIND
+                      Riguarda tutti i flussi
+       da ICD9 CM a   sanitari in ambito          ADI
+        ICD10 IM e    nazionale, regionale e
+                                                HOSPICE
+                      territoriale
+            CIPI                                 SIAR
+                                                OSCO
+                                                 SICO
+                                                CEDAP
+                                                 SIAP
+Il valore strategico della transizione
+                                         • Descrizione più precisa e dettagliata di diagnosi e
+                        Qualità del        procedure
+                        dato clinico
+                                         • Migliore rappresentazione della complessità clinica
+
+                                         • Allineamento a quanto viene già effettuato a livello
+                        Allineamento
+                                           internazionale
+                         agli standard   • Confrontabilità tra paesi
+                        internazionali
+
+
+
+                                         • Monitoraggio epidemiologico
+                           Migliore      • Valorizzazione degli esiti e nell’Health Technology
+                         valutazione       Assessment (HTA)
+                          degli esiti
+
+
+
+
+                           Attività      • Base per aggiornamento dei DRG e a seguire le tariffe
+                        propedeutica
+                           ai nuovi
+                         DRG/tariffe
+   Struttura dell’evento formativo
+                            Durata dell’evento 8 ore: Due moduli di 4 ore ciascuno
+                                                Crediti ECM 12
+
+1° modulo
+                                                        2° modulo
+• Decreto 23 ottobre 2025, Aggiornamento dei
+                                                        • Apertura dei lavori
+   sistemi di classificazione per la codifica delle
+                                                        • Confronto con le Aziende sperimentatrici
+   informazioni cliniche nei sistemi informativi
+                                                        • Flusso informativo SDO e Applicativo
+   sanitari: adozione di ICD-10-IM e CIPI
+                                                           regionale Codifica SDO (ICD10/CIPI) Anno
+• Progetto sperimentale Regione Emilia-
+                                                           2026
+   Romagna
+                                                        • Casi d’uso: Esempi di codifica ICD-10-IM e
+• Presentazione dei nuovi sistemi di
+                                                           CIPI della Scheda di Dimissione Ospedaliera
+   classificazione
+                                                        • Discussione
+• SDO 2026-2027
+

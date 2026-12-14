@@ -1,0 +1,199 @@
+URL: https://fondo.com/blog/applied-kinetics-targets-the-equipment-delays-holding-up-data-centers
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Applied Kinetics targets the equipment delays holding up data centers | Fondo
+Platform
+
+All-in-one accounting platform for startups
+Bookkeeping
+Get your books closed and your financials monthly, quarterly, or annually.
+Corporate Taxes
+Get your Delaware Franchise Tax, Federal & State Corporate Income Taxes filed
+Tax Credits
+Get up to $500,000 in cash credits for your startup every year
+Resources
+
+Founder Guides & Resources
+Tactical & informational guides
+Founder Community
+Join a community of like-minded people
+Founder Journal
+Tech industry news & founder advice
+Fondo Partners
+Connect with founders, investors, and builders in the industry shaping what’s next.
+Careers at Fondo
+Join our team and help shape what’s next.
+About Us
+Learn more about Fondo & the team
+Start Podcast
+Learn from the best founders
+Founder's Guide To Corporate Taxes
+Everything you need to know about the upcoming startup tax deadlines
+Community
+Pricing
+Book a demo
+Sign In
+
+Get Started
+
+Sign in
+
+Get started
+
+Applied Kinetics targets the equipment delays holding up data centers
+By
+David J. Phillips
+·
+October 30, 2026
+Applied Kinetics
+is quoting seven weeks to build and test pad-mount transformers, an attempt to shorten a wait that can hold up a data center long after its developers have lined up land and financing. The startup combines a manufacturing network with software agents that review specifications and track orders through production and delivery.
+The seven-week figure is a company quote, not a verified delivery record. In its launch announcement, Applied Kinetics compares it with waits of up to 65 weeks on the open market. The distinction matters for equipment ordered to a particular project’s requirements: a quoted build-and-test interval is not necessarily the same as the complete time to installation and service.
+The company supplies transformers, switchgear, generators and cooling systems. Its role extends beyond finding an available factory. Applied Kinetics says it manages design approvals, production, export arrangements, customs, freight and post-delivery support, with independent quality assurance near the destination site.
+Its scheduling approach uses manufacturers across the United States, Europe, Latin America and Asia-Pacific. Instead of putting every order into one factory’s queue, the company says it assigns work where production can start soonest. The website describes partner plants as its manufacturing base; it does not present those facilities as a set of factories the startup itself owns.
+Software handles the coordination around that physical capacity. According to the launch, agents review project specifications, schedule production and follow milestones on the factory floor, flagging delays before they affect the customer’s timeline. Those functions address the administrative work between placing an order and receiving a piece of equipment.
+Watch Applied Kinetics’ original launch video
+.
+An example on the company’s website shows how that coordination is supposed to work. A supplier changes the dispatch timing for cooling equipment and attaches a revised technical document. The software connects the update with the installation schedule and purchasing record, then prepares a coordination brief for the project team. The team approves the next step.
+Applied Kinetics also says customers can license the agents it built for its own operations. That adds a software offering to the equipment business, but the launch’s central proposition remains delivery: someone takes responsibility for the order from specification through arrival, rather than leaving a developer to reconcile several suppliers’ timelines.
+The founders bring engineering backgrounds connected to the two halves of that proposition. CEO Rohit Naras studied computer engineering at Georgia Tech and worked on GPU telemetry at Crusoe. CTO Adhik Durga also studied computer engineering at Georgia Tech and previously built AI agents at IBM, according to the announcement and their public YC profiles. The company is in Y Combinator’s Fall 2026 batch.
+The launch does not disclose completed order volumes or an independently verified on-time delivery rate. For a developer considering the service, the useful next conversation is specific: which equipment can be built to the required specification, when testing finishes, and when it actually reaches the site.
+Heading
+This is some text inside of a div block.
+About the author
+David J. Phillips
+CEO & Founder
+David is the CEO & Founder of Fondo (YC W18). He is an angel investor in Rippling, Flexport, LiquidDeath, and 100+ other startups. David began his career as an accountant at Deloitte before learning to code and becoming a founder. Previously, he was co-founder of Hackbright where 1,000+ software engineers have been trained and placed at tech companies including Slack, Disney, and Uber and was acquired by Capella Education NASDAQ: $CPLA in 2016.
+More posts
+All posts
+Airmid Biogenetics: Architects of Solving Disease & Disorder
+David J. Phillips
+February 9, 2026
+Mastering the U.S. Immigration Landscape: Visa Options and Opportunities for Startup Founders
+David J. Phillips
+February 9, 2026
+Zalos sends finance agents into software that lacks an API
+David J. Phillips
+October 30, 2026
+Your bookkeeping, taxes, and tax credits on autopilot.
+Get started
+Book a demo
+Built for Delaware C-Corps. Trusted by 2,000+ startups.
+Join our newsletter!
+Company
+Home
+About Us
+Founder  Reviews
+Careers
+Platform
+Bookkeeping
+Corporate Taxes
+Tax Credits
+Pricing
+Resources
+Founder Guides
+Founder Journal
+Founder Community
+Founder Guides
+Corporate Tax Guide
+Bookkeeping Guide
+Tax Credits Guide
+Delaware Franchise Tax
+For International Founders
+Sign Up
+Self-Serve
+Get a quote
+Book a demo
+Pages
+Home pages
+Home V1
+Home V2
+Home V3
+Home V4
+Home V5
+About pages
+About V1
+About V2
+About V3
+Contact pages
+Contact V1
+Contact V2
+Contact V3
+Contact V4
+Contact V5
+Contact V6
+Pricing pages
+Pricing V1
+Pricing V2
+Pricing V3
+Blog pages
+Blog V1
+Blog V2
+Blog V3
+Blog V4
+Blog V5
+Blog post V1
+Blog post V2
+Blog post V3
+Team members pages
+Team members V1
+Team members V2
+Team members V3
+Team member single V1
+Team member single V2
+Team member single V3
+Services pages
+Services V1
+Services V2
+Services V3
+Help center pages
+Help center V1
+Help center V2
+Help center V3
+Help center category V1
+Help center category V2
+Help center category V3
+Help center single
+Internal pages
+Internal page left
+Internal page right
+Internal page center
+Careers pages
+Careers V1
+Careers V2
+Careers V3
+Career single V1
+Career single V2
+Career single V3
+Utility pages
+Get a demo pages
+Request a demo V1
+Request a demo V2
+Request a demo V3
+Coming soon pages
+Coming soon V1
+Coming soon V2
+Coming soon V3
+Webinar pages
+Webinar V1
+Webinar V2
+Thank you pages
+Thank you V1
+Thank you V2
+Thank you V3
+Lead form landing pages
+Lead form landing page V1
+Lead form landing page V2
+E-book pages
+E-book V1
+E-book V2
+Template pages
+Get started
+Styleguide
+404 not found
+Password protected
+Licenses
+Changelog
+Documentation
+More Webflow Templates
+Copyright © Fondo (BloomJoy, Inc.)

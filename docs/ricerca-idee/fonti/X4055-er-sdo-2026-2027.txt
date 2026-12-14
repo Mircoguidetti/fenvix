@@ -1,0 +1,130 @@
+URL: https://salute.regione.emilia-romagna.it/siseps/sanita/sdo/files/4-sdo-2026-2027-lanciotti.pdf
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 200 application/pdf 
+---
+Area Monitoraggio e Modellistica dell’Offerta Programmata - Direzione Generale cura della persona, salute e welfare
+
+
+
+
+                             SDO 2026 - 2027
+                                         Giuseppina Lanciotti
+Progetto NSIS-CLASS
+Nuovi sistemi di classificazione: sperimentazione
+
+
+
+
+ Criticità da sottoporre al ministero
+       Versione definitiva al 1 dicembre 2026
+     Raccolta delle segnalazioni
+
+
+
+
+Le Aziende sperimentatrici della   Le segnalazioni potranno essere inviate all’indirizzo
+    Regione Emilia Romagna               codificasdo@regione.emilia-romagna.it
+Gli impatti delle nuove classificazioni
+
+
+
+
+                                          Sistemi di monitoraggio
+                          Adeguamento        (NSG, PNE) e sulla
+                            dei flussi         valorizzazione
+                           informativi        economica delle
+                                                prestazioni
+Azioni necessarie
+
+
+                    Sviluppo ICT            Formazione
+
+
+
+                    Strumenti di            Misure per garantire la
+                    monitoraggio costante   qualità dei dati
+Strumenti di monitoraggio e qualità del dato
+Monitoraggio
+2026
+• Verifica delle SDO codificate nativamente in ICD9 CM con le SDO codificate nativamente in
+  ICD10 IM e CIPI
+
+
+Qualità dei dati
+2027
+• nuove segnalazioni
+                   Codice daga
+ ICD10 IM
+                   Codice asterisco
+
+                   Procedure Z
+   CIPI
+                   Procedure 6 carattere W
+Azioni necessarie
+
+    Aggiornare i software gestionali
+
+
+
+        Formare gli operatori
+
+
+
+
+        Gestire la transizione
+Flusso informativo SDO
+Specifiche funzionali v.1.18 valide per i dimessi del 2027
+
+                                                                                  Cambiano i valori
+✓ Diagnosi principale e secondarie e Intervento principale e
+  procedure                                                                        ICD10 IM e CIPI
+
+✓ Diagnosi presente al ricovero, Stadiazione condensata, lateralità         Stesso dominio: valori uguali
+
+
+✓ Check list e lateralità degli interventi                                  Stesso dominio: valori uguali
+
+✓ Parametri clinici: Pressione Arteriosa per infarto, creatinina serica      Stesso dominio: valori uguali
+  per gli interventi di by-pass aortocoronarico, valvole cardiache,
+  frattura del femore, frazione di eiezione per intervento chirurgico      cambiano i codici delle patologie
+  di by-pass aortocoronarico o di intervento sulle valvole cardiache      e interventi per cui queste variabili
+                                                                                   sono obbligatorie
+Diagnosi presente al ricovero
+Rileva se la diagnosi era già presente anche al momento del ricovero.
+DOMINIO
+0 = NO
+1 = SI
+Stadiazione condensata
+Indica lo stadio della neoplasia maligna riportata come diagnosi principale o secondaria
+DOMINIO
+1 = Tumore localizzato, confinato all'organo di origine
+2 = Infiltrazione locale extraorgano
+3 = Metastasi ai linfonodi regionali
+4 = Infiltrazione locale extraorgano e metastasi ai linfonodi regionali
+5 = Metastasi a distanza
+6 = Metastasi ai linfonodi non regionali
+7 = Non confinato all'organo di origine (ma non è noto se è 2, 3, 4, 5 o 6)
+8 = Nessuna invasione degli organi distanti (ma non è noto se è 1, 2, 3 o 4)
+9 = Ignoto
+Lateralità diagnosi
+Indica se la diagnosi si riferisce al lato destro, sinistro o bilaterale
+DOMINIO
+1 = Destra
+2 = Sinistra
+3 = Bilaterale
+Lateralità interventi
+Indica se l’intervento si riferisce al lato destro, sinistro o bilaterale.
+DOMINIO
+1 = Destra
+2 = Sinistra
+3 = Bilaterale
+Pressione arteriosa
+Indica il primo valore di pressione arteriosa sistolica in millimetri di mercurio (mmHg) riportato
+in cartella clinica.
+
+
+
+
+Dato obbligatorio per diagnosi                    Cambiano i codici di infarto
+principale o secondaria di infarto                   (categorie I21-I22)
+

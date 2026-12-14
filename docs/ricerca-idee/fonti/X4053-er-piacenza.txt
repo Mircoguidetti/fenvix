@@ -1,0 +1,155 @@
+URL: https://salute.regione.emilia-romagna.it/siseps/sanita/sdo/files/4-azienda-sperimentatrice-101-azienda-usl-di-piacenza.pdf
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 200 application/pdf 
+---
+Area Monitoraggio e Modellistica dell’Offerta Programmata - Direzione Generale cura della persona, salute e welfare
+
+
+
+
+           I NUOVI SISTEMI DI CLASSIFICAZIONE DELLE
+        DIAGNOSI ICD-10-IM E DEGLI INTERVENTI CIPI PER
+                 LA COMPILAZIONE DELLA SDO
+
+
+                                       Azienda Usl Piacenza
+                              SDO ICD10 IM - CIPI
+Reparti selezionati nella sperimentazione:
+1.   Cardiologia e UTIC con emodinamica
+2.   Terapia del dolore
+La scelta delle due UU.OO. è avvenuta sulla base di n. 3 criteri di inclusione:
+• compliance dei medici nella compilazione delle SDO;
+• attività di produzione congrua per attuare una sperimentazione;
+• criterio condiviso con aziende sperimentatrici e referenti regionali, volto ad ottenere un
+  campione regionale di SDO comprensivo di più discipline possibile
+L’attività della sperimentazione è stata eseguita:
+      ✓ da Ufficio DRG, previa verifica delle SDO
+      ✓ ove necessario è stata anche richiesta la collaborazione dei reparti interessati
+                            SDO ICD10 IM - CIPI
+Il lavoro si svolge ogni giorno e, nel dettaglio, comporta la valutazione dei codici ICD9CM e
+l’eventuale proposta di correzione degli stessi ai medici codificatori.
+Una volta ottenuto parere favorevole alla validazione delle proposte di modifica, avviene
+l’inserimento della scheda nel portale regionale.
+L’attività di base pregressa, rimane garantita dal servizio solamente per i reparti coinvolti nella
+sperimentazione.
+La rimanente attività di controllo SDO, purtroppo, ha subito una consistente flessione.
+Il range di tempo stimato per l’inserimento di una SDO nell’applicativo è compreso tra 10-15 e
+45-50 minuti.
+E’ infatti variabile in base a numerosità dei codici SDO, necessità di consultare la
+documentazione clinica per valutazione della scheda, e tempi di ricerca del codice
+con maggiore specificità nel nuovo sistema di codifica.
+                            SDO ICD10 IM - CIPI
+Punti di debolezza dell’applicativo regionale:
+• inserimento dei campi prevalentemente manuale, con limitata possibilità di ricerca o
+  compilazione automatica del codice SDO;
+• modalità di registrazione campi data/ora;
+• mancanza salvataggio dati automatico, con necessità di più salvataggi per SDO con elevato
+  numero di codici;
+• frequenti ritorni alla pagina iniziale che comportano la perdita dei dati inseriti e non ancora
+  salvati;
+• le ricerche dei codici e le tabelle di transcodifica sono un orientamento, ma per ICD10IM è
+  spesso necessario approfondire l’esplosione dei codici con l’elenco sistematico;
+• sarebbe utile disporre di elenco sistematico in formato pdf anche per CIPI;
+• nella schermata di ricerca SDO dell’applicativo manca la possibilità di ricerca per reparto di
+  dimissione;
+                               SDO ICD10 IM - CIPI
+Quali strumenti di lavoro sono stati predisposti?
+• una rubrica cartacea e in formato excel per inserimento diretto dei codici più utilizzati.
+• le tabelle ministeriali
+• Codfinder pro di Solventum è stato utilizzato solamente in un numero limitato di casi
+  - per il non sempre facile accesso
+  - per la mancanza di un collegamento diretto all’applicativo di codifica
+• in caso di integrazione potrebbe essere un utile supporto
+  - nella ricerca dei codici
+  - nella verifica del DRG che si viene a formare
+Al termine della codifica non viene stampata una scheda riassuntiva, ma viene effettuato un controllo per
+verificare la presenza di schede rimaste non consolidate e viene registrato in ADT il controllo 99, nonché
+una specifica annotazione riferita all’avvenuta ricodifica.
+Inoltre la referente del flusso SDO verifica la presenza di non conformità dei dati inseriti manualmente per
+i campi: Struttura - Anno - Invio - Progressivo SDO - Data nascita - Sesso - Data ammissione - Data
+dimissione.
+                          SDO ICD10 IM – CIPI
+                 Caso clinico n.1 U.O. Cardiologia e UTIC
+
+                                  Sesso               F
+                              Anno nascita          1945
+                                 UU.OO           cardiologia
+                              Tipo ricovero       urgenza
+                              Data ingresso      24/02/2026
+                             Data dimissione     13/03/2026
+                             Giorni degenza          17
+
+
+Motivo del ricovero
+Iniziale scompenso cardiaco e febbre.
+Diagnosi di dimissione
+Sepsi da MSSA e Streptococco agalactiae complicata da spondilodiscite di L5-S1 in
+recente impianto di PM.
+Procedure
+Nel sospetto di spondilodiscite eseguite PET e TC lombosacrale che hanno confermato la
+diagnosi, eseguito terapia antibiotica, ecocardio TE, monitoraggio ECG, modificato la
+programmazione del PM.
+                                               SDO ICD10IM-CIPI
+                        SDO ICD9-CM                                                                    SDO ICD10IM-CIPI
+
+
+
+
+                News: LG 16 Giugno 2023 pag 35: «i termini Setticemia e Sepsi non sono sinonimi. »
+                                                       Codice ICD-10-IM, versione
+  Codice ICD-9-CM              Titolo ICD-9-CM                                                        Titolo ICD-10-IM, versione Gamma 2.1
+                                                               Gamma 2.1
+
+
+038.11              Setticemia da stafilococco aureo   A41.0                        Sepsi da Stafilococco aureo
+
+
+                                                                                    Sindrome da risposta infiammatoria sistemica di origine infettiva con
+995.92              Sepsi severa                       R65.1
+                                                                                    insufficienza d’organo
+Caso clinico
+   CIPI
+          Codifica Scintigrafia, doppio codice:
+
+          Cod. 9218 Scintigrafia total body
+
+
+          Cod. 8838 altra Tomografia assiale computerizzata
+
+
+
+
+             Codifica Scintigrafia: unico codice
+
+
+                                                   Segue…
+     Caso clinico
+Tab_CIPI_V.GAMMA_2.1
+zie
+
+
+
+
+                                         SDO ICD10 IM – CIPI
+                                Caso clinico n. 2 U.O. Terapia del Dolore
+
+          Sesso                     F              Motivo del ricovero
+       Anno nascita               1947             Insufficienza vertebrale post-laminectomia
+          UU.OO             Terapia del dolore
+       Tipo ricovero    Programmato, non urgente
+       Data ingresso          24/02/2026           Diagnosi di dimissione
+      Data dimissione         25/02/2026           Dolore cronico in sindrome post-laminectomia
+      Giorni degenza               1
+
+                                                   Procedure effettuate
+                                                   Durante la degenza eseguito impianto di generatore di
+                                                   neurostimolatore tipo Abbott Proclaim non
+                                                   ricaricabile in sede glutea sinistra
+         SDO ICD10IM-CIPI
+SDO ICD9-CM            SDO ICD10IM-CIPI
+Caso clinico
+Caso Clinico
+Caso clinico
+   CIPI
+AUSL PIACENZA
+

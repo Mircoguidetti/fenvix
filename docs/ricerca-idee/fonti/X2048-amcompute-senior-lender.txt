@@ -1,0 +1,124 @@
+URL: https://www.amcompute.com/customers/senior-lender-collateral-appraisal
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How a senior lender evaluated FLV and OLV for GPUs with American Compute
+Solutions
+Appraisals and Tech DD
+Residual insurance
+Backup operator
+Compute default protection
+Deal flow
+Managed GPUs
+Standard insurance
+Get GPU financing
+A-
+Rated capacity
+Read the announcement
+→
+Customers
+Resources
+GPU Resale Index
+Neocloud Directory
+Structures Deck
+Residual Value Report
+Neolab Directory
+Loan Default Playbook
+Blog
+Rack Report
+GPU Resale Index
+Read the latest issue
+→
+Our firm
+Contact us
+Customers
+/
+A senior lender
+How a senior lender evaluated FLV and OLV for GPUs with American Compute
+Senior Lender
+Collateral Appraisal
+Client
+Senior lender (name withheld)
+Strategy
+Senior secured loans against GPU clusters
+Scope
+Appraisal of the collateral over the life of the loan
+Equipment
+NVIDIA B300 GPUs
+Working with us since
+2026
+Solutions
+Appraisals & due diligence
+The challenge
+A senior loan against GPUs is secured by equipment that loses value with every new NVIDIA generation. The lender needed to know what its collateral was worth on day one, and how that value would move against the loan balance over the term.
+What we did
+We appraised the B300 cluster against completed resale transactions, not list prices, and set out its expected value at each point in the term beside the loan’s amortisation.
+How it helped
+The lender can see the cushion between its collateral and its loan at any point in the term, and where it would thin before it does.
+More customer stories
+Private Credit
+How K8 Capital takes advantage of GPU residual value insurance
+Alternative Credit
+Technical Due Diligence
+How an alternative credit fund tested a B300 operator before it lent
+Accelerate
+your
+GPU
+deals
+Contact us
+Rack Report
+Monthly GPU resale prices by email.
+Work email
+Agree to emails. Unsubscribe anytime.
+Raising financing?
+Get seen by 50+ lenders
+Want your own GPUs?
+We’ll deploy and run them
+San Francisco
+1160 Battery Street East
+Suite 100
+San Francisco, CA 94111
+New York
+430 Park Avenue
+New York, NY 10022
+Proud to be
+Solutions
+Appraisals and Tech DD
+Residual insurance
+Backup operator
+Compute default protection
+Deal flow
+Managed GPUs
+Standard insurance
+Operators
+Get GPU financing
+GPU loans
+GPU loan calculator
+GPU lenders directory
+GPU financing rates
+GPU Financing 101
+Resources
+GPU Resale Index (Rack Report)
+Neocloud Directory
+How GPU Financing Is Structured (Deck)
+2026 GPU Residual Value Report
+Neolab Directory
+GPU Loan Default Playbook
+GPU Residual Insurance Primer
+Residual value protection compared
+Blog
+All research
+Company
+Customers
+Our firm
+Contact us
+LinkedIn
+Twitter
+Privacy
+Terms
+© 2026 American Compute, Inc.
+Insurance solutions are placed by Matcha Specialty Insurance Services (Matcha Specialty LLC), a licensed surplus lines broker, CA License No. 6018236, which operates the American Compute program. Matcha Specialty LLC is an Accelerant Member and accesses insurance capacity through the Accelerant Risk Exchange, including capacity from Incline P&C Group, which does not write every policy placed under the program. American Compute, Inc. is not an insurer, a licensed insurance producer, or a lender. Coverage is bound only when confirmed in writing, may be placed with nonadmitted insurers, and is subject to the policy's terms, limits, and exclusions.
+Licensing and disclosures
+Modified NVIDIA SimReady DSX (
+CC BY 4.0
+).

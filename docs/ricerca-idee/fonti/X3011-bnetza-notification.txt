@@ -1,0 +1,322 @@
+URL: https://bundesnetzagentur.de/EN/Areas/Digitalisation/AI/13_Notification/start.html
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Bundesnetzagentur  -
+Notification
+Navigation and service
+Go to:
+Content
+Main Menu
+Search
+Service
+Contact
+Deutsch
+Topic
+Energy
+Hydrogen core network
+LNG facilities
+Monitoring
+Network development planning
+Scenario framework 2027‑2040/2045
+Network development plan electricity
+Network development plan gas/hydrogen
+Network access and metering
+Grid connection
+Smart metering
+Gas Network Access
+Security of supply
+Generating capacity
+Network and system security
+Quality of supply
+Fiduciary management
+Fiduciary for SEFE
+Fiduciary management Rosneft
+REMIT
+Reports and Studies
+Digitalisation
+Data Act
+Information about the Data Act and the background
+Data Act Glossary
+Data
+Data economy
+Data Usage Act
+Platform-to-business Regulation
+AI Service Desk
+Objectives, target group and application timeline
+Definitions
+AI literacy
+General-purpose AI models
+Risk levels
+Prohibited practices
+High-risk AI systems
+Transparency obligations
+Operators and obligations
+AI Standardisation
+Notification
+Innovation and AI regulatory sandboxes
+Governance
+Single point of contact
+Mar­ket surveil­lance
+Co­or­di­na­tion and Com­pe­tence Cen­tre
+Central point for complaints
+Energy and resource efficiency
+Online communications services
+Classification of NI-ICS
+Market monitoring
+Interoperability
+Geo-blocking
+Terrorist Content
+Sustainability
+Comparability of sustainability standards
+Sustainability indicators
+Digitalisation and sustainability
+Events
+Telecommunications
+Copper to fibre migration
+Net Neutrality
+Frequency Management
+450 MHz
+Frequency Award
+Amateur Radio
+Broadband Wireless Access
+Broadcasting
+Electronic Communication Services
+Frequency Assignment
+Infrastructure Sharing
+Spectrum Plan
+Spectrum Ordinance
+Satellite communications
+Market Regulation
+Analytical Cost Model
+Consistency Requirement / Margin Squeeze
+Cost of Capital
+FttH/B rollout
+International Tariff Comparisons
+IP interconnection
+Transparency for consumers
+Quality of Service of Broadband Access Lines
+Technology
+Placing products on the market
+Recognition of conformity assessment bodies
+Standardisation
+Technical compatibility
+Broadcasting
+Technical  Regulation
+Proof of Compliance Section 5 TKV
+TCAM/ADCO
+Numbering
+Service provider obligations
+Emergency calls
+Billing accuracy
+Public safety
+Notification
+Use of public ways
+Basic service provision / Universal service
+Post
+Access services
+Contact point for whistleblowers
+Postal secrecy and data protection
+Fixed-location facilities
+Market monitoring
+Market regulation
+Postal market checks
+Provider register
+Quality monitoring
+Regulations on postal service provision
+Safeguarding postal services
+Standardisation
+Rail
+Charges
+Market monitoring
+Railways
+International
+European regulators
+Corridors
+Service facilities
+Publications
+Bundesnetzagentur
+About us
+President and Vice Presidents
+Tasks and structure
+Advisory Councils, bodies, officers
+Advisory Council
+Rail Infrastructure Advisory Council
+Federal Sectoral Planning Advisory Council
+Länder Committee
+Specialist Group for Regulatory Issues (WAR)
+Prevention of corruption
+International activities
+Energy
+Agency for the Cooperation of Energy Regulators (ACER)
+Council of European Energy Regulators (CEER)
+Projects of common interest (PCI)
+Telecommunications
+BEREC
+IRG
+CEPT
+ITU
+RSPG
+RSC
+Post
+ERGP
+CEPT - CERP
+CEN
+UPU
+ISO
+Railways
+IRG-Rail
+Qualified electronic signature
+Invitations to tender (in German)
+Training and study programmes (in German)
+Career opportunities (in German)
+Stellenangebote
+Ausbildung und Duales Studium
+Karriere bei unserem Prüf- und Messdienst
+Bundesnetzagentur als Arbeitgeberin
+Unsere Ansprechpartner
+Karrieremessen
+Office locations (in German)
+Contact
+Press
+Press Releases
+Contact
+News (in German)
+Media library
+Official Gazette
+Navigation
+Close
+You are here:
+Homepage
+Topic
+UntermenuOeffnen
+Energy
+Digitalisation
+Telecommunications
+Post
+Rail
+Digitalisation
+UntermenuOeffnen
+Data Act
+Data
+Platform-to-business Regulation
+AI Service Desk
+Online communications services
+Geo-blocking
+Terrorist Content
+Sustainability
+Events
+AI Service Desk
+UntermenuOeffnen
+Objectives, target group and application timeline
+Definitions
+AI literacy
+General-purpose AI models
+Risk levels
+Prohibited practices
+High-risk AI systems
+Transparency obligations
+Operators and obligations
+AI Standardisation
+Notification
+Innovation and AI regulatory sandboxes
+Governance
+Single point of contact
+Mar­ket surveil­lance
+Co­or­di­na­tion and Com­pe­tence Cen­tre
+Central point for complaints
+Energy and resource efficiency
+Notification
+No­ti­fi­ca­tion
+Notification is a formal procedure under the
+EU
+’s new legislative framework. Product conformity can be assessed by a notified body, and in some cases conformity assessment is obligatory. In order to be able to operate as a notified body, a body has to be verified and recognised as such.
+Notifying authorities
+Notifying authorities “notify” (confirm) that a notified body may perform conformity assessment in accordance with an act of
+EU
+harmonisation legislation and meets the requirements set out in that legislative act.
+Notification in the context of the
+AI
+Act means the official communication to the European Commission and the other
+EU
+Member States that a conformity assessment body has been verified and designated, as only these notified bodies may perform conformity assessment under the
+AI
+Act. In accordance with Article 6 of the
+AI
+Act, such notified bodies must be involved if an
+AI
+system is considered to be high-risk in order to assess whether the high-risk
+AI
+system is in conformity with the requirements of the
+AI
+Act.
+Information about these requirements can be found
+here
+.
+Notifying authorities
+Art.
+70 of the
+AI
+Act requires at least one notifying authority to be established and designated as a national competent authority.
+In accordance with § 3 of the German
+AI
+Market Surveillance and Innovation Promotion Act (
+KI-MIG
+), there are five notifying authorities in Germany:
+The Federal Office for Information Security (
+BSI
+) for high-risk AI as specified in Annex III, No. 1
+The Central Authority of the Länder for Health Protection with regard to Medicinal Products and Medical Devices (ZLG) for Annex I, Part A, Nos. 11 and 12
+The Bundesnetzagentur for Annex I, No. 6
+The Bavarian State Ministry of Housing, Building and Transport for safety components for cableway installations (Annex I, No. 8)
+Central Authority of the Federal States for Safety (
+ZLS
+) for the other areas of Annex I, Part A
+Pursuant to
+Art.
+43(2) and (3), the involvement of a Notified Body is not required for other high-risk
+AI
+systems.
+Information about the recognition of conformity assessment bodies by the Bundesnetzagentur can be found
+here
+.
+The definitions from the
+AI
+Act of the terms used can be found
+here
+.
+Service
+FAQ
+FAQs: all you need to know about AI
+Artificial Intelligence: Questions and Answers (European Commission)
+AI Literacy: Questions and Answers (European Commission)
+Contact details
+Use our online form to contact us if you haven't found the answer to your question
+(in German)
+News and Events
+Links and Downloads
+Bundesnetzagentur's AI compliance compass
+(in German)
+Factsheet: AI Act and AI Service Desk
+(pdf / 53 KB)
+Factsheet: The AI Act - Focus SMEs
+(pdf / 68 KB)
+AI Act
+European AI Office
+Digital transformation among SMEs
+(in German)
+Inhalte teilen
+per E-Mail schicken
+Seite drucken
+Seite teilen
+Kurzlink
+follow us
+© Bundesnetzagentur - 2026
+ServiceMenu
+Imprint
+Accessibility
+Data protection
+contact
+×
+×
+Mastodon

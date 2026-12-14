@@ -1,0 +1,135 @@
+URL: https://dealroom.co/news/133384-zenode-closes-seed-round-to-bring-ai-to-600b-electronic-components-marke/
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Zenode closes seed round to bring AI to $600B electronic components market | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Zenode closes seed round to bring AI to $600B electronic com…
+Fundraise
+Jun 3, 2026, 21:43 UTC
+Zenode closes seed round to bring AI to $600B electronic components market
+What's the deal?
+Zenode
+, an AI-native platform for electronic design and component discovery, has closed its seed financing round with backing from
+Augment Ventures
+. The startup is building tools that help hardware engineers search, evaluate, and integrate electronic components using AI-driven workflows.
+A key product, Alts/Crosses, lets engineers replace out-of-stock or constrained components by autonomously evaluating hundreds of thousands of alternatives in minutes rather than days. The technology targets roughly $600B in annual spend across the electronic components industry — money that has historically stayed locked up because redesigning working systems was too costly and risky.
+"We built Zenode to fundamentally change how engineers navigate component discovery and product development, helping teams move dramatically faster," said Brandon Bourn, Zenode's founder.
+Why now?
+Hardware development is growing more complex, and semiconductor supply chains continue to shift rapidly. The pandemic-era chip shortages exposed how brittle component sourcing can be, creating demand for smarter, faster alternatives to manual engineering workflows.
+What could go wrong?
+Hardware engineers tend to be conservative about adopting new tools — especially ones that recommend component swaps in safety-critical or high-reliability systems. Zenode will need to build deep trust with engineering teams who have historically relied on manual vetting processes.
+The electronic components market is also served by entrenched distributors and databases. Convincing engineers and procurement teams to shift workflows to an AI-first platform will require proving accuracy and reliability at scale.
+The signal:
+Augment Ventures, an investment fund backing Zenode at the seed stage, is placing a bet on vertical AI infrastructure for hardware engineering — a domain where manual workflows and entrenched distributors have long resisted digital disruption. With Zenode still in early growth and positioning itself as an "AI copilot for electrical engineers," the round underscores rising investor conviction that the next wave of high-value AI applications will be domain-specific tools embedded in specialised, procurement-heavy industries rather than general-purpose assistants.
+Read more:
+augmentventures.com
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+Key deal info
+Type
+Seed
+Amount
+$600B
+Zenode
+Company
+Go deeper
+AI-Native EDA Startups: who owns how much of the chip design stack
+Indian Early Stage VC's #MarketMapMondays 95 (Oct 2026), billed as the first map of the AI-native EDA space:…
+AI for Hardware Engineering
+AI hardware tools — Indian startups mapped across the silicon and device layers by development lane (hardware…
+Vertical AI Market Map, April 2026
+This map showcases AI startups built specifically for industry verticals, from healthcare and legal to constr…
+Deal multiples
+→
+EV/revenue on comparable rounds, by sector, region and year.
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+30m ago
+Anthropic's $124M Series A lead turns critic over AI safety
+3h ago
+Hillhouse pulls in $2.5B first close, far below $7B cap
+9h ago
+Chart of the day: Revolut is 21% of Index Ventures’ $22.9B in estimated holdings
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

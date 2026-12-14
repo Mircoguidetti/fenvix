@@ -1,0 +1,259 @@
+URL: https://docs.github.com/en/enterprise-server@3.18/actions/reference/runners/github-hosted-runners
+Scaricata: 2026-12-14 14:22 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+GitHub-hosted runners reference - GitHub Enterprise Server 3.18 Docs
+Skip to main content
+Skip to content
+GitHub
+Docs
+Search or ask Copilot
+/
+Menu
+Collapse sidebar
+Expand sidebar
+Home
+GitHub Actions
+Reference
+Runners
+GitHub-hosted runners
+GitHub Actions
+Get started
+Quickstart
+Understand GitHub Actions
+Continuous integration
+Continuous deployment
+Actions vs Apps
+Concepts
+Workflows and actions
+Workflows
+Variables
+Contexts
+Expressions
+Reusing workflow configurations
+Custom actions
+Deployment environments
+Concurrency
+Workflow artifacts
+Dependency caching
+Notifications for workflow runs
+Runners
+GitHub-hosted runners
+Larger runners
+Self-hosted runners
+Private networking
+Runner groups
+Runner scale sets
+Actions Runner Controller
+Support for ARC
+Security
+Secrets
+GITHUB_TOKEN
+OpenID Connect
+Script injections
+Compromised runners
+Billing and usage
+How-tos
+Write workflows
+Use workflow templates
+Choose when workflows run
+Trigger a workflow
+Control jobs with conditions
+Control workflow concurrency
+Choose where workflows run
+Choose the runner for a job
+Run jobs in a container
+Choose what workflows do
+Use jobs
+Find and customize actions
+Use GitHub CLI
+Add scripts
+Use secrets
+Use variables
+Pass job outputs
+Set default values for jobs
+Deploy to environment
+Run job variations
+Reuse automations
+Reuse workflows
+Create workflow templates
+Share with your enterprise
+Secure your work
+Security harden deployments
+OIDC in AWS
+OIDC in Azure
+OIDC in Google Cloud Platform
+OIDC in HashiCorp Vault
+OIDC in cloud providers
+OIDC with reusable workflows
+Deploy
+Configure and manage deployments
+Control deployments
+View deployment history
+Manage environments
+Review deployments
+Create custom protection rules
+Configure custom protection rules
+Deploy to third-party platforms
+Node.js to Azure App Service
+Python to Azure App Service
+Java to Azure App Service
+.NET to Azure App Service
+PHP to Azure App Service
+Docker to Azure App Service
+Azure Static Web App
+Azure Kubernetes Service
+Amazon Elastic Container Service
+Google Kubernetes Engine
+Sign Xcode applications
+Create and publish actions
+Manage custom actions
+Set exit codes
+Release and maintain actions
+Manage workflow runs
+Manually run a workflow
+Re-run workflows and jobs
+Cancel a workflow run
+Disable and enable workflows
+Skip workflow runs
+Delete a workflow run
+Download workflow artifacts
+Remove workflow artifacts
+Manage caches
+Approve runs from forks
+Manage runners
+GitHub-hosted runners
+Use GitHub-hosted runners
+Customize runners
+Connect to a private network
+Connect with OIDC
+Connect with WireGuard
+Self-hosted runners
+Add runners
+Run scripts
+Configure the application
+Apply labels
+Use in a workflow
+Manage access
+Monitor and troubleshoot
+Remove runners
+Actions Runner Controller
+Authenticate to the API
+Deploy runner scale sets
+Use ARC in a workflow
+Use proxy servers
+Monitor workflows
+Use the visualization graph
+View workflow run history
+Add a status badge
+Use workflow run logs
+Enable debug logging
+Troubleshoot workflows
+Get support
+Reference
+Workflows and actions
+Workflow syntax
+Events that trigger workflows
+Workflow commands
+Variables
+Expressions
+Contexts
+Deployments and environments
+Dependency caching
+Reusing workflow configurations
+Metadata syntax
+Workflow cancellation
+Dockerfile support
+Runners
+GitHub-hosted runners
+Larger runners
+Self-hosted runners
+Security
+Secure use
+Securely using pull_request_target
+Secrets
+OIDC
+Limits
+GitHub Actions Importer
+Supplemental arguments and settings
+Custom transformers
+Tutorials
+Create an example workflow
+Build and test code
+Go
+Java with Ant
+Java with Gradle
+Java with Maven
+.NET
+Node.js
+PowerShell
+Python
+Ruby
+Rust
+Swift
+Xamarin apps
+Authenticate with GITHUB_TOKEN
+Create actions
+Create a JavaScript action
+Create a composite action
+Publish packages
+Publish Docker images
+Publish Java packages with Gradle
+Publish Java packages with Maven
+Publish Node.js packages
+Manage your work
+Add labels to issues
+Close inactive issues
+Add comments with labels
+Schedule issue creation
+Store and share data
+Use containerized services
+Create a Docker container action
+Use Docker service containers
+Create PostgreSQL service containers
+Create Redis service containers
+Migrate to GitHub Actions
+Automated migrations
+Use GitHub Actions Importer
+Azure DevOps migration
+Bamboo migration
+Bitbucket Pipelines migration
+CircleCI migration
+GitLab migration
+Jenkins migration
+Travis CI migration
+Manual migrations
+Migrate from Azure Pipelines
+Migrate from CircleCI
+Migrate from GitLab CI/CD
+Migrate from Jenkins
+Migrate from Travis CI
+Actions Runner Controller
+Get started
+Troubleshoot
+This version of GitHub Enterprise Server was discontinued on
+2026-10-16
+.
+Discontinued releases are not supported. No patch releases will be made, even for critical security issues. For better performance, improved security, and new features in GitHub Enterprise Server, see
+Overview of the upgrade process
+.
+For help with the upgrade, GitHub Enterprise Support.
+GitHub-hosted runners reference
+Find information about GitHub-hosted runners, including their specifications and customization options.
+Copy markdown
+Note
+GitHub Enterprise Server users should use self-hosted runners. GitHub-hosted runners are
+not
+supported.
+Back to top
+Help and support
+Still need help?
+Ask the GitHub community
+Contact support
+Expert services
+Blog
+GitHub Inc. © 2026
+Terms
+Privacy
+Status
+Pricing
