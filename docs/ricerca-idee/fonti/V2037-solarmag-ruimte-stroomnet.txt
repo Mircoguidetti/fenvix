@@ -1,0 +1,174 @@
+URL: https://solarmagazine.nl/nieuws-zonne-energie/i45446/netbeheerders-zetten-vraagtekens-bij-onderzoek-over-extra-ruimte-op-het-stroomnet
+Scaricata: 2026-12-14 02:03 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Netbeheerders zetten vraagtekens bij onderzoek over extra ruimte op het stroomnet | Solar & Storage Magazine
+Nieuws
+Laatste nieuws
+Nieuws NL
+Nieuws BE
+Energieopslag
+Elektrisch rijden
+Productzoeker
+Installateurzoeker
+Bedrijvenregister
+Tijdschrift
+Contact
+Licht
+Donker
+© TenneT
+27 november 2026
+Netbeheerders zetten vraagtekens bij onderzoek over extra ruimte op het stroomnet
+Nieuw onderzoek suggereerde eerder deze week dat regionale stroomnetten tot 1.100 megawatt meer transportcapaciteit hebben dan eerder gedacht, maar Netbeheer Nederland waarschuwt dat die conclusie te kort door de bocht is.
+Maak ons je Google-favoriet
+Deel dit artikel:
+Netcongestie wordt namelijk niet bepaald door het totale elektriciteitsverbruik, maar door de belasting op een specifieke plek en een specifiek moment. Netbeheerders onderschrijven,
+net als de onderzoekers van SiRM
+, dat iedere beschikbare megawatt zo goed mogelijk benut moet worden. Maar of er op een specifieke plek ook daadwerkelijk extra ruimte beschikbaar is, vraagt volgens de netbeheerders een veel preciezere blik dan het onderzoek alleen biedt.
+900 tot 1.100 megawatt
+SiRM analyseerde voor het onderzoek 278 eerder gepubliceerde congestieonderzoeken. Door te rekenen met een lagere en later optredende groei van de elektriciteitsvraag, komt het bureau tot
+mogelijk 900 à 1.100 megawatt extra transportcapaciteit
+op regionale stroomnetten. Die berekende ruimte is volgens Netbeheer Nederland echter niet automatisch capaciteit die vandaag al aan klanten kan worden uitgegeven.
+Piekbelasting is bepalend
+Het totale elektriciteitsverbruik, het gecontracteerde vermogen en de piekbelasting zijn namelijk verschillende grootheden. Het totale verbruik kan gelijk blijven of zelfs dalen, terwijl op bepaalde uren juist hogere pieken ontstaan. Juist die pieken zijn bepalend voor netcongestie: een kabel, transformator of station kan op rustige momenten voldoende ruimte hebben, maar tijdens een piek tegen de maximale capaciteit aanlopen.
+Tijd- en plaatsgebonden probleem
+Netcongestie is bovendien tijd- en plaatsgebonden, zo benadrukken de netbeheerders. Ruimte in het ene gebied kan niet zomaar worden gebruikt voor een klant elders, en extra ruimte op een regionaal stroomnet helpt niet als het bovenliggende hoogspanningsnet vol zit. Daarom moet ook de conclusie van SiRM dat het net in 40 tot 60 procent van de onderzochte gebieden minder vol is, zorgvuldig worden geïnterpreteerd: het gaat om een modeluitkomst op basis van eerder gepubliceerde onderzoeken, en niet om een vaststaande hoeveelheid vrije netcapaciteit.
+De onderzoekers van SiRM wijzen er zelf op dat netbeheerders inmiddels al een deel van de gevonden ruimte beschikbaar kunnen hebben gesteld. Hoeveel extra klanten met de uitkomsten geholpen kunnen worden, vraagt daarom volgens Netbeheer Nederland een actuele beoordeling per gebied, waarbij ook de inmiddels al uitgegeven capaciteit en veranderingen sinds de oorspronkelijke onderzoeken meetellen.
+Elke 2 jaar geactualiseerd
+Netbeheerders actualiseren iedere 2 jaar gezamenlijk hun energiescenario’s, met inbreng van een groot aantal maatschappelijke en economische partijen, zodat nieuwe inzichten steeds opnieuw worden meegenomen in de planning van het elektriciteitsnet.
+Netbeheer Nederland ontwikkelde daarom ook de
+Verkenning Vertraagde Transitie
+(VVT), die rekening houdt met een tragere groei van de elektriciteitsvraag dan in eerdere scenario’s werd voorzien. Netbeheerders gebruiken deze actuele inzichten naar eigen zeggen al bij de beoordeling van de beschikbare netcapaciteit.
+Ruimte vrijgeven blijft maatwerk
+Netbeheer Nederland zegt het belang van actuele en realistische prognoses van de elektriciteitsvraag te herkennen, omdat die essentieel zijn om het net zo goed mogelijk te benutten en onnodige beperkingen te voorkomen. De koepelorganisatie zegt de ontwikkeling van de drukte op het stroomnet in gebieden die hun maximale capaciteit hebben bereikt op de voet te volgen, waarbij wordt gekeken naar actuele prognoses van de vraagontwikkeling, de ingebruikname van nieuwe elektriciteitsstations of verbindingen en nieuw gecontracteerde flexibiliteit bij grootverbruikers, zoals spitsmijden. ‘Waar nieuwe inzichten laten zien dat veilig meer ruimte beschikbaar is, willen we die ruimte beschikbaar stellen aan klanten’, aldus Netbeheer Nederland. Zo maakten netbeheerders begin deze maand bijvoorbeeld al
+71 megawatt vrij
+in de FGU-regio Flevopolder-Gelderland-Utrecht.
+‘Het onderzoek van SiRM laat zien dat andere aannames over de toekomstige groei van de elektriciteitsvraag in een model tot andere uitkomsten kunnen leiden en vormt een aanleiding om prognoses kritisch te blijven toetsen’, aldus Netbeheer Nederland. ‘Maar uit een lagere prognose volgt niet automatisch dat er op een specifieke verbinding of een specifiek station daadwerkelijk extra transportcapaciteit beschikbaar is. Die toets blijft maatwerk. Zo houden we de elektriciteitsvoorziening voor alle aangeslotenen veilig en betrouwbaar.’
+Maak Solar & Storage Magazine jouw voorkeursbron in Google
+Met een nieuwe functie van Google bepaal je zelf welke bronnen je als eerste ziet wanneer je zoekt naar nieuws. Volg ons en mis nooit meer het laatste nieuws over zonne-energie en energieopslag.
+Voeg Solar & Storage Magazine toe aan Google
+Meer informatie
+Eerder
+23 november 2026
+Nieuw onderzoek toont dat stroomnet minder vol is dan gedacht, netbeheerders gebruikten te optimistische groeiscenario’s
+3 april 2026
+Alle feiten en cijfers over het volle stroomnet op een rij: van batterijen tot alternatieve transportrechten
+Door:
+Els Stultiens
+Laatste Nieuws
+12 dec 2026
+Subsidiepot voor warmtepompen en isolatie dreigt deze maand leeg te raken na nieuwe stormloop
+12 dec 2026
+‘Nog steeds voordeel voor sociale huurder na afschaffing salderingsregeling’
+12 dec 2026
+‘Teruggave dubbele energiebelasting op thuisbatterij mag niet afhangen van je energieleverancier’
+12 dec 2026
+Dé-installateur in actie bij incidenten met zonnepanelen: ‘Er is een specialist nodig’
+12 dec 2026
+Project van de week | Ziekenhuis op Bonaire wekt stroom op met 2.191 zonnepanelen
+Bekijk al het nieuws
+Producten
+EQ6000 Plus
+SH3.0RS
+Symo GEN24 10.0
+Fronius Current Transformers
+Tiger Neo 48 N-type 3.0 | JKM460-485N-48QL6-BDV
+Nieuw
+Power Beast CQ7
+Nieuwsbrief
+Meld u aan voor de nieuwsbrief met het laatste nieuws!
+E-mailadres
+Verzenden
+Ja, ik wil de nieuwsbrief ontvangen en heb de
+privacy policy
+gelezen.
+Meest gelezen
+9 dec 2026
+Verzekeraars grijpen in bij stekkerbatterijen, zonder aparte groep geen dekking meer bij uitgangsvermogen boven 800 watt
+Verzekeraars stellen voor het eerst harde eisen aan stekkerbatterijen. Wie een losse thuisbatterij met meer dan 800 watt vermogen niet op een aparte groep aansluit, is bij FBTO en Interpolis niet langer verzekerd tegen schade.
+7 dec 2026
+Kabinet wil weten waar omvormers van batterijen en zonnepanelen vandaan komen en verkent herkomsteisen
+Minister Van Veldhoven verkent of Nederland herkomsteisen voor omvormers kan opnemen in het nationale beleid. Welke omvormers daaronder zouden kunnen vallen, bakende zij tijdens het Kamerdebat niet af.
+7 dec 2026
+Dubbele energiebelasting op thuisbatterij verdwijnt tegelijk met salderingsregeling, maar alleen als energieleverancier meewerkt
+Energieleveranciers mogen vanaf 1 januari 2027, dus zodra de salderingsregeling verdwijnt, stroom die klanten alleen tijdelijk in hun thuisbatterij opslaan buiten de energiebelasting houden. Dat meldt het kabinet, een wetswijziging voor het aanpakken van de dubbele energiebelasting blijkt niet nodig.
+8 dec 2026
+Consumenten laten einddatum energiecontract op grote schaal voorbijgaan en rollen ongemerkt het duurste tarief in
+Ruim een derde van de consumenten laat de einddatum van het energiecontract ongemoeid. Wie niets regelt, rolt het variabele tarief in en dat kost dit jaar volgens Overstappen.nl gemiddeld 820 euro per jaar meer dan een vast contract.
+Vacatures
+kWh People voor Repowered
+Business Developer Smart Energy
+Groningen en Amsterdam
+Fulltime (40 uur)
+Van der Valk Solar Systems
+Accountmanager Inside Sales
+'s-Gravenzande, 2691 MG, Galgeweg 46
+>32-40 uur
+Bekijk alle vacatures
+Nu in Het Tijdschrift
+Solar & Storage Magazine Marktgids 2027
+De Marktgids 2027 van Solar & Storage Magazine is verschenen. De jaarlijkse bijlage bij de december 2026-editie biedt een totaaloverzicht van de energieopslag- en zonne-energiemarkt. Het tijdschrift is kosteloos te downloaden.
+Bekijk alle magazines
+Dossiers
+De harde cijfers | Marktdata
+Dwangarbeid productie zonnepanelen
+Dynamische energiecontracten
+Importheffingendossier
+Salderingsregeling
+SDE++
+Terugdraaiende teller
+Verbod zonneparken
+Agenda
+16 dec
+2026
+Midea thuisbatterij installatie training
+17 dec
+2026
+Growatt-installatietraining
+25 dec
+2026
+Kennissessie: De Kracht van Slimme zakelijke Energieopslag
+27 - 28 jan 2027
+InterSolution 2027
+16 - 18 mar 2027
+Sustainable Solutions Amsterdam
+Bekijk de volledige agenda
+Nieuws
+Laatste nieuws
+Energieopslag
+Elektrisch rijden
+Tijdschrift
+Snel naar
+Privacy
+Disclaimer
+Nieuwsbrief
+Adverteren
+Abonneren
+Vacatures
+Bedrijvenregister
+Installateurzoeker
+Cookievoorkeuren wijzigen
+English
+Geef ons feedback
+Vertel ons wat je van onze website vindt.
+Tip de redactie
+Geef tips aan ons door.
+Adverteren
+Bekijk hier de mogelijkheden.
+© Dé Duurzame Uitgeverij
+Gelukt!
+Bericht sluiten
+Oeps, daar ging iets fout...
+Bericht sluiten
+Meld u aan voor onze nieuwsbrief
+Blijf op de hoogte van het laatste nieuws!
+E-mailadres
+Verzenden
+Ja, ik wil de nieuwsbrief ontvangen en heb kennis genomen van de
+privacy policy
+.
+Het lijkt erop dat u een adblocker gebruikt
+Beste bezoeker, wij zien dat u gebruikmaakt van software om advertenties te blokkeren. Door het gebruik van deze software kan het zijn dat sommige onderdelen van onze website niet optimaal functioneren.
+Bovendien willen wij u wijzen op het feit dat advertentieopbrengsten het voor de redactie mogelijk maken om u kosteloos dagelijks van het laatste zonne-energienieuws te voorzien.
+Wij willen u daarom vragen om de betreffende software uit te schakelen. Dit heeft geen gevolgen voor uw privacy, omdat de website van Solar & Storage Magazine geen gebruikmaakt van advertentietrackers.
+Ga door zonder adblocker
