@@ -303,14 +303,10 @@ Fonti: memo `docs/memos/rtl-fpga-verifica-14-12.md` (sezioni 1-3) e pagine lette
 | Manticore (EPFL) | stesso metodo nostro, su 1 FPGA | prototipo di ricerca, ultimo aggiornamento 29/01/2024 | - | non legge SystemVerilog vero, un solo clock, non contiene chip grandi (circa 900.000 istruzioni): non è un prodotto |
 | ZeBu, Palladium, Veloce (anche in cloud) | emulatori commerciali | prezzi non pubblici; unico dato: contratto Synopsys mediano 28.000 $/anno (Vendr, prodotti non detti) | maturità, supporto, testbench completi | per una startup da 10-200 ingegneri sono cari e lunghi da adottare; noi siamo a ore, dentro la CI |
 
-## 7c. Come verifichiamo che i clienti pagherebbero (proposta, decisione di Mirko)
+## 7c. Clienti
 
-La regola attuale di Mirko è parlare con i clienti solo con il prodotto in mano (fase 6, maggio 2027). **Non sono
-d'accordo**: propongo 3-5 colloqui brevi (30 minuti) con responsabili della verifica di startup di chip **durante la
-fase 2** (gennaio 2027), quando c'è il primo numero del modello. Domande: quanto dura oggi il vostro test più lungo,
-quanto spendete in CPU per la regressione, cosa pagate oggi per accelerare, cosa vi farebbe cambiare. Costo: 0 €.
-Soglia: se nessuno dei 5 ha un test lungo che lo blocca, il piano B è la regressione (costo per test). Scrivere a
-persone esterne chiede il sì di Mirko. [deciso da Claude, da rivedere]
+Regola di Mirko, confermata il 14/12/2026: si parla con i clienti solo con il prodotto in mano (fase 6). Fino a lì la
+verifica è sui numeri: le soglie di ogni fase e il confronto con i concorrenti (7b).
 
 ## 8. Cosa NON fa questo piano
 
