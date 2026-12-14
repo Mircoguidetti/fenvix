@@ -49,8 +49,8 @@ for s in (0.10, 0.25, 0.50):
         ev_hi, _ = regola(1, k, g, B200[1])
         ev_h100, _ = regola(1, k, g, 1.17)
         lo, hi = ev_lo + lib * E[0], ev_hi + lib * E[1]
-        print(f"  s={s:.0%} k={k:5.1%} g={g:.0%}: evitata {ev_lo:5.0f}-{ev_hi:5.0f} $ + libere {lib:.2f} GPU x energia"
-              f" = {lo:5.0f}-{hi:5.0f} $/anno, a noi {lo*QUOTA:4.0f}-{hi*QUOTA:4.0f}"
+        print(f"  s={s:.0%} k={k:5.1%} g={g:.0%}: capacita' evitata {ev_lo:5.0f}-{ev_hi:5.0f} $ (a noi {ev_lo*QUOTA:4.0f}-{ev_hi*QUOTA:4.0f});"
+              f" + libere {lib:.2f} GPU x energia (tetto) = {lo:5.0f}-{hi:5.0f} $/anno, a noi {lo*QUOTA:4.0f}-{hi*QUOTA:4.0f}"
               f" | se si ricomprano H100: {ev_h100 + lib*E[0]:5.0f}-{ev_h100 + lib*E[1]:5.0f}, a noi {(ev_h100 + lib*E[0])*QUOTA:4.0f}-{(ev_h100 + lib*E[1])*QUOTA:4.0f}")
 print("   (tetto di prima, T1_valore.py: crescita >= s, cioe' tutta la capacita' liberata comprata nuova)")
 print()
@@ -66,10 +66,11 @@ for u in (0.05, 0.20, 0.50):
         evitate = nuove_senza - nuove_con         # = min(g, k) x N in GPU
         libere = max(0, N - servono)
         ram = M * 16 * RAM_GB_USD / 3             # RAM per parcheggiare M modelli, 3 anni [T4001]
-        lo = evitate * 0.68 * ORE + libere * E[0] - ram
-        hi = evitate * 1.17 * ORE + libere * E[1] - ram
+        c_lo, c_hi = evitate * 0.68 * ORE - ram, evitate * 1.17 * ORE - ram
+        lo, hi = c_lo + libere * E[0], c_hi + libere * E[1]
         print(f"  u={u:.0%} g={g:.0%}: modelli {M:2d}, GPU con noi {servono:2d}, evitate {evitate}, libere {libere},"
-              f" RAM {ram:5.0f} $ -> {lo:7.0f} - {hi:7.0f} $/anno, a noi {lo*QUOTA:6.0f} - {hi*QUOTA:6.0f}")
+              f" RAM {ram:5.0f} $ | solo capacita' {c_lo:7.0f} - {c_hi:7.0f} (a noi {c_lo*QUOTA:6.0f} - {c_hi*QUOTA:6.0f})"
+              f" | con energia (tetto) {lo:7.0f} - {hi:7.0f}, a noi {lo*QUOTA:6.0f} - {hi*QUOTA:6.0f}")
 print("   (la formula ceil sovrastima le GPU liberate a uso basso: la simulazione con raffiche e' nell'awk)")
 print()
 print("== T2-A: 128 H100 proprie, il parco misto da' k di capacita' in piu' (util 80% come T2_calcoli.py) ==")
@@ -80,6 +81,6 @@ for k in (0.10, 0.25, 0.64):
         ev_h, _ = regola(128, k, g, 1.17, 0.80)
         libi = math.floor(lib)                    # GPU intere che si possono spegnere
         lo, hi = ev_lo + libi * E[0], ev_hi + libi * E[1]
-        print(f"  k={k:.0%} g={g:.0%}: evitata {ev_lo:7.0f}-{ev_hi:7.0f} $ + {libi:3d} H100 spente x energia"
-              f" = {lo:7.0f}-{hi:7.0f} $/anno, a noi {lo*QUOTA:6.0f}-{hi*QUOTA:6.0f}"
+        print(f"  k={k:.0%} g={g:.0%}: capacita' evitata {ev_lo:7.0f}-{ev_hi:7.0f} $ (a noi {ev_lo*QUOTA:6.0f}-{ev_hi*QUOTA:6.0f});"
+              f" + {libi:3d} H100 spente x energia (tetto) = {lo:7.0f}-{hi:7.0f} $/anno, a noi {lo*QUOTA:6.0f}-{hi*QUOTA:6.0f}"
               f" | si ricomprano H100: {ev_h + libi*E[0]:7.0f}-{ev_h + libi*E[1]:7.0f}")

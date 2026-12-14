@@ -2,37 +2,37 @@ energia per GPU spenta (TETTO, TDP): 292-875 $/anno; ora-H100 al costo B200: 0.1
 
 == T1-A: una H100 propria (in un parco: le 'GPU libere' sono quote di GPU), quota s del tempo-GPU tolta ==
    k = s/(1-s) (stesso lavoro in (1-s) del tempo); util = 1 (GPU piena: e' l'ipotesi del conto 1:1)
-  s=10% k=11.1% g=0%: evitata     0-    0 $ + libere 0.10 GPU x energia =    29-   88 $/anno, a noi    7-  22 | se si ricomprano H100:    29-   88, a noi    7-  22
-  s=10% k=11.1% g=20%: evitata   181-  271 $ + libere 0.00 GPU x energia =   181-  271 $/anno, a noi   45-  68 | se si ricomprano H100:  1139- 1139, a noi  285- 285
-  s=10% k=11.1% g=50%: evitata   181-  271 $ + libere 0.00 GPU x energia =   181-  271 $/anno, a noi   45-  68 | se si ricomprano H100:  1139- 1139, a noi  285- 285
-  s=25% k=33.3% g=0%: evitata     0-    0 $ + libere 0.25 GPU x energia =    73-  219 $/anno, a noi   18-  55 | se si ricomprano H100:    73-  219, a noi   18-  55
-  s=25% k=33.3% g=20%: evitata   325-  488 $ + libere 0.10 GPU x energia =   355-  576 $/anno, a noi   89- 144 | se si ricomprano H100:  2079- 2137, a noi  520- 534
-  s=25% k=33.3% g=50%: evitata   542-  813 $ + libere 0.00 GPU x energia =   542-  813 $/anno, a noi  136- 203 | se si ricomprano H100:  3416- 3416, a noi  854- 854
-  s=50% k=100.0% g=0%: evitata     0-    0 $ + libere 0.50 GPU x energia =   146-  438 $/anno, a noi   36- 109 | se si ricomprano H100:   146-  438, a noi   36- 109
-  s=50% k=100.0% g=20%: evitata   325-  488 $ + libere 0.40 GPU x energia =   442-  838 $/anno, a noi  111- 210 | se si ricomprano H100:  2167- 2400, a noi  542- 600
-  s=50% k=100.0% g=50%: evitata   813- 1220 $ + libere 0.25 GPU x energia =   886- 1439 $/anno, a noi  222- 360 | se si ricomprano H100:  5198- 5343, a noi 1299-1336
+  s=10% k=11.1% g=0%: capacita' evitata     0-    0 $ (a noi    0-   0); + libere 0.10 GPU x energia (tetto) =    29-   88 $/anno, a noi    7-  22 | se si ricomprano H100:    29-   88, a noi    7-  22
+  s=10% k=11.1% g=20%: capacita' evitata   181-  271 $ (a noi   45-  68); + libere 0.00 GPU x energia (tetto) =   181-  271 $/anno, a noi   45-  68 | se si ricomprano H100:  1139- 1139, a noi  285- 285
+  s=10% k=11.1% g=50%: capacita' evitata   181-  271 $ (a noi   45-  68); + libere 0.00 GPU x energia (tetto) =   181-  271 $/anno, a noi   45-  68 | se si ricomprano H100:  1139- 1139, a noi  285- 285
+  s=25% k=33.3% g=0%: capacita' evitata     0-    0 $ (a noi    0-   0); + libere 0.25 GPU x energia (tetto) =    73-  219 $/anno, a noi   18-  55 | se si ricomprano H100:    73-  219, a noi   18-  55
+  s=25% k=33.3% g=20%: capacita' evitata   325-  488 $ (a noi   81- 122); + libere 0.10 GPU x energia (tetto) =   355-  576 $/anno, a noi   89- 144 | se si ricomprano H100:  2079- 2137, a noi  520- 534
+  s=25% k=33.3% g=50%: capacita' evitata   542-  813 $ (a noi  136- 203); + libere 0.00 GPU x energia (tetto) =   542-  813 $/anno, a noi  136- 203 | se si ricomprano H100:  3416- 3416, a noi  854- 854
+  s=50% k=100.0% g=0%: capacita' evitata     0-    0 $ (a noi    0-   0); + libere 0.50 GPU x energia (tetto) =   146-  438 $/anno, a noi   36- 109 | se si ricomprano H100:   146-  438, a noi   36- 109
+  s=50% k=100.0% g=20%: capacita' evitata   325-  488 $ (a noi   81- 122); + libere 0.40 GPU x energia (tetto) =   442-  838 $/anno, a noi  111- 210 | se si ricomprano H100:  2167- 2400, a noi  542- 600
+  s=50% k=100.0% g=50%: capacita' evitata   813- 1220 $ (a noi  203- 305); + libere 0.25 GPU x energia (tetto) =   886- 1439 $/anno, a noi  222- 360 | se si ricomprano H100:  5198- 5343, a noi 1299-1336
    (tetto di prima, T1_valore.py: crescita >= s, cioe' tutta la capacita' liberata comprata nuova)
 
 == T1-B: 10 modelli 8B, uno per GPU; con il nostro software servono ceil(M x u / 0,60) GPU per M modelli ==
    la domanda che cresce sono modelli NUOVI: M = 10 x (1+g); senza di noi ogni modello nuovo = una GPU nuova
-  u=5% g=0%: modelli 10, GPU con noi  1, evitate 0, libere 9, RAM  2556 $ ->      71 -    5320 $/anno, a noi     18 -   1330
-  u=5% g=20%: modelli 12, GPU con noi  2, evitate 2, libere 8, RAM  3067 $ ->   11182 -   24432 $/anno, a noi   2795 -   6108
-  u=5% g=50%: modelli 15, GPU con noi  2, evitate 5, libere 8, RAM  3834 $ ->   28285 -   54413 $/anno, a noi   7071 -  13603
-  u=20% g=0%: modelli 10, GPU con noi  4, evitate 0, libere 6, RAM  2556 $ ->    -805 -    2694 $/anno, a noi   -201 -    674
-  u=20% g=20%: modelli 12, GPU con noi  5, evitate 2, libere 5, RAM  3067 $ ->   10306 -   21807 $/anno, a noi   2577 -   5452
-  u=20% g=50%: modelli 15, GPU con noi  5, evitate 5, libere 5, RAM  3834 $ ->   27410 -   51787 $/anno, a noi   6852 -  12947
-  u=50% g=0%: modelli 10, GPU con noi  9, evitate 0, libere 1, RAM  2556 $ ->   -2264 -   -1681 $/anno, a noi   -566 -   -420
-  u=50% g=20%: modelli 12, GPU con noi 10, evitate 2, libere 0, RAM  3067 $ ->    8847 -   17431 $/anno, a noi   2212 -   4358
-  u=50% g=50%: modelli 15, GPU con noi 13, evitate 2, libere 0, RAM  3834 $ ->    8080 -   16665 $/anno, a noi   2020 -   4166
+  u=5% g=0%: modelli 10, GPU con noi  1, evitate 0, libere 9, RAM  2556 $ | solo capacita'   -2556 -   -2556 (a noi   -639 -   -639) | con energia (tetto)      71 -    5320, a noi     18 -   1330
+  u=5% g=20%: modelli 12, GPU con noi  2, evitate 2, libere 8, RAM  3067 $ | solo capacita'    8847 -   17431 (a noi   2212 -   4358) | con energia (tetto)   11182 -   24432, a noi   2795 -   6108
+  u=5% g=50%: modelli 15, GPU con noi  2, evitate 5, libere 8, RAM  3834 $ | solo capacita'   25950 -   47412 (a noi   6488 -  11853) | con energia (tetto)   28285 -   54413, a noi   7071 -  13603
+  u=20% g=0%: modelli 10, GPU con noi  4, evitate 0, libere 6, RAM  2556 $ | solo capacita'   -2556 -   -2556 (a noi   -639 -   -639) | con energia (tetto)    -805 -    2694, a noi   -201 -    674
+  u=20% g=20%: modelli 12, GPU con noi  5, evitate 2, libere 5, RAM  3067 $ | solo capacita'    8847 -   17431 (a noi   2212 -   4358) | con energia (tetto)   10306 -   21807, a noi   2577 -   5452
+  u=20% g=50%: modelli 15, GPU con noi  5, evitate 5, libere 5, RAM  3834 $ | solo capacita'   25950 -   47412 (a noi   6488 -  11853) | con energia (tetto)   27410 -   51787, a noi   6852 -  12947
+  u=50% g=0%: modelli 10, GPU con noi  9, evitate 0, libere 1, RAM  2556 $ | solo capacita'   -2556 -   -2556 (a noi   -639 -   -639) | con energia (tetto)   -2264 -   -1681, a noi   -566 -   -420
+  u=50% g=20%: modelli 12, GPU con noi 10, evitate 2, libere 0, RAM  3067 $ | solo capacita'    8847 -   17431 (a noi   2212 -   4358) | con energia (tetto)    8847 -   17431, a noi   2212 -   4358
+  u=50% g=50%: modelli 15, GPU con noi 13, evitate 2, libere 0, RAM  3834 $ | solo capacita'    8080 -   16665 (a noi   2020 -   4166) | con energia (tetto)    8080 -   16665, a noi   2020 -   4166
    (la formula ceil sovrastima le GPU liberate a uso basso: la simulazione con raffiche e' nell'awk)
 
 == T2-A: 128 H100 proprie, il parco misto da' k di capacita' in piu' (util 80% come T2_calcoli.py) ==
-  k=10% g=0%: evitata       0-      0 $ +  11 H100 spente x energia =    3211-   9625 $/anno, a noi    803-  2406 | si ricomprano H100:    3211-   9625
-  k=10% g=20%: evitata   16659-  24989 $ +   0 H100 spente x energia =   16659-  24989 $/anno, a noi   4165-  6247 | si ricomprano H100:  104952- 104952
-  k=10% g=50%: evitata   16659-  24989 $ +   0 H100 spente x energia =   16659-  24989 $/anno, a noi   4165-  6247 | si ricomprano H100:  104952- 104952
-  k=25% g=0%: evitata       0-      0 $ +  25 H100 spente x energia =    7297-  21876 $/anno, a noi   1824-  5469 | si ricomprano H100:    7297-  21876
-  k=25% g=20%: evitata   33318-  49977 $ +   5 H100 spente x energia =   34777-  54352 $/anno, a noi   8694- 13588 | si ricomprano H100:  211363- 214279
-  k=25% g=50%: evitata   41648-  62471 $ +   0 H100 spente x energia =   41648-  62471 $/anno, a noi  10412- 15618 | si ricomprano H100:  262380- 262380
-  k=64% g=0%: evitata       0-      0 $ +  49 H100 spente x energia =   14302-  42877 $/anno, a noi   3576- 10719 | si ricomprano H100:   14302-  42877
-  k=64% g=20%: evitata   33318-  49977 $ +  34 H100 spente x energia =   43242-  79728 $/anno, a noi  10811- 19932 | si ricomprano H100:  219828- 239655
-  k=64% g=50%: evitata   83295- 124943 $ +  10 H100 spente x energia =   86214- 133693 $/anno, a noi  21553- 33423 | si ricomprano H100:  527678- 533509
+  k=10% g=0%: capacita' evitata       0-      0 $ (a noi      0-     0); +  11 H100 spente x energia (tetto) =    3211-   9625 $/anno, a noi    803-  2406 | si ricomprano H100:    3211-   9625
+  k=10% g=20%: capacita' evitata   16659-  24989 $ (a noi   4165-  6247); +   0 H100 spente x energia (tetto) =   16659-  24989 $/anno, a noi   4165-  6247 | si ricomprano H100:  104952- 104952
+  k=10% g=50%: capacita' evitata   16659-  24989 $ (a noi   4165-  6247); +   0 H100 spente x energia (tetto) =   16659-  24989 $/anno, a noi   4165-  6247 | si ricomprano H100:  104952- 104952
+  k=25% g=0%: capacita' evitata       0-      0 $ (a noi      0-     0); +  25 H100 spente x energia (tetto) =    7297-  21876 $/anno, a noi   1824-  5469 | si ricomprano H100:    7297-  21876
+  k=25% g=20%: capacita' evitata   33318-  49977 $ (a noi   8330- 12494); +   5 H100 spente x energia (tetto) =   34777-  54352 $/anno, a noi   8694- 13588 | si ricomprano H100:  211363- 214279
+  k=25% g=50%: capacita' evitata   41648-  62471 $ (a noi  10412- 15618); +   0 H100 spente x energia (tetto) =   41648-  62471 $/anno, a noi  10412- 15618 | si ricomprano H100:  262380- 262380
+  k=64% g=0%: capacita' evitata       0-      0 $ (a noi      0-     0); +  49 H100 spente x energia (tetto) =   14302-  42877 $/anno, a noi   3576- 10719 | si ricomprano H100:   14302-  42877
+  k=64% g=20%: capacita' evitata   33318-  49977 $ (a noi   8330- 12494); +  34 H100 spente x energia (tetto) =   43242-  79728 $/anno, a noi  10811- 19932 | si ricomprano H100:  219828- 239655
+  k=64% g=50%: capacita' evitata   83295- 124943 $ (a noi  20824- 31236); +  10 H100 spente x energia (tetto) =   86214- 133693 $/anno, a noi  21553- 33423 | si ricomprano H100:  527678- 533509
