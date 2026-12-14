@@ -1,0 +1,26 @@
+== 1. Una AX102 a canone mensile ==
+costo macchina/mese = 280.2 $ (setup 139.6 $ una tantum, non contato)
+GitHub hosted                                    prezzo 0.0060 $/min  ricavo a uso 100%   4147.2 $  pareggio   6.8% d'uso
+    uso  10% -> ricavo    414.7 $  margine lordo   32.4%
+    uso  20% -> ricavo    829.4 $  margine lordo   66.2%
+    uso  35% -> ricavo   1451.5 $  margine lordo   80.7%
+Blacksmith                                       prezzo 0.0040 $/min  ricavo a uso 100%   2764.8 $  pareggio  10.1% d'uso
+    uso  10% -> ricavo    276.5 $  margine lordo   -1.4%
+    uso  20% -> ricavo    553.0 $  margine lordo   49.3%
+    uso  35% -> ricavo    967.7 $  margine lordo   71.0%
+Ubicloud premium (prezzo-pavimento su Hetzner)   prezzo 0.0020 $/min  ricavo a uso 100%   1382.4 $  pareggio  20.3% d'uso
+    uso  10% -> ricavo    138.2 $  margine lordo -102.7%
+    uso  20% -> ricavo    276.5 $  margine lordo   -1.4%
+    uso  35% -> ricavo    483.8 $  margine lordo   42.1%
+== 2. AX102 a ore (solo quando serve) ==
+costo per slot-minuto a macchina piena = 0.000468 $
+GitHub hosted                                    pareggio a   7.8% di riempimento delle ore pagate
+Blacksmith                                       pareggio a  11.7% di riempimento delle ore pagate
+Ubicloud premium (prezzo-pavimento su Hetzner)   pareggio a  23.4% di riempimento delle ore pagate
+== 3. Ricavo medio per cliente di Blacksmith (paganti e gratis insieme) ==
+ARR ago-26 / clienti ago-26                  10000 $/anno per cliente
+ARR ago-26 / clienti ott-26 (minimo)          5000 $/anno per cliente
+== 4. Prezzo di un nuovo arrivato rispetto al pavimento ==
+Blacksmith / Ubicloud premium = 2.0x ; GitHub / Ubicloud premium = 3.0x
+== 5. Il cliente-esempio di Blacksmith (W4017 r.55, r.65): 2.500 vCPU al picco ==
+macchine AX102 da 32 vCPU per il picco = 78 ; costo fisso/mese = 21,859 $

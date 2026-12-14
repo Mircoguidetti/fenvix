@@ -1,0 +1,164 @@
+URL: https://runs-on.com/blog/1360k-jobs-per-day/
+Scaricata: 2026-12-14 17:03 UTC
+HTTP: 200 text/html 
+---
+New record: 1.36 million GitHub Actions jobs in a single day - RunsOn
+runs
+-
+on
+:
+v3.8
+changelog
+pricing
+benchmarks
+docs
+blog
+1.4k
+search
+⌘
+K
+Quickstart →
+runs
+-
+on
+:
+Search docs
+⌘
+K
+Pricing
+Benchmarks
+Docs
+Blog
+Changelog
+Troubleshooting
+GitHub
+Install in 10 min
+← All posts
+github
+actions
+alternatives
+runners
+stats
+New record: 1.36 million GitHub Actions jobs in a single day
+RunsOn hits a new record with 1.36 million GitHub Actions jobs processed in a single day, up from 990k just six weeks ago.
+RunsOn Team
+March 4, 2026
+·
+2 min read
+1,360,000 jobs in a single day.
+That’s the new record across all RunsOn users.
+Six weeks ago we were
+knocking on the door of 1 million
+. We didn’t just cross that threshold — we blew past it by 36%.
+To put it in perspective: that’s roughly
+15.7 jobs launched every second
+, 24 hours straight. Each one a fresh, ephemeral EC2 instance that spins up, runs, and terminates — no state left behind, no drift, no cleanup.
+What’s driving the growth
+#
+The jump from 990k to 1.36M isn’t coming from one or two large customers. It’s broad-based:
+New teams onboarding every week
+, many migrating from GitHub-hosted runners or other self-hosted solutions
+Existing teams scaling up
+, adding more workflows and parallelizing test suites now that runners are fast and cheap enough to use liberally
+Larger instance types gaining traction
+— teams discovering that a 30-minute build on a 2-vCPU runner becomes a 6-minute build on a 16-vCPU one, and it costs less overall
+Why teams keep choosing RunsOn
+#
+Up to 10x cheaper
+than GitHub-hosted runners
+Faster builds
+thanks to better hardware and VPC-local caching
+Your AWS account
+, your data — no code or secrets leave your infrastructure
+Minutes to set up
+with a single CloudFormation stack
+Zero maintenance
+— ephemeral runners mean no server management
+What’s next
+#
+We’re not slowing down. The roadmap includes continued performance improvements, more observability, and making the setup experience even smoother.
+Thank you to every team running their CI/CD on RunsOn. You’re the reason these numbers keep climbing.
+Ready to join them?
+Get started in 5 minutes
+.
+self-hosted runners on aws
+Cut GitHub Actions compute cost without Kubernetes
+RunsOn launches ephemeral EC2 runners inside your AWS account at AWS spot cost, under one CloudFormation or Terraform stack.
+Quickstart →
+Pricing
+Calculator
+← Previous post
+BuildJet is shutting down. Don't just swap in another hosted runner
+Next post →
+How building a Terraform module made me love CloudFormation
+More posts
+From freelancer to 1.5% of GitHub Actions jobs: building RunsOn
+Feb 4, 2026
+GitHub Actions are slow and expensive, what are the alternatives?
+May 17, 2024
+Run your GitHub Actions jobs in the AWS region you choose
+Oct 22, 2026
+All posts →
+On this page
+What’s driving the growth
+Why teams keep choosing RunsOn
+What’s next
+More posts
+From freelancer to 1.5% of GitHub Actions jobs: building RunsOn
+Feb 4, 2026
+GitHub Actions are slow and expensive, what are the alternatives?
+May 17, 2024
+Run your GitHub Actions jobs in the AWS region you choose
+Oct 22, 2026
+All posts →
+Self-hosted GitHub Actions runners, in your own AWS account.
+Bootstrapped and self-funded: no VC, just paying customers.
+Quickstart →
+star on github
+Product
+quickstart
+self-hosted runners
+pricing
+github enterprise
+changelog
+blog
+testimonials
+Docs
+docs home
+runners
+magic cache
+security
+troubleshooting
+Compare
+benchmarks
+customer stories
+vs hosted runners
+vs ARC
+vs Blacksmith
+vs WarpBuild
+vs CodeBuild
+vs Namespace
+vs Depot
+vs terraform-aws-github-runner
+vs CircleCI
+vs Buildkite
+calculator
+Free tools
+bill bonsai
+state of actions
+actions lens
+github actions guide
+all tools
+© 2026 RunsOn
+·
+about
+·
+support
+·
+legal
+·
+built by
+Cyril Rohr
+ask AI about RunsOn
+runs-on
+:
