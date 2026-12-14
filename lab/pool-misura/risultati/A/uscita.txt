@@ -1,0 +1,49 @@
+sudo: preserving the entire environment is not supported, '-E' is ignored
+[07:33:17] === backend disco
+[07:33:18] zswap enabled=N
+[07:33:18] swap attivo: /swapdisco file 4G 0B -1 
+  [disco] residente: fault maggiori 0
+  [disco] dopo reclaim (9.6 s): anon=1482752 current=50171904 swap.current=1073750016 zswap.current=0 zswapped=0
+  [disco] fault: campioni 20000, fault maggiori 19126, minori 874
+[07:33:32] fatto disco (40001 righe)
+[07:33:32] === backend nbd
+[07:33:32] zswap enabled=N
+Negotiation: ..size = 4096MB
+Connected /dev/nbd0
+[07:33:34] swap attivo: /dev/nbd0 partition 4G 0B -1 
+  [nbd] residente: fault maggiori 0
+  [nbd] dopo reclaim (1.4 s): anon=1777664 current=4448256 swap.current=1073455104 zswap.current=0 zswapped=0
+  [nbd] fault: campioni 20000, fault maggiori 19994, minori 2
+[07:33:37] fatto nbd (40001 righe)
+[07:33:37] === backend ram
+[07:33:37] zswap enabled=N
+[07:33:37] swap attivo: /dev/ram0 partition 4G 0B -1 
+  [ram] residente: fault maggiori 0
+  [ram] dopo reclaim (0.9 s): anon=1970176 current=4648960 swap.current=1073254400 zswap.current=0 zswapped=0
+  [ram] fault: campioni 20000, fault maggiori 19994, minori 0
+[07:33:38] fatto ram (40001 righe)
+[07:33:38] === backend nvmetcp
+[07:33:38] zswap enabled=N
+connecting to device: nvme2
+[07:33:41] swap attivo: /dev/nvme2n1 partition 4G 0B -1 
+  [nvmetcp] residente: fault maggiori 0
+  [nvmetcp] dopo reclaim (1.2 s): anon=1482752 current=4292608 swap.current=1073750016 zswap.current=0 zswapped=0
+  [nvmetcp] fault: campioni 20000, fault maggiori 19993, minori 7
+[07:33:42] fatto nvmetcp (40001 righe)
+[07:33:42] === backend zswap
+[07:33:42] zswap enabled=N
+[07:33:42] zswap enabled=Y
+[07:33:42] swap attivo: /swapdisco file 4G 0B -1 
+  [zswap] residente: fault maggiori 0
+  [zswap] dopo reclaim (0.7 s): anon=1830912 current=584163328 swap.current=1073393664 zswap.current=579932613 zswapped=1073393664
+  [zswap] fault: campioni 20000, fault maggiori 19994, minori 0
+[07:33:44] fatto zswap (40001 righe)
+[07:33:44] === backend disco
+[07:33:44] zswap enabled=N
+[07:33:44] swap attivo: /swapdisco file 4G 0B -1 
+  [disco] residente: fault maggiori 0
+  [disco] dopo reclaim (7.9 s): anon=1482752 current=11038720 swap.current=1073750016 zswap.current=0 zswapped=0
+  [disco] fault: campioni 20000, fault maggiori 19878, minori 122
+[07:33:56] fatto disco (40001 righe)
+[07:33:56] fine prova A
+uscita 0
