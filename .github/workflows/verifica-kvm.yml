@@ -1,4 +1,5 @@
 # Verifica se le macchine Linux di GitHub Actions hanno KVM (per la prova 1, memoria a livelli).
+# Giro 2: il giro 1 si è fermato a metà (set -e); ora i controlli non si fermano a un errore.
 # Gira solo quando cambia questo file; scrive il risultato in lab/gha-kvm/RISULTATO.txt sullo stesso ramo.
 name: verifica-kvm
 on:
@@ -14,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Controlli
+        shell: bash {0}
         run: |
           mkdir -p lab/gha-kvm
           f=lab/gha-kvm/RISULTATO.txt
@@ -33,8 +35,9 @@ jobs:
           timeout 20 qemu-system-x86_64 -enable-kvm -cpu host -m 256 -nographic -no-reboot -kernel /boot/vmlinuz-$(uname -r) -append "console=ttyS0 panic=-1" >> lab/gha-kvm/qemu.log 2>&1; echo "uscita qemu: $?" >> $f
           grep -i -m3 -E 'kvm|hypervisor detected' lab/gha-kvm/qemu.log >> $f || echo "nessuna riga kvm nel log" >> $f
           echo "--- fio lettura casuale 4k sul disco (20 s)" >> $f
-          fio --name=r --filename=/tmp/fio.dat --size=1G --rw=randread --bs=4k --direct=1 --ioengine=libaio --iodepth=1 --runtime=20 --time_based --output-format=terse 2>&1 | awk -F';' '{print "IOPS="$8" lat_media_us="$40" (clat mean)"}' >> $f
+          fio --name=r --filename=/tmp/fio.dat --size=1G --rw=randread --bs=4k --direct=1 --ioengine=libaio --iodepth=1 --runtime=20 --time_based --output-format=terse 2>&1 | awk -F';' '{print "IOPS="$8" clat_media_us="$16}' >> $f
       - name: Salva risultato sul ramo
+        if: always()
         run: |
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add lab/gha-kvm && git commit -m "Verifica KVM su GitHub Actions: risultato" && git push
+          git add lab/gha-kvm && git commit -m "Verifica KVM su GitHub Actions: risultato" && git pull --rebase origin claude/festive-planck-nqs3n9 && git push
