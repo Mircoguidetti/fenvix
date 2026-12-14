@@ -1,0 +1,292 @@
+URL: https://markets.financialcontent.com/dptribune/article/gnwcq-2026-4-7-mext-introduces-ai-driven-memory-optimization-to-help-curb-rising-infrastructure-costs
+Scaricata: 2026-12-14 07:25 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+MEXT Introduces AI-Driven Memory Optimization to Help Curb Rising Infrastructure Costs - Statesman-Examiner
+top of page
+The voice of Colville and northeastern Washington since 1896
+|
+September 15, 2026
+COLVILLE, WA
+58°F
+Chance Light Rain
+About
+Contact
+Place an Ad
+Submissions
+Freelance Opportunities
+Join Our Team
+Menu
+Close
+LOCAL NEWS
+GOVERNMENT
+BUSINESS
+SPORTS
+ARTS & ENTERTAINMENT
+FARM & RANCH
+GREAT OUTDOORS
+PROFILES
+OUT OF THE PAST
+LETTERS TO THE EDITOR
+CLASSIFIEDS
+ANNOUNCEMENTS
+EVENTS CALENDAR
+OBITUARIES
+Subscribe
+Search
+Recent Quotes
+View Full List
+My Watchlist
+Create Watchlist
+Indicators
+Dow Jones Industrial Average
+NASDAQ Composite
+Standard & Poors 500
+Gold
+Crude Oil
+Markets
+Stocks
+ETFs
+Tools
+Markets:
+Overview
+News
+Currencies
+International
+Treasuries
+MEXT Introduces AI-Driven Memory Optimization to Help Curb Rising Infrastructure Costs
+By:
+MEXT
+via
+GlobeNewswire
+April 07, 2026 at 09:30 AM EDT
+ⓘ This article is third-party content and does not represent the views of this site. We make no guarantees regarding its accuracy or completeness.
+SANTA CLARA, Calif., April  07, 2026  (GLOBE NEWSWIRE) -- As AI infrastructure drives an unprecedented surge in memory demand, DRAM has become the scarcest and most expensive resource in computing. Today, MEXT announced Predictive Memory™, a breakthrough software-only solution that cuts infrastructure costs by 50% and expands usable memory capacity by 2-4x.
+“Memory is an increasingly critical component of modern compute infrastructure,” said Robert Hormuth, Corporate Vice President, Architecture and Strategy, AMD. “As AI and data-intensive workloads continue to grow, finding new approaches to memory scalability is becoming an industry imperative. We have been working closely with MEXT and see their technology as a strong answer to this imperative.”
+“MEXT was founded three years ago around a simple conviction: DRAM costs would become the defining constraint on computing, already accounting for half the cost of a server,” said Gary Smerdon, Founder and CEO of MEXT. “Today, with prices surging 3.5x in the past two quarters alone, that prediction has become the reality — and the industry is hitting a breaking point. MEXT’s Predictive Memory™ software is redefining how memory is deployed, slashing costs and unlocking new capacity.”
+The Memory Crisis: 50 Years in the Making
+While processors, networking, and storage have undergone
+revolutionary transformations
+over the past half century, DRAM has remained architecturally unchanged since 1970, when Intel introduced the first device to the industry. Despite billions invested by industry leaders in next-generation memory technologies, every attempt to displace DRAM's decades-old architecture has failed. Studies from Meta, Microsoft, and Google have all highlighted that the cost of this stagnation is staggering. Now, memory, not compute, is the bottleneck limiting how fast organizations can scale.
+Predictive Memory™: AI Solving the Problem AI Created
+MEXT Predictive Memory™ attacks the DRAM problem by transparently bringing flash into the memory domain. Much like how large language models predict the next logical word in a natural language pattern,
+MEXT’s AI engine
+predicts the next logical memory page in a workload´s behavioral pattern.
+The process works in three steps: MEXT identifies memory pages that are not actively in use (cold) and offloads them to flash, which costs 50x less than DRAM. MEXT’s patent-pending AI engine predicts which offloaded memory pages will be needed soon. The engine proactively pushes those pages back to DRAM before they are required, so the application experiences little to no performance impact.
+In this way, MEXT creates a new price-performance tier: DRAM-class performance with flash-level economics and capacity.
+Key Specifications:
+Both training and inference (predictions) run on a single CPU core — no GPU required
+Makes predictions in microseconds and continually self-optimizes
+Works on-premises, on new or existing servers, or in the cloud (AWS, GCP, and others)
+Requires no changes to existing hardware, OS, or applications
+Installs in
+under five minutes
+“As DRAM supply remains constrained and memory costs stay elevated, enterprises are paying closer attention to software-driven approaches that can improve utilization and reduce overprovisioning,” said Mast Eastwood, Senior Vice President of Enterprise Infrastructure, Cloud, Telecom, Security, Developers, Channels and Enabling Technology at IDC. “MEXT has entered the market at a favorable time. Enterprises should consider the technology and validate performance and operational fit through proof-of-concept testing.”
+Delivering Results Where Memory Matters Most
+MEXT is already delivering measurable impact across a range of memory-intensive workloads where performance, cost, and scalability are critical.
+Media and Entertainment:
+At a premier
+Hollywood Movie Studio
+, MEXT is transforming animation and special effects rendering by cutting the required DRAM footprint in half while also increasing available memory. Artists can iterate more and production teams can scale faster without needing to purchase DRAM, yielding lower infrastructure costs — all without changes to existing workflows or systems.
+Semiconductor / EDA:
+One of the
+World’s Leading Chip Manufacturers
+is accelerating time-to-results across advanced electronic design automation (EDA) workloads. By expanding memory capacity, MEXT allows engineers to run larger, more complex simulations — reducing bottlenecks, shortening design cycles, and helping bring new chips to market faster.
+Gaming:
+A
+Gaming Company
+is using MEXT to effectively double computing and memory capacity without purchasing additional DRAM. This allows the company to support richer, more immersive environments while maintaining tight control over infrastructure spend — critical for scaling in a highly competitive and fast-paced market.
+Availability
+MEXT Predictive Memory™ is available today for deployment on-premises or in the cloud. Organizations can begin a proof-of-concept in under five minutes, with no infrastructure changes required. MEXT is licensed as a subscription with an annual list price of $3.99 / GB. Visit
+www.mext.ai/contact
+to get started.
+Additional Resources
+MEXT Overview Video
+(3 min)
+Quick Product Demo
+(1 min)
+Technology Overview
+DRAM Market Update Webinar
+MEXT Blog
+For media inquiries, contact Juhi Muthal at
+juhi.muthal@mext.ai
+.
+About MEXT
+Founded in 2023, MEXT is transforming the economics of computing with AI-Powered Predictive Memory™ technology. The company was built by a team with deep roots in systems innovation, including pioneers of CPU virtualization, data center flash, and the creation of the Internet itself. MEXT’s patent-pending, software-only solution makes flash storage perform as DRAM-speed memory — empowering customers to run applications within a far smaller DRAM footprint for 50% lower costs or expand memory capacity by 2-4x. MEXT works transparently on-premises or in the cloud, requiring no changes to the underlying hardware, OS, or applications. Learn more at
+https://www.mext.ai
+.
+Report this content
+If you believe this article contains misleading, harmful, or spam content, please let us know.
+Report this article
+More News
+View More
+Astera Labs Sees Scorpio X Run Rate Surging Past $1 Billion as AI Demand Grows
+↗
+Today  2:12 EST
+Via
+MarketBeat
+Topics
+Artificial Intelligence
+Tickers
+ALAB
+ASTR
+RJF
+AltaGas Raises Dividend 6%, Approves New Phase of REEF Export Expansion
+↗
+Today  1:12 EST
+Via
+MarketBeat
+Tickers
+TSX:ALA
+Chubb Walks Away From $800 Million in Business as CEO Bets on Profits and Asia Growth
+↗
+Today  0:12 EST
+Via
+MarketBeat
+Topics
+Artificial Intelligence
+Economy
+Tickers
+CB
+GS
+S&P Global Warns of Soft Issuance as Capital IQ Separation Remains Uncertain
+↗
+December 13, 2026
+Via
+MarketBeat
+Topics
+Stocks
+Tickers
+SPGI
+Match Group CFO Says Turnaround Nears Key Test as Tinder User Trends Improve
+↗
+December 13, 2026
+Via
+MarketBeat
+Tickers
+MS
+MTCH
+Recent Quotes
+View More
+Symbol
+Price
+Change (%)
+AMZN
+252.39
++0.00 (0.00%)
+AAPL
+338.65
++0.00 (0.00%)
+AMD
+420.28
++0.00 (0.00%)
+BAC
+45.33
++0.00 (0.00%)
+GOOG
+264.80
++0.00 (0.00%)
+META
+687.34
++0.00 (0.00%)
+MSFT
+439.91
++0.00 (0.00%)
+NVDA
+127.53
++0.00 (0.00%)
+ORCL
+97.18
++0.00 (0.00%)
+TSLA
+349.17
++0.00 (0.00%)
+Stock Quote API & Stock News API supplied by
+www.cloudquote.io
+Quotes delayed at least 20 minutes.
+By accessing this page, you agree to the
+Privacy Policy
+and
+Terms Of Service
+.
+© 2025 FinancialContent. All rights reserved.
+Local News
+Government
+Business
+Sports
+Arts & Entertainment
+Farm & Ranch
+Great Outdoors
+Profiles
+Menu
+Close
+Out of the Past
+Letters to the Editor
+Classifieds
+Announcements
+Events Calendar
+Obituaries
+Commissioner Agendas
+Superior Court Dockets
+Menu
+Close
+Home
+About
+Contact
+Advertising
+Archives
+Legal Notices
+Terms of Use
+Privacy Policy
+Accessibility
+Submissions
+Place an Ad
+Submit an Event
+News Tips
+Corrections
+Letters to the Editor
+Freelance Opportunities
+Home Delivery
+Join our Team
+Subscribe
+Statesman-Examiner
+220 S. Main St.
+Colville, WA 99114
+Hours: Mon.-Fri., 8 a.m.-5 p.m.
+509-684-4567
+editor@statesmanexaminer.com
+PHOTO GALLERY
+©
+Statesman-Examiner
+2026. All rights reserved.
+Website Designed by
+Amber S. King – Creative Design
+Home
+About
+Contact
+Submissions
+About
+Contact
+Place an Ad
+Submissions
+Freelance Opportunities
+Join Our Team
+Menu
+Close
+LOCAL NEWS
+GOVERNMENT
+BUSINESS
+SPORTS
+ARTS & ENTERTAINMENT
+FARM & RANCH
+GREAT OUTDOORS
+PROFILES
+OUT OF THE PAST
+LETTER TO THE EDITOR
+CLASSIFIEDS
+ANNOUNCEMENTS
+EVENTS CALENDAR
+OBITUARIES
+Subscribe
+Search
+bottom of page

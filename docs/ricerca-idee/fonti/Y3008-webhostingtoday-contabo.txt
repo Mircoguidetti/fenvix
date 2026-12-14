@@ -1,0 +1,161 @@
+URL: https://webhosting.today/2026/06/18/500000-vps-contabo-hits-a-scale-milestone-in-the-quarter-its-rivals-raised-prices/
+Scaricata: 2026-12-14 07:26 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Contabo Hits 500,000 VPS - webhosting.today
+Skip to content
+News
+Web Hosting M&A
+Jobs
+Buzz
+Podcast
+More
+▾
+Experts
+Events 2026
+About us
+Sponsor us
+Market Insights
+→
+Search
+News
+Web Hosting M&A
+Experts
+Jobs
+Buzz
+Podcast
+Events 2026
+About us
+Sponsor us
+Market Insights →
+© webhosting.today
+All Rights Reserved.
+News
+›
+Industry reports
+Industry reports
+500,000 VPS: Contabo Hits a Scale Milestone in the Quarter Its Rivals Raised Prices
+by
+Natalia Nowak
+June 18, 2026
+3 min read
+Contabo
+announced on
+June 16, 2026
+that its infrastructure now hosts
+500,000 virtual private servers
+. The Munich-based provider framed the milestone as a thank-you to its customers, not a competitive statement. But the quarter it arrived in adds a layer of context the announcement itself does not address:
+Scaleway
+,
+Hetzner
+, and
+OVH
+all raised prices across their cloud and VPS portfolios between April and June 2026.
+Contabo makes no claim that these events are connected. The blog post by
+Julia Mink
+reads as a product update, not a market positioning statement. The connection is editorial observation, not the company’s own. Still, the numbers sit next to each other in the same quarter and they invite a question: when the rest of the market raises prices, does the cheapest credible option gain share?
+The Quarter European Cloud Prices Moved
+Scaleway
+published a transparent pricing update effective
+June 1, 2026
+, citing inflation, hardware costs, and IP shortages. The increases varied sharply by product line. Compute instances including the PRO2, GP1, and DEV1 series rose by approximately
+2%
+. Serverless services – jobs, containers, and functions – increased
+39 to 100%
+. Network products including Public Gateways and Load Balancers rose
+25%
+. DNS zone pricing moved from €0.001 to €0.007 per hour, a
+600%
+increase on that specific line. Scaleway described the changes as the result of
+“meticulous, product-by-product analysis”
+rather than a blanket rate adjustment.
+Hetzner
+ran two separate rounds. An
+April 1
+adjustment affected existing customers across the portfolio. A second round on
+June 15
+– applying to new orders only – raised CCX dedicated vCPU and CPX Intel cloud servers to levels
+107% to 204% above the post-April-1 prices
+. The entry-level CX and CAX shared vCPU lines absorbed
+30 to 38%
+in the same June 15 round.
+OVH
+adjusted pricing across its Public Cloud instance lineup effective
+April 1, 2026
+. Specific percentage figures were not disclosed in official communications available at the time of publication.
+While the Industry Raised Prices, a Few Hosts Promised Never To. Regulation Just Made That a Strategy.
+Two Decades of Affordable Hosting, and What Contabo Added in 2026
+Contabo was founded in
+2003
+in Munich as Giga-International and rebranded under its current name in
+2013
+when expanding internationally. Today it operates
+11 locations across 9 regions on 4 continents
+, employs approximately
+300 people
+, and serves more than
+275,000 customers in 190 countries
+. Its positioning has remained consistent since the beginning: quality infrastructure at prices accessible to anyone.
+The milestone announcement covers what the company shipped in 2026 alongside the growth. In
+April 2026
+, Contabo launched
+Contabo Firewall
+– a network-level firewall that comes with every VPS and VDS instance, new and existing, with default-deny inbound traffic managed through the control panel.
+The platform also added
+five new 1-click applications
+:
+Hermes
+(AI sales automation),
+Paperclip
+(self-hosted document management),
+Dokploy
+(application deployment),
+Ollama
+(local large language model hosting), and
+Zeroclaw
+(private self-hosted AI assistant). These extend an existing library that includes Nextcloud, WireGuard, n8n, OpenClaw, and Coolify.
+What 500,000 Instances Says About the Low-Price Position
+The 500,000 figure refers specifically to VPS instances actively hosted on Contabo infrastructure. The announcement does not include growth rate, year-over-year comparison, or revenue.
+At 275,000+ customers, the average Contabo account runs approximately two VPS instances
+– suggesting the customer base skews toward developers, small businesses, and resellers running multiple lightweight workloads rather than large enterprises on single high-spec machines.
+That profile is exactly the segment most directly exposed to price increases at providers like Hetzner and Scaleway. A developer or small agency running three or four entry-level cloud instances feels a 30-38% Hetzner CX price increase immediately. The same customer looking at alternatives in the same quarter would find Contabo’s feature list longer than it was in January.
+The milestone does not prove that Contabo benefited from rival price increases – the data does not exist to make that case. What it does establish is that a provider built on low-cost positioning reached half a million VPS in a quarter when the market above it moved up. That is not nothing.
+Sources
+500,000 VPS Hosted at Contabo: Thank You - Contabo Blog (official)
+About Us - Contabo (official)
+A Transparent Update on Scaleway Pricing - Scaleway Blog (official)
+Price Adjustment Documentation - Hetzner Docs (official)
+Statement on Price Adjustment as of April 1st 2026 - Hetzner Pressroom (official)
+Public Cloud Pricing - OVHcloud (official)
+Written by
+Natalia Nowak
+Exploring the web hosting industry through writing - panels, providers, and everything that runs behind the scenes.
+Share this article
+In this article
+The Quarter European Cloud Prices Moved
+Two Decades of Affordable Hosting, and What Contabo Added in 2026
+What 500,000 Instances Says About the Low-Price Position
+Stay ahead of the hosting industry
+1,000+ hosting pros read it weekly. News, M&A, market moves and security alerts. No BS, minimal ads.
+Subscribe
+More on Industry reports
+See all →
+Industry reports
+Hosts Get First Shot at Selling .web to Their .com Customers
+by Natalia Nowak · 11 Dec 2026 · 3 min read
+For 12 weeks, only a .com's owner will be able to register the matching .web, and only through the registrar that holds the .com.
+Industry reports
+New .com Registrations Rose 17% in a Year. Cloudflare’s Nearly Tripled
+by Natalia Nowak · 10 Dec 2026 · 6 min read
+Cloudflare registered about one new .com name for every two at GoDaddy.com in August, up from one for every eight a year earlier.
+Industry reports
+Will AI Agents Replace WordPress? WP Engine’s Thierry Muller Expects the Opposite
+by Natalia Nowak · 9 Dec 2026 · 6 min read
+WP Engine's Thierry Muller has AI agents rebuild apps on WordPress core APIs and explains what serving those agents asks of hosting.
+Home
+Podcast
+About us
+Terms of service
+Privacy Policy
+© 2024-2026 webhosting.today
+All Rights Reserved.
