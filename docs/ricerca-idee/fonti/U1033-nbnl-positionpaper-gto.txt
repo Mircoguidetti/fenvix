@@ -1,0 +1,351 @@
+URL: https://www.netbeheernederland.nl/sites/default/files/2024-10/nbnl_positionpaper-groepstos.pdf
+Scaricata: 2026-12-14 01:54 UTC
+HTTP: 200 application/pdf 
+---
+  Position paper | Oktober 2024
+
+Groepstransport-
+overeenkomst
+                                                   Als gevolg van de energietransitie – de toenemende
+                                                                                                                   Wat we willen bereiken
+                                                   lokale duurzame energieproductie en elektrificatie
+                                                                                                                   Op dit moment is er op veel plekken in het net
+                                                   van verbruikers – wordt het steeds belangrijker om
+                                                                                                                   sprake van netcongestie. Om ruimte te creëren
+                                                   vraag, aanbod én netcapaciteit ook lokaal met elkaar
+                                                                                                                   zal congestiemanagement worden toegepast.
+                                                   in overeenstemming te brengen.
+                                                                                                                   Dit is altijd een tijdelijke oplossing totdat de net-
+                                                   Om deze ontwikkeling te faciliteren willen netbeheerders
+                                                                                                                   verzwaring gereed is. De huidige werkwijze van
+                                                   het mogelijk maken voor aangeslotenen om onderling
+                                                                                                                   het uitleggen van energienetten op de incidentele
+                     Netbeheerder                  hun transportvermogen te optimaliseren door middel van
+                                                                                                                   piek in de transportbehoefte die zonder afstemming
+                                                   een groepstransportovereenkomst (hierna: groeps-TO).
+          ATO            ATO            ATO                                                                        tot stand komt is niet langer altijd maatschappelijk
+                                                   Door fysieke aansluitingen virtueel te koppelen, kunnen
+                                                                                                                   optimaal. Instandhouding van dit principe leidt
+                                                   aangeslotenen hun vraag en invoeding lokaal beter op
+                                                                                                                   namelijk tot een enorme capaciteit die weinig
+                                                   elkaar afstemmen en daarmee de belasting op het net
+                                                                                                                   wordt gebruikt. Dit is:
+                                                   verminderen.
+                                                                                                                   • niet tijdig maakbaar
+Net
+                                                                                                                   • onevenredig kostbaar
+                                                   Bedrijven kunnen, door met elkaar afspraken te maken
+      Aangeslotene   Aangeslotene   Aangeslotene                                                                   • ruimtelijk moeilijk inpasbaar
+                                                   over het moment van gebruik van het netwerk, verduur-
+                                                   zamings- en uitbreidingsplannen doorzetten – ook in
+                                                                                                                   De netbeheerders introduceren daarom alternatieve
+                                                   tijden van transportschaarste. Door de regie over hun lokale
+                                                                                                                   transportrechten om structureel vraag, aanbod en
+                                                   uitwisseling van transportvermogen, kunnen zij ook beter
+                                                                                                                   netcapaciteit beter in overeenstemming te brengen.
+                                                   grip houden op hun transportkosten. Voor de netbeheer-
+                                                                                                                   Door te differentiëren in het transportrecht,
+                     Netbeheerder                  der ontstaat er minder belasting op de hogere netdelen.
+                                                                                                                   introduceert de netbeheerder een prikkel voor
+                                                   De groeps-TO wordt daarom gezien als een belangrijke
+                      groeps-TO
+                                                                                                                   optimalisatie van (lokale) transportvermogen
+                                                   stap naar het energiesysteem van de toekomst.
+                                                                                                                   (zie ook position paper alternatieve transportrechten).
+
+                                                   Probleemstelling                                                Met de groeps-TO willen netbeheerders daarnaast
+                                                   Bij de inrichting van het energiesysteem is gekozen voor        de onderlinge uitwisseling van transportvermogen
+                                                   een marktinrichting waarbij infrastructuur geen belemme-        mogelijk maken. Als groep kunnen aangeslotenen
+                                                   ring mag zijn voor transacties. Praktisch betekent dit dat      daadwerkelijk vraag en aanbod op elkaar afstem-
+                                                   we een ‘koperen plaat-filosofie' hanteren die stelt dat er      men en door middel van de groeps-TO ontstaat
+                                                   24/7 een ongelimiteerd transportvermogen is tussen in-          een (financiële) prikkel om het net beter te benutten.
+Net
+                                                   voeders en afnemers in het energiesysteem, ongeacht waar
+      Aangeslotene   Aangeslotene   Aangeslotene   zij zich in het net bevinden. Vraag en aanbod worden der-       In deze paper wordt achtereenvolgend toegelicht: de
+                                                   halve niet op de lokale netsituatie afgestemd, wat leidt tot    basisprincipes van een groeps-TO, de daarbij behoren-
+                                                   knelpunten in het transport van elektriciteit (netcongestie).   de voorwaarden en de beoogde vervolgstappen.
+             Groepstransportovereenkomst
+
+          Basisprincipes
+                                                                                             GTV (1)                        GTV (2)                             GTV (3)
+                                                                  2,0                                  2,0
+
+In een groeps-TO worden afspraken over gecontaracteerd                                                                                1,5
+
+transportvermogen (GTV) gemaakt tussen de netbeheerder
+en een groep aange-slotenen. Het fysieke net blijft onder de
+verantwoordelijkheid van de netbeheerder. Bij het aangaan
+
+
+
+
+                                                                  MW ➔
+
+
+
+
+                                                                                                       MW ➔
+
+
+
+
+                                                                                                                                      MW ➔
+van een groeps-TO vormen individuen met elkaar een groep
+en worden contractuele afspraken gemaakt tussen de
+netbeheerder en de groep.
+
+                                                                         Deelnemers kunnen hun gebruiksprofielen optimaliseren door onderlinge uitwisseling. De
+Omdat individuele transportrechten (en dus ook individueel
+                                                                         netbeheerder rekent met de geaggregeerde belasting op het net. Door deze samenwerking
+GTV) opgaan in de groep, is het gedrag van een individu in een
+                                                                         ontstaat een betere afstemming tussen de deelnemers en een vlakker profiel.
+groep enkel nog beperkt door de technische aansluitcapaciteit
+van een klant, eventueel toegekende technische limieten én het
+toegekende vermogen voor de groep als geheel. Het voordeel       5,5                                                                                    GTV (1+2+3)
+voor het individu is dat hij door deelname aan de groep de
+mogelijkheid heeft om meer transportvermogen te gebruiken        4,0                                                                                    Netcapaciteit
+dan zijn oorspronkelijke GTV, zolang de groep als geheel
+maar binnen de groeps-GTV blijft. Binnen de groep moeten         3,7                                                                                    kW-max
+
+afspraken gemaakt worden om de groeps-GTV te waarborgen.                                                                                                kW-max bij
+                                                                                                                                                        optimale
+                                                                                                                                                        afsteming
+Voor de netbeheerder biedt de groeps-TO meer zekerheid.
+In plaats van niet-gecoördineerd en individueel netgebruik,
+stimuleert de groeps-TO ongelijktijdigheid tussen aangeslo-
+tenen en creëert daarmee optimale benutting van de netcapa-
+                                                                  MW ➔
+
+
+
+
+citeit. Merk op: doordat de netbeheer reeds aannames maakt
+van toevallige gelijktijdigheid tussen aangeslotenen, zal het            0:00                                 12:00                             24:00
+
+toegekende vermogen voor de groep niet zondermeer een
+                                                                         Voorbeeld hierboven: Aangeslotenen kunnen verduurzamen en de flexibiliteit van hun
+optelling zijn van alle bestaande individuele GTV’s.
+                                                                         geëlektrificeerde warmte-oplossingen inzetten om de gezamenlijke piek van de groep
+                                                                         te verlagen door af te spreken om de beurt transportvermogen te vragen.
+ Groepstransportovereenkomst
+
+Productvoorwaarden
+Om de groeps-TO in de praktijk te kunnen inzetten zijn in ieder geval onderstaande voorwaarden van belang.
+Deze worden nader toegelicht in bijlage 1.
+
+
+
+
+      Taken netbeheer                                     Wijzigingen                                          Interactie andere netgebruikers
+      Het fysieke net blijft onder verantwoordelijkheid   Individuele aangeslotene kunnen de groep             Als een groep binnen het bestaande
+      van de netbeheerder; de groep wordt houder          verlaten met een deel van het groeps-GTV.            groeps-GTV een deelnemer wilt toevoegen,
+      van het (collectieve) GTV en is verantwoordelijk    Groepen kunnen vastleggen welk deel van              dan komt dit verzoek in geval van netcongestie
+      voor de onderlinge verdeling.                       het groeps-GTV ten goede komt aan elk                niet op de wachtlijst voor transport. Uitbreiding
+                                                          individueel lid van de groep, als deze de            van het collectieve GTV verloopt wél via die
+      Vertegenwoordiger groep                             groep wil verlaten.                                  de wachtlijst.
+      De groep wijst één vertegenwoordiger
+      (juridische entiteit) als gesprekspartner           Transitieperiode                                     Transporttarief
+      richting de netbeheerder.                           Aangeslotenen kunnen gebruik maken van een           De tarifering van de groeps-TO dient een
+                                                          transitieperiode van drie jaar na initiële groeps-   prikkel te bevatten om onderlinge afstemming
+      Beschikbare capaciteit                              vorming om uit de groep te stappen met terug-        te belonen. Daarom worden de tariefdragers
+      Het toewijzen van collectief GTV gebeurt            gave van oorspronkelijk individueel GTV.             kW-gecontracteerd en kWmax op basis van
+      op basis van de netplanningsanalyse,                                                                     het gezamenlijke gedrag afgerekend. Maar
+      waarbij de netbeheerder voorwaarden                 Toepassingsgebied                                    pas als een onderlinge afstemming leidt tot
+      kan stellen die aansluiten bij de fysieke           De groeps-TO is beschikbaar voor alle groot-         een bovenmatige ongelijktijdigheid tussen
+      werkelijkheid van het elektriciteitsnet.            verbruikaansluitingen die lokaal zo zijn             de groepsleden, dient hier een voordeel
+                                                          verbonden dat optimalisatie binnen de groep          voor de groep te ontstaan. Daarom kiezen
+      Individuele rechten                                 tot lagere benutting van het elektriciteitsnet       we voor een correctiefactor voor de tarief-
+      Het individuele GTV vervalt bij het                 leidt. Verder moeten de klanten een vergelijk-       dragers kWgecontracteerd en kWmax om
+      aangaan van de groeps-TO. De individuele            bare aansluitcategorie hebben en onder               het voordeel van toevallige ongelijktijdigheid
+      aansluitovereenkomst blijft wel intact.             dezelfde transformator vallen.                       te compenseren.
+ Groepstransportovereenkomst
+
+Conclusie en huidige status
+Korte termijn kansen                                                                       Codevoorstel
+In het energiesysteem van de toekomst zijn vraag, aanbod én netcapaciteit                  In de eerste helft van 2024 hebben de netbeheerders
+ook lokaal beter op elkaar afgestemd. Met de groeps-TO kunnen de net-                      onder consultatie van marktpartijen de concepten uit
+beheerders dit faciliteren en de maatschappelijke impact vergroten. Dit biedt              dit positionpaper vertaald naar een codevoorstel voor
+ook kansen voor de korte termijn in situaties waar netcongestie is afgekondigd;            de groeps-TO. Dit codevoorstel is in oktober 2024 inge-
+door efficiënter gebruik van het net te maken is er meer mogelijk.                         diend bij de ACM en ligt ter beoordeling voor.
+
+
+
+
+Totstandkoming
+Deze paper is tot stand gekomen in samenwerking met het Landelijk Actieprogramma Netcongestie.
+
+Hierbij zijn de volgende personen betrokken geweest:
+
+
+
+
+         Tom Huizer,                Vivienne Barneveld,           Gerbrand Klijn Hoving,          Johan Janssen,               Auke Jongbloed
+        Eric Woittiez,               Michiel van Dam,              Jan-Rien Meerman,                Esther Bos,
+   Martijn van der Eerden,              Dirk Kuiken,                  Joep ter Avest,             Ruud Vrolijk en
+        Michiel Roks,                  Sem Koole en                John Hodemaekers,             Yvette Gremmen
+    Marijn Hoeksma en                    Bregje Vos                  Marcel Buters en
+      Vincent Dekker                                                Stefan den Ouden
+  Position paper | Oktober 2024
+
+Bijlagen
+Bijlage 1       |    Groeps-TO
+
+Toelichting
+productvoorwaarden
+   Taken netbeheer en van de groep                contracteert en het gebruik hiervan onder        netplanning wordt rekening gehouden met
+   Op hoofdlijnen worden de verantwoordelijk-     de groepsleden verdeelt. De gemachtigde          de fysieke locatie in het net en gelijktijdigheid
+   heden als volgt verdeeld:                      moet een duidelijk mandaat hebben van de         tussen aangeslotenen onderling. Netplanning
+                                                  individuele aangeslotenen, bijvoorbeeld in de    wordt uitgevoerd op basis van gelijktijdigheid
+   Verantwoordelijkheden van het collectief:      vorm van een samenwerkingsovereenkomst,          tussen belastingsprofielen (niet het uitgegeven
+   •B eheer gezamenlijk gecontracteerd           om namens de individuele aangeslotenen           GTV). In andere woorden; de netbeheerder
+     vermogen                                     te kunnen optreden bij het contracteren          geeft in de situatie zonder groeps-TO al meer
+   • Groepsmanagement                             en beheren van het transportrecht en het         gecontracteerd vermogen uit, dan gesom-
+   • Beheren flexibele assets achter de meter     verdelen van het gebruik van het gezamenlijke    meerd beschikbaar is.
+   • Aansprakelijk bij niet-naleving              transportvermogen onder de groepsleden.
+   • Onderlinge financiële verrekening            De gemachtigde huurt desgewenst een partij       Individuele rechten
+   • Onderlinge verdeling van transportvermogen   in voor het professioneel managen van haar       Kiest een bestaande aangeslotene voor een
+   • Indien gewenst, inhuur derde partij (ESCO)   verplichtingen en/of de dagelijkse aansturing.   groepstransportovereenkomst, dan betekent
+                                                  Deze partij dan wel de gemachtigde zelf zal      dit dat zijn individuele GTV opgaat in het
+   Verantwoordelijkheden van de netbeheerder:     een erkenningsproces moeten doorlopen.           groeps-GTV. Individuele transportrechten
+   • Uitgifte collectief vermogen en contract                                                      kunnen niet naast groepsrechten blijven bestaan.
+   •B eheer, onderhoud en storingen publieke     Beschikbare capaciteit                           De netbeheerder rekent bij netinpassing immers
+     energienet                                   Doordat de netbeheerder bij de netplanning       met de huidige profielen in het net, zo ook de
+   • Monitoring en handhaving van het contract    al rekening houdt met toevallige                 dan bestaande groepsprofielen, ten bate van het
+                                                  ongelijktijdigheid tussen aangeslotenen, zal     zo efficiënt (op daadwerkelijke situatie gestoelde)
+   Vertegenwoordiger groep                        het toegekende transportvermogen voor de         mogelijk benutten van het net. Contractueel
+   De aangeslotenen worden vertegenwoordigd       groep niet per definitie de optelling zijn van   gezien blijft de aansluitoverkomst bestaan,
+   door een gemachtigde (rechts)persoon,          het individuele GTV waar elke tot de groep       het is de transportovereenkomst dat overgaat
+   die het gezamenlijke transportvermogen         toetredende aangeslotene over beschikt. Bij      in een collectieve overeenkomst.
+Bijlage 1         |     Groeps-TO
+
+Toelichting
+productvoorwaarden
+   Wijzigingen                                           •D
+                                                           e som van de delen mag niet groter               te wijken van de in de vorige paragraaf
+   Individuele aangeslotene kunnen wel de groep            zijn dan het collectief gecontracteerd            geschetste verhoudingen met de individuele
+   verlaten met een deel van het groeps-GTV.               heeft met de netbeheerder.                        transportrechten. Door een transitieperiode
+   Daartoe wordt het verplicht om bij het aangaan        •H  et transportvermogen dat een uittredend        aan te bieden kan een groep bij de initiële
+   van een groepstransportovereenkomst en bij elke         lid meeneemt, wordt in mindering gebracht         vorming van de groep er voor kiezen tot drie
+   mutatie van de groep door het toe- of uittreden         op het collectief gecontracteerde vermogen.       jaar na initiële groepsvorming uitstappen
+   van een aangeslotene vast te leggen welk deel           Voor dit deel hoeft het uittredend lid, in het    met teruggave van oorspronkelijk individueel
+   van het groeps-GTV ten goede komt aan elk               geval van congestie, niet achteraan aan te        GTV mogelijk te maken. Na die drie jaar (of
+   individueel lid van de groep, indien deze de groep      sluiten in de wachtrij.                           zoveel eerder als waar de groep bij de initiële
+   wenst te verlaten. Dit deel mag in ieder geval niet   • E en uittredend lid mag nooit meer individueel   vorming voor kiest) heeft een aangeslotene
+   groter zijn dan het GTV dat de aangeslotene had         transportvermogen toegewezen krijgen dan          die uit de groep stapt geen recht meer op
+   voordat hij lid werd van de groep. Daarnaast geldt      ingebracht in het collectief.                     zijn oorspronkelijke individuele GTV, maar op
+   dat de som van het aan elk van de leden toe te                                                            zijn deel in de verdeling die de groep in de
+   wijzen individuele GTV bij uittreden van de groep     Transitieperiode                                    groepstransportovereenkomst heeft vastgelegd.
+   niet groter mag zijn dan het groeps-GTV. Op deze      Omdat het groepstransportrecht een nieuwe
+   wijze kan een deelnemer uitstappen met een            contractvorm is waarmee bestaande indivi-           Toepassingsbereik
+   deel van het groeps-GTV. De netbeheerder stelt        duele transportrechten worden omgezet in            Bij het vormen van een collectief worden er
+   wel voorwaarden aan deze keuze:                       een groepstransportrecht en je daarmee als          door de netbeheerder voorwaarden gesteld
+                                                         aangeslotenen afhankelijk van elkaar wordt,         die aansluiten bij de fysieke werkelijkheid van
+   •D
+     e groep komt voor het aangaan van                  willen we voor nieuw te vormen groepen een          het net. Denk hierbij aan onderlinge verbon-
+    een transportovereenkomst overeen                    transitieperiode mogelijk maken.                    denheid, deelname aan hetzelfde netgebied,
+    hoe het transportvermogen verdeeld                                                                       belastinggrenzen van onderlinge MS-kabels
+    wordt bij het uitstappen van leden of                Met de transitieperiode maken de                    en belastinggrenzen van de aansluiting. Deze
+    uiteenvallen van de groep.                           netbeheerders het mogelijk om tijdelijk af          grenzen kunnen per groep en in de tijd variëren.
+Bijlage 1         |    Groeps-TO
+
+Toelichting
+productvoorwaarden
+   De netbeheerder houdt zich het recht voor,           • K leinverbruikaansluitingen worden in dit      Transporttarief
+   schakelvrijheden op te nemen in het contract.         voorstel uitgesloten bij van het vormen          De tariefdragers kWmax en kWmaxgewogen
+   De groeps-TO is algemeen toepasbaar voor              van een groep.                                   worden afgerekend op basis van de samen-
+   grootverbruikklanten en af te nemen op basis                                                           gestelde meetwaarden van alle aan de groep
+   van vrijwilligheid – in zowel congestiegebieden      Interactie andere netgebruikers                   deelnemende individuele aangeslotenen.
+   als gebieden zonder transportbeperkingen.            Het loslaten van de wachtlijst voor               Bepalend is hier de maximale (gewogen) meet-
+   Met betrekking tot de verschillende                  transportrechten - o.b.v. maatschappelijk         waarde per maand of week op groepsniveau.
+   groepssamenstellingen worden de volgende             prioriteren - biedt potentieel nieuwe             Reden voor deze keuze is dat onderlinge afstem-
+   voorwaarden gesteld:                                 mogelijkheden. Bijvoorbeeld om verzoeken die      ming ook op maandbasis tot kostenbesparing
+                                                        de status quo m.b.t. netcongestie handhaven,      leidt, bijvoorbeeld bij afstemming met seizoens-
+   •D
+     e aangeslotenen die een groep vormen              in behandeling te nemen in plaats van op de       gebonden invoeding of afname. Ter compensatie
+     moeten zich in normale bedrijfstoestand onder      wachtlijst te zetten. Als een bestaande groep     van de toevallige ongelijktijdigheid tussen maxi-
+     dezelfde transformator van het desbetreffende      binnen hetzelfde GTV een deelnemer wil            male meetwaarden worden de kWmax en
+     station bevinden.                                  toevoegen, zou dit verzoek dus niet op de         kWmaxgewogen, net als bij de tariefdrager
+   •M  S en MS/LS – aangeslotenen die behoren tot      wachtlijst komen. Indien een groep (als geheel)   gecontracteerd het geval is, met een
+     de aansluitcapaciteitcategorieën A.3 tot en met    uitbreiding van het GTV wenst, komt dit wèl       correctiefactor van 1,21 in rekening gebracht.
+     A.5 kunnen samen een groep vormen                  op de wachtlijst. Bij het toevoegen van een
+   •A  angeslotenen die behoren tot de                 groepslid dat al individueel GTV bezit, moet      De tariefdrager kWh wordt op basis van de
+     aansluitcapaciteitcategorie A.6 en hoger           als een verho-ging van het collectieve GTV        gesommeerde individuele meetwaarden
+     kunnen eveneens samen een groep vormen.            gewenst is, de netbeheerder bepalen hoeveel       afgerekend. Een variant waarin ook kWh op
+   • E en groep met zowel aansluitingen in de          van het vermogen van het nieuwe lid ingebracht    groepsniveau afgerekend wordt is niet wenselijk.
+     aansluitcapaciteitcategorieën A.3 tot en met       kan worden in de groep. Dit verzoek wordt         De toevallige ongelijktijdigheid in groepen
+     A.5 en in de aansluitcategorieën A.6 en hoger is   gelijk behandeld als ieder ander verzoek tot      zonder invoeding is per definitie nul, terwijl
+     niet toegestaan.                                   verhoging van GTV.                                deze in groepen met invoeding juist erg groot is.
+Bijlage 2         |     Groeps-TO
+
+Juridische aspecten
+
+   Status en duiding transportrecht                                                                          Relatie tot congestiemanagement
+   Volgens geldend recht is het transportrecht                                                               Het groepscontract kan gezien worden als
+   een recht dat door de netbeheerder wordt                                                                  een parallel verdelingsmechanisme, naast
+   toegekend aan een aangeslotene. Het staat de                                                              congestiemanagement. Dit is in principe geen
+   aangeslotene niet vrij dit recht te verhandelen.                                                          complicerende factor, omdat de groeps-TO
+                                                                                                             juist preventief voor een betere benutting van
+   Met de groeps-TO                                                                                          het net zorgt.
+   De aangeslotene kan de wijze waarop hij
+   dit recht uitoefent (gedrag) wél als dienst                                                               Met de groeps-TO
+                                                      Non-discriminatie/derden toegang
+   verhandelen. Naar onze mening zou het                                                                     Congestiemanagement kan ook toegepast
+                                                      Toegang tot het systeem is gereguleerd in de
+   transportrecht, onder de juiste voorwaarden,                                                              worden op een collectief transportrecht.
+                                                      E-wet en vanuit de EU in de Elektriciteitsrichtlijn.
+   ook in een groeps-TO gevat kunnen worden                                                                  Een eventuele (deelname)verplichting voor
+                                                      Wanneer partijen via de groeps-TO toegang
+   en daarmee worden aangeboden aan een                                                                      congestiemanagement geldt in beginsel
+                                                      zouden krijgen tot het systeem, dient te worden
+   groep aangeslotenen in plaats van een                                                                     ook voor de groep.
+                                                      getoetst en waar nodig te worden ingepast
+   individuele aangeslotene.
+                                                      dat dergelijke toegang via een groep strookt
+                                                      met de wettelijke vereisten voor gereguleerde
+                                                      derden toegang.
+
+                                                      Met de groeps-TO
+                                                      Het recht op toegang tot het net blijft geborgd
+                                                      voor alle partijen die lid zijn van een groep. De
+                                                      vrijwilligheid om toe te treden tot een groep is
+                                                      daarbij van cruciaal belang.
+Bijlage 3         |     Groeps-TO
+
+Samenhang verschillende
+type groepscontracten
+       Dienst van netbeheerder aan collectief               Dienst van collectief aan netbeheerder             Dienst van netbeheerder aan collectief
+
+
+   Aansluit- en transportovereenkomst (firm GTV)               Capaciteitsbeperkend contract                       Alternatieve transportrechten
+
+
+
+   Collectief transportrecht                          Collectief capaciteitsbeperkend contract              Collectief alternatief transportrecht
+   (groeps-TO)                                        (Groeps-CBC onder congestiecode)                      (Groeps-ATR)
+
+
+
+   Het gaat hier om de uitgave van                    Het gaat hier om een capaciteitsbeperkend             Het gaat hier om de uitgave van niet-
+   firm cluster capaciteit.                           product aangeboden middels een CSP.                   gegarandeerde capaciteit.
+
+
+   Het gaat om een dienst van de netbeheerder         Het gaat om een dienst van een groep                  Het gaat om een dienst van de netbeheerder
+   aan de groep van aangeslotenen, waarbij de         aangeslotenen aan de netbeheerder, waarbij zij zich   aan een groep aangeslotenen, waarbij de
+   netbeheerder firm capaciteit garandeert.           committeert aan een collectieve vermogensgrens.       netbeheerder transport deels (in tijd) toestaat.
+
+                                                      Het gaat daarbij om een collectief contract
+   Het gaat daarbij om een collectief contract dat                                                          Het gaat daarbij om een collectief contract,
+                                                      dat naast de individuele aansluit- en
+   de individuele transportovereenkomst vervangt.                                                           zonder recht op transport.
+                                                      transportovereenkomst bestaat.
+
+   Deelnemers kunnen transportvermogen
+                                                      De individuele transportovereenkomsten                Van individueel GTV is geen sprake, al is
+   benutten tot het collectieve GTV, binnen de
+                                                      blijven ongewijzigd.                                  combinatie met firm GTV wel denkbaar.
+   fysieke grenzen van hun individuele aansluiting.
+
+
+   Het collectief krijgt controle over de             Het collectief krijgt controle over de                Het collectief krijgt controle over
+   verdeling van firm transportvermogen.              verdeling van de capaciteitsbeperking.                de verdeling van restcapaciteit.
+

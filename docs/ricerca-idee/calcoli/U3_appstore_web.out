@@ -1,0 +1,14 @@
+
+Commissione Apple 30%
+  IAP      netto=    6527 $  netto/utente=2.087 $
+  IAP+web  netto=    6185 $  netto/utente=1.938 $
+  web      netto=    6118 $  netto/utente=1.965 $
+  il web pareggia se il ricavo lordo/utente web >= 74.5% di quello IAP
+
+Commissione Apple 15%
+  IAP      netto=    7925 $  netto/utente=2.535 $
+  IAP+web  netto=    6940 $  netto/utente=2.175 $
+  web      netto=    6118 $  netto/utente=1.965 $
+  il web pareggia se il ricavo lordo/utente web >= 90.4% di quello IAP
+
+Osservato (U3009): ricavo lordo/utente web / IAP = 70.1%

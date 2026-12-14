@@ -1,0 +1,287 @@
+URL: https://docs.snowflake.com/en/user-guide/querying-persisted-results
+Scaricata: 2026-12-14 01:56 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Using Persisted Query Results | Snowflake Documentation
+DOCUMENTATION
+/
+EN
+Language
+English
+Français
+Deutsch
+日本語
+한국어
+Português
+Get started
+Guides
+Developer
+Reference
+Release notes
+Tutorials
+Status
+For AI agents: documentation index at /llms.txt — fetch to discover all Snowflake documentation pages. Markdown version of this page: /en/user-guide/querying-persisted-results.md
+Overview
+Snowflake Horizon Catalog
+Applications and tools for connecting to Snowflake
+Virtual warehouses
+Databases, Tables, & Views
+Data types
+Data Integration
+Snowflake Openflow
+Apache Iceberg™
+Apache Iceberg™ Tables
+Snowflake Open Catalog
+Zero-Copy Connectors
+About SAP® and Snowflake
+About Salesforce Data Cloud and Snowflake
+About Workday Live Data Query for Snowflake
+About Workday Data Cloud and Snowflake
+Data engineering
+Data loading
+Dynamic tables
+Streams and tasks
+Row timestamps
+DCM Projects
+Pipeline Builder
+dbt Projects on Snowflake
+Data Unloading
+Storage lifecycle policies
+Migrations
+Queries
+Joins
+Subqueries
+Querying Hierarchical Data
+Common Table Expressions (CTE)
+Querying Semi-structured Data
+Using full-text search
+Constructing SQL at Runtime
+Analyzing time-series data
+Analyzing data with window functions
+Match Recognize
+Sequences
+Persisted Query Results
+Distinct Counts
+Similarity Estimation
+Frequency Estimation
+Estimating Percentile Values
+Monitor query activity with Query History
+Using query insights to improve performance
+Query Hash
+Top-K pruning
+Cancel Statements
+Collaboration
+Snowflake AI & ML
+Snowflake Postgres
+Alerts & Notifications
+Security
+Organizations & Accounts
+Business continuity & data recovery
+Performance optimization
+Cost & Billing
+Guides
+Queries
+Persisted Query Results
+Using Persisted Query Results
+¶
+When a query is executed, the result is persisted (i.e. cached) for a period of time. At the end
+of the time period, the result is purged from the system.
+Snowflake uses persisted query results to avoid re-generating results when nothing has changed
+(i.e. “retrieval optimization”). In addition, you can use persisted query results to post-process
+the results (e.g. layering a new query on top of the results already calculated).
+For persisted query results of all sizes, the cache expires after 24 hours.
+Note that the security token used to access
+large
+persisted query results (i.e. greater than
+100 KB in size) expires after 6 hours. A new token can be retrieved to access results while they
+are still in cache. Smaller persisted query results do not use an access token.
+Note
+The token provided to the Snowflake Connector for Spark (“Spark connector”) expires after
+24 hours regardless of the size of the persisted query results. The Spark connector leverages
+the longer cache expiration time to avoid timeouts in some use cases.
+See also
+Optimizing the warehouse cache
+, which discusses how table data may be cached
+and reused by an active warehouse.
+Retrieval Optimization
+¶
+If a user repeats a query that has already been run, and the data in the table(s) hasn’t changed since the last time that the query was run, then the result of the query is the same.
+Instead of running the query again, Snowflake simply returns the same result that it returned previously. This can substantially reduce query time because Snowflake bypasses query
+execution and, instead, retrieves the result directly from the cache.
+Typically, query results are reused if
+all
+of the following conditions are met:
+The new query matches the previously executed query exactly. Any difference in syntax, including lowercase versus uppercase, or the use of table aliases, will inhibit 100% cache reuse. For example, consider the following queries, run in succession:
+Copy code
+SELECT
+DISTINCT
+(
+severity
+)
+FROM
+weather_events
+;
+SELECT
+DISTINCT
+(
+severity
+)
+FROM
+weather_events
+;
+SELECT
+DISTINCT
+(
+severity
+)
+FROM
+weather_events we
+;
+select
+distinct
+(
+severity
+)
+from
+weather_events
+;
+The first query will populate the cache, and the identical second query will benefit from 100% cache reuse. However, the third and fourth queries will not trigger cache reuse, simply because the third query introduces a table alias and the fourth query uses lowercase keywords.
+The query does not include non-reusable functions, which return different results for successive runs of the same query.
+UUID_STRING
+,
+RANDOM
+, and
+RANDSTR
+are good examples of non-reusable functions.
+The query does not include
+external functions
+.
+The query does not select from
+hybrid tables
+.
+The table data contributing to the query result has not changed.
+The persisted result for the previous query is still available.
+The role accessing the cached results has the required privileges.
+If the query was a SELECT query, the role executing the query must have the necessary access privileges for all
+the tables used in the cached query.
+If the query was a SHOW query, the role executing the query must match the role that generated the cached results.
+Any configuration options that affect how the result was produced have not changed.
+The table’s micro-partitions have not changed (e.g. been reclustered or consolidated) due to changes to other data in the table.
+Note
+Meeting all these conditions does not
+guarantee
+that Snowflake reuses the query results.
+By default, result reuse is enabled, but can be overridden at the account, user, and session level using the
+USE_CACHED_RESULT
+session parameter.
+Note
+Each time the persisted result for a query is reused, Snowflake resets the 24-hour retention period for the result, up to a maximum of 31 days from the date and time that the query was first
+executed. After 31 days, the result is purged and the next time the query is submitted, a new result is generated and persisted.
+Post-processing Query Results
+¶
+In some cases, you might want to perform further processing on the result of a query that you’ve already run. For example:
+You are developing a complex query step-by-step and you want to add a new layer on top of the previous query and run the new query without recalculating the partial results from scratch.
+The previous query was a
+SHOW <objects>
+,
+DESCRIBE <object>
+, or
+CALL
+statement, which returns results in a form that are not easy to reuse.
+For example, you can’t call a stored procedure inside a more complex SQL statement the way you can call a function inside a SQL statement, so the only way to process the output of the stored
+procedure is to post-process the stored query results.
+You can perform post-processing by using the
+RESULT_SCAN
+table function. The function returns the results of the previous query as a “table,” and then you can run a new query on the tabular data.
+Tip
+You can also use the
+pipe operator
+(
+->>
+) instead of the RESULT_SCAN function to process
+the results of a previous command. With the pipe operator, you don’t have to display the results of the initial SELECT, SHOW, or
+other command.
+Examples
+¶
+Process the result of a
+SHOW TABLES
+command and extract the following columns and rows from the result:
+schema_name
+,
+table_name
+, and
+rows
+columns.
+Rows for tables that are empty.
+Copy code
+SHOW
+TABLES
+;
++-----+-------------------------------+-------------+-------+-------+------+
+| Row |           created_on          | name        | ...   | ...   | rows |
++-----+-------------------------------+-------------+-------+-------+------+
+|  1  | 2018-07-02 09:43:49.971 -0700 | employees   | ...   | ...   | 2405 |
++-----+-------------------------------+-------------+-------+-------+------+
+|  2  | 2018-07-02 09:43:52.483 -0700 | dependents  | ...   | ...   | 5280 |
++-----+-------------------------------+-------------+-------+-------+------+
+|  3  | 2018-07-03 11:43:52.483 -0700 | injuries    | ...   | ...   |    0 |
++-----+-------------------------------+-------------+-------+-------+------+
+|  4  | 2018-07-03 11:43:52.483 -0700 | claims      | ...   | ...   |    0 |
++-----+-------------------------------+-------------+-------+-------+------+
+| ...                                                                      |
+| ...                                                                      |
++-----+-------------------------------+-------------+-------+-------+------+
+-- Show the tables that are empty.
+SELECT
+"schema_name"
+,
+"name"
+as
+"table_name"
+,
+"rows"
+FROM
+table
+(
+RESULT_SCAN
+(
+LAST_QUERY_ID
+()))
+WHERE
+"rows"
+=
+0
+;
++-----+-------------+-------------+------+
+| Row | schema_name | name        | rows |
++-----+-------------+-------------+------+
+|  1  |  PUBLIC     | injuries    |    0 |
++-----+-------------+-------------+------+
+|  2  |  PUBLIC     | claims      |    0 |
++-----+-------------+-------------+------+
+| ...                                    |
+| ...                                    |
++-----+-------------+-------------+------+
+Additional examples are provided in
+RESULT_SCAN
+.
+Was this page helpful?
+Yes
+No
+Visit Snowflake
+Join the conversation
+Develop with Snowflake
+Share your feedback
+Read the latest on our blog
+Get your own certification
+Privacy Notice
+Site Terms
+Cookies Settings
+©
+2026
+Snowflake, Inc.
+All Rights Reserved
+.
+On this page
+Retrieval Optimization
+Post-processing Query Results

@@ -1,0 +1,10 @@
+
+16 core: Enterprise perpetua=120,984 $  Standard perpetua=31,560 $
+   differenza Ent->Std perpetua=89,424 $
+   abbonamento/anno Ent=43,472 $ Std=11,344 $ ; verso PostgreSQL si toglie tutto
+
+32 core: Enterprise perpetua=241,968 $  Standard perpetua=63,120 $
+   differenza Ent->Std perpetua=178,848 $
+   abbonamento/anno Ent=86,944 $ Std=22,688 $ ; verso PostgreSQL si toglie tutto
+
+VMware: server 8 core, minimo 72: si pagano 72 core, 64 inutili, moltiplicatore 9.0x; da minimo 16: 4.5x

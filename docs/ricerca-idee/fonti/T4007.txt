@@ -1,0 +1,142 @@
+URL: https://inferencex.semianalysis.com/compare-per-dollar/qwen-3-5-b200-vs-h100
+Scaricata: 2026-12-14 01:56 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+B200 vs H100: Qwen 3.5 397B-A17B | InferenceX
+I
+n
+f
+e
+r
+e
+n
+c
+e
+X
+by
+Home
+Overview
+Dashboard
+AgentX
+uBenchX
+About
+Star
+中文
+Unofficial Deployment
+This copy of InferenceX™ is not affiliated with or endorsed by SemiAnalysis. Its Data may be modified or out of date.
+Official results
+Qwen 3.5 397B-A17B
+·
+Performance per Dollar
+Qwen 3.5 397B-A17B — B200 vs H100
+Performance per Dollar
+Cost per million tokens of
+B200
+(
+NVIDIA
+Blackwell
+) versus
+H100
+(
+NVIDIA
+Hopper
+) on
+Qwen 3.5 397B-A17B
+. Large-hyperscaler-volume ownership TCO normalized by total tokens — performance per dollar across LLM workloads. Pick the more cost-efficient SKU at every target interactivity level. Use the chart controls below to switch sequences, precisions, and metrics — same interactions as
+the main inference chart
+.
+AgentX replays real coding-agent sessions rather than fixed-length prompts, so context grows turn over turn and most of each request is served from cache instead of being recomputed. That turns the comparison into a systems question: KV transfer between nodes, prefix-aware routing, and cache capacity all move the curve alongside raw chip throughput. Fixed-sequence workloads stay the clean baseline for kernel and silicon performance, so the two scenarios answer different questions about the same hardware.
+Learn more about AgentX
+→
+On Qwen 3.5 397B-A17B at 71 tok/s/user, the per-million math comes out to $0.013 for B200 and $0.054 for H100; B200 delivers 4.2× the total tokens per dollar.
+At 123 tok/s/user on Qwen 3.5 397B-A17B, B200 costs $0.014 per million tokens; H100 costs $0.091. B200 delivers 6.3× the tokens per dollar at this operating point.
+B200 edges H100 at 176 tok/s/user on Qwen 3.5 397B-A17B — $0.022 per million tokens versus $0.13, a 83% lower cost per token.
+(Numbers reflect the default agentic-traces · fp8 selection for this URL — table and chart below update if you change sequence, precision, or model in the controls.)
+Chip pricing (owning hyperscaler):
+B200
+$1.73/chip/hr
+·
+H100
+$1.17/chip/hr
+.
+Source:
+SemiAnalysis Market July 2026 Pricing Surveys & AI Cloud TCO Model
+.
+View full latency and throughput comparison →
+B200 vs H100: full specs & benchmarks across models
+→
+Interpolated from real benchmark data. Edit target interactivity values below to compare at different operating points.
+Metric
+Interactivity (tok/s/user)
+Interactivity (tok/s/user)
+Interactivity (tok/s/user)
+Dollars per Million Tokens
+B200
+$0.013
+H100
+$0.054
+B200
+$0.014
+H100
+$0.091
+B200
+$0.022
+H100
+$0.13
+Concurrency
+B200
+~30
+H100
+~12
+B200
+~23
+H100
+~6
+B200
+~14
+H100
+~4
+B200 versus H100 cost per million tokens for this comparison's canonical default workload. Lower cost indicates better performance per dollar.
+Open full-size image ↗
+Continuous open-source AI accelerator system benchmarking. Real-world, reproducible, auditable performance data trusted by trillion dollar AI infrastructure operators like OpenAI, Meta, Oracle, Microsoft, etc.
+Tools
+Historical Trends
+TCO Calculator
+Fleet Lifecycle
+First-Token Limits
+Prefix Cache Reuse
+Chip Specs Dashboard
+Data
+Comparisons
+Performance per Dollar
+GPU Rankings
+Hardware Results
+Model on GPU Results
+Chip Specs & Pricing
+Learn
+AgentX
+Articles
+News
+Whitepapers
+Model Architectures
+AI Inference Glossary
+Developers
+API Reference
+Telemetry
+Benchmarks
+AgentX Harness
+Visualization
+SemiAnalysis
+Main Site
+Newsletter
+About
+Supporters
+Land Acknowledgement
+Privacy Policy
+Cookie Policy
+Star
+If this data helps your work, consider starring us on GitHub or sharing with your network.
+©
+2026
+semianalysis.com.
+All rights reserved.

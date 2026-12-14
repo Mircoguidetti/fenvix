@@ -1,0 +1,15 @@
+Esempio Crisp: 250 KC * 0.20 = 50 $/mese
+docs/mese   1000, KC/doc 2, 0.05$/KC ->       100 $/mese =       1200 $/anno
+docs/mese   1000, KC/doc 2, 0.50$/KC ->      1000 $/mese =      12000 $/anno
+docs/mese   1000, KC/doc 8, 0.05$/KC ->       400 $/mese =       4800 $/anno
+docs/mese   1000, KC/doc 8, 0.50$/KC ->      4000 $/mese =      48000 $/anno
+docs/mese  10000, KC/doc 2, 0.05$/KC ->      1000 $/mese =      12000 $/anno
+docs/mese  10000, KC/doc 2, 0.50$/KC ->     10000 $/mese =     120000 $/anno
+docs/mese  10000, KC/doc 8, 0.05$/KC ->      4000 $/mese =      48000 $/anno
+docs/mese  10000, KC/doc 8, 0.50$/KC ->     40000 $/mese =     480000 $/anno
+docs/mese  40000, KC/doc 2, 0.05$/KC ->      4000 $/mese =      48000 $/anno
+docs/mese  40000, KC/doc 2, 0.50$/KC ->     40000 $/mese =     480000 $/anno
+docs/mese  40000, KC/doc 8, 0.05$/KC ->     16000 $/mese =     192000 $/anno
+docs/mese  40000, KC/doc 8, 0.50$/KC ->    160000 $/mese =    1920000 $/anno
+D: 3333 fatture, 3% con errore da 200$ ->    20000 $
+D: 3333 fatture, 10% con errore da 200$ ->    66667 $

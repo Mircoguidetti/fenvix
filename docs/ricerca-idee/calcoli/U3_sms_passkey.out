@@ -1,0 +1,28 @@
+costo per OTP (1 SMS, USA): 0.0583 $
+
+OTP/mese=100,000  spesa annua SMS OTP = 69,960 $
+  fai-da-te 5%           risparmio=       3,498 $  nostro 20%=       700 $
+  fai-da-te 10%          risparmio=       6,996 $  nostro 20%=     1,399 $
+  VicRoads 7 sett. 30%   risparmio=      20,988 $  nostro 20%=     4,198 $
+  venditore 60%          risparmio=      41,976 $  nostro 20%=     8,395 $
+  venditore 90%          risparmio=      62,964 $  nostro 20%=    12,593 $
+  incrementale (30% - 10% fai-da-te) = 13,992 $ -> nostro 20% = 2,798 $
+
+OTP/mese=1,000,000  spesa annua SMS OTP = 699,600 $
+  fai-da-te 5%           risparmio=      34,980 $  nostro 20%=     6,996 $
+  fai-da-te 10%          risparmio=      69,960 $  nostro 20%=    13,992 $
+  VicRoads 7 sett. 30%   risparmio=     209,880 $  nostro 20%=    41,976 $
+  venditore 60%          risparmio=     419,760 $  nostro 20%=    83,952 $
+  venditore 90%          risparmio=     629,640 $  nostro 20%=   125,928 $
+  incrementale (30% - 10% fai-da-te) = 139,920 $ -> nostro 20% = 27,984 $
+
+OTP/mese=10,000,000  spesa annua SMS OTP = 6,996,000 $
+  fai-da-te 5%           risparmio=     349,800 $  nostro 20%=    69,960 $
+  fai-da-te 10%          risparmio=     699,600 $  nostro 20%=   139,920 $
+  VicRoads 7 sett. 30%   risparmio=   2,098,800 $  nostro 20%=   419,760 $
+  venditore 60%          risparmio=   4,197,600 $  nostro 20%=   839,520 $
+  venditore 90%          risparmio=   6,296,400 $  nostro 20%= 1,259,280 $
+  incrementale (30% - 10% fai-da-te) = 1,399,200 $ -> nostro 20% = 279,840 $
+
+NHS: login passkey cumulati (ipotesi rampa lineare) = 72,000,000
+NHS: risparmio implicito per login = 0.0167 GBP
