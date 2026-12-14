@@ -55,3 +55,21 @@ Ogni decisione presa da me senza Mirko è segnata **[deciso da Claude, da rivede
   [deciso da Claude, da rivedere]
 - W2 (esperti scarsi): candidato forte "agente che prepara pratiche edilizie complete in Italia" (firma il progettista;
   silenzio-assenso art. 20 c.8 DPR 380). In revisione.
+
+## Stato alle ~02:30 UTC (per riprendere dopo un riassunto del contesto)
+
+Revisioni (ognuna: revisore nuovo → autore che prima difende poi corregge → revisore nuovo, finché PULITO):
+- S1-S3 pool memoria: giro 3 NON PULITO (1 alto, 2 medi) → correzioni giro 3 in corso. Verdetti stabili: S1 debole non
+  scartato, S2 fattibile con condizioni, S3 dipende da tre misure (latenza per pagina su KVM, RAM bloccata, latenza NVMe
+  del provider). Nuovo: la latenza NVMe del provider decide anche il valore del candidato 1 (calcoli/R8_budget_fisso.*).
+- T1-T3: giro 2 NON PULITO (1 alto, 4 medi) → correzioni giro 2 in corso. Nessun candidato forte.
+- U1-U3: giro 1 corretto (U1 GTO ora "debole, regge con condizioni"; fee 0,6-1,1 M€/anno su 500 hub contando solo il
+  coordinamento; 2,6-7,6 M€ se si paga per kW liberato) → serve revisore giro 2.
+- U2 drawback: giro 2 NON PULITO (3 alti) → correzioni giro 2 in corso. Resta aperta solo "software ai broker a pratica"
+  (non compatibile con la percentuale) e i protest con procura.
+- V1-V3: giro 1 NON PULITO (1 critico su V2) → correzioni in corso. Tutte deboli.
+- W1 (JVM a due heap, candidato forte, è l'idea Java che Mirko ha detto di non seguire): revisore giro 1 in corso.
+- W2 (pratiche edilizie Italia, candidato forte): revisore giro 1 in corso.
+Prove:
+- lab/gto-picco: senza coordinamento, 20 aziende KIT a 15 min → picco di gruppo 0,708 della somma dei picchi; in
+  bolletta 0,755. Seconda prova in corso: quanto aggiunge il coordinamento (spostamento carico 5-20%, batteria condivisa).

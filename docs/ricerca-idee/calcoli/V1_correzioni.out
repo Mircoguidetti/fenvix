@@ -1,0 +1,30 @@
+A1 metodo scheda V1: 670,157 x 4,900 = 3.28 mld EUR (media di sole 20 amministrazioni)
+A1 con media EU-24 5,900: 3.95 mld EUR
+A2 valore TRATTATO dedotto dall'approvato: 4.2 / 0.936 = 4.49 mld EUR
+A3 approvate x media approvata EU-25: 629,000 x 7,000 = 4.40 mld EUR
+A4 media implicita nel trattato: 6,707 EUR per domanda (contro 4.900 della media a 20)
+A5 sintesi della fonte: 109.4 M EUR / 695,000 = 157 EUR per domanda -> 31 volte meno della media 4.900: la sintesi e' incoerente col resto del rapporto
+A6 rapporto metodo V1 / approvato: 78% (il metodo V1 sta SOTTO il solo approvato)
+B base A1 3,28 mld: 50% delle domande x 300 EUR = 101 M EUR = 3.1%
+B base A1 3,28 mld: 50% delle domande x 500 EUR = 168 M EUR = 5.1%
+B base A1 3,28 mld: 67% delle domande x 300 EUR = 135 M EUR = 4.1%
+B base A1 3,28 mld: 67% delle domande x 500 EUR = 225 M EUR = 6.8%
+B tetto (67% x 1.000 EUR) = 449 M EUR = 13.7% della base A1 3,28 mld
+B base trattato 4,49 mld: 50% delle domande x 300 EUR = 101 M EUR = 2.2%
+B base trattato 4,49 mld: 50% delle domande x 500 EUR = 168 M EUR = 3.7%
+B base trattato 4,49 mld: 67% delle domande x 300 EUR = 135 M EUR = 3.0%
+B base trattato 4,49 mld: 67% delle domande x 500 EUR = 225 M EUR = 5.0%
+B tetto (67% x 1.000 EUR) = 449 M EUR = 10.0% della base trattato 4,49 mld
+B Slovenia misurata: 57% del numero, 9% del valore (V1006 r.4321-4324); paese MENO concentrato in alto (r.4333-4336)
+B commissioni al 20% sulla coda 101 M: 20 M EUR/anno in tutta l'EU-26 (domande GIA' presentate)
+B commissioni al 20% sulla coda 225 M: 45 M EUR/anno in tutta l'EU-26 (domande GIA' presentate)
+C fisco: 9% domande interrogate, r.818-819: costo 10.9 EUR -> pareggio al 20% da 54.5 EUR di IVA
+C fisco: 9% domande interrogate, r.818-819: costo 13.6 EUR -> pareggio al 20% da 68.0 EUR di IVA
+C imprese: ~70% spesso o quasi sempre, r.828-829: costo 17.0 EUR -> pareggio al 20% da 85.0 EUR di IVA
+C imprese: ~70% spesso o quasi sempre, r.828-829: costo 38.0 EUR -> pareggio al 20% da 190.0 EUR di IVA
+D domanda   100 EUR, al cliente: 95 | 90 | 75 | 0 | 0 | 80
+D domanda   250 EUR, al cliente: 238 | 225 | 188 | 20 | 20 | 200
+D domanda   500 EUR, al cliente: 475 | 450 | 375 | 270 | 250 | 400
+D domanda  1000 EUR, al cliente: 950 | 900 | 750 | 650 | 500 | 800
+D domanda  2400 EUR, al cliente: 2280 | 2160 | 1800 | 1560 | 1200 | 1920
+D colonne: agenzia 5% senza minimo (V1006 r.5118) | agenzia 10% senza minimo | agenzia 25% senza minimo (V1006 r.5124) | VAT IT 35% 'normal rate' (V4001 r.159) + min 200 GBP (V1022 r.56) | VAT IT 50% 'standaardtarief' (V1014 r.157) + min 200 GBP | noi 20% senza minimo (IPOTESI)
