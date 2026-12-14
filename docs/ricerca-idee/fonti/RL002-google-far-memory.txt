@@ -1,0 +1,986 @@
+URL: https://www.cs.purdue.edu/homes/csjgwang/CloudNativeDB/WSCMemoryASPLOS19.pdf
+Scaricata: 2026-12-14 02:46 UTC
+HTTP: 200 application/pdf 
+---
+Session: VM/Memory                                                                                    ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+                                Software-Defined Far Memory in
+                                  Warehouse-Scale Computers
+            Andres Lagar-Cavilla, Junwhan Ahn, Suleiman Souhlal, Neha Agarwal, Radoslaw Burny,
+            Shakeel Butt, Jichuan Chang, Ashwin Chaugule, Nan Deng, Junaid Shahid, Greg Thelen,
+                      Kamil Adam Yurtsever, Yu Zhao, and Parthasarathy Ranganathan
+                                 {andreslc,junwhan,suleiman,nehaagarwal,rburny,shakeelb,jichuan,
+                           ashwinch,dengnan,junaids,gthelen,kyurtsever,yuzhao,parthas}@google.com
+                                                                             Google
+
+Abstract                                                                                ACM Reference Format:
+Increasing memory demand and slowdown in technology                                     Andres Lagar-Cavilla, Junwhan Ahn, Suleiman Souhlal, Neha Agar-
+                                                                                        wal, Radoslaw Burny, Shakeel Butt, Jichuan Chang, Ashwin Chau-
+scaling pose important challenges to total cost of ownership
+                                                                                        gule, Nan Deng, Junaid Shahid, Greg Thelen, Kamil Adam Yurtsever,
+(TCO) of warehouse-scale computers (WSCs). One promising
+                                                                                        Yu Zhao, and Parthasarathy Ranganathan. 2019. Software-Defined
+idea to reduce the memory TCO is to add a cheaper, but                                  Far Memory in Warehouse-Scale Computers. In 2019 Architectural
+slower, “far memory” tier and use it to store infrequently                              Support for Programming Languages and Operating Systems (ASP-
+accessed (or cold) data. However, introducing a far memory                              LOS ’19), April 13–17, 2019, Providence, RI, USA. ACM, New York,
+tier brings new challenges around dynamically responding                                NY, USA, 14 pages. https://doi.org/10.1145/3297858.3304053
+to workload diversity and churn, minimizing stranding of
+capacity, and addressing brownfield (legacy) deployments.
+   We present a novel software-defined approach to far mem-
+ory that proactively compresses cold memory pages to effec-
+tively create a far memory tier in software. Our end-to-end                             1   Introduction
+system design encompasses new methods to define perfor-                                 Effectively scaling out a warehouse-scale computer (WSC) [7]
+mance service-level objectives (SLOs), a mechanism to iden-                             requires that all resource types be scaled in a balanced man-
+tify cold memory pages while meeting the SLO, and our                                   ner, so that the overall resource ratios between compute,
+implementation in the OS kernel and node agent. Addition-                               memory, storage, and networking can satisfy the aggregate
+ally, we design learning-based autotuning to periodically                               workload requirements. Failing to scale one resource type
+adapt our design to fleet-wide changes without a human in                               causes the others to be stranded, hurting the cost per perfor-
+the loop. Our system has been successfully deployed across                              mance of the entire WSC. Consequently, scaling out WSCs
+Google’s WSC since 2016, serving thousands of production                                is often limited by the components that have the weakest
+services. Our software-defined far memory is significantly                              scaling behavior in terms of both performance and cost ef-
+cheaper (67% or higher memory cost reduction) at relatively                             fectiveness.
+good access speeds (6 µs) and allows us to store a signifi-                                In recent years, DRAM has become a critical bottleneck for
+cant fraction of infrequently accessed data (on average, 20%),                          scaling the WSCs. The slowdown of device-level scaling (the
+translating to significant TCO savings at warehouse scale.                              end of Moore’s law [35]) prevents the reduction in cost per
+                                                                                        GB of DRAM [25, 27]. At the same time, the prevalence of in-
+CCS Concepts • Computer systems organization →                                          memory computing, particularly for big-data workloads, has
+Distributed architectures; • Software and its engineer-                                 caused an explosive growth in DRAM demand. These two
+ing → Memory management.                                                                trends have resulted in a global DRAM supply shortage in
+Keywords cold data, far memory, machine learning, mem-                                  recent years, posing serious challenges to the cost-effective
+ory, warehouse-scale computers, zswap                                                   scaling of WSCs.
+                                                                                           One promising direction that has been previously pro-
+Permission to make digital or hard copies of part or all of this work for
+                                                                                        posed to reduce the cost of memory ownership is the intro-
+personal or classroom use is granted without fee provided that copies are               duction of second-tier memory or far memory. Far memory
+not made or distributed for profit or commercial advantage and that copies              is a tier between DRAM and Flash that has lower cost per GB
+bear this notice and the full citation on the first page. Copyrights for third-         than DRAM and higher performance than Flash. By intro-
+party components of this work must be honored. For all other uses, contact              ducing far memory into the memory hierarchy and storing
+the owner/author(s).
+ASPLOS ’19, April 13–17, 2019, Providence, RI, USA
+                                                                                        infrequently accessed (or cold) data into far memory, the sys-
+© 2019 Copyright held by the owner/author(s).
+                                                                                        tem can perform the same jobs with a lower DRAM capacity
+ACM ISBN 978-1-4503-6240-5/19/04.                                                       or pack more jobs to each machine, both of which reduce
+https://doi.org/10.1145/3297858.3304053                                                 the total cost of ownership (TCO).
+
+
+
+                                                                                  317
+Session: VM/Memory                                                                    ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+   Modern WSCs and applications running on them have the                  • We discuss the design and implementation of our ap-
+following characteristics that demand unique requirements                   proach. Our control plane consists of (1) a kernel mecha-
+when deploying second-tier memory:                                          nism that collects memory access statistics and swaps out
+                                                                            cold memory pages to far memory and (2) a node agent
+Near-zero tolerance to application slowdown. WSCs are                       that controls the aggressiveness of the kernel mechanism
+sensitive to cost per performance because of their economies                based on application behavior. Our design stands on a
+of scale [7]. While adoption of far memory realizes savings in              well-defined Service Level Objective (SLO) and can be
+the memory aspect of WSC TCO, slowdown in applications                      generalized to other types of far memory devices.
+can result in both irrecoverable Service Level Agreement
+                                                                          • We implement an autotuning system that uses machine
+(SLA) violations and the need to increase provisioned capac-
+                                                                            learning to optimize the control plane based on the fleet-
+ity to offset the performance loss due to extra time spent on
+                                                                            wide behavior. It consists of a fast far memory model
+far memory tier. Slowdowns of even a few percentage points
+                                                                            estimating the far memory behavior of the entire WSC
+introduced by the adoption of far memory can thus offset all
+                                                                            under different configurations and design space explo-
+potential TCO savings.
+                                                                            ration guided by a machine learning algorithm called
+Heterogeneity of applications. Applications running on                      Gaussian Process (GP) Bandit [17, 21, 39]. This facilitates
+modern WSCs are becoming more numerous and diverse [7,                      the whole system to adapt to long-term behavior shifts
+24]. Such heterogeneity makes per-application optimization                  of the entire WSC.
+for far memory impractical and necessitates a transparent                 • We present evaluation data from real-world use cases
+yet robust mechanism for effectively utilizing far memory.                  including longitudinal studies across a mix of production
+                                                                            workloads and a case study with Bigtable [10]. Our system
+Dynamic cold memory behavior. WSCs exhibit dynamic                          can migrate 20–30% of infrequently used data, facilitating
+changes in job mixes and/or utilization (e.g., diurnal pat-                 4–5% savings in memory TCO (millions of dollars at WSC
+terns), introducing variability in the effective size of memory             scale), while having a negligible impact on a diverse mix
+per machine that can exploit far memory technologies. Con-                  of applications. Our machine-learning-based autotuner
+sequently, the optimal ratio between near and far memory                    improves the efficiency of our system by an additional
+not only depends on the workloads running at a given time                   30% relative to heuristic-based approaches.
+but also shifts over time. Therefore, it is desirable to de-risk
+the TCO impact of stranded far memory capacity, or alterna-
+tively be flexible in provisioning.
+                                                                         2   Background and Motivation
+                                                                         2.1 Far Memory
+   In this paper, we address the aforementioned challenges               Far memory is a tier between DRAM and Flash that provides
+to WSC cost of ownership, presenting our system design                   lower cost per GB than DRAM and higher performance than
+and experience in adopting far memory approach within                    Flash. In this section, we provide an overview of far mem-
+Google’s production WSCs at scale. Specifically, we make                 ory technologies that have been studied by prior work and
+the following contributions:                                             discuss their characteristics from the WSC perspective.
+ • We present a fleet-wide longitudinal characterization of a
+    real-world WSC that quantifies the large variability in the          Non-volatile memory. Non-volatile memory (NVM) is an
+    amount of available cold memory per machine. We show                 emerging memory technology that realizes higher density
+    that cold memory ranges from 1% to 61% across different              (thus lower cost per GB) than DRAM and persistency based
+    clusters and from 1% to 52% even within the same cluster             on new materials. To date, relative to DRAM, most of the
+    based on application mix and the time of day. Such ranges            NVM technologies show higher latency (from hundreds of
+    warrant the need for flexible far memory provisioning                ns to tens of µs), lower bandwidth (single-digit GB/s), and
+    instead of fixed-capacity far memory.                                read/write asymmetry (i.e., writes are slower than reads).
+ • We showcase a software-defined approach to far mem-                      In terms of access interface, two types of NVM devices are
+    ory, one that is readily available, offers flexibility, and          available in the market: memory bus (e.g., NVDIMM-P [37],
+    improves time to market, making memory TCO tenable.                  Intel Optane DC Persistence Memory [20], etc.) and PCIe bus
+    Specifically, we demonstrate that zswap [1], a Linux ker-            (e.g., Intel Optane DC SSD [20], Samsung Z-SSD [38], etc.).
+    nel mechanism that stores memory compressed in DRAM,                 The main difference between the two is that the former al-
+    can be used to implement software-defined far memory                 lows load/store accesses to NVM at a cache block granularity,
+    that provides single-digit µs of latency at tail. We also            while the latter is available through a page-granular access
+    show that our proactive approach to move cold pages to               interface like storage devices and the data has to be copied
+    slower far memory works favorably in reaping memory                  from NVM to main memory before accessing it. Because of
+    capacity from pages with low access rates, as opposed to a           this, the former often provides faster access to data stored in
+    reactive approach under memory pressure on a machine.                NVM but requires hardware support from the CPU side.
+
+
+
+                                                                   318
+Session: VM/Memory                                                                                                    ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+   Many current NVM devices are available only in fixed                         35%
+predetermined sizes. This can potentially lead to resource                                                                                           Cold Mem (% Mem Usage)
+                                                                                30%
+                                                                                                                                                     Promotion Rate (% Cold Mem/min)
+stranding in the context of WSCs.                                               25%
+                                                                                20%
+Remote memory. Memory disaggregation [30] is an approach                        15%
+of using remote machines’ memory as a swap device. It is                        10%
+implemented by utilizing unused memory in remote ma-
+                                                                                          5%
+chines [18, 29], or by building memory appliances whose
+                                                                                          0%
+only purpose is to provide a pool of memory shared by many
+
+
+
+
+                                                                                                                                                                                                   14400
+                                                                                                                                                                                                           28800
+                                                                                                                                                         1080
+                                                                                                                                                                1200
+                                                                                                                                                                       1320
+                                                                                                                                                                              1800
+                                                                                                                                                                                     3600
+                                                                                                                                                                                            7200
+                                                                                                         120
+                                                                                                               240
+                                                                                                                     360
+                                                                                                                           480
+                                                                                                                                 600
+                                                                                                                                       720
+                                                                                                                                             840
+                                                                                                                                                   960
+machines [30, 31]. Both styles of implementation reduce the
+need for over-provisioning the memory capacity per ma-                                                                                         T (seconds)
+chine by balancing the memory usage across the machines                    Figure 1. The average percentage of cold memory and pro-
+in a cluster. Accessing a remote page takes one to tens of µs,             motion rate (y-axis; units specified in the legend) under dif-
+depending on the cluster size and network fabric speed.                    ferent cold age thresholds (x-axis).
+   Remote memory has interesting challenges to be addressed
+in the context of WSCs before it can be deployed to real-
+                                                                                                       100%
+ize memory TCO savings [6]. First, swapping out memory
+
+
+
+
+                                                                           Percentage of Cold Memory
+pages to remote machines expands the failure domain of                                                 80%
+each machine, which makes the cluster more susceptible to
+catastrophic failures. Second, pages that are being swapped                                            60%
+out have to be encrypted before leaving the machine in order
+to comply with the stringent security requirements that are                                            40%
+often set by WSC applications processing sensitive infor-
+mation. Third, many WSC applications are sensitive to tail                                             20%
+
+latency [7], but bounding tail latency is harder for a cluster
+                                                                                                        0%
+or a rack than for a machine.                                                                                    C1        C2     C3         C4      C5    C6   C7                   C8      C9       C10
+                                                                                                                                                   Cluster Name
+
+2.2   Far Memory in a Real-World WSC:                                      Figure 2. Cold memory variation across the machines in the
+      Opportunities and Challenges                                         top 10 largest clusters. The plot shows overall distribution
+                                                                           (violins), median (circles), the first/third quartiles (boxes), and
+In this subsection, we analyze the aggregate cold memory
+                                                                           1.5 interquartile range (IQR) from the first/third quartiles
+behavior of Google’s WSC [24] and highlight opportunities
+                                                                           (whiskers) of cold memory percentage for each cluster.
+and challenges in large-scale deployment of far memory in
+WSCs. This insight is critical towards designing a far mem-
+ory system for WSCs because the cold memory behavior of                    average. This large fraction of cold memory demonstrates
+workloads directly correlates with the efficacy of far memory.             the huge potential from far memory in real-world WSCs.
+For example, applications with many cold memory pages                         On the other hand, the performance overhead of far mem-
+are likely to benefit more from far memory than those with                 ory increases as the system becomes more aggressive in
+fewer cold memory pages.                                                   identifying cold memory. At T = 120 s, applications access
+   There are many approaches one can take to define the                    15% of their total cold memory every minute on average. De-
+coldness of a memory page. We focus on a definition that                   pending on the relative performance difference between near
+draws from the following two principles: (1) the value of                  memory and far memory, this access rate may noticeably
+temporal locality, by classifying as cold a memory page that               degrade the application performance, offsetting the TCO
+has not been accessed beyond a threshold of T seconds; (2) a               savings from far memory.
+proxy for the application effect of far memory, by measuring                  This trade-off relationship between the percentage of cold
+the rate of accesses to cold memory pages, called promotion                memory and the performance overhead motivates the need
+rate. These two principles are the cornerstone of our cold                 for a robust control algorithm that can maximize the former
+page identification mechanism (explained in Section 4).                    while minimizing the latter. For the rest of this subsection,
+   Figure 1 shows the fleet-wide average of the percentage                 we will assume T = 120 s for simplicity.
+of cold memory and the promotion rate of each job running                     Figure 2 illustrates the distribution of the percentage of
+in the WSC under different T values. Since a lower T value                 cold memory per machine (i.e., total size of cold memory
+classifies pages as cold at an earlier stage of their lifetime, it         divided by memory usage in each machine) across 10 clusters
+identifies more cold pages. At the most aggressive setting of              of up to tens of thousands of machines each. We find that
+T = 120 s, we observe that 32% of memory usage is cold on                  the percentage of cold memory varies from 1% to 52%, even
+
+
+
+                                                                     319
+Session: VM/Memory                                                                                      ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+                   1.0                                                                     3.1 Advantages of Software-defined Far Memory
+                                               >43% cold at top 10% of jobs
+                                                                                           In the context of Google WSCs, zswap-based far memory
+                   0.8
+                                                                                           provided the following benefits that were key to early de-
+CDF of Job Count
+
+
+
+
+                   0.6                                                                     ployment over other types of far memory devices.
+                                                                                           Reliability. zswap confines failure domain within a ma-
+                   0.4
+                                                                                           chine, limiting catastrophic failures to a single machine,
+                   0.2                                                                     while avoiding security and reliability challenges of remote
+                          <9% cold at bottom 10% of jobs                                   memory. Also, it does not introduce additional hardware
+                   0.0                                                                     components, which simplifies the system design, implemen-
+                     0%      20%         40%         60%         80%          100%
+                                    Percentage of Cold Memory                              tation, testing, deployment, and monitoring.
+
+Figure 3. Cold memory variation across jobs. The plot shows                                Time to deployment. zswap, being a software approach,
+the cumulative job distribution with respect to the percent-                               can be deployed with much shorter time and lower effort,
+age of cold memory.                                                                        and does not require cross-vendor collaborations as there
+                                                                                           is no need of any special hardware (e.g., NVM). Moreover,
+                                                                                           some NVM technologies require deploying a new server
+                                                                                           platform (e.g., new CPUs with special memory controllers),
+within a cluster. If we provision the far memory capacity                                  making it impossible to retrofit far memory to older server
+per machine to be 20% of the total memory capacity, some                                   generations, and thus, limiting their deployments to the rate
+machines will have up to 30% more cold memory than the                                     of new platforms. Note that the velocity of deployment is
+available far memory capacity. On the other hand, provision-                               critical for WSCs because quick deployment of a readily
+ing at 50% will result in insufficient near memory capacity in                             available technology and harvesting its benefits for a longer
+some machines, leading to too much performance overhead.                                   period of time is more economical than waiting for a few
+Neither approach is favorable from a TCO perspective.                                      years to deploy newer platforms promising potentially bigger
+   Moreover, application behavior adds another dimension                                   TCO savings.
+of variability. Figure 3 depicts how the percentage of cold
+memory in each job (averaged across the job execution) is                                  No new hardware cost. Instead of adding hardware cost
+distributed. For the top 10% of jobs, at least 43% of memory                               as in other far memory technologies, zswap trades off CPU
+usage is cold; this percentage drops to below 9% for the                                   cycles (for compression and decompression) with memory
+bottom 10% of the jobs. Such heterogeneity, along with a                                   savings. Considering availability of idle cycles in WSCs due
+large number of jobs running on modern WSCs, makes per-                                    to large variation in CPU usage [36], such extra CPU cycles
+application optimization for far memory impractical.                                       can be serviced in general for free, thereby minimizing the
+   In summary, storing cold memory to cheaper but slower                                   cost of far memory itself.
+far memory has great potential of saving TCO in WSCs.                                      Adaptive to dynamic application behavior. Shift in job
+But for this to be realized in a practical manner, the system                              mixes and memory access patterns in WSCs (Section 2.2)
+has to (1) be able to accurately control its aggressiveness to                             result in variability of the size of cold memory per machine
+minimize the impact on application performance and (2) be                                  and across machines. zswap can adapt to this variation by dy-
+resilient to the variation of cold memory behavior across                                  namically resizing memory capacity available to the jobs, by
+different machines, clusters, and jobs.                                                    compressing more/less memory. Even with such dynamism,
+                                                                                           zswap can still realize memory CapEx savings because aver-
+3                   Software-defined Far Memory                                            aging across tens of thousands of machines makes memory
+We show a software-defined approach to far memory imple-                                   savings stable at the cluster level, which is how we provi-
+mentation, which we have adopted and deployed at Google.                                   sion capacity (Section 6.1). This differentiates zswap from far
+In particular, we propose to adopt zswap [1] as a far memory                               memory solutions whose capacity cannot be easily changed
+solution that is readily available today. In the Linux kernel                              once deployed. Furthermore, it enables shorter turnaround
+(3.11+), zswap works as a swap device, which is to avoid the                               time for experimenting with different settings without chang-
+machine from running out of memory. Instead, we take a                                     ing the hardware configuration at scale.
+proactive approach towards storing cold compressed pages
+in memory using zswap and implement far memory in soft-                                    3.2 Challenges in Software-defined Far Memory
+ware. Compressing memory pages allows us to pack more                                      The control mechanism for far memory in WSCs requires
+data in memory (i.e., lower cost per GB) at a cost of increased                            (1) tight control over performance slowdowns to meet de-
+access time. At a high level, this is no different from any other                          fined SLOs and (2) low CPU overhead so as to maximize
+far memory implementation from a TCO perspective.                                          the TCO savings from far memory. Although zswap exhibits
+
+
+
+                                                                                     320
+Session: VM/Memory                                                                  ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+favorable properties for far memory design in WSCs, its con-           cold when it has not been accessed for more than T seconds.
+trol plane does not meet the above criteria. This is because           We call T the cold age threshold and it determines how ag-
+zswap in the Linux kernel, when enabled, is triggered only             gressively the system identifies cold memory pages. We base
+on direct reclaim (i.e., when a host memory node runs out of           this mechanism on prior work [28, 42, 46].
+memory) and tries to compress pages until it makes enough                 The cold age threshold has a direct impact on both mem-
+room to avoid out-of-memory situations, stalling application           ory savings and performance overhead. Classifying pages
+allocations. This mechanism has the following shortcomings:            as cold can prematurely map them to far memory, causing
+(1) the performance overhead due to zswap decompression                performance degradation. Our system tries to find the low-
+is unbounded, (2) its bursty compression overhead at the last          est cold age threshold that satisfies the given performance
+minute negatively affects the tail latencies hurting Service-          constraints in order to maximize the memory savings under
+Level Indicators (SLIs) of WSC applications, and (3) memory            a well-defined SLO, which we discuss next.
+savings are not materialized until the machines are fully
+saturated. In fact, we did evaluate this approach during our           4.2 Performance SLO for Far Memory
+deployment but observed noticeable degradation in applica-
+tion performance, negatively impacting TCO.                            In WSC environments, directly correlating the impact of the
+   Additionally, not every piece of data in WSC’s DRAM                 cold memory threshold on application performance is chal-
+is amenable to savings from compression, resulting in an               lenging because of the diverse nature of performance metrics
+opportunity cost of wasted cycles when zswap chooses to                across different applications, which themselves can range
+compress such data. For example, video data in memory may              from latency-sensitive (e.g., user-facing web frontend) to
+not be as compressible as textual data.                                throughput-oriented (e.g., machine learning training pipelines).
+   Therefore, in this paper, we design an end-to-end warehouse-        Therefore, we define a low-level indicator that is easy to mea-
+scale system that identifies cold pages and proactively mi-            sure in an application-agnostic manner but still correlates
+grates them to far memory while treating performance as a              with the performance overhead from far memory.
+first-class constraint. The key question is how cold is cold?
+or what is the definition of a cold page? The quality of the           Promotion rate. The performance overhead of far memory
+cold page identification algorithm will impact both memory             comes from accessing pages that are stored in far memory
+savings and application impact.                                        (we call such an operation promotion). Thus, we define pro-
+                                                                       motion rate, the rate of swapping in pages from far memory
+                                                                       to near memory, and use it as an SLI for far memory per-
+4   Cold Page Identification Mechanism
+                                                                       formance. Since pages in far memory are migrated to near
+Our goal is to design a robust and effective control plane for         memory once they are accessed, the promotion rate is equiv-
+large-scale deployment of zswap. As in zswap in the Linux              alent to the number of unique pages in far memory that are
+kernel or other swap mechanisms, our system works at a OS              accessed in a unit time.
+page granularity when migrating pages between near mem-
+ory (e.g., DRAM) and far memory (e.g., zswap). This enables            Target promotion rate. Different applications have differ-
+far memory adoption with no hardware modifications.
+                                                                       ent levels of performance sensitivity to promotion rate. For
+   The primary difference from the existing zswap mecha-
+                                                                       example, at the same level of an absolute promotion rate,
+nism is around when to compress pages, or when to migrate              small jobs are more likely to experience higher performance
+pages from near memory to far memory. Unlike zswap in the              overhead than big jobs because of a potentially higher frac-
+Linux kernel, our system identifies cold memory pages in               tion of far memory accesses in the former. This necessitates
+the background and proactively compresses them, so that                a way to normalize the absolute promotion rate by a metric
+the extra free memory can be used to schedule more jobs
+                                                                       that represents how “big” each job is.
+to the machine. Once a compressed page is accessed, zswap
+                                                                          Therefore, we design our system to keep the promotion
+decompresses the page and keeps it in a decompressed state             rate below P% of the application’s working set size per
+from then on to avoid repeatedly incurring decompression.              minute, which serves as a Service Level Objective (SLO) for
+Such pages become eligible for compression again when they             far memory performance. We define the working set size of
+become cold in future.                                                 an application as the total number of pages that are accessed
+   The efficacy of our system heavily depends on how accu-
+                                                                       within minimum cold age threshold (120 s in our system).
+rately it identifies cold pages. Below, we explain our mecha-
+                                                                       The working set size per minute serves as a proxy of job’s
+nism for cold page identification.                                     memory bandwidth usage, which, based on our evaluation,
+                                                                       correlates with job’s performance sensitivity to far mem-
+4.1 Definition of Cold Pages                                           ory accesses. Our SLO ensures that no more than P% of the
+Our system identifies cold pages based on the time since the           working set of an application is from far memory, thereby
+last access to each page, or simply, age. A page is considered         limiting the performance overhead of far memory.
+
+
+
+                                                                 321
+Session: VM/Memory                                                                            ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+    The exact value of P depends on the performance differ-                                            Online Offline
+ence between near memory and far memory. For our de-                                                             Statistics     External
+ployment, we conducted months-long A/B testing at scale                                 Node Agent
+                                                                                                                                Database
+with production workloads and empirically determined P                                                           Tuned
+to be 0.2%/min. At this level of a target promotion rate, the                                                    Parameters
+compression/decompression rate of a job is low enough to                       Cold
+                                                                                                     Cold Age
+                                                                           Memory                                               Fast Far
+not interfere with other colocated jobs in the same machine.                                         Threshold
+
+
+
+
+                                                                                                                                               Autotuner
+                                                                                                                                               ML-based
+                                                                          Statistics                                          Memory Model
+    Enforcing the promotion rate to be lower than the target
+prevents bursty decompression from applications because
+
+
+
+
+                                                                          Kernel
+                                                                                                                                Gaussian
+it limits the rate of decompression by definition. In the rare                      kstaled    kreclaimd                      Process Bandit
+cases where aggressive or correlated decompression bursts
+cause the machine to run out of memory for decompressing
+compressed pages, we selectively evict low-priority jobs by                                   Figure 4. Overall system design.
+killing them and rescheduling them on other machines. Our
+WSC control plane [40] offers an eviction SLO to users, which
+has never been breached in 18 months in production while                    former so that the system can quickly react to sudden
+we realized memory savings.                                                 hike in application activity.
+                                                                          • Since the algorithm relies on per-job history, we disable
+4.3 Controlling the Cold Age Threshold                                      zswap for the first S seconds of job execution to avoid
+                                                                            making decisions based on insufficient information.
+To determine the lowest cold age threshold that meets the
+promotion rate SLO, we estimate the promotion rate of an                 4.4 Calculating the Size of Cold Memory
+application for different cold age thresholds. For this purpose,
+we build a promotion histogram for each job in the OS kernel,            The last piece of our mechanism is estimating the size of
+where, for each cold page threshold T , we record the total              cold memory under different cold age thresholds. For this,
+promotion rate of pages that are colder than the threshold               our system builds per-job cold page histogram for a given
+T . As an example, let’s assume a case where an application              set of predefined cold age thresholds. In this histogram, for
+has two memory pages, A and B, that were accessed 5 and                  each cold age threshold T , we record the number of pages
+10 minutes ago, respectively, and both pages were accessed               that have not been accessed for at least T seconds. This
+again 1 minute ago. In this scenario, the promotion histogram            information is used to (1) estimate the working set size of a
+returns 1 promotion/min forT = 8 min because only B would                job (used to normalize the promotion rate; see Section 4.2)
+have been considered cold under T = 8 min when the two                   and (2) perform offline analysis for potential memory savings
+pages were accessed one minute ago. Similarly, it returns 2              under different cold age thresholds (Section 5.3).
+promotions/min forT = 2 min since now both A and B would
+have been considered cold under T = 2 min. We discuss our                5         System Implementation
+implementation in Section 5.1.                                           In this section, we discuss the implementation of our cold
+    While the promotion histogram lets us choose the best                page identification mechanism in the OS kernel and node
+cold age threshold for the past, it is not necessarily the best          agent and the autotuning system for it. We present and eval-
+threshold for the future. Ideally, the control algorithm has to          uate our system design based on zswap, a readily available
+give us a stable threshold over time so as to reduce unnec-              Linux feature, but our design can be generalized to other
+essary compression and decompression costs. At the same                  types of far memory technologies as our control plane is not
+time, the system has to be responsive to sudden spikes in ap-            tied to any specific far memory device.
+plication activity and avoid compressing too much memory                    Figure 4 illustrates the high-level diagram of our system
+for a prolonged period of time. Thus, our system controls                design. On each production machine, our customized Linux
+the threshold based on the following principles:                         kernel (Section 5.1) and a node agent (Section 5.2) adjust the
+ • It keeps track of the best cold age threshold of each 1-              cold age threshold and collect statistics for each job. Using
+    minute period in the past and uses their K-th percentile             jobs’ historical data, we use machine learning to tune the
+    as the threshold for the next one minute. By doing so, it            parameters for node agents (Section 5.3).
+    will violate the SLO for approximately (100 − K)% of the
+    times under the steady state.                                        5.1 Kernel
+ • If the best cold age threshold from the last one minute is            We use Linux’s memory cgroup (memcg) [2] to isolate jobs in
+    higher than the K-th percentile from the past (i.e., jobs            our WSC. The software-defined far memory is built on top of
+    accessing more cold memory during the last one minute                zswap. We run two machine-wide kernel daemons, namely
+    than the K-th percentile of the past behavior), we use the           kstaled and kreclaimd, to collect far memory statistics and
+
+
+
+                                                                   322
+Session: VM/Memory                                                                          ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+move pages to far memory. We first discuss our zswap imple-                   reclaim based on accessed bit information [28]. Note that
+mentation and the modifications needed for non-disruptive                     accessed bit is set by the MMU whenever a physical page is
+deployment in our production environment.                                     accessed and it is up to the software to clear it [4, 19].
+                                                                                 Across each scan period, kstaled walks process page tables
+zswap. We augment upstream Linux’s zswap implementa-                          to read the accessed bit for each physical page. If the accessed
+tion with several features tailored to WSC deployment. We                     bit for a page is found to be set, kstaled sets the age of the
+use the lzo algorithm to achieve low CPU overhead for com-                    corresponding page to zero; otherwise, it increases the age. It
+pression and decompression.1                                                  also clears the accessed bit to detect any future access to the
+   Once zswap compresses a page, it allocates memory to                       page. If a physical page is mapped in multiple page tables,
+store the compression payload. We use zsmalloc as the com-                    kstaled increases the age only if the accessed bit is not set in
+pressed data arena. We maintain a global zsmalloc arena                       any of the page tables.
+per machine, with an explicit compaction interface that can                      Our version of kstaled stores the age of a page in a per-
+be triggered by the node agent when needed. While a per-                      page metadata structure, such that other kernel components
+memcg zsmalloc arena seems more intuitive given that we                       that use page access patterns, like direct reclaim, can avail
+encapsulate jobs with memcgs, it leads to varying degrees                     themselves of the information that kstaled has already reaped.
+of external fragmentation in each zsmalloc arena because                      We use 8 bits per page to encode the age of a page. As we
+WSCs often pack tens or hundreds of jobs per machine. Our                     pack these bits in the struct page metadata structure already
+initial study with per-memcg zsmalloc arenas found thou-                      maintained in Linux kernel, we do not incur any storage
+sands of instances per day of arenas fragmented to the point                  overhead for tracking the ages. We run kstaled at a frequency
+of negative gains.                                                            of 120 s. With 8-bit ages, we can track up to 8.5 hours (=
+   Empirically, there are no gains to be derived by storing                   255 × 120 s) of ages.
+zsmalloc payloads larger than 2990 bytes (73% of a 4 KiB                         Whenever kstaled updates the age of a page, it also updates
+x86 page), where metadata overhead becomes higher than                        two per-job histograms: (1) cold age histogram, a histogram
+savings from compressing the page. When attempting to                         over page ages that tracks time T for which pages have not
+compress a page that yields a payload larger than that, we                    been accessed and (2) promotion histogram, a histogram
+mark the page as incompressible and reject it. The incompress-                recording the age of the page when it is accessed. These
+ible state prevents zswap from attempting to re-compress                      histograms are exported to the node agent and are used
+that page and is cleared when kstaled (see below) detects                     to determine the cold page age threshold as discussed in
+any of the PTEs associated with the page have become dirty.                   Section 4.3.
+   When a job reaches its memory limit, we turn off zswap                        To minimize the CPU overhead of kstaled, we empirically
+instead of using it as a swap device. This is because WSC                     tune its scan period while trading off for finer-grained page
+applications prefer “failing fast” and restarting elsewhere                   access information. On average, kstaled consumes less than
+in the cluster by relying on their fault-tolerant nature [7],                 11% of a single logical CPU core while running as niced
+rather than wasting CPU cycles in the kernel mode trying to                   background task.
+stave off job preemption. It also makes zswap coherent with
+typical behavior of the cluster-wide scheduler, which kills                   kreclaimd. Once the node agent consumes the age histograms
+best-effort jobs when they run out of memory.                                 built by kstaled and sets the cold age threshold, kreclaimd
+   When a machine runs out of memory, the kernel will use                     compares the age of each page with the cold age threshold
+direct memory reclaim in the context of a faulting process.                   of the job the page belongs to and reclaims all the pages
+The node agent maintains a “soft” limit for each memcg                        whose age exceeds the threshold. We reclaim cold pages in
+equivalent to its working set size (determined with the ap-                   DRAM by moving them to zswap, thus freeing up DRAM
+proach in Section 4.2) and the kernel does not reclaim below                  capacity for serving hot application pages. A compressed
+this threshold. This protects the working set of high-priority                page is decompressed when accessed. kreclaimd runs in slack
+jobs and prevents reclaiming job threads from spending ex-                    cycles not used by any other application, realizing memory
+cessive cycles doing zswap, while reinforcing the preference                  gains as an unobtrusive background task.
+of “failing-fast” low-priority jobs.                                             Note that we only consider pages that are on the least
+                                                                              recently used (LRU) list [3] to be mapped to far memory. For
+kstaled. We periodically scan the accessed bit present in
+                                                                              example, we do not map pages to far memory if they are
+page table entries to infer if a page is accessed in a given
+                                                                              marked unevictable or locked in memory (mlocked). This
+time period [4, 19]. We leverage kstaled, a kernel daemon,
+                                                                              helps us prevent wasting CPU cycles on unmovable pages.
+to track the age of all physical pages eligible for memory
+
+1 We compared several compression algorithms, including lzo, lz4, and
+                                                                              5.2 Node Agent
+snappy, and concluded that lzo shows the best trade-off between com-          The node agent running on each machine (called Borglet in
+pression speed and efficiency.                                                our cluster management system [40]) dynamically controls
+
+
+
+                                                                        323
+Session: VM/Memory                                                                   ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+the cold age threshold in a per-job basis. Using the algorithm          cold memory and the promotion rate over time under that
+described in Section 4.3, it builds a pool of the best cold age         configuration.
+thresholds in the past by reading the kernel statistics every
+minute and calculating the smallest cold age threshold for the
+past one minute that does not violate the target promotion              Fast far memory model. For offline what-if analysis of pa-
+rate. Then, it enables zswap S seconds after the beginning              rameter values, we build a fast far memory model, a MapReduce-
+of each job execution by setting the threshold to the K-th              style [9, 11] distributed pipeline that consumes far memory
+percentile from the pool for the next one minute. The node              traces and runs the control algorithm in Section 4.3 with a
+agent periodically exports every job’s cold memory statistics           given parameter configuration. Each far memory trace en-
+from the kernel to an external database in order to facilitate          try includes job’s working set size, promotion histogram,
+offline analysis and monitoring.                                        and cold page histogram, aggregated over a 5-minute period.
+                                                                        The traces are collected by an existing telemetry infrastruc-
+5.3 ML-based Autotuner                                                  ture [36]. The pipeline reports the size of cold memory and
+                                                                        98th percentile fleet-wide promotion rate under a given con-
+Our system exposes K and S, discussed before, as tunable                figuration, which serve as the objective and the constraint
+parameters to adjust the aggressiveness of the control plane.           of our parameter tuning as explained above.
+However, manual one-off tuning of these parameters in-                     Our implementation provides excellent scalability because
+volves many iterations of trial and error with A/B testing              replaying traces from different jobs is independent, and
+in production systems, which is risky, time-consuming, and
+                                                                        hence can be parallelized, and multiple parameter configura-
+susceptible to workload behavior shift over time.
+                                                                        tions can be modeled in parallel as well. Consequently, our
+   In order to address this challenge, we design a pipeline             model is capable of modeling one week of the entire WSC’s
+that autotunes such parameters based on the application                 far memory behavior in less than an hour, facilitating rapid
+behavior measured across the entire WSC and automatically               exploration without introducing risks to production systems.
+deploys new parameters to the production system. The key
+ideas behind our autotuner are (1) a fast far memory model,
+which facilitates what-if analysis of memory savings and                ML-based autotuning. Even with our fast far memory model,
+performance SLO under different parameter configurations,               manually exploring the parameter values is still challenging
+and (2) design space exploration based on machine learning,             as there are hundreds of valid configurations and the search
+which makes it feasible to identify fleet-wide optimal param-           space grows exponentially as we add more parameters to
+eter values in less than a day. The following explains the key          the system.
+components of our autotuner in more detail.                                In order to address this challenge, we use a state-of-the-
+                                                                        art machine learning algorithm for black-box optimization
+Problem formulation. Finding the optimal values for pa-                 called Gaussian Process (GP) Bandit [17, 21, 39]. GP Bandit
+rameter K and S is an optimization problem where the goal is            learns the shape of search space and guides parameter search
+to maximize memory savings while meeting the performance                towards the optimal point with the minimal number of trials.
+SLO. In order to express this problem in a way that can be              GP Bandit has been effective in solving complex black-box
+calculated based on our cold page identification mechanism,             optimization problems, e.g., optimizing hyperparameters for
+we formulate our problem as maximizing the size of cold                 deep learning models [17]. To the best of our knowledge,
+memory across the fleet (Section 4.4), while ensuring that the          this is the first use of GP Bandit for optimizing a WSC.
+fleet-wide promotion rate at the 98th percentile is below the              Our pipeline explores the parameter search space by iter-
+target SLO (Section 4.2). This allows us to maximize memory             ating on the following three steps:
+savings while not hurting the application performance at
+                                                                         1. Run GP bandit over the existing observations and obtain
+tail, which is critical for WSC applications.
+                                                                            the parameter configurations to be explored.
+   Importantly, our problem formulation facilitates offline
+what-if analysis under different parameter values. Our cold              2. Run the far memory model with a one week trace from
+page identification mechanism relies only on the working set                the entire WSC and estimate the size of cold memory and
+size, the promotion histogram, and the cold page histogram                  the promotion rate under each configuration.
+of each job over time, all of which are exported to an external          3. Add new observations to the pool and go back to Step 1
+database by the node agent. From this information, we can                   until the maximum number of iterations is reached.
+calculate the size of cold memory and the promotion rate not               The best parameter configuration found by the pipeline is
+only under the actual cold age threshold used in the fleet but          periodically deployed to the entire WSC. The deployment
+also for any possible threshold by leveraging the histograms            happens in multiple stages from qualification to production
+that contain information about all possible thresholds. In              with rigorous monitoring at each stage in order to detect bad
+other words, we can emulate our control algorithm offline               configurations and roll back if necessary before causing a
+with any parameter configuration and estimate the size of               large-scale impact.
+
+
+
+                                                                  324
+Session: VM/Memory                                                                                                 ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+   The key advantage of using machine learning for parame-                                          25%
+ter autotuning is its adaptability. As we highlighted in Sec-                                                                                                        (D)
+
+
+
+
+                                                                        Cold Memory Coverage
+tion 4, the efficacy of far memory depends heavily on work-                                         20%
+                                                                                                                                      (B)                (C)
+load characteristics and underlying far memory implemen-
+                                                                                                    15%
+tations. This implies that parameter re-tuning is needed for
+any change in WSCs, such as deploying different types of far                                        10%
+memory devices, adding more parameters, or fleet behavior
+shifts over time. The ML’s capability of learning the problem                                       5%                (A)
+with zero guidance greatly simplifies this continuous inno-
+vation without worrying about the effort and complexity of                                          0%
+                                                                                                          0   20       40        60         80    100    120   140         160     180
+re-tuning the system, which is hard to achieve with manual                                                                                 Time (Days)
+tuning or handcrafted heuristics.
+                                                                        Figure 5. Cold memory coverage over time. zswap with
+                                                                        hand-tuned parameters was rolled out during (A) to (B); the
+6   Evaluation                                                          autotuner was rolled out during (C) to (D).
+We deployed our far memory system implementation to
+Google’s WSC, spread geographically across multiple data                                            100%
+centers serving hundreds of thousands of production ser-
+
+
+
+                                                                        Percentage of Cold Memory
+vices, and measured the metrics to study far memory per-                                            80%
+formance and overheads. Our typical machine configuration
+                                                                                                    60%
+is described in Chapter 3 of [7]. For example, an Intel 18-
+core Haswell based 2-socket server has 16 DIMM slots and
+                                                                                                    40%
+supports up to two DIMMs per memory channel.
+                                                                                                    20%
+
+6.1 Cold Memory Coverage                                                                             0%
+                                                                                                              C1     C2     C3        C4     C5    C6   C7     C8     C9         C10
+In this section, we show cold memory coverage as a metric to                                                                               Cluster Name
+represent the efficacy of our system. We define cold memory
+coverage as the total size of memory that is stored in far              Figure 6. The distribution of the cold memory coverage
+memory (i.e., compressed) divided by the total size of cold             across the machines in the top 10 largest clusters.
+memory under the lowest possible cold age threshold (120 s
+in our system). Conceptually, this is the percentage of cold
+memory that is stored in far memory and implies how close               within the same cluster. This demonstrates the advantage of
+our system is from the upper bound where all pages that                 zswap’s flexibility in terms of far memory capacity.
+have not been accessed for 120 s or longer can be stored in                While cold memory coverage varies over machine and
+far memory with no performance degradation.                             time, the cluster-level ratio has been stable, which allows
+   Figure 5 shows the fleet-wide average of cold memory                 us to convert zswap’s cold memory coverage into lower
+coverage over time, with relevant timeline annotated. The               memory provisioning. With 20% of cold memory coverage,
+first stage of the roll-out (A to B) deployed zswap with static         32% for the upper bound for cold memory ratio (Figure 1),
+parameter values informed by a limited set of small-scale               and 67% cost reduction for compressed pages (Section 6.3),
+experiments. Then, in the second stage (C to D), we rolled              our system achieves a 4–5% reduction in DRAM TCO in
+out our autotuner and its parameter value suggestions.                  a transparent manner. These savings are realized with no
+   After the initial roll-out, zswap with manually tuned pa-            difference in performance SLIs, which we discuss next.
+rameters (between B and C) achieved 15% of stable cold
+memory coverage. On top of that, the ML-based autotuner                 6.2 Performance Impact
+increased the cold memory coverage to 20%, which corre-                 We measure the performance impact of our system with
+sponds to a 30% increase from the initial stage. This im-               two metrics: the promotion rate and the CPU overhead. The
+provement showcases the effectiveness of our autotuner as a             former is our performance SLI for far memory (Section 4),
+system for optimizing WSC configurations without a human                which can be generalized to other types of far memory de-
+in the loop.                                                            vices. The CPU overhead shows the the cycles consumed
+   Figure 6 shows the distribution of cold memory coverage              using zswap as far memory. Additionally, we also monitored
+across the machines in the top 10 largest clusters. As in the           other application-level performance metrics and did not de-
+cold memory analysis in Section 2.2, we observe a wide range            tect any statistically meaningful difference before and after
+of cold memory coverage across different machines, even                 the deployment of our system.
+
+
+
+                                                                  325
+Session: VM/Memory                                                                                                                   ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+                   1.0                                                                                                  1.0                                  1.0
+                                                                                        Before Autotuner
+                   0.8                                                                  After Autotuner                 0.8                                  0.8
+
+                                                                                                                        0.6                                  0.6
+                   0.6
+
+
+
+
+                                                                                                                                                       CDF
+                                                                                                                  CDF
+CDF
+
+
+
+
+                                                                                                                        0.4                                  0.4
+                   0.4
+                                                                                                                        0.2                                  0.2
+
+                   0.2                                                                                                                                       0.0
+                                                                                                                        0.0
+                                                                                                                              0   1 2 3 4 5 6                      0     2  4     6    8    10
+                   0.0                                                                                                             Compression Ratio                   Decomp. Latency (μs)
+                     0.00     0.05      0.10      0.15     0.20       0.25                           0.30
+                                     Normalized Promotion Rate (%/min)                                                    (a) Compression ratio.       (b) Average decompression latency.
+
+Figure 7. The fleet-wide distribution of the normalized pro-                                                             Figure 9. Fleet-wide compression characteristics.
+motion rate before/after applying the ML autotuner.
+
+                                     Decompression                                Compression                        Figure 8 also indicates that the CPU overhead of our sys-
+                   1.0                                                      1.0
+                                                                                                                  tem at the machine level is very low as well, with 0.001% and
+                                                     CDF of Machine Count
+
+
+
+
+                   0.8                                                      0.8                                   0.005% for decompression and compression, respectively, at
+CDF of Job Count
+
+
+
+
+                                                                                                                  median. From the TCO perspective, this CPU overhead is
+                   0.6                                                      0.6
+                                                                                                                  negligible compared to the average cold memory coverage
+                   0.4                                                      0.4                                   of 20% across the WSC (Figure 5).
+                   0.2                                                      0.2
+                                                                                                                  6.3 Compression Characteristics
+                   0.0                                                      0.0                                   zswap incurs two types of additional cost to the system. First,
+                    0.00%      0.05%       0.10%                             0.00%      0.05%       0.10%
+                            CPU Overhead                                             CPU Overhead                 compressed pages are still stored in DRAM, which makes
+                                                                                                                  the actual memory savings depend on the compression ra-
+Figure 8. The cumulative distribution of per-job (left) and
+                                                                                                                  tio of data. Second, compressed pages are decompressed on
+per-machine (right) CPU overhead as the percentage of CPU
+                                                                                                                  demand, which incurs a performance overhead when access-
+cycles spent on compression and decompression.
+                                                                                                                  ing compressed pages. This subsection quantifies these two
+                                                                                                                  aspects based on the statistics collected from the entire WSC.
+   Figure 7 shows the distribution of the promotion rate of                                                          Figure 9a presents the distribution of average compression
+each job normalized to its working set size, before and after                                                     ratio of compressed pages in each job, excluding incompress-
+deploying ML-based autotuner. Prior to deploying autotuner,                                                       ible pages, which are 31% of cold memory on average. Even
+we manually determined the values of K and S with months-                                                         though zswap uses a lightweight compression algorithm to
+long A/B experiments of a few candidate configurations from                                                       minimize its CPU overheads, it achieves a 3x compression
+our educated guess. We observe very low promotion rates                                                           ratio (i.e., 67% memory savings) at median. The compres-
+in both the cases; the 98th percentile of the promotion rate                                                      sion ratio varies from 2–6x, which depends on application
+is less than 0.2% of the working set size per minute. This                                                        characteristics. For example, multimedia data and encrypted
+demonstrates that our cold page identification mechanism ac-                                                      end-user content are incompressible even when cold.
+curately classifies infrequently accessed pages to be effective                                                      Figure 9b shows the distribution of average decompression
+candidates for far memory.                                                                                        latency per page, which is measured by aggregating the total
+   Also, Figure 7 shows that the autotuner does not violate                                                       CPU time spent on decompression for each job divided by
+the performance SLO, which is defined as the promotion rate                                                       the number of decompressed pages during a 5-minute inter-
+at tail. Moreover, the autotuner slightly increased the pro-                                                      val. The decompression latency of zswap is measured to be
+motion rate around 25th to 90th percentiles, that is, found a                                                     6.4 µs at the 50th percentile and 9.1 µs at the 98th percentile.
+configuration that pushes harder only when the performance                                                        Achieving such latencies for zswap-based far memory makes
+SLO has enough margin to increase cold memory coverage.                                                           it competitive to alternative far memory technologies avail-
+   Figure 8 shows the distribution of the per-job CPU over-                                                       able today (e.g., tens of µs latency is common for both the
+head of our system, which is defined as the CPU cycles spent                                                      fastest SSDs [38] and remote memory [30]).
+on compressing and decompressing pages, normalized to the
+CPU usage. These cycles also include those spent on unsuit-                                                       6.4 Case Study with Bigtable
+able incompressible cold pages. For 98% of the jobs, 0.01%                                                        Lastly, we present a case study to quantify the impact of our
+and 0.09% of job’s CPU usage is spent on compressing cold                                                         far memory system on application-level performance metrics
+pages and decompressing them on demand, respectively.                                                             (e.g., instructions per cycle [45]). Our target application is
+
+
+
+                                                                                                            326
+Session: VM/Memory                                                                     ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+                                                                          since decompression latencies will always be significant com-
+                                         Cold Memory Coverage
+ 15%                                                                      pared to the application runtime. However, we show that
+                                         IPC Difference
+                                                                          compression/decompression in software can be done while
+ 10%                                                                      not impacting application runtime, translating to substantial
+                                                                          TCO savings. Additionally, we use machine learning to auto-
+    5%
+                                                                          matically determine aggressive cold page criteria to increase
+                                                                          memory savings while meeting our SLOs.
+    0%                                                                    Memory compression. Memory compression is a well-known
+                                                                          technique that has been used for more than 20 years in desk-
+         0   1      2      3        4       5        6          7
+                                                                          top systems to over-commit memory capacity [16, 33, 43].
+                           Time (Days)
+                                                                          Memory capacity generated through compression in desk-
+Figure 10. Cold memory coverage and performance over-                     tops can be used when the system is low on memory. Such
+head of zswap for Bigtable. Negative IPC difference indicates             a reactive technique can cause severe performance degra-
+lower performance in machines with zswap enabled.                         dation in WSCs, which we observed during our initial de-
+                                                                          ployment phase (Section 3.2). On the other hand, in WSCs,
+                                                                          memory savings from proactively compressing cold pages
+Bigtable [10], one of our biggest consumers of DRAM, which                translate to cluster-level memory capacity savings, and hence
+stores petabytes of data in storage with in-memory caching                reducing DRAM CapEx (Section 6.1).
+and serves many production services at a rate of millions of
+operations per second.                                                    Software-managed far memory. Xue et al. [44] proposed
+   Figure 10 shows results from A/B testing between ma-                   an adaptive persistent memory scheme for augmenting mem-
+chines with zswap disabled (control group) and enabled (ex-               ory capacity when machine is under memory pressure. In
+perimental group). These two groups were constructed by                   our work, however, we designed a proactive far memory
+randomly sampling machines in a cluster. We show two                      usage scheme to mindfully avoid OS memory reclaim slow
+metrics: cold memory coverage and user-level IPC. User-                   paths during memory allocation requests, which otherwise
+level IPC does not count kernel-level instructions, so that               can hurt tail behavior in WSCs. Agarwal et al. [5] proposed
+instructions executed by zswap can be excluded from IPC cal-              Thermostat, a cold page classification mechanism designed
+culation and comparison. Also, site reliability engineers [8]             specifically for huge page 2 MB mappings. It introduces ex-
+monitored other application-level performance metrics (e.g.,              tra page faults on a sample of randomly selected cold pages
+queries per second) and observed no violations of application-            to measure the performance impact of mapping cold page
+defined SLOs.                                                             into far memory. In contrast, our technique to estimate per-
+   Figure 10 shows that the IPC difference between the con-               formance impact is based on promotion histograms derived
+trol and the experimental groups is within noise. Note that,              from PTE accessed bits that covers both huge and regular
+even with cluster-level A/B testing, noisiness is expected                pages (critical for production systems where fragmentation
+in WSCs because of different job instances serving differ-                can limit huge pages). Remote memory is another approach
+ent queries, machine-to-machine variation, etc. We conclude               to software-managed far memory [30, 31]. However, remote
+that our system does not incur noticeable degradation in                  memory deployment faces many unsolved challenges as dis-
+application performance.                                                  cussed by Aguilera et al. [6] that need to be solved before
+   Also, zswap achieves 5–15% of the cold memory coverage                 realizing memory TCO savings in practice.
+for Bigtable, which aligns with the fleet-wide average. Even              Hardware-based far memory. Several researchers have pro-
+within the same application, we observe ∼3x difference in                 posed and studied hardware-based far memory [22, 23, 26,
+the cold memory coverage over time. Some of this variation                34]. However, adoption of such proposals at WSC scale is
+comes from the diurnal nature of the load (e.g., lower request            slow and challenging as they often come with the require-
+rate during nights resulting in more cold memory), but the                ment of developing, testing, qualifying, and deploying a
+behavior is not always predictable. This again demonstrates               new server platform. For example, Intel Optane DC Persis-
+the complexity of provisioning the far memory capacity.                   tence Memory [20] is compatible only with new Intel CPUs
+                                                                          equipped with special memory controllers. Furthermore, the
+7        Related Work                                                     adoption rate of far memory can be limited if it cannot be
+To the best of our knowledge, we present the first end-to-                retrofit to older machines, which often form a large fraction
+end system for software-defined far memory deployed at                    of the production server fleet [7]. Our software-defined far
+scale. One of the key related ideas on memory compression                 memory solution instead works well with existing server
+was proposed by Ekman and Stenstrom [15]. They argue                      platforms. As hardware-based far memory devices become
+that performing decompression in software is not fruitful                 readily available with a spectrum of latency, bandwidth, and
+
+
+
+                                                                    327
+Session: VM/Memory                                                                     ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+density characteristics, they can augment memory TCO sav-              SLOs were very stringent to avoid impacting application per-
+ings in addition to our zswap-based software approach.                 formance and to minimize cycles spent on compression. Go-
+                                                                       ing beyond the promotion rate to looking at end-application
+Cold data detection. Accessed-bit-based cold/stale page de-            performance metrics in our control plane presents signif-
+tection technique is a well-known idea [28, 42]. We build our          icant opportunities for additional savings. Similarly, more
+mechanisms on top of such proposals and track the per-page             aggressive ML-based tuning can provide additional bene-
+age of all eligible pages at runtime with no storage overhead          fits. Furthermore, hardware support for compression, such
+and tolerable CPU consumption.                                         as through a tightly-coupled accelerator, can increase both
+                                                                       the number of pages compressed and the compression ra-
+Application-driven far memory usage. Eisenman et al. [14]              tio (through more complex compression algorithms), corre-
+presented an application-driven approach to use far mem-               spondingly increasing both coverage and cost savings dra-
+ory in a real datacenter environment. However, with the                matically.
+diversity of applications that run in a WSC, it is not practical          Finally, the interaction between hardware and software
+to modify each of them individually. This limits wider far             far memory is an interesting area. Our software-defined
+memory adoption. Our application-agnostic system design                far memory based on compression is surprisingly competi-
+enables us to reap TCO savings without involving any of                tive in performance and price-performance ratio to newer
+our customers. Other approaches based on application profil-           non-volatile storage solutions already available in the mar-
+ing, user-level APIs for far memory allocation and migration           ket, such as Intel Optane SSD [20] or Samsung Z-SSD [38].
+pose similar customer adoption challenges [12, 13, 41].                Emerging hardware technologies such as Intel Optane DC
+                                                                       Persistent Memory [20] have sub-µs latencies [32], but the
+                                                                       price-performance trade-offs of deploying such technologies
+8   Conclusion                                                         is yet to be explored. The lower access latencies of these latter
+WSC designers today face a significant memory wall that                technologies have the potential to further relax the defini-
+motivates new designs and optimizations: how do we get                 tion of cold memory, potentially targeting more infrequently
+increased memory capacity at lower costs without impacting             accessed memory, but with better performance trade-offs.
+performance and reliability? In this paper, we discussed one           Ultimately, an exciting end state would be one where the
+such new design, an approach to creating a software-defined            system uses both hardware and software approaches and
+far memory tier, that addresses this challenge.                        multiple tiers of far memory (sub-µs tier-1 and single-µs
+   We showed that a proactive approach to identify cold                tier-2), all managed intelligently with machine learning and
+pages can effectively utilize far memory. Our software-defined         working harmoniously to address the DRAM scaling chal-
+far memory solution built by compressing cold pages on top             lenge.
+of the readily available Linux zswap mechanism can com-
+press memory by 3x or more, effectively creating a new far
+memory tier that is cheaper by 67% or more than existing               Acknowledgments
+memory, with access times in single-digit µs for decompres-            The results in this paper build on the work of a great larger
+sion. Our end-to-end system design uses a new model for                team at Google and we are grateful to all our colleagues in-
+identifying cold pages under well-defined performance SLOs             volved in the design and operation of the systems we discuss
+and features new mechanisms in the kernel and the node                 in this paper. In particular, we would like to thank Hugh
+agent to implement such a model at warehouse scale. We                 Dickins, David Rientjes, Richard Otap, and Rohit Jnagal for
+also propose a new approach to leveraging machine learning             their input. We would also like to thank Liqun Cheng, Urs
+to autotune our system without a human in the loop.                    Hölzle, Konstantinos Menychtas, and Amin Vahdat and the
+   Our system has been in deployment in Google’s WSC for               anonymous reviewers, as well as our shepherd Marcos K.
+several years and our results show that this far memory tier           Aguilera, for their feedback on the paper.
+is very effective in saving memory CapEx costs without nega-
+tively impacting application performance. But perhaps more
+importantly, it achieves these benefits transparently to the           References
+application developers and can be deployed both on existing             [1] [n. d.]. Linux zswap. Retrieved July 31, 2018 from https://www.kernel.
+and new machine generations, both important considera-                      org/doc/Documentation/vm/zswap.txt
+tions for real-world production systems. Additionally, since            [2] [n. d.]. Memory Resource Controller. Retrieved July 31, 2018 from
+this approach is software-based, it can be tuned dynamically                https://www.kernel.org/doc/Documentation/cgroup-v1/memory.txt
+                                                                        [3] [n. d.]. Page Frame Reclamation. Retrieved July 31, 2018 from https://
+to respond to the churn and diversity in WSC workloads.
+                                                                            www.kernel.org/doc/gorman/html/understand/understand013.html
+   Looking ahead, there are several areas of future work. The           [4] Advanced Micro Devices Inc. 2018. AMD64 Architecture Program-
+cold memory coverage discussed in the paper, although sub-                  mer’s Manual Volume 2: System Programming. Retrieved July 30,
+stantial at warehouse scale, is still very conservative. Our                2018 from https://support.amd.com/TechDocs/24593.pdf
+
+
+
+
+                                                                 328
+Session: VM/Memory                                                                                   ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+ [5] Neha Agarwal and Thomas F. Wenisch. 2017. Thermostat: Application-              [22] Youngbin Jin, Shihab Mustafa, and Myoungsoo Jung. 2014. Area,
+     transparent page management for two-tiered main memory. In Pro-                      power, and latency considerations of STT-MRAM to substitute for
+     ceedings of the International Conference on Architectural Support for                main memory. In Proceedings of the Memory Forum.
+     Programming Languages and Operating Systems.                                    [23] Ju-Yong Jung and Sangyeun Cho. 2013. Memorage: Emerging persis-
+ [6] Marcos K. Aguilera, Nadav Amit, Irina Calciu, Xavier Deguillard,                     tent RAM based malleable main memory and storage architecture. In
+     Jayneel Gandhi, Pratap Subrahmanyam, Lalith Suresh, Kiran Tati, Ra-                  Proceedings of the International Conference on Supercomputing.
+     jesh Venkatasubramanian, and Michael Wei. 2017. Remote memory                   [24] Svilen Kanev, Juan Pablo Darago, Kim Hazelwood, Parthasarathy Ran-
+     in the age of fast networks. In Proceedings of the Symposium on Cloud                ganathan, Tipp Moseley, Gu-Yeon Wei, and David Brooks. 2015. Pro-
+     Computing.                                                                           filing a Warehouse-scale Computer. In Proceedings of the International
+ [7] Luiz André Barroso, Urs Hölzle, and Parthasarathy Ranganathan. 2018.                 Symposium on Computer Architecture.
+     The Datacenter as a Computer: Designing Warehouse-Scale Machines.               [25] Uksong Kang, Hak-Soo Yu, Churoo Park, Hongzhong Zheng, John
+     Morgan & Claypool Publishers.                                                        Halbert, Kuljit Bains, S. Jang, and Joo Sun Choi. 2014. Co-architecting
+ [8] Betsy Beyer, Chris Jones, Jennifer Petoff, and Niall Richard Murphy.                 controllers and DRAM to enhance DRAM process scaling. Presented
+     2016. Site Reliability Engineering: How Google Runs Production Systems.              at the Memory Forum.
+     O’Reilly Media.                                                                 [26] Benjamin C. Lee, Engin Ipek, Onur Mutlu, and Doug Burger. 2009.
+ [9] Craig Chambers, Ashish Raniwala, Frances Perry, Stephen Adams,                       Architecting phase-change memory as a scalable DRAM alternative. In
+     Robert R. Henry, Robert Bradshaw, and Nathan Weizenbaum. 2010.                       Proceedings of the International Symposium on Computer Architecture.
+     FlumeJava: Easy, efficient data-parallel pipelines. In Proceedings of           [27] Seok-Hee Lee. 2016. Technology scaling challenges and opportunities
+     the ACM SIGPLAN Conference on Programming Language Design and                        of memory devices. In Proceedings of the International Electron Devices
+     Implementation.                                                                      Meeting.
+[10] Fay Chang, Jeffrey Dean, Sanjay Ghemawat, Wilson Hsieh, Deborah                 [28] Michel Lespinasse. 2011. Idle page tracking / working set estimation.
+     Wallach, Mike Burrows, Tushar Chandra, Andrew Fikes, and Robert                      Retrieved July 31, 2018 from https://lwn.net/Articles/460762/
+     Gruber. 2006. Bigtable: A distributed storage system for structured             [29] Shuang Liang, Ranjit Noronha, and Dhabaleswar K. Panda. 2005. Swap-
+     data. In Proceedings of the Symposium on Operating Systems Design and                ping to remote memory over InfiniBand: An approach using a high
+     Implementation.                                                                      performance network block device. In Proceedings of the International
+[11] Jeffrey Dean and Sanjay Ghemawat. 2004. MapReduce: Simplified                        Conference on Cluster Computing.
+     data processing on large clusters. In Proceedings of the Symposium on           [30] Kevin Lim, Jichuan Chang, Trevor Mudge, Parthasarathy Ranganathan,
+     Operating System Design and Implementation.                                          Steven K. Reinhardt, and Thomas F. Wenisch. 2009. Disaggregated
+[12] Subramanya R. Dulloor, Sanjay Kumar, Anil Keshavamurthy, Philip                      memory for expansion and sharing in blade servers. In Proceedings of
+     Lantz, Dheeraj Reddy, Rajesh Sankaran, and Jeff Jackson. 2014. Sys-                  the International Symposium on Computer Architecture.
+     tem software for persistent memory. In Proceedings of the European              [31] Kevin Lim, Yoshio Turner, Jose Renato Santos, Alvin AuYoung, Jichuan
+     Conference on Computer Systems.                                                      Chang, Parthasarathy Ranganathan, and Thomas F. Wenisch. 2012.
+[13] Subramanya R. Dulloor, Amitabha Roy, Zheguang Zhao, Narayanan                        System-level implications of disaggregated memory. In Proceedings of
+     Sundaram, Nadathur Satish, Rajesh Sankaran, Jeff Jackson, and Karsten                the International Symposium on High-Performance Computer Architec-
+     Schwan. 2016. Data tiering in heterogeneous memory systems. In                       ture.
+     Proceedings of the European Conference on Computer Systems.                     [32] Allyn Malventano. 2018. Intel’s Optane DC Persistent Memory
+[14] Assaf Eisenman, Darryl Gardner, Islam AbdelRahman, Jens Axboe,                       DIMMs Push Latency Closer to DRAM. Retrieved December 15,
+     Siying Dong, Kim Hazelwood, Chris Petersen, Asaf Cidon, and Sachin                   2018 from https://www.pcper.com/news/Storage/Intels-Optane-DC-
+     Katti. 2018. Reducing DRAM footprint with NVM in Facebook. In                        Persistent-Memory-DIMMs-Push-Latency-Closer-DRAM
+     Proceedings of the European Conference on Computer Systems.                     [33] Tom Nelson. 2018. Understanding Compressed Memory on the
+[15] Magnus Ekman and Per Stenstrom. 2004. A case for multi-level main                    Mac. Retrieved October 17, 2018 from https://www.lifewire.com/
+     memory. In Proceedings of the Workshop on Memory Performance Issues.                 understanding-compressed-memory-os-x-2260327
+[16] Adam Engst. 1996. RAM Doubler 2. Retrieved October 17, 2018 from                [34] Moinuddin K. Qureshi, Vijayalakshmi Srinivasan, and Jude A. Rivers.
+     https://tidbits.com/1996/10/28/ram-doubler-2/                                        2009. Scalable high performance main memory system using phase-
+[17] Daniel Golovin, Benjamin Solnik, Subhodeep Moitra, Greg Kochanski,                   change memory technology. In Proceedings of the International Sympo-
+     John Elliot Karro, and D. Sculley. 2017. Google Vizier: A service for                sium on Computer Architecture.
+     black-box optimization. In Proceedings of the International Conference          [35] Parthasarathy Ranganathan. 2017. More Moore: Thinking outside the
+     on Knowledge Discovery and Data Mining.                                              (server) box. Keynote at the International Symposium on Computer
+[18] Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf Chowdhury,                         Architecture.
+     and Kang Shin. 2017. Efficient memory disaggregation with Infiniswap.           [36] Charles Reiss, Alexey Tumanov, Gregory R. Ganger, Randy H. Katz,
+     In Proceedings of the USENIX Symposium on Networked Systems Design                   and Michael A. Kozuch. 2012. Heterogeneity and dynamicity of clouds
+     and Implementation.                                                                  at scale: Google trace analysis. In Proceedings of the ACM Symposium
+[19] Intel Corporation. 2016.         Intel® 64 and IA-32 Architectures                   on Cloud Computing.
+     Software Developer’s Manual.            Retrieved July 30, 2018 from            [37] Arthur Sainio. 2016. NVDIMM – Changes are here so what’s next?
+     https://www.intel.com/content/www/us/en/architecture-and-                            Presented at the In-Memory Computing Summit.
+     technology/64-ia-32-architectures-software-developer-manual-                    [38] Samsung Electronics. 2017. Ultra-Low Latency with Samsung Z-NAND
+     325462.html                                                                          SSD. Retrieved July 31, 2018 from https://www.samsung.com/us/labs/
+[20] Intel Corporation. 2018. Intel Newsroom. Reimagining the Data                        pdfs/collateral/Samsung_Z-NAND_Technology_Brief_v5.pdf
+     Center Memory and Storage Hierarchy.                Retrieved July 30,          [39] Niranjan Srinivas, Andreas Krause, Sham Kakade, and Matthias Seeger.
+     2018 from https://newsroom.intel.com/editorials/re-architecting-data-                2010. Gaussian process optimization in the bandit setting: No regret
+     center-memory-storage-hierarchy/                                                     and experimental design. In Proceedings of the International Conference
+[21] Hugo Larochelle Jasper Snoek and Ryan P Adams. 2012. Practical                       on Machine Learning.
+     Bayesian optimization of machine learning algorithms. In Advances in
+     Neural Information Processing Systems.
+
+
+
+
+                                                                               329
+Session: VM/Memory                                                                                 ASPLOS’19, April 13–17, 2019, Providence, RI, USA
+
+
+
+[40] Abhishek Verma, Luis Pedrosa, Madhukar Korupolu, David Oppen-                 [44] Dongliang Xue, Chao Li, Linpeng Huang, Chentao Wu, and Tianyou Li.
+     heimer, Eric Tune, and John Wilkes. 2015. Large-scale cluster manage-              2018. Adaptive memory fusion: Towards transparent, agile integration
+     ment at Google with Borg. In Proceedings of the European Conference                of persistent memory. In Proceedings of the International Symposium
+     on Computer Systems.                                                               on High Performance Computer Architecture.
+[41] Haris Volos, Andres Jaan Tack, and Michael M. Swift. 2011.                    [45] Xiao Zhang, Eric Tune, Robert Hagmann, Rohit Jnagal, Vrigo Gokhale,
+     Mnemosyne: Lightweight persistent memory. In Proceedings of the                    and John Wilkes. 2013. CPI2 : CPU performance isolation for shared
+     International Conference on Architectural Support for Programming                  compute clusters. In Proceedings of the European Conference on Com-
+     Languages and Operating Systems.                                                   puter Systems.
+[42] Carl A. Waldspurger. 2002. Memory resource management in VMware               [46] Pin Zhou, Vivek Pandey, Jagadeesan Sundaresan, Anand Raghuraman,
+     ESX server. In Proceedings of the Symposium on Operating Systems                   Yuanyuan Zhou, and Sanjeev Kumar. 2004. Dynamic tracking of
+     Design and Implementation.                                                         page miss ratio curve for memory management. In Proceedings of
+[43] Paul R. Wilson, Scott F. Kaplan, and Yannis Smaragdakis. 1999. The                 the International Conference on Architectural Support for Programming
+     case for compressed caching in virtual memory systems. In Proceedings              Languages and Operating Systems.
+     of the USENIX Annual Technical Conference.
+
+
+
+
+                                                                             330
+

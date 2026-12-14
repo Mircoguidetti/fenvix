@@ -225,7 +225,7 @@ Secondi modi:
     Il "circa zero" di prima regge **solo** con la ricarica sovrapposta al calcolo (0% in tutti i casi, anche B200 e GPU
     non piena) oppure con ricarica che blocca ma GPU piena di KV e HBM da H100. Con ricarica che blocca, pause brevi
     (1-2 s), GPU non piena o B200 la ritenzione toglie **fino al 9-25%** del tempo-GPU (i massimi vengono dalle pause di
-    1,1-2 s; con le sole pause 2-30 s di R7001: fino al 6-18%).
+    1,1-2 s; con le sole pause 2-30 s di R7001 il massimo va da 0% a 19% secondo il caso).
   - (giro 3) **Controllo indipendente, misurato (RD002, testo intero RG003):** RD002 usa **lo stesso conto 1:1** come
     prezzo della HBM ("capacity-accounting price": 0,0176 GPU-s/s [RG003 riga 1417]) e lo misura a GPU satura: 0,023-0,030
     GPU-s/s, "bracketing this accounting price from above" [RG003 riga 1426]; cioè a GPU piena l'1:1 è **prudente a

@@ -1,0 +1,24 @@
+1) valore di 1 kW di crescita diviso bolletta per kW (70,32 EUR/kW/anno)
+   KV Flex 2 ore                          60.0 EUR/kW/anno = 0.85 x bolletta
+   KV Flex 4 ore                          90.0 EUR/kW/anno = 1.28 x bolletta
+   KV Flex 6 ore                         120.0 EUR/kW/anno = 1.71 x bolletta
+   FlexPlus con 40% sussidio (tetto)     187.5 EUR/kW/anno = 2.67 x bolletta
+   FlexPlus 312,5 EUR/kWh (tetto)        312.5 EUR/kW/anno = 4.44 x bolletta
+   FlexPlus 500 EUR/kWh (tetto)          500.0 EUR/kW/anno = 7.11 x bolletta
+   batteria equivalente phi 5%: 2.00 kWh per kW liberato -> 78 / 105 / 125 EUR/kW/anno (312,5 / 420 / 500 EUR/kWh) = 1.11-1.78 x bolletta
+   batteria equivalente phi 10%: 2.22 kWh per kW liberato -> 87 / 117 / 139 EUR/kW/anno (312,5 / 420 / 500 EUR/kWh) = 1.23-1.97 x bolletta
+   batteria equivalente phi 15%: 2.74 kWh per kW liberato -> 107 / 144 / 171 EUR/kW/anno (312,5 / 420 / 500 EUR/kWh) = 1.52-2.44 x bolletta
+
+2) fee tariffaria per hub 7,9 x 200 kW in funzione di phi (r = 0,856)
+   phi   3%: A formula   2,853 EUR/hub -> fee x500 0.36 M
+   phi   5%: A formula   4,755 EUR/hub -> fee x500 0.59 M | B simulazione   4,702 -> fee x500 0.59 M (x250 0.29) | EMS senza previsione x0.62: x500 0.36 M, x250 0.18 M | B/A 0.99
+   phi  10%: A formula   9,511 EUR/hub -> fee x500 1.19 M | B simulazione   8,485 -> fee x500 1.06 M (x250 0.53) | EMS senza previsione x0.62: x500 0.66 M, x250 0.33 M | B/A 0.89
+   phi  15%: A formula  14,266 EUR/hub -> fee x500 1.78 M | B simulazione  10,536 -> fee x500 1.32 M (x250 0.66) | EMS senza previsione x0.62: x500 0.82 M, x250 0.41 M | B/A 0.74
+   phi  20%: A formula  19,021 EUR/hub -> fee x500 2.38 M
+
+3) fee crescita (kW liberati x batteria equivalente), hub 7,9 x 200 kW
+   phi 5%:  67.4 kW liberati ->   5,282-  8,451 EUR/hub/anno; fee x500 0.66-1.06 M; x250 0.33-0.53 M; EMS senza previsione x0,62 (x250, basso) 0.20 M
+   phi 10%: 121.7 kW liberati ->  10,564- 16,902 EUR/hub/anno; fee x500 1.32-2.11 M; x250 0.66-1.06 M; EMS senza previsione x0,62 (x250, basso) 0.41 M
+   phi 15%: 147.9 kW liberati ->  15,846- 25,353 EUR/hub/anno; fee x500 1.98-3.17 M; x250 0.99-1.58 M; EMS senza previsione x0,62 (x250, basso) 0.61 M
+
+4) vecchi 10,8-28 M contro base tariffaria 0,60-1,06 M: 10.2-46.7 volte
