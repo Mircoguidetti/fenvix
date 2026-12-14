@@ -99,8 +99,8 @@ vecchio. Ogni data è un impegno: finire molto prima o molto dopo vuol dire che 
 | 5 | Testbench veri ($display, $finish, memorie da file, sottoinsieme di DPI) | riscv-tests e un benchmark sul SoC grande da riga di comando | piano B (4b) | 3 settimane | 8/4 - 28/4 | sezione 6 |
 | 6 | Prodotto da mostrare: riga di comando, azione CI, pagina con i numeri | un estraneo carica un design pubblico e ottiene risultato e tempo | piano B (4b) | 2 settimane | 29/4 - 12/5 | sezione 6 |
 
-**Totale: dal 21/12/2026 al 12/5/2027, circa 4,7 mesi** (20 settimane e 3 giorni). Con tutti i piani B più lunghi
-scritti nella sezione 4b: fino a 14 settimane in più (agosto 2027).
+**Totale: dal 21/12/2026 al 12/5/2027, circa 4,7 mesi** (20 settimane e 3 giorni). Caso peggiore, se in ogni fase
+serve il piano B più lungo della sezione 4b: 2 + 4 + 4 + 2 + 4 + 3 + 2 = 21 settimane in più, fine il 6/10/2027.
 
 **Soglia unica per 3a e fase 3** (rilievo della revisione eng v2: le due soglie vecchie non stavano insieme). Per il
 3× su lr10: tempo di calcolo + tempo di scambio ≤ 35,96 µs per ciclo RTL. Quindi
@@ -115,10 +115,25 @@ core × MHz per FPGA ≥ 4.025.000 / (35,96 − scambio misurato in µs) con l'e
 | 10 µs | 155.056 | 620 |
 | 14,68 µs | 189.160 | 757 |
 
-Con l'efficienza migliore del compilatore bastano 121-204 core. A 250 MHz servono quindi più core di Manticore com'è
-(398 per FPGA, limite di 1 URAM per core): il nostro motore tiene le istruzioni in tutta la memoria interna (42,6 MB
-per FPGA = 5,3 M istruzioni; lr10 ne chiede 4,0 M per FPGA con l'efficienza media). 474 core × 545 LUT (Manticore,
-app. A.7) = 258.330 LUT. La fase 2 dice quale riga vale; la fase 3 misura.
+Con l'efficienza migliore del compilatore bastano 121-204 core.
+
+**Vincolo di memoria** (rilievo del revisore esterno, giro 1). Con la struttura di Manticore ogni core usa 4 BRAM da
+36 Kb per i registri e 1 URAM da 288 Kb di scratchpad (arXiv 2301.09413, app. A.7); le istruzioni stanno nel resto
+della memoria interna (70,9 Mb BRAM + 270,0 Mb URAM, AMD). Più core = più calcolo ma meno spazio per le istruzioni.
+`lab/rtl-fpga/script/memoria_core.py` (rifatto in awk) cerca il numero di core migliore e dice quale **efficienza del
+compilatore** (cicli del core per istruzione x86 di Verilator) serve al massimo per il 3× su lr10:
+
+| Clock | Scambio 2 µs | Scambio 5 µs | Scambio 10 µs |
+|---|---|---|---|
+| 250 MHz (clk_main_a0) | ≤ 4,81 (363 core) | ≤ 4,61 (381 core) | ≤ 4,22 (417 core) |
+| 375 MHz (clock extra della shell) | ≤ 5,65 (284 core) | ≤ 5,47 (302 core) | ≤ 5,10 (336 core) |
+| 475 MHz | ≤ 6,10 (243 core) | ≤ 5,93 (259 core) | ≤ 5,59 (290 core) |
+
+Nei 9 benchmark di Manticore l'efficienza va da 1,71 a 166 (media geometrica 6,29); 5 su 9 stanno sotto 4,81 (vta
+2,27; mc 1,71; noc 4,14; mm 2,54; bc 3,42). È un risultato vicino all'obiettivo, non lontano: **il traguardo della
+fase 2 diventa "efficienza del compilatore ≤ 4,8 sui chip di prova"**; se esce fra 4,8 e 6,1 si usa un clock più
+alto (piano B fase 3-B2). La shell AWS offre clock extra fino a 450-500 MHz (guida "F2 Clock Recipes": clk_extra_a3
+500 MHz, clk_extra_b0 450 MHz); clk_main_a0 è fisso a 250 MHz.
 
 ## 4b. Se una fase non passa: il piano B
 
@@ -148,14 +163,18 @@ l'ultima voce.
   +2 settimane nel compilatore e nel runtime, 0 €.
 - B2: meno FPGA per test: f2.12xlarge (2 FPGA, 3,96 $/h): niente scambi tra socket; vale per i SoC che stanno in 2
   FPGA. Il modello della fase 2 rifà il conto a 0 €; una misura di 4 h costa 15,84 $ + disco, dentro la riserva.
+  +1 settimana.
 - B3: un'altra piattaforma con FPGA collegate in rete: l'Open Cloud Testbed (NSF) ha FPGA collegate a uno switch con
-  due link da 100 Gbit/s, aperte alla ricerca; per un uso commerciale va chiesto. +3-4 settimane per l'adattatore.
+  due link da 100 Gbit/s, aperte alla ricerca. Costo: 0 € se l'accesso viene concesso; per un uso commerciale va
+  chiesto, e se non viene concesso questo piano B non è disponibile. +3-4 settimane per l'adattatore.
 
 **Fase 3, il core non arriva alla soglia unica**
-- B1: core più piccolo e più core: la riga "2 µs" chiede 474 core a 250 MHz, 258.330 LUT. +1-2 settimane, dentro la
-  riserva (10 sintesi in più).
-- B2: clock nostro sopra i 250 MHz della shell (la shell lo permette con un clock generato da noi). +1 settimana.
-- B3: parte delle istruzioni nella HBM (460 GB/s per FPGA, AMD). +2 settimane.
+- B1: rifare il core per stare nel vincolo di memoria (tabella sopra): per esempio registri in LUT invece che in 4
+  BRAM per core, per liberare memoria per le istruzioni. +1-2 settimane, dentro la riserva (10 sintesi in più).
+- B2: core su un clock extra della shell, fino a 450-500 MHz (guida "F2 Clock Recipes"): l'efficienza ammessa sale da
+  4,81 a 5,65 (375 MHz). +1 settimana, dentro le sintesi della riserva.
+- B3: parte delle istruzioni nella HBM (460 GB/s per FPGA, AMD). +2 settimane, 5 sintesi da 12 h nella riserva
+  (48,38 $).
 
 **Fase 4, il numero vero sta sotto 3×**
 - B1: se è vicino (per esempio 2-3×) è già un buon risultato: si mostra così e si lavora sul compilatore (RepCut,
@@ -171,7 +190,8 @@ l'ultima voce.
 - B2: prima versione solo per test sintetizzabili, come Parendi. 0 settimane.
 
 **Fase 6, il servizio non regge un design sconosciuto o nessuno lo prova**
-- B1: demo con design pubblici preparati prima (PicoRV32, Rocket, BOOM), presentata da Mirko.
+- B1: demo con design pubblici preparati prima (PicoRV32, Rocket, BOOM), presentata da Mirko. +3 giorni, ore
+  dentro il tetto della fase 6.
 - B2: +2 settimane per i casi che falliscono, 10 h di f2.48xlarge dentro la riserva.
 
 ## 5. Tempi ricavati lavoro per lavoro
@@ -183,8 +203,7 @@ l'ultima voce.
 - Sintesi: AWS dichiara 30-90 minuti per gli esempi; per il nostro motore, che riempie la FPGA, il piano usa 6-12 ore
   (fase 3) e 8-16 ore (fase 4) per sintesi. Le sintesi girano in parallelo su più macchine: stesso costo, meno giorni.
 - Creazione dell'AFI: "can take hours" (guida AFI AWS): mezza giornata per ogni immagine nuova.
-- Il tempo di attesa della quota F2 non entra nelle date: la richiesta parte nella fase 1, 5 settimane prima del
-  passo 3a.
+- Il tempo di attesa della quota F2 non entra nelle date: la richiesta parte il 28/12, 31 giorni prima del passo 3a.
 
 **Fase 1, giorno per giorno (0 €, questa macchina, 4 core, 15 GB)**
 
@@ -217,8 +236,9 @@ supera la sua data di più del 20%, lo dico a Mirko subito, con il motivo.
 
 ## 6. Costi: tetto unico in euro, IVA compresa
 
-**Tetto proposto: 3.500 € IVA compresa per tutto il piano** (fasi 1-6 e tutti i piani B). [deciso da Claude, da
-rivedere: chiede il sì di Mirko]
+**Tetto proposto: 3.500 € IVA compresa per tutto il piano** (fasi 1-6 e tutti i piani B con un costo AWS), **solo
+nella regione us-east-1**: con le stesse ore, a Francoforte il conto sale a 3.947,69 € (revisore esterno, prezzi del
+listino ufficiale nel repo). [deciso da Claude, da rivedere: chiede il sì di Mirko]
 
 Conto (`lab/rtl-fpga/script/tetto_euro.py`, rifatto in `tetto_euro_awk.sh`, stesso risultato):
 
@@ -228,20 +248,20 @@ Conto (`lab/rtl-fpga/script/tetto_euro.py`, rifatto in `tetto_euro_awk.sh`, stes
 | Fase 4: 20 sintesi × 16 h; 60 h di r7i.8xlarge per il SoC grande; 45 h di f2.48xlarge | 425 h | 1.113,95 |
 | Fase 5: 60 h di f2.6xlarge, 8 h di f2.48xlarge | 68 h | 248,10 |
 | Fase 6: 15 h di f2.48xlarge, dominio 16 $ | 15 h | 254,17 |
-| Riserva per i piani B: prova GPU 20 h; 10 sintesi × 12 h; 30 h + 45 h di f2.6xlarge; 15 h + 10 h di f2.48xlarge | 240 h | 666,45 |
+| Riserva per i piani B: prova GPU 20 h; 4 h di f2.12xlarge; 10 + 5 sintesi × 12 h; 30 h + 45 h di f2.6xlarge; 15 h + 10 h di f2.48xlarge | 304 h | 733,10 |
 | S3: 50 GB per 12 mesi | - | 13,80 |
-| **Totale** | | **2.848,06 $** |
-| Con IVA 22% | | 3.474,64 $ |
-| **In euro (1,0820 $/€)** | | **3.211,31 €** |
+| **Totale** | | **2.914,71 $** |
+| Con IVA 22% | | 3.555,95 $ |
+| **In euro (1,0820 $/€)** | | **3.286,46 €** |
 
 Ogni ora di macchina comprende 300 GB di disco gp3 e un IPv4 pubblico. Le fasi 1 e 2 costano 0 €. Il tetto di
-3.500 € regge finché il cambio non scende sotto 0,993 $/€. I crediti AWS (100-200 $ per un account nuovo; 1.000-5.000
+3.500 € regge finché il cambio non scende sotto 1,016 $/€ (oggi 1,0820); se scende sotto, lo dico prima di spendere. I crediti AWS (100-200 $ per un account nuovo; 1.000-5.000
 $ con Activate) abbassano la spesa ma non l'IVA. Uno Spot di f2.48xlarge a Francoforte costa molto meno (1,98-2,72
 $/h secondo un sito di terzi): il prezzo si legge sul listino ufficiale con `describe-spot-price-history` quando c'è
 l'account, ed è un modo per spendere meno, non per superare il tetto.
 
 **Tetto per fase** (si ferma la fase quando ci arriva; la riserva si usa solo per i piani B, con il sì di Mirko):
-fase 3: 551,59 $; fase 4: 1.113,95 $; fase 5: 248,10 $; fase 6: 254,17 $; riserva: 666,45 $.
+fase 3: 551,59 $; fase 4: 1.113,95 $; fase 5: 248,10 $; fase 6: 254,17 $; riserva: 733,10 $.
 
 **Come il tetto diventa sicuro** (quattro protezioni):
 1. ogni macchina parte con lo spegnimento automatico dall'interno dopo le ore della sessione,
@@ -262,7 +282,8 @@ Creare account, chiavi, budget e chiedere la quota F2 chiede il sì di Mirko.
 2. **Efficienza del compilatore**: da 1,71 a 6,29 cicli per istruzione x86 nei benchmark di Manticore; si misura in
    fase 2, a 0 €.
 3. **Quota F2**: un account nuovo può avere 0 o pochi vCPU per le F2 (f2.48xlarge ne chiede 192). Si chiede nella
-   fase 1; piani B: un'altra regione, f2.12xlarge (48 vCPU), il supporto AWS.
+   fase 1; piani B: f2.12xlarge (48 vCPU), il supporto AWS, Spot in us-east-1. Un'altra regione solo se il conto del
+   tetto rifatto con i suoi prezzi resta sotto 3.500 €.
 4. **Testbench dei clienti** in C++/DPI: fase 5, piano B con lo scambio verso la CPU.
 5. **Concorrenza**: VeriFire (FPGA su AWS), FireSim gratuito, GEM su GPU (fino a 64× dichiarato da NVIDIA). Il nostro
    vantaggio da dimostrare: compilazione in minuti invece di ore e chip più grandi di una FPGA. In fase 4 il nostro
