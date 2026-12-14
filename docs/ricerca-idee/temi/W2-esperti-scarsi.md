@@ -19,13 +19,13 @@ RA005, RA006, RA007, RA008, RA009, RA013, RA017, RA018.
 
 **Giro 2 (risposta alla revisione) - lette per intero (14):** W3001 (Fatto 10/12, testo a frammenti per il paywall
 ma leggibile), W3005 (Comune di Napoli, DD 117/2024), W3008 (QN 10/12), W3009 (Fatto 11/12), W3010 (Fatto 13/12),
-W3011 (Ingenio 13/12), W3012 (ANSA 13/12), W3013 (Carlino Bologna 8/12), W3015 (Comune di Bologna, slide sulle
-sanatorie e statistiche 2013-2019), W3016 (Blumatica, prezzo), W3017 (brochure piattaforma SUE 2026), W3022 (Immodoc),
+W3011 (Ingenio 13/12), W3012 (ANSA 13/12), W3013 (Carlino Bologna 8/12), W3015 (Comune di Bologna, presentazione
+"Relazione Tecnica Integrata: principali ricadute sull'attività ordinaria", con statistiche 2013-2019), W3016 (Blumatica, prezzo), W3017 (brochure piattaforma SUE 2026), W3022 (Immodoc),
 W3027 (Ordine architetti Bologna - verbale con la Soprintendenza), W3032 (TEF-Health/Karolinska, servizio MDR).
 **Lette nelle parti che riguardano il tema (8):** W3003 (Smart Ingegnere, r.100-200), W3004 (LavoriPubblici, bozza
 119-bis, r.320-420), W3006 (Ediltecnico, r.337-501), W3018 (EconomyUp su Normo.ai), W3019 e W3020 (determine di
 Battifollo e Longi: premesse e importi), W3023 (CRIF RES, r.20-160), W3026 (OMI Rapporto residenziale 2026, 9.708
-righe: lette r.174-360, r.4480-4720, r.4790-4910). In parte anche W3031 (Charité, solo tariffe orarie).
+righe: lette r.174-360, r.4480-4720, r.4790-4910; nel giro 3 anche r.4895-4935, r.5735-5762). In parte anche W3031 (Charité, solo tariffe orarie).
 **Giro 3 (risposta alla revisione giro 2) - fonti RP, lette nelle parti indicate:** RP001 (ItaliaOggi, indagine
 "Valore Geometra 2026" della Cassa geometri), RP003 (Rete Professioni Tecniche Piemonte, vademecum RRE 2025,
 r.10-110, r.636-646, r.890-995), RP004 (stesso vademecum, edizione 2024, non letto oltre il titolo), RP006 (Carlino,
@@ -186,14 +186,22 @@ misurabile sulla fattura NB, ma vantaggio poco difendibile, concorrenti in campo
   W2026 r.187), e le bozze lo prevedono "in deroga ai requisiti sostanziali" (W3006 r.417).
 
 ### Dove sta il collo di bottiglia vero (prove)
-1. **Lo stato legittimo e l'archivio del Comune.** Bologna 2018: **15.919 accessi agli atti** contro 12.785 titoli
-   presentati (1,25 accessi per titolo); prima della digitalizzazione dell'archivio (958.266 pratiche) i tempi
-   arrivavano a 90 giorni, oltre i termini di legge, dopo a 10-15 giorni [fonte: W3015]. CRIF RES: per la RTI
+1. **Lo stato legittimo e l'archivio del Comune.** Bologna 2018: **15.919 accessi agli atti** contro **7.159 titoli**
+   (CILA 4.526 + SCIA 2.538 + PdC 95): **2,2 accessi per titolo** [fonte: W3015 r.81, r.90-111; `W2_giro2.out`]. (La
+   versione 2 usava 12.785, che è il totale di tutte le pratiche online, comprese agibilità, depositi sismici, pareri:
+   errore corretto. La somma delle righe fa 12.897, non 12.785.) La fonte è una presentazione del Comune sulle
+   **ricadute della RTI** sul suo lavoro: i tempi dell'accesso agli atti sono arrivati a 90 giorni, oltre i termini
+   di legge, "nel periodo immediatamente successivo a settembre 2017" (cioè dopo la regola dei notai, RJ003), e
+   sono scesi a 10-15 giorni dopo la digitalizzazione dell'archivio (958.266 pratiche) [fonte: W3015 r.48-80].
+   **È una prova che la RTI crea lavoro vero sull'archivio.** Dato nazionale, fonte diversa: i geometri dichiarano
+   1,29 milioni di pratiche l'anno, di cui il 53% (circa 686.000) con difficoltà nella ricostruzione dello stato
+   legittimo e 132.000 bloccate (indagine della Cassa geometri su quasi 13.000 iscritti, RP001 r.140, r.169;
+   **numeri di parte**, metodo non letto; controllo dei conti in `W2_giro2.out` e `_awk.out`). CRIF RES: per la RTI
    "almeno 40 giorni, considerando i tempi medi di attesa per ottenere l'accesso agli atti" [fonte: W3023 r.147].
    Immodoc: "l'accesso agli atti è la parte più lenta di tutto il lavoro" [fonte: W3022 r.225, venditore].
 2. **Gli enti del vincolo (Soprintendenza, paesaggio).** Bologna: autorizzazioni paesaggistiche da 0,7 a 7,2 per ogni
    permesso di costruire (2015-2019) [fonte: W3015; calcolo awk]: il passaggio dal vincolo è più frequente del
-   permesso. Soprintendenza di Bologna (agosto 2025): carenza di organico; "qualità spesso inadeguata delle pratiche"
+   permesso **in 4 anni su 5** (nel 2019, dati fino a settembre, 55 contro 76). Soprintendenza di Bologna (agosto 2025): carenza di organico; "qualità spesso inadeguata delle pratiche"
    → "lunghi tempi di verifica e la necessità di richiedere integrazioni"; elenco di errori di base (modulistica,
    analisi storica, precedenti negli archivi della Soprintendenza, procedura sbagliata); "qualora le integrazioni
    risultassero non esaustive, il progetto sarà respinto" [fonte: W3027]. Carenza di 6.000 persone al Ministero della
@@ -234,11 +242,17 @@ misurabile sulla fattura NB, ma vantaggio poco difendibile, concorrenti in campo
 ### Calcolo condoni (`W2_edilizia_v2.py` e `.awk`)
 Ore per pratica 2-8 = **ipotesi** (nessuna fonte). "Tutte riattivate" = **ipotesi** (nessun dato): il programma dà
 anche il valore per ogni 10% riattivato. Un quarto vincolate: dato di un giornale (W3001 r.224).
-- Bozza del 9/12 (6 mesi / 12 mesi): 6.600-37.300 persone a tempo pieno; bozza MIT (al 31/12/2028): 2.250-12.800;
-  **accordo del 13/12 (12/24 mesi): 1.700-9.800 persone** se tutte riattivate (170-980 per ogni 10%).
+- **Finestre contate tutte dallo stesso inizio** (1/1/2027, entrata in vigore della legge di bilancio: ipotesi)
+  fino all'ultima scadenza di ogni bozza (`W2_giro2.py`; l'awk conta i mesi dalle date): bozza del 9/12 (semplici
+  entro 31/10/2027, vincolate entro 30/4/2028): 4.100-23.200 persone a tempo pieno; bozza MIT (tutte entro il
+  31/12/2028): 1.900-10.700; **accordo del 13/12 (domande nel 2027, +12 mesi semplici, +24 complesse): 1.700-9.800
+  persone** se tutte riattivate (170-980 per ogni 10%). (La versione 2 contava le prime due bozze dalla scadenza
+  delle domande: 6.600-37.300 e 2.250-12.800.)
 - Secondo modo (awk, senza ipotesi sulle ore): velocità storica osservata a Bologna sul condono 1985 (56.000 domande,
-  90% chiuse in 13 anni = 3.877 l'anno, W3013 r.85). Con l'accordo del 13/12 servono 1,0-1,4 milioni di pratiche
-  l'anno = **258-366 volte** quella velocità. I due modi non danno la stessa unità (persone contro "uffici come
+  90% chiuse entro il 1998, W3013 r.85). Le domande si potevano presentare fino al 31/3/1986 senza maggiorazione e
+  fino al 30/6/1987 con maggiorazione (DL 264/1987 art. 1, RP024 r.20-25): da 11,5 a 13 anni di lavoro, cioè
+  3.877-4.383 domande l'anno. Con l'accordo del 13/12 servono 1,0-1,4 milioni di pratiche l'anno = **228-366
+  volte** quella velocità (`W2_giro2.out`). I due modi non danno la stessa unità (persone contro "uffici come
   Bologna"), ma dicono la stessa cosa: a mano non si fa, molte domande passeranno per silenzio.
 
 ---
@@ -249,20 +263,60 @@ anche il valore per ogni 10% riattivato. Un quarto vincolate: dato di un giornal
 passate, anche scansioni vecchie), li confronta con la planimetria catastale e il rilievo del tecnico, elenca le
 difformità e le tolleranze, e prepara il controllo della nuova pratica (completezza, vincoli, modulistica della
 Soprintendenza). Lo vendiamo a **tecnici e reti di tecnici che fanno verifiche di conformità e pratiche** (es. reti
-come Immodoc o CRIF RES). Firma il tecnico abilitato (RTI, asseverazione).
+come Immodoc o CRIF RES). Firma la RTI il tecnico; la dichiarazione di conformità urbanistica nell'atto è del
+venditore e il tecnico non può sostituirla (RJ002 r.32-38). Il tecnico assevera solo le **tolleranze costruttive**,
+con una dichiarazione allegata all'atto di trasferimento, quando ci sono (art. 34-bis c.3 DPR 380, dal DL 76/2020,
+citato in RP003 r.892-899 e RP007; testo di legge non scaricato da me).
+
+**La RTI è obbligatoria? (prove)**
+- **Per legge no.** L'atto deve indicare gli estremi del titolo edilizio, a pena di nullità (art. 46 DPR 380, RJ004
+  r.203); per le Sezioni Unite 8230/2019 il contratto è valido anche se la costruzione è difforme, se il titolo
+  indicato esiste ed è di quell'immobile (RJ001 r.290, r.301-302). La legge chiede la dichiarazione catastale del
+  venditore (RJ003 r.23-28). Ordine Ingegneri di Bologna: "Non esiste ... alcun obbligo normativo di redazione della
+  RTI" (RJ002 r.30-31); Rete Professioni Tecniche del Piemonte: "non vi è alcuna obbligatorietà", con richiamo a una
+  nota dell'Antitrust del 2019 (RP003 r.45-47, nota non letta).
+- **Come prassi dei notai sì, in alcuni territori.** Bologna: il Consiglio Notarile ha deciso che dal 1/9/2017 "tutti
+  gli atti" di trasferimento "dovranno essere preceduti" da una relazione tecnica (RJ003 r.43-45); il Comune di
+  Bologna ne misura le ricadute sull'archivio (W3015). Forlì-Cesena: RTI usata dal 2017, protocollo aggiornato nel
+  2026, ma per il Notariato "la decisione finale spetta alle parti" (RJ011 r.211, r.233). Un notaio sul Carlino
+  (2023): il protocollo del 2017 "prevede la richiesta, da parte del Notaio" della RTI (RP006 r.82; città non
+  indicata). Toscana: un solo studio tecnico di Firenze ("i notai si rifiutano di procedere", RJ012 r.64-67) e la
+  frase del venditore CRIF RES (W3023 r.67-72); **protocollo toscano non trovato**.
+- **Altrove: protocolli che la raccomandano, non la chiedono per tutti gli atti.** Piemonte: vademecum della Rete
+  delle Professioni Tecniche (2024, 2025) sulla "relazione di regolarità edilizia" per le compravendite, discusso con
+  il Comitato Notarile del Piemonte (RP003 r.10-110). Palermo: protocollo notai-geometri del 22/12/2018 che "favorisce"
+  una "Due Diligence Tecnica" (RP012). Nazionale: protocollo Consiglio Nazionale del Notariato - Geometri per una
+  "perizia tecnica facoltativa" (RP016). edilizia.com: in Emilia-Romagna "non esiste una regola generale che la renda
+  obbligatoria per ogni compravendita dell'intera Regione" (RP015 r.428-429).
+- Conclusione: **prassi provata nella provincia di Bologna; probabile ma non provata nel resto dell'Emilia-Romagna e
+  in Toscana; raccomandata, non richiesta, in Piemonte e a Palermo.**
 
 **Chi paga oggi e quanto (prove):**
-- Verifica di conformità urbanistica e catastale prima del rogito: CRIF RES da **450 € + IVA**, con accesso agli atti
-  **+200 € + IVA**, fasce fino a 1.600 € [fonte: W3023 r.44-45, r.85-86, r.151-157]; Immodoc **99 + 391 = 490 €**
-  [fonte: W3022 r.238], oltre 100 tecnici in rete [fonte: W3022 r.215].
-- CRIF RES: in Emilia-Romagna e Toscana la RTI "viene sempre richiesta dal notaio per tutti gli immobili oggetto di
-  compravendita" [fonte: W3023 r.67-72, frase del venditore]. Compravendite 2025: Emilia-Romagna 68.348, Toscana
-  51.566, Italia 766.757 [fonte: W3026 r.311, r.4537, r.4548].
-- Calcolo (`W2_edilizia_v2.py`): solo Emilia-Romagna e Toscana **54-78 M€/anno già spesi** (se la frase del venditore
-  è vera); tetto Italia se tutte le compravendite facessero la verifica: 345-690 M€/anno. Quota reale fuori da quelle
-  due regioni: **non verificata**. Secondo modo (awk, altra fonte): a Bologna 2,6 accessi agli atti per compravendita
-  → circa 2,0 milioni di accessi l'anno in Italia se valesse lo stesso rapporto: il lavoro sull'archivio è più largo
-  delle sole compravendite (anche progetti). Anni diversi (2018 e 2025): solo ordine di grandezza.
+- RTI con accesso agli atti, prezzi delle **reti**: CRIF RES 450 € + 200 € di accesso agli atti = **650 € + IVA** (i 450 €
+  da soli sono la "Relazione di conformità", che "differisce dalla RTI", W3023 r.44-45, r.62-66, r.82-86); Immodoc
+  99 + 391 = **490 € IVA inclusa** (circa 402 € netti), accesso agli atti compreso [fonte: W3022 r.38-39, r.238],
+  oltre 100 tecnici in rete [fonte: W3022 r.215]. Esclusi i diritti del Comune.
+- Prezzi di **studi singoli** (altra fonte): un architetto di Como, "verifica completa" con documenti dal Comune,
+  confronto col catasto e sopralluogo, 690 € + 4% di cassa = **717,60 €**, senza IVA (regime forfettario), diritti
+  del Comune a parte (RP019; un solo professionista, modulo online); studio di Firenze **800-2.000 €** (RJ012 r.132);
+  edilizia.com: "alcune centinaia di euro", oltre 1.000 se complessa (RP015 r.394).
+- Chi paga: a Bologna chi ha i diritti sull'immobile, cioè il venditore (RJ003 r.124-125); a Firenze ed Empoli il
+  venditore, a Pisa e Prato l'acquirente (RJ012 r.137).
+- Compravendite 2025: Emilia-Romagna 68.348, Toscana 51.566, Italia 766.757 [fonte: W3026 r.311, r.4537, r.4548];
+  provincia di Bologna 15.817 (comune 6.089 + resto 9.728, W3026 r.4903, r.5759; secondo modo con l'altra tabella:
+  6.089 + 2.780 + 6.949 = 15.818).
+- **Calcolo (`W2_giro2.py`, `.awk`).** È la spesa per il **servizio** del tecnico (il lavoro su cui userebbe il nostro
+  agente), **non** per un software:
+  - **pavimento provato** (provincia di Bologna, dove i notai la chiedono per tutti gli atti): **6,4-10,3 M€/anno**
+    ai prezzi delle reti IVA esclusa; 11,4-31,6 M€ ai prezzi degli studi singoli;
+  - **tetto Emilia-Romagna + Toscana** (se tutte le compravendite la facessero; quota reale **non verificata**):
+    **48-78 M€/anno** ai prezzi delle reti IVA esclusa; 86-240 M€ ai prezzi degli studi singoli (secondo modo,
+    altra fonte di prezzi: le reti sono la parte bassa);
+  - fuori da queste regioni: tetto 345-690 M€ della versione 2 **tolto** (usava 450 €, prezzo di un altro prodotto,
+    e 900 €, fascia "uffici fino a 600 mq").
+- Il numero "2,0 milioni di accessi agli atti in Italia" della versione 2 è **tolto**: estendeva all'Italia il
+  rapporto di Bologna, dove l'accesso agli atti è spinto dalla regola dei notai. Al suo posto il dato nazionale dei
+  geometri (sopra): circa 686.000 pratiche l'anno con difficoltà sullo stato legittimo (numero di parte).
 - Software per pratiche che i progettisti comprano: Blumatica "Pratiche Edilizie", modulo modelli unificati **99 € +
   IVA** [fonte: W3016]; Normo.ai (TeamSystem): **1,3 M€ di fatturato 2025 con quasi 1.500 contratti** (tutte le
   professioni, non solo edilizia) [fonte: W3018 r.91], cioè circa 870 € a contratto l'anno [deduzione].
