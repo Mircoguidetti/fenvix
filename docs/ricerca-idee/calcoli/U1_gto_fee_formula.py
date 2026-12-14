@@ -15,7 +15,7 @@ Due usi possibili dei kW tolti dal coordinamento (o l'uno o l'altro, NON sommati
      - prezzo pagato dai gestori per 1 kW di flessibilita' (2 ore): 60 EUR/kW/anno [U5007 r.29];
      - costo dell'alternativa per chi e' in lista: Liander FlexPlus, 300 kW in piu' chiedono una
        batteria da 600 kW / 2,4 MWh = 8 kWh per kW [U5008 r.29]; costo batteria 2,5-4,0 M EUR per
-       2 MW / 8 MWh = 312-500 EUR/kWh, O&M 2,5%/anno, vita 10 anni [U5006 r.2436-2440] ->
+       2 MW / 8 MWh = 312-500 EUR/kWh, O&M 2,5%/anno, vita 10 anni [U5006 r.2439-2440] ->
        annuo = investimento x (1/10 + 0,025); con sussidio fino al 40% [U5008 r.34] il minimo scende.
        NB: lordo; non toglie il canone mensile che Liander paga per la meta' ceduta (non pubblico).
 
