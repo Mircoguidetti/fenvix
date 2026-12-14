@@ -1,0 +1,256 @@
+URL: https://siliconangle.com/2026/10/14/ai-cloud-startup-modal-raises-750m-at-15-75b-valuation/
+Scaricata: 2026-12-14 10:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+AI cloud startup Modal raises $750M at $15.75B valuation - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 16:28 EDT / OCTOBER 14 2026
+INFRA
+AI cloud startup Modal raises $750M at $15.75B valuation
+by
+Maria Deutscher
+Modal Labs Inc., a provider of artificial intelligence infrastructure, today
+announced
+that it has raised $750 million in late-stage funding.
+Accel led the Series D round. It was joined by Kleiner Perkins and a half-dozen existing Modal investors. The company is now valued at $15.75 billion, more than triple what it was worth after its last funding round in May.
+The valuation bump reflects Modal’s rapid growth. The company says that its annualized revenue has more than tripled since the May round to over $1 billion.
+Nearly a third of Modal’s revenue comes from Sandboxes, a cloud service that provides hosted containers optimized for AI workloads. Developers can use the containers as model training environments. Additionally, the service lends itself to running AI agents and the code they generate.
+Modal says Sandboxes is capable of provisioning tens of thousands of containers per second. That scalability is made possible by a custom infrastructure management system, or scheduler. The scheduler parallelizes container provisioning requests across multiple servers to speed up processing. Modal says that it
+managed
+to run 1 million concurrent containers in a recent internal test.
+Sandboxes that host AI agents are sometimes connected to a second container, or sidecar, equipped with auxiliary software. For example, it might run a tool that detects and filters hallucinations. Modal says Sandboxes runs sidecars on the same physical server as the containers they support to reduce latency.
+Some agents require the ability to log into external applications. According to Modal, a Sandboxes feature called Secret Injection enables agents to use appliation login credentials without viewing them. That limited access protects credentials from rogue agents and cyberattacks.
+Modal offers Sandboxes alongside a cloud service optimized for AI training workloads. It enables developers to spin up graphics card clusters with relatively simple scripts. The chips in Modal’s clusters exchange data using RDMA, a network protocol that speeds up traffic by shortening the route through which packets travel.
+The company competes in the inference market with a service called Endpoints. It enables developers to deploy AI models on hosted infrastructure and make them available through an application infrastructure. If an enterprise doesn’t wish to build its own model, it can use a library of open-source algorithms provided by Model.
+The company’s services run on hardware that it rents from more than 20 cloud providers. If one of the clouds experiences technical issues, customer workloads can continue running on the others.
+Modal will invest a portion of its newly raised funding in product development. The company plans to launch services focused on reinforcement learning and post-training. Those are phases of the AI development workflow designed to improve the reasoning capabilities, safety and cost-efficiency of the AI being trained.
+Photo:
+Modal
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+SECURITY
+- BY
+DUNCAN RILEY
+.
+11 HOURS AGO
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+2 DAYS AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+3 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+Email
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

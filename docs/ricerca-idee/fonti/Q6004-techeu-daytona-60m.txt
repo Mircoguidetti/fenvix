@@ -1,0 +1,186 @@
+URL: https://tech.eu/2026/10/20/daytona-hits-1b-valuation-with-60m-series-b-for-ai-agent-cloud/
+Scaricata: 2026-12-14 10:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Daytona hits $1B valuation with $60M Series B for AI agent cloud - Tech.eu
+News
+News
+Videos
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Insights
+Tech.eu Insights
+Premium articles
+Reports
+Podcasts
+Funding Explorer
+NOTIFICATIONS
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+Search on Tech.eu...
+News
+News
+Videos
+Insights: Premium articles
+Funding Explorer
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Contact
+Pitch Your Startup
+Advertise
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+FUNDING
+EXPLORER
+Tech.eu Funding Explorer is a free and open platform built to help founders, investors, operators, researchers and ecosystem builders explore European tech funding data more easily.
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports.
+Tech.eu Reports stand out with their comprehensive content and in-depth research reports.
+Tech.eu Events connects the global tech and startup ecosystem through real conversations and meaningful connections at the Tech.eu Summit London.
+RECENT POSTS
+European tech weekly recap: More than 75 tech funding deals worth over €1.6B
+Building a women's health startup? First, convince your bank you're not an adult entertainment business
+PulpoSemi raises $10.5M to cut power-delivery losses in AI data centres by over 50%
+Europe’s next Tech Champions are here. Who will find, fund and buy from them?
+ChainCraft raises €158M, Black Forest Labs buys Mimic Robotics, and challenging an industry built on greenwashing
+Keep the pulse of the technology world with the Tech.eu Newsletter.
+Subscribe
+Dark Theme
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports. Browse popular Insights content.
+Europe’s tech funding cools in April as investors grow more selective
+Fewer deals, bigger bets: Europe’s venture market resets in Q1 2026
+Funding dips, but fundamentals hold: European tech raises €7.5B in March
+February funding rebounds to €7.8B as UK startups capture the lion’s share of European capital
+Cloover’s billion-dollar round headlines a fintech-heavy month led by Germany
+SaaS
+Daytona hits $1B valuation with $60M Series B for AI agent cloud
+Daytona has secured funding to expand its cloud infrastructure for AI agents, scale computing capacity and grow its international team as demand for autonomous AI systems increases.
+Tamara Djurickovic
+20 October 2026
+Share
+Facebook
+Twitter
+Linkedin
+Share
+Send email
+Copy link
+Daytona
+, a company
+developing cloud infrastructure for AI agents, has raised $60 million in a
+Series B funding round at a $1 billion valuation, bringing its total funding to
+$91 million. The round was led by
+FirstMark
+, with participation from Patrick
+Collison (Stripe), Adam D’Angelo (Quora), Brendan Foody (Mercor), Tobi Lütke
+(Shopify), Olivier Pomel (Datadog), Aravind Srinivas (Perplexity) and Eric Yuan
+(Zoom).
+Other investors included
+Alumni Ventures, Evergreen Fund, Okta Ventures, Qualcomm Ventures, Samsung Next
+and Torch Capital. Existing investors also increased their commitments, with
+Pace Capital doubling its investment, Upfront Ventures tripling and E2VC
+quadrupling theirs.
+Daytona develops cloud
+infrastructure that provides secure, isolated computing environments where AI
+agents can execute code, use software tools and perform tasks. Its platform
+enables AI developers and enterprises to train and evaluate models, as well as
+deploy and manage AI agents in production.
+As AI systems
+increasingly move beyond answering questions to performing tasks autonomously,
+companies face growing infrastructure demands. Running large numbers of agents
+simultaneously requires computing resources that can scale according to demand
+while maintaining security and isolation between individual agents.
+Daytona addresses these
+challenges by allowing companies to launch computing environments for AI agents
+through a single API. The platform supports Linux, Windows and macOS, with
+computing resources that can expand or contract depending on the requirements
+of each task. It also allows agents to pause, resume or explore different
+approaches without losing their progress.
+Ivan Burazin
+, co-founder
+and CEO of
+Daytona
+, highlighted the importance of secure infrastructure as
+companies deploy growing numbers of AI agents. He said:
+Companies are going to
+manage thousands of digital employees, and each one needs a safe place to fail.
+Daytona ensures one rule breaking agent doesn’t spill into company wide chaos.
+The company provides
+infrastructure to Anthropic, OpenAI, NVIDIA, Cursor and Cognition, while its
+customer base also includes Meta, Cohere, Mercor, Handshake, Surge AI,
+SambaNova, Postman, Bolt.new, n8n and Clay.
+Daytona reports growing
+adoption of its platform for AI training and evaluation, with customers
+including Snorkel and Trajectory using its infrastructure to reduce processing
+times. The company also reported a 25-fold increase in its revenue run rate between
+January and September.
+With the new funding,
+Daytona plans to expand its agent cloud platform beyond its initial sandbox
+product, scale its computing infrastructure and grow its international team,
+with recruitment planned across San Francisco, Croatia and Singapore.
+Daytona
+Write Comment
+Daytona hits $1B valuation with $60M Series B for AI agent cloud
+Comments
+Would you like to write the first comment?
+Login to post comments
+Follow the developments in the technology world. What would you like us to deliver to you?
+Weekly Newsletter
+Daily Newsletter
+Event Announcements
+Save my choices
+Your subscription registration has been successfully created.
+Next news
+NEXT
+EIT launches €40M funding call to help bring university deep tech research to market
+The European Institute of Innovation and…
+Cate Lawrence
+News
+News
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Advertise
+Pitch Your Startup
+Contact
+Events
+Cookie Settings
+Privacy Policy
+Terms & Conditions
+A
+webrazzi
+company
+A
+webrazzi
+company
+All Rights Reserved. © 2026
