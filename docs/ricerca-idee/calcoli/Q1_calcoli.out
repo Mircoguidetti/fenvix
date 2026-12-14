@@ -1,0 +1,19 @@
+A1. Risparmio di calcolo se TUTTO il job e' accelerato: 1 - 1/speedup
+   Comet 1.0 (Q1038): speedup 1.57 -> risparmio 36.3%
+   Gluten 1.6 (Q1038): speedup 1.63 -> risparmio 38.7%
+A2. Dataproc serverless: premium/standard = 1.483 -> serve speedup >= 1.483x per risparmiare
+A3. Add-on Lightning sui cluster: 0.0025 $/vCPU/h = 25% della tariffa di gestione (0.010)
+A4. spesa 1,000,000 $, copertura 50%, Comet 1.0 (Q1038): risparmio 181,529 $/anno, a noi 25% = 45,382 $
+A4. spesa 1,000,000 $, copertura 50%, Gluten 1.6 (Q1038): risparmio 193,252 $/anno, a noi 25% = 48,313 $
+A4. spesa 1,000,000 $, copertura 90%, Comet 1.0 (Q1038): risparmio 326,752 $/anno, a noi 25% = 81,688 $
+A4. spesa 1,000,000 $, copertura 90%, Gluten 1.6 (Q1038): risparmio 347,853 $/anno, a noi 25% = 86,963 $
+B1. Corios: l'Enterprise conviene sopra 2,500 carichi convertiti l'anno
+B2. Alchemist: totale flussi 30
+   perfetti: 10/30 = 33%
+   differenze dati: 9/30 = 30%
+   parziali: 5/30 = 17%
+   problemi: 6/30 = 20%
+B3. Flussi NON perfetti al primo colpo: 67%
+C1. Software prima: 22,352,000 $/anno; dopo: 13,669,955 $/anno; risparmio 8,682,045 $/anno
+C2. Sola MLC IBM dopo: 9,111,553 $/anno (66.7% del software)
+C3. 1% di MLC su questo cliente = 91,116 $/anno (IPOTESI di proporzionalita')

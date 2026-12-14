@@ -1,0 +1,12 @@
+A1. speedup 1.57 -> risparmio 36.3%
+A1. speedup 1.63 -> risparmio 38.7%
+A2. soglia speedup = 1.483
+A4. cop 0.5 speed 1.57 risparmio 181529 a noi 45382
+A4. cop 0.5 speed 1.63 risparmio 193252 a noi 48313
+A4. cop 0.9 speed 1.57 risparmio 326752 a noi 81688
+A4. cop 0.9 speed 1.63 risparmio 347853 a noi 86963
+B1. soglia carichi = 2500
+B2. totale 30, perfetti 33%, non perfetti 67%
+C1. prima 22352000 dopo 13669955 risparmio 8682045
+C2. MLC 9111553 quota 66.7%
+C3. 1% MLC = 91116
