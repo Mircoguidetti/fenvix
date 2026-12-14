@@ -1,0 +1,6 @@
+sudo: preserving the entire environment is not supported, '-E' is ignored
+[07:33:35] zswap enabled=N
+[07:33:35] swap attivo: /swapdisco file 4G 0B -1 
+[07:33:35] zswap enabled=N
+[07:48:46] nessun servizio avviato
+uscita 1
