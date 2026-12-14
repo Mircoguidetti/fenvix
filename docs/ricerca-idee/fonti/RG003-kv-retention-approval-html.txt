@@ -1,0 +1,2374 @@
+URL: https://arxiv.org/html/2608.30830v1
+Scaricata: 2026-12-14 02:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Adaptive KV Retention for LLM Agents at Human-Approval Timescales
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+2
+System-level characterization of human approval suspension
+Approval-gated workload.
+The cost of KV residency.
+3
+Method
+3.1
+Retention cost model
+Uncongested regime.
+Congested regime.
+3.2
+Calibrating the price vector
+3.3
+Host-memory congestion
+3.4
+Regime-aware controller
+4
+Evaluation
+4.1
+Experimental setup
+4.2
+End-to-end serving performance
+Retention policy matters.
+More retention does not necessarily improve serving.
+4.3
+Controller selection
+5
+Discussion
+Related work.
+Limitations.
+References
+A
+Residency-enforcement instrument
+Residency measurement and sweep range.
+Victim-exclusion patch.
+Choosing the active load.
+B
+Price-vector calibration
+α
+1
+\alpha_{1}
+: HBM holding cost.
+β
+2
+\beta_{2}
+: host-resume cost.
+β
+3
+\beta_{3}
+: recomputation cost.
+Full-context sensitivity.
+C
+Cross-platform ablation
+D
+Exact semantics of
+cpu_ttl
+(
+λ
+)
+(\lambda)
+E
+Extended related work
+MORI.
+Continuum.
+InferCept.
+Serverless keep-alive.
+F
+Extended evaluation
+F.1
+Serving configuration
+F.2
+Exact end-to-end measurements
+F.3
+Load-sweep replay
+G
+Compute resources
+Hardware.
+H
+Licenses for external assets
+License: arXiv.org perpetual non-exclusive license
+arXiv:2608.30830v1 [cs.OS] 31 Aug 2026
+Adaptive KV Retention for LLM Agents at Human-Approval Timescales
+Minseo Choi
+Affiliation:
+Johns Hopkins University
+Email:
+mchoi46@jhu.edu
+Ananya Joshi
+Affiliation:
+Johns Hopkins University
+Email:
+aajoshi@jhu.edu
+Abstract
+Unlike the seconds-scale tool-call pauses targeted by prior agent-serving systems, agentic LLM requests can be suspended for minutes or hours while waiting for human approval. We study how suspension and resumption affect GPU serving performance and develop a retention policy that balances active-serving capacity against future recomputation under uncertain approval waits. The central tension is severe because retaining suspended KV preserves fast resume but can consume enough GPU capacity to reduce active-serving goodput by 41%, while evicting it avoids that residency cost at the expense of nearly
+10
+×
+10\times
+higher resume latency when the request returns. We develop a tiered retention controller around
+GPU opportunity cost
+, which expresses the serving capacity consumed by preserving or reconstructing a suspended request’s KV state in a common GPU-time cost. Within host memory, the controller selects between indefinite retention and load-indexed expiration using calibration wait samples, without requiring per-request wait prediction. On human-scale approval workloads, our controller improves active-request goodput by 23–51% over the vLLM baselines, 22–29% over MORI, and 41–52% over Continuum.
+1
+Introduction
+Agentic LLM pipelines increasingly pause before consequential actions such as sending email, changing files, or running user commands. Coding assistants already wait for human approval when they request permission for such actions
+[
+2
+,
+14
+,
+5
+]
+, and orchestration frameworks expose human approval as an interrupt primitive
+[
+8
+,
+18
+]
+. Still, existing agent-serving systems, like MORI and Continuum, mainly study tool-call pauses on the scale of seconds
+[
+9
+,
+19
+]
+.
+1
+1
+1
+Continuum explicitly targets tool calls as short as
+≤
+2
+\leq 2
+s, and MORI’s coding-agent traces report median and 90% tool-call durations of 1.10 s and 2.03 s, respectively, while listing human approval as an example of a longer idle phase.
+Human approvals, however, can last minutes to hours. This longer idle regime creates a retain-or-release tradeoff similar to serverless keep-alive policies, which preserve idle functions to avoid cold starts while limiting their resource footprint
+[
+16
+,
+4
+]
+.
+A suspended request is not generating tokens, but retaining its key–value (KV) cache, the attention state computed for prior tokens, can still take resources away from active requests. Keeping the cache in GPU high-bandwidth memory (HBM) consumes serving capacity. Moving it to host dynamic random-access memory (DRAM) avoids that GPU holding cost but incurs transfer overhead, while discarding it eliminates the memory cost at the expense of recomputation when the request resumes. We summarize these tradeoffs as
+GPU opportunity cost
+: the active-serving capacity forgone to preserve or restore suspended KV state.
+At human-approval timescales, this tradeoff shifts substantially. Large-scale email data reports human-response latencies on the order of tens of minutes
+[
+6
+]
+, while human review of AI-agent-generated pull requests can extend to hours
+[
+20
+]
+. We therefore use 30 minutes as a reference wait scale for asynchronous approval, rather than as a fixed wait assumption. At this timescale, the resume
+latency
+becomes secondary (1s stall is 0.06% of the wait), while the
+GPU opportunity cost
+of retaining suspended state continues to accumulate throughout the wait.
+It then follows that there is no single best host-retention timer for all approval workloads. If we were to model this regime using memoryless waits, such as an exponential distribution, the elapsed time is uninformative and expiration only adds churn. For heterogeneous short- and long-waiting populations, age can help separate contexts likely to resume soon from those likely to remain suspended.
+Figure 1:
+Regime-aware retention controller. Held-out waits select host-retain (
+t
+2
+=
+∞
+t_{2}=\infty
+) or load-indexed expiration
+t
+2
+​
+(
+λ
+)
+t_{2}(\lambda)
+before serving; resume costs
+β
+2
+\beta_{2}
+from host or
+β
+3
+\beta_{3}
+after expiration (§
+3
+).
+Thus, our approach selects between indefinite host retention and load-indexed expiration using a calibration sample, then fixes the choice before the held-out serving run.
+Our contributions are:
+(i)
+we quantify the cost of suspended-KV residency, showing a 41% goodput loss from enforced residency and a roughly
+10
+×
+10\times
+resume latency increase after eviction;
+(ii)
+we formulate a regime-aware retention policy using GPU opportunity cost to choose among HBM, host DRAM, and recomputation without per-request wait prediction; and
+(iii)
+under host-memory pressure, our controller improves active-request goodput by 23–51% over the vLLM baselines, 22–29% over MORI, and 41–52% over Continuum.
+2
+System-level characterization of human approval suspension
+We first characterize the two quantities that determine the retention decision at an approval gate:
+(i)
+how much reusable KV state remains when the agent pauses, and
+(ii)
+how much active-serving capacity is lost by keeping that state resident.
+Approval-gated workload.
+To measure the state left behind at an approval gate, we construct approval-gated requests from
+τ
+2
+\tau^{2}
+-bench
+[
+3
+]
+, which records multi-turn interactions between tool-using agents, simulated users, and task environments. Its retail and airline policies require explicit user confirmation before state-changing database actions. From the 2,624 released retail and airline runs, we retain trajectories containing a tool the environment marks
+ToolType.WRITE
+(e.g., order and reservation changes, cancellations, and returns) and truncate each immediately before the first such call, yielding 2,161 approval-gated prefixes.
+The median suspended context contains 8.4K tokens: 5.4K shared system prefix and
+∼
+{\sim}
+3.0K private suffix. Prefix caching reuses the shared prefix
+[
+17
+]
+, so only the private suffix contributes per-request suspended state. Retaining this state is potentially valuable because 93--96% of gates are approved by the benchmark’s simulated user.
+2
+2
+2
+96.6% over rule-classifiable requests; a manual audit of 50 unclassified requests yields a blended estimate of 93–96%.
+The cost of KV residency.
+The remaining question is what it costs the serving system to preserve this state during an approval wait. We call suspended KV
+resident
+when its blocks remain allocated in HBM. In vLLM, suspended requests have no per-request residency guarantee: under memory pressure, their KV blocks may be
+evicted
+, allowing that memory to be reclaimed
+[
+7
+]
+.
+To characterize this behavior, we sweep
+N
+=
+25
+N=25
+to 72 suspended contexts, occupying 31–89% of the KV pool. Under 3 req/s of background load, which is the lowest rate at which eviction engages at all, residency falls from 100% at
+N
+=
+25
+N=25
+to 10–14% for
+N
+≥
+50
+N\geq 50
+(Table
+1
+). Because vLLM changes residency automatically under pressure, stock behavior cannot isolate the serving cost of residency.
+We therefore add victim exclusion to vLLM’s
+BlockPool
+and run a closed-loop experiment with 48 concurrent active clients, sufficient to saturate the node, while increasing the suspended set. Under saturation, capacity occupied by suspended KV appears directly as lost goodput. The patch is disabled for all unmodified-vLLM runs. Appendix
+A
+gives the residency measurement procedure, sweep selection, saturation test, and patch details.
+Figure
+2
+shows the tradeoff. Unmodified vLLM keeps active-request
+goodput
+, the rate of completed active requests, nearly flat by evicting most suspended KV, whereas enforced residency reduces goodput by 41% at
+N
+=
+72
+N=72
+. The cost instead appears at resume, where resident contexts have a time to first token (TTFT) of 66–75 ms, compared with 687–705 ms after eviction.
+Figure 2:
+Suspended-KV residency tradeoff.
+(a)
+Enforced residency reduces goodput by 41% at
+N
+=
+72
+N=72
+.
+(b)
+Eviction increases resume TTFT from 66–75 ms to 687–705 ms (
+∼
+10
+×
+\sim 10\times
+).
+3
+Method
+3.1
+Retention cost model
+Section
+2
+shows that retaining suspended KV trades active-serving capacity for faster resume. We place both costs on the same scale using
+GPU opportunity cost
+, measured in GPU-seconds. A suspended context can be kept in HBM, moved to host DRAM, or discarded and recomputed when the request resumes.
+For state
+j
+∈
+{
+1
+=
+GPU HBM
+,
+2
+=
+host DRAM
+,
+3
+=
+discard
+}
+j\in\{1=\text{GPU HBM},\,2=\text{host DRAM},\,3=\text{discard}\}
+, let
+α
+j
+\alpha_{j}
+denote its holding cost per second and
+β
+j
+\beta_{j}
+its one-time resume cost. If a request remains in state
+j
+j
+for
+ℓ
+\ell
+seconds, its cost is
+C
+j
+​
+(
+ℓ
+)
+=
+α
+j
+​
+ℓ
++
+β
+j
+.
+C_{j}(\ell)=\alpha_{j}\ell+\beta_{j}.
+(1)
+HBM incurs holding cost
+α
+1
+\alpha_{1}
+while resident and has
+β
+1
+=
+0
+\beta_{1}=0
+. A host-resident copy pays restore cost
+β
+2
+\beta_{2}
+at resume, while discarded state pays recomputation cost
+β
+3
+\beta_{3}
+.
+Uncongested regime.
+When host DRAM has spare capacity,
+α
+2
+=
+α
+3
+=
+0
+\alpha_{2}=\alpha_{3}=0
+: host DRAM consumes no direct GPU holding capacity, while discarded state occupies no serving memory.
+Congested regime.
+Once host DRAM becomes scarce, retaining a host copy imposes an opportunity cost on other suspended contexts. We capture this with a nonzero, load-dependent holding price
+α
+2
+​
+(
+λ
+)
+\alpha_{2}(\lambda)
+, where
+λ
+\lambda
+is the offered rate of suspended requests. Section
+3.3
+derives this price from
+λ
+\lambda
+and the finite host capacity.
+Thus, the cost model requires calibrating only three platform-specific coefficients: the HBM holding cost
+α
+1
+\alpha_{1}
+, host-resume cost
+β
+2
+\beta_{2}
+, and recomputation cost
+β
+3
+\beta_{3}
+. The remaining holding costs are either zero or derived from load.
+For the HBM tier, two reference points determine when continued GPU residency is no longer worthwhile. In the uncongested regime, host offload becomes cheaper than HBM retention at
+t
+1
+=
+β
+2
+α
+1
+,
+t
+∗
+=
+β
+3
+α
+1
+,
+t_{1}=\frac{\beta_{2}}{\alpha_{1}},\qquad t^{*}=\frac{\beta_{3}}{\alpha_{1}},
+(2)
+where
+t
+1
+t_{1}
+is the HBM–DRAM break-even and
+t
+∗
+t^{*}
+is the HBM–discard break-even. Host congestion is handled separately through the load-dependent DRAM–discard threshold
+t
+2
+​
+(
+λ
+)
+t_{2}(\lambda)
+in Section
+3.3
+.
+Figure
+3
+summarizes the resulting cost structure: platform calibration determines the HBM holding and resume costs, while host congestion introduces the load-dependent DRAM holding price
+α
+2
+​
+(
+λ
+)
+\alpha_{2}(\lambda)
+.
+Figure 3:
+GPU opportunity cost across HBM, host DRAM, and discard; congestion introduces
+α
+2
+​
+(
+λ
+)
+\alpha_{2}(\lambda)
+and the DRAM–discard threshold
+t
+2
+​
+(
+λ
+)
+t_{2}(\lambda)
+.
+3.2
+Calibrating the price vector
+The policy is calibrated to the serving platform rather than tied to fixed timing constants. We obtain the three opportunity-cost parameters from measurements of the state that is preserved or reconstructed at an approval gate:
+(i) HBM holding cost
+α
+1
+\alpha_{1}
+, derived from the fraction of the serving KV pool occupied by one suspended context and converted to node-level GPU-seconds;
+(ii) host-resume cost
+β
+2
+\beta_{2}
+, which captures GPU-side scheduling and synchronization overhead when restoring a host-resident copy, rather than DMA transfer time that can overlap GPU execution
+[
+13
+]
+; and
+(iii) recomputation cost
+β
+3
+\beta_{3}
+, measured by re-prefilling the request-specific suffix with the shared prefix already cached.
+These measurements produce the platform-specific price vector
+(
+α
+1
+,
+β
+2
+,
+β
+3
+)
+(\alpha_{1},\beta_{2},\beta_{3})
+used by the break-even rules above. Appendix
+B
+gives full measurement protocol; Appendix
+C
+repeats the calibration on H100 NVL, A100 SXM, and L40S, showing how the calibrated parameters vary across hardware.
+3.3
+Host-memory congestion
+Host DRAM has negligible GPU holding cost while capacity is available. Once the tier is full, admitting a new suspended context requires discarding an existing host-resident copy, which later incurs the recomputation cost
+β
+3
+\beta_{3}
+.
+Little’s law relates the average number of resident requests
+N
+N
+to the arrival rate
+λ
+\lambda
+and mean residence time
+W
+W
+:
+N
+=
+λ
+​
+W
+N=\lambda W
+[
+11
+]
+. Here, it lets us translate a human-approval residence timescale into the offered load at which the finite host tier becomes saturated.
+Let
+C
+2
+C_{2}
+denote the number of suspended contexts that fit in host DRAM and
+W
+ref
+W_{\rm ref}
+the reference residence scale. By Little’s law, host saturation occurs at
+λ
+crit
+=
+C
+2
+/
+W
+ref
+\lambda_{\mathrm{crit}}=C_{2}/W_{\rm ref}
+. Above this threshold, we use a mean-field congestion price. Excess arrivals occur at rate
+λ
+−
+λ
+crit
+\lambda-\lambda_{\mathrm{crit}}
+under the reference normalization, and each overflow incurs recomputation cost
+β
+3
+\beta_{3}
+. Amortizing this cost across the
+C
+2
+C_{2}
+occupied host slots gives
+α
+2
+​
+(
+λ
+)
+\displaystyle\alpha_{2}(\lambda)
+=
+max
+⁡
+(
+0
+,
+λ
+−
+λ
+crit
+)
+​
+β
+3
+C
+2
+,
+\displaystyle=\max(0,\lambda-\lambda_{\mathrm{crit}})\frac{\beta_{3}}{C_{2}},
+t
+2
+​
+(
+λ
+)
+\displaystyle\qquad t_{2}(\lambda)
+=
+{
+∞
+,
+λ
+≤
+λ
+crit
+,
+β
+3
+−
+β
+2
+α
+2
+​
+(
+λ
+)
+,
+λ
+>
+λ
+crit
+.
+\displaystyle=\begin{cases}\infty,&\lambda\leq\lambda_{\mathrm{crit}},\\[1.0pt]
+\dfrac{\beta_{3}-\beta_{2}}{\alpha_{2}(\lambda)},&\lambda>\lambda_{\mathrm{crit}}.\end{cases}
+(3)
+This yields a load-indexed host expiration policy,
+cpu_ttl
+(
+λ
+)
+(\lambda)
+, which discards host-resident KV after
+t
+2
+​
+(
+λ
+)
+t_{2}(\lambda)
+. Because the congestion price is a mean-field approximation rather than an exact occupancy model, we evaluate the resulting policy directly with finite-capacity replay in Appendix
+F.3
+.
+3.4
+Regime-aware controller
+The cost model yields a simple two-stage retention policy. When a request suspends, its KV state moves to host DRAM; the HBM–DRAM break-even
+t
+1
+≈
+1
+t_{1}\approx 1
+s is short enough that we offload at suspension. The remaining decision is how long to keep the host copy.
+A single host policy is not uniformly best across wait distributions.
+Host-retain
+keeps the DRAM copy until the request resumes, whereas
+cpu_ttl
+(
+λ
+)
+(\lambda)
+discards it after the load-dependent threshold
+t
+2
+​
+(
+λ
+)
+t_{2}(\lambda)
+. The latter can free scarce host capacity under heterogeneous long waits, but can also discard state that would have resumed soon.
+We therefore select the host policy from an independent calibration sample before serving. We replay the same calibration waits under both modes, compute their total GPU opportunity cost, and freeze the lower-cost branch for the held-out run. At runtime the controller requires only the offered load
+λ
+\lambda
+to evaluate
+t
+2
+​
+(
+λ
+)
+t_{2}(\lambda)
+.
+4
+Evaluation
+4.1
+Experimental setup
+All live measurements use Llama-3.1-70B (BF16, TP4) on
+4
+×
+4\times
+H100 NVL GPUs with vLLM and a 375–380 GB host-memory budget. We use live serving for end-to-end measurements and measured-cost replay for broader workload sweeps. Replay conditions contain 4,000 requests with Poisson arrivals at multiples of
+λ
+crit
+\lambda_{\mathrm{crit}}
+. We evaluate three human-scale wait families: a lognormal distribution (
+σ
+=
+1
+\sigma=1
+), an exponential distribution, and a mixture of short approvals (exponential, mean 60 s, weight 0.5) and long waits (lognormal,
+σ
+=
+0.7
+\sigma=0.7
+, mean 3,540 s). Each family is scaled to have mean wait
+W
+ref
+=
+1,800
+W_{\mathrm{ref}}=1{,}800
+s. All end-to-end systems receive identical traces, and controller selection uses an independent calibration sample disjoint from the held-out serving trace.
+Under our reference load normalization, host capacity is not binding below
+λ
+crit
+\lambda_{\mathrm{crit}}
+, so congestion-driven retention decisions are largely inactive. We therefore evaluate live serving at
+2
+​
+λ
+crit
+2\lambda_{\mathrm{crit}}
+, where the reference suspended load is twice the host-tier capacity (
+λ
+​
+W
+ref
+=
+2
+​
+C
+2
+\lambda W_{\rm ref}=2C_{2}
+), making retention decisions consequential. Appendix
+F.3
+evaluates the controller against fixed host timers over a range of
+0.5
+0.5
+–
+3
+×
+λ
+crit
+3\times\lambda_{\mathrm{crit}}
+.
+4.2
+End-to-end serving performance
+We first ask whether retention policy improves active-serving goodput. We compare our regime-aware controller with unmodified vLLM
+[
+7
+]
+, vLLM with host offload enabled, MORI
+[
+19
+]
+, and Continuum
+[
+9
+]
+.
+3
+3
+3
+MORI has no released implementation, so we evaluate its published policy through a port on vLLM. For Continuum, we use the first author’s public fork
+[
+10
+]
+, whose README states that it omits the paper’s pause-duration estimator.
+Figure
+4
+reports live measurements at
+2
+​
+λ
+crit
+2\lambda_{\mathrm{crit}}
+.
+Figure 4:
+End-to-end serving at
+2
+​
+λ
+crit
+2\lambda_{\mathrm{crit}}
+:
+(a)
+KV retained at resume,
+(b)
+active-request goodput, and
+(c)
+resume TTFT (p50; p95 whiskers).
+(d)
+Measured-coefficient replay of
+cpu_ttl
+(
+λ
+)
+(\lambda)
+gain over host-retain; positive favors expiration, with crossover at
+P
+⁡
+(
+W
+≤
+t
+∗
+)
+=
+0.39
+P(W\leq t^{*})=0.39
+. Appendix
+F
+gives exact values.
+†
+MORI policy port;
+‡
+Continuum implementation details in Appendix
+F.1
+.
+Retention policy matters.
+Unmodified vLLM retains only 0.4% and 0.3% of suspended KV at resume on the lognormal and mixture workloads, respectively. Enabling 380 GB of host offload raises retention to only 0.6% on both workloads, whereas our controller retains 38.1% and 17.6%. The difference is policy rather than capacity: under recency-based eviction
+[
+7
+]
+, contexts suspended for long human waits become natural eviction candidates. Our controller instead preserves suspended state selectively, yielding 23–51% higher active-request goodput than the two vLLM configurations and 41–52% higher goodput than Continuum.
+More retention does not necessarily improve serving.
+On the mixture workload, MORI retains more suspended KV than our controller (21.9% versus 17.6%) but achieves only 0.83 req/s versus 1.07 req/s, giving our controller 29% higher goodput. MORI places its host-tier boundary at available capacity
+[
+19
+]
+, whereas our controller can expire a host copy at
+t
+2
+​
+(
+λ
+)
+t_{2}(\lambda)
+once its retention cost exceeds the cost of recomputation. The result is the intended behavior of the pricing model: retain enough state to avoid unnecessary recomputation without sacrificing active-serving capacity merely to maximize KV retention.
+4.3
+Controller selection
+The end-to-end results show that neither retaining more KV nor expiring it aggressively is uniformly best. We therefore ask when
+cpu_ttl
+(
+λ
+)
+(\lambda)
+is preferable to host-retain. Using
+P
+⁡
+(
+W
+≤
+t
+∗
+)
+P(W\leq t^{*})
+to summarize the fraction of waits below the platform-calibrated break-even timescale, Figure
+4
+(d) shows the gain of
+cpu_ttl
+(
+λ
+)
+(\lambda)
+over host-retain at fixed load. Expiration hurts when few requests resume before
+t
+∗
+t^{*}
+, but becomes beneficial as the workload contains more short waits. The crossover occurs at
+P
+⁡
+(
+W
+≤
+t
+∗
+)
+=
+0.39
+P(W\leq t^{*})=0.39
+in this setup.
+5
+Discussion
+Related work.
+Prior paused-agent systems use request-level signals such as reload cost, predicted pause duration, idleness, or workflow position
+[
+1
+,
+9
+,
+19
+,
+15
+]
+. We instead target minute-to-hour approval waits and price retention by system load and finite host capacity; Appendix
+E
+gives a detailed comparison.
+Limitations.
+Our experiments use the configured offered load
+λ
+\lambda
+, so a production deployment would require online load estimation and periodic recalibration under changing approval-wait distributions. Approval outcomes are LLM-simulated and wait durations are synthetic, and we do not yet have a production trace showing how often deployments cross
+λ
+crit
+\lambda_{\mathrm{crit}}
+. MORI is evaluated through a policy port rather than its native serving stack. Our Continuum comparison uses the first author’s public scheduling fork, which omits the paper’s pause-duration estimator, and therefore does not constitute a full-system evaluation of Continuum. Our model-level measurements use a single model family. These results therefore establish a measurement-backed retention policy, rather than a complete production controller.
+Overall, human-approval suspension turns KV retention into a capacity-allocation problem: residency consumes active-serving capacity, while eviction slows resume. Our results show that platform-calibrated, load-aware retention can navigate this tradeoff without per-request wait prediction, outperforming vLLM and prior agent-serving baselines in active-request goodput.
+References
+[1]
+R. Abhyankar, Z. He, V. Srivatsa, H. Zhang, and Y. Zhang
+(2024)
+InferCept: efficient intercept support for augmented large language model inference
+.
+In
+Proceedings of the 41st International Conference on Machine Learning (ICML)
+,
+Note:
+arXiv:2402.01869
+Cited by:
+Appendix E
+,
+Table 4
+,
+§5
+.
+[2]
+Anthropic
+(2025)
+Claude code
+.
+Note:
+https://claude.com/product/claude-code
+Product page; accessed 2026-08-23
+Cited by:
+§1
+.
+[3]
+V. Barres, H. Dong, S. Ray, X. Si, and K. Narasimhan
+(2025)
+τ
+2
+\tau^{2}
+-bench: evaluating conversational agents in a dual-control environment
+.
+Note:
+arXiv:2506.07982
+External Links:
+2506.07982
+Cited by:
+Appendix H
+,
+§2
+.
+[4]
+A. Fuerst and P. Sharma
+(2021)
+FaasCache: keeping serverless computing alive with greedy-dual caching
+.
+In
+Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)
+,
+pp. 386–400
+.
+Cited by:
+Appendix E
+,
+§1
+.
+[5]
+GitHub
+(2026)
+Configuring github copilot cli
+.
+Note:
+https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/configure-copilot-cli
+Accessed 2026-08-27
+Cited by:
+§1
+.
+[6]
+F. Kooti, L. M. Aiello, M. Grbovic, K. Lerman, and A. Mantrach
+(2015)
+Evolution of conversations in the age of email overload
+.
+In
+Proceedings of the 24th International Conference on World Wide Web
+,
+Cited by:
+§1
+.
+[7]
+W. Kwon, Z. Li, S. Zhuang, Y. Sheng, L. Zheng, C. H. Yu, J. E. Gonzalez, H. Zhang, and I. Stoica
+(2023)
+Efficient memory management for large language model serving with PagedAttention
+.
+In
+Proceedings of the 29th ACM Symposium on Operating Systems Principles (SOSP)
+,
+pp. 611–626
+.
+Cited by:
+Table 4
+,
+Appendix H
+,
+§2
+,
+§4.2
+,
+§4.2
+.
+[8]
+LangChain
+(2026)
+Interrupts
+.
+Note:
+https://docs.langchain.com/oss/python/langgraph/interrupts
+LangGraph documentation; accessed 2026-08-23
+Cited by:
+§1
+.
+[9]
+H. Li, R. He, Q. Mang, Q. Zhang, H. Mao, X. Chen, H. Zhou, A. Cheung, J. Gonzalez, and I. Stoica
+(2025)
+Continuum: efficient and robust multi-turn LLM agent scheduling with KV cache time-to-live
+.
+Note:
+arXiv:2511.02230
+External Links:
+2511.02230
+Cited by:
+Appendix E
+,
+Table 4
+,
+Appendix H
+,
+§1
+,
+§4.2
+,
+§5
+.
+[10]
+H. Li
+(2026)
+VLLM with continuum scheduling
+.
+Note:
+https://github.com/Hanchenli/vllm-continuum
+Commit 316a587, accessed August 2026
+Cited by:
+§F.1
+,
+Appendix H
+,
+footnote 3
+.
+[11]
+J. D. C. Little
+(1961)
+A proof for the queuing formula:
+L
+=
+λ
+​
+W
+L=\lambda W
+.
+Operations Research
+9
+(
+3
+),
+pp. 383–387
+.
+Cited by:
+§3.3
+.
+[12]
+M. Luo, X. Shi, C. Cai, T. Zhang, J. Wong, Y. Wang, C. Wang, Y. Huang, Z. Chen, J. E. Gonzalez, and I. Stoica
+(2025)
+Autellix: an efficient serving engine for LLM agents as general programs
+.
+Note:
+arXiv:2502.13965
+External Links:
+2502.13965
+Cited by:
+Table 4
+.
+[13]
+NVIDIA Corporation
+(2026)
+CUDA Programming Guide
+.
+Note:
+Accessed: 2026-08-29
+External Links:
+Link
+Cited by:
+§3.2
+.
+[14]
+OpenAI
+(2026)
+Introducing the codex app
+.
+Note:
+https://openai.com/index/introducing-the-codex-app/
+Accessed 2026-08-27
+Cited by:
+§1
+.
+[15]
+Z. Pan, A. Patel, Z. Hu, Y. Shen, Y. Guan, W. Li, L. Qin, Y. Wang, and Y. Ding
+(2025)
+KVFlow: efficient prefix caching for accelerating LLM-based multi-agent workflows
+.
+Note:
+arXiv:2507.07400
+External Links:
+2507.07400
+Cited by:
+Table 4
+,
+§5
+.
+[16]
+M. Shahrad, R. Fonseca, Í. Goiri, G. Chaudhry, P. Batum, J. Cooke, E. Laureano, C. Tresness, M. Russinovich, and R. Bianchini
+(2020)
+Serverless in the wild: characterizing and optimizing the serverless workload at a large cloud provider
+.
+In
+2020 USENIX Annual Technical Conference (USENIX ATC 20)
+,
+pp. 205–218
+.
+Cited by:
+Appendix E
+,
+§1
+.
+[17]
+vLLM Project
+(2026)
+Automatic Prefix Caching
+.
+Note:
+https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/
+Accessed: 2026-08-29
+Cited by:
+§2
+.
+[18]
+Q. Wu, G. Bansal, J. Zhang, Y. Wu, B. Li, E. Zhu, L. Jiang, X. Zhang, S. Zhang, J. Liu, A. H. Awadallah, R. W. White, D. Burger, and C. Wang
+(2024)
+AutoGen: enabling next-gen llm applications via multi-agent conversation
+.
+In
+Conference on Language Modeling (COLM)
+,
+Cited by:
+§1
+.
+[19]
+T. Xia, H. Li, Z. Li, X. Chen, H. Kang, Y. Qiao, Y. Xu, and I. Stoica
+(2026)
+Idleness is relative: exploiting tool-call idle windows for offloading in agentic systems with MORI
+.
+Note:
+arXiv:2606.00866
+External Links:
+2606.00866
+Cited by:
+Appendix E
+,
+Table 4
+,
+Appendix H
+,
+§1
+,
+§4.2
+,
+§4.2
+,
+§5
+.
+[20]
+H. Yu, L. Liu, X. Jiang, Y. Jia, S. Wang, P. Qian, and Y. Chen
+(2026)
+Habituation at the gate: rising approval and declining scrutiny in human review of ai agent code
+.
+arXiv preprint arXiv:2606.22721
+.
+Cited by:
+§1
+.
+Appendix A
+Residency-enforcement instrument
+Table 1:
+Realized HBM residency of
+N
+N
+suspended Llama-3.1-70B contexts
+under 3 req/s background load (TP4,
+4
+×
+4\times
+H100 NVL).
+Residency (%)
+N
+=
+25
+N{=}25
+N
+=
+50
+N{=}50
+N
+=
+65
+N{=}65
+N
+=
+72
+N{=}72
+unmodified vLLM
+100
+10–14
+enforced residency
+100
+100
+98
+93
+Residency measurement and sweep range.
+Each entry in Table
+1
+is the fraction of suspended contexts whose KV state remains in HBM when the request resumes. We determine residency from resume TTFT, using per-context resident and evicted reference measurements, rather than from internal engine counters.
+We choose
+N
+=
+{
+25
+,
+50
+,
+65
+,
+72
+}
+N=\{25,50,65,72\}
+to span the usable KV-capacity range. A full gate context occupies 2.75 GB, so these points correspond to approximately 31%, 62%, 80%, and 89% of the measured 680,768-token KV pool.
+N
+=
+25
+N=25
+provides an uncontended anchor where unmodified vLLM retains all contexts, while
+N
+=
+72
+N=72
+is near the largest suspended set that still leaves capacity for active requests. Around
+N
+≈
+81
+N\approx 81
+, suspended state alone fills the pool. We use 3 req/s of background load because it is the lowest tested rate at which eviction becomes visible; at 1.5 req/s, both arms retain 97–100% suspended contexts across the sweep.
+Under pressure, unmodified vLLM residency drops to 10–14%, whereas victim exclusion maintains 93–100% residency. The small shortfall at
+N
+=
+72
+N=72
+reflects admission throttling as free KV capacity approaches zero, rather than eviction of pinned contexts.
+Victim-exclusion patch.
+To vary residency independently of memory pressure, we modify vLLM’s
+BlockPool
+so that selected suspended contexts cannot be chosen as eviction victims. Pinning removes their blocks from the doubly linked LRU free queue in
+O
+⁡
+(
+1
+)
+O(1)
+time, and unpinning returns them to the eviction tail. Pinned blocks therefore remain unavailable to active requests, allowing their capacity cost to appear naturally through the serving scheduler. The patch is disabled for all unmodified-vLLM runs, and a regression run confirms equivalence with the stock engine when victim exclusion is disabled.
+Choosing the active load.
+The closed-loop experiment must operate near saturation; otherwise, KV held by suspended requests can consume unused headroom without reducing measured goodput. We therefore sweep the number of concurrent active clients
+C
+C
+at
+N
+=
+0
+N=0
+before fixing the load used in Figure
+2
+. Each point uses a 90 s window, 64-token completions, and the same active-request prompt pool. Table
+2
+reports this sweep.
+Table 2:
+Concurrency sweep used to select the closed-loop operating point.
+C
+C
+goodput (req/s)
+TTFT p50 (s)
+TTFT p95 (s)
+8
+1.70
+0.68
+1.8
+16
+2.01
+0.85
+2.5
+32
+2.27
+1.11
+14.8
+48
+2.42
+1.67
+28.1
+64
+2.32
+2.31
+39.4
+Goodput peaks at
+C
+=
+48
+C=48
+and declines at
+C
+=
+64
+C=64
+while tail latency continues to increase, indicating that the node has entered the saturated regime. We therefore fix
+C
+=
+48
+C=48
+for the residency-cost sweep in Figure
+2
+. At this operating point, KV capacity withheld by suspended contexts competes directly with active requests and can therefore be measured as lost goodput.
+Appendix B
+Price-vector calibration
+We calibrate the price vector on Llama-3.1-70B (bf16, TP4) running on
+4
+×
+4\times
+H100 NVL GPUs, using an exclusive server with no background load. Per-token KV occupies
+80
+×
+8
+×
+128
+×
+2
+×
+2
+=
+327,680
+80\times 8\times 128\times 2\times 2=327{,}680
+bytes, so the median 3.0K-token private suffix occupies 0.98 GB, compared with 2.75 GB for the full 8.4K-token gate context.
+α
+1
+\alpha_{1}
+: HBM holding cost.
+α
+1
+\alpha_{1}
+is a capacity-accounting price rather than a timing measurement. The median suffix occupies
+3,000
+/
+680,768
+3{,}000/680{,}768
+of the measured TP4 KV pool. Charging this fraction across four GPU ranks gives
+α
+1
+=
+4
+×
+3,000
+680,768
+=
+0.0176
+​
+GPU-s/s
+.
+\alpha_{1}=4\times\frac{3{,}000}{680{,}768}=0.0176\ \text{GPU-s/s}.
+The end-to-end engine reports a 667,632-token KV pool, 1.9% below the calibration run. Independently, the closed-loop experiment in Section
+2
+gives an empirical slope of
+0.023
+0.023
+–
+0.030
+0.030
+GPU-s/s, bracketing this accounting price from above.
+β
+2
+\beta_{2}
+: host-resume cost.
+We benchmark the larger 2.75 GB full-context payload to upper-bound transfer interference, although the state attributable to one suspended request is the 0.98 GB private suffix. Copies use page-locked host memory and
+torch.Tensor.copy_(non_blocking=True)
+, with synchronization before and after each measurement. Across 10 repetitions, median device-to-host and host-to-device times are 0.0480 s (57.3 GB/s) and 0.0478 s (57.5 GB/s), respectively.
+Because these transfers are DMA-driven, transfer wall time is not charged one-for-one as GPU opportunity cost. We assign
+β
+2
+=
+0.02
+\beta_{2}=0.02
+GPU-s as a conservative allowance for GPU-side scheduling and synchronization overhead. Setting this allowance to zero changes
+β
+3
+−
+β
+2
+\beta_{3}-\beta_{2}
+by about 1%; charging the full 0.0478 s H2D interval across all four GPUs (
+0.19
+0.19
+GPU-s) changes it by under 10%.
+β
+3
+\beta_{3}
+: recomputation cost.
+We measure suffix re-prefill through the serving API. For 30 gate prompts sampled with a fixed seed (lengths
+≤
+32
+\leq 32
+K), we reset the prefix cache, warm the shared system prefix, and then issue the full gate prompt with no competing traffic. Each prompt is repeated three times (90 measurements). With the shared prefix cached, the median suffix-resume TTFT is 0.479 s and a cold full-context run takes 1.366 s.
+Because TTFT is measured client-side, it also includes API and tokenization overhead. We therefore use it as a conservative end-to-end charge rather than a pure GPU timing measurement. Charging the observed 0.479 s interval across four TP ranks gives
+β
+3
+=
+0.479
+×
+4
+=
+1.91
+​
+GPU-s
+.
+\beta_{3}=0.479\times 4=1.91\ \text{GPU-s}.
+Full-context sensitivity.
+The main HBM price charges only the private suffix because the shared prefix is reused. Charging the full 8.4K-token context instead gives
+α
+1
+full
+=
+0.0494
+\alpha_{1}^{\mathrm{full}}=0.0494
+GPU-s/s; we use this only as a sensitivity bound.
+Appendix C
+Cross-platform ablation
+To test whether the calibration recipe transfers across hardware, we repeat the measurements from Appendix
+B
+on H100 NVL, A100 SXM, and L40S platforms, then replay the controller using each platform’s own calibrated price vector. All experiments use Llama-3.1-70B in bf16 with TP4.
+For each platform, we measure host-to-device bandwidth, suffix re-prefill cost
+β
+3
+\beta_{3}
+, and KV-pool capacity, then derive
+α
+1
+\alpha_{1}
+,
+t
+1
+t_{1}
+, and
+t
+∗
+t^{*}
+using the same procedure as in Appendix
+B
+. We replay host-retain and
+cpu_ttl
+(
+λ
+)
+(\lambda)
+at
+2
+​
+λ
+crit
+2\lambda_{\mathrm{crit}}
+using the same wait families and a fixed host-tier capacity of
+C
+2
+=
+425
+C_{2}=425
+.
+Table 3:
+Cross-platform calibration and replay at
+2
+​
+λ
+crit
+2\lambda_{\mathrm{crit}}
+. Each platform uses its own measured price vector and derived break-even times. The replay columns report the relative cost of
+cpu_ttl
+(
+λ
+)
+(\lambda)
+versus host-retain; negative values favor expiration.
+measured
+derived
+replay: TTL vs. retain
+Platform
+PCIe
+GB/s
+β
+3
+\beta_{3}
+GPU-s
+KV pool
+tokens
+HBM
+GB
+α
+1
+\alpha_{1}
+GPU-s/s
+t
+1
+t_{1}
+s
+t
+∗
+t^{*}
+s
+lognormal
+exponential
+mixture
+crossover
+P
+⁡
+(
+W
+≤
+t
+∗
+)
+P(W\leq t^{*})
+H100 NVL (Gen5)
+57.5
+1.91
+680,768
+4
+×
+\times
+94
+0.0176
+1.13
+109
++
+8.7
+%
++8.7\%
++
+12.9
+%
++12.9\%
+−
+3.1
+%
+-3.1\%
+0.39
+A100 SXM (Gen4)
+26.2
+2.61
+516,976
+4
+×
+\times
+80
+0.0232
+0.86
+112
++
+8.8
+%
++8.8\%
++
+14.0
+%
++14.0\%
+−
+3.1
+%
+-3.1\%
+0.39
+L40S (Gen4)
+∗
+27.0
+5.14
+101,504
+4
+×
+\times
+48
+0.118
+0.17
+43.5
++
+9.1
+%
++9.1\%
++
+15.0
+%
++15.0\%
+−
+3.1
+%
+-3.1\%
+0.23
+∗
+On L40S, compute becomes limiting before KV capacity over part of the measured range; the reported
+α
+1
+\alpha_{1}
+therefore corresponds to the KV-bound regime. We hold
+C
+2
+=
+425
+C_{2}=425
+fixed across platforms to isolate GPU platform effects.
+The calibrated constants vary substantially across platforms:
+α
+1
+\alpha_{1}
+changes by nearly
+7
+×
+7\times
+, while
+t
+∗
+t^{*}
+ranges from 43.5 s to 112 s. Despite these shifts, the policy ordering is unchanged: host-retain remains preferred for the lognormal and exponential waits, while
+cpu_ttl
+(
+λ
+)
+(\lambda)
+remains preferred for the mixture. The result suggests that the calibration procedure transfers across platforms, while the resulting thresholds themselves should be re-measured rather than reused across hardware.
+Appendix D
+Exact semantics of
+cpu_ttl
+(
+λ
+)
+(\lambda)
+The main text uses
+W
+ref
+=
+1,800
+W_{\rm ref}=1{,}800
+s to define
+λ
+crit
+=
+C
+2
+/
+W
+ref
+\lambda_{\mathrm{crit}}=C_{2}/W_{\rm ref}
+, and every evaluated wait family is scaled to mean
+W
+ref
+W_{\rm ref}
+so that "
+2
+​
+λ
+crit
+2\lambda_{\mathrm{crit}}
+" denotes the same load for all three. For a wait distribution
+W
+W
+, host-retain has mean DRAM occupancy
+λ
+​
+𝔼
+​
+[
+W
+]
+\lambda\mathbb{E}[W]
+, while a TTL policy has occupancy
+λ
+​
+𝔼
+​
+[
+min
+⁡
+(
+W
+,
+t
+2
+)
+]
+\lambda\mathbb{E}[\min(W,t_{2})]
+. Replay enforces the finite
+C
+2
+C_{2}
+host slots directly using the sampled waits.
+The TTL decision is one-shot. On suspension, a context moves to host DRAM and receives
+t
+2
+​
+(
+λ
+)
+t_{2}(\lambda)
+. If the request has not resumed when the timer fires, the host copy is discarded and the request is not subsequently re-scored from elapsed wait. In our experiments,
+λ
+\lambda
+is the configured offered rate for the condition.
+Host capacity is enforced at admission. In replay, a suspended context that arrives when a host slot is available is admitted; one that finds the tier full is not admitted and recomputes at resume, and residents are never displaced. In the live controller the tier admits every new context and evicts by priority: blocks whose timer has expired, then transient blocks of active requests, then least-recently-used suspended blocks. Both rules are identical under host-retain and
+cpu_ttl
+(
+λ
+)
+(\lambda)
+.
+The two branches differ only in proactive expiration:
+cpu_ttl
+(
+λ
+)
+(\lambda)
+may discard a resident context when its
+t
+2
+​
+(
+λ
+)
+t_{2}(\lambda)
+timer fires, while host-retain does not. TTL expiration can therefore free host capacity before a later arrival would otherwise trigger replacement.
+Appendix E
+Extended related work
+Table 4:
+Retention signals in prior systems. Prior agent-serving policies primarily use request-level signals, whereas ours indexes retention on system load.
+†
+Autellix names human input as an interrupt type but scopes it out of serving.
+System
+Idle source
+Design scale
+Retention signal
+vLLM
+[
+7
+]
+memory pressure
+–
+recency (LRU)
+InferCept
+[
+1
+]
+tool call
+seconds
+reload cost
+Autellix
+[
+12
+]
+tool call, human
+†
+seconds
+none
+KVFlow
+[
+15
+]
+tool call
+seconds
+workflow position
+MORI
+[
+19
+]
+tool call
+seconds
+idleness rank
+Continuum
+[
+9
+]
+tool call
+≤
+2
+\leq 2
+s
+predicted duration
+cpu_ttl
+(
+λ
+)
+(\lambda)
+(ours)
+approval gate
+minutes–hours
+system load
+λ
+\lambda
+MORI.
+MORI uses the same broad placement choices (GPU, host memory, and recomputation) but ranks requests using relative idleness over a short history window
+[
+19
+]
+. In our 2,161 approval-gated trajectories, the p5–p95 spread of this statistic contracts from 0.359 at tool-call-scale waits to 0.018 at half-hour waits. This motivates using system pressure rather than request-level idleness as the control signal at human-approval timescales.
+Continuum.
+Continuum indexes retention on a predicted pause-duration bound
+[
+9
+]
+. Its published system primarily targets seconds-scale tool calls. We evaluate its implementation under the same human-scale wait workloads used in our end-to-end experiments.
+InferCept.
+InferCept chooses among preserving, swapping, and recomputing intercepted KV using expected GPU-memory waste
+[
+1
+]
+. Its measurements target seconds-scale interceptions. At longer waits, continuous GPU retention becomes increasingly expensive, leaving the additional question studied here: when a finite host tier should itself release suspended state under load.
+Serverless keep-alive.
+Serverless systems face a related retain-or-release decision, using per-function idle-time distributions or reuse value to choose container keep-alive behavior
+[
+16
+,
+4
+]
+. Our setting instead prices retention against shared accelerator and host-memory capacity.
+Appendix F
+Extended evaluation
+F.1
+Serving configuration
+All requests use greedy decoding (
+temperature=0
+). A gate request generates one token at suspension and eight tokens at resume. Each of the
+C
+=
+48
+C=48
+closed-loop active clients draws a prompt uniformly from a 1,160-prompt background pool and generates 64 tokens per request. Gate contexts are drawn from a disjoint 1,000-prompt pool.
+For the vLLM-based systems, we use vLLM v0.27.1 with
+–tensor-parallel-size
+4,
+–max-model-len
+32768, and
+–gpu-memory-utilization
+0.92. The host tier uses
+OffloadingConnector
+with
+kv_role=kv_both
+,
+offload_prompt_only=false
+, and
+cpu_bytes_to_use
+=
+380
+×
+10
+9
+=380\times 10^{9}
+bytes (
+375
+×
+10
+9
+375\times 10^{9}
+for the exponential workload). These settings are identical across unmodified vLLM, vLLM+offload, the MORI policy port, and our controller; only
+eviction_policy
+and
+cache_policy_module_path
+differ where applicable.
+Continuum uses the public fork released by the first author (vLLM 0.10.2 base)
+[
+10
+]
+, which implements Continuum scheduling without the paper’s pause-duration estimator, so we use its shipped 2 s pin TTL.
+F.2
+Exact end-to-end measurements
+Table
+5
+reports the values underlying Figure
+4
+.
+Table 5:
+Exact live end-to-end measurements underlying
+Figure
+4
+. Retained, recomputed, and resume TTFT are measured
+after draining the serving window.
+System
+Waits
+Goodput
+Retained
+Recomputed
+Resume TTFT
+(req/s)
+(%)
+(%)
+(ms)
+Ours
+lognormal
+0.95
+38.1
+61.4
+435
+exponential
+0.96
+35.4
+63.8
+455
+mixture
+1.07
+17.6
+81.8
+628
+MORI
+†
+lognormal
+0.78
+24.1
+75.9
+590
+exponential
+0.77
+21.5
+78.5
+588
+mixture
+0.83
+21.9
+77.5
+606
+Continuum
+‡
+lognormal
+0.63
+0.4
+98.6
+625
+exponential
+0.63
+0.2
+98.8
+620
+mixture
+0.76
+0.1
+98.8
+620
+vLLM+offload
+lognormal
+0.70
+0.6
+95.4
+626
+exponential
+0.73
+0.3
+96.1
+630
+mixture
+0.87
+0.6
+95.5
+633
+vLLM
+lognormal
+0.63
+0.4
+94.4
+619
+exponential
+0.66
+0.1
+96.0
+630
+mixture
+0.77
+0.3
+96.1
+628
+†
+Policy port on the same serving engine.
+‡
+First author’s public fork (vLLM 0.10.2 base) as shipped, fixed 2 s pin TTL; scored against its own resident/evicted references.
+For each resumed context, we normalize its TTFT between context-specific resident and evicted references:
+f
+=
+TTFT
+−
+TTFT
+hit
+TTFT
+cold
+−
+TTFT
+hit
+,
+f=\frac{\mathrm{TTFT}-\mathrm{TTFT}_{\mathrm{hit}}}{\mathrm{TTFT}_{\mathrm{cold}}-\mathrm{TTFT}_{\mathrm{hit}}},
+clipped to
+[
+0
+,
+1
+]
+[0,1]
+.
+Retained
+is the fraction of contexts with
+f
+≤
+0.15
+f\leq 0.15
+, while
+Recomputed
+is the mean
+f
+f
+, used as a normalized estimate of recomputation at resume. The two columns measure different statistics and are not expected to sum to 100%.
+F.3
+Load-sweep replay
+To test whether the controller requires per-load tuning, we replay 12
+conditions spanning
+0.5
+0.5
+–
+3
+×
+λ
+crit
+3\times\lambda_{\mathrm{crit}}
+at
+C
+2
+=
+425
+C_{2}=425
+.
+We compare
+cpu_ttl
+(
+λ
+)
+(\lambda)
+against fixed host-retention policies
+that offload at suspension and discard after 10, 30, or 60 minutes, or never
+(
+∞
+\infty
+, host-retain). The controller is calibrated once per wait family,
+after which the selected branch is fixed across all loads.
+Table
+6
+reports the resulting GPU opportunity cost.
+The controller matches the best fixed policy throughout the lognormal and
+exponential workloads. On the mixture workload, it remains within 0.2% of
+the best fixed policy at
+2
+​
+λ
+crit
+2\lambda_{\mathrm{crit}}
+and outperforms it by
+3.6% at
+3
+​
+λ
+crit
+3\lambda_{\mathrm{crit}}
+. Thus, the calibration-selected branch
+remains competitive across load without per-load TTL tuning.
+Table 6:
+Load-sweep replay at
+C
+2
+=
+425
+C_{2}=425
+. Entries are GPU opportunity cost per request (GPU-s; lower is better). The controller entry shows the calibration-selected branch in parentheses. Gain is relative to the best fixed policy for each condition; positive favors the controller. Bold marks the lowest cost in each row.
+Waits
+λ
+/
+λ
+crit
+\lambda/\lambda_{\mathrm{crit}}
+cpu_ttl
+(
+λ
+)
+(\lambda)
+∞
+\infty
+10 min
+30 min
+60 min
+Controller
+Gain
+lognormal
+0.5
+0.020
+0.020
+1.374
+0.598
+0.243
+0.020 (retain)
+0.0%
+1
+0.065
+0.065
+1.374
+0.598
+0.243
+0.065 (retain)
+0.0%
+2
+0.851
+0.787
+1.374
+0.868
+0.834
+0.787 (retain)
+0.0%
+3
+1.239
+1.081
+1.375
+1.199
+1.138
+1.081 (retain)
+0.0%
+exponential
+0.5
+0.020
+0.020
+1.373
+0.737
+0.278
+0.020 (retain)
+0.0%
+1
+0.132
+0.132
+1.373
+0.737
+0.278
+0.132 (retain)
+0.0%
+2
+0.993
+0.877
+1.373
+0.999
+0.937
+0.877 (retain)
+0.0%
+3
+1.307
+1.145
+1.373
+1.266
+1.229
+1.145 (retain)
+0.0%
+mixture
+0.5
+0.020
+0.020
+0.957
+0.728
+0.363
+0.020 (ttl)
+0.0%
+1
+0.072
+0.072
+0.957
+0.728
+0.363
+0.072 (ttl)
+0.0%
+2
+0.759
+0.785
+0.957
+0.758
+0.789
+0.759 (ttl)
+−
+0.2
+-0.2
+%
+3
+0.923
+1.073
+0.957
+1.082
+1.126
+0.923 (ttl)
++
+3.6
++3.6
+%
+Appendix G
+Compute resources
+Hardware.
+Live experiments use a single node with
+4
+×
+4\times
+NVIDIA H100 NVL GPUs
+(94 GB HBM each), 128 vCPUs, and 1.5 TiB host DRAM. The available
+shared-memory budget limits the host tier to 375–380 GB. The closed-loop
+residency experiment uses identically configured
+nodes. Replay, trace generation, and plotting are CPU-only and complete
+within minutes.
+Table 7:
+Approximate compute for the experiments reported in the paper.
+Experiment
+Wall-clock
+GPU-hours
+Price-vector calibration
+0.5 h
+2
+Residency characterization
+2.6 h
+10.3
+Capacity and calibration probes
+0.7 h
+2.6
+Live end-to-end serving (15 runs)
+14 h
+55
+Replay and trace generation
+CPU only
+—
+Total reported
+∼
+18
+{\sim}18
+h
+∼
+70
+{\sim}70
+The full project, including exploratory and invalidated runs not reported in
+the paper, consumed approximately 250–300 GPU-hours.
+Appendix H
+Licenses for external assets
+We use four primary external research assets. The
+τ
+2
+\tau^{2}
+-bench code and released benchmark materials are distributed under the MIT License
+[
+3
+]
+. vLLM, used as the serving engine in our experiments, is distributed under the Apache License 2.0
+[
+7
+]
+. Continuum, used as an agent-serving baseline, is distributed under the Apache License 2.0 and evaluated using the first author’s public fork
+[
+10
+]
+(
+vllm-continuum
+, commit
+316a587
+, 2026-03-20; vLLM v0.10.2 base, no tagged release) as shipped, with its fixed 2 s pin TTL
+[
+9
+]
+. MORI has no public artifact; we evaluate a policy port of its published placement rule on our serving engine
+[
+19
+]
+. Llama-3.1-70B is provided by Meta under the Llama 3.1 Community License. We use these assets for research and evaluation in accordance with their respective license terms and do not redistribute modified model weights or third-party benchmark data as part of this work.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

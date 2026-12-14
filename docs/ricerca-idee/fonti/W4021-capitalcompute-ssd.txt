@@ -1,0 +1,919 @@
+URL: https://capitalandcompute.net/ssd-prices/
+Scaricata: 2026-12-14 02:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+SSD and NAND Flash Prices 2026: Cost Per TB
+Skip to content
+Capital
+&
+Compute
+Home
+Latest analysis
+Our Claude Code harness
+How our harness works
+Our dashboard mods
+Agent harness checklist
+Topics
+01
+AI costs
+160
+02
+Coding agents
+95
+03
+Models & benchmarks
+96
+04
+Local AI & hardware
+41
+05
+Compute infrastructure
+46
+06
+AI markets
+81
+Resources
+Tools & trackers
+AI model tracker
+Free AI models
+RAM & DRAM prices
+Model releases by month
+AI by country
+About
+Capital
+&
+Compute
+A field guide to AI economics
+Home
+Latest analysis
+Our Claude Code harness
+How our harness works
+Our dashboard mods
+Agent harness checklist
+Topic worlds
+01
+AI costs
+160
+02
+Coding agents
+95
+03
+Models & benchmarks
+96
+04
+Local AI & hardware
+41
+05
+Compute infrastructure
+46
+06
+AI markets
+81
+Resources
+Tools & trackers
+AI model tracker
+Free AI models
+RAM & DRAM prices
+Model releases by month
+AI by country
+About the project
+244 published analyses
+RSS ↗
+Home
+/
+SSD Prices
+SSD and NAND flash prices in 2026: what a terabyte costs
+Tracker
+· Updated December 2, 2026
+The AI build-out came for storage after it came for memory, and the same suppliers made the same choice: fund high bandwidth memory, starve flash. This page tracks what a terabyte costs in four separate channels, which of them is still rising, and the one that has already turned.
+How much does an SSD cost per TB right now, and should you buy or wait?
+The cheapest tracked terabyte of flash costs $133 on a 4TB NVMe drive, against $231 at 500GB, so the small-capacity penalty is 1.7x. A 2TB NVMe drive runs $290. The cause is measurable rather than mysterious: enterprise SSDs took 48% of all NAND bits shipped in 2Q26 against 26% a year earlier, so 22 points of world flash supply were reassigned to datacenter drives. On timing, contract and spot point in opposite directions: TrendForce has NAND contract prices up, but more slowly, at +8 to 13% in 4Q26 after +10 to 15% in 3Q26, and forecasts a 0 to 5% contract decline in 1Q27, while the 512Gb TLC spot wafer is 40.1% below its March 2026 peak. Buy the capacity you need now, price it per terabyte rather than assuming bigger is cheaper (the cheapest 1TB NVMe listing is $134 per TB), and expect no return to 2025 prices while every supplier is spending its capital on HBM instead of flash.
+Recent updates
+Dec 2, 2026
+The 512Gb TLC wafer spot price kept falling: US$16.152 in the week of November 2 (down 4.33%) and US$13.786 in TrendForce's November 25 update (down 3.18%), about 40% below the March reading. TrendForce's November 18 update says the spot-contract gap now exceeds 20%. Retail split by tier: the cheapest 2TB NVMe drive rose to US$289.97 and the cheapest 4TB to US$532.00, while 1TB fell to US$133.59 and 8TB to US$1,340.79; every SATA tier above 480GB rose, the cheapest 4TB SATA drive from US$372.38 in August to US$639.99. The enterprise tier was re-read for the first time since August: the cheapest new U.2 listing is now US$503.93 per TB, and the Micron 7450 PRO 3.84TB new listing went from US$799 to US$2,875. HDD medians were re-read and 16TB is now the cheapest tier at US$45.94 per TB. Contract forecasts are unchanged since November 19.
+Nov 21, 2026
+TrendForce cut its 4Q26 mainstream NAND contract forecast to +8 to 13% QoQ on November 19, 2026, from the +15 to 20% it published on September 30, citing downward revisions to consumer electronics shipments and reduced enterprise SSD orders in China. It also forecasts NAND contract prices down 0 to 5% in 1Q27, the first forecast decline of the cycle, with all product categories declining from 2Q27. The 4Q26 contract increase is now slower than 3Q26 (+10 to 15%) rather than faster. The 4Q26 DRAM range (+10 to 15%) is carried from the September 30 release. Spot, retail, HDD and enterprise rows were not re-read.
+Nov 3, 2026
+The 512Gb TLC wafer spot price fell for three straight weeks, to US$18.592 in the week of October 19 (down 1.28%) and then US$16.883 in the week of October 26 (down 9.19%), after Chinese smartphone brands cut prices for Double 11. That is about 27% below the March reading, while 4Q26 contract forecasts stand at +15-20% for NAND. Retail moved the other way: with the Amazon feed back, the cheapest 2TB NVMe drive is US$250 (from US$209.99 in August) and the cheapest 4TB is US$510 (from US$479). Nearline HDD medians were re-read and 18TB is now the cheapest tier at US$37.17 per TB. Other retail rows were not re-read and the enterprise tier was not refreshed.
+$133
+Cheapest NVMe terabyte (4TB NVMe)
+$532 for the drive
+1.7x
+Small-capacity penalty
+500GB costs $231 per TB against $133 at the floor
++8 to 13%
+NAND contract, 4Q26 forecast
+Down from +10 to 15% in 3Q26
+-40.1%
+512Gb TLC wafer spot, off peak
+$13.79 on Nov 23, 2026 against $23.00 in March 2026
+What a terabyte of flash costs, by capacity
+Flash pricing is not a ladder. The smallest drives usually carry a controller-and-packaging penalty and the largest carry a scarcity premium, and the cheapest gigabyte sits at 4TB on NVMe and 4TB on SATA. The curve is not smooth either: at the cheapest listing, 1TB NVMe is $134 per TB against $145 at 2TB. Price per terabyte, not capacity, is the single most actionable number on this page.
+Cost per terabyte against drive capacity, December 2026
+Interface
+Capacity
+Lowest tracked price per TB
+Highest tracked price per TB
+NVMe
+500GB
+$231
+$231
+NVMe
+1TB
+$134
+$154
+NVMe
+2TB
+$145
+$145
+NVMe
+4TB
+$133
+$133
+NVMe
+8TB
+$168
+$168
+SATA
+480GB
+$187
+$187
+SATA
+1TB
+$205
+$205
+SATA
+2TB
+$197
+$245
+SATA
+4TB
+$160
+$224
+Reference line
+Enterprise NVMe floor, $504 per TB
+$504
+$504
+Reference line
+Nearline HDD 16TB median, $46 per TB
+$46
+$46
+Cheapest tracked new listing per terabyte, by drive capacity. Vertical bands show where two retail baskets disagree. The dashed lines place enterprise flash and nearline hard drives on the same axis for scale; they are different channels and different statistics, not comparable purchases.
+Source:
+cheapestssd.com and listofdisks.com, read December 1, 2026
+Drive
+Price per TB
+Drive price
+Cheapest tracked listing
+500GB NVMe
+$231
+$116
+Kingston NV3 500GB at $115.63, cheapestssd.com, August 19, 2026
+1TB NVMe
+$134 to $154
+$134 to $154
+Crucial P310 1TB at $133.59 (cheapestssd.com, December 1, 2026); TeamGroup MP44L 1TB at $153.99 from Best Buy (listofdisks.com, August 20, 2026, not re-read)
+2TB NVMe
+$145
+$290
+Silicon Power UD90 2TB at $289.97, cheapestssd.com, December 1, 2026 (up from $250.00 on November 3 and $209.99 on August 19)
+4TB NVMe
+$133
+$532
+Silicon Power UD90 4TB at $532.00, cheapestssd.com, December 1, 2026 (up from $510.00 on November 3)
+8TB NVMe
+$168
+$1,341
+WD Black SN850X 8TB at $1,340.79, cheapestssd.com, December 1, 2026 (down from $1,489.99 on August 19)
+480GB SATA
+$187
+$90
+Kingston A400 480GB at $89.99, cheapestssd.com, December 1, 2026
+1TB SATA
+$205
+$205
+Samsung 870 EVO 1TB at $204.99, cheapestssd.com, December 1, 2026 (the Kingston A400 1TB, $155.00 in August, is no longer listed)
+2TB SATA
+$197 to $245
+$394 to $490
+WD Blue SA510 2TB M.2 at $394.00 and Samsung 870 EVO 2TB at $489.71, cheapestssd.com, December 1, 2026
+4TB SATA
+$160 to $224
+$640 to $894
+Crucial BX500 4TB at $639.99 and WD Blue SA510 4TB at $894.45, cheapestssd.com, December 1, 2026
+Cheapest new listing per capacity tier, not an average of the tier. The basket is Amazon US for every row, so these are single-basket readings rather than a market median; where a second tracker covering eight retailers reads the same tier, the row carries a range instead of a point. Price per TB divides the listing price by raw capacity.
+Buy now or wait? The verdict by situation
+Storage used to be a softer call than memory. The RAM tracker says buy, flatly, because nothing in the supply picture improves. Flash had a counter-signal RAM lacked, a decelerating contract increase. The 4Q26 forecast briefly looked like it had reversed that, until TrendForce cut it on November 19, 2026 and forecast a 0 to 5% decline in 1Q27. The spot market has already turned. What changes by situation is which drive and whether it can wait a quarter. The timing is in
+will SSD prices go down in 2027
+.
+If you
+Verdict
+Because
+Building a PC and need a boot drive
+Buy the size you will fill, priced per TB
+4TB NVMe is $133 per TB and 1TB is $134 at the cheapest listing, while 2TB costs $145. The small-drive penalty has all but closed at 1TB, so buy the capacity you will actually use and compare per terabyte rather than assuming bigger is cheaper.
+Need bulk capacity for cold data
+Buy hard drives
+$46 per TB at the 16TB tier against $133 for the cheapest flash, a 2.9x gap that no forecast closes this cycle.
+Upgrading a working machine for speed alone
+Wait for a sale, not a drop
+A want is not a need, so there is no cost to holding out for a discount. The contract forecast slowed from +10 to 15% to +8 to 13% in 4Q26, the spot wafer is 40.1% off its peak, and TrendForce forecasts a 0 to 5% contract decline in 1Q27. The price level is not falling yet, but the next quarter is the first forecast decline of the cycle.
+Filling a homelab or a server
+Price consumer drives and hard drives first
+The cheapest new enterprise NVMe listing is now $504 per TB, 279% above the cheapest consumer NVMe terabyte, where in August 2026 the two were within about 12%. Unless the workload needs datacenter write endurance, consumer 4TB drives or a hard-drive tier are the value buy.
+Set on a single 8TB NVMe drive
+Buy two smaller drives
+8TB NVMe is $168 per TB, 26% above the 4TB tier. The top of the capacity range carries its own scarcity premium.
+Price your own drive
+Verified snapshot · 2026-12-02
+Channel
+NVMe
+SATA
+Enterprise
+What it is for
+Boot drive
+Games and projects
+Bulk storage
+Server or homelab
+Capacity
+500GB NVMe · $231 per TB
+1TB NVMe · $134 per TB
+2TB NVMe · $145 per TB
+4TB NVMe · $133 per TB
+8TB NVMe · $168 per TB
+Price you were quoted (optional)
+Buy now, and buy bigger than you planned
+A boot drive is a need, and the cheapest terabyte in this channel is 4TB NVMe at $133 per TB. Buying the smallest drive that fits is usually the expensive choice: it is rarely cheaper per gigabyte, and it means another purchase into the same market later.
+Your tier:
+4TB NVMe tracks at
+$133 per TB, or
+$532 for the drive.
+What would change this: NAND contract increases went from 10 to 15% in 3Q26 to a forecast 8 to 13% in 4Q26, a deceleration, while the 512Gb TLC wafer spot price sits 40.1% below its 2026-03 peak at $13.79. TrendForce now forecasts that first contract decrease, 0 to 5% in 1Q27, so for anything that is not a need, waiting a quarter has become a reasonable bet.
+Where the bits went
+Every price above is downstream of one decision, and it is measurable. Counterpoint Research puts enterprise SSDs at 48% of all NAND bits shipped in 2Q26, against 26% in 2Q25. That is 22 percentage points of the entire world supply of flash reassigned to datacenter drives in twelve months, or 1.8x the share it held a year ago. Nothing about consumer demand had to change for a consumer drive to double in price. The bits simply went somewhere else.
+Where NAND bits went, second quarter 2025 against second quarter 2026
+Period
+Enterprise SSD
+Everything else
+Total
+2Q25
+26%
+74%
+100%
+2Q26
+48%
+52%
+100%
+Share of NAND bits shipped, enterprise SSD against every other destination. Counterpoint publishes the enterprise share; everything else is stated as the residual rather than measured separately.
+Source:
+Counterpoint Research, 2026-08-12
+Enterprise SSD against every other destination combined (client SSD, mobile, memory cards, embedded). The residual is stated as a residual: Counterpoint publishes the enterprise share, and everything else is what is left.
+Who ships the bits now
+The other half of the Counterpoint reading is who supplied them, and it produced a first. China's YMTC took 14% of NAND bits shipped in 2Q26, entering the global top three by volume for the first time, on bit shipments up 22% year over year. Samsung, still first, is down to 25% from 32% two years earlier. The detail that matters more than the ranking is the mismatch: YMTC is number 3 by bits and number 5 by revenue. Shipping volume and earning money from it have come apart, which is Counterpoint's own conclusion: profitability is now "decided less by who ships the most bits, but who ships the right mix". The right mix means enterprise, and that is exactly why the consumer aisle is short.
+NAND bit shipment share by vendor, 2Q26
+Item
+Value
+Samsung
+25%
+SK hynix Group
+22%
+YMTC
+14%
+NAND bit shipment share by vendor. Bit share is volume rather than money, and it ranks differently from revenue: the same quarter had YMTC third by bits and fifth by revenue. Kioxia and Micron have a published rank but no published share, so they are absent from the chart and named in the table.
+Source:
+Counterpoint Research, 2026-08-12
+Rank by bits
+Vendor
+Bit share
+Note
+1
+Samsung
+25%
+Down from 32% in 2Q24
+2
+SK hynix Group
+22%
+Helped by a 40% quarter-over-quarter jump in Solidigm bit shipments
+3
+YMTC
+14%
+First time in the global top three. Bits up 22% year over year and 5% on the quarter, but fifth by revenue
+4
+Kioxia
+not published
+Share not published in this release
+5
+Micron
+not published
+Share not published in this release
+Bit shipment share, which is volume rather than money. It is the cleanest measure of where flash physically went, and it is a different ranking from revenue share: the same quarter had YMTC third by bits and fifth by revenue.
+Enterprise SSD became the whole business
+Follow the money to the same conclusion. TrendForce put combined revenue at the top five enterprise SSD brands at $37.59 billion in 2Q26, up 103.6% in a single quarter, which TrendForce attributes to higher shipments and higher contract prices. Consumer drives are not competing with each other for supply. They are competing with that.
+Enterprise SSD brand
+2Q26 revenue
+Change on the quarter
+Samsung
+$14.35B
+not broken out
+SK hynix Group
+$8.63B
+not broken out
+Micron
+$6.98B
++126.3%
+Kioxia
+$4.64B
+not broken out
+SanDisk
+$2.98B
++102.9%
+Top five combined
+$37.59B
++103.6%
+Storage got promoted into the memory hierarchy
+The most consequential line in TrendForce's earlier release on the first quarter of 2026 is
+not its revenue number. It is the mechanism: capacity limitations and rising DRAM costs are forcing the market to adopt
+high-performance SSDs as an alternative tier within the memory hierarchy as AI agent
+workloads grow. That is the direct causal link from the memory shortage this site has
+tracked since June to the storage shortage on this page. Flash is not merely competing with
+DRAM for wafer capacity at the fab. It is now competing with DRAM for the job, which means
+demand for the fastest flash is set by how expensive memory is, not by how many people are
+building PCs.
+How the 2TB ladder moved in four months
+This is the only free before-and-after with a stated method. GamersNexus collected Newegg listing prices through PC Part Picker price history for named drives between November 12, 2025 to March 12, 2026. The average tracked 2TB NVMe drive went from $169 to $358, a rise of 113.7%. SATA moved less, 76.3%, which is what you would expect of the parts furthest from an AI server.
+2TB SSD listing prices, November 2025 against March 2026
+Item
+Nov 2025
+Mar 2026
+Samsung 990 Pro 2TB (NVMe)
+$190
+$400
+Kingston NV3 2TB (NVMe)
+$150
+$380
+Samsung 870 Evo 2TB (SATA)
+$190
+$360
+WD Black SN850X 2TB (NVMe)
+$190
+$350
+Crucial P310 2TB (NVMe)
+$145
+$300
+TEAMGROUP Vulcan Z 2TB (SATA)
+$118
+$230
+Crucial BX500 2TB (SATA)
+$130
+$230
+PNY CS900 2TB (SATA)
+$153
+$220
+Every tracked 2TB drive, November 2025 against March 2026. The whole ladder moved together, which is what an allocation squeeze looks like: no drive escaped, and the cheapest options rose fastest.
+Source:
+GamersNexus, 2026-04-02
+Drive
+Nov 2025
+Mar 2026
+Change
+Kingston NV3 2TB
+$150
+$380
++153.3%
+Samsung 990 Pro 2TB
+$190
+$400
++110.5%
+Crucial P310 2TB
+$145
+$300
++106.9%
+WD Black SN850X 2TB
+$190
+$350
++84.2%
+TEAMGROUP Vulcan Z 2TB
+$118
+$230
++94.9%
+Samsung 870 Evo 2TB
+$190
+$360
++89.5%
+Crucial BX500 2TB
+$130
+$230
++76.9%
+PNY CS900 2TB
+$153
+$220
++43.8%
+Are NAND flash memory prices rising? Contract vs spot
+Spot, contract and retail are three different markets for the same gigabit, and right now they point in different directions. Contract is still rising because it is negotiated in advance and lags. Spot is a thin, opportunistic market and it has already rolled over. Any claim that flash prices are simply going up in a straight line is blending the two.
+Flash price direction by channel, fourth quarter 2026
+Study
+Measured effect
+Metric and sample
+Conventional DRAM contract
++12.5%
+4Q26 forecast, TrendForce range 10 to 15% QoQ
+Mainstream NAND contract
++10.5%
+4Q26 forecast, TrendForce range 8 to 13% QoQ
+512Gb TLC spot, latest week
+-3.18%
+Week over week, TrendForce, Nov 25, 2026
+512Gb TLC spot, since March
+-40.1%
+Session average $23.00 down to $13.79
+Each row is a different market for the same flash, with its own basis named. Contract rows plot the midpoint of the published range; the range itself is in the table below.
+Source:
+TrendForce, 2026-11-19 and 2026-11-25
+Quarter
+Mainstream NAND
+Conventional DRAM
+What TrendForce said
+1Q26
++33 to 38%
++55 to 60%
+Client SSD contract prices forecast to rise by at least 40% QoQ; conventional DRAM 55 to 60%.
+2Q26
++70 to 75%
+not published in this release
+NAND capacity increasingly allocated to enterprise SSDs while consumer applications scale back.
+3Q26
++10 to 15%
++13 to 18%
+TrendForce calls this a noticeably slower pace than in previous quarters, with client SSD and eMMC/UFS seeing more modest increases than enterprise SSD.
+4Q26
++8 to 13%
++10 to 15%
+Revised down on November 19, 2026 from the +15 to 20% TrendForce forecast on September 30. TrendForce says continued downward revisions to consumer electronics shipments and reduced enterprise SSD orders in China have already begun to weigh on 4Q26 contract prices, and it forecasts a 0 to 5% decline in 1Q27. The DRAM range is from the September 30 release, which the NAND revision did not update.
+Supplier contract prices, the channel OEMs buy on. TrendForce publishes these as percentage moves rather than absolute levels in its free releases, so no dollar figure is available here. Mainstream NAND means 3D TLC and QLC, the flash in ordinary SSDs. Compounded, those 4 forecasts imply contract prices 2.69 to 3.14 times their level going into 2026, if each quarter landed at the bottom and the top of its published range. That is an implication of4 forecasts, not an observation.
+SLC NAND is not the flash in your SSD
+The eye-catching NAND percentages circulating in 2026 mostly belong to SLC NAND and NOR Flash, which are industrial, automotive and embedded parts on separate supply lines. The flash in an ordinary consumer or datacenter SSD is 3D TLC or QLC. Over the first half of 2026 the gap was smaller than the headlines imply: SLC NAND rose 130 to 150% while mainstream NAND contract prices compounded to roughly 126 to 142% across the same two quarters. The divergence is in the second half, where SLC is forecast up another 70 to 75% and mainstream NAND +8 to 13% in 4Q26. Two errors follow from ignoring that: quoting a half-year figure as though it were a quarter, and pricing a consumer drive off an automotive part.
+Product
+Period
+Contract price change
+SLC NAND
+1H26 actual
++130 to 150%
+SLC NAND
+2H26 forecast
++70 to 75%
+NOR Flash
+1H26 actual
++100 to 120%
+NOR Flash, high density
+2H26 forecast
++60 to 65%
+SLC NAND and NOR Flash are industrial, automotive and embedded parts on their own supply lines. Their price moves are far larger than mainstream 3D TLC and are routinely quoted as if they described consumer SSDs. They do not.
+Enterprise flash: the premium came back
+Enterprise NVMe drives normally cost far more per terabyte than consumer ones, because they are rated for orders of magnitude more writes. In August 2026 that premium had almost vanished, at about 12%. It is back: the cheapest new enterprise listing is now $504 per TB, 279% above the cheapest consumer NVMe per terabyte. The same Micron 7450 PRO 3.84TB drive listed new at $799 in August and $2,875 on Dec 2, 2026. That is the channel TrendForce said would carry the 4Q26 contract increases, and the spot-wafer slide has not reached it.
+Enterprise NVMe cost per terabyte, December 2026
+Tool
+Cost per task
+Multiple of baseline
+Samsung MZ-QL27T600 (PM9A3) U.2 7.68TB
+$504
+3.8x
+Samsung PM9A3 U.2 7.68TB
+$547
+4.1x
+Kioxia CD8 U.2 3.84TB
+$655
+4.9x
+Micron 7600 PRO U.2 3.84TB
+$677
+5.1x
+Samsung PM9A3 U.2 0.96TB
+$728
+5.5x
+Micron 7450 PRO U.3 3.84TB
+$749
+5.6x
+Samsung PM9A3 U.2 1.92TB
+$899
+6.8x
+SanDisk Ultrastar DC SN655 U.3 61.44TB
+$1046
+7.9x
+WD Ultrastar DC SN655 U.3 7.68TB
+$1085
+8.2x
+New enterprise NVMe listings by cost per terabyte, on a log axis so the $504 to $1,085 per TB range and the consumer baseline fit one scale. The dashed baseline is the cheapest consumer NVMe terabyte, a different channel shown for scale.
+Source:
+DatacenterDisk, 2026-12-02
+Drive
+Capacity
+Price
+Per TB
+Samsung MZ-QL27T600 (PM9A3) U.2
+7.68TB
+$3,870
+$504
+Samsung PM9A3 U.2
+7.68TB
+$4,200
+$547
+Kioxia CD8 U.2
+3.84TB
+$2,515
+$655
+Micron 7600 PRO U.2
+3.84TB
+$2,599
+$677
+Samsung PM9A3 U.2
+0.96TB
+$699
+$728
+Micron 7450 PRO U.3
+3.84TB
+$2,875
+$749
+Samsung PM9A3 U.2
+1.92TB
+$1,726
+$899
+SanDisk Ultrastar DC SN655 U.3
+61.44TB
+$64,257
+$1,046
+WD Ultrastar DC SN655 U.3
+7.68TB
+$8,334
+$1,085
+Live listed prices for enterprise U.2 and U.3 NVMe drives tracked by DatacenterDisk, almost all Amazon marketplace sellers, a different channel from both consumer retail and supplier contract pricing. New and refurbished are never averaged together; only new rows are listed here, and the average is of these new rows. The basket is thinner than in August: 12 drives in stock against 32 then, with no 15.36TB or E1.S listings in stock. The new listings run $504 to $1,085 per TB and average about $765 per TB. DatacenterDisk's own monthly average moved -1.2% over August to December 2026 (new and used listings together, a level DatacenterDisk says moves with the listing mix rather than measuring a price change).
+Against spinning rust
+The question a storage shortage actually creates is whether to go back to hard drives. For bulk cold data the answer is still yes on price, even though hard-drive medians have risen too: $46 per TB at the 16TB tier against $133 for the cheapest tracked flash. The part most advice leaves out is that hard drives are on allocation too.
+Nearline HDD
+16TB tier median, 91 tracked days
+VS
+Consumer flash
+Cheapest tracked listing, 4TB NVMe
+$45.94
+Cost per terabyte
+$133.00
+$643
+Cost of 14TB of capacity
+$1,862
+past 52 weeks
+Reported lead time
+in stock
+about 30% higher
+Power draw
+lower on high-capacity QLC
+archives, media, backups
+Right job
+boot, games, anything latency sensitive
+The lead-time row is the one that changes behaviour. TrendForce reported that "lead times for nearline HDDs have ballooned from just a few weeks to over 52 weeks", driven by the same inference demand pulling flash into the datacenter, and it also puts high-capacity QLC SSD power draw about 30% below a nearline drive. So datacenter buyers are substituting toward flash rather than away from it, which is why both sides of this comparison are short at once. Treat a bulk hard-drive purchase as something to schedule, not something to do on Friday.
+Capacity tier
+Median per TB
+Against the cheapest flash
+6TB
+$52.17
+2.5x cheaper
+10TB
+$61.22
+2.2x cheaper
+16TB
+$45.94
+2.9x cheaper
+18TB
+$51.39
+2.6x cheaper
+Capacity-tier median price per TB across eight retailers, not the cheapest single listing, so it is not directly comparable to the consumer flash rows above. Included because the buying question a storage shortage creates is whether to go back to spinning rust.
+What it did to the price of a console
+Consoles are the clearest read on pass-through anywhere in consumer electronics, because they are normally sold at or below cost, so a component increase has nowhere to hide. Both of the notices below are first-party. Only one of the two companies names storage as the cause, and the difference is worth noticing.
+May 7, 2026
+Nintendo: Switch 2, United States, $449.99 to $499.99
+Effective September 1, 2026. Stated reason: "in response to various changes in market conditions, which are expected to extend over the medium to long term". Nintendo of America price revision notice, May 7 2026. Nintendo does not name memory or storage as the cause; the memory attribution circulating in coverage comes from president Shuntaro Furukawa and is secondary.
+June 25, 2026
+Microsoft: Xbox Series X and Series S, up $100 on 512GB and $150 on 1TB
+Effective August 1, 2026. Stated reason: "console storage and memory prices have increased by more than 2.5x and we expect another doubling by the fall of 2027". Xbox Wire console price update, June 25 2026. Xbox Wire states the increase by storage capacity rather than per SKU, and says the 2TB model is being sunset. Per-SKU prices circulating in coverage are secondary.
+Console storage and memory prices have increased by more than 2.5x and we expect another doubling by the fall of 2027.
+Microsoft, Xbox Wire, June 25 2026
+That sentence is the most useful forward-looking statement on this page, and not because Microsoft can see the future. It is a company with long-term supply agreements telling its own customers what it has already been quoted. A contract forecast is an analyst's estimate. A price increase a platform holder has committed to is a purchase order that already happened. Nintendo, by contrast, cites only "various changes in market conditions, which are expected to extend over the medium to long term" and does not name memory at all; the memory attribution in coverage of the Switch 2 increase comes from president Shuntaro Furukawa and is secondary, so it is labeled that way here.
+Why: the suppliers chose this
+A shortage caused by demand looks like flat revenue on constrained volume. A shortage caused by allocation looks like this: revenue up 77% in a quarter on higher prices rather than higher shipments, while the capital that would add flash capacity goes to high bandwidth memory instead.
+NAND brand
+2Q26 revenue
+Change on the quarter
+Samsung
+$23.06B (29.3% share)
++70.7%
+SK hynix Group
+$14.27B
++89.5%
+Micron
+$11.85B
++99.2%
+Kioxia
+$10.72B (13.6% share)
++79.9%
+SanDisk
+$8.97B
++50.7%
+Top five combined
+$68.87B
++77%
+TrendForce attributes the increase primarily to higher NAND Flash average selling prices driven by AI server demand, not to higher bit shipments. That is the cleanest evidence that the price move is an allocation decision rather than a volume shortage.
+2026 capital spending
+Segment
+Plan
+Kioxia and SanDisk
+NAND flash
+$4.5B, up 41% year over year. Expanding BiCS8 production and supporting BiCS9 research
+Micron
+NAND flash
+up 63% year over year. Modest capacity increase concentrated on the G9 process and the enterprise SSD market
+Samsung
+NAND flash
+Expected to reduce or limit NAND Flash investment, shifting focus to HBM and DRAM
+SK hynix and Solidigm
+NAND flash
+Expected to reduce or limit NAND Flash investment, shifting focus to HBM and DRAM
+SK hynix
+DRAM and HBM
+$20.5B, up 17% year over year. HBM4 capacity expansion at the M15X fab
+Samsung
+DRAM and HBM
+$20B, up 11% year over year. 1C process HBM production and P4L wafer capacity
+Micron
+DRAM and HBM
+$13.5B, up 23% year over year. 1-gamma node adoption and TSV equipment
+Planned 2026 capital expenditure as reported by TrendForce in November 2025. The asymmetry is the point: DRAM and HBM budgets went up across all three large suppliers, while NAND investment is flat to cut at two of them. New flash capacity is what ends a flash shortage, and it is the line nobody is funding.
+What would actually end this
+Not a demand collapse, and not the incumbents. New flash capacity ends a flash shortage, and the only supplier building it aggressively is the one that cannot charge much for it. YMTC shipped 14% of the world's NAND bits in 2Q26, third by volume, on 267-layer flash built with its Xtacking 4.0 architecture, while ranking 5th by revenue. That gap is the whole story: a supplier winning on volume and losing on price is the one force in this market with a reason to keep adding wafers when everyone else is adding HBM instead.
+Reported capacity claim
+Status
+Combined production capacity around 200,000 wafers per month today
+Reported by trade press coverage of the Counterpoint tracker, not yet confirmed against a primary source
+A third Wuhan fab has completed construction and is installing equipment, with operations expected by the end of 2026 and 50,000 wafers per month during 2027
+Reported by trade press, not yet confirmed against a primary source
+A design target approaching 400,000 wafers per month, which would put its footprint near Samsung scale
+Reported by trade press, not yet confirmed against a primary source
+The NAND analogue of CXMT: the one supply-side force large enough to change the price of flash. The share and growth figures are Counterpoint. The capacity and roadmap figures are trade press and are labeled as reported until a primary confirms them. The share and growth figures above are Counterpoint. The capacity and roadmap rows are trade press and are labeled as such until a primary confirms them, which is the same treatment the memory cluster gives CXMT. The honest read either way: a fab that starts producing in 2027 does not change what a drive costs in 2026. Full detail in
+what YMTC is and whether it can break the flash shortage
+.
+The spot readings
+Spot is a thin, opportunistic market and a different channel from contract. The two 2025 to early 2026 readings were compiled by GamersNexus from archived DRAMeXchange snapshots; the current reading comes directly from a TrendForce weekly spot update. Both track the same 512Gb TLC session average, but the series is not continuous and no free source publishes every week of it.
+Reading
+Session average
+Note
+October 2025
+$2.70
+Stable pre-shortage level, quoted by GamersNexus as around $2.50 to $3 until October
+March 2026
+$23.00
+Session average had risen to over $23, more than 8.5x the stable price
+August 2026
+$21.13
+Up 4.97% on the week, but below the March reading
+September 2026
+$19.40
+Down 2.45% on the week; sellers loosened quotes but buyers stayed on the sidelines
+October 2026
+$18.83
+Down 2.90% on the week; module houses face weak demand and elevated inventory, and sellers found price concessions did not generate additional demand
+October 2026
+$18.59
+Down 1.28% on the week
+October 2026
+$16.88
+Down 9.19% on the week; Chinese smartphone brands cut prices during Double 11 promotions after demand stalled, and spot sellers cut more aggressively
+November 2026
+$16.15
+Down 4.33% on the week
+November 2026
+$13.79
+Down 3.18% on the week; distributors and module houses are still clearing inventory, sellers softened quotes, and buyers replenish only in small volumes. The update labels the week "Nov. 16"; TrendForce's wafer spot price page carrying the same US$13.786 average is stamped November 23, 2026
+From $2.70 in October 2025 to $13.79 now is 5.1x on a wafer of flash, which is the number underneath every retail price on this page.
+Get each breakdown before it makes the rounds
+You get one email when a new source-backed analysis goes live: what AI agents actually cost, which models are worth running, and what the benchmarks really mean. No hype.
+Email address
+Send me the analysis
+No spam. Unsubscribe anytime.
+How this tracker stays honest
+Four channels, never blended.
+Supplier contract, wafer spot, consumer retail and enterprise street are four different prices for the same gigabit. Every figure names its channel. The headline finding on this page, that contract is rising while spot has turned, only exists if that rule holds.
+NAND product lines are not interchangeable either.
+SLC NAND and NOR Flash have their own supply lines and their own much larger price moves. They are kept in a separate table so a specialty percentage can never be read as the price of a consumer drive.
+Retail figures are cheapest listings, and the basket is named.
+No free primary retail feed exists. One tracker covers an Amazon-only basket, the other covers eight retailers, and where both read the same tier this page prints the range. Where only one covers a tier it prints a single number and says so.
+Contract figures are percentages.
+TrendForce does not publish free absolute contract levels, so no dollar contract price appears here. The compounded band is labeled as an implication of three forecasts, not as an observation.
+The spot series has gaps, so no records are claimed.
+Two readings were compiled by GamersNexus from archived DRAMeXchange snapshots and the current one comes straight from a TrendForce weekly update. No free source publishes a continuous methodologically consistent NAND spot series, so "highest ever" is not available.
+Different statistics are flagged where they meet.
+The hard-drive rows are capacity-tier medians and the flash rows are cheapest listings. The comparison is still worth making, and saying so is the price of making it.
+Storage is the second half of the same story the memory cluster tracks. See the
+RAM and DRAM price tracker
+for the channel this one is modelled on,
+should you buy RAM now
+for the same decision on the memory side, the
+GPU price tracker
+for how the same wafer squeeze reaches graphics cards, and the
+PC build cost calculator
+for what all three do to a full build.
+Frequently asked questions
+How much does an SSD cost per TB right now?
+The cheapest tracked new listing works out to $133 per TB on a 4TB NVMe drive, as of December 1, 2026. The worst value in the range is 500GB, at $231 per TB. Those are cheapest-listing figures from retail trackers rather than a market average, so treat them as the good price worth hunting for, not the typical asking price.
+Why are SSD prices so high in 2026?
+Flash makers moved capital and wafer capacity toward AI memory. In its 2026 capital-expenditure survey TrendForce reported that Samsung and SK hynix with Solidigm are expected to reduce or limit NAND Flash investment and shift focus to HBM and DRAM, while the three large DRAM budgets all rose. The result shows up in vendor revenue rather than in volume: combined revenue of the top five NAND brands reached $68.87 billion in 2Q26, up 77% quarter over quarter, which TrendForce attributes primarily to higher average selling prices driven by AI server demand.
+Should I buy an SSD now or wait?
+Buy the capacity you need now. NAND contract prices are forecast +8 to 13% in 4Q26 after +10 to 15% in 3Q26, after TrendForce cut its earlier +15 to 20% forecast on November 19, 2026, so prices are still rising, just more slowly. The turn is next quarter: TrendForce forecasts NAND contract prices down 0 to 5% in 1Q27 as Chinese cloud providers cut enterprise SSD orders, and the 512Gb TLC spot wafer has already fallen 40.1% from its March 2026 peak. A drive you want but do not need can wait for that turn. A small quarterly decline after contract prices more than doubled in 1H26 is not a return to 2025 prices.
+What capacity gives the cheapest price per TB?
+4TB on NVMe, at $133 per TB, and 4TB on SATA, at $160 per TB. Flash pricing is not a ladder where bigger is always cheaper per gigabyte: at the cheapest listing, 1TB NVMe costs $134 per TB, 2TB $145 and 8TB $168. Two 4TB drives are cheaper per terabyte than one 8TB drive.
+Are NAND flash prices still rising in 2026?
+Contract prices yes, spot prices no, and that split is the whole story. TrendForce forecasts mainstream NAND contract prices up +8 to 13% quarter over quarter in 4Q26, down from +10 to 15% in 3Q26. Meanwhile the 512Gb TLC wafer spot session average sits at $13.79 as of Nov 23, 2026, 40.1% below the $23.00 reading in March 2026. Contract is what OEMs pay under negotiated agreements and it lags; spot is a thin market that turns first.
+Is a hard drive cheaper than an SSD per TB?
+By a wide margin, and the gap has not closed. The cheapest nearline HDD capacity tier tracked across eight retailers is 16TB at $46 per TB, against $133 per TB for the cheapest tracked flash, so flash costs about 2.9x more per terabyte. Note the two figures are different statistics: the HDD number is a capacity-tier median and the flash number is a cheapest listing. For bulk cold storage the arithmetic still favours spinning rust heavily.
+Did NAND flash prices really rise 130 to 150 percent?
+SLC NAND did, over the first half of 2026, and it is a different product from the flash in your SSD. The honest comparison on the same window is closer than the headlines suggest: TrendForce reported SLC NAND up 130 to 150% and NOR Flash up 100 to 120% across 1H26, while mainstream NAND contract prices compounded to roughly 126 to 142% over the same two quarters. Where the two genuinely split is the second half: SLC NAND is forecast up another 70 to 75% while mainstream NAND is forecast +8 to 13% in 4Q26. Two errors are worth avoiding: quoting a half-year figure as if it were a quarterly one, and attributing an industrial and automotive part number to a consumer drive.
+What share of NAND flash goes to AI servers?
+Enterprise SSDs took 48% of all NAND bits shipped in 2Q26, against 26% in 2Q25, according to Counterpoint Research. That is 22 percentage points of total world flash supply reassigned in twelve months, or 1.8x the share datacenter drives held a year ago. It is the cleanest single explanation for why a consumer drive costs what it does: nothing about consumer demand had to change.
+Why did enterprise SSD prices rise faster than consumer ones?
+Because that is where the supply and the margin went. TrendForce put combined revenue at the top five enterprise SSD brands at $37.59 billion in 2Q26, up 103.6% in one quarter, on higher shipments and higher contract prices. There is also a second-order effect worth knowing: TrendForce reported in its release on the first quarter of 2026 that DRAM capacity limits and cost are pushing buyers to use high-performance SSDs as a tier in the memory hierarchy for AI agent workloads, so demand for fast flash is now partly set by how expensive memory is.
+Are hard drives actually available if I want bulk storage?
+They are cheaper per terabyte but not necessarily in stock. The 16TB nearline tier tracks at $45.94 per TB against $133.00 for the cheapest tracked flash, so the price case is strong. But TrendForce has reported nearline HDD lead times running past 52 weeks, and high-capacity QLC SSDs draw roughly 30% less power than a nearline drive, so datacenter buyers are substituting toward flash rather than away from it. Both sides of the comparison are short at once. Treat a bulk hard-drive purchase as scheduled rather than immediate.
+Does YMTC change anything for prices in 2026?
+Not this year. YMTC shipped 14% of the world's NAND bits in 2Q26, third by volume for the first time and 5th by revenue, which makes it the one supplier with a reason to keep adding wafers while everyone else adds high bandwidth memory. But its reported capacity additions land in 2027, and a fab that starts producing in 2027 does not change what a drive costs in 2026. The same conclusion the memory cluster reached about CXMT applies here.
+How much does an enterprise SSD cost per TB?
+From $504 per TB at the cheapest tracked new listing up to $1,085 per TB at the most expensive, with the new listings averaging about $765 per TB, from 12 enterprise U.2 and U.3 drives in stock at DatacenterDisk on Dec 2, 2026. The cheapest new enterprise row sits 279% above the cheapest consumer NVMe row per terabyte. In August 2026 that gap was about 12%; the enterprise channel has since repriced far faster than consumer retail, which is where TrendForce expected the 4Q26 contract increases to concentrate.
+Sources
+Counterpoint Research (2026-08-12).
+Q2 2026 Memory & Storage Tracker: Server-Led eSSDs Hit 48% of NAND Shipments; YMTC Enters Global Top Three
+. percent of NAND bits shipped, by destination and by vendor. Verified 2026-08-20.
+https://counterpointresearch.com/en/insights/server-led-essds-hit-48-percent-of-nand-shipments
+cheapestssd.com (2026-12-01).
+Cheapest SSD price per TB tracker
+. USD per drive and USD per TB, cheapest new listing by capacity tier. Basket: Amazon US only. Verified 2026-12-02.
+https://cheapestssd.com/
+listofdisks.com (2026-12-02).
+Price per TB index, 3,099 drives across 8 retailers
+. USD per TB, capacity-tier medians and cheapest live listing. Basket: Amazon, B&H, Best Buy, Newegg, Office Depot, Seagate, ServerPartDeals, Walmart. Verified 2026-12-02.
+https://listofdisks.com/price-per-tb
+DatacenterDisk (2026-12-02).
+Enterprise NVMe U.2, U.3 and M.2 flash by cost per terabyte
+. USD per TB, live listed price for enterprise NVMe drives. Basket: server-parts resellers tracked by DatacenterDisk. Verified 2026-12-02.
+https://datacenterdisk.com/nvme-u2
+TrendForce (2026-09-01).
+Higher Prices and Shipments Drive Top Five Enterprise SSD Vendors' Revenue to Nearly US$37.59 Billion in 2Q26, Says TrendForce
+. USD billions of quarterly enterprise SSD brand revenue, and percent change quarter over quarter. Verified 2026-10-16.
+https://www.trendforce.com/presscenter/news/20260901-13210.html
+TrendForce (2026-06-11).
+AI Agent Boom Triggers Enterprise SSD Supply Crunch; Top Five Enterprise SSD Brands Post Record US$18.46 Billion Revenue in 1Q26
+. USD billions of quarterly enterprise SSD brand revenue, and percent change quarter over quarter. Verified 2026-08-20.
+https://www.trendforce.com/presscenter/news/20260611-13092.html
+TrendForce (2025-09-15).
+Soaring Inference AI Demand Triggers Severe Nearline HDD Shortages; QLC SSD Shipments Poised for Breakout in 2026
+. weeks of nearline HDD lead time, and percent power difference against a QLC SSD. Verified 2026-08-20.
+https://www.trendforce.com/presscenter/news/20250915-12714.html
+TrendForce (2026-01-05).
+Memory Makers Prioritize Server Applications, Driving Across-the-Board Price Increases in 1Q26
+. percent, contract price change quarter over quarter. Verified 2026-08-20.
+https://www.trendforce.com/presscenter/news/20260105-12860.html
+TrendForce (2026-03-31).
+AI Server Demand to Drive Memory Contract Price Increases in 2Q26 as CSPs Secure Supply via Long-Term Agreements
+. percent, contract price change quarter over quarter. Verified 2026-08-20.
+https://www.trendforce.com/presscenter/news/20260331-12995.html
+TrendForce (2026-07-03).
+AI Server Demand Continues to Support Memory Prices in 3Q26, but Gains Moderate as Consumer Demand Weakens and High Base Effects Take Hold
+. percent, contract price change quarter over quarter. Verified 2026-08-20.
+https://www.trendforce.com/presscenter/news/20260703-13134.html
+TrendForce (2026-09-30).
+AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists
+. percent, contract price change quarter over quarter. Verified 2026-10-07.
+https://www.trendforce.com/presscenter/news/20260930-13258.html
+TrendForce (2026-11-19).
+NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth, Says TrendForce
+. percent, contract price change quarter over quarter. Verified 2026-11-21.
+https://www.trendforce.com/presscenter/news/20261119-13314.html
+TrendForce (2026-06-16).
+Contract Prices Surged More Than 100% in 1H26; Structural Shortages to Keep NOR Flash and SLC NAND Prices Rising in 2H26
+. percent, contract price change over a half year. Verified 2026-08-20.
+https://www.trendforce.com/presscenter/news/20260616-13102.html
+TrendForce (2026-11-25).
+[Insights] Memory Spot Price Update: DDR4, DDR3 Bear the Brunt of Weak Consumer Demand; Mainstream DDR4 Down 1.61%
+. USD, 512Gb TLC wafer spot session average. Verified 2026-12-02.
+https://www.trendforce.com/news/2026/11/25/insights-memory-spot-price-update-ddr4-ddr3-bear-the-brunt-of-weak-consumer-demand-mainstream-ddr4-down-1-61
+TrendForce (2026-11-04).
+[Insights] Memory Spot Price Update: Mainstream DDR4 Prices Dip 0.09% as Spot Premium Keeps Buyers on Sidelines
+. USD, 512Gb TLC wafer spot session average. Verified 2026-12-02.
+https://www.trendforce.com/news/2026/11/04/insights-memory-spot-price-update-mainstream-ddr4-prices-dip-0-09-as-spot-premium-keeps-buyers-on-sidelines/
+TrendForce (2026-10-28).
+Memory Spot Price Update: NAND Price Cuts Accelerate Amid China Phone Discounts; 512Gb TLC Sink 9.19%
+. USD, 512Gb TLC wafer spot session average. Verified 2026-11-03.
+https://www.trendforce.com/news/2026/10/28/insights-memory-spot-price-update-nand-spot-price-cuts-accelerate-amid-china-phone-discounts-512gb-tlc-sink-9-19/
+TrendForce (2026-10-21).
+Memory Spot Price Update: DDR5 Supply Tight, DDR4 Trading Subdued Despite 0.84% Gain in Mainstream Prices
+. USD, 512Gb TLC wafer spot session average. Verified 2026-11-03.
+https://www.trendforce.com/news/2026/10/21/insights-memory-spot-price-update-ddr5-supply-tight-ddr4-trading-subdued-despite-0-84-gain-in-mainstream-prices/
+TrendForce (2026-10-07).
+Memory Spot Price Update: DRAM Spot Largely Sideways as Holidays, Month-End Effects Weigh
+. USD, 512Gb TLC wafer spot session average. Verified 2026-10-16.
+https://www.trendforce.com/news/2026/10/07/insights-memory-spot-price-update-dram-spot-largely-sideways-as-holidays-month-end-effects-weigh/
+TrendForce (2026-09-30).
+Memory Spot Price Update: DRAM Market Quiet Amid Holidays; NAND Buying Stays Weak
+. USD, 512Gb TLC wafer spot session average. Verified 2026-10-07.
+https://www.trendforce.com/news/2026/09/30/insights-memory-spot-price-update-dram-market-quiet-amid-holidays-nand-buying-stays-weak/
+TrendForce (2026-08-12).
+Memory Spot Price Update: DRAM Spot Trading Stays Subdued as Pricing Gap Persists; DDR4 Up 0.93%
+. USD, 512Gb TLC wafer spot session average. Verified 2026-08-20.
+https://www.trendforce.com/news/2026/08/12/insights-memory-spot-price-update-dram-spot-trading-stays-subdued-as-pricing-gap-persists-ddr4-up-0-93/
+GamersNexus (2026-04-02).
+SSDs: WTF?
+. USD, 512Gb TLC wafer spot session average, compiled from archived DRAMeXchange snapshots. Verified 2026-08-20.
+https://gamersnexus.net/features/ssds-wtf
+GamersNexus (2026-04-02).
+SSDs: WTF?
+. USD, Newegg listing price for a named 2TB drive, collected via PC Part Picker price history. Verified 2026-08-20.
+https://gamersnexus.net/features/ssds-wtf
+TrendForce (2026-08-18).
+Combined Revenue of Top Five NAND Flash Brands Rises 77% QoQ in 2Q26; Micron Moves Up to Third Place
+. USD billions, quarterly NAND Flash brand revenue, and percent change quarter over quarter. Verified 2026-08-20.
+https://www.trendforce.com/presscenter/news/20260818-13186.html
+TrendForce (2025-11-13).
+Memory Industry to Maintain Cautious CapEx in 2026, with Limited Impact on Bit Supply Growth
+. USD billions of planned 2026 capital expenditure, and percent change year over year. Verified 2026-08-20.
+https://www.trendforce.com/presscenter/news/20251113-12780.html
+Microsoft (Xbox Wire) (2026-06-25).
+Updated Xbox Console Prices
+. USD price increase by storage capacity, and the stated component cost multiple. Verified 2026-08-20.
+https://news.xbox.com/en-us/2026/06/25/xbox-console-price-update/
+Nintendo of America (2026-05-07).
+Price Revision for Nintendo Switch 2 System
+. USD manufacturer suggested retail price before and after the revision. Verified 2026-08-20.
+https://www.nintendo.com/us/whatsnew/price-revision-for-nintendo-switch-2-system/
+IDC (2025-12-18).
+Global Memory Shortage Crisis: Market Analysis and the Potential Impact on the Smartphone and PC Markets in 2026
+. percent, forecast average PC selling-price increase in 2026. Verified 2026-08-17.
+https://www.idc.com/resource-center/blog/global-memory-shortage-crisis-market-analysis-and-the-potential-impact-on-the-smartphone-and-pc-markets-in-2026/
+Every figure on this page, with per-row source attribution and verification dates, is available as one machine-readable file:
+ssd-prices.json
+.
+Go deeper
+RAM price index: what a DDR5 kit costs per GB
+GPU price tracker: MSRP against street price
+PC build cost calculator
+Why SSDs are so expensive in 2026: the NAND squeeze
+Will SSD prices go down in 2027? NAND turns lower
+What YMTC is, and whether it can break the flash shortage
+Why the memory shortage happened, explained
+← Back to Capital & Compute
+Get the analysis by email
+One email per new post on AI infrastructure economics. Source-backed, no hype, unsubscribe anytime.
+Email address
+Send it to me
+Tools
+Can I Run This LLM?
+Cost-Per-Task Calculator
+Cost Per Task Ranking
+Model Comparison
+Subscription vs API
+Value Leaderboard
+Non-China AI Models
+AI Benchmarks
+Benchmark Trust Ranking
+Free AI Models
+Model Release Tracker
+Releases by Month
+Inference Providers
+Coding Plan Pricing
+AI Coding Agents
+Claude Skills & Agent Directory
+Best Open Agent Harnesses
+Memory Price Tracker
+Should You Buy RAM Now?
+DDR5 Price Tracker
+DDR4 Price Tracker
+HBM Price Tracker
+Server RAM Price Tracker
+RAM Price Chart
+GPU Price Tracker
+Nvidia GPU Price Tracker
+AMD GPU Price Tracker
+Why VRAM Costs So Much
+SSD Price Tracker
+Hosting Price Hike Tracker
+PC Build Cost Calculator
+AI Usage by Country
+AI Pricing Keyword Trends
+All tools
+Site
+Blog
+About
+Contact
+Start Here
+List a Tool
+Advertise
+Editorial Standards
+Disclaimer
+Privacy
+Terms
+© 2026 Capital & Compute. All rights reserved.
+RSS
+Sitemap
+WebMCP tools
