@@ -1,0 +1,680 @@
+URL: https://anythingmcp.com/guides/zucchetti-to-mcp
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+ERP MCP connectors — 30 pre-built integrations | AnythingMCP
+AnythingMCP Cloud is live — 7-day free trial
+−30% for 3 months with START30
+Claim discount
+→
+Anything
+MCP
+Marketplace
+Guides
+Enterprise
+New
+Pricing
+Documentation
+opens in a new tab
+en
+Login
+Get Started Free
+Marketplace
+/
+ERP
+ERP connectors
+30 pre-built ERP connectors — 723 MCP tools in all: weclapp Cloud ERP, beeUnity, Bind ERP. Paste your credentials and your agent can call them. No MCP server to write.
+723 total MCP tools
+⌘K
+All categories
+All E-commerce & retail
+(
+247
+)
+E-commerce
+(
+238
+)
+Food & Drink
+(
+4
+)
+Real Estate
+(
+4
+)
+Wholesale
+(
+1
+)
+All Accounting & finance
+(
+115
+)
+Accounting
+(
+48
+)
+Finance
+(
+25
+)
+Payments
+(
+25
+)
+E-Signature
+(
+10
+)
+Banking
+(
+7
+)
+All Public data
+(
+97
+)
+Public Data
+(
+53
+)
+Government
+(
+19
+)
+Sports
+(
+14
+)
+Mapping
+(
+5
+)
+Travel
+(
+3
+)
+Healthcare
+(
+2
+)
+Gaming
+(
+1
+)
+All Sales & support
+(
+83
+)
+CRM
+(
+41
+)
+Data Enrichment
+(
+17
+)
+Customer Support
+(
+17
+)
+IT Service Management
+(
+8
+)
+All ERP & logistics
+(
+76
+)
+Logistics
+(
+35
+)
+ERP
+(
+30
+)
+Field Service
+(
+6
+)
+Transport
+(
+3
+)
+Construction
+(
+2
+)
+All Marketing & content
+(
+74
+)
+Social Media
+(
+17
+)
+Publishing
+(
+15
+)
+Marketing Automation
+(
+14
+)
+Advertising
+(
+13
+)
+CMS
+(
+9
+)
+Forms & Surveys
+(
+6
+)
+All Data & files
+(
+71
+)
+Analytics
+(
+28
+)
+File Storage
+(
+23
+)
+Databases
+(
+20
+)
+All Email & messaging
+(
+68
+)
+Messaging
+(
+39
+)
+Email
+(
+16
+)
+Scheduling
+(
+13
+)
+All Productivity & projects
+(
+65
+)
+Productivity
+(
+28
+)
+Project Management
+(
+27
+)
+Knowledge Base
+(
+7
+)
+Document Management
+(
+3
+)
+All Infrastructure & DevOps
+(
+60
+)
+Infrastructure
+(
+34
+)
+Monitoring
+(
+25
+)
+Remote Access
+(
+1
+)
+All HR & time tracking
+(
+37
+)
+HR
+(
+25
+)
+Time Tracking
+(
+11
+)
+Education
+(
+1
+)
+inventory
+(
+1
+)
+Any credentials
+No credentials (0)
+Credentials required (30)
+All regions
+🌐 International (15)
+🇩🇪 Germany (9)
+🇧🇷 Brazil (2)
+🇫🇷 France (2)
+🇨🇭 Switzerland (1)
+🇳🇱 Netherlands (1)
+30 connectors
+Sort
+:
+Most popular
+Most tools
+A–Z
+Odoo
+🌐
+ERP
+Odoo ERP 19 and newer over the JSON-2 API: search, read, create and update any model, plus purpose-built tools for partners, sales orders, invoices and products. Odoo Online, Odoo.sh or self-hosted, bearer API key. For Odoo 14 to 18 use the Odoo 14-18 (JSON-RPC) connector.
+Also:
+Odoo 14-18 (JSON-RPC)
+,
+Odoo (MCP server)
+11
+tools
+Bearer Token
+Learn more
+weclapp Cloud ERP
+🇩🇪
+ERP
+Read and write weclapp Cloud ERP data: customers, suppliers, contacts and leads, quotations, sales orders, invoices, articles, stock, purchase orders, incoming goods, purchase invoices, production orders, tasks and time records. Popular ERP for German SMBs.
+116
+tools
+API Key
+Learn more
+MoySklad
+🌐
+ERP
+MoySklad (МойСклад) JSON API 1.2 for trade and warehouse management: assortment and products, stock reports, counterparties, customer orders, shipments, supplies, invoices, stores and profit and turnover reports. Access token.
+31
+tools
+Bearer Token
+Learn more
+1C:Enterprise
+🌐
+ERP
+Read your 1C:Enterprise 8.3 infobase (1С:Бухгалтерия, Управление торговлей, 1С:ERP, УНФ and other configurations) through its standard OData interface: catalogs, documents with their tabular sections, register balances, turnovers and slices, with the names from your configuration's own metadata. Read-only, Basic auth, your own server.
+7
+tools
+Basic Auth
+Learn more
+Cin7 Omni
+🌐
+ERP
+Cin7 Omni (go.cin7.com) inventory and order management through API v1: sales orders, quotes, purchase orders, credit notes, contacts, products, stock per branch, branches, payments (read only), stock adjustments, branch transfers and users. Create orders, purchase orders, contacts and transfers. API username and key.
+26
+tools
+Basic Auth
+Learn more
+ERPNext
+🌐
+ERP
+ERPNext / Frappe: read and write any DocType — customers, sales orders, invoices, items, stock and leads — with Frappe's filter syntax, plus a generic resource escape hatch. Token auth against your own instance.
+11
+tools
+API Key
+Learn more
+Cin7 Core
+🌐
+ERP
+Cin7 Core (formerly DEAR Inventory) through External API v2: products and stock availability per location, sales with orders, fulfilments, invoices and payments (read only), purchases, customers, suppliers, stock adjustments and transfers. Create sales, purchases, customers, suppliers and transfers. Account ID and Application Key.
+30
+tools
+API Key
+Learn more
+Microsoft Dynamics 365 Business Central
+🌐
+ERP
+Let your AI work in Business Central: look up customers, vendors and items, read sales quotes, orders and invoices, purchase invoices, the general ledger, chart of accounts and dimensions, and create customers and draft quotes and orders. Business Central online through the standard API v2.0, signed in with your Microsoft account.
+32
+tools
+OAuth 2.0
+Learn more
+JTL-Wawi
+🇩🇪
+ERP
+JTL-Wawi — the e-commerce ERP behind a large share of German online retail. Read customers, items, stock, sales orders and shipments from your on-premises JTL-Wawi via the JTL API Server. REST v1, Wawi API key.
+10
+tools
+API Key
+Learn more
+Xentral ERP
+🇩🇪
+ERP
+Connect Xentral ERP to your AI: search products and stock per warehouse and storage location, customers and suppliers, sales orders, delivery notes with tracking, invoices with payment status, credit notes, purchase orders and supplier invoices, and create sales order drafts. Current Xentral API with a Personal Access Token.
+30
+tools
+Bearer Token
+Learn more
+beeUnity
+🇩🇪
+ERP
+Connect Claude, ChatGPT or Copilot to beeUnity — DACH warehouse & fulfillment (inventory, pack stations, shipments, packing instructions, address validation, automations). Uses the same REST API keys from /api-keys.
+78
+tools
+Bearer Token
+Learn more
+Microsoft Dynamics NAV
+🇩🇪
+ERP
+Microsoft Dynamics NAV on-premises over OData v4: query and update any published page or query web service — customers, items, sales orders, vendors — in one company. NavUserPassword or Windows basic auth against your own NAV service tier.
+6
+tools
+Basic Auth
+Learn more
+Flour
+🇩🇪
+ERP
+Flour cloud POS and merchandise management (Germany), read-only: articles with prices and stock per warehouse, stock movements, receipts, invoices and other documents, sold articles per period and till, business partners, cash register journals, stocktakes, branches and points of sale.
+17
+tools
+Bearer Token
+Learn more
+Haufe X360
+🇩🇪
+ERP
+Haufe X360 cloud ERP (the German Acumatica edition): customers, vendors, stock items, sales orders, A/R invoices and shipments over the contract-based REST API. Session login with an X360 user. Read-only.
+7
+tools
+Sign-in token
+Learn more
+SAP Business One
+🇩🇪
+ERP
+Drive SAP Business One ERP from any AI agent: business partners, items, sales orders and invoices, plus finance (A/P invoices, payments, journal entries, chart of accounts, bank statements). Service Layer OData v4, session-cookie auth via /Login.
+24
+tools
+Sign-in token
+Learn more
+Scopevisio Cloud ERP
+🇩🇪
+ERP
+Read Scopevisio cloud ERP data: search contacts, outgoing and incoming invoices, projects and tasks, and open single records and invoice positions. Read-only, through the Scopevisio OpenScope REST API with a user sign-in.
+12
+tools
+Sign-in token
+Learn more
+Bind ERP
+🌐
+ERP
+Connect Bind ERP, the Mexican cloud ERP, to Claude or ChatGPT: clients and prospects, providers, products and inventory per warehouse, orders, quotes, sales with their CFDI XML, purchase orders, expenses, chart of accounts and journal entries, with OData filters. Writes and CFDI creation ship switched off.
+54
+tools
+Bearer Token
+Learn more
+Oracle NetSuite
+🌐
+ERP
+Let your AI work with Oracle NetSuite: run read-only SuiteQL queries over customers, vendors, items, transactions and the general ledger, read customers, vendors, employees, items, sales orders, invoices, purchase orders, bills and journal entries with their lines, look up record types and fields, and create customers and sales orders. NetSuite OAuth 2.0 sign-in, production or sandbox account.
+17
+tools
+OAuth 2.0
+Learn more
+Rivile GAMA
+🌐
+ERP
+Connect Rivile GAMA, the Lithuanian ERP and accounting system, to Claude or ChatGPT through the Rivile API v2: clients, products, stock balances and prices, purchase and sales documents, debts and payments, ledger balances and the chart of accounts, with T-SQL filters. Edits ship switched off.
+28
+tools
+API Key
+Learn more
+SAP S/4HANA Cloud
+🌐
+ERP
+Drive SAP S/4HANA Cloud Public Edition from any AI agent: business partners, customers, suppliers, sales orders, purchase orders, billing documents, products, journal entries. OAuth 2.0 client credentials from a communication arrangement, with the token from the tenant's own API host.
+Also:
+SAP S/4HANA (OData)
+,
+SAP S/4HANA (HANA SQL)
+20
+tools
+OAuth 2.0
+Learn more
+Bling
+🇧🇷
+ERP
+Bling ERP API v3 (Brazil): products and categories, stock balances and movements, warehouses, sales orders and statuses, contacts, NF-e reads and drafts, accounts receivable and payable (read). Issuing NF-e is switched off. OAuth 2 sign-in with your own Bling app.
+30
+tools
+OAuth 2.0
+Learn more
+Omie
+🇧🇷
+ERP
+Omie, the Brazilian cloud ERP: customers and suppliers, products and stock, receivables and payables, account statements and financial summary, sales orders, NF-e, service orders, services and CRM opportunities. App Key and App Secret.
+32
+tools
+API credentials
+Learn more
+Axonaut
+🇫🇷
+ERP
+Axonaut — French all-in-one CRM, invoicing and expense management for very small businesses: companies, employees, invoices, quotations, expenses, products and projects. REST API v2, API-key auth.
+9
+tools
+API Key
+Learn more
+Dolibarr
+🇫🇷
+ERP
+Dolibarr open-source ERP and CRM: third parties, contacts, customer and supplier invoices, orders, proposals, products and stock. REST API on your own installation, DOLAPIKEY auth.
+10
+tools
+API Key
+Learn more
+Show 2 more · 2 left
+Browse by category
+E-commerce
+238
+Public Data
+53
+Accounting
+48
+CRM
+41
+Messaging
+39
+Logistics
+35
+Infrastructure
+34
+ERP
+30
+Analytics
+28
+Productivity
+28
+Project Management
+27
+Finance
+25
+HR
+25
+Monitoring
+25
+Payments
+25
+File Storage
+23
+Databases
+20
+Government
+19
+Data Enrichment
+17
+Social Media
+17
+Customer Support
+17
+Email
+16
+Publishing
+15
+Marketing Automation
+14
+Sports
+14
+Advertising
+13
+Scheduling
+13
+Time Tracking
+11
+E-Signature
+10
+CMS
+9
+IT Service Management
+8
+Banking
+7
+Knowledge Base
+7
+Field Service
+6
+Forms & Surveys
+6
+Mapping
+5
+Food & Drink
+4
+Real Estate
+4
+Document Management
+3
+Transport
+3
+Travel
+3
+Construction
+2
+Healthcare
+2
+Education
+1
+Gaming
+1
+inventory
+1
+Remote Access
+1
+Wholesale
+1
+All 30 connectors, A–Z
+›
+1C:Enterprise
+AFAS Profit
+Axonaut
+beeUnity
+Bind ERP
+Bling
+Cin7 Core
+Cin7 Omni
+Dolibarr
+ERPNext
+europa3000
+Flour
+Haufe X360
+JTL-Wawi
+Microsoft Dynamics 365 Business Central
+Microsoft Dynamics NAV
+MoySklad
+Odoo
+Odoo (MCP server)
+Odoo 14-18 (JSON-RPC)
+Omie
+Oracle NetSuite
+Rivile GAMA
+SAP Business One
+SAP S/4HANA (HANA SQL)
+SAP S/4HANA (OData)
+SAP S/4HANA Cloud
+Scopevisio Cloud ERP
+weclapp Cloud ERP
+Xentral ERP
+Contribute
+/
+~30 min
+Missing a connector?
+Add it in a JSON.
+Every adapter is a single JSON file under
+packages/backend/src/adapters/
+. Copy one, swap endpoint and auth, open a PR — validated by parameterized tests at build time.
+// adapters/de/my-adapter.json
+{
+"slug"
+:
+"my-erp"
+,
+"name"
+:
+"My ERP"
+,
+"category"
+:
+"erp"
+,
+"authType"
+:
+"BEARER_TOKEN"
+,
+"tools"
+: [
+/* ... */
+]
+}
+Open a PR on HelpCode-ai/anythingmcp
+Tool Definition Format
+Company
+About
+Contact
+Partner program
+Connector partners
+AnythingMCP in the Claude Directory
+AnythingMCP in the ChatGPT Plugin Directory
+AnythingMCP by helpcode.ai
+Developers
+Developer hub
+CLI
+API reference
+Documentation
+Guides
+Community Edition
+AnythingMCP on GitHub
+System status
+Product
+MCP gateway
+Claude connectors
+ChatGPT Apps
+Pricing
+Enterprise
+FAQ
+Legal
+Imprint
+Privacy Policy
+Terms of Service
+Cookie Policy
+User data deletion
+EU AI Act
+Cookie Settings
+Anything
+MCP
+Build MCP connectors for your own systems.
+© 2026 helpcode.ai GmbH. All rights reserved.

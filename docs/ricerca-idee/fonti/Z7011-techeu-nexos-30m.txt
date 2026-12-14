@@ -1,0 +1,158 @@
+URL: https://tech.eu/2025/10/21/nexosai-secures-eur30m-to-tackle-the-enterprise-ai-adoption-challenge/
+Scaricata: 2026-12-14 14:21 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+nexos.ai secures €30M to tackle the enterprise AI adoption challenge - Tech.eu
+News
+News
+Videos
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Insights
+Tech.eu Insights
+Premium articles
+Reports
+Podcasts
+Funding Explorer
+NOTIFICATIONS
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+Search on Tech.eu...
+News
+News
+Videos
+Insights: Premium articles
+Funding Explorer
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Contact
+Pitch Your Startup
+Advertise
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+FUNDING
+EXPLORER
+Tech.eu Funding Explorer is a free and open platform built to help founders, investors, operators, researchers and ecosystem builders explore European tech funding data more easily.
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports.
+Tech.eu Reports stand out with their comprehensive content and in-depth research reports.
+Tech.eu Events connects the global tech and startup ecosystem through real conversations and meaningful connections at the Tech.eu Summit London.
+RECENT POSTS
+ZNEXT acquires STEMDO to bridge Europe’s geographic digital skills divide
+Meet Q5D: The British robotics startup selling to the US Army before its own military
+NALA bets on UK payments market with Mon Remit acquisition
+Theker backer Kibo Ventures closes €150M fund
+Monzo’s valuation jumps to $9.4B as it raises $500M
+Keep the pulse of the technology world with the Tech.eu Newsletter.
+Subscribe
+Dark Theme
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports. Browse popular Insights content.
+Europe’s tech funding cools in April as investors grow more selective
+Fewer deals, bigger bets: Europe’s venture market resets in Q1 2026
+Funding dips, but fundamentals hold: European tech raises €7.5B in March
+February funding rebounds to €7.8B as UK startups capture the lion’s share of European capital
+Cloover’s billion-dollar round headlines a fintech-heavy month led by Germany
+Artificial Intelligence
+nexos.ai secures €30M to tackle the enterprise AI adoption challenge
+The Lithuanian company aims to address “Shadow AI” risks and eliminate barriers that prevent enterprises from effectively using AI tools to transform their operations.
+Tamara Djurickovic
+21 October 2025
+Share
+Facebook
+Twitter
+Linkedin
+Share
+Send email
+Copy link
+Vilnius-based
+nexos.ai
+has raised €30
+million in a Series A round to help enterprises adopt AI securely and at scale.
+The financing was co-led by
+Evantic Capital
+and existing investor
+Index Ventures
+, with participation from Creandum, Dig Ventures, and angel backers.
+The raise comes six months after the
+company’s January launch and amid growing concerns over “shadow AI,” where
+employees upload confidential materials to consumer tools, risking exposure to
+third parties.
+nexos.ai’s platform combines an AI
+Workspace for employees and an AI Gateway for developers, providing a unified control layer across 200+ models. This enables task routing to the most suitable
+model while centralising security, cost management, and compliance.
+The AI Workspace enables teams to interact with multiple LLMs within a single interface, featuring configurable guardrails and role-based
+access. Users can compare models side by side, work across file formats, and
+collaborate with built-in web search, while detailed logging and trace
+visibility help prevent data leakage.
+The AI Gateway offers a single
+endpoint for plug-and-play orchestration of models, intelligent caching to cut
+costs and latency, RAG grounded in company documents, smart fallbacks and load
+balancing for resilience, and private hosting options for sensitive workloads.
+The funding will scale the platform and tackle core barriers to enterprise AI adoption, security, observability, governance, and cost control. It will also accelerate advanced routing and private model deployment, support expansion across Europe and North America, and fund educational partnerships to help close AI skills gaps.
+nexos.ai
+Write Comment
+nexos.ai secures €30M to tackle the enterprise AI adoption challenge
+Comments
+Would you like to write the first comment?
+Login to post comments
+Follow the developments in the technology world. What would you like us to deliver to you?
+Weekly Newsletter
+Daily Newsletter
+Event Announcements
+Save my choices
+Your subscription registration has been successfully created.
+Next news
+NEXT
+A global AWS outage exposes fragile digital foundations
+Yesterday was frustrating for many of us due to trouble accessing websites like Canva,…
+Cate Lawrence
+News
+News
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Advertise
+Pitch Your Startup
+Contact
+Events
+Cookie Settings
+Privacy Policy
+Terms & Conditions
+A
+webrazzi
+company
+A
+webrazzi
+company
+All Rights Reserved. © 2026

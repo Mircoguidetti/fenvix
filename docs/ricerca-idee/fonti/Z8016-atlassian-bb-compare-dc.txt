@@ -1,0 +1,639 @@
+URL: https://www.atlassian.com/hu/migration/assess/compare-cloud-data-center/bitbucket
+Scaricata: 2026-12-14 14:21 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Bitbucket: Cloud vs. Data Center
+Skip to content
+Products
+Featured
+Developers
+Product Managers
+IT professionals
+Business Teams
+Leadership Teams
+See all apps
+Featured apps
+Jira
+Flexible project management
+Confluence
+Knowledge, all in one place
+Jira Service Management
+Deliver service at high velocity
+Atlassian Collections
+Supercharge teamwork seamlessly
+Jira
+Confluence
+Loom
+Optimize strategy and outcomes confidently
+Focus
+Talent
+Align
+Deliver service at high-velocity
+Jira Service Management
+Customer Service Management
+Assets
+Ship high-quality software fast
+DX
+Pipelines
+Bitbucket
+Build products with confidence
+Jira Product Discovery
+Feedback
+Rovo
+Powered by
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Jira
+Flexible project management
+Bitbucket
+Source code and CI/CD
+DX
+Measure productivity and AI impact
+Pipelines
+Scalable CI/CD automation
+Ship high-quality software fast
+DX
+Pipelines
+Bitbucket
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Jira Product Discovery
+Capture & prioritize ideas
+Jira
+Flexible project management
+Confluence
+Knowledge, all in one place
+Supercharge teamwork seamlessly
+Jira
+Confluence
+Loom
+Build products with confidence
+Jira Product Discovery
+Feedback
+Rovo
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Jira Service Management
+Deliver service at high velocity
+Guard
+Enhanced cloud security
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Jira
+Flexible project management
+Confluence
+Knowledge, all in one place
+Trello
+Capture and organize your tasks
+Loom
+Quick, async video updates
+Jira Service Management
+Deliver service at high velocity
+Customer Service Management
+Customer experiences reimagined
+Supercharge teamwork seamlessly
+Jira
+Confluence
+Loom
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Focus
+Enterprise-scale strategic planning
+Talent
+Knowledge workforce planning
+Align
+Enterprise-wide work planning & value
+Optimize strategy and outcomes confidently
+Focus
+Talent
+Align
+Rovo
+AI-powered apps – driven by your team's knowledge.
+AI
+AI
+AI platform
+Rovo
+AI that knows your business
+Teamwork Graph
+Context wherever you work
+Build with Forge
+AI security and trust
+Get started
+AI ecosystem
+Teamwork Graph Connectors
+Centralize your knowledge sources
+Atlassian MCP
+Bring Atlassian into your AI tools
+Works with:
+Anthropic
+Google
+GitHub
+OpenAI
+Latest news and resources
+Introducing AMP: Agentic Multiplayer Protocol
+Evolving Jira for AI-native software development
+Forward Deployed Engineering
+AI blogs & news
+The Atlassian AI SDLC Index
+Solutions
+Solutions
+By Use Case
+Team collaboration
+Strategy and planning
+Service management
+Software development
+By Team
+Software
+Marketing
+IT
+Product
+By Size
+Enterprise
+Small Business
+Startup
+Non-profit
+By Industry
+Retail
+Telecommunications
+Professional Services
+Government
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Why Atlassian
+System of Work
+Atlassian's blueprint for how teams work together
+Ecosystem
+New
+Connect tools, teams, and agents into one intelligent system of work
+Marketplace
+Connect thousands of apps to your Atlassian products
+Customers
+Case studies & stories powered by teamwork
+FedRAMP
+Compliant solutions for the public sector
+Resilience
+Enterprise-grade & highly performant infrastructure
+Platform
+Our deeply integrated, reliable & secure platform
+Trust center
+Ensure your data's security, compliance & availability
+Resources
+Customer Support
+Ask questions, report bugs & give us feedback
+Templates
+New
+Ready-made workflows for every team.
+Find Partners
+Consulting, training & product customization support
+Atlassian Ascend
+Resources and support for your transformation
+Community
+Learn, connect and grow with the Atlassian Community
+Support
+General Inquiries
+Technical Support
+Product Advice
+Pricing and Billing
+Partner Support
+Developer Support
+Enterprise Support
+Purchasing and Licensing
+Resources
+Project Management
+Project Collaboration
+Agile
+Team Playbook
+Atlassian Learning
+Product Documentation
+Get Started
+Usage-based Pricing
+Usage Calculator
+Enterprise
+More +
+Search
+Sign in
+Sign in
+Products
+Featured
+Developers
+Product Managers
+IT professionals
+Business Teams
+Leadership Teams
+AI
+Solutions
+Why Atlassian
+Resources
+Enterprise
+Sign in
+Featured apps
+Jira
+Flexible project management
+Confluence
+Knowledge, all in one place
+Jira Service Management
+Deliver service at high velocity
+Atlassian Collections
+Supercharge teamwork seamlessly
+Jira
+Confluence
+Loom
+Optimize strategy and outcomes confidently
+Focus
+Talent
+Align
+Deliver service at high-velocity
+Jira Service Management
+Customer Service Management
+Assets
+Ship high-quality software fast
+DX
+Pipelines
+Bitbucket
+Build products with confidence
+Jira Product Discovery
+Feedback
+Rovo
+Powered by
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Developers
+Jira
+Flexible project management
+Bitbucket
+Source code and CI/CD
+DX
+Measure productivity and AI impact
+Pipelines
+Scalable CI/CD automation
+Ship high-quality software fast
+DX
+Pipelines
+Bitbucket
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Product Managers
+Jira Product Discovery
+Capture & prioritize ideas
+Jira
+Flexible project management
+Confluence
+Knowledge, all in one place
+Supercharge teamwork seamlessly
+Jira
+Confluence
+Loom
+Build products with confidence
+Jira Product Discovery
+Feedback
+Rovo
+Rovo
+AI-powered apps – driven by your team's knowledge.
+IT professionals
+Jira Service Management
+Deliver service at high velocity
+Guard
+Enhanced cloud security
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Business Teams
+Jira
+Flexible project management
+Confluence
+Knowledge, all in one place
+Trello
+Capture and organize your tasks
+Loom
+Quick, async video updates
+Jira Service Management
+Deliver service at high velocity
+Customer Service Management
+Customer experiences reimagined
+Supercharge teamwork seamlessly
+Jira
+Confluence
+Loom
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Leadership Teams
+Focus
+Enterprise-scale strategic planning
+Talent
+Knowledge workforce planning
+Align
+Enterprise-wide work planning & value
+Optimize strategy and outcomes confidently
+Focus
+Talent
+Align
+Rovo
+AI-powered apps – driven by your team's knowledge.
+Solutions
+By Use Case
+Team collaboration
+Strategy and planning
+Service management
+Software development
+By Team
+Software
+Marketing
+IT
+Product
+By Size
+Enterprise
+Small Business
+Startup
+Non-profit
+By Industry
+Retail
+Telecommunications
+Professional Services
+Government
+Rovo
+AI-powered apps – driven by your team's knowledge.
+AI
+AI platform
+Rovo
+AI that knows your business
+Teamwork Graph
+Context wherever you work
+Build with Forge
+AI security and trust
+Get started
+AI ecosystem
+Teamwork Graph Connectors
+Centralize your knowledge sources
+Atlassian MCP
+Bring Atlassian into your AI tools
+Works with:
+Anthropic
+Google
+GitHub
+OpenAI
+Latest news and resources
+Introducing AMP: Agentic Multiplayer Protocol
+Evolving Jira for AI-native software development
+Forward Deployed Engineering
+AI blogs & news
+The Atlassian AI SDLC Index
+Why Atlassian
+System of Work
+Atlassian's blueprint for how teams work together
+Ecosystem
+New
+Connect tools, teams, and agents into one intelligent system of work
+Marketplace
+Connect thousands of apps to your Atlassian products
+Customers
+Case studies & stories powered by teamwork
+FedRAMP
+Compliant solutions for the public sector
+Resilience
+Enterprise-grade & highly performant infrastructure
+Platform
+Our deeply integrated, reliable & secure platform
+Trust center
+Ensure your data's security, compliance & availability
+Resources
+Customer Support
+Ask questions, report bugs & give us feedback
+Templates
+New
+Ready-made workflows for every team.
+Find Partners
+Consulting, training & product customization support
+Atlassian Ascend
+Resources and support for your transformation
+Community
+Learn, connect and grow with the Atlassian Community
+Support
+General Inquiries
+Technical Support
+Product Advice
+Pricing and Billing
+Partner Support
+Developer Support
+Enterprise Support
+Purchasing and Licensing
+Resources
+Project Management
+Project Collaboration
+Agile
+Team Playbook
+Atlassian Learning
+Product Documentation
+Get Started
+Usage-based Pricing
+Usage Calculator
+Atlassian Ascend
+Learn
+See your options
+Explore cloud value
+Compare Cloud and Data Center
+Estimate cloud ROI
+Watch a demo
+Prepare
+Plan your transformation
+Find a partner
+Walk through the transformation process
+Transform with FastShift
+See your support options
+Simplify enterprise cloud licensing
+Adopt
+Discover adoption resources
+Learn adoption strategies
+Watch the cloud success webinar
+Resources
+Learn
+Prepare
+Adopt
+Resources
+Ascend to new heights with Atlassian Cloud. Data Center support ends on March 28, 2029. Together, we’ll make this transition a success.
+Learn more and get support
+BITBUCKET: CLOUD VS. DATA CENTER
+Deliver high quality code, faster
+See what sets Cloud apart from Data Center
+Use cases
+Only-in-cloud
+Exclusive capabilities that give developers an edge from code to deployment
+AI-powered development collaboration
+Bitbucket and Rovo surface the right context across work items, documentation, and code with AI, reducing friction and keeping development moving from planning to production.
+Learn more
+Video not supported.
+Seamlessly search across tools
+Use Rovo to search across all Atlassian and connected apps to quickly surface the right context without breaking flow.
+Easily onboard to new code
+Jump into any new project and ask Rovo to explain the repo, key APIs, dependencies, and even specific code functions.
+Quickly summarize PRs and work items
+Rovo summarizes pull requests and work items to highlight key changes and keep work flowing.
+Video not supported.
+AI-powered software development
+Streamline development workflows with Bitbucket and Rovo Dev to reduce friction from code to software delivery.
+Learn more
+Accelerate PR cycle times
+Rovo Dev reviews your code and suggests fixes, allowing developers to fix issues faster and enabling peer reviewers to focus on what matters most.
+Fix build failures faster
+Stop scanning through log files to know why your build failed. Rovo Dev scans your logs, summarizes the problem, and suggests a fix.
+Surface deployment insights
+Get a summary of what shipped in each deployment with Rovo Dev to keep teams in sync and track shipments and their delivery dates.
+Use cases
+Better-in-cloud
+The developer tools you depend on, made even more powerful on cloud
+Faster production from idea to code
+Accelerate developer workflows and unify the software delivery lifecycle on Atlassian Cloud.
+Learn more
+Built-in CI/CD
+Bitbucket Cloud comes with Bitbucket Pipelines—auto-scaling, cost-efficient CI/CD that balances standardization and extensibility.
+Reduce context switching
+Stay in the flow by bringing together data from Atlassian's platform and 100+ connected apps.
+Integrated tools, automated delivery
+Seamless integrations with Atlassian and 3rd-party tools for faster, automated deployments.
+Improve code quality, security and compliance
+Built-in DevSecOps and governance tools to help manage code quality at scale.
+Learn more
+Ship secure code
+Detect secrets, scan dependencies and Infrastructure as Code with built-in DevSecOps tools.
+Enforce code quality
+Define custom merge checks and CI/CD policies and enforce them across all your repositories.
+Automate change management
+Automatically send commits to Jira Service Management for IT Ops to do a final review before deployment.
+Bitbucket Cloud differentiation
+Snapshot of leading features Bitbucket users rely on. For a complete feature breakdown across Cloud and Data Center,
+contact sales.
+Contact sales
+Cloud
+Data Center
+CI/CD
+Code insights
+Enforced merge checks
+Project level settings
+Built-in CI/CD with Bitbucket Pipelines
+Via Bamboo, Jenkins
+Extensibility via config as code
+Via Plugins
+Dynamic CI/CD pipelines
+Hybrid Runners
+Built-in DevSecOps tools
+Run builds on Atlassian cloud runners
+Custom merge checks
+Via Forge
+Via Plugins
+Rovo and Agentic AI for developers
+AI code review
+AI generated pull request summaries
+AI assisted comments
+Deployment summaries
+AI assisted troubleshooting
+Connected platform
+Built-in Jira UI
+Automate change management with Jira Service Management
+Native integration with Confluence
+Regulatory needs
+Data residency
+Coming 2026
+Self managed
+Curious about what’s coming soon?
+Check out the features we’re working on in the
+Bitbucket Cloud Roadmap
+.
+Bitbucket Cloud and Hybrid license plans and pricing options
+Browse all Bitbucket Cloud plans and licenses to see which option is the right fit for your team.
+View plans and pricing
+FAQs
+Where can I learn more about Bitbucket Hybrid License?
+To learn more about the Bitbucket Hybrid License, please visit the
+following page
+.
+Where can I learn more about Rovo and Rovo Dev in Bitbucket?
+You can learn more about AI capabilities in Bitbucket on the
+Bitbucket product page
+.
+Rovo enables teams with AI capabilities such as search, chat, and studio apps. To learn more about what’s available with Rovo, please visit
+this page
+.
+Rovo Dev is an AI agent that expands on Rovo capabilities, specifically designed for professional software engineers. It handles code planning, code generation, code reviews, and automates repetitive work at scale. Rovo Dev has separate pricing and packaging to Rovo. To learn more about Rovo Dev pricing, please visit
+this page
+.
+Who can get access to Rovo Dev?
+Rovo Dev is generally available for all new and existing customers!
+Try it now
+.
+In addition, limited monthly Rovo Dev credits per developer will be gradually rolled out to customers with a Standard, Premium, or Enterprise Cloud plan of Jira, starting with sites who already use Rovo. Admins will be notified 30 days prior to their rollout and will have an option to opt-out if needed.
+For more information on Rovo Dev credits, please review
+Rovo Dev documentation
+.
+What does Bitbucket Cloud vs Data Center cost?
+To calculate and compare your costs, use our
+personalized calculator
+. You can also learn more about the differences between Bitbucket Cloud plans and pricing
+here
+.
+What’s next for Bitbucket Cloud?
+Our
+Cloud roadmap
+has all the details on the latest features we’re building in Bitbucket Cloud. The roadmap is updated quarterly to help you stay up-to-date on what’s coming next.
+How do I migrate to Bitbucket Cloud?
+Learn more about the migration process
+here
+and check out the
+Bitbucket Cloud Migration Assistant
+. Or
+contact us
+to learn more about the support and resources available to you.
+How does the Cloud migration trial work?
+We offer the
+Cloud migration trial
+to Bitbucket Data Center customers with a commercial or academic license for 11 or more users. This trial can last up to 12 months and will match the duration and user tier of your current Data Center license, up to a maximum of 20,000 users.
+Customers with a Starter tier (10 users or less) or Community license are not eligible for this trial.
+Where can I learn more about Bitbucket Cloud?
+You can learn more about Bitbucket Cloud on the
+Bitbucket Cloud product page
+.
+Where can I learn more about migrating my Data Center products to Cloud?
+Atlassian Ascend offers detailed step-by-step guidance for planning, initiating, and effectively executing your Cloud migration.
+Want to learn more about the benefits of upgrading to cloud?
+Connect with an expert
+Company
+Careers
+Events
+Blogs
+Investor Relations
+Atlassian Foundation
+Press kit
+Contact us
+Products
+Rovo
+Jira
+Jira Align
+Jira Service Management
+Confluence
+Loom
+Trello
+Bitbucket
+See all products
+Resources
+Technical support
+Purchasing & licensing
+Templates
+Atlassian Community
+Knowledge base
+Marketplace
+My account
+Create support ticket
+Learn
+Partners
+Training & certification
+Documentation
+Developer resources
+Enterprise services
+See all resources
+Copyright ©
+2026
+Atlassian
+Privacy policy
+Notice at Collection
+Terms
+Trust Center
+Impressum
+English
+▾

@@ -1,0 +1,166 @@
+URL: https://dev.to/avotechs/ai-assisted-sap-code-reviews-what-to-trust-and-what-to-verify-383h
+Scaricata: 2026-12-14 13:59 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+AI-Assisted SAP Code Reviews. What to Trust and What to Verify - DEV Community
+Skip to content
+Powered by Algolia
+Log in
+Create account
+DEV Community
+Add reaction
+Like
+Unicorn
+Exploding Head
+Raised Hands
+Fire
+Jump to Comments
+Save
+Boost
+Pick as gem
+Copy link
+Copied to Clipboard
+Share to X
+Share to LinkedIn
+Share to Facebook
+Share to Mastodon
+Report Abuse
+Madiha Jamal
+for
+AvoTechs
+Posted on
+Apr 10
+AI-Assisted SAP Code Reviews. What to Trust and What to Verify
+#
+saas
+#
+sap
+#
+developer
+#
+ai
+If you've tried using AI for code reviews in SAP, you've probably noticed it works well on some things and gives you completely overconfident answers on others. The frustrating part is that it doesn't always tell you which is which.
+For example, you're halfway through a code review, and you've been staring at the same ABAP report for the last two hours. You paste it into an AI tool, it comes back in seconds; flags a SELECT inside a loop you missed, suggests cleaner error handling, and points out a variable that's never used.
+You fix the issues, feel good about it, and move on.
+But what you may not have considered is that AI had no idea that report runs against a custom Z-table your team built six years ago to handle a very specific edge case in your financial close process. It didn't know about the implicit business rule baked into that logic. It couldn't see the downstream impact on your FI postings if that error handling were changed the way it suggested.
+It captured what it could see, with no visibility into the background of that code.
+That's the tension SAP developers need to navigate. Using AI in SAP development requires real expertise behind it, because a bad deployment not only breaks code, it can disrupt an entire ecosystem of business-critical operations.
+This guide is to make that balance right. How to make AI a genuinely useful part of your review process, while keeping your human judgment firmly in charge of the final decisions.
+Why Code Reviews Carry More Weight in SAP
+Before getting into what AI can and can't do, it's worth knowing what's actually at stake when you're reviewing SAP code because it's a very different situation from reviewing a React component or a Python script.
+SAP systems sit at the operational core of the enterprises. They run payroll, process purchase orders, manage financial close, track inventory, and much more. When something goes wrong in an SAP environment, it can halt the whole production line, cause a corrupted financial posting, or result in a compliance issue that ends up in an audit report.
+This is why SAP development has always had rigorous review processes, transport approvals, and three-system landscapes. Because the stakes are high and trusting only AI to review the code can lead to significant business consequences.
+What AI Does Well in SAP Code Reviews
+So, when do you use AI in your SAP code review process? Where can it be helpful and provide genuine value? Use it for the technical, pattern-based aspects of your review. It can catch things that human reviewers sometimes miss after hours of staring at the same codebase.
+Syntax and basic code quality.
+AI tools are reliable at catching ABAP syntax issues, flagging deprecated statements, and suggesting cleaner ways to write routine logic. If you paste ABAP code into an AI tool, it will reliably catch syntax issues, flag deprecated statements, and suggest cleaner ways to write routine logic. For developers who are newer to ABAP, this kind of instant feedback alone can meaningfully accelerate how quickly they improve.
+Performance anti-patterns.
+One of the most common and costly ABAP mistakes is performing database SELECT statements inside loops. A pattern that devastates performance when it hits enterprise-scale data volumes. AI tools trained on coding best practices will reliably flag this, along with other common performance issues like missing indexes in WHERE clauses or inefficient internal table operations.
+Code structure and readability.
+AI is good at spotting when a function module has grown too long, when logic should be broken into reusable methods, or when a block of code could simply be written more clearly. This kind of structural feedback is generally safe to act on and saves the time spent on things a machine can handle.
+Error handling gaps.
+Missing exception handling is easy to overlook when you're focused on the happy path. AI tools do a reasonable job of identifying places where exceptions should be caught and handled, particularly in ABAP OO and BTP development, where proper error propagation matters.
+Standard patterns in BTP and Cloud Foundry.
+For newer SAP BTP development, such as CAP applications, OData services, and integration flows on
+SAP Integration
+Suite, AI is increasingly capable of reviewing code against standard SAP patterns. The tooling and frameworks here are more aligned with modern development practices that AI has been well-trained on.
+What You Should Always Verify Yourself
+Business logic correctness. This is the big one. AI has no visibility into your SAP configuration, your company's specific business processes, or the years of customization layered on top of standard SAP. It can tell you that your code is syntactically correct and follows good patterns. It cannot tell you whether it will actually do the right thing in your specific system. That judgment belongs to you and your team, and there's no shortcut around it.
+Authorization and security checks.
+ABAP authority checks reflect your organization's security policy, role design, and segregation of duties framework. AI can check whether an authority check exists in the code, but it cannot evaluate whether the right authorization objects are being checked, whether the check aligns with your role concept, or whether there's a gap that creates a compliance risk. Always have someone with security expertise review anything that touches authorizations. This is not an area to leave to AI confidence.
+Cross-module data integrity.
+SAP's power comes from its integration; FI and CO are tightly coupled, MM and FI interact constantly, SD flows into FI. A change that looks clean in isolation can have downstream consequences in another module that neither you nor the AI anticipated. Whenever your code touches data that crosses module boundaries, human review with cross-module knowledge is non-negotiable.
+Performance at scale.
+AI can flag known anti-patterns, but it cannot simulate how your code will behave against your actual data volumes, your specific database layout, and your system's current load profile. A query that looks fine on paper can bring a system to its knees when run against 50 million production records. Runtime analysis, SQL trace, and performance testing against realistic data volumes are irreplaceable.
+Compliance with your organization's development standards.
+Most SAP teams have internal naming conventions, development guidelines, and architectural standards that live in internal wikis and the heads of senior developers, not in any AI training dataset. AI reviews against general best practices. It won't know that your organization requires all custom Z-tables to follow a specific naming pattern, or that your architecture team mandates a particular approach to BAdI implementations. That knowledge is yours to own.
+A Practical Workflow: Where AI Fits in Your Review Process
+The mistake most developers make is treating AI as a replacement for a review step rather than an addition to one.
+Here's a workflow that uses AI where it's strong without asking it to do things it can't.
+Use AI as your first-pass reviewer, before human review. Before you submit code for a human review, run it through an AI tool. Let it catch the obvious issues, syntax problems, performance anti-patterns, missing error handling, and structural improvements. Fix what it finds. This means your human reviewer spends their time on the things that genuinely require human judgment, not on issues a machine could have caught in seconds.
+Prompt specifically, not generically. A generic prompt like "review this code" gives you generic feedback. You'll get significantly more value by being specific: "Review this ABAP report for performance issues with large data volumes," or "Check this BTP CAP service for missing error handling and OData best practices." The more context you give, the more relevant the output.
+Build a clear checklist of who owns what. Don't leave it ambiguous. Be explicit about what AI is responsible for catching and what human reviewers are responsible for verifying. Ambiguity is where things fall through the cracks, and in SAP, the cracks are expensive.
+Escalate high-impact changes to a senior SAP architect regardless of what AI says. Any code touching core financial processes, authorization concepts, or foundational data models should have senior architectural review. AI confidence is not a substitute for the judgment of someone who has seen what happens when these areas go wrong.
+The Risk of Over-Trusting AI in SAP Contexts
+It's worth being direct about what can go wrong, because the consequences in SAP are severe enough to warrant saying it plainly.
+The most common failure mode is that AI gives confidently plausible advice that misses critical SAP-specific context. A suggestion to refactor a database call might be technically sound, but inadvertently bypass a locking mechanism that prevents data inconsistency. A recommendation to simplify authorization logic might look cleaner, but introduce a security gap that violates segregation of duties.
+The developers who get burned are usually those who are newer to SAP, trust AI feedback as authoritative, and don't yet have the experience to recognize when a suggestion doesn't account for SAP-specific constraints. Treat AI output with open eyes and always verify it.
+Conclusion
+AI-assisted code reviews are a genuine productivity tool for SAP developers, but only when you're clear about where they're reliable and where they're not.
+It is true that AI brings speed to your workflow, and it often catches things humans miss when they're tired or rushing. But it is also true that an expert understands the business processes the code is serving because they know the system's history. So, if you are not an expert and are using AI to simplify your processes, don’t use it.
+The SAP developers who get the most out of AI are the ones who use AI to sharpen their own work, while staying fully accountable for the important decisions. Because in SAP, those decisions always matter.
+Top comments
+(0)
+Subscribe
+Submit
+Preview
+Dismiss
+Code of Conduct
+•
+Report abuse
+AvoTechs
+Follow
+SAP S/4HANA development and consulting
+Stay informed with what's happening in the SAP world for ISVs and SAP customers.
+Visit AvoTechs blog
+Trending on
+DEV Community
+You're a real Technical Writer only if...
+#
+technicalwriting
+#
+discuss
+#
+watercooler
+#
+jokes
+Why "please run the linter" doesn't work on an AI agent
+#
+ai
+#
+devops
+#
+agentic
+#
+programming
+Why my developer agent never runs tests, and the rules that keep it on task
+#
+ai
+#
+programming
+#
+agents
+#
+productivity
+DEV Community
+— A space to discuss and keep up software development and manage your software career
+Home
+DEV Challenges
+DEV++
+Videos
+DEV Help
+Advertise on DEV
+Organization Accounts
+Organization Showcase
+About
+Contact
+DEV Shop
+MLH
+Code of Conduct
+Privacy Policy
+Terms of Use
+Built on
+Forem
+— the
+open source
+software that powers
+DEV
+and other inclusive communities.
+Made with love and
+Ruby on Rails
+. DEV Community
+©
+2016 - 2026.
+We're a place where coders share, stay up-to-date and grow their careers.
+Log in
+Create account

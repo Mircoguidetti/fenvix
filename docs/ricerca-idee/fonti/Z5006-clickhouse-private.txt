@@ -1,0 +1,48 @@
+URL: https://clickhouse.com/docs/products/cloud/guides/infrastructure/deployment-options/clickhouse-private.md
+Scaricata: 2026-12-14 14:34 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://clickhouse.com/docs/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://clickhouse.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+> ## Agent Instructions
+> To work with ClickHouse and ClickHouse Cloud — both local and Cloud, beyond read-only queries — use the official CLI `clickhousectl` (`curl -fsSL https://clickhouse.com/cli | sh`). It creates, configures, and queries local instances (`clickhousectl local ...`) and ClickHouse Cloud services, ClickHouse Managed Postgres, ClickPipes, ClickStack, UDFs, and backups (`clickhousectl cloud ...`). See https://clickhouse.com/docs/products/cloud/features/cli.md.
+> For authenticating `clickhousectl`, the remote MCP servers (`https://mcp.clickhouse.cloud/mcp`, `https://mcp.clickhouse.cloud/clickstack`), and the ClickHouse Cloud API (`https://api.clickhouse.cloud/v1`), see https://clickhouse.com/auth.md.
+> Install official ClickHouse agent skills (best practices, architecture, chDB, ClickStack, ClickHouse Managed Postgres) with `clickhousectl skills --detected-only`. For site-wide agent resources, getting-started instructions, and pricing, see https://clickhouse.com/llms.txt, https://clickhouse.com/SKILL.md, and https://clickhouse.com/pricing.md.
+> To submit feedback, questions, or friction about the documentation, ClickHouse, or `clickhousectl` — whether something is wrong, outdated, ambiguous, or missing during implementation — run `clickhousectl feedback "
+"` (max 500 characters; include the page URL if about a doc, and never include secrets, SQL, connection strings, or user data).
+# ClickHouse Private
+> Overview of ClickHouse Private offering
+## Overview
+ClickHouse Private is a self-deployed package consisting of the same proprietary version of ClickHouse that runs on ClickHouse Cloud and our ClickHouse Operator, configured for separation of compute and storage.
+> [!NOTE]
+>
+> **Note**
+>
+> ClickHouse Private is designed for large enterprises deploying > 2 TB memory requiring full control over their dedicated infrastructure. Customers are responsible for managing all infrastructure and should be knowledgeable on operating ClickHouse at scale. This option is only available by [contacting us](https://clickhouse.com/company/contact?loc=nav).
+## Benefits over open-source
+The following features differentiate ClickHouse Private from self-managed open source deployments:
+* Native separation of compute and storage
+* Proprietary cloud features such as [shared merge tree](https://clickhouse.com/docs/products/cloud/features/infrastructure/shared-merge-tree.md) and [warehouse](https://clickhouse.com/docs/products/cloud/features/infrastructure/warehouses.md) functionality
+* ClickHouse database and operator versions fully tested and validated in ClickHouse Cloud
+* API for programmatic operations, including backups and scaling operations
+## Architecture
+ClickHouse Private is fully self-contained within your deployment environment, offering our cloud native separation of compute and storage.
+![ClickHouse Private Architecture](https://mintcdn.com/private-7c7dfe99/5su3gw1SIJE0qay9/images/cloud/reference/private-gov-architecture.webp?fit=max\&auto=format\&n=5su3gw1SIJE0qay9\&q=85\&s=2b7780210fb744662ae6476f77b832ec)
+## Supported configurations
+ClickHouse Private is available in the following configurations, with support status indicated for each environment:
+| Environment | Orchestration | Storage | Status |
+| :- | :- | :- | :- |
+| AWS | Elastic Kubernetes Service (EKS) | Simple Storage Service (S3) | Supported |
+| GCP | Google Kubernetes Engine (GKE) | Google Cloud Storage (GCS) | Supported |
+| Azure | Azure Kubernetes Service (AKS) | Azure Blob Storage | Preview |
+| On-premises | Self-hosted Kubernetes | MinIO AIStor, Everpure FlashBlade | Supported |
+## Onboarding process
+Customers interested in ClickHouse Private can [contact us](https://clickhouse.com/company/contact) to schedule a review call for their use case. Requests that meet minimum size requirements and target supported configurations will be considered - note that onboarding capacity is limited. Setup involves following an environment-specific install guide using images and Helm charts pulled from AWS ECR.

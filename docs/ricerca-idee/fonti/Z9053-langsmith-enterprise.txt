@@ -1,0 +1,95 @@
+URL: https://docs.langchain.com/langsmith/enterprise.md
+Scaricata: 2026-12-14 14:26 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.langchain.com/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+# LangSmith for Enterprise
+> Hosting options, access control, data privacy, cost controls, and security compliance for Enterprise users.
+This page is a reference hub for enterprise teams and includes information on features that are important for your organization, like [hosting options](#hosting-options), [access control](#access-control), [data privacy](#data-privacy-and-pii), and [cost controls](#cost-controls-and-usage).
+For questions about Enterprise [pricing](https://docs.langchain.com/langsmith/pricing-plans.md) or to get started, [contact our sales team](https://www.langchain.com/contact-sales).
+## Hosting options
+Choose how to host LangSmith to match your infrastructure and data residency requirements.
+> [card] [Cloud](https://docs.langchain.com/langsmith/cloud.md)
+>
+> Host LangSmith in LangSmith's managed cloud with US or EU data residency.
+> [card] [Hybrid](https://docs.langchain.com/langsmith/hybrid.md)
+>
+> Run the control plane in LangSmith's cloud and your data plane in your own VPC for full data isolation.
+> [card] [Self-hosted](https://docs.langchain.com/langsmith/self-hosted.md)
+>
+> Host LangSmith entirely within your own infrastructure using Kubernetes.
+## User management
+Manage users and automate provisioning across your organization.
+> [card] [User management](https://docs.langchain.com/langsmith/user-management.md)
+>
+> Invite users, assign roles, and configure SCIM for automated provisioning and deprovisioning.
+> [card] [SSO & JIT provisioning](https://docs.langchain.com/langsmith/authentication-methods.md)
+>
+> Configure SAML or OIDC single sign-on and just-in-time user provisioning for your identity provider.
+> [card] [Organization setup](https://docs.langchain.com/langsmith/set-up-hierarchy.md)
+>
+> Create and configure organizations, workspaces, and the user hierarchy within your enterprise.
+> [card] [Manage by API](https://docs.langchain.com/langsmith/manage-organization-by-api.md)
+>
+> Programmatically manage users, configure security settings, and administer your organization via API.
+## Access control
+Control who can access what within your organization.
+> [card] [Role-based access control (RBAC)](https://docs.langchain.com/langsmith/rbac.md)
+>
+> Define permissions per workspace using built-in or custom roles. Available exclusively on Enterprise plans.
+> [card] [Attribute-based access control (ABAC)](https://docs.langchain.com/langsmith/abac.md)
+>
+> Apply fine-grained, tag-based access policies to restrict resource access—including blocking PII data from specific users.
+> [card] [Workload isolation](https://docs.langchain.com/langsmith/workload-isolation.md)
+>
+> Use multi-workspace models to isolate teams, establish trust boundaries, and separate environments.
+> [card] [Resource tags](https://docs.langchain.com/langsmith/set-up-resource-tags.md)
+>
+> Tag resources for use with ABAC policies and to organize environments like dev, staging, and prod.
+## Data privacy and PII
+Control how sensitive data is stored and accessed.
+> [card] [Data storage & privacy](https://docs.langchain.com/langsmith/data-storage-and-privacy.md)
+>
+> Understand what LangSmith stores, how encryption works, and how to opt out of telemetry and tracing.
+> [card] [PII controls with ABAC](https://docs.langchain.com/langsmith/abac.md)
+>
+> Use ABAC deny policies to restrict access to traces and datasets that contain personally identifiable information.
+## Data retention & cleanup
+Configure how long data is retained and how to delete it.
+> [card] [Data purging for compliance](https://docs.langchain.com/langsmith/data-purging-compliance.md)
+>
+> Set custom retention periods, delete specific traces, and meet deletion requirements.
+> [card] [Data retention settings](https://docs.langchain.com/langsmith/usage-and-billing.md#data-retention)
+>
+> Understand base vs. extended retention tiers, auto-upgrades, and how retention affects billing.
+## Cost controls and usage
+Track and limit spending across your organization.
+> [card] [Billing & spend limits](https://docs.langchain.com/langsmith/billing.md)
+>
+> Set monthly usage limits, track prepaid contract usage, and optimize tracing spend.
+> [card] [Granular usage reporting](https://docs.langchain.com/langsmith/granular-usage.md)
+>
+> Break down trace usage by workspace, project, user, or API key to attribute costs across teams.
+## Security & compliance
+Review LangSmith's security posture and compliance certifications.
+> [card] [Security overview](https://docs.langchain.com/langsmith/security-overview.md)
+>
+> Review certifications, deployment models, and the security controls for access, API keys, auditing, and data protection.
+> [card] [Shared responsibility model](https://docs.langchain.com/langsmith/shared-responsibility-model.md)
+>
+> Review the security responsibilities shared between LangChain and your organization.
+> [card] [Scalability & resilience](https://docs.langchain.com/langsmith/scalability-and-resilience.md)
+>
+> Review SLA guarantees, disaster recovery strategies, and high availability configurations.
+***
+[Connect these docs](https://docs.langchain.com/use-these-docs.md) to your agent of choice via MCP for real-time answers.
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/enterprise.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

@@ -1,0 +1,27 @@
+== 1. Tempo di copia (filtro 1) ==
+Daytona: da zero (1/2/2025) al rilancio (17/4/2025) = 75 giorni = 10.7 settimane
+Daytona: rilancio + meno di 50 giorni a 1 M$ ARR = meno di 125 giorni da zero
+OrcaRouter: 10 M$ di run-rate in circa 10 settimane = circa 70 giorni (numero del venditore)
+OpenRouter: circa 40 mesi = circa 1218 giorni prima della vendita
+
+== 2. Numeri derivati dai ricavi dichiarati ==
+OpenRouter: 160 M$ / 5% = spesa in token che passa dal router = 3.2 G$ l'anno (deduzione)
+CodeRabbit: ARR per cliente = 5,000 $ l'anno (media indicativa: ARR e clienti sono entrambi 'more than')
+CodeRabbit: ARR / PR l'anno = 0.64 $ per PR (indicativo: ARR e PR sono entrambi 'more than')
+Listini: CodeRabbit 1 $ a revisione; Qodo circa 1,55 $ a revisione
+LangChain: 1,25 G$ / 12 M$ = 104 volte l'ARR stimato
+LangChain: 1,25 G$ / 16 M$ = 78 volte l'ARR stimato
+E2B: 120 / 8 = 15 volte in un anno
+LiteLLM: 25 M$ / 6 = circa 4.2 M$ un anno prima
+
+== 3. CodeRabbit self-hosted: soglia minima ==
+500 posti x 24 $/mese x 12 = 144,000 $ l'anno (prezzo Enterprise vero: a contratto, non pubblico)
+500 posti x 48 $/mese x 12 = 288,000 $ l'anno (prezzo Enterprise vero: a contratto, non pubblico)
+500 posti x 72 $/mese x 12 = 432,000 $ l'anno (prezzo Enterprise vero: a contratto, non pubblico)
+
+== 4. ACN: tempi dell'istruttoria per un privato ==
+ACN: 60 + 15 = 75 giorni dopo la domanda (esclusa la preparazione, non misurata)
+Confronto: tempo di copia di un router (circa 70 giorni) contro istruttoria ACN (75 giorni): simili
+
+== 5. Spesa di una PA italiana (esempio, non media) ==
+ISTAT: Dynatrace OneAgent 924.490,88 EUR (SDAPA), Red Hat 1.647.754,26 EUR (Convenzione), IVA esclusa

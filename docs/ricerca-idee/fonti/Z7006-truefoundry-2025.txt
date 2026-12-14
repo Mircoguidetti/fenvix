@@ -1,0 +1,556 @@
+URL: https://www.truefoundry.com/blog/truefoundry-2025-year-end-review
+Scaricata: 2026-12-14 14:20 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+TrueFoundry: 2025 year-end review
+TrueFoundry is named a Leader in The Forrester Wave™: Agentic Control Plane Solutions, Q4 2026.
+Read more. →
+Product
+Gateway
+AI Gateway
+MCP Gateway
+Agent Gateway
+Prompt Management
+Agent Skills Registry
+AITori
+AI Engineering
+AI Engineering Platform
+Training & Fine-Tuning
+Agent Harness
+TrueForge
+new
+Product
+Gateway
+AI Gateway
+MCP Gateway
+Agent Gateway
+Prompt Management
+Agent Skills Registry
+AI-Tory
+Deployment
+AI Deployment Platform
+Training & Fine-Tuning
+Agent Harness
+TrueForge
+new
+Solutions
+BY INDUSTRY
+Banking and Investments
+Media and Communication
+Education
+Healthcare and Life Sciences
+Power and Utilities
+Insurance
+Retail
+Government
+Technology
+Oil and Gas
+By Use Case
+For DS Leaders
+For IT Leaders
+Application Suites
+Customer Support and CRM
+Finance
+IT Operations
+Marketing
+Sales and Lead Management
+Security and Compliance
+HR and Recruiting
+Digital Workplace
+AI/ML Leaders
+By Role
+Principal Architect
+VP of Platform
+Chief AI Officer
+CISO
+Developers
+OPEN SOURCE
+KubeElasti
+Github
+CruiseKube
+EXPLORE
+Docs
+Change Log
+Discord Community
+Partners
+Partner
+Newsletter
+AWS
+Azure
+GCP
+Partner Program
+Resources
+Why TrueFoundry?
+Case Studies
+Wall of Love
+G2 Reviews
+G2 Reviews
+Analyst Coverage
+Resource Center
+Newsletter
+Blog
+Whitepapers & Guides
+Events & Conferences
+Webinars
+Support
+Models
+Glossary
+Compare
+TrueFoundry vs Portkey
+TrueFoundry vs Kong
+TrueFoundry vs LiteLLM
+TrueFoundry vs Solo.io
+TrueFoundry vs Sagemaker
+AI Gateway Comparison Series
+Azure Comparison Series
+Explore
+For DS Leaders
+For IT Leaders
+Live Demo
+Accelerators
+Academy
+Solutions
+BY INDUSTRY
+Banking and Investments
+Media and Communication
+Education
+Healthcare and Life Sciences
+Power and Utilities
+CUSTOMERS
+For DS Leaders
+For IT Leaders
+Insurance
+Retail
+Government
+Technology
+Oil and Gas
+By Use Case
+Newsletter
+Application Suites
+Customer Support & CRM
+Finance
+IT Operations
+Marketing
+Trust Center
+Compare
+Newsletter
+Sales & Lead Management
+Security & Compliance
+HR & Recruiting
+Digital Workplace
+AI/ML Leaders
+By Role
+Principal Architect
+VP of Platform
+Chief AI Officer
+CISO
+Developers
+EXPLORE
+Docs
+Change Log
+Discord Community
+OPEN SOURCE
+KubeElasti
+Cognita
+CruiseKube
+Partners
+Partner
+AWS
+Azure
+GCP
+Partner Program
+Resources
+Why TrueFoundry?
+Case Studies
+Wall of Love
+G2 Reviews
+Press Room
+Analyst Coverage
+Resource Center
+For DS Leaders
+For IT Leaders
+Blog
+Whitepapers & Guides
+Events & Conferences
+Webinars
+Support
+Models
+Glossary
+Compare
+TrueFoundry vs Portkey
+TrueFoundry vs Kong
+TrueFoundry vs LiteLLM
+TrueFoundry vs Solo.io
+TrueFoundry vs Sagemaker
+AI Gateway Comparison Series
+Azure Comparison Series
+Explore
+Newsletter
+Live Demo
+Accelerators
+Academy
+Pricing
+Live Demo
+Login
+Sign Up
+Book Demo
+2k
+2k
+Book Demo
+Sign Up
+Login
+Go back
+Try TrueFoundry — Live, Right Now
+Get instant access to a live TrueFoundry environment. Deploy models, route LLM traffic, and explore the full platform — your sandbox is ready in seconds, no credit card required.
+9.9
+Loved by Enterprises and Startups
+TrueFoundry: 2025 year-end review
+By
+Nikunj Bajaj
+Updated:
+October 15, 2026
+Published:
+January 5, 2026
+Built for Speed: ~10ms Latency, Even Under Load
+Blazingly fast way to build, track and deploy your models!
+Handles 350+ RPS on just 1 vCPU — no tuning needed
+Production-ready with full enterprise support
+Get Started with Truefoundry Now
+Talk to the Expert
+If
+2024 was ignition into orbit
+, 2025 was the year we caught a gravitational slingshot. In every great space mission, a slingshot depends on two things:
+a powerful external gravity source,
+and
+enough internal thrust to actually reach it.
+For us, the rapidly accelerating demand for AI Gateways became that gravitational force. Our
+Series A
+was the internal thrust — giving us the engineering depth and GTM readiness to reach escape velocity and enter the right orbit to harness it.
+Here’s what the slingshot looked like:
+Velocity enablement (Series A) → Reaching the inflection orbit (AI Gateway) → Gravity assist (Exploding demand) → Spaceship (TrueFoundry) accelerates forward.
+While this may read like a single heroic maneuver powered by one bold spark, the reality of building a space mission is far more intricate. Slingshots don’t happen by luck — they are the result of thousands of precise calculations, relentless preparation, and countless course corrections. 2025 wasn’t magic; it was the coming together of engineering discipline, customer partnership, GTM conviction, and an extraordinary amount of persistence and learning. And that’s what we reflect on below — starting with where 2024 left us.
+TrueFoundry and year 2024
+In 2024, we partnered with multiple Fortune 500 enterprises and saw agentic applications begin to deliver
+real, measurable business value — often creating nine-figure impact
+. The potential for impact was no longer theoretical; it was undeniable. As we noted in our last year-end review, this also marked the beginning of our journey toward a world of
+“AI managed by AI,”
+with TrueFoundry becoming increasingly agentic by design.
+But as we went deeper, two clear realities emerged:
+The
+agentic ecosystem was exploding
+, and building reliable, maintainable, and production-grade systems in such a fast-moving environment was becoming significantly more complex.
+Enterprises were under
+immense pressure to deliver outcomes
+, and many needed deeper expertise, stronger infrastructure foundations, and hands-on guidance to do so successfully.
+These insights directly shaped our most important investments in 2025:
+AI Gateway
+— to centralize an increasingly fragmented ecosystem and help enterprises connect, observe, and govern agentic AI workloads across providers.
+AI Deploy
+— enables deployment of AI workloads such as model inference, LLM fine-tuning, MCP servers, and agents as standard Kubernetes applications on existing enterprise stacks through intuitive developer interfaces.
+Enterprise Outcomes
+— our forward-deployed engineering initiative, partnering closely with customers to translate AI capability into real, measurable business impact.
+TrueFoundry and year 2025
+2025 was a defining year for TrueFoundry.
+Net new revenue doubled — or more — quarter over quarter,
+and
+Fortune 500 enterprises across
+Payments, Semiconductors, Telecommunications, Security, Chip Manufacturing, Pharma, Healthcare, and Data infrastructure trusted TrueFoundry to power their
+most critical production-grade agentic applications
+. Let’s zoom into the defining themes of the year.
+Theme 1: AI Gateway
+Why this mattered in 2025
+One of the most defining themes of 2025 was the rapid rise of the
+AI Gateway
+as a core piece of enterprise AI infrastructure. Over the last few months alone, we saw inherent demand for AI Gateways skyrocket. Today, roughly
+10% of enterprises actively use a gateway
+, and over the next three years this is expected to grow to nearly
+70%
+. What was once viewed as optional infrastructure quickly became foundational.
+The assumption that broke
+This shift happened because the industry — including us — underestimated the problem. Gateways were initially assumed to be thin, undifferentiated proxy layers that sat in the critical path of LLM requests and were best built in-house. Reality proved otherwise.
+As enterprises moved from experimentation to production, the gateway surfaced as a deeply complex control plane — one that must handle constantly changing model APIs, centralized organizational controls, security policies, governance, observability, and reliability at scale.
+We saw this shift firsthand as customers went from “we’ll never use an external gateway” to running their most critical production applications through ours within months.
+Why the complexity kept expanding
+At the same time, the scope of what needed to be governed expanded dramatically. LLM access alone was no longer sufficient. As MCP gained traction, enterprises struggled with authentication and authorization across a growing number of servers — naturally pulling this responsibility into the gateway. As agent-to-agent interactions (A2A) began to emerge, it became clear that agents themselves needed to be connected, observed, and governed through the same control plane. The logical evolution followed:
+LLM Gateway → MCP Gateway → Agent Gateway
+, culminating in what we now call the
+AI Gateway
+.
+How we think about it today
+Today, we think about this clearly and simply.
+TrueFoundry provides an enterprise-grade AI Gateway that encompasses an LLM Gateway, MCP Gateway, and Agent Gateway — enabling enterprises to connect, observe, and govern agentic AI workloads across providers from a single control plane.
+Our AI Gateway helps enterprises stay secure, efficient, and future-safe while building increasingly autonomous systems — whether deployed as SaaS, on-prem, or in air-gapped environments.
+As the AI Gateway emerged as the control plane for governing agentic systems, another reality became clear. Connecting, observing, and governing AI was only one part of the equation. Enterprises also needed a
+reliable, enterprise-native way to run these systems in production
+— on infrastructure they already trusted. This naturally led to our second theme of 2025.
+Theme 2: AI Deploy
+Bringing agentic systems to the enterprise stack
+As the agentic ecosystem exploded, enterprises needed a reliable execution layer to run this fast-moving, often chaotic ecosystem on familiar and trusted infrastructure. AI Deploy is that execution layer, enabling teams to deploy model inference, LLM fine-tuning, MCP servers, and agents as standard Kubernetes applications — directly on existing enterprise stacks.
+Runs on Kubernetes, where enterprise workloads already live
+Integrates seamlessly with existing observability, RBAC, and SSO systems
+Treats AI workloads like first-class production services, not experiments
+Designed for a sovereign, hybrid, multi-cloud world
+2025 also marked a strong shift toward
+Sovereign AI
+. Data residency, geopatriation, and cost-efficient AI workloads running on in-house data centers became increasingly important.
+On-prem and VPC-first deployments
+Hybrid and multi-cloud workloads as the default, not the exception
+Cost-optimal scaling on enterprise-owned infrastructure
+AI Deploy made it possible to adopt cutting-edge agentic systems without abandoning enterprise constraints.
+UI-native, code-first by design
+Another pattern became clear: enterprises needed
+simplicity without loss of control
+.
+UI-native workflows for faster iteration and broader adoption
+Code-first flexibility for advanced customization and complex use cases
+Simple interfaces for business users, with full pro-code power for engineers
+AI Deploy became the execution layer that allowed agentic systems to move from concept to production — cleanly, securely, and at scale.
+Theme 3: Enterprise Outcomes
+As the AI Gateway emerged as the control plane for enterprise AI, and AI Deploy enabled agentic workloads to run on existing enterprise stacks, one thing became clear: infrastructure alone is not enough. Enterprises weren’t just asking
+how
+to build agentic systems — they were under pressure to deliver
+real business outcomes
+, often under tight timelines and high regulatory scrutiny. As a result, we doubled down on our
+Enterprise Outcomes strategy.
+From experiment to strategy
+What started as an experiment in 2024 became a full-blown strategy in 2025. We built a dedicated leadership team to run
+Enterprise Outcomes
+as a business and expanded our team of GenAI researchers to work closely with customers on their most critical AI initiatives.
+Co-building real applications
+Through Enterprise Outcomes, we co-developed industry-defining, production-grade agentic applications across
+healthcare, semiconductors, financial services, and telecommunications
+— focused not on demos or pilots, but on measurable business impact.
+A compounding loop with the platform
+We also observed a powerful flywheel take shape. As more use cases moved into production through Enterprise Outcomes, adoption of our deployment platform deepened. And as more of the platform was deployed, building and scaling new use cases became significantly easier. Each reinforced the other, creating a compounding expansion loop that defined how we worked with enterprises in 2025.
+By the end of 2025, AI Gateway, AI Deploy, and Enterprise Outcomes had converged into a single operating stack — one that connects and governs Agentic systems, runs them at enterprise scale, and turns intelligent capability into real-world outcomes.
+Market Pull: When the Platform Started Selling Itself
+One of the clearest signals that this stack was resonating came from the market itself. Throughout 2025, we began seeing a strong inbound pull from enterprises — both in volume and in urgency.
+Deal velocity improved meaningfully, with multiple enterprise deals closing end-to-end within
+two months
+Several POCs moved from kickoff to production in
+days
+, not weeks
+In some cases, customers moved forward
+without a POC at all
+, driven by clarity of value and confidence in the platform
+This momentum showed up directly in our numbers: strong quarter-over-quarter revenue growth, faster sales cycles, and a growing list of new enterprise logos. What once required heavy education increasingly became a conversation about
+how fast
+customers could get to production.
+Behind this momentum was a team that scaled with purpose, ownership, and belief.
+The Team Behind the Momentum
+One of the things I’m most proud of at TrueFoundry is how the team from the earliest days continued to believe deeply in the mission and grow alongside the company. As the team tripled in size during 2025 — across Sales, Marketing, Enterprise Outcomes, and Engineering — that early group played a huge role in shaping the culture and welcoming new teammates into it. Midway through the year, we had the chance to come together for a truly special team offsite in the Maldives. Sharing a few moments from that here.
+2025 marked the moment our vision, execution, and market pull aligned, turning years of preparation into sustained forward momentum.
+Looking Ahead and Welcoming 2026
+As we look ahead to 2026, one belief continues to guide our direction:
+AI systems will increasingly be managed by AI
+. Humans will move up the abstraction layer — from operating every step of a system to defining intent, constraints, and outcomes — while intelligent systems take on execution.
+We see two structural shifts shaping the next generation of software.
+From enabling developers to enabling every knowledge worker.
+The last decade of software was about empowering developers — one of the most powerful personas in technology — through an explosion of devtools and SaaS. The next few years will be about empowering
+every
+knowledge worker. GenAI has fundamentally expanded what software can do, giving rise to a new class of systems that allow people to build, reason, and operate complex workflows without needing to be traditional programmers.
+From human-in-the-loop to human-out-of-the-loop.
+We are beginning to move from AI systems that assist humans to systems that operate autonomously. In this world, agents don’t just respond — they plan, build, deploy, and run end-to-end workflows. Software will increasingly be built
+for agents
+, with humans setting direction and guardrails rather than providing continuous intervention.
+As we move into 2026, our goal is to enable
+everyone — humans and AI systems alike — to build, deploy, and scale intelligent systems effortlessly and optimally through intuitive compute interfaces designed for both people and machines
+.
+Here’s to building intelligent systems that can truly run themselves — and to the teams bold enough to make them real. We’re deeply grateful to our team, customers, and investors for their trust and support, and we step into 2026 with clarity, conviction, and optimism.
+The gravity assist of 2025 gave us speed. 2026 is about
+direction — and distance
+. Happy New Year!
+‍
+TrueFoundry AI Gateway delivers ~3–4 ms latency, handles 350+ RPS on 1 vCPU, scales horizontally with ease, and is production-ready, while LiteLLM suffers from high latency, struggles beyond moderate RPS, lacks built-in scaling, and is best for light or prototype workloads.
+Built for Speed: ~10ms Latency, Even Under Load
+Schedule your Demo Now
+Try now.
+One gateway for all your models, MCP servers, and agents. No credit card needed.
+Start free
+How Can You Prevent GenAI Costs From Spiraling at Scale?
+Access Full 2026 Report
+Gartner Hype Cycle for Platform Engineering 2026
+Access Full 2026 Report
+One Layer of Control for All AI
+Route and govern model and tool traffic with a centralized AI Gateway
+Book Demo
+Table of Contents
+Text Link
+One Gateway for Every LLM, Agent and MCP Server
+Book a 30-min with our
+AI expert
+Book a Demo
+The fastest way to build, govern and scale your AI
+Book Demo
+Summarize with
+Discover More
+No items found.
+December 14, 2026
+|
+5 min read
+Databricks vs AWS SageMaker: What Is the Difference and Which One Should You Pick?
+No items found.
+December 14, 2026
+|
+5 min read
+Understanding Azure AI Gateway Pricing for 2026 – A Complete Breakdown
+No items found.
+December 14, 2026
+|
+5 min read
+AWS Bedrock vs AWS SageMaker for AI: Key Differences You Should Know
+No items found.
+December 14, 2026
+|
+5 min read
+A Detailed LiteLLM Review: Features, Pricing, Pros and Cons [2026]
+No items found.
+No items found.
+Recent Blogs
+Keyless by default: Workload Identity Federation for Anthropic, OpenAI, Azure and GCP on TrueFoundry
+December 12, 2026
+Juhi Ranjan
+TrueFoundry Is a Leader in the Inaugural Forrester Wave™ for Agentic Control Plane Solutions
+December 9, 2026
+Nikunj Bajaj
+AI gateway guardrails with Wingback: block prompt injection, mask PII and detect intent drift
+December 7, 2026
+Rohan Ganesh
+TrueFoundry AI Gateway Now Post-Quantum By Default
+December 5, 2026
+Nikunj Bajaj
+Bifrost vs Mintive (formerly MintMCP): do you need both?
+December 3, 2026
+Mahizh Vannan
+Z.ai's GLM-5.4 Is Now Live on TrueFoundry AI Gateway
+December 3, 2026
+Amazon Ergo Is Now Live on TrueFoundry AI Gateway
+December 3, 2026
+Jyoti Raj Mahanta
+Mintive (Formerly MintMCP) Review: Architecture, Governance, and Performance, Tested Hands-On
+December 1, 2026
+Saakshi Ghai
+Bifrost vs agentgateway: two open-source AI gateways built for different jobs
+November 25, 2026
+Mahizh Vannan
+Bifrost vs Kong AI Gateway: who should own your AI gateway?
+November 25, 2026
+Mahizh Vannan
+Bifrost vs Vercel AI Gateway: build it or buy it?
+November 25, 2026
+Mahizh Vannan
+TrueFoundry vs OpenRouter: Which is Reliable? Maturity, Risk, Outages, Support, and Exit Cost (2026)
+November 24, 2026
+Chintan Donda
+Kong Konnect Pricing: What It Is and What It Costs in 2026
+November 23, 2026
+Ketan Gangal
+Kong AI Gateway Benchmark Review: Open-Source Kong + ai-proxy on 1 vCPU
+November 24, 2026
+Ketan Gangal
+API Gateway vs AI Gateway: What Changes When the Traffic Is LLM Calls
+November 23, 2026
+Ketan Gangal
+Take a quick product tour
+Start Product Tour
+Product Tour
+Product
+AI Gateway
+MCP Gateway
+LLMOps
+Model Serving
+Tracing
+Company
+About Us
+Careers
+Our Vision
+Terms of Service
+What's New
+Trust Center
+Roadmap
+Resources
+Documentation
+Blog
+E-Book
+Events & Conferences
+Webinars
+Support
+Models
+Glossary
+Skill Registry
+Why TrueFoundry?
+Case Studies
+Wall of Love
+G2 Reviews
+Press Room
+© 2022 ENSEMBLE Technologies
+EN
+ES
+DE
+FR
+PT
+AR
+JA
+NL
+EN
+Ensemble Labs Inc, 355 Bryant Street,
+Suite 403, San Francisco, CA 94107
+Subscribe to our newsletter
+The latest news, articles, and resources sent to your inbox
+© 2026 All rights reserved.
+Hey AI, learn about us
+✕
+YEAR-END DEAL 2026
+29
+DAYS LEFT
+YEAR-END DEAL
+·
+29
+DAYS LEFT
+Take
+25
+% off year one before 2026 closes
+Book a 30-minute demo before 31 December to lock it in.
+Book a 30-minute demo before 31 December:
+25
+% off year one, plus a free production POC inside your own VPC.
+25
+% off
+50
+of
+50
+POC SLOTS LEFT
+Work email
+No thanks, I'll pay full price
+·
+Deal closes 31 Dec, 23:59 PT
+✓
+Your year-end deal is locked in
+Pick any slot before 31 December and the
+25
+% stays yours, even if the call lands in January.
+Pick your time slot
+Back to the site
+SOC 2
+|
+HIPAA
+|
+GDPR
+|
+NO DATA LEAVES YOUR DOMAIN
+|
+ENDS 31 DEC
+25
+% off
+year one, signed before 31 Dec
++
+Free production POC, run by our engineers
++
+Deploys in your VPC, on-prem or air-gapped
++
+Valid only for conversations starting 1st December 2026
+DECEMBER POC SLOTS
+50
+of
+50
+left

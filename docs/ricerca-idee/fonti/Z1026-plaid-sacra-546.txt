@@ -1,0 +1,296 @@
+URL: https://sacra.com/research/plaid-at-546m-arr-growing-40-yoy/
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Plaid at $546M ARR growing 40% YoY | Sacra
+Features
+Customers
+Docs
+Pricing
+Unlock
+Full Access
+Sign In
+Your Feed
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+About
+Features
+Customers
+Docs
+Pricing
+Community
+New Chat
+Your Feed
+Briefings
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+Community
+Plaid
+#fintech
+#universal-api
+#financial-data-aggregation
+#b2b
+Plaid at $546M ARR growing 40% YoY
+Save
+Jan-Erik Asplund
+Published Apr 01st, 2026
+View PDF
+Embed PDF
+Highlight
+Unhighlight
+TL;DR: As consumer fintechs contracted & slowed between 2021 and 2023,
+Plaid
+’s usage-based core business slowed to 12% growth. Once it recovered,
+Plaid
+was facing new competition, pushing it to expand into fraud, credit, and payments products which now drive 20% of ARR and growing. Sacra estimates
+Plaid hit $546M in ARR in 2025, up 40% YoY from $390M in 2024
+. For more, check out our
+full report
+and
+dataset
+on
+Plaid
+.
+We first covered
+Plaid in January 2023 at $250M in revenue
+as data aggregation was commoditizing and asked whether
+the company could reinvent itself as a multi-product financial infrastructure business.
+Key points from our March 2026 update via Sacra AI:
+Many of
+Plaid
+’s biggest consumer fintech customers contracted or decelerated circa 2021 to 2023—from Robinhood ($1.82B to $1.36B revenue, down 25%) to Coinbase ($7.84B to $3.11B, down 60%) to Affirm (71% YoY growth to 18% YoY growth)—which combined with
+competition from data aggregators like Finicity, MX, and Stripe (Financial Connections) & from banks launching direct APIs—directly impacted Plaid’s usage-based model
+and drove its revenue deceleration from 56% YoY growth (2020) to 12% YoY (2023).
+Plaid
+’s reacceleration over the last two years, with Sacra estimating that the company hit $546M in ARR in 2025, up 40% YoY from $390M in 2024 (up 27% YoY), has come as
+Plaid
+has layered on
+enterprise accounts (Carvana, Rocket Mortgage, H&R Block), which drive more reliable, higher-volume usage while also being more likely to adopt 2+ products
+from across
+Plaid
+’s suite of new SaaS products for fraud detection (
+Plaid
+Protect), credit underwriting (
+Plaid
+Check), predicting return risk (
+Plaid
+Signal), KYC (
+Plaid
+Identity), and instant onboarding (
+Plaid
+Layer), with these new products crossing 20% of ARR in 2024 and growing ~90% annually, helping flip
+Plaid
+from a ~$50M operating loss in 2024 to full-year adjusted EBITDA profitability in 2025 on ~80% gross margins.
+After its $13.4B peak valuation reset to $6.1B in April 2025 amid 12% growth in 2023,
+Plaid
+is now back on an IPO path at an $8B valuation, with the key question whether
+fraud, credit, and payments can transform the business from the leader on bank connections into a broader financial infrastructure platform
+with a more diversified revenue base, lower exposure to fintech volume cycles and faster multiproduct growth, where its data network builds a compounding advantage.
+For more, check out this other research from our platform:
+The future of Plaid's $250M screen scraping business
+Recall.ai at $31M/year growing 211% YoY
+Ayan Barua, CEO of Ampersand, on going upmarket with deep native product integrations
+"Plaid for X" startups
+Isaac Nassimi, SVP of Product at Nylas, on the market for developer middleware
+Jeremy Zhang, CEO of Finch, on building a universal API for employment systems
+Peter Zhou, CEO of Rutter, on building the Plaid for ecommerce
+Tony Xiao, founder and CEO of Venice, on the opportunities in financial data aggregation
+Read more from
+Plaid
+Save
+Plaid
+Plaid revenue, users, growth, and valuation
+#fintech
+#financial-data-aggregation
+#b2b
+#universal-api
+Unlocked Report
+Continue Reading
+Save
+Plaid
+The future of Plaid's $250M screen scraping business
+#fintech
+#universal-api
+#financial-data-aggregation
+#b2b
+Free Report
+Continue Reading
+Read more from
+#fintech
+Save
+Novig
+Novig revenue, growth, and valuation
+#fintech
+#gaming
+Unlocked Report
+Continue Reading
+Save
+Alpaca
+Alpaca revenue, growth, and valuation
+#fintech
+#crypto
+Unlocked Report
+Continue Reading
+Save
+Carta
+Carta wins cap tables
+#b2b
+#fintech
+#cap-table-management
+Free Report
+Continue Reading
+Read more from
+#universal-api
+Save
+Recall.ai
+Recall.ai at $31M/year growing 211% YoY
+#video-api
+#universal-api
+Free Report
+Continue Reading
+Save
+Recall.ai
+$10M/yr Plaid for meeting bots
+#universal-api
+Free Report
+Continue Reading
+Save
+Recall.ai
+Recall.ai revenue, growth, and valuation
+#video-api
+#universal-api
+Unlocked Report
+Continue Reading
+Read more from
+#financial-data-aggregation
+Save
+Plaid
+Venice
+Tony Xiao, founder and CEO of Venice, on the opportunities in financial data aggregation
+#fintech
+#financial-data-aggregation
+Unlocked Report
+Continue Reading
+Read more from
+#b2b
+Save
+Glean
+Glean revenue, growth, and valuation
+#ai
+#b2b
+Unlocked Report
+Continue Reading
+Save
+Kapital
+Kapital revenue, growth, and valuation
+#b2b
+#expense-management
+#neobank
+Unlocked Report
+Continue Reading
+Save
+Gamma
+Gamma revenue, growth, and valuation
+#b2b
+#productivity
+#ai
+#documents
+Unlocked Report
+Continue Reading
+Create a free account, or log in.
+Gain access to limited free reports, models, datasets, interviews and memos.
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Free article limit reached.
+Upgrade your account to get unlimited access to all reports, interviews, and community features.
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Upgrade your account to get unlimited access to all reports, interviews, and community features
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Sign up or log in to your Standard account to get unlimited access to all reports, interviews, and community features
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Drop files to attach
+Add files
+Skills
+›
+View PDF
+Embed PDF
+Featuring
+Plaid
+San Francisco, United States
+API platform that connects applications to users' bank accounts and financial data to enable payments, identity, underwriting, and fraud/risk products
+Listed In
+#fintech
+#universal-api
+#financial-data-aggregation
+#b2b
+Embed Document PDF
+Embed code is missing!
+Embed options
+Height
+Width
+By embedding Sacra content on your site, you are agreeing to
+Sacra Terms of Service
+Copy
+The private markets research you need to be a better investor.
+Privacy Policy
+|
+Terms of Service
+Sacra 2025 © All Rights Reserved
+Home
+Features
+Customers
+Pricing
+About
+Sign Up
+Login
+Support
+Companies
+Categories
+Reports
+Q&A
+Search
+Docs
+Integrations
+Join the Sacra community and get private markets research and data straight to your inbox.
+Join

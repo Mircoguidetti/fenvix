@@ -1,0 +1,37 @@
+URL: https://catalogocloud.acn.gov.it/
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html 
+---
+Login | ACN Portale Fornitori
+Agenzia per la cybersicurezza nazionale
+Portale Fornitori
+Login
+Qualifica le soluzioni Cloud
+Sei un fornitore di infrastrutture o di servizi cloud? Accedi all’area fornitori attraverso i pulsanti "Entra con
+SPID o CIE" o "Entra con Credenziali", presenti nella sezione sottostante "Per i fornitori".
+Dopo la registrazione e l'associazione con il fornitore, si potrà sottomettere la domanda di qualifica/adeguamento,
+rinnovo/aggiornamento o promozione.
+Nel verificare la domanda ricevuta, ACN si riserva di richiedere eventuale ulteriore documentazione a supporto.
+Catalogo delle infrastrutture digitali e dei servizi cloud
+Scopri di più
+Qualora l’utente non possa disporre di credenziali SPID o CIE, deve essere fatta richiesta di credenziali per
+l’accesso al Portale Servizi di ACN, per maggiori dettagli si rimanda alla
+FAQ “RAP-3”
+.
+Per ulteriori domande, vai alla sezione
+Domande frequenti
+Per i Fornitori
+Effettua qui l'accesso in base alla tipologia di utenza
+Utenti in possesso di SPID o CIE
+Utenti in possesso di SPID o CIE
+Il Fornitore possiede l’identità SPID o CIE, ovvero un sistema di autenticazione che permette a cittadini ed imprese di accedere ai servizi online della pubblica amministrazione con un'identità digitale unica
+Sistema di accesso che consente di utilizzare, con un’identità digitale unica, i servizi online della
+Pubblica Amministrazione e dei privati accreditati
+Entra con SPID o CIE
+Utenti non italiani, non in possesso di SPID o CIE
+Utenti non italiani, non in possesso di SPID o CIE
+Il Fornitore possiede una stabile organizzazione nella Unione Europea ma non in Italia e/o esclusivamente al di fuori dell'Unione Europea, che non possiede SPID o CIE
+Se sei un utente non italiano/extra UE, utilizza questa modalità di accesso.
+Entra con credenziali
+Footer
+Privacy policy

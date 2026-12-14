@@ -1,0 +1,333 @@
+URL: https://www.checkpoint.com/press-releases/check-point-software-reports-fourth-quarter-and-2025-full-year-results/
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Check Point Software Reports Fourth Quarter and 2025 Full Year Results - Check Point Software
+Products
+Hybrid Mesh Network Security
+Data Center & Branch Firewalls
+Next-generation Firewalls
+AI Factory Firewalls
+SMB Firewalls
+Industrial Firewalls
+SD-WAN
+Remote Access VPN
+Firewall Cluster
+Security Management
+Agentic Network Security Orchestration
+Security Management Appliances
+AI-powered Security Management
+Cloud
+Cloud Firewalls
+Cloud Firewall as a Service
+Cloud Virtual WAN
+WAF
+DDoS Protection
+SASE
+Private Access
+Internet Access
+Enterprise Browser
+Workspace
+Email & Collaboration
+Mobile
+Endpoint
+Browse
+SaaS
+Exposure Management
+Threat Intelligence
+Exposure Prioritization
+Cyber Asset Attack Surface Management
+Safe Remediation
+ThreatCloud AI
+AI Security
+Workforce AI Security
+AI Red Teaming
+AI Agent Security
+View Products A-Z
+Solutions
+Use Cases
+Agentic Exposure Validation
+AI Data Center & AI Factory
+AI Discovery & Visibility
+AI Governance & Access Control
+AI Network Firewall
+AI Runtime Protection
+AI Security Testing
+Anti-Ransomware
+Collaboration Security
+Compliance
+Continuous Threat Exposure Management
+Email Security
+Firewall-as-a-Subscription
+Hybrid Cloud
+Hybrid Mesh Firewall
+IoT Security Solutions
+Post-Quantum Cryptography
+SD-WAN
+Secure Access Service Edge
+Threat Hunting
+Threat Prevention
+Zero Trust & Least Privilege
+Industry
+Education
+Electricity
+Entertainment & Sports
+Federal Government
+Financial Services
+Healthcare
+Manufacturing
+Retail
+State and Local Government
+Telco / Service Provider
+Business Size
+Large Enterprise
+Small & Medium Business
+Platform
+Unified Platform Overview
+Platform Services
+Platform License Agreement
+Single Management Portal
+2026 Cyber Security Report
+Download report
+Services
+Check Point Services
+CPR ACT
+Intelligence
+Readiness
+Managed Detection & Response (MDR)
+Incident Response
+Managed Security
+SOC-as-a-Service
+NOC-as-a-Service
+Managed Firewall as a Service
+Cloud & IT
+Professional Services
+Security Deployment and Optimization
+Lifecycle Management Services
+Advanced Technical Account Management
+Training Programs
+Training Courses
+Certification Program
+Security Awareness
+CISO Training
+Secure Academy
+Support Center
+Support Plans
+Diamond Services
+Advocacy Management Services
+Pro Support
+Resources
+Resource Center
+Blog
+CheckMates Community
+Check Point Research
+CISO Connections
+Customer Stories
+Cyber Hub
+Events & Webinars
+2026 Cyber Security Report
+Download report
+Partners
+Partner Program
+Become a Partner
+Find a Partner
+Channel Partners
+Technology Partners
+MSP Partners
+AWS Cloud
+Google Cloud
+Azure Cloud
+Partner Portal
+Check Point is 100% Channel. Grow Your Business with Us!
+Sign Up Now
+About Us
+Company
+Leadership
+Careers
+Investor Relations
+Newsroom
+2026 Cyber Security Report
+Download report
+Get a Demo
+Contact Us
+Support
+Log In
+Search
+Choose your language...
+English (English)
+Spanish (Español)
+French (Français)
+German (Deutsch)
+Italian (Italiano)
+Portuguese (Português)
+Japanese (日本語)
+Chinese (中文)
+Korean (한국어)
+Taiwan (繁體中文)
+Toggle Navigation
+Press Releases
+/
+Check Point Software Reports Fourth Quarter and 2025 Full Year Results
+Check Point Press Releases
+Check Point Software Reports Fourth Quarter and 2025 Full Year Results
+Tel Aviv, Israel
+—
+Thu, 12 Feb 2026
+Check Point® Software Technologies Ltd.
+(NASDAQ: CHKP), today announced its financial results for the fourth quarter and full year ended December 31, 2025.
+Fourth
+Quarter 2025 Highlights
+Calculated Billings* reached $1,039 million, an 8 percent increase year over year
+Remaining Performance Obligation (RPO)**: $2,728 million, an 8 percent increase year over year
+Total Revenues: $745 million, a 6 percent increase year over year
+Security Subscription Revenues: $325 million, an 11 percent increase year over year
+GAAP Operating Income: $233 million, representing 31 percent of revenues
+Non-GAAP Operating Income: $302 million, representing 41 percent of revenues
+GAAP EPS***: $2.81, a 22 percent increase year over year
+Non-GAAP EPS***: $3.40, a 26 percent increase year over year
+Full Year 2025 Highlights
+Calculated Billings* reached $2,906 million, a 9 percent increase year over year
+Total Revenues: $2,725 million, a 6 percent increase year over year
+Security Subscriptions Revenues: $1,219 million, a 10 percent increase year over year
+GAAP EPS***: $9.62, a 29 percent increase year over year
+Non-GAAP EPS***: $11.89, a 30 percent increase year over year
+“We delivered solid fourth quarter and full year 2025 results, with revenue landing above the midpoint of our outlook and EPS exceeding expectations. Our performance remained resilient throughout the year, driven by continued customer adoption across our Hybrid Mesh Network and Workspace platforms,” said Nadav Zafrir, Chief Executive Officer. “In 2026, our strategy is centered on securing our customers’ AI transformation across the enterprise. We are focused on executing against our four strategic pillars, Hybrid Mesh, Workspace, and Exposure Management, while embedding AI driven security throughout our portfolio. Today’s announced acquisition of Cyata further expands our AI security stack, enabling full discovery, governance, and control of AI agents as organizations accelerate their AI journeys.”
+Announcing Three First Quarter 2026 Acquisitions
+Cyata:
+Accelerates our mission to deliver End‑to‑End AI Security platform for the Agentic World.
+Delivering agent discovery across endpoint and SaaS while providing context, configuration and risk.
+Cyclops:
+Expands our Exposure Management Offering to deliver a complete CTEM Solution to the
+Cyber Asset Attack Surface Management (CAASM) provides discovery and continuous
+monitoring of every asset across cloud, on-premises, OT, and SaaS environments.
+Rotate:
+A comprehensive, all-in-one platform purpose-built for MSPs. We acquired the talent of Rotate to
+further accelerate the strong Workspace momentum in the MSP market.
+* Calculated Billings is a measure that we defined as total revenues recognized in accordance with GAAP plus the change in Total Deferred Revenues during the period.
+** Remaining Performance Obligation (RPO) measure that represents the total value of non-cancellable contracted products and/or services yet to be recognized as Revenue as of the period.
+*** GAAP & Non-GAAP EPS in fourth quarter and full year 2025 benefitted from a tax rate reduction, updated tax provisions and a tax settlement that resulted in a benefit to GAAP and Non-GAAP EPS. A more detailed explanation is provided in the Financial Highlights Commentary.
+Financial Highlights Commentary
+GAAP & Non-GAAP EPS:
+Earnings per diluted shares in the fourth quarter of 2025 were $2.81 and $3.40 for GAAP and Non-GAAP, respectively. This compares to $2.30 and $2.70, respectively in the fourth quarter of 2024. Tax rate reduction and updated tax provisions due to tax settlement resulted in a benefit of approximately $0.52 to GAAP and Non-GAAP EPS. Earnings per diluted shares in 2025 were $9.62 and $11.89 for GAAP and Non-GAAP, respectively. This compares to $7.46 and $9.16, respectively, in 2024. Tax rate reduction, updated tax provisions and a tax settlement, resulted in a benefit of approximately $1.90 to GAAP and Non-GAAP EPS.
+Cash Balances, Marketable Securities & Short-Term Deposits:
+$4,342 million as of December 31, 2025, compared to $2,784 million as of December 31, 2024. The increase in cash is primarily a result of the $1.8 billion proceeds from our $2 billion convertible notes offering net of issuance costs and purchase of capped call. During the fourth quarter of 2025 we completed the acquisition of Lakera AI for approximately $190 million net cash consideration.
+Share Repurchase Program:
+During the fourth quarter of 2025, the company repurchased approximately 2.2 million shares for a total of approximately $425 million, which includes $100 million of share repurchases executed in connection with the convertible notes offering. During the full year 2025, we repurchased approximately 6.8 million shares at a total cost of approximately $1.4 billion.
+Cash Flow:
+Cash flow from operations in the fourth quarter of 2025 was $310 million, compared to $249 million in the same quarter of last year. Cash flow from operations in 2025 was $1,234 million, which included a one-time tax payment of approximately $66 million in connection with tax settlement for prior years compared to $1,059 million last year. In addition, Cash flow from operations in 2025 included $51 million benefit from balance sheet hedging transactions, compared to $18 million of expenses in 2024.
+For information regarding the non-GAAP financial measures discussed in this release, as well as a reconciliation of such non-GAAP financial measures to the most directly comparable GAAP financial measures, please see “Use of Non-GAAP Financial Information” and “Reconciliation of GAAP to Non-GAAP Financial Information.”
+Conference Call and Webcast Information
+Check Point will host a conference call with the investment community on February 12, 2026, at 8:30 AM ET/5:30 AM PT. To listen to the live webcast or replay, please visit the website
+www.checkpoint.com/ir
+.
+First Quarter 2026 Investor Conference Participation Schedule
+Wolfe Research March Madness Software Conference
+February 24, 2026, NY, NY – 1×1 meetings
+Bernstein Insights: 4th Annual Tech, Media, Telecom Forum
+February 25, 2026, Palo Alto, CA – 1×1 meetings
+Baird ‘s 2026 Silicon Slopes Technology Summit
+February 26-27, 2026, Park City, UT – 1×1 meetings
+Raymond James 47th Institutional Investor Conference
+March 2, 2026, Orlando, FL – Fireside & 1×1 meetings
+Morgan Stanley 2026 Media, Telecommunications & Technology Conference
+March 3-5, 2026, SF, CA – 1×1 meetings
+Stifel 2026 NYC Technology 1×1 Conference
+March 10, 2026, NY, NY – 1×1 meetings
+Cantor Global Technology Conference
+March 11, 2026, NY, NY – 1×1 meetings
+Members of Check Point’s management team are expected to meet with investors and selectively present at these conferences to discuss the latest company strategies and initiatives. Check Point’s conference presentations are expected to be available via webcast. To hear these presentations and access the most updated information please visit the company’s web site at
+www.checkpoint.com/ir
+. The schedule is subject to change.
+Follow Check Point via:
+Twitter:
+https://www.twitter.com/checkpointsw
+Facebook:
+https://www.facebook.com/checkpointsoftware
+Blog:
+https://blog.checkpoint.com
+YouTube:
+https://www.youtube.com/user/CPGlobal
+LinkedIn:
+https://www.linkedin.com/company/check-point-software-technologies
+About Check Point Software Technologies Ltd.
+Check Point Software Technologies Ltd. (
+https://www.checkpoint.com
+) is a leading protector of digital trust, utilizing AI-powered cyber security solutions to safeguard over 100,000 organizations globally. Through its Infinity Platform and an open garden ecosystem, Check Point’s prevention-first approach delivers industry-leading security efficacy while reducing risk. Employing a hybrid mesh network architecture with SASE at its core, the Infinity Platform unifies the management of on-premises, cloud, and workspace environments to offer flexibility, simplicity and scale for enterprises and service providers.
+Legal Notice Regarding Forward-Looking Statements
+This press release contains forward‑looking statements, which generally relate to future events or to our future financial or operating performance. Forward‑looking statements in this press release include, but are not limited to, expectations regarding our products and solutions; our ability to acquire or complete acquisitions of targeted companies; and the anticipated benefits of such transactions and other partnerships; and our planned participation in investor conferences and other events during the first quarter of 2026. These expectations and beliefs may not materialize. Actual results or events could differ materially from those expressed or implied due to various risks and uncertainties, including: our ability to continue developing platform capabilities and solutions; customer adoption of our existing and new offerings; the continued development of the IT security market; competition from other products and services; our ability to recognize the benefits of any acquisition or partnership; changes in our executive leadership; changes to laws and regulations affecting tax rates and credits and other activities; our ability to successfully integrate our completed acquisitions; and general market, political, economic, and business conditions, including acts of terrorism or war.
+Additional risks and uncertainties are described in our filings with the Securities and Exchange Commission, including our Annual Report on Form 20‑F filed on March 17, 2025. The forward‑looking statements in this press release are based on information available to Check Point as of the date of this release, and we assume no obligation to update such statements except as required by law.
+Use of Non-GAAP Financial Information
+In addition to reporting financial results in accordance with generally accepted accounting principles, or GAAP, Check Point uses non-GAAP measures of operating income, net income and earnings per diluted share, which are adjustments from results based on GAAP to exclude, as applicable, stock-based compensation expenses, amortization of intangible assets and acquisition related expenses, amortization of debt discount and issuance costs and the related tax affects. Check Point’s management believes the non-GAAP financial information provided in this release is useful to investors’ understanding and assessment of Check Point’s ongoing core operations and prospects for the future. Historically, Check Point has also publicly presented these supplemental non-GAAP financial measures to assist the investment community to see the company “through the eyes of management,” and thereby enhance understanding of its operating performance. The presentation of this non-GAAP financial information is not intended to be considered in isolation or as a substitute for results prepared in accordance with GAAP. A reconciliation of the non-GAAP financial measures discussed in this press release to the most directly comparable GAAP financial measures is included with the financial statements contained in this press release. Management uses both GAAP and non-GAAP information in evaluating and operating business internally and as such has determined that it is important to provide this information to investors.
+Read the Full Press Release (includes financial tables)
+Under
+Attack?
+Chat
+Hello! How can I help you?
+START CHAT
+Contact
+×
+Close
+Security Advisory - Active Exploitation of PHP2Shell and Local Privilege Escalation
+Read Advisory
+Products
+Hybrid Mesh Network Security
+Next-generation Firewalls
+Enterprise Firewall
+Cloud Network Security
+WAF
+SASE
+Workspace Security
+Email Security
+Endpoint Protection Platform
+Exposure Management
+Threat Intelligence
+Vulnerability Prioritization
+Safe Remediation
+AI Security
+Resources
+Resource Center
+Cyber Hub
+Check Point Research
+Check Point Blog
+CheckMates Community
+Customer Stories
+Comparison
+Cyber Security Report
+Events & Webinars
+Threat Map
+Services & Support
+Check Point Services
+Managed Security
+Professional Services
+Training Programs
+Strategy and Risk
+Incident Response
+Support Center
+User Center Sign In
+Advisories
+Company
+About Us
+Leadership
+Careers
+Investor Relations
+Newsroom
+Trust Center
+Contact Us
+Legal
+Contact Sales
+North America:
++1-866-488-6691
+International:
++44-125-333-5558
+Contact Support
+North America:
++1-888-361-5030
+International:
++44-114-478-2845
+Follow Us
+WE SECURE YOUR AI TRANSFORMATION
+©1994–2026 Check Point Software Technologies Ltd. All rights reserved.
+Copyright
+Privacy Policy
+Cookie Settings
+Get the Latest News

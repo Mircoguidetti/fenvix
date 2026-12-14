@@ -1,0 +1,208 @@
+URL: https://www.tricentis.com/news/tricentis-acquires-tabnine
+Scaricata: 2026-12-14 14:24 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Tricentis Acquires Tabnine to Further Scale Agentic Quality Engineering for the Enterprise - Tricentis
+Introducing Tricentis One: Your unified control system for AI-driven software quality.
+Learn more
+Skip to content
+Solutions
+Back
+Solutions
+By Initiative
+AI-powered quality
+Replace legacy tools
+Cloud migration & delivery
+Improve speed
+Reduce cost
+By Application
+SAP
+Oracle
+Salesforce
+ServiceNow
+Snowflake
+Workday
+By Industry
+Energy & Utilities
+Financial Services
+Insurance
+Public Sector
+Healthcare & Life Sciences
+All industries
+All solutions
+Featured webinar
+AI transformation: Start automating from the ground up
+Most QA teams start with spreadsheets. Learn how to build the foundation that makes agentic AI work.
+Learn more
+Platform
+Back
+Platform
+Agentic AI
+Tricentis One
+Quality control system
+AI Workspace
+Agentic orchestration
+Agentic Test Creation
+Context-aware manual testing
+Agentic Test Automation
+End-to-end test generation
+Agentic Performance Testing
+Expert-level performance validation
+Test management
+qTest
+Enterprise test management
+Test Automation
+Tosca
+Enterprise end-to-end
+Data Integrity
+End-to-end data assurance
+Testim
+Custom web, mobile and Salesforce
+Quality Intelligence
+SeaLights
+Code and test quality analytics
+LiveCompare
+Change analytics for SAP
+Performance Testing
+NeoLoad
+Load and performance testing
+Explore all products
+Featured webinar
+Industry roundtable: What's next for QE in 2027
+Experts from Tricentis, Capgemini, Deloitte, and IBM discuss where AI is delivering in QA, where it falls short, and the QE skills that will matter most.
+Learn more
+Services
+Back
+Services
+Get started
+Consulting services
+Transformation toolkit
+Maturity assessment
+Follow a framework
+Learn & engage
+Academy training
+ShiftSync community
+Get support
+Customer support
+Customer success team
+Product documentation
+All services
+Featured case study
+How ADP kept payroll accurate with LiveCompare and Tosca
+See how ADP moved SAP ECC to S/4HANA with Tricentis Tosca and LiveCompare—testing every payroll client at 20% automation, with no added headcount.
+Learn more
+Company
+Back
+Company
+Overview
+News
+Management team
+Careers
+Locations
+Partners
+Resources
+Back
+Resources
+Resources
+Blog
+Case studies
+eBooks & Guides
+Reports & White Papers
+Webinars & videos
+Glossary
+Product insights
+Product tours
+Trials
+Product updates
+AI-powered quality
+Tricentis Labs
+Events
+Tricentis Transform 2026
+Upcoming webinars
+Past conference highlights
+View all events
+All resources
+Featured guide
+The agentic quality engineering maturity model
+Map your team to six stages of AI maturity in quality engineering, spot each bottleneck, and get a clear path to scale.
+Learn more
+Support
+Contact
+Support
+Contact
+Get started
+Get started
+News
+Tricentis Acquires Tabnine to Further Scale Agentic Quality Engineering for the Enterprise
+Tabnine’s Enterprise Context Engine gives AI quality and testing agents system-level understanding of enterprise software environments, making agentic AI accurate, safe, and effective across complex systems
+AUSTIN, Texas – July 30, 2026 –
+Tricentis
+, the global leader in agentic quality engineering, today announced the acquisition of
+Tabnine
+, the AI-coding platform purpose-built for secure, context-aware enterprise software development. Tricentis will integrate Tabnine’s
+Enterprise Context Engine
+technology into the Tricentis Agentic Quality Engineering Platform, further enhancing its quality and testing agents for large enterprise environments they operate within.
+Tabnine has built its reputation on making AI reliable, safe, and effective in complex enterprise environments. Going beyond traditional retrieval-augmented generation based on similarities, the Enterprise Context Engine builds a structured, continuously updated knowledge graph of an organization’s systems. From there, this agentic intelligence layer can extract entities, relationships, dependencies, and architectural patterns from repositories, documentation, tickets, APIs, and infrastructure metadata.
+AI agents cannot reliably test, validate, or make decisions about software they do not fully understand. Without deep context across an enterprise’s software estate, autonomous agents can make inaccurate decisions, introduce risk, and create false confidence in release quality. Enterprises operate complex environments with interconnected systems, applications, and dependencies that traditional AI approaches cannot accurately model. The acquisition and integration of Tabnine’s Enterprise Context Engine into the Tricentis Agentic Quality Engineering Platform equips these quality and testing AI agents with the enterprise-wide understanding they need to make accurate decisions, identify risk, and accelerate software delivery with confidence.
+“Quality engineering in the enterprise has never been a model problem. It has always been a context problem,” said Kevin Thompson, Chief Executive Officer of Tricentis. “When teams deploy specialized quality and testing agents, they need to understand the full context: the downstream dependencies, the architectural standards, the blast radius of a single change. Tabnine has built a sophisticated enterprise context layer designed for the scale and complexity of modern organizations, and it belongs at the center of how we deliver software quality.”
+Core capabilities advancing the Tricentis Agentic Quality Engineering Platform:
+Enterprise context modeling
+– Builds a hybrid graph-plus-vector knowledge model of enterprise systems, enabling agents to reason about architecture and dependencies rather than search documents
+Real-time organizational intelligence
+– Continuously ingests code, documentation, tickets, and APIs to maintain a real-time organizational intelligence layer
+Dependency and impact analysis
+– Traces dependency relationships and blast radius across systems so agents understand the downstream consequences of changes before they are made
+Automated governance
+– Verifies agent outputs against architectural patterns, coding standards, and organizational rules automatically
+Shared enterprise knowledge
+– Provides shared memory for multi-agent quality workflows, ensuring persistent context that enables coordinated reason across AI agents
+Enterprise-grade deployment
+– Deploys on-premises, in a private VPC, or fully air-gapped, meeting the security and compliance requirements of mission-critical enterprise environments
+Organizations using Tabnine’s Enterprise Context Engine have reported up to a two-times improvement in AI accuracy, up to 80 percent reduction in token consumption through elimination of blind exploration, and up to 50 percent faster time to resolution on complex tasks. Those efficiency gains translate directly into fewer false positives, fewer missed defects, and faster test cycles across large and complex application environments.
+“We built the Enterprise Context Engine because AI in the enterprise is only valuable when it is reliable,” said Dror Weiss, Founder and Chief Executive Officer of Tabnine. “That means agents need to understand the systems they operate in before they act, not after. Tricentis is solving software quality at the scale and complexity where that understanding matters most. Bringing our technology into that platform is exactly what it was built for.”
+This acquisition further augments the industry-leading Tricentis Agentic Quality Engineering Platform by adding the enterprise context layer that complements the platform’s existing orchestration, governance, and agent collaboration capabilities. As enterprises accelerate delivery through agentic SDLC workflows, the ability to test with confidence, validate against real architectural context, and catch risk before it reaches production becomes a competitive requirement, not a secondary concern.
+Resources:
+Press release:
+Tricentis Introduces the First End-to-End Enterprise Agentic Quality Engineering Platform, Accelerating AI Trust and Time-to-Value
+About Tricentis
+Tricentis is the global leader in agentic quality engineering. The Tricentis Agentic Quality Engineering Platform leverages the power of AI and decades of Tricentis technology and expertise to provide a new and fundamentally different way to ensure software quality across large and complex enterprise application environments. An approach that’s totally automated, fully codeless, and intelligently driven by AI. It addresses both agile development and complex enterprise apps, enabling enterprises to accelerate their digital transformation by dramatically increasing software release speed, reducing costs, and improving software quality. Widely credited for reinventing software testing for DevOps, cloud, and enterprise applications, Tricentis has been recognized as a leader by all major industry analysts, including Forrester, Gartner, and IDC. Tricentis has more than 3,000 customers, including some of the globe’s most respected brands such as Experian, T-Mobile, Jaguar Land Rover, Allianz, Telstra, Dolby, and VodafoneZiggo. To learn more, visit
+www.tricentis.com
+.
+Media Contacts
+Tricentis
+Courtney Cantwell
+c.cantwell@tricentis.com
+Company
+Careers
+News
+Team
+Partners
+Trust & Security
+Services & Support
+Customer support
+Product documentation
+Training
+Transformation toolkit
+Resources
+Case studies
+eBooks & Guides
+Webinars & Videos
+Reports & White Papers
+Blog
+Learn
+Events
+Tricentis Transform 2026
+Upcoming webinars
+Recent conference highlights
+Contact us
+Demos & Trials
+Locations
+Follow Us
+Get a demo or trial
+Send your testing into overdrive
+Copyright ©2026 Tricentis. All Rights Reserved
+Exercise Your Privacy Rights
+Privacy Policy
+Legal Information
+Terms and Conditions
+Sitemap

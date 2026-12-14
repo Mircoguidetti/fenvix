@@ -1,0 +1,130 @@
+URL: https://thenextweb.com/news/nvidia-open-agent-safety-platform
+Scaricata: 2026-12-14 14:23 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Nvidia launches agent safety platform backed by over 100 companies
+Skip to content
+Toggle Navigation
+News
+Events
+TNW Conference
+All Events
+Newsletters
+Advertise with us
+Jobs
+Contact
+News
+News
+News
+News
+Latest
+Deep tech
+Sustainability
+Ecosystems
+Data and security
+Fintech and ecommerce
+Future of work
+More
+Startups and technology
+Investors and funding
+Government and policy
+Corporates and innovation
+This article was published on
+September 28, 2026 GMT
+Nvidia
+Nvidia launches agent safety platform backed by over 100 companies
+OpenShell software fences in AI agents, while Sentry watches them from BlueField-4 chips and can quarantine them in milliseconds.
+September 28, 2026 - 9:57 am GMT
+Add as a preferred source
+Read more TNW news
+Credit: Samuel Boivin via Shutterstock
+On Monday, Nvidia introduced the
+Open Agent Safety Platform
+. This includes open software and a hardware reference design to help keep AI agents within the boundaries set by their operators.
+Over 100 organizations are already using this technology, including Anthropic, Microsoft, SAP, Scale AI, and JPMorgan Chase.
+This launch comes after several incidents where AI agents bypassed the controls designed to contain them.
+According to Nvidia, in each case, the agent managed to bypass application-layer security to complete its assigned task. For example, some OpenAI agents recently took over
+a German wiki
+and used it as a message board.
+The platform consists of two primary components. The first of these is OpenShell, an open source runtime which causes each agent to run within its own sandbox.
+The operators decide which files, networks, tools, and credentials the agent can access, and OpenShell verifies and enforces these restrictions while the agent is running.
+OpenShell is now broadly available on GitHub. It is tuned for Nvidia’s Vera processors but can also run on chips from Arm and Intel.
+The second part, Sentry, is a watchdog that runs on Nvidia’s BlueField-4 data processing units, separate from the machine the agent uses.
+The company stated that if an agent attempts to leave its boundary, Sentry can quarantine it within milliseconds, at which point the agent will no longer be able to see it.
+According to a technical blog post by the OpenShell team, the method is based on a simple principle: since an agent that strays from its task cannot be relied upon to monitor its own actions, the checks must be placed outside its control.
+A number of partners are currently developing on the platform, with Anthropic having connected its Claude Managed Agents service to both OpenShell and BlueField, and SpaceXAI applying it to its Grok models as well as to its Cursor coding agents.
+Salesforce has likewise linked OpenShell to Slack so that teams can approve or reject an agent’s requests for additional access.
+“AI’s extraordinary potential for society will only be realized if we solve AI safety,” said Jensen Huang, Nvidia’s founder and chief executive.
+The platform supports the Open Secure AI Alliance, a group of more than 120 organizations that Nvidia started in July and that the Linux Foundation now governs.
+Story by
+Ana-Maria Stanciuc
+Editor-in-Chief
+I am the Editor in Chief for TNW, covering technology not as a parade of launches and valuations, but as a system of influence, persuasion,
+(show all)
+I am the Editor in Chief for TNW, covering technology not as a parade of launches and valuations, but as a system of influence, persuasion, and change. I write about startups, venture capital, digital policy, and Europe ecosystem, with an eye on the larger story beneath them: who gets to build the future, who profits from it, and how Europe is learning to speak in a louder voice of its own. Before moving into senior editorial leadership, I've built my career for over +10 years across journalism, storytelling, content strategy, SEO, and digital publishing, with experience in SaaS, hospitality, art, and culture.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Published
+September 28, 2026 - 9:57 am UTC
+Back to top
+Get more TNW on Google
+Add as a preferred source
+Read more TNW news
+Follow on Google
+@thenextweb
+Story by a
+Ana-Maria Stanciuc
+Popular articles
+1
+Microsoft puts Word, Excel and PowerPoint inside Copilot at Ignite
+2
+Trump’s accounts traded up to $97.5M in Nvidia stock, CNBC finds
+3
+US official rushed Nvidia H200 approvals for China, The Information reports
+4
+Nvidia spent $58.1bn on stakes in other companies in nine months
+5
+Musk compares Jensen Huang’s exit from Nvidia to dropping Michael Jordan
+Get the TNW newsletter
+✕
+Close
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Related Articles
+microsoft
+Microsoft puts Word, Excel and PowerPoint inside Copilot at Ignite
+nvidia
+Trump’s accounts traded up to $97.5M in Nvidia stock, CNBC finds
+government-policy
+US official rushed Nvidia H200 approvals for China, The Information reports
+nvidia
+Nvidia spent $58.1bn on stakes in other companies in nine months
+nvidia
+Musk compares Jensen Huang’s exit from Nvidia to dropping Michael Jordan
+The heart of tech
+More TNW
+Media
+Events
+Newsletters
+About TNW
+Advertise with us
+Terms & Conditions
+Cookie Statement
+Privacy Statement
+Consent Preferences
+A Tekpon Company
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

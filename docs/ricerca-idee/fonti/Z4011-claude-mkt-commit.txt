@@ -1,0 +1,538 @@
+URL: https://claude.com/marketplace/agents-products?howYouPay=commit
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Agents and products | Claude Marketplace | Claude by Anthropic
+Skip to main content
+Product
+Products
+Claude
+Claude Code
+Claude Cowork
+Claude Duet
+Claude Platform
+Claude Tag
+Specialized
+Claude Security
+Claude Science
+Capabilities
+Artifacts
+Design
+Connectors
+Plugins
+Skills
+Extensions
+Claude in Chrome
+Claude for Google Workspace
+Claude for Microsoft 365
+Models
+Mythos (including Fable)
+Opus
+Sonnet
+Haiku
+Import to Claude
+Download apps
+Login
+(opens in new tab)
+Developers
+Build with
+Claude Code
+Claude Platform
+Claude Ship
+Code Review
+Managed Agents
+For developers
+Changelog
+Claude Academy
+Community
+Cookbooks
+Developer blog
+Platform Docs
+Developer docs
+Console
+Enterprise
+Enterprise
+Overview
+Claude Code for Enterprise
+Claude Platform
+Claude Ship
+Use Cases
+AI Agents
+Coding
+Commerce
+Departments
+Customer support
+Cybersecurity
+Legal
+Sales
+Industries
+Financial advisors
+Financial services
+Government
+Healthcare
+Higher education
+K-12 teachers
+Life sciences
+Manufacturing
+Nonprofits
+Browse marketplace
+Customers
+Contact sales
+Resources
+Insights
+Resources
+Articles
+Webinars
+Changelog
+Customer stories
+Marketplace
+Anthropic news
+Learn
+Claude Academy
+Courses
+Tutorials
+Use cases
+Connect
+Events
+Community
+Pricing
+Overview
+API
+Login
+Contact sales
+Try Claude
+Claude Marketplace
+Home
+Connectors and plugins
+Agents and products
+Service partners
+Home
+Connectors and plugins
+Agents and products
+Service partners
+Search
+Agents and products
+Pay for partner platforms with budget you’ve already approved, or link your billing directly.
+Customer stories
+How CodeRabbit, Power Digital, and ThoughtSpot scale with Snowflake and Vercel on Claude Marketplace.
+Read story
+(opens in new tab)
+Filter (1)
+Reset
+How you pay
+Buy with your commit
+Link your billing
+Use cases
+Code
+Creative
+Data
+Financial Services
+Infrastructure
+Legal
+Productivity
+Sales and marketing
+Security
+37 products
+AirOps AI Marketing Platform
+Turn AI discovery into revenue with AEO strategy, multichannel execution, and agents for marketers.
+Sales and marketing
+Buy with your commit: pay from your existing Anthropic commitment.
+Asana
+Get people and AI agents working as one team on your most critical work.
+Productivity
+Buy with your commit: pay from your existing Anthropic commitment.
+Link your billing: pay for Claude usage through your Claude Platform organization.
+Base44
+Teams in organizations can build, ship, and run their own internal apps, no developer required.
+Code
+Buy with your commit: pay from your existing Anthropic commitment.
+BlackLine Systems
+Audit-ready AI for every finance and accounting process, from close to cash.
+Financial Services
+Buy with your commit: pay from your existing Anthropic commitment.
+Chainguard
+Secure your software supply chain with Chainguard, the trusted source for open source, built for engineers and AI agents.
+Security
+Buy with your commit: pay from your existing Anthropic commitment.
+Checkmarx
+Find, prioritize, and fix vulnerabilities faster, with Claude-powered agents built for security and engineering teams.
+Security
+Buy with your commit: pay from your existing Anthropic commitment.
+CodeRabbit
+Turn AI-generated code into production-ready software with CodeRabbit's collaborative platform for engineering teams.
+Code
+Buy with your commit: pay from your existing Anthropic commitment.
+Cosmos by Harness
+Your software factory, ticket to production with agents working autonomously and humans in the loop.
+Code
+Buy with your commit: pay from your existing Anthropic commitment.
+Link your billing: pay for Claude usage through your Claude Platform organization.
+CrowdStrike® Charlotte AI™
+Accelerate outcomes with autonomous intelligence fueled by world-class expertise.
+Security
+Buy with your commit: pay from your existing Anthropic commitment.
+Cyera
+Trust everything your AI can see and do. Secure your agents from the data layer up.
+Security
+Buy with your commit: pay from your existing Anthropic commitment.
+Datadog Agent Observability
+Ship and run production-grade AI agents with confidence across your entire app stack.
+Infrastructure
+Buy with your commit: pay from your existing Anthropic commitment.
+Doppel
+Stop phishing against your people and AI agents before it becomes a breach, with an agentic social engineering defense platform.
+Security
+Buy with your commit: pay from your existing Anthropic commitment.
+Factory
+Factory helps enterprises continuously build and operate production software through governed autonomous engineering.
+Code
+Buy with your commit: pay from your existing Anthropic commitment.
+Link your billing: pay for Claude usage through your Claude Platform organization.
+fal
+Generate, edit, and transform images, videos, audio, and 3D assets with fal Agent, your AI creative partner.
+Creative
+Buy with your commit: pay from your existing Anthropic commitment.
+Gamma
+Turn ideas or existing content into polished presentations, documents, websites, and more in minutes.
+Productivity
+Buy with your commit: pay from your existing Anthropic commitment.
+GitLab
+Ship faster with agentic AI across your software lifecycle, with enterprise control built in.
+Code
+Buy with your commit: pay from your existing Anthropic commitment.
+Glean
+Turn company context into answers and action with Glean Assistant and Glean Agents.
+Productivity
+Buy with your commit: pay from your existing Anthropic commitment.
+Grok Build
+Build your AI software factory with the platform trusted by the world’s most demanding engineering organizations.
+Code
+Buy with your commit: pay from your existing Anthropic commitment.
+Harvey
+Research, draft, and review legal work faster, with agents built for lawyers.
+Legal
+Buy with your commit: pay from your existing Anthropic commitment.
+Hebbia
+Make every deal and investment decision with everything your firm knows.
+Financial Services
+Buy with your commit: pay from your existing Anthropic commitment.
+Higgsfield AI
+Turn creative briefs into videos, images, and ads for creators and marketing teams.
+Creative
+Buy with your commit: pay from your existing Anthropic commitment.
+Link your billing: pay for Claude usage through your Claude Platform organization.
+Legora
+Run matters end to end, across jurisdictions and languages.
+Legal
+Buy with your commit: pay from your existing Anthropic commitment.
+Lovable
+Lovable empowers anyone to build, manage, and run apps or websites.
+Code
+Buy with your commit: pay from your existing Anthropic commitment.
+monday
+Plan, run, and deliver every team’s work, with AI and agents that drive business results.
+Productivity
+Buy with your commit: pay from your existing Anthropic commitment.
+Netlify Enterprise
+Build your apps with Claude, bring them to life on Netlify, a unified, secure platform to build and deploy apps.
+Infrastructure
+Buy with your commit: pay from your existing Anthropic commitment.
+Rillet
+The agentic ERP built for humans and AI agents to run finance together.
+Financial Services
+Buy with your commit: pay from your existing Anthropic commitment.
+Rogo
+Work with an analyst who already knows the deal.
+Financial Services
+Buy with your commit: pay from your existing Anthropic commitment.
+Rubrik Code Guardian
+Find the attack paths in your code that matter, and fix them first.
+Security
+Buy with your commit: pay from your existing Anthropic commitment.
+Runway
+Generate, edit and scale any video or image you want with Runway Agent.
+Creative
+Buy with your commit: pay from your existing Anthropic commitment.
+Serval
+Resolve employee requests automatically with AI agents built for IT and enterprise service teams.
+Productivity
+Buy with your commit: pay from your existing Anthropic commitment.
+Snowflake
+Put accurate, governed AI to work on your enterprise data.
+Data
+Buy with your commit: pay from your existing Anthropic commitment.
+Tanium Cloud
+Real-time visibility and control across every endpoint.
+Security
+Buy with your commit: pay from your existing Anthropic commitment.
+Tenable Hexa AI
+Automate complex security workflows and transform exposure intelligence into continuous action.
+Security
+Buy with your commit: pay from your existing Anthropic commitment.
+Vercel
+Deploy AI agents, apps, and websites in seconds with security and governance.
+Infrastructure
+Buy with your commit: pay from your existing Anthropic commitment.
+Webflow
+Build, manage, and optimize digital experiences and high-performing websites with built-in tools for marketers, designers, developers, and agents
+Sales and marketing
+Buy with your commit: pay from your existing Anthropic commitment.
+Zocks
+Automate your operational work and grow your business with AI built for financial services.
+Financial Services
+Buy with your commit: pay from your existing Anthropic commitment.
+Zoom Agentic Search
+Grounded answers from your conversations and enterprise knowledge, right within Claude.
+Productivity
+Buy with your commit: pay from your existing Anthropic commitment.
+Frequently
+asked
+questions
+What are agents and products on Claude Marketplace?
+They're Claude-powered software products from our partners, listed above. If you're eligible, you can put a portion of your Anthropic commitment toward purchases from participating partners. Some products also support linked billing, so Anthropic bills you directly for the Claude usage in them.
+Can I use my Anthropic commitment?
+Yes, in two ways: Claude Marketplace purchases and linked billing.
+Marketplace purchases:
+Eligible organizations with an Anthropic commitment can put a portion of it toward eligible agents and products on this page. The spend comes from budget you've already approved, so there's no new budget request.
+Buying through Claude Marketplace is in limited preview. Talk to your account team or select “Request to buy” to see if you're eligible.
+Linked billing:
+If a product supports it and Anthropic bills your Claude Platform organization directly, link it in the product. Anthropic bills you directly for the Claude usage, which can count toward your commitment. Linked billing is in beta and is separate from Marketplace purchases.
+How is linked billing different from buying through Claude Marketplace?
+Both can use your commitment. When you buy through Claude Marketplace, your commitment goes toward the partner's product. With linked billing, Anthropic bills your Claude Platform organization directly for the Claude usage inside that product. Any subscription the product charges is billed separately.
+How do I buy through Claude Marketplace?
+Select “Request to buy” or contact your account team to check if you're eligible. If you are, your purchases count toward a portion of your Anthropic commitment.
+Can I move my spend if I’m already a customer of an eligible product?
+Yes, if you're eligible. You may be able to expand or upgrade through Claude Marketplace. Talk to your account team to see what qualifies.
+What is linked billing?
+Linked billing lets you pay for Claude usage in a partner's product from your own Claude Platform organization, without sharing an API key. An Admin or Billing member approves the link once for your organization, and you can set a spend limit or unlink at any time. Linked billing is in beta.
+Do I need an Anthropic commitment to link my billing?
+No. Usage is billed to your Claude Platform organization under your existing billing terms. You can use an existing Anthropic commitment or pay as you go. Some promotional credits can't be used.
+How do I link my billing?
+Go to the partner's product and choose to link your Claude organization. You sign in to Claude, set a monthly spend limit if you want one, and approve the link. You need the Admin or Billing role to approve. You can change the limit or unlink on the
+Linked platforms
+page in the Claude Console.
+Your Claude Platform organization must be billed directly by Anthropic. Claude subscription plans (Pro, Max, Ultra, Team, and Enterprise) and organizations billed through a cloud provider can't use linked billing. Don't link if you need HIPAA, FERPA, or customer-managed encryption key (CMEK) coverage for this usage. Requests run in the partner's organization, so your data retention settings (including zero data retention) don't apply.
+How do I list my product?
+Submit your product
+, and our team will review it for eligibility. We list Claude-powered products built for the needs of enterprise customers.
+How do I offer linked billing in my product?
+Linked billing is in beta. Read the
+docs
+, then create an OAuth app in the
+Claude Console
+. Unless your organization has invoiced billing, Anthropic reviews your app before it goes live.
+© 2026 Anthropic PBC
+Products
+Claude
+Claude Code
+Claude Cowork
+Claude Duet
+Claude Tag
+Claude Science
+Claude Security
+Claude Ship
+Code Review
+Download app
+Pricing
+Log in
+Capabilities
+Artifacts
+Design
+Connectors
+Plugins
+Skills
+Extensions
+Claude in Chrome
+Claude for Google Workspace
+Claude for Microsoft 365
+Models
+Mythos (including Fable)
+Opus
+Sonnet
+Haiku
+Enterprise
+Overview
+Claude Code for Enterprise
+Departments
+Customer support
+Cybersecurity
+Legal
+Sales
+Industries
+Financial advisors
+Financial services
+Government
+Healthcare
+Higher education
+K-12 teachers
+Life sciences
+Manufacturing
+Nonprofits
+Small business
+Programs
+Campus
+Frontier Academy
+Scientists
+Startups
+Developers
+Developer docs
+Developer blog
+Community
+Console
+Engineering at Anthropic
+Platform
+Overview
+Marketplace
+Claude on AWS
+Google Cloud
+Microsoft Foundry
+Managed Agents
+Resources
+Overview
+Articles
+Webinars
+Changelog
+Claude partner network
+Claude Academy
+Customer stories
+Events
+Powered by Claude
+Service partners
+Help and security
+Availability
+Check files
+Regional compliance
+Report abuse
+Security and compliance
+Status
+Support center
+Company
+Anthropic
+Careers
+Policy
+Research
+Anthropic news
+Policy on the AI Exponential
+Responsible Scaling Policy
+Transparency
+Terms and policies
+Privacy choices
+Privacy policy
+Responsible disclosure policy
+Terms of service: Commercial
+Terms of service: Consumer
+Terms of Service: US K-12
+Data Processing Agreement: US K-12
+Usage Policy
+Products
+Claude
+Claude Code
+Claude Cowork
+Claude Duet
+Claude Tag
+Claude Science
+Claude Security
+Claude Ship
+Code Review
+Download app
+Pricing
+Log in
+Capabilities
+Artifacts
+Design
+Connectors
+Plugins
+Skills
+Extensions
+Claude in Chrome
+Claude for Google Workspace
+Claude for Microsoft 365
+Models
+Mythos (including Fable)
+Opus
+Sonnet
+Haiku
+Enterprise
+Overview
+Claude Code for Enterprise
+Departments
+Customer support
+Cybersecurity
+Legal
+Sales
+Industries
+Financial advisors
+Financial services
+Government
+Healthcare
+Higher education
+K-12 teachers
+Life sciences
+Manufacturing
+Nonprofits
+Small business
+Programs
+Campus
+Frontier Academy
+Scientists
+Startups
+Developers
+Developer docs
+Developer blog
+Community
+Console
+Engineering at Anthropic
+Platform
+Overview
+Marketplace
+Claude on AWS
+Google Cloud
+Microsoft Foundry
+Managed Agents
+Resources
+Overview
+Articles
+Webinars
+Changelog
+Claude partner network
+Claude Academy
+Customer stories
+Events
+Powered by Claude
+Service partners
+Help and security
+Availability
+Check files
+Regional compliance
+Report abuse
+Security and compliance
+Status
+Support center
+Company
+Anthropic
+Careers
+Policy
+Research
+Anthropic news
+Policy on the AI Exponential
+Responsible Scaling Policy
+Transparency
+Terms and policies
+Privacy choices
+Privacy policy
+Responsible disclosure policy
+Terms of service: Commercial
+Terms of service: Consumer
+Terms of Service: US K-12
+Data Processing Agreement: US K-12
+Usage Policy
+© 2026 Anthropic PBC
+Add to Preferred Sources
+English
+English
+日本語
+Deutsch
+Français
+한국어
+Italiano
+Español

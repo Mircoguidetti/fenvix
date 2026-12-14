@@ -1,0 +1,268 @@
+URL: https://siliconangle.com/2026/02/10/ai-infrastructure-giant-nebius-buys-agentic-search-startup-tavily/
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+AI infrastructure giant Nebius buys agentic search startup Tavily - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 21:12 EST / FEBRUARY 10 2026
+AI
+AI infrastructure giant Nebius buys agentic search startup Tavily
+by
+Mike Wheatley
+Artificial intelligence infrastructure company
+Nebius Group N.V.
+said today it’s going to
+acquire
+an Israeli startup called
+Tavily Inc.
+, which has developed a specialized search layer for autonomous AI agents.
+The terms of the deal were not disclosed, but
+Calcalist
+reported that Nebius has agreed to pay $275 million initially, with the amount potentially rising to $400 million if certain milestones are achieved.
+It’s an intriguing deal that underscores the growing significance of specialized AI infrastructure and the rapid evolution of autonomous AI agents. Tavily, founded in 2024, says it’s building the search infrastructure needed by AI agents to access real-time data and use it to reason and take actions. It enables large language models to retrieve accurate, up-to-date and contextually relevant data from both private and public sources.
+Tavily’s platform acts as an interface between AI systems and the web, allowing developers to integrate powerful search capabilities into their applications easily. It does so via a developer-friendly application programming interface that combines high-performance search, intelligent crawling and structured web page extraction.
+That differs from traditional search APIs because it’s designed specifically for AI use cases, injecting clean, structured data directly into the context windows of large language models. As a result, Tavily drastically reduces the likelihood of hallucinations and outdated answers, which are key hurdles in production-grade AI systems.
+Although it’s still a relatively young company, Tavily claims to be generating significant revenue already from a broad customer base that includes a mix of fast-growing AI startups and Fortune 500 enterprises. Some of its most notable users include Cohere Inc., MongoDB Inc., Groq Inc., IBM Corp., Monday.com Ltd., LangChain Inc. and Amazon Web Services Inc.
+Tavily has done this with minimal funding. Most recently, it
+raised $20 million
+in a Series A funding round in August, bringing its total funding to $25 million.
+As for Nebius, it’s a fast-growing data center infrastructure company that spun out of the Russian search engine giant Yandex N.V. in February 2023 in order to focus on providing cloud compute for AI workloads. It sold the search engine business but kept its data centers, and has since
+expanded its infrastructure
+massively. It makes money by
+renting access
+to premium AI processors such as Nvidia Corp.’s graphics processing units.
+But Nebius wants to do more than just provide the infrastructure for AI. It’s aiming to build a unified platform for companies to
+build, tune and run AI agents
+, and that explains why it’s interested in Tavily. It’s planning to integrate the startup’s agentic search tools into its platform so it can give developers everything they need to build and operate enterprise-grade AI systems. “We’re not just an infrastructure-as-a-service company — we’re building the complete platform for anyone who wants to build AI products, agents, or services,” said Nebius co-founder and Chief Business Officer Roman Chernin.
+With Tavily’s capabilities, Nebius can solve one of the major limitations of AI agents. Advanced reasoning is not enough for business automation. In addition, AI agents must also be able to access verifiable information in real-time. Without any live search capabilities, agents cannot generate accurate insights or take actions when conditions change.
+By acquiring Tavily, Nebius is bundling a key capability that many developers have previously had to stitch together using tools from separate vendors. Clearly, Nebius doesn’t view agentic search as something that should just be bolted on, but a core element of AI agent infrastructure.
+“Tavily is solving a critical part of this stack with agentic search and has proven it with strong developer adoption,” Chernin said. “This acquisition brings the search layer directly into our stack, so developers can focus on their applications instead of managing multiple vendors.”
+Image: Tavily
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+SECURITY
+- BY
+DUNCAN RILEY
+.
+13 HOURS AGO
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+2 DAYS AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+3 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+Company
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

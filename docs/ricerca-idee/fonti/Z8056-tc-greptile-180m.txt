@@ -1,0 +1,163 @@
+URL: https://techcrunch.com/2025/07/18/benchmark-in-talks-to-lead-series-a-for-greptile-valuing-ai-code-reviewer-at-180m-sources-say
+Scaricata: 2026-12-14 14:26 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Benchmark in talks to lead Series A for Greptile, valuing AI-code reviewer at $180M, sources say | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+Sashkinw / Getty Images
+AI
+Benchmark in talks to lead Series A for Greptile, valuing AI-code reviewer at $180M, sources say
+Marina Temkin
+4:21 PM PDT · July 18, 2025
+Greptile
+, an AI-powered code review startup, is in the process of raising a Series A. Sources familiar with the deal tell TechCrunch it’s for $30 million at a $180 million valuation led by Benchmark partner Eric Vishria. But one person says that the deal hasn’t closed and terms may change.
+Founded by Daksh Gupta after he graduated from Georgia Tech in 2023, the startup went through Y Combinator in the winter of 2024 cohort, and raised a
+$4 million seed round
+led by Initialized Capital after completing its program.
+Gupta told TechCrunch
+last year
+that the bot his company developed acts as an experienced coworker, possessing a deep understanding of the customer’s code, which enables it to pinpoint bugs and other potential issues that human reviewers might miss.
+As with most areas of AI, the code review space is very competitive.
+Greptile’s most prominent rivals include Graphite, a startup that earlier this year raised a
+$52 million Series B
+led by Accel with participation from
+Anthropic’s Anthology Fund
+with Menlo Ventures, a16z, and others. Another key competitor is
+CodeRabbit
+, which last year secured a $16 million Series A from CRV.
+The intense competition has driven Greptile to require its staff to work exceptionally long hours.
+The then 22-year-old Gupta
+posted on X
+in November that Greptile “offers no work-life-balance.” Employees typically work from 9 am until 11 pm, including Saturdays, and sometimes Sundays, he wrote.
+After the post went viral, Gupta told multiple news outlets that outperforming the competition demands maximum effort from every team member. “No one cares about the third-best company, or even the second-best company in any category in software. If you’re going to put in 95 percent effort, it’s the equivalent of putting in 0 percent effort,”
+Gupta said in an interview with Inc.
+Whatever the work culture, attracting an A-list VC like Benchmark at a healthy Series A valuation could also be helpful in Greptile’s journey.
+Greptile and Benchmark did not respond to a request for comment.
+Topics
+AI
+,
+AI coding tools
+,
+Benchmark Partners
+,
+greptile
+,
+Startups
+,
+Y Combinator
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Marina Temkin
+Former reporter, venture
+Marina Temkin was a venture capital and startups reporter at TechCrunch. Deeply sourced within Silicon Valley and known for her funding scoops, Temkin wrote about VC for PitchBook and Venture Capital Journal prior to joining TechCrunch. Earlier in her career, Marina was a financial analyst and earned a CFA charterholder designation.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses
+Jagmeet Singh
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

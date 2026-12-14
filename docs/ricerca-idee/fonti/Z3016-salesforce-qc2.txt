@@ -1,0 +1,178 @@
+URL: https://www.salesforce.com/it/blog/salesforce-qualificata-qc2-per-acn-agenzia-nazionale-per-la-cybersecurity/
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Salesforce è qualificata QC2 per ACN (Agenzia Nazionale per la Cybersecurity) - Salesforce
+Skip to Content
+Pubblica Amministrazione
+Salesforce è qualificata QC2 per ACN (Agenzia Nazionale per la Cybersecurity)
+Di recente Salesforce ha ottenuto la qualifica QC2 da parte di ACN, l'Agenzia per la Cybersecurity Nazionale. Vediamo di che si tratta.
+Massimo
+Dalla Mura
+Massimo
+Russo
+29/05/2024
+3 minuti di lettura
+Condividi l'articolo
+Lo scorso marzo 2024 Salesforce ha ottenuto la
+qualifica QC2 da parte di ACN
+(Agenzia per la Cybersecurity Nazionale – ex AgID Agenzia per l’Italia Digitale), che ha il compito di tutelare la sicurezza e la resilienza nello spazio cibernetico nazionale.
+Un traguardo nel settore Pubblico e Privato
+La qualificazione costituisce
+un importantissimo traguardo conseguito da Salesforce Italia,
+non solo per tutto il mercato del Settore Pubblico italiano e per quelle aziende e realtà a forte partecipazione statale, ma anche per tutte le organizzazioni private che lavorano nella PA.
+Torniamo un po’ indietro nel tempo, per comprendere bene il percorso di  questo tipo di qualifica per ripercorrere i passi fondamentali.
+Nel 2021, con l’Italia ed il mondo intero in piena pandemia, il governo italiano decise con l’articolo
+Strategia Cloud Italia
+di chiedere a tutti gli enti pubblici o comunque ad aziende con un’ampia partecipazione statale, di categorizzare i propri dati secondo tre macro classificazioni, con i seguenti vincoli:
+le offerte di Cloud Pubblico Qualificato e Pubblico Criptato, potranno ospitare dati e servizi
+ordinari
+;
+le offerte di Cloud Pubblico Criptato, Privato/Ibrido “su licenza“ e Privato Qualificato potranno ospitare dati e servizi
+critici
+;
+le offerte di Cloud Privato/Ibrido “su licenza“ e Privato Qualificato potranno ospitare dati e servizi
+strategici
+.
+Strategia Cloud Italia
+Sempre da questo articolo, si evince uno schema molto interessante…
+… che chiarisce che cosa comporta la classificazione in termini di Qualifica QC1, QC2, QC3 e QC4, in particolare i requisiti che fanno a capo a QC1 si riferiscono soprattutto agli enti locali ed alle aziende che lavorano nel settore delle amministrazioni locali mentre i requisiti QC2 (ovvero i dati critici) afferiscono principalmente alle amministrazioni centrali ed a quelle aziende che lavorano nel governo e nei ministeri – sorvoliamo per il momento quelli ancora più stringenti QC3 e QC4 che in questo articolo non tratteremo.
+Dallo studio dei risultati di questa richiesta fatta da parte di ACN, abbiamo il seguente grafico (
+fonte ACN
+).
+Questo grafico ci fa capire semplicemente come la stragrande maggioranza (
+98%
+) dei dati utilizzati dalle Aziende Ospedaliere e ASL, dai Comuni, dagli Enti Regionali, dalla PA Centrale, dalle Province, dalle Scuole, dalle Università e da altri enti sono classificati QC1 e QC2, richiedano una qualificazione QC2 per questo settore.
+Veniamo adesso al
+percorso effettuato da Salesforce per ottenere questa classificazione
+, che attualmente pochi CSP (Cloud Service Provider) possono vantare.
+Salesforce Italia aveva già ottenuto nel 2020 la qualifica QC1
+da parte da parte di AgID; per poter vendere i nostri servizi anche sui clienti che gestiscono i dati critici abbiamo deciso di presentare nel mese di Gennaio 2024 la domanda all’Agenzia per la Cybersicurezza Nazionale a cui è stata trasferita la competenza quale Ente per la qualificazione dei soggetti che intendono fornire servizi cloud alla PA per ottenere la qualificazione QC2 ottenuta a Marzo 2024.
+Bene, come avrete ormai capito
+la qualificazione QC2 non si può ottenere senza avere prima ottenuto quella QC1
+, per cui adesso riassumiamo schematicamente entrambe.
+Requisiti per ottenere la qualificazione QC1
+Il dettaglio di tutti i requisiti lo si può trovare nel link (o QRCode) a lato.
+Per i dati
+ordinari
+(del famoso allegato
+B2
+)
+Caratteristiche di
+qualità
+Caratteristiche di
+sicurezza
+Caratteristiche di
+performance e scalabilità
+Caratteristiche di
+interoperabilità e portabilità
+REGOLAMENTO RECANTE I LIVELLI MINIMI DI SICUREZZA….
+Requisiti per ottenere la qualificazione QC2
+Vengono in questo caso richieste ulteriori specificità e limitazioni nell’ambito delle stesse categorie.
+Per i dati
+critici
+(del famoso allegato
+B2
+)
+Caratteristiche di
+qualità
+Caratteristiche di
+sicurezza
+Caratteristiche di
+performance e scalabilità
+4. Caratteristiche di
+interoperabilità e portabilità
+REGOLAMENTO RECANTE I LIVELLI MINIMI DI SICUREZZA…
+L’AI CRM numero uno al mondo, ora con cloud storage locale
+Scopri l’infrastruttura di piattaforma di Salesforce, Hyperforce, e come funziona.
+Leggi il blog post
+Condividi l'articolo
+In esclusiva per te
+Perché le pubbliche amministrazioni devono diventare digitali
+5 minuti di lettura
+Se non ora quando? ISTAT, Roma Capitale e LAZIOcrea e la trasformazione digitale della Pubblica Amministrazione a FORUM PA
+4 minuti di lettura
+Consulta contenuti correlati per argomento
+Pubblica Amministrazione
+Massimo Dalla Mura
+Massimo Dalla Mura è Principal Strategic Solution Engineer nell'area Sud EMEA per il Global Public Sector. Prima di approdare in Salesforce Massimo ha ricoperto diversi ruoli in Microsoft, Oracle, Siebel, Cap Gemini, Ernst & Young, occupandosi non solo di Public Sector ma anche di Financial
+...
+Leggi
+Services e Telecomunicazioni. Massimo è appassionato di trekking e sport, in particolare sci, volley, calcio, tiro con l'arco e ciclismo. Ama viaggiare e scoprire nuove culture.
+Altri blog post di Massimo
+Massimo Russo
+Massimo Russo è Corporate Counsel in Salesforce Italia. Prima di entrare in Salesforce Massimo ha ricoperto il ruolo di Managing Counsel in Oracle ed in precedenza ha svolto la libera professione forense.
+Altri blog post di Massimo
+I nostri blog post direttamente nella tua casella di posta: iscriviti per ricevere la nostra newsletter bisettimanale!
+Iscriviti
+I nostri blog post direttamente nella tua casella di posta: iscriviti per ricevere la nostra newsletter bisettimanale!
+Registrati
+Close
+CHIAMACI AL NUMERO
+(+39) 800 782 619
+Sei un nuovo utente di Salesforce?
+Cos'è Salesforce?
+Cosa significa CRM?
+Cos'è il cloud computing?
+Soluzioni CRM
+Storie di successo dei clienti
+Prezzi dei prodotti
+Contattaci
+Sei un nuovo utente di Salesforce?
+La nostra storia
+Opportunità di lavoro
+Per la stampa
+Sicurezza e prestazioni
+Foundation Salesforce
+Note legali
+Blog di Salesforce
+Link più richiesti
+CRM per PMI
+Salesforce Automation
+Soluzioni per l'assistenza clienti
+Soluzioni di marketing digitale
+Settori
+Resource Centre
+Eventi
+Nel mondo
+Americas
+América Latina (Español)
+Brasil (Português)
+Canada (English)
+Canada (Français)
+United States (English)
+Europe, Middle East, and Africa
+España (Español)
+Deutschland (Deutsch)
+France (Français)
+Italia (Italiano)
+Nederland (Nederlands)
+Sverige (Svenska)
+United Kingdom (English)
+All other countries (English)
+Asia Pacific
+Australia (English)
+India (English)
+日本 (日本語)
+中国 (简体中文)
+香港 (繁體中文)
+台灣 (繁體中文)
+한국 (한국어)
+Malaysia (English)
+ประเทศไทย (ไทย)
+All other countries (English)
+© Copyright 2026 Salesforce, Inc.
+Tutti i diritti riservati
+. I vari marchi commerciali apparengono ai rispettivi proprietari. salesforce.com Italy S.r.l., Piazza Filippo Meda 5, 20121 Milano (MI) Capitale sociale 10.000 euro – Numero REA MI-1785731 P.IVA 04959160963 | Telefono: (+39) 800 782 619
+Note legali
+Terms of Service
+Informativa sulla Privacy
+Divulgazione responsabile
+Contatto
+Trust
+Cookie Preferences
+Your Privacy Choices
+Copiato
+Chiudi
+Precedente
+Successivo

@@ -1,0 +1,10 @@
+URL: https://venturebeat.com/ai/exclusive-northflank-scores-22-3-million-to-make-cloud-infrastructure-less-of-a-nightmare-for-developers
+Scaricata: 2026-12-14 14:23 UTC
+HTTP: 429 text/html; charset=utf-8 
+---
+Vercel Security Checkpoint
+We're verifying your browser
+Website owner? Click here to fix
+Vercel Security Checkpoint
+|
+cle1::1797258220-Da9L6X6S9L66ShhuCLtaFCXuQAVTWfhc-f7119d287f3a

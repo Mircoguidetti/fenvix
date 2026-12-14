@@ -1,0 +1,235 @@
+URL: https://giskard.ai/about
+Scaricata: 2026-12-14 14:22 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+About Giskard | AI Red Teaming & LLM Security Platform
+[Webinar]
+How to show your buyers that your AI agent is secure?
+Attendee offer →
+Free security audit on startup plan
+December 16 2026 | 5PM CET
+0
+Days
+:
+0
+Hours
+:
+0
+Minutes
+:
+0
+Seconds
+Register now
+Understand
+agentic AI
+risks
+and the
+research
+behind Giskard's AI security & quality tests. Read our
+free whitepapers
+.
+Product
+Agent Red-Teaming
+Agent Evaluation
+Agent Guardrails
+Solutions
+By industry
+For Finance
+For Healthcare
+For Manufacturing
+By stage
+Startups
+Enterprise
+Case studies
+How BPCE secured its customer-facing banking chatbot
+All case studies
+Resources
+Developers
+Documentation
+Videos
+Release Notes
+Knowledge
+Blog
+Tutorials
+White Papers
+Glossary
+Webinars
+Events
+Featured
+Scanning is not AI red teaming
+Pricing
+Company
+Story
+Team
+Partners
+Investors
+Jobs
+Contact us
+Research
+StereoTales (new!)
+Phare LLM Benchmark
+Real Performance DB
+Real Harm DB
+Patents
+Get your AI audited
+0
+History,
+Vision & Values
+Giskard defends the vision of
+AI that can be trusted
+by its makers and users.
+We are committed to ensuring companies can deploy AI Agents with trust, by advancing research in AI safety and providing the leading standards for
+LLM quality & security
+in critical applications.
+‍
+Founded in
+Europe
+, we are Data Scientists, AI Engineers and AI Researchers who have spent years building & securing
+mission-critical AI
+systems for enterprises.
+2021
+We founded Giskard to address the challenges we faced in ensuring the performance, reliability and security of AI systems. Co-founders combine 25 years of experience building AI systems at
+Dataiku
+and
+Thales
+.
+2022
+We raised our first round of 1.5 M€ led by
+Elaia
+with participation from
+Bessemer
+& notable angel investors including the CTO of
+Hugging Face
+.
+To learn more, you can read
+our announcement
+.
+2023
+We received a strategic investment of 3 M€ from the
+European Commission
+as part of the EIC Accelerator Horizon 2030 program. You can
+read more here
+.
+2024
+We won a 3 M€ grant from Bpifrance to lead research in
+evaluation & mitigation
+for Large Language Models (LLMs), in a collaborative consortium with Artefact, INA, BnF and
+Mistral AI
+. You can
+learn more here
+.
+2025
+We launched the
+Phare LLM Benchmark
+in partnership with Google
+DeepMind
+to evaluate LLMs across key safety & security dimensions. Trusted by
+enterprises like AXA, BNP Paribas, and Michelin
+, our testing platform secures customer-facing AI agents deployed to
+millions of users
+worldwide.
+We believe in good engineering, collaboration & responsible innovation.
+We are:
+Passionate about building robust solutions to real-life problems
+Driven by customer needs and outstanding user experiences
+Hungry to learn and improve every day
+Conscious about technology's role in our society
+Empathetic team players
+Inspired by our
+mission?
+Check out open jobs, or apply to our talent pool
+Jobs
+Meet
+the team
+Alex Combessie
+Co-founder & co-CEO
+Jean-Marie John-Mathews, PhD
+Co-founder & co-CEO
+Pierre Le Jeune, PhD
+Head of AI Research
+Weixuan Xiao, PhD
+Senior AI Researcher
+Gabriel Sauger, PhD
+AI Researcher
+Kevin Messiaen
+Software Engineer Lead
+Henrique Chaves
+Senior Software Engineer
+Bazire Houssin
+Staff Software Engineer
+Blanca Rivera Campos
+Product Marketing
+Stéphane Changarnier
+Design Engineer
+Myriam Brouillet
+Executive Assistant
+Guillaume Sibout
+Head of Sales & Partnerships
+João Mesquita
+Enterprise Account Executive
+Alexandre Foucher
+Customer Success Manager
+You?
+We are hiring
+Meet some of the
+Investors of Giskard
+Julien Chaumond
+CTO of Hugging Face
+Sébastien Lefebvre
+Partner at Elaia
+Charles Gorintin
+Co-founder of Alan & Mistral AI
+Oscar Salazar
+Founding CTO of Uber
+Nathalie Gaveau
+Co-founder of Price Minister
+Shéhérazade Semsar de Boisséson
+CEO of McCourt Global
+Nick Hernandez
+CEO of 360 Learning
+Niall Murphy
+Ex-Head of Site Reliability at Microsoft
+Our
+partners
+Get
+AI security insights
+in your inbox
+Control risks of your AI agents by detecting issues before users or hackers do, and protecting agents continuously
+© GISKARD AI SAS - Built in Europe 🇫🇷 with privacy, security & craft
+Cookies settings
+Legal
+Product
+Continuous Red Teaming
+LLM Evaluation
+AI Guardrails
+Open source
+Pricing
+Resources
+Documentation
+Blog
+Tutorials
+White Papers
+Glossary
+Company
+Story
+Team
+Partners
+Investors
+Jobs
+Brand
+Contact us
+Research
+Stereotales
+(new!)
+Phare LLM Benchmark
+Real Performance DB
+Real Harm DB
+Patents
+Red Team your AI agent,
+whatever its API.
+Limited spots:
+try our new
+Agentic Red Teamer
+on your own agent, free.
+Limited offer for startups and small teams
+“A robot may not harm humanity, or, by inaction, allow humanity to come to harm.”

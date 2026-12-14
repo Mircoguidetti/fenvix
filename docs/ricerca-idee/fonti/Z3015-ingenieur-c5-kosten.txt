@@ -1,0 +1,418 @@
+URL: https://www.ingenieur.de/technik/fachbereiche/ittk/was-ist-die-c5-zertifizierung-und-was-kostet-ein-c5-testat/
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Was bringt die C5-Zertifizierung wirklich – und was kostet das Testat?
+Zum Inhalt springen
+E-Paper
+Redaktion
+Themen
+Newsletter
+Podcasts
+Firmenprofile
+Darstellung
+Dunkel
+System
+Hell
+ingenieur.de - Jobbörse und Nachrichtenportal für Ingenieure
+News
+Fachgebiete
+Fachgebiete
+Automatisierung & Robotik
+Bau & Gebäudetechnik
+Elektronik & IT
+Energie & Umwelt
+Finanzen & Geldanlage
+Konstruktion & Produktion
+Lifestyle & Unterhaltung
+Luft- & Raumfahrt
+Medizintechnik & Gesundheit
+Mobilität & Automotive
+Naturwissenschaften
+Regelwerk & Recht
+Werkstoffe & Rohstoffe
+Karriere
+Jobs
+Jobs
+Jobbörse
+Anzeige schalten
+Firmenprofile
+Events
+Events
+Events
+nxtjob@engineering
+Suchen
+Anmelden
+Suche
+Anmelden
+News
+Fachgebiete
+Zurück
+Automatisierung & Robotik
+Bau & Gebäudetechnik
+Elektronik & IT
+Energie & Umwelt
+Finanzen & Geldanlage
+Konstruktion & Produktion
+Lifestyle & Unterhaltung
+Luft- & Raumfahrt
+Medizintechnik & Gesundheit
+Mobilität & Automotive
+Naturwissenschaften
+Regelwerk & Recht
+Werkstoffe & Rohstoffe
+Karriere
+Jobs
+Zurück
+Jobbörse
+Anzeige schalten
+Firmenprofile
+Events
+Zurück
+Events
+nxtjob@engineering
+E-Paper
+Redaktion
+Themen
+Newsletter
+Podcasts
+Firmenprofile
+Darstellung
+Darstellung
+Dunkel
+Hell
+System
+Mobiles Menü öffnen
+Mobiles Menü schließen
+Suche
+Suche schließen
+Anzeige
+IT und Telekommunikation
+Was bringt die C5-Zertifizierung wirklich – und was kostet das Testat?
+24. August 2025
+Das C5-Testat des BSI gilt als zentraler Standard für Cloudsicherheit und stärkt das Vertrauen in digitale Infrastrukturen. Foto: Smarterpix / maxkabakov
+C5-Testat einfach erklärt: Was steckt hinter der BSI-Zertifizierung, wer braucht sie – und mit welchen Kosten müssen Sie rechnen?
+Anzeige
+Anzeige
+Top Beiträge
+Medizintechnik & Gesundheit
+Hirnimplantat ohne Batterie: Wie CorTec Gehirn und Computer vernetzt
+Artikel merken: Hirnimplantat ohne Batterie: Wie CorTec Gehirn und Computer vernetzt
+Führung
+Fachkräftemangel oder Führungsproblem? Warum gute Ingenieure kündigen
+Artikel merken: Fachkräftemangel oder Führungsproblem? Warum gute Ingenieure kündigen
+Stromnetze
+Effizientere Wärmepumpen könnten Deutschlands Netzausbau um bis zu 60 Mrd. € verbilligen
+Artikel merken: Effizientere Wärmepumpen könnten Deutschlands Netzausbau um bis zu 60 Mrd. € verbilligen
+Anzeige
+Batteriespeicher: Schlüsseltechnologie für die Energiewende – worauf es bei Planung und Genehmigung ankommt
+Artikel merken: Batteriespeicher: Schlüsseltechnologie für die Energiewende – worauf es bei Planung und Genehmigung ankommt
+Arbeitsalltag
+Als Frau im Maschinenbau: Wie Ute Urban ihren eigenen Karriereweg fand
+Artikel merken: Als Frau im Maschinenbau: Wie Ute Urban ihren eigenen Karriereweg fand
+Teilen
+Drucken
+Merken
+Cloud-Dienste sind das Rückgrat der digitalen Wirtschaft. Ob Sprachmodelle, Collaboration-Plattformen, Analyse-Tools oder branchenspezifische Lösungen – kaum ein Unternehmen arbeitet noch ohne Cloud-Anwendungen. Doch mit der wachsenden Abhängigkeit steigt auch der Druck, Sicherheit, Datenschutz und Compliance glaubwürdig nachzuweisen.
+Gerade in Deutschland, wo der Schutz sensibler Daten einen hohen Stellenwert besitzt, braucht es dafür klare Standards. Einen zentralen Rahmen liefert das C5-Testat (Cloud Computing Compliance Criteria Catalogue), entwickelt vom Bundesamt für Sicherheit in der Informationstechnik (BSI).
+Anzeige
+Anzeige
+Inhaltsverzeichnis
+Einheitliche Kriterien für Sicherheit und Transparenz
+Typ-1 oder Typ-2: Der Unterschied macht’s
+Compliance als Wettbewerbsvorteil
+Was kostet ein C5-Testat?
+DeepL als Praxisbeispiel
+FAQ zum C5-Testat
+C5 im internationalen Vergleich
+Fazit: Ohne C5 kaum Zukunft in Deutschland
+Einheitliche Kriterien für Sicherheit und Transparenz
+Das C5-Testat wurde 2016 eingeführt und seither mehrfach aktualisiert. Es definiert klare Prüfkriterien, die weit über Selbstbekenntnisse hinausgehen. Unabhängige Wirtschaftsprüfer kontrollieren Prozesse und technische Maßnahmen eines Cloud-Dienstes.
+Das macht C5 glaubwürdiger als Eigenzertifikate oder Marketingaussagen. Manche Kritiker*innen verweisen zwar auf hohen Aufwand und Kosten, doch der Nutzen für Transparenz und Vertrauen ist groß.
+Besonders ist die Verbindung von Kontrollmechanismen, Dokumentationspflichten und Transparenzberichten mit internationalen Standards wie ISO 27001 oder SOC 2. Anbieter mit C5-Testat belegen damit Informationssicherheit, regulatorische Konformität und eine offene Informationspolitik.
+Anzeige
+Anzeige
+Typ-1 oder Typ-2: Der Unterschied macht’s
+Beim C5-Testat unterscheidet man zwischen Typ 1 und Typ 2:
+Typ 1 prüft, ob die vorgesehenen Sicherheitskontrollen grundsätzlich geeignet sind. Es ist eine Momentaufnahme.
+Typ 2 geht weiter: Über mindestens sechs, oft sogar zwölf Monate wird überprüft, ob die Maßnahmen im realen Betrieb wirksam sind.
+Gerade für stark regulierte Branchen ist das Typ-2-Testat entscheidend. Seit dem 1. Juli 2025 ist es in Deutschland sogar Pflicht, wenn Cloud-Dienste Sozial- oder Gesundheitsdaten verarbeiten.
+Anzeige
+Anzeige
+Compliance als Wettbewerbsvorteil
+Banken, Versicherungen, Krankenhäuser, Behörden oder Energieversorger unterliegen strengen Auflagen. Wer hier Cloud-Services einsetzt, braucht belastbare Nachweise. Das C5-Testat liefert einen standardisierten Prüfbericht, der IT-Einkäufer*innen Orientierung gibt und Compliance-Abteilungen klare Bewertungsgrundlagen bietet.
+So lassen sich Anbieter einfacher vergleichen, zusätzliche Audits werden reduziert. Neben der formalen Ebene signalisiert das Testat auch Verlässlichkeit – ein wichtiger Faktor in Zeiten häufiger Cyberangriffe und Datenpannen.
+Was kostet ein C5-Testat?
+Das C5-Testat ist nicht nur aufwendig, sondern auch teuer. Anders als bei BSI-eigenen Verfahren legen private Wirtschaftsprüfungsgesellschaften die Honorare fest.
+–
+Gap-Analyse:
+5.000–25.000 €
+–
+Beratung & Maßnahmenkonzept:
+20.000–60.000 €
+–
+Testat Typ 1 oder 2:
+40.000–120.000 €
+–
+Zusatzleistungen:
+z. B. Penetrationstests
+Gerade kleinere Anbieter, die noch kein Informationssicherheits-Managementsystem (ISMS) aufgebaut haben, müssen mit Gesamtkosten von über 200.000 € rechnen. Zum Vergleich: Eine ISO/IEC-27001-Zertifizierung kostet meist nur 10.000–18.000 € plus jährliche Audits von 4.000–7.000 €.
+DeepL als Praxisbeispiel
+Wie wichtig das C5-Testat inzwischen ist, zeigt der Fall DeepL. Das Kölner Unternehmen hat seit 2017 mit seiner Übersetzungs- und Sprach-KI weltweite Bekanntheit erlangt. Heute nutzen über 200.000 Geschäftskunden die Plattform – nicht nur für Übersetzungen, sondern auch für Schreibhilfen, Speech-to-Text und KI-gestützte Kommunikationstools.
+Im August 2025 erhielt DeepL das C5-Typ-2-Testat. Damit weist das Unternehmen nach, dass seine Plattform nicht nur innovativ, sondern auch hochsicher ist. Für das Gesundheitswesen bedeutet das: Übersetzungen sensibler Patientendaten erfolgen unter strengsten regulatorischen Bedingungen. Verwaltungen und öffentliche Auftraggeber können sich darauf verlassen, dass DeepL mit deutschen Sicherheitsnormen konform geht.
+Zudem verweist DeepL auf internationale Standards wie SOC 2 Typ II und HIPAA. Damit positioniert sich das Unternehmen doppelt – einerseits auf dem deutschen Markt mit C5, andererseits global mit Standards, die in den USA und international hohe Relevanz besitzen.
+FAQ zum C5-Testat
+Was ist das C5-Testat?
+Wer vergibt das C5-Testat?
+Welche Unterschiede gibt es zwischen Typ 1 und Typ 2?
+Typ 1: bewertet die Eignung der Sicherheitsmaßnahmen zu einem Zeitpunkt.
+Typ 2: prüft deren Wirksamkeit über mehrere Monate im laufenden Betrieb.
+Wie lange ist ein C5-Testat gültig?
+Was genau wird geprüft?
+Welche Branchen brauchen C5 besonders dringend?
+Warum reicht ISO 27001 nicht aus?
+Ist ein C5-Testat verpflichtend?
+Welche Vorteile haben Kunden vom C5-Testat?
+Welche Nachteile gibt es?
+C5 im internationalen Vergleich
+Viele Unternehmen fragen sich: Reicht nicht ISO 27001 oder SOC 2? Beide sind wichtige Standards – ISO 27001 weltweit, SOC 2 vor allem in Nordamerika. Doch C5 integriert zusätzlich spezifische deutsche und europäische Anforderungen, darunter DSGVO-Vorgaben, Protokollierungspflichten und Transparenzberichte.
+Für Unternehmen, die in Deutschland tätig sind oder hier Kundschaft bedienen, ist C5 damit unverzichtbar. Es sorgt dafür, dass internationale Standards nicht nur „ausreichend“, sondern auch für deutsche Aufsichtsbehörden akzeptabel sind.
+Fazit: Ohne C5 kaum Zukunft in Deutschland
+Das C5-Testat ist längst mehr als ein technisches Audit. Es ist Marktzugangsnachweis, Vertrauenssignal und Wettbewerbsvorteil. Viele Unternehmen prüfen heute zuerst, ob ein Anbieter ein C5-Testat vorlegen kann – und ob es sich dabei um Typ 1 oder Typ 2 handelt.
+Für Deutschland ist das Testat ein Schlüssel, um Vertrauen in digitale Infrastrukturen zu schaffen. Für Cloud-Anbieter ist es zunehmend Voraussetzung, um überhaupt am Markt teilnehmen zu können. Wer führend sein will, kommt am C5-Typ-2-Testat nicht vorbei – denn nur so lassen sich Innovation und Sicherheit glaubwürdig verbinden.
+Teilen
+Drucken
+Merken
+Ein Beitrag von:
+Autor
+Dominik Hochwarth
+Langfassung:
+Angefangen hat alles mit einem Bauingenieurstudium, bei dem er sich auf Verkehr- und Raumplanung spezialisierte. Er veröffentlichte Arbeiten zu Verkehrsplanung und Städtebau. Daher ist er nach wie vor an allem interessiert, was Mobilität und Stadtentwicklung angeht.
+Nach einer Ausbildung zum Online-Redakteur und einem Volontariat folgten 10 Jahre als bautechnischer Redakteur bei einer Internet-Agentur. Dort hat er zum Beispiel ein Baulexikon mit über 15.000 Begriffen aufgebaut, das zeitweise auch von OBI genutzt wurde. Eine Auskopplung davon mit speziellen Begriffen rund um den Fertighausbau ist noch auf fertighaus.de zu finden.
+Es folgten 10 Jahre als Webtexter beim wohl größten Bad-Onlinshop Deutschlands. Dort brachte er den Leser Sanitär-, Licht- und Heizungstechnik näher. Außerdem war er dort verantwortlicher Redakteur für das Magazin.
+Seit 2022 arbeitet er als Redakteur beim VDI Verlag. Dort kümmert er sich um all die technischen Themen, die Ingenieure interessiert. Gerne blickt er dabei auf Technikgeschichte. Seit 2012 betreibt er bauredakteur.de und schreibt hier über Themen rund um Bauen, Wohnen, Einrichten und Garten.
+Zum Autorenprofil
+Autor
+Julia Klinkusch
+Julia Klinkusch ist seit 2008 selbstständige Journalistin und hat sich auf Wissenschafts- und Gesundheitsthemen spezialisiert. Seit 2010 gehört sie zum Team von Content Qualitäten. Ihre Themen: Klima, KI, Technik, Umwelt, Medizin/Medizintechnik.
+Zum Autorenprofil
+Anzeige
+Anzeige
+Verwandte Artikel
+Premium
+IT und Telekommunikation
+Werbung auf Instagram und Facebook: Das darf Meta mit unseren Daten nicht machen
+Artikel merken: Werbung auf Instagram und Facebook: Das darf Meta mit unseren Daten nicht machen
+Premium
+IT und Telekommunikation
+2000 km ohne Funk: Laser aus dem Reisekoffer erreicht Satelliten
+Artikel merken: 2000 km ohne Funk: Laser aus dem Reisekoffer erreicht Satelliten
+Premium
+IT und Telekommunikation
+Der erste Computer der Welt entstand 1941 in Kreuzberg, 1943 lag er in Trümmern
+Artikel merken: Der erste Computer der Welt entstand 1941 in Kreuzberg, 1943 lag er in Trümmern
+IT und Telekommunikation
+100-mal dünner als ein Haar: Karlsruher Forscher drucken Leitungen für KI-Chips
+Artikel merken: 100-mal dünner als ein Haar: Karlsruher Forscher drucken Leitungen für KI-Chips
+IT und Telekommunikation
+Ein Netzwerkfehler, Millionen Meldungen: So kam es zur Microsoft-Störung
+Artikel merken: Ein Netzwerkfehler, Millionen Meldungen: So kam es zur Microsoft-Störung
+Premium
+IT und Telekommunikation
+Hollywood-Star erfand Funktechnik und bekam keinen Cent dafür
+Artikel merken: Hollywood-Star erfand Funktechnik und bekam keinen Cent dafür
+Vorherige Artikel
+Weitere Artikel
+Stellenangebote im Bereich IT/TK Consulting, Vertrieb
+IT/TK Consulting, Vertrieb Jobs
+(öffnet in neuem Fenster)
+Stelle merken: Verstärkung für technische Projekte im Bereich Engineering und IT (m/w/d)
+Verstärkung für technische Projekte im Bereich Engineering und IT (m/w/d)
+RHEINMETALL AG
+13.11.2026
+deutschlandweit
+mehr
+zu Verstärkung für technische Projekte im Bereich Engineering und IT (m/w/d) bei RHEINMETALL AG
+(öffnet in neuem Fenster)
+Stelle merken: Leiterin (all genders) IT-Security-Team (Security Operations & Governance)
+Leiterin (all genders) IT-Security-Team (Security Operations & Governance)
+Stadtreinigung Hamburg Anstalt des öffentlichen Rechts
+14.11.2026
+Hamburg
+mehr
+zu Leiterin (all genders) IT-Security-Team (Security Operations & Governance) bei Stadtreinigung Hamburg Anstalt des öffentlichen Rechts
+(öffnet in neuem Fenster)
+Stelle merken: Techniker (all genders) Server- und Anwendungssysteme Gebäudeleittechnik
+Techniker (all genders) Server- und Anwendungssysteme Gebäudeleittechnik
+Stadtreinigung Hamburg Anstalt des öffentlichen Rechts
+14.11.2026
+Hamburg
+mehr
+zu Techniker (all genders) Server- und Anwendungssysteme Gebäudeleittechnik bei Stadtreinigung Hamburg Anstalt des öffentlichen Rechts
+(öffnet in neuem Fenster)
+Stelle merken: Ingenieur zentrale Leittechnik (m/w/d)
+Ingenieur zentrale Leittechnik (m/w/d)
+Thyssengas GmbH
+15.11.2026
+Dortmund
+mehr
+zu Ingenieur zentrale Leittechnik (m/w/d) bei Thyssengas GmbH
+(öffnet in neuem Fenster)
+Stelle merken: Systems Engineer (m/w/d) – Sonar & Signalverarbeitung
+Systems Engineer (m/w/d) – Sonar & Signalverarbeitung
+ELAC SONAR GmbH
+15.11.2026
+Kiel
+mehr
+zu Systems Engineer (m/w/d) – Sonar & Signalverarbeitung bei ELAC SONAR GmbH
+(öffnet in neuem Fenster)
+Stelle merken: Entwicklungsingenieur Embedded Software / Automotive (m/w/d)
+Entwicklungsingenieur Embedded Software / Automotive (m/w/d)
+Rheinmetall Landsysteme GmbH
+16.11.2026
+Kiel
+mehr
+zu Entwicklungsingenieur Embedded Software / Automotive (m/w/d) bei Rheinmetall Landsysteme GmbH
+(öffnet in neuem Fenster)
+Stelle merken: Site Construction Manager – Offshore Platform (m/f/d)
+Site Construction Manager – Offshore Platform (m/f/d)
+TenneT
+16.11.2026
+Hannover, Batam (Indonesien)
+mehr
+zu Site Construction Manager – Offshore Platform (m/f/d) bei TenneT
+(öffnet in neuem Fenster)
+Stelle merken: Projektleiter ISTAR Software – Data Fusion and Image Processing (w/m/d)
+Projektleiter ISTAR Software – Data Fusion and Image Processing (w/m/d)
+HENSOLDT
+17.11.2026
+Oberkochen/Aalen
+mehr
+zu Projektleiter ISTAR Software – Data Fusion and Image Processing (w/m/d) bei HENSOLDT
+(öffnet in neuem Fenster)
+Stelle merken: Senior Systementwickler Technik (m/w/d)
+Senior Systementwickler Technik (m/w/d)
+Rheinmetall Electronics GmbH
+08.12.2026
+Bremen
+mehr
+zu Senior Systementwickler Technik (m/w/d) bei Rheinmetall Electronics GmbH
+(öffnet in neuem Fenster)
+Stelle merken: Systems Engineer ISTAR Software Platform (w/m/d)
+Systems Engineer ISTAR Software Platform (w/m/d)
+HENSOLDT
+27.11.2026
+Oberkochen
+mehr
+zu Systems Engineer ISTAR Software Platform (w/m/d) bei HENSOLDT
+(öffnet in neuem Fenster)
+Vorherige Stellenanzeigen
+Weitere Stellenanzeigen
+Weitere Artikel
+Premium
+IT und Telekommunikation
+Falsche Atomwarnungen: Auch deutsche Warn-App hackbar?
+Artikel merken: Falsche Atomwarnungen: Auch deutsche Warn-App hackbar?
+Hacker haben in der Ukraine und in Russland gefälschte Atom- und Chemiewarnungen verschickt. Könnte das auch über die deutsche Warn-App NINA passieren? Ein Blick auf mögliche Angriffswege und die Schutzmaßnahmen.
+04.11.2026
+IT und Telekommunikation
+6,3 Mrd. $ in 20 Minuten gestohlen: Wie Hacker Binance ausraubten
+Artikel merken: 6,3 Mrd. $ in 20 Minuten gestohlen: Wie Hacker Binance ausraubten
+Binance-Hack: Angreifer erbeuten in 20 Minuten Kryptowährungen im Wert von 6,3 Mrd. Dollar. Ermittler prüfen kompromittierte Systeme und Zugänge.
+30.10.2026
+IT und Telekommunikation
+1,5 Gbit/s mit UV-Licht: Warum Forscher auf winzige LEDs setzen
+Artikel merken: 1,5 Gbit/s mit UV-Licht: Warum Forscher auf winzige LEDs setzen
+Forschende erreichen mit winzigen UV-LEDs 1,5 Gbit/s. Die neue Technik könnte Daten auch ohne direkte Sichtverbindung übertragen.
+26.10.2026
+IT und Telekommunikation
+100-mal schneller, 1000-mal weniger Energie: Funken mit Störrauschen
+Artikel merken: 100-mal schneller, 1000-mal weniger Energie: Funken mit Störrauschen
+Elektrisches Rauschen gilt als Störfaktor in der Funktechnik. Stanford-Forscher machen es zum Datenträger – und steigern die Übertragungsrate um das Hundertfache.
+23.10.2026
+IT und Telekommunikation
+Aus für die Schaltsekunde: Warum eine einzige Sekunde Computersysteme gefährdet
+Artikel merken: Aus für die Schaltsekunde: Warum eine einzige Sekunde Computersysteme gefährdet
+Ab Mai 2027 wird die Schaltsekunde abgeschafft. Warum der winzige Zeitsprung Server, Netze und Software vor erstaunliche Probleme stellt.
+17.10.2026
+IT und Telekommunikation
+Quishing: So funktioniert die Betrugsmasche mit dem QR-Code
+Artikel merken: Quishing: So funktioniert die Betrugsmasche mit dem QR-Code
+QR-Codes in Briefen, Dokumenten oder an Automaten können auf Betrugsseiten führen. So erkennen Sie Quishing und reagieren nach einem verdächtigen Scan.
+16.10.2026
+Vorherige Artikel
+Weitere Artikel
+Firmenprofile
+Alle Arbeitgeber
+Arbeitgeber abonnieren: Diehl Stiftung & Co. KG
+Diehl Stiftung & Co. KG
+Nürnberg
+Arbeitgeber abonnieren: PLANFRED GMBH
+PLANFRED GMBH
+Wien
+Arbeitgeber abonnieren: Webasto Gruppe
+Webasto Gruppe
+Stockdorf
+Arbeitgeber abonnieren: WACKER Chemie AG
+WACKER Chemie AG
+München
+Arbeitgeber abonnieren: Deutsche Bahn AG
+Deutsche Bahn AG
+Berlin
+Arbeitgeber abonnieren: Jungheinrich AG
+Jungheinrich AG
+Hamburg
+Arbeitgeber abonnieren: Capgemini Engineering
+Capgemini Engineering
+München
+Arbeitgeber abonnieren: Fresenius Group
+Fresenius Group
+Bad Homburg
+Arbeitgeber abonnieren: HARIBO Deutschland
+HARIBO Deutschland
+Grafschaft
+Arbeitgeber abonnieren: MPDV
+MPDV
+Mosbach
+Arbeitgeber abonnieren: KLEUSBERG GmbH & Co. KG
+KLEUSBERG GmbH & Co. KG
+Wissen
+Arbeitgeber abonnieren: Quantum-Systems GmbH
+Quantum-Systems GmbH
+Gilching
+Vorherige Arbeitgeber
+Weitere Arbeitgeber
+Anzeige
+Anzeige
+Anzeige
+ingenieur.de - Jobbörse und Nachrichtenportal für Ingenieure
+Fachmedien
+Bauingenieur
+Gefahrstoffe
+HLH
+Konstruktion
+Lärmbekämpfung
+Technische Sicherheit
+VDI energie + umwelt
+VDI-Z
+wt WerkstattsTechnik
+Services
+Mediadaten
+(öffnet in neuem Fenster)
+Stellenanzeige schalten
+(öffnet in neuem Fenster)
+Newsletter
+Redaktion
+Über uns
+© 2026 ingenieur.de - Jobbörse und Nachrichtenportal für Ingenieure
+Barrierefreiheitserklärung
+Impressum
+Datenschutzerklärung
+KI Charta
+Datenschutz-Einstellungen
+0:00
+0:00
+1,0 x
+Inhalte merken
+Melden Sie sich an, um Artikel, Podcastfolgen und Arbeitgeber zu merken und in Ihrem Profil wiederzufinden.
+Anmelden

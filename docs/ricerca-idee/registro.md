@@ -150,3 +150,13 @@ Schede in `temi/R1-*.md` ... `temi/R3-*.md`. Revisione: nel giro del memo aggior
 | R1 | CRA kernel: cosa vendere e a che prezzo | regge con condizioni | date e obblighi verificati sul testo del Reg. 2024/2847; alternative: Timesys 23 k€ per scheda l'anno (2020), CIP 9,2 k€ senza patch NXP, freelance 90 €/h; PHYTEC, embeddedTS e Toradex uniscono già le stable; pilot 3,6-10,8 k€, poi 30% del valore con tetto: 3,6-13,5 k€ per ramo l'anno, interessante solo con più clienti sullo stesso ramo |
 | R2 | memoria a livelli KVM: primi clienti | regge con condizioni | 16 provider con segnali pubblici; più probabili netcup, ZAP-Hosting, HostSlim, First2Host, Prepaid-Host (RAM già non garantita); contrari Seeweb, Aruba, Servereasy, Space-Node; canale: elenco NOC Virtualizor (87 provider UE27), WHMCS Marketplace, vetrina Proxmox; 35.700-134.000 host KVM nei provider medi UE27 |
 | R3 | candidati sfuggiti, quarta passata | più GPU negli stessi kW (Hopper, A100, AMD): regge con condizioni; kW interrompibili dei colocation: regge con condizioni, più incerto; CPU, SSD/NAND, dischi, acqua, tecnici, IPv4: deboli | Nvidia DPS solo Blackwell e in anteprima; Hammerhead stesso modello di prezzo; a noi 26-306 k$ per MW l'anno (ipotesi) |
+
+## Giro Z (14/12/2026): prodotti da copiare negli strumenti per agenti AI
+
+- Primo passaggio (vecchio filtro "si copia in settimane → scarta"): schede `temi/Z1-*` ... `Z4-*`, memo
+  `docs/memos/strumenti-agenti-copia-14-12.md` (superato).
+- Secondo passaggio (nuovo filtro di Mirko: ricavi, anni per il prodotto vero, manutenzione come difesa, angolo con chi
+  c'è dentro): schede `temi/Z6-*` ... `Z9-*`, memo `docs/memos/strumenti-agenti-nuovo-filtro-14-12.md`. Coppie: (1)
+  osservabilità degli agenti (Arize, Langfuse) gestita nei server propri di clienti regolati europei; (2) review del
+  codice con AI in reti chiuse con Azure DevOps Server sotto i 500 sviluppatori; (3) gateway dei modelli con la prova
+  di uscita DORA. Revisore esterno: 5 giri, l'ultimo non pulito (Elestio gestisce già Langfuse anche on-premise).

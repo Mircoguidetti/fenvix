@@ -1,0 +1,499 @@
+URL: https://tollbit.com/press/
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html 
+---
+TollBit - Press
+Products
+Solutions
+Resources
+Network
+About
+Sign in
+Book a demo
+Products
+Publishers
+TollBit Analytics
+Understand AI traffic across your publications
+Agent Site
+Give AI visitors their own way in
+Bot Paywall
+Set your terms for paid AI access
+Compliance
+Content Controls
+Choose what agents can access
+Licensed RAG Access
+License content for AI retrieval
+Scraper Audit
+Test what scrapers can retrieve
+Brands
+Agent Site & CMS
+Build and manage your agent experience
+Solutions
+For publishers
+Build a business around AI readership
+For brands
+Give agents the facts about your brand
+For commerce
+Help agents complete customer journeys
+Resources
+Platform Docs
+Platform documentation for publishers
+API & Integrations Docs
+API & integration documentation
+Bot Index
+Comprehensive list of bots
+Scraper Index
+Understand 3rd party scrapers
+State of the Bots
+Trends in bot behavior
+Agent Site white paper
+Benchmarking impact of optimized Agent Sites
+Earlier State of the Bots reports
+Q2 2025
+Q1 2025
+Q4 2024
+Network
+AI companies
+About
+Press
+TollBit in the news
+FAQ
+Frequently asked questions
+Blog
+Read our latest posts
+Team
+Meet the team behind TollBit
+Sign in
+Book a demo
+Book a demo
+Word on the Street
+Interested in covering TollBit? Please reach out to
+press@tollbit.com
+Will Knight
+WIRED
+Featured
+February 5, 2026
+Article
+AI Bots Are Now a Significant Source of Web Traffic
+Chris Morris
+INC.
+Featured
+February 9, 2026
+Article
+AI Bot Traffic to Websites Is Rising Rapidly. It Could Change the Nature of the Web
+Travis Clark
+The Current
+Featured
+February 5, 2026
+Article
+The battle between news publishers and AI bots is heating up
+Christopher Allbritton
+The Media Copilot
+Featured
+February 5, 2026
+Article
+'The pipes are leaky': New report shows AI scrapers bypassing publisher protections at scale
+Karen Rønde
+DPCMO
+March 12, 2026
+Article
+DPCMO Partners with TollBit to Offer Solutions to Support its Members
+Sara Guaglione
+Digiday
+February 9, 2026
+Article
+The Athletic invests in live blogs, video to insulate sports coverage from AI scraping
+Jessica Davies, Sara Guaglione
+Digiday
+February 6, 2026
+Article
+WTF is the IAB's AI Accountability for Publishers Act (and what happens next)?
+Craig Hale
+Yahoo! Tech
+February 6, 2026
+Article
+AI bot web traffic is closing in on human usage, experts warn
+Sara Guaglione, Jessica Davies
+Digiday
+February 5, 2026
+Article
+Media Briefing: A solid Q4 gives publishers breathing room as they build revenue beyond search
+The Tech Buzz
+TechBuzz
+February 5, 2026
+Article
+AI Bots Now Drive 2% of Web Traffic as Publishers Fight Back
+Craig Hale
+TechRadar
+February 5, 2026
+Article
+AI bot web traffic is closing in on human usage, experts warn
+PR Newswire
+December 22, 2025
+Article
+TNL Mediagene Announces Early Success in AI Content Licensing Revenue Model via TollBit Marketplace Integration and Strategic Partnership
+Brier Dudley
+Seattle Times
+December 21, 2025
+Article
+A challenging year but signs of progress for local news in 2026
+Thomas Claburn
+The Register
+December 8, 2025
+Article
+Publishers say no to AI scrapers, block bots at server level
+Sara Guaglione
+Digiday
+November 20, 2025
+Article
+Inside The Atlantic's AI bot blocking strategy
+Jessica Davies
+Digiday
+November 11, 2025
+Article
+When bots look like buyers: agentic traffic causing new publisher headaches
+Jessica Davies
+Digiday
+November 3, 2025
+Article
+Ranking is out, visibility is in as publishers chip away at AI search optimization
+Sharon Fisher
+VKTR
+October 31, 2025
+Article
+The Internet Is Being Overrun by AI Bots — And Websites Are Paying the Price
+Aisvarya Chandrasekar and Klaudia Jaźwińska
+Columbia Journalism Review
+October 30, 2025
+Article
+How AI Browsers Sneak Past Blockers and Paywalls
+Bob Sillick
+Editor & Publisher
+October 28, 2025
+Article
+Revenue roundup: Can AI marketplaces save publishing's future?
+Shira Ovide
+The Washington Post
+October 24, 2025
+Article
+The Fight Between AI Companies and the Companies that Hate Them
+TechBlitz
+October 15, 2025
+Article
+AI search engines are driving down media advertising revenues, and TollBit is fighting the "age when AI reads articles instead of humans"
+Nele Wegner
+Yahoo Finance
+October 7, 2025
+Article
+Fewer and Fewer People Are Surfing the Web–but Who Still Is?
+Massimo Barsotti
+INMA
+October 6, 2025
+Article
+News companies are doubling down to fight against AI Web scrapers
+Business Wire
+September 29, 2025
+Article
+VerticalScope Taps TollBit to Unlock AI License Revenue and Protect Community Content
+Pete Pachal
+The Media Copilot
+September 23, 2025
+Article
+Publishers want to charge bots. First, they have to find them
+Chris Brooklier
+The Current
+September 18, 2025
+Article
+From threat to revenue stream: Publishers test new models for the AI era
+Pete Pachal
+Fast Company
+September 17, 2025
+Article
+AI scraping is inevitable. Can publishers turn it into revenue?
+Sara Guaglione
+Digiday
+September 17, 2025
+Article
+WTF is headless browsing, and how are AI agents fueling it?
+EIN Presswire
+September 16, 2025
+Article
+Nota News Launches with Microsoft and TollBit to Restore Local Journalism and Expand Civic Access
+Stephanie Bradford
+A Media Operator
+September 16, 2025
+Article
+All That Bot Traffic is Jacking Your Hosting Costs
+Jessica Davies
+Digiday
+September 15, 2025
+Article
+Publishers and advertisers face new AI agent oversight hurdles
+David Buttle
+Press Gazette
+September 15, 2025
+Article
+AI bots appear to be replacing human traffic on publisher websites
+Sara Fischer
+Axios
+September 6, 2025
+Article
+AI marketplaces multiply to scale publisher deals
+Rand Fishkin
+Zero Clicks
+September 4, 2025
+Article
+Zero Clicks #35: The Gateway to the Agentic Internet
+Jason Calacanis
+This Week in Startups
+August 20, 2025
+Video
+This Week in Startups
+Sam Buckingham-Jones
+Australian Financial Review
+August 6, 2025
+Article
+AI firms crawling Nine Entertainment's news sites 10 times a second
+Sara Guaglione
+Digiday
+August 5, 2025
+Article
+WTF is Model Context Protocol (MCP) and why should publishers care?
+Yahoo Finance
+July 29, 2025
+Article
+DataDome Brings Real-Time Control & Monetization Of AI Agents in New Partnership with TollBit at Black Hat USA 2025
+The Economist
+July 14, 2025
+Article
+AI is killing the web. Can anything save it?
+Sara Guaglione
+Digiday
+July 2, 2025
+Article
+Here are the biggest misconceptions about AI content scraping
+Shira Ovide
+The Washington Post
+July 1, 2025
+Article
+How AI bots are threatening your favorite websites
+Pete Pachal
+Fast Company
+June 23, 2025
+Article
+The internet of agents is rising fast, and publishers are nowhere near ready
+Fred Vogelstein
+Crazy Stupid Tech
+June 22, 2025
+Article
+Why the AI revolution needs tollbooths
+Brad Smith
+Yahoo Finance
+June 20, 2025
+Video
+How this startup is helping publishers profit from AI scraping
+Nitasha Tiku
+The Washington Post
+June 11, 2025
+Article
+'This is coming for everyone': A new kind of AI bot takes over the web
+Kari McMahon
+A Media Operator
+May 14, 2025
+Article
+Publishers Tackle AI Scraping—It's Not Going Well
+Jack M. Germain
+E-Commerce Times
+April 10, 2025
+Article
+Ethical AI Access Gives E-Commerce Sites a Revenue Advantage
+Oliver Darcy
+Status
+March 16, 2025
+Article
+Billing the Bots
+Trishla Ostwal
+Adweek
+March 12, 2025
+Article
+TollBit’s New Tool Helps Publishers Save Money From AI Bots Scraping Their Content
+Kevin Roose and Casey Newton
+NY Times
+March 7, 2025
+Podcast
+Is Google Search Cooked? + Were Getting a U.S. Crypto Reserve? + What You're Vibecoding
+VentureFizz
+March 3, 2025
+Podcast
+The VentureFizz Podcast: Toshit Panigrahi & Olivia Joslin, Co-Founders of TollBit
+Rashi Shrivastava, Richard Nieva
+Forbes
+March 3, 2025
+Article
+New Data Shows Just How Badly AI Companies are Screwing over Publishers
+Noor Al-Sibai
+Futurism
+March 3, 2025
+Article
+Chatbots Are Hurting Publishers Even Worse Than We Thought
+Yahoo Finance
+January 7, 2025
+Article
+TollBit Partners with HUMAN for Advanced Bot Blocking to Protect Sites Against Scraping
+Forbes 30 under 30
+Forbes
+December 3, 2024
+Article
+TollBit Founders Olivia Joslin and Toshit Panigrahi Make Forbes 30 Under 30
+Yahoo Finance
+November 5, 2024
+Article
+You.com and TollBit Launch First AI Election Agent with Real-Time Results
+Sara Fischer
+Axios
+October 22, 2024
+Article
+AI startup TollBit raises $24M series A
+Michael Mignano and Faraz Fatemi
+Lightspeed Venture Partners
+October 22, 2024
+Article
+Investing in TollBit: The Internet’s AI Toll Booth
+Remy Blaire
+Fintech TV
+September 4, 2024
+Video
+New economics with AI and content licensing with TollBit
+Jason Calacanis and Alex Wilhelm
+This Week in Startups
+August 5, 2024
+Podcast
+TollBit makes the TWiST 500 | E1989
+Pete Pachal
+The Media Copilot
+July 19, 2024
+Podcast
+How to Get AI Companies to Pay for Content, With TollBit Founders Olivia Joslin and Toshit Panigrahi
+Pete Pachal
+The Media Copilot
+June 21, 2024
+Article
+The Unstoppable Rise of AI Summaries
+Kali Hays
+Business Insider
+June 21, 2024
+Article
+OpenAI and Anthropic are ignoring an established rule that prevents bots scraping online content
+Stephanie Palazzolo
+The Information
+June 17, 2024
+Article
+The Multi-Billion-Dollar Industry You've Never Heard Of And The Startups Working To Take It Down
+Richard Greenfield and Brandon Ross
+LightShed Partners
+June 14, 2024
+Podcast
+LightShed Podcast Episode 214
+Anya Schiffrin
+TechPolicy.Press
+May 31, 2024
+Article
+World Association of Newspapers 2024 Meeting Discusses AI Deals: To Sign or To Sue?
+Anya Schiffrin
+Poynter
+May 15, 2024
+Article
+‘A small window of opportunity’ as publishers grapple with growing AI use
+Trishla Ostwal
+Adweek
+May 15, 2024
+Article
+Google Rolls Out SGE: Here’s How Publishers Are Responding
+Anya Schiffrin and Haaris Mateen
+TechPolicy.Press
+May 14, 2024
+Article
+Startup Aims To Help Publishers Collect Fees from AI Companies
+Sara Fischer
+Axios
+May 3, 2024
+Article
+News industry divides over AI
+Zoë Schiffer, Casey Newton
+Platformer
+April 30, 2024
+Article
+Publishers gamble over AI licensing deals
+Trishla Ostwal
+Adweek
+April 17, 2024
+Article
+12 Hot AI Startups That Brands Are Working With
+PR Newswire
+April 9, 2024
+Article
+Media Veteran Campbell Brown Joins TollBit as Senior Advisor
+Sara Fischer
+Axios
+April 9, 2024
+Article
+Exclusive: Ex-Meta news executive Campbell Brown joins AI startup
+VentureFizz
+April 8, 2024
+Video
+Ben Lerer on Investing in Tollbit
+Brian Morrissey
+The Rebooting
+March 7, 2024
+Article
+The change agenda
+Dan Primack
+Axios
+March 5, 2024
+Article
+TollBit raises $7 million to solve the AI vs. publisher conflict
+PR Newswire
+March 5, 2024
+Article
+Leading Media and Tech Investors Bet on “Tollbit” - the First Platform To Tackle the New Economics of Content in the AI Era
+Lerer Hippeau
+March 5, 2024
+Article
+Please welcome TollBit, the platform helping websites protect and monetize their content against AI web scraping
+Let us get in touch and see how you can start preparing for the age of the AI Internet
+Book a demo
+Sign in
+Products
+Analytics
+Scraper Audit
+Bot Paywall
+Agent Site
+Content controls
+Licensed RAG access
+NLWeb
+MCP
+Solutions
+For publishers
+For brands
+For commerce
+Resources
+Network
+Platform docs
+API & integrations documentation
+State of the bots reports
+Feedback
+Legal
+About
+FAQ
+Press
+Blog
+Team
+Careers
+Copyright ©
+2026
+Novoscribe, Inc. All rights reserved.
+Long live the programmable web.
+Made in New York, NY.
+Publisher Platform Agreement
+Developer Platform Agreement
+Privacy Policy

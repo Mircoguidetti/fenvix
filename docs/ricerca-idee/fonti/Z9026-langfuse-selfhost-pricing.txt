@@ -1,0 +1,723 @@
+URL: https://langfuse.com/pricing-self-host
+Scaricata: 2026-12-14 14:22 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Self-Hosted Pricing - Langfuse
+Langfuse launches AI Gateway
+→
+Learn more
+🦌🛷
+Hiring remotely
+Hiring
+Product
+Overview
+AI Observability
+Prompt & Skill Management
+Evaluation
+Metrics
+AI Gateway
+AI Observability
+Trace every prompt, tool call, latency, and cost.
+Learn more
+AI Gateway
+New
+Route model calls, control access, and track spend.
+Learn more
+Resources
+Academy
+Workshop
+Blog
+Changelog
+Roadmap
+Example Project
+Walkthroughs
+Support
+langfuse
+ClickHouse
+Langfuse joins ClickHouse
+Our goal continues to be building the best AI engineering platform
+Read story
+Solutions
+Use cases
+Chat agents
+Coding agents
+Workflow automation
+Industries
+Financial Services
+Healthcare and life sciences
+Customers
+Docs
+Changelog
+Pricing
+Launch App
+L
+Get Demo
+G
+Community Stats
+GitHub Stars
+38.6k
+Community Q&A threads
+1.9k
+Roadmap threads
+1.8k
+Latest OSS release
+3 days ago
+Changelog
+View All
+Set up trace evaluations via API and MCP
+4 days ago
+More powerful dashboards
+5 days ago
+Use one API key across all your projects
+5 days ago
+Self Hosting Guides
+Docker Compose
+Kubernetes (Helm)
+Terraform (
+AWS
+,
+GCP
+,
+Azure
+)
+Blog Posts
+View All
+How to evaluate agent traces
+6 days ago
+When agents write the code, component APIs matter more
+7 days ago
+Our setup for observing, testing, and shipping the Langfuse skill
+11 days ago
+Pricing
+Deploy Langfuse OSS today. Upgrade to Enterprise at any time.
+Langfuse Cloud
+(we host)
+Self-hosted
+(you host)
+Open Source
+Self-host all core Langfuse features for free without any limitations.
+Free
+Deployment guide
+MIT License
+All core platform features and APIs (observability, evaluation, prompt management, datasets, etc.)
+Scalability of Langfuse Cloud
+Deployment docs & Helm chart
+Enterprise SSO and RBAC
+Community support
+Enterprise
+Dedicated Langfuse deployment with enterprise capabilities and support.
+Custom Pricing
+Talk to sales
+Enterprise FAQ
+All Open Source features plus management APIs, project-level RBAC, data retention policies, and audit logs
+Bundled with ClickHouse Cloud, ClickHouse BYOC, or ClickHouse Private
+Langfuse pricing is additive to your ClickHouse commercial plan
+Named lead support engineer for deployment and hosting guidance
+Solutions architect support during evaluation and rollout
+Direct access to the product team for feedback
+SOC 2 Type II and ISO 27001 reports
+Support SLA
+Billing via AWS Marketplace or invoice
+Government
+Dedicated Langfuse deployment for government and regulated industries.
+Custom Pricing
+Talk to sales
+Everything in Enterprise
+Use of FIPS 140-3 validated modules
+Hardened images
+Air-gapped deployment
+Feature comparison
+Open Source
+Self-host all core Langfuse features for free without any limitations.
+LLM Application & Agent Tracing
+Traces and Graphs (Agents)
+Session Tracking (Chats/Threads)
+User Tracking
+Token and Cost Tracking
+Native Frameworks Integrations
+SDKs (Python, JavaScript)
+OpenTelemetry (Java, Go, custom)
+Proxy-based Logging (via Langfuse AI Gateway, LiteLLM, etc.)
+Custom via API
+Included usage
+Unlimited
+Multi-modal
+External media storage (S3)
+Langfuse AI
+Halo (in-app agent)
+MCP
+CLI
+Prompt Management
+Prompt Versioning
+Prompt Fetching
+Unlimited
+Prompt Release Management
+Prompt Composability
+Prompt Caching (server and client)
+Playground
+Prompt Experiments
+Webhooks & Slack
+Protected Deployment Labels
+Evaluation (online and offline)
+Datasets
+Experiments via SDK
+Experiments via UI
+Evaluation Scores (custom)
+User Feedback Tracking
+External Evaluation Pipelines
+LLM-as-judge evaluators
+Human Annotation
+Human Annotation Queues
+Metrics
+Custom Dashboards
+Alerts
+Langfuse v4+
+Collaboration
+Projects
+Unlimited
+Users
+Unlimited
+AI Gateway
+AI Gateway
+API
+Extensive Public API
+Metrics & Observations APIs (v2)
+Langfuse v4+
+Exports
+Batch Export via UI
+PostHog Integration
+Mixpanel Integration
+Scheduled Batch Export to Blob Storage
+Deployment
+ClickHouse deployment model
+Self-managed ClickHouse OSS
+Deployment templates
+Local (Docker Compose)
+Kubernetes (Helm)
+AWS (Terraform)
+Azure (Terraform)
+GCP (Terraform)
+Support
+Ask AI
+Community (GitHub)
+In-app support
+Private Slack / MS Teams channel
+Named Lead Support Engineer
+Onboarding & Architectural guidance
+Solutions architect support
+Product team feedback channel
+Support SLA
+Security
+Sign in with Google, AzureAD, GitHub
+Organization-level RBAC
+Enterprise SSO (e.g. Okta, AzureAD/EntraID)
+SSO enforcement
+Client-side data masking
+Server-side data masking
+Project-level RBAC
+Data retention management
+SCIM API for automated user provisioning
+Organization Creators
+UI Customization
+Audit Logs
+IAM role authentication for Amazon S3
+IAM role authentication for Amazon Bedrock
+Admin API (project management, SCIM)
+Instance Management API
+Use of FIPS 140-3 validated modules & hardened images
+Billing
+Subscription management
+Payment methods
+Contract duration
+Billing via AWS Marketplace
+Compliance
+Contracts
+SOC2 Type II & ISO27001 reports
+InfoSec/legal reviews
+Enterprise
+Dedicated Langfuse deployment with enterprise capabilities and support.
+LLM Application & Agent Tracing
+Traces and Graphs (Agents)
+Session Tracking (Chats/Threads)
+User Tracking
+Token and Cost Tracking
+Native Frameworks Integrations
+SDKs (Python, JavaScript)
+OpenTelemetry (Java, Go, custom)
+Proxy-based Logging (via Langfuse AI Gateway, LiteLLM, etc.)
+Custom via API
+Included usage
+Unlimited
+Multi-modal
+External media storage (S3)
+Langfuse AI
+Halo (in-app agent)
+MCP
+CLI
+Prompt Management
+Prompt Versioning
+Prompt Fetching
+Unlimited
+Prompt Release Management
+Prompt Composability
+Prompt Caching (server and client)
+Playground
+Prompt Experiments
+Webhooks & Slack
+Protected Deployment Labels
+Evaluation (online and offline)
+Datasets
+Experiments via SDK
+Experiments via UI
+Evaluation Scores (custom)
+User Feedback Tracking
+External Evaluation Pipelines
+LLM-as-judge evaluators
+Human Annotation
+Human Annotation Queues
+Metrics
+Custom Dashboards
+Alerts
+Langfuse v4+
+Collaboration
+Projects
+Unlimited
+Users
+Unlimited
+AI Gateway
+AI Gateway
+API
+Extensive Public API
+Metrics & Observations APIs (v2)
+Langfuse v4+
+Exports
+Batch Export via UI
+PostHog Integration
+Mixpanel Integration
+Scheduled Batch Export to Blob Storage
+Deployment
+ClickHouse deployment model
+Bundled: ClickHouse Cloud / BYOC / Private
+Deployment templates
+Local (Docker Compose)
+Kubernetes (Helm)
+AWS (Terraform)
+Azure (Terraform)
+GCP (Terraform)
+Support
+Ask AI
+Community (GitHub)
+In-app support
+Private Slack / MS Teams channel
+Named Lead Support Engineer
+Onboarding & Architectural guidance
+Solutions architect support
+Product team feedback channel
+Support SLA
+Security
+Sign in with Google, AzureAD, GitHub
+Organization-level RBAC
+Enterprise SSO (e.g. Okta, AzureAD/EntraID)
+SSO enforcement
+Client-side data masking
+Server-side data masking
+Project-level RBAC
+Data retention management
+SCIM API for automated user provisioning
+Organization Creators
+UI Customization
+Audit Logs
+IAM role authentication for Amazon S3
+IAM role authentication for Amazon Bedrock
+Admin API (project management, SCIM)
+Instance Management API
+Use of FIPS 140-3 validated modules & hardened images
+Billing
+Subscription management
+Payment methods
+Contract duration
+Billing via AWS Marketplace
+Compliance
+Contracts
+SOC2 Type II & ISO27001 reports
+InfoSec/legal reviews
+Government
+Dedicated Langfuse deployment for government and regulated industries.
+LLM Application & Agent Tracing
+Traces and Graphs (Agents)
+Session Tracking (Chats/Threads)
+User Tracking
+Token and Cost Tracking
+Native Frameworks Integrations
+SDKs (Python, JavaScript)
+OpenTelemetry (Java, Go, custom)
+Proxy-based Logging (via Langfuse AI Gateway, LiteLLM, etc.)
+Custom via API
+Included usage
+Unlimited
+Multi-modal
+External media storage (S3)
+Langfuse AI
+Halo (in-app agent)
+MCP
+CLI
+Prompt Management
+Prompt Versioning
+Prompt Fetching
+Unlimited
+Prompt Release Management
+Prompt Composability
+Prompt Caching (server and client)
+Playground
+Prompt Experiments
+Webhooks & Slack
+Protected Deployment Labels
+Evaluation (online and offline)
+Datasets
+Experiments via SDK
+Experiments via UI
+Evaluation Scores (custom)
+User Feedback Tracking
+External Evaluation Pipelines
+LLM-as-judge evaluators
+Human Annotation
+Human Annotation Queues
+Metrics
+Custom Dashboards
+Alerts
+Langfuse v4+
+Collaboration
+Projects
+Unlimited
+Users
+Unlimited
+AI Gateway
+AI Gateway
+API
+Extensive Public API
+Metrics & Observations APIs (v2)
+Langfuse v4+
+Exports
+Batch Export via UI
+PostHog Integration
+Mixpanel Integration
+Scheduled Batch Export to Blob Storage
+Deployment
+ClickHouse deployment model
+ClickHouse Government
+Deployment templates
+Local (Docker Compose)
+Kubernetes (Helm)
+AWS (Terraform)
+Azure (Terraform)
+GCP (Terraform)
+Support
+Ask AI
+Community (GitHub)
+In-app support
+Private Slack / MS Teams channel
+Named Lead Support Engineer
+Onboarding & Architectural guidance
+Solutions architect support
+Product team feedback channel
+Support SLA
+Security
+Sign in with Google, AzureAD, GitHub
+Organization-level RBAC
+Enterprise SSO (e.g. Okta, AzureAD/EntraID)
+SSO enforcement
+Client-side data masking
+Server-side data masking
+Project-level RBAC
+Data retention management
+SCIM API for automated user provisioning
+Organization Creators
+UI Customization
+Audit Logs
+IAM role authentication for Amazon S3
+IAM role authentication for Amazon Bedrock
+Admin API (project management, SCIM)
+Instance Management API
+Use of FIPS 140-3 validated modules & hardened images
+Billing
+Subscription management
+Payment methods
+Contract duration
+Billing via AWS Marketplace
+Compliance
+Contracts
+SOC2 Type II & ISO27001 reports
+InfoSec/legal reviews
+Feature comparison
+Open Source
+Enterprise
+Government
+LLM Application & Agent Tracing
+Traces and Graphs (Agents)
+Session Tracking (Chats/Threads)
+User Tracking
+Token and Cost Tracking
+Native Frameworks Integrations
+SDKs (Python, JavaScript)
+OpenTelemetry (Java, Go, custom)
+Proxy-based Logging (via Langfuse AI Gateway, LiteLLM, etc.)
+Custom via API
+Included usage
+Unlimited
+Unlimited
+Unlimited
+Multi-modal
+External media storage (S3)
+Langfuse AI
+Halo (in-app agent)
+MCP
+CLI
+Prompt Management
+Prompt Versioning
+Prompt Fetching
+Unlimited
+Unlimited
+Unlimited
+Prompt Release Management
+Prompt Composability
+Prompt Caching (server and client)
+Playground
+Prompt Experiments
+Webhooks & Slack
+Protected Deployment Labels
+Evaluation (online and offline)
+Datasets
+Experiments via SDK
+Experiments via UI
+Evaluation Scores (custom)
+User Feedback Tracking
+External Evaluation Pipelines
+LLM-as-judge evaluators
+Human Annotation
+Human Annotation Queues
+Metrics
+Custom Dashboards
+Alerts
+Langfuse v4+
+Langfuse v4+
+Langfuse v4+
+Collaboration
+Projects
+Unlimited
+Unlimited
+Unlimited
+Users
+Unlimited
+Unlimited
+Unlimited
+AI Gateway
+AI Gateway
+API
+Extensive Public API
+Metrics & Observations APIs (v2)
+Langfuse v4+
+Langfuse v4+
+Langfuse v4+
+Exports
+Batch Export via UI
+PostHog Integration
+Mixpanel Integration
+Scheduled Batch Export to Blob Storage
+Deployment
+ClickHouse deployment model
+Self-managed ClickHouse OSS
+Bundled: ClickHouse Cloud / BYOC / Private
+ClickHouse Government
+Deployment templates
+Local (Docker Compose)
+Kubernetes (Helm)
+AWS (Terraform)
+Azure (Terraform)
+GCP (Terraform)
+Support
+Ask AI
+Community (GitHub)
+In-app support
+Private Slack / MS Teams channel
+Named Lead Support Engineer
+Onboarding & Architectural guidance
+Solutions architect support
+Product team feedback channel
+Support SLA
+Security
+Sign in with Google, AzureAD, GitHub
+Organization-level RBAC
+Enterprise SSO (e.g. Okta, AzureAD/EntraID)
+SSO enforcement
+Client-side data masking
+Server-side data masking
+Project-level RBAC
+Data retention management
+SCIM API for automated user provisioning
+Organization Creators
+UI Customization
+Audit Logs
+IAM role authentication for Amazon S3
+IAM role authentication for Amazon Bedrock
+Admin API (project management, SCIM)
+Instance Management API
+Use of FIPS 140-3 validated modules & hardened images
+Billing
+Subscription management
+Payment methods
+Contract duration
+Billing via AWS Marketplace
+Compliance
+Contracts
+SOC2 Type II & ISO27001 reports
+InfoSec/legal reviews
+Discounts
+Early-stage startups
+US$2,000 in credits, first year
+Learn more and apply
+Research / Students
+US$2,000 in credits
+Learn more and apply
+Reach out to
+support@langfuse.com
+if you have questions about a discount. We want all startups and educational users to build with Langfuse and are happy to work with you to make that happen.
+FAQ
+What is the easiest way to try Langfuse?
+You can view the
+public example project
+or sign up for a
+free account
+to try Langfuse with your own data. The Hobby plan is completely free and does not require a credit card.
+Can I self-host Langfuse for free?
+Yes, Langfuse is open source and you can self-host Langfuse for free. Use docker compose to run Langfuse locally, or use one of our templates to self-host Langfuse in production on Kubernetes. Check out the
+self-hosting documentation
+to learn more.
+What is a billable unit?
+Each trace, observation, score, and facet result counts as one billable unit.
+See how to track billable units
+.
+How does the graduated pricing work?
+Our graduated pricing means you pay different rates for different volume tiers. The first 100k units are included in paid plans, then you pay $8/100k for units 100k–1M, $7/100k for 1M–10M units, $6.5/100k for 10M–50M units, and $6/100k for 50M+ units. This ensures you get better rates as you scale up your usage. Use the pricing calculator to estimate your bill.
+What is the difference between data access and data retention?
+Data access is set by your plan and determines how many days of historic data you can view (Hobby: 30 days, Core: 90 days, Pro and Enterprise: 3 years). Older data is still stored and becomes accessible again when you upgrade.
+Data retention
+is a separate, opt-in feature on Pro and Enterprise that permanently deletes data after a custom period. See
+data access vs. data retention
+.
+How can I reduce my Langfuse Cloud bill?
+You can reduce usage by ingesting less traces and observations, creating fewer scores, or triggering fewer facet results in Topics. See the
+cost-cutting guide
+for examples. Graduated pricing also lowers the rate per 100,000 units as volume grows.
+How does Langfuse pricing compare to LangSmith, Braintrust, Arize, and Datadog?
+On a representative workload, Langfuse Cloud is cheaper than
+LangSmith
+,
+Braintrust
+,
+Arize
+, and
+Datadog Agent Observability
+. Open the
+editable pricing comparison sheet
+to fill in your own assumptions and check the numbers for your workload. For product-by-product differences, see the
+comparison pages
+. Langfuse is also
+open source
+, based on
+OpenTelemetry
+for interoperability,
+self-hostable
+at the same scale as Langfuse Cloud, and model- and framework-agnostic.
+When do I get billed?
+You get one bill each month. We charge your Core, Pro, or Team plan at the start of the month. We charge for your usage at the end of the month. The bill you get at the start of the month shows two things: the plan cost for the new month and the usage from last month.
+Can I choose a yearly commitment?
+Yearly commitments are always available for Enterprise; Core, Pro, and Teams customers can also choose a yearly commitment if they meet the minimum contract value threshold.
+What are Langfuse Cloud Credits, and how do they affect me?
+A Langfuse Cloud Credit is a prepaid unit of credit, equal to one (1) US dollar, to be applied to a customer's use of Langfuse Cloud. Credits are drawn down according to the then-current pricing at
+langfuse.com/pricing
+. Langfuse Cloud Credits only apply to customers with a committed spend contract for Langfuse Cloud. If you have questions about your credit balance, drawdown schedule, or committed spend contract, please contact your account team. If you use Langfuse Cloud on a Pay-as-you-Go basis, Langfuse Cloud Credits do not apply to you. Credits from the
+discount programs
+are separate and apply to any paid plan.
+Can I set up alerts on the usage fees?
+Yes, you can configure spend alerts to receive email notifications when your organization's spending exceeds predefined monetary thresholds. This helps you monitor costs and take action before unexpected charges occur. Navigate to your organization settings and the Billing tab to configure spend alerts. Learn more in our
+spend alerts documentation
+.
+How can I manage my subscription?
+You can manage your subscription through the organization settings in Langfuse Cloud or by using this
+Customer Portal
+.
+Can I purchase Langfuse through AWS Marketplace?
+Yes. Self-hosted Enterprise can be billed via AWS Marketplace or invoice.
+Talk to us
+to request a private offer.
+Can I redline the contracts?
+Yes, we offer customized contracts for Langfuse Enterprise customers with a yearly commitment. Please
+contact sales
+for more details. The default plans are affordable as they are designed to be self-serve on our standard terms.
+Where is the data stored?
+Langfuse Cloud is hosted on AWS and data is stored in the US, EU, or Japan depending on your selection. Enterprise customers can also choose a HIPAA-compliant US region. See our
+security and privacy documentation
+for more details.
+I have security questions, where to start?
+We publish almost all of our security documentation and controls. Please refer to our
+security documentation
+for more details.
+Your question
+Ask anything else
+Ask
+Product
+AI Observability
+Prompt & Skill Management
+Evaluation
+Metrics
+AI Gateway
+Pricing
+Enterprise
+Solutions
+Langfuse for Agents
+Chat agents
+Coding agents
+Workflow automation
+Financial Services
+Healthcare and life sciences
+Developers
+Documentation
+Self-Hosting
+SDKs
+Integrations
+API Reference
+Status
+Talk to Us
+Resources
+Academy
+Blog
+Changelog
+Events
+Roadmap
+Example Project
+Customers
+Compare
+AI Engineering Library
+Workshop
+Walkthroughs
+Company
+About Us
+Partners
+Careers
+Handbook
+Press
+Security
+Support
+Open source
+Terms
+Privacy
+Imprint
+Cookie Policy
+Cookie Settings
+© 2022–
+2026
+ClickHouse, Inc.
+Design by
+Altalogy
+Ask AI
+A

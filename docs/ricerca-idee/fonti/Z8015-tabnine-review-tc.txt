@@ -1,0 +1,152 @@
+URL: https://techcrunch.com/2024/10/29/tabnine-launches-its-code-review-agent
+Scaricata: 2026-12-14 14:21 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Tabnine launches its code review agent | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+Laurence Dutton / Getty Images
+Enterprise
+Tabnine launches its code review agent
+Frederic Lardinois
+6:00 AM PDT · October 29, 2024
+AI code assistant company
+Tabnine
+is launching a code review agent today that aims to help developers stick to their organization’s best practices and standards. It allows organizations to codify these rules either by providing the agent with documentation or by pointing it at a set of “golden code repos.”
+The agent will passively review the code as the developer works in the IDE, flag issues as it spots them, and offer fixes when able.
+As Tabnine President and CMO
+Peter Guagenti
+told me, many companies — and the developers they employ — aren’t even aware of the rules and best practices in their own documentation.
+While one of Tabnine’s core tenets has always been to customize the agents based on an organization’s needs, the company also partnered with companies like Redis to collect some of their best practices and pretrained its models on that. Starting today, Tabnine is opening this up to other vendors who want to provide their rules, too.
+Image Credits:
+Tabnine
+“Database companies are a great example of this,” he said. “Each one has its own pattern. Each one has its own ways of working that have good and bad outcomes — and when it has a bad outcome, they blame the product, not the code, right? So we think this is a great opportunity for AI to correct the behavior and actually make the products more successful.”
+Developers can turn these pretrained rules on and off as needed.
+As for how correct the suggestions are, Tabnine argues that its review agents read the code like a human would. That also means that if the code is really obscure, it might miss an issue. But unlike human reviewers, it will read every line of code and not just skim.
+It’s surely no coincidence that Tabnine is making today’s announcement on the first day of GitHub’s Universe conference. GitHub’s Copilot, after all, surely has the majority of the brand awareness among AI coding tools. But Guagenti doesn’t seem to worry too much about competing with GitHub.
+“We think the business will stratify,” he said. “We think folks like Cursor and others, they’ll eat up the bottom of the market because a lot of people don’t want to write code. We think Copilot has to go for the fat middle — it has to be 80% for as many people as possible. However, that wasn’t [Tabine co-founders] Dror [Weiss’] and Eran [Yahav’s] vision. Their vision was: How do I make the top 1,000 engineering teams in the world more productive, more successful, and write better applications? That vision is now starting to really come together.”
+Topics
+agent
+,
+code review
+,
+Enterprise
+,
+Tabnine
+,
+TC
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Frederic Lardinois
+Editor
+Frederic was with TechCrunch from 2012 through 2025.  He also founded SiliconFilter and wrote for ReadWriteWeb (now ReadWrite). Frederic covers enterprise, cloud, developer tools, Google, Microsoft, gadgets, transportation and anything else he finds interesting.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses
+Jagmeet Singh
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+Vevo is shutting down in 2027
+Aisha Malik
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

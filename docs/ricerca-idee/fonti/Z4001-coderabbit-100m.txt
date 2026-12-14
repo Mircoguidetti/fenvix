@@ -1,0 +1,80 @@
+URL: https://www.coderabbit.ai/newsroom/coderabbit-tops-100m-arr-governance-agentic-software-development
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CodeRabbit tops $100M in annual recurring revenue as demand surges for governance of agentic software development | CodeRabbit Newsroom
+Skip to content
+Introducing the v2 review harness and usage-based pricing.
+Read the blog
+:
+Introducing the v2 review harness and usage-based pricing.
+Product
+Customers
+Pricing
+Resources
+Contact Us
+Log In
+Get a free trial
+Back to newsroom
+November 12, 2026
+Business Wire
+CodeRabbit tops $100M in annual recurring revenue as demand surges for governance of agentic software development
+Annual recurring revenue grew tenfold in just over a year as teams look for an independent way to trust the code their agents write.
+What happened
+CodeRabbit has passed $100 million in annual recurring revenue. It now serves more than 20,000 customers and 120,000 daily active users, supports more than 300,000 open-source projects, and connects to more than 8.5 million codebase repositories.
+Just like we saw with AI code generation, AI code validation growth is now going parabolic. AI made code generation abundant, but shipping more software has been constrained by how quickly we can trust it, creating a need for another category of AI tools for engineering teams. As the originator of that category and the category leader, we are experiencing this growth firsthand.
+— Peter Guagenti, CMO, CodeRabbit
+Why it matters
+Agents are generating more code, in larger pull requests that are no longer easy for people to read. Engineering teams now put more than 3 million pull requests through CodeRabbit every week, and CodeRabbit has surfaced more than 100 million issues that developers used to fix bugs, security flaws and standards violations before code reached production.
+At agent scale, no human can judge every code change line by line. So you need a layer that checks each one against your standards as fast as agents produce them, and that layer can’t be the agent that wrote the code. Reaching $100 million in ARR in just over a year tells us the industry is making that shift now.
+— Harjot Gill, co-founder and CEO, CodeRabbit
+The full story continues on Business Wire.
+Read full story
+English
+Product
+CodeRabbit Review
+CodeRabbit Triage
+CodeRabbit Explain
+CodeRabbit Secure
+CodeRabbit Verify
+CodeRabbit Agent
+Explore
+Pricing
+Enterprise
+Customers
+Contact Sales
+Resources
+Blog
+Docs
+Changelog
+Case Studies
+Events & Webinars
+Reports & Guides
+Company
+About Us
+Careers
+Newsroom
+Brand Guidelines
+Press Kit
+Partnerships
+Startup Program
+Open Source
+Trust & support
+Trust Center
+Vulnerability Disclosure
+System Status
+Support
+FAQ
+Sign up for our newsletter
+Subscribe
+By
+signing up
+you agree to our
+Terms of Use
+and authorize CodeRabbit to provide occasional updates about products and solutions. You understand that you can opt out at any time and that your data will be handled in accordance with
+CodeRabbit Privacy Policy
+Legal
+Privacy Policy
+DPA
+Accessibility
+CodeRabbit Inc. © 2026

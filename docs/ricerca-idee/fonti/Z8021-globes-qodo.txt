@@ -1,0 +1,75 @@
+URL: https://en.globes.co.il/en/article-1001538970
+Scaricata: 2026-12-14 14:22 UTC
+HTTP: 200 text/html; charset=windows-1255 
+---
+Israeli AI code review co Qodo raises $70m - Globes
+search
+G
+Front
+News
+Comment
+Features
+MARKET
+ECONOMY
+ENERGY
+HEALTHCARE
+TECH
+REAL ESTATE
+START UPS
+Zacks Investment Research
+AEROSPACE & DEFENSE
+CHEMICALS & PLASTICS
+FINANCIAL SERVICES
+MERGERS & ACQUISITIONS
+POLITICS
+TELECOMS, MEDIA & MARKETING
+TOURISM
+TRANSPORT & INFRASTRUCTURE
+Front
+>
+News
+Israeli AI code review co Qodo raises $70m
+Qodo team credit: Omer Hacohen
+Hapag Lloyd, FIMI further improve ZIM offer
+Hapag Lloyd, FIMI further improve ZIM offer
+30 Mar, 2026 16:41
+Globes correspondent
+Qodo’s platform has the ability to identify subtle logic errors, cross-file inconsistencies, and architectural violations while minimizing noise for developers.
+Israeli AI code review and governance platform company
+Qodo
+today announced the completion of a $70 million Series B financing round, bringing the total funds raised by the company to $120 million. The round was led by Qumra Capital, with participation from Maor Ventures, Phoenix Venture Partners, S Ventures, Square Peg, Susa Ventures, TLV Partners, Vine Ventures, Peter Welender, and Clara Shih.
+Qodo was founded in 2018 by CEO Itamar Friedman and CPO Dedy Kredo. Customers include Walmart, Nvidia, Red Hat, Box, Intuit, Ford Motors, and monday.com,
+As organizations accelerate the adoption of AI-driven development, the gap between rapid code generation and reliable, high quality code verification is becoming a critical challenge. Qodo’s platform has the ability to identify subtle logic errors, cross-file inconsistencies, and architectural violations while minimizing noise for developers. While most AI review tools evaluate what changed, Qodo evaluates what that change impacts, across repositories, against codebase history, and measured against the engineering standards an organization has defined. The result is an AI code review layer built for the trust and governance requirements of enterprise software development.
+Friedman said, "The era of unverified AI software development is over," said Itamar Friedman, CEO and co-founder of Qodo. "At Qodo, we are building a ‘system of record’ for code quality and trust, as enterprises shift from experimental AI to mission-critical automation. With this new financing, we can empower organizations to move fast with confidence, knowing every line of code is safe, reliable, and aligned with their standards."
+Published by Globes, Israel business news -
+en.globes.co.il
+- on March 30, 2026.
+© Copyright of Globes Publisher Itonut (1983) Ltd., 2026.
+đĺůŕéí ěîň÷á >>
+Qodo team credit: Omer Hacohen
+Front
+News
+Comment
+Features
+Market
+Newsletters
+Globes Conferences
+RSS
+Israel Resources
+ňářéú
+Advertising
+Terms of Use
+Privacy Policy
+About
+Support
+Powered by
+UI & Design By
+Application delivery by
+© Globes. All rights reserved.
+Twitter
+Facebook
+Linkedin
+RSS
+Newsletters
+âěĺáń
+Israel Business Conference 2018

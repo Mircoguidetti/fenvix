@@ -1,0 +1,509 @@
+URL: https://www.datev.de/web/de/ueber-datev/das-digitale-oekosystem-von-datev/partnering/datev-marktplatz/datev-marktplatz-schnittstellen-partner-die-ersten-schritte-zum-partnerstatus/
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+DATEV-Marktplatz Schnittstellen Partner
+Zum Hauptinhalt
+Steuerberatung
+Wirtschaftsprüfung
+Rechtsberatung
+Unternehmen
+Public Sector
+Bildungspartnerschaft
+Mehr von DATEV
+Arbeitnehmer online
+DATEV Smart Experts
+DATEV Partner
+DATEV Solution Partner
+DATEV Corporate Partner
+DATEV Berater für Berater
+DATEV Consulting Partner
+DATEV-Marktplatz Partner
+Alles in DATEV Partner
+Schüler & Studenten: Lernportal
+Weitere Zugänge
+DATEV Kanzleibörse
+DATEV MyMarketing
+Mein Fiskal
+Service & Support
+Fernbetreuung online
+Shop
+Über DATEV
+Das Unternehmen
+Portfolio
+Innovation
+Kontakt
+Karriere
+Alles in Über DATEV
+Mehr von DATEV
+Arbeitnehmer online
+DATEV Smart Experts
+DATEV Partner
+DATEV Solution Partner
+DATEV Corporate Partner
+DATEV Berater für Berater
+DATEV Consulting Partner
+DATEV-Marktplatz Partner
+Alles in DATEV Partner
+Schüler & Studenten: Lernportal
+Weitere Zugänge
+DATEV Kanzleibörse
+DATEV MyMarketing
+Mein Fiskal
+Service & Support
+Fernbetreuung online
+Shop
+Über DATEV
+Das Unternehmen
+Portfolio
+Innovation
+Kontakt
+Karriere
+Alles in Über DATEV
+Mehr von DATEV
+×
+Zum Hauptinhalt
+Steuerberatung
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+Nachrichten
+MyDATEV
+Steuerberatung
+Mehr von DATEV
+×
+Steuerberatung
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+Nachrichten
+MyDATEV
+Mehr von DATEV
+Zum Hauptinhalt
+Wirtschaftsprüfung
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+Nachrichten
+MyDATEV
+Wirtschaftsprüfung
+Mehr von DATEV
+×
+Wirtschaftsprüfung
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+Nachrichten
+MyDATEV
+Mehr von DATEV
+Zum Hauptinhalt
+Rechtsberatung
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+Nachrichten
+MyDATEV
+Rechtsberatung
+Mehr von DATEV
+×
+Rechtsberatung
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+Nachrichten
+MyDATEV
+Mehr von DATEV
+Zum Hauptinhalt
+Unternehmen
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+Nachrichten
+MyDATEV
+Unternehmen
+Mehr von DATEV
+×
+Unternehmen
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+Nachrichten
+MyDATEV
+Mehr von DATEV
+Zum Hauptinhalt
+Public Sector
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+Nachrichten
+MyDATEV
+Public Sector
+Mehr von DATEV
+×
+Public Sector
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+Nachrichten
+MyDATEV
+Mehr von DATEV
+Zum Hauptinhalt
+Bildungspartnerschaft
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+BILDUNGSforum
+MyDATEV
+Bildungspartnerschaft
+Mehr von DATEV
+×
+Bildungspartnerschaft
+Lösungen
+Wissen & Weiterbildung
+Shop
+Service & Support
+BILDUNGSforum
+MyDATEV
+Mehr von DATEV
+Zum Hauptinhalt
+Bildung & Lernen
+Partnerschaft für Bildung
+Recherchieren & Wissen
+Nachweise
+Topthemen für Lernende
+Bildung & Lernen
+Mehr von DATEV
+×
+Bildung & Lernen
+Partnerschaft für Bildung
+Recherchieren & Wissen
+Nachweise
+Topthemen für Lernende
+Mehr von DATEV
+Home
+Über DATEV
+Portfolio
+Ökosystem
+Partnering
+DATEV-Marktplatz
+Die ersten Schritte zum Partnerstatus
+DATEV-MARKTPLATZ
+Die ersten Schritte zum Partnerstatus
+Software-Hersteller, die sich für den Partnerstatus DATEV-Marktplatz Schnittstellen Partner bewerben möchten, müssen zunächst einen DATEV-Datenservice umsetzen und eine vorgegebene Mindestanzahl von Nutzern nachweisen können.
+Nach einer Bewerbung prüft DATEV unter anderem, ob die Lösung DATEV-Software sinnvoll ergänzt und entscheidet auf dieser Basis über eine Partnerschaft. Fällt die Entscheidung für eine Partnerschaft, wird die Lösung auf dem DATEV-Marktplatz aufgenommen. Schnittstellen dieser Partner werden regelmäßig einer technischen Prüfung unterzogen.
+Prozess-Schritte
+Voraussetzungen für die Bewerbung:
+Der Hersteller hat für seine Lösung einen DATEV-Datenservice umgesetzt, den bereits Kunden nutzen. Wie viele Kunden dafür erforderlich sind, hängt vom jeweiligen Lösungsszenario ab. Alle relevanten Informationen für die Umsetzung von DATEV-Datenservices stehen über das
+DATEV Developer Portal
+zur Verfügung.
+Für die weiteren Prozess-Schritte ist unter anderem die Angabe von drei Referenzkunden erforderlich.
+Für Partnerschaften mit Anbindung an die DATEV-Lohnsoftware gilt zusätzlich:
+Der Hersteller hat den DATEV Lohnaustauschdatenservice (hr:exchange) für Bewegungs- und/oder Personalstammdaten zu DATEV LODAS und DATEV Lohn und Gehalt umgesetzt und die Schnittstelle wird von mindestens 25 Kunden genutzt.
+Bereitstellung von Informationen
+Der Hersteller stellt die von DATEV angeforderten Informationen zur Verfügung.
+Prüfung durch DATEV
+DATEV sichtet die Informationen, prüft diese intern und führt Gespräche mit den angegebenen Referenzkunden.
+Erstgespräch
+DATEV nimmt Kontakt zum Hersteller auf, um ein erstes Gespräch zur möglichen Zusammenarbeit zu führen.
+Produktpräsentation
+In einem gesonderten Termin stellt der Hersteller seine Lösung detailliert vor.
+Partnerschaftsentscheidung
+Auf Basis aller Informationen entscheidet DATEV über die Aufnahme in den Marktplatz. Dabei prüft DATEV jede Anfrage individuell und bewertet, ob eine Zusammenarbeit für beide Seiten nachhaltig erfolgreich sein kann. Die Erfüllung der oben genannten Bewerbungsvoraussetzungen führt nicht automatisch zur Zusage einer Partnerschaft. Entscheidend ist die  Gesamteinschätzung im Rahmen der individuellen Prüfung.
+Weitere Schritte nach positiver Entscheidung durch DATEV
+Vertragsabschluss
+Abschluss des Partnervertrags zwischen DATEV und dem Hersteller.
+Technische Prüfung
+Prüfung der angebundenen Schnittstelle(n) gemäß den
+Schnittstellenvorgaben
+der DATEV.
+Prüfung der Hilfen und Dokumentationen für DATEV-Datenservices
+Abnahme der vom Hersteller bereitgestellten Hilfen und Dokumentationen zum umgesetzten DATEV-Datenservice gemäß den Vorgaben.
+Vermarktungsabstimmung
+Absprache zur Vermarktung der Partnerschaft.
+Listung im DATEV-Marktplatz
+Aufnahme der Lösung im DATEV-Marktplatz nach erfolgreichem Abschluss der vorangehenden Schritte.
+Über DATEV
+Das Unternehmen
+Portfolio
+Innovation
+Presse
+Karriere
+IT & Beratung
+Steuerberatersoftware
+Anwaltssoftware
+Unternehmenssoftware
+Wirtschaftsprüfersoftware
+Fachkräfte gewinnen
+E-Rechnung
+DATEV-Marktplatz
+Service
+DATEV Wissensplattform
+Service & Support
+DATEV MyUpdates
+Wartungen/Störungen
+Fernbetreuung online
+DATEV Einverständniserklärungen
+Cloud-Anwendungen
+DATEV Arbeitnehmer online
+DATEV Unternehmen online
+DATEV Meine Steuern
+DATEV SmartTransfer
+MyDATEV
+DATEV E-Rechnungsplattform
+Dialog & Medien
+Veranstaltungen
+DATEV magazin
+DATEV-Community
+DATEV-Newsletter
+DATEV Ratgeber
+Kontaktieren Sie uns
+© 2026 DATEV eG
+Impressum
+Datenschutz
+AGB
+Kontakt
+Cookie-Einstellungen
+Über DATEV
+Das Unternehmen
+Portfolio
+Innovation
+Presse
+Karriere
+Lösungen für die Steuerberatung
+Rechnungswesen
+Lohn
+Steuern
+Kanzleimanagement
+DATEV-Mitglied werden
+DATEV-Marktplatz
+Service
+DATEV Wissensplattform
+Service & Support
+DATEV MyUpdates
+Wartungen/Störungen
+Fernbetreuung online
+DATEV Einverständniserklärungen
+Cloud-Anwendungen
+MyDATEV
+DATEV Unternehmen online
+DATEV Meine Steuern
+DATEV Personal
+DATEV Rechteverwaltung
+Service-Anwendungen online
+DATEV E-Rechnungsplattform
+Dialog & Medien
+Veranstaltungen
+DATEV magazin
+DATEV-Community
+DATEV-Newsletter
+DATEV Ratgeber
+Kontaktieren Sie uns
+© 2026 DATEV eG
+Impressum
+Datenschutz
+AGB
+Kontakt
+Cookie-Einstellungen
+Über DATEV
+Das Unternehmen
+Portfolio
+Innovation
+Presse
+Karriere
+Lösungen für Unternehmen
+Kunde werden
+Rechnungswesen
+Lohn & Personal
+Lösungen für Branchen
+E-Rechnung
+DATEV-Marktplatz
+Service
+DATEV Wissensplattform
+Service & Support
+DATEV MyUpdates
+Wartungen/Störungen
+Fernbetreuung online
+DATEV Einverständniserklärungen
+Cloud-Anwendungen
+DATEV Unternehmen online
+MeinFiskal
+DATEV Personal
+DATEV SmartTransfer
+DATEV Arbeitnehmer online
+DATEV E-Rechnungsplattform
+Dialog & Medien
+Veranstaltungen
+DATEV magazin
+DATEV-Community
+DATEV-Newsletter
+DATEV Ratgeber
+Kontaktieren Sie uns
+© 2026 DATEV eG
+Impressum
+Datenschutz
+AGB
+Kontakt
+Cookie-Einstellungen
+Über DATEV
+Das Unternehmen
+Portfolio
+Innovation
+Presse
+Karriere
+Lösungen für die Wirtschaftsprüfung
+Jahresabschlussprüfung
+Prüfungsdokumentation
+Prüfungsmethoden
+Prüfungsbericht
+Interne Qualitätssicherung
+DATEV-Marktplatz
+Service
+DATEV Wissensplattform
+Service & Support
+DATEV MyUpdates
+Wartungen/Störungen
+Fernbetreuung online
+DATEV Einverständniserklärungen
+Cloud-Anwendungen
+DATEV Abschlussprüfung Prüfungsdokumentation
+DATEV Unternehmen online
+DATEV Meine Steuern
+DATEV SmartTransfer
+MyDATEV
+DATEV E-Rechnungsplattform
+Dialog & Medien
+Veranstaltungen
+DATEV magazin
+DATEV-Community
+DATEV-Newsletter
+DATEV Ratgeber
+Kontaktieren Sie uns
+© 2026 DATEV eG
+Impressum
+Datenschutz
+AGB
+Kontakt
+Cookie-Einstellungen
+Über DATEV
+Das Unternehmen
+Portfolio
+Innovation
+Presse
+Karriere
+Lösungen für die Rechtsberatung
+DATEV Anwalt classic
+Startpakete Anwaltskanzleigründung
+Interdisziplinäre Zusammenarbeit
+IT Outsourcing
+DATEV-Marktplatz
+Service
+DATEV Wissensplattform
+Service & Support
+DATEV MyUpdates
+Wartungen/Störungen
+Fernbetreuung online
+DATEV Einverständniserklärungen
+Cloud-Anwendungen
+DATEV Arbeitnehmer online
+DATEV Unternehmen online
+DATEV Meine Steuern
+DATEV E-Rechnungsplattform
+MyDATEV
+DATEV E-Rechnungsplattform
+Dialog & Medien
+Veranstaltungen
+DATEV magazin
+DATEV-Community
+DATEV-Newsletter
+DATEV Ratgeber
+Kontaktieren Sie uns
+© 2026 DATEV eG
+Impressum
+Datenschutz
+AGB
+Kontakt
+Cookie-Einstellungen
+Über DATEV
+Das Unternehmen
+Portfolio
+Innovation
+Presse
+Karriere
+Lösungen & Wissen
+Public Sector Lösungen
+Softwarepaket DATEVkommunal
+Branchenlösungen
+Lohn & Personal
+DATEV-Marktplatz
+Service
+DATEV Wissensplattform
+Service & Support
+DATEV MyUpdates
+Wartungen/Störungen
+DATEV Einverständniserklärung
+Cloud-Anwendungen
+DATEV E-Rechnung
+DATEV Unternehmen online
+DATEV Auftragswesen next
+DATEV SmartTransfer
+MyDATEV
+DATEV E-Rechnungsplattform
+Dialog & Medien
+Veranstaltungen
+DATEV magazin
+DATEV-Community
+DATEV-Newsletter
+DATEV Ratgeber
+Kontaktieren Sie uns
+© 2026 DATEV eG
+Impressum
+Datenschutz
+AGB
+Kontakt
+Cookie-Einstellungen
+Über DATEV
+Das Unternehmen
+Portfolio
+Innovation
+Presse
+Karriere
+Lösungen für Bildungspartnerschaften
+Broschüre DATEV-Partnerschaft
+BILDUNGSforum online
+Personenbezogene Infoversorgung
+Weg in die Partnerschaft
+Service
+DATEV Wissensplattform
+Service & Support
+DATEV MyUpdates
+Wartungen/Störungen
+DATEV Einverständniserklärung
+Cloud-Anwendungen
+Portal zum Lernen in der Bildungspartnerschaft
+DATEV Bildungspartner-Suche
+DATEV Dozenten-Suche
+DATEV E-Rechnungsplattform
+Dialog & Medien
+Veranstaltungen
+DATEV magazin
+DATEV-Community
+DATEV-Newsletter
+DATEV Ratgeber
+Kontaktieren Sie uns
+© 2026 DATEV eG
+Impressum
+Datenschutz
+AGB
+Kontakt
+Cookie-Einstellungen

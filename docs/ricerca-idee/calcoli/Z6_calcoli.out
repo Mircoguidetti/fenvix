@@ -1,0 +1,37 @@
+== §1 Ricavi dichiarati delle sandbox pure (M$ di run-rate) ==
+somma E2B+Daytona+Modal Sandboxes = 520 M$
+Modal Sandboxes a maggio 2026 (controllo, solo dati dell'azienda): > 100 M$
+
+== §2 Crescita di E2B (Sacra, Z6047 r.79-80) ==
+ott-2025 -> ott-2026: x14.1 in 12.0 mesi
+dic-2025 -> ott-2026: x7.5 in 10.0 mesi
+
+== §3 Quanto tempo ai leader per il prodotto vero ==
+Daytona: rilancio 17/4/2025 -> 100 M$ (ottobre 2026): 17.8 mesi (G2022 r.57, r.29)
+Daytona: azienda nata 9/2023 -> 100 M$: 37.3 mesi (G2022 r.56)
+Modal: Sandboxes dal 2023, 'took two years for the explosion' (Z6027 r.113) -> circa 24 mesi
+E2B: primo miliardo di sandbox in circa 3 anni, terzo miliardo in circa 1 mese (G2005 r.22) -> 36 mesi
+Daytona: 4 CVE di classe 'escape' in 24 mesi (G2022 r.137) -> 1 ogni 6 mesi
+
+== §4 Costo di farselo in casa vs comprarlo ==
+StackAI, persone sulla sandbox in casa: 1.18 - 1.59 M$/anno (solo stipendi)
+controllo listino E2B: 0.000014*3600 = 0.0504 $/vCPU-h; 0.0000045*3600 = 0.0162 $/GiB-h
+sandbox 1 vCPU + 2 GiB a listino: 0.0828 $/ora
+  con 1.18 M$ si comprano 14.3 M ore-sandbox = 1629 sandbox sempre accese
+  con 1.59 M$ si comprano 19.2 M ore-sandbox = 2189 sandbox sempre accese
+Lovable: codice di orchestrazione 15.000 -> 700 righe (G2008 r.118): -95.3%
+Blaxel (venditore): 2 ingegneri anno 1 = 470-530 k$ (Z6008 r.170); on-call 24/7 = minimo 8 persone (Z6008 r.203)
+
+== §5 Prezzi a confronto ($/vCPU-ora) ==
+E2B/Daytona 0.0504 / Northflank 0.01667 = x3.02
+Modal per vCPU = 0.0709 -> x1.41 rispetto a E2B
+Sprites 0.03825 -> x0.76 rispetto a E2B
+
+== §6 Europa: spesa cloud sovrano (Gartner via The Register, Z6052 r.102-106) ==
+Europa 2025 = 6.9 G$; 'more than triple' al 2027 -> > 20.7 G$
+Prezzo E2B con +13% di 'sovranita'': 0.0570 $/vCPU-h (resta x3.42 Northflank)
+
+== §7 Limiti di durata delle sandbox (ore) ==
+AWS Lambda MicroVMs: 8 h -> il lavoro di 11 giorni (264 h) e' x33 il limite
+E2B Pro: 24 h -> il lavoro di 11 giorni (264 h) e' x11 il limite
+E2B Base: 1 h -> il lavoro di 11 giorni (264 h) e' x264 il limite

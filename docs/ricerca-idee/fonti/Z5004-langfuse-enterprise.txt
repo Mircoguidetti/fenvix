@@ -1,0 +1,196 @@
+URL: https://langfuse.com/enterprise.md
+Scaricata: 2026-12-14 14:32 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+title: Langfuse for Enterprise
+description: FAQ and deployment options for Langfuse in an enterprise environment.
+---
+# Langfuse for Enterprise
+Langfuse is built for enterprise-grade security, scalability, and compliance. It addresses key challenges when deploying LLM-based applications within an enterprise environment.
+Langfuse is the [most widely adopted open-source LLM engineering platform](/adoption):
+- Used by **50,000+** companies
+- **38,582** GitHub stars
+- **65M+** SDK installs per month
+- **38M+** Docker pulls
+- Trusted by **21 of the Fortune 50** and **129 of the Fortune 500**
+Companies using Langfuse include [Ramp](/users/ramp), [Canva](/users/canva), Expedia Group, Pigment, [Khan Academy](/users/khan-academy), [Hugging Face](/users/hugging-face), Intuit, [SumUp](/users/sumup), [Merck](/users/merckgroup), Samsara, Cisco, and Rocket Money.
+## A complete toolbox to build enterprise LLM applications
+Langfuse is a complete platform combining [[1] observability](/docs/observability/overview), [[2] prompt management](/docs/prompt-management/overview), [[3] evaluation](/docs/evaluation/overview), and much more to help teams collaboratively debug, analyze, and iterate on their LLM applications.
+All platform features are natively integrated to accelerate the development workflow. **Langfuse is open, self-hostable, and extensible.**
+Please refer to our [feature overview](/docs) to learn about all the features and how to get started.
+## Enterprise grade scalability and security
+**Langfuse Cloud** is enterprise-ready with SOC 2 Type II and ISO 27001 certifications, GDPR compliance, and HIPAA alignment. For organizations with specific data residency requirements, Langfuse can also be [self-hosted](/self-hosting) as an [open source](/open-source) MIT-licensed project.
+For government and other highly regulated environments, Langfuse Self-Hosted Government, which includes everything in Enterprise, offers a FIPS mode that runs on FIPS 140-3 validated cryptographic modules and hardened images built on Iron Bank's Red Hat UBI 9. See [Hardening for Government](/self-hosting/configuration/hardening#hardening-for-government) for details.
+[ISO 27001](/security/iso27001), [SOC 2](/security/soc2), [GDPR](/security/gdpr), [HIPAA](/security/hipaa)
+Langfuse **scales to the largest enterprise use cases** and platform deployment scenarios. Langfuse OSS and Langfuse Enterprise use the same codebase as Langfuse Cloud. Langfuse Cloud currently operates at:
+- **\>80M** traces per day
+- **\>5B** tracing events per month
+- **Thousands of customers** on the same multi-tenant deployment
+## Packages & Services
+We offer a range of packages and services to help you get started with Langfuse.
+- **[Langfuse Cloud](/pricing)** measures usage in [billable units](/docs/administration/billable-units). Each trace, observation, score, and facet result counts as one unit.
+- **Self-host Langfuse** for free or with an Enterprise Agreement [(see self-host licensing)](/pricing-self-host)
+More details:
+- Langfuse can be procured through AWS Marketplace or per invoice. [Talk to us](/talk-to-us) to request a private Marketplace offer.
+- With an Enterprise Agreement, you get access to additional support, features to address your specific needs and compliance requirements.
+## Don't take our word for it
+> "We wanted something built for agents as users first. And that means API first. An agent should never get stuck waiting for a human because of a deficiency in the API. This is what Langfuse is."
+>
+> [Ramp](/users/ramp)
+> "Langfuse hits the sweet spot between engineering requirements and empowerment of non-technical users to contribute their domain expertise."
+>
+> [Canva](/users/canva)
+> "Langfuse has enabled our developers to get extremely fast feedback. It's fundamental to how our developers understand their AI implementations."
+>
+> [Khan Academy](/users/khan-academy)
+> "The whole pipeline to improve our chat agent happens entirely in Langfuse. Engineers and domain experts work hand-in-hand."
+>
+> [DKB](/users/dkb)
+> "Langfuse enables us to track every prompt, response, cost, and latency in real time, turning black-box models into auditable, optimizable assets."
+>
+> [Merck](/users/merckgroup)
+> "Building on Langfuse we saved 30% of external BPO cost by deflecting 50% of support conversations to AI."
+>
+> [SumUp](/users/sumup)
+> "These kinds of processes are very, very easy for your product teams to understand, especially when you have Langfuse."
+>
+> [Trade Republic](/users/trade-republic)
+> "In just a few minutes you're up and running, and you're already able to see what's going on."
+>
+> [Hugging Face](/users/hugging-face)
+> "At Criteo, we make decisions based on data. Evaluation through Langfuse is key to that."
+>
+> [Criteo](/users/criteo)
+> "Langfuse has made it a lot easier for us at Cresta to iterate on LLM behavior. It has sped up how quickly we can test, learn, improve the model, and build great AI agents."
+>
+> [Cresta](/users/cresta)
+> "Building a product like ours would be impossible without Langfuse."
+>
+> [Ravenna](/users/ravenna)
+> "Having this data set, having this whole test suite that a developer can run on their machine and quickly get results, it's a game changer for us."
+>
+> [Slite](/users/slite)
+> "I always say it's like the CMS of prompts. It's a game changer."
+>
+> [Evolve](/users/evolve)
+> "When a customer pings us, we instantly open Langfuse. This allows keeping support resolution under 8 minutes."
+>
+> [Magic Patterns](/users/magic-patterns-ai-design-tools)
+## Let's Talk!
+Ready to get started with Langfuse Enterprise? We're here to help you find the right solution for your team.
+[Talk to Enterprise team](/talk-to-us)
+## Additional Resources
+### Ways to experience the Product
+- [Video overview](/watch-demo) of all Langfuse features
+- [Test it yourself with our demo-application](/docs/demo) of the Langfuse platform
+- [Create an account on Langfuse Cloud](https://langfuse.com/cloud) for free (no credit card required)
+- [Talk to Sales](/talk-to-us) to get a personalized demo
+### Product
+- [Why customers choose Langfuse](/why)
+- [Security and Compliance](/security) - about GDPR, HIPAA, SOC2 and ISO27001 compliance and [related FAQs](/security/security-faq)
+- [Technical documentation](/docs)
+- [Changelog](/changelog)
+- [Roadmap](/docs/roadmap)
+### Langfuse Cloud
+- [Cloud Pricing](/pricing)
+- [Security and Compliance](/security) - includes information on GDPR, HIPAA, SOC2 and ISO27001 compliance
+### Self-hosting
+- [Deployment Guide](/self-hosting)
+- [Open Source Licensing](/open-source)
+- [Comparison](/pricing-self-host) of Open Source and Enterprise version
+- [Langfuse Self-Hosting: EE](/self-hosting) [Terms and Conditions](/terms)
+### Webinars
+- [Traces as the core of the LLMOps workflow (webinar + slides)](/resources/engineering/webinar-observability-llm-systems)
+- [Continuous Agent Evals with Langfuse and AWS Bedrock AgentCore](https://www.youtube.com/watch?v=api-Z4TfDvM)
+### Langfuse implementation partners
+Need help implementing agents, instrumenting Langfuse, or supporting a deployment? [Explore Langfuse partners](/partners).
+## Any questions?
+We're here to help you find the right solution for your use case.
+[Talk to Enterprise team](/talk-to-us)
+## FAQ
+We collect the most common questions and answers here. If you have questions
+that are not answered, please [contact sales](/talk-to-us).
+### What deployment options are available for Langfuse?
+1. Managed Cloud (cloud.langfuse.com), see [Pricing](/pricing) and [Security](/security) page for details.
+2. [Self-hosted](/self-hosting) on your own infrastructure. Contact us if you are interested in additional support.
+### Can I purchase Langfuse through AWS Marketplace?
+Yes. Langfuse is available via AWS Marketplace as a private offer. [Talk to us](/talk-to-us) and we will share an offer you can accept in your AWS account. Invoice billing is also available.
+### Does Langfuse support government and air-gapped deployments?
+Langfuse Self-Hosted Government, which includes everything in Enterprise, offers a FIPS mode that runs on FIPS 140-3 validated cryptographic modules, and hardened images built on Iron Bank's Red Hat UBI 9. Air-gapped operation and documentation for running the complete deployment stack and its required subcomponents are in progress.
+See [Hardening for Government](/self-hosting/configuration/hardening#hardening-for-government) for details, or [contact sales](/talk-to-us?deployment=self-hosted) to discuss your requirements and early access.
+### Support SLO for our enterprise customers
+For current support availability, response targets, and severity definitions, see the [ClickHouse Support Services Policy](https://clickhouse.com/legal/support-services-policy). Your applicable support terms are defined in your agreement and may be customized upon request.
+### Uptime SLA for our enterprise customers
+Our Enterprise Cloud customers get an uptime SLA on Langfuse Cloud:
+**Target:** 99.9% Monthly Uptime Percentage.
+**Service credits** apply when monthly uptime falls below target:
+- Below 99.9% but at or above 99.0% — 5% credit
+- Below 99.0% but at or above 95.0% — 10% credit
+- Below 95.0% — 25% credit
+Langfuse Cloud is considered "Unavailable" for a one-minute interval when at least three authenticated trace-ingestion API requests were made during that interval and none were accepted. Uptime calculations exclude downtime caused by force majeure events, third-party services outside our control, customer misconfiguration or improper use, planned maintenance announced at least 72 hours in advance, and beta or experimental features.
+To claim a credit, open a support case within 24 hours of discovering the unavailability and submit the claim by the end of the month following the affected month, including the incident dates, times, and supporting evidence.
+See the full [Langfuse Cloud Service Level Agreement](https://clickhouse.com/legal/agreements/langfuse-service-level-agreement) for the authoritative terms.
+### What is the difference between Langfuse Cloud and the open-source version?
+The Langfuse team provides Langfuse Cloud as a managed solution to simplify the initial setup of Langfuse and to minimize the operational overhead of maintaining high availability in production. You can choose to self-host Langfuse on your own infrastructure.
+Some features are not available in the open-source version. Please refer to the overview [here](/pricing-self-host).
+### How does Authentication and RBAC work in Langfuse?
+Langfuse offers a list of prebuilt roles which apply on an organizational and project level to restrict access ([RBAC documentation](/docs/rbac)).
+If needed, environments (production, staging, development) can be separated into different projects in Langfuse to restrict access to production/sensitive data while making it easier to share development environments with the team and other stakeholders.
+SSO with Langfuse is simple. Currently Google, GitHub, Azure AD, Okta, Auth0, AWS Cognito, Keycloak, and JumpCloud are supported. We can easily add additional providers based on your requirements. As an enterprise customer, you can also enforce SSO for your organization.
+### What is the easiest way to try Langfuse?
+The Hobby Plan on [Langfuse Cloud](/cloud) includes enough resources to try Langfuse for free while in a non-production environment, no credit card required.
+Alternatively, you can quickly spin up Langfuse on your own machine using `docker compose up` ([docs](/self-hosting/deployment/docker-compose)).
+If you require security and compliance features to run a POC, please [contact sales](/talk-to-us).
+### Common Enterprise LLM Platform Architecture
+Langfuse aims to address the challenges of debugging, monitoring, and continuously improving LLM-based applications. It focuses on observability, evaluation, and prompt management.
+Langfuse is often deployed alongside a central LLM Gateway that provides schema translation, rate limiting, and PII redaction. The LLM Gateway can be an internal service or an open-source project like LiteLLM. If you use LiteLLM, you can leverage the native integration ([docs](/integrations/gateways/litellm)).
+```mermaid
+graph LR
+LLM["
+LLM
+API or service"]
+App["
+Application
+"]
+LF["
+Langfuse
+Tracing/Observability
+Evaluation
+Prompt Management
+Cost Tracking
+Security Monitoring
+Experiments
+... (see docs)"]
+Gateway["
+LLM Gateway (optional)
+Internal or Open-source (e.g. LiteLLM)
+Schema translation
+Rate limiting
+PII redaction"]
+App -->|async tracing|LF
+LF -->|prompt management| App
+LLM --- App
+LLM --- Gateway --- App
+Gateway -->|"optional: forward llm calls"| LF
+```
+[Ask another question](/docs/ask-ai)
+---
+## Agent Instructions
+This page is part of the [Langfuse](https://langfuse.com) documentation, published as plain Markdown for AI agents. Every page is available as Markdown by appending `.md` to its URL, or by sending an `Accept: text/markdown` header. This page: `https://langfuse.com/enterprise.md`.
+### Querying these docs
+If the answer is not on this page, query the documentation instead of guessing:
+- **Semantic search** across all Langfuse docs, returning an answer with the relevant pages and excerpts. Ask a specific, self-contained question:
+```bash
+curl -sG "https://langfuse.com/api/search-docs" --data-urlencode "query=How do I trace a LangGraph agent?"
+```
+- **Index of every page**:
+, with per-section indexes [llms-docs.txt](https://langfuse.com/llms-docs.txt), [llms-integrations.txt](https://langfuse.com/llms-integrations.txt), and [llms-self-hosting.txt](https://langfuse.com/llms-self-hosting.txt).
+### Before writing Langfuse code
+- **Install the [Langfuse Agent Skill](https://langfuse.com/docs/api-and-data-platform/features/agent-skill).** It encodes Langfuse's own best practices for instrumentation, prompt management, and evaluation, and materially improves results.
+- **Read [What does a good trace look like?](https://langfuse.com/docs/observability/best-practices.md)** before instrumenting an application.
+- **Verify endpoints, parameters, and response fields** against the [OpenAPI spec](https://cloud.langfuse.com/generated/api/openapi.yml), or read the [API reference as Markdown](https://api.reference.langfuse.com/index.md), instead of inferring them from code examples.
+- **Use the [Langfuse CLI](https://langfuse.com/docs/api-and-data-platform/features/cli)** (`npx @langfuse/cli api
+`) to read or write traces, prompts, datasets, and scores from the terminal.
+Found an error in these docs? Please open an issue at
+.

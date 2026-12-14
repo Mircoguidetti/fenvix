@@ -1,0 +1,257 @@
+URL: https://siliconangle.com/2026/02/17/braintrust-breaks-80m-series-b-funding-round-become-observability-layer-ai/
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Braintrust lands $80M funding round to become the observability layer for AI - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 18:25 EST / FEBRUARY 17 2026
+AI
+Braintrust lands $80M funding round to become the observability layer for AI
+by
+Mike Wheatley
+Artificial intelligence-native observability startup
+Braintrust Data Inc.
+believes it’s on a fast track to becoming an essentially infrastructure layer for AI models and agents in production after raising $80 million in a middle-stage funding today.
+The Series B round was led by Iconiq and saw participation from high-profile backers, including Andreessen Horowitz, Greylock, basecase capital and Elad Gil, bringing Braintrust’s valuation to $800 million.
+The startup has developed an AI-focused observability and evaluation platform that’s designed specifically for monitoring AI models and products. Unlike traditional monitoring systems that track elements such as system health, Braintrust provides a way to keep tabs on the quality of AI models and their outputs, and monitor them for hallucinations, drift or regression, which result in less accurate responses over time.
+In a blog post, Braintrust co-founder and Chief Executive Ankur Goyal (pictured)
+explained
+why traditional observability tools don’t cut the mustard for AI-native companies and model designers. With AI tools moving rapidly from experimentation to production, agentic systems embedded in almost every engineering workflow, and models powering all manner of widely-used products, existing tools can’t keep up.
+The problem is that there’s just too much for them to monitor, Goyal said. That includes traces longer than ever and multistep agents with tool calls and intermediate reasoning that create enormous volumes of data, amounting to hundreds of megabytes per interaction.
+“Teams have never had less conviction about what will fail next,” Goyal said. “When something does break, it’s never been harder to explain why. Traditional observability can no longer keep pace with this scale, and teams are straining to juggle the demands of the business with the limitations of existing tools.
+Braintrust changes this by integrating several important observability workflows, including exhaustive tracing tools that automatically capture every step of an AI model or agent’s reasoning process, including the prompts, tool calls, retrieved context and metadata on latency and cost. It also provides automated evaluation of models, using built-in scorers and a large language model-as-a-judge to evaluate their outputs for accuracy and relevance,. There’s also a playground to test and version-control prompt changes against real production data prior to deployment.
+The startup has also developed an AI assistant to help companies observe their AI agents and models. By analyzing millions of traces, it cann suggest better prompts, create new datasets and identify patterns that could result in specific kinds of hallucinations, where models generate false answers. All of this runs on the company’s own, purpose-built database, called Brainstore, which it says is 80% faster at querying complex AI traces.
+Goyal said Braintrust has won the loyalty of dozens of AI-native companies, including Notion Labs Inc., Replit Inc., Cloudflare Inc., Ramp Inc. and Dropbox Inc., which use its platform to monitor their AI deployments. One of the reasons for that is the close cooperation Braintrust provides. “I make sure to talk to [our customers] every day, listening to their difficulties and celebrating their wins,” Goyal said. “If Braintrust makes their lives easier and their products better, I know we are doing our job.”
+That sentiment is shared by Iconiq General Partner Matt Jacobsen, who understands that customer success is key to driving the kind of growth that he wants to see in all of his portfolio companies. He’s in a position to know, since Iconiq had previously invested early in enterprise giants such as Salesforce Inc., Snowflake Inc. and Datadog Inc., as well as AI startups such as Anthropic PBC and the vector database firm Pinecone Systems Inc.
+“We have seen that a defining trait among the generational companies is deep, authentic customer obsession,” Jacobsen said. “We believe Ankur and the Braintrust team embody this mindset and have been building their product from the start to serve the evolving needs of their customers.”
+Goyal said Braintrust will use the funding to grow its engineering and go-to-market teams, launch new observability tools and expand into new regions.
+Photo:
+Braintrust/YouTube
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+SECURITY
+- BY
+DUNCAN RILEY
+.
+15 HOURS AGO
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+2 DAYS AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+3 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+X/Twitter
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

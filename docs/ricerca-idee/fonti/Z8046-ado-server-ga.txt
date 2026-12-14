@@ -1,0 +1,567 @@
+URL: https://devblogs.microsoft.com/devops/announcing-azure-devops-server-general-availability/
+Scaricata: 2026-12-14 14:25 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Updated: Announcing Azure DevOps Server General Availability - Azure DevOps Blog
+Skip to main content
+Dev Blogs
+AI
+All .NET posts
+.NET MAUI
+ASP.NET Core
+Blazor
+Entity Framework
+C++
+C#
+F#
+TypeScript
+NuGet
+Servicing
+.NET Blog in Chinese
+Microsoft for Developers
+Agent Framework
+Develop from the cloud
+Xcode
+Frontier Engineering
+TypeScript
+PowerShell
+Python
+Java
+Java Blog in Chinese
+Go
+Microsoft Edge Dev
+Microsoft 365 Developer
+Microsoft Entra Identity Developer
+Microsoft Entra PowerShell
+Visual Studio
+Visual Studio Code
+Aspire
+All things Azure
+Azure SDK
+Azure VM Runtime Team
+Microsoft Azure
+Azure Cosmos DB
+Azure DocumentDB
+Azure Data Studio
+Azure SQL
+DevOps
+DirectX
+Microsoft Foundry
+Power Platform
+OData
+Unified Data Model (IDEAs)
+Windows Command Line
+#ifdef Windows
+Inside MSIX
+MIDI and music
+React Native
+The Old New Thing
+Foundry on Windows
+Windows Developer
+Dev Blogs
+Azure DevOps Blog
+Updated: Announcing Azure DevOps Server General Availability
+December 9th, 2025
+7 reactions
+Updated: Announcing Azure DevOps Server General Availability
+Gloridel Morales
+Senior Technical Program Manager
+Show more
+Update March 13, 2026:
+We have released a patch that resolves the issue introduced in the original Azure DevOps Server release that, under certain conditions, could cause group memberships to become deactivated.
+Who should install
+Azure DevOps Server Patch 2
+This patch applies to customers who installed Azure DevOps Server prior to the March 13, 2026 re‑published release. If you previously applied the mitigation described in earlier guidance, installing Patch 2 completes the remediation. Customers who have not run the mitigation script do not need to do so, installing Patch 2 is sufficient.
+Who does not need this patch
+Customers performing new installations or upgrades using the
+re‑published release available as of March 13, 2026
+.
+Update March 13, 2026:
+Azure DevOps Server Issue Resolved and Release Re‑Published
+We’re happy to share that the previously identified issue affecting Azure DevOps Server has been resolved, and the corrected release is now available. You can now proceed with new installations or upgrades using the previously published links. If you delayed upgrading due to the earlier issue, you can now safely move forward.
+Download the latest release
+If you previously installed Azure DevOps Server before the re‑published release, please ensure you follow the mitigation instructions shared in our prior update to prevent additional impact. Those steps remain the recommended guidance for affected environments.
+We appreciate your patience while we addressed this issue.
+Update February 25, 2026:
+We have identified an issue affecting Azure DevOps Server that, in certain scenarios, may result in group memberships becoming deactivated.
+We are actively investigating the root cause and working on a permanent fix. As an immediate precaution, we have temporarily removed Azure DevOps Server download links to prevent additional impact. If you have already upgraded, we recommend applying a mitigation step to stop further impact while we finalize the resolution. This mitigation involves running a vetted SQL script against the configuration database to prevent additional data from being affected.
+Mitigation Script:
+IdentityPatch4ConfigDB.sql.txt
+SHA-256:
+D462BA1C8789456CF62805398A4957E9270EB9BDE00EFA5BEBEF5FE2DE1D12B0
+We will share detailed guidance, next steps, and an updated release as soon as they are available. In the meantime, support remains fully available if you need assistance. We will continue to update this blog post as more information and guidance become available.
+Thank you for your patience while we work to address this issue.
+We’re thrilled to announce that Azure DevOps Server is now generally available (GA)! This release marks the transition from the
+Release Candidate
+(RC) phase to full production readiness, delivering enterprise-grade DevOps capabilities for organizations that prefer self-hosted solutions.
+You can upgrade directly from Azure DevOps Server RC or any supported version of Team Foundation Server (TFS 2015 and newer). Head over to the
+release notes
+for a complete breakdown of changes included with this release.
+Note:
+Team Foundation Server 2015 reached the end of Extended Support on October 14, 2025. We strongly recommend upgrading to Azure DevOps Server to maintain security and compliance.
+Here are some key links:
+Azure DevOps Server ISO
+Azure DevOps Server Web Install
+Release Notes
+Download Azure DevOps Server
+Azure DevOps Server requirements and compatibility
+Installation documentation
+We’d love for you to install this release and provide any feedback at
+Developer Community
+.
+7
+23
+2
+Share on Facebook
+Share on X
+Share on Linkedin
+Category
+Azure DevOps Server
+Releases
+Share
+Author
+Gloridel Morales
+Senior Technical Program Manager
+Gloridel is a Senior Technical Program Manager on the Azure DevOps team.
+23
+comments
+Discussion is closed.
+Login to edit/delete existing comments.
+Code of Conduct
+Sort by :
+Newest
+Newest
+Popular
+Oldest
+Dave White
+February 10, 2026
+0
+Copy link to comment by Dave White
+Collapse comment by Dave White
+Hi Gloridel,
+I’m in the process of planning a migration from Azure DevOps Server to Azure DevOps.  However I find that the migration tool for 25H2 has not yet been published. Do you have an ETA for when we can expect this to be released? The old tool is at
+Azure DevOps Server to Azure DevOps Services Data Migration Tool
+.
+Cheers,
+Dave
+Gloridel Morales
+Author
+February 10, 2026
+1
+Copy link to comment by Gloridel Morales
+Collapse comment by Gloridel Morales
+Hi Dave,
+We don’t have an ETA to share yet, migration support for Azure DevOps Server is still being tested.
+Tore Østergaard
+December 17, 2025
+0
+Copy link to comment by Tore Østergaard
+Collapse comment by Tore Østergaard
+Hi Gloridel
+Can you also enlighten us if the PublishPipelineArtifact/DownloadPipelineArtifact will finally be supported by Azure DevOps Server?
+https://github.com/microsoft/azure-pipelines-tasks/issues/19698
+Gloridel Morales
+Author
+December 22, 2025
+0
+Copy link to comment by Gloridel Morales
+Collapse comment by Gloridel Morales
+Hi Tore
+At this time, PublishPipelineArtifact are not supported on Azure DevOps Server. This capability has an architectural dependency on Azure Storage, which isn’t compatible with on-premises deployments.
+Tore Østergaard
+December 29, 2025
+·
+Edited
+0
+Copy link to comment by Tore Østergaard
+Collapse comment by Tore Østergaard
+Hi Gloridel
+Would it then be possible to get someone to look at the issue with current versions of UploadBuildArtifacts/DownloadBuildArtifacts
+https://github.com/microsoft/azure-pipelines-tasks/issues/19829
+https://github.com/microsoft/azure-pipelines-tasks/issues/6830
+https://github.com/microsoft/azure-pipelines-agent/issues/1480
+1480 is a good example that reports of an issue being closed because there is a new taks available: PublishPipelineArtifacts, which is not supported on-prem.
+Tore Østergaard
+December 17, 2025
+·
+Edited
+0
+Copy link to comment by Tore Østergaard
+Collapse comment by Tore Østergaard
+Hi Gloridel
+I wonder if you could push for a fix of the WMIC issue that happens when tests are rerun on Windows Server 2025:
+https://github.com/microsoft/azure-pipelines-tasks/issues/21123
+We try to keep our infrastructure up-to-date, so it is an inconvenience if the pipeline tasks depends on deprecated Windows features.
+Thank you in advance!
+Gloridel Morales
+Author
+December 17, 2025
+1
+Copy link to comment by Gloridel Morales
+Collapse comment by Gloridel Morales
+Hi Tore
+Thank you for flagging the WMIC issue you’re seeing when rerunning tests on Windows Server 2025. I’ve forwarded this to the engineering team so they can investigate further. We’ll follow up once we have more details or next steps.
+anonymous
+December 12, 2025
+·
+Edited
+0
+Copy link to comment by anonymous
+Collapse comment by anonymous
+this comment has been deleted.
+Daniel Steiner
+December 13, 2025
+0
+Copy link to comment by Daniel Steiner
+Collapse comment by Daniel Steiner
+hi Aeon,
+the year is no longer part of the product name.
+you can read about the renaming of Azure Devops Server in this posting:
+https://devblogs.microsoft.com/devops/announcing-the-new-azure-devops-server-rc-release/
+Load more comments
+Read next
+December 12, 2025
+Retirement of Global Personal Access Tokens in Azure DevOps
+Angel Wong
+December 16, 2025
+Azure Boards integration with GitHub Copilot
+Dan Hellem
+Stay informed
+Get notified when new posts are published.
+Email
+*
+Country/Region
+*
+Select...
+United States
+Afghanistan
+Åland Islands
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bonaire
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+British Virgin Islands
+Brunei
+Bulgaria
+Burkina Faso
+Burundi
+Cabo Verde
+Cambodia
+Cameroon
+Canada
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Congo
+Congo (DRC)
+Cook Islands
+Costa Rica
+Côte dIvoire
+Croatia
+Curaçao
+Cyprus
+Czechia
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Eswatini
+Ethiopia
+Falkland Islands
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard Island and McDonald Islands
+Honduras
+Hong Kong SAR
+Hungary
+Iceland
+India
+Indonesia
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Jan Mayen
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Korea
+Kosovo
+Kuwait
+Kyrgyzstan
+Laos
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macau SAR
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia
+Moldova
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+North Macedonia
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palau
+Palestinian Authority
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn Islands
+Poland
+Portugal
+Puerto Rico
+Qatar
+Réunion
+Romania
+Rwanda
+Saba
+Saint Barthélemy
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Sint Eustatius
+Sint Maarten
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia and South Sandwich Islands
+South Sudan
+Spain
+Sri Lanka
+St Helena
+Ascension
+Tristan da Cunha
+Suriname
+Svalbard
+Sweden
+Switzerland
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+U.S. Outlying Islands
+U.S. Virgin Islands
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+Uruguay
+Uzbekistan
+Vanuatu
+Vatican City
+Venezuela
+Vietnam
+Wallis and Futuna
+Yemen
+Zambia
+Zimbabwe
+I would like to receive the Azure DevOps Blog Newsletter.
+Privacy Statement.
+Subscribe
+Follow this blog
+Are you sure you wish to delete this
+comment?
+OK
+Cancel
+Sign in
+Theme
+Insert/edit link
+Close
+Enter the destination URL
+URL
+Link Text
+Open link in a new tab
+Or link to existing content
+Search
+No search term specified. Showing recent items.
+Search or use up and down arrow keys to select an item.
+Cancel
+Code Block
+×
+Paste your code snippet
+Ok
+Cancel
+Surface Laptop Ultra
+Surface Pro
+Surface Laptop
+Surface RTX Spark Dev Box
+Explore Copilot
+Explore Microsoft products
+Windows 11 apps
+Account profile
+Download Center
+Microsoft Store support
+Returns
+Order tracking
+Certified Refurbished
+Why buy from Microsoft Store
+Flexible Payments
+Microsoft in education
+Devices for education
+Microsoft Teams for Education
+Microsoft 365 Education
+How to buy for your school
+Educator training and development
+Deals for students and parents
+AI for education
+Microsoft AI
+Microsoft Security
+Dynamics 365
+Microsoft 365
+Microsoft Power Platform
+Microsoft Teams
+Microsoft Copilot
+Small Business
+Azure
+Microsoft Developer
+Microsoft Learn
+Support for AI marketplace apps
+Microsoft Tech Community
+Microsoft Marketplace
+Software companies
+Visual Studio
+Careers
+About Microsoft
+Company news
+Privacy at Microsoft
+Investors
+Diversity and inclusion
+Accessibility
+Sustainability
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads

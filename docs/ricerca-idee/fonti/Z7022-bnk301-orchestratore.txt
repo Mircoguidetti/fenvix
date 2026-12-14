@@ -1,0 +1,103 @@
+URL: https://www.aziendabanca.it/notizie/fintech-insurtech/bkn301-orchestrator-ai-native
+Scaricata: 2026-12-14 14:22 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+BNK301 lancia un “orchestratore AI-native” per il settore bancario
+Notizie
+Insurance
+Banking
+Tecno
+Investire
+XTech e Startup
+Carriere
+Human Factor
+Imprese PMI
+Educazione Finanziaria
+Educazione Digitale
+Rivista
+Pubblicità
+Shop
+Accedi
+Abbonati
+Notizie
+XTech e Startup
+BNK301 lancia un “orchestratore AI-native” per il settore bancario
+Scritto da
+Redazione
+il 23 Giugno 2026
+Stiven Muccioli, Founder & CEO di BKN301
+BKN301
+ha annunciato il lancio di
+BKN301 Orchestrator AI-native
+, architettura governata pensata appositamente per le operazioni bancarie in cui convergono API Gateway, Data Decoupling e infrastruttura AI.
+L’Orchestrator si compone di tre elementi. Il primo è l’API Gateway, punto di accesso unificato per core banking, pagamenti, KYC, AML, risk management e servizi di terze parti, vendor-agnostic e componibile. Il secondo è il Data Decoupling, che normalizza i dati e crea quella base strutturata che l'AI richiede per funzionare in modo affidabile, con una fonte governata e certificata.
+Infine, l’infrastruttura AI, con un LLM proprietario integrato nell'Orchestrator, addestrato sul linguaggio e sui dati del settore bancario (clienti, conti, KYC, rischio di credito, esposizione sanzionatoria), non su documentazione aziendale generica. Disponibile anche on-premises, in modo che nessun dato esca dal perimetro della banca.
+AI sovrana e compliant
+Un’unica architettura sicura e progettata per ambienti regolamentati, che permette di modernizzare le operazioni core, valorizzare i dati per i progetti AI e gestire le API. E che risponde anche ai principi della AI Sovrana. Il centro della piattaforma è un LLM proprietario, eseguibile on-premise e offline, interamente all'interno del perimetro dell'istituzione, senza dipendenze da provider di AI esterni.
+La normativa europea specifica, dal DORA all’AI Act, definisce infatti requisiti stringenti su storage e trattamento dei dati sensibili, nonché sulla gestione degli esiti generati dall’intelligenza artificiale. Soprattutto in processi critici e altamente regolati come valutazione del credito, KYC, AML, sanzioni, reporting regolamentare.
+Per le banche, quindi, l’implementazione di soluzioni basate su intelligenza artificiale deve conciliarsi con la piena garanzia che dati e AI operino in un ambiente governato, affidabile e trasparente, sotto il pieno controllo istituzionale.
+Da qui l’approccio di BKN301, che con Orchestrator vuole evitare di peggiorare la frammentazione dello stack tecnologico, evitando il rischio di output non governati, decisioni non spiegabili, audit trail che si interrompono quando l'AI entra in gioco.
+«Le banche dispongono di una quantità enorme di dati – spiega
+Stiven Muccioli, Founder & CEO di BKN301
+– trasformarli in qualcosa di azionabile, governato e su cui si possa agire in sicurezza resta il problema più difficile del settore. Il BKN301 Orchestrator è la risposta: i dati sono standardizzati, l'AI opera all'interno del perimetro dell'istituzione finanziaria e ogni membro del team dispone degli strumenti necessari per lavorare a un livello finora semplicemente impossibile».
+«La maggior parte dei progetti AI bancari si arena per due motivi: aggiungere AI a un ambiente già frammentato, privo di una base comune e di una governance, non fa che peggiorare le cose; e le preoccupazioni normative su privacy dei dati e sull'infrastruttura sovrana diventano rapidamente ostacoli insormontabili – aggiunge
+Mahesh Paolini-Subramanya, CTO di BKN301
+. Il BKN301 Orchestrator li affronta entrambi a livello architetturale, una piattaforma dati costruita appositamente per i servizi finanziari, che opera su un'infrastruttura AI di proprietà e sotto il controllo dell'istituzione. È così che i progetti diventano realtà».
+Iscriviti alla newsletter di AziendaBanca
+Anima Sgr e Banca di Asti, accordo di 5 anni per sviluppare il risparmio gestito
+Longevità Protetta: da ISP Assicurazioni la LTC per rispondere al rischio di non autosufficienza
+Sara Assicurazioni lancia SaraPiùSmart: piano di accumulo da 100 euro al mese
+La Rivista
+Atlas of Fintech 2027
+L'Atlas of Fintech è l'annuario di
+AziendaBanca
+che raccoglie una serie di Fintech, Insurtech, Regtech, Proptech, Paytech e Wealthtech selezionate dalla redazione di AziendaBanca. La versione digitale in PDF dell'Atlas è
+completamente gratuita fino alle 16 di venerdì 11 dicembre
+Tutti gli altri numeri
+Testata giornalistica registrata al Tribunale di Milano rif. numero 62
+Shop
+Accedi
+Abbonati
+Newsletter
+Podcast
+Immagini stock da
+Depositphotos
+Informazioni
+Abbonamenti
+Pubblicità
+Podcast
+Newsletter
+Chi Siamo
+Eventi
+English
+Pubblichiamo Anche
+topVendors
+Atlas of Fintech
+Atlas of Greentech
+EnergiaMercato
+Todo Magazine
+Seguici
+Notizie
+Insurance
+Banking
+Tecno
+Investire
+XTech e Startup
+Carriere
+Human Factor
+Imprese PMI
+Eventi
+Educazione Finanziaria
+Educazione Digitale
+Legal
+Notizie Flash
+Recensioni
+Blast21 Srl
+Via Aosta 4A
+20155 Milano, Italia
+P.IVA 08085190968
+Privacy Policy
+Termini e condizioni di Acquisto
+Cookie Policy
+Aggiorna le preferenze sui cookie
+Copyright © 2013 - 2026 Tutti i diritti riservati

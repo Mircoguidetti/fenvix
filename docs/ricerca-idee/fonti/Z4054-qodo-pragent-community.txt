@@ -1,0 +1,190 @@
+URL: https://www.qodo.ai/blog/qodo-is-handing-pr-agent-over-to-the-community/
+Scaricata: 2026-12-14 14:03 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Qodo Is Handing PR-Agent Over to the Community - Qodo
+Skip to content
+New: Auto Approval Workflows and Agent Session Review
+See what shipped →
+Log in
+Platform
+Book a Demo
+Start Trial
+Book a Demo
+Start Trial
+Platform
+Multi Agent Code Review
+Enforce organizational standards on every pull request.
+Wisdom Base
+Bring knowledge from your codebase, PR history, and business requirements into every step of your agentic SDLC.
+Rules & Skills Lifecycle
+Transform tribal knowledge and PR history into self-learning standards.
+Cross Repo Review
+Catch breaking changes before they reach other repos and cause downstream impact.
+Software Map
+New
+See how every repo, service and contract connects. Track the blast radius of every change.
+Agentic Toolbox
+New
+Give coding agents (including Codex, Claude, and Kiro) a CLI-powered quality counterpart.
+Solutions
+Quality Control and Governance for the Agentic Software Factory
+Apply your standards to every change your coding agents produce, from first draft to merge.
+High Precision Code Review at Scale
+Surface the findings that matter across every repo and every PR, with signal your engineers trust.
+Quality Governance for AI-Generated Code
+Hold AI-written code to the same rules, requirements, and review bar as everything else you ship.
+Resources
+Book a Demo
+Start Trial
+Book a Demo
+Start Trial
+Explore
+Learning
+Webinars, tutorials and interviews
+Docs
+Get started with Qodo
+Blog
+Tech content and product updates
+AI Code Review Benchmark
+Measuring issue finding in PR reviews
+The Agentic Review Podcast
+Code Quality & AI Development
+Community
+Open Source
+Free for open source projects
+Events & Webinars
+Join us wherever you are
+Super Qodoer
+Qodo Ambassador Program
+Company
+About
+Our mission, team and investors
+Careers
+Become part of the team
+Contact
+We love hearing from you
+Pricing
+Enterprise
+Log in
+Log in
+Book a Demo
+Start Trial
+32.7K
+Blog
+Code Reviews
+Qodo Is Handing PR-Agent Over to the Community
+Qodo Is Handing PR-Agent Over to the Community
+Written by
+Dana Fine
+Written by
+Naor Peled
+Apr 23, 2026
+2 min read
+Table of Contents
+What Is PR-Agent?
+What’s Changing
+Why This Makes Sense
+Get Involved!
+Today, we’re making three announcements about the future of PR Agent, the open-source AI code review tool originally created at Qodo:
+The project is moving to a new, community-owned GitHub organization
+–
+The-PR-Agent
+.
+The project’s license is returning to the Apache 2.0 license
+– the same permissive license the project launched with.
+The project established a new governance committee
+with an external maintainer to lead the project’s development going forward.
+Let’s talk about what this means and why we’re doing it.
+What Is PR-Agent?
+For those unfamiliar, PR Agent is an AI-powered code review tool that automatically reviews pull requests, helping developers catch issues, improve code quality, and speed up feedback cycles.
+What makes it different from most AI coding tools is that it’s fully self-hostable. Teams can run it inside their own infrastructure, customize it to fit their workflow, and maintain full control over their data without building everything from scratch.
+What’s Changing
+Here’s what the transition looks like in practice:
+New home.
+The repository is moving from qodo-ai/pr-agent to the
+The-PR-Agent
+organization on GitHub, a community-owned org independent of Qodo.
+Back to Apache 2.0.
+The project originally launched under the Apache 2.0 license in 2023. It was later changed to AGPL v3. As part of this transition, we’re returning to Apache 2.0, a permissive license that gives teams the freedom to use, modify, and distribute the tool without restrictive conditions.
+External maintainers.
+Naor Peled, an experienced open-source maintainer known for maintaining several projects, including TypeORM, has stepped in as the first external maintainer of PR Agent. Naor also joined Qodo’s Super Qodoers ambassador program, helping bridge the gap between the company and the broader developer community. Ofir Friedman, who has been contributing to the project from within Qodo, continues as part of the core maintenance team. More community maintainers will be announced soon.
+Governance committee.
+Naor Peled, Ofir Friedman, and Dana Fine are forming a governance committee to guide the project’s direction. Long-term, the committee is exploring the possibility of moving the project into an external foundation, but right now, the focus is on building the right committee and establishing transparent decision-making processes.
+Improved infrastructure.
+The release pipeline is being rebuilt to make it easier for the community to maintain, contribute to, and ship new versions of PR Agent.
+Why This Makes Sense
+Qodo’s focus is on continuing to build and expand its enterprise-grade AI
+code review
+and governance platform for engineering teams, and that’s where our focus and investment needs to be moving forward.. If you haven’t tried it yet, check out Qodo, and if you maintain an open-source project, our free-for-OSS program has you covered.
+PR Agent as a community-led open-source project that had a shared origin but has not kept pace with the Qodo platform. Community ownership means PR Agent gets dedicated maintainers focused on the open-source use case: people who can move fast, respond to contributor needs, and shape the tool based on the needs of real-world open source users.
+We believe the best open-source projects are the ones shaped by the people who use them. This transition is our way of ensuring that the PR Agent can grow independently.
+Get Involved!
+PR Agent is entering a new chapter, and we’d love for you to be part of it.
+Whether you’re interested in AI-powered code review, open-source developer tools, or helping shape the future of AI in development workflows – come contribute.
+Check out the project on GitHub:
+The-PR-Agent
+More maintainers will be announced soon. This is just the beginning.
+About the author
+Dana Fine
+Global Community & Open Source Manager
+Dana Fine is a natural connector who believes that strong communities are the heartbeat of great tech. As Community Manager at Qodo, she brings her energy, empathy, and years of experience leading developer communities, building programs, and creating content that speaks developers’ language.
+Get started with Qodo for AI Code Review
+Start trial
+Share this post
+AI Code Review
+Academy
+From AI code review concept to running a POC and implementation
+Explore Academy
+More from our blog
+Check out our musings on generative AI, code integrity, and other geeky stuff:
+CASE STUDY
+3 min read
+How adMarketplace Cut Pull Request Review Time by More Than 70% with Qodo
+Nastasha Casale
+Dec 14.2026
+CODE REVIEWS
+3 min read
+How to prove that AI code review missed a bug.
+Nnenna Ndukwe
+Dec 10.2026
+CODE REVIEWS
+7 min read
+How Much Should a Code Reviewer Say? Qodo on GitHub’s ReviewBench
+Uzi Smadja
+Dec 08.2026
+Browse all posts
+Qodo is an
+AI code review
+platform that brings automated, context-aware review into your pull requests, coding agents, CLI, and Git workflows. It’s built for complex codebases, with context across multi-repos, to surface critical issues early, enforce standards, shorten feedback cycles, and ship better code faster. In Qodo, AI code review, code quality, and SDLC governance come together in one platform for teams that care as much about
+how code is reviewed
+as how fast it ships.
+Products
+Git Integration
+Product updates
+Report Issues
+Resources
+Blog
+Docs
+Events
+Media Kit
+Qodo Trust Center
+Learn
+Code Review Academy
+AI For Coding
+Qodo & Google Cloud
+Glossary
+About
+Pricing
+Our Mission
+Meet The Team
+Careers
+Backed By
+Data Privacy And Security
+We support all major programming languages
+Available now on
+@ 2026 Qodo. All Rights Reserved.
+Qodo is a registered trademark of CodiumAI Inc. in the United States.
+Terms of Use
+Privacy Policy
+Data Processing Addendum

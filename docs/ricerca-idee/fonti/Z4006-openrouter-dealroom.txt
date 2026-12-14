@@ -1,0 +1,136 @@
+URL: https://dealroom.co/news/129679-openrouter-raises-113m-series-b-hits-1-3b-valuation/
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+OpenRouter raises $113M Series B, hits $1.3B valuation | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+OpenRouter raises $113M Series B, hits $1.3B valuation
+Fundraise
+May 26, 2026, 15:03 UTC
+OpenRouter raises $113M Series B, hits $1.3B valuation
+What's the deal?
+OpenRouter, a three-year-old Silicon Valley startup that operates a marketplace for AI models, has raised $113M in a Series B led by CapitalG, Alphabet's investment arm. The round values the company at roughly $1.3B — more than double its previous valuation — making it a unicorn.
+OpenRouter offers a single API through which developers can access more than 400 AI models from OpenAI, Anthropic, Google, DeepSeek, Tencent, and others. CEO Alex Atallah likens the company to Stripe: one access point for many providers. The key differentiator from cloud giants like Amazon or Microsoft is neutrality — OpenRouter doesn't prioritise its own models.
+Why now?
+AI costs are spiralling. Companies deploying AI agents that autonomously complete tasks are burning through enormous volumes of tokens. Atallah warns that unchecked AI use can become "an infinite cost centre."
+Uber's chief technology officer recently revealed the company had exhausted its entire 2026 AI budget just months into the year. Experiences like that are pushing enterprises to route queries more intelligently — exactly what OpenRouter's "Auto Exacto" feature does, directing each request to the most efficient provider based on latency, cost, and quality.
+The growth numbers reflect this demand. OpenRouter now processes 25 trillion tokens per week, up fivefold from six months ago. Its annualised revenue rate has reportedly surpassed $50M, also a fivefold jump since October 2025.
+What could go wrong?
+OpenRouter's neutral-broker model depends on staying independent in a market where its biggest suppliers — and now its lead investor's parent company — compete fiercely. CapitalG is an Alphabet fund; Google is both an AI model provider on the platform and a cloud infrastructure rival. That dynamic could complicate trust with other model makers over time.
+Open-source models from China, particularly DeepSeek and Tencent, recently topped OpenRouter's usage charts ahead of Anthropic's Claude 4.7 Opus. If geopolitical tensions lead to restrictions on Chinese AI, a significant share of the platform's traffic could be at risk.
+The signal:
+OpenRouter's rise reflects a broader shift: enterprises no longer want to bet on a single AI provider. As the model landscape fragments — with hundreds of options varying in cost, speed, and capability — routing infrastructure becomes essential plumbing.
+The platform's real-time usage data also serves as a barometer for the AI industry, revealing which models companies actually deploy at scale. That Chinese open-source models are outpacing premium US alternatives in usage is a striking indicator of how fast the global AI power balance is shifting.
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+Key deal info
+Type
+Series B
+Amount
+$113M
+OpenRouter
+Company
+→
+AI
+→
+Funding, companies and investors in this sector.
+Go deeper
+Stripe buys OpenRouter for $7.5B
+Four charts on Stripe’s OpenRouter acquisition, reported at about $7.5B: the valuation history from founding…
+Inference Engineering Market Map
+How a new industry is being spawned by the rise of open models and agentic systems. Inference is now two-thir…
+AI Tech Stack: Model Serving & Compute Landscape 2026
+A live map of the companies running models in production, the serving, inference and compute layer of the sta…
+Deal multiples
+→
+EV/revenue on comparable rounds, by sector, region and year.
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+8h ago
+Chart of the day: Revolut is 21% of Index Ventures’ $22.9B in estimated holdings
+7h ago
+Google halts work with Mercor, a top customer of the $20B data labeler
+2h ago
+Hillhouse pulls in $2.5B first close, far below $7B cap
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

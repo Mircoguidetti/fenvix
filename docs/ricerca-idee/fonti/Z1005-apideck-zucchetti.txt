@@ -1,0 +1,50 @@
+URL: https://www.apideck.com/accounting-software/zucchetti.md
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+title: "Zucchetti integration"
+description: "One of the top Italian accounting and ERP vendors"
+url: "https://www.apideck.com/accounting-software/zucchetti"
+section: "Accounting software"
+status: "On our radar"
+updated: "2026-12-14T13:54:51.607Z"
+tags: ["Accounting"]
+---
+# Zucchetti integration
+One of the top Italian accounting and ERP vendors
+- Status: On our radar
+- Also known as: software contabilità
+- Countries: Italy
+- Unified API: [Accounting](https://www.apideck.com/accounting-api)
+- HTML page: https://www.apideck.com/accounting-software/zucchetti
+## Other supported accounting platforms
+- [SAP Business One](https://www.apideck.com/integrations/sap-business-one)
+- [Exact Online](https://www.apideck.com/integrations/exact-online)
+- [FreeAgent](https://www.apideck.com/integrations/freeagent)
+- [Twinfield](https://www.apideck.com/integrations/twinfield)
+- [Fortnox](https://www.apideck.com/integrations/fortnox)
+- [Visma eAccounting](https://www.apideck.com/integrations/visma-eaccounting)
+- [MRI Software](https://www.apideck.com/integrations/mrisoftware)
+- [SnelStart](https://www.apideck.com/integrations/snelstart)
+- [Pennylane](https://www.apideck.com/integrations/pennylane)
+- [Digits](https://www.apideck.com/integrations/digits)
+- [Sage Intacct](https://www.apideck.com/integrations/sage-intacct)
+- [Yuki](https://www.apideck.com/integrations/yuki)
+## Related accounting software
+- [Danea Easyfatt](https://www.apideck.com/accounting-software/danea-easyfatt)
+- [Fatture in Cloud](https://www.apideck.com/accounting-software/fatture-in-cloud)
+- [Sage X3](https://www.apideck.com/accounting-software/sage-x3)
+- [TeamSystem](https://www.apideck.com/accounting-software/teamsystem)
+- [Wolters Kluwer Tax Italy](https://www.apideck.com/accounting-software/wolters-kluwer-tax-italy)
+- [1C](https://www.apideck.com/accounting-software/1c)
+## Related articles
+- [Claude QuickBooks plugin: AI writes to the general ledger](https://www.apideck.com/blog/quickbooks-in-claude)
+- [Custom Field Mapping Across Accounting APIs: QuickBooks, NetSuite, Xero and Sage](https://www.apideck.com/blog/custom-field-mapping-accounting-apis)
+- [Hospitality payments: payout models and the ledger](https://www.apideck.com/blog/hospitality-payments-payout-models)
+- [How to Evaluate ERP Integration Platforms for Fintech and SaaS](https://www.apideck.com/blog/erp-integration-platform-evaluation)
+- [Secure Accounting API Integration: What Apideck Stores, Logs and Lets You Control](https://www.apideck.com/blog/secure-accounting-api-integration-with-apideck)
+- [Tripletex API Integration: How to Connect to Nordic Accounting Systems With One API](https://www.apideck.com/blog/tripletex-api-nordic-accounting-integration)
+- [Visa CEDP: the Level 3 data you need is on the invoice](https://www.apideck.com/blog/visa-cedp-level-3-data)
+- [When platform lenders should ask for the merchant's books](https://www.apideck.com/blog/merchant-financing-beyond-payment-data)
+- [ChatGPT for Accounting: which ledgers connect](https://www.apideck.com/blog/chatgpt-for-accounting)

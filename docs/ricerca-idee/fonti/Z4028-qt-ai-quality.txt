@@ -1,0 +1,241 @@
+URL: https://www.qt.io/software-insights/ai-writes-the-code.-who-guarantees-the-quality
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+AI Writes the Code. Who Guarantees the Quality?
+Skip to main content
+Contact Us
+Login
+English
+English
+中文
+Development
+QT DEVELOPMENT FRAMEWORK & TOOLS
+Qt Framework
+Cross-Platform Software Libraries and APIs
+Qt for MCUs
+Powerful UIs on Microcontrollers
+Development Tools
+Agentic Development and IDE Support
+Qt Creator IDE
+Qt Development IDE
+IAR EMBEDDED DEVELOPMENT & TOOLS
+IAR Platform
+All Tools Part of the IAR Platform
+IAR Workbench
+Complete C/C++ Toolchain
+IAR Build Tools
+Automated CI/CD Builds
+C-STAT
+Static Code Analysis
+C-RUN
+Runtime Error Detection
+IAR Debug Probes
+High-Speed Debugging and Trace for Real-Time Analysis
+IAR VS Code Extensions
+IAR’s Build and Debugging Tools Within VS Code
+IAR Visual State
+State Machine Modeling with Automated Code Generation
+ALL QT GROUP PRODUCTS
+View Products
+Software Quality
+PRODUCTS
+Squish
+GUI Test Automation
+Coco
+Code Coverage Analysis
+Test Center
+Test Results Management and Analysis
+Axivion Static Code Analysis
+Certified Static Code Analysis
+Axivion Architecture Verification
+Software Architecture Analysis
+Axivion for CUDA
+Automated Safety Compliance for NVIDIA CUDA Code
+ALL QT GROUP PRODUCTS
+View Products
+Design
+PRODUCTS
+Clate
+NEW
+UX Design Tool with AI Assistant
+Figma to Qt
+Bring Figma Designs to Device
+Qt Design Studio
+3D User Interfaces
+ALL QT GROUP PRODUCTS
+View Products
+Solutions
+INDUSTRIES
+Automotive
+Solutions for Software-Defined Vehicles
+Aerospace & Defense
+Mission-Critical System HMIs
+Industrial Vehicles
+Heavy-Duty Equipment Software
+Micro-Mobility
+Solutions for Lightweight Vehicles
+Consumer Electronics
+Cross-Platform IoT Apps
+Industrial Automation
+HMI and SCADA Solutions
+MedTech
+Solutions for Medical Software
+REGULATIONS & STANDARDS
+The EU Cyber Resilience Act (CRA)
+EU Cybersecurity for Products
+Quality Standards
+Safety, Security, Compliance
+Accessibility
+Accessibility in Software Development
+Help & Resources
+GET HELP
+Contact Us
+Reach Our Expert Team
+Customer Portal
+Manage Accounts and Licenses
+Support
+Technical Project Assistance
+Professional Services
+Tailored Consulting for Teams
+Partners
+Certified Hardware and Software Partners
+RESOURCES
+Software Insights
+Strategic Insights for Software Leaders
+Blog
+Product News, Updates, Expert Tips
+Resource Center
+eBooks, Webinars, and More
+Success Stories
+Real-World Results, Every Stage
+Documentation
+Guides, APIs, Getting Started
+Forum
+Join the Global Community
+Live Events & Webinars
+Upcoming Events and Sessions
+Learning Hub
+Contact Us
+Login to Qt Account
+English
+English
+中文
+Back
+to main menu
+Learning Hub
+Price. Buy.
+Download. Try.
+Software Insights
+Develop
+Quality
+Design
+Industries
+Search Results
+Load More
+In this article
+Qt.io
+Software Insights
+AI Writes the Code. Who Guarantees the Quality?
+AI Writes the Code. Who Guarantees the Quality?
+By
+Rafael Taubinger
+Published On
+Jun 22, 2026
+Read Time
+6 mins
+Speed is Not the Constraint. Evidence is.
+AI coding assistants have changed what a single developer can output in a morning. Code that once took hours to sketch out gets generated in seconds. For exploratory work and rapid prototyping, the productivity gains are real.
+But in regulated embedded development, automotive software under ISO 26262, medical devices under IEC 62304, industrial control systems under IEC 61508, speed was never the bottleneck. Evidence is. Not evidence that the code runs, but evidence that it was produced under defined practices, checked against the right standards, and traceable from requirement to test.
+This is the uncomfortable truth about AI assistance as typically deployed: it accelerates the part of the curve that was never the problem, writing code while adding pressure to the part that was already expensive: verification, validation, and compliance attestation.
+AI Generates Code. It Doesn’t Generate Compliance.
+Modern AI tools are genuinely capable. They can suggest implementations, complete functions, and generate test skeletons. When you ask for an RPM calculation in C, you’ll get something syntactically correct and often logically sound.
+What that output won’t carry is compliance.
+A simple AI-generated function may look fine on first read. A static analyzer enforcing MISRA C 2012 Rule 10.3 will flag the implicit type conversion as a defect, one that must be resolved before the code can be traced to a verified requirement.
+This pattern repeats across every standard that embedded teams work to:
+MISRA C/C++:
+The baseline for safety-critical C and C++ development. Restricting the language to a well-defined subset minimizes the risk of undefined behavior, non-negotiable in automotive, industrial, and medical domains. As AI tools generate more C and C++ output, MISRA compliance becomes a critical gate on everything that enters the codebase.
+CERT C/C++:
+Focuses on preventing coding patterns that attackers exploit. Where MISRA targets safety, CERT C/C++ targets security, two concerns that increasingly overlap in connected embedded systems.
+CWE:
+A catalog of software weaknesses that recur across codebases. For teams reviewing AI-generated code, CWE provides a structured vocabulary for identifying vulnerabilities a model may unknowingly reproduce from training data, because models learn from all of it, compliant and non-compliant alike.
+None of these standards is enforced by the model. That’s the developer’s responsibility, supported by the right toolchain.
+The Verification Bottleneck
+Verification and validation already consume 40% or more of R&D spend in safety-critical programs. That’s not inefficiency, it’s the cost of building the evidence chain that regulators and certification bodies require.
+What happens when AI accelerates authoring but leaves the evidence chain unchanged? More code flows into the verification pipeline. The bottleneck widens. The senior safety engineer reviews a larger trace matrix. The release gate doesn’t move.
+AI tools attack the part of the development curve that was never the constraint. The constraint was always the back half: static analysis, dynamic testing, coverage measurement, traceability, and sign-off. Accelerating authoring without addressing that back half is not a productivity improvement for a team shipping certified firmware. It's upstream pressure on an already strained process.
+Where Quality Actually Lives
+Closing the gap means bringing static analysis, dynamic analysis, and coverage measurement into the development loop, not as a downstream audit, but as a continuous inline activity. The right workflow doesn’t separate code generation from compliance checking; it integrates both.
+Static analysis inline with the build
+C-STAT, part of the IAR toolchain, flags MISRA C, MISRA C++, CERT C, and CWE violations at the point of code entry, before the code reaches a review board or a certification audit. AI suggests, the developer reviews, C-STAT verifies.
+Image: C-STAT analysis report showing violations across MISRA C 2012 and CERT C checks on a real embedded project
+Dynamic analysis in the debug session
+C-RUN instruments the code during the debug session and detects memory leaks, bounds violations, integer overflow, and unhandled switch cases, defects that static analysis can’t always catch because they depend on execution state. In an AI-assisted workflow, where generated code may be structurally sound but behaviourally surprising, runtime instrumentation is not optional.
+Image:  C-RUN runtime checking heap errors and bounds violations at debug time
+The Model Suggests. The Developer Judges.
+None of this is an argument against AI. The productivity gains are real. In embedded software, where skilled developers are scarce and project complexity is growing, any tool that accelerates authoring has genuine value.
+But in an AI-assisted workflow, the developer’s role shifts from code author to quality curator. The craft doesn’t disappear, it reorients. Instead of writing every function from scratch, the developer evaluates AI suggestions against domain knowledge, runs them through the analysis tools, and makes the judgment calls no model can make: whether the logic aligns with the safety intent, whether the test suite covers the right scenarios, whether the architecture remains coherent.
+That judgment layer is what turns generated code into attested code. Attested code is what regulated industries require.
+CI/CD: Automating the Evidence
+Inline tooling catches issues at the workstation. But in a team environment, workstation-level checks alone aren’t enough. The pipeline is the enforcement point — where every commit is automatically tested against the standards the organization has committed to, regardless of how the code was produced.
+When one developer session can produce more code than a previous week’s output, manually triggering quality checks stops scaling. The checks must run automatically, on every push.
+IAR Build Tools provides the same compiler, linker, and toolchain used in IAR Embedded Workbench, packaged for headless execution in CI. Whether the pipeline runs on Jenkins, GitHub Actions, or Azure DevOps, the build in CI is identical to the build on the developer’s machine. ISO 26262 and IEC 62304 both require that the tool configuration used to produce release artifacts be documented and reproducible. IAR Build Tools makes that demonstrable.
+C-STAT runs headlessly in CI. Violations are reported as build output. Coverage trends are tracked over time. Architectural drift is visible immediately. The compliance evidence doesn’t need to be assembled at release, it accumulates throughout the project.
+The Platform Underneath it All
+The tools above multiply in value when they sit inside a governed development platform, one where builds are reproducible, tool qualification is documented, and the evidence chain from source to certification artifact can be reconstructed.
+The IAR Platform is designed around this requirement. Tool qualification support covers ISO 26262 (TÜV SÜD-certified), IEC 61508, and IEC 62304. C-STAT and C-RUN integrate directly into that environment, meaning compliance checks run in the same context as the build.
+That is the difference between a productivity story and a compliance story. Not the AI. The platform and the toolchain it sit on.
+AI writes the code. The toolchain earns the certificate. IAR gives you both.
+What's Next?
+If you want to see how the IAR Platform holds up in practice, the
+interactive demo
+walks through compliance with safety-certified compilers, code analysis, and CI/CD integration.
+For a deeper look at how a safety-certified toolchain applies in automotive development, watch the on-demand webinar  "
+Escaping the 100 M-line Trap
+", practical demo included.
+Or if your domain is industrial automation, "
+Breaking the Smart Industry Bottleneck
+" covers how an IEC 61508-certified foundation removes the verification overhead that slows Smart Industry initiatives.
+Sign Up for Updates
+IAR Embedded Development Tools
+Explore now
+Related Articles
+The AI Fixed My Bugs. I Learned Nothing.
+Read Article
+How to Use AI Agents for Embedded Development with IAR Tools
+Read Article
+The FACE® Consortium opens to NATO, Japan, and South Korea: Implications for HMI Development
+Read Article
+Contact Us
+Qt Group
+Our Story
+Brand
+News
+Careers
+Investors
+Products
+Licensing
+License Agreement
+Open Source
+Plans and pricing
+Download
+FAQ
+Learn Qt
+For Learners
+For Students and Teachers
+Qt Documentation
+Qt Forum
+Support & Services
+Professional Services
+Support Services
+Partners
+Qt Group Offices
+Contact Us
+© 2026 The Qt Company
+Legal Notice
+Privacy and Cookie Policy
+Terms & Conditions
+Trust Center
+Cookie Settings
+Email Preferences
+Qt Group includes The Qt Company Oy and its global subsidiaries and affiliates.

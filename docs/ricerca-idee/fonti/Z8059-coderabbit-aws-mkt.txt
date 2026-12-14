@@ -1,0 +1,123 @@
+URL: https://coderabbit.ai/blog/coderabbit-now-available-on-aws-marketplace
+Scaricata: 2026-12-14 14:26 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CodeRabbit Now Available on AWS Marketplace
+Skip to content
+Introducing the v2 review harness and usage-based pricing.
+Read the blog
+:
+Introducing the v2 review harness and usage-based pricing.
+Product
+Customers
+Pricing
+Resources
+Contact Us
+Log In
+Get a free trial
+CodeRabbit now available on AWS Marketplace
+Sahil Mohan Bansal
+December 17, 2024
+•
+3
+min read
+From December 7, 2026, new CodeRabbit customers pay per review, not per seat. If you’re already a customer, nothing is changing for you. Your CodeRabbit pricing plan and billing cycle remain the same.
+See pricing
+.
+The CodeRabbit team is excited to announce that we are now available on
+AWS Marketplace
+!
+Enterprise customers looking to implement AI code reviews in order to ship higher-quality code in less time can now leverage their existing spend commitments with AWS to pay for CodeRabbit. This allows customers to more rapidly adopt AI to power their code reviews without having to go through lengthy budgetary approvals. Customers can use their spend commitments with AWS to pay for CodeRabbit in just a few clicks.
+Here are the key details:
+CodeRabbit Enterprise
+plan is supported on AWS Marketplace.
+Customers get CodeRabbit’s self-hosted container image that they can host in their own AWS EKS or ECS environments.
+The total purchase amount via AWS Marketplace is eligible to be counted toward customers’ spend commitments with AWS.
+The minimum developer seat count for an AWS Marketplace purchase is 500 seats.
+24/7 support and dedicated onboarding engineering support are included with all Marketplace purchases.
+Reach out to the CodeRabbit sales team (
+sales@coderabbit.ai
+) for discounted pricing for bulk purchases in the form of an AWS Marketplace private offer with more attractive pricing that meets your needs.
+This is a significant step forward in helping enterprise customers deal with the challenges of the ever-increasing quantity of code being generated using the power of AI, while the code review process remains largely manual.
+With the rapid adoption of tools such as GitHub Copilot, the code generation process has been augmented with AI. Enterprises who want to ship features rapidly, at scale, need to also augment their manual code review process with automated AI code reviews. Here is how CodeRabbit can help such customers:
+Merge PRs 2x–4x faster:
+AI automates the first pass of your code review cycle and finds any bugs or errors in the code much faster than manual reviews, allowing you to merge your pull requests (PRs) 2x to 4x faster and ship more features with the same team size.
+Catch 90%+ of bugs and errors:
+Prevent a critical error from reaching production. Manual reviews can be error-prone and sometimes miss a critical error that can be very expensive to fix in production. With the power of AI code reviews, you will always stay on top of any critical errors and catch them during the code review cycle before they impact any customers.
+Improve code quality:
+AI code reviews improve over time the more you use them. This raises the floor of your development team by having an expert in all languages always available that you can leverage directly in your existing Git platform.
+Maintain data privacy:
+Keep your code reviews and analysis in your own private infrastructure. Run CodeRabbit’s container image in your self-hosted environment for complete control over data privacy and ensure compliance with your security policies.
+Thousands of customers have already adopted CodeRabbit to improve their code review process using AI. You can read what they are saying on
+our website
+.
+Ready to implement AI Code Reviews in your software development lifecycle? Reach out to
+sales@coderabbit.ai
+and we would love to get you going with AI Code Reviews.
+P.S.—Yes, support for GCP and Azure Marketplaces is coming very soon too!
+About the author
+Sahil Mohan Bansal
+More articles
+Share
+Catch the latest, right in your inbox.
+Subscribe
+Add us to your feed.
+Keep reading
+GPT-6.3 Astra for code review: Should you switch?
+See how GPT-6.3 Astra handled code review, with recall, precision, comment counts, and timing from our evaluations.
+Introducing the CodeRabbit v2 review harness and usage-based pricing
+A new review harness with deeper code reviews that catches 70% more cross-file bugs and delivers 16% higher relative recall for major issues. Usage-based pricing removes rate limits so you can ship faster.
+AI coding agents are changing the economics of code review
+In a working paper based on data from 655 firms, Harvard researchers estimated that teams opened 35.7% more pull requests per worker twelve months after adopting coding agents, while the time from submission to merge increased by an estimated 1.99 days.
+Get
+Started in
+2 clicks.
+Try it for free
+English
+Product
+CodeRabbit Review
+CodeRabbit Triage
+CodeRabbit Explain
+CodeRabbit Secure
+CodeRabbit Verify
+CodeRabbit Agent
+Explore
+Pricing
+Enterprise
+Customers
+Contact Sales
+Resources
+Blog
+Docs
+Changelog
+Case Studies
+Events & Webinars
+Reports & Guides
+Company
+About Us
+Careers
+Newsroom
+Brand Guidelines
+Press Kit
+Partnerships
+Startup Program
+Open Source
+Trust & support
+Trust Center
+Vulnerability Disclosure
+System Status
+Support
+FAQ
+Sign up for our newsletter
+Subscribe
+By
+signing up
+you agree to our
+Terms of Use
+and authorize CodeRabbit to provide occasional updates about products and solutions. You understand that you can opt out at any time and that your data will be handled in accordance with
+CodeRabbit Privacy Policy
+Legal
+Privacy Policy
+DPA
+Accessibility
+CodeRabbit Inc. © 2026

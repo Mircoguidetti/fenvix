@@ -1,0 +1,163 @@
+URL: https://techcrunch.com/?p=2799546
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Chift lets SaaS companies integrate with dozens of financial tools with a unified API | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+Chift
+Fintech
+Chift lets SaaS companies integrate with dozens of financial tools with a unified API
+Romain Dillet
+12:00 AM PDT · June 25, 2024
+Pennylane, Qonto, Agicap, Pleo and Mollie have one thing in common. They all use
+Chift
+in one way or another to manage integrations with other services. And this relatively young Belgium-based startup just raised a €2.3 million seed round ($2.5 million at today’s exchange rate).
+Many fintech startups rely on integrations to make their product work with their customers’ financial stack. They often end up building countless connectors and partner integrations to keep financial information consistent across several products. As their integration ecosystem grows, they sometimes rely on an iPaaS provider (integration platform-as-a-service).
+Chift essentially acts as a third-party integration expert. It works a bit like
+Codat
+in the U.K. and
+Merge
+in the U.S. Instead of building connectors one by one, Chift offers a set of unified APIs that are compatible with the most popular financial tools out there.
+For instance, Chift has developed an accounting API that is compatible with French accounting software from Sage, Cegid and Pennylane. The company has also developed integrations around invoicing tools, e-commerce platforms and point-of-sales software.
+Chift has decided to focus on financial tools first. “We’re integrating with tools that generate financial data,” co-founder and CEO Gauthier Henroz told TechCrunch.
+Unlike other industries, the fintech market is still relatively fragmented — each European country has its own accounting or invoicing platforms. But it can be useful to be able to access financial data from any SaaS product.
+As more companies start relying on Chift, the startup can add more connectors. All of Chift’s clients can benefit from these new integrations. As an added benefit for Chift, it creates a barrier to entry to newcomers.
+“In Europe, that’s where all the complexity lies. Things are going to be different in every country, particularly for accounting, points of sales and invoicing tools,” Henroz said.
+“We help our customers, who then upsell or open up new markets. There’s very little churn because you’re integrated, you’re connected, you connect them to others and you create new opportunities for them,” he added later in the conversation.
+Developing an integration isn’t a one-off project either. Companies release updates to their APIs, which can lead to failures. Chift is in charge of maintaining these integrations. SaaS companies can focus on their core product instead of those integrations.
+Investors in the seed round include
+Entourage
+(Pieterjan Bouten’s fund),
+Shapers
+(Philippe Teixeira da Mota’s fund), Seeder Fund and several business angels. “Our goal is to become the European leader,” Henroz said.
+Topics
+Chift
+,
+Europe
+,
+Exclusive
+,
+Fintech
+,
+Startups
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Romain Dillet
+Senior Reporter
+Romain Dillet was a Senior Reporter at TechCrunch until April 2025.
+He has written over 3,500 articles on technology and tech startups and has established himself as an influential voice on the European tech scene. He has a deep background in startups, AI, fintech, privacy, security, blockchain, mobile, social and media.
+With thirteen years of experience at TechCrunch, he’s one of the familiar faces of the tech publication that obsessively covers Silicon Valley and the tech industry — his career started at TechCrunch when he was 21. Based in Paris, many people in the tech ecosystem consider him as the most knowledgeable tech journalist in town.
+Romain likes to spot important startups before anyone else. He was the first person to cover Revolut, Alan and N26. He has written scoops on large acquisitions from Apple, Microsoft and Snap.
+When he’s not writing, Romain is also a developer — he understands how the tech behind the tech works. He also has a deep historical knowledge of the computer industry for the past 50 years. He knows how to connect the dots between innovations and the effect on the fabric of our society.
+Romain graduated from Emlyon Business School, a leading French business school specialized in entrepreneurship. He has helped several non-profit organizations, such as StartHer, an organization that promotes education and empowerment of women in technology, and Techfugees, an organization that empowers displaced people with technology.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses
+Jagmeet Singh
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

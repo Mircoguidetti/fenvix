@@ -1,0 +1,153 @@
+URL: https://techcrunch.com/2025/11/24/momentic-raises-15m-to-automate-software-testing
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Momentic raises $15M to automate software testing | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+Momentic
+AI
+Momentic raises $15M to automate software testing
+Russell Brandom
+6:00 AM PST · November 24, 2025
+Product demos get all the attention, but software development more often involves things like debugging, quality assurance, and testing. It’s the dull but critical work that keeps software running the way it should, and as developers look to automate more of their workloads, it’s increasingly being done by AI.
+On Monday, the AI testing startup
+Momentic
+said it had raised $15 million in a Series A round led by Standard Capital, with participation from Dropbox Ventures. Existing investors at Y Combinator, FCVC, Transpose Platform, and Karman Ventures also participated in the round. The new funding builds on a $3.7 million seed round, which the company
+announced in March
+.
+Momentic makes tools for software testing and verification, a niche currently occupied by open source frameworks like Playwright and Selenium. Those tools offer complex, fine-grained controls, but Momentic is counting on AI to make the process simple and effective.
+“We help our customers make sure their product works,” co-founder Wei-Wei Wu said. “They can describe their critical user flows in plain English and our AI will automate it.”
+Wu and his co-founder Jeff An both have backgrounds in developer tooling at companies like Qualtrics and WeWork. (Wu is particularly proud of his contributions to the open source Node.js.)
+The biggest constant for all those companies, as Wu saw it, was the problem of verifying code. “Testing has been the biggest pain point for every team I’ve ever worked with,” Wu told TechCrunch.
+Momentic’s AI-driven approach has already won over a number of clients. The company currently boasts 2,600 users across its customer base, which includes companies like Notion, Xero, Bilt, Webflow, and Retool. Wu was coy about revenue and profitability figures, but says the product has shown enough growth to convince investors.
+Notably, automating tests makes them much easier to perform at scale, and has the potential to drive up the total volume to levels that would previously have been impossible. Wu estimates that, in the last month, the company automated more than 200 million test steps.
+The company’s biggest competitor may be the foundation models themselves. Both
+OpenAI
+and
+Anthropic
+offer tutorials on agentic testing, building on their models’ growing computer use capabilities. As those models grow more sophisticated, the opportunity for enterprise SaaS companies like Momentic could narrow.
+For now, Wu is focused on fleshing out his product with the new funding. The company launched support for mobile environments in August, and is hoping to build more sophisticated test-case management once it has a few more engineers on board.
+As Wu sees it, the rise of automated coding will produce a lot of new apps — and a lot more demand for products like his. “All of these apps need testing,” he said. “They care about quality, and we’re going to provide it for them.”
+Topics
+AI
+,
+Y Combinator
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Russell Brandom
+AI Editor
+Russell Brandom has been covering the tech industry since 2012, with a focus on platform policy and emerging technologies. He previously worked at The Verge and Rest of World, and has written for Wired, The Awl and MIT’s Technology Review.
+He can be reached at
+[email protected]
+or on Signal at 412-401-5489.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses
+Jagmeet Singh
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

@@ -1,0 +1,4 @@
+URL: https://www.dirittobancario.it/sites/default/files/allegati/catenacci_m._e_sanna_p._la_disciplina_degli_aisp_nelle_nuove_disposizioni_di_vigilanza_della_banca_ditalia_2019.pdf
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

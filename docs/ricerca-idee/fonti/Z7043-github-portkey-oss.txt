@@ -1,0 +1,5 @@
+URL: https://github.com/Portkey-AI/gateway/discussions/1576
+Scaricata: 2026-12-14 14:24 UTC
+HTTP: 403 application/json; charset=utf-8 
+---
+{"message":"This GitHub API path is not available: sessions are bound to their configured repositories. Use repository-scoped endpoints (repos/{owner}/{repo}/...).","documentation_url":"https://docs.anthropic.com/en/docs/claude-code/github-actions"}

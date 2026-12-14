@@ -1,0 +1,96 @@
+URL: https://www.eejournal.com/industry_news/parasoft-adds-new-genai-innovation-streamlines-compliance-and-bolsters-support-for-c-developers-of-safety-critical-security-focused-applications
+Scaricata: 2026-12-14 14:25 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Parasoft Adds New GenAI Innovation, Streamlines Compliance and Bolsters Support for C++ Developers of Safety-Critical, Security-Focused Applications – EEJournal
+Skip to content
+📧
+Subscribe to the EE Journal Daily Newsletter!
+Search
+Feature Articles
+Fish Fry
+Latest News
+Chalk Talks
+News
+Parasoft Adds New GenAI Innovation, Streamlines Compliance and Bolsters Support for C++ Developers of Safety-Critical, Security-Focused Applications
+March 4, 2025
+Machine Learning
+,
+Software
+,
+System Design
+New GenAI agent proposes code fixes directly within Microsoft’s VS Code editor
+Growing adoption of Parasoft’s C/C++ test CT designed for automation at scale
+Company experts reinforce commitment to innovations in AI, test automation, and continuous compliance during three embedded world Conference 2025 sessions
+Monrovia, Calif. – March 4, 2025 –
+Parasoft
+, a global leader in AI-automated software testing solutions, is showcasing its latest product innovations at
+embedded world Exhibition, booth 4-318,
+including new GenAI integration with Microsoft Visual Studio Code (VS Code) to optimize test automation of safety-critical applications while reducing development time, cost, and risk. Additionally, growing customer adoption of Parasoft C/C++test CT for continuous testing and compliance underscores the company’s ability to take software testing to the next level, empowering customers to meet rigorous industry, regulatory, and quality standards.
+“As embedded systems face ever-increasing demands for heightened safety, security, and efficiency, Parasoft continues to build on our legacy of AI-driven automation to ease development while elevating compliance,” said Igor Kirilenko, chief product officer, Parasoft. “Our integration through the GenAI agent inside VS Code, for example, offers developers assistance with fixing static analysis violations to produce better quality code.”
+Smarter, Faster Resolution of VS Code Violations
+The GenAI agent for VS Code gives C/C++ developers another layer of intelligence to expedite resolutions of code violations in VS Code, one of the world’s most popular integrated development environments (IDEs). Residing within Microsoft Copilot, the agent works with Parasoft’s static analysis tool to analyze software code for violations and then delivers in-depth problem explanations based on specific business requirements, industry best practices, and compliance standards, such as MISRA and CWE Top 25.
+In addition to pinpointing the violation and recommending rules-based resolutions, this latest Parasoft extension proposes automatic code corrections. All actions associated with this closed-loop workflow take place within the IDE, eliminating tedious and time-consuming intermediate steps and context switching. The results empower developers to build high-quality code at the source, while reducing development time by up to 30%. Available now, Parasoft’s new GenAI agent is being piloted by top customers, including a major automotive manufacturer and multinational semiconductor and telecommunications equipment company.
+Growing Traction for Parasoft C/C++test CT
+Since its introduction last year, C/C++test CT has been deployed by Parasoft customers to ensure continuous compliance with safety standards, such as ISO 26262 for automotive, DO-178C for aerospace, IEC 62304 for medical devices, EN 50128/EN 50716 for rail systems, and IEC 61508 for industrial automation and manufacturing applications. Designed for automation at scale, the platform helps safeguard critical applications, spanning autonomous driving, advanced driver assistance systems (ADAS), aerospace flight controls, military weapon systems, industrial robotics, rail systems, smart home devices, and telecommunications networks.
+As an international Tier 1 supplier to the automotive industry, JOYNEXT relies on Parasoft’s C/C++test CT to ensure continuous compliance for critical applications, including ADAS, intelligent cockpit, and smart connectivity. “Parasoft C/C++test CT outperformed the competition in a large code base encompassing both build and runtime processes,” said Jens Wagner, director, R&D, JOYNEXT. “The tool gives us the highest confidence in analyzing code coverage of our entire code base while the software licensing model offers the most flexibility.”
+According to Kenny Austin, chief customer officer at Parasoft, increased adoption of C/C++test CT reduces barriers for customers through seamless integration into diverse CI-based workflows. “Parasoft’s C/C++test CT is a real game-changer for customers in safety- and security-regulated industries as it empowers them to meet stringent industry standards, accelerate CI pipelines and optimize testing solutions,” he said.
+Overcoming Obstacles With Open-Source Framework Certification
+Parasoft also is lowering major barriers for developers of safety-critical applications by closing a crucial gap between open-source testing frameworks and certification requirements. In the coming months, Parasoft will share more insights on how to accelerate safety-critical software development through streamlined validation and qualification of the GoogleTest framework for seamless compliance with stringent industry standards.
+As part of Parasoft’s customer-focused commitment, company experts will share pragmatic advice during informative sessions at embedded world Conference 2025, including a timely talk on lowering GoogleTest barriers for compliance with industry standards. Sessions include:
+Ensuring Safety in AI/ML-Driven Embedded Systems
+.
+Session 5.5: AI Algorithms. Wednesday, March 12: 1:15-1:45 p.m.
+Presented by
+Ricardo Camacho, director, Software Safety & Security.
+Overcoming Challenges Deploying GoogleTest Unit Test Frameworks for C/C++ Embedded Software Compliance
+. Session 5.15: Test Automation. Wednesday, March 12, 3-3:30 p.m.
+Presented by
+Miroslaw Zielinski, director, Product Management.
+Accelerating Coding Standards Compliance Using AI-Augmented Static Analysis.
+Session 5.9: How to Leverage AI for Development. Thursday, March 13, 3:30-4 p.m.
+Presented by
+Arthur Hicken, chief evangelist.
+About Parasoft
+Parasoft helps organizations continuously deliver high-quality software with its AI-powered software testing platform and automated test solutions. Supporting the embedded, enterprise, and IoT markets, Parasoft’s proven technologies reduce the time, effort, and cost of delivering secure, reliable, and compliant software by integrating everything from deep code analysis and unit testing to web UI and API testing, plus service virtualization and complete code coverage, into the delivery pipeline. Bringing all this together, Parasoft’s award-winning reporting and analytics dashboard provides a centralized view of quality, enabling organizations to deliver with confidence and succeed in today’s most strategic ecosystems and development initiatives — security, safety-critical, Agile, DevOps, and continuous testing.
+Share
+Comments
+Leave a Reply
+Cancel reply
+You must be
+logged in
+to post a comment.
+Featured Chalk Talk
+Introducing the NXP i.MX 95-Digi ConnectCore 95 Edge AI and Compute Solution
+Sponsored by NXP Semiconductors & Digi
+Click here for more information about the Digi ConnectCore 95 Development Kit
+More News
+Micron First to Ship Automotive-Grade LPDDR6, Accelerating AI at the Intelligent Edge
+December 10, 2026 High-bandwidth, power-efficient memory unlocks the real-time intelligence needed for physical AI from autonomous vehicles to humanoid robotsBOISE,…
+NSF launches Quantum+X Grand Research Challenge, a $33M national competition to put quantum computing to work
+The U.S. National Science Foundation today launched the Quantum+X Grand Research Challenge, a three-year, $33 million national prize competition designed…
+SIM9650W: From Connectivity to Intelligence
+In the rapidly evolving landscape of the Internet of Things (IoT), the demand for localized intelligence and high-speed connectivity has…
+Subscribe to the EE Journal Daily Newsletter
+Newsletter
+Subscribe
+Facebook
+YouTube
+LinkedIn
+Bluesky
+Mastodon
+Threads
+Company
+Contact Us
+Media Kit
+Privacy Policy
+Log In
+Quick Links
+Articles
+News
+Fish Fry
+Chalk Talks
+Blogs
+Copyright 2026 Techfocus Media, Inc. All Rights Reserved.
+Subscribe to EE Journal Daily
+×

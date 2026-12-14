@@ -1,0 +1,299 @@
+URL: https://magica.com/news/ai-data-buyers-active-companies-workplace-records
+Scaricata: 2026-12-14 13:59 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+New task
+Tasks
+Projects
+Library
+Tools
+API / MCP
+Unfair Advantage
+No tasks yet
+Magica 101
+Learn what Magica can do
+Less
+Claim Offer
+Sign in
+Magica 101
+Sign in
+Sign up
+\ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /         \ /
+\   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /   \   V   /
+\ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /     \ / \ /
+Magica is your AI worker, always at hand, anywhere you are, ready to work.
+Product
+Home
+Magica 101
+Pricing
+Tools
+Library
+API / MCP
+(opens in a new tab)
+iOS app
+(opens in a new tab)
+Android app
+(opens in a new tab)
+Explore
+Blog
+AI News
+AI Features
+Free Utilities
+YouTube Summaries
+Community
+Telegram
+(opens in a new tab)
+YouTube
+(opens in a new tab)
+Twitter / X
+(opens in a new tab)
+LinkedIn
+(opens in a new tab)
+Instagram
+(opens in a new tab)
+TikTok
+(opens in a new tab)
+Company
+Help Center
+(opens in a new tab)
+Affiliate Program
+Careers
+(opens in a new tab)
+Privacy
+(opens in a new tab)
+Terms
+(opens in a new tab)
+[email protected]
+AI data buyers seek active companies’ workplace records | Magica
+Table of contents
+From startup remnants to operating businesses
+The billion-dollar announcements are not a transaction tally
+Privacy safeguards preserve the context buyers want
+What the next contracts must establish
+AI data buyers move into active companies’ Slack and email records
+Editorial Team
+•
+October 13, 2026
+•
+📖
+9
+min read
+Table of contents
+From startup remnants to operating businesses
+The billion-dollar announcements are not a transaction tally
+Privacy safeguards preserve the context buyers want
+What the next contracts must establish
+AI data suppliers are offering operating companies money for internal records that show how work gets done. micro1’s $1 billion spending commitment and Mode’s $5 billion initiative signal demand, but advertised payouts and privacy benchmarks leave important contract questions unresolved.
+Data buyers are expanding from defunct startups’ archives into records from operating companies.
+Advertised company payments and referral rewards depend on qualification, data acceptance and contract terms.
+Removing names does not settle who can authorize a license, who benefits or whether the remaining records protect identities.
+AI data buyers are paying operating companies for internal communications and records that show how employees work, extending a market previously focused on failed startups. An
+October 13 report
+describes six-figure offers with 48-hour deadlines—and says employees rarely know about, or profit from, the transactions.
+The buyers want the sequence behind a business decision: messages, revisions, customer interactions and exceptions that a finished document leaves out. As developers build AI agents capable of carrying out workplace tasks, employers have a new potential source of revenue. The people and clients represented in those records have a separate stake in who can authorize that use and what protection survives the transfer.
+Mode CEO Dan Novaes in a company-published photograph. Photo: Mode.
+Source: Mode
+.
+From startup remnants to operating businesses
+Selling company archives did not begin with this latest push. SimpleClosure, which helps startups shut down, created its
+Asset Hub
+to connect founders closing businesses with buyers including AI companies and research labs. Its launch announcement offered source-code licensing and described workspace data as a beta offering still under development. Buying records from operating businesses extends that opportunity beyond recovering value at shutdown.
+micro1 is an AI data supplier that combines human experts with tools for preparing and evaluating datasets. It
+evolved from an AI recruiting startup
+, according to its account of a February discussion with its founder. It now says it uses de-identified company records to build reinforcement-learning environments: settings where models and agents learn to navigate workflows, make decisions and complete tasks. Its
+argues that realistic environments need the incomplete information and competing priorities found in actual businesses.
+Sources
+Business Insider
+micro1
+micro1
+micro1
+micro1
+Business Wire
+Mode
+Polyshares
+Polyshares
+micro1
+micro1
+SimpleClosure
+micro1
+Stay ahead of what matters in AI
+Get concise AI news and useful context from the Magica team.
+Read the newsletter
+Related news
+Artificial Intelligence
+Anthropic Shares Fall Ahead of December 15 Lockup Release
+Anthropic shares fell 2.7% in overnight trading ahead of a December 15 release of up to 303 million shares. The selling test follows a major capital raise, while competition and long-term compute obligations complicate the outlook.
+1 hour ago
+Editorial Team
+Meet Magica
+Your autonomous AI super agent for getting work done.
+Use the best AI models, a browser, apps, and a full computer from one autonomous agent.
+Try Magica
+acquisition announcement
+The company already operated across AI interviewing, talent management and model-training data when it
+announced a $35 million Series A at a $500 million valuation in September 2025
+. In an
+October 12 update
+, it said it had exceeded a $1 billion annual run rate and priced its Series B at a $4 billion valuation. The update does not disclose the Series B’s total proceeds; valuation and annualized business volume do not establish cash available for data purchases.
+According to the October 13 report, micro1’s chief revenue officer, William Almeida, said buyers increasingly want records spanning extended workflows; a package becomes less valuable if a seller excludes Slack, email or customer-relationship-management records. The value therefore depends partly on connections among files, not simply their volume.
+There are sellers willing to participate. Grant Gooley, who runs MyPortal Marketing, told
+the report
+that his agency sold micro1 design files and client-onboarding checklists, among other materials. He said client-specific material was excluded. The report did not disclose the price.
+Company-reported eligibility thresholds differ. Mode specifies full-time U.S. office employees using digital workplace tools; micro1 also requires mature operations and primarily English-language records. Staffing alone does not guarantee acceptance or payment.
+Source: micro1
+.
+The billion-dollar announcements are not a transaction tally
+micro1 has
+committed to spend $1 billion over 12 months
+acquiring and licensing enterprise data, financed, it says, by capital from Citi and Hercules Capital. The announcement does not specify the financing terms, how much has been drawn or how much has already reached sellers.
+Mode.Inc, a consumer technology company that acquires and operates apps, has separately announced a
+$5 billion enterprise-data initiative
+called BizBuyData.com. Its release does not explain the funding or timetable behind that headline figure. Adding it to micro1’s commitment would not produce a meaningful measure of completed market spending.
+Mode says it developed its own privacy tools while exploring licenses for records from its operations and acquired companies, after other vendors would not permit audits of their removal of personal information. Its
+company history
+describes an EarnPhone smartphone and EarnOS rewards business and more than 10 acquired consumer apps. Its launch release claims more than 100 million monthly active users across its platform and says consumers opt in to share behavioral data for rewards. The enterprise program instead pays organizations for workplace records; the release does not describe an equivalent employee reward arrangement.
+The published offers make the customer-acquisition effort more concrete:
+Program
+Published eligibility
+Compensation and referral terms
+micro1
+Operationally mature companies with at least 30 employees; primarily English-language records, with U.S. companies prioritized
+Advertises $100,000–$2 million-plus for approved packages and referral rewards up to $50,000, subject to partnership value and payout conditions
+Mode
+Businesses and nonprofits with at least 20 full-time U.S. office employees using digital workplace tools; lower thresholds of 10 for accounting firms and six for law firms
+Payment depends on eligible data; qualifying referrers receive the greater of $50,000 or 6% of the organization’s payment after completion
+These are advertised program terms, not observed average payouts. micro1’s
+referral conditions
+distinguish acceptance of a company’s data from workflow partnerships that must complete onboarding and reach a revenue threshold. Its
+valuation page
+says estimates are nonbinding and final offers depend on quality, volume, access terms and due diligence. Mode says its lower staffing thresholds reflect AI labs’ demand for legal and accounting data. It describes a 14-day nonbinding letter of intent, a possible seven-day extension and payment expected within approximately 60 days.
+Those published timelines also limit any suggestion that every buyer uses 48-hour pressure tactics. The report attributes the prevalence of those deadlines to Polyshares cofounder Ryan Lock, whose team previously licensed data from their own companies and now competes for sellers. That experience informs his criticism of low offers, but he also has a commercial interest in attracting those businesses.
+Polyshares describes itself as a
+direct license buyer
+that pays businesses and supplies AI labs. It says there is no public price list for operating records and warns that publishers’ catalog deals are unsuitable comparisons. It offers payment on net-30-to-60 terms after records are approved, shared and anonymized, with payment independent of subsequent placement. Selling directly to an AI lab is another route, but Polyshares says that procurement typically takes quarters and is rarely accessible to ordinary-sized businesses.
+micro1’s diagram illustrates its company-reported approach to consistent identity replacement across connected records. It depicts intended behavior, not measured privacy protection. Source: micro1.
+Source: micro1
+.
+Privacy safeguards preserve the context buyers want
+The buyers describe substantial controls. In its
+program terms
+, micro1 says companies retain ownership, can review representative samples and agree retention and deletion terms; access is restricted and processing pipelines are isolated from other engagements. Mode says organizations approve systems and date ranges before export and retain their original records. These commitments matter, but company-level approval does not itself answer whether employees agreed to this use of their communications.
+Nor does retaining ownership necessarily preserve freedom to sell the same records again. Polyshares’
+handling policy
+says licenses are exclusive by default unless otherwise agreed. It says a specialist partner strips identifying fields while retaining roles, timestamps and the work itself, and that it does not disclose which AI labs receive a particular record.
+Some of its public process descriptions need clarification: the same policy says nothing leaves a company’s systems before an accepted offer, while also saying an anonymized sample is reviewed before pricing. A seller cannot resolve that sequencing question from the promises alone.
+micro1’s
+technical paper
+explains why anonymization is difficult. Its flow-transform 1.0 system substitutes consistent synthetic identities across a corpus so that relationships among messages, people and projects remain useful. Simply blanking out identifiers can break those connections.
+The paper also provides evidence against treating the process as a guarantee. On a company-created, synthetic tabular benchmark representing 600 employees and 420 customers, the version with an AI review layer reported detection recall of 89.2%, compared with 74.3% for NVIDIA’s NeMo Anonymizer in its tested default configuration. Recall measures how much of the benchmark’s labeled identifying information the detector finds; neither result represents complete detection or a measured safety rate for actual workplace archives.
+Preserving useful records presents a separate problem. The same micro1 system transformed 40% of deliberately planted, nonsensitive decoys—such as values resembling identifiers—against 72.3% for the baseline. That is an improvement, but it shows why measuring only removal of sensitive information misses damage to the work record. The company also says broader AI review costs more per candidate and can introduce mistaken identity links.
+micro1 acknowledges that the benchmark cannot test complex-file reconstruction or audio quality. It identifies unresolved difficulties with layered formats such as Figma files, ambiguous identities and multimedia. It also proposes a future comparison of models trained on original, redacted, independently synthetic and transformed records—meaning the paper does not yet establish the downstream training advantage of preserving those relationships.
+Buying another company’s archives is not the only way to obtain workplace examples. The October 13
+report
+describes Meta collecting its own employees’ keystrokes and mouse movements for AI training. It says supposedly anonymized records, including private conversations and performance material, became viewable across the company, after which Meta suspended the project. That reported failure illustrates why control of the original systems does not by itself establish safe handling.
+What the next contracts must establish
+Authority to license comes before the privacy processing. Polyshares’
+own guidance
+distinguishes a company’s operating records from material it holds for clients whose agreements assign ownership to them. Possession alone is not the ownership evidence a buyer needs.
+The issue is already consequential in the market’s bankruptcy channel. The October 13
+report
+said Google’s $10 million bid for bankrupt Spirit Airlines’ data had been held up partly by flight attendants’ privacy concerns. More than 100 members of Congress had urged the companies to protect former employees’ privacy, it said. It also described objections from Springshot, a longtime Spirit vendor whose software helped coordinate flights with ground workers, about intellectual property in the records. In responses quoted in that report, Google said it did not seek personal information and that such data would be excluded or de-identified by an independent third party; Spirit said it was working with unions to address their concerns.
+The same
+report
+describes a separate case in which a worker at AI-training company Surge AI was offered a codebase by a group he concluded lacked the rights to sell it. It also describes an ongoing lawsuit in which former gig workers at AI-training supplier Mercor allege that the company encouraged them to upload work materials without their employers’ consent. Mercor denied those claims in court. Neither an attractive price nor a promise to remove names establishes legitimate provenance.
+For operating companies, the next decision is what a signed license actually permits: which records and dates it covers, who can receive them, how exclusivity limits future deals, and when payment and deletion obligations take effect. Employees’ participation remains a separate unresolved question. On the technical side, micro1’s own proposed tests—independent reproduction, review of real workplace files and downstream model comparisons—would help establish whether the delivered records both protect identities and improve agents. The announced spending cannot answer those questions.
+Artificial Intelligence
+Vite backdoor targets Claude Code and Codex logins, attempts SSH persistence
+A new implant exploits network-exposed Vite development servers to harvest AI coding credentials and other secrets. Researchers say its attempted SSH changes could preserve access after the in-memory backdoor is removed.
+3 hours ago
+Editorial Team
+Artificial Intelligence
+Anthropic IPO Banks Issue Buy Ratings Ahead of 303 Million-Share Unlock
+Anthropic’s IPO banks are initiating bullish coverage as research restrictions end. A reported 303 million-share unlock tests demand sooner, while large infrastructure obligations and supplier financing complicate the longer-term growth case.
+4 hours ago
+Editorial Team
+Artificial Intelligence
+Mountain rescues expose chatbot advice that sounds safer than it is
+Rescuers describe hikers getting into trouble after planning with ChatGPT and Google Gemini. Detailed accounts show how purported local expertise can win trust, but also document navigation failures and late descents that complicate claims about AI's responsibility.
+December 13, 2026
+Editorial Team
+Artificial Intelligence
+Anthropic reports alleged synagogue threat, leading to San Antonio arrest
+Police arrested a San Antonio man after Anthropic reported alleged threats made through Claude. Synagogues were alerted, but the Jewish Federation said the information did not identify a specific target.
+December 13, 2026
+Editorial Team
+Artificial Intelligence
+AI memory squeeze lifts computer prices as cheaper devices retreat
+Computer prices are rising at the fastest pace in roughly decade-long statistical series across four major markets as AI servers absorb memory capacity. Long supply contracts and higher server margins could prolong the squeeze, while the retreat of cheaper devices complicates price comparisons.
+December 13, 2026
+Editorial Team
+Artificial Intelligence
+Squint captures factory know-how. Production gains are the next test.
+Nailor Industries is using Squint to document workers’ expertise and analyze production methods as demand strains capacity. The software can suggest fixes engineers already recognize; proving sustained gains requires implementing them and counting deployment costs.
+December 13, 2026
+Editorial Team
+Artificial Intelligence
+Kashkari sees real AI benefits as financing risks grow
+Minneapolis Fed President Neel Kashkari says business uses make him cautiously optimistic about AI, while expecting investment mistakes. The Fed’s stability report shows why productivity gains alone cannot settle questions about debt, guarantees and potential losses.
+December 13, 2026
+Editorial Team
+Artificial Intelligence
+US-China AI talks stall as chip controls test Miami diplomacy
+Plans for a US-China AI dialogue in Miami have stalled, people familiar with the matter say. New remote-compute restrictions and congressional pressure complicate safety cooperation, with implementation of a September incident-channel agreement still unclear.
+December 13, 2026
+Editorial Team
+Artificial Intelligence
+Samsung weighs Rebellions stake at reported 5 trillion won valuation
+Samsung is considering a minority stake in South Korean AI inference chipmaker Rebellions, deepening an existing manufacturing and investment relationship. Reports differ on the amount, while a prospective 5 trillion won valuation would mark a rise from its March financing.
+December 13, 2026
+Editorial Team
+Artificial Intelligence
+Nvidia chip tracking debate splits over verification and control
+A one-millisecond timing test could help expose diverted AI chips without disabling them. Nvidia also proposes keeping ownership of systems supplied to overseas regional cloud providers, extending compliance beyond a chip’s location to its customers and control of the equipment.
+December 13, 2026
+Editorial Team
+Artificial Intelligence
+Researcher finds HDCP keys in firmware for 303 monitor models with AI
+A researcher recovered 12 display identities and demonstrated HDMI video decryption. The findings expose a difficult choice over revoking credentials that legitimate monitors may also use.
+December 12, 2026
+Editorial Team
+Artificial Intelligence
+Chatbots can reinforce eating disorders while missing subtle signs of risk
+Patient accounts and clinician-led testing expose a gap between refusing explicit harmful requests and recognizing disordered eating framed as wellness. The findings concern specific model versions, while developers and advocates report improving safeguards.
+December 12, 2026
+Editorial Team
+Artificial Intelligence
+California’s AI layoff disclosures will test what employers admit
+Starting January 1, 2027, SB 951 adds AI and automation details to California’s notices for covered mass layoffs, closures and relocations. The law gives workers advance warning and policymakers more detail, but employer attribution and the exclusion of hiring freezes limit what it can reveal.
+December 12, 2026
+Editorial Team
+Artificial Intelligence
+OpenAI reportedly misses November revenue goals as growth slows
+OpenAI reportedly fell short of most revenue targets in November, with enterprise sales 42% below goal. Continued growth has not removed questions about demand, model launches and funding for large compute commitments.
+December 12, 2026
+Editorial Team
+Artificial Intelligence
+UK drafts scrutiny of internal AI lab risks, leaving approval with developers
+The UK’s AI Security Institute proposes independent checks on high-stakes work inside frontier AI labs and regular reporting on research automation. Its three voluntary discussion drafts leave developers to define acceptable risk and decide whether work proceeds.
+December 12, 2026
+Editorial Team
+Artificial Intelligence
+Amodei says Claude should preserve human agency as Anthropic raises risk warnings
+Anthropic CEO Dario Amodei says Claude should help people make decisions while leaving them in control. The company’s research and new risk disclosures show how much remains unproven, from the effects of AI advice to oversight of systems that help develop their successors.
+December 12, 2026
+Editorial Team
+Artificial Intelligence
+Former OpenAI and Anthropic safety staff join Encode to push binding AI limits
+Gavin Weinberg and Jasmine Wang are taking their safety concerns to lawmakers through Encode, an advocacy nonprofit backing restrictions on automated AI research. The dispute turns on who can enforce a slowdown, as both former employers point to safety measures of their own.
+December 12, 2026
+Editorial Team
+Artificial Intelligence
+Five AI toys fail Common Sense Media safety checks as Amazon removes them
+Common Sense Media found unsafe responses, simulated affection and unreliable parental monitoring in five AI toys. Amazon removed all five from its U.S. store, while New York approved a five-year moratorium that takes effect after the holidays.
+December 12, 2026
+Editorial Team
+Artificial Intelligence
+OpenAI posts claimed proof of odd zeta algebraic independence
+OpenAI claims a proof that π and all odd zeta values from ζ(3) onward are algebraically independent. Its posted Lean statements cover the numerical result, but outside checks of related claims do not establish this theorem or validate its broader proof framework.
+December 12, 2026
+Editorial Team

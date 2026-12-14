@@ -1,0 +1,1209 @@
+URL: https://www.swfte.com/blog/dora-ai-vendors-exit-plans-concentration-risk
+Scaricata: 2026-12-14 14:25 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+DORA and AI Vendors: Exit Plans, Concentration Risk and Contract Clauses — Swfte AI
+swfte
+Infrastructure
+⌄
+Platform
+⌄
+Intelligence
+⌄
+Build on Swfte
+⌄
+Pricing
+Resources
+⌄
+Company
+⌄
+Quick Access
+Q
+EN
+English
+Español
+Français
+Deutsch
+Italiano
+Português
+Русский
+한국어
+中文
+العربية
+Sign in
+Talk to our team
+Build with AI
+Infrastructure
+Connect
+One governed API in front of every model provider, with routing, failover and usage caps.
+Model gateway
+Self-deploy
+Model providers
+Connect in the EU
+Connect security
+MCP Gateway
+Application Gateway
+LLM Observability
+iPaaS
+View Connect
+Run models
+Run open and private models on infrastructure you control, and test them first.
+Deploy models
+Open-source model testing
+Model catalogue
+View model catalogue
+Model directory
+Compare models on capability, speed and price before you route to them.
+AI Models
+AI Leaderboard
+AI Pricing Index
+AI Cost Calculator
+View AI Models
+Infrastructure
+Dedicated, private and sovereign infrastructure with GPUs and inference.
+Sovereign Infrastructure
+Dedicated Cloud
+GPU
+Engineering
+View infrastructure
+Deployment modes
+Designed for connected, private, hybrid or air-gapped placement, scoped with you.
+Deployment modes
+Connect: self-deploy
+Build an air-gapped AI environment
+View deployment modes
+Guides
+Practical guides to choosing and running sovereign infrastructure.
+Best sovereign cloud providers
+Deploy an LLM in the EU
+Self-host an LLM
+View how-to guides
+Platform
+Nexus
+Nexus, the trust fabric: policy at runtime, approval before action and a record of every run.
+Nexus
+Trust fabric
+Sovereignty
+Controlled autonomy
+Trust Profile
+Trust centre
+Security
+SecOps overview
+View Nexus
+SecOps for AI
+Security operations for AI itself: agents, identities and the tools they call.
+SecOps overview
+AI SOC agents
+AI red teaming
+Prompt injection defense
+Agent runtime security
+MCP and tool security
+Shadow AI discovery
+OWASP LLM Top 10
+AI incident response
+AI audit trail
+View SecOps
+EU-first
+Compliance-by-design for AI in Europe: the controls and evidence for your own compliance work.
+EU-first approach
+EU AI Act timeline
+GDPR for AI
+NIS2 for AI
+DORA for AI
+AI Act high-risk checklist
+View EU-first approach
+Intelligence
+Cortex
+Cortex, the desktop AI workspace: ask, analyse and build, with sensitive work kept on the laptop.
+Cortex
+How we build with Cortex
+View Cortex
+Company brain
+One governed source for what your organisation knows, built on an enterprise graph you host.
+Company brain
+Enterprise graph
+Data & Context
+View company brain
+Custom models
+Build, evaluate and serve models for your own domain and data.
+Custom models
+Swfte safety-first model
+Intelligence & Models
+Data preparation
+Domain fine-tuning
+Evaluation and safety
+Deploy and serve
+Own your model
+View custom models
+Analyse, visualise, build
+Analyse, visualise and build from a model of your organisation.
+Swfte Enterprise Intelligence
+Enterprise graph
+Deployment modes
+Analyse
+Visualise
+Build agents
+Build workflows
+Build solutions
+AI observability
+Usage and cost analytics
+View Enterprise Intelligence
+Build on Swfte
+Build
+Describe an agent or a workflow and Studio builds it, bounded by your policies.
+Studio
+Nexus IDE
+Our Marketplace
+Templates
+Integrations
+View Studio
+Agents and workflows
+Governed agents and workflows, from a single task to a business solution.
+Governed Agents
+Governed Workflows
+AI Solutions
+Governed agents
+Compliance workflows
+All use cases
+View all use cases
+Build
+Agents, apps and knowledge, built by describing them.
+Agent Builder
+App Builder
+Coding Assistant
+Agentic RAG
+Knowledge Base
+View all use cases
+Govern
+Control, identity and evidence for AI that acts.
+Agent Governance
+AI Governance
+AI Compliance
+Zero Trust AI
+Non-Human Identity
+MCP Security
+SSPM
+View all use cases
+Observe
+See what agents and models are doing.
+Agent Observability
+LLM Observability
+Agent Tools
+View all use cases
+Deploy and connect
+Gateways, integration and workflow automation.
+MCP Gateway
+Application Gateway
+iPaaS
+Dedicated Cloud
+Workflow Automation
+View all use cases
+Applied agents
+Ready-made agents for common jobs.
+AI Call Centre
+Chatbot as a Service
+Conversational AI
+Personal AI Assistant
+SEO Agent
+AI Email Filter
+AI Note Taker
+Social Media Agent
+AI Security Tools
+AI Learning Platform
+Browse the Marketplace
+By department
+Start from the team that will use it.
+Sales
+Marketing
+Engineering
+Support
+IT Operations
+Legal
+HR & People
+View industry stories
+By industry
+Sovereign AI for regulated and critical work.
+Financial Services
+Healthcare
+Energy
+Industrial
+Telecom
+Public Sector
+B2B SaaS
+Insurance
+Retail & E-Commerce
+Marketplaces
+Education
+View industry stories
+Use cases and hubs
+Problems, products and stories in one place.
+All use cases
+Governed agents
+Compliance workflows
+Industry stories
+All products
+Platform overview
+How we build with Cortex
+View all use cases
+Pricing
+Resources
+Read
+Ideas, research and evidence behind the platform.
+Resource Hub
+Blog
+Research
+Governance
+Ethics & Trustworthiness
+Benchmarks
+Case Studies
+Insights
+Alternatives
+View the resource hub
+Build and experiment
+Templates, integrations and places to experiment.
+Templates
+Integrations
+AI Playground
+AI Lab
+AI Trends
+View templates
+AI directory
+Prices, leaderboards, tools and calculators.
+AI Directory
+AI Pricing Index
+AI Leaderboard
+AI Models
+AI Companies
+AI Tools
+AI Adoption Stats
+AI Cost Calculator
+AI ROI Calculator
+AI Pricing Trends
+View the AI directory
+Learn
+Sovereign Intelligence explained, from the basics to the detail.
+Sovereign Intelligence
+What is Sovereign Intelligence?
+How to build a Sovereign Intelligence Platform
+Readiness assessment
+Glossary
+Data sovereignty
+Model sovereignty
+Governance vs guardrails
+Runtime governance
+The closed intelligence loop
+View Sovereign Intelligence
+For your role
+The same platform, read from your seat.
+For the CEO
+For the CIO
+For the CTO
+For the CISO
+For the CDO
+For the Chief AI Officer
+For the COO
+For Legal and Compliance
+For developers
+View Sovereign Intelligence
+How-to and guides
+Step-by-step guides and buyer comparisons.
+All how-to guides
+Self-host an LLM
+Run LLMs locally
+Create your own local model
+Deploy an LLM in the EU
+Validate your AI
+Best AI coding models
+Best self-hosted AI models
+Best automation platforms
+Best AI agent builders
+Best data intelligence platforms
+Compare AI tools and models
+Engineering
+View how-to guides
+EU-first
+The EU rules that touch AI, in plain language.
+EU-first approach
+EU AI Act timeline
+GDPR for AI
+NIS2 for AI
+DORA for AI
+AI Act high-risk checklist
+View EU-first approach
+SecOps
+Security operations for AI itself.
+SecOps overview
+AI SOC agents
+AI red teaming
+Prompt injection defense
+Agent runtime security
+MCP and tool security
+Shadow AI discovery
+OWASP LLM Top 10
+AI incident response
+AI audit trail
+View SecOps
+Work with Swfte
+Help to start, build and transfer ownership.
+Security
+Forward-Deployed Engineering
+AI Consultancy
+Affiliates Program
+Community Forum
+Free AI usage audit
+Developers
+Site map
+Talk to our team
+Company
+About Swfte
+Who is building the Sovereign Intelligence Platform, and how.
+About us
+Our approach
+How we build with Cortex
+View about us
+Work with us
+Bring your starting point, or join the team.
+Careers
+Contact
+Contact us
+Sign in
+Talk to our team
+Build with AI
+Platform
+Sovereign Infrastructure
+Data & Context
+Intelligence & Models
+Governed Agents
+Governed Workflows
+AI Solutions
+Swfte Enterprise Intelligence
+Company brain
+Governance
+Sovereignty
+Controlled autonomy
+Trust Profile
+Industries
+Financial Services
+Healthcare
+Energy
+Industrial
+Telecom
+Public Sector
+Swfte Enterprise Intelligence
+Swfte Enterprise Intelligence
+Enterprise graph
+Deployment modes
+Analyze
+Visualize
+Build agents
+Build workflows
+Build solutions
+AI observability
+Usage and cost analytics
+Models
+Deploy models
+Swfte safety-first model
+Open-source model testing
+Custom models
+Engineering
+Model gateway
+Self-deploy
+Model providers
+Connect in the EU
+Connect security
+SecOps
+SecOps overview
+AI SOC agents
+AI red teaming
+Prompt injection defense
+Agent runtime security
+MCP and tool security
+Shadow AI discovery
+OWASP LLM Top 10
+AI incident response
+AI audit trail
+Learn
+Sovereign Intelligence
+What is Sovereign Intelligence?
+How to build a Sovereign Intelligence Platform
+Readiness assessment
+Glossary
+Data sovereignty
+Model sovereignty
+Governance vs guardrails
+Runtime governance
+The closed intelligence loop
+For the CEO
+For the CIO
+For the CTO
+For the CISO
+For the CDO
+For the Chief AI Officer
+For the COO
+For Legal and Compliance
+For developers
+EU-first approach
+EU AI Act timeline
+GDPR for AI
+NIS2 for AI
+DORA for AI
+AI Act high-risk checklist
+All how-to guides
+Self-host an LLM
+Run LLMs locally
+Create your own local model
+Deploy an LLM in the EU
+Validate your AI
+Best sovereign cloud providers
+Best AI coding models
+Best self-hosted AI models
+Best automation platforms
+Best AI agent builders
+Best data intelligence platforms
+Compare AI tools and models
+Platform overview
+Use cases
+Solutions
+Sales
+Marketing & Content
+Engineering
+Data & Analytics
+Knowledge
+IT
+Legal
+People / HR
+Productivity
+B2B SaaS
+Financial Services
+Insurance
+Marketplaces
+Retail & E‑commerce
+Products
+Studio
+BuildX
+Connect
+Nexus
+Cortex
+Marketplace
+Resources
+Resource Hub
+Blog
+Research
+Governance
+Ethics & Trustworthiness
+Benchmarks
+Templates
+Integrations
+AI Playground
+AI Lab
+AI Trends
+AI Directory
+AI Pricing Index
+AI Leaderboard
+AI Models
+AI Companies
+AI Tools
+AI Adoption Stats
+AI Cost Calculator
+AI ROI Calculator
+AI Pricing Trends
+Security
+Forward-Deployed Engineering
+AI Consultancy
+Affiliates Program
+Community Forum
+Infrastructure
+Connect
+Model gateway
+Self-deploy
+Model providers
+Connect in the EU
+Connect security
+MCP Gateway
+Application Gateway
+LLM Observability
+iPaaS
+Run models
+Deploy models
+Open-source model testing
+Model catalogue
+Model directory
+AI Models
+AI Leaderboard
+AI Pricing Index
+AI Cost Calculator
+Infrastructure
+Sovereign Infrastructure
+Dedicated Cloud
+GPU
+Engineering
+Deployment modes
+Deployment modes
+Connect: self-deploy
+Build an air-gapped AI environment
+Guides
+Best sovereign cloud providers
+Deploy an LLM in the EU
+Self-host an LLM
+Platform
+Nexus
+Nexus
+Trust fabric
+Sovereignty
+Controlled autonomy
+Trust Profile
+Trust centre
+Security
+SecOps overview
+SecOps for AI
+SecOps overview
+AI SOC agents
+AI red teaming
+Prompt injection defense
+Agent runtime security
+MCP and tool security
+Shadow AI discovery
+OWASP LLM Top 10
+AI incident response
+AI audit trail
+EU-first
+EU-first approach
+EU AI Act timeline
+GDPR for AI
+NIS2 for AI
+DORA for AI
+AI Act high-risk checklist
+Intelligence
+Cortex
+Cortex
+How we build with Cortex
+Company brain
+Company brain
+Enterprise graph
+Data & Context
+Custom models
+Custom models
+Swfte safety-first model
+Intelligence & Models
+Data preparation
+Domain fine-tuning
+Evaluation and safety
+Deploy and serve
+Own your model
+Analyse, visualise, build
+Swfte Enterprise Intelligence
+Enterprise graph
+Deployment modes
+Analyse
+Visualise
+Build agents
+Build workflows
+Build solutions
+AI observability
+Usage and cost analytics
+Build on Swfte
+Build
+Studio
+Nexus IDE
+Our Marketplace
+Templates
+Integrations
+Agents and workflows
+Governed Agents
+Governed Workflows
+AI Solutions
+Governed agents
+Compliance workflows
+All use cases
+Build
+Agent Builder
+App Builder
+Coding Assistant
+Agentic RAG
+Knowledge Base
+Govern
+Agent Governance
+AI Governance
+AI Compliance
+Zero Trust AI
+Non-Human Identity
+MCP Security
+SSPM
+Observe
+Agent Observability
+LLM Observability
+Agent Tools
+Deploy and connect
+MCP Gateway
+Application Gateway
+iPaaS
+Dedicated Cloud
+Workflow Automation
+Applied agents
+AI Call Centre
+Chatbot as a Service
+Conversational AI
+Personal AI Assistant
+SEO Agent
+AI Email Filter
+AI Note Taker
+Social Media Agent
+AI Security Tools
+AI Learning Platform
+By department
+Sales
+Marketing
+Engineering
+Support
+IT Operations
+Legal
+HR & People
+By industry
+Financial Services
+Healthcare
+Energy
+Industrial
+Telecom
+Public Sector
+B2B SaaS
+Insurance
+Retail & E-Commerce
+Marketplaces
+Education
+Use cases and hubs
+All use cases
+Governed agents
+Compliance workflows
+Industry stories
+All products
+Platform overview
+How we build with Cortex
+Pricing
+Resources
+Read
+Resource Hub
+Blog
+Research
+Governance
+Ethics & Trustworthiness
+Benchmarks
+Case Studies
+Insights
+Alternatives
+Build and experiment
+Templates
+Integrations
+AI Playground
+AI Lab
+AI Trends
+AI directory
+AI Directory
+AI Pricing Index
+AI Leaderboard
+AI Models
+AI Companies
+AI Tools
+AI Adoption Stats
+AI Cost Calculator
+AI ROI Calculator
+AI Pricing Trends
+Learn
+Sovereign Intelligence
+What is Sovereign Intelligence?
+How to build a Sovereign Intelligence Platform
+Readiness assessment
+Glossary
+Data sovereignty
+Model sovereignty
+Governance vs guardrails
+Runtime governance
+The closed intelligence loop
+For your role
+For the CEO
+For the CIO
+For the CTO
+For the CISO
+For the CDO
+For the Chief AI Officer
+For the COO
+For Legal and Compliance
+For developers
+How-to and guides
+All how-to guides
+Self-host an LLM
+Run LLMs locally
+Create your own local model
+Deploy an LLM in the EU
+Validate your AI
+Best AI coding models
+Best self-hosted AI models
+Best automation platforms
+Best AI agent builders
+Best data intelligence platforms
+Compare AI tools and models
+Engineering
+EU-first
+EU-first approach
+EU AI Act timeline
+GDPR for AI
+NIS2 for AI
+DORA for AI
+AI Act high-risk checklist
+SecOps
+SecOps overview
+AI SOC agents
+AI red teaming
+Prompt injection defense
+Agent runtime security
+MCP and tool security
+Shadow AI discovery
+OWASP LLM Top 10
+AI incident response
+AI audit trail
+Work with Swfte
+Security
+Forward-Deployed Engineering
+AI Consultancy
+Affiliates Program
+Community Forum
+Free AI usage audit
+Developers
+Site map
+Company
+About Swfte
+About us
+Our approach
+How we build with Cortex
+Work with us
+Careers
+Contact
+Pricing
+Services
+Case Studies
+Dedicated Cloud
+Developers
+Insights
+Request Demo
+Sign Up / Sign In
+←
+The journal
+Strategy
+DORA and AI Vendors: Exit Plans, Concentration Risk and Contract Clauses
+How EU financial entities should treat AI vendors under DORA: exit plans, concentration risk and contract clauses.
+SA
+Swfte AI
+Swfte Journal
+6 October 2026
+Swfte Journal
+/
+Strategy
+In this article
+What DORA asks of you as the buyer
+The register of information: what to record for an AI service
+What a model-provider exit plan looks like in practice
+1. Model portability through a gateway
+2. Prompt and evaluation portability
+3. Data return
+4. Retrieval index rebuild
+5. A tested fallback model
+6. A transition period
+Concentration risk: the questions to ask
+Where CTPP designation fits, and where it does not
+Contract clause checklist for AI vendors
+The Data Act as a second lever
+How Swfte supports this
+If you are a bank, insurer, investment firm or payment institution in the EU, your LLM provider is an ICT third-party service provider under the Digital Operational Resilience Act. That means the questions your supervisor asks about a core banking vendor now apply to the model API behind your support assistant or credit-memo drafting agent: where does it run, who else is in the chain, and how do you leave?
+This post walks through the parts of
+DORA
+that matter most when you buy model, inference and agent services: the register, exit plans, concentration risk and contract terms. Last verified 2026-10-06.
+What DORA asks of you as the buyer
+DORA has applied since 17 January 2025 to financial entities and governs ICT third-party risk. The core of it for vendor management sits in Chapter V of the
+Regulation
+:
+Article 28
+sets the general principles, including the register of information on contractual arrangements and exit strategies for ICT services that support critical or important functions.
+Article 29
+requires a preliminary assessment of ICT concentration risk, including the sub-outsourcing chains behind a provider.
+Article 30
+lists the key contractual provisions, with a longer list for services supporting critical or important functions.
+Articles 31 to 44
+create the oversight regime for critical ICT third-party providers (CTPPs).
+DORA does not mention large language models by name. It does not need to. A hosted model API is an ICT service, and the question is whether it supports a function your firm has classified as critical or important. An internal memo drafter probably does not; an agent triaging payment alerts might. Your own function classification decides how heavy the obligations are, so settle that first. For the AI-specific reading, see
+DORA for AI
+.
+The register of information: what to record for an AI service
+A register line that says "OpenAI-compatible API, EU region" is not enough. For each AI service, capture at least:
+Every entity that processes your data: model developer, inference host, cloud provider, observability or evaluation vendor, embedding or retrieval provider.
+The functions supported, and whether any is critical or important.
+Where prompts, retrieved context, outputs, logs and backups are processed and stored, and who can administer them.
+Which other model could do the job, and what it would take to switch.
+That last point feeds the exit plan. If you cannot name a fallback model, you do not yet have an exit strategy, only a hope.
+What a model-provider exit plan looks like in practice
+Article 28 requires exit strategies for ICT services supporting critical or important functions, and Article 30 points to a mandatory transition period in the contract for those functions. The legal text sets the frame; the engineering decides whether the plan works. A usable exit plan for an LLM service has six parts.
+1. Model portability through a gateway
+Applications that call a provider's SDK directly carry its request format and tool-calling conventions into every codebase. Put a model gateway between your applications and providers so that a model is a configuration value, not a code dependency, and "switch the primary model for this workload" becomes a change you can rehearse. Our
+model exit cost audit framework
+and the broader
+guide to avoiding AI vendor lock-in
+cover how to price that dependency.
+2. Prompt and evaluation portability
+Prompts tuned to one model often degrade on another. Keep prompts, few-shot examples and tool schemas in version control, plus an evaluation set that scores the workload on accuracy, refusal behavior, latency and output validity. Without it you cannot say whether a fallback model is acceptable.
+3. Data return
+Define what leaves with you: fine-tuning datasets, stored conversations, evaluation logs, embeddings and any vendor-side thread state. Article 30 expects the contract to cover access, recovery and return of data on insolvency or termination. List the specific data categories and export format, not just "customer data".
+4. Retrieval index rebuild
+A retrieval index depends on its embedding model, so changing provider means re-embedding the corpus. Record how long that takes, what it costs, and whether you keep the source documents and chunking configuration yourself. An index you can rebuild from your own sources is portable; one only the vendor can reproduce is lock-in.
+5. A tested fallback model
+A fallback that has never served traffic is an assumption. Pick a secondary model, preferably from a different provider and hosting chain, route a small share of non-critical traffic to it, and run the evaluation set on a schedule.
+6. A transition period
+Agree how long the provider keeps serving you, and at what price, while you migrate. Compare that with your own migration estimate: if your rebuild takes ten weeks and the contract gives you four, the gap is a finding.
+Concentration risk: the questions to ask
+Article 29 asks you to assess concentration risk before entering an arrangement, including where the provider relies on sub-outsourced ICT services. AI stacks concentrate in ways that are easy to miss because the dependencies are layered. Ask:
+Single model vendor.
+Do all critical workloads depend on one model family? What happens if it is deprecated, repriced or withdrawn from your region?
+Single cloud region.
+If the inference host and your retrieval store sit in one region of one cloud, a regional outage takes down the whole capability.
+Shared GPU supplier.
+Apparently different AI vendors may run on the same hyperscaler or GPU provider. Ask each to disclose its infrastructure chain, then look for overlap.
+Hidden sub-processors.
+Evaluation, moderation, logging and vector-store services often sit outside the headline contract.
+None of this forbids concentration. Know where it is, decide whether it is acceptable for the function, and document the decision.
+Where CTPP designation fits, and where it does not
+Under Articles 31 to 44, the European Supervisory Authorities can designate providers as critical. According to
+Morgan Lewis
+and
+PwC Germany
+, the first list of 19 designated CTPPs was published on 18 November 2025. Check the current list yourself.
+Two cautions. Designation does not discharge your own duties: the register, exit plans and concentration assessment remain yours. And a provider's absence from the list says nothing about whether the service supports a critical function for you. Swfte is not a designated CTPP.
+Contract clause checklist for AI vendors
+A starting point for the Article 30 conversation, not a drafting template.
+Area
+What to ask for in an AI services contract
+Why it matters
+Service description
+Named models, versions, endpoints and the support commitments for each
+Silent model swaps change behavior
+Locations
+Where prompts, context, outputs, logs and backups are processed and stored, and notice of changes
+Feeds the register and your data-protection analysis
+Sub-outsourcing
+Disclosed chain, advance notice of changes, right to object
+Article 29 concentration assessment
+Data protection and integrity
+Security measures, encryption, deletion on instruction, no training on your data unless agreed
+Confidentiality and availability duties
+Return of data
+Export formats and timelines for fine-tunes, logs, embeddings and stored state, including on insolvency
+Exit and recovery
+Service levels
+Availability, latency and incident response targets, with precise definitions
+Resilience of critical functions
+Incident assistance
+Notification timing, cooperation with your incident reporting
+Major ICT incident reporting is also part of DORA
+Authority cooperation
+Cooperation with your supervisors and resolution authorities
+Article 30 provision
+Testing
+Participation in your resilience testing for critical or important functions
+Article 30 provision for those functions
+Termination rights
+Termination triggers and a defined transition period with continued service
+Exit strategy
+Deprecation
+Minimum notice before a model is retired
+Prevents forced migrations
+Check the exact list in
+Article 30
+against your template and have counsel adapt it.
+The Data Act as a second lever
+DORA tells you what to ask. The
+Data Act
+, which the
+Commission's fact page
+says has applied since 12 September 2025, adds statutory switching rights for data processing services in Chapter VI. According to
+Faegre Drinker
+, customers can switch with a maximum of two months' notice, the transition period is at most 30 calendar days, and the data retrieval period is at least 30 days.
+On cost, the Commission's fact page says only costs directly linked to switching can be charged until 12 January 2027, and from that date there are no switching charges, including egress fees. For a financial entity this is negotiating leverage and a backstop if a contract is silent. Whether a given model API counts as a data processing service under the Act depends on its terms, so confirm with counsel. See
+Data Act and AI
+for how the pieces fit. Treat it as a complement to DORA contract terms, not a replacement.
+For architecture that keeps this tractable in regulated environments, see our piece on the
+EU sovereign AI stack for banks and the public sector
+.
+How Swfte supports this
+Swfte is a Sovereign Intelligence Platform built for Europe, and it is designed to let you treat the model as a replaceable component. Its BuildX model gateway fronts 50+ LLMs, the technical basis for the portability and fallback steps above. Swfte provides the technical controls, governance mechanisms and evidence to support deployment within applicable requirements, such as a Trust Profile that records approved models, data residency and audit settings per AI system; the exact posture depends on use case, jurisdiction, deployment and configuration. Customer data is stored in AWS eu-west-1 (Ireland) today, and private, dedicated and in-region deployment options are designed to let you set the EU data boundary and administrative access you need, scoped through a dedicated deployment engagement. Swfte is not a designated CTPP; see the
+trust page
+for current security status. Start with the
+EU hub
+, then see
+governance
+,
+sovereignty
+and the
+Trust Profile
+.
+This is not legal advice. Confirm your obligations with qualified counsel.
+Posted in
+strategy
+dora
+ai-vendors
+exit-strategy
+concentration-risk
+financial-services
+Keep the conversation practical.
+Turn an idea into a working next step.
+Discuss your use case
+↗
+Another perspective.
+All stories
+↗
+0
+0
+0
+0
+Enjoyed this article?
+Get more insights on AI and enterprise automation delivered to your inbox.
+Subscribe
+← Back to all articles
+Ready to build with Swfte?
+One platform for the agents, models and workflows your team ships. Free to start, no card required.
+Start free
+Learn more
+The people behind the platform
+About us
+↗
+Bring your perspective
+Careers
+↗
+swfte
+.
+The Sovereign Intelligence Platform for building, governing and operating AI you can trust, with intelligence you control.
+Platform
+Platform overview
+Sovereign Infrastructure
+Data & Context
+Intelligence & Models
+Governed Agents
+Governed Workflows
+AI Solutions
+Company brain
+Industries
+Financial Services
+Healthcare
+Energy
+Industrial
+Telecom
+Public Sector
+Governance
+Governance
+Sovereignty
+Controlled autonomy
+Trust Profile
+Trust center
+Security
+Models
+Deploy models
+Swfte safety-first model
+Open-source model testing
+Custom models
+Engineering
+Infrastructure
+Model gateway
+Self-deploy
+Model providers
+Connect in the EU
+Connect security
+Intelligence
+Swfte Enterprise Intelligence
+Enterprise graph
+Deployment modes
+Analyze
+Visualize
+Build agents
+Build workflows
+Build solutions
+AI observability
+Usage and cost analytics
+SecOps
+SecOps overview
+AI SOC agents
+AI red teaming
+Prompt injection defense
+Agent runtime security
+MCP and tool security
+Shadow AI discovery
+OWASP LLM Top 10
+AI incident response
+AI audit trail
+EU-first
+EU-first approach
+EU AI Act timeline
+GDPR for AI
+NIS2 for AI
+DORA for AI
+AI Act high-risk checklist
+Sovereign Intelligence
+Sovereign Intelligence
+What is Sovereign Intelligence?
+How to build a Sovereign Intelligence Platform
+Readiness assessment
+Glossary
+Data sovereignty
+Model sovereignty
+Governance vs guardrails
+Runtime governance
+The closed intelligence loop
+Products
+Studio
+Connect
+Marketplace
+Cortex
+Nexus
+Solutions
+Sales
+Marketing
+Engineering
+Support
+IT Operations
+Legal
+HR & People
+B2B SaaS
+Insurance
+Retail & E-Commerce
+Marketplaces
+Education
+How-to guides
+All how-to guides
+Self-host an LLM
+Run LLMs locally
+Create your own local model
+Deploy an LLM in the EU
+Validate your AI
+Guides
+Best sovereign cloud providers
+Best AI coding models
+Best self-hosted AI models
+Best automation platforms
+Best AI agent builders
+Best data intelligence platforms
+Compare AI tools and models
+Resources
+Use cases
+Governed agents
+Compliance workflows
+Case Studies
+Free AI usage audit
+Alternatives
+Insights
+Developers
+new
+Blog
+Security
+Pricing
+Templates
+new
+Community Forum
+GitHub
+Research
+AI Directory
+new
+AI Pricing Index
+AI Leaderboard
+AI Models
+AI Companies
+AI Tools
+AI Adoption Stats
+AI Cost Calculator
+AI ROI Calculator
+AI Pricing Trends
+Company
+About
+Contact
+How we build with Cortex
+Simplifying
+Workflows
+For
+The
+Enterprises
+swfte
+©
+2026
+Swfte Digital Solutions Limited. All rights reserved.
+Privacy
+Terms
+Cookies
+Privacy choices
+Site map
+AI Gateway Complete Guide
+LLM Router Explained
+iPaaS Platform Guide
+Data Integration Guide
+Workflow Automation Hub
+Automation How-To Guides
+Industry Solutions Hub
+Role-Based Solutions
+AI Automation Resources
+Platform Comparisons
+How-To Guides
+Workflow Automation
+Learning Center
+Solutions by Role
+Industry Solutions
+AI Concepts
+OpenRouter vs Swfte
+LiteLLM vs Swfte
+Helicone vs Swfte
+Portkey vs Swfte
+Together AI vs Swfte
+Groq vs Swfte
+MuleSoft vs Swfte
+Boomi vs Swfte
+Informatica vs Swfte
+SnapLogic vs Swfte
+Jitterbit vs Swfte
+Celigo vs Swfte
+Zapier vs Swfte
+Make vs Swfte
+n8n vs Swfte
+Workato vs Swfte
+What is iPaaS
+What is Data Integration
+What is API Integration
+What is ETL
+What is Embedded Integration
+Enterprise Integration Patterns
+iPaaS vs ESB
+Hybrid Integration Platform
+What is LLM Router
+What is AI Gateway
+LLM Cost Optimization
+Multi-Model Orchestration
+LLM Observability
+AI Model Selection
+AI API Security
+LLM Failover Patterns
+Automate Invoice Processing
+Automate Lead Qualification
+Automate Data Entry
+Automate Report Generation
+Automate Employee Onboarding
+Automate Customer Feedback
+Swfte AI Platform
+Swfte Studio
+Swfte Connect
+Swfte Cortex
+Swfte Marketplace
+Swfte Pricing
+Contact Sales
+Try Swfte Free
+Enterprise Solutions
+Developer Documentation
+Security & Compliance
+AI for Sales Teams
+AI for Marketing
+AI for Customer Support
+AI for Engineering
+AI for HR
+AI for B2B SaaS
+AI for Financial Services
+Ⅱ
+Pause motion

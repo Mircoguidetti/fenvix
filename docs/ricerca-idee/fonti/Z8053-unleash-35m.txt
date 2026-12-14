@@ -1,0 +1,142 @@
+URL: https://thenextweb.com/news/oslos-unleash-raises-35m-to-govern-ai-generated-code-as-european-enterprise-bets-grow-bolder
+Scaricata: 2026-12-14 14:26 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Oslo’s Unleash raises $35M to govern AI-generated code as European enterprise bets grow bolder
+Skip to content
+Toggle Navigation
+News
+Events
+TNW Conference
+All Events
+Newsletters
+Advertise with us
+Jobs
+Contact
+News
+News
+News
+News
+Latest
+Deep tech
+Sustainability
+Ecosystems
+Data and security
+Fintech and ecommerce
+Future of work
+More
+Startups and technology
+Investors and funding
+Government and policy
+Corporates and innovation
+This article was published on
+March 6, 2026 GMT
+Artificial Intelligence
+Oslo’s Unleash raises $35M to govern AI-generated code as European enterprise bets grow bolder
+March 6, 2026 - 5:21 am GMT
+Add as a preferred source
+Read more TNW news
+The Norwegian startup claims its open-source feature management platform can give developers a safety net, just as AI-written code outpaces the humans reviewing it.
+For a city better known for sovereign wealth than software venture capital, Oslo has been producing a notable crop of enterprise startups. The latest to catch growth-stage attention is Unleash,  formally registered as Bricks Software AS, which announced on March 4, 2026, that it has closed a $35 million Series B round led by London-based One Peak Partners.
+The financing brings Unleash’s total funding to $51.5 million, according to the company, and arrives at a moment when European enterprise software rounds are starting to reflect sustained revenue growth rather than early-stage optimism.
+It also arrives at a moment when the code flowing into production systems is increasingly written not by humans, but by large language models, and nobody is entirely sure how to govern the results.
+Unleash sells a commercial version of its open-source “FeatureOps” platform, originally developed by Chief Technology Officer Ivar Østhus. The tool is built around feature flags, conditional switches in code that allow developers to enable or disable functionality at runtime without redeploying an entire application.
+In a world where AI-assisted coding tools are accelerating the pace of releases, the company argues that the ability to surgically roll back a single faulty feature, rather than pulling an entire deployment, has shifted from nice-to-have to operationally critical.
+The pitch is grounded in data that has grown harder to dismiss. Google’s DevOps Research and Assessment group published findings in its 2024 DORA report showing that for every 25% increase in an organisation’s AI adoption, software delivery stability dropped by 7.2%.
+The 2025 DORA report
+, released subsequently, found that AI adoption among software professionals had reached 90%, up 14 percentage points from the prior year, and that the correlation between AI usage and instability persisted.
+The report’s blunt summary: AI does not fix a team; it amplifies what is already there.
+“When AI-generated code is in production, and something breaks, you need the ability to diagnose, fix, and recover immediately,”
+said Chief Executive Egil Østhus.
+“The Unleash open-source FeatureOps platform gives you that control, and we’ve proven it works in the world’s most highly regulated industries.”
+The company positions FeatureOps as a governance layer that sits on top of conventional DevOps practices. Where DevOps concerns itself with moving code into production quickly and reliably, FeatureOps governs how features are exposed to users once they are live, including the ability to roll out changes incrementally, measure their impact across technical and business metrics, and disable problematic functionality in seconds rather than hours.
+“You’ve got engineers shipping faster than ever, but also more stressed than ever because they have less visibility into what’s actually running in production,”
+Østhus said.
+“We give them that visibility so they can still move fast but know exactly what’s live and can release it or kill it in seconds.”
+Unleash’s traction numbers offer some context for the round’s size. The company says its open-source platform has accumulated more than 13,000 GitHub stars and over 40 million downloads, figures that, if accurate, place it among the more widely adopted tools in the feature management category.
+It reports more than 500 paying customers, including Prudential Financial, Lloyds Banking Group, Wayfair, and Lenovo, and says it has doubled annual recurring revenue each year since closing a $14 million Series A on March 24, 2022, led by Spark Capital.
+At Unleash’s recent user conference, Wayfair Site Reliability Engineer Kiriti Dhanai framed the problem in operational terms.
+Developers are pushing large volumes of AI-assisted code, Dhanai said, and reviews are reaching production faster than ever. Speed is up, but reliability is down, and quality assurance teams simply cannot keep pace.
+The feature management space is not uncrowded. LaunchDarkly, the category’s most heavily capitalised player, has raised $330 million to date at a reported $3 billion valuation, most recently in a round disclosed in August 2021.
+Harness, which operates a broader DevOps platform that includes feature flag capabilities, raised $230 million at a $3.7 billion valuation in a round announced in April 2022. Smaller competitors include Statsig and Split.
+What Unleash pitches as its distinguishing factor is its open-source foundation: enterprises that begin with the free, self-hosted version can migrate to the commercial platform without rearchitecting their feature management infrastructure.
+The round also reflects a broader pattern in European enterprise software funding. One Peak Partners, which manages $4 billion in assets and focuses on growth equity for European and Israeli software scaleups, typically invests between €15 million and €100 million in companies at the Series B-to-pre-exit stage.
+Its portfolio includes Neo4j, PandaDoc, and Docplanner, among others. Spark Capital, Frontline Ventures, and Firstminute Capital, all existing investors, participated in the new round.
+Unleash, founded in 2015 and headquartered in Fornebu, Norway, plans to direct the capital toward expanding what it calls autonomous end-to-end feature lifecycle management, alongside broader marketing and sales efforts.
+“The best time to raise money is when you don’t need money,”
+Egil Østhus told SiliconANGLE.
+“We are having great momentum. This allows us to accelerate our go-to-market activities and take a bigger market share more quickly.”
+Whether a $35 million war chest is enough to challenge LaunchDarkly’s head start or Harness’s platform breadth remains an open question.
+But the bet that Unleash is making, that the governance gap created by AI-generated code will only widen, and that the companies which close it will be rewarded handsomely, is one that the DORA data, at least, supports. The machines are writing the code. Someone still has to decide when to let it loose.
+Story by
+Ana-Maria Stanciuc
+Editor-in-Chief
+I am the Editor in Chief for TNW, covering technology not as a parade of launches and valuations, but as a system of influence, persuasion,
+(show all)
+I am the Editor in Chief for TNW, covering technology not as a parade of launches and valuations, but as a system of influence, persuasion, and change. I write about startups, venture capital, digital policy, and Europe ecosystem, with an eye on the larger story beneath them: who gets to build the future, who profits from it, and how Europe is learning to speak in a louder voice of its own. Before moving into senior editorial leadership, I've built my career for over +10 years across journalism, storytelling, content strategy, SEO, and digital publishing, with experience in SaaS, hospitality, art, and culture.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Published
+March 6, 2026 - 5:21 am UTC
+Back to top
+Get more TNW on Google
+Add as a preferred source
+Read more TNW news
+Follow on Google
+@thenextweb
+Story by a
+Ana-Maria Stanciuc
+Popular articles
+1
+Magnific passes $300M ARR and may raise outside money next year
+2
+Microsoft puts Word, Excel and PowerPoint inside Copilot at Ignite
+3
+Everful raises $48.5M for AI agents that source products from factories
+4
+Microsoft says MAI Code 2 matches 98% of GPT-6.1 Sol at 40% of the price
+5
+The Apple executive behind the iPhone’s Camera app has left
+Get the TNW newsletter
+✕
+Close
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Related Articles
+artificial-intelligence
+Magnific passes $300M ARR and may raise outside money next year
+microsoft
+Microsoft puts Word, Excel and PowerPoint inside Copilot at Ignite
+artificial-intelligence
+Everful raises $48.5M for AI agents that source products from factories
+microsoft
+Microsoft says MAI Code 2 matches 98% of GPT-6.1 Sol at 40% of the price
+apple
+The Apple executive behind the iPhone’s Camera app has left
+The heart of tech
+More TNW
+Media
+Events
+Newsletters
+About TNW
+Advertise with us
+Terms & Conditions
+Cookie Statement
+Privacy Statement
+Consent Preferences
+A Tekpon Company
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

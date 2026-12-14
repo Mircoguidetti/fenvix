@@ -1,0 +1,148 @@
+URL: https://www.generation-nt.com/actualites/secnumcloud-referentiel-anssi-securite-souverainete-2071995
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+SecNumCloud : ce que change la version 3.2 du référentiel de l'ANSSI
+Félicitations !
++
+0
+points
+En savoir plus
+Génération Nouvelles Technologies
+Connexion
+Recevez nos notifications
+Nos autres sections
+Nos sections
+Actualités
+Tests & Guides
+Forum
+Téléchargements
+Astuces
+Vidéos
+Entraide
+Communiqués de presse
+Tribune libre
+Nos Bons Plans
+High-tech
+Internet & Mobile
+Devenir membre Premium
+Consultez GNT depuis votre mobile, tablette, ordinateur, pour 1€ par mois sans publicité et avec des fonctionnalités exclusives !
+Offre à 12€ / an
+Abonnez-vous
+Actualités
+Tests & Guides
+Bons Plans
+Forum
+Premium
+Rechercher sur le site
+Connexion
+Si votre email correspond à un compte, vous recevrez un lien de réinitialisation.
+Réinitialiser le mot de passe
+Retour connexion
+1
+Actualités
+Tests & Guides
+Bons Plans
+Gemini 3
+Shein
+GTA 6
+iPhone 17
+Switch 2
+ChatGPT
+Tesla
+Génération NT
+Actualités
+SecNumCloud : ce que change la version 3.2 du référentiel de l'ANSSI
+SecNumCloud : ce que change la version 3.2 du référentiel de l'ANSSI
+Publié le
+09 mars 2026 à 10:55
+par
+Jérôme G.
+Lire sur mobile
+Dans un monde où la data est devenue l'or noir de l'économie, sa protection est un enjeu de souveraineté nationale et européenne. L'Agence Nationale de la Sécurité des Systèmes d'Information l'a compris avec SecNumCloud 3.2.
+SecNumCloud
+est une qualification de l'Agence Nationale de la Sécurité des Systèmes d'Information (ANSSI) et un référentiel d'exigences applicables aux prestataires de services cloud. C'est tout un ensemble de règles à suivre qui garantissent un haut niveau d'exigence sur les plans technique, opérationnel et juridique.
+Lorsqu'un
+service cloud
+obtient la qualification SecNumCloud, cela atteste qu'il respecte les règles établies par le référentiel. La dernière version en date du référentiel SecNumCloud de l'ANSSI remonte à mars 2022. Cette
+mouture 3.2
+intègre des exigences supplémentaires, notamment en matière de
+souveraineté et de protection vis-à-vis du droit extra-européen
+.
+Pour contrer des législations étrangères
+La mise à jour a été introduite pour contrer les risques posés par certaines législations étrangères, telles que le Cloud Act et le FISA (Foreign Intelligence Surveillance Act) américains, ou encore la loi sur le renseignement chinois.
+Ces
+lois extraterritoriales
+imposent en effet aux hébergeurs qui y sont assujettis de transmettre les données de leurs clients à leurs autorités gouvernementales, et ce sans aucune voie de recours ni même d'information pour les clients concernés. Elles permettent ainsi à des États étrangers d'accéder à des données conservées dans le cloud, y compris lorsque ces dernières sont physiquement stockées en dehors de leur territoire.
+Avec la qualification
+SecNumCloud 3.2
+, c'est l'assurance de mesures juridiques et techniques par les prestataires cloud que les données hébergées ne peuvent
+pas être soumises à des injonctions d'États non européens
+.
+Des critères capitalistiques stricts
+Pour obtenir ce précieux sésame, le capital social et les droits de vote détenus par des entités tierces hors Union européenne ne doivent pas dépasser 24 % de manière individuelle et
+39 % de manière collective
+.
+En outre, ces entités extra-européennes ne peuvent en aucun cas disposer d'un droit de veto ni désigner la majorité des membres des organes de direction du prestataire cloud, dont le siège social et l'ensemble de son infrastructure technique
+doivent être localisés en Europe
+.
+Si le prestataire cloud a recours à une société tierce ayant un siège qui est hors de l'Union européenne ou contrôlée par une société hors UE, celle-ci ne doit avoir aucune possibilité technique d'accéder aux données opérées au travers du service. Le prestataire doit également garantir une
+autonomie d'exploitation continue
+, sans dépendre exclusivement de ce tiers.
+Dans la perspective de l'EUCS
+Il est à noter que le référentiel SecNumCloud 3.2 anticipe et s'aligne sur les critères du futur schéma européen de certification de cybersécurité
+EUCS
+(European Union Cybersecurity Certification Scheme for Cloud Services), pour des exigences entre les différents membres de l'Union européenne dans le cloud.
+Jérôme G.
+Journaliste GNT spécialisé en nouvelles technologies
+Ajoutez GNT à vos favoris Google
+Suivez GNT sur Google Actualités
+Recevez nos notifications
+Suivez GNT sur Bluesky
+Suivez GNT sur Linkedin
+Sur le même sujet
+Cette page peut contenir des liens affiliés. Si vous achetez un produit depuis ces liens, le site marchand nous reversera une commission sans que cela n'impacte en rien le montant de votre achat.
+En savoir plus
+.
+Commenter
+Signaler
+Signaler un problème avec ce contenu
+Envoyer
+Commentaires
+Supprimer
+Cette action est irreversible, confirmez la suppression du commentaire ?
+Supprimer
+Signaler le commentaire
+Veuillez sélectionner un problème
+Nudité
+Violence
+Harcèlement
+Fraude
+Vente illégale
+Discours haineux
+Terrorisme
+Autre
+Envoyer
+Suivre
+Ne plus suivre
+La discussion est réservée aux membres GNT
+Commencez par
+créer un compte
+ou vous
+identifier
+Bons Plans
+High-Tech
+Plus de contenu
+Bons Plans
+Internet & Mobile
+Plus de contenu
+A propos
+Contacts
+Publicité
+Conditions d'utilisation
+Confidentialité
+Cookies
+Tendances
+Plan du site
+Archives
+Copyright © 2001-2026 GNT Media, tous droits réservés
