@@ -50,3 +50,7 @@ print(f"    V1 (Slovenia 9-10%): {0.10*a1/1e6:.0f} M EUR; la fonte dice che la S
 for c_rfi in (10, 40):                    # IPOTESI: costo di una risposta a richiesta di informazioni
     costo = 10 + 0.7 * c_rfi
     print(f"V1c costo/domanda 10 + 0,7 x {c_rfi} = {costo:.0f} EUR -> pareggio al 20% da {costo/0.2:.0f} EUR di IVA")
+# Le amministrazioni dicono che solo il 9% delle domande riceve richieste (V1006 r.820): fonti in contraddizione.
+for c_rfi in (10, 40):
+    costo = 10 + 0.09 * c_rfi
+    print(f"V1c (quota richieste 9%, dato fisco) costo {costo:.1f} EUR -> pareggio da {costo/0.2:.0f} EUR")

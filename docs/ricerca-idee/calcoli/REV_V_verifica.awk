@@ -17,3 +17,4 @@ BEGIN {
   split("10 40", c, " ")
   for (j = 1; j <= 2; j++) for (v = 1; v <= 1000; v++) if (0.2*v >= 10 + 0.7*c[j]) { printf "V1c costo RFI %d: pareggio %d EUR\n", c[j], v; break }
 }
+BEGIN { split("10 40", d, " "); for (j = 1; j <= 2; j++) for (v = 1; v <= 1000; v++) if (0.2*v >= 10 + 0.09*d[j]) { printf "V1c (9%%) costo RFI %d: pareggio %d EUR\n", d[j], v; break } }

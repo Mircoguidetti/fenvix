@@ -1,0 +1,16 @@
+A) JVM a due heap - 20 nodi x 512 GB
+  GB DRAM non comprati: 1,707 - 5,120
+  on-prem (una tantum, netto NVMe): 34,662 - 207,616 $  -> quota 30%: 10,399 - 62,285 $
+  cloud (all'anno): 27,102 - 176,589 $/anno -> quota 30%: 8,131 - 52,977 $/anno
+B) tiering KVM/Proxmox - 10 host x 1 TB
+  GB DRAM non comprati: 2,560 - 5,120
+  on-prem (una tantum, netto NVMe): 51,994 - 207,616 $  -> quota 30%: 15,598 - 62,285 $
+  cloud (all'anno): 40,653 - 176,589 $/anno -> quota 30%: 12,196 - 52,977 $/anno
+C) cache Redis su SSD - caso 300 GB dati / 45 GB RAM
+  GB DRAM non comprati: 255 - 255
+  on-prem (una tantum, netto NVMe): 5,134 - 10,196 $  -> quota 30%: 1,540 - 3,059 $
+  cloud (all'anno): 4,049 - 8,795 $/anno -> quota 30%: 1,215 - 2,638 $/anno
+D) HANA EE: licenza ~1,000 $/GB + supporto 22%/anno [T1006] = 220 $/GB-anno
+D) HANA EE: licenza ~938 $/GB + supporto 22%/anno [T1006] = 206 $/GB-anno
+NameNode 12 GB x 2 (attivo+standby): RAM 511 - 1,050 $ una tantum
+NameNode 36 GB x 2 (attivo+standby): RAM 1,534 - 3,150 $ una tantum

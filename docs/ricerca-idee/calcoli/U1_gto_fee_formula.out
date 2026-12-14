@@ -1,0 +1,32 @@
+costo kW per kW/anno = 70.32 EUR
+1 kW di crescita vale: gestore 60; batteria evitata 312-500 (con 40% sussidio min 188) EUR/kW/anno
+
+== 7,9 x 200 kW (medio fonti): somma picchi 1,580 kW
+  r_nat=0.826: risparmio naturale (GTO + EMS qualsiasi, NON nella fee)    19,332 EUR/anno
+    delta  5.2%:    68 kW | (1) tariffa   4,772 -> fee  1,193/hub, x500 =    596,526 | (2) crescita   4,072-  33,932 -> fee x500 =    508,981-  4,241,510
+    delta  7.1%:    93 kW | (1) tariffa   6,516 -> fee  1,629/hub, x500 =    814,487 | (2) crescita   5,560-  46,330 -> fee x500 =    694,955-  5,791,292
+    delta 15.3%:   200 kW | (1) tariffa  14,041 -> fee  3,510/hub, x500 =  1,755,163 | (2) crescita  11,981-  99,839 -> fee x500 =  1,497,579- 12,479,828
+  r_nat=0.95: risparmio naturale (GTO + EMS qualsiasi, NON nella fee)     5,555 EUR/anno
+    delta  5.2%:    78 kW | (1) tariffa   5,489 -> fee  1,372/hub, x500 =    686,077 | (2) crescita   4,683-  39,026 -> fee x500 =    585,390-  4,878,250
+    delta  7.1%:   107 kW | (1) tariffa   7,494 -> fee  1,874/hub, x500 =    936,759 | (2) crescita   6,394-  53,285 -> fee x500 =    799,282-  6,660,687
+    delta 15.3%:   230 kW | (1) tariffa  16,149 -> fee  4,037/hub, x500 =  2,018,650 | (2) crescita  13,779- 114,826 -> fee x500 =  1,722,398- 14,353,312
+
+== 7,9 x 400 kW: somma picchi 3,160 kW
+  r_nat=0.826: risparmio naturale (GTO + EMS qualsiasi, NON nella fee)    38,665 EUR/anno
+    delta  5.2%:   136 kW | (1) tariffa   9,544 -> fee  2,386/hub, x500 =  1,193,052 | (2) crescita   8,144-  67,864 -> fee x500 =  1,017,962-  8,483,020
+    delta  7.1%:   185 kW | (1) tariffa  13,032 -> fee  3,258/hub, x500 =  1,628,975 | (2) crescita  11,119-  92,661 -> fee x500 =  1,389,910- 11,582,585
+    delta 15.3%:   399 kW | (1) tariffa  28,083 -> fee  7,021/hub, x500 =  3,510,326 | (2) crescita  23,961- 199,677 -> fee x500 =  2,995,159- 24,959,655
+  r_nat=0.95: risparmio naturale (GTO + EMS qualsiasi, NON nella fee)    11,111 EUR/anno
+    delta  5.2%:   156 kW | (1) tariffa  10,977 -> fee  2,744/hub, x500 =  1,372,154 | (2) crescita   9,366-  78,052 -> fee x500 =  1,170,780-  9,756,500
+    delta  7.1%:   213 kW | (1) tariffa  14,988 -> fee  3,747/hub, x500 =  1,873,518 | (2) crescita  12,789- 106,571 -> fee x500 =  1,598,565- 13,321,375
+    delta 15.3%:   459 kW | (1) tariffa  32,298 -> fee  8,075/hub, x500 =  4,037,300 | (2) crescita  27,558- 229,653 -> fee x500 =  3,444,795- 28,706,625
+
+== 20 x 400 kW (alto): somma picchi 8,000 kW
+  r_nat=0.826: risparmio naturale (GTO + EMS qualsiasi, NON nella fee)    97,885 EUR/anno
+    delta  5.2%:   344 kW | (1) tariffa  24,163 -> fee  6,041/hub, x500 =  3,020,385 | (2) crescita  20,617- 171,808 -> fee x500 =  2,577,120- 21,476,000
+    delta  7.1%:   469 kW | (1) tariffa  32,992 -> fee  8,248/hub, x500 =  4,123,987 | (2) crescita  28,150- 234,584 -> fee x500 =  3,518,760- 29,323,000
+    delta 15.3%:  1011 kW | (1) tariffa  71,095 -> fee 17,774/hub, x500 =  8,886,901 | (2) crescita  60,661- 505,512 -> fee x500 =  7,582,680- 63,189,000
+  r_nat=0.95: risparmio naturale (GTO + EMS qualsiasi, NON nella fee)    28,128 EUR/anno
+    delta  5.2%:   395 kW | (1) tariffa  27,790 -> fee  6,948/hub, x500 =  3,473,808 | (2) crescita  23,712- 197,600 -> fee x500 =  2,964,000- 24,700,000
+    delta  7.1%:   540 kW | (1) tariffa  37,945 -> fee  9,486/hub, x500 =  4,743,084 | (2) crescita  32,376- 269,800 -> fee x500 =  4,047,000- 33,725,000
+    delta 15.3%:  1163 kW | (1) tariffa  81,768 -> fee 20,442/hub, x500 = 10,221,012 | (2) crescita  69,768- 581,400 -> fee x500 =  8,721,000- 72,675,000
