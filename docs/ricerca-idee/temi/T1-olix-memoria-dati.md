@@ -122,9 +122,9 @@ possesso, 1,17 $/h [fonte: T2021]; l'affitto 3,00-3,90 $/h [fonte: T1039] vale s
 657-4.270 $.
 Secondo modo indipendente (`T1_indipendente.awk`, A): invece di supporre s, la ricavo simulando sessioni di agenti
 (10-30 turni, 2.000-5.000 token nuovi per turno, KV buttata durante lo strumento nel 30-80% dei casi, un token di
-uscita costa 10-30 volte uno di ingresso: tutte ipotesi). Contro un motore **senza** offload s = 22-89%; contro un
+uscita costa 10-30 volte uno di ingresso: tutte ipotesi). Contro un motore **senza** offload s = 22-88%; contro un
 motore con **offload in CPU già configurato** (il caso giusto per la regola severa: ricaricare costa il 20% del
-ricalcolo, ipotesi) s = **5-61%**, a 1,17 $/h **548-6.207 $ per GPU l'anno**. I due modi danno lo stesso ordine di
+ricalcolo, ipotesi) s = **5-60%**, a 1,17 $/h **559-6.193 $ per GPU l'anno**. I due modi danno lo stesso ordine di
 grandezza: centinaia o poche migliaia di dollari a noi per GPU l'anno. Serve un cliente con decine di GPU.
 Chi firma: il capo dell'infrastruttura di un piccolo cloud GPU o di un team che serve modelli propri.
 **(4) Difendibile contro "lo rifaccio con Claude e open source"?** No per la parte base (è già open source e di

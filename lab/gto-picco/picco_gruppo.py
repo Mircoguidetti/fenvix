@@ -89,8 +89,15 @@ def pool_bdg2():
 
 
 # ---------------------------------------------------------------- calcolo
+# Tariffe Liander MS 2026 usate nella scheda U1 [U1022]: servono solo a pesare le due voci
+KW_CONTRATTO = 2.29  # EUR/kW/mese, sul picco annuo (contratto)
+KW_MAX = 3.57        # EUR/kW/mese, sul picco del mese
+
+
 def rapporti(x, mesi, sel):
-    """x: matrice (tempo x utenze), sel: indici del gruppo."""
+    """x: matrice (tempo x utenze), sel: indici del gruppo.
+    Ritorna (r_anno, r_mese, r_bolletta). r_bolletta = costo potenza del gruppo / somma dei costi
+    individuali, con kW contratto = picco annuo e kW max = picco di ogni mese, SENZA fattore 1,21."""
     g = x[:, sel]
     somma = g.sum(axis=1)
     r_anno = somma.max() / g.max(axis=0).sum()
@@ -99,7 +106,9 @@ def rapporti(x, mesi, sel):
         k = mesi == mm
         num += somma[k].max()
         den += g[k].max(axis=0).sum()
-    return r_anno, num / den
+    bol = (KW_CONTRATTO * 12 * somma.max() + KW_MAX * num) / \
+          (KW_CONTRATTO * 12 * g.max(axis=0).sum() + KW_MAX * den)
+    return r_anno, num / den, bol
 
 
 def senza_picchi_isolati(pools, soglia=1.5):
@@ -123,15 +132,16 @@ def simula(pools, N, rng, G=GRUPPI, normalizza=False):
         sel = np.sort(rng.choice(x.shape[1], size=N, replace=False))
         if normalizza:
             x = x / x.max(axis=0)
-        ra, rm = rapporti(x, mesi, sel)
-        righe.append((gi, nome, N, ra, rm, " ".join(cols[i] for i in sel)))
-    return pd.DataFrame(righe, columns=["gruppo", "pool", "N", "r_anno", "r_mese", "membri"]), adatti
+        ra, rm, rb = rapporti(x, mesi, sel)
+        righe.append((gi, nome, N, ra, rm, rb, "|".join(cols[i] for i in sel)))
+    return pd.DataFrame(righe, columns=["gruppo", "pool", "N", "r_anno", "r_mese", "r_bolletta",
+                                        "membri"]), adatti
 
 
 def riassunto(df, etichetta, N, adatti):
     out = {"caso": etichetta, "N": N, "gruppi": len(df),
            "pool": "+".join(sorted(set(df.pool)))}
-    for k in ("r_anno", "r_mese"):
+    for k in ("r_anno", "r_mese", "r_bolletta"):
         v = df[k].values
         out[k + "_media"] = v.mean()
         out[k + "_mediana"] = np.median(v)
@@ -144,10 +154,10 @@ def riassunto(df, etichetta, N, adatti):
 
 def gruppo_intero(pool, etichetta):
     nome, x, mesi, cols = pool
-    ra, rm = rapporti(x, mesi, np.arange(x.shape[1]))
-    return {"caso": etichetta, "N": x.shape[1], "gruppi": 1, "pool": nome,
-            "r_anno_media": ra, "r_anno_mediana": ra, "r_anno_p10": ra, "r_anno_p90": ra,
-            "r_mese_media": rm, "r_mese_mediana": rm, "r_mese_p10": rm, "r_mese_p90": rm}
+    out = {"caso": etichetta, "N": x.shape[1], "gruppi": 1, "pool": nome}
+    for k, v in zip(("r_anno", "r_mese", "r_bolletta"), rapporti(x, mesi, np.arange(x.shape[1]))):
+        out |= {k + "_media": v, k + "_mediana": v, k + "_p10": v, k + "_p90": v}
+    return out
 
 
 def main():
@@ -187,7 +197,8 @@ def main():
                                float_format="%.6f")
     cols = ["caso", "N", "gruppi", "r_anno_media", "r_anno_mediana", "r_anno_p10", "r_anno_p90",
             "r_mese_media", "r_mese_mediana", "r_mese_p10", "r_mese_p90",
-            "r_anno_sotto70", "r_anno_sotto826"]
+            "r_bolletta_mediana", "r_bolletta_p10", "r_bolletta_p90",
+            "r_anno_sotto70", "r_anno_sotto826", "r_bolletta_sotto826"]
     with open(os.path.join(QUI, "risultati.md"), "w") as f:
         f.write("| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n")
         for _, r in res[cols].iterrows():

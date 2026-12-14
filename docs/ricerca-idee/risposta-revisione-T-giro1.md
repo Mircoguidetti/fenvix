@@ -123,7 +123,7 @@ File nuovi o cambiati:
 - Prova: `ls calcoli/T3_oracle*` prima della correzione: solo `.py`, `.out`, `_awk.out`.
 - Correzioni:
   - T1: nuovo `T1_indipendente.awk` (simulazioni, non formule). A: ricava la quota di lavoro tolta simulando sessioni
-    di agenti (s = 5-61% contro un motore con offload già configurato; a 1,17 $/h 548-6.207 $ per GPU l'anno, stesso
+    di agenti (s = 5-60% contro un motore con offload già configurato; a 1,17 $/h 559-6.193 $ per GPU l'anno, stesso
     ordine del primo modo, 1.025-5.125 $). B: simulazione minuto per minuto con raffiche; ha trovato che la formula
     sopravvalutava i casi a uso basso (uso 5%: servono 3 GPU, non 1). `T1_valore.awk` resta solo come controllo
     aritmetico, dichiarato.
@@ -237,7 +237,13 @@ Bassi senza riga:
 - Clienti Snowflake con crediti prepagati: **non verificato**, aggiunto in T3 "Cosa non ho potuto verificare".
 - Continuum in vLLM: **non verificato** (solo risultati di ricerca: fork degli autori, rinomina "CacheTTL").
 
-## 5. Cosa non ho fatto
+## 5. Nota sui programmi
+
+Tutti i programmi sono stati rilanciati alla fine e le uscite coincidono con i file salvati (`diff` vuoto). Le due
+simulazioni awk usano un generatore di numeri casuali scritto nel programma (Park-Miller), perché `srand()` di mawk
+1.3.4 qui dava risultati diversi a ogni lancio.
+
+## 6. Cosa non ho fatto
 
 - Non ho riletto per intero T2002, T2003, T2016, T2018, T2023, T2025, T2032, T2035, T3030, T3031, T3035 (lette con
   filtro): i fatti presi da queste li aveva già ricontrollati il revisore nel contesto, e nessuno regge da solo un
