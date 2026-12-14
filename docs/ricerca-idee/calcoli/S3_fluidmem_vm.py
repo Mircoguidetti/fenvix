@@ -20,7 +20,7 @@ IPOTESI: quota locale f = 0,25 (sensibilita' 0,30); tempo di un accesso locale L
   ATTENZIONE (G4-M1): la differenza "X" e' il ritardo che RESTA VISIBILE nel percorso FluidMem, che sovrappone
   letture e scritture asincrone ("asynchronous optimizations effectively hide network latency" [R8001 r.445-448]);
   non e' il tempo per portare 4 KiB. Prova: per RAMCloud la stessa sottrazione da' 0,0 us, mentre la lettura
-  sincrona da RAMCloud misurata a parte e' READ_PAGE 15,62 us di media [R8001 Tabella I, r.456-466].
+  sincrona da RAMCloud misurata a parte e' READ_PAGE 15,62 us di media [R8001 Tabella I, r.438-449; "waiting (10 us)" r.270-271].
 Giro 5 (rilievo G4-B5): con lo swap la DRAM della VM (1 GB) contiene anche il sistema operativo, circa 300 MB
   al boot [R8001 r.496-499], mentre FluidMem toglie dalla DRAM le pagine del kernel non usate [R8001 r.511-514]:
   quota locale dello swap stimata f_swap = (1 - 0,3) / 4 = 0,175 (IPOTESI: tutto il resto della DRAM va a pmbench).
