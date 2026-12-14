@@ -122,6 +122,16 @@ def senza_picchi_isolati(pools, soglia=1.5):
     return out, tolti
 
 
+def a_ora(pools):
+    """Sensibilita': media di 4 quarti d'ora consecutivi = dato orario (come BDG2).
+    Serve a misurare quanto cambia il rapporto passando da 15 minuti a 1 ora."""
+    out = []
+    for nome, x, mesi, cols in pools:
+        n = (len(x) // 4) * 4
+        out.append((nome + "_1h", x[:n].reshape(-1, 4, x.shape[1]).mean(axis=1), mesi[3:n:4], cols))
+    return out
+
+
 def simula(pools, N, rng, G=GRUPPI, normalizza=False):
     adatti = [p for p in pools if p[1].shape[1] > N]  # > N: altrimenti il gruppo sarebbe sempre lo stesso
     if not adatti:
@@ -173,7 +183,8 @@ def main():
             ("BDG2 senza picchi isolati (sensibilita')", bdg_pulito, False),
             ("KIT misto 49 (sensibilita', anni allineati per giorno settimana)", kit_misto, False),
             ("KIT pari taglia (sensibilita', ogni azienda picco=1)", kit, True),
-            ("BDG2 pari taglia (sensibilita', ogni edificio picco=1)", bdg, True)]
+            ("BDG2 pari taglia (sensibilita', ogni edificio picco=1)", bdg, True),
+            ("KIT ricampionato a 1 ora (sensibilita' risoluzione)", a_ora(kit), False)]
     for etichetta, pools, norm in casi:
         for N in NS:
             df, adatti = simula(pools, N, rng, normalizza=norm)

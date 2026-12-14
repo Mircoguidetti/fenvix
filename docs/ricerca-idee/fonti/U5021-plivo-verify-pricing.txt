@@ -1,0 +1,265 @@
+URL: https://plivo.com/verify/pricing
+Scaricata: 2026-12-14 02:18 UTC
+HTTP: 200 text/html 
+---
+Verify API Pricing with Fraud Shield and $0 Verification | Plivo
+Skip to main content
+🎉
+Introducing Koyal - Plivo's text-to-speech model with audio in under 200 ms at $0.0065/min
+Learn more
+Try now
+🎉
+Introducing Koyal - Plivo's low latency text-to-speech model in 14 languages at ₹0.65/min
+Learn more
+Try now
+AI Agents
+Voice AI Agents
+/
+TTS
+,
+New
+/
+Telephony
+/
+Developers
+/
+Pricing
+Login
+Contact sales
+Sign up for free
+Sign up for free
+~
+verify pricing
+sms overview
+·
+sms coverage
+·
+verify api
+·
+verify pricing
+·
+sms pricing
+Verify Pricing
+Enjoy Verification & Fraud Shield for free. Only messaging (SMS/ WhatsApp) or voice costs apply
+$0
+OTP Verification costs
+$0
+Fraud Shield cost
+Custom
+Channel Pricing
+Only pay to verify REAL users
+No charges for fraudulent or failed verification attempts.
+$0 Verification fee
+Only pay SMS, Voice, or WhatsApp channel charges.
+$0 for Plivo Fraud Shield
+AI-driven fraud prevention included at no extra cost.
+~
+pricing page
+Channel Pricing
+Only pay the channel fee (SMS/ WhatsApp/ Voice) based on the destination country
+Select country
+🇧🇾
+Belarus
+Channel
+Rate
+SMS
+Starts at $0.2500/sms
+View detailed network pricing
+Voice
+Starts at $0.5473/min
+View detailed network pricing
+WhatsApp
+Starts at $0.0312/conversation
+View detailed network pricing
+~
+pricing page
+With verify, enjoy zero charges for number rentals & registration!
+Charge
+Other Players
+Plivo
+CHARGES
+Sender ID set-up fees
+$25/ sender ID
+$0
+Sender ID recurring fees
+up to $275
+$0
+Monthly recurring number rental costs
+$500 per short code, $1 per toll-free and $0.5 per long code
+$0
+REGISTRATION FEES
+One-time 10DLC band registration fee
+$4 per brand
+-
+One-time 10DLC vetting fee
+$40 per brand
+$0
+Recurring 10DLC campaign charge
+$10 / month / campaign
+-
+~
+pricing page
+Maximize Your ROI with Verify
+Simplified regulatory compliance
+No regulatory overhead
+Pre-registered numbers
+Carrier-approved message templates
+Zero verification charges
+High delivery and conversion rates
+Specialized carrier routes
+Instant deployment
+Built-in SMS pumping fraud control
+Preferred SMS/voice channels
+Verify price calculator
+Plivo Verify vs Twilio Verify in
+Russia
+.
+Geography
+🇷🇺
+Russia
+Monthly verifications
+100K
+100K
+200K
+300K
+400K
+500K
+600K
+$61,480
+SMS
+$61,480
+·
+OTP
+Free
+$75,960
+SMS
+$70,960
+·
+OTP
+$5,000
+↑
+24
+% higher than Plivo
+Save
+$14,480
+—
+19
+% lower than Twilio with Plivo for
+100,000
+verifications/month.
+Plivo Verify charges only for the SMS — OTP delivery is included free. Twilio SMS rate from
+twilio.com/sms/pricing
+; per-verification platform fee from
+twilio.com/verify/pricing
+($0.05/successful verification). Rates per 1,000 verifications, May 2026. Subject to change.
+~
+rates table
+Plivo offers the lowest cost per verification
+No hidden charges. Discover your potential savings with Plivo.
+Country
+SMS Rate
+Voice Rate
+WhatsApp Rate
+Belarus
+$0.2500/sms
+$0.5473/min
+$0.0312/conversation
+Cuba
+$0.1101/sms
+$1.0351/min
+$0.0453/conversation
+Iran
+$0.0779/sms
+$0.2810/min
+$0.0186/conversation
+North Korea
+$0.0650/sms
+$0.8102/min
+$0.0433/conversation
+Russia
+$0.3962/sms
+$0.0390/min
+$0.0437/conversation
+View all 250 countries
+Our Pricing
+Zero charges for both Fraud Shield and OTP verification services. Only pay SMS, Voice or WhatsApp charges.
+View Full Documentation
+Frequently asked questions
+What is the difference between verification & authentication?
+What's the difference between SMS verification and voice verification?
+Is 2FA the same as OTP for verification?
+What is SMS verification?
+How does SMS verification work?
+07
+ship it
+plivo cli · from your terminal
+It's easy to get started. Sign up for free.
+Create your account and receive trial credits or get in touch with us.
+Sign up for free
+Talk to sales
+› no credit card
+› free credits
+› cancel anytime
+~/plivo
+08:16:25
+$
+brew install plivo/tap/plivo
+$
+plivo login
+$
+plivo voice streams test --to ws://localhost:7860/ws
+$
+plivo voice calls diagnose <call_uuid>
+plivo cli
+·
+4
+steps
+quickstart →
+Platform
+AI Agents
+SIP Trunking
+Audio Streaming
+Phone Numbers
+Pricing
+Communications
+Voice
+SMS
+WhatsApp
+Verify
+Developers
+SIP Trunking guide
+Audio Streaming quickstart
+Documentation
+Resources
+Blog
+Platform status
+LiveKit
+Pipecat
+Compliance
+Company
+About
+Jobs
+Talk to sales
+Get support
+Legal
+©
+2026
+Plivo Inc.
+We use cookies for analytics and marketing.
+Learn more
+Reject
+Manage
+Accept
+Cookie preferences
+Necessary storage is always on. Use the toggles below to allow or deny
+optional analytics and marketing technologies.
+Necessary
+Required for security, form handling, theme preference, and saving your consent choices.
+Always on
+Analytics
+Helps us understand site usage and performance through analytics tags managed with Google Tag Manager.
+Marketing
+Supports lead attribution and marketing follow-up with HubSpot tracking cookies.
+Learn more about our cookies
+Save preferences
+Accept all
