@@ -59,8 +59,11 @@
           un solo modello grande, Qwen 3.5 397B]: un'ora-H100 liberata vale 1,17/6,3 - 1,17/4,2 $;
         - posti per modelli (T1-B: serve memoria per un modello, non token): la scheda nuova piu' economica nelle
           fonti, RTX PRO 6000 0,68 $/h di possesso [T2020 riga 57], fino a ricomprare una H100 1,17 $/h [T2021].
-          (Una B200, 1,73 $/h [T2020 riga 55], per un modello 8B non e' un acquisto credibile: non la uso.)
+          (Una B200, 1,73 $/h [T2020 riga 54], per un modello 8B non e' un acquisto credibile: non la uso.)
         Tutti costi di possesso da grande compratore [T4007 riga 45]: un piccolo paga di piu'.
+  (giro 3, rilievo M2) Le righe 'domanda che cresce' qui sotto sono un TETTO: suppongono che la crescita assorba
+  TUTTA la capacita' liberata (crescita >= s in T1-A, 70-90% in T1-B). Con la regola min(g, k) di T2-A e g = 20%
+  i numeri sono in T1_T2_regola_unica.py (.out) e .awk (_awk.out).
   energia per GPU spenta: 292-875 $/anno; ora-H100 al costo per token B200: 0.186-0.279 $/h
   T1-A (quota s del tempo-GPU tolta, 10-50% IPOTESI come sezione A):
     s=10%: domanda ferma   29-  88 $/anno (a noi   7- 22); domanda che cresce, B200   163-  244 (a noi   41-  61); se si ricomprano H100  1025 (a noi  256)

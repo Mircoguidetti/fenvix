@@ -1,4 +1,4 @@
-# T1 - CONTROLLO ARITMETICO di T1_valore.py (awk). NON e' un metodo indipendente: stesse formule e stessi
+# T1 - CONTROLLO ARITMETICO di T1_valore.py (awk); dal giro 3 controlla A, B, C0, C1, C2 (per GB) e TUTTE le righe di R. NON e' un metodo indipendente: stesse formule e stessi
 # ingressi, scritti in un altro ordine (giro 2 della revisione, rilievo B7). I secondi modi indipendenti sono
 # T1_indipendente.awk (B, simulazione minuto per minuto) e T1_ritenzione.awk (A, tempo-GPU con costo della HBM).
 # A) per mese (730 h) poi x12; KV in byte per token. B) GPU necessarie cercate con un ciclo, MENO la RAM.
@@ -31,4 +31,13 @@ BEGIN {
   printf "  energia per GPU spenta: %.0f-%.0f $/anno [T5005, T5006]\n", 0.350*24*365*0.0952, 0.700*24*365*0.1427
   printf "  ora-H100 al costo per token B200: %.3f-%.3f $/h [T4007]\n", 1.17/6.3, 1.17/4.2
   for (lib=9; lib>=1; lib-=8) printf "  T1-B liberate %d: domanda che cresce %.0f (RTX PRO 6000) - %.0f (H100) $/anno\n", lib, lib*0.68*24*365-ram, lib*1.17*24*365-ram
+  # (giro 3, rilievo B7) ora controlla TUTTE le righe di R e la sezione C1, non solo 2 righe
+  elo = 0.350*24*365*0.0952; ehi = 0.700*24*365*0.1427
+  for (j=1;j<=2;j++) { ss = (j==1)?0.10:0.50
+    printf "  T1-A s=%.2f: ferma %.0f-%.0f (a noi %.0f-%.0f); cresce B200 %.0f-%.0f (a noi %.0f-%.0f); H100 %.0f (a noi %.0f)\n", ss, ss*elo, ss*ehi, ss*elo/4, ss*ehi/4, ss*8760*1.17/6.3, ss*8760*1.17/4.2, ss*8760*1.17/6.3/4, ss*8760*1.17/4.2/4, ss*8760*1.17, ss*8760*1.17/4 }
+  nl = split("9 7 6 5 1 1", L, " ")
+  for (j=1;j<=nl;j++) printf "  T1-B liberate %d: ferma %.0f / %.0f; cresce %.0f - %.0f, a noi %.0f - %.0f\n", L[j], L[j]*elo-ram, L[j]*ehi-ram, L[j]*0.68*8760-ram, L[j]*1.17*8760-ram, (L[j]*0.68*8760-ram)/4, (L[j]*1.17*8760-ram)/4
+  print "== C1 (awk): cliente Runtime, RAM tolta / anni =="
+  for (i=1;i<=2;i++) for (r=1;r<=2;r++) for (a=3;a<=5;a+=2) { gb = g[i]*((r==1)?0.10:0.30); v = gb*3066.99/64/a
+    printf "  %d GB, tolto %d GB, %d anni: %.0f $/anno, a noi %.0f\n", g[i], gb, a, v, v/4 }
 }

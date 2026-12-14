@@ -84,8 +84,11 @@ print("        - lavoro a token (T1-A, T2-A): B200, costo per token 4,2-6,3 volt
 print("          un solo modello grande, Qwen 3.5 397B]: un'ora-H100 liberata vale 1,17/6,3 - 1,17/4,2 $;")
 print("        - posti per modelli (T1-B: serve memoria per un modello, non token): la scheda nuova piu' economica nelle")
 print("          fonti, RTX PRO 6000 0,68 $/h di possesso [T2020 riga 57], fino a ricomprare una H100 1,17 $/h [T2021].")
-print("          (Una B200, 1,73 $/h [T2020 riga 55], per un modello 8B non e' un acquisto credibile: non la uso.)")
+print("          (Una B200, 1,73 $/h [T2020 riga 54], per un modello 8B non e' un acquisto credibile: non la uso.)")
 print("        Tutti costi di possesso da grande compratore [T4007 riga 45]: un piccolo paga di piu'.")
+print("  (giro 3, rilievo M2) Le righe 'domanda che cresce' qui sotto sono un TETTO: suppongono che la crescita assorba")
+print("  TUTTA la capacita' liberata (crescita >= s in T1-A, 70-90% in T1-B). Con la regola min(g, k) di T2-A e g = 20%")
+print("  i numeri sono in T1_T2_regola_unica.py (.out) e .awk (_awk.out).")
 E_LO = 350 * ORE_ANNO / 1000 * 0.0952
 E_HI = 700 * ORE_ANNO / 1000 * 0.1427
 ORA_B200 = (1.17 / 6.3, 1.17 / 4.2)

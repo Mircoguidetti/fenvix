@@ -1,0 +1,30 @@
+== T1-A (controllo, percorso 36 mesi, parco di 100 H100, valori per GPU) ==
+  s=0.10 g=0.00: capacita' evitata     0-    0 $/GPU, GPU spente 0.10 per GPU ->    29-   88 $/anno, a noi    7-  22
+  s=0.10 g=0.20: capacita' evitata   166-  250 $/GPU, GPU spente 0.01 per GPU ->   169-  256 $/anno, a noi   42-  64
+  s=0.10 g=0.50: capacita' evitata   176-  264 $/GPU, GPU spente 0.00 per GPU ->   177-  266 $/anno, a noi   44-  67
+  s=0.25 g=0.00: capacita' evitata     0-    0 $/GPU, GPU spente 0.25 per GPU ->    73-  219 $/anno, a noi   18-  55
+  s=0.25 g=0.20: capacita' evitata   403-  604 $/GPU, GPU spente 0.06 per GPU ->   421-  660 $/anno, a noi  105- 165
+  s=0.25 g=0.50: capacita' evitata   483-  724 $/GPU, GPU spente 0.03 per GPU ->   490-  747 $/anno, a noi  123- 187
+  s=0.50 g=0.00: capacita' evitata     0-    0 $/GPU, GPU spente 0.50 per GPU ->   146-  438 $/anno, a noi   36- 109
+  s=0.50 g=0.20: capacita' evitata   563-  844 $/GPU, GPU spente 0.33 per GPU ->   658- 1129 $/anno, a noi  164- 282
+  s=0.50 g=0.50: capacita' evitata  1134- 1701 $/GPU, GPU spente 0.15 per GPU ->  1177- 1831 $/anno, a noi  294- 458
+== T1-B (INDIPENDENTE: simulazione minuto per minuto, 30 giorni) ==
+  u=0.05 M=10: servono  3 GPU, evitate 0, libere 7 | solo capacita'   -2556 -   -2556 (a noi   -639 -   -639) | con energia (tetto)    -513 -    3569, a noi   -128 -    892
+  u=0.05 M=12: servono  3 GPU, evitate 2, libere 7 | solo capacita'    8847 -   17431 (a noi   2212 -   4358) | con energia (tetto)   10890 -   23557, a noi   2722 -   5889
+  u=0.05 M=15: servono  3 GPU, evitate 5, libere 7 | solo capacita'   25950 -   47412 (a noi   6488 -  11853) | con energia (tetto)   27993 -   53538, a noi   6998 -  13384
+  u=0.20 M=10: servono  5 GPU, evitate 0, libere 5 | solo capacita'   -2556 -   -2556 (a noi   -639 -   -639) | con energia (tetto)   -1096 -    1819, a noi   -274 -    455
+  u=0.20 M=12: servono  6 GPU, evitate 2, libere 4 | solo capacita'    8847 -   17431 (a noi   2212 -   4358) | con energia (tetto)   10014 -   20932, a noi   2504 -   5233
+  u=0.20 M=15: servono  7 GPU, evitate 5, libere 3 | solo capacita'   25950 -   47412 (a noi   6488 -  11853) | con energia (tetto)   26826 -   50037, a noi   6706 -  12509
+  u=0.50 M=10: servono  8 GPU, evitate 0, libere 2 | solo capacita'   -2556 -   -2556 (a noi   -639 -   -639) | con energia (tetto)   -1972 -    -806, a noi   -493 -   -201
+  u=0.50 M=12: servono 10 GPU, evitate 2, libere 0 | solo capacita'    8847 -   17431 (a noi   2212 -   4358) | con energia (tetto)    8847 -   17431, a noi   2212 -   4358
+  u=0.50 M=15: servono 12 GPU, evitate 3, libere 0 | solo capacita'   14037 -   26914 (a noi   3509 -   6728) | con energia (tetto)   14037 -   26914, a noi   3509 -   6728
+== T2-A (controllo, percorso 36 mesi, 128 H100, util 80%) ==
+  k=0.10 g=0.00: capacita' evitata       0-      0 $ (a noi      0-     0); H100 spente in media  11.0 -> totale    3211-   9625, a noi    803-  2406
+  k=0.10 g=0.20: capacita' evitata   15368-  23053 $ (a noi   3842-  5763); H100 spente in media   0.8 -> totale   15604-  23757, a noi   3901-  5939
+  k=0.10 g=0.50: capacita' evitata   16171-  24256 $ (a noi   4043-  6064); H100 spente in media   0.3 -> totale   16252-  24500, a noi   4063-  6125
+  k=0.25 g=0.00: capacita' evitata       0-      0 $ (a noi      0-     0); H100 spente in media  25.0 -> totale    7297-  21876, a noi   1824-  5469
+  k=0.25 g=0.20: capacita' evitata   33531-  50297 $ (a noi   8383- 12574); H100 spente in media   4.9 -> totale   34958-  54575, a noi   8740- 13644
+  k=0.25 g=0.50: capacita' evitata   38204-  57306 $ (a noi   9551- 14327); H100 spente in media   2.0 -> totale   38788-  59056, a noi   9697- 14764
+  k=0.64 g=0.00: capacita' evitata       0-      0 $ (a noi      0-     0); H100 spente in media  49.0 -> totale   14302-  42877, a noi   3576- 10719
+  k=0.64 g=0.20: capacita' evitata   56534-  84800 $ (a noi  14133- 21200); H100 spente in media  23.2 -> totale   63320- 105145, a noi  15830- 26286
+  k=0.64 g=0.50: capacita' evitata   84445- 126667 $ (a noi  21111- 31667); H100 spente in media  10.1 -> totale   87388- 135490, a noi  21847- 33873
