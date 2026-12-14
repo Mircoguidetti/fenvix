@@ -1,0 +1,188 @@
+URL: https://arxiv.org/pdf/2306.16037
+Scaricata: 2026-12-14 13:20 UTC
+HTTP: 200 application/pdf 
+---
+                                                             Retrospective: An Experimental Study of
+                                                        Data Retention Behavior in Modern DRAM Devices:
+                                                       Implications for Retention Time Profiling Mechanisms
+                                                                                                Onur Mutlu
+                                                                                                ETH Zürich
+
+                                     Abstract—DRAM is the prevalent main memory technology used               empirically study and understand many interesting characteristics
+                                  in almost all computers. Data is represented as charge in a DRAM            of modern DRAM chips over the course of more than a decade.
+                                  cell. Unfortunately, a DRAM cell loses its stored charge over time             Our ISCA 2013 paper is a product of this goal and effort.
+                                  and thus needs to be refreshed periodically. How often a cell needs
+                                  to be refreshed depends on its minimum data retention time, which           Our work was generously supported especially by the Samsung
+                                  is dependent on various factors. Accurately identifying the minimum         DRAM Design Team and Intel Memory Architecture Labs, both
+arXiv:2306.16037v1 [cs.AR] 28 Jun 2023
+
+
+
+
+                                  data retention time of each DRAM cell is necessary to 1) correctly          technically and funding-wise. With close technical support from
+                                  determine the minimum refresh rate of a DRAM chip to maintain               Intel (especially Chris Wilkerson, who is a co-author), we built
+                                  data integrity, and 2) enable techniques that eliminate unnecessary         our FPGA-based DDR3 DRAM testing infrastructure. Two of
+                                  refresh operations by refreshing each DRAM row at the minimum
+                                  refresh rate it needs for reliable operation.                               my students (also co-authors) and I spent part of the summer
+                                     Our ISCA 2013 paper [1] provides a fundamental empirical                 of 2012 at Intel to work closely with our collaborators. During
+                                  understanding of two major factors that make it very difficult to           this timeframe, we finalized the calibration and stabilization of
+                                  determine the minimum data retention time of a DRAM cell, based             our infrastructure. We performed many experiments to study both
+                                  on the first comprehensive experimental characterization of retention       well-known properties of retention time characteristics (e.g., tem-
+                                  time behavior of a large number of modern commodity DRAM                    perature dependence) as well as less well studied characteristics
+                                  chips from 5 major vendors. We study the prevalence, effects, and
+                                  technology scaling characteristics of two significant phenomena: 1)         (e.g., DPD and VRT phenomena) of modern DRAM chips at a
+                                  data pattern dependence (DPD), where the minimum retention time of          scale that was not reported before. We were especially interested
+                                  a DRAM cell is affected by data stored in other DRAM cells, and 2)          in empirically understanding how technology scaling affected such
+                                  variable retention time (VRT), where the minimum retention time of          characteristics, since it was clear that data retention and thus
+                                  a DRAM cell changes unpredictably over time. To this end, we built          refresh was a major technology scaling challenge in DRAM, as
+                                  a flexible FPGA-based testing infrastructure to test DRAM chips,
+                                  which has enabled a large amount of further experimental research           indicated by prior and later works (e.g., [2, 8, 9]).
+                                  in DRAM. Our ISCA 2013 paper’s results using this infrastructure
+                                  clearly demonstrate that DPD and VRT phenomena are significant                               II. C ONTRIBUTIONS AND I MPACT
+                                  issues that must be addressed for correct operation in DRAM-based              Our paper is the first to comprehensively examine data retention
+                                  systems and their effects are getting worse as DRAM scales to               time behavior of modern DRAM chips, uncovering real data
+                                  smaller technology node sizes. Our work also provides ideas on how          and insights on two major phenomena that make retention time
+                                  to accurately identify data retention times in the presence of DPD
+                                  and VRT, e.g., online profiling with error correcting codes, which          identification extremely challenging. Prior works were limited
+                                  later works examined and enabled. Most modern DRAM chips now                to simulation or had very small sample sizes, and almost none
+                                  incorporate ECC, especially to account for VRT effects [2].                 of them examined modern DDR3 DRAM chips or technology
+                                     This short retrospective provides a brief analysis of our ISCA           scaling. Many device- or circuit-level works did not study DPD
+                                  2013 paper and its impact. We describe why we did the work,                 or VRT. No architecture- and system-level work to reduce refresh
+                                  what we found and its implications, what the findings as well as
+                                  the infrastructure we built to discover them have enabled in later          overhead discussed DPD or VRT. Our work enabled a new
+                                  works, and our thoughts on what the future may bring.                       understanding and demonstrated the true difficulty of a major
+                                                                                                              problem in DRAM technology scaling, by providing valuable data
+                                                           I. BACKGROUND                                      that was available nowhere else (at least publicly).
+                                     My group has been working on the DRAM refresh problem                       Our key results demonstrate that data retention times of modern
+                                  since 2010 and our major work RAIDR [3] was published at                    DRAM chips are indisputably getting worse in newer-generation
+                                  ISCA 2012. Our goal in RAIDR was to eliminate unnecessary                   DRAM chips, indicating that refresh is becoming a larger problem
+                                  refresh operations at low cost by refreshing each DRAM row                  with technology scaling. Ditto for DPD and VRT. For example,
+                                  only as frequently as required by the minimum data retention                we showed that 1) the retention failure coverage of a given data
+                                  time of the row. As described in a separate retrospective in                pattern becomes smaller for newer-generation DRAM chips, 2)
+                                  this issue, our RAIDR work demonstrated large performance                   VRT is a widespread phenomenon in modern DRAM devices,
+                                  improvements and energy savings with a simple memory controller             causing significant dynamic changes in minimum retention time.
+                                  based implementation. However, we were not satisfied with the               These were the first results of their kind.
+                                  simplistic retention time profiling mechanism assumed in RAIDR                 Our results indicated that many prior proposals (e.g., [3, 10–
+                                  (which was also assumed in other prior works). RAIDR relied on              14]) that rely on accurate retention time identification to eliminate
+                                  accurate identification of the minimum data retention time of every         refreshes would not work reliably as they do not take into account
+                                  DRAM cell, which we thought was a difficult task. We wanted to              DPD or VRT. They also put into question whether existing refresh
+                                  make such retention time profiling practical. So, we set out to             rates are enough to guarantee error-free operation in DRAM chips
+                                  rigorously understand the difficulty of DRAM data retention time            being used in the field (especially in the presence of VRT).
+                                  identification using an empirical approach. No prior work at the            As DRAM technology scales, would it be easy to accurately
+                                  time provided real data on the retention characteristics of state-          determine retention times to ensure data integrity even if we
+                                  of-the-art DRAM chips, let alone a detailed empirical analysis              maintained a conservative refresh rate for all DRAM cells?
+                                  of major problems that make retention time profiling challenging               Based on the understanding we developed, we proposed ideas
+                                  and how DRAM technology scaling affects those challenges.                   and avenues for future work on how to tackle the DPD and
+                                  In fact, no infrastructure to study these characteristics existed           VRT problems ($5.2 & $6.3 in [1]). We advocated the use of
+                                  (or was available to us). We decided to build our own FPGA-                 ECC in DRAM chips to detect and/or correct any retention
+                                  based infrastructure to characterize real DRAM chips in a flexible          errors that might not be identified after rigorous testing (offline
+                                  manner so that we could change the refresh rate, data patterns,             or online). Most modern DRAM chips now incorporate ECC
+                                  and other major parameters. This infrastructure, which took us              (see [15–17]), especially to account for VRT effects [2]. We also
+                                  more than a year to build and which we later open sourced as                advocated the use of online profiling together with ECC to enable
+                                  SoftMC [4, 5] and DRAM Bender [6, 7], enabled us (and others) to            reliable identification of retention times, an approach later works
+
+
+
+                                                                                                          1
+rigorously investigated and enabled (e.g., [16–23]). As such, our                       [6] A. Olgun et al., “DRAM Bender: An Extensible and Versatile FPGA-based
+ISCA 2013 paper enabled system-level techniques to overcome                                 Infrastructure to Easily Test State-of-the-art DRAM Chips,” TCAD, 2023.
+                                                                                        [7] “DRAM Bender,” https://github.com/CMU-SAFARI/DRAM-Bender.
+a major DRAM scaling challenge, an approach we call system-                             [8] J. A. Mandelman et al., “Challenges and Future Directions for the Scaling
+DRAM co-design [24, 25]. We believe developing such system-                                 of Dynamic Random-Access Memory (DRAM),” IBM JRD, 2002.
+level techniques that can detect and exploit DRAM characteristics                       [9] W. Kim, “A 1.1V 16Gb DDR5 DRAM with Probabilistic-Aggressor Track-
+                                                                                            ing, Refresh-Management Functionality, Per-Row Hammer Tracking, a Multi-
+online, during system operation, will be increasingly valuable as                           Step Precharge, and Core-Bias Modulation for Security and Reliability
+such characteristics will become much more difficult to accurately                          Enhancement,” in ISSCC, 2023.
+determine and exploit due to technology scaling.                                       [10] J.-H. Ahn et al., “Adaptive self refresh scheme for battery operated high-
+                                                                                            density mobile DRAM applications,” in ASSCC, 2006.
+   A key contribution of our work was the development of our                           [11] T. Ohsawa et al., “Optimizing the DRAM Refresh Count for Merged
+flexible FPGA-based DRAM testing infrastructure, which was the                              DRAM/Logic LSIs,” in ISLPED, 1998.
+first of its kind. It enabled a large amount of research into DRAM                     [12] J. Kim and M. C. Papaefthymiou, “Dynamic memory design for low data-
+                                                                                            retention power,” in PATMOS, 2000.
+chips by enabling rigorous experimental study of real DRAM chip                        [13] R. Venkatesan et al., “Retention-Aware Placement in DRAM (RAPID):
+characteristics, including the rigorous study of the RowHammer                              Software Methods for Quasi-Non-Volatile DRAM,” in HPCA, 2006.
+vulnerability [6, 26–36], another major DRAM technology scaling                        [14] K. Yanagisawa, “Semiconductor Memory,” 1988, U.S. Patent 4,736,344.
+                                                                                       [15] M. Patel et al., “Understanding and Modeling On-die Error Correction in
+problem. We discuss some new insights and studies enabled by                                Modern DRAM: An Experimental Study using Real Devices,” in DSN, 2019.
+this infrastructure in our RAIDR retrospective and our SoftMC [4]                      [16] M. Patel et al., “Bit-Exact ECC Recovery (BEER): Determining DRAM On-
+and DRAM Bender [6] works.                                                                  Die ECC Functions by Exploiting DRAM Data Retention Characteristics,”
+                                                                                            in MICRO, 2020.
+                                                                                       [17] M. Patel et al., “HARP: Practically and Effectively Identifying Uncorrectable
+               III. I NFLUENCE ON L ATER W ORKS                                             Errors in Main Memory Chips That Use On-Die ECC,” in MICRO, 2021.
+   Many later works (e.g., [16–23]) ensued to solve the DPD &                          [18] S. Khan, “The Efficacy of Error Mitigation Techniques for DRAM Retention
+VRT problems. Some provided a more detailed characterization of                             Failures: A Comparative Experimental Study,” in SIGMETRICS, 2014.
+                                                                                       [19] M. K. Qureshi et al., “AVATAR: A Variable-Retention-Time (VRT) Aware
+the DPD and VRT phenomena: [18] analyzed both DPD & VRT                                     Refresh for DRAM Systems,” in DSN, 2015.
+and examined the effectiveness of online profiling versus ECC of                       [20] S. Khan et al., “PARBOR: An Efficient System-Level Technique to Detect
+varying strength. AVATAR [19] provided heterogeneous refresh                                Data Dependent Failures in DRAM,” in DSN, 2016.
+                                                                                       [21] S. Khan et al., “A Case for Memory Content-Based Detection and Mitigation
+rates using a combination of online profiling, ECC, and memory                              of Data-Dependent Failures in DRAM,” CAL, 2016.
+scrubbing, working from the empirical observation that new VRT                         [22] S. Khan et al., “Detecting and Mitigating Data-Dependent DRAM Failures
+errors are discovered infrequently at a steady rate. PARBOR [20]                            by Exploiting Current Memory Content,” in MICRO, 2017.
+                                                                                       [23] M. Patel, “The Reach Profiler (REAPER): Enabling the Mitigation of DRAM
+introduced detailed DPD analyses and a new technique to ef-                                 Retention Failures via Profiling at Aggressive Conditions,” in ISCA, 2017.
+ficiently detect data-dependent failures. REAPER [23] analyzed                         [24] O. Mutlu, “Memory Scaling: A Systems Architecture Perspective,” IMW,
+the DPD & VRT phenomena in newer LPDDR4 DRAM chips,                                         2013.
+                                                                                       [25] O. Mutlu and L. Subramanian, “Research Problems and Opportunities in
+demonstrating that the problems are getting worse, and developed                            Memory Systems,” SUPERFRI, 2014.
+the reach profiling technique to tolerate the two problems. We                         [26] Y. Kim et al., “Flipping Bits in Memory Without Accessing Them: An
+believe AVATAR & REAPER enabled practical ways of exploiting                                Experimental Study of DRAM Disturbance Errors,” in ISCA, 2014.
+                                                                                       [27] J. S. Kim et al., “Revisiting RowHammer: An Experimental Analysis of
+heterogeneous retention times.                                                              Modern DRAM Devices and Mitigation Techniques,” in ISCA, 2020.
+   ECC is mainstream in DRAM chips today [15–17]. We believe                           [28] P. Frigo et al., “TRRespass: Exploiting the Many Sides of Target Row
+this is a direct result of the analysis that showed the prevalence                          Refresh,” in S&P, 2020.
+                                                                                       [29] H. Hassan et al., “Uncovering In-DRAM RowHammer Protection Mecha-
+and importance of VRT and the difficulty of handling VRT-caused                             nisms: A New Methodology, Custom RowHammer Patterns, and Implica-
+retention errors due to their fundamentally unpredictable nature. A                         tions,” in MICRO, 2021.
+                                                                                       [30] A. G. Yağlikci et al., “HiRA: Hidden Row Activation for Reducing Refresh
+later work by Samsung & Intel engineers [2] described that ECC                              Latency of Off-the-Shelf DRAM Chips,” in MICRO, 2022.
+is needed to deal with VRT, just as our ISCA’13 paper advocated.                       [31] A. G. Yağlıkcı et al., “Understanding RowHammer Under Reduced Wordline
+                                                                                            Voltage: An Experimental Study Using Real DRAM Devices,” in DSN, 2022.
+             IV. S UMMARY AND F UTURE O UTLOOK                                         [32] A. Olgun et al., “An Experimental Analysis of RowHammer in HBM2
+   Our ISCA 2013 paper was a nice example of harmonious                                     DRAM Chips,” in DSN Disrupt, 2023.
+                                                                                       [33] H. Luo et al., “RowPress: Amplifying Read Disturbance in Modern DRAM
+collaboration between academia and industry: Intel helped us build                          Chips,” in ISCA, 2023.
+the infrastructure and both Intel & Samsung gave us significant                        [34] M. Farmani et al., “RHAT: Efficient RowHammer-Aware Test for Modern
+technical feedback along with generous funding. Our paper also                              DRAM Modules,” in ETS, 2021.
+                                                                                       [35] O. Mutlu and J. S. Kim, “RowHammer: A Retrospective,” IEEE TCAD, 2019.
+highlights the importance of investing into building infrastructure                    [36] O. Mutlu et al., “Fundamentally Understanding and Solving RowHammer,”
+to analyze real chips: doing so enabled not only the new under-                             in ASP-DAC, 2023.
+                                                                                       [37] D. Lee et al., “Adaptive-Latency DRAM: Optimizing DRAM Timing for the
+standing developed in our work, but also many future works that                             Common-Case,” in HPCA, 2015.
+analyzed various other DRAM characteristics (e.g., [6, 16–23, 26–                      [38] K. K. Chang et al., “Understanding Latency Variation in Modern DRAM
+42]) and uncovered fascinating undocumented capabilities in real                            Chips: Experimental Characterization, Analysis, and Optimization,” in SIG-
+                                                                                            METRICS, 2016.
+DRAM chips, e.g., the ability to perform data copy/initialization                      [39] D. Lee et al., “Design-induced Latency Variation in Modern DRAM Chips:
+and bitwise operations [43–47], implement physical unclonable                               Characterization, Analysis, and Latency Reduction Mechanisms,” POMACS,
+functions [48], and generate true random numbers [49, 50].                                  2017.
+                                                                                       [40] J. Kim et al., “Solar-DRAM: Reducing DRAM Access Latency by Exploiting
+   Since ISCA 2013, we have come a long way in understanding                                the Variation in Local Bitlines,” in ICCD, 2018.
+fundamental characteristics of DRAM devices and enabling prac-                         [41] K. Chang et al., “Understanding Reduced-Voltage Operation in Modern
+                                                                                            DRAM Devices: Experimental Characterization, Analysis, and Mechanisms,”
+tical solutions to overcome DRAM shortcomings. Yet, there is a                              in SIGMETRICS, 2017.
+lot more to be empirically discovered and understood in DRAM to                        [42] S. Ghose et al., “What Your DRAM Power Models Are Not Telling You:
+solve the fundamental scaling, performance, and energy challenges                           Lessons from a Detailed Experimental Study,” in SIGMETRICS, 2018.
+                                                                                       [43] V. Seshadri et al., “Fast Bulk Bitwise AND and OR in DRAM,” CAL, 2015.
+of the technology (as shown by very recent works in 2022-2023,                         [44] V. Seshadri et al., “Ambit: In-Memory Accelerator for Bulk Bitwise Opera-
+e.g. [6, 30–33, 45, 47]), which can enable solutions also applicable                        tions Using Commodity DRAM Technology,” in MICRO, 2017.
+to other technologies. We conclude that the future is bright in                        [45] A. Olgun et al., “PiDRAM: A Holistic End-to-end FPGA-based Framework
+                                                                                            for Processing-in-DRAM”,” TACO, 2023.
+experimental memory systems research using real memory chips.                          [46] F. Gao et al., “ComputeDRAM: In-Memory Compute Using Off-the-Shelf
+                               R EFERENCES                                                  DRAMs,” in MICRO, 2019.
+                                                                                       [47] F. Gao et al., “FracDRAM: Fractional Values in Off-the-Shelf DRAM,” in
+ [1] J. Liu et al., “An Experimental Study of Data Retention Behavior in Modern             MICRO, 2022.
+     DRAM Devices: Implications for Retention Time Profiling Mechanisms,”              [48] J. S. Kim et al., “The DRAM Latency PUF: Quickly Evaluating Physical
+     ISCA, 2013.                                                                            Unclonable Functions by Exploiting the Latency-Reliability Tradeoff in
+ [2] U. Kang et al., “Co-Architecting Controllers and DRAM to Enhance DRAM                  Modern Commodity DRAM Devices,” in HPCA, 2018.
+     Process Scaling,” in The Memory Forum, 2014.                                      [49] J. Kim, “D-RaNGe: Using Commodity DRAM Devices to Generate True
+ [3] J. Liu et al., “RAIDR: Retention-Aware Intelligent DRAM Refresh,” in ISCA,             Random Numbers with Low Latency and High Throughput,” in HPCA, 2019.
+     2012.                                                                             [50] A. Olgun et al., “QUAC-TRNG: High-Throughput True Random Number
+ [4] H. Hassan et al., “SoftMC: A Flexible and Practical Open-Source Infrastruc-            Generation Using Quadruple Row Activation in Commodity DRAMs,” in
+     ture for Enabling Experimental DRAM Studies,” in HPCA, 2017.                           ISCA, 2021.
+ [5] SoftMC Source Code, https://github.com/CMU-SAFARI/SoftMC .
+
+
+
+
+                                                                                   2
+

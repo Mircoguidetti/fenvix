@@ -1,0 +1,902 @@
+URL: https://www.pdl.cmu.edu/ftp/NVM/dram-retention_isca13.pdf
+Scaricata: 2026-12-14 13:20 UTC
+HTTP: 200 application/pdf 
+---
+        An Experimental Study of Data Retention Behavior in
+                      Modern DRAM Devices:
+       Implications for Retention Time Profiling Mechanisms
+
+                                           ∗                                              ∗
+                         Jamie Liu                                         Ben Jaiyen                             Yoongu Kim
+               Carnegie Mellon University                        Carnegie Mellon University               Carnegie Mellon University
+                   5000 Forbes Ave.                                  5000 Forbes Ave.                         5000 Forbes Ave.
+                 Pittsburgh, PA 15213                              Pittsburgh, PA 15213                     Pittsburgh, PA 15213
+              jamiel@alumni.cmu.edu bjaiyen@alumni.cmu.edu yoonguk@ece.cmu.edu
+                              Chris Wilkerson         Onur Mutlu
+                                            Intel Corporation                        Carnegie Mellon University
+                                        2200 Mission College Blvd.                       5000 Forbes Ave.
+                                          Santa Clara, CA 95054                        Pittsburgh, PA 15213
+                                     chris.wilkerson@intel.com                                onur@cmu.edu
+
+ABSTRACT                                                                             1.       INTRODUCTION
+DRAM cells store data in the form of charge on a capacitor. This                        Modern main memory systems are typically composed of dy-
+charge leaks off over time, eventually causing data to be lost. To pre-              namic random-access memory (DRAM). A DRAM cell stores one
+vent this data loss from occurring, DRAM cells must be periodically                  bit of information by storing charge on a capacitor. This charge
+refreshed. Unfortunately, DRAM refresh operations waste energy                       leaks over time, causing data to be lost. In order to maintain data
+and also degrade system performance by interfering with memory                       integrity, this lost charge must be restored periodically, a process
+requests. These problems are expected to worsen as DRAM density                      referred to as DRAM refresh. These refresh operations cause both
+increases.                                                                           performance degradation and increased energy consumption, both
+   The amount of time that a DRAM cell can safely retain data                        of which are expected to worsen as DRAM density increases.
+without being refreshed is called the cell’s retention time. In current                 DRAM cells leak charge at different rates due to process variation.
+systems, all DRAM cells are refreshed at the rate required to guaran-                As a result, each DRAM cell’s retention time — the time a cell can
+tee the integrity of the cell with the shortest retention time, resulting            go without being refreshed while still storing enough charge to be
+in unnecessary refreshes for cells with longer retention times. Prior                able to be read correctly — is different. Taking advantage of this
+work has proposed to reduce unnecessary refreshes by exploiting                      fact, prior work has aimed to reduce the effect of DRAM refresh on
+differences in retention time among DRAM cells; however, such                        performance and energy by keeping track of weak cells with lower
+mechanisms require knowledge of each cell’s retention time.                          retention times [1, 17, 23, 28, 35, 38]. This is made possible by the
+   In this paper, we present a comprehensive quantitative study                      fact that there are relatively few weak cells in a DRAM system. By
+of retention behavior in modern DRAMs. Using a temperature-                          knowing which cells are weak, the mechanisms proposed by prior
+controlled FPGA-based testing platform, we collect retention time                    work can lower the refresh rate for all other cells in the DRAM,
+information from 248 commodity DDR3 DRAM chips from five                             which results in both performance and energy benefits over the
+major DRAM vendors. We observe two significant phenomena: data                       existing mechanism in use today that refreshes all cells every 64 ms.
+pattern dependence, where the retention time of each DRAM cell is                       Prior work assumes that the retention time of DRAM cells can be
+significantly affected by the data stored in other DRAM cells, and                   easily measured or profiled, and the ability of such prior mechanisms
+variable retention time, where the retention time of some DRAM                       to guarantee data integrity relies on having an accurate profile. In
+cells changes unpredictably over time. We discuss possible physical                  this work, we identify some difficulties in DRAM retention time
+explanations for these phenomena, how their magnitude may be                         profiling that challenge the assumptions made by prior work:
+affected by DRAM technology scaling, and their ramifications for
+                                                                                     • Most prior work has assumed that writing simple data patterns
+DRAM retention time profiling mechanisms.
+                                                                                       such as “all 1s” and “all 0s” is sufficient to find all DRAM cells
+∗Current affiliation: Google Inc., 1600 Amphitheatre Pkwy., Moun-                      with a given retention time. However, the retention time of each
+tain View, CA 94043.                                                                   DRAM cell is strongly affected by the value stored both in that
+                                                                                       cell and in nearby cells due to circuit-level crosstalk effects [21,
+                                                                                       26]. We find that, in some devices, testing with all 1s and all 0s
+                                                                                       identifies less than 15% of all weak cells. Furthermore, the pre-
+Permission to make digital or hard copies of all or part of this work for              cise effect of this data pattern dependence effect varies between
+personal or classroom use is granted without fee provided that copies are              devices due to variation in DRAM array circuit design between
+not made or distributed for profit or commercial advantage and that copies
+bear this notice and the full citation on the first page. To copy otherwise, to
+                                                                                       manufacturers and DRAM processes.
+republish, to post on servers or to redistribute to lists, requires prior specific   • Prior work has identified a phenomenon called variable retention
+permission and/or a fee.
+ISCA ’13 Tel-Aviv, Israel                                                              time (VRT) in which DRAM cells shift randomly between multi-
+Copyright 2013 ACM 978-1-4503-2079-5/13/06 ...$15.00.                                  ple retention time states [31, 39]. This complicates retention time
+                                                                                                                   Bitlines
+
+                                                                                                                                               Row
+                                                                                                                 Cell
+                                                         Module                   Wordlines
+                     Processor                    Rank                Rank
+                           Memory          DRAM DRAM           DRAM DRAM
+              Core        Controller        Chip Chip           Chip Chip
+                                                                                          Sense            Sense                Sense          Row
+                                                                                           amp              amp                  amp          buﬀer
+                                   Channel
+                             (a) Memory system hierarchy                                          (b) DRAM bank structure
+
+                                                         Figure 1: DRAM system organization
+
+                     0V                              VDD                                    VDD                                         VDD
+
+     VDD /2                              VDD /2                              VDD /2+δ                                         VDD
+                             +                                    +                                    +                                              +
+                                 VDD                                  VDD                                  ???                                            VDD
+                             –                                    –                                    –                                              –
+     Sense amp                           Sense amp                              Sense amp                                 Sense amp
+         (a) Precharged state                (b) Wordline raised                   (c) Charge sharing                               (d) Sensing
+
+                                        Figure 2: DRAM row activation (arrows indicate flow of charge)
+
+
+  profiling because VRT can cause a cell’s retention time to drop             one or more ranks. A rank is a set of DRAM chips ganged together,
+  significantly below its measured value; even a safety margin of 2x          responding to commands in parallel. In a typical configuration, a
+  may not suffice to guarantee correctness in the presence of VRT.            64-bit wide rank may consist of 8 DRAM chips each 8 bits wide,
+  We demonstrate that VRT is ubiquitous in modern DRAMs, and                  such that a 64-bit transfer to or from the rank transfers 8 bits to or
+  that the timescale on which VRT occurs poses significant design             from each chip in parallel.
+  challenges to retention time profiling mechanisms.                             Within each chip, DRAM cells are organized into two-dimensional
+                                                                              arrays called banks, as shown in Figure 1b. A DRAM cell consists of
+  In this paper, our goal is to empirically show that both data pattern       a capacitor and an access transistor. Each access transistor connects
+dependence and variable retention time are important issues that              its associated capacitor to a wire called a bitline and is controlled by
+must be addressed in order to ensure retention time profile accu-             a wire called a wordline. Cells sharing a wordline form a row. Each
+racy. To this end, we collected retention time information from               bank also contains a row of sense amplifiers, where each sense am-
+248 commodity DDR3 DRAM chips from five major vendors and                     plifier is connected to a single bitline.1 This row of sense amplifiers
+demonstrate the problems that arise from each phenomenon. Our                 is called the bank’s row buffer.
+key contributions are as follows:                                                In order to access the data stored in the cell array, the row contain-
+                                                                              ing the data must first be activated to place the data on the bitlines.
+• We present quantitative data on the retention time behavior of              The process of activating a row is shown in Figure 2. Before a row
+  DRAM cells in modern DRAM devices, including devices from                   can be activated, all bitlines in the bank must first be precharged
+  a variety of manufacturers and generations.                                 to VDD /2 (Figure 2a). The row’s wordline is enabled (driven to
+                                                                              VDD ), connecting all capacitors in that row to their respective bit-
+• We quantitatively evaluate the impact of two significant factors,           lines (Figure 2b). This causes charge to flow from the capacitor to
+  data pattern dependence and variable retention time, on the reten-          the bitline (if the capacitor is charged to VDD ) or vice versa (if the
+  tion time of modern DRAM cells.                                             capacitor is at 0 V), in what is known as charge sharing (Figure 2c).
+• We discuss the effects of data pattern dependence and variable              Finally, in the sensing stage, the sense amplifier connected to that
+  retention time on future DRAM scaling and retention time mea-               bitline detects the voltage change and amplifies it, driving the bitline
+  surement mechanisms, based both on our results and on an under-             fully to either VDD or 0 V (Figure 2d). Cells in the activated row
+  standing of the underlying physical phenomena.                              can then be read or written by sensing or driving the voltage on the
+                                                                              appropriate bitlines. To activate another row, the bitlines must be
+                                                                              returned to the precharged voltage of VDD /2.
+2.      BACKGROUND AND MOTIVATION
+2.1       DRAM Organization
+  A modern main memory DRAM system is organized hierarchi-
+cally into channels, modules, and ranks, as shown in Figure 1a.
+Each channel contains an independent set of command, address,
+and data buses, and contains one or more DRAM modules. Each                   1 This is a slight simplification that will be expanded on in Sec-
+module contains a number of DRAM chips that are grouped into                  tion 3.1.
+2.2     DRAM Retention and Refresh                                           in Section 2.1. As a result, the following two major sources of
+   DRAM cells lose data because capacitors leak charge over time.            bitline noise are data-dependent (that is, the magnitude of the
+Since the parasitic capacitance of a DRAM bitline is very large              noise produced depends on stored data):
+compared to the capacitance of a DRAM cell [13], the voltage
+                                                                             1. Bitline-bitline coupling. Electrical coupling between adjacent
+change that occurs during charge sharing (referred to as the voltage
+                                                                                bitlines creates noise on each bitline that depends on the volt-
+perturbation) is small. As the amount of charge on the DRAM cell
+                                                                                ages of nearby bitlines, such that the noise experienced by
+capacitor decreases, the resulting perturbation decreases until the
+                                                                                each bitline is affected by the values stored in nearby cells [26,
+sense amplifier is unable to reliably distinguish the perturbation
+                                                                                33].
+from noise. At this point, the data stored on the DRAM cell has
+been lost. The amount of time that a DRAM cell can store data                2. Bitline-wordline coupling. Electrical coupling between each
+before data loss occurs is called the cell’s retention time. Typically,         bitline and wordline creates data-dependent noise on each
+all DRAM cells are required to have a retention time greater than               wordline, which in turn creates data-dependent noise in each
+64 ms [13]; devices that cannot meet this requirement are discarded.            coupled bitline. Hence, the noise experienced by each bitline is
+   In order to preserve data integrity, the charge on each capacitor            affected by the values stored in every other cell in the row [20,
+must be periodically restored or refreshed. Recall that when a row              33].
+is activated, sense amplifiers drive each bitline fully to VDD or 0 V.
+Since each bitline is still connected to a cell capacitor at this time,      These effects cause the retention time of each DRAM cell to
+this causes the activated row’s cell capacitors to be fully charged to       depend on the data pattern stored in other cells. We refer to this
+VDD or 0 V as well. Hence, a row is refreshed by activating it.              phenomenon as data pattern dependence (DPD).
+   In current DRAM interfaces, the memory controller issues refresh        • Variable retention time. Prior work on decreasing refresh over-
+commands to each DRAM rank at periodic time intervals. When a                head has assumed that each DRAM cell’s leakage current is stable
+DRAM chip receives a refresh command, it refreshes a small number            over time. However, many DRAM cells transition between mul-
+of its least-recently refreshed rows. For DDR3 DRAMs operating               tiple leakage current states, and consequently multiple retention
+below 85 ◦ C, the average time between refresh commands (called              time states, in a phenomenon referred to as variable retention
+tREFI ) is 7.8 µs [10]. Since DRAM cells are required to have a              time (VRT) [31, 39]. VRT is generally agreed to be caused by the
+retention time of at least 64 ms in this temperature range, and refresh      presence of a charge trap in the gate oxide2 of a DRAM cell’s
+logic in existing DRAM chips refreshes each row at the same rate for         access transistor [27]. When this trap becomes occupied, charge
+simplicity, all rows must be refreshed every 64 ms for correctness.          leaks more readily from the access transistor’s drain (to which the
+This implies that each row is refreshed by every 8192nd refresh              cell’s capacitor is connected). This process is therefore referred
+command, since 8192 × 7.8 µs ≈ 64 ms (the equality is inexact                to as trap-assisted gate-induced drain leakage (TA-GIDL) [3].
+since the DDR3 specification allows some refresh commands to
+be issued early or late [10], increasing the maximum time between             Our goal in this paper is to present a comprehensive investigation
+refreshes that a row may observe).                                         of these two phenomena. To this end, we implement an FPGA-based
+                                                                           platform for studying the retention time of DDR3 DRAM modules
+2.3     DRAM Retention Time Profiling                                      and use it to collect quantitative data on the retention time of cells
+   The retention time of a DRAM cell depends on the leakage current        in a wide variety of modern DRAM chips.
+for that cell’s capacitor and access transistor, which differs between
+cells due to manufacturing variation. To mitigate the substantial          3.    METHODOLOGY
+energy and performance overheads incurred by DRAM refresh [23],
+prior work [1, 17, 23, 28, 35, 38] has proposed mechanisms to                 We developed a DDR3 DRAM testing platform based on the
+refresh DRAM cells with longer retention times less frequently,            Xilinx ML605 FPGA development board [37], controlled by a com-
+decreasing the number of unnecessary refresh operations that are           modity PC over a PCI Express channel.
+performed. These mechanisms measure and store the retention                   We obtained a variety of commercial DDR3 chips in the ubiqui-
+time of the DRAM cells in the system, then use these measured (or          tous small outline dual inline memory module (SO-DIMM) form
+profiled) retention times to adjust the refresh rate, selectively or for   factor from a variety of DRAM and DIMM manufacturers, shown
+the entire DRAM system. These prior works depend on the ability            in Table 1. We report capacity per rank since the FPGA board we
+to accurately and reliably profile DRAM retention times. Once a            used allows access to only one rank [36]. Manufacturer names have
+profile has been created for a DRAM device, it is assumed that the         been anonymized.
+profile stays the same, and refresh decisions are made assuming that          We additionally categorize the tested DRAM chips into families.
+the retention times in the profile are conservative enough to ensure       Part IDs 2 and 3 used DRAM chips that were of the same genera-
+data integrity.                                                            tion, speed bin, etc. and differed only in per-chip I/O width, while
+   However, the retention time of a DRAM cell can also be affected         part IDs 4 and 5 used identical DRAM chips. Since each of these
+by factors that are not fixed at any single point in time, violating       pairs of DRAM chips did not show any distinguishable differences
+such an assumption. Two of these factors in particular have not been       in behavior, we consider DRAMs from both 2 and 3 as part of the
+adequately explored by prior work:                                         A 2Gb chip family, and DRAMs from both 4 and 5 as the B 2Gb
+                                                                           chip family.
+                                                                              To control the testing temperature, the testing platform was placed
+• Data pattern dependence. A retention failure occurs when too
+                                                                           within an insulated enclosure equipped with fans for cooling and a
+  much charge has leaked away from a DRAM cell capacitor, such
+                                                                           radiative heat source for heating. Both the fans and the heater were
+  that the voltage perturbation on the bitline that occurs during
+                                                                           controlled by a commercial closed-loop thermal controller that mea-
+  charge sharing can no longer be sensed reliably, as discussed in
+                                                                           sured the DRAM module temperature via an attached thermocouple.
+  Section 2.2. However, the overall voltage change that occurs on
+  the bitline is also affected by noise. When a row is activated, all      2 The electrical insulator between the transistor’s gate and its source,
+  bitlines in the bank are perturbed simultaneously, as described          drain, and channel.
+                                                   Table 1: Tested DRAM devices and modules
+
+      Part ID   # DIMMs   DRAM Manufacturer      DIMM Capacity/Rank         Ranks/DIMM      DRAM Capacity/Device     DRAM Devices/Rank   DRAM Family
+        1          4                A                 512 MB                    1                     1 Gb                     4            A 1Gb
+        2          2                A                  1 GB                     1                     2 Gb                     4            A 2Gb
+        3          2                A                  2 GB                     1                     2 Gb                     8            A 2Gb
+        4         10                B                  2 GB                     1                     2 Gb                     8            B 2Gb
+        5          8                B                  2 GB                     2                     2 Gb                     8            B 2Gb
+        6          2                C                  2 GB                     1                     2 Gb                     8            C 2Gb
+        7          2                D                  1 GB                     2                     1 Gb                     8            D 1Gb
+        8          2                D                  2 GB                     2                     2 Gb                     8            D 2Gb
+        9          2                E                  2 GB                     2                     2 Gb                     8            E 2Gb
+
+
+                                                                                 Time
+                                          1                  2                        3                  4                 5
+                                                                 tREFLOOP           tWAIT
+                                                 Refresh                                    Refresh
+                             Rows       Writes             Refresh           tWAIT+tREFLOOP           Refresh             Reads
+
+                                                                     Refresh                                    Refresh
+
+                                                                 Figure 3: Test structure
+
+
+3.1    Experiment Design                                                                a value of 1 as VDD and 0 as 0 V (true cells) while others store
+   In our testing protocol, each module was used in one or more                         a value of 0 as VDD and 1 as 0 V (anti-cells). This is because
+experiments consisting of many tests. Each test searches for the                        sense amplifiers (discussed in Section 2.1) are differential; to
+set of cells with a retention time less than a threshold value. Let                     detect whether charge sharing has perturbed the bitline voltage
+tREFLOOP = 8192 · 7.8 µs = 63.8976 µs be the refresh loop time.                         away from VDD /2 toward VDD or 0 V, the sense amplifier must be
+This is the time between refreshes to each row under normal refresh                     connected to another wire initially holding a reference voltage of
+timing, as discussed in Section 2.2. Each test then consists of the                     VDD /2, and the sense amplifier amplifies the difference between
+following steps, as shown in Figure 3:                                                  the two voltages. To implement this cost-efficiently, each sense
+                                                                                        amplifier is actually connected to two bitlines, as shown in Fig-
+1. Data is written to the DRAM. Refreshes are initially enabled, to                     ure 5. When either bitline is being activated, the other bitline,
+   ensure that no data corruption occurs during the write.                              which must be in the precharged state, initially holds the reference
+                                                                                        (precharge) voltage of VDD /2. During sensing, both bitlines are
+2. Refreshes remain enabled for at least 64 ms while the DRAM is                        driven toward their final (complementary) values. Furthermore,
+   left idle. This ensures that the last time each row is activated is                  as long as the sense amplifier is enabled, it maintains this comple-
+   due to its periodic refresh.                                                         mentary relationship between the two bitlines [13]. This means
+3. Refreshes are disabled for a period of time tWAIT while the                          that of the two bitlines connected to each sense amplifier, only
+   DRAM is left idle. This time is controlled by the FPGA hardware                      one requires an external driver and sensor; cells on the comple-
+   in order to ensure that it is precisely timed.                                       mentary bitline can be written and read by driving or sensing the
+                                                                                        complementary voltage on the connected bitline. Hence, cells
+4. Refreshes are re-enabled, and the DRAM is left idle for at least                     on the complementary bitline have an inverted relationship be-
+   64 ms. After this step, each row has experienced a length of time                    tween voltage and logic value, i.e. they are anti-cells, as shown in
+   of exactly tREFLOOP + tWAIT without a refresh.                                       Figure 5b.
+
+5. Data is read back from the DRAM and checked for corruption.
+   Any cell that has lost data is known to have a retention time less                • Within a round, all tests at a given tWAIT run together. This helps
+   than tREFLOOP + tWAIT during this test.                                             to decouple the apparent effects of data pattern dependence and
+                                                                                       variable retention time. Suppose a cell’s retention time state
+  Our experiments follow the structure shown in Figure 4. Each test                    changes due to VRT at one point during a round.3 With all
+with a given tWAIT and data pattern is immediately followed by a test                  tests at a given tWAIT running together, in the worst case, the
+with the complementary data pattern (i.e. all bits inverted) and the                   retention time changes between data patterns, resulting in an
+same tWAIT , forming a test pair. An experiment that studies multiple                  anomalous result for a single tWAIT . However, since the retention
+data patterns runs test pairs for each data pattern at the same tWAIT                  time state will still be consistent across data patterns for both
+before moving on to the next tWAIT . Finally, after a round of all                     the previous and next values of tWAIT , the change in observed
+tWAIT values being tested has been completed for all test pairs, the                   retention time between data patterns should still be minimal (in
+experiment continues to the next round. The rationale behind this                      the absence of DPD). In contrast, if tests with the same tWAIT
+ordering of tests is as follows:                                                       were not run together, it could be difficult to identify whether a
+
+• It is necessary to test both a data pattern and its complement. Even               3 We show in Section 6.2 that VRT causes retention time states to
+  though cell capacitors will always leak toward ground (charge                      change on sufficiently long timescales that each cell does not usually
+  does not leak onto the capacitor), some DRAM cells may store                       change states more than once per round.
+                                                                Round 1                                   Round 2
+                                      Data Pattern X   Data Pattern X          Data Pattern X       Data Pattern X
+                                       tWAIT = 1.5s     tWAIT = 1.6s            tWAIT = 6.0s         tWAIT = 1.5s
+
+                                      Data Pattern Y       Data Pattern Y      Data Pattern Y       Data Pattern Y
+                                       tWAIT = 1.5s         tWAIT = 1.6s        tWAIT = 6.0s         tWAIT = 1.5s
+
+                                      Data Pattern Z   Data Pattern Z          Data Pattern Z       Data Pattern Z
+                                       tWAIT = 1.5s     tWAIT = 1.6s            tWAIT = 6.0s         tWAIT = 1.5s
+
+
+                                                               Figure 4: Experiment structure
+
+                           Logic 1                                                                     Logic 1
+                         VDD                          0V                                            VDD                      0V
+
+                   VPP                                                                                                             VPP
+                               +      Sense      +                                                        +      Sense   +
+                                V
+                               - DD
+                                                                                                                       0V-
+                                       amp        -                                                       -       amp
+                      True cell                                                                                           Anti-cell
+                          (a) Activated true cell                                                      (b) Activated anti-cell
+
+                                                                 Figure 5: True and anti-cells
+
+
+  drastic difference in the retention time is the result of DPD or                    the voltage difference between each bitline and its immediate
+  VRT.                                                                                neighbors.
+
+• Breaking experiments into repeated rounds allows the time be-                    3. Walk. The checkerboard pattern attempts to maximize bitline
+  tween consecutive rounds of any given test to be approximately                      coupling noise with respect to the two immediately neighbor-
+  the same. That is, the time between rounds 1 and 2 of the test with                 ing bitlines. However, coupling with other nearby bitlines can
+  data pattern X and tWAIT = α is approximately the same as the                       also exist. Hence, even worse retention time behavior may be
+  time between rounds 1 and 2 of the test with data pattern Y and                     triggered when a single cell storing VDD is surrounded by cells
+  tWAIT = β . This again helps to decouple DPD and VRT; as per                        storing 0 V [21]. This data pattern attempts to efficiently approx-
+  the previous point, a single change in the retention time state of a                imate this scenario.4 The ‘walk’ pattern consists of a 128-byte
+  cell in one round does not affect previous or following rounds.                     data pattern, shown in Figure 6a, chosen according to the follow-
+                                                                                      ing rationale:
+   Unless otherwise specified, all of our experiments were conducted
+at an ambient temperature of 45 ◦ C. At this temperature, no cells                   In our DDR3 memory system, each transfer to or from the
+were observed to have a retention time less than 1.5 second. As such,                DRAM is 64 bits in size. Of each of these 64-bit words, each con-
+our experiments tested values of tWAIT between 23tREFLOOP and                        secutive 4, 8, or 16 bits goes to the same DRAM chip, depending
+                                                                     .               on whether the 64-bit rank is made up of 16 DRAM chips each
+95tREFLOOP , corresponding to retention times between 24tREFLOOP =
+                        .                                    .                       4 bits wide (16 × 4), 8 DRAM chips each 8 bits wide (8 × 8), or
+1.5 s and 96tREFLOOP = 6.1 s, in increments of 2tREFLOOP = 128 ms.
+This gives us the ability to measure retention time differences of up                4 DRAM chips each 16 bits wide (4 × 16). The ‘walk’ pattern
+to a factor of 4. (Higher maximum tWAIT and smaller time incre-                      attempts to maximize the number of 0s between each 1 as seen
+ments are possible, but result in increasingly prohibitive experiment                by each chip, regardless of the rank configuration. Logically, the
+lengths.)                                                                            ‘walk’ pattern can be considered to consist of 16 16-bit patterns,
+                                                                                     where each pattern sets a single bit to 1, replicated 4 times across
+3.2     Data Patterns Tested                                                         chips.
+  Most of our experiments examine four types of data patterns:                        In order to ensure that our experiments test with a 1 in each bit
+                                                                                      position, the ‘walk’ pattern is permuted by rotating it by 64 bits
+1. All 0s/1s. In this data pattern, the value 1 is written to all bits.               (1 word) after each round, effectively offsetting the data pattern
+   (Since each test pair also tests the complement of the data pattern,               by 1 word, as shown in Figure 6b. Hence, after 16 rounds, each
+   as discussed in Section 3.1, this tests both ‘all 1s’ and ‘all 0s’.)               bit has been tested with an isolated 1. This means the ‘walk’ data
+   Prior work, e.g. [23, 35], has suggested that this intuitively simple              pattern repeats with a period of 16 rounds; as a result, the number
+   data pattern is sufficient for measuring DRAM retention time.                      of rounds performed by all of our experiments is a multiple of
+                                                                                      16.
+2. Checkerboard. In this data pattern, consecutive bits alternate
+   between 0 and 1. In DRAM circuit architectures where adjacent                   4. Random. The DRAM is filled with randomly generated data.
+   bits are mapped to adjacent cells, checkerboard patterns may                       (The complement of this data is still written by the other test
+   induce worse retention time behavior than patterns of all 1s or                    in the test pair.) A new set of random data is generated for
+   0s [21]. Intuitively, this is because bitline coupling noise in-
+   creases with the voltage difference between the coupled bitlines,               4 It is difficult to produce this scenario exactly for reasons discussed
+   and storing alternating values in consecutive bitlines maximizes                in Section 5.2.
+                                            Round 1 Data Written
+           Round 1 Data Pattern           to Each 16-bit Wide DRAM            Round 1 Data Pattern               Round 2 Data Pattern
+              (Hexadecimal)                        (Binary)                      (Hexadecimal)                      (Hexadecimal)
+       0x 0100 0100 0100 0100      0b 0000 0001 0000 0000                 0x 0100 0100 0100 0100       0x 0001 0001 0001 0001
+       0x 0001 0001 0001 0001      0b 0000 0000 0000 0001                 0x 0001 0001 0001 0001       0x 1000 1000 1000 1000
+       0x 1000 1000 1000 1000      0b 0001 0000 0000 0000                 0x 1000 1000 1000 1000       0x 0010 0010 0010 0010
+       0x 0010 0010 0010 0010      0b 0000 0000 0001 0000                 0x 0010 0010 0010 0010       0x 0200 0200 0200 0200
+       0x 0200 0200 0200 0200      0b 0000 0010 0000 0000                 0x 0200 0200 0200 0200       0x 0002 0002 0002 0002
+       0x 0002 0002 0002 0002      0b 0000 0000 0000 0010                 0x 0002 0002 0002 0002       0x 2000 2000 2000 2000
+       0x 2000 2000 2000 2000      0b 0010 0000 0000 0000                 0x 2000 2000 2000 2000       0x 0020 0020 0020 0020
+       0x 0020 0020 0020 0020      0b 0000 0000 0010 0000                 0x 0020 0020 0020 0020       0x 0400 0400 0400 0400
+       0x 0400 0400 0400 0400      0b 0000 0100 0000 0000                 0x 0400 0400 0400 0400       0x 0004 0004 0004 0004
+       0x 0004 0004 0004 0004      0b 0000 0000 0000 0100                 0x 0004 0004 0004 0004       0x 4000 4000 4000 4000
+       0x 4000 4000 4000 4000      0b 0100 0000 0000 0000                 0x 4000 4000 4000 4000       0x 0040 0040 0040 0040
+       0x 0040 0040 0040 0040      0b 0000 0000 0100 0000                 0x 0040 0040 0040 0040       0x 0800 0800 0800 0800
+       0x 0800 0800 0800 0800      0b 0000 1000 0000 0000                 0x 0800 0800 0800 0800       0x 0008 0008 0008 0008
+       0x 0008 0008 0008 0008      0b 0000 0000 0000 1000                 0x 0008 0008 0008 0008       0x 8000 8000 8000 8000
+       0x 8000 8000 8000 8000      0b 1000 0000 0000 0000                 0x 8000 8000 8000 8000       0x 0080 0080 0080 0080
+       0x 0080 0080 0080 0080      0b 0000 0000 1000 0000                 0x 0080 0080 0080 0080       0x 0100 0100 0100 0100
+                      (a) ‘Walk’ data pattern                                        (b) Permutation between rounds
+
+                                                   Figure 6: Design of the ‘walk’ data pattern
+
+
+     each round. Testing random data patterns allows us to efficiently      run for 16 rounds over the course of approximately 7 hours at each
+     explore the potential impact of other data patterns.                   temperature. For each cell that exhibited a failure at the lowest
+                                                                            temperature (50 ◦ C) at any tWAIT , we evaluated the retention time
+   We refer to the first two of these patterns as fixed patterns (since     for that cell at each temperature, normalized to its retention time
+they do not change from round to round) and the first three as static       at 50 ◦ C. (To account for the effects of DPD and VRT, we take
+patterns (since their value in any given round is known).                   the minimum retention time of each cell across all data patterns
+                                                                            and rounds for each temperature.) Since the number of cells is
+4.     FOUNDATIONAL RESULTS                                                 large, instead of plotting each cell’s normalized retention times as
+                                                                            an individual point, we grouped normalized retention times into bins
+   In this section, we present results on temperature dependence and
+                                                                            and plotted the density of each bin. The result is shown in Figure 7b.
+the distribution of retention time between DRAM cells. We then
+                                                                            Best-fit exponential curves are drawn through the most populous
+compare these results to prior work in order to confirm the validity
+                                                                            bins (“peak”) and the bins with the lowest normalized retention time
+of our methodology.
+                                                                            (“tail”).
+4.1      Temperature Dependence                                                These exponential curves fit the data well, suggesting close corre-
+                                                                            spondence with the exponential model proposed by prior work [6].
+   Prior work has demonstrated that the retention time of DRAM
+                                                                            The best-fit “peak” curve is of the form A e−0.0498T +C, while the
+cells decreases exponentially as temperature increases [6]. In this
+                                                                            best-fit “tail” curve is of the form A e−0.0625T +C. This implies
+section, we confirm these results and establish quantitative bounds
+                                                                            that every 10 ◦ C increase in temperature results in a reduction in
+on the effect of temperature in order to disqualify temperature as a                                       .
+                                                                            retention time of 1 − e−0.498 = 39.2% in the “common case”, and
+confounding factor in our later results.                                          −0.625  .
+                                                                            1−e          = 46.5% in the worst case.
+   DDR3 DRAM chips do not have user-accessible temperature sen-
+sors [10]. DDR3 DIMMs may include a temperature sensor, either
+as a separate chip or embedded in the DIMM’s serial presence detect
+(SPD) chip, but this is an optional feature [9]. Of the DIMMs we
+tested, only the DIMMs with part ID 1 included a temperature                4.2    Retention Time Distribution
+sensor. Therefore, the results in this section use only part ID 1              Figure 8 shows the cumulative distribution of retention times in
+DIMMs. (Note that this limitation does not affect the future viability      the seven device families we tested. A point at (x, y) indicates that
+of DRAM retention time profiling mechanisms in general, since               for the given device family, a fraction y of all DRAM cells in all
+the current-generation DDR4 [11] and LP-DDR3 [12] specifica-                tested devices of that family displayed a retention time less than x at
+tions require DRAM chips to include user-accessible temperature             45 ◦ C for some data pattern.
+sensors.)                                                                      Retention time distributions in prior work are usually given at
+   We first confirm that the temperature remains stable during testing.     85 ◦ C. Therefore, in order to compare our measured retention time
+Figure 7a shows the measured temperature over time for each of the          distributions to prior work, we adjust our retention times to account
+five temperatures we test in these experiments.5 Temperature never          for the difference in temperature. Applying the worst-case formula
+deviates by more than 1 ◦ C from its steady state value.                    for temperature we computed in Section 4.1, we determine that reten-
+                                                                                                                                .
+   Next, we evaluate the effect of temperature on each cell’s retention     tion times should be reduced by 1 − e−0.0625 · 40 = 91.8% to adjust
+time. The ‘all 0s/1s’, ‘checkerboard’, and ‘walk’ patterns were each        for the 40 ◦ C difference between the 45 ◦ C temperature we tested
+5 The heating element we used was unable to raise the DRAM                  at and the 85 ◦ C temperature for which retention times are usually
+temperature Tcase to 75 ◦ C or higher, even at maximum power and            reported. Our minimum tested retention time of ≈ 1.5 s therefore
+despite attempts to improve the insulation of our thermal testing           translates to a retention time of ≈ 126 ms at 85 ◦ C, indicating that
+chamber. We are investigating more powerful heating equipment.              all of the DRAM devices we tested were specified with a retention
+                                                                   50C           55C            60C              65C              70C
+                                                        75                                                                                                                                                                                                        0.200
+                                                                                                                                                                                                                                     Exponential fit, peak
+                                                                                                                                                                                                    1.0                              Exponential fit, tail
+                                                                                                                                                                                                                                                                  0.175
+                                                        70
+                                                                                                                                                                                                                                                                  0.150
+
+
+
+
+                                                                                                                                             Normalized Retention Time
+
+
+
+
+                                                                                                                                                                                                                                                                         Fraction of Weak Cells
+                                                        65                                                                                                                                          0.8
+ Temperature (C)
+
+
+
+
+                                                                                                                                                                                                                                                                  0.125
+
+                                                        60                                                                                                                                                                                                        0.100
+                                                                                                                                                                                                    0.6
+                                                                                                                                                                                                                                                                  0.075
+                                                        55
+                                                                                                                                                                                                                                                                  0.050
+                                                                                                                                                                                                    0.4
+                                                        50
+                                                                                                                                                                                                                                                                  0.025
+
+                                                        45          1                             4              5                       7                                                          0.2                                                           0.000
+                                                          0                  2             3                                 6                                                                             50       55        60         65           70
+                                                                                         Time (Hours)                                                                                                                    Temperature (C)
+                                                                   (a) Temperature stability during testing                                                                                                 (b) Normalized retention time vs. temperature
+
+                                                                                                                       Figure 7: Impact of temperature
+
+                                                                                                                                                                                                      -4
+                                                                                                                                                                                                    10                                                           A 2Gb
+                                                                                                                                             Fraction of Cells with Retention Time < X-Axis Value                                                 E 2Gb
+                                                                                                                                                                                                                                                                 D 2Gb
+                                                                                                                                 E 2Gb
+ Fraction of Cells with Retention Time < X-Axis Value
+
+
+
+
+                                                                                                                                                                                                                                                                 B 2Gb
+                                                        0.00008                                                                                                                                                                                                  D 1Gb
+                                                                                                                                                                                                      -5
+                                                                                                                                                                                                    10                                                           C 2Gb
+                                                        0.00007                                                                  A 2Gb                                                                                                                           A 1Gb
+
+                                                        0.00006                                                                  D 2Gb                                                                -6
+                                                                                                                                                                                                    10
+                                                        0.00005
+
+                                                        0.00004                                                                                                                                       -7
+                                                                                                                                                                                                    10
+                                                                                                                                 B 2Gb
+                                                        0.00003
+
+                                                        0.00002                                                                  D 1Gb                                                              10
+                                                                                                                                                                                                      -8
+
+
+                                                        0.00001                                                                  C 2Gb
+                                                                                                                                 A 1Gb
+                                                                                                                                                                                                      -9
+                                                        0.00000                                                                                                                                     10 0        1        2      3        4        5          6      7
+                                                               0         1       2         3        4        5           6          7
+                                                                                          Retention Time (s)                                                                                                                   Retention Time (s)
+                                                                                     (a) Linear y-axis                                                                                                                   (b) Logarithmic y-axis
+
+                                                                                                         Figure 8: Cumulative distribution of retention times
+
+
+time guard band6 of at least 2x. Conversely, our maximum tested                                                                                                         using 36 nm or 32 nm processes [8]. This conclusion is supported by
+retention time of ≈ 6.1 s translates to a retention time of ≈ 504 ms                                                                                                    the observation that, in our results, higher-capacity, later-generation
+at 85 ◦ C.                                                                                                                                                              devices always have a larger number of retention failures than lower-
+   With these adjusted retention times in mind, it is apparent that                                                                                                     capacity, older devices (compare A 1Gb vs. A 2Gb, and D 1Gb vs.
+our measured retention time distribution corresponds closely with                                                                                                       D 2Gb, in Figure 8).
+the distribution observed by prior work (Figure 2 in [18]), both                                                                                                           From the consistency of our foundational results with prior work,
+qualitatively in the shape of the curve and — for the device families                                                                                                   we conclude that our apparatus and methodology are sound.
+with relatively few weak cells — quantitatively. However, some
+device families have many more weak cells than any of the devices
+shown in [18]. This is likely to be a result of technology scaling. [18]
+                                                                                                                                                                          5.                               DATA PATTERN DEPENDENCE
+presents measurements for DRAM chips fabricated using 100 nm,                                                                                                               In this section, we investigate data pattern dependence, a phe-
+60 nm, and 50 nm processes, while many of the chips we studied                                                                                                            nomenon in which the retention time of DRAM cells changes de-
+were produced in 2011 or 2012 and could therefore be fabricated                                                                                                           pending on the data stored in other cells.
+
+6 The difference between the manufacturer-accepted minimum reten-                                                                                                         5.1                              Coverage
+tion time and the specification-mandated minimum retention time                                                                                                              Running all of the experiments for a given module produces a
+of 64 ms.                                                                                                                                                                 set of bit failures for each retention time, consisting of all of the
+                   All 0s/1s                  Checkerboard                        Walk                      All 0s/1s           Checkerboard        Walk               Random
+            1.0                                                                                      1.0
+                                                                    Walk
+
+            0.8                                                     All 0s/1s                        0.8                                                   Walk
+
+                                                                                                                                                           Random
+                                                                    Checkerboard                                                                           Checkerboard
+            0.6                                                                                      0.6
+ Coverage
+
+
+
+
+                                                                                          Coverage
+            0.4                                                                                      0.4
+
+                                                                                                                                                           All 0s/1s
+            0.2                                                                                      0.2
+
+
+
+            0.0                                                                                      0.0
+               0   2           4        6      8      10        12          14       16                 0   2           4        6      8      10      12          14       16
+                                        Number of Rounds                                                                         Number of Rounds
+                                   (a) A 1Gb chip family                                                                    (b) A 2Gb chip family
+
+                                                           Figure 9: Coverage in manufacturer A DRAMs
+
+                   All 0s/1s           Checkerboard          Walk               Random                      All 0s/1s           Checkerboard        Walk               Random
+            1.0                                                                                      1.0
+                                                                    Random
+
+                                                                                                                                                           Random
+            0.8                                                                                      0.8
+
+
+
+            0.6                                                                                      0.6
+ Coverage
+
+
+
+
+                                                                                          Coverage
+
+
+
+
+            0.4                                                                                      0.4
+
+                                                                    Walk
+                                                                                                                                                           Checkerboard
+            0.2                                                     All 0s/1s                        0.2
+                                                                    Checkerboard                                                                           Walk
+                                                                                                                                                           All 0s/1s
+
+            0.0                                                                                      0.0
+               0   2           4        6      8      10        12          14       16                 0   2           4        6      8      10      12          14       16
+                                        Number of Rounds                                                                         Number of Rounds
+                                   (a) B 2Gb chip family                                                                    (b) C 2Gb chip family
+
+                                                      Figure 10: Coverage in manufacturer B and C DRAMs
+
+
+cells that failed in any test for any data pattern at that retention                          • Data pattern dependence exists. Coverage varies significantly
+time. We call this set the failure population of that retention time.                           between data patterns in each of the device families shown, indi-
+We define the coverage of a given data pattern as the fraction of                               cating that the retention time of many DRAM cells depends on
+cells in the failure population that have been observed to fail in any                          the data stored in other cells.
+test with that particular data pattern. In the absence of data pattern
+dependence, we would expect coverage to be nearly equal for all                               • Data pattern dependence poses a significant obstacle to retention
+data patterns, since tests with each data pattern would observe the                             time profiling. Figure 10b shows that in the worst case, a naive
+same set of bit failures (modulo some variation caused by VRT).                                 profiling mechanism that tested only data patterns of all 0s and 1s
+   Figures 9 and 10 show the coverage of each tested data pattern for                           would miss approximately 90% of the actual bit failures that could
+four selected DRAM chip families at the maximum tested retention                                occur in C 2Gb family DRAMs, suggesting that coupling effects
+time of 6.1 s, over experiments lasting 16 rounds.7 From these                                  are extremely strong in these devices. Furthermore, in no device
+results we draw several conclusions:                                                            does any single data pattern ever reach 100% coverage; static
+                                                                                                patterns rely on a set of assumptions about data mapping that
+7 Other devices show similar trends; we omit them for space. The
+                                                                                                may not be true in many devices and are vulnerable to remapping
+trends we discuss appear at all retention times, but are clearest at
+this retention time simply because the longest retention time has                             not run on A 1Gb devices due to an error made while setting up
+the largest number of bit failures. The random data pattern was                               experiments.
+  (both discussed in Section 5.2), while random patterns are simply                                 7
+  statistically unlikely to reliably induce the worst-case data pattern
+  for 100% of tested bits.                                                                          6
+
+• Repeated measurements using the same static data pattern are not
+                                                                                                    5
+  effective in combating data pattern dependence. The coverage of
+
+
+
+
+                                                                               Retention Time (s)
+  the ‘walk’ and ‘random’ patterns increases with number of rounds
+  because these patterns vary from round to round, as discussed                                     4
+  in Section 3.2. While the coverages of the fixed patterns also
+  increase slightly with number of rounds, this is due to new bit                                   3
+  failures appearing due to VRT, which we will discuss further in
+  Section 6. (Since the ‘walk’ pattern repeats with a period of 16                                  2
+  rounds, further testing does not improve its coverage beyond the
+  slight increase for all patterns due to VRT. This is why 16 rounds                                1
+  are shown for each experiment.)
+• The effectiveness of each data pattern varies significantly between                               0
+                                                                                                     0           2          4            6       8          10
+  DRAMs. In A 2Gb DRAMs, the ‘walk’ pattern is the most ef-                                                                     Time (Hours)
+  fective pattern, suggesting a close correspondence between the
+  circuit organization that the ‘walk’ pattern is optimized for and                                       Figure 11: Retention time of a typical VRT cell
+  the actual circuit organization of A 2Gb devices. In both B 2Gb
+  and C 2Gb DRAMs, none of the static patterns achieve greater
+  than 30% coverage, suggesting that the circuit architecture of          3. Complexity of circuit organization. Even if mappings are known,
+  these devices is likely to be significantly different than that of         in sufficiently complex DRAM circuit organizations, the worst-
+  A 2Gb devices. Furthermore, B 2Gb and C 2Gb devices are likely             case data patterns are not necessarily obvious due to second-order
+  to be significantly different from each other, since the relative          bitline coupling effects, where the coupling noise on one bitline
+  effectiveness of the static patterns is completely different between       is affected by coupling between other bitlines [2].
+  the two. This effect is not confined to differences between manu-
+  facturers; A 1Gb and A 2Gb DRAMs are both manufactured by                  Clearly, a mechanism for identifying worst-case data patterns
+  manufacturer A, yet the relative effectiveness of the fixed data        would need to be very sophisticated, and likely require support from
+  patterns switches between the two.                                      the DRAM device itself. While these issues could potentially be
+                                                                          mitigated if profiling was performed by the DRAM manufacturer
+• Technology scaling appears to increase the impact of data pattern
+                                                                          rather than the end user’s system, manufacturer profiling is likely to
+  dependence. In the older A 1Gb DRAM, the lowest-coverage
+                                                                          be limited by VRT for reasons discussed in Section 6.3.
+  data pattern (‘checkerboard’) still achieves 67% coverage. In the
+                                                                             Alternatively, since random data patterns are agnostic to the ef-
+  newer A 2Gb DRAM, the lowest-coverage data pattern achieves
+                                                                          fects of data mapping, it may be more efficient to perform only
+  approximately 30% coverage. A similar trend occurs between
+                                                                          enough random tests to establish a probability that the worst-case
+  D 1Gb and D 2Gb DRAMs (not shown due to space constraints).
+                                                                          data pattern has been tested, and require the use of error-correcting
+  This follows physically, since technology scaling reduces the
+                                                                          codes (ECC) to handle a limited number of errors. The disadvantage
+  physical distance between circuit elements, increasing the magni-
+                                                                          of such a mechanism would be that it would incur the energy and
+  tude of coupling effects [8].
+                                                                          capacity overheads of ECC at runtime. Future work might seek to
+5.2    Implications for Retention Time Profiling                          alleviate this ECC overhead in such a system.
+
+   From the results in Section 5.1, it is apparent that any DRAM          6.                            VARIABLE RETENTION TIME
+retention time profiling mechanism must handle data pattern depen-
+                                                                             In this section, we investigate variable retention time, a phe-
+dence to be useful.
+                                                                          nomenon that causes the retention time of many DRAM cells to
+   One intuitive approach to handling data pattern dependence could
+                                                                          change randomly over time. Figure 11 shows how the retention time
+be to identify the data pattern that induces the worst-case retention
+                                                                          of a typical VRT cell shifts between multiple states over time, as
+time for a particular cell or device, based on information returned by
+                                                                          observed in a cell from a E 2Gb DRAM.8
+additional testing or provided by the DRAM itself. However, three
+                                                                             Throughout this section, we present results only for representative
+key issues complicate this approach:
+                                                                          device families A 2Gb, B 2Gb, and C 2Gb for space; results for
+1. Opaque mapping of addresses to physical DRAM geometry. Data            other device families are similar. Each of these devices was tested
+   pattern dependence is caused by circuit-level coupling effects, as     for 1024 rounds over approximately 24 hours. Results for each
+   discussed in Section 2.3. However, existing DRAM interfaces            DRAM device family are presented only for the most effective fixed
+   provide no method to communicate how bits are mapped to                data pattern for that device family, as determined in Section 5.1.
+   DRAM cells, nor where DRAM cells are located in the cell array.
+   As a result, it is not obvious which bits actually interfere with      6.1                            Prevalence and Impact
+   one another.                                                              A cell suffering from variable retention time manifests as a cell
+                                                                          whose retention time varies between tests, even with fixed tempera-
+2. Remapping. DRAM devices feature redundancy in order to
+                                                                          ture and data pattern. To illustrate both the frequency and magnitude
+   tolerate a small number of faults in each chip [7]. Faulty elements
+   may result in bitlines or wordlines being remapped to redundant        8 The graph plateauing at 6.2 s indicates that for those rounds, no
+   bitlines or wordlines elsewhere in the array. This exacerbates the     retention failure was observed up to our maximum tested retention
+   mapping problem by introducing irregularity into mappings.             time of 6.1 s.
+                              7                                         0.0                                                            7                                         0.0                                                            7                                         0.0
+                                                                        −0.6                                                                                                     −0.6                                                                                                     −0.6
+                              6                                                                                                        6                                                                                                        6
+ Maximum Retention Time (s)
+
+
+
+
+                                                                                                          Maximum Retention Time (s)
+
+
+
+
+                                                                                                                                                                                                                   Maximum Retention Time (s)
+                                                                        −1.2                                                                                                     −1.2                                                                                                     −1.2
+
+
+
+
+                                                                               log10(Fraction of Cells)
+
+
+
+
+                                                                                                                                                                                        log10(Fraction of Cells)
+
+
+
+
+                                                                                                                                                                                                                                                                                                 log10(Fraction of Cells)
+                              5                                         −1.8                                                           5                                         −1.8                                                           5                                         −1.8
+
+                              4                                         −2.4                                                           4                                         −2.4                                                           4                                         −2.4
+                                                                        −3.0                                                                                                     −3.0                                                                                                     −3.0
+                              3                                         −3.6                                                           3                                         −3.6                                                           3                                         −3.6
+                              2                                         −4.2                                                           2                                         −4.2                                                           2                                         −4.2
+                                                                        −4.8                                                                                                     −4.8                                                                                                     −4.8
+                              1                                                                                                        1                                                                                                        1
+                                                                        −5.4                                                                                                     −5.4                                                                                                     −5.4
+                              00     1    2   3    4     5     6   7    −6.0                                                           00     1    2   3    4     5     6   7    −6.0                                                           00     1    2   3    4     5     6   7    −6.0
+                                      Minimum Retention Time (s)                                                                               Minimum Retention Time (s)                                                                               Minimum Retention Time (s)
+                                         (a) A 2Gb chip family                                                                                    (b) B 2Gb chip family                                                                                    (c) C 2Gb chip family
+
+                                                                                                   Figure 12: Maximum vs. minimum retention time
+ Relative Frequency
+
+
+
+
+                                                                                                          Relative Frequency
+
+
+
+
+                                                                                                                                                                                                                   Relative Frequency
+                          0            20000       40000      60000      80000                                                     0            20000       40000      60000      80000                                                     0            20000       40000      60000      80000
+                                   Time Spent in High Retention Time State (s)                                                              Time Spent in High Retention Time State (s)                                                              Time Spent in High Retention Time State (s)
+                                         (a) A 2Gb chip family                                                                                    (b) B 2Gb chip family                                                                                    (c) C 2Gb chip family
+
+                                                               Figure 13: Distribution of time between VRT events (each bin is 30 minutes)
+
+
+of VRT, we construct a plot as follows. For each cell that fails any                                                                                                 Both of these observations imply that mechanisms that use pro-
+test at any retention time, we record both the minimum and maximum                                                                                                filed retention times must be able to adapt to changes in the retention
+retention times across all tests that the cell fails. (If the cell does not                                                                                       time profile.
+fail any retention time tests in a given round, its retention time has
+increased beyond the maximum retention time we test of 6.1 s, and                                                                                                 6.2       Time Between State Changes
+we record its maximum retention time as 6.2 s.) We would then like                                                                                                   The length of time that DRAM cells spend in a given retention
+to plot each cell as a point on a scatterplot, where the x-coordinate is                                                                                          time state affects retention time profiling, since a cell has to leave
+the cell’s minimum retention time and the y-coordinate is the cell’s                                                                                              higher retention time states and enter its lowest retention time state
+maximum retention time. However, since the number of cells is                                                                                                     to be profiled accurately. Hence, if DRAM cells spend large amounts
+very large, we instead plot the density of cells at each point. This is                                                                                           of time in high retention time states, profiling mechanisms may need
+shown in Figure 12.                                                                                                                                               to wait for long periods of time to observe low retention time states.
+   In the absence of VRT, all points would be expected to fall on the                                                                                                Each round, a VRT cell can be in either a low retention time state
+line x = y, i.e. tests would consistently observe the same retention                                                                                              (which we define as having a measured retention time within 5% of
+time, such that the minimum would be equal to the maximum.                                                                                                        the minimum retention time we observed for that cell in any test) or
+Instead, in all tested devices, most cells (87% on average, and over                                                                                              a high retention time state (which we define as having a measured
+75% in all devices) fall into the horizontal line at tMAX = 6.2 s                                                                                                 retention time at least 5% greater than the cell’s minimum retention
+indicating that at least one round did not observe a retention failure                                                                                            time). For each VRT cell, whenever a state transition occurred (that
+(note that the color scale is logarithmic). This has two ramifications:                                                                                           is, the cell went from a low retention time state to a high retention
+                                                                                                                                                                  time state or vice versa), we recorded the amount of time the cell
+• VRT is ubiquitous in modern DRAMs. Among cells with low                                                                                                         spent in the previous state. Figure 13 shows the distribution of the
+  minimum retention times (that is, cells of the greatest interest to                                                                                             amount of time spent in the high retention time state across all of
+  mechanisms seeking to reduce refresh overhead), cells experienc-                                                                                                the VRT cells in each of the three device families we present in this
+  ing VRT are more common than cells not experiencing VRT.                                                                                                        section.9
+• VRT can result in significant retention time changes. The points                                                                                                   Ideally, all cells would spend very little time in high retention time
+  in the top-left hand of the plotted space indicates that a signif-                                                                                              states, so that a retention time profiling technique could detect the
+  icant number of cells demonstrated a minimum retention time                                                                                                     minimum retention time quickly. We find, however, that a substantial
+  of approximately 1.5 s, and a maximum retention time of more                                                                                                    number of cells stay in high retention time states on the order of
+  than 6.1 s, a change by more than a factor of 4. This implies that                                                                                              15000 s (approximately 4 hours), and some cells were observed
+  handling VRT through guard banding alone would require a large                                                                                                  9 The distribution for the low retention time state, as well as distri-
+  guard band (greater than 4).                                                                                                                                    butions for other device families, are very similar.
+to spend nearly the full length of the experiment (approximately 1       7.2    Data Pattern Dependence
+day) in high retention time states. This implies that retention time        Nakagome et al. [26] first examined the sensing noise caused by
+profiling mechanisms may need to continuously profile DRAM for           interference between bitlines. They demonstrated the existence of
+periods of time on the order of days in order to reliably observe the    this interference noise in an experimental DRAM array. Redeker et
+lowest retention time of all cells.                                      al. [30] performed simulation studies to attempt to predict the future
+   Previous work has shown that each VRT cell spends an expo-            impact of bitline coupling noise, and concluded that it would not be
+nentially distributed amount of time in each state [14, 31], and that    a serious issue. Al-Ars et al. [2] performed analysis and simulation
+the distribution of time constants for these exponential distributions   studies to examine the interaction between different DRAM circuit
+is itself exponentially distributed [15]. The shape of our observed      architectures and bitline coupling noise. Li et al. [21] performed a
+distributions appear to be consistent with this prior work.              similar analysis in their development of a DRAM reliability model.
+                                                                         None of these works show the impact of bitline coupling on retention
+6.3    Implications for Retention Time Profiling                         time. In addition, [30] and [2] studied only DRAMs with a folded
+                                                                         bitline architecture, while modern DRAMs use an open bitline
+    The greatest challenge posed by VRT for any retention time pro-      architecture [22, 24, 32, 33]. Open bitline architectures permit
+filing mechanism is the fact that, at the architectural level, there     the use of smaller DRAM cells, improving DRAM density, but
+does not appear to be any way to determine if a cell exhibits VRT        suffer from increased bitline-bitline coupling noise [33].
+without actually observing the cell undergoing VRT. This is because         The memory testing literature discusses the similar issue of neigh-
+the charge trapping process that is believed to cause a retention        borhood pattern-sensitive faults (NPSF), which refers to hard faults
+time change is a memoryless random process [14]. (This is why            whose manifestation depends on the data stored in nearby memory
+time spent in each retention time state is exponentially distributed.)   cells [4]. Algorithms developed to test for NPSF could in theory be
+If previously undiscovered retention errors are a permanent possi-       adapted to measure retention time in the presence of data pattern
+bility, then it seems inevitable that any approach to handling VRT       dependence. The most efficient algorithms for detecting NPSF are
+will require some sort of error tolerance, possibly provided by the      based on the March algorithm, which repeats a set of operations
+use of error-correcting codes (ECC). Future work will likely focus       for each bit that must be tested and is hence linear in time com-
+on online profiling (developing a mechanism to efficiently profile       plexity [4]. Unfortunately, March tests require knowledge of the
+DRAM while it in use in order to mitigate the long profiling times       mapping of addresses to DRAM array layout, which is problematic
+implied by our results in Section 6.2 and on reducing the required       for reasons discussed in Section 5.2. Tests exist that do not require
+ECC overhead).                                                           this knowledge [5], but these are exponential in time complexity,
+    As noted in Section 5.2, while DRAM manufacturers may be             which is intractable.
+best equipped to perform retention time profiling due to DPD, the        7.3    Variable Retention Time
+existence of VRT complicates retention time profiling for DRAM
+manufacturers. This is because exposure to very high temperatures,          Variable retention time was first observed by Yaney et al. [39],
+such as those used when soldering DRAM chips, can induce VRT             and then confirmed and investigated in greater detail by Restle et
+in cells that were not previously susceptible to VRT [19, 34, 39].       al. [31]. These works established the key properties of VRT: the
+As a result, any retention time profile collected by the manufacturer    existence of multiple retention time states in VRT cells and the
+before module assembly is unlikely to accurately reflect the retention   exponentially-distributed nature of the amount of time spent in each
+time profile of the DRAM in its final assembled state.                   state. Since then, interest in VRT has focused on identifying its
+                                                                         physical cause, primarily by measuring circuit-level features such
+                                                                         as leakage currents [3, 14, 15, 16, 25, 27, 29]. No recent work we
+                                                                         are aware of has evaluated the impact of VRT in modern DRAM
+7.    RELATED WORK                                                       devices.
+  To our knowledge, this is the first work to comprehensively ex-
+amine retention time behavior quantitatively in modern DRAM              8.    CONCLUSION
+devices. In this section, we discuss prior work that has performed
+                                                                            In this paper, we present an analysis of key issues surrounding
+measurements on DRAM devices or examined either data pattern
+                                                                         DRAM retention time profiling. We begin by laying out the struc-
+dependence (DPD) or variable retention time (VRT).
+                                                                         ture of the DRAM system and providing a detailed explanation of
+                                                                         our methodology for retention time profiling that we validate against
+7.1    Measuring DRAM Device Behavior                                    prior works by illustrating retention time temperature dependence
+   Hamamoto et al. [6] measured the retention time distribution and      and the retention time distribution tail. We then describe and demon-
+circuit parameters for an experimental 16 Mbit DRAM chip. Kim et         strate the prevalence of two phenomena that complicate the profiling
+al. [18] performed similar measurements in three 1 Gbit chips. Both      process: data pattern dependence and variable retention time. We
+studies were limited in terms of the number and variety of DRAM          explore the capabilities of different data patterns for detecting weak
+devices they studied, and neither study discussed DPD or VRT.            cells and discuss the role of device architecture in data pattern de-
+   Ahn et al. [1] propose to reduce refresh power in the low-power,      pendence. In addition, we investigate the propensity of variable
+high-wakeup-latency self-refresh mode found in modern DRAMs by           retention time to manifest itself and analyze its implications on
+profiling each DRAM row’s retention time upon entering self-refresh      profiling. Using an FPGA-based testing platform, we demonstrate
+to detect which rows can accept a lower refresh rate without losing      the effects these issues have on DRAM profiling on 248 commodity
+data, then refreshing those rows less frequently accordingly. [1]        DDR3 DRAM chips across 5 different DRAM vendors.
+avoids the problem of data pattern dependence because the DRAM              To our knowledge, this paper is the first work of its kind to quan-
+cannot be accessed while in the self-refresh mode, so that the data      titatively study retention time behavior in modern DRAM devices.
+pattern present during profiling is guaranteed to be the data pattern    As DRAM scales to smaller technology nodes, it is expected that the
+present throughout. This limits the scope of [1] to idle DRAMs. In       problems we presented, alongside the refresh problem, will become
+addition, [1] does not appear to handle VRT.                             exacerbated. Therefore, if mechanisms attempting to reduce refresh
+count by profiling retention times are to be viable, these issues must   [19] Y. I. Kim, K. H. Yang, and W. S. Lee, “Thermal degradation
+be addressed in the near future. We hope that this paper will open            of DRAM retention time: Characterization and improving
+up new research avenues for profiling techniques that can overcome            techniques,” in RPS-42, 2004.
+the hurdles in retention time profiling that we have described.          [20] M. J. Lee and K. W. Park, “A mechanism for dependence of
+                                                                              refresh time on data pattern in DRAM,” EDL, vol. 31, no. 2,
+                                                                              2010.
+9.    ACKNOWLEDGMENTS
+                                                                         [21] Y. Li et al., “DRAM yield analysis and optimization by a
+   We thank the anonymous reviewers and members of the SAFARI                 statistical design approach,” IEEE TCSI, vol. 58, no. 12, 2011.
+research group for their feedback. We gratefully acknowledge Uk-
+                                                                         [22] K.-N. Lim et al., “A 1.2V 23nm 6F2 4Gb DDR3 SDRAM
+song Kang, Hak-soo Yu, Churoo Park, Jung-Bae Lee, and Joo Sun
+                                                                              with local-bitline sense amplifier, hybrid LIO sense amplifier
+Choi at Samsung for feedback. We acknowledge the financial sup-
+                                                                              and dummy-less array architecture,” in ISSCC, 2012.
+port of our industrial sponsors, including especially AMD, IBM,
+Intel, Oracle, and Samsung. Part of this work was done while Jamie       [23] J. Liu et al., “RAIDR: Retention-aware intelligent DRAM
+Liu was an intern at Intel Corporation. This research was partially           refresh,” in ISCA-39, 2012.
+supported by grants from NSF (CAREER Award CCF-0953246)                  [24] Y. Moon et al., “1.2V 1.6Gb/s 56nm 6F2 4Gb DDR3 SDRAM
+and Intel URO Memory Hierarchy Program.                                       with hybrid-I/O sense amplifier and segmented sub-array
+                                                                              architecture,” in ISSCC, 2010.
+                                                                         [25] Y. Mori et al., “The origin of variable retention time in
+10.    REFERENCES                                                             DRAM,” in IEDM, 2005.
+ [1] J.-H. Ahn et al., “Adaptive self refresh scheme for battery         [26] Y. Nakagome et al., “The impact of data-line interference
+     operated high-density mobile DRAM applications,” in ASSCC,               noise on DRAM scaling,” JSSC, vol. 23, no. 5, 1988.
+     2006.                                                               [27] B. Oh et al., “Characterization of an oxide trap leading to
+ [2] Z. Al-Ars et al., “Influence of bit-line coupling and twisting           random telegraph noise in gate-induced drain leakage current
+     on the faulty behavior of DRAMs,” IEEE TCAD, vol. 25,                    of DRAM cell transistors,” IEEE TED, vol. 58, no. 6, 2011.
+     no. 12, 2006.                                                       [28] T. Ohsawa, K. Kai, and K. Murakami, “Optimizing the
+ [3] M. Chang et al., “Si-H bond breaking induced retention                   DRAM refresh count for merged DRAM/logic LSIs,” in
+     degradation during packaging process of 256 Mbit DRAMs                   ISLPED, 1998.
+     with negative wordline bias,” IEEE TED, vol. 52, no. 4, 2005.       [29] K. Ohyu et al., “Quantitative identification for the physical
+ [4] K.-L. Cheng, M.-F. Tsai, and C.-W. Wu, “Neighborhood                     origin of variable retention time: A vacancy-oxygen complex
+     pattern-sensitive fault testing and diagnostics for                      defect model,” in IEDM, 2006.
+     random-access memories,” IEEE TCAD, vol. 21, no. 11, 2002.          [30] M. Redeker, B. F. Cockburn, and D. G. Elliott, “An
+ [5] D. Das and M. Karpovsky, “Exhaustive and near-exhaustive                 investigation into crosstalk noise in DRAM structures,” in
+     memory testing techniques and their BIST implementations,”               MTDT, 2002.
+     Journal of Electronic Testing, vol. 10, no. 3, 1997.                [31] P. J. Restle, J. W. Park, and B. F. Lloyd, “DRAM variable
+ [6] T. Hamamoto, S. Sugiura, and S. Sawada, “On the retention                retention time,” in IEDM, 1992.
+     time distribution of dynamic random access memory                   [32] T. Schloesser et al., “A 6F2 buried wordline DRAM cell for
+     (DRAM),” IEEE TED, vol. 45, no. 6, 1998.                                 40nm and beyond,” in IEDM, 2008.
+ [7] M. Horiguchi and K. Itoh, Nanoscale Memory Repair.                  [33] T. Sekiguchi et al., “A low-impedance open-bitline array for
+     Springer, 2011.                                                          multigigabit DRAM,” JSSC, vol. 37, no. 4, 2002.
+ [8] ITRS, “International Technology Roadmap for                         [34] H. W. Seo et al., “Charge trapping induced DRAM data
+     Semiconductors,” 2011.                                                   retention time degradation under wafer-level burn-in stress,”
+ [9] JEDEC, “204-Pin DDR3 SDRAM Unbuffered SO-DIMM                            in RPS-40, 2002.
+     Design Specification,” 2010.                                        [35] R. K. Venkatesan, S. Herr, and E. Rotenberg,
+[10] JEDEC, “DDR3 SDRAM Specification,” 2010.                                 “Retention-aware placement in DRAM (RAPID): Software
+[11] JEDEC, “DDR4 SDRAM Specification,” 2012.                                 methods for quasi-non-volatile DRAM,” in HPCA-12, 2006.
+[12] JEDEC, “LPDDR3 SDRAM Specification,” 2012.                          [36] Xilinx, “ML605 Hardware User Guide,” 2012.
+[13] B. Keeth et al., DRAM Circuit Design: Fundamental and               [37] Xilinx, “Virtex-6 FPGA ML605 Evaluation Kit,” 2012.
+     High-Speed Topics. Wiley-Interscience, 2008.                             Available: http://www.xilinx.com/products/boards-and-
+[14] H. Kim et al., “Random telegraph signal-like fluctuation                 kits/EK-V6-ML605-G.htm
+     created by fowler-nordheim stress in gate induced drain             [38] K. Yanagisawa, “Semiconductor memory,” U.S. patent
+     leakage current of the saddle type dynamic random access                 number 4736344, 1988.
+     memory cell transistor,” JJAP, vol. 49, 2010.                       [39] D. S. Yaney et al., “A meta-stable leakage phenomenon in
+[15] H. Kim et al., “Characterization of the variable retention time          DRAM charge storage — variable hold time,” in IEDM, 1987.
+     in dynamic random access memory,” IEEE TED, vol. 58,
+     no. 9, 2011.
+[16] H. Kim et al., “Study of trap models related to the variable
+     retention time phenomenon in DRAM,” IEEE TED, vol. 58,
+     no. 6, 2011.
+[17] J. Kim and M. C. Papaefthymiou, “Dynamic memory design
+     for low data-retention power,” in PATMOS-10, 2000.
+[18] K. Kim and J. Lee, “A new investigation of data retention time
+     in truly nanoscaled DRAMs,” EDL, vol. 30, no. 8, 2009.
+

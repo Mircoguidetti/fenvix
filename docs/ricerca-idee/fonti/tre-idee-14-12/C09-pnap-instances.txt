@@ -1,0 +1,1397 @@
+URL: https://phoenixnap.com/bare-metal-cloud/instances
+Scaricata: 2026-12-14 13:24 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Bare Metal Cloud Pricing - phoenixNAP | Global IT Services
+Skip to content
+Bare Metal Cloud
+Bare Metal Cloud
+API-Driven Dedicated Power
+Alliances
+Technology Partnerships
+Ecosystem
+Underlying Technologies
+Infrastructure As Code
+DevOps Integrations
+Rancher Deployment
+One-Click Kubernetes Deployment
+NetrisOS
+VPC Networking on Bare Metal
+iPXE
+Network-Based Server Booting
+Storage Options
+Flexible Storage Solutions
+Object Storage
+S3-Compatible Storage Solution
+Network File Storage
+All-Flash Scale-Out Storage Resources
+GPU Servers
+For AI/ML and HPC Workloads
+Dedicated Servers
+Pricing
+Network
+LEARN
+BMC Documentation
+Technical Docs, APIs, and Tools
+Blog
+IT Tips and Tricks
+Knowledge Base
+Technical Guides
+Resource Library
+Knowledge Resources
+Glossary
+phoenixNAP IT Glossary
+Newsroom
+Media Library
+Sign Up
+Log In
+Log In
+Sign Up
+Menu
+Flexible. Simple. Transparent.
+Bare Metal Cloud Pricing
+Choose a Bare Metal Cloud instance type that best suits your compute, memory, and storage needs. Switch from hourly billing to reservations & unlock special discounts!
+Create an Account
+Create an Account
+Already have an account?
+Log in
+Page Contents
+Intel Xeon 6
+(P-Cores)
+Intel Xeon 6
+(E-Cores)
+GPU
+Intel Xeon 5
+ARM
+General Purpose
+Compute
+Memory
+Database
+Create an Account
+Already have an account?
+Log in
+Create an Account
+Instances powered by Intel
+®
+Xeon
+®
+6 CPUs with
+P-Cores
+Take advantage of Intel’s next-gen built-in workload accelerators. Unlock unprecedented performance per core, run multibillion-parameter AI models GPU-free, and multiply the performance of AI, HPC, and real-time analytics.
+Intel Xeon 6 6767P
+s5.x6.c8.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Intel Xeon 6 6767P
+s5.x6.c8.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Intel Xeon 6 6767P
+s5.x6.m8.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Intel Xeon 6 6527P
+s5.x6.c3.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Intel Xeon 6 6527P
+s5.x6.c3.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Intel Xeon 6 6770P
+s5.x6.c9.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Intel Xeon 6 6770P
+s5.x6.c9.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Intel Xeon 6 6770P
+s5.x6.m9.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Prices shown do not include taxes. Your invoice will reflect your total monthly fee.
+Instances powered by Intel
+®
+Xeon
+®
+6 CPUs with
+E-Cores
+Consume Intel's future-ready CPU technologies today! Harness unprecedented compute performance with record-high core counts and rock-solid clock speed. Boost AI, HPC, networking, media, web apps, or microservices with flexibly billed, pre-configured servers powered by Intel Xeon 6700-series CPUs.
+Intel Xeon 6 6731E
+s4.x6.c6.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Intel Xeon 6 6731E
+s4.x6.m6.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Prices shown do not include taxes. Your invoice will reflect your total monthly fee.
+Instances powered by Intel
+®
+Max 1100 GPUs
+Spin up API-driven dedicated servers with dual Intel Max 1100 GPUs in minutes and use them to dramatically accelerate AI training and inference, natural language processing, or HPC workloads.
+GPU Instances
+d3.g2.c1.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+GPU Instances
+d3.g2.c2.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+GPU Instances
+d3.g2.c3.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Prices shown do not include taxes. Your invoice will reflect your total monthly fee.
+Instances with 5
+th
+Generation Intel
+®
+Xeon
+®
+Scalable CPUs
+Access Intel's groundbreaking workload acceleration and data security technologies on demand with the latest, 5
+th
+Gen Xeon Scalable CPUs on API-driven dedicated servers. Spin up pre-configured instances in minutes and accelerate AI, HPC, analytics, and other data-hungry workloads with no infrastructure management overhead.
+Dual Xeon Gold 6536
+d3.c1.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Dual Xeon Gold 6536
+d3.m1.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Dual Xeon Gold 6540
+d3.c2.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Dual Xeon Gold 6540
+d3.m2.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Dual Xeon Gold 6542Y
+d3.c3.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Dual Xeon Gold 6542Y
+d3.m3.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Prices shown do not include taxes. Your invoice will reflect your total monthly fee.
+HPE
+®
+ProLiant Servers with Ampere
+®
+Altra CPUs
+Harness the power of ARM architecture with unprecedented simplicity. Automatically provision and manage HPE ProLiant RL300 Gen11 servers powered by 80-core Ampere
+®
+Altra CPUs running at 3.0 GHz per core. Maximize compute density, optimize IT costs, and deliver superior services and performance to your end users wherever they are.
+Ampere Altra Q80-30
+a1.c5.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Ampere Altra Q80-30
+a1.c5.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Prices shown do not include taxes. Your invoice will reflect your total monthly fee.
+General Purpose Instances
+General purpose instances are well suited for a wide variety of workloads that utilize compute, memory, and network resources in a balanced way. Most common use cases include high-traffic web applications, web servers, small and midsized databases, SaaS app hosting, and containerized microservices.
+Single CPU Instances
+s3.c3.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+c (8c x
+GHz up to 6 GHz + 16c × 2.4 GHz up to 4.4 GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s3.c3.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+c (8c x
+GHz up to 6 GHz + 16c × 2.4 GHz up to 4.4 GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s2.c1.small
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s2.c1.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s2.c1.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s2.c2.small
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s2.c2.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s2.c2.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s1.c1.small
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s1.c1.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s1.c2.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s1.c2.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s0.d1.small
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Single CPU Instances
+s0.d1.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Prices shown do not include taxes. Your invoice will reflect your total monthly fee.
+Compute Instances
+CPU-optimized instances are designed for all compute-intensive workloads that rely on the power of high-performance physical processors. Workloads such as CI/CD pipelines, media encoding, HPC, dedicated gaming servers, streaming services, ad servers, machine learning, and demanding web applications can all benefit from increased compute potential. Compute instances are divided into three groups (small, medium, and large) and differ based on the processor speed and core count, memory size, and network capacity.
+Small Dual CPU Instances
+d1.c4.small
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Medium Dual CPU Instances
+d1.c4.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Large Dual CPU Instances
+d1.c4.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Medium Dual CPU Instances
+d2.c3.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Large Dual CPU Instances
+d2.c3.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Medium Dual CPU Instances
+d2.c4.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Large Dual CPU Instances
+d2.c4.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Medium Dual CPU Instances
+d2.c1.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Large Dual CPU Instances
+d2.c1.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Medium Dual CPU Instances
+d2.c2.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Large Dual CPU Instances
+d2.c2.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Medium Dual CPU Instances
+d2.c5.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Large Dual CPU Instances
+d2.c5.large
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Medium Dual CPU Instances
+d3.c4.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Medium Dual CPU Instances
+d3.c5.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Medium Dual CPU Instances
+d3.c6.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Dual Xeon Gold 6430
+d3.s5.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Prices shown do not include taxes. Your invoice will reflect your total monthly fee.
+Memory Instances
+Memory instances are ideal for workloads that need large amounts of memory coupled with burstable CPU performance and fast networking resources. This includes hypervisor workloads, big data analytics and processing, IoT, HPC, AI, enterprise SQL and NoSQL databases, in-memory caching, and so much more.
+Memory Instances
+d1.m4.medium
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Memory Instances
+d2.m4.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Memory Instances
+d2.m3.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Memory Instances
+d2.m1.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Memory Instances
+d2.m2.xxlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Memory Instances
+d2.m5.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Memory Instances
+d3.m5.xxlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Memory Instances
+d3.m6.xlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Memory Instances
+d3.m6.xxlarge
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+-
+SGX
+enabled
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Prices shown do not include taxes. Your invoice will reflect your total monthly fee.
+Instances with Pliops Extreme Data Processor (XDP)
+Optimize your MySQL, PostgreSQL, MongoDB, and Aerospike database operations with API-driven instances powered by Pliops Extreme Data Processor (XDP) technology. Access groundbreaking application acceleration hardware on API-driven dedicated servers and get RAID 5/6 style data protection without sacrificing storage capacity or risking CPU bottlenecks.
+Pliops XDP-Powered Instances
+d2.c4.db1.pliops1
+CPU:
+CPU Specs:
+Memory:
+Storage:
+Network:
+(
+c x
+GHz)
+GB RAM
+Hourly:
+Monthly:
+12 months:
+24 months:
+36 months:
+Deploy Now
+»
+Prices shown do not include taxes. Your invoice will reflect your total monthly fee.
+On-Demand Features
+Expand the Capabilities of Your Infrastructure
+Flexible Bandwidth Packages
+Get free 15 TB bandwidth
+(5 TB in Singapore) with your first deployment! For more advanced needs,
+choose flexible bandwidth packages
+and opt for reservations to keep your traffic costs even lower.
+Scale-Out Storage
+Enjoy the low latency and high IOPS performance of NVMe local storage powering each Bare Metal Cloud server. Deploy terabytes of
+S3-compatible Object Storage
+or all-flash
+Network File Storage
+with ease.
+Advanced Connectivity
+Depending on the instance type, leverage 20 Gbps (2x10 Gbps bonded) and 50 Gbps (2x25 Gbps bonded) network options with free 20 Gbps DDoS protection. Use
+Netris
+for VPC-like networking options.
+Get Started
+Join the Bare Metal Cloud Developer Community
+Chat with Us on Slack
+Become part of the Bare Metal Cloud community on Slack to chat with developers and other users, ask questions, and request new features.
+Join Now
+»
+Check Us Out on GitHub
+Download IaC modules, use GitHub Actions to deploy servers, stay up to date with new releases, and contribute to our open-source projects.
+Access Repos
+»
+Create an Account
+Sign up for Bare Metal Cloud for free and take a sneak peek at the platform’s WebUI. browse all available server instances and features with no strings attached.
+Sign Up
+»
+Need more info?
+Let's get in touch!
+Contact us today and take your digital transformation strategy to a new level! Our Sales team will get back to you within two business days to help you quickly find the right solution for your use case.
+Call Us
+Questions about our product or pricing? Call for support.
+1-855-330-1509
+Chat With Us
+Our Sales team is at your disposal throughout your infrastructure upgrade.
+Live Chat Now
+Email Us
+Send us an email and find out more about the product or pricing.
+Send Email
+Contact Us
+Live Chat
+Get a Quote
+Support (1-855-330-1509)
+Sales (1-877-588-5918)
+Servers
+Bare Metal Cloud
+Dedicated Servers
+Database Servers
+Virtualization Servers
+High Performance Computing (HPC) Servers
+Dedicated Streaming Servers
+Dedicated Game Servers
+Dedicated Storage Servers
+SQL Server Hosting
+BMC PORTAL
+Cloud Services
+Object Storage
+Cloud Servers in Europe
+Privacy
+Privacy Center
+Do not sell or share my
+personal information
+SOLUTIONS
+SaaS Hosting
+High Availability Solutions
+IaaS Solutions
+Hardware as a Service
+Data Center as a Service
+Company
+About phoenixNAP
+Customer Experience
+Open Source Community
+Resource Library
+Press
+Events
+Careers
+Promotions
+Contact Us
+Legal
+Privacy Policy
+Terms of Use
+DMCA
+GDPR
+Blog
+Resources
+Knowledge Base
+IT Glossary
+GitHub
+©
+2026 phoenixNAP | Global IT Services. All Rights Reserved.
+Language
+English
+Spanish
+Spanish MX
+Portuguese
+Portuguese BR
+German
+Dutch
+French
+Italian
+To top

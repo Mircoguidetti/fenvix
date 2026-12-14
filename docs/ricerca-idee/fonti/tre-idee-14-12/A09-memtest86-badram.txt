@@ -1,0 +1,153 @@
+URL: https://memtest86.com/blacklist-ram-badram-badmemorylist.html
+Scaricata: 2026-12-14 13:21 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+MemTest86 - Blacklisting RAM Pages
+Home
+Product Page
+Technical Info
+Support
+About Us
+Sign In
+MemTest86
+Technical Information
+What’s new for uefi platform
+Creating boot disk in windows
+Creating boot disk in linux/mac
+Usage
+Booting MemTest86
+Booting v5 or later in UEFI
+Adding MemTest86 to Grub
+Using a Serial Console
+PXE Network Booting
+PXE Client Configuration
+Booting MemTest86 from CD/DVD
+Configuring MemTest86
+Custom test definitions
+Test results / reports
+Execution Time
+Troubleshooting Memory Errors
+Blacklisting RAM Pages
+DIMM/Chip error decoding
+Management Console
+Detailed Description
+Memory Testing Philosophy
+MemTest86 Test Algorithms
+Individual Test Descriptions
+ECC Technical Information
+Recover disk space on USB drive
+Problem and bug reporting
+General Information
+Debug Logs
+Known Issues
+Freezing and Lockups
+RAM SPD Issues
+User Guide
+License information
+Help improve MemTest86
+Blacklisting RAM Pages
+Linux BadRAM
+Windows badmemorylist
+Several operating systems allow the user to pass in a
+blacklist
+of 'bad' memory ranges to
+block the operating system from using or allocating memory in that range. This is useful for cases where the RAM in the system fails predictably on the same set of memory addresses.
+By masking known faulty addresses, the system may temporarily be able to boot into the operating system to perform backup and additional diagnostics, where it would otherwise crash during the boot process.
+Note that masking faulty memory addresses does not fix defective RAM, but provides a temporary workaround for allowing the system to boot, especially in the case of soldered memory that cannot be easily replaced.
+Faulty memory
+should always
+be replaced, if possible.
+Linux BadRAM
+Most newer Linux kernels (eg. Ubuntu 12.04 or newer) support BadRAM, which allow a blacklist of memory address & mask patterns to be passed
+in as a GRUB2 boot-time parameter. This work-around makes it possible for Linux to reliably run with defective RAM.
+For history and background information on the original BadRAM project
+by Rick van Rein, see the following page:
+http://rick.vanrein.org/linux/badram/
+How to blacklist RAM regions
+MemTest86 Pro (v9 or later)
+supports automatic generation of BadRAM string patterns from detected errors in the HTML report, that can be used directly in the GRUB2 configuration without needing to manually calculate address/mask values by hand.
+To enter the address ranges to blacklist manually, do the following:
+Edit
+/etc/default/grub
+and add the following line:
+GRUB_BADRAM=addr,mask[,addr,mask...]
+where the list of
+addr,mask
+pairs specify the memory range to block using address bit matching
+Eg.
+GRUB_BADRAM=0x7ddf0000,0xffffc000
+shall exclude the memory range 0x7DDF0000-0x7DDF4000
+Open and terminal and run the following command
+sudo update-grub
+Reboot the system
+How to view blacklisted RAM regions
+To view the memory regions that have been blacklisted, do the following:
+Open and terminal and run the following command
+sudo cat /proc/iomem
+...
+7ddf0000-7ddf3fff : RAM buffer
+...
+Memory ranges blacklisted by BadRAM are marked as
+RAM buffer
+Windows badmemorylist
+For Windows Vista and later, the
+blacklist
+of known 'bad' memory ranges can be passed in via the Boot Configuration Data (BCD) system
+store. This is part of the Windows Hardware Error Architecture (WHEA) which performs Predictive Failure Analysis (PFA) for ECC memory. For details of
+this feature, see the following page:
+https://docs.microsoft.com/en-us/windows-hardware/drivers/whea/persistence-of-pfa-results
+Note: Since Windows 10 2004, the blacklisted memory pages may no longer be recognized due to a possible bug. This is described in this post here:
+https://answers.microsoft.com/en-us/windows/forum/all/starting-with-windows-10-2004-the-pfa-memory-list/4148df72-851d-4618-8181-d785d802c8c7
+How to blacklist RAM pages
+MemTest86 Pro (v9 or later)
+supports automatic generation of
+badmemorylist
+command strings from detected errors in the HTML report, that can pasted directly in the Command Prompt without needing to manually calculate page numbers by hand.
+To enter the page numbers to blacklist manually, do the following:
+Open the Command Prompt (as Administrator) either from Windows or System Recovery options
+Run the following command to enable memory blacklisting:
+bcdedit /set {badmemory} badmemoryaccess no
+Run the following command to blacklist the faulty page frame numbers (PFN):
+bcdedit /set {badmemory} badmemorylist PFN1 [PFN2 PFN3 ...]
+where the list of
+PFN
+values specify individual page numbers to block
+Eg.
+bcdedit /set {badmemory} badmemorylist 0xA1 0xB8 0xB9
+shall exclude the memory ranges 0xA1000-0xA1FFF, 0xB8000-0xB9FFF
+Note: Windows Memory Diagnostics can also overwrite or delete the entire PFN list without notifying the user.
+And at least in some cases Windows Memory Diagnostics might run as a background scheduled task in Windows.
+How to view blacklisted RAM pages
+To view the list of page numbers that have been blacklisted, do the following:
+Open the Command Prompt (as Administrator) either from Windows or System Recovery options
+Run the following command to display the list of blacklisted pages:
+bcdedit /enum {badmemory}
+Alternatively, you may use the
+RAMMap
+tool from Microsoft.
+How to clear blacklisted RAM pages
+To clear the list of page numbers that have been blacklisted, do the following:
+Open the Command Prompt (as Administrator) either from Windows or System Recovery options
+Run the following command to clear the list of blacklisted pages:
+bcdedit /deletevalue {badmemory} badmemorylist
+Home
+About Us
+Legal Disclaimer
+Product
+What’s New
+Pricing
+Download
+Compare Editions
+Screenshots
+Technical info
+What’s New for UEFI Platform
+Creating Boot Disk in Windows
+Usage
+Detailed Description
+Recover Disk Space on USB Drive
+Help Improve MemTest86
+Support
+FAQ
+MemTest86 Forums
+Our Offices
+Copyright © 2026 PassMark® Software
