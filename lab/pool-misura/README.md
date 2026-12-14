@@ -158,3 +158,17 @@ e che in questi carichi la RAM remota non ha dato un vantaggio misurabile entro 
 
 Minuti di Actions usati (stima dai tempi dei job): giro 1 ~1 h 40 min, giro 2 ~4 h, giro 3 ~3 h, giro 4 ~3 h 20 min
 (job in parallelo; i tempi esatti sono nei check-run dei commit 31a933e, d0bdde0, ef8c6ce, 1645885).
+
+## Verifica del Claude principale (14-12-2026)
+
+- `python3 -I analisi.py` e `sh analisi_awk.sh` rifatti: uscite uguali tra loro e uguali a quelle salvate.
+- Terzo modo, scritto senza leggere `analisi.py`/`analisi.awk`: `verifica_indipendente.awk` (comando in testa al file).
+  Dà per il giro 4 gli stessi numeri della tabella C (≤5%, ≤10%, rumore, righe `finale`).
+- Nota su NVMe/TCP: nel giro 4 rallenta del 6-10% anche con pochi fault (Redis livello 80%: 310 fault, -8,6%),
+  perché il target nvmet gira sullo stesso host di 2 CPU della VM. Su due server veri il target sta sull'altro server:
+  qui NVMe/TCP è svantaggiato. Anche togliendo questo svantaggio, a regime i fault sono pochi e il disco fa già
+  ~42% entro il 5%: il vantaggio misurato della RAM remota sulla configurazione gratuita resta 0.
+- Δ nel modello unico (`docs/ricerca-idee/calcoli/Y_modello_unico.py`): per la parte "RAM di altri server" Δ = 0 GB,
+  quindi valore 0. Il tetto 1.399-26.988 $/anno per 100 server vale solo se il cliente oggi NON usa già swap +
+  `memory.high` sulle VM (da misurare nel pilot: è la "configurazione gratuita del cliente" della definizione).
+  Quanti provider lo usano già: non l'ho verificato.
