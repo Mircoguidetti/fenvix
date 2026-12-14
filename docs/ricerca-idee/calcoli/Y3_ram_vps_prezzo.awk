@@ -1,3 +1,4 @@
+# Eseguire con: awk -f Y3_ram_vps_prezzo.awk < /dev/null
 # Y3 - secondo modo indipendente: si ragiona in MODULI da 64 GB (non in $/GB) e si sommano gli anni uno per uno.
 # Server 512 GB = 8 moduli da 64 GB. Risparmio s => moduli risparmiati = 8*s.
 # Noi: 25% del prezzo dei moduli risparmiati. MEXT: somma anno per anno (5 anni) di 3,99 x GB.
