@@ -1,0 +1,19 @@
+1) Spesa implicita di energia per pompaggio e quota per noi (valuta locale/anno)
+  Eastern Municipal WD (USA)                 spesa=   2,727,273 USD  risparmio=   300,000  q20%=60,000  q30%=90,000  q50%=150,000
+  El Paso Water (USA)                        spesa=   6,200,000 USD  risparmio=   620,000  q20%=124,000  q30%=186,000  q50%=310,000
+  Peel Region (Canada)                       spesa=  16,000,000 $ (CAD?)  risparmio= 1,600,000  q20%=320,000  q30%=480,000  q50%=800,000
+  Essex & Suffolk Water (UK)                 spesa=   2,480,000 GBP  risparmio=   372,000  q20%=74,400  q30%=111,600  q50%=186,000
+  Consorci d'Aigues de Tarragona (Spagna)    spesa=   5,533,333 EUR  risparmio=   830,000  q20%=166,000  q30%=249,000  q50%=415,000
+
+3) Aerazione Cuxhaven: 1,1 GWh/anno risparmiati
+  prezzo 0.10/kWh -> risparmio 110,000/anno; quota 30% = 33,000
+  prezzo 0.15/kWh -> risparmio 165,000/anno; quota 30% = 49,500
+  prezzo 0.20/kWh -> risparmio 220,000/anno; quota 30% = 66,000
+
+4) USA (dati 2009, articolo del venditore): elettricita' acqua+reflue 4,0 mld $/anno
+  pompaggio 90% = 3.60 mld $; risparmio 6% = 216 M$/anno; quota 30% = 65 M$/anno
+  pompaggio 90% = 3.60 mld $; risparmio 10% = 360 M$/anno; quota 30% = 108 M$/anno
+  pompaggio 90% = 3.60 mld $; risparmio 15% = 540 M$/anno; quota 30% = 162 M$/anno
+  pompaggio 95% = 3.80 mld $; risparmio 6% = 228 M$/anno; quota 30% = 68 M$/anno
+  pompaggio 95% = 3.80 mld $; risparmio 10% = 380 M$/anno; quota 30% = 114 M$/anno
+  pompaggio 95% = 3.80 mld $; risparmio 15% = 570 M$/anno; quota 30% = 171 M$/anno

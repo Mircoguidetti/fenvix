@@ -1,0 +1,17 @@
+1) spesa implicita e quote (valuta locale/anno)
+  EMWD           spesa=     2727273 USD risparmio=   300000 q20=    60000 q30=    90000 q50=   150000
+  ElPaso         spesa=     6200000 USD risparmio=   620000 q20=   124000 q30=   186000 q50=   310000
+  Peel           spesa=    16000000 $CAD? risparmio=  1600000 q20=   320000 q30=   480000 q50=   800000
+  EssexSuffolk   spesa=     2480000 GBP risparmio=   372000 q20=    74400 q30=   111600 q50=   186000
+  Tarragona      spesa=     5533333 EUR risparmio=   830000 q20=   166000 q30=   249000 q50=   415000
+3) aerazione Cuxhaven 1.1 GWh
+  prezzo 0.10 -> 110000/anno, quota30 33000
+  prezzo 0.15 -> 165000/anno, quota30 49500
+  prezzo 0.20 -> 220000/anno, quota30 66000
+4) USA 4.0 mld $ acqua+reflue
+  pompe 90% risparmio 6% = 216 M$, quota30 65 M$
+  pompe 90% risparmio 10% = 360 M$, quota30 108 M$
+  pompe 90% risparmio 15% = 540 M$, quota30 162 M$
+  pompe 95% risparmio 6% = 228 M$, quota30 68 M$
+  pompe 95% risparmio 10% = 380 M$, quota30 114 M$
+  pompe 95% risparmio 15% = 570 M$, quota30 171 M$

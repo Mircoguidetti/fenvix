@@ -1,0 +1,499 @@
+URL: https://www.fulfill.com/blog-posts/ups-fedex-late-delivery-refunds
+Scaricata: 2026-12-14 09:32 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+UPS and FedEx Late Delivery Refunds: What Qualifies in 2026
+How It Works
+Case Studies
+3PL Directory
+Resources
+About Us
+Log in
+Log in to Fulfill
+Which account do you have?
+Brand
+Find and manage your 3PL matches
+3PL / warehouse
+Manage your leads and profile
+Fulfill team?
+Log in here
+Find Your 3PL
+Log in
+Log in to Fulfill
+Which account do you have?
+Brand
+Find and manage your 3PL matches
+3PL / warehouse
+Manage your leads and profile
+Fulfill team?
+Log in here
+Find Your 3PL
+Purity Coffee
+New
+Cut fulfillment costs by 50% with Fulfill
+Read the case study
+Spear Head Spade
+Found a 3PL that fits five-foot garden tools
+Read the case study
+Kiss My Keto
+Reduced carrier rates by 41% with Fulfill
+Read the case study
+Shield
+Cut fulfillment costs by 23% with Fulfill
+Read the case study
+FurMe
+Cut inbound container costs by 50% with a Canadian 3PL
+Read the case study
+Project Ratchet
+Saved 15+ hours a week through a Fulfill-matched 3PL
+Read the case study
+Elm Dirt
+Saved 10+ hours on 3PL selection with Fulfill
+Read the case study
+Turtlebox
+Unlocked Southeast growth with Fulfill and All Points Logistics
+Read the case study
+How brands found their 3PL
+What each brand needed, which 3PL they chose, and the numbers they shared afterward.
+View All Case Studies
+Brands We've Matched
+The logo wall
+View All Case Studies
+Brands We've Matched
+How It Works
+Start your own match
+Browse the 3PL directory
+Ecommerce and DTC
+Online stores and subscription brands
+Ecommerce fulfillment
+Direct to consumer
+Subscription brands
+Shopify
+Print on demand
+Amazon and marketplaces
+FBA prep, Prime and channel fulfillment
+Fulfillment by Amazon
+Seller Fulfilled Prime
+Walmart
+TikTok Shop
+eBay
+Food and cold chain
+Frozen, refrigerated and regulated food
+Cold chain fulfillment
+Frozen storage
+Refrigerated storage
+Food and beverage
+Wine and spirits
+Apparel and beauty
+Clothing, cosmetics and personal care
+Apparel
+Clothing, shoes and jewelry
+Cosmetics and beauty
+Luggage and travel gear
+Embroidery and customization
+By location
+Browse 3PLs by state or country
+Texas
+Canada
+California
+United Kingdom
+Florida
+Europe
+New Jersey
+Australia
+Georgia
+Ohio
+Illinois
+Pennsylvania
+All locations
+Not sure where to start?
+Tell us what you ship and where it goes. We match you with 3PLs that fit.
+Find Your 3PL
+Health and regulated
+Supplements, devices and controlled goods
+Supplements and nutraceuticals
+Medical devices
+FDA registered
+Hazmat
+CBD
+B2B and retail
+Wholesale, retail distribution and EDI
+B2B retail
+B2B wholesale
+Omnichannel
+Retail display kitting
+Enterprise 3PL
+Big and bulky
+Furniture, equipment and oversized freight
+Big and bulky
+Home goods
+Tools and home improvement
+Sports and outdoor
+Automotive
+Services
+Kitting, returns and freight
+Kitting and assembly
+Returns processing
+Pick and pack
+International fulfillment
+Freight: FTL and LTL
+All 3PLs A to Z
+All specialties
+Compare 3PL pricing
+How matching works
+List your 3PL
+Tools
+Calculators and checklists
+Fulfillment Cost Calculator
+Estimate your per-order fulfillment costs
+Freight Density Calculator
+Compute shipment density and freight class
+Pallet Calculator
+Cases per pallet, TI/HI, and load height
+3PL Evaluation Questions
+What to ask a 3PL before you sign
+All tools
+Guides
+Long-form references
+3PL Pricing Ultimate Guide
+Storage, pick and pack, and shipping fees explained
+What is a 3PL
+The services, the costs, and when to use one
+Ecommerce Fulfillment Guide (2026)
+In-house, 3PL and dropship models compared
+Reports and Data
+Industry surveys and directory statistics
+All resources
+Logistics Glossary
+Supply chain terms, A to Z
+Load factor
+Cross-docking
+Ambient storage
+Rate confirmation
+Parcel manifesting
+Bonded warehouse
+Freight class
+All terms
+What does a 3PL cost?
+Receiving, storage, pick and pack, packaging and shipping fees, with the questions to ask when you compare quotes.
+Read the pricing guide
+The Fulfill blog
+Guides on fulfillment, freight and 3PL operations
+Blog
+Reports and data
+Case studies
+Contact us
+Blog
+/
+Shipping and operations
+UPS and FedEx Late Delivery Refunds: Which Services Qualify and How to Claim
+In partnership with
+Fulfill Team
+·
+November 1, 2026
+·
+Copy URL
+Add Fulfill as a preferred source on Google
+The short answer:
+as of October 30, 2026, UPS and FedEx refund a late delivery only on their
+overnight and second-day morning air services and some international express services, not on Ground. You have 15 calendar days to ask,
+and the credit goes only to whoever paid for the shipping. USPS refunds late Priority Mail Express if you ask within 30
+days of mailing.
+A late package can still earn a refund, but only on a short list of services, and the window to claim is short.
+FedEx suspended its program on its time-definite services for packages shipped from December 1, 2025, and brought it
+back in January and February 2026. Both carriers can change their programs without notice, so this guide gives each
+carrier's rules as its own pages read on October 30, 2026.
+It also covers the question carrier pages skip: who gets the money when a 3PL ships your orders.
+In this article
+Which UPS, FedEx and USPS services refund a late delivery
+What counts as late, and what a refund covers
+How long you have to claim
+Who can claim, and what changes with a 3PL
+How Intelligent Audit recovers late delivery refunds
+Who Intelligent Audit fits
+Filing it yourself vs using Intelligent Audit
+Late delivery refund FAQ
+Find a 3PL that ships the way you need
+How we researched this
+Fulfill.com matchmaking
+Rather have a 3PL handle this for you?
+Our matchmaking team can help you compare options and find a 3PL that fits your operation.
+Get matched
+Which UPS, FedEx and USPS services refund a late delivery
+Anything not on a carrier's list earns no refund for being late.
+Carrier and program
+Refund for a late delivery
+No refund for lateness
+UPS Service Guarantee
+Next Day Air Early, Next Day Air, Next Day Air Saver, 2nd Day Air A.M.; Worldwide Express Plus, Worldwide Express, Worldwide Express NA1, Worldwide Express Saver, Worldwide Saver, Worldwide Express Freight Midday, Worldwide Express Freight
+Every other UPS service, UPS Ground included
+FedEx Money-Back Guarantee (U.S. payors)
+First Overnight, Priority Overnight, Standard Overnight, 2Day A.M., the three Overnight Extra Hours contract services; International First, International Priority, International Priority Express, International Priority Freight, International Priority DirectDistribution and its Freight service
+Every other FedEx service, FedEx Ground included
+USPS
+Priority Mail Express
+Priority Mail's expected delivery date
+UPS has moved Next Day Air Saver's committed time to the end of the day, 11:59 p.m. And where
+FedEx's program is suspended, its Service Guide says there is no delivery commitment and no refund for a service failure.
+What counts as late, and what a refund covers
+The clocks are strict. UPS treats a delivery as
+on time
+if it is
+attempted before or within 60 seconds of the published time. FedEx counts a service failure when a package arrives 60
+seconds or more after its published commitment. USPS refunds Priority Mail Express postage, and any Sunday or holiday
+fee, when the item is not delivered, delivery is not attempted, or it is not available by the date and time given at
+mailing.
+FedEx owes nothing if it can show proof of timely delivery, and UPS can amend the delivery time it shows in tracking
+or
+proof of delivery
+within 48 hours.
+What comes back is the transportation charge, as a refund or a credit, at the carrier's option. UPS's terms say
+transportation charges do not include other fees, such as fuel surcharges. FedEx allows one refund per package, and in
+a multi-piece shipment only the late package's share. Both carriers call the refund the sole or exclusive remedy
+their programs offer.
+Exclusions include:
+UPS: 2nd Day Air A.M. to residences; packages with a Large Package Surcharge or Additional Handling fee; Delivery
+Intercept, Delivery Change Request or My Choice requests; and delays beyond UPS's control, adverse weather
+included.
+FedEx: the Wednesday before Thanksgiving when delivered within 90 minutes of the commitment; the 7 calendar days
+before Christmas when delivered by the end of the committed day; reroutes to Hold at Location; dangerous goods other
+than dry ice alone; an incorrect address or ZIP code; and security or regulatory delays.
+Holiday schedules move the deadline too. For UPS air packages due November 27 to January 2, Next Day Air Early and
+Worldwide Express Plus run 90 minutes later, and the rest move to 3:00 p.m. or the end of the day. FedEx moves morning
+commitments of 12 p.m. or earlier 90 minutes later from November 23, 2026 to January 4, 2027, on the time-definite
+services it lists.
+How long you have to claim
+The windows are short, and UPS and FedEx start the count from different dates.
+Each carrier's terms as read on October 30, 2026. UPS can count from a later correction of the delivery time instead, and FedEx counts from the ship date if you pay by card or in advance.
+UPS:
+tell UPS through its phone system or the Billing Center at ups.com/billing within 15 calendar
+days of the scheduled delivery date, or of a later correction to the delivery time. Give the recipient's name and
+address, the ship date, the weight and the tracking number.
+FedEx:
+use FedEx Billing Online, the invoice adjustment feature at fedex.com, or 1.800.463.3339 (say
+"billing"), with your account number, the tracking number and the ship date. The request must arrive within 15
+calendar days of the invoice date, or of the ship date if you pay by card or in advance. Miss it, and FedEx's terms
+say you are not entitled to the refund.
+USPS:
+apply no sooner than 2 days and no later than 30 days after mailing, online at usps.com/help
+or with PS Form 3533 at a Post Office.
+Billing errors run on a longer clock. A wrong rate or weight can be disputed for 180 days at UPS, from receiving the
+invoice, and at FedEx, from the invoice date. A late UPS or FedEx package does not get that time.
+Who can claim, and what changes with a 3PL
+Only the party that paid. UPS and FedEx credit or refund the payer only, and each can refuse a
+request made by, or based on information from, anyone other than the payer. At USPS, only the mailer, the sender of the
+item, may claim. With a 3PL, there are two setups to know: your orders ship on the 3PL's own carrier account, or on
+yours.
+On the 3PL's account:
+the 3PL pays the carrier, so any credit for a late package lands on the
+3PL's account. Whether the 3PL files those claims, and whether a credit reaches your invoice, is up to your agreement.
+On your account:
+you are the payer, so the claim and the credit are yours, and so is the 15-day
+window.
+Before you sign, or at your next review, ask your 3PL:
+Which carrier account do my orders ship on, and who pays the carrier?
+Which of my orders ship on a service from the table above?
+Do you file late-delivery claims on those packages within the carrier's window?
+When a carrier credits you for my package, does the credit show up on my invoice?
+Is that written into our
+service level agreement
+?
+How Intelligent Audit recovers late delivery refunds
+Fulfill.com partner Intelligent Audit, based in Rochelle Park, New Jersey, and founded in 1996, began with parcel
+audit and has since expanded into
+freight audit
+across parcel, LTL, truckload,
+ocean, air, international and intermodal shipping. It describes analysis across 150+ audit points and three-way
+contractual auditing.
+For parcel refunds, it offers Catalyst, which Intelligent Audit describes as built for growing shippers. Its
+parcel invoice audit
+checks for late,
+lost and damaged shipments, packages manifested but not shipped, address corrections, and consolidation or downgrade
+opportunities, and its refund recovery detects and files claims for service failures. Catalyst supports UPS, USPS, DHL
+and FedEx natively. By the company's account, most customers are running within a couple of days of handing over
+their carrier billing center credentials, its team does the setup, and Catalyst is built for teams without dedicated resources.
+Vendor partner
+Intelligent Audit
+Visit
+Intelligent Audit
+Intelligent Audit audits parcel and freight invoices across carriers and modes. Its Catalyst product checks UPS, FedEx, USPS and DHL bills and detects and files claims for service failures.
+See Intelligent Audit's Fulfill.com profile
+Intelligent Audit
+is a Fulfill.com vendor partner.
+Intelligent Audit also integrates with ERP, TMS and accounting systems over EDI, XML, flat files, REST APIs and
+other methods, typically without direct access to the customer's own systems. The audit also checks for
+duplicate invoices, reviews
+accessorial charges
+such as address
+corrections, and validates charges against contract rates. Intelligent Audit says it completes annual SOC 1 Type II and SOC 2
+Type II audits and is a WBENC-certified Women's Business Enterprise.
+Beyond refunds, it runs lost and damaged claims management and carrier payment through TriumphPay. For 3PLs, its
+Buy/Sell Rating product re-rates shipments to track margins client by client, flags gaps between the rates a 3PL pays
+and the rates it bills, and produces branded client invoices checked against those billed rates. More is on
+Intelligent Audit's website
+.
+Who Intelligent Audit fits
+Its Fulfill.com profile names three groups: 3PLs managing many clients' shipments across carriers that need cost
+recovery and performance analytics; ecommerce brands and retailers with high shipping volumes; and manufacturers and
+distributors working on freight spend and claims. Intelligent Audit describes its Catalyst One-rate plan as built for
+businesses that spend $250K to $3M a year on parcel shipping.
+The same profile lists what to weigh: it may be cost-prohibitive for smaller businesses with limited shipping
+volumes, and its full value depends on integration with your existing systems and carrier accounts. If most of your
+orders ship on Ground, the late-delivery refunds in this guide do not apply to them, so judge an audit service on the
+billing errors it catches as well.
+Filing it yourself vs using Intelligent Audit
+Question
+File it yourself
+Intelligent Audit, as it describes its service
+Who watches each package
+Your team checks tracking against each service's committed time
+Catalyst checks invoices for late, lost and damaged shipments
+Who files
+Your team, carrier by carrier, inside each window
+Its refund recovery detects and files service-failure claims
+What it needs from you
+Billing access at each carrier
+Your carrier billing center credentials, or invoice files and system integrations
+Who it suits
+Shippers with few packages on the services in the table above
+Higher-volume shippers, per its Fulfill.com profile, which notes it may be cost-prohibitive at low volume
+Late delivery refund FAQ
+Does UPS refund late Ground deliveries?
+No. As of October 30, 2026, UPS lists its program, the UPS Service Guarantee, as active only for the four domestic
+air and seven international services in the table above, and suspended for every other service, UPS Ground
+included.
+Is the FedEx Money-Back Guarantee suspended?
+For every service not on its list, yes. Since February 12, 2026, it applies for U.S. payors only to the overnight,
+2Day A.M. and international services in the table above, and FedEx says it remains suspended for all other
+services.
+How long do I have to request a late delivery refund?
+UPS: 15 calendar days from the scheduled delivery date. FedEx: 15 calendar days from the invoice date, or from the
+ship date if you pay by card or in advance. USPS Priority Mail Express: from 2 to 30 days after mailing.
+Can an audit company file late delivery claims for me?
+Some do: Intelligent Audit's Catalyst detects and files service-failure claims. Because UPS and FedEx can refuse a
+request from anyone other than the payer, ask any provider how it files on your account.
+If my 3PL ships on its own carrier account, who gets the refund?
+The 3PL, because UPS and FedEx credit or refund the payer only. Whether the 3PL files those claims and passes credits
+to you is a term to settle in your 3PL agreement.
+Find a 3PL that ships the way you need
+Which account your orders ship on, and who files the claims, are worth settling before you sign. Tell us what you
+sell and where it ships, and we will
+match you with 3PLs
+that fit.
+How we researched this
+We read each carrier's own terms on October 30, 2026:
+UPS: the
+UPS
+Service Guarantee
+page and the
+UPS
+Tariff/Terms and Conditions of Service
+, sections 53.1 and 54
+FedEx: the
+FedEx Money-Back
+Guarantee
+page and the
+FedEx
+Service Guide 2026
+USPS: the
+Priority Mail Express
+and
+Priority Mail
+pages and
+Domestic Mail Manual section 604
+Intelligent Audit's descriptions come from its own website and its Fulfill.com profile, both read on October 30, 2026.
+Get 3PL Insights in Your Inbox
+Insights on choosing a 3PL, evaluating fulfillment partners, and scaling your eCommerce operation, from the team behind Fulfill.com.
+Email address
+Subscribe
+No spam, ever.
+You'll get our newsletter; unsubscribe anytime.
+Keep reading
+FedEx and UPS Contract Negotiation: How to Negotiate Rates
+FedEx and UPS both raise published rates an average of 5.9% for 2027. What a parcel contract sets, how to negotiate it, and where an advisor like FFOA fits.
+Shipping and operations
+November 1, 2026
+9 min read
+Ecommerce Order Management Software: How to Choose an OMS
+What ecommerce order management software does, when you need an OMS, how it connects to your 3PL, what it costs, and 10 questions to ask before you buy.
+Shipping and operations
+September 23, 2026
+13 min read
+Parcel Audit: What It Recovers and How to Choose a Provider
+Parcel audit, explained: what it checks, what it recovers, what it costs, and 8 questions to ask parcel audit companies. Featuring Intelligent Audit.
+Shipping and operations
+September 23, 2026
+12 min read
+Find Your Perfect 3PL Match Today
+Join thousands of businesses who've found their ideal logistics partners through our matchmaking service.
+Let us simplify your search.
+Get Matched With 3PLs That Fit
+For Brands
+Find Your 3PL
+10,000+ Matches
+How It Works
+3PL Directory
+Case Studies
+Brands We've Matched
+Reviews Leaderboard
+For 3PLs
+3PL Network
+3PL Pricing
+List Your 3PL
+M&A Services
+Vendor Partners
+List Your Company
+3PL Consulting
+Company
+About Us
+Contact
+Customers
+Turtlebox
+Project Ratchet
+FurMe
+Elm Dirt
+Kiss My Keto
+Shield
+Industry Specialities
+Apparel 3PL
+Food & Beverage 3PL
+Electronics 3PL
+Big & Bulky 3PL
+Shopify 3PL
+Featured Locations
+California 3PL
+New Jersey 3PL
+Texas 3PL
+Florida 3PL
+Illinois 3PL
+United Kingdom 3PL
+Australia 3PL
+Canada 3PL
+Mexico 3PL
+Channel Specialities
+Omnichannel 3PL
+B2B (Wholesale) 3PL
+B2B (Retail) 3PL
+Direct To Consumer (DTC) 3PL
+Fulfillment By Amazon (FBA) 3PL
+Returns Processing 3PL
+Fulfillment By Merchant (FBM) 3PL
+Resources
+Blog
+Newsletter
+Dossier
+Research Reports
+Resource Library
+Logistic Glossary
+What is 3PL
+3PL Pricing Ultimate Guide
+Ecommerce Fulfillment Guide
+Top 100 US 3PL Companies
+Section 321 & Mexico Tariffs
+Fulfillment
+without Friction
+1620 E Riverside Dr
+Suite 61204, Austin, TX 78741
+Copyright 2026 © Fulfill.com  All rights reserved.
+Privacy Policy
+Terms of Service
