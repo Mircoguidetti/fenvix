@@ -111,7 +111,7 @@ chi assembla moduli o dispositivi con quei chip, per carichi che tollerano error
 - **Prova più piccola:** comprare 4-8 moduli DDR4 usati segnalati come difettosi, mapparli con MemTest86 su un PC con
   DDR4, ripetere la mappa ogni giorno per 2-4 settimane e contare quante celle nuove compaiono. Numero vero: quota di
   errori fuori dalla mappa nel tempo. Costo: non lo so (eBay ha bloccato le pagine, 403); i moduli usati funzionanti da
-  32 GB stanno a 140-375 $ [`cxl-ddr4-14-12/ebay_ddr4_rdimm.txt`], quelli difettosi dovrebbero costare meno [stima].
+  32 GB usati (la fonte non dice se funzionanti) stanno a 122,90-375 $ [`cxl-ddr4-14-12/ebay_ddr4_rdimm.txt`], quelli difettosi dovrebbero costare meno [stima].
   In più serve un PC con DDR4 e 2-4 settimane. Serve il sì.
 
 ### (b) Più VM sulla stessa RAM per hosting medi
@@ -121,7 +121,7 @@ ridare a ogni VM con un rallentamento garantito, venduto ai provider medi di VPS
 
 - **Soldi.** Detti in pubblico dai provider: Hostinger, 64 GB DDR5 oltre 3.000 € e consegne a ~30 settimane [K2062
   r.70, 102]; Infomaniak, RAM al 61% del costo di un server, listino sopra 16 GB fino a 3 volte dall'1/1/2027 [R2015];
-  Hetzner limita i server nuovi [K2005 r.226]. Tetto del valore, già calcolato in due modi nel repo: 172-3.773 € l'anno
+  Hetzner limita i server nuovi [K2005 r.226]. Tetto della nostra quota (25% del valore netto), già calcolato in due modi nel repo: 172-3.773 € l'anno
   per host dopo i costi [calcolo M1, `calcoli/M1_ricavo_host.py` e `.awk`]. **Attenzione:** M1 conta tutta la RAM
   fredda (25-35%), e Linux da solo ne sposta già il 32-42% (punto sotto). Quindi M1 vale per un provider che oggi non
   fa niente; il valore del nostro prodotto è solo il guadagno in più rispetto a quello che il provider può fare gratis,
@@ -156,7 +156,9 @@ ridare a ogni VM con un rallentamento garantito, venduto ai provider medi di VPS
     solo "listino + misura", facile da copiare.
   - I clienti finali non vogliono RAM elastica nemmeno scontata (non verificabile senza clienti; Mirko ha escluso le
     interviste).
-  - La CPU dell'host finisce prima della RAM: in Azure la CPU blocca le VM nuove nel 69% dei casi [M1042 r.600].
+  - La CPU dell'host finisce prima della RAM: in Azure, senza CPU condivisa, la CPU è il limite nel 69% dei casi; con
+    la CPU condivisa (come nei VPS [B01 r.72]) il limite diventa la memoria nel 49% e la CPU nel 33% [M1042 r.598-600].
+    Quindi è un rischio vero ma minore; la prova conta comunque anche la CPU.
 - **Prova più piccola (gratis):** sul banco KVM (GitHub Actions come in `lab/pool-misura`, o il banco KVM di Mirko):
   4-8 VM piccole con carichi diversi e con picchi in orari diversi (Redis, memcached, un sito PHP con database). Quattro
   modi a confronto, stesso host: RAM fissa; Linux con un solo valore per tutte le VM (quello che farebbe un provider);
@@ -232,3 +234,7 @@ passo preciso.
   poco (rapporto 4,3-13,2 invece di 4,3-11,6); (medio) la RAM elastica dichiarata esiste già (Falconcloud, netcup) e
   l'idea era nel memo del 14/12: il modo diverso ora dice che di nuovo c'è solo garanzia + misura VM per VM; aggiunto
   il segnale contrario di netcup; (basso) A06 è del 2023, A03 riga 94.
+- **Revisore esterno, giro 3 (revisore nuovo):** CLEAN; 0 critici, 0 alti, 1 medio, 2 bassi, controllati e corretti:
+  (medio) il 69% di Azure era il caso senza CPU condivisa: con la CPU condivisa il limite è la memoria nel 49% [M1042
+  r.598-600], quindi il rischio CPU per (b) è minore; (basso) moduli da 32 GB usati 122,90-375 $, non 140-375 $;
+  (basso) 172-3.773 € è la nostra quota, non il valore netto.
