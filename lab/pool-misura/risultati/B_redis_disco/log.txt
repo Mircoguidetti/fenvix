@@ -1,0 +1,3 @@
+[07:33:19] zswap enabled=N
+[07:33:19] swap attivo: /swapdisco file 4G 0B -1 
+[07:48:32] nessun servizio avviato
