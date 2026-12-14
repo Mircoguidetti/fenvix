@@ -1,5 +1,5 @@
 # Verifica se le macchine Linux di GitHub Actions hanno KVM (per la prova 1, memoria a livelli).
-# Giro 2: il giro 1 si è fermato a metà (set -e); ora i controlli non si fermano a un errore.
+# Giro 3: QEMU con sudo (il kernel in /boot si legge solo da root). Giro 2: il giro 1 si è fermato a metà (set -e); ora i controlli non si fermano a un errore.
 # Gira solo quando cambia questo file; scrive il risultato in lab/gha-kvm/RISULTATO.txt sullo stesso ramo.
 name: verifica-kvm
 on:
@@ -32,8 +32,9 @@ jobs:
           sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y qemu-system-x86 fio >/dev/null 2>&1 || echo "install fallita" >> $f
           sudo chmod 666 /dev/kvm 2>/dev/null || true
           echo "--- prova QEMU con -enable-kvm (deve dire KVM attivo)" >> $f
-          timeout 20 qemu-system-x86_64 -enable-kvm -cpu host -m 256 -nographic -no-reboot -kernel /boot/vmlinuz-$(uname -r) -append "console=ttyS0 panic=-1" >> lab/gha-kvm/qemu.log 2>&1; echo "uscita qemu: $?" >> $f
-          grep -i -m3 -E 'kvm|hypervisor detected' lab/gha-kvm/qemu.log >> $f || echo "nessuna riga kvm nel log" >> $f
+          ls -l /boot/vmlinuz-$(uname -r) >> $f 2>&1
+          sudo timeout 20 qemu-system-x86_64 -enable-kvm -cpu host -m 256 -nographic -no-reboot -kernel /boot/vmlinuz-$(uname -r) -append "console=ttyS0 panic=-1" >> lab/gha-kvm/qemu.log 2>&1; echo "uscita qemu: $?" >> $f
+          grep -a -i -m5 -E "kvm|hypervisor|Linux version|Kernel panic" lab/gha-kvm/qemu.log >> $f || echo "nessuna riga kvm nel log" >> $f
           echo "--- fio lettura casuale 4k sul disco (20 s)" >> $f
           fio --name=r --filename=/tmp/fio.dat --size=1G --rw=randread --bs=4k --direct=1 --ioengine=libaio --iodepth=1 --runtime=20 --time_based --output-format=terse 2>&1 | awk -F';' '{print "IOPS="$8" clat_media_us="$16}' >> $f
       - name: Salva risultato sul ramo
