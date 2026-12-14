@@ -1,18 +1,18 @@
-data: Mon Dec 14 01:54:28 UTC 2026
-runner: GitHub Actions 1000016531 ubuntu26 20261129.15.1
+data: Mon Dec 14 01:55:45 UTC 2026
+runner: GitHub Actions 1000016532 ubuntu26 20261129.15.1
 --- /dev/kvm
-crw-rw---- 1 root kvm 10, 232 Dec 14 01:52 /dev/kvm
+crw-rw---- 1 root kvm 10, 232 Dec 14 01:55 /dev/kvm
 --- vmx/svm nei flag CPU: 4
 --- CPU
 2
 model name	: INTEL(R) XEON(R) PLATINUM 8573C
 --- RAM
                total        used        free      shared  buff/cache   available
-Mem:            7930         812        6544          42         866        7117
+Mem:            7930         839        6500          41         882        7091
 Swap:           3071           0        3071
 --- dischi
-NAME SIZE ROTA TRAN MODEL
-sda   75G    1      Virtual Disk
+NAME    SIZE ROTA TRAN   MODEL
+nvme0n1  75G    0 nvme   MSFT NVMe Accelerator v1.0
 --- swap
 NAME      TYPE SIZE USED PRIO
 /swapfile file   3G   0B   -1
@@ -21,7 +21,12 @@ Filesystem      Size  Used Avail Use% Mounted on
 /dev/root        72G   58G   15G  81% /
 /dev/root        72G   58G   15G  81% /
 --- prova QEMU con -enable-kvm (deve dire KVM attivo)
-uscita qemu: 1
-nessuna riga kvm nel log
+-rw------- 1 root root 17500552 Oct 27 21:15 /boot/vmlinuz-7.0.0-1020-azure
+uscita qemu: 0
+c[?7l[2J[    0.000000] Linux version 7.0.0-1020-azure (buildd@lcy02-amd64-082) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 (Ubuntu 7.0.0-1020.21-azure 7.0.14)
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000000] kvm-clock: using sched offset of 237497726 cycles
+[    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
 --- fio lettura casuale 4k sul disco (20 s)
-IOPS=5592 clat_media_us=170.275716
+IOPS=5627 clat_media_us=175.743396
