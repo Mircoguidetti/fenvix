@@ -1,0 +1,41 @@
+== A) Spesa RAM di un provider (512 GB/server, vita 5 anni) ==
+contratto lug26 (1240$/64GB)     p= 19.38 $/GB  N=  100  stock=      992,000 $  spesa/anno=     198,400 $
+contratto lug26 (1240$/64GB)     p= 19.38 $/GB  N= 1000  stock=    9,920,000 $  spesa/anno=   1,984,000 $
+contratto dic26 stima +10%       p= 21.31 $/GB  N=  100  stock=    1,091,200 $  spesa/anno=     218,240 $
+contratto dic26 stima +10%       p= 21.31 $/GB  N= 1000  stock=   10,912,000 $  spesa/anno=   2,182,400 $
+contratto dic26 stima +15%       p= 22.28 $/GB  N=  100  stock=    1,140,800 $  spesa/anno=     228,160 $
+contratto dic26 stima +15%       p= 22.28 $/GB  N= 1000  stock=   11,408,000 $  spesa/anno=   2,281,600 $
+dettaglio Amazon 2488$/64GB      p= 38.88 $/GB  N=  100  stock=    1,990,400 $  spesa/anno=     398,080 $
+dettaglio Amazon 2488$/64GB      p= 38.88 $/GB  N= 1000  stock=   19,904,000 $  spesa/anno=   3,980,800 $
+dettaglio Amazon 2799.99$/64GB   p= 43.75 $/GB  N=  100  stock=    2,239,992 $  spesa/anno=     447,998 $
+dettaglio Amazon 2799.99$/64GB   p= 43.75 $/GB  N= 1000  stock=   22,399,920 $  spesa/anno=   4,479,984 $
+
+== B) Un server da 512 GB: noi (25%) contro MEXT 3,99 $/GB/anno ==
+
+risparmio 10%: 51.2 GB risparmiati | MEXT caso A 2,043 $/anno (5 anni 10,214) | MEXT caso B 204 $/anno (5 anni 1,021)
+   contratto lug26 (1240$/64GB)     valore risparmio=     992 $  NOI una tantum=    248 $ (=     50 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  1.03  MEXT_A 5 anni / valore = 10.30
+   contratto dic26 stima +10%       valore risparmio=   1,091 $  NOI una tantum=    273 $ (=     55 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.94  MEXT_A 5 anni / valore =  9.36
+   contratto dic26 stima +15%       valore risparmio=   1,141 $  NOI una tantum=    285 $ (=     57 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.90  MEXT_A 5 anni / valore =  8.95
+   dettaglio Amazon 2488$/64GB      valore risparmio=   1,990 $  NOI una tantum=    498 $ (=    100 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.51  MEXT_A 5 anni / valore =  5.13
+   dettaglio Amazon 2799.99$/64GB   valore risparmio=   2,240 $  NOI una tantum=    560 $ (=    112 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.46  MEXT_A 5 anni / valore =  4.56
+
+risparmio 20%: 102.4 GB risparmiati | MEXT caso A 2,043 $/anno (5 anni 10,214) | MEXT caso B 409 $/anno (5 anni 2,043)
+   contratto lug26 (1240$/64GB)     valore risparmio=   1,984 $  NOI una tantum=    496 $ (=     99 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  1.03  MEXT_A 5 anni / valore =  5.15
+   contratto dic26 stima +10%       valore risparmio=   2,182 $  NOI una tantum=    546 $ (=    109 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.94  MEXT_A 5 anni / valore =  4.68
+   contratto dic26 stima +15%       valore risparmio=   2,282 $  NOI una tantum=    570 $ (=    114 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.90  MEXT_A 5 anni / valore =  4.48
+   dettaglio Amazon 2488$/64GB      valore risparmio=   3,981 $  NOI una tantum=    995 $ (=    199 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.51  MEXT_A 5 anni / valore =  2.57
+   dettaglio Amazon 2799.99$/64GB   valore risparmio=   4,480 $  NOI una tantum=  1,120 $ (=    224 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.46  MEXT_A 5 anni / valore =  2.28
+
+risparmio 30%: 153.6 GB risparmiati | MEXT caso A 2,043 $/anno (5 anni 10,214) | MEXT caso B 613 $/anno (5 anni 3,064)
+   contratto lug26 (1240$/64GB)     valore risparmio=   2,976 $  NOI una tantum=    744 $ (=    149 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  1.03  MEXT_A 5 anni / valore =  3.43
+   contratto dic26 stima +10%       valore risparmio=   3,274 $  NOI una tantum=    818 $ (=    164 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.94  MEXT_A 5 anni / valore =  3.12
+   contratto dic26 stima +15%       valore risparmio=   3,422 $  NOI una tantum=    856 $ (=    171 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.90  MEXT_A 5 anni / valore =  2.98
+   dettaglio Amazon 2488$/64GB      valore risparmio=   5,971 $  NOI una tantum=  1,493 $ (=    299 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.51  MEXT_A 5 anni / valore =  1.71
+   dettaglio Amazon 2799.99$/64GB   valore risparmio=   6,720 $  NOI una tantum=  1,680 $ (=    336 $/anno su 5 anni)  | MEXT_B 5 anni / valore =  0.46  MEXT_A 5 anni / valore =  1.52
+
+== C) Pareggio: MEXT (caso B, 5 anni) = 3,99*5 = 19.95 $ per GB risparmiato ==
+   contratto lug26 (1240$/64GB)     noi = 25% x 19.38 =  4.84 $/GB  -> MEXT/noi = 4.12x
+   contratto dic26 stima +10%       noi = 25% x 21.31 =  5.33 $/GB  -> MEXT/noi = 3.74x
+   contratto dic26 stima +15%       noi = 25% x 22.28 =  5.57 $/GB  -> MEXT/noi = 3.58x
+   dettaglio Amazon 2488$/64GB      noi = 25% x 38.88 =  9.72 $/GB  -> MEXT/noi = 2.05x
+   dettaglio Amazon 2799.99$/64GB   noi = 25% x 43.75 = 10.94 $/GB  -> MEXT/noi = 1.82x

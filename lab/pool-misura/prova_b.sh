@@ -97,13 +97,13 @@ if [ $BK != damon ]; then
     i=$((i+1)); [ $SECONDS -gt $LIMITE ] && { log "tempo finito, mi fermo a $L%"; break; }
     if [ $L = 100 ]; then HB=max; else HB=$((M100*L/100)); fi
     t0=$(date +%s.%N); timeout 600 sh -c "echo $HB > $CG/memory.high"; t1=$(date +%s.%N)
-    misura $i $L NA $HB $(echo "$t1 - $t0" | bc)
+    misura $i $L NA $HB $(python3 -c "print(round($t1-$t0,2))")
   done
 else
   PP=/sys/module/damon_reclaim/parameters
   if [ -d $PP ]; then
     # tutta la RAM fisica (la regione predefinita e' solo il blocco piu' grande di System RAM)
-    rs=$(grep 'System RAM' /proc/iomem | awk -F'[- :]+' '{print $2}' | head -1); re=$(grep 'System RAM' /proc/iomem | awk -F'[- :]+' '{print $3}' | tail -1)
+    rs=$(grep -E '^[0-9a-f]+-[0-9a-f]+ : System RAM' /proc/iomem | head -1 | cut -d- -f1); re=$(grep -E '^[0-9a-f]+-[0-9a-f]+ : System RAM' /proc/iomem | tail -1 | cut -d- -f2 | cut -d' ' -f1)
     echo $((16#$rs)) > $PP/monitor_region_start; echo $((16#$re + 1)) > $PP/monitor_region_end
     echo 1000 > $PP/wmarks_high; echo 999 > $PP/wmarks_mid; echo 0 > $PP/wmarks_low   # attivo sempre (la RAM libera del runner e' >50%)
     echo 100 > $PP/quota_ms
