@@ -1,1 +1,3 @@
+# dati scaricati e file grandi rigenerabili: non vanno in git
 dati/
+__pycache__/
