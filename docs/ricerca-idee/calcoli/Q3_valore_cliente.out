@@ -1,0 +1,30 @@
+A) Commissioni carte: quota per noi all'anno (valuta locale)
+USA f=1.57%            T=   50,000,000 commissioni=     785,000  e2%q25%=3,925 e2%q50%=7,850 e5%q25%=9,812 e5%q50%=19,625 e10%q25%=19,625 e10%q50%=39,250
+USA f=1.57%            T=  200,000,000 commissioni=   3,140,000  e2%q25%=15,700 e2%q50%=31,400 e5%q25%=39,250 e5%q50%=78,500 e10%q25%=78,500 e10%q50%=157,000
+USA f=1.57%            T=1,000,000,000 commissioni=  15,700,000  e2%q25%=78,500 e2%q50%=157,000 e5%q25%=196,250 e5%q50%=392,500 e10%q25%=392,500 e10%q50%=785,000
+UE f=0.5% (ipotesi)    T=   50,000,000 commissioni=     250,000  e2%q25%=1,250 e2%q50%=2,500 e5%q25%=3,125 e5%q50%=6,250 e10%q25%=6,250 e10%q50%=12,500
+UE f=0.5% (ipotesi)    T=  200,000,000 commissioni=   1,000,000  e2%q25%=5,000 e2%q50%=10,000 e5%q25%=12,500 e5%q50%=25,000 e10%q25%=25,000 e10%q50%=50,000
+UE f=0.5% (ipotesi)    T=1,000,000,000 commissioni=   5,000,000  e2%q25%=25,000 e2%q50%=50,000 e5%q25%=62,500 e5%q50%=125,000 e10%q25%=125,000 e10%q50%=250,000
+UE f=1.0% (ipotesi)    T=   50,000,000 commissioni=     500,000  e2%q25%=2,500 e2%q50%=5,000 e5%q25%=6,250 e5%q50%=12,500 e10%q25%=12,500 e10%q50%=25,000
+UE f=1.0% (ipotesi)    T=  200,000,000 commissioni=   2,000,000  e2%q25%=10,000 e2%q50%=20,000 e5%q25%=25,000 e5%q50%=50,000 e10%q25%=50,000 e10%q50%=100,000
+UE f=1.0% (ipotesi)    T=1,000,000,000 commissioni=  10,000,000  e2%q25%=50,000 e2%q50%=100,000 e5%q25%=125,000 e5%q50%=250,000 e10%q25%=250,000 e10%q50%=500,000
+
+A-bis) Contesto (non e' il nostro mercato, solo ordine di grandezza)
+  USA: se il 1% delle commissioni fosse recuperabile: 1,872,000,000 $/anno; a noi 25%: 468,000,000
+  USA: se il 2% delle commissioni fosse recuperabile: 3,744,000,000 $/anno; a noi 25%: 936,000,000
+  UK: aumento scheme fee = almeno 170 milioni GBP/anno in piu' (PSR) [Q3008]
+  Australia: scheme fee nette 1,8 miliardi AUD nel 2023/24 (RBA) [Q3009]
+
+B) Sottopagamenti ospedali USA: quota per noi all'anno (USD)
+  NPR=   500,000,000 r=0.25% recuperato=   1,250,000  q20%=    250,000  q30%=    375,000
+  NPR=   500,000,000 r=0.50% recuperato=   2,500,000  q20%=    500,000  q30%=    750,000
+  NPR=   500,000,000 r=1.25% recuperato=   6,250,000  q20%=  1,250,000  q30%=  1,875,000
+  NPR= 2,000,000,000 r=0.25% recuperato=   5,000,000  q20%=  1,000,000  q30%=  1,500,000
+  NPR= 2,000,000,000 r=0.50% recuperato=  10,000,000  q20%=  2,000,000  q30%=  3,000,000
+  NPR= 2,000,000,000 r=1.25% recuperato=  25,000,000  q20%=  5,000,000  q30%=  7,500,000
+
+C) Recupero AP: quota per noi (USD, una tantum sul periodo controllato)
+  spesa=  1,000,000,000 recuperato(0,1%)=   1,000,000  q20%=    200,000  q30%=    300,000
+  spesa=  5,000,000,000 recuperato(0,1%)=   5,000,000  q20%=  1,000,000  q30%=  1,500,000
+  spesa= 10,000,000,000 recuperato(0,1%)=  10,000,000  q20%=  2,000,000  q30%=  3,000,000
+  Controllo con l'esempio di apexanalytix: 5 mld x 0,1% = 5 mln, fee 25% = 1,25 mln [Q3001]: 5,000,000 1,250,000
