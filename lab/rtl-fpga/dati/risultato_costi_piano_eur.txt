@@ -1,0 +1,28 @@
+fase,usd_stimato,eur_iva_stimato
+1,0.00,0.00
+2,0.00,0.00
+3,329.73,370.59
+4,731.23,821.84
+5,158.40,178.03
+6,158.40,178.03
+totale,1377.76,1548.48
+
+fase,tetto_usd_senza_iva,tetto_eur_iva
+3 (con 3a),551.59,619.94
+4,1113.95,1251.98
+5,248.10,278.84
+6,254.17,285.66
+S3 12 mesi,13.80,15.51
+totale,2181.61,2451.92
+
+voce_riserva,usd,eur_iva
+fase1 E r7i.8xlarge 10 h,21.17,23.79
+3a F f2.12xlarge 4 h,15.84,17.80
+fase3 B 5 sintesi x 12 h,48.38,54.38
+fase3 C 5 sintesi x 12 h,48.38,54.38
+fase3 D 10 sintesi x 12 h,96.77,108.76
+fase4 E f2.48xlarge 15 h,237.60,267.04
+fase5 D f2.6xlarge 45 h,89.10,100.14
+fase6 C f2.48xlarge 10 h,158.40,178.03
+riserva,,804.32
+tetto totale con riserva,,3256.24
