@@ -1,3 +1,5 @@
 Pareggi confrontati: 28; scarto massimo 0.05 us
-Celle GB confrontate: 60 righe x 11 colonne = 660; scarto massimo 4 GB
+Celle GB confrontate: 60 righe x 13 colonne = 780; scarto massimo 4 GB
 Celle dove un metodo dice 0 e l'altro no: 0
+Tabella 3 (caso 2, rallentamento fisso): K' su 4 valori di D, scarto massimo 0.0 punti %;
+  (A) su 20 righe, scarto massimo 3 GB; pool su 80 celle, scarto massimo 3 GB; celle 0 contro non 0: 0

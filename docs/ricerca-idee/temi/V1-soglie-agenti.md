@@ -137,11 +137,18 @@ incassato.
 
 ### (1) Chi lo vende già
 
-- **VAT IT:**
-  - commissione 50% standard, 40% con sconto [fonte: V1014];
-  - minimo 200 sterline a invio [fonte: V1022];
+- **VAT IT** (numeri del venditore):
+  - commissione 50% "standard" e 40% scontato nella pagina per AutomationSG, Singapore [fonte: V1014 r.162];
+    35% "normal rate" e 27,5% scontato nella pagina per la Corporate Aircraft Association [fonte: V4001 r.160];
+  - minimo 200 sterline a invio [fonte: V1022 r.56];
   - si tiene gli interessi pagati dal fisco [fonte: V1022].
-- **AppZen:** "VAT Reclaim Agents", con l'80% o più del lavoro automatico, disponibili da gennaio 2027 [fonte: V1013].
+- **AppZen:** "VAT Reclaim Agents", con l'80% o più del lavoro automatico, disponibili da gennaio 2027; comunicato
+  del venditore, rivolto alle "enterprises" [fonte: V1013 r.10].
+- **Taxually:** dichiara "20,000+ companies" e pubblica una guida ai rimborsi IVA UE [fonte: R6009 r.6, r.49-72,
+  venditore]. Se offre un servizio di rimborso e a che prezzo: non verificato.
+- **Le agenzie servono già le domande piccole:** la domanda media presentata da 3 agenzie vale 2.400 €, meno della
+  media generale; lo studio conclude che le imprese usano le agenzie "for low value, high volume claims" [fonte:
+  V1006 r.3598-3605, r.7360-7365]. Questo indebolisce l'idea che le domande piccole non le faccia nessuno.
 - **SAP Concur con VATBox:** dentro le note spese [fonte: V1007].
 - **Agenzie dello studio UE:** 3 agenzie da sole hanno presentato 30.000 domande (71,7 milioni di euro). Il loro
   tasso di rifiuto è del 3,1%, contro il 6% medio [fonte: V1006].
@@ -153,8 +160,15 @@ incassato.
 - Sì, molti:
   - il 71% delle imprese che fa le domande da sola ha un software di supporto [fonte: V1006];
   - solo il 29% delle 304 imprese intervistate usa un'agenzia [fonte: V1006].
-- Il 30% di chi non ha mai fatto domanda dice che gli importi erano "troppo piccoli". Il 12% dice che temeva un
-  controllo fiscale [fonte: V1006]. Il campione è piccolo: 26 risposte.
+- **Corretto.** Fra le 26 imprese che non hanno mai fatto domanda [fonte: V1006 r.5335-5336]: il 54% non aveva IVA
+  estera, il 30% aveva importi "too small **to be eligible**", cioè sotto il minimo di legge (50/400 €, V1002); la
+  fonte conclude "simply not eligible" [fonte: V1006 r.5343-5350]. Quelle imprese **non** sono clienti possibili.
+  Il 12% temeva un controllo fiscale; solo l'**8%** dice che chiedere il rimborso "costa troppo" [fonte: V1006
+  r.5353-5357, r.778-780], cioè circa 2 imprese su 26. Il mio vecchio testo leggeva il 30% come "troppo piccoli per
+  valerne la pena": era sbagliato.
+- La prova del "costo fisso che blocca le domande piccole" resta quindi **debole e qualitativa**: 8% di 26 risposte,
+  più le frasi su traduzioni e richieste di informazioni citate al punto 1 (V1006 r.5274-5275, r.12451-12455,
+  r.14833-14835). Nessun numero dice quanta IVA non viene chiesta.
 
 ### (3) Chi paga e quanto
 
