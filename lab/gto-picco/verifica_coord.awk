@@ -130,7 +130,7 @@ function online(spec,    sp, tipo, f, W, q, E, Pw, soc, t, Tt, pach, mese, i, k,
       else { forz = Q[0]; Q[0] = 0 }
       L = S[t] + forz
       x = 0
-      if (!ult && L > Tt) { x = L - Tt; if (x > f * S[t]) x = f * S[t] }
+      if (fin[GIO[t]] - t >= W && L > Tt) { x = L - Tt; if (x > f * S[t]) x = f * S[t] }
       spazio = Tt - L; if (spazio < 0) spazio = 0
       y = 0
       for (k = 0; k < W && spazio > 0; k++) {

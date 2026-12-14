@@ -1,0 +1,980 @@
+URL: https://www.nvde.nl/wp-content/uploads/2023/10/20231020-Eindrapportage.pdf
+Scaricata: 2026-12-14 02:42 UTC
+HTTP: 200 application/pdf 
+---
+      Verduurzaming
+    bedrijventerreinen
+     met energiehubs
+
+
+In opdracht van NVDE en PVB
+Nederland
+
+Eindrapportage - niet openbare
+versie
+
+                                 Ron de Graaf, Edward Pfeiffer en
+                                 Maarten Laban
+                                 20 oktober 2023
+     Inhoudsopgave
+1.    Onderzoeksopzet
+     a.   Context en vraag
+     b.   Definitie energiehubs en randvoorwaarden
+     c.   Aanpak
+2.    Selectiemethode bedrijven met energiehub
+      potentie
+3.    CO2-reductiepotentieel energiehubs
+4.    Beleidsaanbevelingen
+     a.   Instrumentenmix
+     b.   Werksporen
+     c.   Governance
+
+
+Bijlagen
+       Onderzoeksopzet
+a.   Context en vraag
+b.   Definitie energiehubs en randvoorwaarden
+                              Context en vraag
+
+      De Nederlandse Vereniging voor Duurzame Energie (NVDE) en het Programma
+      Verduurzaming Bedrijventerreinen Nederland (PVB Nederland) constateren dat er
+      onvoldoende (politieke) aandacht is voor het integraal verduurzamen van
+      bedrijventerreinen. De overheid heeft beleid per sector ontwikkeld en verwacht dat
+      bedrijven op basis daarvan gaan verduurzamen. Actief aanvullend beleid vanuit de overheid
+      is nodig om de CO2-reductie en structurele verduurzaming op bedrijventerreinen te
+      realiseren.
+
+
+      Vanuit deze context geven wij in dit onderzoeksrapport invulling aan de volgende 2 vragen:
+      1.   Hoeveel CO2-reductie (in Mton) levert het verduurzamen van bedrijventerreinen
+           op en hoeveel maatschappelijke kosten kunnen hiermee bespaard worden?
+      2.   Wat zijn de belangrijkste beleidsaanbevelingen om de verduurzaming op
+           bedrijventerreinen te versnellen?
+
+    Het onderzoek is begeleid door Marc Londo, Govert Vermeer (NVDE) en
+                           Christa de Ruyter (PVB Nederland).
+
+4
+    Definitie energiehub
+◼       Een energiehub is een knooppunt in het energiesysteem waar verschillende
+        energiedragers met elkaar in verbinding staan en waar uitwisseling, conversie
+        en/of opslag plaatsvinden. De vraag en het aanbod van energie worden
+        hierbij efficiënt en effectief op elkaar afgestemd.
+◼       Op deze wijze gaat er minder energie verloren, worden duurzame bronnen
+        beter benut, wordt er minder CO2 uitgestoten en is energie beschikbaar op het
+        moment dat dit gewenst is.
+
+
+         Het CO2-effect wordt aldus op de volgende manieren bereikt:
+
+         •    Meer duurzame energiebronnen                                              ➔ Meer vermogen;
+         •    Betere benutting duurzame bronnen                                         ➔ Meer productie en afzet;
+         •    Minder energieverlies                                                     ➔ Minder verliezen bedrijventerrein;
+         •    Cascadering van energiebronnen                                            ➔ Minder verliezen bedrijventerrein;
+         •    Collectief energie besparen                                               ➔ Behoefte energie neemt af;
+         •    Collectief zoveel mogelijk zelfvoorzienend                                ➔ Minder netverliezen.
+
+
+    5
+    Voorbeeld: InnoFase Duiven*
+◼       Energiehub InnoFase maakt als pilot onderdeel uit van het programma Smart Energy Hubs
+        van Oost NL.
+
+◼       InnoFase is een bedrijventerrein van 66 hectare, gelegen aan de A12 in Duiven en
+        vestigingsplaats voor ondernemingen die actief zijn in de circulaire economie. InnoFase
+        maakt onderdeel uit van een cluster van bedrijventerreinen.
+
+◼       Met afval en afvalwater als brandstof wordt biogas, elektriciteit en warmte geproduceerd.
+        Duiven, Westervoort en Arnhem nemen de warmte af. De warmte wordt ingezet bij
+        stadsverwarming.
+
+◼       InnoFase heeft een overschot aan warmte, biogas en elektriciteit en is daarmee een
+        regionale energieproducent.
+
+◼       Het nabije wind- en zonPV-vermogen zal naar verwachting sterk groeien in de komende
+        jaren zoals vastgesteld in RES 1.0 van de regio Arnhem Nijmegen en nader vastgelegd in
+        het Beleidskader Initiatieven grootschalige opwek wind- en zonne-energie van de gemeente
+        Duiven. Op termijn kan InnoFase een rol vervullen in de waterstofhuishouding en aansluiten
+        op de waterstof backbone.
+
+◼       In een recent rapport is de te vermijden CO2 -reductie ingeschat op 74 kton/jaar.*
+                                                                                                     Figuur: Bedrijventerrein InnoFase
+                                                                                                         (bron: www.innofase.com)
+
+
+
+
+    6            *Zie ook RHDHV, “Meerwaarde Smart Energy Hubs voor Oost-Nederland”, 2022
+     Selectiemethode van bedrijven met energiehub potentie
+a.    Doelstelling
+b.    Gebruikte data
+c.    Analyse bestaande energiehubs
+d.    Selectie bedrijventerreinen
+Doelstelling
+
+Wat?
+◼   Onderscheiden van bedrijventerreinen waar de meeste impact
+    gemaakt kan worden door de realisatie van energiehubs.
+Hoe?
+◼   Uit de beschikbare data verschillende bedrijventerrein
+    karaktereigenschappen onttrekken die een signaal zijn voor een
+    energiehub met potentie.
+◼   De lijst met bedrijventerreinen filteren op deze karakter-
+    eigenschappen.
+Waarom?
+◼   De selectielijst met bedrijventerreinen wordt gebruikt
+    om CO2-besparing d.m.v. inzetting van een energiehub
+    te berekenen. Zo wordt de meerwaarde van
+    energiehubs kwantitatief en nationaal duidelijk.
+
+
+
+8
+Gebruikte databases
+     IBIS database (opgedeelde bedrijventerreinen samengevoegd)
+      • Bedrijventerrein naam (RIN nummer)
+      • Bedrijventerrein locatie (gemeente, stad)
+      • Netto oppervlakte
+      • Werklocatie type
+     CE Delft database
+      • Bedrijventerrein naam (RIN nummer)
+      • Ingeschat gasverbruik (m3/jaar)
+      • Ingeschat elektriciteitsverbruik (MWh/jaar)
+
+     Klimaatmonitor
+      • RES strategie 2019 – 2022
+       • Wind (gerealiseerd, pijplijn, ambitie)
+       • Zon (gerealiseerd, pijplijn, ambitie)
+      • Gemeente niveau 2022
+       • Wind (Gerealiseerd, ambitie)
+       • Zon (Gerealiseerd, ambitie)
+
+     Elaad
+      •Bestelbus en Etruck verbruik voorspelling 2030
+       •Elektriciteitsvraag (MWh/jaar)
+
+ 9
+  Overzicht filter stappen voor energiehub waardig bedrijventerrein
+
+                                                                                             Tot.: 3.411
+1. Filter op type industrie cluster                    In: 3.376                                                                  Uit: 35
+De 5 grote industrieclusters in Nederland zijn door                                                Cluster Rotterdam – Moerdijk
+hun omvang, hun grote variatie in bedrijvigheid en     CES: Cluster 6                              Cluster Noord Nederland (Eemshaven)
+                                                                                                   Cluster Noordzeekanaalgebied
+de aanwezigheid van grootschalige e n e r g i e -      Overige bedrijventerreinen                  Cluster Chemelot
+opwekkers bij voorbaat energiehub waardig. In totaal                                               Cluster Smart Delta Resources (Zeeland, West-
+35 bedrijventerreinen zijn niet mee genomen.                                                       Brabant)
+
+
+
+
+2. Filter op type werklocatie
+Positief is de verscheidenheid in activiteiten in
+                                                       In: 3.335                                                                  Uit: 41
+combinatie met verwachting stuurbaarheid               A. Zeehaventerrein
+energiestromen. Gebrek aan verscheidenheid maakt       B. Bedrijventerrein                         C1. Retail, meubelboulevards
+dat bedrijventerreinen met overwegend retail-,         C. Economische zone                         C2. Onderwijslocaties
+onderwijs- en zorgactiviteiten niet zijn meegenomen;   C4. Platform gebonden bedrijvigheid         C3. Zorglocaties
+                                                       C5. Agribusiness complexen
+                                                       X. Ongedefinieerd
+
+  10
+ Overzicht keuze stappen voor energiehub waardig bedrijventerrein
+
+                                                      In: 412                                                    Uit: 2.913
+3. Filter op omvang energieverbruik
+Omvang energieverbruik (elektriciteit, aardgas) en
+daarmee samenhangende CO2-emissie is                  Elektriciteitsverbruik > 12.000   Elektriciteitsverbruik < 12.000 (90ste
+bepalend voor de potentie van een energiehub.         MWh/jaar.                         percentiel).
+                                                      of                                of
+                                                      CO2-uitstoot > 2.200 ton/jaar.    CO2-uitstoot < 2.200 (90ste percentiel).
+
+
+
+4. Filter op netto            oppervlakte        of
+energie intensiteit
+Een grote netto oppervlakte kenmerkt potentie voor
+een energiehub, vanwege d e beschikbare               In: 355                                                     Uit: 87
+oppervlakte voor realisatie duurzame energie en
+verscheidenheid bedrijfsprocessen.                    Netto oppervlakte > 75 ha         Netto oppervlakte < 75 ha
+Een harde grens op oppervlakte is nadelig voor        Tenzij:                           En:
+                                                      Elektriciteitsintensiteit >       Elektriciteitsintensiteit < 400 (90ste
+bedrijventerreinen met een laag totaal oppervlakte,
+                                                      400 MWh/ha                        percentiel)
+maar een hoge energie-intensiteit. Hiervoor is een,   of                                En:
+uitzondering op de filter toegevoegd.                 CO2-intensiteit > 80 ton/ha       CO2-intensiteit < 80 (90ste percentiel)
+
+ 11
+      Filtratie stap 1: Industriele clusters (CES)                                                                          In: 3.376   Uit: 35
+
+
+      De 5 grote industrieclusters in Nederland zijn door hun
+      omvang, hun grote variatie in bedrijvigheid en de
+      aanwezigheid van grootschalige opwekkers energie bij
+      voorbaat energiehub waardig.
+
+
+
+
+                                            5 Clusters Energie                   6e Cluster Energie
+                                            Strategie (CES)                      Strategie en overige
+                                            • Noord-Nederland                    bedrijventerreinen
+                                            • Noordzeekanaalgebied
+                                            • Rotterdam-Moerdijk
+                                            • Zeeland-West Brabant
+                                            • Chemelot
+
+
+
+
+35 bedrijventerreinen uit de 5 Clusters Energie Strategie zijn niet meegenomen                          Wel meegenomen in analyse
+in analyse
+
+      12
+         Filtratie stap 2: Werklocatie                                                                                                     In: 3.335         Uit: 41
+
+A. Zeehaventerrein             C1. Retail,                    C4. Platform gebonden
+                               meubelboulevards               bedrijvigheid
+B. Bedrijventerrein
+                               C2. Onderwijslocaties          C5. Agribusiness complexen
+                                                                                           Omschrijving
+C. Economische zone                                                                        De IBIS database maakt het mogelijk om te filteren op het type
+                               C3. Zorglocaties               X. Ongedefinieerd            werklocatie. De stelling is dat "Retail/ meubelboulevards",
+                                                                                           "Onderwijslocaties" en "Zorglocaties" per definitie niet geschikt zijn voor
+                    Aantal bedrijventerreinen per werklocatietype                          energiehubs. Enerzijds door de gevoeligheid van bedrijfsprocessen (C3),
+                                                                                           anderzijds door de eenzijdigheid van de bedrijfsprocessen (C1, C2).
+ 4.000
+                       3.063
+ 3.000
+ 2.000
+                                                                                           Methode
+                                                                                           Werklocaties C1, C2, C3 worden gefilterd.
+ 1.000                                                                             234
+               21               11      36         1      4        2       4
+     -                                                                                     Gevolg
+               A        B       C       C1        C2     C3       C4      C5        X      De meest voorkomende werklocaties zijn type B of X. Het hoogste
+                                                                                           verbruik ligt in Zeehaventerreinen. Hier wordt in verdere analyse extra
+               Gemiddeld elektriciteits verbruik per werklocatietype                       rekening meegehouden.
+                                    (MWh/jaar)
+                                                                                           41 bedrijventerreinen worden uitgefilterd.
+30.000
+              20.349                                                                       De grootste uitstoter hiervan is Healthy Ageing Campus (Umcg) in
+20.000                                                                                     Groningen, deze is rank 279 van CO2-uitstotende
+                       5.674                                                               bedrijventerreinen.
+10.000                                 2.560            3.896   4.680   2.421     3.276
+                               1.019              792
+     -
+                A       B       C      C1         C2    C3       C4      C5        X
+
+         13
+Resultaat na eerste twee filtratiestappen. Bubblegrootte = elektriciteitsvraag*   In: 3.335
+
+
+
+
+14    *Exclusief het CES 5 clusters
+                                                                                                                                                                                    In: 412            Uit: 2.913
+             Filter stap 3: Elektriciteitsverbruik en CO2-uitstoot
+                                          Elektriciteitsverbruik                                                   Omschrijving
+
+
+
+
+                                                                             verbruikverbruik gefilterd
+                                                                             % van totale elektriciteits-
+                 14000                                                 25%                                         Een belangrijke methode om te filtreren is op basis van totale CO2- uitstoot en
+                 12000                                                                                             elektriciteitsverbruik van bedrijventerreinen. Stelling: Een bedrijventerrein met
+                                                                       20%
+                 10000
+                                                                                                                   een laag elektriciteitsverbruik heeft geen motivatie om zelf duurzame opwek te
+MWh/jaar
+
+
+
+
+                  8000                                                 15%
+                  6000                                                 10%
+                                                                                                                   realiseren en heeft minder elektriciteitsprocessen die flexibiliteit bieden. Een
+                  4000                                                                                             bedrijventerrein met een lage CO2 - uitstoot heeft minder te elektrificeren
+                  2000                                                 5%
+                                                                                                                   processen en biedt geen ruimte voor restwarmte conversie.
+                     0                                                 0%
+                             10% 20% 30% 40% 50% 60% 70% 80% 90%
+                                            Percentiel
+                                                                                                                   Methode
+                                                                                                                   De bedrijventerreinen worden gefilterd op basis van een minimum
+                                      E-verbruik          % totaal
+                                                                                                                   elektriciteitsverbruik en CO2-uitstoot. Deze zijn bepaald door te filteren op het
+                                                                                                                   90ste percentiel van beide waardes.
+                                                                                                                   Elektriciteitsverbruik: 12.000 MWh/jaar. CO2-uitstoot: 2.200 ton/jaar
+
+                                                                             % van totale CO2 uitstoot gefilterd
+                                         CO2-uitstoot
+                      2500                                             6%                                          Gevolg
+                      2000                                             5%                                          Door alleen te kijken naar het elektriciteitsverbruik wordt 20% van het totale
+                      1500
+                                                                       4%                                          elektriciteitsverbruik gefilterd. Door te kijken naar CO2-uitstoot wordt 5% van de totale
+           ton/jaar
+
+
+
+
+                                                                       3%                                          CO2-uitstoot gefilterd. Door de restricties samen te nemen worden 2.913
+                      1000
+                                                                       2%                                          bedrijventerreinen uitgesloten, dit is 23% van de CO2-uitstoot en 25% van het
+                       500                                             1%                                          elektriciteitsverbruik (27% inclusief laadpaal prognose).
+                        0                                              0%
+                             10% 20% 30% 40% 50% 60% 70% 80% 90%
+                                                                                                                   412 bedrijventerreinen blijven over.
+                                             Percentiel
+                                                                                                                   Inclusief laadpaal prognose vallen er 2.188 af, 1.147 blijven over.
+                                      CO2 uitstoot          % totaal
+                                                                                                                   Onder de uitgesloten bedrijventerreinen zijn huidige energiehubs XL Businesspark
+                                                                                                                   Twente en A1 bedrijvenpark.
+             15
+Filtratie stap 4: Oppervlakte en energie-intensiteit                                                                                                                         In: 355             Uit: 87
+
+                                CO2 intensiteit                                                           Omschrijving
+              100                                             6%
+                                                                                                          Stelling: Een bedrijventerrein dat geschikt is voor een energiehub heeft een bepaald
+                                                                                                          oppervlakte nodig. Dit kan onder andere garanderen dat er ruimte is voor centrale
+
+
+
+
+                                                                    % van totale CO2-uitstoot gefilterd
+              80                                              5%
+                                                              4%
+                                                                                                          energie opslag systemen, conversie systemen, en energie opwekking. Ook heeft het
+              60                                                                                          indirect invloed op de diversiteit van bedrijfsprocessen.
+     ton/ha
+
+
+
+
+                                                              3%
+              40                                              2%                                          Door de restrictie van 75 ha vallen er ook energie intensieve bedrijventerreinen af,
+              20                                              1%                                          zoals bijvoorbeeld bedrijventerreinen van het type A (Zeehaventerreinen). Om deze
+               0
+                                                              0%                                          toch mee te nemen, wordt er een filter uitsluiting gemaakt op basis van CO2-uitstoot
+                    10% 20% 30% 40% 50% 60% 70% 80% 90%                                                   intensiteit (kton/ha) en elektricteitsverbruik intensiteit (MWh/ha).
+                                     Percentiel
+
+
+                             CO2-intensiteit       % totaal
+                                                                                                          Methode
+                                                                                                          De minimale oppervlakte stellen we op 75 ha, deze wordt ook gehanteerd in het
+                            E intensiteit
+                                                                                                          rapport "Meerwaarde Smart Energy Hubs voor Oost-Nederland” voor energiehubs met
+              500                                             25%                                         een lokaal karakter. De intensiteit uitsluiting is bepaald door te stellen dat de CO2-
+
+                                                                    % van totale E-verbruik gefilterd
+              400                                             20%                                         intensiteit en elektriciteitsintensiteit hoger moet zijn dan het 90ste percentiel van de
+                                                                                                          bedrijventerreinen na filter stappen 1 en 2: CO2-intensiteit = 80 kton/ha, elektriciteit-
+     MWh/ha
+
+
+
+
+              300                                             15%
+              200                                             10%
+                                                                                                          intensiteit = 400 MWh/ha
+              100                                             5%
+               0                                              0%
+                                                                                                          Gevolg
+                    10% 20% 30% 40% 50% 60% 70% 80% 90%                                                   Door alleen te kijken naar de elektriciteitsintensiteit wordt 20% van het
+                                    Percentiel                                                            elektriciteitsverbruik gefilterd. Voor de CO2-intensiteit is dit lager, namelijk 5%.
+
+                              E-intensiteit       % totaal                                                Van de 422 vallen er 87 af. 355 bedrijventerreinen blijven over.
+                                                                                                          Inclusief de laadpaal prognose vallen er 750 af en blijven er 514 over.
+16
+Resultaat: Locatie van 355 bedrijventerreinen waar de meeste impact gemaakt kan worden door
+de realisatie van een energiehub. Bubblegrootte = elektriciteitsvraag
+
+      Resultaat: 355 bedrijventerreinen met
+                                                          Capaciteitskaart invoeding electricteitsnet
+      energiehub potentie
+
+
+
+
+17
+Energiehub waardige bedrijventerreinen
+ Tussen de 350 en 400 bedrijven, deze hebben rond de 12,6 TWhe verbruik en 1,6 miljard m3 aardgasverbruik, met
+ CO2-emissie van 6,7 Mton, dat is 25% van de CO2-emissie van alle bedrijventerreinen, inclusief de 5 CES-clusters
+ Als rekening gehouden wordt met de voorspelde E-mobiliteit in 2030 veranderen de
+ elektriciteitsvraag en elektriciteitsintensiteit. Hierdoor is het aantal bedrijventerreinen dat
+ bovengemiddeld geschikt is voor een energiehub hoger.
+
+Criteria                       Zonder E-mobiliteit        Met E-mobiliteit        Opmerking                                    CO2 uitstoot (Nul situatie)*
+
+
+Startpunt                      3.411                      3.411                                                                25,9 Mton
+
+                               Minus 35                   Minus 35                Betreft 5 grote industrieclusters met
+Excl. CES clusters                                                                                                             9,7 Mton
+                               3.376                      3.376                   35 bedrijventerreinen
+
+                               Minus 41                   Minus 41                Omvat de sectoren retail, zorg en
+Excl. C1, C2 en C3                                                                                                             9,27 Mton
+                               3.335                      3.335                   onderwijs
+
+                                                                                  E-verbruik > 12.000
+                               Minus 2.913                Minus 2.188
+Groot en divers                                                                   MWh/jaar of                                  7,2 Mton
+                               412                        1.147
+                                                                                  CO2-uitstoot > 2.200 ton/jaar.
+
+Oppervlakte                    Minus 87                   Minus 633
+                                                                                  >75 ha, tenzij zeer energie-intensief 6,7 Mton
+                               355                        514
+
+18         *Voor categorie “zonder E-mobiliteit” op basis van Scope 1, aardgas: 1,785 kg CO2 /m3 vermeden inzet van aardgas.
+           Scope 2, elektriciteit: 0,3 kg CO2 /kWh in 2021
+     CO2-reductie potentieel van
+     energiehubs
+a.   Uitgangspunten CO2-effectbepaling
+b.   Methodes van CO2-reductie energiehubs
+c.   Resultaten
+    Uitgangspunten CO effectbepaling                2
+
+
+
+
+◼    Berekeningen ten opzichte van twee scenario’s: “Nul-scenario” en “Business as Usual”;
+◼    Betrekken op de energiehub waardige bedrijventerreinen (355);
+◼    Referentiejaar is 2021;
+◼    Zichtjaar is 2030, we veronderstellen dat energiehubs dan gerealiseerd zijn;
+◼    Betreft Scope 1 en Scope 2 CO2 –emissie;
+◼    Scope 1, aardgas: 1,785 kg CO2 /m3 vermeden inzet van aardgas**, dat is 56,7 kg CO2 /GJ;
+◼    Scope 2, elektriciteit: 0,30 kg CO2 /kWh in 2021 volgens de integrale methode [1];
+◼    Scope 2, elektriciteit: 0,19 kg CO2 /kWh in 2030 volgens de integrale methode [2]*;
+◼    Scope 2, effect extra realisatie duurzame opwek: 0,29 kg CO2/kWh in 2030 volgens de referentie park methode [2].
+
+
+We bepalen het CO2-effect van energiehubs ten opzichte van BAU voor het jaar 2030, dit ten opzichte van 2021. We zijn
+behoudend bij onze aannames tot 2030. We realiseren ons dat ook na 2030 de energiehubs verder uitgebouwd kunnen
+worden.
+
+          *Hierbij hebben we gekozen voor een conservatieve aanpak en nemen we de waarde   **De emissiefactor van gas gaat in de toekomst dalen
+    20
+          voor 2025 (0,19 Kg/kWh) in plaats van de waarde voor 2030 (0,07 Kg/kWh).         door de beoogde bijmenging van gas.
+Wat leveren de geselecteerde energiehubs op aan mogelijke CO2 reductie
+in 2030?
+ a.   Nul-situatie 2021:
+        • De nul-situatie heeft betrekking op de CO2 -emissie in het jaar 2021. De CO2 -emissie is bepaald vanuit de IBIS database
+          bedrijventerreinen en het energieverbruik (elektriciteit, aardgas) per bedrijventerrein zoals vastgesteld door CE Delft.
+
+ b)   Business as Usual (BAU):
+        •   Bedrijventerreinen passen geen of alleen beperkte energiehub maatregelen toe.
+        •   Bedrijventerreinen blijven aardgas gebruiken voor de productie van warmte en elektriciteit, de overgang naar all electric
+            systemen is nauwelijks mogelijk vanwege netcongestie;
+        •   Geen noemenswaardige toename van de productie van hernieuwbare energie in eigen beheer.
+
+ c)   Effect 1: energiehub-aanpak verduurzaming, CO2 -effect 1
+        •   Het bedrijventerrein is in het verlengde van de 55% CO2 doelstelling 2030 van ‘Fit for 55’ voor minimaal de helft
+            verduurzaamd. De CO2 -emissie daalt navenant.
+
+ d)   Effect 2: energiehub-aanpak RES, CO2 -effect 2
+        •   CO2-effect door het realiseren van de door netcongestie gemiste RES-doelstellingen en een verhoogde realisatiegraad van
+            hoofdzakelijk zonPV projecten.
+
+ e)   Effect 3: energiehub-aanpak vervoer, CO2 -effect 3
+        •   De realisatie van energiehubs maakt extra netcapaciteit vrij voor laadpalen, CO2-effect is bepaald door enerzijds te kijken
+            naar de extra elektriciteitsbehoefte en anderzijds te kijken naar een vermindering in fossiele uitstoot van mobiliteit.
+21
+                                    Business As Usual (BAU)
+                                    In het BAU scenario wordt in 2030 zo’n 18% minder CO2 uitgestoten door alle
+                                    bedrijventerreinen
+                                           CO2 -uitstoot in Nul-scenario en BAU van alle    Onder Nul verstaan wij het referentiejaar 2021.
+                                    30,0       bedrijventerreinen en geselecteerde
+                                                            energiehub's                    Onder Busines As Usual (BAU) verstaan wij:
+                                                                              Totaal BT's
+                                                                                            ◼    Bedrijventerreinen passen geen of alleen beperkte energiehub maatregelen toe.
+                                    25,0       25,92                                             De maatregelen beperken zich tot wat wettelijk verplicht is op het gebied van
+Gecombineerde CO2 utistoot [Mton]
+
+
+
+
+                                                                                                 energiebesparing.
+                                    20,0                                 21,28              ◼    Bedrijventerreinen blijven aardgas gebruiken voor de productie van warmte en
+                                                                                                 elektriciteit, de overgang naar all electric systemen is nauwelijks mogelijk
+                                                                                                 vanwege netcongestie.
+                                    15,0
+                                                                                            ◼    Bedrijventerreinen blijven alle benodigde energiedragers importeren, geen
+                                                                                                 noemenswaardige toename van de productie van hernieuwbare energie in eigen
+                                    10,0                                                         beheer.
+
+
+                                     5,0                  6,70                              In het geval van BAU treedt richting 2030, ten opzichte van de huidige situatie (2021),
+                                                                                 5,02       enige reductie van CO2 op door:
+                                                                                            ◼    Vermindering 10% aardgasverbruik als gevolg van energiebesparing (scope 1);
+                                     0,0
+                                                    Nul                      BAU            ◼    Vermindering van de CO2-emissie die samenhangt met het steeds duurzamer
+                                                                                                 worden van de productie van elektriciteit (scope 2), van 0,30 kg/kWh
+                                                                                                 (Klimaatmonitor, 2021) naar 0,19 kg/kWh in 2025.
+
+
+                                    22
+                                    Effect 1: Energiehub aanpak verduurzaming, CO2-effect 1
+                                    Door energiehub kan het bedrijventerrein versneld en vergaand verduurzamen.
+
+                                                                                         ◼   Verondersteld wordt dat de bedrijventerreinen 10% op hun
+                                           CO2 uitstoot ten opzichte van BAU                 aardgasverbruik besparen tussen nu en 2030, net als in BAU. Het
+                                    2,0
+                                                                    SEH                      resterende aardgasverbruik wordt voor 50% vervangen door
+                                    1,5         1,68                Bedrijventerreinen       duurzame bronnen, voor een deel via elektrificatie met hernieuwbare
+                                                                                             elektriciteit en voor een deel door het inzetten van hernieuwbaar gas of
+                                    1,0                                                      warmte. Zo daalt het aardgasverbruik met in totaal 55%.
+Gerealiseerde CO2 uitstoot [Mton]
+
+
+
+
+                                    0,5                                                  ◼   Het elektriciteitsverbruik wordt in 2030 voor 50% ingevuld door
+                                                               -                             hernieuwbare elektriciteitsbronnen met CO2-emissie 0 en voor 50%
+                                    0,0                                                      zal elektriciteit geïmporteerd worden van het openbare net. De CO2-
+                                                Nul           BAU          Effect 1          emissie van deze geïmporteerde elektriciteit is gebaseerd op de
+                                    -0,5
+                                                                                             verwachte CO2 emissiefactor van 0,19 kg/kWh in 2025.
+                                    -1,0                                                 ◼   De energiehub aanpak maakt het zo mogelijk om lokaal/regionaal
+                                    -1,5                                                     geproduceerde zonPV en wind elektriciteit te absorberen. Hierbij
+                                                                                             wordt het elektriciteitsnet ontzien.
+                                    -2,0
+                                                                            (2,51)       ◼   De energiehub aanpak wordt alleen toegepast op de
+                                    -2,5                                                     bedrijventerreinen die als energiehub waardig zijn aangemerkt. Op de
+                                                                                             andere bedrijventerreinen blijft BAU van toepassing.
+                                    -3,0
+
+
+
+                                    23
+Effect 2: CO2-besparing op basis van afnemende realisatiegraad RES
+Door energiehubs wordt grootschalig wind en zonPV in de omgeving ontsloten
+
+
+◼        De overall realisatiegraad van zonPV pijplijnprojecten in de RES was in
+         2020: 60-75%, in 2021: 45 - 65% en in de monitor 2022: 25 - 58%. De
+         langdurige netcongestie maakt dat de realisatiegraad van geplande
+         projecten is afgenomen en waarschijnlijk verder zal afnemen.
+◼        Het verschil in realisatiegraad tussen 2020 en 2022 is gebruikt om per
+         RES-regio te bepalen wat er in theorie extra mogelijk zou zijn met
+         energiehubs.
+            ◼    Voor wind is het verschil 0% - 10%.
+            ◼    Voor zon is het verschil 17% - 35%.
+
+                                                                                        Verschil in realisatiegraad
+                                                                                                                        Landelijk niveau
+◼        Met de realisatiegraad verschillen is een ratio bepaald per RES regio                2020 - 2022
+         tussen de ambitie in 2020 en wat er gerealiseerd plus wat er in de pijplijn
+         is.                                                                           Ratio: Ambitie / (gerealiseerd
+                                                                                                                          RES niveau
+                                                                                                + pijplijn)
+◼        Vervolgens wordt de ratio gebruikt om een ambitie te bepalen op
+         gemeentelijk niveau. Het verschil in realisatiegraad, in combinatie met de
+         ambitie op gemeentelijk niveau, bepaalt hoeveel extra zon en wind er          Extra te realiseren zon + wind   Gemeentelijk niveau
+         gerealiseerd zou kunnen worden als de realisatiegraad gelijk zou blijven
+         als in 2020. Oftewel, zonder netcongestie.                                    Beoogde CO2-besparing door
+                                                                                                                        Gemeentelijk niveau
+                                                                                            inzet energiehub
+
+
+    24
+Effect 2: CO2-besparing op basis van afnemende realisatiegraad RES
+                  Door energiehubs wordt grootschalig wind en zonPV in de omgeving ontsloten
+                                                                                                ◼             De gerealiseerde zon + wind wordt geplaatst in gemeentes met
+                                           CO2 uitstoot ten opzichte van BAU                                  een energiehub, bepaald door de bovengenoemde filterstappen.
+                                                                                                ◼             Energiehubs faciliteren dat vraag en aanbod van duurzame
+                                    2,0                     SEH Bedrijventerreinen                            opwek in elkaars nabijheid plaatsvinden en op elkaar afgestemd
+                                                                                                              worden.
+                                    1,5        1,68                                             ◼             Dit resulteert in een extra hoeveelheid duurzame opwek (GWh),
+                                                                                                              die wordt omgerekend naar CO2-besparing met de rekenregel:
+Gerealiseerde CO2 uitstoot [Mton]
+
+
+
+
+                                    1,0                                                                       0,29 kg CO2 per GWh opgewekte duurzame energie.
+                                    0,5                                                         ◼             Het effect is afhankelijk van het verschil in realisatie graad:
+                                                                                                                   ◼   Wind: 0% - 10%.
+                                    0,0
+                                                Nul            -
+                                                              BAU             Effect 2                          ◼    Zon: 17% - 35%.
+                                    -0,5
+                                                                                                ◼             Op basis hiervan is het effect uitgedrukt in een range:
+                                    -1,0                                                                                            Effect 2: Range CO2 besparing
+                                                                                                             3,0
+
+
+
+
+                                                                                         Gerealiseerde CO2
+                                    -1,5
+                                                                               (1,85)
+
+
+
+
+                                                                                           utistoot [Mton]
+                                                                                                             2,0
+                                    -2,0
+                                                                                                                                                                           2,44
+                                                                                                             1,0                                   1,81
+                                    -2,5                                                                                    1,18
+                                                                                                              -             0,00                   0,04                    0,11
+                                    -3,0
+                                                                                                                           Laag                    Mid                     Hoog
+
+                                                                                                                       CO2 besparing wind           CO2 besparing zon
+
+
+                                    25
+                                     Effect 3: Energiehub-aanpak vervoer
+                                     Jaarlijks kan er 412 kton extra CO2 bespaard worden door de realisatie van laadpalen
+
+                                         2,0                                                         ◼   Tot slot kan er een CO2-reductie worden berekend die wordt
+                                                CO2-uitstoot ten opzichte van BAU
+                                                                                                         veroorzaakt door extra te realiseren laadpalen en een verhoogd
+                                                1,68
+                                                                           SEH Bedrijventerreinen        aandeel e-mobility op bedrijventerreinen. Deze verhoging wordt
+                                         1,5                                                             mogelijk gemaakt door de extra ruimte op het net door de inzet
+                                                                                                         van energiehubs.
+Gerealiseerde CO2 uitstoot [Mton]
+
+
+
+
+                                         1,0                                                         ◼   De CO2-reductie die hierdoor gerealiseerd wordt kan worden
+                                                                                                         toegerekend aan een vermindering in het fossiele brandstof
+                                                                                                         gebruik van de (zakelijke) mobiliteit op de energiehubs.
+                                         0,5                                                         ◼   Deze is berekend met een omrekenfactor: De CO2-emissie met
+                                                                                                         fossiele brandstof is een factor 3,8 hoger dan de CO2-emissie
+                                                                      -                                  op basis van elektriciteit bij 0,19 kg CO2/kWh.
+                                         0,0
+                                                Nul                  BAU                  Effect 3   ◼   Voor de geselecteerde energiehubs houdt dit in dat er in 2030 in
+                                                                                                         totaal 111 GWh extra elektriciteitsverbruik is.
+                                         -0,5                                              (0,41)    ◼   De extra te realiseren laadpalen besparen in totaal jaarlijks zo’n
+                                                                                                         412 kton CO2.
+
+                                         -1,0
+
+
+
+
+                                    26
+CO2-effecten van verschillende rekenmethodes
+355 bedrijventerreinen leiden tot een CO2-reductie van 4,1 tot 5,5 Mton aan CO2-reductie in 2030
+                                     CO2 uitstoot van geselecteerde energiehubs                                                       3,0      CO2 uitstoot ten opzichte van BAU
+                             8,0                                                                                                                                                     SEH
+                                                                             SEH                                                      2,0
+                                      6,70                                                                                                                                           Bedrijventerreinen
+                             7,0                                             Bedrijventerreinen
+Gecombineerde CO2 utistoot
+
+
+
+
+                                                                                                                                      1,0    1,68
+
+
+
+
+                                                                                                  Gerealiseerde CO2 uitstoot [Mton]
+                             6,0                                                                                                                                                    (0,41)
+                                               5,02                                                                                   0,0
+                             5,0                                               4,60                                                           Nul      -
+                                                                                                                                                      BAU    Effect 1   Effect 2   Effect 3   Totaal
+                                                                                                                                      -1,0
+         [Mton]
+
+
+
+
+                                                                                                                                                                         (1,85)
+                             4,0
+                                                                   3,16                                                               -2,0                    (2,51)
+                             3,0                        2,51
+                                                                                                                                      -3,0
+                             2,0
+                                                                                                                                      -4,0
+                                                                                                                                                                                               (4,77)
+                             1,0                                                         0,24
+                                                                                                                                      -5,0
+                             0,0                                                                                                      -6,0
+                                      Nul      BAU     Effect 1   Effect 2   Effect 3   Totaal
+                  •                Nulsituatie                               6,7 Mton                                                  Daling t.o.v. nul            1,7 Mton
+                  •                Business as usual                         5,0 Mton                                                  Daling t.o.v. BAU            2,5 Mton
+                  •                Effect 1                                  2,5 Mton                                                  Daling t.o.v. BAU            1,9 Mton (1,2 – 2,6)
+                  •                Effect 2                                  3,2 Mton                                                  Daling t.o.v. BAU            0,4 Mton
+                  •                Effect 3                                  4,6 Mton
+                                                                                                                                        Daling t.o.v BAU totaal: 4,1 tot 5,5 Mton
+27
+     Beleidsaanbevelingen
+a.   Instrumentenmix
+b.   Werksporen
+c.   Governance
+Energie hubs: Wat hebben zij nodig?*
+
+1.   Inzicht in data: om vanuit issues in het net tot 2030                           6.      Structurele vraag naar integrale hubs: de markt is
+     te bepalen welke bedrijven aan zet zijn, om inzicht in                                  nog jong en vol in ontwikkeling.
+     echte gebruik van transportcapaciteit in de tijd te                             7.      Verdienmodel: een sluitend verdienmodel.
+     krijgen.
+                                                                                     8.      Investeringsklimaat: een langjarig stabiel
+2.   Organisator van partijen: die bedrijven en                                              overheidsbeleid (duurzaamheid, financieel, fiscaal,
+     overheden verbindt en vaart brengt in proces.                                           innovatie etc) dat de juiste condities biedt.
+3.   Commitment van bedrijven: is nodig van elk bedrijf,                             9.      Collectieve aansluitingen: mogelijkheden om als
+     zowel qua personele als financiële inzet.                                               groep gebruikers een overeenkomst met de
+4.   Standaardisatie van proces: denk aan rollen en                                          netbeheerder te sluiten.
+     contracten.                                                                     10.     Wettelijk kader: legitimering van rollen, taken en
+5.   Marktordening d.m.v. handelsplatform: kan deel                                          verantwoordelijkheden in een hub.
+     van oplossing bieden, let wel op onafhankelijkheid en
+     publieke toegankelijkheid.
+
+
+
+
+         *Op basis inbreng van de stakeholders in werksessie 6 september 2023 en projectervaring RHDHV.
+28
+Uitgangspunten beleidsaanbevelingen
+
+      ◼   Nut en noodzaak wordt nog onvoldoende breed gevoeld bij bedrijven en overheden.
+      ◼   Individuele voordelen van bedrijven en netbeheerders moeten scherper worden
+      ◼   Netcongestie is voor de komende 5 tot 10 jaar een belangrijke drijfveer. Ook op
+          langere termijn blijft zuinig om gaan met de beschikbare netcapaciteit van belang
+          voldoende elektriciteit beschikbaar te hebben tegen zo laag mogelijke kosten.
+      ◼   Beleidssturing moet in nauwe interactie met stakeholders plaatshebben, grote
+          contextafhankelijkheid.
+      ◼   Energiehubs bevinden zich nog in ontwikkelfase, daarbij aansluiten.
+                                    Ontwikkelfase                       Exploitatiefase
+
+
+          Stappen       Initiëren   Ontwerpen       Realiseren   Exploiteren        Beheren
+
+
+
+
+      ◼   Er zijn vele ontwikkelingen, er is nog weinig zicht op de hele puzzel.
+          Van belang om ruimte te creëren om met elkaar te doen en te ontdekken.
+
+
+30
+Beleidsaanbevelingen op hoofdlijnen
+      1.      Stel een structurele verduurzamingsagenda per bedrijventerrein op
+      ◼      Netcongestie is voor de gevraagde inzet van de bedrijven niet voldoende;
+      ◼      Maak energiehubs onderdeel van een structurele verduurzamingsagenda van de betrokken bedrijven;
+      ◼      Kom per energiehub tot maatwerkafspraken met de overheid.
+
+
+      2.      Sluit aan bij regionale energievisies, RES 2.0 en PMIEK’s
+      ◼      Breng voor de regionale energievisies in kaart welke bijdragen de energiehubs leveren aan het verminderen
+             van de netcongestie;
+      ◼      Neem in de Regionale Energiestrategie 2.0 en het provinciaal Meerjarenprogramma Infrastructuur Energie en
+             Klimaat de te nemen bestuurlijke keuzes op die in de periode tot 2035 genomen moeten worden.*
+
+
+      3.      Creëer ondernemingsruimte
+      ◼      De markt voor energiehubs is nog pril en volop in beweging;
+      ◼      Zet in op lange termijn investeringszekerheid;
+      ◼      Creëer ruimte om initiatieven op te zetten. Hierbij moet wel het einddoel duidelijk zijn: net
+             zero hubs in 2050.
+
+
+     * We sluiten met deze periode aan bij de eerste 3 fasen van de NPE en omvatten de doorlooptijd van de eerstvolgende Investeringsplannen van
+     TenneT en de regionale netbeheerders (2024-2033)
+31
+Instrumentenmix
+◼    We benutten de instrumentenmix (zie volgende slide)
+     als tool om de inzet van het overheidsbeleid voor
+     energiehubs af te stemmen op de gewenste mate van
+     sturing die past bij de opgave en het krachtenveld van
+     actoren.
+     ◼   We maken onderscheid naar categorieën van
+         instrumenten: Van juridische naar communicatieve
+         instrumenten is sprake van de overgang van
+         “harde” naar meer “zachte” vormen van sturing.
+     ◼   Binnen een categorie onderscheiden we ook
+         instrumenten die variëren van lichte tot stevige
+         sturing.
+     ◼   De instrumentenmix biedt een breed palet aan
+         mogelijke instrumenten.
+     ◼   Sommige instrumenten kunnen geschikt zijn voor
+         de opgaven van alle energiehubs, andere zijn
+         meer gebiedsafhankelijk.
+
+
+
+
+32
+         Instrumentenmix
+   Stevige sturing                                                         Lichte sturing
+Stevige sturing
+
+
+
+
+                  Juridisch     Financieel    Bestuurlijk     Innovatie             Communicatief
+                                Voorbeeld:    Voorbeeld:      Voorbeeld:               Voorbeeld:
+                  Voorbeeld:                                                          Gebiedsproces
+                                  Project-    Bestuurs-       Innovatief
+                  Verordening
+                                investering   akkoord        aanbesteden
+
+
+
+
+                                                                                       Voorbeeld:
+Lichte sturing
+
+
+
+
+                  Voorbeeld:
+                                Voorbeeld:    Voorbeeld:                              Voorlichtings-
+                  Spelregels
+                                 Subsidie     Overlegtafel   Voorbeeld:                  avond
+                                                              Subsidie
+
+
+         33
+     Beleidsaanbevelingen
+a.   Instrumentenmix
+b.   Werksporen
+c.   Governance
+Van instrumenten naar werksporen
+     ◼   Energiehubs bevinden zich nog in de ontwikkelfase. De complexiteit is groot, zowel wat betreft de
+         afhankelijkheden in bedrijfsprocessen, de verschillende energieketens als de sectoren die
+         betrokken kunnen zijn. Bovendien kan de gebiedscontext sterk uiteenlopen. En dat alles in een
+         energiemarkt die sterk volatiel is.
+     ◼   Afhankelijk van het schaalniveau (lokaal of regionaal) kunnen ook meerdere overheden
+         (provincie, RES-regio, gemeente, waterschap en omgevingsdienst) betrokken zijn.
+     ◼   De grote variëteit aan de energiehubs met potentie vereist dat het overheidsbeleid zowel op de
+         ontwikkelfase als de samenstelling van de hubs weet in te spelen.
+     ◼   Bovenstaande vereist dat er meerjarig en in samenhang beleid wordt ontwikkeld en uitgevoerd.
+         We hebben de instrumenten vertaald in de werksporen Juridisch, Financieel, Bestuurlijk,
+         Innovatie en communicatie. Vervolgens hebben we de in de werksessie vermelde
+         beleidsmaatregelen ingedeeld per werkspoor en in de tijd. We sluiten aan bij de 4 fasen uit het
+         concept-NPE (2023-2025, 2025-2030, 2030-2035 en 2050).
+
+
+
+
+40
+Werksporen
+ Bestuurlijk Innovatie Communicatie
+                                       Dragend verhaal:
+                                       •   Agenderend (nut en noodzaak)
+                                       •   Stimulerend                          Kennis-                                                             Belang van dragend verhaal en kennisdeling tot 2050 continu van belang
+                                       •   Meerwaarde voor bedrijf en           deling
+                                           samenleving
+
+
+
+
+                                       Energiehubs opnemen als onderdeel van
+                                       netcongestie aanpak, onderdeel Slimme
+                                       Oplossingen
+
+
+
+
+                                       Vertaal doelstelling Klimaatakkoord naar
+                                       bedrijventerreinen, opnemen in:                        Maatwerkafspraken maken tussen
+                                       •    Provinciale/regionale energievisies               bedrijventerreinen, provincie (iig als er
+                                       •    RES 2.0 en CES 2.0                                CES 6 bedrijven bij betrokken zijn),
+                                                                                              gemeenten en netbeheerder(s)
+                                                    Energiehubs opnemen
+                                                    In PMIEK’s en Lokale MIEK’s (i.o.)
+
+
+                                      Inrichting verdienmodel:
+ Financieel
+
+
+
+
+                                                                                Tarifering: Bijdrage aan balans in       Investeringsbijdrage van
+                                      •     Capaciteitsbeperkend contract
+                                                                                het energiesysteem centraal stellen      netbeheerder
+                                      •     Subsidie van investering (assets)
+                                                                                i.p.v. afname in kWh
+                                                                                Verdelingssystematiek voor
+                                       Voorinvestering vanuit overheid          gecontracteerd vermogen
+                                       voor proces- en onderzoekskosten
+
+
+                                                                                                                Inbedden in omgevingswet:                                       Energiehubs
+                                       Virtueel delen van data                                                  - Visie                                                         maatschappelijke prioriteit
+ Juridisch
+
+
+
+
+                                       in collectief datanet                                                            - programma
+                                                                           Delen van assets                                                                                     (ACM codebesluit)
+                                       Inrichten juridische entiteit                                                                - plan
+                                       van samenwerkingsvorm                                                                               - vergunning                         Meerdere concurrenten in 1
+                                                                           Virtueel delen van energie                                                                           energiehub (Mededingswet)
+                                                                                                                      Meer ontheffingsruimte
+                                       Standaard groepscontracten
+                                                                                                                      voor gesloten                                             Verplichting op collectief
+                                                                                                                      distributiesysteem                                        niveau (Wet Milieubeheer)
+
+
+                                                               2023-2025                                                             2025-2030                                                      2030-2035                2035-2050
+
+                                      41
+     Beleidsaanbevelingen
+a.   Instrumentenmix
+b.   Werksporen
+c.   Governance
+   Belang van samen sturen
+De ervaring met energiehubs leert dat het verstandig is om vanuit een lange termijnvisie te werken, maar klein te beginnen en de
+hubs stap voor stap uit te bouwen samen met de omgeving.
+
+Naarmate de markt voor energiehubs zich steeds meer ontwikkeld, zal er standaardisatie optreden. De komende 5 jaar is dit nog niet te
+verwachten. Het is van belang om in het overheidsbeleid steeds onderscheid te maken tussen het stimuleren van voorlopers enerzijds en
+anderzijds een bredere uitrol te stimuleren met structurele instrumenten.
+
+We zien rijk, provincies en gemeenten de eerste stappen zetten van facetgericht (bijv. duurzame opwek) en sectoraal (accent op de
+gebouwde omgeving) naar beleid gericht op het energiesysteem en als onderdeel van integrale gebiedsontwikkeling. Dit sluit aan
+bij de behoefte aan beleid vanuit energiehubs. Voor de continuïteit en integraliteit zijn van belang:
+    ◼   Het opstellen van duidelijke rijkskaders (klimaat, stikstof, veiligheid etc) met oog op de lange termijn
+        investeringszekerheid.
+    ◼   Het opnemen van energiehubs in de Cluster Energiestrategie 6 2.0, Regionale Energiestrategie 2.0 en provinciale
+        Meerjarenprogramma Energie en Klimaat.
+    ◼   Het verankeren van energiebeleid in de integrale gebiedsafweging met andere belangen (woningbouw, natuur etc) en dit
+        vast te leggen in de verschillende stappen van het omgevingsinstrumentarium: Visie, programma, plan en vergunning.
+
+
+
+   38
+     Bijlage
+     Deelnemers werksessie beleidsaanbevelingen
+
+
+
+
+45
+Deelnemers werksessie 6 september 2023
+◼ Gerja Koldenhof – Stedin                 ◼   Robbert van der Pluijm – Summit
+◼ Wouter Heress – Energy Hub                   Engineering
+◼ Chris Lorist – VNO NCW                   ◼   Marc Londo – NVDE
+◼ Erik ten Elshof – EZK
+                                           ◼   Govert Vermeer – NVDE
+◼ Anne Marie van Osch – Alphen ad Rijn
+                                           ◼   Tessa Hermens - NVDE
+◼ Joris Bakker – EZK
+                                           ◼   Christa de Ruyter- PVB Nederland
+◼ Pieter van Kerkhof – Vliegende Brigade
+◼ Mirjam Davidson – Essent
+                                           ◼   Jeroen Bosma – PVB Nederland
+◼ Willem Alting – ElaadNL
+◼ Arjen Zuijderduijn – NPRES               Begeleiding
+◼ Paul Broos – ElaadNL                     ◼   Ron de Graaf – Royal HaskoningDHV
+◼ Sjoerd van Dommelen – EZK
+                                           ◼   Edward Pfeiffer - Royal HaskoningDHV
+◼ Dries Berendsen - VNG
+                                           ◼   Maarten Laban - Royal HaskoningDHV
+40
+

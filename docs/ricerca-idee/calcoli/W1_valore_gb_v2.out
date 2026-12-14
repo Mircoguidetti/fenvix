@@ -1,0 +1,46 @@
+=== Metodo A: prezzo dei moduli (acquisto, $/GB) ===
+  A1 contratto 1240 x 3Q x 4Q (basso)         24.08 $/GB  -> 0.669 $/GB-mese (36 m)  0.401 (60 m)
+  A1 contratto 1240 x 3Q x 4Q (alto)          26.29 $/GB  -> 0.730 $/GB-mese (36 m)  0.438 (60 m)
+  A1 variante 1240 gia' 3Q, x 4Q (basso)      21.31 $/GB  -> 0.592 $/GB-mese (36 m)  0.355 (60 m)
+  A2 Amazon NEMIX 4800 [W1009]                38.88 $/GB  -> 1.080 $/GB-mese (36 m)  0.648 (60 m)
+  A2 Amazon NEMIX 5600 Red [W1009]            43.75 $/GB  -> 1.215 $/GB-mese (36 m)  0.729 (60 m)
+  A2 tracker C&C 64GB [W4017]                 39.64 $/GB  -> 1.101 $/GB-mese (36 m)  0.661 (60 m)
+  NVMe U.2 piu' economico [W4021]             0.504 $/GB
+  NVMe VDURA 30TB TLC 3Q26 [W4020]            0.753 $/GB
+  NETTO NVMe (k=1..2): 19.81 - 43.25 $/GB una tantum = 0.550 - 1.201 $/GB-mese su 36 mesi
+  Rapporto RAM/NVMe stesso canale (dettaglio Amazon): 39.64 / 0.504 = 79 : 1
+  Rapporto RAM/NVMe contratto/indice VDURA: 21.3..26.3 / 0.753 = 28..35 : 1
+
+=== Metodo B: listino Hetzner per componente (noleggio, $/GB-mese) [W4016] ===
+  RAM DDR5 Reg ECC +32 GB   3.062 $/GB-mese = 36.75 $/GB-anno
+  RAM DDR5 Reg ECC +64 GB   2.188 $/GB-mese = 26.25 $/GB-anno
+  RAM DDR5 Reg ECC +96 GB   2.344 $/GB-mese = 28.12 $/GB-anno
+  NVMe DC 960 GB    0.0729 $/GB-mese
+  NVMe DC 1,92 TB   0.0615 $/GB-mese
+  NVMe DC 3,84 TB   0.0471 $/GB-mese
+  NVMe DC 7,68 TB   0.0391 $/GB-mese
+  NVMe DC 15,36 TB  0.0336 $/GB-mese
+  NETTO NVMe (k=1..2): 2.042 - 3.029 $/GB-mese = 24.5 - 36.3 $/GB-anno
+  Rapporto RAM/NVMe stesso listino: 30 - 91 : 1
+
+=== Confronto A contro B (fonti indipendenti) ===
+  A ammortizzato 36 mesi: 0.592 - 1.215 $/GB-mese; B noleggio: 2.188 - 3.062 $/GB-mese
+  B/A = 1.8 - 5.2 volte (margine, energia, rischio del fornitore)
+  Mesi di noleggio Hetzner che pagano il modulo: 7 - 20 mesi
+
+=== Metodo C: listino cloud AWS (on-demand e riservata 3 anni) ===
+  on-demand: RAM r7i-m7i 2.87, r6i-m6i 2.74 $/GiB-mese; NVMe locale 0.140..0.155 $/GB-mese; rapporto 18..20 : 1
+    da r6id a m6id (NVMe gia' presente): risparmio 0.0651 $/h = 21.5% dell'istanza
+    da r6i  a m6id (NVMe da aggiungere): risparmio 0.0147 $/h = 5.8% dell'istanza
+    quota della RAM nel prezzo di r6i.xlarge (32 GiB x prezzo/GiB): 48%
+  riservata 3 anni: RAM r7i-m7i 1.32, r6i-m6i 1.23 $/GiB-mese; NVMe locale 0.049..0.052 $/GB-mese; rapporto 24..25 : 1
+    da r6id a m6id (NVMe gia' presente): risparmio 0.0280 $/h = 21.4% dell'istanza
+    da r6i  a m6id (NVMe da aggiungere): risparmio 0.0110 $/h = 9.6% dell'istanza
+    quota della RAM nel prezzo di r6i.xlarge (32 GiB x prezzo/GiB): 47%
+
+  EMR Serverless: memoria 4.22 $/GB-mese = 50.6 $/GB-anno; worker 4 vCPU/30 GB: memoria 45% del costo
+
+=== Riepilogo valore di 1 GB tolto (netto NVMe) ===
+  on-prem acquisto (A): 19.8 - 43.2 $/GB una tantum
+  hosting noleggio (B): 24.5 - 36.3 $/GB-anno
+  cloud AWS (C), NVMe gia' presente: 14.8 (riservata 3a, r6i-m6i) - 34.5 (on-demand, r7i-m7i) $/GiB-anno

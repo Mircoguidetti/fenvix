@@ -7,7 +7,7 @@ METODO 1 (questo file): serie delle DOMANDE presentate (W2005 r.383-405, grafico
 METODO 2 (W2_mdr_v2.awk, fonte diversa): serie dei CERTIFICATI rilasciati per la prima volta (W2005 r.474-511).
 Lettura del grafico (testo estratto dal PDF): i 19 valori sono in ordine S#19..S#1; le note (* = cambio di
 conteggio in S#13 e S#19 per le domande) confermano l'ordine. 2025: uso S#18 (31/10/2025) - S#13, annualizzato x12/10,
-perche' S#19 e' abbassato da un cambio di conteggio (W2005 r.413).
+perche' S#19 e' abbassato da un cambio di conteggio (W2005 r.432).
 """
 dom = {"S7 31/12/2023": 19368, "S13 31/12/2024": 27830, "S18 31/10/2025": 31863, "S19 31/12/2025": 31101}
 listino = (7140, 45600)      # EUR valutazione fascicolo: Eurofins IT 7.140-39.900 (W2031 r.45-62), TUV Nord 7.200-45.600 (W2032 r.381-384)

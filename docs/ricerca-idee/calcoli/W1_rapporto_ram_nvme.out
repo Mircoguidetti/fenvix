@@ -1,0 +1,27 @@
+=== 1. OVHcloud (acquisti propri, base giugno 2025) ===
+  grafico indice giugno 2026: RAM 604, SSD 323, HDD 148 [U1023:211, via InfoQ]
+    RAM/SSD = 1.87   RAM/HDD = 4.08
+  testo di Klaba (X -> The Register -> InfoQ/Clubic): 'NVMe x7, HDD x3,5', senza data [W4011:104, U1023:216, W4010:138]
+    RAM x6,04 / NVMe x7 = 0.86   RAM x9 (settembre) / NVMe x7 = 1.29   RAM x12 (inizio 2027) / NVMe x7 = 1.71
+  NVMe x7 / indice SSD 3,23 = 2.17;  HDD x3,5 / indice HDD 1,48 = 2.36;  RAM x12 / indice RAM 6,04 = 1.99
+  OVH di prima mano (blog 17/8/2026, Klaba): 'DDR5 costa sei volte un anno fa' [W4008:1355] -> conferma solo x6 RAM
+
+=== 2. VDURA Flash Volatility Index (SSD enterprise 30 TB TLC, base 3Q25) [W4020:59-85] ===
+  3Q25:   3460 $ -> x1.00 su 3Q25; 0.115 $/GB
+  4Q25:   7765 $ -> x2.24 su 3Q25; 0.259 $/GB
+  1Q26:  17500 $ -> x5.06 su 3Q25; 0.583 $/GB
+  2Q26:  18900 $ -> x5.46 su 3Q25; 0.630 $/GB
+  3Q26:  22600 $ -> x6.53 su 3Q25; 0.753 $/GB
+  RAM OVH x6,04 (giu 25 -> giu 26) / SSD VDURA x5.46 (3Q25 -> 2Q26) = 1.11  (basi diverse di un trimestre: indicativo)
+
+=== 3. TrendForce, prezzi a contratto, catena trimestrale ===
+  DRAM 2Q..4Q26: x1.96..x2.21
+  NAND 2Q..4Q26 (4Q rivisto): x2.02..x2.27 -> DRAM/NAND 0.86..1.10
+  NAND 2Q..4Q26 (4Q originale): x2.15..x2.41 -> DRAM/NAND 0.81..1.03
+
+=== 4. Controllo della catena TrendForce contro Klaba (rilievo C7 del revisore) ===
+  da OVH x6,04 a giugno: settembre x6.8..x7.1 (Klaba x9); inizio 2027 x7.7..x8.9 (Klaba x12)
+  scarto: settembre 26%..32%; inizio 2027 36%..55% sopra la catena
+
+=== 5. Rapporto assoluto oggi (stesso canale, da W1_valore_gb_v2.out) ===
+  dettaglio Amazon 79:1; contratto/VDURA 28..35:1; listino Hetzner 30..91:1; AWS NVMe locale 18..25:1; WWT (marzo 2026) 40:1 [W1043:205]

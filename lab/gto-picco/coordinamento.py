@@ -24,7 +24,7 @@ Due versioni del coordinatore:
  - "solo il passato" (realistica): vede il quarto d'ora in corso (misura in tempo reale) ma non il
      futuro. Soglia del momento T = max(picco gia' raggiunto nel mese dopo il controllo,
      q x picco naturale del gruppo negli ultimi 28 giorni). Sopra T: ritarda il carico flessibile
-     (scadenza t+W, al piu' fine giornata) o scarica la batteria; sotto T: recupera il ritardato
+     (scadenza t+W; non si ritarda nelle ultime W ore del giorno) o scarica la batteria; sotto T: recupera il ritardato
      (prima il piu' vecchio) o ricarica, senza superare T. q si sceglie sui dati 2016 (altre aziende),
      poi si applica al 2017 senza ritoccarlo.
 
@@ -98,6 +98,7 @@ def prepara(x, mesi, giorno, pos, idx):
     D.valid[giorno, pos] = True
     D.nreal = D.valid.sum(axis=1)
     D.ultimo = np.r_[giorno[1:] != giorno[:-1], True]
+    D.rimasti = D.nreal[giorno] - 1 - pos          # quarti d'ora che restano nel giorno dopo t
     # somma dei picchi individuali (annuo e per mese)
     D.ind_a = np.array([x[:, g].max(axis=0).sum() for g in idx])
     um = np.unique(mesi)
@@ -262,8 +263,8 @@ def online(D, q, tipo, par):
                 forz = Q[:, 0].copy()
                 Q[:, 0] = 0.0
             Lc = s + forz
-            if D.ultimo[t]:
-                x = np.zeros(G)
+            if D.rimasti[t] < W:   # non ritardo se la finestra intera non sta nel giorno
+                x = np.zeros(G)    # (altrimenti a fine giornata tutto il ritardato cade in un quarto d'ora)
             else:
                 x = np.clip(np.minimum(Lc - Tt, f * s), 0.0, None)
             spazio = np.clip(Tt - Lc, 0.0, None)

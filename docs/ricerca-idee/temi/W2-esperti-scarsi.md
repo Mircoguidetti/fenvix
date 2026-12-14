@@ -1,41 +1,59 @@
-# W2 - Esperti scarsi che bloccano un settore (giro "OLIX da zero", 14/12/2026)
+# W2 - Esperti scarsi che bloccano un settore (giro "OLIX da zero", 14/12/2026) - versione 2
 
 Ricercatore: Claude (sotto-agente). Metodo: `istruzioni-giro-olix-da-zero.md` + `istruzioni-ricercatori.md`.
 Non ho letto memo, registro o altre schede. Non ho fatto commit, non ho contattato nessuno, non ho speso.
+**Versione 2 (14/12/2026):** corretta dopo `revisione-W2-giro1.md`. Le risposte ai rilievi, una per una, sono in
+`risposta-revisione-W2-giro1.md`. La versione 1 è nella storia di git (questo file prima delle modifiche).
 
 ## Fonti
 
-**Lette per intero (28):** W2001, W2002, W2003, W2005, W2006, W2007, W2008, W2009, W2011, W2012, W2013, W2015,
-W2016, W2017, W2018, W2019, W2020, W2021, W2022, W2023, W2025, W2026, W2028, W2029, W2031, W2032, W2033, W2034.
+**Giro 1 - lette per intero (28):** W2001, W2002, W2003, W2005, W2006, W2007, W2008, W2009, W2011, W2012, W2013,
+W2015, W2016, W2017, W2018, W2019, W2020, W2021, W2022, W2023, W2025, W2026, W2028, W2029, W2031, W2032, W2033, W2034.
+In parte dietro abbonamento (1): W2014. Bloccate (6): W2004 (429), W2010 e W2010b (404), W2024 (403), W2027 (vuota),
+W2030 (404).
 
-**Lette ma in parte dietro abbonamento (1):** W2014 (Qualenergia: si legge solo il primo paragrafo).
+**Fonti del revisore usate qui (RA, scaricate dal revisore, righe ricontrollate da me):** RA001, RA002, RA003, RA004,
+RA005, RA006, RA007, RA008, RA009, RA013, RA017, RA018.
 
-**Bloccate (6):** W2004 (VentureBeat, HTTP 429), W2010 e W2010b (Johner "AI TD review", HTTP 404),
-W2024 (memoria alla Camera sui tecnici comunali, HTTP 403), W2027 (Simmons & Simmons, pagina vuota),
-W2030 (listino Kiwa, HTTP 404). Per i fatti che cercavo lì ho usato altre fonti (W2015, W2031/W2032, W2033/W2034, W2021).
+**Giro 2 (risposta alla revisione) - lette per intero (14):** W3001 (Fatto 10/12, testo a frammenti per il paywall
+ma leggibile), W3005 (Comune di Napoli, DD 117/2024), W3008 (QN 10/12), W3009 (Fatto 11/12), W3010 (Fatto 13/12),
+W3011 (Ingenio 13/12), W3012 (ANSA 13/12), W3013 (Carlino Bologna 8/12), W3015 (Comune di Bologna, slide sulle
+sanatorie e statistiche 2013-2019), W3016 (Blumatica, prezzo), W3017 (brochure piattaforma SUE 2026), W3022 (Immodoc),
+W3027 (Ordine architetti Bologna - verbale con la Soprintendenza), W3032 (TEF-Health/Karolinska, servizio MDR).
+**Lette nelle parti che riguardano il tema (8):** W3003 (Smart Ingegnere, r.100-200), W3004 (LavoriPubblici, bozza
+119-bis, r.320-420), W3006 (Ediltecnico, r.337-501), W3018 (EconomyUp su Normo.ai), W3019 e W3020 (determine di
+Battifollo e Longi: premesse e importi), W3023 (CRIF RES, r.20-160), W3026 (OMI Rapporto residenziale 2026, 9.708
+righe: lette r.174-360, r.4480-4720, r.4790-4910). In parte anche W3031 (Charité, solo tariffe orarie).
+**Bloccate o senza il dato (10):** W3002 (Edilportale 403), W3007 (ItaliaOggi: solo titolo e sommario, paywall),
+W3014 (Firenze 2020, HTTP 000), W3021 (Corsico, HTTP 000), W3024 (Telecertificati: prezzi non nel testo), W3025
+(Casaverificata: nessun prezzo nel testo), W3028 (statistica MiC, HTTP 000), W3029 (memoria Camera, 403), W3030
+(Johner AI TD review, ancora 404), W3033 (MilanoFinanza, 403).
+Nota sul metodo: come nel giro 1, per le pagine HTML ho letto le righe di testo togliendo quelle molto corte
+(menu, pulsanti). Per i PDF lunghi ho letto solo le sezioni indicate sopra.
 
-Nota onesta sul metodo di lettura: per le pagine HTML ho letto tutte le righe di testo togliendo le righe molto corte
-(menu, pulsanti: filtro `awk 'length>25..60'`). Per W2016 (Johner) il filtro era a 60 caratteri, e il prezzo l'ho
-ritrovato con `grep` (riga 473: "4.900 EUR"). I PDF (W2005, W2009, W2018, W2029, W2031) li ho letti tutti, riga per riga.
-
-Totale ID scaricati: 35 (W2001-W2034 più W2010b). Calcoli: `docs/ricerca-idee/calcoli/W2_mdr.*`, `W2_edilizia.*`,
-`W2_rete.*`, `W2_fv.*` (ognuno in Python e rifatto in awk, uscite `.out` e `_awk.out`).
+Totale ID: 35 (giro 1) + 33 (W3001-W3033) = 68. Calcoli: `docs/ricerca-idee/calcoli/W2_mdr_v2.*`,
+`W2_edilizia_v2.*`, `W2_fv_v2.*` (Python = metodo 1; awk = metodo 2 con **altra fonte o altro procedimento**;
+uscite `.out` e `_awk.out`). I file del giro 1 (`W2_mdr.*`, `W2_edilizia.*`, `W2_fv.*`, `W2_rete.*`) restano come
+storia: i loro file awk ripetevano la stessa formula e non erano un secondo modo indipendente.
 
 ## Il quadro in breve
 
 In tutti e quattro i settori studiati la parte lenta è la stessa: **una persona esperta legge documenti e li
 confronta con regole scritte**, e gran parte del ritardo viene da **pratiche incomplete o mal ordinate** che tornano
-indietro più volte. Le prove arrivano da fonti diverse:
+indietro più volte. Le prove:
 - dispositivi medici: "le cause più comuni di ritardo sono pratiche incomplete e fascicoli mal strutturati"
   [fonte: W2009]; il 92% degli organismi notificati vede i fabbricanti rinviare la consegna del fascicolo [fonte: W2005];
 - permessi edilizi USA: a Denver solo il 37% delle domande passa al primo giro [fonte: W2006];
-- connessioni elettriche UE: "dati di scarsa qualità caricano il personale di verifiche" e molte DSO hanno
-  "carenza di personale tecnico qualificato" [fonte: W2018].
+- edilizia Italia: la Regione Siciliana indica tra le cause dei ritardi, oltre alla carenza di personale, la "carenza
+  documentale" delle istanze [fonte: RA018 r.70]; la Soprintendenza di Bologna segnala "la qualità spesso inadeguata
+  delle pratiche" che porta a "lunghi tempi di verifica" e richieste di integrazione [fonte: W3027];
+- connessioni elettriche UE: "dati di scarsa qualità caricano il personale di verifiche" [fonte: W2018].
 
-In nessun caso la legge permette di togliere la firma dell'esperto. Il modello che funziona già sul mercato è sempre
-lo stesso: **l'agente prepara e controlla, l'esperto abilitato firma e risponde** (GreenLite: "il livello di
-responsabilità è sempre umano" [fonte: W2028]; AWS: "gli agenti propongono, i vostri ingegneri confermano"
-[fonte: W2002]).
+In nessun caso la legge permette di togliere la firma dell'esperto. Il modello che funziona già sul mercato è
+**l'agente prepara e controlla, l'esperto abilitato firma e risponde** (GreenLite: "il livello di responsabilità è
+sempre umano" [fonte: W2028]; AWS: "gli agenti propongono, i vostri ingegneri confermano" [fonte: W2002]).
+Onestà sulla regola OLIX: in tutte le idee di questo tema il prodotto è **uno strumento che rende più veloce
+l'esperto**, non toglie una dipendenza strutturale. Le caratteristiche 2 e 3 restano deboli ovunque.
 
 ---
 
@@ -46,291 +64,342 @@ superiori) come lo controllerebbe l'organismo notificato (NB), voce per voce, pr
 fabbricanti PMI europei. Il fabbricante firma il fascicolo, l'NB decide.
 
 ### Chi deve firmare (dalla norma)
-- Le decisioni le prende l'NB con personale autorizzato, diverso da chi ha fatto la valutazione. Le sezioni 4.3,
-  4.4, 4.7 e 4.8 dell'allegato VII (esame della domanda, risorse, decisione) "non possono essere subappaltate"
-  [fonte: W2025]. **L'NB non si può sostituire.**
-- L'NB non può pubblicizzare che la sua valutazione è "più rapida o più facile" di quella di altri [fonte: W2025].
-  Quindi anche l'NB non può vendere la velocità: la velocità la può comprare solo il fabbricante.
-- Dal lato del fabbricante, la checklist dei requisiti di sicurezza (GSPR) "deve essere approvata dalla persona
-  responsabile (data, firma)" e servono i CV di chi firma la valutazione clinica [fonte: W2009].
-- Modello in cui aiutiamo: l'agente prepara la matrice requisito → prova → pagina del documento; il responsabile
-  regolatorio del fabbricante la controlla e la firma.
+- Le decisioni le prende l'NB con personale autorizzato. Le sezioni 4.3, 4.4, 4.7 e 4.8 dell'allegato VII "non
+  possono essere subappaltate" [fonte: W2025]. **L'NB non si può sostituire.**
+- L'NB non può pubblicizzare che la sua valutazione è "più rapida o più facile" [fonte: W2025]: la velocità la può
+  comprare solo il fabbricante.
+- Dal lato del fabbricante, la checklist GSPR "deve essere approvata dalla persona responsabile (data, firma)"
+  [fonte: W2009].
 
 ### Le 5 caratteristiche OLIX
-1. **Collo di bottiglia - in parte.** Fine 2025: 31.101 domande presentate, ma solo 6.060 certificati QMS e 3.199
-   certificati di prodotto rilasciati per la prima volta; il personale NB che valuta è fermo a 4.897 FTE (+0,2% in
-   6 mesi) [fonte: W2005]. Però il 92% degli NB dice che sono i fabbricanti a chiedere di rinviare la consegna
-   [fonte: W2005]: il collo di bottiglia è a metà tra esperti NB scarsi ed esperti regolatori scarsi presso i
-   fabbricanti (90% PMI su 13.619 clienti [fonte: W2005]).
-2. **Architettura alternativa - in parte.** Oggi: il fabbricante (o un consulente) scrive, l'NB fa fino a 2 giri di
-   controllo di completezza e fino a 3 giri di domande [fonte: W2009]. Alternativa: il fascicolo arriva già "verificato
-   come lo verificherebbe l'NB", con ogni requisito collegato alla prova esatta (BSI chiede proprio riferimenti
-   "precisi", non "tutta la sezione test" [fonte: W2009]). Non è un'idea nuova: Johner la vende già (sotto).
-3. **Vantaggio strutturale - in parte.** Toglie la dipendenza da consulenti regolatori senior (scarsi e cari), non
-   toglie quella dall'NB.
-4. **Mercato grande - sì.** 13.619 clienti MDR [fonte: W2005]; listini NB per la sola valutazione del fascicolo:
-   7.140-39.900 € più i rinvii (Eurofins Italia) [fonte: W2031] e 7.200-45.600 € a 406,25 €/ora (TÜV Nord 2026/27)
-   [fonte: W2032]. Concorrenti con soldi veri: Flinn ha raccolto 20 milioni di dollari (Series A, febbraio 2026) per
-   automatizzare processi regolatori nel medtech [fonte: W2017].
-5. **Nuova economia - in parte.** I giri extra dell'NB si pagano a ore (Eurofins: "+ resubmissions" a 255-285 €/ora
-   [fonte: W2031]). Quindi il valore di un giro evitato si legge sulla fattura dell'NB: si può farsi pagare a
-   risultato. Questo è il punto più forte dell'idea.
+1. **Collo di bottiglia - in parte.** Fine 2025: 31.101 domande presentate da sempre (nuove **e modifiche**,
+   W2005 r.337), 6.060 certificati QMS e 3.199 di prodotto rilasciati per la prima volta; personale NB 4.897 FTE
+   (+0,2% in 6 mesi) [fonte: W2005]. Ma il 92% degli NB dice che sono i fabbricanti a rinviare la consegna
+   [fonte: W2005]: il collo è a metà tra NB ed esperti regolatori dei fabbricanti (90% PMI su 13.619 clienti).
+2. **Architettura alternativa - in parte.** Il fascicolo arriva "verificato come lo verificherebbe l'NB", con ogni
+   requisito collegato alla prova esatta (BSI chiede riferimenti "precisi" [fonte: W2009]). Non è nuova (sotto).
+3. **Vantaggio strutturale - in parte.** Toglie lavoro ai consulenti regolatori senior, non toglie l'NB.
+4. **Mercato grande - sì.** Spesa dei fabbricanti per la sola valutazione del fascicolo nuovo:
+   **circa 32-221 milioni €/anno (2025)**, contato in due modi che coincidono entro il 7% (sotto). Concorrenti con
+   soldi veri: Flinn, 20 milioni di dollari di "ulteriore finanziamento" (febbraio 2026) [fonte: W2017 r.90].
+5. **Nuova economia - in parte.** I giri extra dell'NB si pagano a ore (Eurofins "+ resubmissions" a 255-285 €/ora
+   [fonte: W2031]): il valore di un giro evitato si legge sulla fattura dell'NB.
 
 ### Regola severa
-Non è una configurazione di Linux/Kubernetes. Il rischio vero è un altro: il cliente può già fare molto con un modello
-generico più dei buoni prompt. Lo dice Johner stesso: offre di passare i documenti nei suoi prompt e di consegnare
-risultati e prompt al cliente, per 4.900 € [fonte: W2016]. Quindi la parte "prompt" non è difendibile; serve qualcosa
-che i prompt non danno (vedi punto 4).
+Non è una configurazione di Linux/Kubernetes. Il rischio vero: il cliente può fare molto con un modello generico e
+buoni prompt; Johner consegna i prompt al cliente [fonte: W2016]. La parte "prompt" non è difendibile.
 
 ### (1) Chi lo vende già
-- Johner Institut: esperimento "manda il tuo fascicolo, lo controllo con i miei prompt AI", 4.900 € (prezzo del
-  venditore) [fonte: W2016]. Johner scrive che gli NB "inizieranno a fare i controlli con AI entro 1-2 anni"
-  [fonte: W2016]. La pagina del prodotto "AI TD review" (pacchetti da 9.000, 20.000 e 40.000 € secondo il motore di
-  ricerca) è **bloccata** (W2010): prezzi non verificati.
-- Flinn (Vienna): 20 milioni di dollari, investitori HV Capital, BHI, Cherry, Speedinvest [fonte: W2017]. Clienti e
-  prezzi non letti.
-- Gli NB stessi: BSI pubblica una guida di 50 pagine con la checklist di completezza [fonte: W2009].
+- Johner Institut: **esperimento una tantum** del fondatore durante la pausa di Natale ("manda il tuo fascicolo, lo
+  controllo con i miei prompt"), 4.900 € [fonte: W2016 r.443-479]. **Non è il prezzo di un prodotto.** La pagina del
+  prodotto "AI TD review" (pacchetti 9.000/20.000/40.000 € secondo il motore di ricerca) è ancora **bloccata**
+  (W2010, W3030: HTTP 404): prezzi non verificati.
+- TEF-Health (Karolinska, servizio pubblico UE): analisi dei requisiti MDR, revisione della documentazione per la
+  marcatura CE; esempio di progetto da 200 ore a **23.000 € prezzo pieno indicativo**, scontabile fino al 100%
+  [fonte: W3032 r.64-79, r.118-119]. È un servizio completo, non solo la pre-verifica.
+- Flinn (Vienna): 20 milioni di dollari, HV Capital, BHI, Cherry, Speedinvest [fonte: W2017]. Clienti e prezzi non letti.
+- Gli NB stessi: BSI pubblica la guida di 50 pagine con la checklist di completezza [fonte: W2009].
 
 ### (2) I clienti se lo fanno in casa?
-In parte sì: la checklist BSI è pubblica [fonte: W2009] e Johner consegna i prompt al cliente [fonte: W2016].
-Una PMI con un responsabile regolatorio bravo può farsi uno strumento simile. [deduzione]
+In parte: checklist BSI pubblica [fonte: W2009]; Johner consegna i prompt [fonte: W2016]. [deduzione]
 
-### (3) Chi paga e quanto (calcolo `W2_mdr.py` / `W2_mdr.awk`)
-Cosa si conta: domande nuove all'anno × prezzo; poi, in modo indipendente, il tempo totale del personale NB.
-- Domande nuove: 8.462 (2024) e 3.271 (2025; il 2025 è abbassato da un cambio di conteggio di un NB [fonte: W2005]).
-- Spesa dei fabbricanti per la sola valutazione del fascicolo nuovo: **23-386 milioni €/anno**.
-- Allo stesso prezzo di Johner (4.900 €) il mercato della pre-verifica sulle sole domande nuove vale
-  **16-42 milioni €/anno**.
-- Un giro di domande NB evitato vale **2.550-16.250 € per fascicolo** (10-40 ore: ipotesi mia, non verificata).
-- Metodo 2 (dall'alto): 4.897 FTE × 1.600 h × 40% sul fascicolo (ipotesi) × 255-406 €/h = 0,8-1,3 miliardi €/anno.
-  I due metodi **non coincidono**: il metodo 1 conta solo le domande nuove, il metodo 2 conta tutto il lavoro di
-  revisione (modifiche, sorveglianza, rinnovi). Il divario dice che la maggior parte del lavoro NB non è sulle domande
-  nuove, oppure che il 40% è troppo alto. Non ho dati per decidere.
+### (3) Chi paga e quanto (calcolo `W2_mdr_v2.py` e `W2_mdr_v2.awk`)
+Cosa si conta (la stessa cosa nei due modi): valutazioni di conformità **nuove** all'anno presso gli NB e la spesa dei
+fabbricanti per la sola valutazione del fascicolo (listini 7.140-45.600 €, W2031, W2032).
+- **Metodo 1 (Python), serie delle domande presentate** (comprendono le domande di modifica, W2005 r.337): 8.462 nel
+  2024; 4.840 nel 2025 (da S#13 a S#18, 10 mesi, annualizzato, perché S#19 è abbassato da un cambio di conteggio).
+  Spesa: 60-386 M€ (2024), **35-221 M€ (2025)**.
+- **Metodo 2 (awk), serie dei certificati rilasciati per la prima volta** (QMS + prodotto, W2005 r.474-511): 2.618
+  nel 2024; 4.520 nel 2025 (annualizzato). Spesa: 19-119 M€ (2024), **32-206 M€ (2025)**.
+- Confronto: nel 2025 i due modi coincidono (rapporto 1,07). Nel 2024 il metodo 1 è 3,2 volte il metodo 2: le
+  domande comprendono modifiche e pratiche ancora aperte. Dato più solido: **circa 4.500-4.800 valutazioni nuove
+  all'anno, 32-221 M€ di spesa per la valutazione del fascicolo**.
+- Mercato della pre-verifica: 22-24 M€/anno **al prezzo dell'esperimento Johner** (non prezzo di mercato);
+  104-111 M€/anno al prezzo di un servizio completo da 23.000 € (TEF, indicativo). Prezzo di un prodotto di sola
+  pre-verifica: **non verificato**.
+- Un giro di domande NB evitato vale 2.550-16.250 € per fascicolo (10-40 ore: **ipotesi**).
+- Il "metodo 2" del giro 1 (4.897 FTE × 40% × tariffa = 0,8-1,3 miliardi) **non è una misura del mercato**: il 40% è
+  un'ipotesi senza fonte e implica 648 ore NB per domanda contro 18-179 del listino. Resta solo come tetto teorico.
 
 ### (4) Difendibile contro "lo rifaccio con Claude e open source"?
-Debole sulla parte tecnica. Diventa difendibile solo con: (a) un archivio di domande reali degli NB per tipo di
-dispositivo (come la "libreria di commenti" che GreenLite indica come suo vantaggio [fonte: W2001]); (b) il pagamento
-a risultato, che un prompt non offre. [deduzione]
+Debole sulla parte tecnica. Difendibile solo con: (a) un archivio di domande reali degli NB per tipo di dispositivo
+(la "libreria di commenti" che GreenLite indica come vantaggio [fonte: W2001]); (b) il pagamento a risultato.
+[deduzione]
 
 ### Rischio regolatorio
-La proposta di riforma MDR del 16/12/2025 riduce il ruolo NB per le classi IIa/IIb, toglie la scadenza a 5 anni dei
-certificati, introduce tempi massimi per gli NB e un "dialogo strutturato" NB-fabbricante [fonte: W2033, W2034].
-Meno lavoro NB per i dispositivi a rischio medio = meno mercato per la pre-verifica. Non so se è già approvata.
+La proposta di riforma MDR del 16/12/2025: toglie la validità di 5 anni dei certificati (al suo posto revisioni
+periodiche in base al rischio), introduce tempi massimi per gli NB, un "dialogo strutturato" NB-fabbricante,
+requisiti più proporzionati per le "tecnologie consolidate", e cambia alcune regole di classificazione "con la
+possibilità di classi di rischio più basse per alcuni dispositivi, incluso il software" [fonte: W2033 r.61-73;
+W2034 r.144]. Le fonti **non** dicono "meno ruolo NB per IIa/IIb" (la versione 1 lo diceva: errore corretto).
+Se le revisioni periodiche sostituiscono i rinnovi, meno valutazioni ripetute [deduzione]. Non so se è approvata.
 
 ### Prova che decide
-Prendere 3-5 fascicoli già valutati da un fabbricante disposto (con la lista delle domande che l'NB ha fatto
-davvero). Far girare l'agente sul fascicolo **prima** delle risposte e misurare quante domande dell'NB l'agente
-avrebbe trovato da solo. Soglia utile [deduzione]: almeno metà delle domande trovate. Costo: solo token del modello
-(non stimato). Si fa sulla macchina Linux 4 CPU/16 GB (niente GPU, niente KVM). Senza un fabbricante non si fa: i
-fascicoli non sono pubblici.
+3-5 fascicoli già valutati da un fabbricante disposto (con le domande vere dell'NB). L'agente lavora sul fascicolo
+**prima** delle risposte; si conta quante domande dell'NB avrebbe trovato. Soglia utile [deduzione]: almeno metà.
+Costo: token. Macchina Linux 4 CPU/16 GB. Senza un fabbricante non si fa: i fascicoli non sono pubblici.
 
-### Avvocato del diavolo / difensore
-- Contro: concorrenti già in campo, prompt copiabili, riforma che riduce il mercato, NB che dicono di avere capacità
-  (il 92% accetta nuovi clienti [fonte: W2005]).
-- Per: la fattura NB a ore rende il valore misurabile; 13.619 clienti quasi tutti PMI; nessun concorrente letto vende
-  "a risultato".
-
-### Esito: **candidato debole** - mercato vero e valore misurabile, ma vantaggio poco difendibile e rischio riforma.
+### Esito: **candidato debole** - mercato vero (32-221 M€/anno di valutazioni nuove, contato in due modi) e valore
+misurabile sulla fattura NB, ma vantaggio poco difendibile, concorrenti in campo, prezzo di prodotto non verificato.
 
 ---
 
-## Idea B - Pre-istruttoria delle pratiche edilizie (Italia), con il caso dei condoni
+## Idea B - Pratiche edilizie in Italia (riformulata in due idee: B-progettisti e B-comuni)
 
-**Cosa vendiamo e a chi:** un agente che controlla una pratica edilizia contro le regole scritte (testo unico,
-regolamento edilizio comunale, vincoli) e produce per ogni requisito la prova e la norma. Due clienti: (a) progettisti e
-sviluppatori, per presentare domande complete; (b) uffici tecnici comunali, per smaltire arretrati (condoni).
-Firmano il progettista (asseverazione) e il dirigente comunale.
+### Perché la versione 1 non reggeva (dati nuovi)
+- **I permessi di costruire sono circa l'1% dei titoli.** Bologna 2017-2025: 77.470 titoli, di cui CILA 50.905
+  (65,7%), SCIA 25.847 (33,4%), permessi di costruire 718 (**0,93%**) [fonte: W3013 r.100]. Secondo modo, tabella
+  annuale 2015-2019 dello stesso Comune: permessi tra 0,65% e 1,33% di CILA+SCIA+PdC [fonte: W3015; calcolo
+  `W2_edilizia_v2_awk.out`]. Firenze 2020: 133 permessi su circa 9.800 pratiche (1,4%) - **solo dal motore di
+  ricerca**, pagina bloccata (W3014). Dato nazionale per tipo di titolo: **non trovato** (ISTAT conta solo i titoli
+  per nuove costruzioni e ampliamenti). Un campione di due città del Centro-Nord non è l'Italia: **non verificato**
+  fuori da Bologna.
+- Con CILA e SCIA il Comune non fa attendere: si parte subito (RA004 r.201-208; RA002 r.203). Il silenzio-assenso
+  sul permesso (art. 20 c.8) vale per tutti i vincoli solo con assensi già acquisiti (RA001 r.555-560). Quindi
+  "con la domanda completa il tempo del Comune smette di bloccare" riguardava circa l'1% delle pratiche.
+- Per i condoni il silenzio-assenso dell'art. 20 c.8 non c'entra (sanatorie "giuridicamente inconfigurabili",
+  W2026 r.187), e le bozze lo prevedono "in deroga ai requisiti sostanziali" (W3006 r.417).
 
-### Chi deve firmare (dalla norma)
-- Art. 20 c.1 DPR 380/2001: la domanda di permesso è accompagnata dalla dichiarazione del **progettista abilitato**
-  che assevera la conformità; la falsa asseverazione è reato (1-3 anni, c.13) [fonte: W2026].
-- c.3: entro 60 giorni il **responsabile del procedimento** fa l'istruttoria; c.6: il **dirigente** adotta il
-  provvedimento [fonte: W2026].
-- c.8: se il Comune non risponde in tempo, si forma il **silenzio-assenso**; con i vincoli paesaggistici solo se gli
-  atti di assenso sono già acquisiti [fonte: W2026]. Il silenzio non si forma se la domanda è "inconfigurabile", cioè
-  manca un elemento essenziale del c.1 (es. l'asseverazione sull'efficienza energetica) [fonte: W2026].
-- Modello in cui aiutiamo: la norma italiana mette già la responsabilità sul progettista privato. L'agente aiuta il
-  progettista a presentare una domanda **strutturalmente completa**, cioè una domanda su cui il silenzio-assenso si
-  forma anche se l'ufficio comunale non ha personale. Dal lato Comune, l'agente prepara la pre-istruttoria e il
-  funzionario firma.
+### Dove sta il collo di bottiglia vero (prove)
+1. **Lo stato legittimo e l'archivio del Comune.** Bologna 2018: **15.919 accessi agli atti** contro 12.785 titoli
+   presentati (1,25 accessi per titolo); prima della digitalizzazione dell'archivio (958.266 pratiche) i tempi
+   arrivavano a 90 giorni, oltre i termini di legge, dopo a 10-15 giorni [fonte: W3015]. CRIF RES: per la RTI
+   "almeno 40 giorni, considerando i tempi medi di attesa per ottenere l'accesso agli atti" [fonte: W3023 r.147].
+   Immodoc: "l'accesso agli atti è la parte più lenta di tutto il lavoro" [fonte: W3022 r.225, venditore].
+2. **Gli enti del vincolo (Soprintendenza, paesaggio).** Bologna: autorizzazioni paesaggistiche da 0,7 a 7,2 per ogni
+   permesso di costruire (2015-2019) [fonte: W3015; calcolo awk]: il passaggio dal vincolo è più frequente del
+   permesso. Soprintendenza di Bologna (agosto 2025): carenza di organico; "qualità spesso inadeguata delle pratiche"
+   → "lunghi tempi di verifica e la necessità di richiedere integrazioni"; elenco di errori di base (modulistica,
+   analisi storica, precedenti negli archivi della Soprintendenza, procedura sbagliata); "qualora le integrazioni
+   risultassero non esaustive, il progetto sarà respinto" [fonte: W3027]. Carenza di 6.000 persone al Ministero della
+   Cultura: solo dal motore di ricerca (W2024, W3029 bloccate). Tempi medi nazionali delle Soprintendenze: **non
+   trovati**.
+3. **I controlli del Comune su CILA/SCIA.** Napoli: "notevoli carichi di lavoro" e carenza di personale portano il
+   controllo a campione delle CILA dal 10% al 5%, "con il rischio concreto ... di una gestione esclusivamente
+   formale" [fonte: W3005]. Qui il collo è del Comune, ma non blocca il cittadino.
+4. **Arretrati sui permessi**, che restano nonostante il silenzio-assenso: Lazio 4.009 → 2.423 con gli esperti PNRR
+   (RA017 r.1716); cause: personale e "carenza documentale" (RA018 r.70).
+5. Richieste di integrazione: quante e quanto pesano in Italia, **nessun dato numerico trovato**; solo testimonianze
+   (W3027, RA018).
 
-### Le 5 caratteristiche OLIX
-1. **Collo di bottiglia - sì.** Condoni: 4,2 milioni di domande senza risposta nel 2019 (Sogeea), circa 3 milioni
-   oggi secondo una stima più recente; "gli uffici tecnici dei comuni non hanno abbastanza personale"; Torre del Greco
-   ha circa 10.000 pratiche inevase [fonte: W2021]. Soprintendenze: il DDL sul paesaggio parla di "notevole
-   rallentamento nei processi decisionali" [fonte: W2013]. USA, stessa situazione: "carenza di personale e arretrati
-   crescenti" [fonte: W2001].
-2. **Architettura alternativa - sì, in parte.** Oggi: il funzionario legge, chiede integrazioni, la pratica torna
-   indietro. Alternativa: la domanda arriva con la prova di ogni requisito, e il silenzio-assenso (c.8) rende il
-   tempo del Comune non più bloccante. Negli USA il modello analogo è il "Private Plan Review": esperti privati
-   abilitati, aiutati dal software, fanno la revisione ufficiale al posto della città; quasi un quarto degli stati ha
-   fatto leggi in questo senso in 3 anni [fonte: W2001].
-3. **Vantaggio strutturale - in parte.** Toglie la dipendenza dall'istruttore comunale per le pratiche senza vincoli;
-   **non** la toglie per quelle vincolate (serve la Soprintendenza) [fonte: W2026, W2021].
-4. **Mercato grande - sì negli USA, da verificare in Italia.** USA: GreenLite 49,5 milioni di dollari, quasi 100
-   clienti Fortune 500 [fonte: W2001]; PermitFlow 54 milioni di dollari (Accel) [fonte: W2007]; Archistar in oltre 30
-   amministrazioni [fonte: W2020]; Denver paga circa 4,6 milioni di dollari in 5 anni [fonte: W2006]. Italia:
-   TeamSystem vende Normo.AI ai progettisti, con oltre 5.000 regolamenti comunali [fonte: W2023]; il Comune di Udine
-   ha un progetto AI con l'università, ma solo su planimetrie [fonte: W2022]. Budget dei comuni italiani: non trovato.
-5. **Nuova economia - sì.** GreenLite si fa pagare per progetto e misura "ricavi recuperati" = giorni guadagnati ×
-   ricavo al giorno del punto vendita [fonte: W2028]. È esattamente un pagamento a risultato misurabile.
+### Stato del condono al 14/12/2026 (prove)
+- **Non è legge.** Il 10/12 l'emendamento del governo non è entrato nel primo pacchetto (W3001; W3008 r.41). Il
+  13/12 la maggioranza ha trovato l'accordo sulla riformulazione, con il via libera del ministro della Cultura; "il
+  prossimo passaggio è parlamentare": diventerà un emendamento dei relatori; la commissione Bilancio riprende martedì
+  15/12; l'arrivo in Aula il 18/12 è "difficile" [fonte: W3012 r.238-240; W3011 r.89-91]. Poi serve il Senato.
+- Ultima versione nota (bozza ANSA del 12/12 + accordo del 13/12): riattivazione delle domande entro il
+  31/12/2027; il Comune ha 12 mesi per le pratiche semplici e 24 per quelle con verifiche sismiche o vincoli; deve
+  chiedere il parere entro 10 mesi; la Soprintendenza ha "12 mesi effettivi"; se il Comune ritarda **restituisce il
+  contributo straordinario con gli interessi** e i funzionari rischiano un danno erariale di almeno tre volte la somma
+  [fonte: W3011 r.118, r.175; W3010; W3012 r.239].
+- Silenzio-assenso "anche in deroga ai requisiti sostanziali"; escluso per oblazione o contributo non versati,
+  istanze "inconfigurabili" (richiedente non individuato, mancano gli elementi minimi dell'opera, fuori termine),
+  inedificabilità assoluta (testo del 10/12, W3006 r.417-425). Sui vincoli le fonti si contraddicono: "niente
+  assenso tacito" per i vincoli idrogeologici (W3001 r.188; W3008 r.49-51); per ItaliaOggi anche per quelli
+  paesistici preesistenti (W3007, solo sommario), per il Fatto invece il silenzio sui vincoli paesaggistici "non
+  arretra" (W3001 r.196). Testo definitivo: **non disponibile**.
+- Costi per il cittadino: diritto di istruttoria 1.000-2.000 € a pratica, "destinato per metà ai Comuni" (bozze,
+  W3003 r.122-124, non verificato nel testo); contributo straordinario sull'oblazione rivalutata (W3006 r.436-448).
+- Volumi: 4,26 M (Sogeea 2019, W2021 r.53) o circa 3 M (Sole 24 Ore, "incerti", W2021 r.55). Molto concentrati:
+  Bologna ha **zero** pendenze sui tre condoni [fonte: W3013 r.85]; Torre del Greco circa 10.000 (W2021).
+- Una bozza (W3006 r.467) toglie l'obbligo di verificare i titoli pregressi per lo stato legittimo; per QN (W3008
+  r.58) parte delle modifiche al Testo unico è uscita. **Rischio per B-progettisti**: se passa, meno lavoro di
+  ricostruzione dello stato legittimo. Testo finale non noto.
 
-### Regola severa
-Non è una configurazione. Il software che gli uffici usano già (piattaforme SUE) gestisce il flusso della pratica,
-non legge il contenuto contro le regole: a Udine l'AI serve proprio a fare a macchina operazioni oggi "svolte
-manualmente" [fonte: W2022]. Normo.AI risponde a domande sulle norme ma "la valutazione finale resta al tecnico" e non
-dichiara di controllare una pratica intera [fonte: W2023]. Non l'ho visto usare: non verificato se lo faccia.
+### Calcolo condoni (`W2_edilizia_v2.py` e `.awk`)
+Ore per pratica 2-8 = **ipotesi** (nessuna fonte). "Tutte riattivate" = **ipotesi** (nessun dato): il programma dà
+anche il valore per ogni 10% riattivato. Un quarto vincolate: dato di un giornale (W3001 r.224).
+- Bozza del 9/12 (6 mesi / 12 mesi): 6.600-37.300 persone a tempo pieno; bozza MIT (al 31/12/2028): 2.250-12.800;
+  **accordo del 13/12 (12/24 mesi): 1.700-9.800 persone** se tutte riattivate (170-980 per ogni 10%).
+- Secondo modo (awk, senza ipotesi sulle ore): velocità storica osservata a Bologna sul condono 1985 (56.000 domande,
+  90% chiuse in 13 anni = 3.877 l'anno, W3013 r.85). Con l'accordo del 13/12 servono 1,0-1,4 milioni di pratiche
+  l'anno = **258-366 volte** quella velocità. I due modi non danno la stessa unità (persone contro "uffici come
+  Bologna"), ma dicono la stessa cosa: a mano non si fa, molte domande passeranno per silenzio.
 
-### (1) Chi lo vende già
-- USA: GreenLite (architetti e ingegneri abilitati + agenti; 45 giorni medi contro 90+; 0,5 rinvii contro 3,2;
-  998 giurisdizioni; numeri del venditore) [fonte: W2028]; PermitFlow [fonte: W2007]; CivCheck, comprato da Clariti,
-  in più di 20 città [fonte: W2006]; Govstream.ai 3,6 milioni (dal motore di ricerca, pagina non letta); Archistar
-  [fonte: W2020].
-- Risultati misurati da un ente pubblico, non dal venditore: Honolulu, cicli di revisione da 3,4 a 1,4; tempo medio
-  da 73 a 32,5 giorni; Seattle, pilota con 87% di accuratezza sulla completezza e 92% sulla conformità, ma la città
-  non l'ha ancora adottato [fonte: W2006].
-- Italia: Normo.AI (TeamSystem) per i progettisti [fonte: W2023]. Non ho trovato un prodotto che faccia la
-  pre-istruttoria per i comuni italiani.
+---
 
-### (2) I clienti se lo fanno in casa?
-I comuni grandi possono (Udine con l'università [fonte: W2022]); i piccoli no: "gli stessi funzionari... devono
-occuparsi di edilizia privata, urbanistica, vigilanza, paesaggio, lavori pubblici..." (Unitel) [fonte: W2021].
+### Idea B-progettisti - Ricostruzione dello stato legittimo e pre-controllo della pratica
 
-### (3) Chi paga e quanto (calcolo `W2_edilizia.py` / `W2_edilizia.awk`)
-Cosa si conta: effetto misurato del pre-controllo (Honolulu) e persone necessarie per i condoni.
-- Honolulu: -59% cicli, -55% giorni, -67% correzioni [fonte: W2006].
-- Denver: circa 920 mila dollari l'anno per una città [fonte: W2006].
-- Condoni (se la legge di bilancio passa come scritta in W2021: riattivazione entro 30/4/2027, decisione entro
-  31/10/2027 per le pratiche senza vincoli): con 2-8 ore per pratica (**ipotesi**, nessuna fonte) servono
-  **7.500-42.000 persone a tempo pieno per 6 mesi**; Torre del Greco da sola 25-100 persone. Python e awk danno gli
-  stessi numeri.
-- Chi paga: per i condoni il Comune (gara pubblica, tempi lunghi); per le pratiche nuove il progettista o lo
-  sviluppatore. Il prezzo che un comune italiano paga oggi: **non trovato**.
+**Cosa vendiamo e a chi:** un agente che legge i fascicoli dell'archivio comunale (licenze, condoni, CILA/SCIA
+passate, anche scansioni vecchie), li confronta con la planimetria catastale e il rilievo del tecnico, elenca le
+difformità e le tolleranze, e prepara il controllo della nuova pratica (completezza, vincoli, modulistica della
+Soprintendenza). Lo vendiamo a **tecnici e reti di tecnici che fanno verifiche di conformità e pratiche** (es. reti
+come Immodoc o CRIF RES). Firma il tecnico abilitato (RTI, asseverazione).
 
-### (4) Difendibile?
-In parte: le regole comunali sono migliaia e cambiano (Normo.AI dichiara 5.000 regolamenti aggiornati ogni notte
-[fonte: W2023]); l'archivio di "cosa chiede davvero ogni ufficio" si costruisce solo facendo pratiche (è il vantaggio
-dichiarato da GreenLite [fonte: W2028]). Ma TeamSystem ha già la base clienti dei progettisti. [deduzione]
+**Chi paga oggi e quanto (prove):**
+- Verifica di conformità urbanistica e catastale prima del rogito: CRIF RES da **450 € + IVA**, con accesso agli atti
+  **+200 € + IVA**, fasce fino a 1.600 € [fonte: W3023 r.44-45, r.85-86, r.151-157]; Immodoc **99 + 391 = 490 €**
+  [fonte: W3022 r.238], oltre 100 tecnici in rete [fonte: W3022 r.215].
+- CRIF RES: in Emilia-Romagna e Toscana la RTI "viene sempre richiesta dal notaio per tutti gli immobili oggetto di
+  compravendita" [fonte: W3023 r.67-72, frase del venditore]. Compravendite 2025: Emilia-Romagna 68.348, Toscana
+  51.566, Italia 766.757 [fonte: W3026 r.311, r.4537, r.4548].
+- Calcolo (`W2_edilizia_v2.py`): solo Emilia-Romagna e Toscana **54-78 M€/anno già spesi** (se la frase del venditore
+  è vera); tetto Italia se tutte le compravendite facessero la verifica: 345-690 M€/anno. Quota reale fuori da quelle
+  due regioni: **non verificata**. Secondo modo (awk, altra fonte): a Bologna 2,6 accessi agli atti per compravendita
+  → circa 2,0 milioni di accessi l'anno in Italia se valesse lo stesso rapporto: il lavoro sull'archivio è più largo
+  delle sole compravendite (anche progetti). Anni diversi (2018 e 2025): solo ordine di grandezza.
+- Software per pratiche che i progettisti comprano: Blumatica "Pratiche Edilizie", modulo modelli unificati **99 € +
+  IVA** [fonte: W3016]; Normo.ai (TeamSystem): **1,3 M€ di fatturato 2025 con quasi 1.500 contratti** (tutte le
+  professioni, non solo edilizia) [fonte: W3018 r.91], cioè circa 870 € a contratto l'anno [deduzione].
 
-### Prova che decide
-Da un progettista o un comune disposto: 20 pratiche già chiuse con le richieste di integrazione del Comune. L'agente le
-legge come erano alla prima consegna e si conta quante integrazioni avrebbe previsto. Costo: tempo e token. Si fa sulla
-macchina Linux 4 CPU/16 GB. Le regole (DPR 380, regolamenti edilizi) sono pubbliche; le pratiche no.
+**Le 5 caratteristiche OLIX:**
+1. **Collo di bottiglia - in parte.** Archivio e accesso agli atti (W3015, W3023, W3022), Soprintendenza (W3027).
+   Ma una parte è il tempo del Comune, che il prodotto non accorcia.
+2. **Architettura alternativa - no.** È uno strumento che rende più veloce il tecnico: l'accesso agli atti resta.
+3. **Vantaggio strutturale - in parte, non provato.** Toglie ore di lavoro esperto (lettura di carte vecchie e
+   confronto); non toglie la dipendenza dall'archivio del Comune.
+4. **Mercato grande - in parte, provato in Italia per il servizio.** Si paga già (54-78 M€/anno in due regioni);
+   non c'è prova che si paghi un **software AI** per questo.
+5. **Nuova economia - in parte.** Si misura bene: ore del tecnico per RTI, difformità trovate, integrazioni evitate.
 
-### Avvocato del diavolo / difensore
-- Contro: vendere a comuni italiani è lento; il condono è una proposta politica non ancora legge (W2021, 9/12/2026);
-  un titolo per silenzio-assenso può essere annullato in autotutela [fonte: W2026]; per le aree vincolate decide
-  comunque la Soprintendenza.
-- Per: il collo di bottiglia è documentato e enorme; il pagamento a giorni guadagnati è già praticato (GreenLite);
-  in Italia il diritto (asseverazione + silenzio-assenso) premia già la domanda completa.
+**Regola severa:** le piattaforme SUE dei Comuni hanno già checklist e "verifiche automatiche con motore di regole
+urbanistiche" sulle pratiche nuove [fonte: W3017]; Normo.AI legge già i documenti allegati e cita le norme
+[fonte: W2023 r.204-205]. Quello che **non ho visto** in nessun prodotto letto: confrontare i titoli storici
+scansionati con catasto e rilievo per dire "conforme / difforme / tollerato" (**non verificato** che manchi davvero;
+nessuno dei prodotti l'ho provato). Se TeamSystem lo aggiunge a Normo.AI, la regola severa colpisce.
 
-### Esito: **candidato forte (da verificare sul cliente italiano)** - è il caso più vicino a "togliere una
-dipendenza strutturale": con la domanda completa il tempo dell'istruttore smette di bloccare. Manca la prova che
-qualcuno in Italia paghi.
+**Come si misura il risultato per farsi pagare a risultato:** ore del tecnico per RTI prima/dopo (cronometrate su
+pratiche reali); numero di difformità trovate dall'agente e confermate dal tecnico; per le pratiche con vincolo,
+richieste di integrazione della Soprintendenza prima/dopo. Pagamento: prezzo fisso per verifica nel pilot, poi
+percentuale delle ore risparmiate.
+
+**Prova che decide:** (1) gratis, subito: chiedere a Mirko il permesso di cercare dati pubblici di altri Comuni
+(numero di accessi agli atti e di titoli) per capire se Bologna è tipica. (2) con un partner: 10 RTI già fatte da un
+tecnico, con i documenti dell'archivio e il rilievo; l'agente rifà il confronto; si contano difformità trovate e ore.
+Costo: token. Macchina Linux 4 CPU/16 GB. I fascicoli non sono pubblici (dati personali): senza un tecnico non si fa.
+
+**Esito: candidato debole, il più promettente del tema** - è l'unica variante con una spesa italiana provata (servizi
+a 450-800 €, sempre richiesti in due regioni); manca la prova che si paghi un software e il vantaggio OLIX è debole.
+
+---
+
+### Idea B-comuni - Triage delle domande di condono riattivate (solo se la legge passa)
+
+**Cosa vendiamo e a chi:** un agente che legge ogni domanda riattivata e la classifica: incompleta o
+"inconfigurabile", oblazione non pagata, vincolo che richiede parere (da chiedere entro 10 mesi), rischio sismico o
+idrogeologico; prepara la bozza di istruttoria e l'elenco delle domande da esaminare prima che scatti il silenzio.
+Lo vendiamo ai **Comuni con molte pendenze** (Campania e Sud: W2021, W3003 r.139). Firma il funzionario.
+
+**Chi paga e quanto:** il Comune. Fonti possibili: metà del diritto di istruttoria (1.000-2.000 € a pratica, bozze,
+W3003 r.122-124, **non legge**); fondo di 100 M€/anno chiesto dall'opposizione (proposta, RA006 r.86-88; "poco più di
+70 euro a pratica", W3004 r.350-351). Oggi un piccolo Comune spende 3.600-4.100 € + IVA per adeguare il software SUE,
+pagati con un contributo PNRR forfettario di 5.898,31 € [fonte: W3019 r.236-246; W3020 r.191, r.212]. Affidamento
+diretto possibile sotto 140.000 € [fonte: W3019 r.206-208]. Prezzo di software di istruttoria comprato da un Comune:
+**non trovato** (Firenze 420.686,50 € solo dal motore di ricerca, RA019-RA021 bloccate).
+
+**Come si misura il risultato:** domande con richiesta di parere trasmessa entro 10 mesi (se no il Comune restituisce
+il contributo e i funzionari rischiano il danno erariale, W3012 r.239); domande decise prima del silenzio; ore per
+domanda. Pagamento a pratica istruita entro i termini.
+
+**Le 5 caratteristiche OLIX:** 1 sì (milioni di pratiche, uffici senza personale: W2021, W3004); 2 in parte; 3 in
+parte; 4 **non provato** (nessun Comune paga oggi); 5 in parte (fondi legati alla pratica, se la legge passa).
+**Regola severa:** le piattaforme SUE hanno già sanatorie e condoni nel flusso [fonte: W3017]; nessuna dichiara di
+leggere i fascicoli di carta degli anni '80 (non verificato).
+
+**Prova che decide:** prima di tutto, il testo approvato della legge di bilancio (entro il 31/12/2026): se il condono
+non passa, B-comuni cade da sola. Se passa: 50 fascicoli di un Comune (non pubblici) e confronto con l'esito del
+funzionario. Costo: token.
+
+**Esito: candidato debole, condizionato alla legge** - bisogno enorme, ma cliente pubblico, fondi incerti, nessuna
+prova di pagamento, e il silenzio "in deroga ai requisiti" toglie al cittadino il motivo di comprare.
+
+### Concorrenti e prove dagli USA (per tutte e due le B)
+- GreenLite: 49,5 M$ (Insight Partners) [fonte: W2001]; "quasi cento clienti Fortune 500" (**numero del
+  venditore**, W2001 r.38); **prezzo per progetto** "in base a perimetro, giurisdizioni e livello di servizio";
+  il calcolatore dei "ricavi recuperati" usa valori "illustrativi" [fonte: W2028 r.176, r.199-200]: è un argomento
+  di vendita, **non un pagamento a percentuale**. Nessun esempio letto di pagamento a risultato.
+- "Quasi un quarto degli stati USA ha **portato avanti** proposte di legge" sul Private Plan Review (W2001 r.34:
+  "advanced", non per forza approvate).
+- Honolulu (CivCheck): cicli da 3,4 a 1,4, giorni da 73 a 32,5; numeri dati **insieme** da funzionari della città e
+  da CivCheck, solo case uni-bifamiliari, con il cambio di tutta la piattaforma (HNL Build) nello stesso periodo, e
+  7,7 contro 23,5 correzioni è chi usa CivCheck contro chi no [fonte: W2006 r.76-85]: l'effetto del solo pre-controllo
+  non è isolato. Dati più indipendenti: Seattle (pilota della città: -50% giorni di accettazione, -35% cicli, ma non
+  adottato) e la mediana Civil Beat (-40% di attesa) [fonte: W2006 r.79-80, r.89-91]; Louisville: test con "50% o più" di
+  rinvii evitabili in meno (portavoce del sindaco, fase di test) [fonte: W2006 r.70]. Denver: 4,6 M$ in 5 anni
+  [fonte: W2006].
+- Italia: Normo.AI/TeamSystem (W2023, W3018); piattaforme SUE (W3017); reti di verifiche (W3022, W3023). Startup
+  italiane di pre-istruttoria AI: **non trovate**. "EdilIA" (RA009) è un pesce d'aprile, non un concorrente.
 
 ---
 
 ## Idea C - Studi di connessione alla rete elettrica
 
-**Cosa vendiamo e a chi:** un agente che prepara i dati, lancia e rilancia gli studi di connessione (load flow,
-contingenze) col software del gestore, per sviluppatori e gestori di rete. Firma l'ingegnere del gestore.
-
-### Chi firma
-Negli USA gli studi li fa il gestore della trasmissione, con scadenze fisse (150 giorni per lo studio di cluster) e
-penali (1.000 $/giorno lavorativo per lo studio di cluster, 2.000 per i ristudi, 2.500 per gli studi delle opere)
-[fonte: W2008]. In UE l'ordine delle connessioni lo fissano i regolatori, le DSO lo applicano; i calcoli di rinforzo
-sono "lasciati manuali di proposito" per sicurezza [fonte: W2018].
+**Cosa vendiamo e a chi:** un agente che prepara i dati, lancia e rilancia gli studi di connessione col software del
+gestore, per sviluppatori e gestori di rete. Firma l'ingegnere del gestore.
 
 ### Le 5 caratteristiche OLIX
-1. **Collo di bottiglia - sì.** "Molte DSO hanno carenza di personale tecnico qualificato" [fonte: W2018]; in 8 paesi
-   830 GW in coda nelle reti di distribuzione, oltre 11.000 richieste l'anno per DSO in media [fonte: W2019]; Italia
-   341 GW di rinnovabili in coda, 6.097 pratiche [fonte: W2014]; AWS: "la domanda di studi supera gli ingegneri
-   disponibili" (dal motore di ricerca; la pagina letta dice che "la capacità di ingegneria non ha tenuto il passo")
-   [fonte: W2002].
-2. **Architettura alternativa - sì, ma la fanno già altri** (sotto).
-3. **Vantaggio strutturale - in parte.** Toglie lavoro procedurale, non la fisica: "l'AI non è la soluzione magica",
-   la rete va comunque rinforzata [fonte: W2015].
+1. **Collo di bottiglia - sì.** "Molte DSO hanno carenza di personale tecnico qualificato" [fonte: W2018]; 830 GW in
+   coda in 8 paesi, oltre 11.000 richieste l'anno per DSO [fonte: W2019]; Italia 341 GW, 6.097 pratiche [fonte: W2014].
+2. **Architettura alternativa - sì, ma la fanno già altri.**
+3. **Vantaggio strutturale - in parte.** "L'AI non è la soluzione magica" [fonte: W2015].
 4. **Mercato grande - sì.** Ma con giganti.
-5. **Nuova economia - in parte.** Le penali FERC danno un valore per giorno, ma piccolo: 60 giorni di ritardo =
-   60.000-150.000 $ (calcolo `W2_rete.py`).
+5. **Nuova economia - in parte.** Penali FERC: 60 giorni di ritardo = 60.000-150.000 $ [fonte: W2008; `W2_rete.py`].
 
 ### Regola severa
-Qui la regola **colpisce**: AWS dice esplicitamente che i suoi agenti lavorano "nell'ambiente che già usate: software
-di simulazione, modelli, script, standard" [fonte: W2002]; Piq "sta sopra il software esistente" [fonte: W2003].
-Il vantaggio si ottiene aggiungendo agenti al software che il cliente usa già.
+**Colpisce**: AWS lavora "nell'ambiente che già usate" [fonte: W2002]; Piq "sta sopra il software esistente" [fonte: W2003].
 
-### (1) Chi lo vende già
-AWS con Duke Energy (agenti fino a 4 volte più veloci, -92% tempo attivo dell'ingegnere: numeri del venditore)
-[fonte: W2002]; Google/Tapestry con PJM (un passaggio 60 volte più veloce) [fonte: W2015]; Piq Energy 5 milioni $,
-oltre 10.000 flussi di lavoro eseguiti (numero del venditore) [fonte: W2003]; ThinkLabs 28 milioni $ (pagina
-**bloccata**, W2004; dato solo dal motore di ricerca).
+### (1)-(4)
+AWS con Duke Energy, Google/Tapestry con PJM, Piq 5 M$, ThinkLabs (bloccata) [fonti: W2002, W2015, W2003, W2004].
+In casa: e-distribuzione 56% e 65%, E.ON, Energienetze Steiermark [fonte: W2018]. In Italia il blocco principale
+sarebbe la "saturazione virtuale" da richieste speculative: **non verificato** (solo dal motore di ricerca, W2014 è
+dietro abbonamento). Non difendibile contro AWS/Google [deduzione].
 
-### (2) In casa?
-Sì, in UE: e-distribuzione valida con AI il 56% dei documenti e fa il preventivo automatico per il 65% delle richieste
-sotto 50 kW; E.ON è passata da 8 ore a meno di 30 minuti per richiesta in media tensione; Energienetze Steiermark
-gestisce in automatico circa il 50% delle richieste [fonte: W2018].
-
-### (3) Chi paga e quanto
-Il gestore (che lo fa in casa o lo prende da AWS) o lo sviluppatore. In Italia il blocco principale è la "saturazione
-virtuale" da richieste speculative (dal motore di ricerca; W2014 è dietro abbonamento): non è un problema di ingegneri.
-Calcolo in `W2_rete.py`: 56 MW medi per pratica Terna; il dato BFF implica 120 mila € di progetto per MW in coda
-(non ho verificato come lo calcolano).
-
-### (4) Difendibile?
-No contro AWS/Google, che regalano o integrano il servizio presso le utility grandi. [deduzione]
-
-### Prova che decide
-Con pandapower (open source) su reti di prova pubbliche si può mostrare che l'agente prepara e rilancia uno studio:
-fattibile sulla macchina Linux (non l'ho provato). Ma non decide il mercato: le utility usano software a licenza.
-
-### Esito: **candidato debole (quasi scartato)** - bisogno vero, ma lo coprono già gestori in casa e grandi cloud, e
-la regola severa non è soddisfatta.
+### Esito: **candidato debole (quasi scartato)** - bisogno vero, coperto da gestori in casa e grandi cloud; regola
+severa non soddisfatta. La ragione italiana (saturazione virtuale) è **non verificata**.
 
 ---
 
 ## Idea D - Farmacovigilanza: lavorazione dei casi di reazione avversa
 
-**Cosa vendiamo e a chi:** agente che lavora i casi (ICSR) dall'arrivo all'invio, per aziende farmaceutiche medie.
-Firma la persona qualificata per la farmacovigilanza / il medico della sicurezza.
+**Cosa vendiamo e a chi:** agente che lavora i casi (ICSR) dall'arrivo all'invio, per aziende farmaceutiche
+**medie**. Firma la persona qualificata / il medico della sicurezza (norma non letta).
 
-- Collo di bottiglia: oltre 2,5 milioni di casi l'anno solo in FAERS; 4-8 ore a caso a mano; scadenza 15 giorni per i
-  casi gravi [fonte: W2029].
-- Già fatto: Graph AI, 13,3 milioni $ (Insight Partners), da oltre 3 ore a meno di 10 minuti per caso, -66% costi
-  (numeri del venditore) [fonte: W2011]; Capgemini lo vende come servizio (8 ore → 30 minuti, numeri del venditore)
-  [fonte: W2029].
-- Calcolo (`W2_fv.py`/`.awk`): con 30-60 €/ora (ipotesi) il lavoro manuale sui soli casi FAERS vale 300-1.200
-  milioni €/anno; con l'AI 38-75 milioni.
-- Regola severa: in parte colpita: Graph AI e Capgemini inseriscono l'AI nel processo esistente.
-- Chi firma: non ho letto la norma (non verificato).
+- Collo di bottiglia: oltre 2,5 milioni di casi l'anno solo in FAERS; "**fino a** otto ore" a caso a mano (massimo,
+  numero del venditore Capgemini) [fonte: W2029 r.90]; Graph AI: "da **oltre tre ore**" a meno di 10 minuti
+  [fonte: W2011 r.35]; scadenza 15 giorni per i casi gravi [fonte: W2029].
+- Già fatto: Graph AI, 13,3 M$ (Insight Partners), -66% costi (venditore) [fonte: W2011]; Capgemini lo vende come
+  servizio [fonte: W2029].
+- Calcolo (`W2_fv_v2.py` / `.awk`, due venditori diversi): risparmio **per caso** tra 2,8 ore (Graph AI, minimo) e
+  7,5 ore (Capgemini, massimo); a 30-60 €/ora (**ipotesi**) = 85-450 € a caso. Il totale "300-1.200 M€" della
+  versione 1 contava tutti i casi FAERS di tutte le aziende, anche le grandi: **tolto** perché fuori dalla riga "a
+  chi". Quanti casi lavorano le aziende medie: **non trovato**, mercato non calcolato.
+- Regola severa: in parte colpita (Graph AI e Capgemini inseriscono l'AI nel processo esistente).
 - Prova: i casi reali non sono pubblici; non si fa gratis.
 
-### Esito: **candidato debole** - mercato vero e pagato, ma affollato (grandi consulenze + startup finanziate) e vendita
-a farmaceutiche con validazione GxP, difficile per un fondatore solo [deduzione].
+### Esito: **candidato debole** - mercato pagato ma affollato; vendita a farmaceutiche con validazione GxP, difficile
+per un fondatore solo [deduzione]; dimensione per le aziende medie non misurata.
 
 ---
 
 ## Altri settori della lista, guardati poco
-- **Manutenzione aeronautica:** la carenza è di meccanici certificati (USA -19% al 2028), cioè lavoro fisico
-  [fonte: W2012]. La parte documentale non l'ho studiata. Non adatto a "solo software" [deduzione].
-- **Verificatori impianti, auditor ISO, periti, traduttori giurati, controllo qualità:** non studiati in questo giro.
+- **Manutenzione aeronautica:** carenza di meccanici certificati, lavoro fisico [fonte: W2012]. Non adatto.
+- **Verificatori impianti, auditor ISO, periti, traduttori giurati, controllo qualità:** non studiati.
 
-## Classifica finale
-1. **B - pratiche edilizie (Italia + modello USA): candidato forte**, da verificare chi paga in Italia.
-2. **A - fascicolo MDR: candidato debole**, ma con il valore più facile da misurare (fattura NB a ore).
-3. **D - farmacovigilanza: debole.**
-4. **C - studi di rete: debole, quasi scartato** (regola severa non soddisfatta).
+## Classifica finale (versione 2)
+1. **B-progettisti - stato legittimo e pre-controllo pratica: debole, il più promettente** (unica spesa italiana
+   provata: 54-78 M€/anno in due regioni; manca la prova sul software).
+2. **A - fascicolo MDR: debole** (32-221 M€/anno di valutazioni nuove, contati in due modi).
+3. **B-comuni - triage condoni: debole, condizionato** alla legge di bilancio (non approvata al 14/12/2026).
+4. **D - farmacovigilanza: debole.**
+5. **C - studi di rete: debole, quasi scartato.**
+Nessuna idea è scartata: non ho prove che siano sbagliate. La versione 1 metteva B "candidato forte": i dati nuovi
+(permessi circa 1% dei titoli a Bologna; nessun pagamento italiano per la pre-istruttoria; condono non legge) non lo
+reggono.
 
 ## Cosa non ho potuto verificare
-- Prezzi dei pacchetti Johner "AI TD review" (9.000/20.000/40.000 €): pagina bloccata (W2010).
-- Round e prezzi di ThinkLabs (W2004 bloccata), Govstream.ai, Pearl Street.
-- La carenza di 6.000 persone al Ministero della Cultura: solo dal motore di ricerca, la memoria alla Camera non l'ho
-  letta (W2024 bloccata).
-- Se la sanatoria dei condoni (W2021) sarà approvata e in che forma; quanto costerebbe e chi pagherebbe la
-  pre-istruttoria per un comune.
-- Quanto spendono i comuni italiani per software di istruttoria; se un comune può comprare in affidamento diretto.
-- Ore reali per un giro di domande NB e per una pratica di condono: nei calcoli sono **ipotesi**.
-- Se la riforma MDR del 16/12/2025 è stata approvata e cosa resta dei passaggi NB per le classi IIa/IIb.
-- Numeri dei venditori (GreenLite, AWS, Piq, Graph AI, Capgemini, Johner): non verificabili.
+- Quota nazionale di CILA / SCIA / permessi: solo Bologna (W3013, W3015); Firenze bloccata (W3014).
+- Tempi medi delle Soprintendenze e numero di pareri l'anno: non trovati (W3028, W3029 bloccate).
+- Quante richieste di integrazione ci sono in Italia: solo testimonianze (W3027, RA018).
+- Testo definitivo del condono: al 14/12/2026 c'è solo un accordo politico; le versioni si contraddicono sui vincoli.
+- Se la modifica all'art. 9-bis (stato legittimo) resta nel testo finale.
+- Quota di compravendite con verifica di conformità fuori da Emilia-Romagna e Toscana; la frase "sempre richiesta"
+  è di un venditore (W3023).
+- Prezzo di un software di pre-istruttoria per Comuni o progettisti in Italia; prezzo di Normo.AI.
+- Prezzi dei pacchetti Johner "AI TD review" (W2010, W3030 bloccate).
+- Se la riforma MDR del 16/12/2025 è approvata.
+- Ore reali per un giro di domande NB, per una pratica di condono, per una RTI: nei calcoli sono **ipotesi**.
+- Numeri dei venditori (GreenLite, AWS, Piq, Graph AI, Capgemini, Johner, CRIF RES, Immodoc): non verificabili.
 - Chi deve firmare in farmacovigilanza: norma non letta.
-- Se Normo.AI (TeamSystem) controlla una pratica intera: non l'ho provato.
-- Se una banca finanzia un intervento con titolo da silenzio-assenso: non cercato.
+- Se Normo.AI controlla una pratica intera o confronta titoli storici: non l'ho provato.
+- Lettura del grafico W2005 (serie dei certificati): ricostruita dall'ordine dei valori nel testo estratto e
+  controllata con le note del grafico; un valore fuori posto (1.829) l'ho attribuito a S#3.

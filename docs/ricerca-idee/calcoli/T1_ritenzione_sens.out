@@ -1,0 +1,103 @@
+== 1) Pausa di pareggio contro la ricarica (oltre questa durata tenere la KV in HBM costa di piu') ==
+   ricarica che BLOCCA la GPU: t = HBM / (phi x BW)
+  H100, 60 GB   BW= 4.0 GB/s | phi=0.25:   60.0 s  phi=0.5 :   30.0 s  phi=1   :   15.0 s  phi=1.7 :    8.8 s
+  H100, 60 GB   BW=35.0 GB/s | phi=0.25:    6.9 s  phi=0.5 :    3.4 s  phi=1   :    1.7 s  phi=1.7 :    1.0 s
+  H100, 60 GB   BW=57.5 GB/s | phi=0.25:    4.2 s  phi=0.5 :    2.1 s  phi=1   :    1.0 s  phi=1.7 :    0.6 s
+  B200, 160 GB  BW= 4.0 GB/s | phi=0.25:  160.0 s  phi=0.5 :   80.0 s  phi=1   :   40.0 s  phi=1.7 :   23.5 s
+  B200, 160 GB  BW=35.0 GB/s | phi=0.25:   18.3 s  phi=0.5 :    9.1 s  phi=1   :    4.6 s  phi=1.7 :    2.7 s
+  B200, 160 GB  BW=57.5 GB/s | phi=0.25:   11.1 s  phi=0.5 :    5.6 s  phi=1   :    2.8 s  phi=1.7 :    1.6 s
+   ricarica SOVRAPPOSTA al calcolo, contesto 100.000 token (12,5 GB): t = kv / (2 x phi x BW)
+  (non dipende dalla HBM) BW= 4.0 GB/s | phi=0.25:   6.25 s  phi=0.5 :   3.12 s  phi=1   :   1.56 s  phi=1.7 :   0.92 s
+  (non dipende dalla HBM) BW=35.0 GB/s | phi=0.25:   0.71 s  phi=0.5 :   0.36 s  phi=1   :   0.18 s  phi=1.7 :   0.11 s
+  (non dipende dalla HBM) BW=57.5 GB/s | phi=0.25:   0.43 s  phi=0.5 :   0.22 s  phi=1   :   0.11 s  phi=1.7 :   0.06 s
+   contro il RICALCOLO: t = HBM / (phi x P x KVT)
+  H100, 60 GB   P= 5000 tok/s | phi=0.25:  384.0 s  phi=0.5 :  192.0 s  phi=1   :   96.0 s  phi=1.7 :   56.5 s
+  H100, 60 GB   P=20000 tok/s | phi=0.25:   96.0 s  phi=0.5 :   48.0 s  phi=1   :   24.0 s  phi=1.7 :   14.1 s
+  B200, 160 GB  P= 5000 tok/s | phi=0.25: 1024.0 s  phi=0.5 :  512.0 s  phi=1   :  256.0 s  phi=1.7 :  150.6 s
+  B200, 160 GB  P=20000 tok/s | phi=0.25:  256.0 s  phi=0.5 :  128.0 s  phi=1   :   64.0 s  phi=1.7 :   37.6 s
+   pause degli agenti: 1,1 s mediana e 2,03 s al 90% (MORI, in RD002 [RG003 riga 154]); 2-30 s [R7001 riga 309]
+
+== 2) Controllo esterno: pareggio HBM/RAM t1 MISURATO da RD002 (Llama-3.1-70B, TP4, ricarica sovrapposta) ==
+  H100 NVL: alpha1 = 0.0176 GPU-s/s, beta2 = 0.02 GPU-s -> t1 = beta2/alpha1 = 1.14 s (scritto: 1.13 s)
+  A100 SXM: alpha1 = 0.0232 GPU-s/s, beta2 = 0.02 GPU-s -> t1 = beta2/alpha1 = 0.86 s (scritto: 0.86 s)
+  L40S: t1 scritto 0,17 s [RG003 riga 1625 e seguenti]
+  H100 NVL con la pendenza misurata a GPU satura (0,023-0,030): t1 = 0.67-0.87 s
+  H100 NVL caricando TUTTO il trasferimento su 4 GPU (0,19 GPU-s [RG003 riga 1447]): t1 = 10.8 s (tetto prudentissimo: 2,75 GB trasferiti contro 0,98 GB contati nella HBM)
+  RD002 ne conclude: t1 ~ 1 s 'is short enough that we offload at suspension' [RG003 righe 672-678].
+
+== 3) Quota s di tempo-GPU tolta dalla ritenzione furba (min - max su D, O, v e pausa) ==
+   colonne: pause 1,1-30 s (tutte) | pause 2-30 s (R7001, come T1_ritenzione.awk)
+  -- H100 (60 GB per la KV), phi = 0.25
+     senza offload, P=5000                      s =  74.7% -  92.4% |  74.7% -  92.1%
+     senza offload, P=20000                     s =  40.3% -  87.0% |  40.3% -  86.2%
+     offload, ricarica blocca, BW=4.0           s =  22.2% -  74.6% |  22.2% -  73.5%
+     offload, ricarica blocca, BW=35.0          s =   0.0% -  22.3% |   0.0% -  18.9%
+     offload, ricarica blocca, BW=57.5          s =   0.0% -  13.3% |   0.0% -   9.4%
+     offload, ricarica sovrapposta, BW=4.0      s =   0.0% -  16.7% |   0.0% -  13.6%
+     offload, ricarica sovrapposta, BW=35.0     s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=57.5     s =   0.0% -   0.0% |   0.0% -   0.0%
+  -- H100 (60 GB per la KV), phi = 0.5
+     senza offload, P=5000                      s =  68.4% -  92.1% |  68.4% -  91.7%
+     senza offload, P=20000                     s =  22.0% -  86.0% |  22.0% -  84.3%
+     offload, ricarica blocca, BW=4.0           s =   0.0% -  73.2% |   0.0% -  71.0%
+     offload, ricarica blocca, BW=35.0          s =   0.0% -  18.1% |   0.0% -  11.1%
+     offload, ricarica blocca, BW=57.5          s =   0.0% -   8.6% |   0.0% -   0.8%
+     offload, ricarica sovrapposta, BW=4.0      s =   0.0% -  12.9% |   0.0% -   7.1%
+     offload, ricarica sovrapposta, BW=35.0     s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=57.5     s =   0.0% -   0.0% |   0.0% -   0.0%
+  -- H100 (60 GB per la KV), phi = 1
+     senza offload, P=5000                      s =  55.7% -  91.6% |  55.7% -  90.7%
+     senza offload, P=20000                     s =   0.0% -  84.0% |   0.0% -  80.7%
+     offload, ricarica blocca, BW=4.0           s =   0.0% -  70.5% |   0.0% -  65.9%
+     offload, ricarica blocca, BW=35.0          s =   0.0% -   9.5% |   0.0% -   0.0%
+     offload, ricarica blocca, BW=57.5          s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=4.0      s =   0.0% -   6.0% |   0.0% -   0.4%
+     offload, ricarica sovrapposta, BW=35.0     s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=57.5     s =   0.0% -   0.0% |   0.0% -   0.0%
+  -- H100 (60 GB per la KV), phi = 1.7
+     senza offload, P=5000                      s =  38.0% -  90.8% |  38.0% -  89.3%
+     senza offload, P=20000                     s =   0.0% -  81.2% |   0.0% -  75.5%
+     offload, ricarica blocca, BW=4.0           s =   0.0% -  66.6% |   0.0% -  58.8%
+     offload, ricarica blocca, BW=35.0          s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica blocca, BW=57.5          s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=4.0      s =   0.0% -   0.8% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=35.0     s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=57.5     s =   0.0% -   0.0% |   0.0% -   0.0%
+  -- B200 (160 GB per la KV), phi = 0.25
+     senza offload, P=5000                      s =  85.5% -  93.5% |  85.5% -  93.5%
+     senza offload, P=20000                     s =  67.3% -  91.4% |  67.3% -  91.1%
+     offload, ricarica blocca, BW=4.0           s =  50.1% -  80.1% |  50.1% -  79.6%
+     offload, ricarica blocca, BW=35.0          s =   0.0% -  30.3% |   0.0% -  28.7%
+     offload, ricarica blocca, BW=57.5          s =   0.0% -  20.3% |   0.0% -  18.4%
+     offload, ricarica sovrapposta, BW=4.0      s =   0.0% -   8.8% |   0.0% -   7.1%
+     offload, ricarica sovrapposta, BW=35.0     s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=57.5     s =   0.0% -   0.0% |   0.0% -   0.0%
+  -- B200 (160 GB per la KV), phi = 0.5
+     senza offload, P=5000                      s =  83.0% -  93.4% |  83.0% -  93.3%
+     senza offload, P=20000                     s =  58.3% -  91.0% |  58.3% -  90.4%
+     offload, ricarica blocca, BW=4.0           s =  38.6% -  79.5% |  38.6% -  78.6%
+     offload, ricarica blocca, BW=35.0          s =   0.0% -  28.4% |   0.0% -  25.2%
+     offload, ricarica blocca, BW=57.5          s =   0.0% -  18.0% |   0.0% -  14.4%
+     offload, ricarica sovrapposta, BW=4.0      s =   0.0% -   6.8% |   0.0% -   3.8%
+     offload, ricarica sovrapposta, BW=35.0     s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=57.5     s =   0.0% -   0.0% |   0.0% -   0.0%
+  -- B200 (160 GB per la KV), phi = 1
+     senza offload, P=5000                      s =  77.8% -  93.2% |  77.8% -  92.9%
+     senza offload, P=20000                     s =  40.5% -  90.2% |  40.5% -  89.0%
+     offload, ricarica blocca, BW=4.0           s =  15.4% -  78.4% |  15.4% -  76.6%
+     offload, ricarica blocca, BW=35.0          s =   0.0% -  24.5% |   0.0% -  18.2%
+     offload, ricarica blocca, BW=57.5          s =   0.0% -  13.6% |   0.0% -   6.3%
+     offload, ricarica sovrapposta, BW=4.0      s =   0.0% -   3.2% |   0.0% -   0.3%
+     offload, ricarica sovrapposta, BW=35.0     s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=57.5     s =   0.0% -   0.0% |   0.0% -   0.0%
+  -- B200 (160 GB per la KV), phi = 1.7
+     senza offload, P=5000                      s =  70.6% -  93.0% |  70.6% -  92.4%
+     senza offload, P=20000                     s =  15.5% -  89.1% |  15.5% -  86.9%
+     offload, ricarica blocca, BW=4.0           s =   0.0% -  76.9% |   0.0% -  73.8%
+     offload, ricarica blocca, BW=35.0          s =   0.0% -  19.1% |   0.0% -   8.3%
+     offload, ricarica blocca, BW=57.5          s =   0.0% -   7.4% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=4.0      s =   0.0% -   0.5% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=35.0     s =   0.0% -   0.0% |   0.0% -   0.0%
+     offload, ricarica sovrapposta, BW=57.5     s =   0.0% -   0.0% |   0.0% -   0.0%
+
+Lettura: phi=1, H100, BW=35, pause 2-30 s deve ridare T1_ritenzione.out (0,0% - 0,0% blocca; sovrapposta 0,0%).

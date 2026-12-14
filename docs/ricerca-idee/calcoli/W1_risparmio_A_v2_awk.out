@@ -1,0 +1,7 @@
+cloud -50%, NVMe gia' presente (r6id->m6id):   182488 $/anno (OD)     78490 $/anno (3a)
+cloud -50%, NVMe da aggiungere (r6i->m6id):     41207 $/anno (OD)     30835 $/anno (3a)
+cloud -17% (107 istanze dimezzate), NVMe presente:    60829 $/anno (OD)     26163 (3a)
+hosting -17%:  26 passi da 64 GB tolti, 1 dischi 7,68 TB aggiunti (k=1):    40080 $/anno
+hosting -17%:  26 passi da 64 GB tolti, 1 dischi 7,68 TB aggiunti (k=2):    40080 $/anno
+hosting -50%:  80 passi da 64 GB tolti, 1 dischi 7,68 TB aggiunti (k=1):   130800 $/anno
+hosting -50%:  80 passi da 64 GB tolti, 2 dischi 7,68 TB aggiunti (k=2):   127200 $/anno

@@ -1,0 +1,18 @@
+Per 1 TB di RAM executor: 1,024 GB; GB tolti 171 - 512 (massimo misurato 801)
+  on-prem acquisto                 3,381 -     22,144 $ una tantum  quota 30%:     1,014 -     6,643
+  hosting noleggio                 4,181 -     18,586 $/anno        quota 30%:     1,254 -     5,576
+  cloud, NVMe gia' presente        2,526 -     17,664 $/anno        quota 30%:       758 -     5,299
+  cloud, NVMe da aggiungere        1,028 -      4,121 $/anno        quota 30%:       308 -     1,236
+  EMR Serverless (lordo)           8,639 -     25,917 $/anno        quota 30%:     2,592 -     7,775
+Cliente esempio (a) 20 x 512 GB: 10,240 GB; GB tolti 1,707 - 5,120 (massimo misurato 8,014)
+  on-prem acquisto                33,809 -    221,440 $ una tantum  quota 30%:    10,143 -    66,432
+  hosting noleggio                41,813 -    185,856 $/anno        quota 30%:    12,544 -    55,757
+  cloud, NVMe gia' presente       25,259 -    176,640 $/anno        quota 30%:     7,578 -    52,992
+  cloud, NVMe da aggiungere       10,278 -     41,207 $/anno        quota 30%:     3,084 -    12,362
+  EMR Serverless (lordo)          86,391 -    259,173 $/anno        quota 30%:    25,917 -    77,752
+Cliente esempio (b) EMR su EKS 100 x r5.2xlarge: 6,400 GB; GB tolti 1,067 - 3,200 (massimo misurato 5,009)
+  on-prem acquisto                21,131 -    138,400 $ una tantum  quota 30%:     6,339 -    41,520
+  hosting noleggio                26,133 -    116,160 $/anno        quota 30%:     7,840 -    34,848
+  cloud, NVMe gia' presente       15,787 -    110,400 $/anno        quota 30%:     4,736 -    33,120
+  cloud, NVMe da aggiungere        6,424 -     25,754 $/anno        quota 30%:     1,927 -     7,726
+  EMR Serverless (lordo)          53,994 -    161,983 $/anno        quota 30%:    16,198 -    48,595
