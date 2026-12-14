@@ -1,4 +1,4 @@
-"""Soglia unica per 3a + fase 3 (rilievo A1 della revisione eng v2): per il 3x su lr10 su 8 FPGA il tempo di un ciclo RTL
+"""SUPERATO da soglia_fase3.py (non conta la memoria; revisore esterno, giro 2). Soglia unica per 3a + fase 3 (rilievo A1 della revisione eng v2): per il 3x su lr10 su 8 FPGA il tempo di un ciclo RTL
 e' calcolo + scambio <= 1/27,81 kHz = 35,96 us. Calcolo = istruzioni per FPGA / (core x MHz) us.
 Istruzioni per ciclo RTL lr10: 32,2 M (efficienza media) o 8,7 M (migliore), da tetti_fase2.py; divise su 8 FPGA.
 Stampa: core x MHz necessari per ogni tempo di scambio, e core necessari a 250 MHz (clock della shell AWS)."""

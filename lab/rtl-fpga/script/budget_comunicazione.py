@@ -1,4 +1,4 @@
-"""Tempo che resta per la comunicazione tra FPGA in ogni ciclo RTL, su f2.48xlarge (8 FPGA), se le FPGA si
+"""SUPERATO da soglia_fase3.py (non conta la memoria; revisore esterno, giro 2). Tempo che resta per la comunicazione tra FPGA in ogni ciclo RTL, su f2.48xlarge (8 FPGA), se le FPGA si
 scambiano i dati solo passando dalla memoria della CPU (AWS: nessun collegamento diretto supportato).
 Conta: tempo per ciclo RTL richiesto per il 3x (1/27,8 kHz) meno il tempo di calcolo per ciclo dato dal tetto di
 calcolo della fase 2 (tetti_fase2.py, 8 FPGA da 398 core). Ipotesi: calcolo e scambio NON si sovrappongono (caso

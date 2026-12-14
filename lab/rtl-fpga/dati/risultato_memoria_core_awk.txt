@@ -1,1 +1,12 @@
-4.81 con 363 core
+250 MHz, scambio 2 us: 4.81 con 363 core
+250 MHz, scambio 5 us: 4.61 con 381 core
+250 MHz, scambio 10 us: 4.22 con 417 core
+375 MHz, scambio 2 us: 5.65 con 284 core
+375 MHz, scambio 5 us: 5.47 con 302 core
+375 MHz, scambio 10 us: 5.10 con 336 core
+450 MHz, scambio 2 us: 6.01 con 252 core
+450 MHz, scambio 5 us: 5.83 con 268 core
+450 MHz, scambio 10 us: 5.48 con 301 core
+500 MHz, scambio 2 us: 6.20 con 234 core
+500 MHz, scambio 5 us: 6.03 con 250 core
+500 MHz, scambio 10 us: 5.69 con 281 core

@@ -110,7 +110,7 @@ compilatore e (cicli del core per istruzione x86 di Verilator) e scambio t:
   scratchpad (arXiv 2301.09413, app. A.7); le istruzioni da 64 bit stanno nel resto dei 340,9 Mb della VU47P (70,9 Mb
   BRAM + 270,0 Mb URAM, AMD): più core vuol dire meno spazio per le istruzioni.
 Il 3× è possibile solo se il minimo di core per il calcolo sta sotto il massimo per la memoria
-(`lab/rtl-fpga/script/soglia_fase3.py` e `memoria_core.py`, rifatti in awk). Efficienza massima ammessa:
+(`lab/rtl-fpga/script/soglia_fase3.py` e `memoria_core.py`, rifatti in `soglia_fase3_awk.sh` e `memoria_core_awk.sh`). Efficienza massima ammessa:
 
 | Clock (guida "F2 Clock Recipes") | Scambio 2 µs | Scambio 5 µs | Scambio 10 µs |
 |---|---|---|---|
@@ -125,8 +125,9 @@ nessun clock della shell: serve un compilatore migliore della media di Manticore
 (piano B fase 3-B1). È un obiettivo vicino, non lontano: metà dei benchmark pubblicati ci sta già.
 
 I traguardi diventano:
-- **fase 2:** efficienza misurata sui chip di prova ≤ 4,8 (3× a 250 MHz); fra 4,8 e 6,2 il 3× resta possibile con un
-  clock extra della shell (piano B fase 3-B2);
+- **fase 2:** efficienza misurata sui chip di prova ≤ 4,8 (3× a 250 MHz con scambio di 2 µs; con 5 µs ≤ 4,61, con
+  10 µs ≤ 4,22); fra 4,8 e 6,2 il 3× resta possibile con un clock extra della shell (piano B fase 3-B2), sempre con
+  scambio di 2 µs;
 - **passo 3a:** con l'efficienza misurata in fase 2, lo scambio misurato deve lasciare almeno un clock della tabella
   in cui il 3× è possibile (`soglia_fase3.py` con i due numeri misurati);
 - **fase 3:** il core sulla FPGA gira alla frequenza f e ci stanno N core, con N fra il minimo e il massimo calcolati
@@ -220,7 +221,7 @@ l'ultima voce.
 
 | Fase | Lavori e durata | Totale |
 |---|---|---|
-| 2 | insieme di istruzioni del nostro core (2 giorni); generatore di istruzioni dalla netlist (1 settimana); programma degli scambi tra core e tra FPGA (1 settimana); modello ciclo per ciclo in C++ (3 giorni); confronto con Verilator sui 3 chip (3 giorni); numeri con scambio 0-15 µs e 250 MHz, rapporto, revisione (3 giorni) | 4 settimane |
+| 2 | insieme di istruzioni del nostro core (2 giorni); generatore di istruzioni dalla netlist (1 settimana); programma degli scambi tra core e tra FPGA (1 settimana); modello ciclo per ciclo in C++ (3 giorni); confronto con Verilator sui 3 chip (3 giorni); numeri con scambio 0-10 µs e clock 250-500 MHz con `soglia_fase3.py`, rapporto, revisione (3 giorni) | 4 settimane |
 | 3a | account, protezioni di spesa (sezione 6) e circuito di misura (2 giorni); 2 sintesi brevi e AFI (1 giorno); misura su 8 FPGA e rapporto (2 giorni); revisione (2 giorni) | 1 settimana |
 | 3 | core in RTL e prove con Verilator a 0 € (1,5 settimane); 30 sintesi da 6-12 h, 3 macchine in parallelo = 10 turni (2 settimane, AFI comprese); prove su 1 FPGA e confronto (1 settimana); revisione (2-3 giorni) | 5 settimane |
 | 4 | runtime per 8 FPGA (1,5 settimane); SoC grande compilato su r7i.8xlarge (2 giorni); 20 sintesi da 8-16 h, 4 in parallelo = 5 turni (1 settimana); misura del numero vero e confronto con GEM (1 settimana) | 4 settimane |
@@ -278,7 +279,7 @@ Creare account, chiavi, budget e chiedere la quota F2 chiede il sì di Mirko.
    scambio di 2 µs; con efficienza 3,42 a 250 MHz ne bastano 10. Si misura nel passo 3a, prima di spendere per il
    core e la fase 4. Piani B in 4b.
 2. **Efficienza del compilatore**: nei 9 benchmark di Manticore va da 1,71 a 166 (media geometrica 6,29); il 3× chiede
-   ≤ 4,8 a 250 MHz, ≤ 6,2 a 500 MHz. Si misura in fase 2, a 0 €.
+   ≤ 4,8 a 250 MHz e ≤ 6,2 a 500 MHz con scambio di 2 µs (meno con scambi più lenti, tabella in sezione 4). Si misura in fase 2, a 0 €.
 3. **Quota F2**: un account nuovo può avere 0 o pochi vCPU per le F2 (f2.48xlarge ne chiede 192). Si chiede nella
    fase 1; piani B: f2.12xlarge (48 vCPU), il supporto AWS, Spot in us-east-1. Un'altra regione solo se il conto del
    tetto rifatto con i suoi prezzi resta sotto 3.500 €.
@@ -338,7 +339,7 @@ Il v1 era la spesa "se tutto va come previsto", senza IVA. Il v2 è il massimo c
 
 | Fase | v1 | v2 | Perché |
 |---|---|---|---|
-| 1 | 2 settimane | 10 giorni | niente Parendi e niente container per l'SDK Graphcore; strumenti in versione già compilata; piano giorno per giorno |
+| 1 | 2 settimane | 10 giorni | niente Parendi e niente container per l'SDK Graphcore; CIRCT in versione già compilata (Verilator resta da sorgente); piano giorno per giorno |
 | 2 | 4-6 settimane | 4 settimane | durata ricavata dai lavori (sezione 5) e dal ritmo misurato di Claude nel repo; il v1 alzava le durate per 3-5 giri di revisione, oggi misurati in 1 giorno |
 | 3a | non c'era | 1 settimana | misura nuova dello scambio tra le 8 FPGA |
 | 3 | 5-7 settimane | 5 settimane | le 30 sintesi girano 3 alla volta: stesso costo, un terzo dell'attesa |
