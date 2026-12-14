@@ -1,0 +1,289 @@
+URL: https://sg.micron.com/content/dam/micron/global/public/spectek/buyers-guide/spectekbuyersguide.pdf
+Scaricata: 2026-12-14 13:20 UTC
+HTTP: 200 application/pdf 
+---
+Micron Confidential
+
+
+
+
+                      SpecTek Buyers Guides
+                           Last Revision: October 2026
+
+
+
+
+                                                         1
+Micron Confidential
+Micron Confidential
+
+
+SpecTek Buyers Guide >> NAND
+  Grade       Product Type         Yield 1      Customer Application                      RMA Policy                           Technical Notes                                 Sample MPNs                                  Web Links
+ AS           Package              ~ 97%        PCIe or SATA SSD, USB,          •   NO RMA                             •   Datasheet Support. Use             •    1600MT/s: FBNN48R4T1KLMAEJ4-AS                    •   RMA Rapid Response
+                                                SD                                                                         Factory Marked Blocks              •    2400MT/s: FBNN48R4T1KLMAEJ4-24AS
+                                                                                                                       •   DDP, QDP, 154b                                                                            •   NAND
+                                                                                                                                                              •    3600MT/s: FBNN48R4T1KLMAEJ4-36AS                      Component/Die/Wafer
+ PG           Package              50 - 70%     Channel PCIe, SATA SSDs,        •   NO RMA                             •   Sorting Needed                     •    FBMB27A8T0KTWAFM5-PG                                  Part Number Guide
+                                                USB/ SD                                                                •   No Datasheet support                                                                      •   Online Decoder
+ E0           1. Uncut Wafer       ~ 99% 2,4    PCIe or SATA Channel SSD,       •   NO RMA on Wafer/Die                •   Datasheet Support.                 •    2400MT/s WY4B68SNNNXAA-NAE0E
+              OR                                USB, uSD, Mobile                                                                                                                                                     •   Device Markings
+                                                                                                                       •   Use Factory Marked Blocks          •    2400MT/s WY4B68SNNNXAA-NAE0EC
+              2. Reconstructed                                                                                         •   Wafer Maps
+              Wafer                                                                                                                                           •    3600MT/s WY4B68SNNNXAA-NAE0EK                     •   SpecTek Datasheets
+                                                                                                                       •   Bonding Diagram available
+                                                                                                                                                              •    Recon Wafer: W2UB68SNUNXAA-NAE0U
+                                                                                                                       •   Stack capable                                                                             •   Roadmap
+
+ E8           Reconstructed        ~ 80%        PCIe or SATA Channel SSD,       •   NO RMA on Wafer/Die                •   Bonding Diagram Only.              •    W1UB68SNNNXAA-NAE8U                               •   Questions / Feedback
+              Wafer                             USB, uSD                                                               •   Sorting Needed
+                                                                                                                       •   Frameless; Die on blue tape
+
+ E5           Reconstructed        ~ 50%        Channel SATA SSD,               •   NO RMA on Wafer/Die                •   Bonding Diagram Only.              •    W3UB68SNUNXNZ-NAE5U
+              Wafer                             USB, uSD                                                               •   Sorting Needed
+                                                                                                                       •   Frameless; Die on blue tape
+ EW           Partial Density      N/A          N/A                             •   NO RMA on Wafer/Die                •   Bonding Diagram Only.              •    WBUB68SDBNXNZ-NAEWA
+              Uncut Wafer 3                                                                                            •   Sorting Needed
+                                                                                                                       •   Wafer Maps
+
+ EX           Carcass Die          N/A          N/A                             •   NO RMA on Wafer/Die                •   Die Left on blue tape after all    •    WBUL84DDBNXNZ-NAEXA
+                                                                                                                           Micron and SpecTek die picked
+
+ CB,          Chip on Board        N/A          SSD                             •   No RMA                             •   Disabled SSD controller on         •    FBMB27A8T0KTWAFM5-CB
+ CBU          CBU with                                                                                                     PCB
+              underfill
+
+ General Support Notes:
+ ➢    1 Yield estimates are averaged based on SDP packages and may vary lot to lot. Yields also influenced by controllers and firmware capabilities and validated on limited number of common controllers.
+ ➢ 2 Yield Note: 99% yield is applicable to 150s/160s and for SDP assembly ONLY with up to 2% yield variations. Expect yields to be ~95% or better on 140s and prior.
+ ➢ 3 Uncut Wafers, Partial Density: Partial Density Wafers contain die at a partial functional level in its capacity, yield, retention and/or reliability. No warranty and No maps offered. Die level sorting is highly recommended.
+ ➢ 4 E0 comes in Wafer form or Die reconstruct form. Differentiated in the grading: NAE0E is uncut wafer form, NAE0U is a reconstructed wafer of cut die.
+ ➢ 150s/160s NAND devices are not recommended for use in applications that require data to be pre-programmed in the NAND array prior to Reflow, Surface Mount or any thermal processing. Please consult with your Micron
+     representative for details.
+ ➢ Cosmetic Defects are not covered under SpecTek RMA Policy. All RMAs must be returned in either the original packaging or an ESD safe container(trays, tape and reel) or the RMA may be rejected .
+                                                                                                                                                                                                                                       2
+ ➢ Consumer
+Micron         SSDs: SSDs with Non-Binary Densities such as 500GB, 1000GB.
+       Confidential
+Micron Confidential
+
+
+
+                        SpecTek Wafer/Package MPN Grade
+                                      IO Speed       Dynamic SLC                                                                                                     Recommended
+                          MPN
+                                        MT/s            tPROG               N69R                      B68S                     B58R                  N58R
+                                                                                                                                                                       Interface
+ WAFER (April ,2026)
+
+
+
+
+                                      Measured Typical Values                                 Estimated SSD Seq R/W 1 values in MB/s
+                                                                      R/W: 10,000 / 9,000      R/W: 10,000 / 9,000
+                        NAE0EK          3,6002           80 us
+                                                                        ReadID(5): 30h            ReadID(5): 34h
+                                                                                                                                  --                    --              PCIe Gen5
+
+                                                                      R/W: 7,000 / >7,000      R/W: 7,000 / >7,000       R/W: 7,000 / >7,000    R/W: 7,000 / 5,500    8ch: PCIe Gen5
+                        NAE0EC          2,400            90 us
+                                                                        ReadID(5): 30h            ReadID(5): 34h            ReadID(5): 30h        ReadID(5): 30h      4ch: PCIe Gen4
+
+                                                                      R/W: 7,000 / 5,000        R/W: 7,000 / 5,000        R/W: 7,000 / 5,000    R/W: 7,000 / 4,000
+                         NAE0E          2,4002          135 us        4 ReadID(5): 30h, 31h   ReadID(5): 35h, 36h, 37h    ReadID(5): 30h, 31h     ReadID(5): 31h
+                                                                                                                                                                        PCIe Gen4
+
+
+
+                        Package       IO Speed      Dynamic SLC
+                                                                            Drive R/W              Packages              Interface
+                        Grades          MT/s           tPROG
+                                                                       Estimated Seq R/W
+                                       Measured Typical Values
+                                                                            values
+   PACKAGE
+
+
+
+
+                                                                                                   154b : DDP,
+                         -36AS          3,600            80 us            10,000 / 9,000                                 PCIe Gen5
+                                                                                                      QDP
+                                                                                                   154b : DDP,
+                         -24AS          2,400            90 us           7,000 / >7,0003                                 PCIe Gen4
+                                                                                                      QDP
+                                                                                                   154b : DDP,
+                          -AS           1,600           150 us           5,000 / <5,0003                                 PCIe Gen3
+                                                                                                      QDP
+
+
+                       Notes:
+                         1) Seq. Write is estimated based on 1TB drive capacity (2TB for N69R). Lower capacity drives, e.g. 512GB, will have lower performance.
+                         2) 160s NAND for 3600 MT/s & N58R for 2400 MT/s higher speed yields requires VCCQ=1.23v.
+                         3) N58R has an estimated lower sequential write 5,500 MB/s (-24AS), 4,000MB/s (-AS)                                                                           3
+Micron Confidential
+Micron Confidential
+
+  SpecTek Buyers Guide >> NAND >> Approved Controller List
+                           Updated: 3/30/2026            Controller and Design ID Compatibility                   Updated: 3/30/2026               Controller and Design ID Compatibility
+                                                             🟢 = SpecTek FW Reported or Confirmed                                                     🟢 = SpecTek FW Reported or Confirmed
+                           Controller                           🟢 = Roadmap and FW scheduled
+                                                                                                                  Controller                                🟢 = Roadmap and FW scheduled
+
+                           PCIe (DRAM-less)       8 CH                    N69R B68S N58R B58R B57T                USB 3.0                                            N69R B68S N58R B58R B57T
+                Maxio      MAP1806                PCIe Gen5x8              🟢     🟢     🟢      🟢         Alcor MicroAU89103-TA2                                                         🟢
+
+                                                                                                        ASolid     IS918, IS919             USB3.2 (919)              🟢     🟢     🟢    🟢     🟢
+                SMI        SM2508                 PCIe Gen5x8              🟢     🟢            🟢
+                                                                                                        SMI        SM3265, SM3280, SM3282                             🟢     🟢     🟢    🟢     🟢
+                           PCIe (DRAM-less)       4 CH                    N69R B68S N58R B58R B57T      Phison PS2251-17,19,21              3.2, 3.2, 3.4                         🟢
+
+                SMI        SM2504XT               PCIe Gen5x4              🟢     🟢     🟢      🟢
+                                                                                                                  USB 2.0                                            N69R B68S N58R B58R B57T
+                Innogrit   IG5250                 PCIe Gen5x4                                           First Chip FC2279, 3379                                                   🟢
+
+
+                Maxio      MAP1802                PCIe Gen5x4              🟢     🟢     🟢      🟢         ChipsbankCBM2299, 2399              USB2.0                          🟢
+
+
+                Phison     PS5031-E31T, E37T      PCIe Gen5x4              🟢     🟢                                SD Card                                            N69R B68S N58R B58R B57T
+                                                                                                        Phison    PS8133 -M, PS8229                                   🟢           🟢
+                Realtek    RTS5781                PCIe Gen5x4              🟢     🟢
+                                                                                                        ASolid    Ax2705, Ax2709                                      🟢     🟢     🟢    🟢     🟢
+                TenaFe TC2300, 3211               PCIe Gen5x4              🟢     🟢     🟢      🟢
+                                                                                                        SMI       SM2709, RM2709, RM2706    uSD, SD                   🟢     🟢     🟢    🟢     🟢
+
+                Innogrit IG5220,IG5222,IG5236     PCIe Gen4x4              🟢     🟢     🟢      🟢     🟢   StorArt   SA3309, SA3310            uSD, SD                   🟢     🟢     🟢    🟢     🟢
+
+                Maxio     MAP1602,1608            PCIe Gen4x4              🟢     🟢     🟢      🟢     🟢   Yeestor   YS6297, 6285,6287         uSD                       🟢           🟢
+
+                Realtek RTS5772, 5775             PCIe Gen4x4              🟢     🟢     🟢      🟢     🟢             eMMC                                               N69R B68S N58R B58R B57T
+                Phison PS E21T, E29T              PCIe Gen4x4                          🟢                StorArt   SA3635, 3636              eMMC5.1                   🟢     🟢     🟢    🟢     🟢
+
+                SMI       SM2268XT2               PCIe Gen4x4              🟢     🟢     🟢      🟢     🟢   SMI       SM2730, 2732              eMMC5.1                         🟢     🟢          🟢
+
+
+                TenaFe TC2200, 2201               PCIe Gen4x4              🟢     🟢     🟢      🟢
+                                                                                                        Phison    PS8229                    eMMC5.1                               🟢          🟢
+
+                                                                                                                  uFS                                                N69R B68S N58R B58R B57T
+                Realtek RTS5766DL                 PCIe Gen3x4                    🟢     🟢      🟢     🟢
+                                                                                                        Phison    PS8329,8325, 8329         UFS2.2, UFS3.1, UFS3.1    🟢     🟢     🟢    🟢
+                Innotgrit IG5216                  PCIe Gen3x4                          🟢      🟢     🟢
+                                                                                                        SMI       SM2752, 2753              UFS3.1                    🟢     🟢     🟢
+                Maxio     MAP1202A                PCIe Gen3x4              🟢     🟢     🟢      🟢     🟢
+                                                                                                        StorArt   SA3701                    UFS2.2                          🟢          🟢     🟢
+                Yeestor YS9205                    PCIe Gen3x4                    🟢     🟢      🟢
+
+                SMI        SM2263XT               PCIe Gen3x4                                 🟢
+
+                           SATA                                           N69R B68S N58R B58R B57T                   “Green” ➔ yield and function being reported.
+                Maxio      MAS1102B               SATA III                 🟢     🟢     🟢      🟢     🟢                “Yellow” ➔ scheduled FW for the controller per roadmaps: QR date.
+                Phison     PS3111, S17T           SATA III                             🟢
+
+                Realtek    RTS5735DL, 5736        SATA III                 🟢     🟢     🟢      🟢     🟢
+
+                SMI        SM2259XT2, SM2259XT3   SATA III                 🟢     🟢     🟢      🟢     🟢
+
+                Yeestor    YS9082,9085            SATA III                             🟢      🟢     🟢
+
+                ASolid     AS2259                 SATA III                 🟢
+
+                           pSSD                   USB3                    N69R B68S N58R B58R B57T
+                SMI        SM2420, 2320, 2322     Gen 2x1                              🟢      🟢
+
+                RealTek    RM1210,1220            Gen2x1, Gen2x2           🟢     🟢     🟢      🟢     🟢                                                                                            4
+Micron Confidential
+Micron Confidential
+
+SpecTek Buyers Guide >> Low Power DRAM & MCPs
+   Grade               Product Type                   Yield                          RMA Policy                                          Technical Notes                                          Web Links
+ BT              Package                     ~ 85% - 95%                 •   No RMA: will only review cases if   •   Testing Required. Yield is dependent on application & chipsets   •   RMA Rapid Response
+                                                                             yield loss is significant           •   May also be referred to as “2P Packages”
+                                                                                                                 •   No Datasheet                                                     •   Mobile DRAM Part Numbering
+                                                                                                                 •   Sample MPN: SN512M32Z42MD1DNQ-053BT                                  Guide
+
+ UT              Package                     ~ 80%                       •   No RMA: will only review cases if   •   Testing Required                                                 •   All-in-One Part Numbering Guide
+                                                                             yield loss is significant           •   No Datasheet
+                                                                                                                 •   Sample MPN: SM2G64Z32MD8DTN-UT                                   •   eMMC Part Numbering Guide
+ PG              Package                     ~ 50%                       •   No RMA: will only review cases if   •   Testing Required
+                                                                                                                                                                                      •   NAND MCP Part Numbering
+                                                                             yield loss is significant           •   No Datasheet
+                                                                                                                                                                                          Guide
+                                                                                                                 •   Sample MPN: SM512M32Z42MD1DNQ-PG
+                                                                                                                                                                                      •   LPDRAM Wafer/Die Part
+ P2              Uncut Wafer                 ~ 99%                       •   NO RMA on Wafer/Die                 •   Wafer Maps and Bonding Diagram Support
+                                                                                                                                                                                          Numbering Guide
+                                                                                                                 •   Sample MPN: WJ3Z0AMNNNAF-P2E0D
+                                                                                                                                                                                      •   Online Decoder
+
+                                                                                                                                                                                      •   SpecTek Datasheets
+ FP              Cut Die on Reconstructed    ~ 97%                       •   NO RMA on Wafer/Die                 •   Fully tested good die
+                 Wafer                                                                                           •   May also be referred to as “1P dies”                             •   Roadmaps
+                                                                                                                 •   Bonding Diagram Support Only
+                                                                                                                 •   Sample MPN: WBFV01MDHAHP-FPE0D                                   •   Questions / Feedback
+
+
+ 4P              Half Density Cut Die on     ~ 98%                       •   NO RMA on Wafer/Die                 •   Fully tested Half-Density good die
+                 Reconstructed Wafer                                                                             •   Bonding Diagram Support Only
+                                                                                                                 •   Sample MPN: WBXV01MDHABP-4PE0D
+
+
+
+
+ General Support Notes (READ):
+ ➢ Target Application: Low-End to Mid Range Tablets, Low-End Mobile Phones, IOT, OTT/STB applications
+ ➢ Cosmetic Defects are not covered under RMA Policy. All RMAs must be returned in either the original packaging or an ESD safe container(trays, tape and reel) or the RMA may be rejected.
+
+
+
+
+                                                                                                                                                                                                                  5
+Micron Confidential
+Micron Confidential
+
+SpecTek Buyers Guide >> DRAM
+  Grade         Product Type              Yield 1          Customer Application                     RMA Policy                                      Technical Notes                            Web Links
+
+ PRN /         Package            ~ 99%                   UDIMM, SODIMM                  •   90 Days Warranty                    •   Fully Tested & Speed Graded                      •   RMA Rapid Response
+ PRM                                                      CUDIMM / CSODIMM               •   Minimal RMA QTY: 1000 Units         •   Datasheet Support
+                                                                                                                                 •   Component Testing Not Required                   •   Motherboard Compatibility
+                                                                                                                                 •   Sample MPN: PRN1G16Z22AD8RC-062E                     List
+
+ PNL           Package            ~99%                    RDIMM                          •   90 Days Warranty                    •   Fully Tested & Speed Graded                      •   DRAM Component Part
+                                                                                         •   Minimal RMA QTY: 1000 Units         •   Datasheet Support                                    Numbering Guide
+                                                                                                                                 •   RDIMM final test/screen recommended
+                                                                                                                                 •   Sample MPN: PNL4G4Y62EB8RZ-64B                   •   Online MPN Decoder
+ PRN /         Package            N/A                     OC UDIMM                       •   90 Days Warranty (JEDEC             •   Fully Tested & Speed Graded
+ PRM OC                                                                                      Timings Only)                       •   Datasheet Support: Refer to JEDEC datasheet      •   DRAM Component Mark
+                                                                                         •   Minimal RMA QTY: 1000 Units         •   Component Testing Recommended 4                      Reference
+                                                                                                                                 •   Sample MPN: PRM2G8Y52KBFRZ-56B
+                                                                                                                                                                                      •   Laser Mark to MPN
+ TP            Package            ~ 90%                   UDIMM / CUDIMM 8-Chip          •   90 Days Warranty                    •   Datasheet Support (Reference PRN Datasheet)          Decoder
+                                                          Module                         •   Minimal RMA QTY: 1000 Units         •   Component Testing Recommended 2
+                                                                                                                                 •   Sample MPN: SUU512M16Z11BD8LY-TP                 •   SpecTek Datasheets
+
+                                                                                                                                                                                      •   Roadmaps
+ XCB           Module             ~ 75%                   UDIMM / CUDIMM Module          •   No RMA: will only review cases if   •   Components on module
+                                                                                             yield loss is significant           •   No Datasheet                                     •   Questions / Feedback
+                                                                                                                                 •   Component Testing Recommended 2
+                                                                                                                                 •   Sample MPN:XCB512M8V00HG8DA-MSPD
+
+ XCBB          Module             ~ 75%                   UDIMM / CUDIMM Module          •   No RMA: will only review cases if   •   Components on module, reconfigured to 8 bits
+                                                                                             yield loss is significant           •   No Datasheet
+                                                                                                                                 •   Component Testing Recommended 2
+                                                                                                                                 •   Sample MPN: XCBB512M8V00HG8DA-MSPD
+
+ PG            Package            ~ 50%                   UDIMM / CUDIMM Module          •   No RMA: will only review cases if   •   Partially Good components
+                                                                                             yield loss is significant           •   No Datasheet
+ General Support Notes (READ):                                                                                                   •   Component Testing Required 3
+ ➢ Yield 1: Based on MemTest test software.                                                                                      •   Sample MPN: SUM1G16Z22AD8RC-PG
+ ➢ Testing Recommended 2 : Component testing is recommended prior to assembly.
+ ➢ Testing Required 3: Customer must test the product before assembly.
+ ➢ Cosmetic Defects are not covered under RMA Policy. All RMAs must be returned in either the original packaging or an ESD safe container(trays, tape and reel) or the RMA may be rejected.
+ ➢ Testing Recommended 4 for OC timings above JEDEC rated timings
+
+
+                                                                                                                                                                                                           6
+Micron Confidential
+

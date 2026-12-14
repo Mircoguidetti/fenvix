@@ -1,0 +1,489 @@
+URL: https://cdrdv2-public.intel.com/886601/advantages-managing-cxl-memory-tier-in-hardware-technical-paper.pdf
+Scaricata: 2026-12-14 13:24 UTC
+HTTP: 200 application/pdf 
+---
+Technical Paper
+Data Center
+Memory
+
+
+
+The Advantages of Managing the
+CXL Memory Tier in Hardware
+Intel® Flat Memory Mode on the Latest Generation of Intel® Xeon® 6 Processors to Support CXL-Based
+Memory Tiering
+
+                                        Intel Authors                    Abstract
+                                        Ivan Cuevas                      In-memory databases dominate today’s data center workloads. The large memory
+                                        Escareno                         footprints of these databases necessitate bigger server memory capacities.
+                                                                         However, memory is the highest cost item in a data center server bill of materials,
+                                         Systems Performance
+                                                                         leading to higher server costs.
+                                                     Engineer
+
+                                        Swadesh                          New generations of multi-core processors are available to support the computing
+                                                                         power needed. Besides the native DRAM memory channels, these processors
+                                        Choudhary
+                                                                         support CXL interfaces to augment the memory capacity of the server using CXL
+                                               Principal Engineer
+                                                                         Type-3 devices1. CXL-based memory tiering can be an effective strategy for
+                                        Thomas Willhalm                  enhancing the memory-to-core ratio in the server. O/S or software-based tiering
+                                                   Senior Principal      techniques have been introduced in recent years to support CXL-based memory
+                                                         Engineer        tiering. The Intel® Flat Memory Mode (FMM) feature on the latest generation Intel®
+                                                                         Xeon® 6 processors offers an innovative hardware-based technique to do the same.
+                                        Anil Godbole
+                                                 Senior Product          This paper focuses on Intel Flat Memory Mode as a hardware-based memory tiering
+                                           Planning & Marketing          technique and explores its performance for in-memory database management
+                                                       Manager           compared to O/S-based software techniques.
+                                        Mark Adams
+                                                    Strategic
+                                         Communications Lead
+
+Table of Contents
+
+
+I: Introduction ..................................................1     I: Introduction
+II: CXL Memory Tiering............................... 2                  In-memory databases are central to many of today’s data center workloads. They
+III: Intel Flat Memory Mode (Hardware-                                   can be used for caching data to speed up e-commerce servers or in stand-alone
+controlled CXL Memory Tiering) ............ 3                            database applications like those required for running Enterprise Resource Planning
+                                                                         (ERP) applications.
+IV: In-memory Database Workload
+Measurements and Comparison ............. 4                              As the scope of web-based applications continues to grow, so do the memory
+V: Conclusion................................................. 6         footprints of the underlying in-memory databases. However, memory is the highest
+                                                                         cost item in a data center server bill of materials, leading to higher server costs.
+Authors ........................................................... 6
+                                                                         New generations of multi-core CPUs are available to support the computing power
+References ......................................................7
+                                                                         needed. Besides the native DRAM memory channels, these CPUs support CXL
+                                                                         interfaces to augment the memory capacity of the server using CXL Type-3
+                                                                         devices. CXL-based memory tiering can be an effective strategy for enhancing the
+                                                                         memory-to-core ratio in the server. O/S or software-based tiering techniques have
+                                                                         been introduced in recent years to support CXL-based memory tiering. The Intel
+                                                                         Flat Memory Mode feature on the latest generation of Intel® Xeon® 6 processors
+                                                                         offers an innovative hardware-based technique to do the same.2
+                                                                                                                                                                1
+Technical Paper | Advantages of Managing the CXL Memory Tier in Hardware
+
+
+
+
+CXL-based memory can reduce the cost of memory on a
+server. It allows for the use of lower cost memory DIMMs on
+both native DRAM and CXL channels to realize the required
+memory capacity. This is less expensive than using higher
+priced/higher capacity DIMMs on the native DRAM channels
+alone to meet the same capacity.3
+TCO savings aspects of CXL memory, however, is not the
+focus of this paper. We will focus on Intel Flat Memory Mode
+as a hardware-based memory tiering technique and explore
+its performance for In-memory database management
+compared to O/S-based software techniques. Performance
+is evaluated using the open-source database MongoDB, in
+contrast to previous work that relied on closed-source
+database.4
+Section II describes the essential elements of CXL memory
+tiering used in O/S (or software) based techniques like
+AutoNUMA,5 or TPP (Transparent Page Placement).6
+Special frameworks like MEMTIS,7 SMT,8 HMSDK,9
+                                                                                Figure 1: Expanding System Memory with CXL Memory Devices
+HybridTier,10 or NeoMem11 are beyond the scope of this paper,
+however.                                                                   Inherent to the memory tiering techniques are                    the
+Section III describes the Intel Flat Memory Mode feature                   requirements on the O/S for:
+available on the latest-generation (Generation 6) Intel Xeon
+                                                                           1)     Performing Hot/Cold page telemetry on the total server
+processors for doing hardware-controlled CXL memory
+                                                                                  memory space.
+tiering.
+                                                                           2) Performing page migrations, temporarily stalling affected
+Section IV describes the experimental setup used to perform
+                                                                              workloads.
+database testing and compares the results for both software-
+based techniques (AutoNUMA, TPP) and hardware-based                        Modern data center servers typically support memory
+Intel Flat Memory Mode. We chose the MongoDB database                      capacity of hundreds of gigabytes to a few terabytes. Hence,
+with YCSB (Yahoo cloud-based benchmarking tool) available                  the associated page tables (assuming a 4K byte page size) are
+in the public domain for our measurements.                                 quite large. They are implemented as multilayer structures to
+                                                                           reduce the overhead on a server’s memory capacity. For doing
+Section V includes the Conclusion section of our findings.
+                                                                           the Hot/Cold page telemetry, the O/S has to dedicate some
+                                                                           CPU H/w resources - typically one core from a multi-core
+II: CXL Memory Tiering
+                                                                           processor. The telemetry involves continually scanning the
+In this section, we will describe the basic software-based                 multi-layer page table to create the needed statistics to
+techniques used for performing CXL Memory Tiering. The                     establish which entries (pages) are hot and which are cold.
+two most common utilities available for doing this in Linux
+                                                                           For doing page migrations, the O/S will typically deploy a data-
+kernels (since v5.18) are AutoNUMA and Transparent Page
+                                                                           movement accelerator, e.g. the Intel® Data Streaming
+Placement (TPP). A server fitted with CXL memory boots up
+                                                                           Accelerator (Intel® DSA) on the Intel Xeon processor family.12
+with total available memory in two separate NUMA node tiers.
+                                                                           If such offload engines are not in use, the data movement is
+The native DRAM memory (Near’ Memory) node and the
+                                                                           implemented using Programmed I/O, which results in longer
+CXL-attached memory (Far’ memory) node. When a
+                                                                           workload stalls.
+workload gets assigned to any memory from the Far memory
+tier it will experience higher latency when accessing data from            As explained above, in software-based memory tiering
+that tier leading to degradation in performance. The goal of               methods, the O/S requires using certain hardware resources
+memory tiering is to hide this additional latency.                         on the CPU which otherwise would be available to execute
+                                                                           client workloads.
+The Linux operating system implements this by migrating
+page contents from Far (CXL) memory to the Near Memory
+                                                                           III: Intel Flat Memory Mode (Hardware-controlled CXL
+(native DRAM) if it determines that the page in Far Memory
+has become ‘hot’ - meaning a predetermined threshold of                    Memory Tiering)
+frequency of accesses to this page has been crossed. The                   While there have been multiple variants of hardware memory
+workload is typically stalled when doing the migration.                    tiering, Intel Flat Memory Mode is the industry’s first cache-
+However afterwards, any new accesses by the workload to                    line granular, hardware managed memory tiering solution for
+this memory page are from the Near memory tier thereby                     CXL.13 Intel Flat Memory Mode offers a two-tier solution with
+avoiding the additional latency of CXL.                                    a 1:1 ratio between the two tiers (Figure 2). For this section,
+This assumes that there is sufficient space in Near Memory to              locally attached DRAM is referred to as “Near Memory” or
+do the migration. If not, the O/S must find some ‘cold’ pages -            “NM” and the CXL attached memory is referred to as the “Far
+pages whose frequency of accesses has fallen below a certain               Memory” or “FM.” In this mode, hardware manages data
+threshold – in the Near memory and migrate them to Far                     placement between the two tiers without any intervention
+(CXL) memory to make room. The graphic in Figure 1 shows                   from software. The aggregate capacity of locally attached
+this process.                                                              DRAM and CXL attached memory is exposed to software as
+                                                                           a unified memory range and data is placed exclusively in one
+                                                                                                                                              2
+Technical Paper | Advantages of Managing the CXL Memory Tier in Hardware
+
+of the tiers only. Note that this is different from previous               The 1:1 ratio only requires 1b of metadata, often referred to as
+hardware managed memory tiering solution for Intel®                        the “tag,” representing two states:
+Optane™ persistent memory14 which was known as Intel
+                                                                                   1’b0 - Data is at home
+Memory Mode – where DRAM served as an inclusive cache
+for non-volatile memory.                                                           1’b1 - Data is not at home
+                                                                           The “Home” is an important concept in this mode. The NM
+                                                                           component of memory is in the system address space,
+                                                                           denoted as address A, and its corresponding FM location as
+                                                                           address B (address B = address A + NM capacity). The home
+                                                                           for address A is NM and the home for address B is FM. For
+                                                                           example, let’s assume DRAM NM capacity is 24GB and hence
+                                                                           CXL FM is also 24GB for the 1:1 ratio. The total address space
+                                                                           exposed to the O/S-software is from 0 - 48GB. If address A =
+                                                                           4GB, its corresponding address B = 28GB. After initialization,
+                                                                           the system starts with zeroed NM and FM and the tag bit in
+                                                                           NM is 0, meaning dataA is at home (in NM). A read request to
+                                                                           address 28GB is sent to NM. The memory controller reads the
+                                                                           NM location and decides it is a miss. The memory controller
+                                                                           then sends a fill-read request to the FM (system address B,
+                                                                           28GB) location to get dataB requested by the read. DataB is
+             Figure 2: Intel Flat Memory Mode Concept                      filled into DDR NM and data A now is evicted to the FM
+                                                                           location. The tag in NM is updated to 1’b1, indicating dataA is
+Intel Flat Memory Mode’s 1:1 ratio means that the DRAM and                 no longer at home. Figure 3 illustrates this swap, for brevity,
+CXL memory capacity used for tiering are equal, i.e. if Near               the metadata value updates are not shown. To reduce local
+memory’s total capacity is 1TB, the Far memory capacity is                 memory misses and improve the performance of workloads
+also 1TB. Thus, the configuration in this example has a total              with cache-unfriendly memory access patterns, Intel Flat
+memory capacity of 2TB.                                                    Memory Mode supports adding dedicated local DRAM that is
+                                                                           not hardware-tiered as a separate range in the physical
+Hardware uses one bit of metadata to manage the location of                memory address space. This dedicated local memory is
+data between the two tiers (thus the metadata overhead for                 exposed as a second NUMA node alongside the first NUMA
+this feature is very low as well).                                         node which contains the hardware tiered memory.
+
+
+
+
+                  Figure 3: Illustration of Data Being Swapped from Far Memory (CXL) to Near Memory (Native DRAM)
+
+
+
+
+                                                                                                                                              3
+Technical Paper | Advantages of Managing the CXL Memory Tier in Hardware
+
+
+IV: In-memory Database Workload Measurements and                           for an additional 512GB of CXL-attached memory per socket.
+Comparison                                                                 In total, this configuration also provided 1TB of memory per
+                                                                           socket, split evenly between DRAM and CXL as shown in
+We evaluated Intel Flat Memory Mode on current Intel Xeon 6                Figure 5.
+processors with P-cores. The workload under evaluation is
+MongoDB, benchmarked using the Yahoo! Cloud Serving
+Benchmark (YCSB).15 The study characterizes the
+performance of three memory tiering strategies—Intel Flat
+Memory Mode (FMM) with Intel’s CXL-based hardware                                    Figure 5: Memory Setup with Tiered Memory
+tiering, Linux AutoNUMA, and Transparent Page Placement
+(TPP) – and compares them against a baseline DRAM-only,                    For simplicity, the MongoDB server was pinned to Socket 0,
+non-tiered configuration. By analyzing these approaches side               while the YCSB client ran on Socket 1. This setup ensured that
+by side, we provide insight into how hardware-assisted tiering             all communication flowed over the UPI links, avoiding the
+stacks up against open-source, software-driven alternatives                complexity of a separate network configuration. Socket 0
+in practical database scenarios.                                           hosted 8 instances of MongoDB Enterprise v7.0.17, each
+                                                                           pinned to 16 vCPUs. Socket 1 ran 8 YCSB client instances, each
+The system under test was a 2-socket Intel® Xeon® 6767P                    configured with 25 million operations of Workload 9010 (90%
+processor (formerly codenamed Granite Rapids), each                        reads, 10% updates) and using a different number of query
+socket providing 64 cores with Intel® Hyper-Threading                      threads per client.
+Technology enabled, for a total of 128 vCPUs per socket. The
+system was running Ubuntu 24.04 LTS with 6.12.0 kernel. For                To evaluate different levels of data tiering, we configured the
+our experiments, two different memory configurations were                  workload across four record count profiles, each designed to
+evaluated:                                                                 represent a specific data footprint relative to system memory:
+Baseline (DRAM-only) Configuration: Each socket was
+equipped with 8* 128 GB DDR5-6400 DIMMs in a 1 DIMM-                              Size        Memory          # of        Memory
+per-channel (1DPC) layout, yielding 1 TB of DRAM per socket                                   footprint     records      utilization
+as depicted in Figure 4.                                                           S           500GB          40M          ~50%
+                                                                                   M           700GB          60M          ~75%
+                                                                                    L          860GB          80M          ~90%
+                                                                                   XL          900GB          96M          ~95%
+                                                                           Our YCSB benchmark evaluation demonstrates that Intel Flat
+         Figure 4: Memory Setup for Baseline Configuration                 Memory Mode achieves performance parity with traditional
+                                                                           DRAM-based configuration. See Figure 6. Testing across
+Tiered Configurations (FMM, AutoNUMA, TPP): Each socket
+                                                                           multiple MongoDB footprint sizes reveals that Intel Flat
+used 8* 64GB DDR5-6400 DIMMs in 1DPC, providing 512GB
+                                                                           Memory Mode delivers throughput performance within 1-3%
+of DRAM. This was combined with two x16 CXL DDR5
+                                                                           of pure DRAM implementations, while maintaining miss rates
+devices, each populated with four 64GB DDR5-4800 DIMMs,
+                                                                           up to 11% in the largest DB size (~900GB).
+
+
+
+
+                     Figure 6: TYCSB Benchmark Achieves Almost the Same Performance with Intel Flat Memory Mode
+
+
+
+                                                                                                                                         4
+Technical Paper | Advantages of Managing the CXL Memory Tier in Hardware
+
+
+
+
+                                     1.2                                                                                                                      120%
+
+                                 1.15                                          99%        99%             99%          99%        99%           99%
+                                                                  95%
+                                                        90%                                                                                                   100%
+                                     1.1
+
+                                 1.05       75%
+                                                                                                                                                              80%
+
+
+
+
+                                                                                                                                                                           CPU Utilization
+                                      1
+                 Throughput
+
+
+
+
+                                                                                 0.99        0.99           0.99          0.99         0.99          0.99
+                                 0.95                      0.98     0.98                                                                                      60%
+                                              0.95
+                                     0.9
+                                                                                                                                                              40%
+                                 0.85                                          0.98       0.99            0.99         0.99       0.99          0.99
+                                                        0.95
+                                     0.8    0.91                  0.92
+                                                                                                                                                              20%
+                                 0.75
+
+                                     0.7                                                                                                                      0%
+                                            20T          30T      40T          50T         70T            80T          90T         96T          100T
+
+                                                                           FMM        Autonuma      TPP     CPU Util
+
+         Figure 7: Intel Flat Memory Mode Brings Up to 9% Better Performance than Software Tiering Under Full Memory Utilization
+
+
+
+
+                                     1.40                                                                                                                   120%
+                                     1.35                          95%         99%        99%         99%           99%          99%          99%
+                                                         90%                                                                                                100%
+                                     1.30
+                                     1.25    75%
+
+
+
+
+                                                                                                                                                                    CPU Utilization
+                                                                                                                                                            80%
+                      Read Latency
+
+
+
+
+                                     1.20
+                                     1.15                                                                                                                   60%
+                                     1.10
+                                     1.05                                                                                                                   40%
+                                     1.00                                                                                                                   20%
+                                     0.95
+                                     0.90                                                                                                                   0%
+                                              20T         30T      40T         50T        70T         80T           90T          96T          100T
+
+                                                                         FMM      Autonuma          TPP          CPU Util
+
+                                                    Figure 8: YCSB Read Latency and CPU Utilization for Different Load Levels
+
+
+
+
+                                 1.40                                                                                                                            120%
+                                 1.35                              95%         99%         99%            99%          99%        99%           99%
+                                                         90%                                                                                                     100%
+                                 1.30
+                                 1.25       75%
+                                                                                                                                                                                      CPU Utilization
+                Update Latency
+
+
+
+
+                                                                                                                                                                 80%
+                                 1.20
+                                 1.15                                                                                                                            60%
+                                 1.10
+                                 1.05                                                                                                                            40%
+                                 1.00                                                                                                                            20%
+                                 0.95
+                                 0.90                                                                                                                            0%
+                                             20T         30T       40T   50T     70T    80T     90T                                96T          100T
+                                                                     FMM   Autonuma  TPP    CPU Util
+
+                                                   Figure 9: YCSB Update Latency and CPU Utilization for Different Load Levels
+
+
+
+
+                                                                                                                                                                                                        5
+Technical Paper | Advantages of Managing the CXL Memory Tier in Hardware
+
+
+
+Our YCSB threading scalability evaluation demonstrates that                Authors
+Intel Flat Memory Mode delivers higher throughput                                            Mark      Adams          is a    Strategic
+compared to software-based memory tiering approaches.                                        Communications Lead in the Data Center
+We tested YCSB query threads ranging from 20 to 100 across                                   Group at Intel Corporation. He focuses on
+8 MongoDB instances, each processing 86 million records.                                     customer communications related to
+The results highlight the benefits of hardware-based tiering                                 quality and reliability.
+compared to software-based tiering, particularly under
+moderately high CPU utilization (75%), where it achieved 9%
+and 5% higher throughput compared to AutoNUMA and TPP,
+respectively. Refer to Figure 7.
+                                                                                              Ivan Cuevas Escareno is a Systems
+Our analysis also demonstrates that Intel Flat Memory Mode                                    Performance        Engineer    at     Intel
+delivers superior low-latency performance compared to                                         Corporation, focusing on performance
+software-based memory tiering approaches across different                                     optimization across large-scale platforms.
+CPU load levels under different database transactions, as can                                 His work involves evaluating next-
+be observed in read requests in Figure 8 and update requests                                  generation memory and interconnect
+in Figure 9. This demonstrates that the latency advantages of                                 technologies to improve efficiency and
+Intel Flat Memory Mode do not come at the cost of                          scalability. He received his B.S. degree in Computer Science
+computational efficiency, providing both performance and                   from the University of Guadalajara, Mexico. His research
+resource optimization benefits.                                            interests include emerging memory technologies such as
+                                                                           Compute Express Link (CXL) and MRDIMMs, and their use in
+V: Conclusion                                                              tiered memory solutions.
+This technical paper presents a comprehensive evaluation of
+Intel Flat Memory Mode as a hardware-based memory tiering
+solution for CXL type 3 enabled systems, specifically                                          Swadesh Choudhary is a Principal
+examining its performance characteristics for in-memory                                        Engineer at Intel Corporation, Santa Clara,
+database workloads compared to DRAM-only and software-                                         CA, 95052, USA. His research interests
+driven tiering solutions.                                                                      include PCI-Express, CXL, Universal
+Our results show that Intel Flat Memory Mode delivers                                          Chiplet Interconnect Express (UCIe), and
+performance parity with a DRAM-only configuration, with                                        their standardization and implementation.
+throughput just 1–3% lower across various database footprint                                   Choudhary received his M.S. degree in
+sizes, this while maintaining a Near Memory miss rate below 11%            electrical and electronics engineering from Stanford
+even in the largest database scenarios. Intel Flat Memory Mode             University. He is a Senior Member of IEEE.
+demonstrates superior scalability by outperforming software-
+driven tiering solutions, delivering 9% higher throughput
+compared to AutoNUMA and 5% higher throughput compared                                        Anil Godbole is a Sr. Product Planning &
+to TPP under moderate to high CPU utilization scenarios. The                                  Marketing Manager at Intel. His current
+hardware-managed approach provides superior latency                                           focus is on Intel’s Data Center CPU CXL
+characteristics across different load levels without                                          strategy. He is also the Marketing Chair of
+compromising computational efficiency, making it particularly                                 the Compute Express Link consortium. He
+well-suited for latency-sensitive database applications. This                                 has 25+ years of technology industry
+performance advantage stems from Intel Flat Memory Mode's                                     experience.
+transparent cache-line granular migrations with minimal
+metadata overhead, whereas software-driven tiering solutions
+cause workload stalls during page migrations.
+                                                                                             Thomas Willhalm is a Senior Principal
+                                                                                             Engineer working at Intel since 2005,
+                                                                                             specializing in enterprise software and
+                                                                                             databases, computer architecture and
+                                                                                             memory systems. Thomas has a diploma
+                                                                                             in mathematics from the University of
+                                                                                             Constance and a Ph.D. in computer
+                                                                                             science from the TU Karlsruhe (KIT). His
+                                                                                             experience includes the use of SIMD
+                                                                           instructions and persistent memory in databases. Among
+                                                                           other areas, his current work focuses on in-memory
+                                                                           databases and advanced memory technologies including
+                                                                           CXL.
+
+
+
+
+                                                                                                                                             6
+Technical Paper | Advantages of Managing the CXL Memory Tier in Hardware
+
+
+
+References
+
+1
+    CXL 3.2 Specification. (2024) Compute Express Link Consortium. https://computeexpresslink.org/cxl-specification/
+2
+ Gianos, Chris. "Architecting for flexibility and value with next gen Intel® Xeon® processors." 2023 IEEE Hot Chips 35 Symposium (HCS).
+IEEE Computer Society, 2023.J. Baik, J. Kim, C. H. Park and J. Ahn, "Accelerating Page Migrations in Operating Systems With Intel DSA," in
+IEEE Computer Architecture Letters, vol. 24, no. 1, pp. 37-40, Jan.-June 2025, doi: 10.1109/LCA.2025.3530093.
+3
+     R. Hayden and P. Schell, “Opportunities and challenges for compute express link (CXL),” ABI research, Tech. Rep., 2024.
+4
+ M. Ahn, T. Willhalm, D. Lee, N. May, J. Kim, D. Ritter, and O. Rebholz, “Exploiting locality in flat memory with cxl for in-memory database
+management systems,” in Proceedings of the 21st International Workshop on Data Management on New Hardware, ser. DaMoN ’25. New
+York, NY, USA: Association for Computing Machinery, 2025. https://doi.org/10.1145/3736227.3736230
+5
+ D. Moura, D. Mossé and V. Petrucci, "Performance Characterization of AutoNUMA Memory Tiering on Graph Analytics," 2022 IEEE
+International Symposium on Workload Characterization (IISWC), Austin, TX, USA, 2022, pp. 171-184, doi: 10.1109/IISWC55918.2022.00024.
+6
+ Hasan Al Maruf, Hao Wang, Abhishek Dhanotia, Johannes Weiner, Niket Agarwal, Pallab Bhattacharya, Chris Petersen, Mosharaf
+Chowdhury, Shobhit Kanaujia, and Prakash Chauhan. 2023. TPP: Transparent Page Placement for CXL-Enabled Tiered-Memory. In
+Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems,
+Volume 3 (ASPLOS 2023). Association for Computing Machinery, New York, NY, USA, 742–755. https://doi.org/10.1145/3582016.3582063
+7
+ Z. Zhou et al., "NeoMem: Hardware/Software Co-Design for CXL-Native Memory Tiering,"2024 57th IEEE/ACM International Symposium
+on Microarchitecture (MICRO), Austin, TX, USA, 2024, pp. 1518-1531, doi: 10.1109/MICRO61859.2024.00111.
+8
+ K. Kim et al., "SMT: Software-Defined Memory Tiering for Heterogeneous Computing Systems with CXL Memory Expander," in IEEE Micro,
+vol. 43, no. 2, pp. 20-29, 1 March-April 2023, doi: 10.1109/MM.2023.3240774
+9
+ K. Lee et al., "Improving Key-Value Cache Performance with Heterogeneous Memory Tiering: A Case Study of Compute-Express-Link-
+Based Memory Expansion," in IEEE Micro, vol. 45, no. 2, pp. 102-113, March-April 2025, doi: 10.1109/MM.2024.3358861
+10
+  Kevin Song, Jiacheng Yang, Zixuan Wang, Jishen Zhao, Sihang Liu, and Gennady Pekhimenko. 2025. HybridTier: an Adaptive and
+Lightweight CXL-Memory Tiering System. In Proceedings of the 30th ACM International Conference on Architectural Support for
+Programming Languages and Operating Systems, Volume 3 (ASPLOS '25). Association for Computing Machinery, New York, NY, USA, 112–
+128. https://doi.org/10.1145/3676642.3736119
+11
+ Z. Zhou et al., "NeoMem: Hardware/Software Co-Design for CXL-Native Memory Tiering," 2024 57th IEEE/ACM International Symposium
+on Microarchitecture (MICRO), Austin, TX, USA, 2024, pp. 1518-1531, doi: 10.1109/MICRO61859.2024.00111.
+12
+ “Intel® Data Streaming Accelerator User Guide” https://www.intel.com/content/www/us/en/content-details/759709; and “Intel® Data
+Streaming Accelerator Architecture Specification: https://www.intel.com/content/www/us/en/content-details/671116
+13
+ Yuhong Zhong, Daniel S. Berger, Carl Waldspurger, Ryan Wee, Ishwar Agarwal, Rajat Agarwal, Frank Hady, Karthik Kumar, Mark D. Hill,
+Mosharaf Chowdhury, and Asaf Cidon. 2024. Managing memory tiers with CXL in virtualized environments. In Proceedings of the 18th
+USENIX Conference on Operating Systems Design and Implementation (OSDI'24). USENIX Association, USA, Article 3, 37–56.
+14
+  "Intel Optane Data Center Persistent Memory," 2019 IEEE Hot Chips 31 Symposium (HCS), Cupertino, CA, USA, 2019, pp. i-xxv, doi:
+10.1109/HOTCHIPS.2019.8875668.
+15
+ Brian F. Cooper, Adam Silberstein, Erwin Tam, Raghu Ramakrishnan, and Russell Sears. 2010. Benchmarking cloud serving systems with
+YCSB. In Proceedings of the 1st ACM symposium on Cloud computing (SoCC '10). Association for Computing Machinery, New York, NY,
+USA, 143–154. https://doi.org/10.1145/1807128.1807152
+
+
+
+
+Performance varies by use, configuration and other factors. Learn more on the Performance Index site.
+Performance results are based on testing as of dates shown in configurations and may not reflect all publicly available updates. See backup for configuration
+details. No product or component can be absolutely secure.
+Your costs and results may vary.
+Intel technologies may require enabled hardware, software or service activation.
+© 2026 Intel Corporation. Intel, the Intel logo, and other Intel marks are trademarks of Intel Corporation or its subsidiaries. Other names and brands may be claimed
+as the property of others.
+
+
+                                                                                                                                                                    7
+

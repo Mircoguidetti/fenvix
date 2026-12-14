@@ -1,0 +1,670 @@
+URL: https://www.tomshardware.com/news/used-ddr4-ram-chips-are-being-reused-in-new-pcs-dram-sticks
+Scaricata: 2026-12-14 13:20 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Used DDR4 RAM Chips Are Being Snuck Into New RAM Kits and Devices | Tom's Hardware
+Skip to main content
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+Contact me with news and offers from
+tomshardware
+and other Future brands.
+Sign Up
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Join Tom’s Hardware today
+Upgrade to Tom’s Hardware Premium
+Explore
+GO PREMIUM
+Choose how you want to join Tom’s Hardware
+MEMBER
+Get started with free access to reviews, badges and discussions.
+Become a member
+Premium member
+Unlock exclusive tools and insights for enthusiasts who want more.
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+Become a premium member
+Go beyond the headlines with Tom’s Hardware Premium
+Access Bench, Roadmaps, deep analysis and other exclusive tools.
+Explore PREMIUM
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+of
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+1
+of
+5
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+2
+of
+5
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+3
+of
+5
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+4
+of
+5
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+5
+of
+5
+Explore PREMIUM
+Welcome
+to
+Tom's Hardware club
+!
+Hi
+,
+Your membership journey starts here.
+Keep exploring and earning more as a member.
+MY ACCOUNT
+Earn your first
+badge
+Read 1 article to unlock your first badge.
+Keep earning badges
+Explore ways to get more involved as a member.
+Latest on CPUs
+News, reviews, and technical insights.
+Explore
+GPU Insights
+Reviews, benchmarks, and updates on current GPUs.
+Explore
+See what you’ve unlocked.
+Explore your membership
+benefits.
+Explore
+Unlock Premium
+Limited-time Premium offer
+Cancel anytime
+Explore premium
+Sign Out
+Premium Member
+Hi
+,
+Keep exploring with your premium access.
+GO TO PREMIUM HUB
+Premium Tools
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+My Account
+Sign Out
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+Contact me with news and offers from
+tomshardware
+and other Future brands.
+Sign Up
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Tom's Hardware
+US Edition
+UK
+US
+Australia
+Canada
+RSS
+Sign in
+View Profile
+Sign out
+Search
+Search Tom's Hardware
+Best Picks
+CPU Buying Advice
+CPU Best Picks
+CPU Reviews
+GPU Buying Advice
+GPU Best Picks
+GPU Reviews
+Laptop Buying Advice
+Laptop Best Picks
+Laptop Reviews
+More Buying Advice
+Keyboard Best Picks
+Gaming Monitor Best Picks
+Gaming Headset Best Picks
+3D Printer Best Picks
+Webcam Best Picks
+Mice Best Picks
+How We Test
+CPUs
+CPU Brands
+Nvidia RTX Spark
+AMD Ryzen
+Intel Core Ultra
+Qualcomm Snapdragon X
+Apple Silicon (M-Series)
+Platforms
+X86
+RISC-V
+ARM
+Zen 5
+AM5
+Oryon
+Chipmaking
+DUV
+EUV
+Rare Earth Metals
+Photonics
+GPUs
+GPU Brands
+Nvidia Blackwell
+Nvidia GeForce
+AMD Radeon
+Intel Arc
+Memory Tech
+GDDR7
+GDDR8
+HBM
+AI Architecture
+Nvidia Vera Rubin
+Meta MTIA
+Google TPU
+AMD Instinct
+Microsoft Maia
+Drivers
+PC Components
+Memory
+RAM
+DRAM
+DDR5
+Storage
+HDDs
+SSDs
+Cooling
+Air Cooling
+Liquid Cooling
+Thermal Paste
+Networking
+Routers
+Motherboards
+Overclocking
+PC Cases
+PC Building
+Power Supplies
+News
+Tech Industry News
+CPU News
+GPU News
+Chips Act
+Semiconductors
+Cybersecurity
+Supercomputers
+Quantum Computing
+Company News
+AMD
+Intel
+Nvidia
+Microsoft
+TSMC
+IBM
+ASML
+Newsletters
+Laptops
+Gaming Laptops
+Ultrabooks
+Processors
+Intel Lunar Lake
+Intel Panther Lake
+AMD Strix Point
+AMD Gorgon Point
+Qualcomm Snapdragon X
+Qualcomm Snapdragon X2
+Laptop Brands
+Apple
+Asus
+HP
+Lenovo
+Microsoft
+MSI
+Razer
+Desktops
+PC Building
+PC Cases
+Gaming PCs
+Monitors
+Gaming Monitors
+Peripherals
+Keyboards
+Mice
+3D Printers
+Headphones
+Desktop Brands
+Acer
+Alienware
+Corsair
+CyberPowerPC
+Gigabyte
+MSI
+Software & AI
+Artificial Intelligence
+Machine Learning
+R&D
+Intel Gaudi
+Cerebras
+xAI
+LLMs
+OpenAI
+Anthropic
+DeepSeek
+Gemini
+Grok
+Operating Systems
+Windows
+MacOS
+iOS
+ChromeOS
+Linux
+Software
+Programming
+Applications
+Microsoft Office
+Web Browsers
+Coupons
+Laptop and PC Coupons
+Dell Coupon Codes
+Asus Coupon Codes
+Logitech Promo Codes
+Samsung Promo codes
+Hardware Coupons
+Newegg Promo Codes
+Corsair Discount Codes
+Razer Promo Codes
+Anycubic Discount codes
+Software Coupons
+Bitdefender Coupons
+Simplisafe Coupons
+MacPaw Coupons
+Squarespace Coupon Codes
+Gaming Coupons
+Kinguin Discount Codes
+Loaded Discount Codes
+Logitech G Promo Codes
+SteelSeries Coupons
+More
+Premium
+Forums
+Home
+Best Picks
+View Best Picks
+CPU Buying Advice
+CPU Best Picks
+CPU Reviews
+GPU Buying Advice
+GPU Best Picks
+GPU Reviews
+Laptop Buying Advice
+Laptop Best Picks
+Laptop Reviews
+More Buying Advice
+Keyboard Best Picks
+Gaming Monitor Best Picks
+Gaming Headset Best Picks
+3D Printer Best Picks
+Webcam Best Picks
+Mice Best Picks
+How We Test
+CPUs
+View CPUs
+CPU Brands
+Nvidia RTX Spark
+AMD Ryzen
+Intel Core Ultra
+Qualcomm Snapdragon X
+Apple Silicon (M-Series)
+Platforms
+X86
+RISC-V
+ARM
+Zen 5
+AM5
+Oryon
+Chipmaking
+View Chipmaking
+DUV
+EUV
+Rare Earth Metals
+Photonics
+GPUs
+View GPUs
+GPU Brands
+Nvidia Blackwell
+Nvidia GeForce
+AMD Radeon
+Intel Arc
+Memory Tech
+GDDR7
+GDDR8
+HBM
+AI Architecture
+Nvidia Vera Rubin
+Meta MTIA
+Google TPU
+AMD Instinct
+Microsoft Maia
+Drivers
+PC Components
+View PC Components
+Memory
+RAM
+DRAM
+DDR5
+Storage
+View Storage
+HDDs
+SSDs
+Cooling
+View Cooling
+Air Cooling
+Liquid Cooling
+Thermal Paste
+Networking
+View Networking
+Routers
+Motherboards
+Overclocking
+PC Cases
+PC Building
+Power Supplies
+News
+View News
+Tech Industry News
+View Tech Industry News
+CPU News
+GPU News
+Chips Act
+Semiconductors
+Cybersecurity
+Supercomputers
+Quantum Computing
+Company News
+AMD
+Intel
+Nvidia
+Microsoft
+TSMC
+IBM
+ASML
+Newsletters
+Laptops
+View Laptops
+Gaming Laptops
+Ultrabooks
+Processors
+Intel Lunar Lake
+Intel Panther Lake
+AMD Strix Point
+AMD Gorgon Point
+Qualcomm Snapdragon X
+Qualcomm Snapdragon X2
+Laptop Brands
+Apple
+Asus
+HP
+Lenovo
+Microsoft
+MSI
+Razer
+Desktops
+View Desktops
+PC Building
+View PC Building
+PC Cases
+Gaming PCs
+Monitors
+View Monitors
+Gaming Monitors
+Peripherals
+View Peripherals
+Keyboards
+Mice
+3D Printers
+Headphones
+Desktop Brands
+Acer
+Alienware
+Corsair
+CyberPowerPC
+Gigabyte
+MSI
+Software & AI
+View Software & AI
+Artificial Intelligence
+View Artificial Intelligence
+Machine Learning
+R&D
+Intel Gaudi
+Cerebras
+xAI
+LLMs
+View LLMs
+OpenAI
+Anthropic
+DeepSeek
+Gemini
+Grok
+Operating Systems
+View Operating Systems
+Windows
+MacOS
+iOS
+ChromeOS
+Linux
+Software
+View Software
+Programming
+Applications
+Microsoft Office
+Web Browsers
+Coupons
+View Coupons
+Laptop and PC Coupons
+View Laptop and PC Coupons
+Dell Coupon Codes
+Asus Coupon Codes
+Logitech Promo Codes
+Samsung Promo codes
+Hardware Coupons
+View Hardware Coupons
+Newegg Promo Codes
+Corsair Discount Codes
+Razer Promo Codes
+Anycubic Discount codes
+Software Coupons
+View Software Coupons
+Bitdefender Coupons
+Simplisafe Coupons
+MacPaw Coupons
+Squarespace Coupon Codes
+Gaming Coupons
+View Gaming Coupons
+Kinguin Discount Codes
+Loaded Discount Codes
+Logitech G Promo Codes
+SteelSeries Coupons
+Premium
+Forums
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Become a Member in Seconds
+Unlock instant access to exclusive member features.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+Join the club
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+An account already exists for this email address, please log in.
+Trending
+Go Ad-free
+Gift Guides
+RTX Spark Deals
+AI Data Centers
+TH App
+AMD Venice
+Nova Lake
+Vera Rubin
+RAM Shortage
+Tom's 30th Anniversary
+RAM Combo Deals
+PC Components
+RAM
+DRAM
+DDR4
+Used DDR4 RAM Chips Are Being Snuck Into New RAM Kits and Devices
+News
+By
+Francisco Pires
+Published
+1 August 2023
+Desoldered chips find a new life in new products.
+When you purchase through links on our site, we may earn an affiliate commission.
+Here’s how it works
+.
+(Image credit: Samsung)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Email
+Instagram
+Share this article
+1
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Consumers should be wary that they're getting DDR4 DRAM that's more smoke and mirrors than an actual straight-from-the-manufacturing-line product. As reported by
+TrendForce
+, the worldwide DRAM spot market is being hit by a wave of used DDR4-3200 MT/s memory chips that are being desoldered from old server RAM sticks, re-flashed, and then put to use in new, for-sale consumer RAM kits and devices.
+Besides putting additional downward pricing pressure on a market that has almost imploded compared to its historic levels, there's also a justified concern that products packing these chips might fail earlier than expected.
+Usually, there's not enough of a price difference between used and new memory chips that justify going to the trouble of actually separating (desoldering) all the individual DRAM chips from a used stick of memory. But for DDR4 memory, the usual economics don't apply; there's enough of a difference in performance between server CPU platforms offering either DDR4 or DDR5 support (remember that Zen 4 and Intel's Sapphire Rapids are DDR5-exclusive architectures) that enough professional environments are making the jump. And all those decommissioned high-capacity DDR4 memory chips have to go somewhere.
+These chips primarily come from the two major South Korean suppliers’ legacy processes and are reused in PC DRAM and consumer DRAM products after software modifications. In terms of performance, the reused chips from the Korean suppliers can reach a data rate of 3200MT/s.…
+August 1, 2023
+Most of the identified recycled chips are said to use "two major South Korean suppliers' legacy processes,' heavily implying that these chips originally came from Samsung and SK hynix.
+Latest Videos From
+Tom's Hardware
+Watch full video here:
+TrendForce says there's an 'influx' of used chips flooding the market — enough to impact spot market pricing — so it's clear there is quite a volume of used chips finding their way onto the market. That means whoever is recycling the modules must have somehow automated the chip desoldering, extraction, reprogramming, and repackaging process, as many of these steps — particularly desoldering — would be arduous and time-consuming to do manually for large volumes of chips.
+These companies are essentially exploring the delta between how low they can buy bulk DDR4 memory chips and DDR4's average spot market pricing. If their operational costs are lower than the difference, they can sell these used products at a price premium (compared to what they bought them for) that's still competitive with newly-manufactured DDR4 chips. And paying less so you can buy more is always an attractive business loop.
+You may like
+Memory shortage spurs smartphone makers to melt used memory off old devices, then re-solder it onto new products
+PC's with 64GB of RAM plummet 18% as memory prices soar
+RAM price tracking 2026
+Some questions about product longevity are warranted, but we'd expect a limited warranty to still be put in place for chips acquired this way. It's likely that we're dealing with a temporary business arrangement - the companies' profits will start to decline the moment the used DRAM prices market increases. But while it's impressive that companies are finding ways to lower the recycling costs of chips low enough that they can engage in this niche business model, it isn't an attractive prospect to buy a new PC or DDR4 stick that actually uses old re-reprogrammed flash that might be a bit dodgy.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+TOPICS
+Intel
+Science
+memory
+See all comments (1)
+Francisco Pires
+Social Links Navigation
+Freelance News Writer
+Francisco Pires is a freelance news writer for Tom's Hardware with a soft side for quantum computing.
+Read more
+DDR5
+Corsair accidentally sends customer $658 worth of RAM instead of $50 light enhancement kit
+DDR5
+Electronics hobbyist converts $120 DDR5 SODIMM kit into ‘$1000’ desktop kit to fight RAM crisis
+DDR5
+32GB of DDR5 6000 RAM now costs $450
+PC Components
+Grab 32 GB of RAM for just $209.99 thanks to the G.Skill Ripjaws V DDR4-3200 kit
+RAM
+PC's with 64GB of RAM plummet 18% as memory prices soar
+DDR4
+Best RAM for Gaming: DDR4, DDR5 Kits for 2026
+Latest in DDR4
+DDR4
+Tech enthusiast finds $12,000 stack of RAM in their garage
+DDR4
+MSI brings DDR4 back to gaming laptops amidst DRAM crisis
+DDR4
+Samsung to delay its planned DDR4 end-of-life due to signing a long-term 'non-cancellable, non-returnable' contract with key customer
+DDR4
+Newegg's Asus B550 motherboard and G.Skill Ripjaws DDR4 RAM bundle saves you $110
+DDR4
+DDR4 production is expected to continue until 2026
+DDR4
+DDR4 prices are now so high that vendors have decided to start making it again
+Latest in News
+GPUs
+Sapphire Japan warns that AMD Radeon graphics card prices will get another hike soon
+Artificial Intelligence
+Anthropic CEO Dario Amodei says the risk of human extinction from AI is actually ‘much lower’ than 10%, but warns AI is still unpredictable
+DDR5
+Corsair accidentally sends customer $658 worth of RAM instead of $50 light enhancement kit
+GPUs
+Open-source project splits one GeForce RTX 3090 between four virtual machines without Nvidia’s vGPU license
+GPUs
+Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC
+Storage
+Solidigm packs 2.5 Tb into 240-layer PLC 3D NAND for hyperscale SSDs
+1 Comment
+Comment from the forums
+Sluggotg
+Going Cheap with your RAM is never a good idea. Name Brands from reputable Vendors is by far the best way to go. Counterfeit RAM modules have certainly been sold before, but this seems like a much larger scale operation. This is just like the old Mining Video Cards being cleaned up and resold as new.
+If they sold them as "Recycled", no problem.
+Reply
+View All 1 Comment
+Tom's Hardware is part of Future US Inc, an international media group and leading digital publisher.
+Visit our corporate site
+.
+Add as a preferred source on Google
+Terms and conditions
+Contact Future's experts
+Privacy policy
+Cookies policy
+Accessibility Statement
+Advertise with us
+About us
+Coupons
+Careers
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036.
