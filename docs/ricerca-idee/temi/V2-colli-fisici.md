@@ -2,6 +2,14 @@
 
 Data: 14/12/2026. Ricercatore: Claude (subagente). Ruolo: prima avvocato del diavolo, poi difensore.
 
+**Aggiornata il 14/12/2026 dopo la revisione esterna** (`revisione-V-giro1.md`; risposta punto per punto in
+`risposta-revisione-V-giro1.md`). Cambiano nell'idea 1: valore separato in "arriva firmando il GTO" e "dipende dal
+nostro software"; hub d'esempio rifatto con i dati medi delle fonti; mercato degli studi rifatto dal fondo di 9,6 M€;
+concorrenti aggiunti; esito da "candidato forte" a "debole, regge con condizioni" (dati e calcolo nella sezione (3)).
+Nuovi calcoli: `calcoli/V2_correzioni.py` (`.out`), secondo modo `calcoli/V2_correzioni.awk` (`_awk.out`). Fonti
+nuove o usate per la prima volta: R5001, R5007, R5008, R5011, R5013, R6001, R6004, R6005 (scaricate in altri giri o
+dal revisore), V4003 e V4004 (provincia Noord-Brabant, scaricate ora).
+
 ## Pagine lette
 
 **ID letti per intero (37):** V2002, V2003, V2004, V2005, V2007, V2008, V2009, V2010, V2011, V2012, V2013, V2014, V2016, V2017, V2018, V2019, V2020, V2021, V2022, V2023, V2024, V2025, V2027, V2028, V2029, V2030, V2031, V2032, V2033, V2034, V2035, V2036, V2037, V2038, V2039, V2040, V2042.

@@ -262,7 +262,8 @@ incassato.
 4. **Mercato grande: sì.**
    - Dovuto e non pagato: circa **1,95 miliardi di euro l'anno** (100% delle domande: 4.362 milioni; scenario
      attuale: 2.410 milioni) [fonte: V1005; calcolo B1]. Il secondo metodo, per passeggero, dà 1,96 miliardi
-     [calcolo B1bis].
+     [calcolo B1bis]. È una previsione fatta col tasso di richiesta 2018 (38%); con il 45-50% stimato oggi dalla
+     stessa fonte il non pagato è minore [fonte: V1005 r.72, r.222]. Il verdetto (scartato) non cambia.
    - Le domande sono 2,5-3,5 milioni l'anno. Le commissioni vanno dal 20% al 35%, più il 10-15% se si va in causa
      [fonte: V1027].
    - **Non verificato:** quanta parte dei soldi riguarda viaggi di lavoro.
@@ -414,5 +415,11 @@ i reclami per pacchi persi o danneggiati. Clienti: e-commerce europei. Pagamento
 - Dove è finita la soglia dei 3.000 euro del processo tributario dopo il 2026.
 - Il "miliardo" di Opereit e i "2.000 miliardi" di Rivvun: numeri dei venditori.
 - Differenze tra metodi:
-  - A1: 3,28 miliardi contro 3,12 (+5%), perché il secondo metodo usa la quota degli agenti, arrotondata;
-  - B1: 1,95 miliardi contro 1,96, per arrotondamento dei valori per passeggero.
+  - A1 (vecchio): 3,28 miliardi contro 3,12 (+5%). Il secondo metodo (A1bis) mescola la quota degli agenti sul
+    totale **EU-28** (2,3%, V1006 r.4889) con il numero **EU-26** (4,5%, r.7449): basi diverse, controllo debole.
+    Superato da V1_correzioni (trattato 4,49 mld; per esito 4,71 mld);
+  - B1: 1,95 miliardi contro 1,96, per arrotondamento dei valori per passeggero;
+  - V1_correzioni C: pareggio 54,5 € (Python) contro 55 € (awk, ricerca a euro interi).
+- Il costo delle risposte alle richieste di informazioni (10-40 €) e il valore medio delle domande sotto 1.000 €
+  (300-500 €): ipotesi mie, non verificate.
+- Se Taxually offre un servizio di rimborso IVA UE e a che prezzo; cosa fa "eezi" di VAT IT.

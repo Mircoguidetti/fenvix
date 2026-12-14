@@ -1,0 +1,176 @@
+URL: https://www.govinfo.gov/content/pkg/FR-2020-10-30/pdf/2020-24069.pdf
+Scaricata: 2026-12-14 02:30 UTC
+HTTP: 200 application/pdf 
+---
+                                                                          Federal Register / Vol. 85, No. 211 / Friday, October 30, 2020 / Notices                                          68905
+
+                                              Estimated Time per Response: 15                       following information collection request              suggestions to enhance the quality,
+                                            minutes.                                                to the Office of Management and Budget                utility, and clarity of the information to
+                                              Estimated Total Annual Burden                         (OMB) for review and approval in                      be collected; and (4) suggestions to
+                                            Hours: 1,260.                                           accordance with the Paperwork                         minimize the burden of the collection of
+                                              Type of Collection: Electronic Air                    Reduction Act of 1995 (PRA). The                      information on those who are to
+                                            Export Manifest.                                        information collection is published in                respond, including through the use of
+                                              Estimated Number of Respondents:                      the Federal Register to obtain comments               appropriate automated, electronic,
+                                            260.                                                    from the public and affected agencies.                mechanical, or other technological
+                                              Estimated Number of Annual                            Comments are encouraged and must be                   collection techniques or other forms of
+                                            Responses per Respondent: 5,640.                        submitted no later than December 29,                  information technology, e.g., permitting
+                                              Estimated Number of Total Annual                      2020 to be assured of consideration.                  electronic submission of responses. The
+                                            Responses: 1,466,400.                                   ADDRESSES: Written comments and/or                    comments that are submitted will be
+                                              Estimated Time per Response: 5                        suggestions regarding the item(s)                     summarized and included in the request
+                                            minutes.                                                contained in this notice must include                 for approval. All comments will become
+                                              Estimated Total Annual Burden                         the OMB Control Number 1651–0075 in                   a matter of public record.
+                                            Hours: 121,711.                                         the subject line and the agency name.                 Overview of This Information
+                                              Type of Collection: Electronic Ocean                  To avoid duplicate submissions, please                Collection
+                                            Export Manifest.                                        use only one of the following methods
+                                              Estimated Number of Respondents:                      to submit comments:                                      Title: Drawback Process Regulations.
+                                            500.                                                       (1) Email. Submit comments to: CBP_                   OMB Number: 1651–0075.
+                                              Estimated Number of Annual                            PRA@cbp.dhs.gov.
+                                            Responses per Respondent: 400.                             (2) Mail. Submit written comments to                  Form number: CBP Form 7553.
+                                              Estimated Number of Total Annual                      CBP Paperwork Reduction Act Officer,                     Current Actions: This submission is
+                                            Responses: 200,000.                                     U.S. Customs and Border Protection,                   being made to extend the expiration
+                                              Estimated Time per Response: 1.5                      Office of Trade, Regulations and                      date with no change to the burden
+                                            minutes.                                                Rulings, Economic Impact Analysis                     hours.
+                                              Estimated Total Annual Burden                         Branch, 90 K Street NE, 10th Floor,                      Type of Review: Extension (with
+                                            Hours: 5,000.                                           Washington, DC 20229–1177.                            change).
+                                              Type of Collection: Electronic Rail                   FOR FURTHER INFORMATION CONTACT:
+                                                                                                    Requests for additional PRA information                  Affected Public: Businesses.
+                                            Export Manifest.
+                                              Estimated Number of Respondents:                      should be directed to Seth Renkema,                      Abstract: The collections of
+                                            50.                                                     Chief, Economic Impact Analysis                       information related to the drawback
+                                              Estimated Number of Annual                            Branch, U.S. Customs and Border                       process are required as per 19 CFR part
+                                            Responses per Respondent: 300.                          Protection, Office of Trade, Regulations              190 (Modernized Drawback), which
+                                              Estimated Number of Total Annual                      and Rulings, 90 K Street NE, 10th Floor,              provides for refunds of duties, taxes,
+                                            Responses: 15,000.                                      Washington, DC 20229–1177,                            and fees for certain merchandise that is
+                                              Estimated Time per Response: 10                       Telephone number 202–325–0056 or via                  imported into the United States where
+                                            minutes.                                                email CBP_PRA@cbp.dhs.gov. Please                     there is a subsequent related exportation
+                                              Estimated Total Annual Burden                         note that the contact information                     or destruction. All claims for drawback,
+                                            Hours: 2,490.                                           provided here is solely for questions                 sometimes referred to as TFTEA-
+                                                                                                    regarding this notice. Individuals                    Drawback, must be filed electronically
+                                              Dated: October 27, 2020.                                                                                    in the Automated Commercial
+                                                                                                    seeking information about other CBP
+                                            Seth D. Renkema,                                                                                              Environment (ACE), in accordance with
+                                                                                                    programs should contact the CBP
+                                            Branch Chief, Economic Impact Analysis                  National Customer Service Center at                   the Trade Facilitation Trade
+                                            Branch, U.S. Customs and Border Protection.                                                                   Enforcement Act of 2015 (TFTEA) (Pub.
+                                                                                                    877–227–5511, (TTY) 1–800–877–8339,
+                                            [FR Doc. 2020–24111 Filed 10–29–20; 8:45 am]            or CBP website at https://www.cbp.                    L. 114–125, 130 Stat. 122), and in
+                                            BILLING CODE 9111–14–P                                  gov/.                                                 compliance with the regulations in part
+                                                                                                    SUPPLEMENTARY INFORMATION: CBP                        190, 181 (NAFTA Drawback) and 182
+                                                                                                    invites the general public and other                  (USMCA Drawback). Specific
+                                            DEPARTMENT OF HOMELAND                                                                                        information on completing a claim is
+                                                                                                    Federal agencies to comment on the
+                                            SECURITY                                                                                                      available in the drawback CBP and
+                                                                                                    proposed and/or continuing information
+                                                                                                    collections pursuant to the Paperwork                 Trade Automated Interface Requirement
+                                            U.S. Customs and Border Protection
+                                                                                                    Reduction Act of 1995 (44 U.S.C. 3501                 (CATAIR) document at: https://
+                                            [1651–0075]                                             et seq.). This process is conducted in                www.cbp.gov/document/guidance/ace-
+                                                                                                    accordance with 5 CFR 1320.8. Written                 drawback-catair-guidelines.
+                                            Agency Information Collection
+                                                                                                    comments and suggestions from the                        CBP Form 7553, Notice of Intent to
+                                            Activities: Drawback Process
+                                                                                                    public and affected agencies should                   Export, Destroy or Return Merchandise
+                                            Regulations
+                                                                                                    address one or more of the following                  for Purposes of Drawback (NOI),
+                                            AGENCY: U.S. Customs and Border                         four points: (1) Whether the proposed                 documents both the exportation and
+                                            Protection (CBP), Department of                         collection of information is necessary                destruction of merchandise eligible for
+                                            Homeland Security.                                      for the proper performance of the                     drawback. The NOI is the official
+                                            ACTION: 60-Day notice and request for                   functions of the agency, including                    notification to CBP that an exportation
+jbell on DSKJLSW7X2PROD with NOTICES
+
+
+
+
+                                            comments; Extension of an existing                      whether the information will have                     or destruction will occur for drawback
+                                            collection of information.                              practical utility; (2) the accuracy of the            eligible merchandise. The CBP Form
+                                                                                                    agency’s estimate of the burden of the                7553 has been updated to comply with
+                                            SUMMARY: The Department of Homeland                     proposed collection of information,                   TFTEA-Drawback requirements and is
+                                            Security, U.S. Customs and Border                       including the validity of the                         accessible at http://www.cbp.gov/
+                                            Protection will be submitting the                       methodology and assumptions used; (3)                 newsroom/publications/forms.
+
+
+                                       VerDate Sep<11>2014   21:10 Oct 29, 2020   Jkt 253001   PO 00000   Frm 00073   Fmt 4703   Sfmt 4703   E:\FR\FM\30OCN1.SGM   30OCN1
+                                            68906                         Federal Register / Vol. 85, No. 211 / Friday, October 30, 2020 / Notices
+
+                                            Relevant Regulations and Statutes                       comply with TFTEA-Drawback. CBP                       PRAMain. Find this particular
+                                            Title 19, part 190—https://ecfr.io/Title-               form 7552, Certificates of Delivery and               information collection by selecting
+                                              19/Part-190                                           Certificates of Manufacturing & Delivery              ‘‘Currently under 30-day Review—Open
+                                            19 U.S.C. 1313—https://                                 will no longer be requested or accepted               for Public Comments’’ or by using the
+                                              www.govinfo.gov/content/pkg/                          to demonstrate the transfer of                        search function.
+                                              USCODE-2011-title19/pdf/USCODE-                       merchandise. Sections 190.10 and
+                                                                                                                                                          FOR FURTHER INFORMATION CONTACT:
+                                              2011-title19-chap4-subtitleII-partI-                  190.24 require that any transfers of
+                                                                                                    merchandise must be evidenced by                      Requests for additional PRA information
+                                              sec1313.pdf                                                                                                 should be directed to Seth Renkema,
+                                                                                                    business records, as defined in section
+                                               19 U.S.C. 1313 authorizes the                        190.2.                                                Chief, Economic Impact Analysis
+                                            information collected on the CBP form                     Type of Information Collection: CBP                 Branch, U.S. Customs and Border
+                                            7553 as well as in the ACE system for                   Form 7553 Notice of Intent to Export/                 Protection, Office of Trade, Regulations
+                                            the electronic drawback claim.                          Destroy Merchandise.                                  and Rulings, 90 K Street NE, 10th Floor,
+                                               The New Data Elements in ACE for                       Estimated Number of Respondents:                    Washington, DC 20229–1177,
+                                            Drawback include the following:                         3,066.                                                Telephone number 202–325–0056 or via
+                                            1. Substituted Value per Unit                             Estimated Number of Annual                          email CBP_PRA@cbp.dhs.gov. Please
+                                            2. Entry Summary Line Item Number                       Responses per Respondent: 20.                         note that the contact information
+                                            3. Bill of Materials/Formula                              Estimated Number of Total Annual                    provided here is solely for questions
+                                            4. Certificate of Delivery/Drawback                     Responses: 66,772.                                    regarding this notice. Individuals
+                                                 Eligibility Indicator                                Estimated Time per Response: 33                     seeking information about other CBP
+                                            5. Import Tracing Identification Number                 minutes (.55 hours).                                  programs should contact the CBP
+                                                 (ITIN)                                               Estimated Total Annual Burden                       National Customer Service Center at
+                                            6. Manufacture Tracing Identification                   Hours: 38,582.                                        877–227–5511, (TTY) 1–800–877–8339,
+                                                 Number (MTIN)                                                                                            or CBP website at https://www.cbp.
+                                            7. Certification for Valuation of                         Dated: October 27, 2020.
+                                                                                                    Seth D. Renkema,
+                                                                                                                                                          gov/.
+                                                 Destroyed Merchandise
+                                            8. Substituted Unused Wine                              Branch Chief, Economic Impact Analysis                SUPPLEMENTARY INFORMATION: CBP
+                                                 Certification                                      Branch, U.S. Customs and Border Protection.           invites the general public and other
+                                            9. Certification of Eligibility for AP and/             [FR Doc. 2020–24069 Filed 10–29–20; 8:45 am]          Federal agencies to comment on the
+                                                 or WPN Privilege(s)                                BILLING CODE 9111–14–P                                proposed and/or continuing information
+                                            10. Identification of Accounting                                                                              collections pursuant to the Paperwork
+                                                 Methodology                                                                                              Reduction Act of 1995 (44 U.S.C. 3501
+                                            11. Indicator for Notice of Intent to                   DEPARTMENT OF HOMELAND                                et seq.). This proposed information
+                                                 Export or Destroy                                  SECURITY                                              collection was previously published in
+                                            12. Indicator for Waiver of Drawback                                                                          the Federal Register (Volume 85 FR
+                                                 Claim Rights                                       U.S. Customs and Border Protection                    Page 50830) on August 18, 2020,
+                                               New data elements added to the CBP                   [1651–0013]                                           allowing for a 60-day comment period.
+                                            Form 7553:                                                                                                    This notice allows for an additional 30
+                                            1. Continuation sheet (#15–19)                          Agency Information Collection                         days for public comments. This process
+                                            2. Line item number added (#15)                         Activities: Entry and Manifest of                     is conducted in accordance with 5 CFR
+                                            3. Rejected merchandise box added                       Merchandise Free of Duty, Carrier’s                   1320.8. Written comments and
+                                                 (#20)                                              Certificate of Release                                suggestions from the public and affected
+                                            4. Instructions were edited to comply                   AGENCY: U.S. Customs and Border                       agencies should address one or more of
+                                                 with TFTEA-Drawback                                Protection (CBP), Department of                       the following four points: (1) Whether
+                                                 requirements                                       Homeland Security.                                    the proposed collection of information
+                                               This collection of information applies               ACTION: 30-Day notice and request for
+                                                                                                                                                          is necessary for the proper performance
+                                            to the individuals and companies in the                 comments; extension of an existing                    of the functions of the agency, including
+                                            trade community who are and are not                     collection of information.                            whether the information will have
+                                            familiar with drawback, importing and                                                                         practical utility; (2) the accuracy of the
+                                            exporting procedures, and with the CBP                  SUMMARY: The Department of Homeland                   agency’s estimate of the burden of the
+                                            regulations.                                            Security, U.S. Customs and Border                     proposed collection of information,
+                                               Please note that CBP Forms 7551 and                  Protection will be submitting the                     including the validity of the
+                                            7552 are both abolished. From February                  following information collection request              methodology and assumptions used; (3)
+                                            24, 2019, onward, TFTEA-Drawback, as                    to the Office of Management and Budget                suggestions to enhance the quality,
+                                            provided for in part 190, is the only                   (OMB) for review and approval in                      utility, and clarity of the information to
+                                            legal framework for filing drawback                     accordance with the Paperwork                         be collected; and (4) suggestions to
+                                            claims. No new drawback claims may be                   Reduction Act of 1995 (PRA). The                      minimize the burden of the collection of
+                                            filed under the paper-based processes                   information collection is published in                information on those who are to
+                                            previously provided for in part 191                     the Federal Register to obtain comments               respond, including through the use of
+                                            (Drawback). Sections 190.51, 190.52,                    from the public and affected agencies.                appropriate automated, electronic,
+                                            and 190.53 provide the requirements to                  Comments are encouraged and must be                   mechanical, or other technological
+                                            submit a drawback claim electronically.                 submitted (no later than November 30,                 collection techniques or other forms of
+jbell on DSKJLSW7X2PROD with NOTICES
+
+
+
+
+                                            The provisions of part 190 are similar to               2020) to be assured of consideration.                 information technology, e.g., permitting
+                                            the provisions in part 191, except where                ADDRESSES: Written comments and                       electronic submission of responses. The
+                                            necessary to outline all the data                       recommendations for the proposed                      comments that are submitted will be
+                                            elements for a complete claim                           information collection should be sent                 summarized and included in the request
+                                            (previously contained in CBP form                       within 30 days of publication of this                 for approval. All comments will become
+                                            7551) and modify those requirements to                  notice to www.reginfo.gov/public/do/                  a matter of public record.
+
+
+                                       VerDate Sep<11>2014   21:10 Oct 29, 2020   Jkt 253001   PO 00000   Frm 00074   Fmt 4703   Sfmt 4703   E:\FR\FM\30OCN1.SGM   30OCN1
+
