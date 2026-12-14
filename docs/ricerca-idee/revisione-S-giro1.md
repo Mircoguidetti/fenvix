@@ -133,7 +133,7 @@ Legenda severità: **critico** = ribalta un verdetto; **alto** = un pilastro del
   La sostanza ("il risparmio sul costo non conta") regge; la frase com'è scritta è falsa.
 
 ### S2-2 (ALTO) Il costo RDMA contraddice la condizione 1 del verdetto
-- **Scheda:** r.141 e r.152 caricano 970 $ di scheda+switch per macchina (Hydra, S2002 r.1286-1288 nel file S1005,
+- **Scheda:** r.141 e r.152 caricano 970 $ di scheda+switch per macchina (Hydra, S2002 r.1286-1288,
   confermato). Ma la condizione 1 del verdetto (r.188) è "Il cliente ha **già** schede RDMA".
 - **Problema:** se le schede ci sono già, il loro costo è già pagato come la RAM ferma: il costo RDMA+EC è circa 0,
   cioè meno dell'NVMe. Con le condizioni del verdetto, il conto dà l'opposto della frase "non più economico".
@@ -298,10 +298,9 @@ difenderlo (S1).
 
 ## 7. Verdetto finale
 
-**NON PULITO.** Rilievi: 0 critici, 6 alti (S3-1, S3-2, S2-1, S2-2, S2-3, e la contraddizione sulla latenza TCP
-condivisa da S2/S3 conta una volta sola: quindi 5 alti distinti), 13 medi, 3 gruppi di bassi.
-Conteggio preciso: alti S3-1, S3-2, S2-1, S2-2, S2-3 = 5; medi S3-3, S3-4, S3-5, S3-6, S3-7, S3-8, S2-4, S2-5,
-S1-1, S1-2, S1-3, S1-4, S1-5 = 13; bassi S3-9, S2-6, S1-6.
+**NON PULITO.** Rilievi: 0 critici; 5 alti (S3-1, S3-2, S2-1, S2-2, S2-3; S3-2 e S2-3 sono le due facce della
+stessa contraddizione sulla latenza TCP); 13 medi (S3-3, S3-4, S3-5, S3-6, S3-7, S3-8, S2-4, S2-5, S1-1, S1-2,
+S1-3, S1-4, S1-5); 3 gruppi di bassi (S3-9, S2-6, S1-6).
 
 File nuovi scaricati per questa revisione (in `docs/ricerca-idee/fonti/`): R1001-nova-2023-1-relnotes,
 R1005-lwn-swap-tiers, R1006-lwn-swap-ops (letti); R1002-kove-home, R1003-kove-sdm, R1004-memverge-home,

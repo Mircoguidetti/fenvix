@@ -1,0 +1,311 @@
+URL: https://redresscompliance.com/sap-hana-database-licensing-explained-runtime-vs-full-use-and-costs
+Scaricata: 2026-12-14 01:34 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+SAP Pricing 2027: Cost per FUE and What Buyers Pay
+Home
+/
+SAP
+/
+Insights
+/
+SAP Pricing
+SAP pricing.
+The count decides the bill before the rate does.
+What RISE with SAP costs per FUE, how the user count is built, discount bands by deal size, what support adds, and what first quotes leave out.
+By
+Fredrik Filipsson
+, Co Founder
+Published
+December 2026
+· 6 minute read
+Copy link
+Benchmark my SAP deal
+→
+See where the quote sits before you reply. Free, under NDA.
+Short answer · updated December 2026
+SAP publishes no price list for S/4HANA. The price is built from a user count, a set of modules and a rate, and the first two are easier to change than the third.
+On this page
+How is SAP priced?
+What does RISE with SAP cost per FUE?
+How much does the user count change the bill?
+What do buyers pay against list?
+What does SAP support add?
+What is missing from the first quote?
+What to do next
+Frequently asked questions
+Key takeaways
+Copy for email or Teams
+RISE opens near $120.
+Per FUE per month at 1,000 FUEs. Strong outcomes land near $80.
+The count is inflated.
+First quotes ran 18 to 30 percent above a usage based count.
+Size sets the discount.
+RISE clears 10 to 20 percent under $1 million a year and 40 to 50 above $10 million.
+Support is 22 percent.
+Of net license value, and the rate rarely moves.
+Year three costs more.
+Run rate came in 20 to 35 percent above year one when credits expired.
+Documents are extra.
+Digital access was missing from 7 of 10 first drafts.
+How is SAP priced?
+In layers, and without a public price list. The user count comes first, then the modules and the database, then a charge for documents that other systems create. The rate SAP leads with is applied to that stack, so the stack decides more than the rate.
+Cloud, including RISE.
+Users are counted in Full Use Equivalents and paid as a subscription.
+On premises.
+S/4HANA is sold as named user types, with annual support on top.
+Database.
+The HANA runtime database is priced at 15 percent of the SAP application value.
+What does RISE with SAP cost per FUE?
+RISE opens near $120 per FUE per month at 1,000 FUEs. Strong outcomes land near $80, and deals above 5,000 FUEs reach about $60.
+RISE with SAP, per FUE per month
+Where the price opens and where it lands
+Opening quote
+At 1,000 FUEs
+$120
+Strong outcome
+At 1,000 FUEs
+$80
+Large deals
+Above 5,000 FUEs
+$60
+From our S/4HANA pricing reviews. First quote to signed deal moved 25 to 40 percent once the buyer controlled the user count.
+What is an FUE?
+A weighted user. SAP counts one advanced user as one FUE, five core users as one FUE and 30 self service users as one FUE. Each developer counts as two. How your people are classified decides how many FUEs you buy.
+FUE weights in RISE with SAP
+User type
+Users per FUE
+What it covers
+Advanced use
+1
+Broad create, change and configuration rights
+Core use
+5
+Operational transactions within a defined scope
+Self service use
+30
+Own data, requests, approvals and simple reporting
+Developer access
+Each counts as 2 FUE
+Development and technical access
+How much does the user count change the bill?
+By about a fifth, in the reviews we ran. FUE counts in SAP's first quote came in 18 to 30 percent above a clean count built from real transaction use.
+2,000 people who need access, counted two ways
+Same people, 136 fewer FUEs
+SAP's first quote
+From assigned roles
+604 FUE
+Usage based count
+From 12 months of use
+468 FUE
+Illustrative. Nobody loses access. 120 people move from advanced to core, and 240 from core to self service.
+At an illustrative $1,500 per FUE per year, 136 FUEs is $204,000 a year and $1,020,000 over five years. That saving is settled before the rate is discussed, and SAP cannot easily argue with your own usage data.
+What do buyers pay against list?
+It depends on annual contract value more than on anything said at the table. Perpetual discounts run from 20 to 28 percent on small deals to 45 to 55 percent on the largest. RISE runs 10 to 20 points lower at every step.
+SAP discount bands by annual contract value
+Annual contract value
+Perpetual
+RISE subscription
+Typical cycle
+Under $1M
+20 to 28 percent
+10 to 20 percent
+4 to 8 weeks
+$1M to $5M
+28 to 38 percent
+20 to 32 percent
+6 to 10 weeks
+$5M to $10M
+38 to 48 percent
+30 to 40 percent
+8 to 14 weeks
+Above $10M
+45 to 55 percent
+40 to 50 percent
+4 to 6 months
+Where does your quote sit
+against these numbers?
+Benchmark my SAP deal
+→
+RISE subscription discount, by annual contract value
+RISE discounts by deal size
+Under $1M
+10 to 20%
+$1M to $5M
+20 to 32%
+$5M to $10M
+30 to 40%
+Above $10M
+40 to 50%
+0%
+20%
+40%
+60%
+From our SAP engagements, 2024 to 2026. Perpetual and subscription bands are measured against different lists.
+What does the top band cost in time?
+Four to six months of negotiation, against six to ten weeks for a deal in the $1 million to $5 million range. The deepest discounts need executive approval inside SAP, so the calendar has to allow for it.
+Go deeper
+White paper
+SAP RISE Negotiation Guide
+Migrate, go hybrid or stay: the decision map and the levers that lower each path.
+→
+What does SAP support add?
+On premises, Enterprise Support is 22 percent of net license value a year. Standard Support is about 18 percent, or 19 on newer contracts. SAP rarely moves the rate, so the saving is in the base it is applied to.
+$20 million of net license value, annual support
+Cut the base, not the rate
+Today
+22 percent
+$4.40M
+One point off
+Rarely granted
+$4.20M
+Unused scope removed
+15 percent of value
+$3.74M
+Illustrative. Removing unused licenses before renewal cut the support base by 10 to 25 percent in our negotiations.
+Does support go up each year?
+Yes. SAP adjusts fees on existing support agreements each January 1. For 2026 the increase follows local consumer prices, capped at 5.0 percent.
+What is missing from the first quote?
+Usually three things, and each one arrives later as a cost.
+The document charge.
+Digital access was a placeholder or absent in 7 of 10 first drafts.
+The steady state.
+The year three run rate came in 20 to 35 percent above year one once credits expired.
+Infrastructure margin.
+Hyperscaler infrastructure inside RISE carried a 35 to 60 percent markup, worth 4 to 7 percent of the contract.
+Where the common advice on SAP pricing is wrong
+The common advice is to benchmark the discount percentage. We disagree. SAP sets the list and the count, so a percentage compares one SAP number with another. Benchmark the net price per FUE and the size of the count.
+A buyer at $80 per FUE on 604 FUEs pays more than one at $95 on 468.
+The SAP negotiation series
+SAP negotiation
+: The spend tier sets the band
+SAP renewal negotiation
+: A twelve month runway
+SAP price increases
+: Support uplift and escalators
+How SAP approves discounts
+: Thresholds and the deal desk
+SAP discount benchmarks
+: Bands by annual contract value
+RISE with SAP negotiation
+: Credits, bridge and discount
+Holding an SAP quote or renewal? Our
+SAP negotiation services
+team works only for buyers, for a fixed fee, or 25% of what we save you; no saving, no fee.
+What to do next
+This month.
+Pull twelve months of transaction use for every SAP user.
+This month.
+Classify each user as advanced, core or self service from that use.
+Before any quote.
+Send SAP your own FUE count, in writing.
+At the first quote.
+Divide the total by the FUE count and compare the net rate.
+At the first quote.
+Ask for the document charge and the year three run rate.
+Before signature.
+Model every year of the term with credits and uplifts in their year.
+Is your SAP quote at market?
+Six short fields: vendor, renewal month, spend band, work email, name and company.
+Benchmark my quote
+→
+Frequently asked questions
+How much does SAP S/4HANA cost?
+SAP publishes no price list. RISE with SAP opens near $120 per FUE per month at 1,000 FUEs, strong outcomes land near $80, and deals above 5,000 FUEs reach about $60.
+What is an SAP FUE?
+A Full Use Equivalent is a weighted user. One advanced user is one FUE, five core users are one FUE and 30 self service users are one FUE. Each developer counts as two FUEs.
+What discount do buyers get on RISE with SAP?
+RISE discounts run 10 to 20 percent below $1 million of annual contract value, 20 to 32 percent at $1 million to $5 million, 30 to 40 percent at $5 million to $10 million and 40 to 50 percent above $10 million.
+How much is SAP Enterprise Support?
+Enterprise Support is 22 percent of net license value a year. Standard Support is about 18 percent, or 19 percent on newer contracts. Fees are adjusted each January 1.
+Why is our SAP FUE count higher than expected?
+First quotes are usually built from assigned roles. In our reviews they ran 18 to 30 percent above a count built from twelve months of real transaction use.
+What is SAP digital access?
+It is a charge for documents that systems other than SAP create in S/4HANA. It was a placeholder or missing in 7 of 10 first drafts we reviewed, so ask for it early.
+Does RISE with SAP get more expensive after year one?
+Often. In our reviews the year three run rate came in 20 to 35 percent above year one once credits expired, so model every year of the term.
+Not answered here?
+Ask us a question →
+The SAP desk
+More like this, every two weeks.
+What changed in SAP pricing and terms, and what buyers signed. Written by the people who negotiate it.
+Work email
+Join the desk
+→
+Website
+Every two weeks. One click to leave.
+SAP renewal ahead?
+See where the quote sits before you reply. Free, under NDA.
+Get a free benchmark
+Or book a call →
+Rather talk it through?
+A short call with a Redress negotiator about your SAP renewal.
+Book a call
+Share this article
+Copy link
+Read next
+Where to go
+from here.
+SAP
+20
+to
+55%
+Read next
+Article · 31 minute read
+SAP discount benchmarks
+Perpetual and RISE discount bands by annual contract value, from 2024 to 2026 engagements.
+→
+Hub
+SAP
+Explore
+Redress
+SAP negotiation services
+Buyer side negotiators run the deal with you, for a fixed fee or 25% of what we save.
+→
+Benchmark
+All vendors
+Read next
+Article · 12 minute read
+State of Enterprise Software Discounts 2027
+800 contracts show how far achieved discounts have fallen since 2019, vendor by vendor.
+→
+Or browse
+all SAP articles
+,
+white papers
+,
+case studies
+and
+films
+.
+Free SAP benchmark
+Negotiate first. Call us when
+the offer stops moving.
+You decide when we start. If SAP's offer is already at market, we tell you to sign it.
+Benchmark my SAP deal
+→
+Book a call
+→
+In minutes
+An AI price band
+Vera AI places your SAP price against the benchmark library.
+Within 24 business hours
+A human benchmark
+A Redress analyst checks the band against deals of your size and returns it.
+What it costs
+Nothing
+The benchmark is free. If we negotiate for you: a fixed fee, or 25% of the saving. No saving, no fee.
+4,000+
+vendors benchmarked
+500+
+negotiations a year
+USD 15B+
+client spend
+15%
+average saving
+SAP renewal?
+Free benchmark
+Read next
+SAP discount benchmarks
+Read
+→

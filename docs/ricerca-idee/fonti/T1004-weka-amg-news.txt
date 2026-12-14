@@ -1,0 +1,296 @@
+URL: https://www.weka.io/news/weka-breaks-the-ai-memory-barrier-with-augmented-memory-grid
+Scaricata: 2026-12-14 01:34 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Augmented Memory Grid slashes AI memory wall costs | WEKA
+Skip to content
+Products
+Solutions
+Customers
+Partners
+Company
+The Cache
+Resources
+Contact Us
+AI Maturity Score
+The Cache
+News
+WEKA Breaks The AI Memory Barrier With Augmented Memory Grid on NeuralMesh
+Summary
+Breakthrough Memory Extension Technology, Validated on Oracle Cloud Infrastructure, Democratizes Inference, Delivering 1000x More Memory and 20x Faster Time to First Token for NeuralMesh Customers
+ST. LOUIS, MO and CAMPBELL, CA., November 18, 2025
+From SC25:
+WEKA
+, the AI storage company, today announced the commercial availability of Augmented Memory Grid™ on
+NeuralMesh
+™, a revolutionary memory extension technology that solves the fundamental bottleneck throttling AI innovation: GPU memory. Validated on
+Oracle Cloud Infrastructure (OCI)
+and other leading AI cloud platforms, Augmented Memory Grid extends GPU memory capacity by 1000x, from gigabytes to petabytes, while reducing time-to-first-token by up to 20x. This breakthrough enables AI builders to streamline long-context reasoning and agentic AI workflows, dramatically improving the efficiency of inference workloads that have previously been challenging to scale.
+From Innovation to Production: Solving For The AI Memory Wall
+Since its introduction at NVIDIA GTC 2025, Augmented Memory Grid has been hardened, tested, and validated in leading production AI cloud environments, starting with OCI. The results have confirmed what early testing indicated: as AI systems evolve toward longer, more complex interactions—from coding copilots to research assistants and reasoning agents—memory has become the critical bottleneck limiting inference performance and economics.
+“We’re bringing to market a proven solution validated with Oracle Cloud Infrastructure and other leading AI infrastructure platforms,” said Liran Zvibel, co-founder and CEO at WEKA. “Scaling agentic AI isn’t just about raw compute—it’s about solving the memory wall with intelligent data pathways. Augmented Memory Grid enables customers to run more tokens per GPU, support more concurrent users, and unlock entirely new service models for long-context workloads. OCI’s bare metal infrastructure with high-performance RDMA networking and GPUDirect Storage capabilities makes it a unique platform for accelerating inference at scale.”
+Today’s inference systems face a fundamental constraint: GPU high-bandwidth memory (HBM) is extraordinarily fast but limited in capacity, while system DRAM offers more space but far less bandwidth. Once both tiers fill, key-value cache (KV cache) entries are evicted and GPUs are forced to recompute tokens they’ve already processed—wasting cycles, power, and time.
+WEKA’s Augmented Memory Grid breaks through the GPU memory wall by creating a high-speed bridge between GPU memory (typically HBM) and flash-based storage. It continuously streams key-value cache data between GPU memory and WEKA’s token warehouse, using RDMA and NVIDIA Magnum IO GPUDirect Storage to achieve memory speeds. This allows large language and agentic AI models to access far more context without having to recompute previously computed KV cache or previously generated tokens, dramatically improving efficiency and scalability.
+OCI-Tested Performance and Ecosystem Integration
+Independent testing, including validation on OCI, has confirmed:
+1000x more KV cache capacity
+while maintaining near-memory performance.
+20x faster time to first token
+when processing 128,000 tokens compared to recomputing the prefill phase.
+7.5M read IOPs
+and
+1.0M write IOPs
+in an eight-node cluster.
+For AI cloud providers, model providers, and enterprise AI builders, these performance gains fundamentally change inference economics. By eliminating redundant prefill operations and sustaining high cache hit rates, organizations can maximize tenant density, reduce idle GPU cycles, and dramatically improve ROI per kilowatt-hour. Model providers can now profitably serve long-context models, slashing input token costs and enabling entirely new business models around persistent, stateful AI sessions.
+The move to commercial availability reflects deep collaboration with leading AI infrastructure collaborators, including NVIDIA and Oracle. The solution integrates tightly with NVIDIA GPUDirect Storage,
+NVIDIA Dynamo
+, and
+NVIDIA NIXL
+, with WEKA having open-sourced a dedicated plugin for the NVIDIA Inference Transfer Library (NIXL). OCI’s bare-metal GPU compute with RDMA networking and NVIDIA GPUDirect Storage capabilities provides the high-performance foundation WEKA needs to deliver an Augmented Memory Grid without performance compromises in cloud-based AI deployments.
+“The economics of large-scale inference are a major consideration for enterprises,” said Nathan Thomas, vice president, multicloud, Oracle Cloud Infrastructure. WEKA’s Augmented Memory Grid directly confronts this challenge. “The 20x improvement in time-to-first-token we observed in joint testing on OCI isn’t just a performance metric; it fundamentally reshapes the cost structure of running AI workloads. For our customers, this makes deploying the next generation of AI easier and cheaper.”
+Commercial Availability
+Augmented Memory Grid is now included as a feature for NeuralMesh deployments and on the Oracle Cloud Marketplace, with support for additional cloud platforms coming soon.
+Organizations interested in deploying Augmented Memory Grid should visit WEKA’s
+Augmented Memory Grid page
+to learn more about the solution and the qualification criteria.
+About WEKA
+WEKA is the AI data and memory infrastructure company transforming the economics of agentic AI. The WEKA® NeuralMesh™ platform unifies high-performance data storage with extended GPU memory, giving enterprises, AI cloud providers, and AI builders a single foundation for training, inference, and agentic workloads. With Augmented Memory Grid™, NeuralMesh extends GPU memory capacity by 1000x, accelerates time to first token by up to 20x, and serves 10x more concurrent users from the same GPU footprint, as proven in production benchmarks. WEKA helps organizations worldwide scale AI faster, get more from every GPU, and lower the cost of every token served. Learn more at
+www.weka.io
+or connect with us on
+LinkedIn
+and
+X
+.
+WEKA and the WEKA logo are registered trademarks, and WEKA NeuralMesh and Augmented Memory Grid are trademarks of WekaIO, Inc. Other trademarks mentioned herein are the property of their respective owners.
+Media Contact:
+WEKA Communications
+pr@weka.io
+Did this page meet your expectations?
+What's Next
+WEKA and NVIDIA Expand Collaboration to Accelerate and Scale Enterprise Analytics for the AI Era
+Dec 1, 2026
+New Research Challenges GPU Utilization as Measure of Inference Infrastructure
+Nov 16, 2026
+WEKA Names Nic Morales as First Chief Customer Officer
+Nov 12, 2026
+Oasis Technologies Named WEKA Reseller in Israel
+Oct 26, 2026
+Scale Production AI Faster with NeuralMesh
+Your models aren't slow. Your data is.
+Fix AI bottlenecks with high-throughput infrastructure.
+Watch Product Tour
+Contact Sales
+Podcasts
+© 2026 WekaIO, Inc. All rights reserved.
+Products
+WEKA NeuralMesh
+WEKAPod
+NeuralMesh Object Store
+NeuralMesh Axon
+AI Data Platform
+Company
+Contact Us
+About Us
+Leadership
+Careers
+Newsroom
+Events
+Press Inquiries
+Customer Support
+Partners
+Find a Partner
+NVIDIA
+Partner Portal
+Features
+Augmented Memory Grid
+Multitenancy
+Data Reduction
+Replication
+Kubernetes Operator
+Observe
+Alloy Flash
+Data Catalog
+Resources
+Resource Library
+AI Infrastructure Learning Center
+Demos
+AI Maturity Score
+Product Tour
+The Inference Economics Scorecard
+From Inference to Agentic AI
+WEKA NeuralMesh Architecture White Paper
+Solutions
+Agentic AI
+AI Factories
+AI Inference
+AI Model Training
+AI Token Efficiency
+AI Cloud
+AI Data Center
+Hybrid Cloud
+Public Cloud
+The Cache
+Articles
+Newsroom
+Customer Stories
+Videos
+Podcasts
+Industries
+Architecture, Engineering & Construction
+Autonomous Vehicles
+Energy
+Financial Services
+Government Agencies
+Healthcare & Life Sciences
+Higher Education Research
+Manufacturing
+Media & Entertainment
+Semiconductor Fabrication
+Sovereign AI
+Telecommunications
+Legal
+Privacy Policy
+Cookies Settings
+Vulnerability Discovery Procedures
+Products
+WEKA NeuralMesh
+WEKAPod
+NeuralMesh Object Store
+NeuralMesh Axon
+AI Data Platform
+Features
+Augmented Memory Grid
+Multitenancy
+Data Reduction
+Replication
+Kubernetes Operator
+Observe
+Alloy Flash
+Data Catalog
+Solutions
+Agentic AI
+AI Factories
+AI Inference
+AI Model Training
+AI Token Efficiency
+AI Cloud
+AI Data Center
+Hybrid Cloud
+Public Cloud
+Industries
+Architecture, Engineering & Construction
+Autonomous Vehicles
+Energy
+Financial Services
+Government Agencies
+Healthcare & Life Sciences
+Higher Education Research
+Manufacturing
+Media & Entertainment
+Semiconductor Fabrication
+Sovereign AI
+Telecommunications
+Company
+Contact Us
+About Us
+Leadership
+Careers
+Newsroom
+Events
+Press Inquiries
+Customer Support
+Resources
+Resource Library
+AI Infrastructure Learning Center
+Demos
+AI Maturity Score
+Product Tour
+The Inference Economics Scorecard
+From Inference to Agentic AI
+WEKA NeuralMesh Architecture White Paper
+The Cache
+Articles
+Newsroom
+Customer Stories
+Videos
+Podcasts
+Legal
+Privacy Policy
+Cookies Settings
+Vulnerability Discovery Procedures
+Partners
+Find a Partner
+NVIDIA
+Partner Portal
+Podcasts
+Products
+WEKA NeuralMesh
+WEKAPod
+NeuralMesh Object Store
+NeuralMesh Axon
+AI Data Platform
+Solutions
+Agentic AI
+AI Factories
+AI Inference
+AI Model Training
+AI Token Efficiency
+AI Cloud
+AI Data Center
+Hybrid Cloud
+Public Cloud
+Company
+Contact Us
+About Us
+Leadership
+Careers
+Newsroom
+Events
+Press Inquiries
+Customer Support
+The Cache
+Articles
+Newsroom
+Customer Stories
+Videos
+Podcasts
+Partners
+Find a Partner
+NVIDIA
+Partner Portal
+Features
+Augmented Memory Grid
+Multitenancy
+Data Reduction
+Replication
+Kubernetes Operator
+Observe
+Alloy Flash
+Data Catalog
+Industries
+Architecture, Engineering & Construction
+Autonomous Vehicles
+Energy
+Financial Services
+Government Agencies
+Healthcare & Life Sciences
+Higher Education Research
+Manufacturing
+Media & Entertainment
+Semiconductor Fabrication
+Sovereign AI
+Telecommunications
+Resources
+Resource Library
+AI Infrastructure Learning Center
+Demos
+AI Maturity Score
+Product Tour
+The Inference Economics Scorecard
+From Inference to Agentic AI
+WEKA NeuralMesh Architecture White Paper
+Legal
+Privacy Policy
+Cookies Settings
+Vulnerability Discovery Procedures
+© 2026 WekaIO, Inc. All rights reserved.
