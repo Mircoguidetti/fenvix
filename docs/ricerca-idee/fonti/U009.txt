@@ -1,0 +1,1888 @@
+URL: https://arxiv.org/pdf/2606.07846
+Scaricata: 2026-12-14 12:21 UTC
+HTTP: 200 application/pdf 
+---
+                                          Cost-Aware Speculative Execution for LLM-Agent Workflows:
+                                                    An Integrated Five-Dimension Method
+
+                                                                                 Faisal Fareed, AWS
+
+                                                                                     June 5, 2026
+arXiv:2606.07846v1 [cs.DC] 5 Jun 2026
+
+
+
+
+                                        Abstract
+                                        LLM-agent workflows chain large-language-model calls and tool invocations, and they spend most of
+                                        their wall-clock time waiting on upstream operations before downstream ones can start. Speculative
+                                        execution can reclaim that idle time by launching a downstream operation with a predicted upstream
+                                        input, but in this setting each speculation costs real money (per-token API billing) and the success prob-
+                                        ability is hard to estimate and changes over time. This paper describes a method organized around five
+                                        design decisions: (D1) start a downstream operation before its upstream completes, (D2) price each
+                                        speculation in real dollars at separate input and output rates, (D3) expose a single operator dial for
+                                        latency versus cost, (D4) decide using an expected-value rule with a failure-weighted cost term and a
+                                        preference-adjusted threshold, and (D5) estimate the success probability with a Bayesian Beta-Binomial
+                                        posterior whose prior is keyed to a dependency-type taxonomy. Variants of these ideas appear in recent
+                                        work; the combination, with every decision logged in dollars, is what is new. The decision rule fires
+                                        only on edges that pass an admissibility precondition (the speculated downstream must be side-effect-
+                                        free, idempotent, or stageable behind a commit barrier), because a wrong speculation is rolled back
+                                        by re-execution, which refunds wasted tokens but cannot un-send an irreversible side effect. The pa-
+                                        per also specifies the runtime mechanics: a two-phase plan-plus-runtime decision model with bidirec-
+                                        tional override, and streaming re-estimation of the predicted input with mid-stream cancellation and
+                                        fractional-waste accounting. It gives a closed-form derivation that the decision rule self-limits as the
+                                        upstream branching factor grows. For deployment it specifies a five-stage calibration pipeline (offline
+                                        replay → shadow → canary with recovery of the implied dollar-value-of-latency → online calibration
+                                        → drift-triggered kill-switch) and a workload-fit rubric covering eight production archetypes. Contrast
+                                        tables against the four closest published systems, namely Dynamic Speculative Agent Planning (DSP),
+                                        Speculative Actions v2, Sherlock, and B-PASTE, show clear differentiators on every dimension. A syn-
+                                        thetic numerical validation suite (Appendix D) confirms, at the canonical AutoReply parameters, that
+                                        the speculate-or-wait boundary matches the closed-form critical branching factor, that the expected
+                                        value crosses zero at the predicted success-probability threshold, that the Beta-Binomial posterior re-
+                                        covers the true success rate from a uniform prior, that streaming cancellation reduces per-failure waste
+                                        as predicted, and that the implied-value audit catches the divergent operating point used as the running
+                                        example.
+                                        Keywords: speculative execution, LLM agents, agent workflows, cost-aware scheduling, Bayesian in-
+                                        ference, dependency types, multi-agent orchestration.
+
+
+
+
+                                                                                            1
+1. Introduction
+1.1 Setting
+An LLM-agent workflow is a chain of steps in which each step feeds the next — formally, a directed
+acyclic graph (DAG) of operations. Each step (vertex) is an LLM call or a tool invocation, and each
+dependency (edge) means one step consumes another’s output. Two things make these workflows
+expensive. First, they are slow: LLM latency dominates execution time, with a single operation typically
+taking hundreds of milliseconds to tens of seconds, and end-to-end latency is the critical-path sum of
+those operation latencies minus whatever parallelism the runtime extracts. Second, they are costly: cost
+is the sum of per-token billing, which for major commercial APIs is asymmetric (output tokens billed
+at 3–8× the input-token rate) and varies substantially across providers and model tiers.
+Speculative execution attacks the latency by starting a downstream step before its upstream has finished,
+working from a best-guess input in place of the output the upstream will eventually produce. Formally,
+it starts a downstream operation v before its upstream u has produced output, using a predicted input î
+in place of u’s eventual output i. When the guess is good enough — the downstream result computed
+from î is acceptable given i — end-to-end wall-clock time decreases. When it is not, the downstream
+is re-executed with i and the speculative cost is wasted.
+
+1.2 The research question
+      When should an LLM-agent runtime launch a downstream operation before its upstream
+      has finished, given that each speculation costs real money, the chance the guess pays off is
+      hard to estimate and drifts over time, and operators need to trade speed against cost differ-
+      ently at different times?
+
+1.3 Contributions
+The method has five design dimensions and seven auxiliary mechanisms:
+
+  1. D1. Pre-upstream-completion speculation over arbitrary DAGs of LLM operations (Section 3).
+  2. D2. Two-rate per-token monetary cost, plugged into the decision rule at runtime (Section 4).
+  3. D3. A user-facing α ∈ [0,1] preference dial, separated from a deployment-configured λ ($/sec-
+     ond) latency-value conversion (Section 5).
+  4. D4. Expected-value decision rule with failure-weighted waste term and α-scaled threshold (Sec-
+     tion 6).
+  5. D5. Bayesian Beta-Binomial posterior over success probability, with structural priors keyed to an
+     LLM dependency-type taxonomy (Section 7).
+  6. Two-phase plan-time + runtime decision model with bidirectional override (Section 8).
+  7. Streaming partial-output re-estimation with mid-stream cancellation and fractional waste
+     accounting (Section 9).
+  8. Self-limiting behavior under branching factor with closed-form critical-k derivation and effective-
+     k accounting under skew (Section 7.6).
+  9. Five-stage calibration-and-evaluation pipeline, including implied-λ recovery from observed oper-
+     ator preferences (Section 12).
+ 10. Four-point workload-fit rubric with eight production archetypes and four explicit non-fit shapes
+     (Section 13).
+ 11. Per-decision telemetry schema sufficient for every calibration signal (Appendix C).
+
+
+
+                                                   2
+ 12. Synthetic numerical validation suite covering decision boundary, P-threshold, posterior conver-
+     gence, streaming cancellation, and implied-λ recovery, each fully specified from the equations
+     under a single fixed seed (Appendix D).
+
+Each item is a specific design choice with a real alternative the paper rejects. Section 11 shows that no
+subset of the audited prior art (DSP, Speculative Actions v2, Sherlock, B-PASTE) discloses the combina-
+tion. Appendices A–D give the posterior-update mechanics, a worked router-dependency example, the
+per-decision telemetry schema, and a synthetic numerical validation suite.
+
+1.4 Scope
+In scope. Cost-aware speculative execution for LLM-agent workflows expressed as a DAG of LLM calls
+and tool invocations, billed per token or per GPU-hour.
+Out of scope. Token-level speculative decoding inside a single LLM forward pass (a different layer
+of the stack); dynamic workflows whose topology is determined at runtime (loops, reflection, agent
+spawning); RLHF and alignment questions; settings where the runtime cannot produce a predicted in-
+put î at the moment a speculation could fire; and downstream operations whose external side effects
+are not side-effect-free, idempotent, or stageable behind a commit barrier (the admissibility precondi-
+tion of Section 3.3, since a speculation that sends an email or charges a card cannot be rolled back by
+re-execution).
+
+2. Problem and notation
+2.1 Setting
+An LLM-agent workflow is a DAG W = (V, E) where each vertex v ∈ V is an LLM call or tool invocation
+and each edge (u, v) ∈ E indicates that v consumes output from u. A speculative-execution runtime
+decides, for each downstream operation v whose upstream u is currently executing, whether to launch
+v before u completes (using a predicted upstream input î) or wait for u to finish.
+
+                                         edge
+                                                          Downstream v
+                                                                            speculative launch using î    v′ result under î
+                                                         ready to launch
+
+            Upstream u
+    executing, output i not yet     predicted input
+             emitted
+
+
+                                                                                Tier 1/2/3 match             Commit v′
+
+                                                             Check:
+                                  u completes, emits i
+                                                         i == î or equiv?
+
+                                                                                    mismatch             Re-execute v with i
+
+
+
+
+Figure 1. DAG speculation geometry. The runtime launches v against a predicted input î while u is still
+generating. On u’s completion, a three-tier check (Section 7.4) decides whether v’s speculative result is
+reusable.
+
+2.2 Notation
+
+
+
+                                                              3
+Symbol                                Meaning                             Units
+P                                     probability that a speculation is   dimensionless, [0,1]
+                                      useful
+C_spec                                monetary cost of speculatively      USD
+                                      executing the downstream
+L_value                               dollar-value of latency saved on    USD
+                                      speculation success
+L                                     estimated latency savings           seconds
+α                                     user preference (0 =                dimensionless, [0,1]
+                                      cost-sensitive, 1 =
+                                      latency-sensitive)
+λ                                     latency value ratio (dollars per    USD/s
+                                      second saved)
+input_tokens, output_tokens           estimated token counts for the      tokens
+                                      speculative operation
+input_price, output_price             API billing rates                   USD/token
+î, i                                  predicted upstream input, actual    n/a
+                                      upstream input
+
+
+By convention all money is in US dollars; currency conversion is a deployment detail.
+
+3. Dimension 1: Pre-upstream-completion speculation
+3.1 Definition
+For a downstream operation v that depends on an upstream u, the runtime may launch v before u has
+produced its output, using a predicted input î in place of the real input i that u will eventually emit.
+When u completes and emits i, the runtime checks whether v’s speculative result (computed using î) is
+acceptable per the three-tier criterion of Section 7.4. If acceptable, the speculative result is committed;
+if not, v is re-executed with i.
+This is mechanically distinct from three adjacent patterns:
+
+       • Token-level speculative decoding [Leviathan et al., 2023] operates within a single LLM for-
+         ward pass, not across agent operations.
+       • Post-output, pre-verification speculation [Ro et al., 2025] uses the actual upstream output i
+         and speculates that verification of i will pass.
+       • Reasoning-time tool pre-launch [Sui et al., 2026; Song, 2026] speculates the next tool call while
+         the agent LLM is still generating its next plan step.
+
+D1 is specifically “upstream has not yet produced i; we guess î now.”
+
+3.2 Where the predicted input comes from
+Three sources, in preference order:
+
+
+
+                                                     4
+   1. Context-conditioned prediction. A cheap auxiliary model or template predicts î from the up-
+      stream’s input and partial state. If the upstream is a topic-extraction agent known to produce 3–5
+      topics, î may be “the top-ranked candidate topic from the upstream’s partial state.”
+   2. Most-likely historical input. From logged (upstream_input, upstream_output) pairs, the
+      modal output for similar inputs.
+   3. Streaming partial output (Section 9). If the upstream streams tokens, re-estimate î as tokens
+      arrive, updating the speculation decision in flight.
+
+î is a design choice; the correctness of the rest of the method does not depend on how î was produced,
+only that (a) there is a predicted input at speculation-launch time and (b) the success criterion of Section
+7.4 labels each trial. The method’s latency economics do depend on the predictor’s own cost: a predictor
+that is itself an expensive model call can erode or erase the net latency saving (Section 14.2).
+
+3.3 Admissibility: speculation requires a side-effect-free or compensable downstream
+A speculation may turn out to be wrong: when u emits i and the tier-1/2 check (Section 7.4) fails,
+the method re-executes v with the correct input. This rollback is sound only if launching v against
+the wrong î left no observable trace outside the runtime. The cost model (Section 4) accounts for the
+wasted tokens of a failed speculation, but it does not account for a failed speculation’s external effects.
+Re-execution refunds neither.
+A downstream operation v is therefore admissible for speculation only if at least one of the following
+holds:
+
+   1. Side-effect-free. v is a pure LLM generation or a read-only tool call (retrieval, a GET, a lookup).
+      Discarding its result on tier-failure costs only tokens. This is the default and covers every
+      archetype in Section 13.
+   2. Idempotent under the natural key. v’s effect is keyed such that the speculative invocation and
+      the corrected re-execution collapse to the same final state (e.g., an upsert keyed on a deterministic
+      id). The speculative write is overwritten, not duplicated.
+   3. Staged behind a commit barrier. v’s externally-visible effect is buffered (a draft, a transaction
+      not yet committed, an outbound message held in a queue) and released only after the tier-1/2
+      check passes. On failure the staged effect is dropped and v re-runs before anything is released.
+
+Operations that fail all three (a tool call that sends an email, charges a card, posts an irreversible muta-
+tion, or triggers a downstream actuator the moment it is invoked) must not be speculated, regardless
+of EV. Re-execution cannot un-send the message, and (1−P) · C_spec does not price the cost of the
+erroneous side effect. Such edges are tagged non_speculable and the per-edge enable bit (Section 12)
+is held off for them at deployment time, independent of the decision rule. The EV gate of Section 6 runs
+only on edges that have already passed this admissibility test.
+This is a hard precondition, not a tuning knob: the failure-weighted cost model is correct precisely
+because the only thing wasted on a failed speculation is compute. That assumption holds exactly when
+v is admissible by one of the three routes above.
+
+
+4. Dimension 2: Per-token monetary cost in decisions
+4.1 Two-rate per-token pricing
+For an LLM operation billed per token at distinct input and output rates,
+
+
+                                                     5
+C_spec = input_tokens · input_price + output_tokens · output_price .
+
+input_tokens and output_tokens are estimates available at speculation time. Commercial APIs (An-
+thropic, OpenAI, Google, Mistral) bill input and output tokens at distinct rates differing by 3–8× as of
+2026, so conflating them into a single rate materially distorts the decision at high output-to-input ratios
+(the common case for generation-heavy agents).
+A pricing-map data structure records per-(provider, model) rates:
+@dataclass
+class PricingEntry:
+    provider: str                                  # e.g. "anthropic", "openai"
+    model: str                                     # e.g. "claude-opus-4-7"
+    input_price_per_token: float                   # USD per input token
+    output_price_per_token: float                  # USD per output token
+
+PRICING_MAP: dict[tuple[str, str], PricingEntry] = {...}
+
+
+4.2 Token estimation
+The speculative input î is known by construction of D1, so input_tokens = tokenize(prompt(î)).length
+is computable exactly. Output-token estimation is harder because LLM output length is non-
+deterministic. Three acceptable approaches:
+
+   • EMA over historical output lengths for the same (agent, input-shape) pair with decay
+     constant α_EMA = 0.2 (default).
+   • Fixed-ceiling policy with max_tokens = estimated + 2σ.
+   • Deployment override where operators supply a conservative point estimate per agent.
+
+The method is robust to moderate estimation error (Section 10.2 sensitivity analysis), but the decision
+rule’s sensitivity to C_spec grows as P decreases, so low-P / high-variance agents should be tagged un-
+certain_cost and excluded from speculation until history stabilizes.
+
+
+4.3 Other cost models
+C_spec is intentionally pluggable. For self-hosted open-source models, C_spec may be computed via
+GPU-hour amortization:
+C_spec = (unit_price · num_gpus · output_tokens) / (throughput · utilization) .
+
+This reduces to a linear-per-token form, so the decision rule is unchanged. The distinctive choice is
+the two-rate (input ≠ output) form at API-billing granularity; single-rate GPU-hour forms do not fully
+exploit the billing asymmetry.
+
+5. Dimension 3: User-facing α preference dial
+5.1 Semantics
+α is a dimensionless scalar on [0,1] exposed to the operator (or end user) that expresses the relative
+preference between minimizing latency and minimizing cost.
+
+   • α = 0: fully cost-sensitive. Speculate only when EV ≥ C_spec (full-cost break-even).
+
+
+                                                    6
+   • α = 1: fully latency-sensitive. Speculate whenever EV ≥ 0.
+   • α = 0.5: balanced.
+
+α drives the decision threshold via threshold = (1−α) · C_spec (Section 6).
+
+
+5.2 Runtime mutability
+α may be changed at any time during workflow execution. The runtime recomputes the threshold
+for every speculation decision that has not yet fired. This lets an operator tighten cost controls mid-
+execution (e.g., when an SLO budget is being consumed faster than expected) or relax them (e.g., when
+an interactive user indicates impatience).
+
+5.3 λ (time-to-dollars) specification
+The latency value ratio λ (USD/second) is a separate input from α. λ converts latency into monetary
+value so both sides of the decision rule live in the same units. Four standard derivations:
+
+Source                            Formula                            Example
+User value-of-time                operator sets directly             “1 minute saved = $1” → λ =
+                                                                     $0.0167/s
+Labor cost                        λ = hourly_wage / 3600             $100/hr analyst → λ =
+                                                                     $0.0278/s
+Workflow value                    λ = value /                        $10 per 100-s workflow → λ =
+                                  expected_duration                  $0.10/s
+Budget-deadline                   λ = (B − C₀) / (T₀ − T)            derived from willingness to
+                                                                     spend B to hit deadline T
+
+
+α is a dimensionless preference; λ is a units-bearing conversion. Keeping them separate is deliberate:
+α can change frequently as a UX knob; λ is a deployment-level setting that rarely changes. Conflating
+them into one parameter makes cost-preference updates accidentally re-calibrate the time-to-dollars
+conversion.
+
+6. Dimension 4: EV decision rule with failure-weighted cost and α-threshold
+6.1 The formula
+Latency value:               L_value   = L · λ
+Speculation cost:         C_spec   = input_tokens · input_price + output_tokens · output_price
+Expected value:              EV        = P · L_value − (1 − P) · C_spec
+Threshold:                   threshold = (1 − α) · C_spec
+Decision:                    speculate iff EV ≥ threshold .
+
+On a tie (EV == threshold), the default is to speculate: speculation has potential upside, waiting has
+none.
+
+
+
+
+                                                  7
+6.2 Failure-weighted cost: why (1−P)
+Several published systems charge speculation cost unconditionally (B-PASTE’s µ · ΔI, Speculative
+Actions v2’s c · m in Theorem 4). Our form charges cost only on failure:
+
+   • Success (probability P). Speculative result is reused; the operation would have been paid either
+     way; the incremental cost attributable to speculation (as opposed to the work that would have
+     happened anyway) is zero. This holds under the elastic-capacity assumption of Section 4, where
+     a speculative call consumes only its own tokens; under a fixed serving budget there is also an
+     opportunity cost on success, treated in Section 14.2.
+   • Failure (probability 1−P). The speculative cost is wasted because the operation must be re-
+     executed with the correct input. Incremental cost = C_spec.
+
+Weighted expectation: EV = P · (+L_value) + (1−P) · (−C_spec) = P · L_value − (1−P) ·
+C_spec.
+
+As P → 1, unconditional-cost formulations diverge materially from the failure-weighted form. Failure-
+weighting is the principled form under pay-per-use API billing, where the cost of re-execution, not the
+cost of running once, is the relevant waste.
+
+6.3 Why the threshold is (1−α) · C_spec
+Setting threshold = (1−α) · C_spec gives α a clean interpretation:
+
+   • α = 0 → threshold = C_spec: speculate only if expected value exceeds the full cost of specula-
+     tion (i.e., the expected gain covers the full worst-case waste).
+   • α = 1 → threshold = 0: speculate whenever expected value is non-negative.
+   • Intermediate: linear interpolation.
+
+The form also scales with the cost magnitude (C_spec), so cheap speculations have a low bar and expen-
+sive speculations have a proportionally higher bar. This is the behavior deployments want: the same α
+should produce more-aggressive speculation on cheap operations and more-conservative speculation
+on expensive ones.
+
+
+
+
+                                                  8
+6.4 Decision-rule flow
+
+         Speculation candidate
+                 u→v
+
+
+
+
+                  Estimate:
+             P, input_tokens,
+              output_tokens,
+              L, input_price,
+               output_price
+
+
+
+
+                Read α, λ
+
+
+
+
+       C_spec ← input_tokens ·
+              input_price
+          + output_tokens ·
+             output_price
+
+
+
+
+             L_value ← L · λ
+
+
+
+
+       EV ← P · L_value − (1−P) ·
+                 C_spec
+
+
+
+
+       threshold ← (1−α) · C_spec
+
+
+
+
+             EV ≥ threshold ?
+
+
+
+
+       yes                       no
+
+
+    SPECULATE                   WAIT
+
+
+                                       9
+Figure 2. Decision-rule flow. The same formula runs at plan time and at runtime (Section 8); only the
+input parameters differ.
+
+6.5 Decision-rule pseudocode
+def speculation_decision(
+    P: float,                        # posterior-mean success probability
+    alpha: float,                    # in [0, 1]
+    lambda_dollars_per_sec: float, # deployment-configured
+    input_tokens: int, output_tokens: int,
+    input_price: float, output_price: float,
+    latency_seconds: float,
+) -> str:
+    C_spec    = input_tokens * input_price + output_tokens * output_price
+    L_value   = latency_seconds * lambda_dollars_per_sec
+    EV        = P * L_value - (1 - P) * C_spec
+    threshold = (1 - alpha) * C_spec
+    return "SPECULATE" if EV >= threshold else "WAIT"
+
+
+6.6 Multi-provider routing under α
+An orthogonal consequence: an operation may be routed to different provider/model tiers based on α.
+Cost-sensitive preferences (α → 0) favor cheaper models; latency-sensitive preferences (α → 1) favor
+faster models. Routing is implemented by evaluating the decision rule independently per (operation,
+provider, model) candidate and selecting the best per α. This sits at the boundary of D2 (pricing) and
+D3 (α) and is a dependent feature of the integrated method.
+
+7. Dimension 5: Bayesian P with structural priors
+Appendix A covers the full posterior-update mechanics and extended taxonomy entries.
+
+7.1 The cold-start and small-sample problem
+P is the probability that a speculation is useful; it is the central quantity in the EV decision rule. Esti-
+mating it has three failure modes:
+
+   1. Cold start. When a (u, v) pair has never been speculatively executed, there is no history to
+      estimate from.
+   2. Small-sample regime. Early in the history, a point estimate p   ̂ = successes / trials is high
+      variance. A single failure in the first two trials gives p
+                                                               ̂ = 0.5, which may or may not reflect the
+      true rate.
+   3. Distribution shift. Agent behavior changes as prompts are edited, models are updated, or up-
+      stream operations change their output distribution. Old history should be weighted but not dom-
+      inant.
+
+A Bayesian approach with an informative structural prior and conjugate updating handles all three.
+
+
+
+
+                                                    10
+7.2 Dependency-type taxonomy
+The prior on P is selected from a small taxonomy of dependency types, each capturing a qualitative
+structural relationship between upstream output and downstream usability.
+
+Dependency type                  Prior on P      Rationale
+always_produces_output           0.9             Upstream always emits; downstream robust to minor
+                                                 variation.
+                          0.7
+list_output_variable_length                      Upstream emits a list; first-item speculation usually
+                                                 useful.
+conditional_output               0.5             Upstream output highly variable; maximum-entropy
+                                                 baseline.
+router_k_way                     1/k             Upstream selects 1 of k downstream paths.
+rare_event_trigger               0.1–0.2         Downstream fires only on a rare upstream signal.
+
+
+The prior values for router_k_way are derived (1/k, not empirical); the values for rare_event_trigger
+are a narrow range to be pinned per deployment.
+
+7.3 Beta-Binomial posterior
+n₀ = 2                                        # prior strength (effective sample size)
+α₀ = n₀ · p_structural                        # Beta shape 1
+β₀ = n₀ · (1 − p_structural)                  # Beta shape 2
+
+After s successes and f failures on a given (u, v) pair:
+    P | data ~ Beta(α₀ + s, β₀ + f)
+    E[P | data] = (α₀ + s) / (α₀ + β₀ + s + f) .
+
+Prior mean equals p_structural by construction. With n₀ = 2, after roughly 10 observations the
+posterior mean is ~82% data-weighted and ~18% prior-weighted. Appendix A.2 motivates n₀ = 2
+against larger alternatives.
+
+7.4 “Speculation useful”: three-tier success criterion
+A speculation with predicted input î and actual input i is labelled successful if any of:
+
+   • Tier 1, Exact match: i == î.
+   • Tier 2, Semantic equivalence: equiv(i, î) == True per a domain predicate. Default:
+     normalized-embedding cosine similarity ≥ 0.95 for text; AST equality modulo formatting for
+     code; semantic_json_equal for structured outputs.
+   • Tier 3, Downstream-output validation (opt-in, offline): the downstream output computed
+     from î is accepted given i.
+
+Default policy is Tier 1 + Tier 2 with the embedding-similarity threshold. Tier 3 is opt-in per dependency
+because it requires running the actual downstream and comparing results post-hoc, which defeats the
+latency benefit on that specific trial (but is fine for offline calibration).
+
+
+
+                                                    11
+7.5 Credible-interval gating
+The EV decision rule (Section 6) uses a point estimate P. With a posterior distribution available, the rule
+can be tightened to the (1−γ) one-sided lower credible bound:
+P_lower = Beta⁻¹(γ; α₀ + s, β₀ + f)         # e.g., γ = 0.1
+speculate iff   P_lower · L_value − (1 − P_lower) · C_spec ≥ (1 − α) · C_spec .
+
+This reduces cold-start over-eagerness: two speculations with identical posterior means can have very
+different lower bounds (e.g., 0.80 after 100 trials vs. 0.33 after 2 trials), and only the confident one should
+fire.
+
+7.6 Self-limiting behavior under branching factor k
+A natural question about any single-shot speculation scheme is how it behaves as the upstream’s branch-
+ing factor k grows. The single-shot rule commits one predicted input î (the mode of the upstream output
+distribution) and pays a wasted C_spec whenever the actual i falls outside the tier-1/2 equivalence class
+of î. Intuition suggests the rule must break down for large k; the question is at what k and whether the
+rule self-limits or silently degrades.
+Claim. The D4 decision rule is self-limiting: as k grows under a uniform upstream distribution, P falls,
+EV collapses below the (1−α) · C_spec threshold, and the rule correctly produces WAIT without any
+additional machinery.
+Critical-k derivation. Substituting P = 1/k (uniform-mode prior, no learned skew) into the D4 rule
+gives
+EV        = (1/k) · L_value − (1 − 1/k) · C_spec
+threshold = (1 − α) · C_spec
+
+Solving EV ≥ threshold for k:
+(1/k) · L_value − (1 − 1/k) · C_spec ≥ (1 − α) · C_spec
+(1/k) · (L_value + C_spec)           ≥ (2 − α) · C_spec
+k                                    ≤ (L_value + C_spec) / ((2 − α) · C_spec) .
+Call this k_crit(α). For any k > k_crit(α), the uniform-case rule WAITs. Critically, this happens
+before EV goes negative; the (1−α)·C_spec threshold gates off low-but-positive-EV speculations in pro-
+portion to cost-sensitivity.
+Numerical table at AutoReply parameters. With L_value = $0.064 and C_spec = $0.0135:
+
+             k (uniform) P = 1/k EV                α=0             α = 0.5         α=1
+             2             0.500      +$0.0253     SPECULATE       SPECULATE       SPECULATE
+             3             0.333      +$0.0123     WAIT            SPECULATE       SPECULATE
+             5             0.200      +$0.0020     WAIT            WAIT            SPECULATE
+             10            0.100      −$0.0058     WAIT            WAIT            WAIT
+             20            0.050      −$0.0096     WAIT            WAIT            WAIT
+
+
+k_crit(α=1) ≈ 5.7, k_crit(α=0.5) ≈ 3.8, k_crit(α=0) ≈ 2.9 at these parameters.
+
+
+
+                                                      12
+Effective k under skewed distributions. Raw branch count overstates the adverse case. For a
+skewed distribution with a dominant mode of probability p_mode, the relevant quantity is the effec-
+tive branching factor k_eff = 1 / p_mode, which may be much smaller than k itself. For example, a
+5-way classifier whose output is 62% “billing” has k_eff ≈ 1.6, and the EV calculation uses P = 0.62,
+not P = 0.2:
+EV = 0.62 · 0.064 − 0.38 · 0.0135 = +$0.0346 → SPECULATE at all α .
+
+D5 bridges the two regimes. The Bayesian posterior (Section 7.3) begins at the structural prior p =
+1/k (the router_k_way row of the taxonomy, Section 7.2) and converges to the empirical mode rate
+as trials accumulate. Cold-start behavior is governed by Case A (uniform); production steady-state
+behavior is governed by Case B (learned). The same mechanism handles both without case-by-case
+logic.
+Remedies when k_eff is genuinely large. When the upstream output distribution is both high-k
+and flat, single-shot speculation is not the right abstraction and the EV rule correctly refuses to fire.
+Three escape hatches are compatible with the rest of the method:
+
+   1. Richer conditioning on î. Condition the predicted input on side-features (e.g., subject-line
+      pattern, time-of-day, tenant class) that collapse k_eff locally. The router_k_way taxonomy entry
+      of Section 7.2 admits per-context variants; a single dependency can host multiple posterior cells.
+   2. Top-m multi-shot speculation. Launch m > 1 speculations covering the top-m modes, paying m
+      · C_spec on all failures but hitting on the union of the top-m branches with probability Σ_{i≤m}
+      p_i. This is a different decision regime (combinatorial over m); B-PASTE’s beam admission [Song,
+      2026, §3] and Speculative Actions’ integer breadth [Ye et al., 2025, Thm. 4] both live in this space.
+      The single-shot EV rule is a degenerate case at m = 1.
+   3. Don’t speculate. The rule already says WAIT. No additional guardrail needed.
+
+The self-limiting property means that deploying the method on a workload with unknown k_eff is safe:
+under-estimation of P leaves money on the table (missed latency wins), but it does not cause run-away
+waste.
+
+8. Two-phase decision model with bidirectional override
+8.1 Phase 1: planning
+Before execution, the runtime enumerates candidate parallelization plans and, for each plan, makes a
+SPECULATE/WAIT decision per candidate downstream using the Section 6 rule. The planner’s objec-
+tive (combined with D2/D3/D4) is:
+minimize   α · ( Latency(plan) · λ ) + (1 − α) · MonetaryCost(plan)
+  subject to:
+    MonetaryCost(plan) ≤ max_budget       (if specified)
+    Latency(plan)      ≤ max_latency      (if specified)
+    |wave|             ≤ max_concurrency
+
+MonetaryCost(plan) = Σ_v cost(v) +             Σ_{spec v} (1 − P_v) · cost_actual(v)
+                          base cost                        expected speculation waste
+
+Latency(plan)           = Σ_waves     max_{v ∈ wave}       latency(v) .
+
+
+
+                                                   13
+Candidate plans are generated over discrete concurrency settings (sequential / maximally parallel /
+intermediate levels). For small DAGs (5–20 operations) enumeration is tractable; for larger DAGs, list-
+scheduling, ILP, or constraint programming substitute without changing the rest of the method.
+Phase 1 outputs: (plan, per-candidate SPECULATE/WAIT decisions, expected latency, ex-
+pected cost).
+
+
+8.2 Phase 2: runtime re-evaluation
+Immediately before launching any operation marked SPECULATE (and also before operations marked
+WAIT that are about to become ready), the runtime re-runs the Section 6 decision rule with current
+parameters:
+
+   • Posterior-updated P (D5 / Section 7.3), which may be higher or lower than at planning time.
+   • Updated latency estimates from recent executions (EMA).
+   • Possibly-changed α (D3 / Section 5.2).
+   • C_spec recomputed with current token estimates.
+
+The runtime decision can differ from the planning decision in either direction:
+
+   • Planning SPECULATE → Runtime WAIT (downgrade; e.g., P has dropped after recent failures).
+   • Planning WAIT → Runtime SPECULATE (upgrade; e.g., α was raised to favor latency).
+
+                                                                                                                                                Phase 2: Runtime
+
+
+                                                                                                                                                     Event:
+                                                                                                                                            operation becomes ready
+
+
+
+
+                                                                                                                                             Re-read current P, α,
+                                                                                                                                                   C_spec, L
+
+
+
+
+                                                  Phase 1: Planning
+                                                                                                                                              Re-run Section 6 rule
+
+                                Apply Section 6 rule              Select plan minimizing     Output: plan + per-edge
+    Enumerate candidate plans
+                                per candidate edge                α · L · λ + (1−α) · Cost    SPECULATE/WAIT tags
+
+
+
+
+                                                                                                                                                    Override
+                                                                                                                                                    plan tag?
+
+
+
+
+                                                                                                                       upgrade WAIT →       downgrade SPECULATE →
+                                                                                                                                                                          no change
+                                                                                                                          SPECULATE                   WAIT
+
+
+
+                                                                                                                       Launch speculative      Wait for upstream      Execute as planned
+
+
+
+
+Figure 3. Two-phase decision model. Phase 1 commits a plan and cost/latency estimate. Phase 2 can
+override in either direction when current parameters differ from plan-time parameters.
+
+8.3 Why two phases with bidirectional override
+Three reasons:
+
+   1. Visibility. Phase 1 produces a cost/latency estimate the user can see before execution starts.
+   2. Adaptivity. Phase 2 handles distribution shift, estimate drift, and α changes.
+   3. Consistency. Same formula in both phases; only the parameters differ.
+
+
+                                                                                                   14
+Bidirectional override matters. One-way “can only cancel” is not enough: a plan-time WAIT may be
+wrong if the upstream agent has had a run of successes since planning and its P has risen above the
+threshold. Allowing upgrades preserves that option.
+
+9. Streaming re-estimation and mid-stream cancellation with waste refinement
+9.1 Streaming P re-estimation
+Many modern LLM APIs stream output tokens as they are generated. If the upstream u streams, the
+runtime can re-estimate the predicted input î (and therefore P) as tokens arrive, without waiting for u
+to finish.
+At each streamed chunk k of u's output:
+    î_k ← predict_input(partial_output_k)
+    P_k ← P( î_k matches eventual i | u-partial-so-far )
+    re-run Section 6 decision rule with P_k .
+
+This gives the speculation decision the benefit of upstream partial evidence, at the cost of repeated
+decision-rule evaluation. The decision rule itself is a handful of multiplies and a comparison
+(Section 6.5) and is negligible. The non-trivial per-chunk cost is the input re-prediction pre-
+dict_input(partial_output_k) and, at commit time, the tier-2 equivalence check (Section 7.4), a
+normalized-embedding cosine similarity that runs on the critical path. Both must be cheap relative
+to the latency being reclaimed for streaming re-estimation to pay for itself: re-estimation should be
+throttled (e.g., every N chunks or on sentence boundaries, not every token) and the tier-2 embedding
+model should be small. Section 14.2 (runtime overhead of the speculation machinery) lists overhead
+accounting as an open limitation; a deployment whose tier-2 check or î-predictor is itself an expensive
+LLM call may find the machinery costs more latency than it saves, which the calibration pipeline’s
+offline replay (Section 12.1) will surface as a negative net-latency result before any traffic is exposed.
+
+9.2 Mid-stream cancellation
+If at chunk k the updated P_k falls below the speculation threshold, the runtime cancels the speculative
+downstream mid-execution. Cancellation matters for billing: the downstream has consumed some
+fraction of its tokens already.
+
+9.3 Waste refinement below full C_spec
+Naive accounting charges the full C_spec on cancellation. This over-estimates waste, because the down-
+stream may have completed only a fraction f ∈ [0,1] of its planned generation before cancellation.
+Waste refinement tracks the actual token spend:
+C_spec_actual(t) = input_tokens · input_price                  # paid once at launch
+                 + tokens_generated_so_far(t) · output_price .
+
+On cancellation at time t:
+    C_waste = C_spec_actual(t)             # not full C_spec .
+
+Updating Phase 1’s Expected_Speculation_Waste to reflect this reduces the planner’s pessimism
+about speculation:
+Expected_Speculation_Waste_v = (1 − P_v) · E[ C_spec_actual(v) ]
+
+
+                                                   15
+                                                                      = (1 − P_v) · ( C_input + ρ_v · C_output ) ,
+
+where ρ_v ∈ [0,1] is the expected fraction of output generated before cancellation
+(estimated from streaming-history EMA; default ρ = 0.5 in the absence of history) .
+
+                                                                                                                                                                                 yes        Continue
+
+
+                                                                                    yes      Keep speculating v      Chunk k arrives   Re-estimate î_k, P_k   P_k ≥ threshold?
+
+                                                                                                                                                                                       Cancel mid-stream;
+  u begins streaming   Chunk 1 arrives   Re-estimate î_1, P_1    P_1 ≥ threshold?                                                                                                no
+                                                                                                                                                                                       waste = ρ · C_output
+
+                                                                                                  Cancel v;
+                                                                                    no     charge C_spec_actual(t)
+                                                                                                     only
+
+
+
+
+Figure 4. Streaming re-estimation and mid-stream cancellation. On each new upstream chunk, î is refined,
+P is re-estimated, and the decision rule re-evaluated. On cancellation, only the actually-emitted output
+tokens are billed, not the full planned budget.
+The combination of (streaming re-estimation + mid-stream cancellation + fractional waste refinement)
+is one of the method’s differentiators against the four audited systems (Section 11).
+
+10. Worked examples
+10.1 Single-decision example
+Setup.
+
+       • Upstream: document-analyzer (producing a list of topics).
+       • Downstream: topic-researcher.
+       • Dependency type: list_output_variable_length, prior p = 0.7, 3 successes + 1 failure ob-
+         served → posterior mean = 4.4 / 6.0 ≈ 0.733.
+       • Pricing (two-rate example at typical frontier-API prices): input $3/M tokens = 0.000003 USD/-
+         token, output $15/M tokens = 0.000015 USD/token.
+       • Token estimates: input 500, output 1000.
+       • Estimated latency savings: 5 seconds.
+       • λ = $0.01/s; α = 0.5.
+
+Compute.
+C_spec    = 500 · 0.000003 + 1000 · 0.000015 = 0.0015 + 0.015 = $0.0165
+L_value   = 5 · 0.01                         = $0.05
+EV        = 0.733 · 0.05 − 0.267 · 0.0165    = 0.03665 − 0.00440 = $0.03225
+threshold = (1 − 0.5) · 0.0165               = $0.00825
+Decision: EV ($0.03225) ≥ threshold ($0.00825) → SPECULATE .
+
+Sensitivity to α (at P = 0.733):
+
+                                                        α       threshold decision
+                                                        0       $0.01650                  SPECULATE (EV > threshold)
+                                                        0.2     $0.01320                  SPECULATE
+                                                        0.5     $0.00825                  SPECULATE
+                                                        0.8     $0.00330                  SPECULATE
+
+
+
+                                                                                                      16
+                            α    threshold decision
+                            1.0 $0           SPECULATE
+
+
+All α values speculate because EV comfortably exceeds the full cost. Now lower P to 0.4:
+
+                 α     EV                                     threshold decision
+                 0     0.4·0.05 − 0.6·0.0165 = 0.0101 0.01650             WAIT
+                 0.2   0.0101                                 0.01320     WAIT
+                 0.5   0.0101                                 0.00825     SPECULATE
+                 0.8   0.0101                                 0.00330     SPECULATE
+                 1.0   0.0101                                 0           SPECULATE
+
+
+At P = 0.4 the decision flips at α ≈ 0.4. This is the behavior the α-threshold is designed to produce:
+cost-sensitive operators wait, latency-sensitive operators speculate, and the transition point scales with
+C_spec.
+
+
+10.2 Two-phase with bidirectional override
+Phase 1 (planning).
+
+   • Same agents as Section 10.1.
+   • P at planning time: 0.733 (from history).
+   • Decision: SPECULATE.
+   • Plan commits to speculative launch.
+
+Between planning and runtime.
+
+   • Two more trials complete: both failures.
+   • Posterior updates: α = 4.4, β = 1.6 + 2 = 3.6, mean = 4.4/8.0 = 0.55.
+
+Phase 2 (runtime).
+
+   • Re-evaluate: EV = 0.55 · 0.05 − 0.45 · 0.0165 = 0.0275 − 0.0074 = $0.0201.
+   • Threshold at α = 0.5: $0.00825.
+   • Still SPECULATE (margin narrowed from $0.0240 to $0.0119).
+
+Alternative: operator raised α to 0.9 between phases.
+
+   • Threshold: $0.00165. Still SPECULATE (more aggressive, appropriate for latency-sensitive pref-
+     erence).
+
+Alternative: operator lowered α to 0.1 between phases.
+
+   • Threshold: $0.01485. WAIT.
+   • Plan said SPECULATE; runtime says WAIT. Bidirectional downgrade in action.
+
+
+
+                                                   17
+10.3 Streaming cancellation
+Setup. Topic-researcher speculating on an assumed topic î. Output-generation progress is streamed.
+Partway through generation (300 tokens out of estimated 1000 produced), the upstream completes and
+produces actual topic i. Tier-1 and Tier-2 checks on i vs. î both fail.
+Waste accounting.
+C_spec_planned = 500 · 0.000003 + 1000 · 0.000015 = $0.0165
+C_spec_actual = 500 · 0.000003 + 300 · 0.000015 = 0.0015 + 0.0045 = $0.0060
+Waste refinement saves: $0.0165 − $0.0060 = $0.0105 (64% reduction) .
+
+Posterior update. One failure. α = 4.4, β = 1.6 + 1 = 2.6, mean = 0.629. Downward revision is
+appropriate: failures under streaming cancellation are still real failures for P-estimation purposes, even
+though the waste was less than C_spec.
+
+11. Contrast with prior art and limitations
+11.1 Five-dimension contrast
+The four closest audited systems as of May 2026 are:
+
+     • DSP: Dynamic Speculative Agent Planning [Guan et al., 2025].
+     • SA: Speculative Actions [Ye et al., 2025].
+     • SH: Sherlock [Ro et al., 2025].
+     • BP: B-PASTE [Song, 2026].
+
+Each cell below is anchored to a specific section or equation in the cited paper; the compact tags above
+(DSP, SA, SH, BP) key the table columns and the per-cell anchors that follow.
+
+                                    Spec Actions
+Dim              DSP                v2                 Sherlock         B-PASTE          This method
+D1               Pre-               Pre-response;      Post-output, Reasoning-       Pre-
+                 completion;        linear MDP, k      pre-verify;  time,            completion,
+                 linear planning    future actions     structural,  pattern-guided arbitrary DAG,
+                 chain of k steps   [SA Alg. 1,        not content- tool subgraphs LLM-op targets
+                 [DSP §3, Eq. 1]    lines 10–15]       predictive   [BP §3 Eq. 1;
+                                                                    Alg. 1]
+                                                       [SH §7 Fig. 9]
+D2               Dollars in         Abstract scalar    Single-rate  Multi-resource Two-rate
+                 post-hoc eval      c (cost-per-       GPU-hour     compute          per-token USD
+                 only; loss uses    unit-time          (unit_price  profile ρ_i; no (input ≠
+                 token counts       proxy) [SA §5;     · num_gpus · dollars [BP Eqs. output) in the
+                 [DSP §5; Eqs.      Thm. 5]            num_tokens)  1, 4]            decision rule
+                 6–9]¹                                 / throughput
+                                                       [SH App. A.2
+                                                       Eq. 9]
+
+
+
+
+                                                      18
+                                     Spec Actions
+Dim                DSP               v2                 Sherlock           B-PASTE           This method
+D3                 τ ∈ (0,1) + β     (r, c) offline     λ on the           Multi-resource α ∈ [0,1]
+                   (asymmetric-      hyperparame-       wrong axis         budget B;         user-facing,
+                   loss params); 3   ters; integer k    (accuracy-vs-      internal λ, µ hy- runtime-
+                   named modes       [SA §5.2]          cost, not          perparameters mutable; λ
+                   [DSP §4.3,                           latency-vs-cost)   [BP Eqs. 3, 6]    (USD/s)
+                   §5.3]                                + B (USD cap,                        separated
+                                                        not
+                                                        normalized)
+                                                        [SH §6.1 Eq. 1;
+                                                        §7.1 Eq. 5]
+D4                 TD(λ) value      arg max_m           Hard               EU(H_i) =         P · L_value
+                   regression with q(m; p) · Δ          feasibility:       q_i · (ΔO +       − (1−P) ·
+                   asymmetric       − c · m;            N_spec = { j       λ · ΔU − µ ·      C_spec ≥
+                   loss [DSP Eq. 1, greedy Δ · δq       : Σ lat_exec       ΔI) [BP Eq. 3],   (1−α) ·
+                   §4.1]; no P, no ≥ c [SA Thm.         < lat_vrf }        closest           C_spec; binary
+                   cost term in     4]; cost uncon-     ∧ C_spec ≤         structural EV per-candidate
+                   loss             ditional            B [SH §7.1 Eqs.    form; µ · ΔI gate
+                                                        4–5]; Eq. 6        unconditional,
+                                                     (1−m) · ΣC is         not (1−P)-
+                                                     closest               weighted;
+                                                     structural            combinatorial
+                                                     waste mirror          over a beam
+                                                     but used for
+                                                     budget check,
+                                                     not decision
+                                                     gate
+D5                 DistilBERT        Model logits or Empirical             q_i from        Beta-Binomial
+                   regressor,        auxiliary       match rate m_i        offline         posterior,
+                   random init,      classifier;     ×                     PrefixSpan      structural prior
+                   predicts k (not   constant 0.5    node-position /       frequency       keyed to
+                   P) [DSP §5,       cutoff [SA      fan-in policy         counts [BP §3]; dependency-
+                   §6.1]; paper      §5.2]           [SH §3.3 Fig. 5;      no runtime      type taxonomy
+                   explicitly                        §5.4 Alg. 1],         Bayesian
+                   rejects a BO                      not                   update
+                   baseline                          dependency
+                                                     type
+
+
+Notes.
+
+     1. DSP abstract vs. mechanism. DSP’s abstract claims the system “explicitly optimizes a joint ob-
+        jective balancing end-to-end latency against dollar cost.” The TD(λ) training loss [DSP Eq. 1] uses
+        token counts, not billing rates, and dollars appear only in post-hoc evaluation metrics [DSP §5,
+        Eqs. 6–9]. The abstract is framing; the mechanism does not depend on dollar units.
+     2. Sherlock D2 proximity. The GPU-hour form is linear per-token and could be substituted into a
+
+
+                                                       19
+      decision rule. The surviving D2 differentiator is two-rate (input ≠ output) API-billing granularity:
+      single-rate reductions miss the 3–8× input/output rate asymmetry (Section 4.1).
+   3. Sherlock D3 axis. Sherlock’s λ trades verifier accuracy against cost, not latency against cost. A
+      cost-vs-latency dial steers speculation aggressiveness; a cost-vs-accuracy dial steers model/verifier
+      tier selection. They are different axes.
+   4. B-PASTE D4 credit. EU(H_i) is the closest structural EV form in the audited corpus. Three
+      differences from this method: (a) µ · ΔI is unconditional interference, not failure-weighted
+      waste; (b) the optimization is combinatorial over an admission beam, not a binary gate; (c) it is
+      time-denominated, not dollar-denominated.
+
+No paper matches this method on any single dimension, and no subset of the four matches on the
+conjunction (D2 two-rate ∧ D4 failure-weighted + (1−α) · C threshold ∧ D5 dependency-type prior).
+
+11.2 Auxiliary-dimension contrast
+The four neighbors also differ from this method on implementation choices beyond the five principal di-
+mensions. DSP and Speculative Actions v2 schedule speculation by tuning k-step or breadth-m integers;
+Sherlock places per-node binary speculations under a topology-driven FSM; B-PASTE runs preemption-
+first greedy admission over a subgraph beam. This method runs a per-candidate binary EV gate inside a
+two-phase plan-plus-runtime model with bidirectional override (Section 8). On learning: DSP is online
+from random init [Guan et al., 2025, §6.1], Speculative Actions is offline only [Ye et al., 2025, §5.1], Sher-
+lock and B-PASTE are hybrid; this method is online per-(u, v) from a structural cold-start prior. The
+most informative axis is cancellation behavior: DSP cancels on upstream-target mismatch [Guan et al.,
+2025, Fig. 1] but does not combine cancellation with streaming re-estimation or fractional-completion
+accounting; Speculative Actions discards on cache miss (correctness, not waste); Sherlock rolls back
+at node granularity after the verifier runs; B-PASTE preempts on resource contention, not input mis-
+match. The integrated triple (streaming P re-estimation, mid-stream cancel on input mismatch, and
+fractional-waste refinement) appears in no audited system.
+
+11.3 Adjacent contributions to credit
+Two ideas from B-PASTE are close enough to credit explicitly:
+
+    • Downstream-unlock-value decomposition (ΔO + λ · ΔU). The L_value = L · λ term
+      in this paper is end-to-end latency savings and implicitly absorbs unlock value for downstream
+      operations on the critical path. For workflows where unlock effects propagate multiple hops, the
+      explicit decomposition is the right refinement and the decomposed form is a strict generalization
+      of what this paper specifies.
+    • Interference term µ · ΔI. In edge or shared-compute regimes, co-run interference is a real cost
+      that (1−P) · C_spec does not capture (the latter assumes pay-per-call API billing). The unified
+      form EV = P · L − (1−P) · C − µ · ΔI covers both regimes; this paper specifies the API-billing
+      case.
+
+Two position papers frame, at the level of general principle, the design stance this method makes oper-
+ational:
+
+    • Bayes-consistent agentic orchestration [Papamarkou et al., 2026]. Argues that the control
+      layer of an agentic system should be Bayes-consistent, maintaining beliefs over task-relevant la-
+      tent quantities and updating them from observed interactions. The position is generic: it specifies
+
+
+                                                     20
+     no posterior, no taxonomy, and no speculation mechanism. The method here is one concrete in-
+     stance of that stance, with a Beta-Binomial posterior keyed to the Section 7.2 dependency-type
+     taxonomy and a closed-form EV gate (Section 6).
+   • Marginal token allocators [Zhu, 2026]. Argues that agentic systems should be designed as
+     marginal token-allocation economies solving marginal_benefit = marginal_cost + la-
+     tency_cost + risk_cost. With α held fixed, this is the same first-order condition as the EV
+     rule EV = P · L · λ − (1−α) · C_spec − (1−P) · C_spec. That paper is descriptive (no algo-
+     rithm, no calibration); this method is the operational instance, with α-controlled risk weighting,
+     a Bayesian estimate of P, and the calibration pipeline of Section 12.
+
+11.4 Explicit differentiators
+Beyond the per-dimension contrast of Section 11.1, five combinations are individually uncontested
+across DSP, Speculative Actions v2, Sherlock, and B-PASTE: (1) a failure-weighted (1−P) · C rule
+paired with two-rate per-token billing (Sections 4.1, 6); (2) a runtime-mutable α dial that drives the
+(1−α) · C threshold rather than the cost (Section 5); (3) a Beta-Binomial posterior keyed to the
+dependency-type taxonomy (Section 7.2); (4) two-phase plan-plus-runtime control with bidirectional
+override (Section 8); and (5) the integrated triple of streaming P re-estimation, mid-stream cancellation,
+and fractional-waste refinement (Section 9). No neighbor discloses any of the five, and none discloses
+their conjunction.
+
+12. Calibration and evaluation pipeline
+Sections 3–11 specify the decision mechanism; this section specifies how to tune its free parameters
+safely and how to decide, per edge, whether speculation should be enabled at all. Each of the method’s
+tunable knobs (the dependency-type tag per edge, the prior p_structural, the posterior update rate
+n₀, the user-facing preference α, the deployment constant λ, the tier-2 equivalence threshold, token
+estimators, and the per-edge enable/disable bit) is set or kept honest by one of the five lifecycle stages
+below.
+The pipeline is staged in order of increasing exposure: offline replay touches no production traffic,
+shadow mode serves a decision but discards it, canary serves a decision to a fraction of traffic, online
+calibration runs forever in steady state, and drift detection closes the loop by flipping the enable bit
+when any earlier assumption breaks.
+
+12.1 Offline replay on sequential logs
+A strictly-sequential deployment of the workflow produces logs of (upstream_input, up-
+stream_output, downstream_input, downstream_output, latency, cost) tuples. Every
+calibration step below can be bootstrapped from these logs before any speculation is enabled.
+What offline replay computes.
+
+   • Effective branching factor. Fit the empirical upstream-output distribution per (agent, ten-
+     ant). Record p_mode and k_eff = 1 / p_mode (Section 7.6).
+   • Dependency-type auto-assignment.             Assign a type from the Section 7.2 taxonomy
+     by rule: p_mode ≥ 0.8 → always_produces_output; upstream emits a list →
+     list_output_variable_length; k ≤ 5 with flat distribution → router_k_way; p_mode
+     ≤ 0.2 → rare_event_trigger; otherwise conditional_output. This replaces hand-
+     authored tags for edges with sufficient history.
+
+                                                   21
+   • Data-seeded prior. For each candidate predictor of î (modal, regex-extracted, historical-
+     majority, small auxiliary model), compute the empirical tier-1 and tier-2 match rate over the logs.
+     Use (s, f) from the log as (s_0, f_0) to start the posterior, so the edge opens production with
+     P already close to truth rather than at the structural prior.
+   • Counterfactual EV grid. Replay the D4 rule over the logs at a grid of (α, λ) values and report
+     for each grid point: expected latency, expected cost, expected waste, and the realized decisions
+     per edge. This is the go/no-go per edge before a single dollar of speculative waste is spent.
+
+What offline replay tunes. Dependency-type tag; initial P prior; per-edge enable/disable; deployment-
+time default α.
+
+12.2 Shadow mode
+Launch the speculative downstream alongside the sequential execution, but commit only the sequential
+result. Log the full per-decision row (Appendix C) for every trial.
+Why it matters. Shadow mode is the only stage where the runtime gets posterior data, cost-actual data,
+tier-2 outcomes, and fractional-completion evidence without exposing users to any speculative output.
+The posterior moves from the cold-start prior to a data-dominated regime in the same time it would
+take a live-rolled speculation to do so, but with zero downside if the tier-2 predicate is miscalibrated or
+if the token estimator is badly wrong.
+What shadow mode tunes.
+
+   • P posterior per edge (to convergence, per Appendix A).
+   • Tier-2 predicate threshold (default embedding_similarity ≥ 0.95 from Section 7.4). Run a
+     grid sweep on the shadow logs; select the threshold that maximizes F1 against a human-graded
+     subset.
+   • Token estimators (EMA per (agent, tenant); flag uncertain_cost for edges with CoV >
+     threshold).
+   • Fractional-completion rate ρ for the planner’s waste term (Section 9.3).
+   • Credible-bound γ (Section 7.5), if the deployment opts into credible-bound gating.
+
+Exit criterion: each edge accumulates at least N_shadow trials (default 100) with stable posterior mean
+over the last 50.
+
+12.3 Canary rollout with α sweep and implied-λ recovery
+Percentage rollout (1% → 5% → 25% → 100%) of live speculation with a held-out sequential control.
+The canary structure:
+
+Arm                                 Primary metric                      Guardrail metrics
+Control (sequential)                latency, user-facing CSAT           cost/request, tier-2 false-accept
+Speculation at α = α_default        Δlatency, ΔCSAT, Δcost              posterior drift, waste $/hr
+                                    vs. control
+α sweep {0.1, 0.3, 0.5,             pareto (latency, cost)              same
+0.7, 0.9}
+
+
+
+
+                                                     22
+The α sweep traces the empirical (latency, cost) Pareto frontier per edge. The canary is success-
+ful when the rollout-rate arm matches or beats the sequential control on latency while staying within
+budget guardrails, and when the α sweep’s selected operating point Pareto-dominates sequential.
+Implied-λ recovery. A novel observation enabled by the α-sweep arm: if operators or automated con-
+trol loops consistently prefer an α that the modeled λ would price out, the modeled λ is under-valued.
+Concretely, at the chosen operating point α*, the D4 rule equates
+P · L · λ_implied − (1 − P) · C_spec          =   (1 − α*) · C_spec ,
+
+giving a closed-form recoverable λ_implied per edge as a function of observed (P, C_spec, α*) and
+known L. Averaging over edges and comparing to the deployment’s declared λ yields an audit signal:
+
+   • λ_implied > λ_declared by a stable margin → operators value latency more than the deploy-
+     ment’s pricing assumes. Refresh λ.
+   • λ_implied ≈ λ_declared → the pricing and preferences are consistent.
+   • λ_implied < λ_declared → the pricing over-values latency. Inspect whether the declared λ is
+     based on stale CSAT elasticity or stale churn economics.
+
+This converts what is otherwise an opaque preference drift into a dollar-denominated, auditable quan-
+tity.
+What canary tunes. α operating point per deployment context (peak vs. off-hours vs. incident); λ
+refresh via the implied-λ audit; credible-bound γ (final check); go/no-go to full rollout.
+
+12.4 Online calibration in steady state
+Four continuous checks, ideally on a single dashboard:
+Posterior calibration curve. Bucket decisions by predicted P in width-0.1 buckets. Within each
+bucket, the empirical success rate (tier-1 or tier-2 match on the realized i) should match the bucket
+midpoint within confidence intervals. Miscalibration diagnoses:
+
+   • Monotonic over-prediction of P → the prior p_structural is too high or the posterior update
+     has missed a regime shift. Re-run dependency-type auto-assignment (§12.1) or lower n₀.
+   • Over-confident lower bound → credible-bound γ too low; raise it.
+   • Structural deviation for a specific edge → the dependency-type assignment was wrong; re-tag.
+
+Tier-2 sampling audit. Sample a fraction (default 1%) of committed speculations. Submit to an offline
+reviewer (human or LLM-judge) with both î and i available; record whether the downstream output
+computed from î would have been acceptable under i (tier-3 check). False-accept rate above tolerance
+(e.g., 5%) → tighten the tier-2 threshold.
+Token-estimate monitoring. Track EMA and CoV of output_tokens_actual / out-
+put_tokens_est per (agent, tenant). High CoV → flag uncertain_cost, disable speculation on
+that edge until CoV drops below threshold.
+λ refresh. Quarterly, re-run the CSAT-to-churn regression (or equivalent source-of-truth for latency
+valuation) on fresh data; cross-check against the implied-λ audit from §12.3; update the deployment
+constant.
+
+
+
+
+                                                  23
+12.5 Drift detection and kill-switch
+Automated triggers that flip the per-edge or global enable bit without human-in-the-loop approval. This
+is the mechanism by which non-stationarity (Section 14.3, non-stationarity response) is handled oper-
+ationally.
+
+Trigger                           Scope                              Action
+Posterior mean drops > 20%        Edge                               Automatically lower α_edge by
+over a 100-trial window vs. the                                      0.2 for the next hour.
+prior 500
+Credible lower bound P_lower      Edge                               Disable speculation on the edge.
+< (1 − α) · C_spec / (L · λ                                          Require a fresh §12.2
++ C_spec) for N consecutive                                          shadow-mode run to re-enable.
+decisions
+Tier-2 false-accept rate (§12.4) Edge                                Disable speculation. Page
+exceeds tolerance                                                    on-call.
+Monthly cost SLO guardrail       Global                              Set α ← 0 for all edges until
+tripped                                                              next billing cycle.
+New model version deployed for All edges using that model            Flip back to shadow mode for 24
+any agent                                                            hours; re-run §12.1
+                                                                     auto-assignment on the shadow
+                                                                     logs.
+Token-estimate CoV > threshold Edge                                  Disable speculation on the edge
+                                                                     until CoV drops.
+
+
+The per-edge enable bit is the method’s most consequential operational knob. Prior sections treat it as
+given; §12.1 sets it at deployment time, §12.5 flips it at runtime in response to evidence.
+
+12.6 Knob-to-stage map
+
+Knob                              Primary stage                      Secondary
+Dependency-type tag per edge      §12.1 offline replay               §12.5 drift-triggered re-tag
+p_structural prior                §12.1                              §12.2 shadow refinement
+Posterior P per edge              §12.2 shadow; §12.4 online         per-decision log
+α (operating point)               §12.3 canary sweep                 post-incident review
+λ (time-to-dollars)               §12.3 implied-λ recovery           §12.4 quarterly refresh
+Tier-2 threshold                  §12.2                              §12.4 audit
+Token estimators                  §12.2; §12.4                       §12.5 drift
+Per-edge enable/disable           §12.1 go/no-go                     §12.5 kill-switch
+Credible-bound γ                  §12.3                              §12.4
+
+
+Without the full telemetry row of Appendix C, none of the five stages run.
+
+
+                                                  24
+13. Workload fit and archetype catalog
+The method targets a specific workload shape. Section 1.4 stated scope at the abstraction level (static
+DAG, pay-per-token, predicted î available); this section restates fit in workload terms suitable for pick-
+ing a pilot and for excluding workloads where single-shot speculation is the wrong tool.
+
+13.1 Four-point fit rubric
+A workload is a good fit for the method when all four of the following hold:
+
+   1. Multi-stage workflow with upstream latency to reclaim. Two or more LLM or tool calls
+      with a real upstream wait. Single-call workloads have no upstream to speculate against.
+   2. Small effective branching factor. Either raw k is low (≤ 5) or the real-world mix is strongly
+      skewed (p_mode ≥ 0.5, equivalently k_eff ≤ 2). See Section 7.6; the method is self-limiting
+      when this fails, but a pilot will surface few positive-EV decisions.
+   3. Output-heavy downstream. The speculative downstream generates enough tokens for the two-
+      rate pricing (Section 4) to matter. For input-heavy, output-light operations, the blended-rate ap-
+      proximation error is small and the decision is dominated by latency alone.
+   4. Defensible λ. Someone in the organization can defend a USD/second-of-latency-saved figure,
+      typically via CSAT elasticity, operator-time value, or an SLA-penalty derivation (Section 5.3). If λ
+      cannot be defended, the method collapses to “always speculate” (α = 1) or “never speculate” (α
+      = 0) under the operator’s implicit preference.
+
+A workload failing any one of these four is not disqualified, but the expected yield is low; §12.1 offline
+replay will show a counterfactual EV grid dominated by WAIT decisions.
+
+13.2 Eight archetypes
+Production workloads that fit the rubric span four domains. For each archetype, the entry states the
+speculation point, the branching characteristic (raw k or k_eff under skew), the business stakes, and
+the principal watch-out.
+Customer-facing, real-time.
+
+   • Voice bot / IVR response generation. Shape: STT → intent classifier → response synthesizer
+     → TTS. Speculate: response synthesizer with the modal intent’s template while the classifier runs.
+     Branching: per-tenant call mix is Zipfian; top 3 intents cover 60–80% (k_eff ≈ 1.5–2). Stakes:
+     each additional 400 ms raises call abandonment; telcos pay per minute. Watch-out: tier-2 equiva-
+     lence must accept paraphrases (invest in the semantic-match predicate).
+   • IDE code autocomplete agent. Shape: context classifier (continue-line / complete-block /
+     suggest-test / import-fix) → generator. Speculate: the generator with the modal intent while
+     the classifier inspects surrounding code. Branching: ~70% of invocations are “finish this line” in
+     most repos (k_eff ≈ 1.4). Stakes: sub-200 ms feel is the product; aggregate GPU hours are real.
+     Watch-out: cost-sensitivity is high (operators run α near 1 and rely on streaming cancellation, §9).
+
+High-volume enterprise workflows.
+
+   • Insurance claims triage. Shape: OCR + claim-type classifier → next-action drafter. Speculate:
+     drafter for the modal next-action per claim type. Branching: 3–4 claim archetypes cover most
+     volume per insurer (k_eff ≈ 2–3). Stakes: adjuster time at $50–100/hr; 20% cycle-time reduction
+
+
+                                                   25
+     scales to seven-figure annual savings. Watch-out: tier-3 offline validation is mandatory (regulatory
+     risk); credible-bound gating (Section 7.5) from day one.
+   • Content-moderation triage. Shape: safety classifier → action drafter (allow / warn / remove
+     / escalate). Speculate: the “allow” path with its user-facing message. Branching: extreme skew;
+     “allow” wins at p_mode > 0.95 (k_eff ≈ 1.05). Stakes: platforms process billions of items/day;
+     unit wins compound. Watch-out: the rare non-allow paths are where quality matters most; tier-2
+     must never be softened for them.
+   • Medical prior-authorization drafting. Shape: document extraction → procedure-code classi-
+     fier → policy retrieval → approval/denial drafter. Speculate: the retrieval + drafter path for the
+     modal code. Branching: per payer-specialty, top 5–10 codes cover most volume (k_eff ≈ 3–
+     5). Stakes: prior-auth backlogs delay hospital revenue; each day shaved is directly monetizable.
+     Watch-out: cold-start on new payers is high-risk (wrong denial draft); credible-bound gating from
+     day one plus shadow-mode runway per new payer.
+
+Developer-tooling workflows.
+
+   • PR / code-review bot. Shape: diff analyzer → change-type classifier (feature / bugfix / refactor /
+     config / docs) → review-strategy selector → reviewer prompt. Speculate: the reviewer prompt for
+     the modal change type per repo. Branching: per-repo skew is strong (frontend repos ~60% features,
+     infra repos ~50% config), so k_eff ≈ 2 per repo even with k = 5 raw. Stakes: reviewer wait
+     time is engineering velocity; at organization scale this is a multi-million-dollar lever. Watch-out:
+     cross-repo generalization is weak; rely on per-repo posteriors (the method does this by default).
+   • RAG query-answering pipeline. Shape: intent classifier (factual / multi-hop / comparison /
+     procedural) → retriever strategy → answer synthesizer. Speculate: the synthesizer with the most-
+     likely intent’s retrieval path. Branching: factual lookup dominates at 60–70% for most products
+     (k_eff ≈ 1.5–2). Stakes: user-facing latency drives engagement; output-heavy synthesis is the
+     expensive stage. Watch-out: the retriever is itself a tool call and may be slow; consider speculation
+     at the retriever level separately.
+
+High-stakes, low-volume.
+
+   • Security alert / incident triage. Shape: alert enricher → alert-type classifier → runbook se-
+     lector → remediation-plan drafter. Speculate: remediation drafter for the most-likely runbook.
+     Branching: top 5 alert types dominate most SOCs; time-of-incident tightens further (k_eff ≈
+     2–3). Stakes: MTTR has dollar value in breach exposure; incident-minutes of operator time are
+     expensive. Watch-out: low volume per unique alert → posterior converges slowly; lean on the
+     structural prior (router_k_way) longer than in a high-volume setting.
+
+13.3 Where the method does not fit
+Four workload shapes where single-shot speculation is the wrong tool and no amount of tuning helps:
+
+   • Open-ended creative generation (prompt → long-form essay, one call). The downstream is
+     the workflow; there is no upstream to speculate against.
+   • Runtime-determined topology (reflection loops, dynamic spawning, recursive planning). Sec-
+     tion 1.4 scopes these out. Each expansion requires re-planning, and the planner assumptions
+     (Section 8.1) do not hold.
+   • High k_eff with flat distribution. Single-shot speculation’s EV collapses below threshold (Sec-
+     tion 7.6); remedies are richer conditioning on î, top-m multi-shot speculation, or declining to
+
+                                                   26
+     speculate.
+   • Cheap-downstream workloads. When C_spec and L · λ are both small, EV is small by con-
+     struction and rarely clears the (1 − α) · C_spec threshold. The decision rule correctly says
+     WAIT, but the effort of instrumentation has no payoff.
+
+13.4 Pilot-picking rubric
+Score candidate workloads on:
+
+   1. Is there latency pain a user or operator actually feels?
+   2. Is there a single upstream-output mode hitting above 50% (k_eff ≤ 2)?
+   3. Is the downstream output-heavy (so D2’s two-rate pricing moves the decision)?
+   4. Can P be instrumented observationally (§12.1 offline replay, §12.2 shadow) before turning specu-
+      lation on?
+
+Workloads scoring high on all four (voice-bot, claims triage, moderation, code-review bot among §13.2)
+are the best first pilots. Workloads that need streaming cancellation (§9) to be economical (IDE auto-
+complete, RAG) are second-tier. Workloads that need credible-bound gating from day one (prior-auth,
+security triage) require a longer shadow-mode runway.
+
+14. Limitations and open problems
+The limitations below fall into two kinds: those addressed operationally by the calibration pipeline (Sec-
+tions 12–13) but lacking a closed-form solution, and those that are genuinely open with no mitigation
+yet. Each item states which. They are grouped into three categories — scope boundaries, cost-model
+completeness, and estimation and calibration — with the cost-model items placed first because they
+bear most directly on the central expected-value claim.
+
+14.1 Scope boundaries
+   • Static DAG assumption. The planner (Section 8.1) assumes a fixed topology. Dynamic work-
+     flows (loops, reflection, dynamic spawning) would require treating each runtime expansion as its
+     own planning sub-problem against the Section 8.1 rule; this extension is open and unaddressed.
+   • Streaming availability. Section 9’s waste refinement requires APIs that stream output tokens
+     and support mid-stream cancellation. Most major providers support both as of 2026; some tool-
+     call APIs do not, in which case the method falls back to full-C_spec waste accounting (Section 6)
+     with no loss of correctness, only of the streaming saving.
+
+14.2 Cost-model completeness
+These two items bear directly on the EV accounting and are the most consequential limitations in this
+section.
+
+   • Capacity contention and opportunity cost. The cost model (Section 4) assumes pay-per-call
+     API billing with effectively elastic capacity: a speculative call’s only cost is its own tokens. Under
+     a fixed serving budget (a rate-limit ceiling, a reserved GPU fleet, or a self-hosted endpoint at high
+     utilization), this assumption fails. A speculation then consumes capacity that would otherwise
+     serve live, non-speculative requests, so an aggressive α can raise tail latency for the rest of the
+     workload even as it lowers latency for the speculated edge. The (1−P) · C_spec term prices
+
+
+                                                   27
+     the wasted tokens but not this opportunity cost. The interference-augmented EV form credited
+     to B-PASTE in Section 11.3 is the right hook for the contended-capacity regime; this paper speci-
+     fies only the elastic-API case. A deployment near its capacity ceiling should treat speculation as
+     drawing from a shared budget and gate it accordingly (the §12.5 global cost-SLO trigger is a coarse
+     version of this); a principled per-decision opportunity-cost term is open.
+   • Runtime overhead of the speculation machinery. The method’s own bookkeeping is not free,
+     and a latency-reclaiming method must show its overhead is dominated by the latency it reclaims.
+     The EV evaluation is negligible (Section 6.5), but three components are not: per-chunk input
+     re-prediction under streaming (Section 9.1), the tier-2 embedding-similarity check on the critical
+     path at commit time (Section 7.4), and the posterior read/update per decision (Section 7.3). When
+     the î-predictor or the tier-2 check is itself a non-trivial model call, the machinery can cost more
+     latency than it saves. The method mitigates this by throttling re-estimation and recommending
+     small tier-2 models (Section 9.1), and the offline-replay stage (Section 12.1) flags a net-negative-
+     latency edge before any traffic is exposed — but flagging is not measuring. A measured overhead
+     characterization on a live deployment, and a closed-form overhead budget folded into the EV rule
+     rather than caught empirically downstream, are both open; Appendix D is synthetic and does not
+     measure machinery overhead.
+
+14.3 Estimation and calibration
+   • Token-estimation variance. Sensitivity to C_spec error rises as P decreases. Agents with high
+     output-length variance should be tagged uncertain_cost per §12.2 and §12.5 and excluded until
+     history stabilizes (operationally mitigated).
+   • λ elicitation and the two-parameter interface. The four methods in Section 5.3 cover most
+     cases, but genuinely cost-insensitive settings (e.g., research exploration) are better served by α =
+     1 than by a large λ; §12.3’s implied-λ recovery is an audit, not an independent source of truth.
+     Exposing both α (preference) and λ (conversion) is also a UX burden: a single-dial interface is im-
+     plementable by fixing λ from deployment config and surfacing only α, but the underlying method
+     requires both.
+   • Prior-value provenance. The specific values 0.9 / 0.7 / 0.5 in Section 7.2 are design choices
+     motivated by the semantic taxonomy. §12.1’s data-seeded prior replaces the taxonomy default for
+     any edge with sufficient history; large-scale empirical calibration across public workflow corpora
+     nonetheless remains open.
+   • Non-stationarity response. The default prior strength n₀ = 2 favors responsiveness over stabil-
+     ity. §12.5 drift triggers handle non-stationarity operationally (by flipping the enable bit or lower-
+     ing α); a closed-form decayed-observation scheme that down-weights older trials (e.g., exponen-
+     tial forgetting / a discounted Beta update) is a natural complement rather than a replacement,
+     and is open.
+   • Joint estimation. Two dependencies of the same type in the same workflow may share infor-
+     mation; a hierarchical Bayesian model could pool evidence. Each (u, v) pair currently gets an
+     independent belief (open).
+   • Tier-2 threshold calibration. The default embedding_similarity ≥ 0.95 is a reasonable
+     starting value. §12.2 and §12.4 sampled audits provide per-deployment tuning; cross-domain
+     benchmarks are open.
+
+References
+   • [Guan et al., 2025] Guan, Y., Lan, Q., Sun, F., Ding, D., Acharya, D., Wang, C., Wang, W. Y., Hua,
+
+
+                                                   28
+     W. Dynamic Speculative Agent Planning (DSP). arXiv:2509.01920 [cs.AI], 2025.
+   • [Leviathan et al., 2023] Leviathan, Y., Kalman, M., Matias, Y. Fast Inference from Transformers
+     via Speculative Decoding. arXiv:2211.17192 [cs.LG], 2022.
+   • [Papamarkou et al., 2026] Papamarkou, T., Alquier, P., Bauer, M., Buntine, W., Davison, A., Dzi-
+     ugaite, G. K., Filippone, M., Foong, A. Y. K., Fortuin, V., Fouskakis, D., Frellsen, J., Hüllermeier,
+     E., Karaletsos, T., Khan, M. E., Kotelevskii, N., Lahlou, S., Li, Y., Liu, F., Lyle, C., Möllenhoff, T.,
+     Palla, K., Panov, M., Sale, Y., Schweighofer, K., Shelmanov, A., Swaroop, S., Trapp, M., Waege-
+     man, W., Wilson, A. G., Zaytsev, A. Position: Agentic AI Orchestration Should Be Bayes-Consistent.
+     arXiv:2605.00742 [cs.AI], 2026.
+   • [Ro et al., 2025] Ro, Y., Qiu, H., Goiri, Í., Fonseca, R., Bianchini, R., Akella, A., Wang, Z., Erez,
+     M., Choukse, E. Sherlock: Reliable and Efficient Agentic Workflow Execution. arXiv:2511.00330
+     [cs.MA], 2025.
+   • [Song, 2026] Song, Y. B-PASTE: Beam-Aware Pattern-Guided Speculative Execution for Resource-
+     Constrained LLM Agents. arXiv:2604.16469 [cs.DC], 2026.
+   • [Sui et al., 2026] Sui, Y., Zhao, H., Ma, R., He, Z., Wang, H., Li, J., Yang, Y. Act While Thinking:
+     Accelerating LLM Agents via Pattern-Aware Speculative Tool Execution (PASTE). arXiv:2603.18897
+     [cs.AI], 2026.
+   • [Ye et al., 2025] Ye, N., Ahuja, A., Liargkovas, G., Lu, Y., Kaffes, K., Peng, T. Speculative Actions:
+     A Lossless Framework for Faster Agentic Systems. arXiv:2510.04371 [cs.AI], 2025.
+   • [Zhu, 2026] Zhu, S. Agentic AI Systems Should Be Designed as Marginal Token Allocators.
+     arXiv:2605.01214 [cs.AI], 2026.
+
+Appendix A: Bayesian posterior mechanics
+A.1 Conjugate pair
+P is modeled as a random variable in [0,1]. The prior is Beta; each speculation outcome is a Bernoulli
+trial (success = “speculation useful” per Section 7.4); by conjugacy the posterior is Beta.
+Prior:            P ~ Beta(α₀, β₀)
+Observation:      for each trial i ∈ {1..n}, X_i ~ Bernoulli(P)
+                  s = Σ X_i (successes), f = n − s (failures)
+Posterior:        P | data ~ Beta(α₀ + s, β₀ + f) .
+
+
+A.2 Why n₀ = 2 and not larger or smaller
+A degenerate prior with α₀ = β₀ = 0 (improper Beta) gives the maximum-likelihood estimate directly
+after one observation. Two reasons not to use it:
+
+   1. With n₀ = 0, a single failure on trial 1 gives posterior mean 0, which collapses the decision rule to
+      “never speculate again” for that dependency, since a single noisy outcome has disproportionate
+      influence.
+   2. The structural prior carries real information (the expected average success rate for this depen-
+      dency type). Discarding it forfeits the benefit of the taxonomy.
+
+At the other extreme, n₀ = 100 gives a very stiff prior; it takes ~100 observations to move the posterior
+mean materially. Given the non-stationarity of LLM-agent workflows (model updates, prompt edits),
+responsiveness to recent evidence matters more than stability. n₀ = 2 is the smallest integer that retains
+the structural prior as a tie-breaker without overwhelming early observations.
+
+
+                                                    29
+A.3 Verification table
+With n₀ = 2 and α₀ + β₀ = 2 in every row below:
+
+Dependency type                    p_struct           (α₀, β₀)         Prior mean Prior mode
+always_produces_output      0.9                       (1.8, 0.2)       0.900          1.0 (boundary)
+list_output_variable_length 0.7                       (1.4, 0.6)       0.700          1.0 (boundary)
+conditional_output          0.5                       (1.0, 1.0)       0.500          undefined (uniform)
+router_k_way (k=3)          0.333                     (0.667, 1.333)   0.333          0.0 (boundary)
+
+
+When α₀ < 1 or β₀ < 1, the Beta density goes to infinity at the corresponding boundary. This is
+statistically correct (the prior is pulling toward that boundary) and is harmless for the decision rule:
+the posterior mean, not the mode, drives decisions, and after one interior observation the density is
+bounded.
+
+A.4 Posterior update worked example
+Agent A (document analyzer) → Agent B (topic researcher). Dependency tagged list_output_variable_length
+(p = 0.7, n₀ = 2, so α₀ = 1.4, β₀ = 0.6).
+
+         Step Event                               Successes Failures α         β     Posterior mean
+         0      Initial                           0              0       1.4   0.6   0.700
+         1      Success                           1              0       2.4   0.6   0.800
+         2      Success                           2              0       3.4   0.6   0.850
+         3      Failure                           2              1       3.4   1.6   0.680
+         4      Success                           3              1       4.4   1.6   0.733
+         5–10   Mixed: 5 successes, 0 failures    8              1       9.4   1.6   0.855
+
+
+After 10 observations the posterior mean has converged to 0.855, weighted ~82% by data (8/9 empirical
+success) and ~18% by prior (0.700). The intended balance: responsiveness with a sanity-check prior.
+
+A.5 Credible-bound example: cold-start vs. mature
+Two dependencies, both with posterior mean 0.85:
+
+                            Scenario    α     β        Mean 10% lower bound
+                            Mature     85 15 0.850 0.803
+                            Cold-start 1.7 0.3 0.850 0.325
+
+
+The mature dependency is confidently ~0.85; the cold-start dependency (1 success after an al-
+ways_produces_output prior) has wide uncertainty. Under P_min = 0.5:
+
+   • Mean-based rule: both speculate.
+   • Lower-bound rule: only the mature one speculates; the cold-start one waits for more data.
+
+                                                       30
+Appendix B: Router-dependency example
+Agent A routes to exactly one of three downstream agents (B, C, D). Speculation candidate: Agent B.
+Dependency tagged router_k_way with k=3 (prior p = 1/3, α₀ = 2/3, β₀ = 4/3).
+
+                                   Speculation of
+Trial            Actual route      B useful?         α                β                 Posterior mean
+0                n/a               n/a               0.667            1.333             0.333
+1                B                 Success           1.667            1.333             0.556
+2                C                 Failure           1.667            2.333             0.417
+3                B                 Success           2.667            2.333             0.533
+4                D                 Failure           2.667            3.333             0.444
+5                B                 Success           3.667            3.333             0.524
+
+
+After 5 trials with 3 successes (60% empirical) and the 33% prior, the posterior mean is 0.524, data-
+weighted toward the empirical rate but anchored by the prior. If the router has genuine skew (e.g., B
+is selected 60% of the time), the posterior will converge to roughly 0.6 with more data; if the router is
+uniform over k=3, the posterior will regress toward 0.33.
+
+Appendix C: Telemetry schema
+Every calibration and evaluation stage of Section 12 consumes the same per-decision log row. Without
+it, none of the stages run. This appendix specifies the schema.
+
+C.1 Per-decision row
+from dataclasses import dataclass
+from typing import Literal, Optional
+
+@dataclass
+class SpeculationDecision:
+    # identity
+    decision_id: str                                     # UUID, unique per candidate edge event
+    trace_id: str                                        # workflow execution id (joins across decisions)
+    edge: tuple[str, str]                                # (upstream_agent, downstream_agent)
+    dep_type: Literal[
+        "always_produces_output",
+        "list_output_variable_length",
+        "conditional_output",
+        "router_k_way",
+        "rare_event_trigger",
+    ]
+    tenant: str                                          # per-tenant posteriors require this key
+    model_version: tuple[str, str]                       # (agent, version) for drift-triggered re-tag
+
+        # decision inputs (at evaluation time)
+
+
+                                                    31
+     alpha: float                                       # in [0, 1]
+     lambda_usd_per_s: float
+     P_mean: float                                      # Beta posterior mean
+     P_lower_bound: Optional[float]                     # γ-credible lower bound, if gating
+     C_spec_est_usd: float
+     L_est_s: float                                     # estimated latency savings on success
+     input_tokens_est: int
+     output_tokens_est: int
+     input_price: float                                 # USD/token
+     output_price: float                                # USD/token
+
+     # decision outputs
+     EV_usd: float
+     threshold_usd: float
+     decision: Literal["SPECULATE", "WAIT"]
+     phase: Literal["plan", "runtime"]      # Section 8 two-phase model
+     overrode: Literal["none", "upgrade", "downgrade"] # runtime vs. plan
+     i_hat_source: Literal[
+         "modal", "regex", "historical", "stream_k", "auxiliary_model"
+     ]
+
+     # guardrails / audit (set at decision time)
+     uncertain_cost_flag: bool              # set by §12.4 EMA monitor
+     enabled: bool                          # §12.5 kill-switch state at decision time
+     budget_remaining_usd: Optional[float] # for cost SLO triggers
+
+     # realized outcomes (filled in after upstream completes; default None)
+     i_actual: Optional[object] = None      # full upstream output for replay
+     tier1_match: Optional[bool] = None
+     tier2_match: Optional[bool] = None
+     tier3_accept: Optional[bool] = None    # filled offline, sampled (§12.4)
+     committed_speculative: bool = False    # True → kept; False → re-ran with i
+     C_spec_actual_usd: Optional[float] = None # Section 9.3 fractional waste
+     tokens_generated_before_cancel: Optional[int] = None
+     latency_actual_s: Optional[float] = None
+
+The dataclass above is a complete specification; realized-outcome fields default to None (or False for the
+boolean) so that a row can be emitted at decision time and filled in later when the upstream operation
+completes.
+
+C.2 Deriving every calibration signal from one row
+
+Signal                                               Derivation
+Posterior update (§7.3)                              (s, f) ← (s, f) + (tier1_match ∨
+                                                     tier2_match, ¬(tier1_match ∨
+                                                     tier2_match)) per edge
+
+
+
+
+                                                   32
+Signal                                              Derivation
+Effective k (§7.6)                                  empirical distribution of i_actual per (edge,
+                                                    tenant)
+Counterfactual EV grid (§12.1)                      replay D4 over the row with varied (α, λ)
+Tier-2 false-accept rate (§12.4)                    fraction of committed_speculative ∧
+                                                    ¬tier3_accept over sampled rows
+Token-estimate CoV (§12.4)                          std(tokens_generated_before_cancel /
+                                                    output_tokens_est) over committed rows; on
+                                                    full-completion rows,
+                                                    tokens_generated_before_cancel equals the
+                                                    actual output count
+Implied-λ (§12.3)                                   solve P · L · λ − (1−P) · C_spec = (1−α) ·
+                                                    C_spec for λ at observed α*
+Waste per failed speculation (§9.3)                 C_spec_actual_usd when
+                                                    ¬committed_speculative
+Cost SLO burn                                       Σ C_spec_actual_usd over budget window
+Drift trigger (§12.5)                               posterior-mean delta over rolling windows per
+                                                    edge
+
+
+C.3 Retention and sampling policy
+Per-decision rows are small (< 1 KB serialized). A reasonable default policy:
+
+   • Retain all rows for 30 days (on-call debugging, drift attribution).
+   • Retain aggregated (edge, tenant, day) posterior updates indefinitely (the Bayesian state).
+   • Retain sampled rows (1%) indefinitely for long-term calibration studies.
+   • tier3_accept is filled offline from the sampled pool; humans or LLM-judges consume a working
+     queue populated from those samples.
+
+The schema is intentionally flat. Join keys (decision_id, trace_id, edge, tenant,
+model_version) allow cross-cutting queries without requiring a specific data-warehouse shape.
+
+
+Appendix D: Synthetic numerical validation
+This appendix validates the method’s closed-form behavior at the canonical AutoReply parameters (Sec-
+tion 10) through five seeded synthetic experiments. Each experiment is fully specified below as a direct
+evaluation of an equation stated in Sections 4–9, driven only by numpy under a single fixed seed (seed =
+20260531); the reported numbers are stable across runs and reproducible from the specification alone.
+
+These experiments validate the decision rule and its supporting mechanisms against their own equations.
+They are not measurements of any deployed LLM workload. The calibration pipeline in Section 12
+specifies how to extend this validation to a real deployment.
+No code, data, or other files accompany this submission. Each experiment is reconstructible from the
+equation it evaluates and the AutoReply parameters, under the single fixed seed above for the synthetic
+Bernoulli draws; no proprietary dependency, dataset, or LLM call is involved.
+
+
+
+                                                  33
+D.1 Decision-boundary validation
+The grid (k, α) ∈ {1, …, 10} × {0, 0.25, 0.5, 0.75, 1.0} is swept at AutoReply parameters
+with P = 1/k (Section 7.6 Case A, uniform prior over k branches). Each cell applies the EV decision
+rule and records SPECULATE or WAIT. The closed-form critical-k curve is overlaid in red.
+
+                                     D.1 SPECULATE/WAIT decision grid vs. closed-form boundary
+                          1.00   S       S      S          S        S        W        W        W    SPECULATE
+                                                                                                        W     (EV W
+                                                                                                                  > 0)
+                                                                                                    WAIT (EV ≤ 0)
+                                                                                                    closed-form kcrit(α)
+
+
+
+                          0.75   S       S      S          S        S        W        W        W         W          W
+  operator preference α
+
+
+
+
+                          0.50   S       S      S          S        S        W        W        W         W          W
+
+
+
+
+                          0.25   S       S      S          S        W        W        W        W         W          W
+
+
+
+
+                          0.00   S       S      S          S        W        W        W        W         W          W
+
+                                 1       2     3           4       5         6        7         8        9          10
+                                                    branching factor k (uniform prior, P = 1/k)
+
+
+The empirical SPECULATE/WAIT boundary lies exactly along k_crit(α) = (L_value + C_spec) /
+((2 - α) · C_spec). At AutoReply parameters this gives k_crit(0) approximately 2.87, k_crit(0.5)
+approximately 3.83, and k_crit(1.0) approximately 5.74, matching Section 7.6’s table. The validation
+confirms that the rule self-limits as the upstream branching factor grows: under uniform prior, no α in
+[0, 1] makes the rule SPECULATE for k at least 6 at this scenario’s economics.
+
+D.2 P-threshold validation
+With α = 0.5 fixed at AutoReply parameters, P is swept over [0.05, 0.95] and EV is plotted. The
+closed-form break-even is P* = C_spec / (L_value + α · C_spec).
+
+
+
+
+                                                                   34
+                                            D.2 EV(P) at α = 0.5, AutoReply parameters
+                                 EV at α = 0.5
+                          0.05   P * = 0.191 (break-even)
+
+                          0.04
+ EV (USD per decision)
+
+
+
+
+                                                                                               learned P=0.62
+                                                                                               EV=$0.0304
+                          0.03
+                                                                              drifted P=0.47
+                                                                              EV=$0.0198
+                          0.02
+
+
+                          0.01
+                                                 cold-start P=0.20
+                                                 EV=$0.0007
+                          0.00
+
+
+                         −0.01
+
+                                          0.2                        0.4               0.6                      0.8
+                                                                     success probability P
+
+
+At AutoReply parameters, P* is approximately 0.19 for α = 0.5. The cold-start uniform prior P = 0.20
+sits just above break-even (EV approximately +$0.0007, borderline SPECULATE), the post-drift poste-
+rior P = 0.47 clears it comfortably (EV approximately +$0.020), and the learned steady state P = 0.62
+is well above (EV approximately +$0.030). The same EV rule produces qualitatively different decisions
+across the three regimes without any parameter tuning, exactly the Section 10 worked example.
+
+D.3 Bayesian posterior convergence
+Starting from the conditional_output structural prior Beta(1, 1) (Section 7.2, n₀ = 2), 200 sequen-
+tial observations are drawn from a Bernoulli with P_true = 0.62 and the Beta-Binomial posterior is
+updated. Posterior mean and 95% credible interval are tracked over time.
+
+
+
+
+                                                                         35
+                     D.3 Beta-Binomial posterior convergence (Beta(1,1) prior, Ptrue = 0.62)
+               1.0
+
+
+
+               0.8
+ estimated P
+
+
+
+
+               0.6
+
+
+
+               0.4
+
+
+
+               0.2                                                             95% credible interval
+                                                                               posterior mean
+                                                                               P_true = 0.62
+               0.0
+                     0       25       50      75      100       125      150        175        200
+                                              number of observations
+
+
+The posterior mean enters the neighborhood of P_true within roughly 30 observations and the 95%
+credible interval narrows continuously. After 200 observations the interval is [0.53, 0.67] (per-seed),
+consistent with the standard 1/√n shrinkage from Beta posteriors. This validates the §7 claim that
+production traffic supplies sufficient signal to recover the operative P without tuned hyperparameters.
+
+D.4 Streaming cancellation waste reduction
+The validation simulates 10,000 speculative attempts at AutoReply parameters with P_success = 0.62.
+Failed speculations are aborted mid-stream after a fraction f of Agent B’s output tokens have been
+emitted, paying C_input + f · C_output instead of the full C_spec. Three policies are compared: no
+streaming (every failure costs full C_spec), mean-cancel at f = 0.37, and per-attempt random cancel
+f ∼ Unif[0.10, 0.60].
+
+
+
+
+                                                    36
+                                                D.4 Streaming cancellation cost over 10,000 attempts (P_success=0.62)
+                                          140             $135.00
+  total cost over 10,000 attempts (USD)
+
+
+
+                                          120
+                                                                                      $106.62                           $105.69
+                                          100
+
+                                          80
+
+                                          60
+
+                                          40
+
+                                          20
+
+                                           0
+                                                           i   ng
+                                                                                  l_f=0
+                                                                                        .37                          0.6]
+                                                 no_st
+                                                      ream
+                                                                           a n ce                          _unif[0.1,
+                                                                    mean_c                          ttempt
+                                                                                              per_a
+
+
+Mean-cancel reduces total cost from $135.00 to $106.62 (a 21% saving) with per-failure waste dropping
+from $0.0135 to $0.0059 (a 56% drop, matching the headline number in Section 9). The per-attempt
+random cancel produces a similar saving ($105.69) at this distribution of cancel fractions. The §9.3
+fractional-waste accounting is therefore not a marginal optimization: it is the difference between losing
+the full speculative cost on every failure and recovering most of it.
+Telemetry-schema conformance. This evaluation is structured so that each simulated decision car-
+ries the full field set of the Appendix C SpeculationDecision schema (33 fields), and the aggregate
+plot and cost summary are derived only from those per-decision records, demonstrating, on synthetic
+data, the same discipline §C.2 claims is sufficient to reconstruct every calibration signal in a real de-
+ployment. The other four experiments exercise their closed-form equations directly over the quantities
+each plot needs; a real-deployment harness would record the full schema for every decision regardless
+of which signal it serves.
+
+D.5 Implied-λ recovery (audit signal)
+For each α* ∈ [0, 1], the EV equation is solved backwards for the λ that would make α* the rational
+operating point at AutoReply (P, C_spec, L_upstream):
+λ_implied = [(1 − α*) · C_spec + (1 − P) · C_spec] / (P · L_upstream).
+
+This is the §12.3 audit signal: if operators settle at an α* whose implied λ is far from the declared λ,
+calibration must refresh.
+
+
+
+
+                                                                                    37
+                                                D.5 Implied-λ recovery vs. declared λ (Section 12.3 audit)
+                                                                                                 implied λ(α * )
+                                                                                                 declared lambda = $0.08/s
+                               6 × 10−2
+  λ (USD/s of latency saved)
+
+
+
+
+                               4 × 10−2                                         consistent
+                                                                                alpha*=0.5
+                                                                                lambda_imp=$0.024/s
+                               3 × 10−2
+
+
+                                                                                         divergent (audit-flag)
+                               2 × 10−2                                                  alpha*=0.9
+                                                                                         lambda_imp=$0.013/s
+
+
+
+
+                                  10−2
+                                          0.0           0.2          0.4             0.6                0.8           1.0
+                                                                                     *
+                                                                       operating α
+
+
+At α* = 0.5 the implied λ is approximately $0.024/s, broadly comparable to the declared $0.08/s,
+consistent with operators behaving as the latency-dollars conversion suggests. At α* = 0.9 (the paper’s
+running example) the implied λ collapses to roughly $0.013/s, an order of magnitude below the declared
+value. Operators driving the dial that aggressively are revealing a far lower marginal value of latency
+than the deployment-configured λ claims, the audit-flag scenario in Section 12.3.
+
+D.6 Threats to validity
+These experiments validate the method against its own equations and assumptions at the AutoReply
+parameters. They do not establish that:
+
+                  • Real LLM workloads have stationary P. The calibration pipeline in Section 12 exists precisely
+                    because P drifts; D.5 is the audit signal.
+                  • Latency and token cost are deterministic point estimates. Real deployments see distributions; the
+                    streaming re-estimation in Section 9 is the runtime mechanism for this.
+                  • The AutoReply parameters generalize. Section 13’s workload-fit rubric is the way to evaluate a
+                    new scenario.
+
+A real-deployment evaluation following Section 12.1 → 12.5 (offline replay → shadow → canary with
+α sweep → online calibration → drift-triggered kill-switch) is the natural next step and the explicit goal
+of the calibration pipeline.
+
+
+
+
+                                                                      38
+

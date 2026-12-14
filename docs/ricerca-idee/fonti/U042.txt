@@ -1,0 +1,32 @@
+URL: https://cloud.morph.so/docs/blog/authors/morph-team
+Scaricata: 2026-12-14 12:23 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Morph Team - One post | morphcloud Docs
+Skip to main content
+Morph // Docs
+Morph Cloud
+Recent posts
+2024
+Introducing Infinibranch
+Morph Team
+The team behind Morph
+View all authors
+Introducing Infinibranch
+November 19, 2024
+·
+One min read
+Morph Team
+The team behind Morph
+Archived announcement
+This article records the November 2024 beta. The original Runtime API examples are obsolete and have been retired. Use
+First Success
+for current, complete examples.
+Infinibranch introduced snapshotting and branching of running virtual machines for development, testing, and parallel workloads.
+Read more
+Community
+Twitter
+More
+Changelog
+GitHub
+Copyright © 2026 Morph Labs

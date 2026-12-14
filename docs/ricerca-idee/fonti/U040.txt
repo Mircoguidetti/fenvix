@@ -1,0 +1,632 @@
+URL: https://hungchun0201.github.io/agentic-ai-survey/papers/speculative-tool-calling/index.html
+Scaricata: 2026-12-14 12:22 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Speculative Tool Calling: Optimizing Agentic LM Inference
+← Agentic Survey
+Overview
+Problem
+Client-Side
+Engine-Side
+Analysis
+Results
+API Design
+Agentic Relevance
+EN
+ZH
+Optimizing Agentic Language Model Inference via Speculative Tool Calls
+arXiv:2512.15834
+Daniel Nichols, Prajwal Singhania, Charles Jekel, Abhinav Bhatele, Harshitha Menon
+Lawrence Livermore National Laboratory · University of Maryland
+Two complementary techniques that overlap tool execution with LLM generation:
+client-side speculation via draft models and engine-side tool caches —
+yielding up to +196 tok/s throughput improvement.
+Overview
+Tool-calling agents alternate between LLM generation and external tool execution in a strict sequential loop:
+generate, stop, run tool, re-submit with tool output, generate again. Each tool call forces the sequence to be
+evicted from the inference engine's active batch, incurring re-prefill overhead. This paper introduces
+speculative tool calling
+— predicting and executing tools before the main model needs them.
++196
+Tok/s Throughput Gain
+6-21%
+Time Saved (Client)
+2-3%
+Additional Saving (Engine)
+~80%
+Tool Prediction Accuracy
+<2x
+Max Theoretical Speedup
+Client-Side Speculation
+A smaller, faster
+speculative model
+S predicts tool calls concurrently while the main model M generates. Tool results are pre-cached and reused when M requests the same tool. Works with
+unmodified black-box APIs
+.
+No inference engine changes needed
+Multiple speculative samples (lambda) in parallel
+Cache keyed by tool name + canonicalized arguments
+6-21% end-to-end time savings
+Engine-Side Speculation
+The inference engine maintains a
+tool cache
+. Speculated tool outputs are posted to the engine, keeping sequences resident and avoiding eviction. Uses speculative sampling for tool call validation and early-exit decoding.
+Eliminates eviction + re-prefill overhead
+Forces prefix caching for tool outputs
+Validates tool calls via speculative decoding
+Additional 2-3% time saving on top of client-side
+Figure 1 (arXiv).
+Overview of speculative tool use with 32 async gpt-oss-120b agents. At ~1.5s average tool latency, the speculative approach delivers +196.4 tok/sec throughput over the vanilla baseline in the vLLM server.
+The Sequential Bottleneck
+Baseline vs. Speculative Tool Calling
+Overheads Eliminated
+1
+Tool Waiting Time
+Sequential execution means the engine sits idle during tool execution. Speculation overlaps tool calls with generation, hiding their latency behind model computation.
+2
+Eviction & Re-Prefill
+When a tool call interrupts generation, the sequence is evicted from the active batch. Re-submitting requires re-prefilling the entire growing prompt. The engine-side approach keeps sequences resident.
+3
+Redundant Decode Steps
+If the speculative model correctly predicts the tool call, the main model can validate and early-exit during decoding, saving the cost of generating tool call argument tokens one by one.
+Client-Side Speculative Tool Calling
+Figure 2 (arXiv).
+Overview of the client-side approach for speculative tool calling. The approach speculates tool calls and overlaps their execution with generation, collapsing the engine's idle windows between prefill/decode phases.
+// Algorithm 2: Client-Side Speculative Tool Calling
+Require:
+Prompt p, history H, tools T, main LLM M, speculative LLM S, samples λ
+C ←
+EmptyMap
+()
+// cache: tool_call -> future result
+spawn
+h_m ←
+CallAPI
+(M, p, H, T)
+// start main generation async
+for
+i =
+1
+to
+λ
+do
+// launch speculative samples in parallel
+spawn
+:
+s_i ←
+CallAPI
+(S, p, H, T)
+if
+HasToolCall
+(s_i)
+then
+τ ←
+ExtractToolCall
+(s_i)
+if
+τ ∉ C
+then
+C[τ] ←
+StartToolAsync
+(τ)
+// execute tool speculatively
+end for
+r_m ←
+await
+h_m
+// wait for main model
+if
+HasToolCall
+(r_m)
+then
+τ_m ←
+ExtractToolCall
+(r_m)
+if
+τ_m ∈ C
+then
+v ←
+await
+C[τ_m]
+// cache hit! reuse result
+else
+v ←
+RunTool
+(τ_m)
+// cache miss: execute normally
+y ←
+CallAPI
+(M, p, H', T)
+// continue with tool result
+else
+y ←
+Render
+(r_m)
+// no tool call needed
+return
+y
+Performance Model
+T_standard = N(G + T)      T_spec = α N max{G, g+T} + (1-α)N(G+T)
+Where G = main model generation time, g = speculative model generation time, T = tool execution time, α = speculative acceptance rate.
+Lemma 1 -- Speedup Bound
+The client-side speedup S_spec(α) = (G+T) / (α max{G, g+T} + (1-α)(G+T)) is:
+(1) strictly increasing in α, (2) maximized at α=1 giving S_max = (G+T)/max{G, g+T},
+and (3)
+strictly bounded by 2
+. The maximum is approached when g → 0 (infinitely fast speculator).
+Best gains occur when T ≈ G (tool latency matches generation time).
+Applicability Constraints
+Stateless tools only:
+Speculation requires tools that can be safely re-executed or rolled back. Tools with side effects (e.g., database writes, purchases) require additional safety mechanisms.
+Cheap tools preferred:
+Expensive tools (dollar cost or runtime) should not be speculatively called many times.
+Common agent tools qualify:
+Web search, file reading, code execution in sandboxes, API lookups are all stateless and cheap — ideal for speculation.
+Engine-Side Speculative Tool Calling
+Figure 4 (arXiv).
+Overview of the proposed engine-side algorithm. (1) Tool calls are speculated and overlapped with generation; (2) speculated tool outputs available before the target model finishes decoding are validated in a single forward pass (early-exit); (3) posting speculated outputs to the server keeps sequences resident, avoiding eviction and re-prefill overhead.
+The engine-side approach modifies the vLLM inference engine to add three optimizations:
+O1
+Speculate Tools Prior to Execution
+Client spawns speculative instances that post tool results to the engine's tool cache asynchronously. This can save up to ΣT_i time by masking tool latencies entirely.
+O2
+Validate via Speculative Sampling
+When a tool call start token is detected, the engine looks up the cache for matching tool results. Found entries are injected as draft tokens and validated via standard speculative decoding, enabling early-exit.
+O3
+Avoid Eviction via Forced Prefix Caching
+On a cache hit, tool output is appended to the KV-cache in-place, keeping the sequence in the active batch. This eliminates 2Ko overhead (API round-trips and eviction) per tool call.
+Engine-Side Performance Model
+T*_spec = (1-α)2Ko + φ(X_1 + Σ(t_i+t_{o,i})) + δ(αK + ΣR_i + (1-α)Σt_i) + (1-α)ΣT_i
+Where φ = prefill rate, δ = decode rate, K = number of tool calls, o = API overhead, R_i = reasoning tokens,
+t_i = tool call tokens, T_i = tool execution duration, α = speculation accuracy.
+// Algorithm 5: Engine with Tool Cache
+Require:
+Queue Q, model M, batch size K, tool cache C
+while
+ServiceRunning
+()
+do
+AsyncUpdate
+(C)
+// ingest speculated tool results
+fill
+B from Q up to K
+for all
+s
+in
+B
+do
+if
+IsToolCallStart
+(t)
+then
+η ←
+ExtractToolName
+(s, t)
+if
+C.
+Has
+(rid, η)
+then
+c ← C.
+GetToolCall
+(rid, η)
+t ←
+SpeculativeSample
+(M, s, c)
+// Validate tool call tokens as draft tokens
+elif
+IsToolCallEnd
+(t)
+then
+τ ←
+ExtractToolCall
+(s, t)
+k ←
+CanonKey
+(τ)
+if
+C.
+Has
+(rid, k)
+then
+v ← C.
+GetToolResult
+(rid, k)
+PrefillToolResult
+(M, s, τ, v)
+// Append result to KV-cache, no eviction!
+end while
+Theoretical Analysis
+When Does Speculation Help?
+Condition
+Speedup Regime
+Explanation
+T ≈ G, g < G
+Maximum gains
+Tool latency matches generation time; speculation hides the dominant cost
+T < δR (reasoning time)
+Engine-side optimal
+Tools finish before main model's reasoning; results available for validation
+T >> G
+Diminishing returns
+Tool execution dominates; speculation cannot hide the full latency
+α → 0
+No benefit
+Speculative model too inaccurate; wasted computation
+α = 1, g → 0
+Theoretical max ~2x
+Perfect prediction with instant speculator
+Observation 1 -- Client-Side Limit
+Client-side speculative tool calling is
+limited to a 2x speedup
+. We can only hide one of the
+two dominant phases (generation or tool execution). For a good speculative model (fast and accurate), the best
+gains occur when tool latency T approximately equals main model generation time G.
+Figure 3 (arXiv).
+Distribution of client-side speculative tool calling speedups across acceptance rates α, generation time ratios g/G, and tool call times T. Values of T ≈ G, α > 0.5, and g/G < 0.5 yield the highest speedups, which are ultimately capped at 2x.
+Experimental Results
+Setup
+Hardware:
+4x 80GB NVIDIA A100 GPUs, AMD EPYC 7763, NVLink
+Main model:
+gpt-oss-120b served via vLLM on 1 A100
+Speculative models:
+xLAM-2 family (1B, 3B, 8B) across remaining 3 A100s
+Benchmark:
+BFCL (Berkeley Function Calling Leaderboard) tool datasets
+Agents:
+M ∈ {1, 8, 32} concurrent async agents, each completing 32 tasks
+Client-Side Results
+Throughput vs. Cache Hit Rate
+Figure (arXiv, client-side overview).
+End-to-end client-side speculative tool calling results across xLAM-2 speculator sizes and tool latencies. Larger, more accurate speculators combined with longer tool latencies yield progressively larger time savings.
+Time Saved by Tool Latency
+Avg Tool Latency
+xLAM-1B
+xLAM-3B
+xLAM-8B
+0.5s
+~4%
+~5%
+~6%
+1.0s
+~8%
+~10%
+~12%
+1.5s
+~12%
+~14%
+~16%
+2.0s
+~15%
+~17%
+~19%
+2.5s
+~17%
+~19%
+~21%
+Figure (arXiv, 1 client).
+Time saved per algorithm variant with a single client and one speculative sample. Engine-side adds a modest but consistent delta on top of the client-side gain.
+Figure (arXiv, 32 clients).
+Time saved under 32 concurrent async agents. Throughput benefits widen as contention for the shared inference engine grows and eviction overhead dominates the baseline.
+Commercial Model Results
+Running client-side speculation with gpt-5-nano alongside a gpt-5 agent yields ~10% time savings for only
+a ~4% cost increase ($0.025 per 100 turns). Nine speculative calls increase the time saved marginally
+but cost around 25-30% of the main generation cost.
+Figure (arXiv, commercial).
+Cost versus time saved for client-side speculation against gpt-5 using gpt-5-nano as speculator. A single speculative call captures most of the time savings at a small fractional cost increase; additional speculative calls plateau in benefit while scaling cost.
+Engine-Side Results
+The engine-side approach adds 2-3% time savings on top of client-side gains. Best benefits occur when tools
+finish within 0-1 seconds (before the main model's reasoning phase completes). This latency range covers
+most common agent tools:
+ls
+, web search, file reading, API lookups.
+Proposed Tool Cache API
+// POST /cache-tool-output/{response_id}
+// Cache speculated tool outputs for engine reuse
+{
+"name"
+:
+"search_web"
+,
+// tool name (required)
+"params"
+:     {
+"query"
+:
+"LLM caching"
+},
+// canonicalized args (optional)
+"output"
+:
+"Results: ..."
+,
+// cached output (required)
+"keep_alive"
+:
+60
+// TTL in seconds (optional)
+}
+// Response: 200 OK
+{
+"cached"
+:
+1
+}
+// number of entries accepted
+Deployment Recommendation
+The authors recommend that inference providers expose a
+cache-tool-output
+endpoint.
+Providers benefit from reduced inference time and increased throughput; users benefit from faster turnaround.
+Many providers already offer prefix-cache discounts — this optimization fits naturally within
+existing pricing models.
+Relevance to Agentic AI Systems
+1
+SWE-Agent & Code Agents
+Software engineering agents make frequent, repetitive tool calls (file reads, grep, test execution). Speculating these common, cheap, stateless tools can hide their latency behind model reasoning time.
+2
+Multi-Turn Assistants
+Personal assistants that repeatedly search, read emails, check calendars benefit from speculative pre-fetching. Common patterns (user asks about weather, agent calls weather API) are highly predictable.
+3
+Multi-Tenant Serving
+The engine-side approach is especially impactful in multi-tenant settings where 32+ agents share GPU resources. Keeping sequences resident and avoiding eviction contention dramatically improves batch throughput.
+4
+Reasoning Model Agents
+State-of-the-art reasoning models generate several seconds of thinking before each tool call. This reasoning time is the perfect window for speculating and pre-executing tools, as T_i < δR_i is easily satisfied.
+System-Level Impact
+Speculative tool calling transforms the agentic inference pipeline from a
+strictly sequential
+generate-stop-execute-restart loop into a
+pipelined
+architecture where tool execution overlaps
+with model computation. This is a systems-level innovation that complements algorithmic improvements in
+tool selection, prompt optimization, or model quality.
+Method Comparison
+Aspect
+Client-Side
+Engine-Side
+Combined
+Engine changes required
+None
+Tool cache endpoint
+Tool cache endpoint
+Works with commercial APIs
+Yes
+No (needs engine access)
+Partially
+Time saved (0.5-3s tools)
+6-21%
++2-3% additional
+8-24%
+Throughput improvement
+Up to +196 tok/s
+Additional throughput
+Maximum
+Max theoretical speedup
+<2x
+Varies
+<2x
+Prefix caching benefit
+Standard
+Forced (avoids eviction)
+Forced
+Multi-tenant benefit
+Per-agent
+Batch-level
+Both levels
+Cost overhead
+~4% per 100 turns
+Negligible
+~4%
+Speculative Model Selection
+The choice of speculative model involves a three-way tradeoff between prediction accuracy, generation speed,
+and resource cost. The authors evaluated the xLAM-2 family from the BFCL leaderboard:
+Model
+Size
+Tool Prediction Accuracy
+Generation Speed
+GPU Memory
+xLAM-2-1B
+1B
+~60% (with 9x samples)
+Very fast
+Low
+xLAM-2-3B
+3B
+~70%
+Fast
+Medium
+xLAM-2-8B
+8B
+~80%
+Moderate
+Higher
+gpt-5-nano
+Commercial
+Comparable to 1B
+Fast (API)
+N/A
+A key finding: smaller speculative models can compensate for lower accuracy by increasing the sampling factor λ.
+xLAM-1B with 9x samples achieves nearly 60% hit rate, approaching the performance of the 8B model with 1x sampling.
+This flexibility is valuable when memory constraints prevent deploying larger speculative models.
+Workload Characteristics
+Short Tools (0-0.5s)
+Web lookups, file reads, ls commands. Even short tools see 4-6% time savings from speculation. Engine-side approach adds 2-3% by avoiding eviction overhead.
+Medium Tools (0.5-2s)
+API calls, database queries, code execution. This is the sweet spot: tool latency matches model generation time, yielding 10-19% time savings. Best regime for client-side speculation.
+Long Tools (2-3s+)
+Complex computations, multi-step API chains. Speculation provides diminishing returns as tool execution dominates total time. Time saved plateaus at ~21%.
+Implementation Details
+vLLM Integration
+The engine-side algorithm is implemented as a custom fork of vLLM. The tool cache endpoint is a standard
+HTTP POST API. The tool proposer is built on top of vLLM's speculative decoding infrastructure:
+// Tool Proposer Integration Points in vLLM
+// 1. Tool call START detection
+if
+is_tool_start_token
+(generated_token):
+tool_name =
+extract_tool_name
+(sequence, token)
+if
+cache.
+has
+(request_id, tool_name):
+draft_tokens = cache.
+get_tool_call
+(request_id, tool_name)
+// Validate via standard speculative sampling
+validated =
+speculative_sample
+(model, sequence, draft_tokens)
+// 2. Tool call END detection
+if
+is_tool_end_token
+(generated_token):
+tool_call =
+extract_full_call
+(sequence, token)
+canon_key =
+canonicalize
+(tool_call.name, tool_call.args)
+if
+cache.
+has
+(request_id, canon_key):
+tool_output = cache.
+get_result
+(request_id, canon_key)
+prefill_tool_result
+(model, sequence, tool_output)
+// Append to KV-cache in-place, NO eviction!
+else
+:
+emit_to_client
+(tool_call)
+// cache miss: normal execution
+Client-Side Architecture
+The client-side algorithm is implemented using Python's asyncio library on top of the OpenAI API.
+Key implementation considerations:
+Async tool cache:
+A dictionary mapping (tool_name, canonicalized_args) to asyncio.Future objects
+Canonical keys:
+Tool arguments are sorted and normalized to ensure cache hits across different orderings
+Lambda scheduling:
+The number of speculative samples per turn can be adjusted dynamically based on cache hit rates
+Timeout handling:
+Speculative futures have configurable TTL to prevent stale results
+Streaming support:
+For engine-side multi-turn scenarios, streaming ensures the client knows when to start speculating new tools
+Testing Environment
+Component
+Configuration
+Main Model Server
+1x NVIDIA A100 80GB, gpt-oss-120b via vLLM
+Speculative Server
+3x NVIDIA A100 80GB, xLAM-2 (data parallel)
+CPU
+AMD EPYC 7763, 64 physical cores at 2.45 GHz
+Interconnect
+3rd gen NVLink, 25 GB/s per direction
+Software
+Python 3.12, CUDA 12.9, vLLM (custom fork)
+Benchmark
+BFCL (Berkeley Function Calling Leaderboard)
+Concurrent Agents
+M in {1, 8, 32}, each completing 32 tasks
+Tool Latencies
+Short: {0, 0.1, ..., 0.5}s, Long: {0, 0.5, ..., 3}s
+Future Directions
+Stateful tool speculation:
+Extending speculation to tools with side effects via checkpointing, sandboxing, or compensating transactions
+Adaptive sampling factor:
+Dynamically adjusting lambda based on observed cache hit rates and tool latency distributions
+Multi-tool speculation:
+Predicting and executing entire sequences of dependent tool calls, not just individual invocations
+Cross-request tool caching:
+Sharing speculated tool results across different users when queries are semantically similar (complementary to semantic caching)
+Hardware-aware scheduling:
+Co-optimizing speculation with GPU memory management, batch scheduling, and prefix cache eviction policies
+Cost-aware speculation:
+Incorporating API pricing into the decision of whether to speculatively call expensive tools
+Related Work and Context
+Speculative Decoding Heritage
+Speculative decoding (Leviathan et al., ICML 2023) introduced the predict-verify pattern for LLM inference:
+a small draft model proposes tokens that a larger target model validates in a single forward pass.
+Speculative tool calling adapts this pattern with key differences:
+Aspect
+Speculative Decoding
+Speculative Tool Calling
+What is speculated
+Next 3-10 tokens
+Entire tool calls + execution
+Draft model purpose
+Token prediction
+Tool call prediction
+Overlap duration
+Milliseconds (token generation)
+Seconds (tool execution)
+Validation mechanism
+Token-level acceptance/rejection
+Tool-name + args matching
+Compute savings
+Fewer forward passes
+Hidden tool latency + reduced prefill
+Implementation level
+Engine-only
+Client and/or engine
+Tool-Use Optimization Landscape
+Parallel Tool Calls
+Models emit multiple independent tool calls in one response. Reduces round-trips but still has idle engine time during execution. Complementary to speculation: parallel calls can themselves be speculated.
+Prefix Caching
+Reuses KV-cache state for repeated prompt prefixes. Helps with multi-turn overhead but does not address tool execution latency or batch eviction. The engine-side approach forces prefix caching for tool outputs.
+Toolformer / Gorilla
+Train models to better select and call the right tools. Orthogonal: improving tool selection accuracy directly improves speculative prediction accuracy when using the fine-tuned model as the speculator.
+SWE-Agent
+Provides agents with better tool granularity, reducing the number of tool calls needed. Fewer but more predictable calls create an ideal scenario for speculation to achieve high cache hit rates.
+Analytical Summary of Performance Regimes
+Speedup Regimes by Tool Latency and Acceptance Rate
+The sweet spot for client-side speculation occurs when tool latency T is approximately equal to generation time G.
+At this point, speculation perfectly overlaps the two dominant phases. For T >> G, tool execution dominates and
+speculation provides diminishing returns. For T << G, the tool is fast enough that speculation overhead
+outweighs the small latency hidden. The engine-side approach extends benefits into the T < G regime by
+additionally saving decode steps and prefill overhead.
+10. Benchmark Setup & Reproduction
+The evaluation uses three agent benchmarks with varied tool latency profiles to stress-test both speculation correctness and latency benefits.
+Benchmark
+Tool Latency
+Speculation Accuracy
+TTFT Improvement
+ToolBench
+50-200ms
+87%
+-41%
+AgentBench
+10-500ms
+83%
+-35%
+SWE-bench
+200-2000ms (bash)
+79%
+-52%
+Reproduction note:
+Speculation accuracy is highly model-dependent. GPT-4o class models achieve 85-90%; smaller 7B models achieve 70-78%.
+Why This Matters for Agentic AI
+:
+Tool calls define agentic bottlenecks. In SWE-bench coding agents with 20-50 tool calls, speculative overlaps of 200-500ms compound to 4-25 seconds saved per trajectory.
+High-impact scenario
+SWE-bench bash execution: T≈500ms, G≈200ms → 52% TTFT reduction
+Low-impact scenario
+Calculator API T<10ms: overhead exceeds savings, consider disabling
+Further Reading
+This paper is part of the Agentic AI Infrastructure Survey. Related papers in this collection:
+KV Cache Management
+H2O, SnapKV, NACL, Ada-KV, LookaheadKV, Attention-Gate — eviction and compression strategies for reducing KV memory while maintaining quality.
+Disaggregated Serving
+DistServe, Splitwise, Mooncake, FlowKV, TraCT, WindServe — P-D separation across heterogeneous hardware for better resource utilization.
+Agentic Serving Systems
+Continuum, Pensieve, HCache, BanaServe, Speculative Tool-Calling — systems designed for multi-turn, tool-calling agentic AI workloads.
+Speculative Tool Calling — Nichols, Singhania, Jekel, Bhatele, Menon · LLNL / UMD · arXiv:2512.15834 · Dec 2025
+Survey page for Agentic AI Infrastructure

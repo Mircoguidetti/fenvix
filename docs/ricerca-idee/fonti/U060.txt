@@ -1,0 +1,89 @@
+URL: https://iclr.cc/virtual/2026/poster/10009726
+Scaricata: 2026-12-14 12:25 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+ICLR Poster Speculative Actions: A Lossless Framework for Faster AI Agents
+ICLR 2026
+Skip to yearly menu bar
+Skip to main content
+Main Navigation
+ICLR
+Help/FAQ
+Contact ICLR
+Create Profile
+Code of Conduct
+Journal To Conference Track
+Diversity & Inclusion
+Proceedings at OpenReview
+Future Meetings
+Press
+Exhibitor Information
+ICLR Blog
+ICLR Twitter
+About ICLR
+Downloads
+Privacy Policy
+Reset Password
+My Stuff
+Login
+Select Year: (2026)
+2027
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+2015
+2014
+2013
+Getting Started
+Schedule
+Main Conference
+Invited Talks
+Awards
+Papers
+Orals
+Blog Track Posters
+Journal Track Posters
+Workshops
+Community
+Town Hall
+Socials
+Sponsors
+Organizers
+HelpDesk
+Poster
+Speculative Actions: A Lossless Framework for Faster AI Agents
+Naimeng Ye ⋅ Arnav Ahuja ⋅ Georgios Liargkovas ⋅ Yunan Lu ⋅ Kostis Kaffes ⋅ Tianyi Peng
+2026 Poster
+Project Page
+[
+OpenReview
+]
+Abstract
+AI agents are increasingly deployed in complex, interactive environments, yet their runtime remains a major bottleneck for training, evaluation, and real-world use. Typical agent behavior unfolds sequentially, where each action requires an API call that can incur substantial latency. For example, a game of chess between two state-of-the-art agents can take hours. We introduce speculative actions, a lossless acceleration framework for general agentic systems. Inspired by speculative execution in microprocessors and speculative decoding in LLM inference, our method uses faster models to predict likely future actions and executes them in parallel, committing only when predictions match. We evaluate speculative actions across gaming, e-commerce, and web search environments, and additionally study a lossy extension in an operating systems setting. Across domains, we achieve up to 55% next-action prediction accuracy, translating into substantial latency reductions. Finally, we present a cost–latency analysis that formalizes the tradeoff between speculative breadth and time savings. This analysis enables principled tuning and selective branch launching, to ensure multi-branch speculation delivers practical speedups without prohibitive cost growth.
+Show more
+Video
+Chat is not available.
+Successful Page Load
+ICLR uses cookies for essential functions only. We do not sell your personal
+information.
+Our Privacy Policy »
+Accept
+The ICLR Logo above may be used on presentations. Right-click and choose
+download. It is a vector graphic and may be used at any scale.
+Useful links
+About ICLR
+Sponsor / Exhibitor Information
+Press
+Contact
+2710 E Corridor Dr, Appleton WI 54913
+Email
+Phone: +1-920-268-4789
+ICLR Proceedings at OpenReview

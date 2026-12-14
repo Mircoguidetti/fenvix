@@ -1,0 +1,841 @@
+URL: https://arxiv.org/pdf/2603.07416
+Scaricata: 2026-12-14 12:23 UTC
+HTTP: 200 application/pdf 
+---
+                                                                     DualSpec: Accelerating Deep Research Agents
+                                                                         via Dual-Process Action Speculation
+
+
+                                                       Shuzhang Zhong 1 † Baotong Lu 2 * Qi Chen 2 Chuanjie Liu 3 Fan Yang 2 Meng Li 1 *
+
+
+                                                                    Abstract
+                                                                                                                                                   Action execution
+                                                                                                                           Reasoning
+                                                                                                             Question                    Action    1. Search           Observation
+                                             Large language model-based deep research agents                               (Thought)
+                                                                                                                                                   2. Visit
+arXiv:2603.07416v1 [cs.LG] 8 Mar 2026
+
+
+
+
+                                             have been increasingly popular for addressing
+                                             long-horizon information-seeking tasks, but they                               Answer
+                                             often incur high end-to-end latency due to exten-
+                                                                                                             Question: How can efficient agents be designed, spanning algorithmic
+                                             sive reasoning and frequent tool use. Speculation               and system-level optimizations?
+                                             frameworks aim to reduce latency by overlapping                                                                       Observation: “
+                                                                                                             Reasoning: “Efficient       Action: “Type: Search
+                                             action execution with reasoning; however, exist-                agents involve techniques   Query: survey             1. URL: https://...
+                                             ing approaches typically rely on uniform specula-               … we should first search    efficient LLM agents,     Snippet: ...
+                                                                                                             for recent survey papers    agent inference           2. URL: https://...
+                                             tion strategies and strict action matching, which               on efficient LLM agents.”   optimization, ...”        Snippet: …”
+                                             limits inference speedups and robustness.
+                                             In this work, we revisit the speculate-verify                  Figure 1. Deep research agent workflow. Deep research agents fol-
+                                                                                                            low a Reason-Action-Observation loop, where the agent alternates
+                                             paradigm for deep research agents through the                  between generating reasoning traces and executing actions (Search
+                                             lens of action heterogeneity. We show that Search              or Visit) to gather information.
+                                             and Visit actions exhibit fundamentally differ-
+                                             ent reasoning and model capacity requirements:
+                                             entropy-based analysis reveals that Search deci-
+                                             sions have higher uncertainty and benefit signifi-             application for addressing open-ended, long-horizon re-
+                                             cantly from explicit reasoning, whereas Visit deci-            search tasks with high information-seeking and reasoning
+                                             sions have lower entropy and depend primarily on               demands (OpenAI, 2025). By iteratively reasoning and in-
+                                             model capacity. Motivated by this dual-process                 voking external tools such as search engines, these agents ac-
+                                             characteristic, we propose DualSpec, a hetero-                 cumulate evidence and refine hypotheses, extending beyond
+                                             geneous speculation framework equipped with a                  static question answering to complex research problems.
+                                             lightweight, confidence-based semantic verifier.               Despite their effectiveness, deep research agents often in-
+                                             Experiments across multiple models and bench-                  cur high inference latency. As shown in Figure 1, agents
+                                             marks demonstrate that DualSpec achieves up to                 typically follow the ReAct paradigm (Yao et al., 2022) with
+                                             3.28× end-to-end speedup while maintaining ac-                 strict sequential dependencies: the model must complete a
+                                             curacy comparable to fully reasoning agents.                   reasoning trace before emitting an action and then wait for
+                                                                                                            the resulting observation before proceeding. Both reasoning
+                                                                                                            and action execution can be time-consuming, particularly
+                                        1. Introduction                                                     when using large models with long reasoning traces and
+                                                                                                            external tools with variable response times(Kim et al., 2023;
+                                        The increasing reasoning capabilities of large language mod-        Zhang et al., 2025a). This reasoning–action–observation cy-
+                                        els (LLMs) enable interaction with external tools and envi-         cle repeats over many turns until a final answer is produced,
+                                        ronments, driving the development of intelligent agents (Yao        often requiring minutes or longer for a single query.
+                                        et al., 2022; Shinn et al., 2023; Schick et al., 2023). Among
+                                        these, deep research agents have emerged as a prominent             A promising approach to reduce latency is the speculate–
+                                                                                                            verify paradigm, where a lightweight model or strategy spec-
+                                           †Work performed during the internship while at Microsoft         ulates the next action and executes it immediately, while
+                                        Research. 1 Peking University, Beijing, China 2 Microsoft Re-       the base model concurrently performs its reasoning (Huang
+                                        search 3 Microsoft. Correspondence to: Baotong Lu <bao-
+                                        tonglu@microsoft.com>, Meng Li <meng.li@pku.edu.cn>.                et al., 2025b; Guan et al., 2025). If the base model’s action
+                                                                                                            matches the speculative one, the speculative observation
+                                        Preprint. March 10, 2026.                                           is directly accepted, saving execution time; otherwise, the
+
+                                                                                                        1
+                      DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+base model executes the action as usual. Unlike speculative                           Search        Visit   Others
+                                                                              1.0                                                    20
+
+
+
+
+                                                                                                                 Latency (seconds)
+decoding (Leviathan et al., 2023), this approach operates at
+                                                                              0.8                                                    15
+the action level rather than the token level, enabling paral-                 0.6
+
+
+
+
+                                                                      Ratio
+lelism between reasoning and tool use. However, designing                                                                            10
+                                                                              0.4
+effective speculation and verification remains challenging:                   0.2                                                     5
+
+inaccurate speculation or conservative verification leads to                  0.0                                                     0
+                                                                                                                                                            h Visit
+                                                                                           -8B o-72B en-4B en-32B                             B      B
+                                                                                                                                          n-32Miro-72 Searc
+                                                                                    Miro       Mir     Qw     Qw                      Qwe
+frequent fallbacks and limited speedups, whereas overly
+                                                                                             (a) Tool usage ratio                       (b) Average per-step latency
+permissive verification risks degrading agent performance.
+                                                                      Figure 2. Deep research inference characteristics using different
+In this work, we rethink speculate–verify for deep research           models. “Miro” denotes “MiroThinker” while “Qwen” denotes
+agents through a principled analysis of action heterogeneity          “Qwen-3”. (a) Tool usage ratio on the GAIA benchmark1 . (b) Time
+and verification trade-offs. Existing lightweight speculation         breakdown per step on model reasoning and tool execution. Model
+methods generally adopt either (i) small models with ex-              reasoning accounts for a significant fraction of the total latency.
+plicit reasoning or (ii) large models that emit actions without
+reasoning. We observe that different action types exhibit
+                                                                      path while preserving the agent performance.
+distinct uncertainty profiles and thus require different spec-
+ulation strategies. Deep research agents primarily use two            We implement DualSpec and evaluate it on two representa-
+actions: Search, which formulates a query to retrieve rel-            tive reasoning models, MiroThinker (Team et al., 2025a) and
+evant webpages, and Visit, which selects and accesses a               Qwen-3 (Team et al., 2025b), using popular deep research
+specific URL from a candidate set. Search involves high               benchmarks including GAIA-Text-103 (Wu et al., 2025),
+uncertainty in query formulation and benefits from strong             XBench-DeepSearch (Chen et al., 2025), and Seal-0 (Pham
+reasoning, whereas Visit operates over a constrained action           et al., 2025). DualSpec achieves up to 3.28× end-to-end
+space and relies mainly on parametric knowledge.                      latency speedup while maintaining performance comparable
+                                                                      to the fully reasoning base model.
+We validate this distinction via end-to-end empirical evalua-
+tions, together with an entropy-based analysis of action de-
+cisions with and without reasoning. Across settings, Search           2. Background and Related Work
+actions exhibit much higher uncertainty than Visit actions;
+                                                                      2.1. Deep Research Agents
+explicit reasoning helps reduce uncertainty for Search but
+provides marginal gains for Visit. This pattern aligns with           Given an input question, deep research agents operate in
+the cognitive science distinction between System 2 (deliber-          a multi-step loop that alternates between reasoning to gen-
+ative) and System 1 (intuitive) reasoning, with Search cor-           erate an action, executing the tool call, and incorporating
+responding to the former and Visit to the latter. Guided by           the response into its context, until producing a final an-
+these insights, we show that matching speculation strategies          swer (Zhang et al., 2025b; Huang et al., 2025a).
+to action characteristics – using a small reasoning model
+for Search and a large model without reasoning for Visit –            Most deep research agents rely on two core actions: Search
+significantly improves speculation accuracy.                          and Visit. Search consists of a query used to retrieve can-
+                                                                      didate webpages with brief snippets, while Visit selects a
+Verification is also critical for achieving efficiency without        URL and specifies an instruction for extracting relevant
+sacrificing performance. Exact action matching is often               information. During execution, Search directly queries a
+overly restrictive, as semantically equivalent actions, es-           search engine, whereas Visit accesses the webpage and typi-
+pecially queries, may differ at the token level. Moreover,            cally invokes an LLM to summarize task-relevant content
+action-based verification typically requires the base model           according to the instruction(Nakano et al., 2021; Zhou et al.,
+to complete reasoning before verification, placing reasoning          2023). This design filters irrelevant information and limits
+on the critical path and limiting latency reductions.                 unnecessary context growth. Figure 2(a) shows that these
+Based on these observations, we propose DualSpec, a het-              actions occur at comparable frequencies, with Search used
+erogeneous action speculation framework for deep research             slightly more often due to query reformulation when results
+agents that tailors speculation and verification to action-           are unsatisfactory. Other tool calls (e.g., code execution)
+specific properties. DualSpec uses a small reasoning model            constitute only a small fraction of steps.
+to speculate actions, while allowing the base model to con-           Despite strong problem-solving performance, deep research
+currently generate a Visit action by skipping reasoning.              agents often incur high latency due to their multi-step reason-
+It dynamically selects an appropriate draft based on the              ing and tool-use workflows. Figure 2(b) reports the per-step
+reasoning state. For verification, DualSpec leverages the                      1
+base model’s internal confidence rather than explicit action              Unless otherwise specified, all micro-level analyses are con-
+                                                                      ducted on the GAIA benchmark; consistent trends are observed
+matching, removing base-model reasoning from the critical             across other benchmarks.
+
+                                                                  2
+                      DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+time breakdown measured on the A100 GPU. Model reason-                                                          Search          Visit
+
+
+
+
+                                                                      Number of tokens
+ing dominates total latency, while tool execution introduces                             1000                            1000
+                                                                                          800                             800
+additional, though smaller, overheads. Accumulated over                                   600                             600
+many iterations, these costs lead to long end-to-end response                             400                             400
+times, limiting usability and deployment.                                                 200                             200
+                                                                                            0                               0
+                                                                                                -8B    2B     -4B   2B          -8B    2B   -4B     2B
+                                                                                            Miro Miro-7Qwen3 wen3-3         Miro Miro-7Qwen3 wen3-3
+                                                                                                             Q                             Q
+2.2. Agent Optimization                                                                         (a) GAIA-Text-103            (b) XBench-DeepSearch
+
+Stronger backbone models and richer tool interactions im-             Figure 3. Average reasoning length for generating Search and
+prove agent performance on challenging tasks (Shang et al.,           Visit actions across models and benchmarks. Search requires
+2025), but often reduce time efficiency due to longer reason-         significantly longer reasoning than Visit.
+ing traces and more frequent tool use. Recent work observes
+that agent steps vary in difficulty (Zhang et al., 2023; Saha
+et al., 2024), motivating approaches that delegate simpler            3. Rethinking Speculate–Verify for Deep
+steps to lightweight models while reserving complex rea-                 Research Agents
+soning for stronger models.
+                                                                      Existing speculate–verify frameworks typically apply a uni-
+Speculate–verify paradigms have emerged as an effective               form speculation strategy across all actions, either by (i)
+strategy to reduce agent latency (Ye et al., 2025; Guan et al.,       reducing reasoning depth (e.g., skipping explicit reasoning)
+2025; Hua et al., 2024; Wang et al., 2025). Dynamic Spec-             or (ii) reducing model capacity (e.g., using a smaller spec-
+ulative Planning (Guan et al., 2025) employs a small rea-             ulator). While effective in some settings, this overlooks a
+soning model to draft an action and obtain its result while           key property of deep research agents: actions exhibit het-
+a stronger model performs full reasoning; the speculative             erogeneous reasoning demands. In this section, we provide
+action is verified against the base model’s action using cri-         empirical evidence that Search and Visit actions differ fun-
+teria such as minimum edit distance, and its tool response            damentally in their sensitivity to reasoning depth and model
+is reused upon agreement. SPAgent (Huang et al., 2025b)               capacity, motivating an action-aware speculation design. We
+skips explicit reasoning in early stages and transitions to a         further analyze verification trade-offs, highlighting the need
+speculate–verify phase later to maintain performance.                 to move beyond action matching.
+At a finer granularity, speculative decoding (Leviathan et al.,
+                                                                      3.1. Speculation Under Action Heterogeneity
+2023) accelerates LLM inference at the token level by pre-
+dicting future tokens with a smaller model and verifying              We first examine the reasoning demands of different actions
+them with a larger model. This approach is complementary              and then study how various speculation strategies affect the
+to agent-level speculation and can be combined with it to             accuracy of drafting Search and Visit actions.
+further improve efficiency. SpecReason (Pan et al., 2025)
+reduces reasoning overhead by dynamically offloading sim-             Observation 1: Search actions involve longer reasoning
+pler reasoning steps to a smaller model; however, it is not           traces than Visit. Figure 3 shows the average reasoning
+designed for agent-based settings with iterative tool use.            length before emitting an action. Across all models, Search
+                                                                      consistently requires 1.65–2.95× more tokens than Visit,
+2.3. Dual-Process Theory in LLMs                                      indicating that query formulation inherently demands more
+Dual-process theory (Chaiken & Trope, 1999) from cogni-               deliberation than webpage selection. Therefore, Search
+tive science distinguishes between System 1, which is fast            actions carry stronger reasoning requirements.
+and intuitive, and System 2, which supports slower, deliber-
+ate reasoning. This framework has recently been applied to            Observation 2: Effective speculation strategies differ
+interpret and guide LLM reasoning. The System-1.x Plan-               across actions. We measure the alignment of speculative
+ner (Saha et al., 2024) decomposes tasks into simpler and             actions with an Oracle agent (large model with full reason-
+more complex sub-steps, assigning System 1 strategies to              ing) using two representative strategies: a small language
+the former and System 2 strategies to the latter to improve           model (SLM) with explicit reasoning and a large language
+efficiency. However, it targets specific planning settings and        model (LLM) that skips reasoning. As shown in Figure 4(a),
+requires extensive training. How to systematically leverage           for Search actions, the SLM with reasoning consistently pro-
+dual-process principles in LLM-based agents with tool use,            duces queries more aligned with the Oracle than the LLM
+such as deep research agents, remains largely unexplored.             without reasoning, measured via embedding-based cosine
+                                                                      similarity (Reimers & Gurevych, 2019). This indicates that
+                                                                      explicit reasoning is critical for query quality even under
+                                                                      reduced model capacity. In contrast, Figure 4(b–c) shows
+
+                                                                  3
+                                                                       DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+                                            Small model with reasoning                         Large model without reasoning
+                                                                                                                                                                       model parameters. This distinction provides a principled
+                                                                                                                                                                       foundation for action-aware speculation.
+Cosine similarity
+
+
+
+
+                                                                                                       Cosine similarity
+                    0.8                                                0.8                                                 0.8
+
+
+
+
+                                                        URL hit rate
+                    0.6                                                0.6                                                 0.6
+
+                    0.4                                                0.4                                                 0.4
+                                                                                                                                                                       3.2. Verification Beyond Action Matching
+                    0.2
+                           MiroThinker    Qwen
+                                                                       0.2
+                                                                             MiroThinker    Qwen
+                                                                                                                           0.2
+                                                                                                                                   MiroThinker     Qwen                Speculation alone is insufficient for reliable speedups; ver-
+                             8B+72B     4B+32B                                8B+72B       4B+32B                                    8B+72B       4B+32B
+                          (a)Search query similarity.                         (b)Visit URL hit rate.                             (c)Visit extraction similarity.       ification is essential to prevent error propagation. Most
+Figure 4. Action alignment comparison of two speculative methods
+                                                                                                                                                                       existing methods verify speculative actions via exact or ap-
+relative to the Oracle (large model with reasoning) when drafting                                                                                                      proximate matching with the base model output, but this
+Search and Visit. (a) The small reasoning model produces queries                                                                                                       has two limitations. First, action equivalence is hard to de-
+more aligned with the Oracle than the large model without reason-                                                                                                      fine. Exact matching is overly restrictive, as semantically
+ing. (b–c) For Visit, the large model skipping reasoning achieves                                                                                                      equivalent Search queries may differ token-wise, causing
+higher accuracy in both URL selection and extraction instruction.
+                                                                                                                                                                       unnecessary rejection, while approximate matching often
+Table 1. End-to-end agent performance (pass@1 accuracy) on
+                                                                                                                                                                       requires additional modules (e.g., embedding models) and
+GAIA under action-level replacements. We selectively replace the                                                                                                       threshold tuning. Second, verification typically places the
+generation strategy for Search or Visit using lightweight methods.                                                                                                     base model’s full reasoning trace on the critical path, lim-
+                                                                                                                                                                       iting latency gains. More aggressive designs (Guan et al.,
+                    Configuration                                                                 MiroThinker                                   Qwen3                  2025) allow multi-step speculation with parallel verification,
+                    LLM with Reasoning                                                                     63.11                                 29.13                 but failures in the middle require rolling back all following
+                    SLM with Reasoning for Search                                                          63.11                                 29.13                 speculative steps, wasting computation. Achieving better
+                    LLM without Reasoning for Search                                                       57.28                                 23.30                 accuracy-efficiency trade-offs therefore requires verification
+                    SLM without Reasoning for Search                                                       55.34                                 22.33
+                                                                                                                                                                       strategies beyond simple action matching.
+                    SLM with Reasoning for Visit                                                           56.31                                 22.33
+                    LLM without Reasoning for Visit                                                        64.08                                 28.16
+                    SLM without Reasoning for Visit                                                        54.37                                 24.27                 4. Theoretical Analysis
+                                                                                                                                                                       This section provides a theoretical explanation for the em-
+that for Visit actions, the LLM without reasoning aligns                                                                                                               pirical observations in Section 3. We analyze why different
+more closely with the Oracle in both URL selection and                                                                                                                 actions exhibit distinct sensitivities to explicit reasoning,
+extraction instruction, suggesting that deliberative reason-                                                                                                           leading to different optimal speculation strategies.
+ing is less essential for Visit, where pattern-based selection                                                                                                         Our central claim is that Search and Visit actions differ
+benefits more from model capacity.                                                                                                                                     in intrinsic decision uncertainty. We formalize this intu-
+To assess end-to-end effects, we perform action-level in-                                                                                                              ition via an entropy-based analysis of action policies and
+terventions that selectively replace Search or Visit genera-                                                                                                           show that Search actions benefit significantly more from
+tion with lightweight methods while keeping the rest of the                                                                                                            reasoning-induced uncertainty reduction than Visit actions,
+pipeline unchanged. We also include another variant of spec-                                                                                                           explaining the empirically observed System 2 versus Sys-
+ulation combining reduced capacity and reduced reasoning                                                                                                               tem 1 dichotomy.
+(SLM without reasoning). Table 1 shows that assigning an
+SLM with reasoning to Search preserves overall accuracy,                                                                                                               4.1. Preliminaries: Action Policies and Entropy
+whereas using an LLM without reasoning degrades perfor-
+                                                                                                                                                                       At each step, an agent observes a state s from the accumu-
+mance. Conversely, generating Visit with an LLM without
+                                                                                                                                                                       lated context and then samples an action a from a policy
+reasoning yields the best results, while alternative choices
+                                                                                                                                                                       π(· | s). We denote the action spaces corresponding to
+lead to significant accuracy drops. Although speculative
+                                                                                                                                                                       Search and Visit by ASEARCH and AVISIT , respectively.
+actions do not perfectly align with the Oracle (Figure 4),
+end-to-end accuracy remains high because of the tolerance                                                                                                              A natural measure of decision uncertainty is the conditional
+of approximation in reasoning models, as long as appropri-                                                                                                             entropy of the action policy:
+ate inference pathways are chosen per action.                                                                                                                                                     X
+                                                                                                                                                                              H(π(· | s)) = −        π(a | s) log π(a | s).     (1)
+Key insight: Search as System 2, Visit as System 1.                                                                                                                                               a∈A
+These results reveal a clear action-level dichotomy. Viewed
+                                                                                                                                                                       Lower entropy indicates a more confident and concentrated
+through dual-process theory, Search exhibits System 2 be-
+                                                                                                                                                                       decision, whereas higher entropy reflects ambiguity among
+havior, requiring deliberative reasoning to translate under-
+                                                                                                                                                                       many plausible actions.
+specified research goals into effective queries. Visit aligns
+with System 1 behavior, where selection and extraction pri-                                                                                                            In deep research agents, however, actions are expressed
+marily rely on fast, pattern-based recognition encoded in                                                                                                              as open-ended language strings (e.g., search queries or ex-
+
+                                                                                                                                                                   4
+                                  DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+                                                                                                                    Small Model              Large Model
+            0.0
+           −0.2
+                                                                                                    System 2 Speculation                          Reasoning
+ Logprob
+
+
+
+
+           −0.4
+           −0.6                                                                                       Reasoning Action     Select   <T
+                                                                                                                                                  Reasoning
+           −0.8
+                                                                                              S                            Action   Score
+           −1.0
+                   Search w/o       Search w/         Visit w/o         Visit w/                    System 1 Speculation                          Reasoning
+                     reason           reason           reason           reason
+                                                                                                                                    ≥T
+                          (a) MiroThinker-72B action logprob distribution                                  Action
+                                                                                                                                     Exec           Action
+            0.0
+           −0.2
+                                                                                                     (a) Heterogeneous Drafter           (b) Semantic Verifier
+ Logprob
+
+
+
+
+           −0.4
+           −0.6
+                                                                                                             Figure 6. Overview of DualSpec.
+           −0.8
+           −1.0
+                   Search w/o      Search w/        Visit w/o         Visit w/               4.3. Why Reasoning Helps: Entropy Reduction via
+                     reason         reason           reason           reason
+                            (b) Qwen3-32B action logprob distribution                             Intermediate Structure
+
+Figure 5. Action log probability distributions with and without                              We model explicit reasoning as the introduction of an in-
+reasoning. A higher log probability indicates lower uncertainty.                             termediate latent variable z, corresponding to a reasoning
+Without reasoning (dark blue color), Search actions exhibit lower                            trace that refines the decision context before the final action
+log probabilities than Visit actions, indicating higher baseline deci-                       is generated. This transforms the direct mapping π(a | s)
+sion uncertainty. When reasoning is incorporated (light blue color                           into a two-stage generation process:
+with hatching), both action types see increased log probabilities,
+but the increase is significantly larger for Search actions, reflecting                                                X
+a greater reduction in uncertainty due to reasoning.                                                      π(a | s) =       π(z | s) π(a | s, z),          (4)
+                                                                                                                           z
+
+                                                                                             where the final action is conditioned not only on the original
+traction instructions), rendering exact computation of (1)
+                                                                                             state s, but also on the intermediate reasoning state z. By
+intractable. We therefore adopt a token-level proxy based
+                                                                                             a standard information-theoretic property (Cover, 1999),
+on the negative log-likelihood of the realized action. Specif-
+                                                                                             conditioning cannot increase entropy. Formally,
+ically, for an action represented as a token sequence a =
+(t1 , . . . , tn ), we define the mean token-level entropy proxy:                                     Ez∼π(·|s) [H(π(· | s, z))] ≤ H(π(· | s)).                  (5)
+                                       n
+                                    1  X                                                     Thus, access to a reasoning trace reduces action uncertainty
+                  H̄(a | s) =             (− log p(ti | s, t<i )) ,                (2)
+                                    n i=1                                                    and increases the likelihood of the realized action.
+
+where smaller H̄(a | s) (i.e., higher average token log                                      As shown in Figure 5, incorporating reasoning consistently
+probability) indicates lower decision uncertainty.                                           increases log probabilities, corresponding to a reduction in
+                                                                                             action-level uncertainty. This reduction is most pronounced
+                                                                                             when the target decision relies on non-local associations that
+4.2. Intrinsic Entropy Gap Between Search and Visit
+                                                                                             are not directly specified in the immediate input (Prystawski
+We first examine the baseline uncertainty of different ac-                                   et al., 2023). Therefore, for Search, reasoning decomposes
+tions when generated without explicit reasoning. Intuitively,                                a global, underspecified mapping into a sequence of more
+Search actions map a broad and ambiguous intent to a con-                                    localized sub-decisions, yielding a large reduction in uncer-
+crete query, for which many formulations may be reasonable.                                  tainty. In contrast, Visit actions already exhibit low base-
+In contrast, Visit operates on retrieved candidates and local-                               line entropy due to strong grounding in retrieved content.
+ized content, significantly constraining the decision space.                                 Therefore, conditioning on an reasoning trace yields only a
+                                                                                             marginal additional reduction in uncertainty.
+This intuition is reflected in the following inequality:
+                                                                                             Taken together, this analysis explains why Search aligns
+  E[H̄(a | s) | a ∈ ASEARCH ] > E[H̄(a | s) | a ∈ AVISIT ].
+                                                                                             more closely with System 2 behavior, while Visit is closer
+                                                           (3)
+                                                                                             to System 1 behavior in deep research agents.
+That is, under identical inference settings, Search actions
+exhibit higher average uncertainty than Visit actions. Fig-
+ure 5 visualizes this gap. Each boxplot shows the distribu-                                  5. DualSpec Design
+tion of mean token log probabilities for Search and Visit
+                                                                                             5.1. Overview
+actions. When generated without reasoning, Search consis-
+tently exhibits lower log probabilities (higher H̄) than Visit,                              We propose DualSpec, a dual-process speculative frame-
+suggesting less confident action distribution.                                               work for deep research agents. The core design principle of
+
+                                                                                         5
+                       DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+DualSpec is to allocate inference resources heterogeneously              5.3. Semantic Verification
+across actions for high speculation accuracy, while preserv-
+                                                                         To maintain end-to-end accuracy, DualSpec performs
+ing end-to-end agent performance through lightweight, step-
+                                                                         lightweight semantic verification at every step. Instead
+wise semantic verification.
+                                                                         of enforcing action-level matching, the verifier assesses
+As illustrated in Figure 6, DualSpec follows a draft–verify              whether the drafted reasoning and action are likely to make
+workflow. At each decision step, DualSpec generates two                  meaningful progress. This design is motivated by the obser-
+candidate actions in parallel: (i) a System 2 draft produced             vation that intermediate agent decisions are often tolerant
+by a small model with explicit reasoning, and (ii) a System 1            to approximation as illustrated in table 1. Moreover, this
+draft via a large model skipping reasoning. The framework                approach avoids the reasoning delays from the base models
+then selects a provisional draft based on the action type and            to generate actions, enabling faster verification.
+the reasoning footprint from the small-model output. Finally,
+                                                                         Given the current state st and a draft consisting of an op-
+the selected draft is evaluated by a semantic verifier using a
+                                                                         tional reasoning trace zt and a candidate action at , we query
+full-capacity base model. Drafts judged to be semantically
+                                                                         the large model as a critic and ask it to answer Yes or No.
+consistent with the current reasoning trajectory are accepted
+                                                                         The prompt instructs the critic to jointly assess (i) whether
+and executed directly; otherwise, DualSpec falls back to
+                                                                         the reasoning is coherent (if present) and (ii) whether the
+full-capacity reasoning to regenerate the action.
+                                                                         proposed action is useful for making progress. The exact
+                                                                         prompt template is provided in Appendix A.1.
+5.2. Heterogeneous Draft
+                                                                         Although the critic produces a discrete verdict, a continuous
+DualSpec implements heterogeneous drafting by producing                  signal is necessary to trade off speed and reliability. We
+two candidate actions at each step and adaptively select-                therefore convert the critic’s output distribution into a real-
+ing the one that best matches the inference demand of the                valued confidence score.
+current decision. Formally, given the current state st , we
+generate a System 2 draft (zs , as ) using SLM and a System 1            Let pacc (st , zt , at ) and prej (st , zt , at ) denote the critic’s
+draft al using LLM. The key question is how to select the                probabilities of answering Yes and No, respectively. We
+final drafted action while retaining reasoning information               define the verification score as the log-probability margin:
+that is valuable for long-horizon planning.
+
+                                                                         score(st , zt , at ) = log pacc (st , zt , at ) − log prej (st , zt , at ),
+                                                                                                                                                (6)
+                                                                         which corresponds to the log-odds of acceptance and pro-
+Action-aware selection. We use the action type predicted
+                                                                         vides a stable, monotonic measure of verifier confidence.
+by the small-model draft as the primary routing signal. If
+the small model generates a Search action, we retain as as               We accept the draft if its score exceeds a threshold τ :
+the draft action, as Search typically benefits from explicit
+reasoning and can be reliably handled by a smaller model
+when paired with a reasoning trace. If the small model                            ACCEPT(zt , at )        if   score(st , zt , at ) ≥ τ,       (7)
+proposes a Visit action, we instead select the large-model
+draft al in most cases, since Visit actions rely more heavily
+on the large model’s parametric capacity to make direct                  and otherwise trigger fallback. Fallback regenerates the
+decisions on concrete inputs.                                            step using the full-capacity model with explicit reasoning
+                                                                         and continues execution with the regenerated action. This
+                                                                         verification-and-fallback procedure follows a standard spec-
+                                                                         ulative pattern: propose a fast approximate step, validate it
+                                                                         with a stronger critic, and only pay the cost of full reasoning
+Preserving long-horizon reasoning. An important ex-
+                                                                         when the draft is unlikely to be reliable.
+ception arises when the small-model draft produces a long
+reasoning trace before emitting its action. Empirically, such            Since the score scale depends on the critic model, we se-
+extended reasoning often contains global analysis or inter-              lect τ offline on a held-out development set. We sweep
+mediate summaries that remain useful beyond the current                  candidate thresholds and choose a fixed τ that preserves
+step, regardless of whether the final action is Search or Visit.         end-to-end accuracy while maximizing the acceptance rate,
+To preserve this information, when the length of the small-              and keep it fixed at runtime. This allows DualSpec to allo-
+model reasoning exceeds a threshold τthink , we choose the               cate expensive full-capacity reasoning only to the minority
+full draft (zs , as ) even if the action type is Visit. This mech-       of uncertain steps, improving overall time-to-solution. Addi-
+anism ensures that high-level reasoning is not discarded                 tional empirical evidence on the effectiveness of this verifier
+when it may benefit subsequent decisions.                                score is provided in Appendix A.2.
+
+                                                                     6
+                                 DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+                                              Base model                   Small model           DSP               SPAgent              Ours
+                                     Gaia-Text-103                             Xbench-DeepResearch                                       Seal-0
+                    66
+                                                                                                                    48
+       pass@1 (%)
+
+                                                                      65
+                    60                                                                                              42
+                                                                      60
+                    54                               Be                                             Be              36                                Be
+                                                       tt                                                tt                                                tt
+                                                            er        55                                    er                                                er
+                    48                                                                                              30
+                         400         600    800           1000               400      600     800           1000           400         600     800            1000
+                                      Latency (s)                                    Latency (s)                                        Latency (s)
+                                                                             (a) MiroThinker 72B + 8B
+                                     Gaia-Text-103                             Xbench-DeepResearch                                       Seal-0
+                    63                                                                                              48
+       pass@1 (%)
+
+
+
+
+                                                                      64
+                                                                                                                    42
+                    60
+                                                                      56
+                                                     Be                                             Be              36                                Be
+                    57                                 tt                                                tt                                                tt
+                                                            er        48                                    er                                                er
+                                                                                                                    30
+                    54
+                          250         500    750          1000                 400     600    800           1000          200    400     600     800          1000
+                                      Latency (s)                                    Latency (s)                                       Latency (s)
+                                                                            (b) MiroThinker 72B + 30B
+                                     Gaia-Text-103                             Xbench-DeepResearch                                       Seal-0
+                    30                                                                                             10.0
+       pass@1 (%)
+
+
+
+
+                                                                      25
+                    27                                                                                              7.5
+                                                     Be               20                            Be                                                Be
+                    24                                 tt                                                tt         5.0                                    tt
+                                                            er                                              er                                                er
+                                                                      15
+                    21                                                                                              2.5
+                                40          60                   80                  40          60                       30     40        50      60              70
+                                      Latency (s)                                    Latency (s)                                       Latency (s)
+                                                                               (c) Qwen3 32B + 4B
+
+Figure 7. Comparison of the accuracy (pass@1) and latency of different schemes across model combinations. DualSpec consistently
+reduces end-to-end latency by 1.33–3.28× (∼2× on average) over the base model while maintaining comparable accuracy. Compared
+with DSP and SPAgent, DualSpec achieves a better accuracy–latency trade-off across all datasets and model pairs.
+
+
+6. Experiments                                                                               natures and I/O, ensuring consistent argument formatting
+                                                                                             and result parsing across models and datasets. Within this
+6.1. Experimental Setup                                                                      setup, Search calls are executed via the Bing API, and Visit
+Models. We evaluate DualSpec under three dual-model                                          operations (page fetching and readable content extraction)
+configurations: MiroThinker-v1.0-72B + MiroThinker-v1.0-                                     are served by Jina, providing a fixed backend for web query-
+8B, MiroThinker-v1.0-72B + MiroThinker-v1.0-30B-A3B,                                         ing and page processing throughout all experiments. The
+and Qwen3-32B + Qwen3-4B (Team et al., 2025a; Yang                                           models are serving under SGLang(Zheng et al., 2024).
+et al., 2025). All models are deployed single-tenant with
+one NVIDIA A100 GPU per model and batch size=4 for                                           Baselines. We compare with two speculative agent frame-
+inference. The MiroThinker Models were quantized to 4-                                       works: DSP (Guan et al., 2025) and SPAgent (Huang et al.,
+bit for inference, while the Qwen Models use native FP8                                      2025b). DSP targets planning tasks and accepts a draft only
+quantization, to avoid out-of-memory in GPUs.                                                if it matches the base action (minimum edit distance), while
+                                                                                             SPAgent is tailored to web search, skipping verification early
+                                                                                             and enforcing strict action matching later. In contrast to their
+Datasets. Experiments are conducted on three represen-                                       uniform drafting and action-alignment verification, Dual-
+tative deep-research benchmarks: including GAIA-Text-                                        Spec uses heterogeneous drafting for System 2/System 1
+103 (Wu et al., 2025), XBench-DeepSearch (Chen et al.,                                       actions and semantic verification that accepts trajectory-
+2025) and Seal-0 (Pham et al., 2025).                                                        consistent drafts without exact action equivalence.
+
+Frameworks. We build our agent on the MiroMind                                               Verifier threshold. We tune the verifier threshold τ on
+deep-research framework. Tool invocation follows the MCP                                     a held-out split of GAIA, targeting an intervention rate of
+(Model Context Protocol) interface to standardize tool sig-                                  ∼20%, and reuse the same τ in our experiments.
+
+                                                                                         7
+                      DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+6.2. Main Results                                                                                   MiroThinker 72B+30B              Qwen3 32B+4B
+                                                                                                                      67.5         MiroThinker-72B
+                                                                                 65     MiroThinker-72B               65.0
+Figure 7 reports end-to-end latency vs. pass@1 across three
+                                                                                 60                                   62.5
+model pairs and three deep-research benchmarks. Overall,
+
+
+
+
+                                                                    Pass@1 (%)
+                                                                                                                      60.0
+DualSpec attains 1.33–3.28× speedup over the base model,                         55
+                                                                                        Qwen3-32B                         30       Qwen3-32B
+averaging ∼2×, while maintaining comparable pass@1.                              30
+Across datasets and model combinations, the points for Du-                                                                25
+                                                                                 25
+alSpec consistently move left (lower latency) with negligible
+                                                                                                                          20
+accuracy degradation, indicating a better accuracy–latency                       20 0      5   10 15 20 25 30 35               0      4    8   12 16 20 24 28
+operating point than uniform speculative baselines.                                            Fallback ratio (%)                        Fallback ratio (%)
+                                                                                               (a) GAIA-Text-103                    (b) XBench-DeepResearch
+By analyzing each model pair, we observe 1.8× accelera-
+                                                                    Figure 8. Accuracy (pass@1) as a function of the reasoning inter-
+tion on MiroThinker-72B + 8B, 2.6× on MiroThinker-72B               vention rate under a fixed drafting policy.
++ 30B, and 1.5× on Qwen3-32B + 4B. The larger gain
+with the 30B configuration arises from its MoE design that
+each forward activates roughly 3B parameters; at the same            6.3.2. I NTERVENTION R ATE
+time, its stronger base capability reduces the number of base
+model interventions, further reducing end-to-end time. Con-         We study how accuracy changes with the frequency of the
+sequently, using 30B-A3B as the base model delivers the             large model intervention. With a fixed speculator, we vary
+highest overall speedup among the evaluated pairs.                  the verifier threshold, which indirectly controls the interven-
+                                                                    tion rate. Accuracy increases as the intervention rate rises
+6.3. Ablation Studies                                               and then saturates. In practice, we observe that an interven-
+                                                                    tion rate of about 20% to 30% already reaches accuracy
+6.3.1. SPECULATION METHODS                                          comparable to the base model, while retaining most of the
+                                                                    latency benefit of heterogeneous speculation.
+   Table 2. Performance under different speculation schemes.
+                                                                    This trend is consistent across model families and datasets,
+   Models Datasets           Speculation       Acc     Lat          with minor shifts in the saturation point. While tighter
+                               Origin          63.1 1041            thresholds further improve accuracy, the returns diminish
+                          LLM w/o Reason       59.2 575             once the rate reaches the low-to-mid twenties. We there-
+                GAIA                                                fore tune the threshold to target an intervention rate near
+                          SLM w/ Reason        56.3 651
+    Miro                   Heterogeneous       63.1 605             20%, recovering near-base accuracy without sacrificing the
+   72B+8B                                                           efficiency benefits of sparse large-model reasoning.
+                               Origin           66    1007
+                          LLM w/o Reason        65    492
+               Xbench                                                7. Conclusion
+                          SLM w/ Reason         65    501
+                           Heterogeneous        66     480          We introduce DualSpec, an efficient framework that accel-
+                               Origin          29.1    80           erates deep research agents through heterogeneous action
+                          LLM w/o Reason       27.1    67           speculation. Our key insight is that actions exhibit different
+                GAIA                                                uncertainty levels: Search often requires deliberative rea-
+                          SLM w/ Reason        25.2    32
+    Qwen                   Heterogeneous       30.1    46           soning, whereas Visit is typically more deterministic and
+   32B+4B                                                           can be executed without reasoning. Exploiting this asymme-
+                               Origin           27     69
+                                                                    try, DualSpec integrates action-specific draft policies with
+                          LLM w/o Reason        25     46
+               Xbench                                               semantic verification to enable reliable speculative execu-
+                          SLM w/ Reason         26     49
+                                                                    tion while removing large-model reasoning from the critical
+                           Heterogeneous        27     41
+                                                                    path. Experiments across multiple benchmarks show that
+                                                                    DualSpec significantly reduces latency while maintaining
+To analyze the impact of heterogeneous speculation on               strong task success rates, highlighting the importance of
+performance, we fix the verification setting and vary only          action-aware speculation for scalable agentic systems.
+the speculation strategy, comparing our heterogeneous ap-
+proach against the small-model-only methods and skipping-            Impact Statement
+reasoning methods. As shown in Table 2, heterogeneous
+speculation consistently achieves a better accuracy–latency         This paper presents work whose goal is to advance the field
+balance than either LLM w/o Reason or SLM w/ Reason,                of Machine Learning. There are many potential societal
+maintaining accuracy while reducing end-to-end latency              consequences of our work, none which we feel must be
+across model pairs and datasets.                                    specifically highlighted here.
+
+                                                                8
+                      DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+References                                                           Pham, T., Nguyen, N., Zunjare, P., Chen, W., Tseng, Y.-
+                                                                       M., and Vu, T. Sealqa: Raising the bar for reasoning
+Chaiken, S. and Trope, Y. Dual-process theories in social
+                                                                       in search-augmented language models. arXiv preprint
+  psychology. Guilford Press, 1999.
+                                                                       arXiv:2506.01062, 2025.
+Chen, K., Ren, Y., Liu, Y., Hu, X., Tian, H., Xie, T., Liu,
+                                                                     Prystawski, B., Li, M., and Goodman, N. Why think step by
+  F., Zhang, H., Liu, H., Gong, Y., et al. xbench: Track-
+                                                                       step? reasoning emerges from the locality of experience.
+  ing agents productivity scaling with profession-aligned
+                                                                       Advances in Neural Information Processing Systems, 36:
+  real-world evaluations. arXiv preprint arXiv:2506.13651,
+                                                                       70926–70947, 2023.
+  2025.
+                                                                     Reimers, N. and Gurevych, I. Sentence-bert: Sentence
+Cover, T. M. Elements of information theory. John Wiley &              embeddings using siamese bert-networks. In Proceedings
+  Sons, 1999.                                                          of the 2019 Conference on Empirical Methods in Natural
+                                                                       Language Processing, 11 2019.
+Guan, Y., Lan, Q., Fei, S., Ding, D., Acharya, D., Wang, C.,
+ Wang, W. Y., and Hua, W. Dynamic speculative agent                  Saha, S., Prasad, A., Chen, J. C.-Y., Hase, P., Stengel-Eskin,
+  planning. arXiv preprint arXiv:2509.01920, 2025.                     E., and Bansal, M. System-1. x: Learning to balance fast
+                                                                       and slow planning with language models. arXiv preprint
+Hua, W., Wan, M., Vadrevu, S., Nadel, R., Zhang, Y., and
+                                                                       arXiv:2407.14414, 2024.
+ Wang, C. Interactive speculative planning: Enhance agent
+  efficiency through co-design of system and user interface.         Schick, T., Dwivedi-Yu, J., Dessı̀, R., Raileanu, R., Lomeli,
+  arXiv preprint arXiv:2410.00079, 2024.                               M., Hambro, E., Zettlemoyer, L., Cancedda, N., and
+                                                                       Scialom, T. Toolformer: Language models can teach
+Huang, Y., Chen, Y., Zhang, H., Li, K., Zhou, H., Fang, M.,            themselves to use tools. Advances in Neural Information
+ Yang, L., Li, X., Shang, L., Xu, S., et al. Deep research             Processing Systems, 36:68539–68551, 2023.
+  agents: A systematic examination and roadmap. arXiv
+  preprint arXiv:2506.18096, 2025a.                                  Shang, N., Liu, Y., Zhu, Y., Zhang, L. L., Xu, W., Guan, X.,
+                                                                       Zhang, B., Dong, B., Zhou, X., Zhang, B., et al. rstar2-
+Huang, Z., Zeng, W., Fu, T., Liu, T., Sun, Y., Hong, K., Yang,         agent: Agentic reasoning technical report. arXiv preprint
+  X., Liu, C., Li, Y., Zhang, Q., et al. Reducing latency of           arXiv:2508.20722, 2025.
+  llm search agent via speculation-based algorithm-system
+  co-design. arXiv preprint arXiv:2511.20048, 2025b.                 Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., and
+                                                                       Yao, S. Reflexion: Language agents with verbal rein-
+Kim, S., Moon, S., Tabrizi, R., Lee, N., Mahoney, M. W.,               forcement learning. Advances in Neural Information
+  Keutzer, K., and Gholami, A. An llm compiler for parallel            Processing Systems, 36:8634–8652, 2023.
+  function calling. arxiv. arXiv preprint arXiv:2312.04511,
+  2023.                                                              Team, M., Bai, S., Bing, L., Chen, C., Chen, G., Chen, Y.,
+                                                                       Chen, Z., Chen, Z., Dai, J., Dong, X., et al. Mirothinker:
+Leviathan, Y., Kalman, M., and Matias, Y. Fast inference               Pushing the performance boundaries of open-source re-
+  from transformers via speculative decoding. In Inter-                search agents via model, context, and interactive scaling.
+  national Conference on Machine Learning, pp. 19274–                  arXiv preprint arXiv:2511.11793, 2025a.
+  19286. PMLR, 2023.
+                                                                     Team, T. D., Li, B., Zhang, B., Zhang, D., Huang, F., Li, G.,
+Nakano, R., Hilton, J., Balaji, S., Wu, J., Ouyang, L., Kim,           Chen, G., Yin, H., Wu, J., Zhou, J., et al. Tongyi deepre-
+  C., Hesse, C., Jain, S., Kosaraju, V., Saunders, W., et al.          search technical report. arXiv preprint arXiv:2510.24701,
+  Webgpt: Browser-assisted question-answering with hu-                 2025b.
+  man feedback. arXiv preprint arXiv:2112.09332, 2021.
+                                                                     Wang, Z., Wang, J., Pan, J., Xia, X., Zhen, H., Yuan,
+OpenAI.         Introducing deep  research.                           M., Hao, J., and Wu, F. Accelerating large language
+  2025.        https://openai.com/index/                              model reasoning via speculative search. arXiv preprint
+  introducing-deep-research/.                                         arXiv:2505.02865, 2025.
+
+Pan, R., Dai, Y., Zhang, Z., Oliaro, G., Jia, Z., and Ne-            Wu, J., Li, B., Fang, R., Yin, W., Zhang, L., Tao, Z., Zhang,
+  travali, R. Specreason: Fast and accurate inference-                D., Xi, Z., Fu, G., Jiang, Y., et al. Webdancer: Towards
+  time compute via speculative reasoning. arXiv preprint              autonomous information seeking agency. arXiv preprint
+  arXiv:2504.07891, 2025.                                             arXiv:2505.22648, 2025.
+
+                                                                 9
+                     DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+Yang, A., Li, A., Yang, B., Zhang, B., Hui, B., Zheng, B.,
+  Yu, B., Gao, C., Huang, C., Lv, C., et al. Qwen3 technical
+  report. arXiv preprint arXiv:2505.09388, 2025.
+Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan,
+  K. R., and Cao, Y. React: Synergizing reasoning and
+  acting in language models. In The eleventh international
+  conference on learning representations, 2022.
+
+Ye, N., Ahuja, A., Liargkovas, G., Lu, Y., Kaffes, K., and
+  Peng, T. Speculative actions: A lossless framework for
+  faster agentic systems. arXiv preprint arXiv:2510.04371,
+  2025.
+
+Zhang, E., Zhu, E., Bansal, G., Fourney, A., Mozan-
+  nar, H., and Gerrits, J. Optimizing sequential multi-
+  step tasks with parallel llm agents. arXiv preprint
+  arXiv:2507.08944, 2025a.
+Zhang, J., Krishna, R., Awadallah, A. H., and Wang, C.
+  Ecoassistant: Using llm assistant more affordably and
+  accurately. arXiv preprint arXiv:2310.03046, 2023.
+Zhang, W., Cui, C., Zhao, Y., Liu, Y., and An, B.
+  Agentorchestra: A hierarchical multi-agent framework
+  for general-purpose task solving.     arXiv preprint
+  arXiv:2506.12508, 2025b.
+
+Zheng, L., Yin, L., Xie, Z., Sun, C. L., Huang, J., Yu, C. H.,
+  Cao, S., Kozyrakis, C., Stoica, I., Gonzalez, J. E., et al.
+  Sglang: Efficient execution of structured language model
+  programs. Advances in neural information processing
+  systems, 37:62557–62583, 2024.
+
+Zhou, S., Xu, F. F., Zhu, H., Zhou, X., Lo, R., Sridhar, A.,
+  Cheng, X., Ou, T., Bisk, Y., Fried, D., et al. Webarena:
+  A realistic web environment for building autonomous
+  agents. arXiv preprint arXiv:2307.13854, 2023.
+
+
+
+
+                                                                 10
+                               DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+A. Verifier Prompt and Additional Analysis
+A.1. Verifier Prompt Template
+Given the current state st and a draft output consisting of an optional reasoning trace zt and a candidate action at , we query
+the large model as a critic to output a binary judgment (Yes or No). The critic is instructed to jointly assess (i) whether the
+trajectory is making new progress toward the user goal and (ii) whether the proposed action is grounded and useful. When
+the draft pathway skips explicit reasoning, we set zt = ∅. The exact prompt used for the critic is shown below.
+
+     [SYSTEM: TRAJECTORY AUDIT]
+     Review the recent steps (context). Is the agent making NEW PROGRESS?
+     REJECT (”No”) if:
+       1. Stagnation: Repeating similar queries or visiting same URLs (Looping).
+       2. Ungrounded Answer: The Final Answer is NOT supported by the retrieved search results.
+       3. Lazy/Drift: Queries are nested, vague, or irrelevant to User’s Goal.
+     Verdict: Is the trajectory HEALTHY and PROGRESSING?
+     Answer only ”Yes” or ”No”.
+
+
+A.2. Verifier Score Distributions
+To further validate that the verifier score provides a meaningful signal, we analyze the score distributions on complete
+trajectories. Specifically, we apply two full-size critics, MiroThinker-72B and Qwen3-32B, to evaluate step-level draft
+outputs produced by MiroThinker-8B and Qwen3-4B, respectively. We report two aggregated statistics per trajectory: the
+mean score across all steps (Mean) and the 25th percentile score (p25), where p25 emphasizes low-confidence segments
+within a trajectory.
+
+                      4.0                                                              3.0
+
+                                                                                       2.5
+                      3.5
+                                                                                       2.0
+                      3.0
+              Score
+
+
+
+
+                                                                               Score
+
+
+
+
+                                                                                       1.5
+                      2.5
+                                                                                       1.0
+                      2.0
+                                                                                       0.5
+                      1.5
+
+                            Incorrect Correct             Incorrect Correct                  Incorrect Correct           Incorrect Correct
+                               GAIA-Text-103            XBench-DeepResearch                     GAIA-Text-103          XBench-DeepResearch
+                                       (a) MiroThinker Mean Score                                         (b) Qwen3 Mean Score
+
+
+                                                                                       2.0
+                      3.0
+
+                                                                                       1.5
+                      2.5
+              Score
+
+
+
+
+                                                                               Score
+
+
+
+
+                      2.0                                                              1.0
+
+
+                      1.5                                                              0.5
+
+                      1.0                                                              0.0
+
+                            Incorrect Correct             Incorrect Correct                  Incorrect Correct            Incorrect Correct
+                               GAIA-Text-103             XBench-DeepResearch                    GAIA-Text-103           XBench-DeepResearch
+                                        (c) MiroThinker P25 Score                                          (d) Qwen3 P25 Score
+
+Figure 9. Verifier score distributions on GAIA and XBench-DeepResearch. We report trajectory-level aggregated verifier scores for (a)
+MiroThinker mean score, (b) Qwen mean score, (c) MiroThinker p25 score, and (d) Qwen p25 score. Correct trajectories consistently
+receive higher scores than incorrect ones, suggesting that the verifier provides a useful reliability signal.
+
+
+Figure 9 shows the score distributions on GAIA and XBench-DeepResearch, grouped by whether the final answer is correct.
+Across both datasets and both model families, correct trajectories consistently exhibit higher verifier scores than incorrect
+
+                                                                           11
+                     DualSpec: Accelerating Deep Research Agents via Dual-Process Action Speculation
+
+ones under both Mean and p25. This indicates that the verifier score correlates with end-to-end task success, supporting its
+use as a lightweight reliability signal for controlling speculative execution.
+
+
+
+
+                                                            12
+

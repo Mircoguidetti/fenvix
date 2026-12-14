@@ -1,0 +1,765 @@
+URL: https://arxiv.org/pdf/2607.25816
+Scaricata: 2026-12-14 12:21 UTC
+HTTP: 200 application/pdf 
+---
+                                         Speculate While You Reason: Teaching Agents to Predict Their Next Tool
+                                                           Call via Joint Agent–Speculator RL
+
+                                                                        Jiabao Ji1 * Yujian Liu1∗ Li An 1∗
+                                                            Rohit Jain2 Gungor Polatkan2 Siyu Zhu2 Shiyu Chang1
+                                                               1
+                                                                 University of California, Santa Barbara 2 Linkedin Inc
+                                                                 {jiabaoji,yujianliu,li_an,chang87}@ucsb.edu
+
+
+
+                                                                Abstract
+                                             Large language model agents often spend sub-
+                                             stantial wall-clock time waiting for tool call
+                                             results. Tool-call speculation can hide this
+                                             latency by predicting and pre-executing an
+                                             agent’s next tool call if the prediction matches
+                                             the agent’s eventual tool call, but existing spec-
+                                             ulators are typically separate draft models or
+arXiv:2607.25816v1 [cs.AI] 28 Jul 2026
+
+
+
+
+                                             cached traces that are poorly aligned with the
+                                             deployed agent’s own behavior. We identify
+                                             this speculator–agent gap and show that the
+                                             target agent itself is a strong next-call specula-        Figure 1: External versus self tool-call speculation. The
+                                             tor. This points to a simpler design: unifying            upper panel shows an external draft model with separate
+                                             the agent and speculator within the same model.           parameters and KV cache, which predict a different next
+                                             In this paper, we introduce the self-speculating          call due to the speculator–agent gap. The lower panel
+                                             agent, a single model that both solves tasks in           shows self-speculation with a shared prefix KV cache.
+                                             agent mode and predicts its next tool call from
+                                             partial trajectories in speculator mode, fully            2025; Zhang et al., 2025; Liu et al., 2026; Luo et al.,
+                                             reusing prefix KV cache. To enable this dual-             2025). These tools extend agents beyond their para-
+                                             mode agent without degrading performance,                 metric knowledge by allowing them to retrieve up-
+                                             we propose a joint agent-speculator reinforce-
+                                                                                                       to-date information, execute computations, inspect
+                                             ment learning method, which derives specula-
+                                             tion targets from the agent’s own rollouts and            structured records, and interact with external envi-
+                                             alternates agent and speculator updates. Across           ronments. This flexibility, however, comes at the
+                                             agentic search QA and conversational tool-use             cost of latency. Unlike token generation, tool calls
+                                             agentic tasks, our method improves average                often involve remote services, network I/O, or even
+                                             next tool-call Hit@1 from 44.1 to 61.2 for                invoking another LLM as a sub-agent. As a result,
+                                             Qwen3-4B and from 48.9 to 66.3 for Qwen3.5-               agents may spend a substantial fraction of their
+                                             4B, while preserving agent task success.
+                                                                                                       inference time waiting for tool results rather than
+                                                                                                       performing token generation (Nichols et al., 2025;
+                                         1   Introduction
+                                                                                                       Huang et al., 2025; Hooper et al., 2026), making
+                                         Large language model (LLM) agents solve com-                  reduced waiting time central to responsive agents.
+                                         plex tasks by interleaving natural-language rea-                 A promising approach is tool-call speculation:
+                                         soning with calls to external tools, including web            issue likely future tool calls before the agent ex-
+                                         search engines, databases, code interpreters, and             plicitly produces them. A speculator observes an
+                                         task-specific APIs (Schick et al., 2023; Patil et al.,        intermediate trajectory, predicts the agent’s next
+                                         2023; Chen et al., 2023; Liu et al., 2024). Recent            tool call, and executes that call in parallel while
+                                         work further trains and evaluates such agents in              the agent continues reasoning. If the prediction
+                                         search, web, function-calling, and long-horizon               exactly matches the agent’s eventual tool call, the
+                                         interaction settings (Jin et al., 2025; Song et al.,          cached tool call result can be reused, hiding the tool
+                                         2025; Tan et al., 2025; Qi et al., 2025; Qian et al.,         call latency. If it does not match, the pre-executed
+                                            * Equal contribution. Work done when Jiabao, Yujian, Li,   result must be discarded. This exact-match reuse
+                                         were interning at Linkedin Inc.                               scenerio makes tool-call speculation different from
+general tool use. Instead of predicting a general        reuse the agent’s prefix KV cache and branch only
+tool call, the speculator must produce the particular    for the speculation suffix and candidate call. Unlike
+tool call that the deployed agent will actually take.    external speculation, this approach does not require
+   This requirement makes the design of the spec-        serving an auxiliary draft model or maintaining a
+ulator especially important. Prior work typically        historical tool-call traces.
+builds the speculator outside the deployed agent,           However, training such an agent is nontrivial.
+either by using a smaller LLM as an external draft       Self-speculation couples two objectives that are
+model (Ye et al., 2026; Nichols et al., 2025; Huang      naturally imbalanced: the agent must remain effec-
+et al., 2025) or by consulting cached tool call traces   tive at solving tasks, while also becoming accurate
+derived from previous agent trajectories (Zhong          at predicting its own next tool call from partial tra-
+et al., 2026; Sui et al., 2026). These methods show      jectories. The two modes differ substantially in
+promising results to reduce latency, but they share      output distribution, and naively training the agent
+a fundamental limitation: the speculator is not the      to improve speculation can hurt agent performance.
+agent. An off-the-shelf draft model approximates a       To address this problem, we introduce joint agent-
+generic tool-using assistant rather than the particu-    speculator RL During the RL process, we sample
+lar agent being deployed. A cache-based method           agent rollouts from the current policy, construct
+replays calls from previous trajectories, which may      speculator queries from those rollouts, and opti-
+correspond to different user queries, different inter-   mize each mode in an alternating procedure. This
+mediate reasoning states, or outdated environments.      keeps the speculator mode on-policy: it is trained
+In both cases, the speculation methods remain sep-       on the same contexts that arise from the current
+arated from the actual deployed agent.                   agent, rather than on stale rollouts or data from
+   We refer to this separation as the speculator–        a different model. We further stabilize this joint
+agent gap: conditioned on the same intermediate          training with several training-time techniques, such
+agent trajectory, the speculator and the deployed        as optimizer resets at mode switches.
+agent may choose different next tool calls. Figure 1        Experiments across agentic search QA and con-
+illustrates this gap, where an external draft model      versational tool use agentic tasks show that joint
+maintains a separate set of model parameters and         agent-speculator RL substantially improves spec-
+KV-cache and predicts a different call than the tar-     ulation performance while preserving task perfor-
+get agent eventually issues. In Section 2, we find       mance. For Qwen3-4B and Qwen3.5-4B, average
+that the gap appears even within the same model          next tool-call Hit@1 score improves from 44.1 to
+family: smaller Qwen draft models often fail to          61.2 and from 48.9 to 66.3, respectively, while av-
+match the 4B target agent’s next tool call, while the    erage downstream task success remains stable or
+4B agent itself is already a stronger off-the-shelf      slightly improves.
+speculator when prompted to predict its own next            Our contributions are as follows:
+call. External speculators also introduce practical
+                                                             • We identify the speculator–agent gap in agen-
+systems overhead, including an additional model
+                                                               tic tool-use tasks where off-the-shelf draft
+weights, a separate KV cache, or historical traces.
+                                                               models often fail to match the agent’s next
+   These observations suggest a simpler speculator
+                                                               structured call and add serving overhead.
+design: rather than aligning a separate speculator
+to the agent, the agent itself can speculate. This           • We introduce a self-speculating agent, where
+leads to the central research question: Can we train           one LLM switches between task-solving and
+a agent to better anticipate its own next tool call            next-call prediction modes.
+while preserving task solving performance?
+   We therefore present a self-speculating agent: a          • We propose joint agent-speculator RL, which
+single model trained to operate in two modes. In               trains speculation from the current agent’s
+agent mode, the model follows the standard agentic             own rollouts while preserving task success.
+trajectory, producing reasoning, tool calls, observa-
+                                                         2    Evaluating Off-the-Shelf Models for
+tions, and final answers. In speculator mode, the
+                                                              Tool-Call Speculation
+same model receives an intermediate trajectory to-
+gether with a short speculation suffix and directly      Off-the-shelf draft models are a natural starting
+predicts the next structured tool call. Because both     point for tool-call speculation. We evaluate their
+modes share the trajectory prefix, inference can         speculator–agent gap in realistic agentic settings,
+                                                                                       MuSiQue                τ -bench
+                                                              Speculator
+                                                                                H@1↑ Time↓ Mem.↓ H@1↑ Time↓ Mem.↓
+                                                                                Target agent: Qwen3-4B
+                                                              Qwen3-0.6B        4.3     27.4   10.71   16.8     45.2     14.59
+                                                              Qwen3-1.7B        14.7    33.1   12.76   25.4     52.1     16.64
+                                                              Qwen3-4B self     25.3     8.3    8.70   37.2     24.1     10.90
+                                                                                Target agent: Qwen3.5-4B
+                                                              Qwen3.5-0.8B      8.7     22.3   9.31    21.3     39.2     9.98
+                                                              Qwen3.5-2B        16.2    30.6   11.55   32.8     54.1     12.22
+                                                              Qwen3.5-4B self   27.4     6.7    7.73   44.1     19.1     8.22
+
+
+                                                             Table 1: Online off-the-shelf speculation results. For
+Figure 2: Online tool-call speculation example. From         each target 4B agent, we compare smaller same-
+the shared trajectory prefix, the left stream continues      family external draft speculators with the target model
+to the agent’s reasoning and actual tool call generation,    prompted to speculate its own next tool call. GPU mem-
+while the right stream predicts the tool call in parallel.   ory includes model weights and peak KV-cache.
+
+where the speculator observes the deployed agent’s           Qwen3-0.6B and Qwen3-1.7B as speculators; for
+context immediately before a tool call and predicts          Qwen3.5-4B agent, we evaluate Qwen3.5-0.8B and
+the next tool call, including both the tool name and         Qwen3.5-2B. In both families, we also prompt the
+arguments. This setup measures whether an off-the-           target 4B model to predict its own next call from
+shelf model can match the deployed agent’s tool              the same online prefix. We run the protocol on 50
+decisions under the same inference-time context.             queries from MuSiQue in the agentic SearchQA
+                                                             environment (Jin et al., 2025) and airline domain
+2.1   Evaluation Protocol
+                                                             of τ -bench (Yao et al., 2024; Barres et al., 2025).
+For each target agent, we run speculation online                Table 1 reports both prediction quality and serv-
+during the agent’s rollout. In each domain, we sam-          ing cost. We use Hit@1 exact match as the primary
+ple 50 evaluation queries and execute the deployed           speculation metric because a pre-executed tool call
+agent in the environment. Whenever the rollout               is reusable only when both the tool name and argu-
+reaches a tool-call boundary, the serving controller         ment dictionary match the agent’s eventual call. We
+switches from the target agent model to an off-the-          also report speculation wall-clock time and peak
+shelf speculator model. The speculator receives the          GPU memory to capture the overhead of alternating
+current trajectory prefix with a fixed speculation           between the target agent and a separate draft model
+suffix appended:                                             during the same rollout. The memory estimate
+      <think> Okay, let’s see.      The user                 includes both resident model weights and peak KV-
+      provided what I need. I’ll look it up.                 cache state: external speculators require the target
+      The next step is to make the tool call.                agent weights, the draft model weights, and two
+      </think>
+                                                             active KV caches, whereas self-speculation reuses
+The speculator then decodes one candidate tool               the target model weights and the target prefix KV
+call. The controller switches back to the target             cache, adding only the small speculation branch.
+agent, lets the agent produce the actual call, and           All measurements in this off-the-shelf setting use a
+executes the agent’s call in the environment. Thus           single H100 GPU. We implement the comparison
+speculation is evaluated under the same online state         in the SGLang inference engine with an explicit pa-
+that the agent sees, while the environment state is          rameter switch between the external drafter model
+still determined only by the deployed agent. Fig-            and the target agent model, so each query serially
+ure 2 illustrates this online comparison in a τ -bench       alternates agent generation, speculator generation,
+trajectory: the speculator is prompted from the cur-         and agent continuation while recording time and
+rent prefix, the agent continues independently, and          memory usage.
+the pre-executed result is reusable only when the
+speculated tool name and arguments exactly match             2.2   Findings
+the agent’s eventual call.                                   External speculators add serving overhead.
+   We instantiate this protocol in two same-family           Even small draft models require additional weights
+comparisons. For Qwen3-4B agent, we evaluate                 and a second KV cache, so their cost is not just
+the extra decoding step. In Table 1, Qwen3-                        The speculation task is derived from the same
+4B on MuSiQue increases from 8.70GB and                         trajectory and is implemented by the same policy
+8.3s with self-speculation to 10.71GB/27.4s with                πθ . Agent and speculator modes therefore share
+Qwen3-0.6B and 12.76GB/33.1s with Qwen3-1.7B.                   model parameters, with the speculator mode trig-
+The same pattern appears in τ -bench and in the                 gered simply by appending a fixed speculation suf-
+Qwen3.5 series. External speculation therefore                  fix to the input context. For each tool-call turn
+needs large Hit@1 gains to justify the extra serving            t, we take the prefix immediately before the call,
+cost, especially when memory is limited or agentic              ht = (x, r1 , a1 , o1 , . . . , at−1 ), append a fixed spec-
+contexts are long.                                              ulation suffix ssp , and ask the policy to emit the
+                                                                next structured tool call, ât ∼ πθ (· | ht ⊕ ssp ).
+The agent is the strongest off-the-shelf spec-                  The target is the agent’s own next call at from the
+ulator for itself. The target agent outperforms                 sampled trajectory. Since at comes from the cur-
+smaller same-family draft models, indicating that               rent policy, the targets change as the agent changes,
+family similarity alone does not recover the target             keeping speculation training on-policy with the de-
+agent’s next-call distribution. For Qwen3-4B, self-             ployed agent.
+speculation reaches 25.3 Hit@1 on MuSiQue and                      We score a predicted call ât = (n̂t , σ̂t ) against
+37.2 on τ -bench, compared with 14.7 and 25.4 for               the target call at = (nt , σt ) using a name-
+the strongest external speculator. For Qwen3.5-4B,              conditioned argument reward. The tool-name score
+self-speculation improves over Qwen3.5-2B from                  is Rname = 1[n̂t = nt ]. If the tool name matches,
+16.2 to 27.4 on MuSiQue and from 32.8 to 44.1                   we compare argument dictionaries with macro
+on τ -bench. This supports the speculator–agent                 token-F1 over target argument keys:
+gap: the best off-the-shelf predictor of an agent’s
+next call is often the agent itself. These findings                             1            X
+                                                                 Rargs =                                F1(σ̂t [k], σt [k]) .
+motivate training the agent itself as the speculator                        |keys(σt )|
+                                                                                          k∈keys(σt )
+instead of deploying a separate external LLM.
+                                                                Missing predicted arguments receive score zero,
+3     Method                                                    and extra predicted arguments do not receive credit.
+                                                                Argument values are normalized to strings before
+Motivated by the findings in Section 2.2, we train              token-F1. For tools with no arguments, we set
+a single tool-calling LLM agent πθ to act both                  Rargs = 1 after a correct tool-name match. The
+as the task-solving agent and as its own next-call              final speculation reward is
+speculator. We first define the agent task reward
+and the speculation reward used to score predicted                              Rsp = Rname · Rargs .                      (1)
+tool calls. Second, we describe the joint agent–
+                                                                This construction matches the exact-match reuse re-
+speculator RL method, which turns current agent
+                                                                quirement for speculation: a wrong tool name can-
+trajectories into on-policy speculation targets. Fi-
+                                                                not reuse the pre-executed result, while a correct
+nally, we describe the training recipe used to stabi-
+                                                                tool name can still receive partial credit for close ar-
+lize the shared policy for both modes.
+                                                                gument values. Macro averaging gives each target
+                                                                argument key equal weight, avoiding pooled token-
+3.1    Task and Reward Formulation
+                                                                F1 behavior where long argument values dominate
+Given a user query x, the agent interacts                       shorter but equally important keys.
+with an environment through a sequence of
+reasoning steps, tool calls, and tool observa-                  3.2   Joint Agent–Speculator RL
+tions. We denote an agent trajectory by τ =                     Agent and speculator samples differ substantially.
+(x, r1 , a1 , o1 , . . . , rT , aT , oT , y), where rt is the   The agent mode generates long, reasoning-heavy
+reasoning before the t-th tool call, at is the tool             trajectories, whereas the speculator mode gener-
+call, ot is the returned observation, and y is the              ates a single structured tool call from a partial tra-
+final answer. Each tool call is a structured action             jectory. Their different output distributions and
+at = (nt , σt ), with tool name nt and argument                 rewards make direct joint training difficult. We
+dictionary σt . The agent reward Rag (τ ) is evalu-             therefore keep the data collection coupled but the
+ated on the final answer y against the ground-truth             policy updates separated. Each iteration constructs
+answer y ∗ defined in the environment.                          fresh on-policy data for both modes, while each
+optimizer step uses only the objective selected for     Algorithm 1 Joint Agent-Speculator RL
+the current training iteration.                         Require: Policy πθ , query set D, speculation suffix ssp , al-
+                                                            ternation schedule m(k), group sizes Gag , Gsp
+   At RL iteration k, we sample a query batch            1: mprev ← ∅
+Q ⊂ D and generate Gag agent trajectories for            2: for RL iteration k = 1, 2, . . . do
+each x ∈ Q. These trajectories serve as standard         3:     Sample query batch Q ∼ D
+                                                                                                   Gag
+agent rollouts: their final rewards Rag are normal-      4:     Generate agent groups T = {τi (x)}x∈Q,    i=1
+                                                         5:     Build speculation pairs S = {(ht , at ) : t ∈ τ, τ ∈
+ized within each query group to produce DAPO-               T}
+style relative advantages for the agent objective (Yu    6:     Generate speculator groups Ab = {ât,j ∼ πθ (· |
+                                                                          G
+et al., 2025). At the same time, they provide the           ht ⊕ ssp )}(hsp t ,at )∈S, j=1
+speculation supervision induced by the current pol-      7:     if m(k) ̸= mprev then
+icy. For each realized tool-call turn, we take the       8:         Reset optimizer state
+                                                         9:     end if
+prefix ht and the actual next call at from the sam-     10:     if m(k) = ag then
+pled trajectory, form the speculator input ht ⊕ ssp ,   11:         DAPO update πθ on grouped agent rewards
+and treat at as the target call.                            Rag (T )
+                                                        12:     else
+   A fixed schedule m(k) ∈ {ag, sp} selects which       13:         DAPO update πθ on grouped speculation rewards
+                                                                                G
+objective is optimized at iteration k. If m(k) = ag,        {Rsp (ât,j , at )}(hspt ,at )∈S, j=1
+we update πθ with the agent rollouts and advan-         14:     end if
+                                                        15:     mprev ← m(k)
+tages from Rag . If m(k) = sp, we update the same       16: end for
+πθ with the speculator rollouts and advantages from
+Rsp . Both modes use the same DAPO policy opti-
+mization (Yu et al., 2025); they differ in the input    ward includes a penalty for repeated meaningless
+context, rollout structure, and reward function. In     tool calls, discouraging a common failure mode
+our final runs, m(k) follows a repeated 4:8 pat-        in which the agent continues calling tools without
+tern: four consecutive agent updates followed by        making task progress.
+eight consecutive speculator updates. Algorithm 1
+summarizes the full procedure.
+                                                        4     Experiments
+3.3   Stabilizing Dual-Mode RL
+                                                        Our experiments evaluate whether a single model
+Training a shared policy for both task solving and      can improve its own next-tool-call speculation
+self-speculation is non-trivial. The two modes pro-     while preserving downstream task performance.
+duce different output distributions and optimize        We first describe the evaluation setup, then report
+different rewards, so direct joint training can suf-    main results across search and conversational tool-
+fer from mode interference or collapse into unpro-      use benchmarks, analyze cross-domain generaliza-
+ductive tool-calling behavior. We therefore use a       tion, and ablate the stabilization techniques used in
+training recipe with three components. ❶ Before         joint agent-speculator RL.
+RL, we run a short SFT warmup on a mixture of
+successful agent trajectories and their correspond-
+                                                        4.1    Experimental Setup
+ing intermediate-trajectory speculation examples.
+The agent examples supervise the full successful        Tasks and environments. We evaluate on two
+trajectory, while each speculation example takes        families of structured tool-use tasks. Agentic
+a partial trajectory, appends ssp , and supervises      SearchQA (Jin et al., 2025; Song et al., 2025) re-
+the model to produce the ground-truth next tool         quires the model to answer multi-hop questions by
+call. This gives the model well-formed behavior         issuing search calls and reasoning over returned ev-
+in both modes before RL begins. ❷ We reset op-          idence. τ -bench conversational tool-use tasks (Yao
+timizer state whenever the schedule switches be-        et al., 2024; Barres et al., 2025) require the agent to
+tween agent and speculator updates. Since the           interact with a simulated user and complete airline
+two modes optimize different rewards, momen-            or retail tasks through schema-constrained APIs.
+tum and adaptive statistics differ between the two      These settings stress complementary aspects of
+modes, which can strongly affect subsequent op-         speculation: SearchQA emphasizes query formu-
+timization steps (Sutskever et al., 2013; Kingma        lation under partial information, whereas τ -bench
+and Ba, 2015); the reset reduces carryover from         emphasizes exact API selection and argument fill-
+one mode’s objective to the next. ❸ The agent re-       ing in long-horizon interactions.
+                      HotpotQA       MuSiQue           BCP         τ -bench Airline τ -bench Retail      Avg.
+  Model
+                     H@1↑ Succ.↑ H@1↑ Succ.↑ H@1↑ Succ.↑ H@1↑ Succ.↑ H@1↑ Succ.↑ H@1↑ Succ.↑
+                                                   Qwen3 series
+  Qwen3-0.6B           3.6   52.1     4.2   15.1     2.8   7.0      16.5    21.6     18.5   36.4      9.1    26.4
+  Qwen3-1.7B          13.7   52.1    15.8   15.1    11.9   7.0      24.1    21.6     27.3   36.4      18.6   26.4
+  Qwen3-4B            23.2   52.1    26.4   15.1    20.7   7.0      35.6    21.6     39.7   36.4      29.1   26.4
+  Qwen3-4B-SFT        37.8   51.3    40.9   16.4    35.6   7.4      51.2    22.0     55.1   35.8      44.1   26.6
+  Qwen3-4B-RL         55.2   53.0    58.4   17.1    52.1   8.1      68.0    23.1     72.3   37.0      61.2   27.7
+                                                   Qwen3.5 series
+  Qwen3.5-0.8B         8.4   63.1     9.5   25.1     7.8   29.6     20.2    56.4     22.4   69.7      13.7   48.8
+  Qwen3.5-2B          14.9   63.1    16.8   25.1    13.7   30.2     31.6    56.4     34.7   69.7      22.3   48.9
+  Qwen3.5-4B          25.4   63.1    28.3   25.1    23.6   30.7     42.1    56.4     46.8   69.7      33.2   49.0
+  Qwen3.5-4B-SFT      40.7   62.2    43.9   26.0    38.2   31.2     58.6    56.4     62.9   70.2      48.9   49.2
+  Qwen3.5-4B-RL       58.6   64.3    61.8   27.0    55.7   32.4     76.1    58.1     79.4   71.2      66.3   50.6
+
+Table 2: Main self-speculation results. We compare smaller same-family speculators, the base 4B agent, the SFT-
+initialized 4B agent, and our dual-mode RL agent across search and τ -bench benchmarks. For external speculator
+rows, task success is the success of the fixed target 4B agent whose next calls are being predicted, not the smaller
+speculator run as an independent agent.
+
+Training and evaluation data. For Agentic                    otherwise noted, we use DAPO-style grouped pol-
+SearchQA settings, we train on FlashQA and eval-             icy optimization (Yu et al., 2025) with Gag = 8
+uate on HotpotQA, MuSiQue, and BrowseComp-                   agent rollouts, Gsp = 8 speculator rollouts, learn-
+Plus (BCP) (Chen et al., 2025b). For BCP, we                 ing rate 3 × 10−6 , and a fixed 200-step budget per
+follow Sun et al. (2025) and use the 150-query eval-         RL training. Appendix A.1 lists the remaining im-
+uation split from their 680/150 train–test partition.        plementation details, such as the training hardware.
+We also follow the official BCP setup to use Qwen3-
+Embed-0.6B as the dense retriever. For conversa-             Evaluation protocol and metrics. For specula-
+tional tool-use tasks, we train on ToolScale (Su             tion evaluation, we first run the model in agent
+et al., 2025) and evaluate on τ -bench Airline and           mode and collect complete trajectories. At each
+τ -bench Retail (Barres et al., 2025).                       tool-call turn, we truncate the trajectory immedi-
+                                                             ately before the call, append the speculation suffix,
+Models and baselines. We instantiate our                     and ask the speculator to predict the next call. We
+method with Qwen3-4B (Yang et al., 2025) and                 report Hit@1 exact match, where a hit requires both
+Qwen3.5-4B (Qwen Team, 2026). We compare                     the tool name and the full argument dictionary to
+against smaller same-family LLMs as the external             match the agent’s eventual call. For task quality, we
+speculators, the base 4B agent prompted to predict           report task success on HotpotQA, MuSiQue, BCP,
+its own next call, and the SFT-warmup checkpoint             τ -bench Airline, and τ -bench Retail. For external
+before RL. Specifically, the external speculators are        speculators, task success refers to the fixed target
+Qwen3-0.6B and Qwen3-1.7B for Qwen3-4B, and                  4B agent whose calls are being predicted, not to the
+Qwen3.5-0.8B and Qwen3.5-2B for Qwen3.5-4B.                  smaller draft model as an independent agent. To-
+We employ same speculation suffix for all models.            gether, these metrics capture the central trade-off:
+                                                             speculation is useful only if it improves reusable
+Training protocol. We follow the joint agent-                call prediction without degrading task behavior.
+speculator RL recipe in Section 3.3. Each run be-
+gins with a short SFT warmup on a mix of suc-                4.2    Main Results
+cessful trajectories and speculation examples so             Table 2 reports the main results across both model
+that the model can emit well-formed tool calls un-           families and evaluation domains. We highlight the
+der the speculation suffix before RL begins. We              following observations:
+then instanstite the alternative RL between agent
+updates and speculator updates, resetting optimizer          Joint agent-speculator RL improves speculation
+state when the schedule switches modes. Unless               performance. Table 2 extends the finding from
+Section 2: the deployed agent is already a stronger              HotpotQA MuSiQue        Tau-Air    Tau-Ret
+                                                         Model
+speculator for itself than smaller same-family draft
+                                                                 H@1 Succ. H@1 Succ. H@1 Succ. H@1 Succ.
+models. In the Qwen3 series, the strongest external
+speculator averages 18.6 Hit@1, while the base                                Qwen3-4B
+4B agent reaches 29.1 when prompted to predict           Base    23.2 52.1 26.4 15.1 35.6 21.6 39.7 36.4
+its own next call. We also highlight that the SFT        SFT     37.8 49.4 40.9 13.8 41.2 18.9 45.8 32.0
+                                                         RL      55.2 48.6 58.4 12.9 45.6 17.6 50.1 29.8
+warmup improves this self-speculation ability, rais-
+ing average Hit@1 to 44.1 for Qwen3-4B and 48.9                              Qwen3.5-4B
+for Qwen3.5-4B. The joint agent-speculator RL            Base    25.4 63.1 28.3 25.1 42.1 56.4 46.8 69.7
+method further improves average Hit@1 to 61.2            SFT     31.8 60.0 34.2 22.8 58.6 53.1 62.9 66.0
+and 66.3, respectively, with gains in the same di-       RL      35.4 57.9 37.9 21.6 76.1 51.4 79.4 63.7
+rection on every benchmark. Since Hit@1 requires
+both the tool name and full argument dictionary         Table 3: Generalization across domains. We evaluate
+to match, these gains indicate better speculation       whether a self-speculator trained in one interaction fam-
+                                                        ily transfers to the other.
+timing gains.
+
+Agent performance is largely preserved. Since           but successful task completion still depends on
+the same parameter set is used in both agent and        domain-specific reasoning and interaction strategy.
+speculator modes for our self-sepculative agent, im-    Matched-domain agentic RL training is therefore
+proving next-call prediction can risk degrading task    important for preserving task success in the target
+solving performance. In Table 2, we observe that        domain.
+task success remains stable after RL, average suc-
+                                                        4.4     Ablation Study
+cess changes from 26.6 to 27.7 for Qwen3-4B and
+from 49.2 to 50.6 for Qwen3.5-4B. These results         We ablate the stabilization techniques in the joint
+confirm the same pattern, with no systematic degra-     training recipe on SearchQA with Qwen3-4B. Fig-
+dation across search QA or conversational tool-use      ure 3 shows training-time reward traces when re-
+benchmarks. Thus, the speculation gains above are       moving SFT warmup, optimizer reset, or alternat-
+not obtained by sacrificing the deployed agent’s        ing schedule, while Table 4 compares different
+end-task performance; our joint agent-speculator        agent:speculator update schedules under the same
+RL achieves accurate speculation while keeping          iteration budget.
+the agent policy usable.
+                                                        Effect of SFT warmup. The w/o SFT warmup
+4.3   Generalization Across Domains                     variant starts RL directly from the base model, test-
+                                                        ing whether the speculation suffix alone is enough
+An interesting question to ask is whether the ability   to induce well-formed call-prediction behavior. In
+to self-speculate generalizes across domains. We        Figure 3, this variant lags the full method in spec-
+investigate this by evaluating checkpoints trained      ulation reward and is less stable early in training.
+on one agent task in the other: the SearchQA-           This suggests that warmup provides a useful initial-
+trained Qwen3-4B checkpoint is tested on τ -bench,      ization before RL optimizes next-call prediction ac-
+and the ToolScale-trained Qwen3.5-4B checkpoint         curacy, because early updates can otherwise spend
+is tested on SearchQA. Table 3 shows that next-         capacity on discovering the output format rather
+call prediction transfers across domains, while         than matching the agent’s eventual call.
+end-task success is less stable. For example,
+the SearchQA-trained Qwen3-4B checkpoint im-            Effect of optimizer reset. The w/o optimizer re-
+proves Airline/Retail Hit@1 from 35.6/39.7 to           set variant keeps the alternating schedule but pre-
+45.6/50.1 after RL, while task success drops from       serves optimizer state across mode switches. In
+21.6/36.4 to 17.6/29.8. In the reverse direction,       Figure 3, it produces weaker and less stable re-
+the ToolScale-trained Qwen3.5-4B checkpoint im-         ward trends than the full method. The two modes
+proves HotpotQA/MuSiQue Hit@1 from 25.4/28.3            optimize different targets: agent updates improve
+to 35.4/37.9 after RL, while task success also          task-solving behavior, while speculator updates im-
+decreases. This suggests that the training pro-         prove next-call prediction. If the same optimizer
+cedure teaches transferable call-level behavior,        state is carried from one mode into the other, mo-
+such as matching common tool-call arguments,            mentum and adaptive statistics from the previous
+                                         Full         w/o SFT warmup
+                                         (a) Agent reward
+                                                                       w/o alternation        w/o optimizer reset
+                                                                                          (b) Speculator reward
+                                                                                                                                  soning, verifier-based code RL, and external tool
+                       0.8
+                                                                                                                                  use (Hou et al., 2025; Liu et al., 2025; He et al.,
+ Running avg. reward
+
+
+
+
+                       0.6
+
+
+                       0.4
+                                                                                                                                  2026; Schick et al., 2023; Patil et al., 2023; Chen
+                       0.2                                                                                                        et al., 2023; Liu et al., 2024, 2026). More recent
+                       0.0
+                             0      25               50          75     100 0            25           50            75      100
+                                                                                                                                  work uses RL to optimize multi-turn tool behav-
+                                                Training step                                    Training step
+                                                                                                                                  ior, including search and web agents (Jin et al.,
+Figure 3: Reward trend over the first 100 steps for each
+                                                                                                                                  2025; Song et al., 2025; Tan et al., 2025; Qi et al.,
+mode: (left) agent reward and (right) speculator reward.                                                                          2025; Zheng et al., 2025), general tool-integrated
+The full method preserves agent reward while improving                                                                            reasoning and function calling (Qian et al., 2025;
+speculator reward. Removing SFT warmup, optimizer                                                                                 Zhang et al., 2025; Li et al., 2025; Feng et al.,
+resets, or alternating updates leads to weaker or less                                                                            2025; Singh et al., 2025), embodied multi-robot
+stable reward trends.                                                                                                             control (Ji et al., 2025), and long-horizon interac-
+    m(k)                             Hotpot                       MuSiQ                  BCP                        Avg.          tive agent training (Chen et al., 2025a; Wei et al.,
+   schedule
+                                   H@1↑ Succ.↑ H@1↑ Succ.↑ H@1↑ Succ.↑ H@1↑ Succ.↑                                                2025; Luo et al., 2025). Our work also uses RL
+                             1:1   31.8           18.4          34.6   6.8        29.1          5.6          31.8        10.3     for tool-using agents, but optimizes a different ob-
+                             2:2   41.9           39.6          44.7   13.9       38.8          15.2         41.8        22.9     jective: the same policy must both solve the task
+                             4:4   50.1           49.8          53.2   16.3       47.5          7.2          50.3        24.4
+                             4:8   55.2           53.0          58.4   17.1       52.1          8.1          55.2        26.1     and predict its own future tool calls from partial
+                                                                                                                                  trajectories.
+Table 4: Ablation over agent:speculator update sched-
+ules on SearchQA. We report Hit@1 and task success                                                                                Tool call speculation. Speculative decoding ac-
+on the three search datasets used in the main table.                                                                              celerates language-model inference by verifying
+                                                                                                                                  drafts from a faster model (Leviathan et al., 2023).
+target can push the new updates in a less useful                                                                                  Tool-call speculation applies the same idea at the
+direction (Sutskever et al., 2013; Kingma and Ba,                                                                                 action level: likely future tool calls are issued early
+2015). Resetting the optimizer at each mode switch                                                                                so tool latency can be hidden behind model gen-
+gives each block a fresh optimizer state and makes                                                                                eration. Recent work explores this direction with
+training more stable by limiting cross-mode inter-                                                                                external speculators, tool caches, action-specific
+ference through optimizer history.                                                                                                strategies, workflow-pattern reuse, and system-
+                                                                                                                                  level scheduling (Ye et al., 2026; Nichols et al.,
+Effect of alternating updates. The w/o alternat-                                                                                  2025; Zhong et al., 2026; Sui et al., 2026; Huang
+ing updates trace in Figure 3 shows that mixing                                                                                   et al., 2025; Hooper et al., 2026). These meth-
+agent and speculator updates leads to early col-                                                                                  ods show that action-level speculation can reduce
+lapse in training. Table 4 compares block sched-                                                                                  latency, but they rely on a separate draft model, his-
+ules under the same iteration budget. Switching                                                                                   torical traces, or action-specific heuristics. In con-
+every step is worst: the 1:1 schedule achieves only                                                                               trast, our self-speculating agent uses the deployed
+31.8 average Hit@1 and 10.3 average task success.                                                                                 model itself as the speculator, avoiding a second
+Performance improves as each mode is trained for                                                                                  model or trace cache while keeping speculation
+longer consecutive updates, reaching 55.2 average                                                                                 targets on-policy.
+Hit@1 and 26.1 average task success with the 4:8
+schedule. This suggests that the speculator needs                                                                                 6   Conclusion
+enough consecutive signal to track the agent’s cur-
+                                                                                                                                  In this paper, we introduced self-speculating agents,
+rent call distribution, while the agent still needs
+                                                                                                                                  where the deployed model also predicts its own
+periodic updates to preserve task performance.
+                                                                                                                                  next tool call through a speculation suffix. This
+5                            Related Work                                                                                         design addresses the speculator–agent gap of ex-
+                                                                                                                                  ternal draft models while avoiding separate model
+Reinforcement learning for agentic agents. Re-                                                                                    and KV-cache overhead. We train the dual-mode
+inforcement learning is widely used to post-                                                                                      agent with online joint agent-speculator RL us-
+train LLMs, from RLHF and AI-feedback align-                                                                                      ing the agent’s own rollouts as speculation targets.
+ment (Ouyang et al., 2022; Bai et al., 2022) to                                                                                   Across agentic SearchQA and conversational tool-
+recent reasoning-oriented RL methods and sys-                                                                                     use benchmarks, self-speculation improves next-
+tems (Shao et al., 2024; DeepSeek-AI, 2025; Kimi                                                                                  call prediction while preserving downstream task
+Team, 2025; Yu et al., 2025), including efficient rea-                                                                            success, showing that tool-call speculation can be
+folded into the agent itself.                              ing conversational agents in a dual-control environ-
+                                                           ment. arXiv preprint arXiv:2506.07982.
+Limitations                                              Baian Chen, Chang Shu, Ehsan Shareghi, Nigel Collier,
+While our results show that a self-speculating agent       Karthik Narasimhan, and Shunyu Yao. 2023. FireAct:
+                                                           Toward language agent fine-tuning. arXiv preprint
+can improve next-tool-call prediction while pre-           arXiv:2310.05915.
+serving downstream task performance, the present
+study is an initial step rather than a complete treat-   Kevin Chen, Marco Cusumano-Towner, Brody Hu-
+                                                           val, Aleksei Petrenko, Jackson Hamburger, Vladlen
+ment of speculative tool use. Our method and eval-         Koltun, and Philipp Krähenbühl. 2025a. Reinforce-
+uation still have several limitations that should be       ment learning for long-horizon interactive LLM
+considered when interpreting the results.                  agents. arXiv preprint arXiv:2502.01600.
+   Our method assumes that speculative tool calls        Zijian Chen, Xueguang Ma, Shengyao Zhuang, Ping
+can be issued without changing the external envi-           Nie, Kai Zou, Andrew Liu, Joshua Green, Kshama
+ronment. This is appropriate for read-only tools            Patel, Ruoxi Meng, Mingyi Su, Sahel Shari-
+such as search, retrieval, database lookup, and             fymoghaddam, Yanxi Li, Haoran Hong, Xinyu
+                                                            Shi, Xuye Liu, Nandan Thakur, Crystina Zhang,
+many information-gathering API calls, where an              Luyu Gao, Wenhu Chen, and Jimmy Lin. 2025b.
+incorrect speculation can simply be discarded. It is        BrowseComp-Plus: A more fair and transparent eval-
+less suitable for tools that mutate external state,         uation benchmark of deep-research agent. arXiv
+such as placing an order, updating a database               preprint arXiv:2508.06600.
+record, sending a message, or triggering an irre-        DeepSeek-AI. 2025. DeepSeek-R1: Incentivizing rea-
+versible workflow. In such settings, speculative ex-       soning capability in LLMs via reinforcement learning.
+ecution would require additional safeguards, such          arXiv preprint arXiv:2501.12948.
+as dry-run modes, transactional rollback, human          Jiazhan Feng, Shijue Huang, Xingwei Qu, Ge Zhang,
+confirmation, or restricting speculation to the read-       Yujia Qin, Baoquan Zhong, Chengquan Jiang, Jinxin
+only prefix of a task. Since a large fraction of            Chi, and Wanjun Zhong. 2025. ReTool: Reinforce-
+                                                            ment learning for strategic tool use in LLMs. arXiv
+agentic tool use is read-only or has a read-only            preprint arXiv:2504.11536.
+planning stage, we expect speculation to remain
+broadly useful, but the deployment policy must           Zhongmou He, Yee Man Choi, Kexun Zhang, Ivan
+                                                           Bercovich, Jiabao Ji, Junting Zhou, Dejia Xu, Aidan
+distinguish safe calls from state-changing calls.          Zhang, Yixiao Zeng, and Lei Li. 2026. HARDTEST-
+   Our empirical evaluation is also limited in scope.      GEN: A high-quality RL verifier generation pipeline
+We evaluate self-speculation on two agentic task           for LLM algorithmic coding. In International Con-
+families: multi-hop search question answering and          ference on Learning Representations.
+conversational tool use. These settings cover differ-    Coleman Hooper, Minwoo Kang, Suhong Moon,
+ent tool-call patterns, but they do not exhaust the        Nicholas Lee, Eric Wen, John Wawrzynek,
+diversity of agent environments, especially code ex-       Michael W. Mahoney, Yakun Sophia Shao, Amir
+                                                           Gholami, and Kurt Keutzer. 2026. Speculative inter-
+ecution, web navigation, long-running workflows,
+                                                           action agents: Building real-time agents with asyn-
+and multi-agent tool use. Moreover, our training           chronous I/O and speculative tool calling. arXiv
+experiments are conducted with 4B-scale backbone           preprint arXiv:2605.13360.
+models. Larger models may exhibit different opti-
+                                                         Bairu Hou, Yang Zhang, Jiabao Ji, Yujian Liu, Kaizhi
+mization dynamics, different speculator-agent gaps,        Qian, Jacob Andreas, and Shiyu Chang. 2025.
+and different sensitivity to the stabilization mecha-      ThinkPrune: Pruning long chain-of-thought of
+nisms introduced in this work. Extending the evalu-        LLMs via reinforcement learning. arXiv preprint
+ation to more domains and model scales is therefore        arXiv:2504.01296.
+an important direction for future work.                  Zixiao Huang, Wen Zeng, Tianyu Fu, Tengxuan Liu,
+                                                           Yizhou Sun, Ke Hong, Xinhao Yang, Chengchun
+                                                           Liu, Yan Li, Quanlu Zhang, Guohao Dai, Zhenhua
+References                                                 Zhu, and Yu Wang. 2025. Reducing latency of LLM
+                                                           search agent via speculation-based algorithm-system
+Yuntao Bai, Saurav Kadavath, Sandipan Kundu,               co-design. arXiv preprint arXiv:2511.20048.
+  Amanda Askell, Jackson Kernion, and 1 others. 2022.
+  Constitutional AI: Harmlessness from AI feedback.      Jiabao Ji, Yongchao Chen, Yang Zhang, Ramana Rao
+  arXiv preprint arXiv:2212.08073.                          Kompella, Chuchu Fan, Gaowen Liu, and Shiyu
+                                                            Chang. 2025. Collision- and reachability-aware
+Victor Barres, Honghua Dong, Soham Ray, Xujie Si,           multi-robot control with grounded LLM planners.
+  and Karthik Narasimhan. 2025. τ 2 -Bench: Evaluat-        arXiv preprint arXiv:2505.20573.
+Bowen Jin, Hansi Zeng, Zhenrui Yue, Jinsung Yoon,         Shishir G. Patil, Tianjun Zhang, Xin Wang, and
+  Sercan Arik, Dong Wang, Hamed Zamani, and Jiawei          Joseph E. Gonzalez. 2023. Gorilla: Large language
+  Han. 2025. Search-R1: Training LLMs to reason and         model connected with massive APIs. arXiv preprint
+  leverage search engines with reinforcement learning.      arXiv:2305.15334.
+  arXiv preprint arXiv:2503.09516.
+                                                          Zehan Qi, Xiao Liu, Iat Long Iong, Hanyu Lai, Xueqiao
+Kimi Team. 2025.      Kimi k1.5: Scaling rein-              Sun, Wenyi Zhao, Yu Yang, Xinyue Yang, Jiadai Sun,
+  forcement learning with LLMs. arXiv preprint              Shuntian Yao, Tianjie Zhang, Wei Xu, Jie Tang, and
+  arXiv:2501.12599.                                         Yuxiao Dong. 2025. WebRL: Training LLM web
+                                                            agents via self-evolving online curriculum reinforce-
+Diederik P. Kingma and Jimmy Ba. 2015. Adam: A              ment learning. arXiv preprint arXiv:2411.02337.
+  method for stochastic optimization. In International
+  Conference on Learning Representations.                 Cheng Qian, Emre Can Acikgoz, Qi He, Hongru Wang,
+                                                            Xiusi Chen, Dilek Hakkani-Tür, Gokhan Tur, and
+Yaniv Leviathan, Matan Kalman, and Yossi Matias.            Heng Ji. 2025. ToolRL: Reward is all tool learning
+  2023. Fast inference from transformers via spec-          needs. arXiv preprint arXiv:2504.13958.
+  ulative decoding. In Proceedings of the 40th Inter-
+  national Conference on Machine Learning, pages          Qwen Team. 2026. Qwen3.5-4B model card. https:
+  19274–19286.                                             //huggingface.co/Qwen/Qwen3.5-4B. Accessed
+                                                           2026-05-25.
+Xuefeng Li, Haoyang Zou, and Pengfei Liu. 2025.
+  ToRL: Scaling tool-integrated RL. arXiv preprint        Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, Roberta
+  arXiv:2503.23383.                                         Raileanu, Maria Lomeli, Luke Zettlemoyer, Nicola
+                                                            Cancedda, and Thomas Scialom. 2023. Toolformer:
+Yujian Liu, Jiabao Ji, Li An, Tommi Jaakkola, Yang          Language models can teach themselves to use tools.
+  Zhang, and Shiyu Chang. 2026. How well do agen-           arXiv preprint arXiv:2302.04761.
+  tic skills work in the wild: Benchmarking LLM
+  skill usage in realistic settings. arXiv preprint
+                                                          Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu,
+  arXiv:2604.04323.
+                                                            Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan
+                                                            Zhang, Y. K. Li, Yu Wu, and Daya Guo. 2024.
+Yujian Liu, Jiabao Ji, Yang Zhang, Wenbo Guo, Tommi
+                                                            DeepSeekMath: Pushing the limits of mathematical
+  Jaakkola, and Shiyu Chang. 2025. HarnessLLM: Au-
+                                                            reasoning in open language models. arXiv preprint
+  tomatic testing harness generation via reinforcement
+                                                            arXiv:2402.03300.
+  learning. arXiv preprint arXiv:2511.01104.
+
+Zuxin Liu, Thai Hoang, Jianguo Zhang, Ming Zhu,           Joykirat Singh, Raghav Magazine, Yash Pandya, and
+  Tian Lan, Shirley Kokane, Juntao Tan, Weiran Yao,         Akshay Nambi. 2025. Agentic reasoning and tool in-
+  Zhiwei Liu, Yihao Feng, Rithesh Murthy, Liangwei          tegration for LLMs via reinforcement learning. arXiv
+  Yang, Silvio Savarese, Juan Carlos Niebles, Huan          preprint arXiv:2505.01441.
+  Wang, Shelby Heinecke, and Caiming Xiong. 2024.
+  APIGen: Automated pipeline for generating veri-         Huatong Song, Jinhao Jiang, Yingqian Min, Jie Chen,
+  fiable and diverse function-calling datasets. arXiv       Zhipeng Chen, Wayne Xin Zhao, Lei Fang, and Ji-
+  preprint arXiv:2406.18518.                                Rong Wen. 2025. R1-Searcher: Incentivizing the
+                                                            search capability in LLMs via reinforcement learning.
+Xufang Luo, Yuge Zhang, Zhiyuan He, Zilong Wang,            arXiv preprint arXiv:2503.05592.
+  Siyun Zhao, Dongsheng Li, Luna K. Qiu, and
+  Yuqing Yang. 2025. Agent lightning: Train ANY AI        Hongjin Su, Shizhe Diao, Ximing Lu, Mingjie Liu, Ji-
+  agents with reinforcement learning. arXiv preprint        acheng Xu, Xin Dong, Yonggan Fu, Peter Belcak,
+  arXiv:2508.03680.                                         Hanrong Ye, Hongxu Yin, Yi Dong, Evelina Bakh-
+                                                            turina, Tao Yu, Yejin Choi, Jan Kautz, and Pavlo
+Daniel Nichols, Prajwal Singhania, Charles Jekel, Abhi-     Molchanov. 2025. ToolOrchestra: Elevating intel-
+  nav Bhatele, and Harshitha Menon. 2025. Optimiz-          ligence via efficient model and tool orchestration.
+  ing agentic language model inference via speculative      arXiv preprint arXiv:2511.21689.
+  tool calls. arXiv preprint arXiv:2512.15834.
+                                                          Yifan Sui, Han Zhao, Rui Ma, Zhiyuan He, Hao
+Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida,           Wang, Jianxun Li, and Yuqing Yang. 2026. Act
+  Carroll L. Wainwright, Pamela Mishkin, Chong              while thinking: Accelerating LLM agents via pattern-
+  Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray,        aware speculative tool execution. arXiv preprint
+  John Schulman, Jacob Hilton, Fraser Kelton, Luke          arXiv:2603.18897.
+  Miller, Maddie Simens, Amanda Askell, Peter Welin-
+  der, Paul Christiano, Jan Leike, and Ryan Lowe. 2022.   Yunhao Sun, Yadong Zhang, Weijia Shi, Yushi Hu,
+  Training language models to follow instructions with      Xinze Li, Mingyang Chen, Zilin Xiao, and Chi Zhang.
+  human feedback. In Advances in Neural Information         2025. Scaling long-horizon LLM agent via context-
+  Processing Systems, volume 35, pages 27730–27744.         folding. arXiv preprint arXiv:2510.11967.
+Ilya Sutskever, James Martens, George Dahl, and Geof-
+   frey Hinton. 2013. On the importance of initializa-
+   tion and momentum in deep learning. In Proceed-
+   ings of the 30th International Conference on Machine
+   Learning, pages 1139–1147.
+Zhiwen Tan, Jiaming Huang, Qintong Wu, Hongxuan
+  Zhang, Chenyi Zhuang, and Jinjie Gu. 2025. RAG-
+  R1: Incentivizing the search and reasoning capabili-
+  ties of LLMs through multi-query parallelism. arXiv
+  preprint arXiv:2507.02962.
+Quan Wei, Siliang Zeng, Chenliang Li, William Brown,
+  Oana Frunza, Wei Deng, Anderson Schneider, Yuriy
+  Nevmyvaka, Yang Katie Zhao, Alfredo Garcia, and
+  Mingyi Hong. 2025. Reinforcing multi-turn rea-
+  soning in LLM agents via turn-level reward design.
+  arXiv preprint arXiv:2505.11821.
+An Yang, Anfeng Li, Baosong Yang, Beichen Zhang,
+  Binyuan Hui, Bo Zheng, Bowen Yu, Chang
+  Gao, Chengen Huang, Chenxu Lv, and 1 others.
+  2025. Qwen3 technical report. arXiv preprint
+  arXiv:2505.09388.
+
+Shunyu Yao, Noah Shinn, Pedram Razavi, and Karthik
+  Narasimhan. 2024. τ -bench: A benchmark for tool-
+  agent-user interaction in real-world domains. arXiv
+  preprint arXiv:2406.12045.
+
+Naimeng Ye, Arnav Ahuja, Georgios Liargkovas, Yunan
+  Lu, Kostis Kaffes, and Tianyi Peng. 2026. Specula-
+  tive actions: A lossless framework for faster agentic
+  systems. International Conference on Learning Rep-
+  resentations.
+
+Qiying Yu, Zheng Zhang, Ruofei Zhu, Yufeng Yuan,
+  Xiaochen Zuo, Yu Yue, Tiantian Fan, Gaohong Liu,
+  Lingjun Liu, Xin Liu, Haibin Lin, Zhiqi Lin, Bole
+  Ma, Guangming Sheng, Yuxuan Tong, Chi Zhang,
+  Mofan Zhang, Wang Zhang, Hang Zhu, and 16
+  others. 2025. DAPO: An open-source LLM rein-
+  forcement learning system at scale. arXiv preprint
+  arXiv:2503.14476.
+Yabo Zhang, Yihan Zeng, Qingyun Li, Zhen Hu, Kavin
+  Han, and Wangmeng Zuo. 2025. Tool-R1: Sample-
+  efficient reinforcement learning for agentic tool use.
+  arXiv preprint arXiv:2509.12867.
+Yuxiang Zheng, Dayuan Fu, Xiangkun Hu, Xiaojie Cai,
+  Lyumanshan Ye, Pengrui Lu, and Pengfei Liu. 2025.
+  DeepResearcher: Scaling deep research via reinforce-
+  ment learning in real-world environments. arXiv
+  preprint arXiv:2504.03160.
+Shuzhang Zhong, Baotong Lu, Qi Chen, Chuanjie Liu,
+  Fan Yang, and Meng Li. 2026. DualSpec: Acceler-
+  ating deep research agents via dual-process action
+  speculation. arXiv preprint arXiv:2603.07416.
+A         Implementation Details                                                      contain a search tool name and query string. τ -
+                                                                                      bench-style actions use the API name and schema-
+During evaluation, speculation is run at each real-                                   constrained argument dictionary supplied by the
+ized tool-call boundary of the agent trajectory. The                                  environment. Calls that cannot be parsed into the
+speculator receives the prefix before the tool call                                   expected structured format are treated as invalid
+and predicts a candidate call, but the environment                                    predictions and receive zero speculation reward.
+executes only the agent’s actual call. This keeps                                        For Hit@1 evaluation, a prediction is correct
+the evaluated trajectory identical to the ordinary                                    only if the parsed tool name and the complete
+agent trajectory and makes each speculation label                                     parsed argument dictionary exactly match the
+the current agent’s own next action. During RL,                                       agent’s eventual call. For the shaped speculation
+we use the same prefix–next-call construction to                                      reward used during RL, we first require the tool
+derive speculation examples from freshly sampled                                      name to match and then compute macro token-
+agent rollouts, as described in Section 3.2.                                          F1 over target argument keys, as defined in Equa-
+                                                                                      tion 1. Missing predicted argument keys receive
+A.1        Training Hyperparameters
+                                                                                      zero score, and extra predicted keys do not com-
+Table 5 lists the default training settings used for                                  pensate for missing target keys. This keeps the
+joint agent-speculator RL. Unless stated otherwise,                                   training reward dense enough to provide partial
+ablations use the same rollout budget, learning                                       credit for close arguments, while the deployment
+rate, schedule, and evaluation protocol as the corre-                                 reuse metric remains exact structured-call equality.
+sponding full run.
+                                                                                      B    Artifact Licenses
+Setting                 Value
+Backbone                Qwen3-4B, Qwen3.5-4B
+                                                                                      Table 6 summarizes the licenses reported by the
+RL method               DAPO-style GPO                                                upstream publishers for the external artifacts used
+Gag                     8
+Gsp                     8                                                             in our experiments. We use these artifacts for re-
+Schedule                4 agent / 8 speculator                                        search evaluation and model training under their
+Reset                   Each mode switch
+Learning rate           3 × 10−6                                                      published terms, and we retain the corresponding
+Training length limit   16K tokens (SearchQA); 32K tokens (τ -bench)
+RL budget               200 steps per setting
+                                                                                      citations and license notices when redistributing
+Training hardware       8 H100 GPUs (SearchQA); 8 H200 GPUs (ToolScale)               metadata or scripts.
+SFT data                Successful trajectories and speculation examples
+SFT target              Agent trajectories; next calls under the speculation suffix
+                                                                                       Artifact                            Reported license
+          Table 5: Default training hyperparameters.                                   Qwen3-0.6B, Qwen3-1.7B, Qwen3-      Apache-2.0
+                                                                                       4B
+                                                                                       Qwen3.5-0.8B,         Qwen3.5-2B,   Apache-2.0
+                                                                                       Qwen3.5-4B
+A.2        Prompt and Tool Schema Details                                              Qwen3-Embedding-0.6B                Apache-2.0
+                                                                                       HotpotQA                            CC BY-SA 4.0
+The fixed speculation suffix used in all experiments                                   MuSiQue                             CC BY 4.0
+is:                                                                                    BrowseComp-Plus                     MIT
+                                                                                       τ -bench / τ 2 -bench               MIT
+          <think> Okay, let’s see.      The user                                       ToolScale                           Upstream dataset
+          provided what I need. I’ll look it up.                                                                           terms
+          The next step is to make the tool call.
+          </think>                                                                    Table 6: Licenses or access terms reported by the up-
+                                                                                      stream model, dataset, or benchmark publishers for arti-
+   For each speculation query, the suffix is ap-                                      facts used in the experiments.
+pended after the intermediate trajectory prefix and
+before the model decodes the candidate tool call.
+We use the same suffix for off-the-shelf specula-
+                                                                                      C    Data Statistics
+tor evaluation, SFT warmup example construction,                                      Table 7 reports the train, evaluation, and SFT
+joint agent-speculator RL, and final speculation                                      warmup counts used in our experiments. SFT
+evaluation. The suffix does not name a benchmark,                                     counts are separated into agent-trajectory rows
+tool, argument key, or target answer.                                                 and speculation rows; slash-separated counts de-
+   We represent every tool call as a structured ac-                                   note Qwen3-4B / Qwen3.5-4B when both warmup
+tion a = (n, σ), where n is the tool name and σ is a                                  files are used. Following the subset-based evalua-
+dictionary of named arguments. SearchQA actions                                       tion practice in R1-Searcher (Song et al., 2025),
+SearchQA evaluation uses 500 examples per
+dataset sampled from the FlashRAG development
+splits, rather than the full public development or
+test sets. We do not assume that these are the iden-
+tical examples released by R1-Searcher unless their
+instance IDs match explicitly in metadata.
+
+Resource                  Train       Eval      SFT agent     SFT spec
+FlashQA / SearchQA total 283,338 2,500 subset 1,658 / 1,351 1,658 / 1,351
+HotpotQA                    –     500 subset        –             –
+MuSiQue                     –     500 subset        –             –
+BrowseComp-Plus            680       150            –             –
+ToolScale                 4,063       –             0           5,000
+τ -bench Airline            –        50             –             –
+τ -bench Retail             –        114            –             –
+
+
+Table 7: Dataset, benchmark, and SFT warmup counts.
+The ToolScale warmup source contains speculation
+prompt–label rows only.
+
+
+D     LLM Usage Statement
+We used large language models to assist with paper
+grammar editing and with code implementation
+and debugging.
+

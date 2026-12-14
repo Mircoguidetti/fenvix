@@ -1,0 +1,628 @@
+URL: https://arxiv.org/pdf/2511.20048
+Scaricata: 2026-12-14 12:22 UTC
+HTTP: 200 application/pdf 
+---
+                                               Reducing Latency of LLM Search Agent via
+                                              Speculation-based Algorithm-System Co-Design
+                                               Zixiao Huang1,2 , Wen Zeng1 , Tianyu Fu1 , Tengxuan Liu1 , Yizhou Sun1 , Ke Hong1,2 , Xinhao Yang1,2 ,
+                                                       Chengchun Liu3 , Yan Li3 , Quanlu Zhang2 , Guohao Dai4,2 , Zhenhua Zhu1 , Yu Wang1
+
+                                                               1 Tsinghua University 2 Infinigence 3 Lenovo 4 Shanghai Jiao Tong University
+
+
+
+                                            Abstract—LLM-based search agents achieve strong perfor-                   LLM time   Act exec time   Others
+                                                                                                                                                                     100
+                                                                                                                                                                                               Step hit rate
+                                         mance but suffer from severe latency, as each step requires                                                                  8073.4                   Avg hit rate
+
+
+
+
+                                                                                                                                                          Hit rate (%)
+                                         serialized LLM reasoning followed by action of tool execution.                                                               60     48.4
+arXiv:2511.20048v1 [cs.AI] 25 Nov 2025
+
+
+
+
+                                         We revisit this bottleneck through the lens of speculation. While                                                            40                 Avg: 40.32
+                                                                                                                                                                                  32.4                    32.0
+                                         traditional predict-verify speculation paradigm can break serial                                                                              22.4 20.3
+                                                                                                                                                                      20                          11.2
+                                         execution, its benefit remains limited, as it retains the full
+                                         original workload and adds extra inference overhead. We observe                                                               0 1 2 3 4 5 6 7
+                                         that early agent steps often involve simple evidence-gathering,                                                     Step
+                                         where correct actions can often be predicted without full rea-       Fig. 1: (a) Latency breakdown ratio of search agent tasks. (b)
+                                         soning. Building on these observations, we present SPAgent, an       Speculative action hit rate across search agent steps.
+                                         algorithm-system co-design framework that expands the role of
+                                         speculation in search agents to reduce latency. Algorithmically,
+                                         SPAgent introduces a two-phase adaptive speculation mechanism
+                                                                                                              making step-level delay accumulate and ultimately dominate
+                                         that selectively omits verification when safe. System-wise, a two-   end-to-end task completion time.
+                                         level scheduler regulates speculative requests based on engine          To address the long latency stemming from the strict serial
+                                         load to ensure speculation remains beneficial. We implement          dependency, a natural direction is to draw on speculation.
+                                         SPAgent in real-world systems. Across extensive experimental
+                                                                                                              In domains such as branch prediction [19] and speculative
+                                         settings, SPAgent achieves up to 1.65× end-to-end speedup while
+                                         maintaining same or even achieving higher accuracy, enabling         decoding [20]–[22], a predict-verify paradigm enables future
+                                         practical deployment of multi-step search agents.                    work to be carried out ahead of time and later validated,
+                                            Index Terms—LLM Agent, Speculation, Scheduling                    effectively reducing end-to-end latency. Following this idea,
+                                                                                                              we propose that LLM search agents can adopt it in the action
+                                                               I. I NTRODUCTION                               level: Agent can generate actions directly without reasoning
+                                            Large Language Model (LLM) [1]–[4] based search                   tokens, and execute these actions in parallel with the original
+                                         agents [5]–[9] have emerged as an effective paradigm for com-        reasoning progress.
+                                         plex information-seeking and reasoning tasks [10]–[14]. By              However, the predict-verify paradigm also comes with fun-
+                                         combining multi-step reasoning with external tool calls, they        damental limitations: it preserves the full original computation
+                                         can iteratively gather evidence and update their intermediate        while adding speculative work on top, meaning only correct
+                                         hypotheses. This enables them to solve problems that standard        predictions yield speedups, and the additional inference re-
+                                         single-pass LLM generation often fails to handle. However,           quired for speculation introduces non-negligible overhead.
+                                         these advantages come with a notable drawback: search agents            Given these limitations of the predict-verify paradigm, we
+                                         typically exhibit much higher end-to-end latency. In complex         demonstrate that not all speculative actions require verifica-
+                                         search-driven agent scenarios, like Deep Research [15], com-         tion in search agents. As illustrated in Fig. 1b, speculative ac-
+                                         pleting a single task can even take up to 30 minutes.                tions achieve a 73.4% hit rate in the first step, far exceeding the
+                                            One major source of latency arises from the strict serial de-     overall average of 40%. Equally important, early-step mistakes
+                                         pendency in the widely adopted Reason–Action paradigm [16]           are low-risk: These actions serve mainly to gather information,
+                                         of modern LLM search agents. As illustrated in Fig. 1a, we           and an incorrect speculative action often still task-relevant and
+                                         breakdown the latency of two models (Qwen2.5-32B [17] for            sometimes even providing useful auxiliary evidence, rather
+                                         Q32, Gemma-3-27B [18] for G27) based search agent on                 than causing irreversible deviations in the agent’s reasoning
+                                         three benchmarks [10]–[12], both LLM inference and action            trajectory or corrupting internal context [23]. Thus, omitting
+                                         execution constitute substantial and non-negligible portions of      verification in early steps offers substantial latency savings by
+                                         the overall delay. In each step of the agent workflow, the model     eliminating inference overhead while incurring only minimal,
+                                         must first complete a full inference pass to produce thought         recoverable cost when speculation is wrong.
+                                         and next action; only after the inference finishes can the system       To reduce the long latency of search agents based on our
+                                         execute the action (e.g., issuing a search query via API) and        observations, we propose SPAgent, a holistic algorithm-system
+                                         collect the resulting observation. This rigid ordering forces the    co-designed framework that leverages action speculation in
+                                         two latency-heavy stages to occur strictly one after another,        search agents that both shorten LLM inference time and
+overlap tool-execution time.                                                                                                                   Update
+                                                                           𝜋"
+                                                                      𝑐!                𝑇ℎ𝑜𝑢𝑔ℎ𝑡!          + 𝐴𝑐𝑡!                      𝑂𝑏𝑠!                   𝑐!#$
+   At the algorithm level, action speculation presents a ten-                                                            Search API
+
+                                                                     Question: How high on the US "Billboard" Hot 100 chart did Dan Smith's song reach in 2013?
+sion between efficiency and accuracy. Aggressive speculation          Context1:         Thought1:          Action1:               Observation1:         Context2:
+without verification can effectively reduce inference latency         System prompt
+                                                                      + Question
+                                                                                        I need to
+                                                                                        search Dan
+                                                                                                           Search
+                                                                                                           [Dan Smith]
+                                                                                                                                  "Dan" Smith
+                                                                                                                                  (born 14 July
+                                                                                                                                                        System prompt
+                                                                                                                                                        + Question
+                                                                                        Smith to                                  1986) is a            + Thought1
+but risks producing unreasonable actions, whereas speculation                           find…                                     British singer…       + Action1
+                                                                                                                                                        + Observation1
+with reasoning-based verification preserves accuracy but adds
+inference overhead. Thus, an effective agent must adaptively                          Fig. 2: Naive ReAct search agent [16]
+choose between these two modes to minimize latency without
+harming answer quality (Section III).
+   At the system level, speculation introduces additional in-      containing the system prompt along with all previous thoughts,
+ference requests and increases heterogeneity in the workload,      actions, and observations (result of action execution). Given
+as speculative requests produce far shorter outputs than full      ci , the agent generates both a reasoning content T houghti
+reasoning ones. This higher and more uneven load can delay         and an action Acti by an inference call (πθ ) for the current
+ongoing reasoning and becomes especially problematic under         step. The action is then executed via the external tools (e.g.,
+high concurrency [24]. Moreover, speculative requests must         search API), yielding an observation that is appended to the
+finish early enough to precede their corresponding reason-         context to form ci+1 . This loop continues until the agent
+ing requests; otherwise, they fail to create any overlap for       generates a final answer and terminates the task. Under this
+latency reduction. To address these challenges, SPAgent em-        paradigm, model inference and action execution form a strictly
+ploys a two-level scheduling strategy (Section IV): an intra-      serial dependency, which is the fundamental cause of the high
+speculation scheduling that adaptively controls and selects        latency in search agents.
+speculative launches based on current engine load; and an
+                                                                   B. Speculative Decoding
+inter-request scheduling that prioritizes short speculative re-
+quests using an Short-Job-First (SJF) [25] inspired policy to         Speculative decoding accelerates LLM inference via a pre-
+ensure timely completion and effective parallelism.                dict–verify pipeline, where draft tokens proposed by a smaller
+   In summary, this work makes the following contributions:        model are verified by a larger one [20]–[22]. This reduces
+• We introduce a new speculation paradigm for multi-
+                                                                   decoding latency, but its benefit to search agents is limited
+   step search agents that goes beyond traditional predict-        because their end-to-end latency is dominated not only by
+   verify schemes. This features a two-phase design that jointly   model inference but also by substantial tool-execution time.
+   reduces LLM inference latency and overlaps external action-     Related ideas are being explored in LLM agents. Works of
+   execution latency while preserving answer accuracy.             speculative planning [27] and speculative actions [28] also
+• We design a two-level speculation-aware scheduling ar-
+                                                                   follow the predict-verify paradigm. However, these approaches
+   chitecture that coordinates speculative and other inference     introduce extra inference requests, which can yield negative
+   requests under real-world inference engine constraints. This    effects under high concurrency [24].
+   system-level co-design ensures that speculation delivers        C. LLM Inference System
+   actual latency reduction even in concurrent serving envi-
+   ronments.                                                          Due to the inherent cost variation in LLM inference [29],
+• We build a full system implementation of SPAgent and de-
+                                                                   standard throughput-oriented policies [30], [31] often suffer
+   ployed on three types of GPU platforms (including NVIDIA        from head-of-line blocking, where short requests are de-
+   RTX 3090, A100, A800). We conduct extensive evaluations         layed by long ones. This limitation becomes critical in high-
+   across diverse models, benchmarks, and deployment scenar-       concurrency scenarios involving mixed speculative and rea-
+   ios.                                                            soning requests, necessitating dynamic scheduling to maintain
+                                                                   system responsiveness.
+Experiments demonstrate that SPAgent significantly reduces
+end-to-end latency, achieving up to 1.65× end-to-end speedup               III. A DAPTIVE ACTION -L EVEL S PECULATION
+while maintaining comparable answer quality, enabling prac-
+                                                                      Despite the strictly serial dependency within the search
+tical deployment of search agents in both cloud and edge
+                                                                   agent, we argue that action-level speculation can reduce model
+scenarios.
+                                                                   inference latency and overlap action-execution time to shrink
+         II. BACKGROUND AND R ELATED W ORKS                        the overall step latency. In this section, we present a two-phase
+                                                                   speculation framework that adapts to the varying reasoning
+A. LLM Search Agent                                                demands across different steps. By leveraging speculation
+   Across the evolution of LLM-based search agents, from           differently in these two phases, the framework achieves a bal-
+workflow-level design [7], [26] to agents recently trained via     anced trade-off between execution efficiency and task accuracy
+reinforcement learning [5], [6], the iterative reason-action has   throughout the search task. We will introduce the motivation,
+emerged as the de facto standard for evidence collection and       the two distinct phases, their transition mechanism, and the
+decision refinement. A typical search agent for task solving is    design of action results reuse mechanism through an Action
+shown in Fig. 2. At step i, the agent maintains a context ci       Server.
+  Loop from Step 1 until Score < 𝜷                                                                                   8.5                                52
+                                                                                                                               Latency       Accuracy
+                                                                                                                                                        50
+
+
+
+
+                                                                                                       Avg Latency (s)
+  𝜋"&                                      (a) Aggressive Speculation Phase                                          8.0
+
+
+
+
+                                                                                                                                                        Accuracy (%)
+                ≥𝛽                                   Action Server
+                                                                                                                                                        48
+        𝑆𝑐𝑜𝑟𝑒           𝜋"# k sampled actions
+                     𝑐!
+                                𝐴𝑐𝑡!#
+                                                        Action Buffer   𝑂𝑏𝑠!     𝑐!$%                                7.5                                46
+                                                          Act: Obs
+                                                                                                                                                        44
+                                                                                                                     7.0
+                <𝛽                         (b) Verified Speculation Phase                                                                               42
+                                                                            Update
+                          𝜋"                                                                                         6.5   1     2       3   4    5     40
+                     𝑐!                  𝑇ℎ𝑜𝑢𝑔ℎ𝑡!          + 𝐴𝑐𝑡!       𝑂𝑏𝑠!     𝑐!$%
+
+                          𝜋"#   k sampled actions    Action Server
+
+                                    𝐴𝑐𝑡!#
+                                                        Action Buffer                          Fig. 4: Influence of β on accuracy and latency.
+                                                          Act: Obs
+
+
+                                           Loop without Score until Finish
+                                                                                        C. Verified Speculation Phase
+          Fig. 3: Adaptive Speculation in search agents.
+                                                                                           To complement the Aggressive Speculation Phase and pre-
+                                                                                        serve accuracy in reasoning-intensive steps, we introduce the
+A. Motivation                                                                           Verified Speculation Phase, where speculation runs alongside
+                                                                                        normal reasoning. At each step in Fig. 3b, the agent generates
+   Our adaptive action-level framework is motivated by the                              the (T hought, Act) pair on the main agent path, while a
+reasoning demands vary in steps of search agents. As shown                              parallel speculative path samples k candidate actions and
+in Fig. 1b, we allow the model to directly sample candidate                             executes them immediately. If a speculative action matches
+actions without reasoning. Preliminary results indicate that                            the action later produced in main agent path, its execution
+these directly generated speculative actions can often match                            result is retrieved directly from the Action Server. Otherwise,
+those produced after reasoning, particularly in the early steps                         the main path falls back to executing the correct one.
+of the task, where we observe 73.4% match rate in the first                                Compared with the original step in the search agent, the
+step. This suggests that in the initial stages, where the agent                         steps in Verified Speculation Phase add additional speculation
+primarily extracts key entities or keywords for search, the                             for actions and therefore enable the parallelization between
+reasoning demand is relatively low, and effective actions can                           model reasoning in main agent path and action execution in
+be inferred without deep thought.                                                       speculative path. However, this speculation strategy adds extra
+   However, as the task progresses and the agent must integrate                         requests to the model inference system, which may lead to
+accumulated information to plan accurately, deliberate rea-                             degradation in inference speed, especially in high-concurrency
+soning becomes essential for generating coherent and correct                            scenarios. We will tackle this problem in Section IV-A.
+actions. As an evidence, the speculative action hit rate falls to
+as low as 11% in later steps. Based on this, we design two                              D. Phase Transition
+specific phases to address these different characteristics:
+                                                                                           While each speculation phase offers distinct benefits: Ag-
+• In the Aggressive Speculation Phase (low reasoning com-
+                                                                                        gressive Speculation reduces inference time by omitting rea-
+   plexity), the agent employs speculation to skip reasoning                            soning, and Verified Speculation ensures accuracy through
+   and directly predict actions, thereby reducing the inference                         reasoning-guided verification and overlaps action execution
+   time spent on thought generation.                                                    time. Using either mode alone across the entire task is
+• In the Verified Speculation Phase (high reasoning com-
+                                                                                        inaccurate or inefficient. To adaptively balance efficiency
+   plexity), the agent performs reasoning while concurrently                            and accuracy, we introduce a dynamic switching mechanism
+   applying speculation to predict and execute likely actions in                        based on the agent’s self-reflection [32]. As shown in Fig. 3
+   parallel, thereby overlapping the action execution time.                             left, after generating speculative actions in the Aggressive
+                                                                                        Speculation Phase, we invoke an inference call (πθe ) to score
+B. Aggressive Speculation Phase                                                         their plausibility. When all scores of k speculative actions fall
+   This phase appears in the early steps of the search agents,                          below a predefined threshold β, the system interprets this as
+where the reasoning demand is low, direct speculation for                               a signal that the task has entered a reasoning-intensive stage
+actions can get reasonable results. As shown in Fig. 3a, given                          and transitions to the Verified Speculation Phase. This adaptive
+the current context ci , the agent directly samples k speculative                       design allows the agent to skip unnecessary reasoning in the
+actions through model inference πθs . After that, the agent gets                        early steps while leveraging verified parallel speculation in
+the observation result of sampled actions through the Action                            later steps, effectively reducing latency without compromising
+Server, which contains the search API and Action Buffer to                              accuracy.
+store the action results for speculation. We will introduce them                           We show the influence of threshold choice in this switching
+in detail in the Section III-E. Compared to the original reason-                        mechanism using Gemma-3-27B on the 2WikiMultiHopQA
+action step in the search agent, the steps in the Aggressive                            benchmark, as shown in Fig. 4. Using a 1-5 scoring scale,
+Speculation Phase effectively reduce the latency of reasoning                           we observe a clear trade-off: increasing β improves answer
+in the model inference.                                                                 accuracy but also increases average latency. Notably, accuracy
+                                                                                        TABLE I: Notation used in the formulation.
+        40                                    150
+TPOT (ms)
+                                                                              Symbol       Meaning
+
+
+
+
+                                      TTFT (ms)
+        30                                    100                             R            Set of running main agent requests
+                                                                              S            Selected subset of R for speculation
+                        Qwen2.5-32B               50            Qwen2.5-32B
+        20              Gemma-3-27B                             Gemma-3-27B
+                                                                              k            Number of speculative samples per request
+                                                                              N            Total number of inference requests (Nm +Ns +Na )
+             0    20      40    60                     0   10     20     30   Nm           # main agent inference requests (|R|)
+                   Batch Size                               Batch Size        Ns           # speculative inference requests (Verified Speculation phase)
+                                                                              Na           # inference requests from Aggressive phase
+  Fig. 5: (a) Average TPOT and (b) Average TTFT on different                  tact         Average action execution time
+  batch sizes.                                                                p            Probability a speculative sample hits the correct action
+                                                                              ls           Average speculative output length (tokens)
+                                                                              Ls           Input token length for speculative prefill
+                                                                              Th (·)       Engine profiling timing results for hybrid batches
+  gains saturate once β > 3, while latency continues to grow.                 Tr,a (S, N ) Expected latency reduction from overlap
+  The results suggest that β = 3 or 4 provides the best balance,              To,d (S, N ) Decode phase overhead of speculative requests
+                                                                              To,p (S, N ) Prefill phase overhead of speculative requests
+  enabling early-step fast speculation while reliably switching
+  to verified reasoning in complex stages.
+  E. Action Server                                                            concurrency increases, speculative requests inflate the number
+     The Action Server is the system component that enables                   of active decode jobs, slowing per-step decode speed by
+  reuse of speculative execution results. It maintains an in-                 around to 20%. Moreover, batches begin to contain many
+  memory Action Buffer that is implemented as a thread-                       prefill requests whose cost scales almost linearly with batch
+  safe dictionary mapping actions to their execution states and               size, making hybrid batches several times more expensive than
+  results. The buffer resides entirely in CPU memory, and                     decode batch, thus blocking other ongoing requests.
+  its footprint remains small in practice, about 200 Bytes per                   These results indicate that speculative requests can easily
+  task. Incoming action requests are handled concurrently: upon               outweigh their benefits under high load. This raises the key
+  arrival, the server checks the buffer to determine whether the              question: which speculative requests should be launched, and
+  action is already completed or in progress. If so, the request              how many, so their expected latency reduction exceeds the
+  reuses the stored result or attaches to the ongoing execution,              added inference overhead. To address this, we introduce the
+  avoiding redundant tool latency. Only actions absent from the               Intra-Speculation Request Schedule, which dynamically se-
+  buffer trigger a new search API call. This design allows the                lects and emits speculative requests based on real-time engine
+  main agent path to immediately consume pre-executed spec-                   load.
+  ulative results while ensuring correct synchronization under                   The symbols used in our scheduling formulation are listed
+  parallel execution.                                                         in Table I. Given the running main agent requests R in the
+                                                                              Verified Speculation Phase, the scheduler selects a subset S ⊆
+            IV. S PECULATION -AWARE S CHEDULING M ECHANISM
+                                                                              R to issue k speculative samples. The objective is to maximize
+     While the Verified Speculation Phase reduces agent latency               the expected latency reduction minus inference overhead:
+  by overlapping reasoning and action execution, it introduces
+  additional challenges in online serving scenarios. First, the ad-             max Tr (S, N ) = Tr,a (S, N ) − (To,d (S, N ) + To,p (S, N ))         (1)
+                                                                                  S
+  ditional speculative requests increase the computational load,
+  potentially degrading overall inference speed. Second, ineffi-              For each r ∈ S, latency is reduced when at least one
+  cient scheduling between speculative and main agent requests                speculative sample matches the main agent action. Under
+  can cause speculative action generation to finish later than the            independent hit probability p, and suppose the action time
+  corresponding main agent requests. Such delays nullify the                  can be fully overlapped by the main agent path, the expected
+  benefits of parallel execution. To address these challenges, we             reduction per task is:
+  design a two-level scheduling framework: Intra-Speculation
+  Request Scheduling dynamically regulates the emission of                                                 1    X
+                                                                                       Tr,a (S, N ) =               tact × [1 − (1 − p)k ]            (2)
+  speculative requests to control inference overhead, and Inter-                                        Nm + Na r∈S
+  Request Scheduling globally prioritizes requests to ensure
+  timely speculative completion.                                                 The overhead on the inference engine primarily manifests
+                                                                              in the prefill and decode phases of speculative requests.
+  A. Intra-Speculation Request Schedule                                       In widely-used engine like vLLM [30], prefill requests are
+    In the Verified Speculation Phase, speculative actions run                batched and computed with ongoing decode requests. Consid-
+  concurrently with main agent reasoning to overlap tool latency,             ering the decode phase, speculation increases the number of
+  but they also introduce extra inference requests. Our profiling             concurrently processed requests, thereby raising the computa-
+  in Fig. 5a and b shows that this overhead is negligible at                  tional load per decode iteration, resulting in increasing time
+  low concurrency, as decode time remains stable and a single                 for one decode step. Since speculative requests produce very
+  prefill request costs roughly one decode step. However, as                  short output length, typically fewer than ten tokens, we assume
+ Algorithm 1: Runtime Speculation Selection                                              Issue 𝑟! , 𝑟"
+                                                                                                                    Short Overlap Execution
+
+
+
+
+                                                                                             Inference Batch
+    Input : Speculation Priority Queue Qr , Running Requests                                                           𝑟!                                  Previous Inference requests
+                                                                        FCFS Schedule:                                                Hit 𝐴𝑐𝑡
+            N                                                                                                               𝑟"
+                                                                                                                                                    Time
+                                                                                                                                                           Main agent requests
+    Output: Speculation Choice S                                                                                                   𝐴𝑐𝑡 " Exec.
+                                                                                             Issue 𝑟! , 𝑟"                                                 Speculative requests
+1  Function Speculation_Select_Step(Qr , N ):                                                                   Long Overlap Execution
+
+
+
+
+                                                                                             Inference Batch
+ 2    S ← [ ];                                                                                                 𝑟"           𝑟!                             Overlapped action execution
+                                                                        Speculation First:                                               Hit 𝐴𝑐𝑡
+ 3    Tr,best ← 0;                                                                                                                                  Time   Un-overlapped action execution
+ 4    while |Qr | > 0 do                                                                                             𝐴𝑐𝑡 " Exec.
+ 5        new spec ← Qr .pop() # Candidate with highest                                                                                Time Saved
+
+            priority;
+ 6        if new spec.wait time ¿ tw then                              Fig. 6: Inter-Request Schedule between speculative requests
+ 7             Continue;                                               and main agent requests.
+ 8        end
+ 9        Tr,cur ← Tr (S + new spec, N );
+10        if Tr,cur > Tr,best then
+11             Tr,best ← Tr,cur ;                                      engine. As shown in Algorithm 1, during each scheduling step,
+12             S.append(new spec);                                     the scheduler repeatedly pops the highest-priority request from
+13        end                                                          the queue and tentatively adds it to the speculative set S, accept
+14        else                                                         it only if doing so increases the expected latency reduction
+15             Break;                                                  under the current engine load (Line 10). The process stops
+16        end
+17    end                                                              once the marginal benefit becomes non-positive (Line 15),
+18    return S;                                                        after which all selected speculative requests in S are submitted
+                                                                       for inference.
+
+that the load of inference engine remains stable during each           B. Inter-Request Schedule
+scheduling step. So the overhead of decode phase is:                      Even with adaptive emission, speculation remains effec-
+        To,d (S, N ) = ls × (Th (∅, N + k × |S|) − Th (∅, N ))   (3)   tive only if speculative requests complete before their corre-
+                                                                       sponding main agent requests; otherwise, their results cannot
+where Th (∅, N ) represents the computation time of a hybrid           be reused and the extra inference becomes pure overhead.
+batch with no prefill requests and N decode requests.                  However, achieving this timing is non-trivial. Speculative and
+   Prefill overhead is added once per speculative request, since       main agent requests have highly asymmetric output lengths:
+all samples of one request share the same prefix:                      speculation typically produces fewer than ten tokens, while
+            To,p (S, N ) = Th ((Ls , |S|), N ) − Th (∅, N )      (4)   main agent reasoning may produce hundreds. This asymmetry
+                                                                       creates a system-level challenge that under a naive First-Come-
+where Th ((Ls , |S|), N ) represents the computation time of
+                                                                       First-Serve (FCFS) policy adopted by current inference engine,
+a hybrid batch, including |S| prefill requests with Ls input
+                                                                       in which short speculative jobs may frequently queued behind
+tokens and N decode requests.
+   At runtime, the scheduler maintains a priority queue that           long reasoning jobs, often completing only after they are no
+stores all main agent requests whose speculative actions have          longer useful.
+not yet been launched. The priority of candidates is determined           SPAgent addresses this challenge through a speculation-
+by two factors:                                                        first scheduling strategy inspired by Short-Job-First (SJF). This
+                                                                       design is motivated by two observations:
+• First, the step index within the agent task: Requests from
+  earlier steps are assigned higher priority, as earlier specula-      1) Speculative requests are extremely short. They typically
+  tive actions have a higher probability of being adopted by              generate fewer than ten tokens, while main agent reasoning
+  the main agent, thus yielding greater benefit (as discussed             may decode hundreds. Thus, their end-to-end latency is
+  in Section III).                                                        dominated by queuing delay, not computation. Prioritiz-
+• Second, the arrival time of requests: More recently arrived             ing them yields disproportionate benefit, since it reduces
+  speculative requests are prioritized because they correspond            queueing time without meaningfully delaying longer main
+  to main agent path inferences that are farther from comple-             agent requests.
+  tion, leaving a longer window for parallel execution between         2) Verified speculation is only beneficial if speculative re-
+  speculative action and ongoing reasoning. To preserve this              quests finish before its corresponding main agent request.
+  overlap, speculative requests that have waited beyond a                 In the Verified Speculation Phase, the speculative actions
+  predefined time threshold tw will be discarded, since their             must be available before the main agent reasoning com-
+  results would no longer provide meaningful parallelism or               pletes; otherwise, no overlap occurs. This induces a soft
+  latency savings.                                                        deadline that FCFS cannot satisfy, but SJF-style prioritiza-
+   Using these two criteria, the scheduler greedily selects spec-         tion naturally does.
+ulative requests to maximize the overall expected latency re-            As illustrated in Fig. 6, FCFS may cause a speculative
+duction under the current resource constraints of the inference        request rs to begin long after its paired main agent request
+rm , yielding only little overlap. By contrast, prioritizing spec-                                       LLM time      Act exec time        Others        Naive      Speculative Actions        SPAgent
+
+ulative requests ensures they begin early, enlarging the overlap
+window and reducing queuing delay for short jobs. Even when
+a speculative action is incorrect, the resulting delay imposed
+on main agent requests remains minimal due to the tiny output
+size of speculative requests.
+                       V. E VALUATION                                          Fig. 7: Single-request latency and component breakdown.
+A. Experimental Setup
+                                                                                                           Naive         Speculative Actions             SPAgent w/o Scheduler             SPAgent
+   Testbed. SPAgent is evaluated on three different platforms.                                                  HotpotQA                      2WikiMultihopQA                         TriviaQA
+
+
+
+
+                                                                     Qwen2.5-32B
+                                                                                                 14                                    14                                 14
+
+
+
+
+                                                                                   Avg Latency (s)
+For single-request inference, we evaluate small models on
+                                                                                                 12                                    12                                 12
+a platform equipped with an AMD EPYC 7H12 64-Core
+                                                                                                 10                                    10                                 10
+Processor and an NVIDIA RTX 3090 GPU, and evaluate large
+                                                                                                     8                                  8                                  8
+models on the Intel Xeon Gold 6330 112-core CPU paired
+                                                                                                     0             1     2         3    0            1       2        3    0         1          2         3
+with two NVIDIA A100 GPUs. For the serving scenario, we
+
+
+
+
+                                                                                   Avg Latency (s)
+                                                                                                 12                                    12                                 12
+
+
+
+
+                                                                     Gemma-3-27B
+experiment on a server configured with an Intel Xeon Platinum
+                                                                                                 10                                    10                                 10
+8358 128-core CPU and two NVIDIA A800 GPUs.
+Search Agent Tasks. We build our evaluation framework on                                             8                                  8                                  8
+
+top of the ReAct agent architecture [16] (same as concur-                                            0             1     2         3    0            1       2        3    0         1          2         3
+                                                                                                          Request Rate (rps)                 Request Rate (rps)                  Request Rate (rps)
+rent work [28]) and the vLLM inference engine [30], using
+the Wikipedia [33] API (around 1.5s per request) as the                                      Fig. 8: Average latency under different request rates.
+external web-search tool. ReAct represents the standardized
+reason-action workflow in modern search agents, including
+both workflow-level designs and reinforcement learning–based          (Qwen2.5-32B and Gemma-3-27B, tensor parallel size T P =
+agents, making it a representative and widely adopted setting         2). As shown in Fig. 7, across all settings, SPAgent achieves
+for evaluating multi-step reasoning systems.                          1.08× to 1.65× speed up conpared to the baselines. In Fig. 7,
+   To comprehensively assess the performance and general-             LLM time represents for reasoning and action speculation
+ity of SPAgent, we experiment with four different LLMs:               with LLM inference; Act exec time represents the action
+Qwen2.5-7B-Instruct (Q7), Qwen2.5-32B-Instruct (Q32) [17],            execution time that is not overlapped with inference; Others
+Gemma-3-4B-it (G4), Gemma-3-27B-it (G27) [18], we set                 in SPAgent is mainly composed of model calls to get action
+temperature = 0 for inference calls in main agent path                scores. The improvement arises from reducing both major la-
+to ensure result’s stability. We evaluate the agent across            tency components: the Aggressive Speculation Phase shortens
+three search-oriented benchmarks (HotPotQA [10], 2WikiMul-            LLM inference by skipping unnecessary reasoning in early
+tihopQA [11], TriviaQA [12]), covering diverse levels of rea-         simple steps, while the Verified Speculation Phase overlaps
+soning complexity and interaction depth. For each benchmark           action execution with ongoing reasoning. Overall, SPAgent
+we randomly sample a subset to construct the evaluation suite.        reduces 23.8% LLM inference time and 29.4% un-overlapped
+Baselines. We compare SPAgent with representative baselines:          action execution time on average, compared with naive agent.
+• Naive ReAct Search Agent + vLLM [16], [30]. This                    Speculative Actions provides only the latter benefit and in-
+   baseline represents the standard ReAct-style search agent          creases inference latency by up to 26% due to extra inference
+   using vLLM as the inference engine, without any form of            calls, limiting its overall effectiveness. We also notice that
+   action speculation or system-level scheduling optimization.        models shows different preference in phase transition. Qwen
+• Speculative Actions [28]. This baseline introduces specu-           models are more likely to speculate aggressively and thus
+   lative action execution using a predict–verify paradigm. Its       achieves larger inference-time reductions, whereas Gemma
+   mechanism is equivalent to the Verified Speculation Phase in       models evaluate more conservatively and revert to reasoning
+   our framework. This comparison isolates the benefit of our         sooner, yielding smaller but still consistent gains.
+   adaptive speculation strategy and system-level scheduling          Online Serving and System Ablation. We evaluate SPAgent
+   from previously proposed verified-only speculative action          under online serving scenarios using and Qwen2.5-32B and
+   methods.                                                           Gemma-3-27B across three benchmarks on 2 NVIDIA A800
+In Speculative Actions and SPAgent, we set the sample number          with T P = 2, comparing against Naive search agent, Specula-
+of speculative actions k = 3 if not specified.                        tive Action, and an ablation without scheduling. We generate
+                                                                      search agent tasks’ arrivals using a Poisson process, following
+B. End-to-End Latency                                                 established methodologies [30], [34].
+Single Request Inference and Latency Breakdown. We                       Fig. 8 show that SPAgent (with or without scheduler) con-
+compare SPAgent with Naive search agent and Speculative               sistently achieves the lowest mean latency across request rates,
+Action across four models and three benchmarks on RTX                 speeding up 24.2% on average, up to 69.6%, compared to
+3090 (Qwen2.5-7B and Gemma-3-4B) and two A100 GPUs                    the naive ReAct and Speculative Actions. Speculative Actions
+                                                                                        45       Hit Rate (%)
+               60                    Q32   Q7                                                    LLM Time (s)              7.8
+                                     G27   G4
+
+
+
+
+                                                                                                                                                      Hit rate (%)
+                                                                                                                            LLM Time (s)
+                                                                                                                                                                 0.4
+
+
+
+
+                                                                         Hit rate (%)
+Hit rate (%)
+                                                                                        40                                 7.6
+               40
+                                                                                                                           7.4                                   0.2
+               20                                                                       35                                                                                   Qwen2.5-32B
+                                                                                                                           7.2                                               Gemma-3-27b
+                                                                                        30 1 2 3 4 5 6 7.0                                                       0.00        1     2       3
+                0 HotPotQA 2WikiQA TriviaQA                                                                                                                            Request Rate (req/s)
+                                                                                               Number of samples
+                      Fig. 9: Action Buffer hit rate in different scenarios. (a) Single-request; (b) Different k; (c) Serving scenario.
+
+       TABLE II: Accuracy on different models and benchmarks                                                    D. Action Buffer Hit Rate
+                    Settings         HotPotQA 2WikiQA TriviaQA Avg. Acc. Avg. Speedup
+                           Naive       26.2     25.0     38.4     29.8
+                                                                                                                   The Action Buffer hit rate is the proportion of actions
+      Gemma3-4B                                                                              1.38×              generated by the main agent path in the Verified Speculation
+                           SPAgent     25.6     24.4     41.8     30.6
+                           Naive       29.8     30.4     41.2     33.8                                          Phase that can reuse speculative actions already stored in
+      Qwen2.5-7B                                                                             1.19×
+                           SPAgent     31.0     30.4     42.0     34.5                                          the buffer. Fig. 9a shows Action Buffer hit rate in single-
+                           Naive       45.2     46.1     62.6     51.3                                          request inference. Across models and benchmarks, the hit rate
+      Gemma3-27B                                                                             1.10×
+                           SPAgent     44.0     46.6     63.3     51.3
+                                                                                                                is typically around 40%, indicating that speculative actions
+                           Naive       41.3     41.1     63.1     48.5
+      Qwen2.5-32B
+                           SPAgent     42.8     42.9     68.1     51.3
+                                                                                             1.48×              often match the final actions and confirming the practical
+                                                                                                                effectiveness of action-level speculation. Note that this metric
+                                                                                                                excludes steps handled by the Aggressive Speculation Phase,
+  reduce latency compared to Naive only at low concurrency, but                                                 which contributes substantially to speedup, so hit rate should
+  becomes up to 49.3% slower than Naive once load exceeds 2                                                     not be interpreted as the full extent of speculation’s benefit.
+  rps, as its additional inference requests slow down inference                                                 We also evaluate the influence of sample number k, shown
+  steps and overwhelm the small overlap it creates. The no-                                                     in Fig. 9b. As the number of sampled speculative actions
+  scheduler variant suffers from the same issue: speculation                                                    k increases, the hit rate improves but exhibits diminishing
+  increases inference load without any mechanism to regulate                                                    marginal returns, while the additional speculative inference
+  it, leading to significant slowdowns under high concurrency.                                                  introduces non-negligible overhead. Therefore, we set k = 3
+      In contrast, SPAgent remains robust across all loads. At                                                  by default, which provides a favorable balance between ac-
+  low request rates, it performs similarly to the no-scheduler                                                  curacy gains and computational cost. In the serving scenarios
+  variant since speculation is inexpensive. As concurrency rises,                                               in Fig. 9c (shapes denote models, colors for benchmarks), hit
+  the scheduler selectively launches speculative requests based                                                 rates naturally decline as request rates increase because the
+  on engine load and expected benefit, preventing overload                                                      scheduler intentionally suppresses speculative launches under
+  while still exploiting useful overlap. Consequently, even at                                                  high load to avoid harming inference latency. The sharper
+  3 rps, SPAgent avoids the latency spikes of other baselines,                                                  reduction observed on Gemma model reflects a more conser-
+  demonstrating that speculation is effective only when paired                                                  vative scheduling response. Overall, these trends demonstrate
+  with load-aware scheduling.                                                                                   both the inherent viability of speculative actions and the
+                                                                                                                scheduler’s ability to adapt speculation intensity to system
+  C. Accuracy Performance                                                                                       conditions.
+     Across all evaluated models and benchmarks, SPAgent
+  maintains accuracy on par with the baseline, and in some
+  cases even improves it, as shown in Table II. Notably, the                                                                               VI. C ONCLUSION
+  Qwen2.5-32B model exhibit accuracy gains exceeding 5%
+  on TriviaQA, indicating that the reduced reasoning in the                                                        In this work, we introduce SPAgent, an algorithm-system
+  Aggressive Speculation Phase can occasionally enhance de-                                                     co-design framework that combines adaptive action-level spec-
+  cision quality. A plausible explanation is that skipping early,                                               ulation with speculation-aware scheduling to reduce latency
+  low-value reasoning may help the model avoid unnecessary                                                      of LLM search agents. Across extensive experiments on mod-
+  or noisy thought chains, thereby preserving focus for later                                                   els, benchmarks, and deployment scenarios, SPAgent consis-
+  complex steps [35]–[37].                                                                                      tently reduces task latency, achieving up to 1.65× end-to-end
+     The Gemma models show small declines (∼ 1%) on certain                                                     speedup while preserving accuracy. Beyond empirical gains,
+  benchmarks. The modest reductions remain within the typical                                                   our study broadens the role of speculation in agent design,
+  variance observed when modifying agent prompts or control                                                     while insuring the effectiveness of speculation in real-world
+  flows. Overall, the results confirm that SPAgent does not                                                     deployment. We believe these findings offer a foundation for
+  introduce meaningful accuracy degradation while delivering                                                    future advances in agent efficiency research, enabling broader
+  substantial latency reductions.                                                                               agent-system co-design.
+                             R EFERENCES                                        [22] Y. Li, F. Wei, C. Zhang, and H. Zhang, “Eagle: Speculative sampling
+                                                                                     requires rethinking feature uncertainty,” 2025. [Online]. Available:
+ [1] J. Achiam, S. Adler, S. Agarwal, L. Ahmad, I. Akkaya, F. L. Aleman,             https://arxiv.org/abs/2401.15077
+     D. Almeida, J. Altenschmidt, S. Altman, S. Anadkat et al., “Gpt-4          [23] H. Trivedi, N. Balasubramanian, T. Khot, and A. Sabharwal,
+     technical report,” arXiv preprint arXiv:2303.08774, 2023.                       “Interleaving retrieval with chain-of-thought reasoning for knowledge-
+ [2] G. Comanici, E. Bieber, M. Schaekermann, I. Pasupat, N. Sachdeva,               intensive multi-step questions,” 2023. [Online]. Available: https:
+     I. Dhillon, M. Blistein, O. Ram, D. Zhang, E. Rosen et al., “Gem-               //arxiv.org/abs/2212.10509
+     ini 2.5: Pushing the frontier with advanced reasoning, multimodality,      [24] X. Liu, J. Park, L. Hu, W. Kwon, Z. Li, C. Zhang, K. Du, X. Mo,
+     long context, and next generation agentic capabilities,” arXiv preprint         K. You, A. Cheung, Z. Deng, I. Stoica, and H. Zhang, “Turbospec:
+     arXiv:2507.06261, 2025.                                                         Closed-loop speculation control system for optimizing llm serving
+ [3] A. Liu, B. Feng, B. Xue, B. Wang, B. Wu, C. Lu, C. Zhao, C. Deng,               goodput,” 2025. [Online]. Available: https://arxiv.org/abs/2406.14066
+     C. Zhang, C. Ruan et al., “Deepseek-v3 technical report,” arXiv preprint   [25] J. L. Peterson and A. Silberschatz, Operating system concepts. Addison-
+     arXiv:2412.19437, 2024.                                                         Wesley Longman Publishing Co., Inc., 1985.
+ [4] K. Team, Y. Bai, Y. Bao, G. Chen, J. Chen, N. Chen, R. Chen, Y. Chen,      [26] A. Zhou, K. Yan, M. Shlapentokh-Rothman, H. Wang, and Y.-
+     Y. Chen, Y. Chen et al., “Kimi k2: Open agentic intelligence,” arXiv            X. Wang, “Language agent tree search unifies reasoning acting
+     preprint arXiv:2507.20534, 2025.                                                and planning in language models,” 2024. [Online]. Available:
+ [5] B. Jin, H. Zeng, Z. Yue, J. Yoon, S. Arik, D. Wang, H. Zamani, and              https://arxiv.org/abs/2310.04406
+     J. Han, “Search-r1: Training llms to reason and leverage search engines    [27] W. Hua, M. Wan, S. Vadrevu, R. Nadel, Y. Zhang, and C. Wang,
+     with reinforcement learning,” arXiv preprint arXiv:2503.09516, 2025.            “Interactive speculative planning: Enhance agent efficiency through
+ [6] M. Chen, L. Sun, T. Li, H. Sun, Y. Zhou, C. Zhu, H. Wang, J. Z. Pan,            co-design of system and user interface,” 2024. [Online]. Available:
+     W. Zhang, H. Chen et al., “Learning to reason with search for llms via          https://arxiv.org/abs/2410.00079
+     reinforcement learning,” arXiv preprint arXiv:2503.19470, 2025.            [28] N. Ye, A. Ahuja, G. Liargkovas, Y. Lu, K. Kaffes, and T. Peng,
+ [7] X. Li, G. Dong, J. Jin, Y. Zhang, Y. Zhou, Y. Zhu, P. Zhang, and                “Speculative actions: A lossless framework for faster agentic systems,”
+     Z. Dou, “Search-o1: Agentic search-enhanced large reasoning models,”            2025. [Online]. Available: https://arxiv.org/abs/2510.04371
+     2025. [Online]. Available: https://arxiv.org/abs/2501.05366                [29] Z. Zhou, X. Ning, K. Hong, T. Fu, J. Xu, S. Li, Y. Lou, L. Wang,
+ [8] L. Huang, Y. Liu, J. Jiang, R. Zhang, J. Yan, J. Li, and W. X. Zhao,            Z. Yuan, X. Li et al., “A survey on efficient inference for large language
+     “Manusearch: Democratizing deep search in large language models                 models,” arXiv preprint arXiv:2404.14294, 2024.
+     with a transparent and open multi-agent framework,” 2025. [Online].        [30] W. Kwon, Z. Li, S. Zhuang, Y. Sheng, L. Zheng, C. H. Yu, J. Gonzalez,
+     Available: https://arxiv.org/abs/2505.18105                                     H. Zhang, and I. Stoica, “Efficient memory management for large
+ [9] Z. Jiang, M. Sun, L. Liang, and Z. Zhang, “Retrieve, summarize,                 language model serving with pagedattention,” in Proceedings of the 29th
+     plan: Advancing multi-hop question answering with an iterative                  symposium on operating systems principles, 2023, pp. 611–626.
+     approach,” in Companion Proceedings of the ACM on Web Conference           [31] G.-I. Yu, J. S. Jeong, G.-W. Kim, S. Kim, and B.-G. Chun,
+     2025, ser. WWW ’25. New York, NY, USA: Association for                          “Orca: A distributed serving system for Transformer-Based generative
+     Computing Machinery, 2025, p. 1677–1686. [Online]. Available:                   models,” in 16th USENIX Symposium on Operating Systems Design
+     https://doi.org/10.1145/3701716.3716889                                         and Implementation (OSDI 22). Carlsbad, CA: USENIX Association,
+[10] Z. Yang, P. Qi, S. Zhang, Y. Bengio, W. Cohen, R. Salakhutdinov, and            Jul. 2022, pp. 521–538. [Online]. Available: https://www.usenix.org/
+     C. D. Manning, “Hotpotqa: A dataset for diverse, explainable multi-hop          conference/osdi22/presentation/yu
+     question answering,” in Proceedings of the 2018 conference on empirical    [32] N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao, “Reflex-
+     methods in natural language processing, 2018, pp. 2369–2380.                    ion: Language agents with verbal reinforcement learning,” Advances in
+[11] X. Ho, A.-K. Duong Nguyen, S. Sugawara, and A. Aizawa,                          Neural Information Processing Systems, vol. 36, pp. 8634–8652, 2023.
+     “Constructing a multi-hop QA dataset for comprehensive evaluation          [33] Wikipedia, “Wikipedia,” https://www.wikipedia.org/.
+     of reasoning steps,” in Proceedings of the 28th International              [34] B. Wu, Y. Zhong, Z. Zhang, S. Liu, F. Liu, Y. Sun, G. Huang, X. Liu,
+     Conference on Computational Linguistics. Barcelona, Spain (Online):             and X. Jin, “Fast distributed inference serving for large language
+     International Committee on Computational Linguistics, Dec. 2020,                models,” 2024. [Online]. Available: https://arxiv.org/abs/2305.05920
+     pp. 6609–6625. [Online]. Available: https://www.aclweb.org/anthology/      [35] A. Cuadron, D. Li, W. Ma, X. Wang, Y. Wang, S. Zhuang,
+     2020.coling-main.580                                                            S. Liu, L. G. Schroeder, T. Xia, H. Mao, N. Thumiger, A. Desai,
+[12] M. Joshi, E. Choi, D. S. Weld, and L. Zettlemoyer, “Triviaqa: A large           I. Stoica, A. Klimovic, G. Neubig, and J. E. Gonzalez, “The danger
+     scale distantly supervised challenge dataset for reading comprehension,”        of overthinking: Examining the reasoning-action dilemma in agentic
+     arXiv preprint arXiv:1705.03551, 2017.                                          tasks,” 2025. [Online]. Available: https://arxiv.org/abs/2502.08235
+[13] H. Trivedi, N. Balasubramanian, T. Khot, and A. Sabharwal, “Musique:       [36] M. Hassid, G. Synnaeve, Y. Adi, and R. Schwartz, “Don’t overthink it.
+     Multihop questions via single-hop question composition,” 2022.                  preferring shorter thinking chains for improved llm reasoning,” 2025.
+     [Online]. Available: https://arxiv.org/abs/2108.00573                           [Online]. Available: https://arxiv.org/abs/2505.17813
+[14] J. Wei, Z. Sun, S. Papay, S. McKinney, J. Han, I. Fulford, H. W.           [37] J. Zhang, N. Lin, L. Hou, L. Feng, and J. Li, “Adaptthink:
+     Chung, A. T. Passos, W. Fedus, and A. Glaese, “Browsecomp: A                    Reasoning models can learn when to think,” 2025. [Online]. Available:
+     simple yet challenging benchmark for browsing agents,” arXiv preprint           https://arxiv.org/abs/2505.13417
+     arXiv:2504.12516, 2025.
+[15] OpenAI, “Introducing deep research,” https://openai.com/index/
+     introducing-deep-research/, 2025.
+[16] S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. R. Narasimhan, and Y. Cao,
+     “React: Synergizing reasoning and acting in language models,” in The
+     eleventh international conference on learning representations, 2022.
+[17] Q. Team, “Qwen2.5: A party of foundation models,” September 2024.
+     [Online]. Available: https://qwenlm.github.io/blog/qwen2.5/
+[18] G. Team, “Gemma 3,” 2025. [Online]. Available: https://goo.gle/
+     Gemma3Report
+[19] J. E. Smith, “A study of branch prediction strategies,” in 25 years of
+     the international symposia on Computer architecture (selected papers),
+     1998, pp. 202–215.
+[20] Y. Leviathan, M. Kalman, and Y. Matias, “Fast inference from transform-
+     ers via speculative decoding,” in International Conference on Machine
+     Learning. PMLR, 2023, pp. 19 274–19 286.
+[21] C. Chen, S. Borgeaud, G. Irving, J.-B. Lespiau, L. Sifre, and J. Jumper,
+     “Accelerating large language model decoding with speculative sam-
+     pling,” arXiv preprint arXiv:2302.01318, 2023.
+
