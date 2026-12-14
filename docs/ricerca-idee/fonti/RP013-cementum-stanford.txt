@@ -1,0 +1,164 @@
+URL: https://techindex.law.stanford.edu/companies/14941
+Scaricata: 2026-12-14 02:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cementum | CodeX TechIndex
+Skip to main content
+CodeX TechIndex
+/
+Companies
+Companies
+Statistics
+Methodology
+About
+Search 5,844 companies
+Contribute
+Cello
+Centari
+Cementum
+www.cementum.ai
+(opens in new tab)
+Suggest update
+About
+Cementum develops AI software that converts zoning and building regulations into structured data for automated compliance checks and source-cited development clearance reports.
+Compliance & Risk
+artificial intelligence
+Key facts
+Status
+Active
+Founded
+2026
+Headquarters
+Turin, Italy
+Target market
+Corporate Legal and Legal Service Providers
+Revenue model
+Subscription
+Total funding
+-
+Company references
+Website
+www.cementum.ai
+(opens in new tab)
+LinkedIn
+www.linkedin.com/company/cementum-ai
+(opens in new tab)
+External references
+Bing
+bing.com Copilot Search
+(opens in new tab)
+Crunchbase
+www.crunchbase.com/organization/cementum-ai-srl
+(opens in new tab)
+Google
+google.com AI Summary
+(opens in new tab)
+Cite this entry
+[1]
+Bluebook:
+Stanford Ctr. for Legal Informatics (CodeX), CodeX TechIndex: Cementum, https://techindex.law.stanford.edu/companies/cementum (last visited December 14, 2026).
+[2]
+APA:
+Stanford Center for Legal Informatics (CodeX). (n.d.). Cementum. In CodeX TechIndex. Retrieved December 14, 2026, from https://techindex.law.stanford.edu/companies/cementum
+[3]
+BibTeX:
+@misc{techindex_company_14941,
+author = {{Stanford Center for Legal Informatics (CodeX)}},
+title = {{CodeX TechIndex: Cementum}},
+howpublished = {CodeX TechIndex},
+url = {https://techindex.law.stanford.edu/companies/cementum},
+urldate = {2026-12-14}
+}
+Related companies
+12New.AI
+Compliance & Risk
+3
+369 Solution
+Access to Justice & Public Sector
+Abstract
+Analytics & Insights
+Aestro
+Compliance & Risk
+Aia Certify
+Compliance & Risk
+A
+AI and Shine
+Compliance & Risk
+A
+AI Aware
+Compliance & Risk
+AI Compliance
+Compliance & Risk
+Aidvocates Inc.
+Legal Operations / ELM
+Entry maintained by Stanford CodeX. Last reviewed June 2026.
+Suggest an update
+What needs updating?
+Cementum
+Incorrect company details
+Name, founding year, headquarters, or description
+Status is out of date
+Acquired, shut down, rebranded, or merged
+Wrong category or tags
+Mis-classified or missing taxonomy tags
+Broken or wrong link
+Website, LinkedIn, Crunchbase, or a reference
+Funding information is wrong
+Total raised, latest round, or investors
+Suggest a reference or source
+Add an academic citation or external profile
+Something else
+Any other correction or note for the editors
+Website
+What should change?
+*
+Source
+· optional
+A link that supports the change helps us review faster.
+Your email
+*
+Every suggestion is reviewed before any change is published.
+Submit for review
+TechIndex
+A project of the Stanford Center for Legal Informatics (CodeX), tracking 5,844 legal technology companies and their impact on the delivery of legal services.
+Overview
+Companies
+Statistics
+About
+RSS feed
+© 2026 Stanford Center for Legal Informatics
+Data methodology
+Accessibility
+(opens in new tab)
+The companies and services listed in this database are provided for informational purposes only and are not endorsed by CodeX, Stanford Law School, or Stanford University. Info may be out of date. Data provided by
+Legal.io
+(opens in new tab)
+.
+Search companies
+Categories
+Document Management and Automation
+918 companies
+Compliance & Risk
+798 companies
+Analytics & Insights
+678 companies
+Knowledge & Research
+668 companies
+Practice Management
+644 companies
+Marketplace and ALSPs
+608 companies
+Litigation & Dispute Resolution
+485 companies
+Contract Management
+402 companies
+IP Management
+272 companies
+Access to Justice & Public Sector
+151 companies
+eDiscovery & Investigations
+106 companies
+Legal Operations / ELM
+104 companies
+Companies
+View all results

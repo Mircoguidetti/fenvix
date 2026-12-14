@@ -1,0 +1,4 @@
+URL: https://www.regulor.com/
+Scaricata: 2026-12-14 02:55 UTC
+HTTP: 000 curl: (56) CONNECT tunnel failed, response 502
+---
