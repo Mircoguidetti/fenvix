@@ -1,0 +1,217 @@
+URL: https://github.blog/changelog/2025-12-16-coming-soon-simpler-pricing-and-a-better-experience-for-github-actions/
+Scaricata: 2026-12-14 02:56 UTC
+HTTP: 200 text/html 
+---
+Update to GitHub Actions pricing - GitHub Changelog
+Skip to content
+/
+Blog
+Changelog
+Docs
+Customer stories
+Try GitHub Copilot app
+See what's new
+Open menu
+Close menu
+Changelog
+Docs
+Customer stories
+See what's new
+Try GitHub Copilot app
+Back to changelog
+Release
+December 16, 2025
+•
+6 minutes read
+Update to GitHub Actions pricing
+Update:
+Update:
+Below is the original announcement from December 16, 2025:
+Recommended resources
+Update:
+We’ve read your posts and heard your feedback.
+We’re postponing the announced billing change for self-hosted GitHub Actions to take time to re-evaluate our approach.
+We are continuing to reduce hosted-runners prices by up to 39% on January 1, 2026.
+We have real costs in running the Actions control plane. We are also making investments into self-hosted runners so they work at scale in customer environments, particularly for complex enterprise scenarios. While this context matters, we missed the mark with this change by not including more of you in our planning.
+We need to improve GitHub Actions. We’re taking more time to meet and listen closely to developers, customers, and partners to start. We’ve also
+opened a discussion to collect more direct feedback
+and will use that feedback to inform the GitHub Actions roadmap. We’re working hard to earn your trust through consistent delivery across GitHub Actions and the entire platform.
+Below is the original announcement from December 16, 2025:
+On
+January 1, 2026
+, GitHub will
+reduce the price of GitHub-hosted runners by up to 39%
+depending on the machine type used
+. The free usage minute quotas will remain the same.
+On
+March 1, 2026,
+GitHub will introduce a new
+$0.002 per minute GitHub Actions cloud platform charge
+that will apply to self-hosted runner usage. Any usage subject to this charge will count toward the minutes included in your plan, as explained in
+our GitHub Actions billing documentation
+.
+Runner usage in public repositories will
+remain free.
+There will be no changes in price structure for GitHub Enterprise Server customers.
+Deeper investment in the Actions self-hosted experience
+We are increasing our investment into our self-hosted experience to ensure that we can provide autoscaling for scenarios beyond just Linux containers. This will include new approaches to scaling, new platform support, Windows support, and more as we move through the next 12 months.
+For more details about the product investments we’re making in Actions, please visit our
+Executive Insights page
+.
+FAQ
+Why am I being charged to use my own hardware?
+Historically, self-hosted runner customers were able to leverage much of GitHub Actions’ infrastructure and services at no cost. This meant that the cost of maintaining and evolving these essential services was largely being subsidized by the prices set for GitHub-hosted runners. By updating our pricing, we’re aligning costs more closely with usage and the value delivered to every Actions user, while fueling further innovation and investment across the platform. The vast majority of users, especially individuals and small teams, will see no price increase.
+You can see the
+Actions pricing calculator
+to estimate your future costs.
+What are the new GitHub-hosted runner rates?
+See the GitHub Actions
+runner pricing reference
+for the updated rates that will go into effect on January 1, 2026. These listed rates include the new $0.002 per-minute Actions cloud platform charge.
+Why is .002/minute the right price for self-hosted runners on cloud?
+We determined per-minute was deemed the most fair and accurate by our users, and compared to other self-hosted CI solutions in the market. We believe this is a sustainable option that will not deeply impact our lightly- nor heavily-active customers, while still delivering fast, flexible workloads for the best end user experience.
+Which job execution scenarios for GitHub Actions are affected by this pricing change?
+Jobs that run in private repositories and use standard GitHub-hosted or self-hosted runners
+Any jobs running on larger GitHub-hosted runners
+Standard GitHub-hosted or self-hosted runner usage on public repositories will remain free. GitHub Enterprise Server pricing is not impacted by this change.
+When will this pricing change take effect?
+The price decrease for GitHub-hosted runners will take effect on January 1, 2026. The new charge for self-hosted runners will apply beginning on March 1, 2026. The price changes will impact all customers on these dates.
+Will the free usage quota available in my plan change?
+Beginning March 1, 2026, self-hosted runners will be included within your free usage quota, and will consume available usage based on list price the same way that Linux, Windows, and MacOS standard runners work today.
+Will self-hosted runner usage consume from my free usage minutes?
+Yes, billable self-hosted runner usage will be able to consume minutes from the free quota associated with your plan.
+How does this pricing change affect customers on GitHub Enterprise Server?
+This pricing change does not affect customers using GitHub Enterprise Server. Customers running Actions jobs on self-hosted runners on GitHub Enterprise Server may continue to host, manage, troubleshoot and use Actions on and in conjunction with their implementation free of charge.
+Can I bill my self-hosted runner usage on private repositories through Azure?
+Yes, as long as you have an active Azure subscription ID associated with your GitHub Enterprise or Organization(s).
+What is the overall impact of this change to GitHub customers?
+96% of customers will see no change to their bill. Of the 4% of Actions users impacted by this change, 85% of this cohort will see their Actions bill decrease and the remaining 15% who are impacted across all face a median increase around $13.
+Did GitHub consider how this impacts individual developers, not just Enterprise scale customers of GitHub?
+From our individual users (free & Pro plans) of those who used GitHub Actions in the last month in private repos only 0.09% would end up with a price increase, with a median increase of under $2 a month. Note that this impact is after these users have made use of their included minutes in their plans today, entitling them to over 33 hours of included GitHub compute, and this has no impact on their free use of public repos. A further 2.8% of this total user base will see a decrease in their monthly cost as a result of these changes. The rest are unimpacted by this change.
+How can I figure out what my new monthly cost for Actions looks like?
+GitHub Actions provides
+detailed usage reports for the current and prior year
+. You can use this prior usage alongside the
+rate changes
+that will be introduced in January and March to estimate cost under the new pricing structure. We have created a
+Python script
+to help you leverage
+full usage reports
+to calculate your expected cost after the price updates.
+We have also updated our
+Actions pricing calculator
+, making it easier to estimate your future costs, particularly if your historical usage is limited or not representative of expected future usage.
+Recommended resources
+See the
+GitHub Actions runner pricing documentation
+for the new GitHub-hosted runner rates effective January 1, 2026.
+For more details on upcoming GitHub Actions releases, see the
+GitHub public roadmap
+.
+For help estimating your expected Actions usage cost, use the newly updated
+Actions pricing calculator
+.
+To see your current or historical Actions usage, see our documentation for
+viewing and downloading detailed usage reports
+.
+If you are interested in moving existing self-hosted runner usage to GitHub-hosted runners, see the
+SHR to GHR migration guide
+in our documentation.
+Update:
+Below is the original announcement from December 16, 2025:
+Recommended resources
+Actions
+Share
+Copied
+Share
+Copied
+Back to changelog
+Related Posts
+DEC.2
+Retired
+pull_request_target enforcement begins December 2
+Actions
+NOV.19
+Improvement
+Red Hat Enterprise Linux runner images now generally available
+Actions
+NOV.12
+Retired
+Actions for ARM32 Linux & Windows retirement
+Actions
+NOV.2
+Retired
+pull_request_target blocked by default December 2
+×
+Actions
+Application Security
+… +1
+OCT.28
+Release
+GitHub Agentic Workflows generally available
+×
+Actions
+Copilot
+Universe ‘26
+… +2
+OCT.28
+Improvement
+GitHub Actions adds multi-cloud compute to improve reliability
+×
+Actions
+Universe ‘26
+… +1
+OCT.28
+Release
+GitHub Actions workflow lockfiles are generally available
+×
+Actions
+Universe ‘26
+… +1
+OCT.22
+Improvement
+Meta API endpoints updated for Actions blob storage
+Actions
+OCT.15
+Release
+Xcode 27 runner image generally available
+Actions
+Subscribe to our developer newsletter
+Discover tips, technical guides, and best practices in our biweekly newsletter just for devs.
+Enter your email
+*
+Subscribe
+By submitting, I agree to let GitHub and its affiliates use my information for personalized communications, targeted advertising, and campaign effectiveness. See the
+GitHub Privacy Statement
+for more details.
+Product
+Features
+Security
+Enterprise
+Customer Stories
+Pricing
+Resources
+Platform
+Developer API
+Partners
+Atom
+Electron
+GitHub Desktop
+Support
+Docs
+Community Forum
+Training
+Status
+Contact
+Company
+About
+Blog
+Careers
+Press
+Shop
+© 2026 GitHub, Inc.
+Terms
+Privacy
+Manage Cookies
+Do not share my personal information
+Back to top

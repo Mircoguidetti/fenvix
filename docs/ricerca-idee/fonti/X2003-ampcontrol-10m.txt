@@ -1,0 +1,302 @@
+URL: https://chargedevs.com/newswire/ampcontrol-raises-10-million-in-financing-for-ev-fleet-charging-software
+Scaricata: 2026-12-14 02:56 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Charged EVs | Ampcontrol raises $10 million in financing for EV fleet charging software - Charged EVs
+EV Engineering News
+EV Fleets & Infrastructure News
+Magazine
+Subscribe
+Past Issues
+Newswire
+Features
+Conferences
+EV Engineering Conference
+Webinars
+Sponsored Content
+Events
+Advertise
+Contact
+Search the Site
+EV Engineering News
+Home
+EV Fleets & Infrastructure
+EV Engineering
+Off-Highway Electrification
+Magazine
+Subscribe
+Past Issues
+Change your address
+Cancel your subscription
+Features
+Daily Newswire
+Infrastructure Features
+Vehicle Features
+Engineering Features
+EV Engineering
+Contact Us
+Advertise
+Webinars
+Industry Events
+Privacy Policy
+Terms of Use
+EV Engineering News
+Ampcontrol raises $10 million in financing for EV fleet charging software
+Posted
+August 1, 2023
+by
+Marilyn Burkley
+&
+filed under
+Fleets and Infrastructure
+,
+Newswire
+,
+The Infrastructure
+.
+US-headquartered
+Ampcontrol
+has secured $10 million in Series A financing from The Westly Group, along with existing investors AngelPad and Lorimer Ventures. Ampcontrol will use the funds to continue development of its AI-powered charging platform designed to reduce energy costs and EV charger downtime.
+The company says more than 20 fleet operators, including WattEV, First Bus and Revel, as well as a large global truck manufacturer, are using the platform in the US, Europe, Latin America and Africa.
+The software makes real-time decisions and provides detailed monitoring tools, dynamic load management, V2G integrations and telematics integrations with partners such as Geotab.
+Source:
+Ampcontrol
+KNOWLEDGE CENTER
+Deploying EV Infrastructure & Fleets
+Go deeper into the technology behind this article.
+More on EV Infrastructure & Fleets
+→
+Get the EV Infrastructure & Fleets Newsletter:
+By signing up to receive your newsletters, I agree to your
+Privacy Policy
+and
+Terms of Service
+. I can unsubscribe at any time.
+Sign up
+All Knowledge Centers
+⌄
+EV ENGINEERING
+Circuit Protection
+Connections & Cabling
+EV Testing
+Electric Motors
+Power Electronics
+Cell Design & Manufacturing
+EVSE Design
+Battery Packs
+Off-Highway Electrification
+FLEETS & INFRASTRUCTURE
+EV Infrastructure & Fleets
+Explore all EV engineering
+→
+Share on Facebook
+Share
+Share on Twitter
+Tweet
+Share on Pinterest
+Share
+Share on LinkedIn
+Share
+Send email
+Mail
+Tags:
+Ampcontrol
+EV Infrastructure & Fleet Deployment
+Comment
+Create Account
+. Already Registered?
+Log In
+Virtual Conference on EV Engineering: Free to Attend
+Don't miss our next Virtual Conference on September 14-17, 2026.
+Register for the free webinar sessions below to reserve your spot and watch them live or on demand.
+Advancing Battery Safety Through Early Thermal Runaway Detection With Infineon Sensors
+Register
+Scalable And Cost-Efficient Testing Of State-of-the-Art Battery Management Systems
+Register
+CoolGaN™ Automotive Bidirectional Switch: Shaping Single-Stage On-Board Chargers
+Register
+Microseconds Matter: High-Fidelity FPGA Motor Models For Real-Time HIL Validation
+Register
+Simplifying Commercial EV Power Distribution With Integrated Off-the-Shelf Solutions
+Register
+From Lab To Vehicle: Driving Reliable Insulation Systems For E-mobility Innovation
+Register
+Driving Efficiency In EV Manufacturing: Ultrasonic Solutions For Critical Connections
+Register
+How To Test For Anti-Islanding In EV Chargers, OBCs, And V2G Systems
+Register
+Multiphysics Modeling Of Transport Phenomena In Cells With Gas Diffusion Electrodes
+Register
+Optimizing HV/LV Power Conversion For Next-Generation xEV Architectures
+Register
+Beyond Sealing: Extrusion And Co-Extrusion For Thermal, Electrical, And Sensing Applications
+Register
+LOAD MORE SESSIONS
+Quick Links
+EV Engineering News
+EV Fleet News
+EV Infrastructure News
+KNOWLEDGE CENTER
+Deploying EV Infrastructure & Fleets
+Go deeper into the technology behind this article.
+More on EV Infrastructure & Fleets
+→
+Get the EV Infrastructure & Fleets Newsletter:
+By signing up to receive your newsletters, I agree to your
+Privacy Policy
+and
+Terms of Service
+. I can unsubscribe at any time.
+Sign up
+All Knowledge Centers
+⌄
+EV ENGINEERING
+Circuit Protection
+Connections & Cabling
+EV Testing
+Electric Motors
+Power Electronics
+Cell Design & Manufacturing
+EVSE Design
+Battery Packs
+Off-Highway Electrification
+FLEETS & INFRASTRUCTURE
+EV Infrastructure & Fleets
+Explore all EV engineering
+→
+Trending
+Factorial signs development agreement with global automaker to advance its solid-state battery technology
+BNEF survey finds battery pack prices rose 5% in 2026, to $117/kWh
+Emerald Battery Labs begins fleet testing of next-generation 12-volt sodium-ion battery
+onsemi and Toyota team up on electric compressors for electrified vehicles
+Canada releases guidance on EV charging connector and inlet compatibility
+TXU Energy’s Free EV Miles plan offers Texas drivers up to 15 hours of free EV charging daily
+Janus Electric deploys Electrovaya batteries in its heavy-duty electric truck conversions
+HZB uses EPR-on-a-Chip sensors to track lithium dendrite growth in anode-free cells
+New software provides data on e-bus battery performance
+Moment Energy launches Nova BESS built from repurposed EV batteries, certified to UL 9540
+Read the
+latest issue
+Subscribe Now
+Digital Edition brought to you by:
+Whitepapers & Webinars
+Planning for EV charging site success: cable pulling considerations and CIC alternatives
+Download the switch selection guide: The gateway to simplicity
+Webinar: Achieving reliable, dynamic EV fleet charging with Velion® from Lincoln Electric
+Engineering the connection point for long-term EV charging reliability
+Webinars & Whitepapers
+Planning for EV charging site success: cable pulling considerations and CIC alternatives
+Download the switch selection guide: The gateway to simplicity
+Webinar: Achieving reliable, dynamic EV fleet charging with Velion® from Lincoln Electric
+Engineering the connection point for long-term EV charging reliability
+Webinar: Inside cable in conduit—practical solutions for modern EV infrastructure
+iVT Expo USA expands technical programme with new plenary discussions and NFPA conference
+ACT Expo Announces 2026 Speaker                       Line-Up Featuring Leaders from Rivian, Tesla, Aurora and ABB
+Electric neighborhood vehicles are paying off faster than most HOAs expect
+Webinar: Powering EV Growth Through Smarter Charging Payments
+Webinar: Exploring Cable Management Strategies for DC Fast-Charging EV Fleets
+Webinar: The EV Charging Playbook—Boosting Your Top and Bottom Line in 2026
+The charging infrastructure buildout key to commercial EV success
+Choosing the right power distribution solution for EV charger deployments (Video)
+How to overcome EV charging installation obstacles with scalable track busway
+Webinar: Cable management strategies for DC fast-charging EV fleets
+Newswire
+New Jersey awards $15 million to finance 44 electric school buses and 40 chargers
+Webinar: Achieving reliable, dynamic EV fleet charging with Velion® from Lincoln Electric
+Sponsored
+IVECO BUS unveils 80 kWh NMC battery packs and 15-year warranty option for electric buses
+EV Realty breaks ground on 9 MW electric truck charging hub in Torrance, California
+Lower Thames Crossing project uses Volvo A40 Electric articulated haulers
+The 25 to 30% savings when you stop pulling wire: Southwire on EV charging site cable
+Global Battery Materials tests a 22-tonne battery-electric haul truck at Canadian graphite mine
+Read the
+latest issue
+Subscribe Now
+Digital Edition brought to you by:
+Latest Featured Articles
+2024 Chevy Equinox EV: Is this the electric SUV for average Americans?
+How Irdeto is protecting EV charging infrastructure from cyber-attacks
+Ram Promaster EV brings Detroit’s third maker into electric vans
+Testing and refining EV charging standards: Q&A with CharIN’s Executive Director
+Synop is one of the few doing V2G projects commercially: Q&A with co-founder
+EcoG helps EVSE manufacturers streamline the process of bringing new products to market
+Making EV charging part of the smart home
+AMPECO CEO discusses the software that makes large-scale EV charging systems work in comprehensive Q&A
+How to make heavy-duty electric trucks work in practice
+The lowly refuse truck offers the perfect use case for electrification
+EnviroSpark has installed over 7,800 charging plugs. Here’s what the company has learned.
+An inside look at how utilities view EVs: expanding electricity sales without adding new customers
+How automakers’ disappointment in Electrify America drove them into Tesla’s arms
+Why Tesla’s NACS is unlikely to kill CCS
+Behind the scenes as seven automakers counter Tesla’s Superchargers
+No, NACS is not today’s Tesla connector
+Kia EV9 and Volvo EX30: Are they 2024’s most important EVs?
+Why California needs to mandate bidirectional charging capabilities for EVs
+Clearing the roadblocks to electrification of heavy-duty trucks
+Solar-powered off-grid EV charging stations offer surprisingly attractive cost advantages
+Jeep unveils its first three battery-electric SUVs
+Electric Ram 1500 Revolution BEV Concept pickup truck revealed at CES
+ConnectDER and Siemens Partner to offer a simple and clever solution for Level 2 charging installations
+BrightDrop: GM’s silent push into electric commercial vehicles
+AMPLY Power offers EV fleets guaranteed uptime and zero charging challenges
+Study: Four of five new-car buyers can charge EVs at home
+2022 Chevrolet Bolt EUV: Chevy’s lowest-priced electric car gets a big brother
+2022 Hyundai Ioniq 5: First of an aggressive wave of new EVs
+Former EPA exec Margo Oge explains the new federal emissions rules
+2022 Ford F-150 Lightning First Drive: Ford’s most valued model is now electric
+WattEV aims to operate 12,000 electric Trucks-as-a-Service and a charging network to support them by 2030
+Emporia’s energy management system prepares for the bidirectional EV charging future
+Newswire
+Hefty Scania electric trucks transport timber in Swedish pilot
+Electric neighborhood vehicles are paying off faster than most HOAs expect
+Sponsored
+Koopmann launches multimodal charging hub in Germany, powered by Kempower’s distributed EV charging system
+British trucking firm earns revenue from its megawatt-scale eHGV charging hub
+Forum Mobility adds MCS chargers at its Port of Long Beach electric truck charging depot
+ABB E-mobility and Oreve open high-power electric truck charging sites in France
+Siemens introduces hybrid DC contactor for MCS charging stations rated up to 1,500 V
+Whitepapers & Webinars
+Planning for EV charging site success: cable pulling considerations and CIC alternatives
+Download the switch selection guide: The gateway to simplicity
+Webinar: Achieving reliable, dynamic EV fleet charging with Velion® from Lincoln Electric
+Engineering the connection point for long-term EV charging reliability
+Webinar: Inside cable in conduit—practical solutions for modern EV infrastructure
+iVT Expo USA expands technical programme with new plenary discussions and NFPA conference
+EV Tech Explained
+A closer look at switched reluctance motors
+A closer look at the losses in EV motors
+A closer look at back electromotive force
+A closer look at minimizing AC charging losses: From the breaker to EV (Part 1)
+A closer look at advances in  power PCBs
+Regenerative braking: A closer look at the methods and limits of regen
+A closer look at regenerative braking
+A closer look at current sensors in EVs
+A closer look at rare earth permanent magnets
+How a motor’s operating speed, torque and control strategy affect its efficiency
+A closer look at DC-DC converters
+High-voltage EV battery packs: benefits and challenges. More voltage, more better?
+A closer look at why heat pumps are dominating EV HVAC systems
+A closer look at axial flux motors
+A closer look at brushed AC motors in EVs
+A closer look at contactors
+Newswire
+Scottish distributor adds 18 Mercedes-Benz eSprinter EVs to its fleet
+Webinar: Powering EV Growth Through Smarter Charging Payments
+Sponsored
+Bosch to build electric truck motors in Brazil and explore e-axles with Suspensys
+GM implements Autocharge to enable seamless charging at Electrify America EV charging stations
+European logistics firm proceeds with a major expansion of its electric truck fleet
+ABB and NASCAR install energy-efficient technology at Homestead-Miami Speedway
+Safer Charging works with UK site owners to maintain orphaned EV chargers
+Load More
+Subscribe Now
+Privacy Policy
+Terms of Use
+Webinars
+Sponsored Content
+Advertise
+Events
+©2026 CHARGED
+X
+We use cookies to ensure that we give you the best experience on our website. If you continue to use this site we will assume that you are happy with it.
+Accept

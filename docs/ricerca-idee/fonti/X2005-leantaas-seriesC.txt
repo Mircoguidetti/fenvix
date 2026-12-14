@@ -1,0 +1,167 @@
+URL: https://leantaas.com/press-releases/leantaas-secures-15-million-in-series-c-investment-to-accelerate-growth-of-its-healthcare-operations-platform/
+Scaricata: 2026-12-14 02:56 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+LeanTaaS Secures $15 Million for Healthcare Operations Platform
+Skip to content
+Products
+Overview
+Operating Rooms
+Infusion Centers
+Inpatient Flow
+Virtual Care
+Care Transitions
+Success Stories
+Resources
+Operating Rooms
+Infusion Centers
+Inpatient Flow
+Company
+Overview
+Leadership
+Careers
+Newsroom
+Awards
+The Book
+Transform
+Products
+Overview
+Operating Rooms
+Infusion Centers
+Inpatient Flow
+Virtual Care
+Care Transitions
+Success Stories
+Resources
+Operating Rooms
+Infusion Centers
+Inpatient Flow
+Company
+Overview
+Leadership
+Careers
+Newsroom
+Awards
+The Book
+Transform
+Search
+Request a demo
+Resources
+Back to Newsroom
+Back to Awards
+Press releases
+LeanTaaS Secures $15 Million in Series C Investment to Accelerate Growth of Its Healthcare Operations Platform
+Predictive Analytics and Machine Learning Technology Lowers Wait Times, Increases Patient Access, and Transforms Operational Performance
+SANTA CLARA, Calif. — Nov. 13, 2018 —
+LeanTaaS, Inc.
+, a Silicon Valley predictive analytics and machine learning company that specializes in improving healthcare operations, today announced it has closed a $15 million Series C round of financing led by current investor
+Insight Venture Partners
+, a leading global venture capital and private equity firm.
+The financing will fund continued expansion of the LeanTaaS iQueue platform, which currently consists of three solutions:
+iQueue for Infusion Centers
+,
+iQueue for Operating Rooms
+, and iQueue for Clinics, which is currently undergoing beta trials with several leading healthcare institutions. In addition,
+iQueue Labs
+, the research and development arm of the company, explores solutions to emerging, significant operational challenges in diagnostic imaging departments, emergency departments, pharmacies, labs and inpatient beds.
+“Insight has been a terrific partner for us,” said Mohan Giridharadas, CEO and founder of LeanTaaS. “This investment will substantially accelerate the pace at which we build and deploy the iQueue platform to power the future of healthcare operations.”
+Peter Segall, managing director at Insight and board member at LeanTaaS, said, “iQueue has demonstrated beyond doubt that it solves one of the biggest issues in U.S. healthcare — access to care — by fundamentally transforming core scheduling and throughput processes through digital tools. Over 50 nationally-acclaimed institutions are now on the platform and are seeing significantly improved utilization of operating rooms, infusion chairs, and ambulatory clinics. Not surprisingly, the velocity of growth at LeanTaaS has been outstanding, and we look forward to further strengthening our partnership.”
+The company’s solutions embed lean principles, predictive analytics, machine learning, and advanced optimization algorithms into its web-based suite of products to dramatically improve the operational performance of health systems. LeanTaaS customers have reduced wait times for patients by up to 50 percent and improved access to operating room time for surgeons needing more time during standard business hours by as much as 15-20 percent.
+“iQueue is a far more scientific way of managing OR capacity and creating access to OR time, accountability for block time, and transparency into operating metrics,” said Dio Sumagaysay, associate chief nursing officer, perioperative services & multispecialty procedure units, at Oregon Health & Science University. OHSU deployed iQueue for Operating Rooms in October 2018. From start to finish, the process took less than eight weeks. On day one of the go-live, there were more than 100 transactions to request and release OR block time.
+“We have also baked in a far better methodology for rightsizing blocks in our block policy, Sumagaysay continued. “In fact, we have unlocked more OR time within the first week of using iQueue than we had in an entire year. The changes to our core processes for release and request, block rightsizing, and transparency into the metrics is exactly what we needed. This is the future of OR capacity management.”
+LeanTaaS has quickly emerged as the leader in using advanced data science and mathematics to unlock the capacity of scarce assets in health systems.
+Steve Hess, UCHealth chief information officer, commented “UCHealth has brilliant physicians, incredible nurses, a robust data and information infrastructure, and excellent process improvement and analytics capabilities. However, after working with LeanTaaS over the past three years, we have found that the iQueue product suite is able to connect the dots between the data and actionable insights in a way that drives operational improvement at a totally different scale and pace from anything we were able to accomplish on our own.”
+“LeanTaaS products now power all 11 of our infusion centers, over 90 of our operating rooms across various facilities at UCHealth, and have delivered substantial operational and financial impact,” continued Hess. We are actively working with them to identify the next set of opportunities so that we can continue to improve the utilization of our core assets.”
+For additional information on all LeanTaaS solutions, please visit https://leantaas.com/.
+About LeanTaaS
+LeanTaaS provides software solutions that combine lean principles, predictive analytics, and machine learning to transform hospital and infusion center operations. More than 50 providers across the nation rely on the company’s iQueue cloud-based platform to increase patient access, decrease wait times, reduce healthcare delivery costs, and improve revenues. LeanTaaS is based in Santa Clara, California, and Charlotte, North Carolina. For more information about LeanTaaS, please visit
+https://leantaas.com/
+, and connect on
+Twitter/LeanTaaS
+,
+Facebook/LeanTaaS
+and
+LinkedIn/LeanTaaS
+.
+About Insight Venture Partners
+Insight Venture Partners is a leading global venture capital and private equity firm investing in high-growth technology and software companies that are driving transformative change in their industries. Founded in 1995, Insight currently has over $20 billion of assets under management and has cumulatively invested in more than 300 companies worldwide. Our mission is to find, fund, and work successfully with visionary executives, providing them with practical, hands-on growth expertise to foster long-term success. Across our people and our portfolio, we encourage a culture around a core belief: growth equals opportunity. For more information on Insight and all its investments, visit
+www.insightpartners.com
+or follow us on Twitter
+@insightpartners
+.
+###
+LeanTaaS and iQueue are trademarks of LeanTaaS. All other brand names and product names are trademarks or registered trademarks of their respective companies.
+Tags: LeanTaaS, Insight Venture Partners, iQueue, hospitals, infusion centers, cancer centers, operating rooms, healthcare, predictive analytics, machine learning, lean principles, diagnostic imaging
+Media Contact:
+media@leantaas.com
+Related resources
+LeanTaaS Brings Ambient Intelligence to iQueue, Connecting the Care Environment with Healthcare Operations
+View resource
+LeanTaaS Acquires Aidin to Orchestrate Patient Flow from Admission Through Transition
+View resource
+High Patient Volume Tops Staffing Shortages as Leading Driver of Burnout in Cancer Centers
+View resource
+New Survey Finds 72% of Hospital CFOs Report Margins of 2% or Less as Leaders Prioritize Workforce and Technology Investments
+View resource
+LeanTaaS Named Best in KLAS for Capacity Optimization Management for the Second Straight Year
+View resource
+New Report Reveals More Than Half of Cancer Centers See AI as the Answer to Operational Challenges
+View resource
+LeanTaaS Launches iQueue for Surgical Clinics, Delivering the Industry’s First End‑to‑End Surgical Coordination Platform
+View resource
+LeanTaaS Recognized as Best in KLAS 2025 for Capacity Optimization Management
+View resource
+LeanTaaS Announces Eighth Consecutive Transform Hospital Operations Virtual Summit in Partnership with Becker’s Healthcare
+View resource
+LeanTaaS Strengthens Leadership Team to Drive Strategic Growth
+View resource
+View all resources
+Ready to get started?
+Take the first step towards unlocking capacity, generating ROI, and increasing patient access.
+Request a demo
+Connect
+3945 Freedom Cir
+Suite 1000
+Santa Clara, CA 95054
+Request a demo
+Facebook
+Linkedin
+Twitter
+LeanTaaS
+Home
+Products
+Success Stories
+Resources
+Company
+Transform
+Products
+Overview
+Operating Rooms
+Infusion Centers
+Inpatient Flow
+Virtual Care
+Care Transitions
+Success Stories
+All Success Stories
+Infusion Centers
+Inpatient Flow
+Operating Rooms
+Resources
+All Resources
+Operating Rooms
+Infusion Centers
+Inpatient Flow
+Company
+Overview
+Leadership
+Careers
+Newsroom
+The Book
+© 2026 LeanTaaS
+Contact Us
+Trust Center
+Privacy Policy
+Terms of Use
+Site Map
+Site Credits
+Click to access the login or register cheese
