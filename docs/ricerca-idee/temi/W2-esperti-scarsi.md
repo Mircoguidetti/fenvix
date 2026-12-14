@@ -327,8 +327,9 @@ citato in RP003 r.892-899 e RP007; testo di legge non scaricato da me).
 2. **Architettura alternativa - no.** È uno strumento che rende più veloce il tecnico: l'accesso agli atti resta.
 3. **Vantaggio strutturale - in parte, non provato.** Toglie ore di lavoro esperto (lettura di carte vecchie e
    confronto); non toglie la dipendenza dall'archivio del Comune.
-4. **Mercato grande - in parte, provato in Italia per il servizio.** Si paga già (54-78 M€/anno in due regioni);
-   non c'è prova che si paghi un **software AI** per questo.
+4. **Mercato grande - in parte, provato in Italia per il servizio.** Il servizio si paga già: 6-10 M€/anno provati
+   nella provincia di Bologna (prassi dei notai per tutti gli atti); tetto 48-78 M€/anno in Emilia-Romagna e
+   Toscana (quota reale non verificata). Non c'è prova che si paghi un **software AI** per questo.
 5. **Nuova economia - in parte.** Si misura bene: ore del tecnico per RTI, difformità trovate, integrazioni evitate.
 
 **Regola severa:** le piattaforme SUE dei Comuni hanno già checklist e "verifiche automatiche con motore di regole
@@ -336,19 +337,34 @@ urbanistiche" sulle pratiche nuove [fonte: W3017]; Normo.AI legge già i documen
 [fonte: W2023 r.204-205]. Quello che **non ho visto** in nessun prodotto letto: confrontare i titoli storici
 scansionati con catasto e rilievo per dire "conforme / difforme / tollerato" (**non verificato** che manchi davvero;
 nessuno dei prodotti l'ho provato). Se TeamSystem lo aggiunge a Normo.AI, la regola severa colpisce.
+**Concorrenti italiani da verificare (revisione giro 2, R6):** **Regulor** - il titolo del sito nel motore di ricerca è
+"Il software per studi tecnici: pratiche edilizie, cantieri e AI per geometri, architetti e ingegneri"; secondo il
+motore di ricerca ha un "Fascicolo Digitale dell'Immobile" in cui "carichi il PDF, l'AI estrae tipo, numero, data ed
+ente e ricostruisce la timeline". La pagina è **bloccata** (RJ008, RJ008b, RP009: proxy 502): cosa fa davvero e quanto
+costa **non verificato**. Si avvicina alla parte "leggere i titoli"; se fa anche il confronto con catasto e rilievo
+non lo so. **Immodoc** annuncia un "Fascicolo Digitale" ("COMING SOON", W3022 r.223-225): è un cliente previsto che
+potrebbe farselo da solo. **Cementum.AI** (Torino, fondata nel 2026): "converte le norme urbanistiche ed edilizie in
+dati strutturati per controlli automatici di conformità" (Stanford CodeX, RP013 r.23, r.29-32; scheda di un elenco,
+non il sito): tocca la parte "pre-controllo della pratica", non la lettura dei titoli storici. Un concorrente prova
+che qualcuno crede alla domanda: non chiude l'idea, ma la scritta "nessuno lo fa" non regge più.
 
 **Come si misura il risultato per farsi pagare a risultato:** ore del tecnico per RTI prima/dopo (cronometrate su
 pratiche reali); numero di difformità trovate dall'agente e confermate dal tecnico; per le pratiche con vincolo,
 richieste di integrazione della Soprintendenza prima/dopo. Pagamento: prezzo fisso per verifica nel pilot, poi
 percentuale delle ore risparmiate.
 
-**Prova che decide:** (1) gratis, subito: chiedere a Mirko il permesso di cercare dati pubblici di altri Comuni
-(numero di accessi agli atti e di titoli) per capire se Bologna è tipica. (2) con un partner: 10 RTI già fatte da un
+**Prova che decide:** (0) gratis, subito, se Mirko dice sì: provare Regulor (registrazione o demo) e vedere se
+confronta i titoli con catasto e rilievo. (1) gratis: cercare dati pubblici di altri Comuni (numero di accessi agli
+atti e di titoli) per capire se Bologna è tipica; nel giro 3 ho cercato Milano, Torino, Firenze, Roma, Brescia e non ho
+trovato numeri annui (RP021-RP023). (2) con un partner: 10 RTI già fatte da un
 tecnico, con i documenti dell'archivio e il rilievo; l'agente rifà il confronto; si contano difformità trovate e ore.
 Costo: token. Macchina Linux 4 CPU/16 GB. I fascicoli non sono pubblici (dati personali): senza un tecnico non si fa.
 
-**Esito: candidato debole, il più promettente del tema** - è l'unica variante con una spesa italiana provata (servizi
-a 450-800 €, sempre richiesti in due regioni); manca la prova che si paghi un software e il vantaggio OLIX è debole.
+**Esito: candidato debole, il più promettente del tema** - è l'unica variante con una spesa italiana provata: la RTI
+(400-650 € IVA esclusa dalle reti, 718-2.000 € dagli studi singoli) che i notai di Bologna chiedono per tutti gli
+atti dal 2017 (6-10 M€/anno provati; tetto 48-78 M€ in Emilia-Romagna e Toscana, quota non verificata). La RTI non è
+obbligatoria per legge. Manca la prova che si paghi un software; c'è almeno un concorrente da verificare (Regulor);
+il vantaggio OLIX è debole.
 
 ---
 
@@ -396,8 +412,10 @@ prova di pagamento, e il silenzio "in deroga ai requisiti" toglie al cittadino i
   adottato) e la mediana Civil Beat (-40% di attesa) [fonte: W2006 r.79-80, r.89-91]; Louisville: test con "50% o più" di
   rinvii evitabili in meno (portavoce del sindaco, fase di test) [fonte: W2006 r.70]. Denver: 4,6 M$ in 5 anni
   [fonte: W2006].
-- Italia: Normo.AI/TeamSystem (W2023, W3018); piattaforme SUE (W3017); reti di verifiche (W3022, W3023). Startup
-  italiane di pre-istruttoria AI: **non trovate**. "EdilIA" (RA009) è un pesce d'aprile, non un concorrente.
+- Italia: Normo.AI/TeamSystem (W2023, W3018); piattaforme SUE (W3017); reti di verifiche (W3022, W3023); **Regulor**
+  (AI che legge i titoli e ricostruisce la storia dell'immobile, solo dal motore di ricerca: pagina bloccata) e
+  **Cementum.AI** (Torino 2026, controlli automatici di conformità alle norme urbanistiche, RP013): **da verificare**.
+  "EdilIA" (RA009) è un pesce d'aprile, non un concorrente.
 
 ---
 
@@ -439,7 +457,9 @@ severa non soddisfatta. La ragione italiana (saturazione virtuale) è **non veri
 - Già fatto: Graph AI, 13,3 M$ (Insight Partners), -66% costi (venditore) [fonte: W2011]; Capgemini lo vende come
   servizio [fonte: W2029].
 - Calcolo (`W2_fv_v2.py` / `.awk`, due venditori diversi): risparmio **per caso** tra 2,8 ore (Graph AI, minimo) e
-  7,5 ore (Capgemini, massimo); a 30-60 €/ora (**ipotesi**) = 85-450 € a caso. Il totale "300-1.200 M€" della
+  7,5 ore (Capgemini, massimo); a 30-60 €/ora (**ipotesi**) = 85-450 € a caso. **Ipotesi in più:** le fonti parlano
+  di tempo di lavorazione del caso ("turnaround", W2029 r.88-91; W2011 r.35), non per forza di ore di lavoro della
+  persona; il calcolo le tratta come uguali, quindi il risparmio in € può essere più basso. Il totale "300-1.200 M€" della
   versione 1 contava tutti i casi FAERS di tutte le aziende, anche le grandi: **tolto** perché fuori dalla riga "a
   chi". Quanti casi lavorano le aziende medie: **non trovato**, mercato non calcolato.
 - Regola severa: in parte colpita (Graph AI e Capgemini inseriscono l'AI nel processo esistente).
@@ -456,7 +476,9 @@ per un fondatore solo [deduzione]; dimensione per le aziende medie non misurata.
 
 ## Classifica finale (versione 2)
 1. **B-progettisti - stato legittimo e pre-controllo pratica: debole, il più promettente** (unica spesa italiana
-   provata: 54-78 M€/anno in due regioni; manca la prova sul software).
+   provata: la RTI che i notai di Bologna chiedono per tutti gli atti, 6-10 M€/anno nella provincia; tetto 48-78
+   M€/anno in Emilia-Romagna e Toscana, quota non verificata; la RTI non è obbligatoria per legge; manca la prova sul
+   software; Regulor da verificare).
 2. **A - fascicolo MDR: debole** (24-193 M€/anno di valutazioni nuove nei 12 mesi dopo le scadenze del Reg.
    2023/607, tre serie entro il 26%; spesa a regime dopo il 2028 non stimata).
 3. **B-comuni - triage condoni: debole, condizionato** alla legge di bilancio (non approvata al 14/12/2026).
@@ -472,8 +494,15 @@ reggono.
 - Quante richieste di integrazione ci sono in Italia: solo testimonianze (W3027, RA018).
 - Testo definitivo del condono: al 14/12/2026 c'è solo un accordo politico; le versioni si contraddicono sui vincoli.
 - Se la modifica all'art. 9-bis (stato legittimo) resta nel testo finale.
-- Quota di compravendite con verifica di conformità fuori da Emilia-Romagna e Toscana; la frase "sempre richiesta"
-  è di un venditore (W3023).
+- Quota di compravendite con RTI fuori dalla provincia di Bologna; protocollo dei notai in Toscana e "accordo
+  regionale" in Emilia-Romagna (RJ003 r.52): non trovati. La frase "sempre richiesta" è di un venditore (W3023).
+- Regulor e Cementum.AI: cosa fanno davvero e quanto costano (Regulor bloccata, RP009; Cementum solo da un elenco).
+- Delega per il "fascicolo digitale" degli edifici (DDL Codice dell'edilizia, RP026; memoria alla Camera RP010
+  bloccata): se e quando diventa legge, e se lo stato legittimo verrà estratto in automatico. Se succede, **rischio**
+  per B-progettisti (meno ricostruzioni a mano) ma anche **occasione** (qualcuno deve riempire il fascicolo degli
+  edifici esistenti).
+- Indagine dei geometri (RP001): metodo e campione non letti; è una parte interessata.
+- Spesa MDR a regime dopo la fine della transizione (2027/2028): non stimata.
 - Prezzo di un software di pre-istruttoria per Comuni o progettisti in Italia; prezzo di Normo.AI.
 - Prezzi dei pacchetti Johner "AI TD review" (W2010, W3030 bloccate).
 - Se la riforma MDR del 16/12/2025 è approvata.

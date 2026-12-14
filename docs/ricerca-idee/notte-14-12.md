@@ -93,3 +93,8 @@ Tutti gli agenti si sono fermati per il limite di spesa individuale (reset 05:30
 Alle 07:10 UTC ripresi 5 agenti (W1 revisione giro 2, ricerche X1 e X2, W2 correzioni giro 2, S revisione giro 5).
 In attesa, da riprendere quando questi finiscono: T correzioni giro 4, U2 revisione giro 4, V revisione giro 3, U1-U3 revisione giro 3.
 [deciso da Claude, da rivedere: ripresa a gruppi per non consumare il limite troppo in fretta]
+
+## Decisione di Mirko (mattina 14/12)
+
+"Blocca tutto a parte pool". Fermati: revisione W1 giro 2, ricerche X1 e X2, correzioni W2 giro 2. Resta attiva solo la revisione S (pool di memoria) giro 5.
+Non riprendere T, U, V, W, X senza un sì di Mirko. Il lavoro parziale degli agenti fermati è salvato così com'è (non rivisto).
