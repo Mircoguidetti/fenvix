@@ -98,3 +98,8 @@ In attesa, da riprendere quando questi finiscono: T correzioni giro 4, U2 revisi
 
 "Blocca tutto a parte pool". Fermati: revisione W1 giro 2, ricerche X1 e X2, correzioni W2 giro 2. Resta attiva solo la revisione S (pool di memoria) giro 5.
 Non riprendere T, U, V, W, X senza un sì di Mirko. Il lavoro parziale degli agenti fermati è salvato così com'è (non rivisto).
+
+## Mirko: "ci sentiamo tra un paio d'ore con il risultato" (pool / candidato 1)
+
+Trovato concorrente diretto: AMD MEXT (RV001, RV002), tiering DRAM+flash solo software, anche con VM, 3,99 $/GB/anno prima dell'acquisto AMD (giugno 2026).
+Lanciati [deciso da Claude, da rivedere]: Y1 (MEXT e concorrenti del pool, cosa resta di diverso), Y2 (RAM ferma da tracce pubbliche di VM, latenza NVMe pubblica, valore del candidato 1 in un solo intervallo). Poi un revisore. Niente misure sul Mac senza Mirko.
