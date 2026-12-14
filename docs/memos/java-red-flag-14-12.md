@@ -158,3 +158,9 @@ Databricks (pagina vuota), LinkedIn. Dai giri precedenti: J01, J08, J13, J22; Q5
 - MEDIO, "solo su calcolo dedicato": aggiunta la beta su calcolo standard (K12 r.11).
 - BASSI: verdetto allineato a (b)2 sul GC Parallel; piattaforme contate dal calcolo scritte con precisione; rimando al
   memo olix corretto (r.304).
+
+**Giro 4 — PULITO: 0 critici, 0 alti, 0 medi, 0 bassi.** Calcoli rilanciati: identici; correzioni del giro 3 giuste e
+coerenti.
+
+**Riepilogo:** 4 giri; rilievi per giro (critici/alti/medi/bassi): 0/2/1/1, 0/1/3/3, 0/0/2/3, 0/0/0/0. Ultimo giro:
+pulito senza rilievi.
