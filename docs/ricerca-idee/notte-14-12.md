@@ -73,3 +73,16 @@ Revisioni (ognuna: revisore nuovo → autore che prima difende poi corregge → 
 Prove:
 - lab/gto-picco: senza coordinamento, 20 aziende KIT a 15 min → picco di gruppo 0,708 della somma dei picchi; in
   bolletta 0,755. Seconda prova in corso: quanto aggiunge il coordinamento (spostamento carico 5-20%, batteria condivisa).
+
+## Stato (aggiornamento dopo i giri S4, T4, U2-3, U1U3-2, V2, W1-1, W2-2, test GTO 2)
+
+- **Test GTO 2** (lab/gto-picco/README-coordinamento.md): coordinatore realistico 0,65-0,68 (20 aziende), 0,68-0,71 (8); con il futuro noto 0,57-0,64. Il migliore realistico, 0,646, è 4,6 punti sopra la soglia del 60%: buon risultato, e una previsione del giorno dopo potrebbe portarlo verso 0,61 (non simulato). Valore a noi 1.100-8.400 €/anno per hub (200 kW per azienda).
+- **Fattore 1,21**: verificato da me su R5001 r.588-593, 2020-2021, l'ACM non l'ha adottato. Nota aggiunta al README del lab. [deciso da Claude, da rivedere]
+- **S (giro 4)**: candidato 1, a noi su 100 server: 24-35 mila €/anno (ancora a 25 µs) o 60-89 mila €/anno (ancora a 80 µs). Decide la misura; quarta incognita: il rallentamento che il provider accetta.
+- **T (giro 4)**: T1-A, vLLM ricarica la KV in parallelo per default, quindi ramo 0%; resta il cuneo "governare la RAM dell'offload piena". Nessun forte.
+- **U2 (giro 3)**: V1a aperta, condizione 7, bozza di domanda di ruling scritta in risposta-revisione-U2-giro3.md, NON inviata (serve il sì di Mirko). Mercato grande non dimostrato.
+- **U1 (giro 2)**: fee 0,29-0,66 M€/anno su 250 hub; caso centrale batteria equivalente 0,33-1,58 M€/anno. Debole, regge con condizioni.
+- **V2-1 (giro 2)**: software per scan EHUB 0,9-4,8 M€ per giro di sussidio. Debole con condizioni.
+- **W1 (giro 1)**: unico "candidato forte da provare" (JVM a due heap per Spark; 1,3-4,6× meno DRAM). Test TeraHeap non fatto: serve il sì di Mirko.
+- **W2 (giro 2)**: B-progettisti (verifica dello stato legittimo prima del rogito) primo della scheda; la RTI non è obbligo di legge ma prassi notarile (Bologna dal 2017).
+- **Nuove ricerche lanciate** [deciso da Claude, da rivedere]: X1 (bollette IT con risparmio misurabile: log, egress, licenze), X2 (risorse fisiche scarse risparmiate solo con software).
