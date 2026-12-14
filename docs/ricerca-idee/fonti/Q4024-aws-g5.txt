@@ -1,0 +1,356 @@
+URL: https://aws.amazon.com/ec2/instance-types/g5/
+Scaricata: 2026-12-14 09:37 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Amazon EC2 G5 Instances | Amazon Web Services
+Skip to main content
+Filter: All
+English
+Contact us
+AWS Marketplace
+Support
+My account
+re:Invent
+Discover AWS
+Products
+Solutions
+Pricing
+Resources
+Search
+Filter: All
+Sign in to console
+Create account
+Explore topics
+2026 re:Invent launches
+Every new service and feature from re:Invent 2026
+Build with Amazon Ergo
+Fast, low cost frontier open weight model for agentic work
+Best of AWS re:Invent
+Register free for 60+ top sessions and live Q&A on December 15
+Automated reasoning
+AWS Greenlight keeps agents within bounds and on task
+Shared knowledge for agents
+Let agents understand how your business works with AWS Context
+Missed re:Invent?
+Stream keynotes and sessions on demand from re:Invent 2026
+News & announcements
+AWS blog
+About AWS
+AWS is the world's most comprehensive cloud, enabling organizations to accelerate innovation, reduce costs, and scale more efficiently
+Why AWS
+Getting Started
+Security
+Compliance
+Trust Center
+Sustainability
+Our Impact
+Global Infrastructure
+Careers
+Featured Products
+Analytics
+Application Integration
+Artificial Intelligence
+Business Applications
+Compute
+Customer Experience
+Databases
+Developer Tools
+End User Computing
+Game Tech
+Management Tools
+Media Services
+Migration & Modernization
+Multicloud & Hybrid
+Networking & Content Delivery
+Operations
+Security & Identity
+Storage
+Supply Chain
+Browse all products
+Transformation Hubs
+Migrate to modernize → Modernize to unlock data → unlock data to run AI
+Migrate & Modernize
+Clear technical debt, modernize infrastructure, and move to the cloud
+Data & Analytics
+Future proof your data foundation for agentic AI
+Artificial Intelligence
+Get production-ready AI that automates, builds, creates, decides, and engages at scale
+Featured Products
+Get started with one of these featured services or browse all
+Browse all products
+AWS Quick
+The AI assistant built only for work
+AWS Transform
+Eliminate tech debt with agentic AI to modernize legacy systems and code
+Amazon Aurora
+Serverless relational database service for PostgreSQL, MySQL, and DSQL
+Amazon Bedrock
+The trusted platform to run inference and build agents at scale
+Amazon Ergo
+A fast, cost-effective frontier open weight model for software engineering and agentic workflows
+Amazon EC2
+Secure and resizable compute capacity for virtually any workload
+What’s new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Featured
+By industry
+By organization type
+Solutions Library
+Solutions for any organization
+From startups to enterprises, find AWS solutions scaled to your needs. Access tailored resources, pricing models, and support levels.
+Analytics Solutions
+Discover curated Solutions that address varied analytics use cases
+AI Solutions
+Discover curated Solutions that address varied artificial intelligence use cases
+Migration & Modernization Solutions
+Discover curated Solutions that address varied migration and modernization use cases
+What's new
+Explore new capabilities and the latest technologies
+Customer success stories
+Learn how customers around the world accelerate their cloud
+Pricing overview & tools
+AWS Pricing
+Learn about pricing and plans in one place
+AWS Pricing Calculator
+Estimate the cost for your architecture solution
+AWS Free Tier
+Get free, hands-on experience with AWS products and services
+AWS Offers
+Explore different offer programs to gain hands-on experience
+AWS Savings Plans
+Flexible pricing model offering lower prices
+Single-product pricing
+Amazon S3
+Amazon Bedrock
+Amazon RDS
+Amazon EC2
+Amazon SageMaker
+Browse all product pricing
+Learn
+Documentation
+Get detailed technical guides and references for all AWS services and tools
+Training & Certification
+Build and validate your AWS cloud skills and technical expertise
+Cloud term glossary
+Learn more about key cloud computing concepts
+Whitepapers
+Expand your knowledge of the cloud with expert guides and diagrams
+Cloud fundamentals
+Step-by-step instructions for common AWS tasks
+Tutorials
+Get started with step-by-step instructions
+Connect & Support
+Builder Center
+Learn, build, and connect with builders in the AWS community
+Events and webinars
+Connect, collaborate, and learn from AWS experts in the cloud computing community
+Partner Network
+Collaborate with AWS partners to grow your business
+Marketplace
+Find, test, buy, and deploy third-party software
+Support
+Access proactive guidance, issue resolution, and helpful tools
+Professional services
+Accelerate business transformation with expert guidance and packaged solutions
+Amazon EC2
+Overview
+Features
+Pricing
+Instance types
+FAQs
+Getting started
+Resources
+Amazon EC2
+Instance types
+G5 Instances
+Amazon EC2 G5 Instances
+High performance GPU-based instances for graphics-intensive applications and machine learning inference
+Get started with G5 Instances
+Why Amazon EC2 G5 Instances?
+Amazon EC2 G5 instances are the latest generation of NVIDIA GPU-based instances that can be used for a wide range of graphics-intensive and machine learning use cases. They deliver up to 3x better performance for graphics-intensive applications and machine learning inference and up to 3.3x higher performance for machine learning training compared to Amazon EC2 G4dn instances.
+Customers can use G5 instances for graphics-intensive applications such as remote workstations, video rendering, and gaming to produce high fidelity graphics in real time. With G5 instances, machine learning customers get high performance and cost-efficient infrastructure to train and deploy larger and more sophisticated models for natural language processing, computer vision, and recommender engine use cases.
+G5 instances feature up to 8 NVIDIA and second generation AMD EPYC processors. They also support up to 192 vCPUs, up to 100 Gbps of network bandwidth, and up to 7.6 TB of local NVMe SSD storage.
+Play
+Benefits
+High performance for graphics-intensive applications
+G5 instances deliver up to 3x higher graphics performance and up to 40% better price performance than G4dn instances. They have more ray tracing cores than any other GPU-based EC2 instance, feature 24 GB of memory per GPU, and support NVIDIA RTX technology. This makes them ideal for rendering realistic scenes faster, running powerful virtual workstations, and supporting graphics heavy applications at higher fidelity.
+High performance and cost-efficiency for ML inference
+G5 instances deliver up to 3x higher performance and up to 40% better price performance for machine learning inference compared to G4dn instances. They are a highly performant and cost-efficient solution for customers who want to use NVIDIA libraries such as TensorRT, CUDA, and cuDNN to run their ML applications.
+Cost-efficient training for moderately complex ML models
+G5 instances offer up to 15% lower cost-to-train than Amazon EC2 P3 instances. They also deliver up to 3.3x higher performance for ML training compared to G4dn instances. This makes them a cost-efficient solution for training moderately complex and single node machine learning models for natural language processing, computer vision, and recommender engine use cases.
+Maximized resource efficiency
+G5 instances are built on the AWS Nitro System, a combination of dedicated hardware and lightweight hypervisor which delivers practically all of the compute and memory resources of the host hardware to your instances for better overall performance and security. With G5 instances, the Nitro system provisions the GPUs in a pass-through mode, providing performance comparable to bare-metal.
+Features
+AWS NVIDIA A10G Tensor Core GPU
+G5 instances are the first in the cloud to feature NVIDIA A10G Tensor Core GPUs that deliver high performance for graphics-intensive and machine learning applications. Each instance features up to 8 A10G Tensor Core GPUs that come with 80 ray tracing cores and 24 GB of memory per GPU. They also offer 320 third-generation NVIDIA Tensor Cores delivering up to 250 TOPS resulting in high performance for ML workloads.
+NVIDIA drivers
+G5 instances offer NVIDIA RTX Enterprise and gaming drivers to customers at no additional cost. NVIDIA RTX Enterprise drivers can be used to provide high quality virtual workstations for a wide range of graphics-intensive workloads. NVIDIA gaming drivers provide unparalleled graphics and compute support for game development. G5 instances also support CUDA, cuDNN, NVENC, TensorRT, cuBLAS, OpenCL, DirectX 11/12, Vulkan 1.1, and OpenGL 4.5 libraries.
+High performance networking and storage
+G5 instances come with up to 100 Gbps of networking throughput enabling them to support the low latency needs of machine learning inference and graphics-intensive applications. 24 GB of memory per GPU along with support for up to 7.6 TB of local NVMe SSD storage enable local storage of large models and datasets for high performance machine learning training and inference. G5 instances can also store large video files locally resulting in increased graphics performance and the ability to render larger and more complex video files.
+Built on AWS Nitro System
+G5 instances are built on the AWS Nitro System, which is a rich collection of building blocks that offloads many of the traditional virtualization functions to dedicated hardware and software to deliver high performance, high availability, and high security while also reducing virtualization overhead.
+Product details
+Instance Size
+GPU
+GPU Memory (GB)
+vCPUs
+Memory (GiB)
+Storage (GB)
+Network Bandwidth (Gbps)
+EBS Bandwidth (Gbps)
+Single GPU VMs
+g5.xlarge
+g5.2xlarge
+g5.4xlarge
+g5.8xlarge
+g5.16xlarge
+1
+1
+1
+1
+1
+24
+24
+24
+24
+24
+4
+8
+16
+32
+64
+16
+32
+64
+128
+256
+1x250
+1x450
+1x600
+1x900
+1x1900
+Up to 10
+Up to 10
+Up to 25
+25
+25
+Up to 3.5
+Up to 3.5
+8
+16
+16
+Multi GPU VMs
+g5.12xlarge
+g5.24xlarge
+g5.48xlarge
+4
+4
+8
+96
+96
+192
+48
+96
+192
+192
+384
+768
+1x3800
+1x3800
+2x3800
+40
+50
+100
+16
+19
+19
+Athenascope
+Athenascope uses cutting-edge developments in computer vision and artificial intelligence to analyze gameplay and automatically surface the most compelling gameplay moments to create highlight videos for gamers and content creators.
+"To create a seamless video experience, low latency video analysis using our CV models is a foundational goal for us. Amazon EC2 G5 instances offer a 30% improvement in price/performance over previous deployments with G4dn instances. "
+Chris Kirmse, CEO & Founder, Athenascope
+Netflix
+Netflix is one of the world's leading streaming entertainment services with 214 million paid memberships in over 190 countries enjoying TV series, documentaries, and feature films across a wide variety of genres and languages.
+"With the new Amazon EC2 G5 instances, we can provision higher-end graphics workstations that offer up to 3x higher performance compared to workstations with EC2 G4dn instances. With G5 instances, content creators have the freedom to create more complex and realistic content for our viewers."
+Ben Tucker, Technical Lead, Animation Production Systems Engineering, Netflix
+Varjo
+"For high-end VR/XR applications, Amazon EC2 G5 instances are a game-changer. We’re able to run professional applications in Varjo’s signature human-eye resolution with three times the frame rate compared to G4dn instances used before, providing our customers with never-before-seen experience quality when streaming from server. "
+Urho Konttori, Founder and Chief Technology Officer, Varjo
+Read the case study
+Getting started with G5 instances
+Using DLAMI or Deep Learning Containers
+DLAMI
+provides ML practitioners and researchers with the infrastructure and tools to accelerate DL in the cloud, at any scale.
+Deep Learning Containers
+are Docker images preinstalled with DL frameworks to streamline the deployment of custom ML environments by letting you skip the complicated process of building and optimizing your environments from scratch.
+Using Amazon EKS or Amazon ECS
+If you prefer to manage your own containerized workloads through container orchestration services, you can deploy G5 instances with
+Amazon EKS
+or
+Amazon ECS
+.
+Using AMIs for graphics workloads
+You can use various
+Amazon Machine Images (AMIs) offered by AWS and NVIDIA
+offer that come with the NVIDIA drivers installed.
+Using SageMaker for ML workloads
+You can deploy ML models on G5 instances using
+Amazon SageMaker
+a fully managed service for building, training, and deploying ML models.
+Get started with AWS
+Step 1: Sign up for an AWS account
+Instantly get access to the AWS Free Tier.
+Learn more
+Step 2: Learn with 10-minute tutorials
+Explore and learn with simple tutorials.
+Learn more
+Step 3: Start building with AWS
+Begin building with step-by-step guides to help you launch your AWS project.
+Learn more
+Create an AWS account
+Learn
+What Is AWS?
+What Is Cloud Computing?
+What Is Agentic AI?
+Cloud Computing Concepts Hub
+AWS Cloud Security
+What's New
+Blogs
+Press Releases
+Careers
+Resources
+Getting Started
+Training
+AWS Trust Center
+AWS Solutions Library
+Architecture Center
+Product and Technical FAQs
+Analyst Reports
+AWS Partners
+Developers
+Builder Center
+SDKs & Tools
+.NET on AWS
+Python on AWS
+Java on AWS
+PHP on AWS
+JavaScript on AWS
+Help
+Contact Us
+File a Support Ticket
+AWS re:Post
+Knowledge Center
+AWS Support Overview
+AWS Accessibility
+Legal
+Event Code of Conduct
+Event Terms & Conditions
+English
+Back to top
+Amazon is an equal opportunity employer and does not discriminate on the basis of protected veteran status, disability or other legally protected status. Veterans, military spouses, and people with disabilities are encouraged to apply.
+Privacy
+Site terms
+Your Privacy Choices
+Cookie Preferences
+© 2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.
