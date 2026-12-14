@@ -1,0 +1,28 @@
+(1) Prezzo per GB risparmiato
+  cambio 1.05: modello Y2 = 4.72 $/GB/anno = 1.18 x MEXT_B; su 5 anni 23.6 $/GB
+  cambio 1.10: modello Y2 = 4.94 $/GB/anno = 1.24 x MEXT_B; su 5 anni 24.7 $/GB
+  cambio 1.15: modello Y2 = 5.17 $/GB/anno = 1.29 x MEXT_B; su 5 anni 25.8 $/GB
+  cambio 1.20: modello Y2 = 5.39 $/GB/anno = 1.35 x MEXT_B; su 5 anni 27.0 $/GB
+  modello Y3 con RAM a 19.38 $/GB: 4.84 $/GB una tantum = 0.97 $/GB/anno su 5 anni = 0.24 x MEXT_B
+  modello Y3 con RAM a 21.31 $/GB: 5.33 $/GB una tantum = 1.07 $/GB/anno su 5 anni = 0.27 x MEXT_B
+  modello Y3 con RAM a 22.28 $/GB: 5.57 $/GB una tantum = 1.11 $/GB/anno su 5 anni = 0.28 x MEXT_B
+  modello Y3 con RAM a 38.88 $/GB: 9.72 $/GB una tantum = 1.94 $/GB/anno su 5 anni = 0.49 x MEXT_B
+  modello Y3 con RAM a 43.75 $/GB: 10.94 $/GB una tantum = 2.19 $/GB/anno su 5 anni = 0.55 x MEXT_B
+(2) Valore Y2 per 100 server col modello Y3 (25% una tantum, /5 anni), cambio 1,10
+    2323 GB: Y2   10,436 euro/anno | modello Y3 a 21.31 $/GB:   2,250 euro/anno (rapporto 4.64)
+    2323 GB: Y2   10,436 euro/anno | modello Y3 a 22.28 $/GB:   2,353 euro/anno (rapporto 4.44)
+    3151 GB: Y2   14,156 euro/anno | modello Y3 a 21.31 $/GB:   3,052 euro/anno (rapporto 4.64)
+    3151 GB: Y2   14,156 euro/anno | modello Y3 a 22.28 $/GB:   3,191 euro/anno (rapporto 4.44)
+    3468 GB: Y2   15,580 euro/anno | modello Y3 a 21.31 $/GB:   3,359 euro/anno (rapporto 4.64)
+    3468 GB: Y2   15,580 euro/anno | modello Y3 a 22.28 $/GB:   3,512 euro/anno (rapporto 4.44)
+   10809 GB: Y2   48,559 euro/anno | modello Y3 a 21.31 $/GB:  10,470 euro/anno (rapporto 4.64)
+   10809 GB: Y2   48,559 euro/anno | modello Y3 a 22.28 $/GB:  10,947 euro/anno (rapporto 4.44)
+   11520 GB: Y2   51,754 euro/anno | modello Y3 a 21.31 $/GB:  11,159 euro/anno (rapporto 4.64)
+   11520 GB: Y2   51,754 euro/anno | modello Y3 a 22.28 $/GB:  11,667 euro/anno (rapporto 4.44)
+   13687 GB: Y2   61,489 euro/anno | modello Y3 a 21.31 $/GB:  13,258 euro/anno (rapporto 4.64)
+   13687 GB: Y2   61,489 euro/anno | modello Y3 a 22.28 $/GB:  13,861 euro/anno (rapporto 4.44)
+(3) Prezzo contrattuale 64 GB a dicembre con 3Q26 e 4Q26
+  1240 x 1.13 x 1.1 =  1541.3 $ = 24.08 $/GB; pareggio MEXT_B in 1.51 anni; MEXT_B 5 anni / noi = 3.31
+  1240 x 1.13 x 1.15 =  1611.4 $ = 25.18 $/GB; pareggio MEXT_B in 1.58 anni; MEXT_B 5 anni / noi = 3.17
+  1240 x 1.18 x 1.1 =  1609.5 $ = 25.15 $/GB; pareggio MEXT_B in 1.58 anni; MEXT_B 5 anni / noi = 3.17
+  1240 x 1.18 x 1.15 =  1682.7 $ = 26.29 $/GB; pareggio MEXT_B in 1.65 anni; MEXT_B 5 anni / noi = 3.04

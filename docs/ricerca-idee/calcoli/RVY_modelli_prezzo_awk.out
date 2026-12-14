@@ -1,0 +1,22 @@
+(1) Prezzo per GB risparmiato, sommando 60 mesi
+  cambio 1.05: modello Y2 su 5 anni 23.6 $/GB, MEXT_B 19.95 $/GB, rapporto 1.18
+  cambio 1.10: modello Y2 su 5 anni 24.7 $/GB, MEXT_B 19.95 $/GB, rapporto 1.24
+  cambio 1.15: modello Y2 su 5 anni 25.8 $/GB, MEXT_B 19.95 $/GB, rapporto 1.29
+  cambio 1.20: modello Y2 su 5 anni 27.0 $/GB, MEXT_B 19.95 $/GB, rapporto 1.35
+  modello Y3 RAM 19.38 $/GB: MEXT_B raggiunge il nostro 25% dopo 15 mesi (1.25 anni)
+  modello Y3 RAM 21.31 $/GB: MEXT_B raggiunge il nostro 25% dopo 17 mesi (1.42 anni)
+  modello Y3 RAM 22.28 $/GB: MEXT_B raggiunge il nostro 25% dopo 17 mesi (1.42 anni)
+  modello Y3 RAM 38.88 $/GB: MEXT_B raggiunge il nostro 25% dopo 30 mesi (2.50 anni)
+  modello Y3 RAM 43.75 $/GB: MEXT_B raggiunge il nostro 25% dopo 33 mesi (2.75 anni)
+(2) Valore Y2 col modello Y3 (cambio 1,10), sommando server per server (90 server limitati)
+    2323 GB: Y2    10436 euro/anno | modello Y3 a 21.31:    2250 euro/anno (rapporto 4.64)
+    3151 GB: Y2    14156 euro/anno | modello Y3 a 21.31:    3052 euro/anno (rapporto 4.64)
+    3468 GB: Y2    15580 euro/anno | modello Y3 a 21.31:    3359 euro/anno (rapporto 4.64)
+   10809 GB: Y2    48559 euro/anno | modello Y3 a 21.31:   10470 euro/anno (rapporto 4.64)
+   11520 GB: Y2    51754 euro/anno | modello Y3 a 21.31:   11159 euro/anno (rapporto 4.64)
+   13687 GB: Y2    61489 euro/anno | modello Y3 a 21.31:   13258 euro/anno (rapporto 4.64)
+(3) Prezzo dicembre con 3Q26 e 4Q26, per passi percentuali
+  +13% +10%: 1541.3 $ = 24.08 $/GB; pareggio MEXT_B dopo 19 mesi
+  +13% +15%: 1611.4 $ = 25.18 $/GB; pareggio MEXT_B dopo 19 mesi
+  +18% +10%: 1609.5 $ = 25.15 $/GB; pareggio MEXT_B dopo 19 mesi
+  +18% +15%: 1682.7 $ = 26.29 $/GB; pareggio MEXT_B dopo 20 mesi
