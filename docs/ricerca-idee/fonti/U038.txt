@@ -1,0 +1,104 @@
+URL: https://neurips.cc/virtual/2026/168165
+Scaricata: 2026-12-14 12:22 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+NeurIPS  Reading the Plan: Multi-Horizon Future-Action Prediction from Frozen Hidden States in LLM Agents
+NeurIPS 2026
+Skip to yearly menu bar
+Skip to main content
+Main Navigation
+NeurIPS
+Help/FAQ
+Contact NeurIPS
+Code of Ethics
+Code of Conduct
+Create Profile
+Journal To Conference Track
+Diversity & Inclusion
+Proceedings
+Future Meetings
+Press
+Exhibitor Information
+Privacy Policy
+Downloads
+My Stuff
+Login
+Atlanta
+Sydney
+Paris
+Select Year: (2026)
+2026
+2025
+2024
+2023
+2022
+2021
+2020
+2019
+2018
+2017
+2016
+2015
+2014
+2013
+2012
+2011
+2010
+2009
+2008
+2007
+2006
+Earlier Conferences
+Start Here
+Schedule
+Tutorials
+Main Conference
+Invited Talks
+Orals
+Awards
+Spotlights
+Papers
+Evaluations & Datasets
+Position Papers
+Journal Track
+Bridging the Future
+Competitions
+Creative AI
+Education Track
+MLRC
+Test of Time
+Town Hall
+Workshops
+Community
+Socials
+Careers
+Affinity Events
+Expo
+Exhibitors
+Help
+Organizers
+Help via Chat
+FAQ
+Poster
+in
+Workshop:
+The Third Workshop on Agents in the Wild: Safety, Security, and Beyond
+Thu, Dec 10, 2026 • 7:00 PM – 8:00 PM EST
+Reading the Plan: Multi-Horizon Future-Action Prediction from Frozen Hidden States in LLM Agents
+Laksh Advani ⋅ Suraj Maharjan ⋅ ISHA CHATURVEDI
+Project Page
+Abstract
+Tool-using LLM agents operate sequentially: they reason, call a tool, observe its result, and repeat. Each call blocks on execution, leaving the accelerator idle with no cheap signal about what comes next. We show that signal already exists: future tool calls are decodable from a single frozen residual-stream state at roughly three-quarters model depth, a byproduct of the forward pass that commits to the current action. A 1.01M-parameter MLP reading this state predicts the tool call ($k=1,3,5$ steps ahead) at 0.09 ms per decision, requiring neither fine-tuning nor a second model copy. Across three architectures spanning a 3.4x parameter range, $k=1$ accuracy varies by under two points. Against a matched one-hot-only classifier, the hidden state adds 20 to 35 points at $k=1$, widening with horizon, ruling out current-action identity as the source. On a 110-tool benchmark, the probe matches full-corpus Markov counts overall at one step ($k=1$) but nearly doubles their accuracy on hard, low-confidence examples (0.562 versus 0.306) and surpasses them under confidence gating. It also outperforms the model’s verbalized predictions by 12–30 points even under the three-shot chain-of-thought, showing that future behavior is encoded in activations but poorly accessible through self-report. On smaller vocabularies, the probe matches or beats QLoRA at a fraction of the cost. A meaningful share of an agent's future behavior is already sitting in its activations, cheaply readable for prefetching, scheduling, and monitoring.
+Show more
+Log in and register to view live content
+Successful Page Load
+NeurIPS uses cookies for essential functions only. We do not sell your personal
+information.
+Our Privacy Policy »
+Accept
+The NeurIPS Logo above may be used on presentations. Right-click and choose
+download. It is a vector graphic and may be used at any scale.
+Useful links
+Contact
+1269 Law St, San Diego CA 92109
+Email

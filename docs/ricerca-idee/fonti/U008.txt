@@ -1,0 +1,1457 @@
+URL: https://arxiv.org/pdf/2609.38201
+Scaricata: 2026-12-14 12:21 UTC
+HTTP: 200 application/pdf 
+---
+                                         TomasuLLM: Out-of-Order Speculative Execution for
+                                                          LLM Agents
+                                                         Jiangnan Yu∗                                     Ceyu Xu∗†                                           Mengming Li
+                                                         HKUST                                              HKUST                                           HKUST
+                                                   Hong Kong, Hong Kong                               Hong Kong, Hong Kong                            Hong Kong, Hong Kong
+
+                                                        Shiyu Huang                                        Yiran Xia                                           Jian Weng
+                                                      Nanjing University                                    HKUST                          King Abdullah University of Science
+                                                       Nanjing, China                                 Hong Kong, Hong Kong                         and Technology
+                                                                                                                                                 Thuwal, Saudi Arabia
+arXiv:2609.38201v2 [cs.CL] 1 Oct 2026
+
+
+
+
+                                                            Hui Xue                                       Haohui Mai                                          Zhiyao Xie
+                                                        Zhejiang Lab                                        HKUST                                           HKUST
+                                                       Hangzhou, China                                Hong Kong, Hong Kong                            Hong Kong, Hong Kong
+
+                                                                                                           Yuan Xie
+                                                                                                            HKUST
+                                                                                                      Hong Kong, Hong Kong
+
+                                        Abstract                                                                    (a) Base agent        (b) TomasuLLM runtime                   (c) CPU analogy
+                                                                                                                                                                                      OoO core +
+                                        Long-running tools can dominate coding-agent latency: com-                                          Drafting        COW overlay exec.       value prediction
+
+                                        pilers, test suites, and repository commands take seconds to                       LLM         Action Drafter â                           Branch predictor
+                                                                                                                         reasoning                       1
+                                                                                                                                        smaller LLM
+                                        minutes while the agent idles. This observation stall presents                 action a1                                                   predicted next PC
+                                        the same tension that drove out-of-order processors—a se-                        Tool exec.       Observation                               Fetch / decode
+                                                                                                                                                           Tool
+                                        quential interface hides work that can be predicted and                             T1               Drafter       exec.                       / rename
+                                                                                                                     observation o1       predicted         T1
+                                        started early, but a speculative result may become visible                    stalled on T1    observation ô1
+                                        only after it and every earlier step have been validated.                                      Action Drafter â                           Issue      Value
+                                                                                                                           LLM          smaller LLM      2                         queue     predictor
+                                                                                                                         reasoning                                      T2
+                                           We present TomasuLLM, a runtime that executes agent                                                 .
+                                                                                                                       action a2               .
+                                        tool calls out of trajectory order while preserving task-execution                                     .                    T2 finishes
+                                                                                                                        Tool exec.                                                Exec. I1    Exec. I2
+                                                                                                                                      predict before the                first     (older)
+                                        correctness. It drafts future actions, runs them in isolated                         T2
+                                                                                                                                      real result returns                                    I2 finishes
+                                                                                                                     observation o2                                                  real        first
+                                        copy-on-write sandboxes, traces their dependencies and ef-                                                                                 results
+                                                                                                                           LLM           mismatch:               sandbox
+                                        fects, and commits results in trajectory order only after val-                   reasoning       discard               observations       Validate predictions
+                                                                                                                                         speculative suffix
+                                        idation against committed state. Across three benchmarks                            .
+                                                                                                                            .
+                                                                                                                            .
+                                        spanning sub-second to minutes-long tool calls, TomasuLLM                       Answer
+                                                                                                                                             Validate & in-order commit                ROB: in-order
+                                                                                                                                                 publish after checks                    commit
+                                        improves the reported benchmark means and scales with
+                                                                                                                                                       commit a1 before a2        mispredict ⇒ squash
+                                        tool latency: 1.31× on 100 SWE-bench Verified tasks, 1.35×
+                                        on 28 Terminal-Bench 2.0 tasks, and 1.27× matched progress                 Figure 1. Observation-stall slack and the commit bound-
+                                        on 18 SWE-Marathon sessions. Across 4,010 audited commit-                  ary. (a) The base agent serializes at observation boundaries.
+                                        validation records, it produces zero false accepts.                        (b) TomasuLLM executes drafted actions in COW overlays
+                                                                                                                   and publishes only validated observations in main-agent or-
+                                        1    Introduction                                                          der. (c) The CPU analogy separates prediction from in-order
+                                        Frontier LLMs are becoming execution controllers, not only                 commit.
+                                        text generators. Agent harnesses give these models tools,
+                                        parse the actions they emit, execute those actions, and re-                and repository commands take seconds to minutes. The re-
+                                        turn observations to the model context [22, 30]. In coding                 sult is a runtime bottleneck familiar to systems builders: a
+                                        agents, the slow part of that loop is often not decoding: model            fast decision engine repeatedly waits for long-latency opera-
+                                        inference now runs at thousands of tokens per second on spe-               tions before it can issue the next useful action.
+                                        cialized hardware [1, 3], while builds, tests, service restarts,             Current harnesses serialize around those observations.
+                                        ∗ Jiangnan Yu and Ceyu Xu contributed equally to this work.                The main agent emits one or more tool actions, the har-
+                                        † Corresponding author.                                                    ness waits for their observations, and only then can the next
+                                                                                                               1
+                                                                                                                               Yu et al.
+
+model response produce later-turn actions. This creates an            land in files and services rather than registers. This is why
+observation stall: the interval in which useful future work           TomasuLLM distinguishes ready operands, such as workspace
+may be predictable but cannot be issued by ordinary multi-            file versions copied into an overlay and revalidated at com-
+call dispatch because the action has not yet been decoded.            mit, from in-flight operands, such as a loaded-version record
+On the 212 Claude/Codex serial reference trajectories pub-            that only a service-restart action can produce. A call whose
+lished by SWE-Marathon [8], the average trajectory has 242            dependencies or effects cannot be captured is a speculation
+turns and 266 actions, spends 9,315 seconds inside tools, and         barrier and stays on the serial path.
+recovers only 54 seconds from multi-call parallel dispatch.              Existing systems stop at narrower reuse boundaries. Multi-
+Section 2 shows that the missing slack lies across turns,             call parallel dispatch [14] overlaps only actions already emit-
+where same-turn tool parallelism cannot reach it.                     ted in the same turn. PASTE, SPORK, and related tool-call
+   Figure 1 makes the latency opportunity and correctness             speculation systems predict future calls but can safely keep
+boundary concrete. In the base-agent path (a), each observa-          only side-effect-free results or reuse at the action/output
+tion must return before the next action can even be decoded,          boundary [2, 12, 26]. TomasuLLM instead validates at the de-
+so the wait on 𝑇1 hides no younger work. TomasuLLM breaks             pendency and effect boundary: a drafted tool action may run
+that timing dependence (b) by separating early issue from             out of trajectory order and mutate its overlay, but it commits
+visible commit. An Action Drafter proposes the next tool              only as part of the validated action prefix: the longest run of
+action from committed history; an Observation Drafter pre-            consecutive trajectory steps, starting at the next uncommit-
+dicts what that action will return so the next draft can begin        ted one, whose Trace IR records all pass commit validation.
+without waiting; and each drafted action executes inside a               We evaluate TomasuLLM on three benchmarks spanning
+private copy-on-write (COW) overlay. The main agent re-               sub-second tool calls to hours-long coding sessions, using
+mains the authority for canonical actions: a drafted action’s         two H20 GPUs. TomasuLLM achieves a 1.31× speedup on
+observation is returned only after commit validation accepts          100 sampled SWE-bench Verified tasks, 1.35× on 28 sam-
+evidence from the real sandbox execution. Each execution              pled Terminal-Bench 2.0 tasks, and 1.27× matched progress
+leaves a Trace IR record containing the canonical action,             across 18 SWE-Marathon tasks. Across 4,010 audited commit-
+the file-version records it read, the observation it produced,        validation records, it produces no false accepts.
+and the effects it would publish. Prediction proposes work,              This paper makes the following contributions:
+the main agent authorizes actions, and commit validation
+authorizes publication. We call the resulting guarantee task-               • A technique for accelerating agent tool calls through
+execution correctness: TomasuLLM may change start times,                      out-of-order speculative execution and selective re-
+but it must not publish an observation, artifact, workspace                   execution.
+update, or external effect unless that publication is justified             • The design and implementation of TomasuLLM, which
+by a real execution in the current committed task state.                      combines speculative tool-call execution with depen-
+   Prediction makes cross-turn slack reachable, but it does                   dency analysis to accelerate long-horizon agent work-
+not make reuse correct. The Action Drafter can be a small                     loads without modifying applications.
+model fine-tuned as in speculative decoding [5, 16], the Ob-                • An evaluation of TomasuLLM demonstrating its fea-
+servation Drafter a language world model such as Qwen-                        sibility and generality across multiple real-world use
+AgentWorld [33]. Yet a predicted action that looks right may                  cases.
+read stale files, observe a service that has not reloaded the
+right code, write artifacts, or return an observation whose           2     Agent Harness Background
+equality is wrapper-specific. The systems question is there-
+                                                                      2.1    Execution Model
+fore not whether a future call can be guessed, but when a
+result already produced by speculative execution can safely           An agent harness is the runtime between an LLM and its
+become task-visible.                                                  environment: it builds prompts, invokes the model, executes
+   The design draws on Tomasulo’s algorithm [18, 23, 29],             the tool calls in each response, and appends their results to
+as shown in the CPU analogy of Figure 1(c): issue in order,           the conversation [22, 30]. An action is one tool call; its obser-
+execute as soon as operands are ready, and commit in order            vation is the result returned to the model; a turn groups one
+so that visible state is never speculative. TomasuLLM applies         LLM response with the actions and observations it triggers;
+the same separation to tool calls: a tool action plays a long-        and a trajectory is the complete sequence for one task.
+latency instruction, committed task state plays architectural           At turn 𝑖 the harness supplies the conversation and cur-
+state, and in-order commit keeps speculative state invisible.         rent workspace to the model, which emits a batch 𝐵𝑖 of
+Tool actions, unlike instructions, are generated rather than          actions. The harness executes them, collects observations,
+fetched, their read sets are undeclared, their observations are       and only then does the model produce turn 𝑖+1. Because
+wrapper-canonical rather than bit-exact, and their effects            actions within a single batch may run concurrently, loop
+                                                                  2
+TomasuLLM: Out-of-Order Speculative Execution for LLM Agents
+
+latency is approximately                                                             (a) Trajectory order                            (b) Real dependences
+                                                                                               s1                                  s1         both read-only       s2
+                     ∑︁                         
+             𝑇loop =     𝑇llm (𝑖) + max 𝑇tool (𝑎) .                                            s2
+                                                                                                                                                        WAR logic.js
+                                     𝑎∈𝐵𝑖
+                       𝑖
+                                                                                                                                                   s3
+                                                                                               s3
+The summation captures the observation boundary between                                                                                                 RAW logic.js
+turns: a later-turn action does not yet exist at that boundary,                                s4
+                                                                                                                                                   s4
+so ordinary multi-call dispatch cannot start it. Cross-turn                                                                                              loaded-version
+                                                                                               s5
+speculation instead creates a candidate, a predicted future                                                                                             record (in-flight)
+action whose execution and effects remain invisible until                                      s6                                  s5     separate replicas        s6
+the main agent emits the matching canonical action and the                                 depth six
+runtime validates its result.
+                                                                      Figure 2. Trajectory order versus true dependences for six
+2.2   Cross-Turn Opportunity                                          consecutive calls from a measured slack-clone run. The
+                                                                      dependence DAG reduces the serial chain of depth six to a
+Section 1 establishes the scale of the observation stall; the         critical path of depth four.
+reusable dependence slack hidden inside those stalls is the
+cross-turn slack that TomasuLLM targets. The remaining                                                                   main agent loop
+question is whether that slack is large enough to exploit.                                   turn 𝑖             append obs.             main-agent              turn 𝑖+1
+The wait is concentrated rather than spread: an average                                     obs. 𝑜𝑖             build prompt              LLM                  action 𝑎𝑖+1
+SWE-Marathon trajectory contains 31 actions lasting at least
+                                                                                                                                                          canonical
+30 seconds, clone-style tasks almost none, and refactor- or                                                 drafter engines                                 𝑎𝑖+1
+training-style tasks 22–75. Since Section 5.4 measures a per-                                         Action             𝑜ˆ 𝑖      Observation
+candidate break-even of roughly one to twelve seconds of                                              Drafter                        Drafter
+tool time, depending on the fork path, TomasuLLM targets
+                                                                                                                   TomasuLLM runtime
+long trajectories where a few external observations repeat-              drafted
+                                                                         action                       Run-Ahead Controller
+                                                                                                                                                                   Issue
+                                                                      committed 𝑜𝑖
+
+
+
+
+edly create critical-path stalls.
+                                                                                           admit / hold                    candidate buffer
+   Figure 2 makes this concrete on six consecutive calls from                                                                                                  Fork (COW)
+a measured slack-clone run [8]. In trajectory order the
+calls form a chain of six, but their actual read and write sets                         COW overlays (committed state → per-candidate)                           Execute
+
+reduce it to a critical path of four: trajectory order is not                                                   Squash                  mismatch
+                                                                                                                                                                Validate
+execution order. The stall hides work that a serial harness                                                                          commit frontier
+cannot issue because the later-turn actions have not yet been                                               obs. queue
+                                                                                                                                          𝑜𝑖
+                                                                                                                                                                Commit
+decoded, not because they are truly dependent.
+   Multi-call dispatch cannot exploit this slack: fewer than                         Figure 3. TomasuLLM runtime with drafter engines.
+10% of turns emit two or more actions, and published mea-
+surements report similarly limited intra-turn parallelism in          ready operand that already exists in the workspace and can
+GAIA and SWE-bench [2, 13, 19]. Section 3 shows how Toma-             be copied, or an in-flight operand still inside an uncommitted
+suLLM turns this cross-turn opportunity into safe speculative         producer. The first can be read early and validated at commit;
+execution.                                                            the second forces a wait. This split—not the tool type, not the
+                                                                      action—is what determines whether a call can run ahead, and
+3     TomasuLLM Design                                                everything else in the runtime exists to make that split safe
+TomasuLLM drafts future actions, runs them in isolated copy-          to act on. A call whose read set or effects cannot be captured
+on-write sandboxes, traces their dependencies and effects,            offers no operands to classify and stays on the serial path as
+and commits results in trajectory order only after validation         a speculation barrier.
+against committed state. The main agent remains the sole                 The design takes its shape from Tomasulo’s algorithm:
+authority: speculative work can be discarded, but nothing             issue in order, execute as soon as operands are ready, and
+it publishes can diverge from what serial execution would             commit in order so that visible state is never speculative.
+produce.                                                              The two operand classes map to the two a core already
+   The central mechanism is an operand split. We adopt the            distinguishes: a workspace file version plays a role anal-
+term operand by analogy with out-of-order processors; the             ogous to a renamed register—bound at read and squashed
+entities tracked are file versions and process-state records,         if stale at commit, with the COW overlay serving as the
+not register values or memory addresses. Every operand                private copy rather than a hardware register pool; a loaded-
+TomasuLLM can identify falls into exactly two classes: a              version record plays a role analogous to an operand not yet
+                                                                  3
+                                                                                                                             Yu et al.
+
+produced, so restart→test is a true dependence analo-                 depends on what the agent has read), service-restart actions,
+gous to store→load. The analogy stops at content: an out-of-          checkpoints, and final submissions.
+order core speculates on control flow over a fixed instruction
+stream, whereas the Action Drafter generates an action’s              3.2   The Operand Rule and Scheduling
+content, so a misprediction can be an action that never occurs        Two one-version policies fail in opposite directions. Treating
+and commit validation must check the action itself.                   every operand as ready runs a test before the edit and restart
+   Figure 3 shows the runtime. The main-agent loop (top)              it was meant to check, so the validator rejects it and its exe-
+produces a canonical action 𝑎𝑖+1 , which enters the runtime           cution time is paid again serially. Invalidating every pending
+at Issue. In parallel, the Action Drafter proposes a candidate        test on any file write collapses the speculation window in
+from committed history; the Observation Drafter predicts its          exactly the edit–test loops that hold the most latency. The
+result 𝑜ˆ𝑖 so the next draft can start without waiting. Inside        operand rule sits between them: a tool call may run ahead
+the runtime, the Run-Ahead Controller admits or holds each            exactly when every operand it reads already exists, and must
+candidate, Fork creates a private copy-on-write overlay, and          wait exactly on the youngest producer of one that does not.
+Execute runs the tool. Validate checks the Trace IR record:              A candidate executes immediately when all operands are
+a mismatch triggers Squash; a pass advances the commit                ready. If it names an in-flight operand, the controller still
+frontier and returns the validated observation to the main-           forks and prepares it, because building an overlay depends
+agent loop through the observation queue.                             on the drafted tool action and its parent lineage rather than
+   A call issues non-speculatively when it is the canonical           on the observation the tool will return. Only execution waits.
+action decoded by the main-agent LLM, or speculatively                A chained candidate follows the same rule applied to its spec-
+when it is a candidate drafted ahead of the frontier. The             ulative parent: it forks from the parent and runs at once when
+runtime sits below an unchanged harness, between the point            the parent writes nothing it reads, and otherwise forks only
+where a call is parsed and the point where its observation            after the parent’s execution finishes. When ready candidates
+is appended (Section 4); the policy, prompts, tool schemas,           outnumber execution slots, dispatch-order weights rank long
+and decoding are unchanged. A tool wrapper, the per-tool              tests above short tests and above reads; the weights change
+code that executes one call and formats the observation the           throughput, never what commits (Appendix A.7). The out-
+model sees, exposes the dependency and effect evidence that           of-order execution window is therefore the set of candidates
+validation needs.                                                     whose operands are all ready: within this window, execution
+                                                                      order is determined by dispatch weights rather than issue
+3.1   Drafting Pipeline and Speculation Barriers                      order. A candidate held on an in-flight operand re-enters the
+TomasuLLM’s pipeline has two prediction steps. The Action             window only when its producer commits, so the operand
+Drafter proposes a concrete next tool action from the current         rule simultaneously enables out-of-order execution for ready
+or predicted history. As soon as that candidate is issued,            candidates and enforces ordering for dependent ones.
+and without waiting for it to return, the Observation Drafter            The Run-Ahead Controller uses source-limited scheduling:
+predicts the model-visible observation it will produce, and           every input about a future action must name an online
+that predicted observation becomes the parent context for             source—the current execution history, tool schemas, and
+the next Action Drafter call.                                         drafter outputs—rather than a static model of the task’s fu-
+    Not waiting is the point: a chain can be drafted while its        ture trajectory. Because commit validation alone decides
+first link is still executing, which is what makes cross-turn         publication, a bad scheduling choice can waste an overlay
+slack reachable at all. The controller repeats the draft-and-         or miss an opportunity but never publish a wrong result.
+predict step up to chain depth 𝐾 or until the candidate budget        Section 4 lists the online sources and Table 5 states what
+is full. Live candidates occupy the candidate buffer: a slot is       each one costs when it is wrong.
+taken when a candidate issues and released when it commits               Figure 4 traces twelve consecutive actions from the SWE-
+or is discarded, so the candidate budget is the number of             Marathon slack-clone task and introduces the three cases
+slots.                                                                used throughout this section: a stale rejection, a held-then-
+    The prediction is never evidence for the commit decision:         executed candidate, and in-order commit. The stale candidate
+𝑜ˆ𝑖 lets a candidate keep reasoning ahead, but the candidate          runs early and loses because a file-version record changes
+commits only after sandbox execution produces a real 𝑜˜𝑖 and          before the frontier reaches it. The held tests fork and pre-
+the validator accepts its Trace IR record (Section 3.6). A call       pare early, then execute only after the service-restart action
+whose wrapper cannot define a deterministic observation,              publishes the loaded-version record they observe. The com-
+whose effects are irreversible, or whose dependencies cannot          mit marks remain in main-agent order even when execution
+be traced conservatively offers no operands to classify and           finishes out of order.
+is therefore a speculation barrier that runs serially. Classes           Figure 5 uses the running trace to show the dependence
+that act as barriers include drafted edits (whose content             problem. In the figure, file@𝑘 names the 𝑘th committed
+                                                                  4
+TomasuLLM: Out-of-Order Speculative Execution for LLM Agents
+
+  (a) Same twelve actions, less time waiting                                                                                                                                    91.4 s to 52.9 s   1.73 × speedup
+                                          c113                   c114                    c115–c120           c121         c122                     c123                               c124
+                   Serial Pi                                                                                                                                                                             91.4 s
+                                                                                        c121–c124: expanded in (b)                                            38.5 s saved (42.1%)
+                TomasuLLM
+                                                                                                                                       52.9 s
+                            0                                   20                                          40                                   60                                 80                  Time (s)
+       Main decode                        Execute or wait                                Draft                   Fork                  Held (in-flight)                       In-order commit
+
+  (b) Prepare early, execute when ready, commit in order                                                                                                                             Expanded time scale: 16–54 s
+                         Main                                 decode
+  c121                                                                                 re-run
+                         Tool draft         file@1                                                      1    stale file-version record: file@1 ≠ file@2
+  Syntax check
+                                                 canonical arrives
+                         Main                                                                           decode
+  c122
+                         Tool                                                                                                    restart                  2    Release both tests
+  Restart
+                         Main                                                                                                                                    decode
+  c123                                                                                                           held (in-flight)
+                         Tool                        draft                      fork                                                                                      execute
+  Test A
+                         Main                                                                                                                                   3   Commit in order
+  c124                                                                                                              held (in-flight)
+                         Tool                                draft                       fork                                                                             execute
+  Test B
+
+                                              20                       25                          30                      35                   40                     45                    50         Time (s)
+
+
+Figure 4. Walkthrough trace for twelve slack-clone actions. (a) Serial vs. run-ahead timing; (b) c121–c124 expanded, showing
+stale-file rejection, waiting on c122’s loaded-version record, and in-order commit.
+                     (a) Workspace file vs. running process                                                          speculative candidates. Panel (b1) shows the ready-operand
+                                        stale loaded-                 restart reloads
+                                       version record                                                                case: C1 reads an existing file version and C2 chains from it,
+ Workspace                                                                         → ready
+                     file@1       edit    file@2      edit            file@3       operand                           but the committed edit changes the version, so 𝑉dep rejects
+       file
+                                                                                                                     C1 and C2 is squashed. Panel (b2) shows the in-flight case:
+    Running           loads                  loads                     loads            → in-flight
+process sees         file@1                 file@1                    file@3             operand                     C3 and C4 are tests that fork early but are held until the
+                                                                                                                     restart commits.
+                 (b1) Ready operand: stale file-version rejection
+   C1 read         read         𝑉dep         file@1          discard                     serial
+    (ready)      file@1         check       ≠ file@2         overlay                    re-exec.
+                                      causes mismatch
+     C2 edit   edit                                                              squash
+  (from C1) from C1
+    main-agent                    committed                    ...                                                   3.3        Ready Operands: Workspace Files
+         order                       edit
+
+                    (b2) In-flight operand: hold then execute                                                        A workspace file exists when a candidate is drafted, so Toma-
+                                                                                                                     suLLM copies its content into the candidate’s overlay and
+    main-agent              committed                                 restart                                        lets the call execute early. The read in our trace is drafted
+         order                 edit                                  commit
+                                                                     operand                                         while the preceding action is still running, and it runs at
+                                                                      ready
+     C3 test                                                                                                         once. A copied file can still go stale if the main agent’s edit
+                  Fork          Prep                 held                         Execute          1
+  (in-flight)                                                                                                        overwrites it before the candidate reaches the frontier. Toma-
+     C4 test                    Prep
+                                                                                                                     suLLM therefore records the version of every file an exe-
+  (in-flight)     Fork                               held                         Execute          2
+                                                                                                                     cution read (Section 4) and rechecks those versions against
+                                                                            commit in order                          committed state at commit. A mismatch discards the overlay
+                                                                                          Time                       and sends the call to serial re-execution, as for candidate C1
+                                                                                                                     in Figure 5(b1) and, in Figure 4, for the syntax check c121,
+Figure 5. Ready and in-flight operands. (a) Workspace files                                                          whose copy of src/logic.js the committed edit replaces
+track edits; the running process follows its loaded-version                                                          before the frontier reaches it. A ready operand never forces
+record. (b1) A ready read runs early; a committed edit triggers                                                      a wait; the cost of being wrong is one discarded overlay and
+𝑉dep mismatch and discards the overlay. (b2) An in-flight                                                            one serial re-execution. Reads and syntax checks are handled
+dependent forks early but is held until the restart commits.                                                         this way, as is a canonical edit the main agent has actually
+                                                                                                                     issued, which executes in an overlay like any other call. (A
+version of one workspace file, the lower track shows the                                                             drafted edit, by contrast, is a speculation barrier because its
+running process’s loaded-version record, and C1–C4 denote                                                            content is invented; see Section 3.1.)
+                                                                                                             5
+                                                                                                                                    Yu et al.
+
+3.4   In-Flight Operands: Producer Outputs                               wants, is what it read still current, does its observation canon-
+An operand is in flight when an older action has yet to pro-             icalize under the wrapper’s rule, and do the effects it would
+duce it and that action cannot run speculatively. A coding               publish still apply. These are the four links of a tool call’s
+agent has two producer classes, producing at different levels,           causal chain—action, dependencies, observation, effects—and
+and only one of them leaves an operand in flight. An edit                each can diverge from what serial execution would produce.
+writes content that depends on what the agent has read,                  The Trace IR record a sandboxed execution leaves behind an-
+so a drafted edit is invented text and is never dispatched;              swers all four. Appendix A.5 maps each field to its check and
+what it produces is a new file version, which every younger              shows the record one measured call left behind in Figure 11.
+call still consumes as a ready operand, present at some ver-             A predicted observation appears nowhere in the record.
+sion, copied, and rechecked at commit. A service-restart                    A read set cannot be declared, because a bash command
+action produces the other level: a COW overlay can hold file             hides what it reads inside an opaque process, so it must be
+changes, but a later test observes the shared process only               traced conservatively enough that no dependency is missed.
+after it reloads committed code, and until that reload the               TomasuLLM embeds Riker [7] inside each E2B sandbox over-
+loaded-version record the test needs exists nowhere to be                lay, inheriting its conservative syscall-tracing guarantee: ev-
+copied. Only this second level forces a wait. The second test,           ery file read, write, and absence check the sandboxed process
+drafted after the edit and before the restart, is therefore held         tree performs is recorded, and any access that falls outside
+until the service-restart action commits.                                the traced tree makes the call a speculation barrier (Appen-
+   Nothing about a held test’s execution moves early; what               dix A.3). Section 4 describes how each Trace IR field is cap-
+moves is the decision and the overlay fork, which a serial run-          tured. Deferrable effects are the one addition, following hS,
+time performs only after the producer commits. For each con-             a speculative executor for shell scripts [17].
+tacted process, TomasuLLM adds its loaded-version record                    Commit is the only point where speculative work becomes
+to the test read set (Section 4); a test binds to it only when its       visible. TomasuLLM’s validator advances the commit fron-
+own arguments declare it runs against the shared process,                tier—the validated action prefix introduced in Section 1—
+with the most recent preceding restart as producer.                      through the longest run of consecutive actions whose records
+                                                                         validate in trajectory order. For candidate 𝑖, reusing a sand-
+3.5   Isolated Execution                                                 boxed tool result requires
+Each candidate executes inside a private copy-on-write over-                        𝑉reuse (𝑖) = 𝑉act ∧ 𝑉dep ∧ 𝑉record ∧ 𝑉effect,
+lay forked from the committed state or, for a chained can-
+didate, from its speculative parent. Writes stay inside the              one predicate per link in the causal chain. The four checks
+overlay until commit; effects that cannot be deferred, such              rest on the same determinism assumption as Riker: a tool’s
+as network sends, are blocked before execution (Section 4).              observation and effects are a function of what it read, pro-
+The overlay is the unit of both isolation and recovery: a                vided the read set is traced conservatively, so a record whose
+failed validation discards the overlay and its contents, so no           action, reads, observation, and effects all validate is one the
+speculative state leaks. Sibling candidates cannot conflict:             tool would reproduce if run from committed state now.
+each writes only inside its own overlay, and a drafted edit
+is never dispatched, so the only writes that cross candidates              𝑉act : Action identity. Checks that the canonical action
+come from an edit the main agent has already issued, which               equals the main agent’s next action at the frontier.
+commit in order.
+                                                                            𝑉dep : Dependency freshness. Rechecks recorded reads
+   TomasuLLM applies precise-state discipline [23] at obser-
+                                                                         and absences against committed file versions and each loaded-
+vation boundaries, but the goal is correctness of the task
+                                                                         version record. A recorded read is meaningful only relative
+state rather than replaying a baseline trajectory. Response
+                                                                         to the parent state the candidate forked from, so 𝑉dep first
+reuse is reuse, not prediction: the Action Drafter never substi-
+                                                                         checks that recorded lineage against the frontier and rejects
+tutes for main-agent decoding, and response text is kept only
+                                                                         a candidate forked from a superseded or squashed parent be-
+when the same main-agent checkpoint has already produced
+                                                                         fore comparing any digest. In the walkthrough, 𝑉dep catches
+it under a replayable decoding state and the corresponding
+                                                                         c121’s stale read of src/logic.js and the call re-executes
+action and tool-result records validate at the frontier.
+                                                                         serially.
+3.6   Commit Validation                                                    𝑉record : Observation integrity. Checks that the sandbox
+When the read of our trace finishes inside its overlay, the              observation carries the content and digest required by the
+main agent has not yet asked for it. The validator will later            wrapper’s canonicalization rule. The wrapper strips non-
+have to answer four questions without executing the tool                 deterministic fields so the observation is a deterministic
+again: did the candidate run the action the main agent now               function of what the tool read.
+                                                                     6
+TomasuLLM: Out-of-Order Speculative Execution for LLM Agents
+
+  𝑉effect : Effect safety. Checks that the recorded effect deltas       4   Implementation
+can still be promoted or replayed (Appendix A.4) and that               The TomasuLLM prototype comprises approximately 11,200
+their post-state digests still hold.                                    lines of TypeScript across the Run-Ahead Controller, Pi in-
+   Completeness. The four checks cover the complete causal              tegration, E2B overlay management, traced tools, canoni-
+chain: 𝑉act ensures the same input, 𝑉dep the same precondi-             calization, and Trace IR validation. It is implemented on Pi
+tions, 𝑉record the same wrapper-canonical output, 𝑉effect the           v0.84.2 [10], an open-source coding-agent harness. Setting
+same captured side effects. Together, the speculative execu-            chain depth to zero yields Serial Pi, the base agent of Fig-
+tion is indistinguishable from serial execution within the              ure 1(a), with the same main-agent configuration and tools
+model-visible wrapper scope. Appendix A.5 gives the induc-              but no speculative run-ahead; Serial Pi is the serial baseline
+tive argument: the base case 𝑛=0 is trivial, and each candidate         throughout Section 5.
+passing 𝑉reuse extends the validated action prefix by one step.
+                                                                           Harness integration. The two interposition points of
+   Commit then takes one of two paths. When the candidate’s
+                                                                        Section 3 sit at Pi’s tool-execution boundary: the dispatch
+overlay descends directly from the frontier, the overlay it-
+                                                                        side sees a parsed action and matches it against the candi-
+self becomes committed state; otherwise the recorded effect
+                                                                        date buffer, launches a candidate, or takes the serial path; the
+deltas are replayed onto committed state (Appendix A.4).
+                                                                        observation side sees the tool result before it is appended to
+3.7   Prediction Consistency and Squash                                 the model context and runs commit validation there, return-
+                                                                        ing either a validated observation or a serial re-execution
+A separate predicate, 𝑉pred (𝑖) = [ 𝑜ˆ𝑖 = 𝑜˜𝑖 ], decides only           result. Both sides speak a small action/observation record
+whether speculative work that consumed the predicted ob-                (Appendix A.2), so porting TomasuLLM to another harness
+servation 𝑜ˆ𝑖 stays eligible. It is not part of 𝑉reuse (𝑖): after       needs a new adapter and compatible tool wrappers, not a
+𝑉reuse (𝑖) succeeds, candidate 𝑖 can commit on its own real ex-         new protocol.
+ecution even when 𝑜ˆ𝑖 ≠ 𝑜˜𝑖 ; the mismatch squashes only the
+descendants drafted from 𝑜ˆ𝑖 . It never exempts a descendant               Overlays and process loads. E2B 2.39.1 implements sand-
+from that descendant’s own checks.                                      box cloning, promotion, release, and retry handling [9]. Each
+   A candidate chain carries two dependences: the younger               task runs in one committed root sandbox instrumented with
+runs in the older’s overlay, and it was drafted on the older’s          Riker. E2B snapshots implement COW overlays, taken from
+predicted observation. At the frontier, a passing candidate             the committed parent or, for a chained candidate, from the
+publishes effect deltas and advances; a failing candidate is            speculative parent, together with a private copy of any local
+discarded and re-executed serially; and a 𝑉pred mismatch after          state the call would mutate. A read-only call forks in about
+𝑉reuse succeeds commits the current candidate but squashes              0.08 s and a test that needs a private data copy in 3–5.5 s;
+descendants drafted from the wrong prediction.                          Table 2 reports the primitive measurements. The tool runs
+                                                                        inside the overlay and leaves its Trace IR there.
+3.8   Run-Ahead Bounds
+                                                                           The restart wrapper implements service-restart actions.
+The admission rule follows the pipeline of Figure 3. The                The server process under test is a shared process in the
+controller chooses only among drafted tool actions emitted              root sandbox; the wrapper reloads it from the committed
+online, admits a candidate only when its tool class and re-             workspace, waits for its readiness probe, and records the
+sources permit speculation, forks it at once and holds it only          loaded-version record. Riker’s tracing stops at the wrapper’s
+on an in-flight operand, and draws the next draft from a pre-           process tree, so the shared process is covered by this record
+dicted observation produced concurrently with execution.                rather than traced into. A candidate may depend on the
+Nothing on that path settles correctness: 𝑉reuse and 𝑉pred are          shared process only through that record; a call that cannot
+both evaluated at the frontier, so the main agent may later             prove it leaves the process’s in-memory state unchanged is a
+emit a different canonical action, in which case the candi-             speculation barrier. Appendix A.6 gives the journal evidence
+date fails 𝑉act and is discarded. This is the point at which the        for hold and release events.
+runtime enforces that scheduling uses no oracle trajectory.
+   Run-ahead is bounded on three coupled axes. Width—the                   Capturing Trace IR.. TomasuLLM runs Riker [7] inside
+candidate budget, forks in progress, and execution slots—is             each overlay. Transparent wrappers derive dependencies
+an allocation; depth is bounded by 𝐾 at draft time and by               from call arguments and state digests; an opaque command
+the first failed predicted observation at commit time; and              runs under rkr, and TomasuLLM lowers the file events Riker
+the structural bound, the operand rule and the speculation              records into the read, absence, write, and effect sets of that
+barriers, acts on the other two: the distance from the frontier         call’s Trace IR record (Appendix A.3). Coverage is the local
+to the next producer, not 𝐾, sets how much of a chain can               process tree Riker traces, ordinary fork and exec children
+run. Section 5.4 reports the resulting dependence roofline.             included. A command whose dependencies or effects the
+                                                                    7
+                                                                                                                               Yu et al.
+
+record cannot prove complete never reuses a result (Appen-             gives the implementation details and Appendix A.8 gives
+dix A.1). Durable journals record each validation predicate            full drafter settings.
+and whether a result was promoted, replayed, rejected, or
+serially re-executed; these records drive the validation audit         5.1   End-to-End Latency
+in Section 5.                                                          We evaluate TomasuLLM on 18 SWE-Marathon tasks that
+                                                                       fit the CPU-only sandbox, covering 301–7,677 recorded tool
+  Commit, promotion, and replay. Appendix A.4 gives                    actions and excluding the benchmark’s two GPU-dependent
+the promotion, replay, and squash paths of Section 3.6 at              tasks. Eleven complete under both TomasuLLM and Serial Pi;
+implementation level.                                                  on the seven timeout-capped tasks, the 6.0 h entry is the E2B
+                                                                       cap rather than a completion time. Rather than requiring
+   Drafters and runtime settings. Serial Pi and the Toma-              task completion, we anchor on the number of committed tool
+suLLM main agent use the same Qwen3.8-27B checkpoint,                  results and report a matched-progress ratio: 6.0 h divided by
+prompt, tool schema, tool wrappers, decoding configura-                the time a configuration takes to commit as many tool results
+tion, and completion rule. The Action Drafter is Qwen3-8B              as Serial Pi has committed at the cap. To cover shorter tool
+with a LoRA adapter fine-tuned on SWE-Marathon tool-call               calls, we also evaluate 100 SWE-bench Verified tasks [13, 21]
+trajectories; the Observation Drafter uses the off-the-shelf           and 28 Terminal-Bench 2.0 tasks [28], sampled at random
+35B Qwen-AgentWorld checkpoint without adaptation [33].                from its 89 tasks with a fixed seed. Each configuration runs
+The runtime serves both through independently configured               three fresh online executions per task, and we aggregate per-
+OpenAI-compatible endpoints. Appendix A.8 gives the cor-               task medians with the geometric mean to reduce run-to-run
+pus, split, masking procedure, adapter checkpoint, hyperpa-            noise.
+rameters, and drafting latencies.                                          For the real SWE-Marathon wall-clock runs, we compare
+   The prototype uses only the online inputs of Section 3.1.           three configurations while holding the harness, main model,
+The Run-Ahead Controller admits only candidates whose                  sandbox backend, Action Drafter, and workload fixed. Serial
+drafted tool action passes the tool registry’s deferrable-effect       Pi disables TomasuLLM. Prefetch (PASTE) follows the one-
+and traceability checks; a bad draft fails 𝑉act at the frontier        step speculation boundary of PASTE [26] (reimplemented; no
+and costs one discarded overlay. Resource limits appear in             open-source artifact is available): it predicts and pre-executes
+Appendix A.7.                                                          only the next side-effect-free call, using the same Action
+                                                                       Drafter and sandbox as TomasuLLM but disabling observa-
+5   Evaluation                                                         tion prediction, Trace IR evidence, operand-aware run-ahead,
+Our evaluation answers the following research questions:               and selective replay. TomasuLLM adds those mechanisms
+                                                                       with in-order commit. Figure 6 panel (b) sorts tasks by Toma-
+Q1. Can TomasuLLM reduce end-to-end latency over strong                suLLM speedup.
+    baselines, and which workload regimes benefit most?                    Table 6 gives the corresponding SWE-Marathon wall-clock
+    (§5.1)                                                             times. Figure 6 reports the SWE-Marathon aggregate as a
+Q2. Does commit validation preserve task-execution correct-            1.27× mean matched-progress speedup (arithmetic mean
+    ness and task outcomes under speculative execution?                over the 18 tasks); the star marks rows where Serial Pi hits
+    (§5.2)                                                             the E2B cap and TomasuLLM is timed at the same progress
+Q3. Does the speedup come from TomasuLLM’s design rather               point. Across the eleven non-capped entries, TomasuLLM
+    than ordinary concurrent execution or one-step prefetch-           reaches a 1.23× geometric-mean speedup over Serial Pi. On
+    ing? (§5.3)                                                        the seven capped rows, the matched-progress geometric
+Q4. What runtime costs and structural limits bound the                 mean is 1.26×. The per-task speedup ranges from 1.03×
+    speedup, and when does speculation break even? (§5.4)              to 2.07×. The strongest rows are the tool-dominated cases:
+                                                                       Parameter golf reaches 2.07×, Network alignment reaches
+   Experimental environment. Serial Pi and TomasuLLM                   1.78×, Embedding eval reaches 1.51×, and Rust C compiler
+share the configuration of Section 4. The three model en-              reaches 1.47×. Prefetch (PASTE) reaches 1.16× over all 18
+gines run with vLLM in FP8 on two H20 GPUs: the main                   rows; TomasuLLM is faster on every row because it can vali-
+agent and Action Drafter share one card, and the Observa-              date and reuse cross-turn tool executions when the Trace IR
+tion Drafter uses the second. Tool calls run in CPU-only               record still matches committed state.
+E2B sandboxes on a 2× Intel Xeon Gold 6548Y+ server with                   Figure 7 characterizes the three benchmarks on the Serial
+1.34 TiB RAM; all latencies include sandbox setup, teardown,           Pi baseline. Tool executions occupy 0.35 of end-to-end wall
+and main-agent/drafter contention. By default, experiments             clock on SWE-bench Verified and 0.40 on Terminal-Bench 2.0.
+use chain depth six, three live candidates, at most two con-           On SWE-Marathon the share varies by more than an order of
+current overlay forks, and eight execution slots. Section 4            magnitude across tasks (Table 6): from 3.6% on Zstd decoder
+                                                                   8
+TomasuLLM: Out-of-Order Speculative Execution for LLM Agents
+
+
+
+
+                                                                                  Speedup over Serial Pi (×)
+                                                                                                                                                    (b) SWE-Marathon tasks
+                              (a) Three benchmarks                                                               2
+Mean speedup (×)
+
+
+
+
+                                                                                                                                                      PASTE           TomasuLLM
+                   1.5     1.31 ×            1.35 ×         1.27 ×                                             1.5
+                                                                                                                 1
+                    1                                                                                          0.5
+                   0.5                                                                                           0
+                    0
+
+
+
+
+                                                                                                                                 olf
+
+                                                                                                                                n.*
+
+                                                                                                                                 val
+
+                                                                                                                              iler*
+
+                                                                                                                                rch
+
+
+
+
+                                                                                                                                  t*
+
+                                                                                                                                  ne
+                                                                                                                                 P*
+
+                                                                                                                                   *
+
+
+
+                                                                                                                                D*
+                                                                                                                              Vite
+
+                                                                                                                                 st*
+
+
+
+
+                                                                                                                                one
+
+
+
+                                                                                                                                one
+
+
+
+
+                                                                                                                               one
+
+                                                                                                                                                                                             lone
+
+                                                                                                                                                                                                       l
+                                                                                                                                                                                                           der
+                                                                                                                                                                                                  erne
+                                                                                                                             rust
+
+
+
+
+                                                                                                                             Rus
+
+                                                                                                                           e clo
+                                                                                                                           a LS
+                                                                                                                            er g
+
+
+
+                                                                                                                           ng e
+
+
+
+
+                                                                                                                           c ru
+                                                                                                                           alig
+
+
+
+
+                                                                                                                          SIM
+                                                                                                                           yTo
+                                                           SWE-
+
+
+
+
+                                                                                                                                                                                                       deco
+                         SWE-bench          Terminal
+
+
+
+
+                                                                                                                           k cl
+
+
+
+                                                                                                                          el cl
+
+
+
+
+                                                                                                                          n cl
+                                                                                                                       tJS→
+
+
+
+
+                                                                                                                                                                                        S3 c
+                                                                                                                         omp
+
+
+
+
+                                                                                                                                                                                                Wk
+                                                                                                                       K8s
+
+
+
+
+                                                                                                                        y→
+                           Verif.            Bench        Marathon*
+
+
+
+
+                                                                                                                      met
+
+
+
+
+                                                                                                                      abri
+                                                                                                                     →P
+
+
+
+
+                                                                                                                    Strip
+                                                                                                                     eddi
+
+
+
+
+                                                                                                                    t Jav
+
+
+
+                                                                                                                    Slac
+
+
+
+
+                                                                                                                    todo
+                                                                                                                      ork
+
+
+
+
+                                                                                                                    Exc
+                                                                                                                    SM
+
+
+
+
+                                                                                                                                                                                                     Zstd
+                                                                                                                  tCc
+
+
+
+
+                                                                                                                                                                                              VLI
+                                                                                                                   Rub
+                                                                                                                  Nex
+                                                                                                                 Para
+
+
+
+
+                                                                                                                BioF
+                                                                                                                Netw
+
+
+
+
+                                                                                                                JAX
+                                                                                                                Emb
+
+
+
+
+                                                                                                                Mas
+                                                                                                                WA
+                                                                                                                Rus
+                                                                                                               Rus
+Figure 6. End-to-end speedup over Serial Pi. Panel (a) reports the three benchmark means; panel (b) reports per-task SWE-
+Marathon speedup for Prefetch (PASTE) and TomasuLLM. Starred entries report matched-progress time at the 6.0 h E2B cap
+rather than task completion.
+                                        (a) Tool-time fraction of Serial Pi wall clock                                                  scheduler settings fixed; only the Action Drafter changes, re-
+   SWE-bench Ver.                                         0.35                                                                          fine-tuned on DeepSeek V4 Pro trajectories with the recipe of
+   Terminal-Bench                                            0.40                                                                       Appendix A.8, reaching a comparable end-to-end acceptance
+    SWE-Marathon                                   0.24
+                              0              0.2           0.4              0.6                                 0.8           1.0       rate (0.48 versus 0.42). Per-task speedups (Table 7) agree
+                                                                                                                                        with the Qwen configuration within 0.03× on seventeen of
+                                                       (b) Tool time per call                                                           eighteen tasks, both configurations reach the same 1.24×
+         SWE-bench Ver.                                                                                                                 geometric mean over the 18 rows, and the task ranking is
+         Terminal-Bench                                                                                                                 unchanged. The one exception is the most tool-dominated
+          SWE-Marathon
+                                    0.5 s    1s                      10 s                                             100 s             task (Parameter golf, 2.23× versus 2.07× at 74.0% tool time),
+                                                                                                                                        where the attainable gain 1/(1 − 𝑓 ) is most sensitive to run-
+Figure 7. Tool time on the Serial Pi baseline. (a) Share of
+                                                                                                                                        to-run tool-time variance. The speedup therefore tracks each
+end-to-end wall clock spent inside tool executions; the SWE-
+                                                                                                                                        task’s tool-time structure rather than the identity of the tar-
+Marathon bar averages the per-task shares of Table 6. (b)
+                                                                                                                                        get model, and porting TomasuLLM to a new target requires
+Median and interquartile range of tool time per call.
+                                                                                                                                        only re-fine-tuning the Action Drafter on that model’s tra-
+and 4.4% on VLIW kernel to 62.7% on Network alignment                                                                                   jectories.
+and 74.0% on Parameter golf, with a median of 12.0% and a
+mean of 24.3%. Because the main agent performs the same                                                                                 5.2   Correctness and Outcome Preservation
+decoding work under both configurations (Section 5.4), a                                                                                Speculation must preserve two properties: commit-order in-
+task whose Serial Pi run spends a fraction 𝑓 of its wall clock                                                                          tegrity (no observation is published ahead of an older one)
+in tools can gain at most 1/(1 − 𝑓 ) from hiding tool time:                                                                             and observation equivalence (every committed result matches
+1.04× for Zstd decoder, 1.14× for Slack clone, and 3.84×                                                                                what Serial Pi would have produced at the same trajectory
+for Parameter golf. Per-call tool time decides whether an                                                                               position). We audit commit validation on SWE-Marathon,
+individual candidate outlasts its own preparation: the median                                                                           where tasks exercise 301–7,677 tool actions and provide the
+call takes 2.1 s on SWE-bench Verified, 8.5 s on Terminal-                                                                              widest surface for false accepts. We measure outcome preser-
+Bench 2.0, and 12 s on SWE-Marathon, where the upper                                                                                    vation on SWE-bench Verified, where tasks complete under
+quartile reaches 58 s. Accordingly, tasks whose Serial Pi run                                                                           both configurations and provide unambiguous pass/fail ver-
+spends less than 15% of wall clock in tools average 1.07×                                                                               dicts.
+speedup, while tasks above 40% average 1.60×. Across the
+three benchmarks, SWE-bench Verified reaches 1.31× with                                                                                    Commit order. Across the paired SWE-Marathon execu-
+35% tool time, Terminal-Bench 2.0 reaches 1.35× with 40%,                                                                               tions every committed call commits in trajectory order, and
+and SWE-Marathon reaches 1.27× matched progress with                                                                                    no run publishes an observation ahead of an older one.
+24% mean tool time. Median latency is no worse than Serial
+                                                                                                                                           Validation audit. We sample one call in ten across 18
+Pi; Appendix A.9 gives the per-task distribution.
+                                                                                                                                        paired SWE-Marathon executions, yielding 4,010 commit-
+  Generality across target models. The results above use                                                                                validation records: reads and writes pass commit validation
+Qwen3.8-27B as the target model. To test whether the speedup                                                                            at 100%, read-only bash calls at 99%, and tests at 98%; the
+depends on that choice, we repeat the 18 SWE-Marathon runs                                                                              remainder are correctly rejected and re-executed serially. An
+with DeepSeek V4 Pro as the main agent, holding the harness,                                                                            additional 390 barrier records run serially without reuse. No
+tool wrappers, sandbox backend, Observation Drafter, and                                                                                false accepts occur across the full sample.
+                                                                                                                                    9
+                                                                                                                                                   Yu et al.
+
+Table 1. Fault injection. Hidden dependencies deliberately                                  Serial Pi latency, hidden and retained
+introduced into tool wrappers, and the check that rejected
+each candidate.
+                                                                                  0                            0.47                                    1.0
+Injected hidden dependency           Cases   Caught   First failing check
+                                                                                       hidden 0.47: pre-exec 0.30 · reasoning 0.10 · replay 0.07
+Stale file version after committed     4       4             𝑉dep                         remains 0.53: decode 0.19 · serial-path tools 0.34
+edit
+Absence set: failed lookup, later      3       3             𝑉dep                Figure 8. Serial Pi latency normalized to one, split into the
+create
+                                                                                 parts TomasuLLM hides and the parts that stay on the critical
+Directory rename changes path          3       3             𝑉dep
+resolution                                                                       path.
+Shared process state before            3       3      held on producer
+restart                                                                          adds 0.18; removing operand-aware run-ahead adds 0.13; re-
+Wall-clock or randomness in ob-        3       3            𝑉record              moving value speculation adds 0.09. Even value speculation,
+servation                                                                        the smallest contributor, still recovers nearly twice the over-
+Untraced read outside the process      2       2      speculation barrier
+tree
+                                                                                 head it introduces. The four deltas sum to 0.72, more than
+Non-idempotent network send            2       2      speculation barrier        the 0.47 of hidden time, because the mechanisms interact:
+                                                                                 early tool execution creates idle slots that Trace IR replay and
+Total                                 20       20       0 false accepts
+                                                                                 run-ahead then fill. Removing any one mechanism therefore
+   Fault injection. The audit shows no false accept occurred;                    also removes its interactions with the others, so each delta
+it does not show that one would have been caught. Table 1                        over-credits the removed mechanism. The key implication
+closes the gap by injecting hidden dependencies into tool                        is the converse: no single mechanism is redundant—each one
+wrappers and re-running the affected calls speculatively.                        opens room that the others exploit.
+Twenty cases across seven classes all fail before commit—
+ten at 𝑉dep , three at 𝑉record , three held on a producer, and                      Speedup is a predictable function of drafter quality.
+four blocked as speculation barriers. Read with the audit,                       If speculative execution were an artifact of workload coin-
+the 4,010 records place a 95% upper bound of 0.075% on the                       cidence, replacing the drafter with a weaker model should
+false-accept rate.                                                               degrade speedup unpredictably. It does not. A sweep over
+                                                                                 four LoRA checkpoints spanning a 20-percentage-point ac-
+   Outcome preservation. On the 100 SWE-bench Verified                           ceptance range (Appendix A.9) shows that acceptance tracks
+tasks (three runs each), both Serial Pi and TomasuLLM re-                        action accuracy across all variants, and speedup is linear in
+solve a mean of 41.7% (difference 0.0 points, 95% CI [−4.3, +4.3]);              acceptance: each 10-percentage-point increase in acceptance
+Serial Pi alone varies by four tasks across its runs, so spec-                   rate lowers normalized latency by an additional 0.047, with
+ulation stays within run-to-run noise. On SWE-Marathon,                          no sign of saturation. Extrapolating the fit places break-even
+paired hidden-verifier outcomes also match Serial Pi.                            near an acceptance rate of 0.20. This linearity matters for two
+                                                                                 reasons: it confirms that the verification pipeline adds negli-
+5.3     Design Attribution
+                                                                                 gible filtering beyond the drafter’s own prediction error, and
+A natural objection is that the speedup comes from ordi-                         it means that a better drafter translates directly into faster
+nary same-turn concurrency or one-step prefetching rather                        end-to-end performance with no architectural change. 𝑉act
+than from TomasuLLM’s specific design. We rule this out                          is empirically the binding constraint: the Action Drafter’s
+with single-mechanism ablations, a drafter-quality sweep,                        top-1 match is 0.46 and end-to-end acceptance is 0.42, a gap
+and supporting diagnostics, all evaluated on 10 trajectories                     of only 0.04 from the other three checks combined. The Ob-
+(4,311 depth-1 canonical-action labels) reserved from the                        servation Drafter matches 65% of committed observations
+drafter training corpus and never seen during training (Ap-                      with an off-the-shelf model, leaving headroom on both sides.
+pendix A.8); the end-to-end results in §5.1 use the full bench-
+mark independently.
+                                                                                   Supporting diagnostics. Two additional diagnostics cor-
+   Each mechanism is individually necessary. We dis-                             roborate the ablation. First, speculative chains are shallow
+able each of the four mechanisms in isolation and measure                        but effective (Figure 9): 82% of chains commit at least one
+the increase in Serial Pi’s normalized latency (Figure 8). The                   candidate, yet no chain commits more than four. Depth is
+full system hides 0.47 of the baseline: 0.30 from early tool ex-                 not the driver—a single long test whose execution overlaps
+ecution, 0.10 from retained downstream reasoning, and 0.07                       the main agent hides more wall time than several correct
+from Trace IR replay, with 0.05 added by discarded suffixes,                     sub-second reads, which is why early tool execution domi-
+yielding a net normalized latency of 0.58. Removing early                        nates the ablation ranking. Second, chain terminations map
+tool execution alone adds 0.32; removing Trace IR evidence                       onto distinct design components: action mismatch (36%) and
+                                                                            10
+TomasuLLM: Out-of-Order Speculative Execution for LLM Agents
+
+                          Speculative chain commit depth                          about 2.1 seconds of speculative compute for each wall-clock
+            Probability                                                           second removed. Concretely, drafter inference adds 1,480
+                             0.28       0.26
+      0.3
+               0.18                                0.17                           GPU-seconds per task against the main agent’s 1,640, so
+      0.2                                                     0.11
+      0.1                                                                         the speculation GPU budget is 0.9× one Serial Pi session. In
+        0                                                                         a throughput-optimal deployment the drafter GPU budget
+                0             1          2          3          4
+                          Consecutive candidates committed                        could serve roughly one additional session instead; Toma-
+Figure 9. Speculative chain diagnostics. (a) Consecutive can-                     suLLM targets the complementary single-session interactive
+didates committed before first chain termination. (b) First                       regime where the user waits for one task result.
+mismatch cause share. (c) Drafter match rates.                                       The main agent performs identical decoding work under
+                                                                                  both configurations (Appendix A.9), so the removed wall
+   Table 2. Microbenchmark of runtime primitive costs.
+                                                                                  clock comes from tool executions. A misprediction costs one
+Primitive                                                    Elapsed time         overlay; recovery discards it in 0.5–5 s regardless of chain
+Read-only E2B overlay fork                                          0.08 s
+                                                                                  length, so the cost tracks the isolation mechanism rather
+Fork with private data copy                                        3–5.5 s        than misprediction depth.
+Full snapshot creation                                            10–60 s            Appendix A.9 ablates the two-class operand model: both
+Warm reconnect                                                     0.5–3 s        single-version alternatives preserve zero false accepts but
+Trace IR recording                                                 0.1–1 s        raise normalized latency from 0.58 to 0.68 (permissive) and
+Canonical verification                                           < 50 ms          0.85 (conservative), confirming that commit validation sup-
+Dependency checking                                             50 ms–2 s         plies safety while the two-class split supplies profitable reuse.
+Commit, promotion, or recovery                                     0.5–5 s           Figure 10 compares measured speedup with a single unlimited-
+Journal flush                                                    1–50 ms
+                                                                                  sandbox dependence roofline. The roofline keeps the same
+                                                                                  main-agent decoding path and recorded dependence struc-
+observation mismatch (26%) are control and value mispre-
+                                                                                  ture, then removes the sandbox-slot cap. Under that bound,
+dictions of the two drafters; dependency mismatch (17%) is
+                                                                                  SWE-bench Verified, Terminal-Bench 2.0, and SWE-Marathon
+caught by the dependency checker against undeclared en-
+                                                                                  reach 1.54×, 1.67×, and 1.32×, respectively. The measured
+vironment couplings; speculation barriers (14%) are static
+                                                                                  bars reach 85%, 81%, and 96% of those bounds, so the remain-
+tool-registry annotations; timeout accounts for 7%. Notably,
+                                                                                  ing gap is an allocation and runtime-overhead gap rather
+an observation mismatch does not reject the candidate—it
+                                                                                  than a separate response-reuse ceiling. The depth/width
+commits the candidate’s own execution and squashes only
+                                                                                  sweep in Appendix A.9 reports the same allocation effect on
+descendants drafted from the wrong predicted observation
+                                                                                  the SWE-Marathon trace: depth saturates at 𝐾=4, beyond
+(Section 3.7), preserving partial work. Same-turn concur-
+                                                                                  which no additional candidate commits (consistent with the
+rency, which treats each invocation independently, has no
+                                                                                  chain-depth distribution of Figure 9), and width saturates
+mechanism for such partial-chain commit.
+                                                                                  at sixteen slots—twice what our E2B account can actually
+                                                                                  run—because the producer chain must still execute in order.
+5.4    Costs and Limits
+                                                                                     In summary, TomasuLLM trades 0.9× of one Serial Pi ses-
+Table 2 microbenchmarks the runtime primitives. A candi-                          sion’s GPU budget and 1.56× sandbox CPU time for a 1.27–
+date must recoup its preparation cost—overlay fork, trace                         1.35× single-session latency reduction, capturing 81–96% of
+recording, dependency check, and commit (Table 2)—before                          the dependence-limited roofline. Overhead is dominated by
+it saves wall time. Most candidates take the read-only fork                       sandbox management (32%) and recovery (25%), both set by
+path; under that path the preparation overhead typically                          infrastructure constants. The primary path to further gains
+sums to 1–3 s, while a private data copy raises it to 8–12 s.                     is drafter accuracy: each ten-point increase in acceptance
+Sub-second reads rarely break even; long tests clear either                       adds 0.047 of normalized-latency reduction with no sign of
+bound.                                                                            saturation.
+   End-to-end overhead divides into drafter calls (28%), sand-
+box management (32%), validation and tracing (15%), and
+recovery (25%). These costs buy single-session latency rather                     6   Related Work
+than throughput-normalized efficiency: the additional spec-                          Out-of-order and speculative execution. Tomasulo’s
+ulation GPU could instead serve more Serial Pi sessions.                          algorithm [29] and the reorder buffer [23] enable hardware to
+The main agent consumes nearly the same prompt-plus-                              execute instructions out of program order while committing
+completion tokens as Serial Pi (8.3M versus 8.2M per task),                       results in order. Thread-level speculation [24, 25] extends this
+while speculation adds 1.6M drafter tokens, 1,480 drafter                         model to coarser thread granularity, deriving read/write sets
+GPU-seconds, and raises sandbox CPU time from 2,760 to                            from hardware snoops. TomasuLLM transplants the same
+4,310 seconds per task. As a coarse proxy, TomasuLLM spends                       execute-out-of-order, commit-in-order shape to agent tool
+                                                                             11
+                                                                                                                                                          Yu et al.
+
+                                                   1.67 ×   measured
+                                     1.54 ×                 unlimited sandbox
+                                                                                           Thomas Sohmers, Kris Kang, Stephen Maresh, and Jonathan Ross. 2022.
+speedup over Serial Pi
+
+
+
+
+                         1.5                  1.35 ×
+                               1.31 ×                             1.27 ×1.32 ×             A Software-Defined Tensor Streaming Multiprocessor for Large-Scale
+                                                                                           Machine Learning. In Proceedings of the 49th Annual International
+                         1.0                                                               Symposium on Computer Architecture (ISCA). 567–580.
+                                                                                       [2] Huajun Bai, Weiwei Lv, Huichuan Zheng, Youyou Lu, and Jiwu Shu.
+                         0.5
+                                                                                           2026. SPORK: Self-Speculative Forking to Accelerate Agentic LLM
+                                                                                           Inference. arXiv preprint arXiv:2607.03333 (2026). https://arxiv.org/
+                          0
+                               SWE-bench       Terminal-       SWE-Marathon*               abs/2607.03333
+                                Verified       Bench 2.0
+                                                                                       [3] Cerebras Systems. 2026. Cerebras Inference: Frontier Models at Over
+Figure 10. Measured speedup and the unlimited-sandbox                                      2,000 Tokens per Second on Wafer-Scale Hardware. https://www.
+                                                                                           cerebras.ai/inference. Accessed September 2026.
+dependence roofline over Serial Pi.
+                                                                                       [4] Edward Y. Chang and Longling Geng. 2025. SagaLLM: Context Man-
+calls, replacing register/cache tracking with syscall-level file-                          agement, Validation, and Transaction Guarantees for Multi-Agent
+                                                                                           LLM Planning. Proceedings of the VLDB Endowment 18, 12 (2025),
+version evidence and hardware rollback with COW-sandbox                                    4874–4886. doi:10.14778/3750601.3750611
+discard.                                                                               [5] Charlie Chen, Sebastian Borgeaud, Geoffrey Irving, Jean-Baptiste
+                                                                                           Lespiau, Laurent Sifre, and John Jumper. 2023. Accelerating Large
+   Speculative drafting in agent systems. Speculative de-                                  Language Model Decoding with Speculative Sampling. arXiv preprint
+coding [5, 16] drafts tokens with a smaller model; Toma-                                   arXiv:2302.01318 (2023). https://arxiv.org/abs/2302.01318
+suLLM lifts the idea to the action level. SPORK [2], Dual-                             [6] Hao Mark Chen, Jinnan Guo, Wayne Luk, and Hongxiang Fan. 2026.
+Spec [32], AOSpec [6], and Speculative Actions [31] treat the                              AOSpec: Action and Observation Co-Speculation for Low-Latency
+tool call as the atomic unit of speculation: a mispredicted                                Agent Serving. arXiv preprint arXiv:2608.00881 (2026). https://arxiv.
+                                                                                           org/abs/2608.00881
+call discards all downstream work. TomasuLLM differs in                                [7] Charlie Curtsinger and Daniel W. Barowy. 2022. Riker: Always-Correct
+tracking per-file version evidence so that only calls whose                                and Fast Incremental Builds from Simple Specifications. In Proceedings
+operands actually changed require re-execution (Section 5.1                                of the 2022 USENIX Annual Technical Conference. USENIX Association,
+compares against PASTE’s prefetch-only baseline [26]).                                     885–898. https://www.usenix.org/conference/atc22/presentation/
+                                                                                           curtsinger
+  Transactional and parallel agent execution. Atomix [20],                             [8] Rishi Desai, Jesse Hu, Joan Cabezas, Neel Harsola, Pratyush Shukla,
+SagaLLM [4], and agentic-transaction proposals [27] apply                                  Roey Ben Chaim, Adnan El Assadi, Omkaar Mukund Kamath, Fenil
+database-style transactions to agent tool calls for reliability.                           Faldu, Prannay Hebbar, Jiankai Sun, Yiyuan Li, Pramod Srinivasan,
+                                                                                           Ishan Gupta, Christopher Settles, Daniel Wang, Derek Chen, Pranav
+TomasuLLM addresses a different axis—latency rather than                                   Raja, Albert Liu, Marek Šuppa, Nevasini Sasikumar, Luyang Kong, Erik
+fault tolerance—using optimistic concurrency control [11, 15]                              Quintanilla, Xiangyi Li, Ivan Bercovich, and Steven Dillmann. 2026.
+over a transaction body discovered incrementally. hS [17]                                  SWE-Marathon: Can Agents Autonomously Complete Ultra-Long-
+and LLMCompiler [14] parallelize calls when dependencies                                   Horizon Software Work? https://arxiv.org/abs/2606.07682. https:
+are known statically; TomasuLLM dispatches calls whose in-                                 //arxiv.org/abs/2606.07682 Benchmark and evaluation code available
+                                                                                           at https://github.com/abundant-ai/swe-marathon.
+dependence is unknown and resolves correctness at commit                               [9] E2B. 2026. Sandbox Snapshots. https://docs.e2b.dev/sandbox/
+through runtime evidence.                                                                  snapshots. Accessed September 2026.
+                                                                                      [10] Earendil Works. 2025. Pi: An Open-Source Coding Agent Har-
+7                        Conclusion                                                        ness. https://github.com/earendil-works/pi. Open-source TypeScript
+                                                                                           monorepo; npm package @earendil-works/pi-coding-agent.
+TomasuLLM applies speculative out-of-order issue with in-                             [11] Maurice Herlihy and J. Eliot B. Moss. 1993. Transactional Memory:
+order commit to agent tool execution, turning cross-turn                                   Architectural Support for Lock-Free Data Structures. In Proceedings
+observation stalls into overlap that same-turn parallel dis-                               of the 20th Annual International Symposium on Computer Architecture
+patch cannot reach. COW overlays, Trace IR tracking, and                                   (ISCA). 289–300.
+validated-prefix commit ensure that no speculative result                             [12] Jiabao Ji, Yujian Liu, Li An, Rohit Jain, Gungor Polatkan, Siyu Zhu, and
+                                                                                           Shiyu Chang. 2026. Speculate While You Reason: Teaching Agents
+becomes task-visible without justification from committed                                  to Predict Their Next Tool Call via Joint Agent-Speculator RL. arXiv
+state. On SWE-bench Verified, Terminal-Bench 2.0, and SWE-                                 preprint arXiv:2607.25816 (2026). https://arxiv.org/abs/2607.25816
+Marathon, TomasuLLM achieves 1.27–1.35× speedups with                                 [13] Carlos E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin
+zero false accepts across 4,010 audited records. As tool la-                               Pei, Ofir Press, and Karthik Narasimhan. 2024. SWE-bench: Can
+tency increasingly dominates agent wall time, the boundary                                 Language Models Resolve Real-World GitHub Issues? arXiv preprint
+                                                                                           arXiv:2310.06770 (2024). https://arxiv.org/abs/2310.06770
+between speculative prediction and validated commit will                              [14] Sehoon Kim, Suhong Moon, Ryan Tabrizi, Nicholas Lee, Michael W.
+become a key design axis for agent runtimes.                                               Mahoney, Kurt Keutzer, and Amir Gholami. 2024. An LLM Compiler
+                                                                                           for Parallel Function Calling. In Proceedings of the 41st International
+References                                                                                 Conference on Machine Learning. https://arxiv.org/abs/2312.04511
+       [1] Dennis Abts, Garrin Kimmell, Andrew Ling, John Kim, Matt Boyd,             [15] H. T. Kung and John T. Robinson. 1981. On Optimistic Methods for
+           Andrew Bitar, Sahil Parmar, Ibrahim Ahmed, Roberto DiCecco, David               Concurrency Control. ACM Transactions on Database Systems 6, 2
+           Han, John Thompson, Michael Bye, Jennifer Hwang, Jeremy Fow-                    (1981), 213–226.
+           ers, Peter Lillian, Ashwin Murthy, Elyas Mehtabuddin, Chetan Tekur,
+
+                                                                                 12
+TomasuLLM: Out-of-Order Speculative Execution for LLM Agents
+
+[16] Yaniv Leviathan, Matan Kalman, and Yossi Matias. 2023. Fast Inference          [32] Shuzhang Zhong, Baotong Lu, Qi Chen, Chuanjie Liu, Fan Yang, and
+     from Transformers via Speculative Decoding. In Proceedings of the 40th              Meng Li. 2026. DualSpec: Accelerating Deep Research Agents via Dual-
+     International Conference on Machine Learning (Proceedings of Machine                Process Action Speculation. arXiv preprint arXiv:2603.07416 (2026).
+     Learning Research, Vol. 202). 19274–19286. https://proceedings.mlr.                 https://arxiv.org/abs/2603.07416
+     press/v202/leviathan23a.html                                                   [33] Yuxin Zuo, Zikai Xiao, Li Sheng, Fei Huang, Jianhong Tu, Yuxuan Liu,
+[17] Georgios Liargkovas, Di Jin, Tianyu (Ezri) Zhu, Dan Liu, A. Bolun                   Tianyi Tang, Xiaomeng Hu, Yang Su, Qingfeng Lan, Yantao Liu, Qin
+     Thompson, Anirudh Narsipur, Seong-Heon Jung, Siddhartha Prasad,                     Zhu, Yinger Zhang, Bowen Yu, Haiquan Zhao, Haiyang Xu, Jianxin
+     Diomidis Spinellis, Michael Greenberg, Konstantinos Kallas, and Nikos               Yang, Jiayang Cheng, Junyang Wang, Lianghao Deng, Mingfeng Xue,
+     Vasilakis. 2026. hS: Speculative Script Reordering at Subprocess                    Tianyi Bai, Yang Fan, Yubo Ma, Yucheng Li, Zeyu Cui, Zhihai Wang,
+     Granularity. In 20th USENIX Symposium on Operating Systems De-                      Zhihui Xie, Zhuorui Ye, An Yang, Dayiheng Liu, Jingren Zhou, and
+     sign and Implementation. USENIX Association, Seattle, WA, 665–681.                  Ning Ding. 2026. Qwen-AgentWorld: Language World Models for
+     https://www.usenix.org/conference/osdi26/presentation/liargkovas                    General Agents. arXiv preprint arXiv:2606.24597 (2026). https://arxiv.
+[18] Mikko H. Lipasti and John Paul Shen. 1996. Exceeding the Dataflow                   org/abs/2606.24597
+     Limit via Value Prediction. In Proceedings of the 29th Annual IEEE/ACM
+     International Symposium on Microarchitecture. 226–237. doi:10.1109/
+     MICRO.1996.566464
+[19] Grégoire Mialon, Clémentine Fourrier, Craig Swift, Thomas Wolf,
+     Yann LeCun, and Thomas Scialom. 2023. GAIA: A Benchmark for
+     General AI Assistants. arXiv preprint arXiv:2311.12983 (2023). https:
+     //arxiv.org/abs/2311.12983
+[20] Bardia Mohammadi, Nearchos Potamitis, Lars Klein, Akhil Arora, and
+     Laurent Bindschaedler. 2026. Atomix: Timely, Transactional Tool Use
+     for Reliable Agentic Workflows. arXiv preprint arXiv:2602.14849 (2026).
+     https://arxiv.org/abs/2602.14849
+[21] OpenAI. 2024. Introducing SWE-bench Verified. https://openai.com/
+     index/introducing-swe-bench-verified/.
+[22] Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, Roberta Raileanu, Maria
+     Lomeli, Eric Hambro, Luke Zettlemoyer, Nicola Cancedda, and Thomas
+     Scialom. 2023. Toolformer: Language Models Can Teach Themselves
+     to Use Tools. In Advances in Neural Information Processing Systems.
+     https://arxiv.org/abs/2302.04761
+[23] James E. Smith and Andrew R. Pleszkun. 1988. Implementing Precise
+     Interrupts in Pipelined Processors. IEEE Trans. Comput. 37, 5 (1988),
+     562–573. doi:10.1109/12.4607
+[24] Gurindar S. Sohi, Scott E. Breach, and T. N. Vijaykumar. 1995. Mul-
+     tiscalar Processors. In Proceedings of the 22nd Annual International
+     Symposium on Computer Architecture (ISCA). 414–425.
+[25] J. Gregory Steffan, Christopher B. Colohan, Antonia Zhai, and Todd C.
+     Mowry. 2000. A Scalable Approach to Thread-Level Speculation. In
+     Proceedings of the 27th Annual International Symposium on Computer
+     Architecture (ISCA). 1–12.
+[26] Yifan Sui, Han Zhao, Rui Ma, Zhiyuan He, Hao Wang, Jianxun Li,
+     Kaiqiang Xu, Kai Chen, and Yuqing Yang. 2026. Parallelizing Tool
+     Execution and LLM Generation for Low-Latency Agent Serving. arXiv
+     preprint arXiv:2603.18897 (2026). https://arxiv.org/abs/2603.18897
+[27] Zhaoyan Sun, Xiaoxiao Wang, and Guoliang Li. 2026. Agentic Trans-
+     action: Towards ACID-Compliant Agent Systems. arXiv preprint
+     arXiv:2608.13900 (2026). https://arxiv.org/abs/2608.13900
+[28] The Terminal-Bench Team. 2025. Terminal-Bench 2.0. https://github.
+     com/harbor-framework/terminal-bench-2. Laude Institute and Har-
+     bor Framework.
+[29] Robert M. Tomasulo. 1967. An Efficient Algorithm for Exploiting
+     Multiple Arithmetic Units. IBM Journal of Research and Development
+     11, 1 (1967), 25–33. doi:10.1147/rd.111.0025
+[30] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik
+     Narasimhan, and Yuan Cao. 2023. ReAct: Synergizing Reasoning and
+     Acting in Language Models. In International Conference on Learning
+     Representations. https://openreview.net/forum?id=WE_vluYUL-X
+[31] Naimeng Ye, Arnav Ahuja, Georgios Liargkovas, Yunan Lu, Kostis
+     Kaffes, and Tianyi Peng. 2026. Speculative Actions: A Lossless Frame-
+     work for Faster Agentic Systems. arXiv preprint arXiv:2510.04371
+     (2026). https://arxiv.org/abs/2510.04371
+
+
+
+                                                                               13
+                                                                                                                                                     Yu et al.
+
+Table 3. Implemented tool-wrapper classes and comparators.                                     the candidate tree separately from the action record. The
+Test, compile, search, and general bash commands share the                                     same converter normalizes the 212 offline reference trajec-
+bash wrapper; class-specific projected fields and compara-                                     tories of Section 1. The adapter also records the harness
+tors are implemented through the canonicalization policy                                       event that caused each transition, which lets the runtime
+(Section 3.6).                                                                                 distinguish a candidate dispatch from a committed obser-
+Tool class     Projected fields                                     Comparator                 vation. All downstream components consume ATIF rather
+read           path, existence, content hash, path-absence de-      Exact digest
+                                                                                               than Pi-native structures, including the drafters, tool wrap-
+               pendencies, mtime policy                                                        pers, Trace IR recording, commit validation, recovery, and
+edit/write     target paths, patch/effect digest, written bytes,    Exact digest
+               post-state digest
+                                                                                               evaluation logging.
+test/compile   exit code, failed tests, error types, source loca-   Field-wise exact
+               tions, artifact hashes
+search         query, matched paths, line numbers, content          Canonical set              A.3   Conservative Dependency Tracing
+               hashes, stable ordering policy
+bash           exit code, declared stdout/stderr fields, effects,   Tool-specific              Riker wraps Pi’s bash, read, write, and edit tools so that ex-
+               opaque flag
+opaque/API     none; optional prepare intent only                   Speculation barrier        ecution and tracing share one Linux environment; the sets it
+                                                                                               yields are what commit, replay, and RAW/write-after-write
+A        Tool Observation and Replay Details                                                   (WAW) hazard checks consume. Native read, write, and
+A.1      Tool Wrapper API                                                                      edit expose explicit file dependencies and post-state digests.
+                                                                                               Tests, compilation, search, and general bash commands are
+Tool wrappers implement the correctness-preserving com-                                        treated conservatively and reuse a result only when the
+mit rule (Section 3.6) through a typed API over ATIF records                                   record proves that their dependencies, projected fields, and
+(Section 4): classify the call’s safety class, capture an in-                                  effects are complete. For these opaque commands, the com-
+put snapshot, execute in an overlay, canonicalize observa-                                     mand runs under rkr, and TomasuLLM lowers the file events
+tions, emit Trace IR records, run commit validation, and                                       Riker records—PathRef, MatchContent, MatchMetadata, and
+promote or replay validated effects. The test class canoni-                                    UpdateContent—into the read set 𝑅𝑖 , absence set 𝐴𝑖 , write
+calization, for example, retains exit_code, failed_tests,                                      set 𝑊𝑖 , and effect set 𝐸𝑖 of the Trace IR record, then drops
+error_types, source locations, and artifact hashes. It drops                                   transient accesses to /tmp, process-private paths, and en-
+duration, process identifiers, and absolute temporary paths.                                   tries the wrapper schema declares ignorable. Each read-set
+schema_version pins the canonicalization rules so a future                                     entry carries a concrete sandbox-state digest captured at
+schema change forces a miss rather than a silent mismatch.                                     trace summary—file bytes and mode, directory state, or path-
+Fields not declared as droppable must match exactly after                                      absent—which 𝑉dep recomputes on committed state and com-
+canonicalization; wrapper parse failure, schema-version mis-                                   pares at the frontier. Coverage is the local process tree Riker
+match, or untraceable effects force a miss or speculation                                      traces: ordinary fork and exec children are included, so a
+barrier.                                                                                       shell command and the processes it spawns contribute to
+   Table 3 summarizes the implemented wrapper surface.                                         one dependency set. It does not extend to detached daemons,
+The prototype implements no remote-endpoint wrapper, so                                        the internals of external database services, sandboxed multi-
+unversioned and non-idempotent network calls are specula-                                      process browsers, remote services, or network state. A call
+tion barriers.                                                                                 whose dependencies reach outside that tree is a speculation
+                                                                                               barrier or, when it reads a long-running service, is held on
+A.2      ATIF Records                                                                          that service’s loaded-version record rather than traced into.
+Both adapter operations (Section 4) normalize harness-native                                      Following Riker [7], path dependencies are recorded con-
+records into ATIF, a small action/observation interchange for-                                 servatively. A path passed to an operation such as open,
+mat. The dispatch side runs after Pi parses a model-produced                                   stat, or rename counts as an access whether or not the op-
+action and before the tool executes; the observation side                                      eration succeeded. A failed lookup is recorded in the absence
+runs after the tool returns and before Pi appends the result                                   set 𝐴𝑖 , so that a later committed effect creating that path
+to the model context, and it decides whether dependent spec-                                   invalidates the candidate. Parent directories are tracked be-
+ulative work stays eligible. Pi continues to build prompts,                                    cause a directory update can change which file a child path
+serialize tool schemas, call the model provider, and parse tool                                resolves to. Symbolic-link use records both the link path and
+calls through its own interfaces. An ATIF action contains                                      the target path when either can affect the result. Some inputs
+the tool name, canonical JSON arguments, working direc-                                        fall outside these rules: directory enumeration, environment
+tory, and stable environment; an ATIF observation contains                                     state, process identity, and time or randomness sources. If
+the model-visible result, observation schema version, and                                      one of them can affect a result and cannot be captured, the
+timing metadata. The Run-Ahead Controller tracks overlay                                       call becomes a speculation barrier rather than a record with
+lineage (𝐿𝑖 in the Trace IR record of Appendix A.5) through                                    partial evidence.
+                                                                                          14
+TomasuLLM: Out-of-Order Speculative Execution for LLM Agents
+
+
+                              Trace IR record                       commit check            263-call audit, all 46 shared-process tests bind to the most
+                                                                                            recent restart and the 2 isolated tests bind to none; no other
+              test.run(                                                                     tool class carries a binding. A candidate whose binding is
+               suite=spa-skeleton-regression,                            𝑉act
+       action revision=1,                                             matches the           unresolved forks its overlay, then waits; the runtime journal
+               fixture=fixtures@41,                                    decode
+               mode=shared service ephemeral db)                                            records the hold and the release as separate events, and in the
+                                                                                            traces the release, publication of the loaded-version record,
+               ui/app.js@7,                                                 𝑉dep
+      read set spa-skeleton.spec@1, fixtures@41,                         versions
+                                                                                            and the start of execution share one timestamp.
+               loaded-version record@12                                still current
+
+              status=passed, checks=[route,                              𝑉record            A.7   Scheduling Inputs and Resource Settings
+  observation empty, error, cleanup] + digest
+                                                                      canonicalizes
+                                                                                            Table 5 lists the Run-Ahead Controller’s inputs. Expected
+               writes: none;                                             𝑉effect
+       effects ephemeral db replica                                       still             duration is an exponentially weighted running mean over
+               + postcondition digest                                  promotable           durations already observed for that tool class in the current
+       all four hold, so the observation is returned and the frontier advances              task, initialized from registry defaults so no profiling pass is
+                                                                                            required. The reported runs use chain depth 𝐾 = 6, a budget
+Figure 11. Trace IR record from a measured test execution
+                                                                                            of three live candidates, and at most two forks in progress
+and the commit check each field must pass. Predicates are
+                                                                                            at once; together with the committed sandbox and replay
+defined in Section 3.6.
+                                                                                            overlays this stays within the eight concurrent sandboxes
+A.4    Overlay Promotion and Replay                                                         our E2B account allows. Dispatch-order weights 𝑊 rank
+                                                                                            long tests over fast reads: the reported runs use 30 for long
+The fast commit path is overlay promotion: when the fron-
+                                                                                            tests, 5 for short tests, 3 for checks, and 1 for reads. They
+tier action matches a candidate and the dependency, result,
+                                                                                            are heuristic order-of-magnitude estimates of the latency
+and effect checks pass, TomasuLLM promotes that overlay to
+                                                                                            a hit would hide, not measurements and not a learned pol-
+become the committed sandbox. If the predicted observation
+                                                                                            icy, and low-weight classes can starve when the budget is
+also matches the sandbox observation under the wrapper’s
+                                                                                            full of tests. Selection uses no future trajectory: a candidate
+canonicalization rule (𝑉pred , Section 3.7), descendants that
+                                                                                            enters consideration only after the Action Drafter emits its
+consumed it remain eligible; otherwise only the current re-
+                                                                                            concrete tool action, and the Run-Ahead Controller then
+sult is reused. If promotion is unavailable but a replayable
+                                                                                            applies class, resource, and producer checks. The registry
+Trace IR entry exists for the same canonical frontier action,
+                                                                                            holds one entry per tool class rather than per command—
+TomasuLLM clones a replay overlay, applies the stored ef-
+                                                                                            six in the prototype—and a class with no entry is treated
+fect, and checks the post-state digest; replay is sequential
+                                                                                            as non-speculatable, which costs an opportunity and never
+and rejects on RAW/WAW hazards. Otherwise the call runs
+                                                                                            correctness. Drafting runs one Observation Drafter request
+freshly in the committed sandbox as ordinary execution.
+                                                                                            and one Action Drafter request at a time. A speculatable class
+A.5    Trace IR Schema and Validation                                                       whose content actually depends on unresolved intermediate
+                                                                                            state may still be drafted; if the main agent later emits a
+The record for candidate 𝑖 is                                                               different canonical action, the candidate fails 𝑉act and costs
+         D                                                        E
+                                                       post                                 one discarded overlay.
+    𝜌𝑖 = canon(𝑎ˆ𝑖 ), 𝐿𝑖 , 𝑅𝑖 ,𝑊𝑖 , 𝐴𝑖 , 𝑜˜𝑖 , 𝑑𝑖obs, 𝑑𝑖 , 𝐸𝑖 , 𝜋𝑖 .
+
+Table 4 gives the implementation-level mapping from each
+                                                                                            A.8   Drafter Training and Runtime Settings
+field to its commit check. The table is included here to make
+the record format reproducible without interrupting the                                     Model variables select the deployed checkpoints. In the re-
+design-level presentation in Section 3.6.                                                   ported runs, the main agent runs Qwen3.8-27B. The Action
+                                                                                            Drafter starts from Qwen3-8B and uses checkpoint-256,
+A.6    Process Loads and Holds                                                              the final LoRA adapter. The Observation Drafter uses Qwen-
+A service-restart action (restart) names the process, the                                   AgentWorld-35B-A3B without task-specific adaptation.
+stop signal, the workspace to load, and a readiness path.                                      The action-drafter corpus comes from the SWE-Marathon
+The wrapper stops the shared process, reloads it from the                                   official trajectory release, restricted to trajectories produced
+committed workspace, and polls the readiness path; once the                                 by Claude/Codex harness runs and excluding Qwen/Pi runs.
+process answers, the wrapper reads back the loaded-version                                  After mapping tool calls to Pi canonical actions and discard-
+record and publishes it as part of the restart’s commit. A test                             ing trajectories with more than 30% unmappable steps, 187
+declares in its arguments whether it runs against the shared                                of 212 source trajectories remain. A deterministic trajectory-
+process or in an isolated workspace; only the former binds                                  hash split (seed 20260902, validation fraction 0.05) yields 177
+to the most recent preceding restart. In the representative                                 training trajectories / 51,160 action samples and 10 held-out
+                                                                                       15
+                                                                                                                                                      Yu et al.
+
+                                                        Table 4. Trace IR fields and commit checks.
+Field                    Records                                                                      Commit validation
+canon(𝑎ˆ𝑖 )              Canonical tool name, JSON arguments, working directory,                      Match the next serial action.
+                         and environment.
+𝐿𝑖                       Committed or speculative parent state used to fork the sand-                 Lineage precondition of 𝑉dep : reject a candidate forked
+                         box.                                                                         from a superseded or squashed parent.
+𝑅𝑖                       Read set with versions or content digests.                                   Reject if an older committed effect changes a resource
+                                                                                                      the tool read.
+𝐴𝑖                       Absence set: failed path or resource lookups that affected                   Reject if an older committed effect creates one of those
+                         execution.                                                                   paths or resources.
+𝑊𝑖 , 𝐸𝑖                  Private writes and deferred effect deltas.                                   Publish only captured deltas; no unrelated committed
+                                                                                                      state may change.
+𝑜˜𝑖 , 𝑑𝑖obs              Sandbox observation and observation digest.                                  Validate the recorded observation under the wrapper’s
+                                                                                                      canonicalization rule; compare it with predicted obser-
+                                                                                                      vations only to keep descendants eligible.
+  post
+𝑑𝑖       , 𝜋𝑖            Effect-scoped postcondition digest and promote-or-replay                     Confirm the captured effect scope before promotion or
+                         rule.                                                                        replay; otherwise run the tool serially.
+
+Table 5. Run-ahead scheduling inputs. None is a correctness                                  feed another Action Drafter call, since the prediction is only
+input.                                                                                       compared against the real observation later, at the frontier.
+Input                    Online source                  If wrong                             Chain depth is capped at 6 (maxDraftDepth). Token budgets
+Drafted tool action      Action Drafter output from     Action mismatch at the
+                                                                                             are 8192/4096/2048 for the main agent, Action Drafter, and
+                         an online context built        frontier; discard                    Observation Drafter, respectively. Drafting and preparation
+                         from the committed his-
+                         tory, optionally extended
+                                                                                             latency, measured from selecting an eligible drafter context
+                         by       prediction-eligible                                        to having a concrete candidate ready to execute, is reported
+                         drafted steps
+Expected duration        Exponentially weighted         Suboptimal wait-or-discard
+                                                                                             in Section 5.4. The reported runs are fresh online executions
+                         running mean over that         decision at the frontier only        rather than replays of a stored reference trajectory; Toma-
+                         class within the task
+Speculatable             Tool registry safety class     Call becomes a speculation
+                                                                                             suLLM records the canonical actions the main agent actually
+                         for the drafted tool action    barrier                              emits and validates candidates against them at the commit
+Loaded-version binding   Test arguments; readiness      Loaded-version mismatch;
+                         probe at restart commit        discard and serially re-
+                                                                                             frontier.
+                                                        execute
+                                                                                             A.9   Additional Evaluation Results
+trajectories / 4,311 depth-1 canonical-action labels. The train-                             This appendix expands the Evaluation with detailed SWE-
+ing data contains no trajectory produced by the TomasuLLM                                    Marathon wall-clock rows, out-of-order issue diagnostics,
+runtime.                                                                                     drafter sweeps, main-agent parity, the operand-model abla-
+   To reproduce the lookahead conditional at chain depth 𝑘,                                  tion behind the two-class split of Section 3.3, and the run-
+each training example masks the most recent 𝑘 ∈ {1, . . . , 6}                               ahead allocation sweep behind the roofline of Section 5.4.
+observations. Labels use the same canon(·) action representa-                                   Per-task distribution. Table 6 gives per-task wall clock
+tion as commit validation. LoRA rank is 64, 𝛼 is 128, dropout                                for all 18 SWE-Marathon tasks; read as speedup against Se-
+is 0.05, and adapters are applied to q, k, v, o, up, gate, and                               rial Pi, it has the following shape. Every task is at or above
+down_proj. Training uses AdamW, learning rate 10−4 , co-                                     Serial Pi, and the spread runs from 1.03× to 2.07×. The rank-
+sine schedule with warmup ratio 0.03, global effective batch                                 ing follows the amount of tool time available to hide more
+size 8 (per-device 1 × 4 GPUs × gradient-accumulation 2),                                    than task length: the six tasks whose Serial Pi runs spend
+one epoch, max sequence length 32,768, and bf16 precision.                                   at least 40% of wall clock in tools have a 1.60× geometric-
+Training ran for 42 h on 4× NVIDIA H20 GPUs. The reported                                    mean speedup, while the nine tasks below 15% have a 1.07×
+adapter is the latest completed checkpoint; no validation-                                   geometric mean. The four highest points are Parameter golf
+based early stopping was used.                                                               at 2.07×, Network alignment at 1.78×, Embedding eval at
+   Each Observation Drafter request provides the parent con-                                 1.51×, and Rust C compiler at 1.47×. The four lowest are Zstd
+text, candidate action, tool schema, observation schema ver-                                 decoder at 1.03×, VLIW kernel at 1.03×, S3 clone at 1.06×,
+sion, and environment state digests. Action drafting uses                                    and Mastodon clone at 1.07×.
+topK=2. Observation drafting uses n-sampling with topK=2                                        The seven timeout-capped tasks enter as matched-progress
+and returns the top-scoring observation as the successor                                     ratios and span 1.08× to 1.78×, inside the range of the com-
+drafter context; it does not gate whether that context may                                   pleted tasks rather than above it. The capped metric neither
+                                                                                        16
+TomasuLLM: Out-of-Order Speculative Execution for LLM Agents
+
+Table 6. End-to-end wall-clock latency on the SWE-                                Table 7. Per-task TomasuLLM speedup over Serial Pi under
+Marathon online subset. Cap marks the E2B session limit.                          two target models. Starred rows are matched-progress ratios
+Eq-prog. entries are equal-progress times: the configuration                      at the 6.0 h E2B cap.
+has reached the committed-tool-result count that Serial Pi                        Task                                                                                     Qwen3.8-27B        DeepSeek V4 Pro
+had at the 6.0 h cap, not task completion. Actions counts
+                                                                                  BioFabric rust∗                                                                               1.19 ×             1.16 ×
+recorded tool actions. Tool is the share of Serial Pi wall clock                  Embedding eval                                                                                1.51 ×             1.53 ×
+spent inside tool executions.                                                     Excel clone                                                                                   1.08 ×             1.08 ×
+                                                                                  Network align.∗                                                                               1.78 ×             1.81 ×
+Task                     Serial     PASTE      TomasuLLM Actions     Tool         JAX→PyTorch                                                                                   1.43 ×             1.42 ×
+                                                                                  K8s rust∗                                                                                     1.16 ×             1.14 ×
+BioFabric rust          6.0h cap 5.3h eq-prog. 5.1h eq-prog.   7,677 22.4%        Mastodon clone                                                                                1.07 ×             1.06 ×
+Embedding eval            59m        44.7m         39.0m       1,036 48.5%        NextJS→Vite                                                                                   1.43 ×             1.41 ×
+Excel clone               39m        36.9m         36.0m       4,513 10.9%        Parameter golf                                                                                2.07 ×             2.23 ×
+Network align.          6.0h cap 4.1h eq-prog. 3.4h eq-prog.   3,494 62.7%        Ruby→Rust∗                                                                                    1.08 ×             1.06 ×
+JAX→PyTorch                3.2h       2.5h        133.8m       1,897 43.3%        Rust C compiler∗                                                                              1.47 ×             1.46 ×
+K8s rust                6.0h cap 5.4h eq-prog. 5.2h eq-prog.   4,100 19.7%        Rust Java LSP∗                                                                                1.17 ×             1.16 ×
+Mastodon clone            23m        22.0m         21.6m         301 8.9%         S3 clone                                                                                      1.06 ×             1.05 ×
+NextJS→Vite               94m        74.0m         66.0m       4,955 42.6%        Slack clone                                                                                   1.09 ×             1.08 ×
+Parameter golf            118m       74.3m         56.9m       1,315 74.0%        Stripe clone                                                                                  1.08 ×             1.07 ×
+Ruby→Rust               6.0h cap 5.7h eq-prog. 5.6h eq-prog.     619 10.5%        VLIW kernel                                                                                   1.03 ×             1.03 ×
+Rust C compiler         6.0h cap 4.6h eq-prog. 4.1h eq-prog.     567 45.4%        WASM SIMD∗                                                                                    1.09 ×             1.08 ×
+Rust Java LSP           6.0h cap 5.4h eq-prog. 5.1h eq-prog.     631 20.6%        Zstd decoder                                                                                  1.03 ×             1.02 ×
+S3 clone                  48m        46.1m         45.4m       2,390 7.7%
+Slack clone               27m        25.4m         24.7m       2,134 12.0%        Geometric mean                                                                                1.24 ×             1.24 ×
+Stripe clone              19m        18.0m         17.6m       1,713 10.4%
+VLIW kernel               43m        42.0m         41.7m         392 4.4%
+                                                                                                                   (a) Run-ahead depth                        (b) Execution reorder distance
+                                                                                  Share of committed calls
+
+
+
+
+                                                                                                                                                 Issue − commit position
+WASM SIMD               6.0h cap 5.6h eq-prog. 5.5h eq-prog.   2,229 11.9%
+Zstd decoder              60m        58.9m         58.5m         685 3.6%
+                                                                                                             0.8                                                            4
+                                                                                                                            SWE-bench Ver.
+                                                                                                             0.6            Terminal-Bench                                  2
+sets the maximum nor lifts the distribution, so the reported                                                                                                                0
+                                                                                                             0.4            SWE-Marathon
+geometric means do not rest on it.                                                                           0.2                                                           −2
+                                                                                                              0                                                            −4
+   Target-model generality. Table 7 gives the per-task speedups
+                                                                                                                   0   1     2    3     4                                       0        15   30     45
+behind the target-model comparison of Section 5.1. The                                                        Uncommitted older calls at issue                                      Commit order
+DeepSeek V4 Pro configuration replaces only the main agent
+and the Action Drafter adapter: the drafter is re-fine-tuned on                   Figure 12. Out-of-order issue diagnostics. (a) Run-ahead
+DeepSeek V4 Pro trajectories mapped to the same canonical                         depth at issue for committed calls. (b) Execution reorder
+actions, using the corpus construction, masking procedure,                        distance in a traced SWE-Marathon window.
+and LoRA hyperparameters of Appendix A.8; the Observa-
+tion Drafter, tool wrappers, sandbox backend, and scheduler                       advances in trajectory order. This is the execution pattern the
+settings are unchanged. Starred rows are matched-progress                         correctness argument permits: TomasuLLM may start work
+ratios at the 6.0 h E2B cap under the convention of Table 6.                      early, but it publishes observations, effects, and workspace
+Seventeen of eighteen rows agree within 0.03×, and the two                        changes only after the corresponding frontier action and
+configurations share the same task ranking and 1.24× geo-                         commit predicates validate.
+metric mean.
+                                                                                     Drafter variant sweep. Table 8 and Figure 13 replace the
+   Out-of-order issue and in-order commit. Figure 12 re-                          deployed Action Drafter with weaker checkpoints from the
+ports the diagnostic view that supports the Design Attribu-                       same LoRA run. Acceptance tracks action accuracy across
+tion result of Section 5.3. Panel (a) counts how far a commit-                    all four variants and stays below it, as 𝑉act requires. Speedup
+ted call had run ahead of the frontier when it issued: SWE-                       is linear in acceptance over the measured range, at 0.47×
+Marathon has the largest nonzero depth mass, Terminal-                            per ten points of acceptance with no sign of saturation, and
+Bench 2.0 is shallower, and SWE-bench Verified stays closest                      extrapolating the fit places break-even near an acceptance
+to the serial frontier. These measurements are intentionally                      rate of 0.20.
+diagnostic rather than a separate result claim: the paper’s
+claim is not that reordering exists, but that the reordering sur-                    Main-agent parity. Table 9 checks the assumption Sec-
+vives validation and improves latency relative to same-turn                       tion 3 makes about the main agent. Prompt tokens differ by a
+concurrency and one-step prefetching.                                             factor of 1.01 between Serial Pi and TomasuLLM, completion
+   Panel (b) shows one traced SWE-Marathon window with                            tokens are unchanged, and total main-agent decode time
+nonzero execution reorder distance. Bars above zero are calls                     differs by 1.01. Median time to first token rises from 310 to
+that issued before older calls committed; bars below zero are                     330 ms and the 95th percentile from 740 to 890 ms, the cost
+delayed by operands or resources. The commit frontier still                       of sharing one card with the Action Drafter. The main agent
+                                                                             17
+                                                                                                                                                                                            Yu et al.
+
+Table 8. Accuracy, acceptance, and latency across Action                                                       (a) Chain depth 𝐾                            (b) Execution slots
+Drafter variants. Acceptance counts dispatched candidates
+accepted at the commit frontier.                                                                                                                                        producer chain
+                                                                                                                               drafter’s reach
+                                                                                                                     2.0                                      2.0                        measured
+                                            Action Drafter           Obs.      Accept-       Speed-
+
+
+
+
+                                                                                                           speedup
+Drafter variant                             top-1     top-2          match       ance            up                  1.5                                      1.5
+Qwen3.8-8B, no LoRA                          0.29      0.44          0.52        0.22        1.12×
+Early LoRA checkpoint                        0.36      0.53          0.58        0.30        1.45×                   1.0                                      1.0
+                                                                                                                           1      2    3      4     5   6           1     2     4     8    16 32
+Mid LoRA checkpoint                          0.42      0.58          0.62        0.37        1.80×                              max chain depth allowed                 max sandbox concurrency
+Final LoRA (deployed)                        0.46      0.61          0.65        0.42        2.05×
+                                                                                                            Figure 14. Trace-driven sensitivity of speedup to each run-
+                                                                              deployed                      ahead allocation, with the other allocation held at its re-
+                         2.2×
+                                                                                2.05×
+Speedup over Serial Pi
+
+
+
+
+                         2.0×                                                                               ported value. Only the reported configuration (𝐾=6, eight
+                         1.8×                                                                               slots, 2.05×) is measured; the remaining points are replay
+                         1.6×
+                                                                                                            estimates anchored on it.
+                         1.4×
+                         1.2×
+                                                                                                            wrappers, and the scheduling inputs fixed. Single-version
+                                                                                        Serial Pi           permissive treats every dependency as a ready operand and
+                         1.0×       break-even ≈ 0.20
+                                                                                                            never holds a candidate on a producer. Single-version con-
+                                0.20       0.25       0.30           0.35        0.40          0.45
+                                     Dispatched candidate acceptance rate
+                                                                                                            servative treats every dependency as in flight and holds any
+                                                                                                            candidate whose inputs a pending write may touch.
+Figure 13. Speedup as a function of dispatched-candidate                                                       Both alternatives are safe and both are slower. Permissive
+acceptance across Action Drafter variants.                                                                  raises normalized latency from 0.58 to 0.68. With nothing
+      Table 9. Main-agent parity and speculative resource use.                                              held on a producer, a test drafted before a service-restart
+                                                                                                            action reads the stale loaded-version record and 𝑉dep rejects
+                                                           Serial Pi    TomasuLLM            Ratio          it at the frontier: stale rejects rise from 1.1 to 10.6 per task
+Main-agent prompt tokens (M/task)                              8.2              8.3           1.01          and serial re-executions from 2.2 to 12.4, so the wait the per-
+Main-agent completion tokens                                  0.41             0.41           1.00          missive model avoids is paid back at commit. Conservative
+(M/task)
+                                                                                                            raises normalized latency to 0.85. Holding 61% of speculative
+Main-agent decode time (s/task)                              1,640            1,660           1.01
+Main-agent TTFT, median (ms)                                   310              330           1.06          dependencies rather than 15% drives stale rejects to zero,
+Main-agent TTFT, p95 (ms)                                      740              890           1.20          and it also collapses the edit–test window that Section 5.1
+Drafter tokens (M/task)                                         0               1.6            —
+                                                                                                            identifies as the largest source of hideable slack, leaving 2.1
+Drafter GPU time (s/task)                                       0             1,480            —            serial re-executions per task with almost no overlap to show
+Sandbox CPU time (s/task)                                    2,760            4,310           1.56          for them. False accepts are zero in all three columns: safety
+                                                                                                            comes from commit validation, which none of the variants
+Table 10. Operand ablation. Normalized latency, stale loaded-                                               changes, and the two-class operand model is what turns that
+version rejects and serial re-executions per task, false accepts,                                           safety into reuse.
+and the share of in-flight operands held.
+                                                                            Single-version                     Run-ahead allocation. Figure 14 sweeps the two allo-
+                                              TomasuLLM           Permissive          Conservative          cations of Section 3.1 one at a time, holding the other at the
+Normalized latency                                  0.58               0.68                0.85
+                                                                                                            value the reported runs use. The sweep is trace-driven rather
+Stale loaded-version rejects /                       1.1               10.6                 0               than a set of fresh runs: each point replays the recorded
+task                                                                                                        dependence graph and per-call durations of the measured
+Serial re-executions / task                         2.2                12.4                2.1              executions under a different allocation, anchored on the one
+False accepts                                        0                   0                  0               configuration that was actually run (𝐾=6, eight slots, 2.05×).
+Held in-flight operands                             15%                 0%                 61%
+                                                                                                            We report it as an estimate of where each allocation stops
+                                                                                                            paying, not as measured speedup. Under that model, chain
+therefore performs the same decoding work under both con-
+                                                                                                            depth raises speedup from 1.50× at 𝐾=1 to 2.05× at 𝐾=4 and
+figurations, so the wall clock TomasuLLM removes comes
+                                                                                                            is flat from there to the 𝐾=6 the reported runs use. Depth
+from tool executions rather than from a faster main agent.
+                                                                                                            is not the binding allocation: a chain ends at the first failed
+  Operand model ablation. Table 10 replaces the two-class                                                   predicted observation, and Section 5.3 measures no chain
+operand model of Section 3.3 with two single-version alter-                                                 committing more than four candidates, so raising the cap
+natives, holding the commit validator, the drafters, the tool                                               admits candidates that the commit frontier discards anyway.
+                                                                                                      18
+TomasuLLM: Out-of-Order Speculative Execution for LLM Agents
+
+   Sandbox concurrency rises from 1.25× at one slot to 2.05×           every independent candidate holds a slot, the remaining se-
+at the eight-slot configuration the reported runs use, which is        rialization is the dependence structure itself, which leaves
+also the largest concurrency our E2B account allows (Appen-            nothing for the extra slots to run. The two curves there-
+dix A.7); the sixteen- and thirty-two-slot points lie beyond           fore report a separate SWE-Marathon allocation sensitivity:
+what the account can run and are replay estimates only. Un-            drafter reach bounds depth, and producer-chain serializa-
+der that model speedup reaches 2.17× at sixteen slots and              tion limits additional sandbox slots. Figure 10 uses the same
+is flat beyond, so doubling from the measured eight would              unlimited-sandbox idea at the three-benchmark aggregate
+add an estimated 0.12× and nothing further. Width satu-                level, removing the slot cap while retaining dependence se-
+rates because the producer chain still executes in order: once         rialization.
+
+
+
+
+                                                                  19
+

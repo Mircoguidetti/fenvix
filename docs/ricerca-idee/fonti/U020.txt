@@ -1,0 +1,1928 @@
+URL: https://arxiv.org/pdf/2603.24631
+Scaricata: 2026-12-14 12:22 UTC
+HTTP: 200 application/pdf 
+---
+                                            Coherence Collapse: Diagnosing Why Code Agents Fail After Reaching the
+                                                                         Right Code
+                                                   Myeongsoo Kim1 , Dingmin Wang1 , Siwei Cui1 , Farima Farmahinifarahani1 ,
+                                             Terry Yue Zhuo2 * , Shweta Garg1 , Baishakhi Ray1 , Rajdeep Mukherjee1 , Varun Kumar1
+                                                                                   1
+                                                                                     AWS AI Labs
+                                                                                2
+                                                                                  Monash University
+                                         {mysoo, wdimmy, siweicui, fafarima, shwegarg, rabaisha, mukherr, kuvrun}@amazon.com
+                                                                            terry.zhuo@monash.edu
+
+                                                                   Abstract                              specification of which files, functions, and code
+                                                                                                         regions the model needed to identify and modify;
+                                                 Code agents resolve 65–70% of SWE-bench
+arXiv:2603.24631v2 [cs.SE] 26 May 2026
+
+
+
+
+                                                                                                         comparing an agent’s trajectory against this ref-
+                                                 Verified issues, but Pass@1 cannot tell us why
+                                                 the rest fail—and, as we show, capable-model            erence converts unstructured tool-use traces into
+                                                 failures are systematically misdiagnosed with-          stage-specific signals over localization, comprehen-
+                                                 out trajectory data. We introduce T RAJ E VAL,          sion, and modification.
+                                                 a training-free decomposition of agent trajecto-
+                                                                                                            We introduce T RAJ E VAL, a trajectory-based di-
+                                                 ries into reference-patch-aligned search, read,
+                                                 and edit stages, and apply it across 16,758 tra-
+                                                                                                         agnostic framework that decomposes agent exe-
+                                                 jectories spanning three architectures and seven        cution into three stages (Figure 1): Search (file-
+                                                 models. The dominant failure of capable mod-            level), Read (function-level inspection), and Edit
+                                                 els is not localization: 60–69% of failures on          (function-level modification). Each stage yields
+                                                 SWE-Agent and OpenHands reach and edit                  precision (efficiency) and recall (effectiveness)
+                                                 the correct functions yet still produce incorrect       against the reference patch.
+                                                 patches, and the pattern persists for most mod-
+                                                 els on the bash-only LiveSWEAgent. Within                  Applied at scale to 16,758 trajectories across
+                                                 this Edit-Quality residual, we identify Co-             three agent architectures and seven models, this
+                                                 herence Collapse—the agent reaches correct              lens surfaces a finding outcome metrics cannot ex-
+                                                 code and then overwrites or thrashes it—as the          pose: 60–69% of capable-model failures (GPT-
+                                                 largest theme, replicating across SWE-bench             5, GPT-5-mini, Qwen3-Coder-480B/30B, Qwen3-
+                                                 Verified and the multilingual PolyBench Veri-           235B) on SWE-Agent and OpenHands reach and
+                                                 fied. In 5 cases, the agent produces a patch bit-
+                                                                                                         edit the correct functions yet still produce in-
+                                                 identical to the gold reference mid-trajectory
+                                                 and destroys it later; an edit-commit checkpoint        correct patches, and the pattern persists for the
+                                                 recovers all 5 against the SWE-bench Docker             GPT-5 family and Qwen3-235B on the bash-only
+                                                 harness. A reference-free consensus-driven              LiveSWEAgent (Section 4.1). Within this Edit-
+                                                 variant yields a directional +3.0 pp Pass@1             Quality residual, the dominant pattern is Coher-
+                                                 measurement on GPT-5 (p=0.08).                          ence Collapse: the agent reaches correct code and
+                                                                                                         then overwrites or thrashes it, replicating across
+                                            1    Introduction
+                                                                                                         SWE-bench Verified and the multilingual Poly-
+                                            Code agents now resolve real GitHub issues at                Bench Verified, with a length-independent sub-type
+                                            65–70% on SWE-bench Verified (Jimenez et al.,                that dissociates from context-window degradation
+                                            2023; Wang et al., 2024; Xia et al., 2025b), yet the         (Section 4.2, Appendix A.23). The finding narrows
+                                            evaluation toolkit for them remains almost entirely          the explanation for capable-model failures: local-
+                                            outcome-based. Pass@1 treats each execution as a             ization alone cannot account for them. Reference-
+                                            single binary outcome, mirroring the limitation that         patch-aligned trajectory analysis is emerging con-
+                                            motivated process supervision for chain-of-thought           currently (Ma et al., 2026a; Dihan and Khan, 2026);
+                                            reasoning (Wei et al., 2022; Huang et al., 2022;             our contribution is to show that, at scale, it reveals
+                                            Schick et al., 2023): aggregate correctness conceals         an actionable failure mode—and that two interven-
+                                            where and why reasoning succeeds or fails. Code              tions implied by the diagnosis (edit-commit check-
+                                            is well-suited to a process-level shift because a cor-       pointing; parallel-sample consensus) admit direct
+                                            rect patch is a precise, automatically extractable           end-to-end tests, reported in Section 4.3.
+                                                * Work done during an internship at AWS AI Labs.           In summary, our contributions are:
+
+                                                                                                     1
+Figure 1: Overview of T RAJ E VAL. Each agent execution trace is automatically decomposed into three stages—
+search (file-level), read (function-level), and edit (function-level)—and compared against the reference patch to
+yield stage-wise precision and recall.
+
+
+   • A process-level lens for language-agent eval-               acle’s confirmatory signal without reference-
+     uation on code. We introduce T RAJ E VAL,                   patch access. The first is a clean existence
+     a training-free, architecture-agnostic proce-               proof : 5 intermediate edits bit-identical to
+     dure that decomposes an agent trajectory into               gold pass the full SWE-bench Verified test
+     search, read, and edit stages and computes                  suite when re-submitted to the Docker har-
+     precision and recall against a reference patch,             ness (Section 4.3). The second is a larger
+     operationalizing process supervision for code               but directional measurement, sub-threshold at
+     agents using a verifiable reference signal com-             α=0.05: +3.0 pp Pass@1 on GPT-5 + SWE-
+     plementary to outcome-based Pass@k. We                      Agent (p=0.08, n=500, Appendix A.22).
+     apply it at scale: 16,758 trajectories across
+     three architectures (SWE-Agent, OpenHands,                • Reproducible artifact. We release the
+     LiveSWEAgent) and seven models from 8B                      trajectory-extraction pipeline, the per-
+     to 480B parameters on SWE-bench Verified                    trajectory feature CSV underlying every
+     and PolyBench Verified.                                     figure and table, and reproduction notebooks
+                                                                 for each architecture (Anonymous, 2026).
+   • Two findings with explicitly different
+     scopes. (i) Stage-level: Edit-Quality is the          2     T RAJ E VAL: A Trajectory Analysis
+     modal failure mode for capable models on                    Lens
+     SWE-Agent and OpenHands (60–69% of fail-
+                                                           We formalize agent trajectories as stage-specific
+     ures, all five capable models) and persists
+                                                           sets over files, functions, and edit targets, then
+     for the GPT-5 family and Qwen3-235B on
+                                                           compare them against a reference patch to com-
+     the bash-only LiveSWEAgent (57–68%) (Sec-
+                                                           pute stage-wise precision and recall (Figure 1).
+     tion 4.1). (ii) SWE-Agent only, sub-type tax-
+                                                           The procedure is lightweight, training-free, and
+     onomy: a 914-failure taxonomy identifies Co-
+                                                           architecture-agnostic, enabling consistent analysis
+     herence Collapse as the largest theme on both
+                                                           across the three agent frameworks studied in Sec-
+     SWE-bench Verified (39.7%) and PolyBench
+                                                           tion 3.
+     Verified (32.3%, including Java 36.3% and
+     JavaScript 42.1%); inter-annotator agreement          2.1    Problem Formulation
+     on the headline 3-class distinction is substan-
+     tial (κ = 0.80, Appendix A.19). Pass@1                Consider a code agent tasked with resolving an
+     progress for capable models is patch-quality-         issue in repository R given an issue description d.
+     bound, not localization-bound.                        The agent produces an execution trajectory T =
+                                                           {(at , ot )}nt=1 , where at denotes the action at step t
+   • Two interventions of differing evidence               and ot the corresponding observation, and outputs
+     quality. The diagnosis predicts that edit-            a candidate patch P̂ . Given a reference patch P ∗ ,
+     commit checkpointing should recover Near-             our goal is to extract interpretable features from T
+     Correct Corrupted failures and that parallel-         that diagnose where agent behavior aligns with the
+     sample consensus should approximate the or-           reference solution.
+
+                                                       2
+   The key insight is that P ∗ provides a canoni-           2.3   Golden Context
+cal reference for the modified context of the task:
+                                                            The golden context averages 1.4 files and 2.1 func-
+which files were changed, which functions were in-
+                                                            tions per instance. We refer to this strict reference
+volved, and which code regions were modified. We
+                                                            as Tier-0; all precision and recall metrics in Sec-
+formalize this as the golden context G = (F ∗ , H∗ ),
+                                                            tions 3–4 are computed against it. We deliberately
+where F ∗ denotes the set of files modified by P ∗ ,
+                                                            use a tight reference rather than a structurally ex-
+and H∗ denotes the set of functions modified by
+                                                            panded one (e.g., one-hop transitive dependencies
+P ∗.
+                                                            via the call graph) so that low precision unambigu-
+2.2   Three-Stage Decomposition                             ously reflects exploration beyond what the patch
+The three stages correspond to the three reference-         required, rather than artifacts of the reference’s
+patch projections the gold patch makes available—           permissiveness. Appendix A.13 reports a sensitiv-
+modified files, modified functions, and modified            ity analysis under a one-hop call-graph-expanded
+edit targets—yielding the coarsest decomposition            reference (Tier-1) that supports this design choice
+that distinguishes navigation, comprehension, and           empirically.
+modification without conflating them. Let FT de-
+                                                            Reading the reference patch as a projection.
+note the set of files viewed during trajectory T ,
+                                                            T RAJ E VAL measures agent behavior under a
+HT denote the set of functions observed in agent
+                                                            reference-patch projection: an action is counted
+observations, and HP̂ denote the set of functions
+                                                            as “relevant” if and only if it intersects code that
+modified in the candidate patch.
+                                                            the gold solution touches. We adopt this framing
+Stage 1: Search (File-Level). Search quantifies             intentionally rather than treating the reference as
+the agent’s ability to localize relevant files within       ground truth on what an agent “should” do. Two
+the repository. Let Ps and Rs denote precision and          observations support its informativeness as a pro-
+recall for search:                                          jection. First, among 350 instances solved by two
+             |F ∗ ∩ FT |            |F ∗ ∩ FT |             or more models—a selection-biased subset of eas-
+       Ps =              , Rs =                   (1)
+                |FT |                  |F ∗ |               ier instances, since unsolved instances offer no suc-
+High recall indicates successful file discovery,            cessful patches to compare—100% show overlap-
+while high precision reflects focused exploration           ping function-level modifications and 93.7% show
+without redundant navigation.                               exact function-level convergence (Section 4), indi-
+                                                            cating that on instances where comparison is pos-
+Stage 2: Read (Function-Level). File localiza-              sible, the modified-function set is largely invari-
+tion alone is insufficient: an agent may open a file        ant across successful agents rather than an arbi-
+without examining the relevant code region. Read            trary slice of the solution space. Second, the most
+quantifies function-level comprehension. Let Pr             actionable finding—Near-Correct Corrupted (Sec-
+and Rr denote precision and recall for read:                tion 4.2)—is validated by direct diff-hunk compari-
+             |H∗ ∩ HT |            |H∗ ∩ HT |               son rather than by the precision/recall thresholds,
+      Pr =              ,   Rr =                 (2)        so its identification does not depend on the refer-
+               |HT |                 |H∗ |
+                                                            ence being uniquely correct. Alternative valid fixes
+Read recall thus separates trajectories that examine
+                                                            that modify disjoint locations nonetheless register
+the relevant function bodies from those that open a
+                                                            as low-recall, a strict-by-design tradeoff we discuss
+file but never inspect the buggy region.
+                                                            in Limitations 6.
+Stage 3: Edit (Function-Level). Edit quantifies
+the localization accuracy of the agent’s code modi-         2.4   Feature Extraction
+fications. Let Pe and Re denote precision and recall
+                                                            Given an agent-specific tool mapping ϕ : A →
+for edit:
+                                                            {view, edit, other}, extraction iterates over the
+            |H∗ ∩ HP̂ |           |H∗ ∩ HP̂ |
+      Pe =              , Re =                   (3)        trajectory and accumulates FT , HT , HP̂ before
+                |HP̂ |                |H∗ |                 computing Eqs. 1–3 in O(|T |) time. Function ex-
+Edit metrics capture localization accuracy: an              traction is hybrid (tree-sitter parsing with regex
+agent may achieve perfect edit recall while pro-            fallback) and supports Python, Java, JavaScript,
+ducing an incorrect patch. Semantic correctness is          and TypeScript. The full procedure is given in
+evaluated separately via Pass@k.                            Appendix A.10 (Algorithm 1).
+
+                                                        3
+What T RAJ E VAL does not measure.          T RAJ E-        are capability-bound and fail at upstream Search
+VAL captures where an agent operates, not whether           regardless of scaffold (Section 4.1).
+the resulting code is correct. Two agents editing             Code and analysis pipelines are available at an
+the same function with different patches receive            anonymous repository link (Anonymous, 2026).
+identical edit metrics; debugging behaviors such
+as test interpretation, hypothesis formation, and           3.2    Evaluation Protocol
+post-edit verification appear only indirectly through       We conduct three diagnostic analyses, each de-
+their effect on stage-wise recall. The framework            scribed in detail at first use:
+is designed to complement Pass@1, not replace it
+(Section 6).                                                    • Failure-mode partition (Section 4.1): every
+                                                                  failed trajectory is classified into one of four
+3     Experiments                                                 mutually exclusive stage-level buckets via cas-
+3.1    Experimental Setup                                         cading recall thresholds on Rs , Rr , Re .
+Models. We evaluate seven language models                       • Edit-Quality taxonomy (Section 4.2): the
+spanning 8B to 480B parameters: GPT-5, GPT-                       residual Edit-Quality bucket is decomposed
+5-mini, Qwen3-8B, Qwen3-32B, Qwen3-235B,                          via deletion-overlap, token-overlap, and edit-
+Qwen3-Coder-30B, and Qwen3-Coder-480B. The                        count signals; inter-annotator agreement is re-
+GPT-5 family is accessed via the OpenAI API;                      ported at three granularities (Appendix A.19).
+Qwen models via OpenRouter. All inference
+uses each provider’s default decoding parameters;               • Falsifiable predictions (Section 4.3): two in-
+closed-API runs are not bit-deterministic, but our                terventions implied by the diagnosis are tested
+analysis pipeline uses fixed seed 42.                             end-to-end—edit-commit checkpointing (5
+                                                                  EXACT intermediate edits re-submitted to
+Benchmarks. SWE-bench Verified (Jimenez
+                                                                  the SWE-bench Docker harness) and parallel-
+et al., 2023) contains 500 human-verified real-
+                                                                  sample consensus (GPT-5 re-executed under
+world GitHub issues from 12 Python reposito-
+                                                                  SWE-Agent on all 500 SWE-bench Verified
+ries. PolyBench Verified (Rashid et al., 2025)
+                                                                  instances with confirmatory feedback driven
+contains 382 multilingual instances across Python,
+                                                                  by C ONSENSUS3 rather than the gold patch).
+Java, JavaScript, and TypeScript from 20 reposito-
+ries. An instance is resolved (Pass@1= 1) if the            4     Results
+agent’s submitted patch passes all FAIL_TO_PASS
+tests without regressing any PASS_TO_PASS test,             We present three behavioral findings. Section 4.1
+evaluated via the official SWE-bench Docker har-            partitions every failed trajectory into mutually ex-
+ness.                                                       clusive stage-level failure modes and shows that
+                                                            capable-model failures concentrate in the Edit-
+Agent architectures. We analyze three ar-
+                                                            Quality bucket on SWE-Agent and OpenHands,
+chitectures that span the tool-primitive de-
+                                                            with the pattern persisting for most capable models
+sign spectrum, each run under its own de-
+                                                            on the bash-only LiveSWEAgent. Section 4.2 de-
+fault trajectory-budget and harness configuration:
+                                                            composes that residual into a five-theme taxonomy
+SWE-Agent (Yang et al., 2024) (specialized
+                                                            on the SWE-Agent scaffold and identifies Coher-
+view/str_replace/bash), OpenHands (Wang
+                                                            ence Collapse as the dominant pattern, replicated
+et al., 2024) (fsRead/fsWrite/executeBash), and
+                                                            on PolyBench Verified. Section 4.3 states two pre-
+LiveSWEAgent (Xia et al., 2025b) (bash-only).
+                                                            dictions implied by the diagnosis and reports cal-
+This diversity lets us isolate model-intrinsic behav-
+                                                            ibrated evidence for each: an existence proof for
+ioral patterns from scaffold artifacts.
+                                                            edit-commit checkpointing and a directional, sub-
+Trajectory counts. After excluding Qwen3-8B                 threshold measurement for parallel-sample consen-
+and Qwen3-32B from LiveSWEAgent due to per-                 sus. Cross-agent behavioral patterns are reported
+sistent OpenRouter rate-limit/timeout errors with           in Appendix A.2.
+the bash-only harness (Appendix A.14), the de-
+sign yields 9,500 SWE-bench and 7,258 PolyBench             4.1    Failure Mode Analysis
+trajectories, 16,758 in total. The central capable-         To make the per-model behavioral signatures con-
+model finding is unaffected: both excluded models           crete, we partition every failed trajectory (Pass@1
+
+                                                        4
+= 0) into one of four mutually exclusive, exhaus-           Table 1: Failure-mode distribution among failed trajec-
+tive stage-level failure modes using a cascading 0.5        tories (Pass@1 = 0), SWE-Agent. Buckets are mutually
+                                                            exclusive and exhaustive; each row sums to 100%. n
+threshold on stage-wise recall: Search (Rs < 0.5,
+                                                            counts failed trajectories for which all six stage features
+never opens a sufficient share of relevant files),          could be extracted; trajectories where the agent termi-
+Read (Rs ≥ 0.5, Rr < 0.5, reaches relevant                  nated before producing parseable observations or edits
+files but misses relevant functions), Edit-Target           are excluded, most strongly affecting weaker models.
+(Rr ≥ 0.5, Re < 0.5, reaches relevant code
+but modifies wrong locations), and Edit-Quality             Model                   n Search Read E.-Tgt. E.-Qual.
+(Re ≥ 0.5, reaches and edits the right locations            SWE-bench Verified
+yet produces an incorrect patch—a residual cate-            GPT-5               163      6.7     4.3   20.9      68.1
+                                                            GPT-5-mini          162      8.6     8.0   14.2      69.1
+gory no localization-stage signal can explain). Ap-         Qwen3-Coder-480B 187         9.1    10.7   13.4      66.8
+pendix A.12 re-buckets the same trajectories at             Qwen3-Coder-30B     231     11.7    10.8   10.8      66.7
+τ ∈ {0.3, 0.5, 0.7} and shows that Edit-Quality re-         Qwen3-235B          249     17.7     7.2   10.4      64.7
+                                                            Qwen3-32B           362     25.7     9.4   27.3      37.6
+mains the modal failure mode for all five capable           Qwen3-8B            253     41.1    11.1    2.4      45.5
+models at every threshold (53–72%); the qualita-            Weighted avg.      1607     19.3     9.0   14.8      56.9
+tive conclusions below are stable to this choice.           PolyBench Verified
+The partition uses the strict Tier-0 reference (func-       GPT-5               208     18.8    41.3    8.7      31.2
+                                                            GPT-5-mini          216     27.8    30.1    8.8      33.3
+tions actually modified by the gold patch); under           Qwen3-Coder-480B 261        28.0    39.8   11.1      21.1
+a one-hop call-graph-expanded Tier-1 reference,             Qwen3-Coder-30B     287     26.8    36.6   11.5      25.1
+the absolute bucket distribution shifts mass toward         Qwen3-235B          295     38.3    25.8   11.2      24.7
+                                                            Qwen3-32B           339     61.4    15.3   10.9      12.4
+Search while the model rank ordering by recall              Qwen3-8B            353     99.2     0.6    0.3       0.0
+is preserved (ρ = 1.00). Tier-0 is therefore the            Weighted avg.      1959     47.0    25.0    8.7      19.3
+tier under which downstream-failure discrimina-
+tion is well-defined, and we report it accordingly
+                                                            with the weighted Search rate rising from 19.3% on
+(Appendix A.13).
+                                                            SWE-bench to 47.0% on PolyBench. Multilingual
+   Table 1 reports the resulting distribution for
+                                                            repositories appear to stress file discovery in
+SWE-Agent on SWE-bench Verified (top) and
+                                                            particular, consistent with the per-tool reliability
+PolyBench Verified (bottom); appendix tables 29–
+                                                            degradation reported in Section A.6.
+33 extend the same breakdown to the remaining
+four (scaffold, benchmark) cells.                           Distinct per-model signatures. Identical
+                                                            Pass@1=0 outcomes encode different failures
+Edit-Quality dominates capable models.
+                                                            across models (Edit-Target vs. Search), and
+Across the five GPT-5, Qwen3-Coder, and Qwen3-
+                                                            tool-formatting friction compounds the picture:
+235B variants, 64–69% of failures fall in the
+                                                            Qwen3-32B’s 27.3% Edit-Target rate co-occurs
+Edit-Quality bucket: the agent reaches and edits
+                                                            with degraded file-manipulation tool reliability,
+the right functions, yet the generated patch is still
+                                                            and Qwen3-235B’s 26.5% submit success rate
+incorrect. The pattern replicates across scaffolds:
+                                                            is the most striking SWE-Agent toolkit anomaly
+Edit-Quality is the modal failure mode for all five
+                                                            (Appendix A.6).
+capable models on OpenHands (60.8–67.7%, Ta-
+ble 29) and for the GPT-5 family and Qwen3-235B             4.2   Qualitative Taxonomy of Edit-Quality
+on LiveSWEAgent (57.6–67.6%, Table 30); on                        Failures
+the bash-only LiveSWEAgent harness, Qwen3-
+                                                            The Edit-Quality bucket (56.9% of all SWE-Agent
+Coder-480B shifts to Read-dominant (40.3%)
+                                                            + SWE-bench failures) is the dominant residual for
+and Qwen3-Coder-30B becomes Search-modal
+                                                            every capable model but cannot be decomposed by
+(33.4%, narrowly above Edit-Quality at 33.2%),
+                                                            stage-level features alone. We classify all 914 such
+suggesting tool-interface effects compound the
+                                                            failures into five themes comprising nine sub-types
+underlying diagnosis on bash-only scaffolds.
+                                                            via a cascading-precedence rule on three trajectory
+Capability-bound models fail upstream.                      signals (deletion overlap, addition-token overlap,
+Qwen3-8B’s failures concentrate at Search                   gold-file edit count); the full rule and threshold-
+(41.1%), and PolyBench amplifies this pattern               robustness check appear in Appendix A.18. We
+further (Table 1, bottom): Search becomes the               note upfront that Coherence Collapse and Seman-
+modal failure mode for every model except GPT-5,            tic Error share a structural property—both reach
+
+                                                        5
+the correct location and produce incorrect code—             Table 3: Diff-hunk validation of the 97 Near-Correct
+and are operationally (not mechanistically) distin-          Corrupted trajectories. The 5 EXACT cases ground
+                                                             the existence proof in Section 4.3; 30 strong-match
+guished by token overlap with the gold edit. The
+                                                             (EXACT + NEAR) bound the recovery ceiling.
+Near-Correct Corrupted sub-type is more crisply
+distinguished, being validated by exact diff-hunk re-                   Classification   Count     %
+construction (Appendix A.20); it is the most mech-                      EXACT                5     5.2
+anistically grounded sub-claim in the taxonomy.                         NEAR                25    25.8
+                                                                        PARTIAL             66    68.0
+                                                                        DIFFERENT            1     1.0
+Table 2: Taxonomy of Edit-Quality failures (n=914,
+SWE-Agent on SWE-bench Verified). Sub-types                             Total               97   100.0
+are mutually exclusive (cascading precedence; Ap-
+pendix A.18).
+                                                             Coherence Collapse is not long-context degra-
+     Theme      Sub-type                  n    %             dation. The aggregate rate grows with length
+     Coherence Confused Thrashing        266 29.1            (ρ = 0.32, Q1 21.7% → Q4 63.7%), but sub-types
+     Collapse Near-Correct Corrupted      97 10.6            dissociate sharply: Confused Thrashing drives this
+     Semantic   Wrong Branch Point     170 18.6              almost entirely (ρ = 0.34), while Near-Correct
+     Error      Partial Understanding   67 7.3               Corrupted is length-independent (ρ = 0.001, sta-
+                Wrong API Call          37 4.0
+                Right Loc., Wrong Logic 28 3.1
+                                                             ble across quartiles). Longer trajectories produce
+                                                             more intervening steps before corruption but not
+     Mis-loc.   Wrong Function in File   161 17.6
+                                                             greater probability of corruption (Appendix A.23).
+     Scope      Incomplete Fix            64   7.0
+                Missing Edge Case          8   0.9           Other themes and per-model patterns. Seman-
+     Exec. Gap Understood But No Edit     16   1.8           tic Error (33.0%, right location but wrong fix logic)
+     Total                               914 100.0           is stable across models (27–37%), suggesting task
+                                                             difficulty rather than capability. Intra-File Mislo-
+                                                             calization (17.6%) edits the correct file but wrong
+                                                             function within it—a finer-grained failure than the
+Coherence Collapse (39.7% of the 914 Edit-                   inter-file Edit-Target bucket. Scope/Completeness
+Quality failures, i.e., 22.6% of all SWE-Agent               (7.9%) peaks at 11–13% in GPT-5/GPT-5-mini, and
+failures). The agent reaches the correct code, of-           Execution Gap (1.8%) peaks at 4.4% in Qwen3-
+ten editing it, but its final patch abandons or breaks       32B. Per model (Appendix A.3): capable models
+its own earlier progress. Two sub-types: Confused            (GPT-5/mini, 31–33% Coherence Collapse) main-
+Thrashing (29.1%)—≥ 3 edit attempts on the gold              tain reasoning coherence at the cost of shallower
+file, none persisting into the final diff; and Near-         fixes; Qwen3-32B (48.5%) loses the thread mid-fix
+Correct Corrupted (10.6%)—an intermediate edit               most often.
+overlaps the gold patch (> 50% token overlap) and
+is subsequently overwritten or corrupted by a later          Reliability. A second author independently la-
+edit. The two sub-types dissociate along trajectory          beled 100 SWE-bench Edit-Quality failures against
+length (Appendix A.23).                                      the same cascading rule. Agreement on the head-
+                                                             line 3-class distinction (Coherence Collapse / Se-
+   The Near-Correct Corrupted sub-type is the most
+                                                             mantic Error / Other) is substantial (κ = 0.80,
+actionable. An exact-hunk validation against the
+                                                             90% raw agreement); refinement to the 5-class
+gold patch’s diff structure (Table 3) shows that
+                                                             theme level remains substantial (κ = 0.71). Dis-
+30/97 (31%) reconstruct the gold patch’s hunks
+                                                             agreements concentrate on the Scope/Complete-
+at the EXACT or NEAR level, and 96/97 (99%)
+                                                             ness boundary (15/23 disagreements) and never
+target the gold patch’s code region rather than in-
+                                                             affect the 5 Near-Correct Corrupted EXACT cases
+cidentally overlapping it. In the 5 EXACT cases,
+                                                             (Appendix A.19).
+the agent produced a patch identical to the gold ref-
+erence and then destroyed it later in the trajectory         Cross-benchmark replication on PolyBench.
+(Appendix A.24.3 walks through one such case                 To test whether Coherence Collapse is a SWE-
+in detail). These trajectories were not capability-          bench- or Python-specific artifact, we replicate
+bound: the model had already produced a correct              the taxonomy on the multilingual PolyBench Veri-
+fix, then deleted it.                                        fied (SWE-Agent, n=455 Edit-Quality failures; Ta-
+
+                                                         6
+ble 4). Coherence Collapse remains the largest                 define the oracle as a confirmatory feedback sig-
+single theme (32.3%); JavaScript (42.1%) exceeds               nal that, whenever the agent views a file present
+the SWE-bench Python baseline (39.7%) and Java                 in the gold patch, injects a system message con-
+(36.3%) is comparable to it—narrowing the expla-               firming that the file is gold-relevant; this fires on
+nation: the pattern is not specific to Python or to            490/500 instances and yields the +4.6 pp lift in
+the SWE-bench instance pool. The aggregate drop                Table 5. The oracle requires the reference patch
+is driven by PolyBench Python (26.4%, the lowest               at execution time and is therefore non-deployable.
+cell), implicating benchmark composition rather                The 93.7% function-level convergence among suc-
+than multilingual difficulty (full taxonomy and per-           cessful agents (Appendix A.5) implies that when
+language tables in Appendix A.4).                              N independent samples agree on an edit loca-
+                                                               tion, that location is, with high probability, gold-
+Table 4: Cross-benchmark and per-language Coherence            aligned. For each SWE-bench instance, we con-
+Collapse rate (% of Edit-Quality failures), SWE-Agent.
+                                                               struct C ONSENSUSN from files viewed by ≥ N
+JavaScript on PolyBench (42.1%) exceeds the SWE-
+bench Python baseline and Java (36.3%) is compara-             of the 6 non-GPT-5 models (leave-one-out, no ref-
+ble, indicating the pattern is not Python- or benchmark-       erence patch). At N =3, C ONSENSUSN recovers
+specific. Full taxonomy in Appendix A.4.                       97.3% (477/490) of the oracle’s triggering cases.
+                                                                   We then measure consensus-driven feedback
+  Benchmark            Overall Py Java      JS   TS
+                                                               end-to-end: re-running GPT-5 on all 500 SWE-
+  SWE-bench (n=914)     39.7   39.7 —     — —
+  PolyBench (n=455)     32.3   26.4 36.3 42.1 32.1
+                                                               bench Verified instances under the same SWE-
+                                                               Agent harness with the confirmatory feedback trig-
+                                                               ger driven by C ONSENSUS3 rather than the gold
+4.3   Falsifiable Predictions from the Diagnosis               patch (Table 5). The measurement is sub-threshold
+                                                               at α = 0.05 (+3.0 pp Pass@1, 69.0% vs. 66.0%;
+The diagnosis in Sections 4.1–4.2 implies spe-
+                                                               McNemar’s p = 0.08, n=500; ∼50% power for a
+cific predictions about the effect of interventions,
+                                                               +3 pp effect), but the effect direction matches the
+each detectable from the trajectory alone. The
+                                                               analytical +4.5 pp ceiling (under perfect-precision
+two Edit-Quality sub-buckets imply different inter-
+                                                               triggering) and the gain/loss decomposition (39
+vention classes—Coherence Collapse is an agent-
+                                                               instances gained, 24 lost, net +15 instances) iden-
+loop problem (edit-commit checkpointing, trajec-
+                                                               tifies a concrete mechanism for the residual gap.
+tory summarization); Semantic Error is a code-
+generation-quality problem (test-driven refinement,               That mechanism is the precision tradeoff: at
+multi-sample selection)—and we test the agent-                 C ONSENSUS3 precision of 52.4%, roughly half of
+loop predictions end-to-end below.                             triggered confirmations target non-gold files, oc-
+                                                               casionally misdirecting the agent—suggesting a
+Prediction 1: Edit-commit checkpointing recov-                 higher-precision filter (N =4 or a learned re-ranker)
+ers the Near-Correct Corrupted residual. If an                 as a direct improvement path. The chain-of-thought
+agent’s intermediate edit passes the existing test             analogue is self-consistency decoding (Wang et al.,
+suite, freezing it should prevent the corrupting edit          2023), here on tool-use trajectories rather than to-
+that follows. Diff-hunk validation (Appendix A.20)             ken sequences; Kim et al. (2026) use parallel sam-
+shows that 30 of 97 NCC cases (31%) reconstruct                pling differently (patch ranking, not file-level con-
+gold-patch hunks at the EXACT or NEAR level,                   firmatory feedback).
+and 96/97 (99%) target the gold patch’s code region.
+We re-evaluated the 5 EXACT intermediate edits
+against the SWE-bench test harness: all 5 pass the             Table 5: Consensus measurement on GPT-5, SWE-
+full test suite, establishing edit-commit checkpoint-          Agent + SWE-bench (n=500). Oracle uses gold patch;
+                                                               C ONS3 uses ≥ 3-of-6 non-GPT-5 model agreement (no
+ing as a deployable existence proof rather than a hy-
+                                                               reference-patch access).
+pothetical intervention. The realistic ceiling within
+NCC is bounded above by 30 (Appendix A.21);                           Condition      Pass@1                ∆
+none of these signals require the reference patch at                  Baseline    66.0% (330)              —
+deployment.                                                           Oracle      70.6% (353) +4.6 (p < .001)
+                                                                      C ONS3      69.0% (345) +3.0 (p = .08)
+Prediction 2: Parallel-sample consensus approx-
+imates the oracle’s confirmatory signal. We
+
+                                                           7
+5   Related Work                                             partition failures into a stage-level taxonomy and,
+                                                             distinctively, validate the most actionable sub-type
+Positioning. Reference-patch-grounded trajec-
+                                                             by re-executing 5 intermediate edits through the
+tory analysis is concurrent work, not novel to this
+                                                             SWE-bench Docker harness—confirming each is
+paper. Ma et al. (2026a) use the reference patch to
+                                                             bit-identical to the gold reference and passes the
+score teacher trajectories on SWE-Gym for PRM
+                                                             full test suite (Section 4.2, Appendix A.21). Ma
+training; Dihan and Khan (2026) train a lightweight
+                                                             et al. (2026b) run 64,380 SWE-bench executions
+PRM on SWE-bench. Our contribution is not the
+                                                             testing cross-framework rule transfer; our scope is
+paradigm but its application as a training-free eval-
+                                                             orthogonal—a per-trajectory diagnostic rather than
+uation procedure, and—more centrally—the diag-
+                                                             a rule-transfer study—and we operate on three scaf-
+noses and validated interventions it yields: Coher-
+                                                             folds with seven models against the reference patch.
+ence Collapse as the dominant capable-model fail-
+                                                             Concurrent work by Sahoo et al. (2026) introduces
+ure mode, 5 bit-identical-to-gold intermediate edits
+                                                             “Lucky Pass” for trajectories that reach correct out-
+verified through the SWE-bench Docker harness,
+                                                             comes via incidental means; our Coherence Col-
+and a +3.0 pp end-to-end consensus measurement
+                                                             lapse captures the dual phenomenon—correct inter-
+on GPT-5.
+                                                             mediate state subsequently lost—with stage-level
+Process Supervision for Language Agents.                     Edit-Quality dominance shown on SWE-Agent and
+Outcome-only metrics (Pass@k (Chen, 2021),                   OpenHands (and persisting for most capable mod-
+reference-similarity (Ren et al., 2020)) discard tra-        els on LiveSWEAgent) and 5 EXACT cases re-
+jectory information, motivating process reward               executed against the SWE-bench Docker harness
+models (Wei et al., 2022; Huang et al., 2022;                as an existence proof.
+Schick et al., 2023); T RAJ E VAL is the evaluation
+analogue, complementary to PRM-style supervi-
+sion (Ma et al., 2026a; Dihan and Khan, 2026)
+rather than replacing it.                                    6   Conclusion
+Code Agents and SWE-bench Resolution.
+SWE-Agent (Yang et al., 2024), OpenHands (Wang
+                                                             T RAJ E VAL—a reference-patch-aligned decompo-
+et al., 2024), and LiveSWEAgent (Xia et al., 2025b)
+                                                             sition of agent trajectories into search, read, and
+span the design spectrum from specialized com-
+                                                             edit stages—narrows the explanation for capable-
+mands to structured primitives to shell-only, let-
+                                                             model failures: localization alone cannot account
+ting us isolate model-intrinsic behavioral patterns
+                                                             for them. Edit-Quality is the modal failure mode
+from tool-interface artifacts. Agentless (Xia et al.,
+                                                             on SWE-Agent and OpenHands (60–69%) and per-
+2025a) achieves competitive Pass@1 with a fixed
+                                                             sists for the GPT-5 family and Qwen3-235B on
+three-phase pipeline (localization → repair → vali-
+                                                             LiveSWEAgent; within it, Coherence Collapse—
+dation); our search/read/edit decomposition is rem-
+                                                             the agent reaches correct code and then overwrites
+iniscent but applied descriptively to any agent’s
+                                                             or thrashes it—is the dominant SWE-Agent pat-
+trajectory rather than prescriptively as architecture.
+                                                             tern (39.7% on SWE-bench, 32.3% on PolyBench),
+Trajectory and Behavior Analysis for Agents.                 with a length-independent Near-Correct Corrupted
+General agent benchmarks (Liu et al., 2025; Zhou             sub-type that is not reducible to context-window
+et al., 2024; Shi et al., 2017) and code-domain              degradation. Two interventions admit direct tests:
+studies (Golnari et al., 2026) focus on outcomes             an edit-commit checkpoint recovers 5 bit-identical-
+rather than within-trajectory structure. A recent            to-gold intermediate edits against the SWE-bench
+wave of code-agent trajectory studies overlaps               Docker harness as an existence proof, and parallel-
+more directly with our premise. Bouzenia and                 sample consensus yields a directional +3.0 pp
+Pradel (2025) analyze thought-action-result pat-             Pass@1 on GPT-5 (p=0.08) without reference-
+terns across RepairAgent/AutoCodeRover/Open-                 patch access. Immediate follow-ups: replicating
+Hands at the action-type level; T RAJ E VAL adds             the taxonomy on OpenHands and LiveSWEAgent,
+reference-patch-aligned precision/recall to attribute        and validating trajectory summarization for the
+behavior to specific gold-context targets. Maj-              larger Confused Thrashing sub-type. We release
+gaonkar et al. (2025) examine SWE-bench failures             the trajectory-extraction pipeline, per-trajectory
+across three scaffolds via outcome statistics; we            features, and checkpoint-validation artifacts.
+
+                                                         8
+Limitations                                                  the full 6-category rule (κ = 0.68). Disagreements
+                                                             concentrate on Scope/Completeness (15/23) and
+Reference-patch dependence. T RAJ E VAL re-
+                                                             never affect the 5 Near-Correct Corrupted EXACT
+quires a reference patch and is therefore not ap-
+                                                             cases, which are validated independently by diff-
+plicable at deployment time, and alternative valid
+                                                             hunk reconstruction.
+fixes modifying different code locations would reg-
+ister as low-recall. The latter is partially mitigated       Cross-scaffold taxonomy replication is untested.
+empirically: among 350 multiply-solved instances,            The Edit-Quality taxonomy is computed on SWE-
+100% show overlapping function-level modifica-               Agent (SWE-bench and PolyBench) only; replica-
+tions and 93.7% show exact convergence (Sec-                 tion on OpenHands and LiveSWEAgent trajecto-
+tion 4). A reference-tier sensitivity analysis (Ap-          ries is left to future work.
+pendix A.13) shows that Tier-1 expansion (11.7×
+larger) collapses the failure-mode partition’s dis-          Ethics Statement
+crimination while preserving model rank ordering
+(ρ = 1.00).                                                  This work analyzes execution trajectories from ex-
+                                                             isting code agents on public benchmarks (SWE-
+Decomposition is localization-only and not ex-
+                                                             bench Verified and PolyBench Verified) derived
+haustive. The search/read/edit stages capture
+                                                             from open-source GitHub repositories under their
+where an agent operates, not whether the code is
+                                                             original licenses. No human subjects, personal
+correct: two agents editing the same function with
+                                                             data, or private repositories were involved; all tra-
+different patches receive identical edit metrics, and
+                                                             jectories were produced by automated agents in
+behaviors central to debugging (bug reproduction,
+                                                             sandboxed environments. The 16,758 trajectories
+test interpretation, hypothesis formation, post-edit
+                                                             were collected prior to this study; T RAJ E VAL itself
+verification) appear only indirectly through their
+                                                             runs on CPU in minutes.
+effect on stage-wise recall. T RAJ E VAL is intended
+                                                                We see two potential risks. First, the oracle sig-
+to complement Pass@1, not replace it.
+                                                             nals in Section 4 are non-deployable, and the end-
+Consensus measured on one (model, scaffold)                  to-end consensus measurement covers only a single
+cell. The end-to-end consensus measurement                   (model, scaffold, benchmark) cell; we discourage
+(+3.0 pp on GPT-5, p = 0.08) covers GPT-5                    interpreting either as guaranteed performance for
++ SWE-Agent + SWE-bench Verified only; the                   end users. Second, stage-level diagnostics could in
+same measurement on Qwen3-Coder-480B and                     principle be used to game benchmark leaderboards
+on the OpenHands and LiveSWEAgent scaffolds                  by optimizing agents to match reference-patch tra-
+is an immediate follow-up. The p = 0.08 re-                  jectories rather than to solve underlying problems.
+sult is below the analytical +4.5 pp ceiling (under          We mitigate this by releasing the analysis pipeline
+perfect-precision triggering) and is sub-threshold           as an evaluation tool rather than a training signal,
+at α = 0.05; n=500 yields 80% power to detect                and by explicitly distinguishing localization (where
+a +5 pp effect and 50% power for +3 pp, so a                 T RAJ E VAL operates) from semantic correctness
+larger benchmark or pooled measurement across                (which Pass@1 measures and T RAJ E VAL does not
+scaffolds would tighten the confidence interval.             replace).
+Edit-Quality taxonomy is heuristic-based, with
+multi-level IAA. The Section 4.2 taxonomy
+                                                             References
+is computed from three trajectory signals (dele-
+tion overlap, addition-token overlap, gold-file edit         Anonymous. 2026.   Anonymous artifact for tra-
+count) under a cascading-precedence rule. Thresh-              jeval.  https://anonymous.4open.science/r/
+                                                               TRAJEVAL/. Anonymous repository for double-blind
+olds (δ = 0.5, τ = 0.5, k = 3) were selected                   review.
+via single-annotator inspection of a 50-trajectory
+calibration set, fixed before a second author inde-          Islem Bouzenia and Michael Pradel. 2025. Under-
+pendently labeled 100 SWE-bench Edit-Quality                    standing software engineering agents: A study
+failures (Appendix A.19). Agreement on the head-                of thought-action-result trajectories. Preprint,
+                                                                arXiv:2506.18824.
+line 3-class distinction is substantial (κ = 0.80,
+90% raw agreement), also substantial at 5-class              Mark Chen. 2021. Evaluating large language models
+refinement (κ = 0.71), and lower-substantial on               trained on code. arXiv preprint arXiv:2107.03374.
+
+
+                                                         9
+Dihan and Khan. 2026. Swe-shepherd: Advanc-                    Timo Schick, Jane Dwivedi-Yu, Roberto Dessí, Roberta
+  ing prms for reinforcing code agents. Preprint,                Raileanu, Maria Lomeli, Eric Hambro, Luke Zettle-
+  arXiv:2604.10493.                                              moyer, Nicola Cancedda, and Thomas Scialom. 2023.
+                                                                 Toolformer: language models can teach themselves
+Pareesa Ameneh Golnari, Adarsh Kumarappan, Wen                   to use tools. In Proceedings of the 37th Interna-
+  Wen, Xiaoyu Liu, Gabriel Ryan, Yuting Sun,                     tional Conference on Neural Information Processing
+  Shengyu Fu, and Elsie Nallipogu. 2026. Devbench:               Systems, NIPS ’23, Red Hook, NY, USA. Curran
+  A realistic, developer-informed benchmark for code             Associates Inc.
+  generation models. Preprint, arXiv:2601.11895.
+                                                               Tianlin Tim Shi, Andrej Karpathy, Linxi Jim Fan,
+Wenlong Huang, Pieter Abbeel, Deepak Pathak, and                 Jonathan Hernandez, and Percy Liang. 2017. World
+ Igor Mordatch. 2022. Language models as zero-shot               of bits: an open-domain platform for web-based
+ planners: Extracting actionable knowledge for em-               agents. In Proceedings of the 34th International Con-
+ bodied agents. In Proceedings of the 39th Interna-              ference on Machine Learning - Volume 70, ICML’17,
+ tional Conference on Machine Learning (ICML).                   page 3135–3144. JMLR.org.
+
+                                                               Xingyao Wang, Boxuan Li, Yufan Song, Frank F
+Carlos E Jimenez, John Yang, Alexander Wettig,                   Xu, Xiangru Tang, Mingchen Zhuge, Jiayi Pan,
+  Shunyu Yao, Kexin Pei, Ofir Press, and Karthik                 Yueqi Song, Bowen Li, Jaskirat Singh, and 1 oth-
+  Narasimhan. 2023. Swe-bench: Can language mod-                 ers. 2024. Openhands: An open platform for ai soft-
+  els resolve real-world github issues? arXiv preprint           ware developers as generalist agents. arXiv preprint
+  arXiv:2310.06770.                                              arXiv:2407.16741.
+Kim and 1 others. 2026. Scaling test-time compute for          Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le,
+  agentic coding. Preprint, arXiv:2604.16529.                    Ed Chi, Sharan Narang, Aakanksha Chowdhery, and
+                                                                 Denny Zhou. 2023. Self-consistency improves chain
+Xiao Liu, Hao Yu, Hanchen Zhang, Yifan Xu, Xuanyu                of thought reasoning in language models. In Interna-
+  Lei, Hanyu Lai, Yu Gu, Hangliang Ding, Kaiwen                  tional Conference on Learning Representations.
+  Men, Kejuan Yang, Shudan Zhang, Xiang Deng, Ao-
+  han Zeng, Zhengxiao Du, Chenhui Zhang, Sheng                 Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten
+  Shen, Tianjun Zhang, Yu Su, Huan Sun, and 3 oth-                Bosma, Brian Ichter, Fei Xia, Ed H. Chi, Quoc V. Le,
+  ers. 2025. Agentbench: Evaluating llms as agents.               and Denny Zhou. 2022. Chain-of-thought prompt-
+  Preprint, arXiv:2308.03688.                                     ing elicits reasoning in large language models. In
+                                                                  Proceedings of the 36th International Conference on
+Ma and 1 others. 2026a. From patches to trajecto-                 Neural Information Processing Systems, NIPS ’22,
+ ries: Privileged process supervision for swe agents.             Red Hook, NY, USA. Curran Associates Inc.
+ Preprint, arXiv:2605.21996.
+                                                               Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, and
+                                                                 Lingming Zhang. 2025a. Demystifying llm-based
+Ma and 1 others. 2026b. Same signal, different seman-            software engineering agents. Proc. ACM Softw. Eng.,
+ tics: Cross-framework behavioral analysis of swe                2(FSE).
+ agents. Preprint, arXiv:2605.18332.
+                                                               Chunqiu Steven Xia, Zhe Wang, Yan Yang, Yuxiang
+Majgaonkar and 1 others. 2025. Understanding code                Wei, and Lingming Zhang. 2025b. Live-swe-agent:
+ agent behaviour: An empirical study of success and              Can software engineering agents self-evolve on the
+ failure trajectories. Preprint, arXiv:2511.00197.               fly? arXiv preprint arXiv:2511.13646.
+
+Muhammad Shihab Rashid, Christian Bock, Yuan                   John Yang, Carlos E Jimenez, Alexander Wettig, Kilian
+ Zhuang, Alexander Buchholz, Tim Esler, Si-                      Lieret, Shunyu Yao, Karthik Narasimhan, and Ofir
+ mon Valentin, Luca Franceschi, Martin Wistuba,                  Press. 2024. Swe-agent: Agent-computer interfaces
+ Prabhu Teja Sivaprasad, Woo Jung Kim, Anoop                     enable automated software engineering. Advances in
+ Deoras, Giovanni Zappella, and Laurent Callot.                  Neural Information Processing Systems, 37:50528–
+ 2025. Swe-polybench: A multi-language bench-                    50652.
+ mark for repository level evaluation of coding agents.
+ Preprint, arXiv:2504.08703.                                   Shuyan Zhou, Frank F. Xu, Hao Zhu, Xuhui Zhou,
+                                                                 Robert Lo, Abishek Sridhar, Xianyi Cheng, Tianyue
+Shuo Ren, Daya Guo, Shuai Lu, Long Zhou, Shujie Liu,             Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Gra-
+  Duyu Tang, Neel Sundaresan, Ming Zhou, Ambrosio                ham Neubig. 2024. Webarena: A realistic web envi-
+  Blanco, and Shuai Ma. 2020. Codebleu: a method                 ronment for building autonomous agents. Preprint,
+  for automatic evaluation of code synthesis. Preprint,          arXiv:2307.13854.
+  arXiv:2009.10297.
+
+Sahoo and 1 others. 2026. Agentlens: Revealing
+  the lucky pass problem in swe-agent evaluation.
+  Preprint, arXiv:2605.12925.
+
+
+                                                          10
+A     Appendix                                                 Metric              SWE-Agent OpenHands LiveSWE
+                                                               Search Recall           0.78            0.74          0.72
+A.1    Appendix Overview                                       Read Recall             0.65            0.71          0.58
+This appendix provides supplementary results sup-              Edit Recall             0.68            0.52          0.45
+porting the main paper findings:                               Search Precision        0.12            0.08          0.10
+                                                               Read Precision          0.05            0.06          0.04
+    • Cross-agent behavioral summary table and                 Edit Precision          0.25            0.18          0.15
+      over-exploration metrics (Appendix A.2)                  Avg. Tool Calls         30.7            24.2          13.5
+                                                               Files Viewed            8.2             9.5           7.8
+    • Cross-benchmark Edit-Quality taxonomy on                          (a) Cross-Agent Behavioral Summary.
+      PolyBench Verified, including per-language
+                                                               Model                  Pass@1 Tools/Task Submit % View %
+      slice (Appendix A.4)
+                                                               GPT-5                   66.0%          30.7     99.9%         99.7%
+    • Robustness to alternative correct solutions:             GPT-5-mini              60.4%          32.2     99.9%         99.9%
+      full convergence analysis (Appendix A.5)                 Qwen3-Coder-480B        61.2%          50.3     99.9%         99.7%
+                                                               Qwen3-Coder-30B         52.6%          50.5     100%          99.8%
+    • Complete efficiency metrics, token consump-              Qwen3-235B              45.0%          42.5     26.5%         99.9%
+      tion, and tool success rates on SWE-bench                Qwen3-8B                13.2%          48.6     93.2%         99.2%
+      and PolyBench                                            Qwen3-32B               14.8%          43.8     99.3%         100%
+
+                                                                                  (b) Efficiency Metrics.
+    • Trajectory feature extraction methodology
+                                                              Table 6: Behavioral patterns and efficiency metrics on
+    • Edit-Quality taxonomy assignment rule and               SWE-bench Verified.
+      threshold robustness (Appendix A.18)
+
+    • Inter-annotator agreement on the cascading              recall shows more variance (0.58–0.71), with Open-
+      rule, reported at three levels of granularity           Hands achieving highest values, plausibly due to its
+      (Appendix A.19)                                         structured file-reading interface. Edit recall ranges
+    • Reference-tier sensitivity (Tier-0 vs. Tier-1;          from 0.45–0.68, with SWE-Agent performing best,
+      Appendix A.13)                                          likely due to its specialized str_replace com-
+                                                              mand. Precision is uniformly low across stages
+    • Failure-mode breakdowns for the remaining               and agents, indicating substantial over-exploration:
+      (scaffold, benchmark) cells                             agents inspect 8–12× more files and 17–25× more
+                                                              functions than necessary. The efficiency table also
+    • Near-Correct Corrupted diff-hunk validation             reveals deployment-relevant operational anomalies,
+      (Appendix A.20)                                         most notably Qwen3-235B’s 26.5% submit success
+    • Edit-commit checkpoint validation: 5/5 EX-              rate despite near-perfect view reliability; detailed
+      ACT cases pass test suite (Appendix A.21)               tool-level analysis follows in Table 12.
+
+    • Consensus-as-relevance-signal validation (Ap-           A.3    Edit-Quality Themes by Model
+      pendix A.22)
+                                                              Table 7: Edit-Quality failure themes by model (% of
+    • Trajectory length and Coherence Collapse dis-           each model’s Edit-Quality failures). Coh. = Coherence
+      sociation (Appendix A.23)                               Collapse; Sem. = Semantic Error; Loc. = Intra-File
+                                                              Mislocalization; Scope = Scope/Completeness; Gap =
+    • Edit-Quality    worked      examples      (Ap-          Execution Gap.
+      pendix A.24)
+                                                               Model                   Coh. Sem. Loc. Scope Gap
+A.2    Cross-Agent Behavioral Patterns: Full
+                                                               GPT-5                    33.3   34.2    20.7   10.8     0.9
+       Tables                                                  GPT-5-mini               31.2   32.1    22.3   13.4     0.9
+Table 6 reports the complete per-agent and per-                Qwen3-Coder-480B         44.0   32.0    15.2    7.2     1.6
+                                                               Qwen3-Coder-30B          38.3   36.4    17.5    6.5     1.3
+model behavioral metrics referenced in Section 4.              Qwen3-235B               39.1   37.3    14.9    6.8     1.9
+  Search recall averages 0.72–0.78 across agents,              Qwen3-32B                48.5   27.2    14.7    5.1     4.4
+                                                               Qwen3-8B                 41.7   30.4    20.0    7.0     0.9
+indicating that locating the correct files is a shared
+challenge regardless of tool implementation. Read
+
+                                                         11
+A.4 Cross-Benchmark Taxonomy: PolyBench                            The cross-benchmark drop is benchmark-
+    Verified                                                    composition, not multilingual. The 7.4 pp aggre-
+This section reports the full Edit-Quality taxon-               gate drop in Coherence Collapse on PolyBench is
+omy applied to PolyBench Verified, replicating the              concentrated in PolyBench Python (26.4%, 13.3 pp
+procedure used for SWE-bench Verified in Sec-                   below SWE-bench Python). Java and JavaScript
+tion 4.2. The same cascading-precedence rule (Ap-               actually exhibit higher Coherence Collapse than
+pendix A.18) is applied to all 455 SWE-Agent +                  the SWE-bench baseline. PolyBench Python is-
+PolyBench Edit-Quality failures (the cell-specific              sues differ in repository selection, issue type, and
+count from Table 31’s Edit-Quality column).                     test structure from SWE-bench; these benchmark-
+                                                                composition factors—not language—drive the ag-
+Table 8: Edit-Quality theme distribution: SWE-bench             gregate difference.
+Verified vs. PolyBench Verified (SWE-Agent scaffold).              Execution Gap rises sharply on PolyBench, with
+Coherence Collapse remains the largest single theme on          two distinct mechanisms. The Execution Gap
+both benchmarks; Semantic Error and Intra-File Mis-             theme (agent reads the gold file but never at-
+localization are within ±1 pp across benchmarks. The
+                                                                tempts an edit on it) jumps from 1.8% to 8.6%,
+cross-benchmark drop in Coherence Collapse is driven
+by PolyBench Python (Table 9) rather than by a multi-           concentrated in PolyBench Python (12.0%) and
+lingual effect.                                                 TypeScript (14.3%). We manually inspected
+                                                                10 of the 16 PolyBench Python Execution Gap
+ Theme                        SWE-bench PolyBench         ∆     instances and identified two underlying mech-
+                                (n=914)    (n=455)      (pp)    anisms: (i) code paralysis (4/10): the agent
+ Coherence Collapse               39.7%       32.3%     −7.4    views the gold file 3–5 times, produces only
+ Semantic Error                   33.0%       33.9%     +0.9
+ Intra-File Mislocalization       17.6%       16.9%     −0.7
+                                                                reproduction scripts, and submits an empty or
+ Scope/Completeness                7.9%        8.3%     +0.4    unrelated patch—concentrated on hard instances
+ Execution Gap                     1.8%        8.6%     +6.8    (django-13513 recurs across 4 models); (ii) fix
+                                                                misattribution (6/10): the agent reads the gold file
+                                                                thoroughly (mean 5.2 views) but concludes the fix
+Per-language slice. Table 9 reports the same                    belongs in an adjacent module—for example, on
+theme distribution stratified by programming lan-               a QuerySet.bulk_create bug in query.py, the
+guage within PolyBench Verified.                                agent edits postgresql/operations.py instead.
+                                                                Both mechanisms confirm the rise is not a parser
+Table 9: PolyBench Edit-Quality taxonomy by language
+(SWE-Agent). JavaScript (42.1%) exceeds and Java                artifact: Execution Gap is about reading the right
+(36.3%) is comparable to the SWE-bench Python base-             code and failing to act on it, either through paraly-
+line (39.7%), contradicting the “monolingual vs. mul-           sis on hard instances or through misattribution to
+tilingual” hypothesis. The aggregate cross-benchmark            a related but incorrect module. This is consistent
+drop is concentrated in PolyBench Python (26.4%).               with PolyBench being curated to be challenging.
+
+     Language       n Coh. Sem. Loc. Scope Gap                  Scope. Like the SWE-bench taxonomy in Sec-
+     Java       135     36.3 36.3 17.8      4.4 5.2             tion 4.2, the PolyBench taxonomy is computed
+     JavaScript 76      42.1 39.5 11.8      3.9 2.6             only on the SWE-Agent scaffold; whether the
+     Python     216     26.4 31.0 18.1     12.5 12.0
+     TypeScript 28      32.1 28.6 17.9      7.1 14.3            cross-language pattern holds for OpenHands and
+     All         455 32.3      33.9 16.9    8.3   8.6
+                                                                LiveSWEAgent remains untested.
+
+                                                                A.5   Robustness to Alternative Correct
+Three observations. Coherence Collapse gen-                           Solutions
+eralizes across languages and benchmarks.                       To determine whether the reference patch repre-
+JavaScript (42.1%) exceeds and Java (36.3%) is                  sents the unique correct solution or whether alter-
+comparable to the 39.7% SWE-bench Python base-                  native valid fixes may modify different code lo-
+line. Combined with the SWE-bench result, the                   cations, we analyze 350 instances that were suc-
+phenomenon appears at ≥ 32% in five independent                 cessfully resolved by two or more models. At the
+(language, benchmark) cells, providing empirical                function level, 100% of multiply-resolved instances
+evidence against the most natural alternative—that              show overlapping modifications—all models edit
+the finding reflects a Python or SWE-bench artifact.            at least one common function. 93.7% of instances
+
+                                                           12
+show exact function-level convergence, where all            quire higher input tokens (190–616) compared to
+successful models modify precisely the same func-           GPT models (232–327), suggesting more verbose
+tions. At the file level, 99.4% of instances show           edit specifications, while output tokens remain con-
+at least partial overlap, with only 0.6% modifying          sistent (96–457), reflecting similar confirmation
+completely disjoint file sets. This convergence sug-        message lengths.
+gests that SWE-bench issues have substantial con-
+vergence in modified locations, and—as we show              A.6.3    Tool Success Rates
+in Section 4.3—this convergence is exploitable: a           Table 12 presents complete tool success rates for
+C ONSENSUS3 relevance signal built from ≥ 3-of-6            all models on SWE-bench Verified. The most strik-
+model agreement on viewed files yields a measured           ing anomaly is Qwen3-235B’s submit success rate
++3.0 pp Pass@1 lift on GPT-5 without reference-             of only 26.5% across 3557 attempts, compared to
+patch access (Appendix A.22).                               99.9% for GPT-5 and 100% for Qwen3-Coder-30B,
+   We observe 106 resolved instances (8.6% of suc-          indicating systematic issues with patch formatting
+cessful resolutions) with low edit recall (<0.8).           or validation logic in this configuration. Qwen3-
+Manual inspection of 10 cases with edit recall              32B also shows degraded performance across sev-
+= 0 reveals two patterns: (1) partial comple-               eral file-manipulation operations: create drops to
+tions where agents modify a subset of required              78.9%, str_replace to 92.6%, and undo_edit to
+functions (e.g., editing 2 of 4 golden locations),          71.7%. In contrast, view maintains near-perfect
+and (2) alternative solutions where agents fix the          reliability (>99%) across all models, confirming
+bug via completely different code paths (e.g., edit-        file inspection as the most robust tool in the SWE-
+ing contenttypes/fields.py when the reference               Agent toolkit. These operational failures are not
+patch modifies fields/__init__.py). Both pat-               captured by the stage-wise trajectory features but
+terns successfully resolve the issue by passing all         remain important for practical deployment.
+tests.
+                                                            A.7     Complete Model Results: PolyBench
+A.6   Complete Model Results: SWE-bench                             Verified
+      Verified                                              A.7.1    Efficiency Metrics
+A.6.1 Efficiency Metrics                                    Table 13 presents complete efficiency metrics for
+Table 10 presents complete efficiency metrics for           all seven models evaluated on PolyBench Verified.
+all seven models evaluated on SWE-bench Verified.           Cross-benchmark comparison reveals that multi-
+GPT-5 family demonstrates a clear efficiency gra-           lingual tasks increase complexity: GPT-5 requires
+dient: GPT-5 achieves the lowest average tool us-           25% more tool invocations on PolyBench (38.38)
+age at 30.71 calls per task. Qwen3-235B achieves            compared to SWE-bench (30.71). The Qwen3-8B
+comparable efficiency to GPT-5-mini despite lower           anomaly stands out with unusually low tool usage
+bash usage (15.25 vs 16.84), while Qwen3-Coder-             (24.89) and minimal localization (4.1%), suggest-
+30B and Qwen3-Coder-480B show elevated tool                 ing early termination or limited exploration capabil-
+counts (50.45 and 50.30) with moderate localiza-            ity rather than efficient problem-solving. Qwen3-
+tion percentages (20.5% and 23.4%), indicating              32B exhibits the highest localization percentage
+more deliberate but verbose problem-solving strate-         (71.6%), indicating extensive code navigation be-
+gies.                                                       fore editing—a pattern that correlates with its de-
+                                                            graded tool success rates. Pipe usage increases sub-
+A.6.2 Token Consumption by Tool                             stantially on PolyBench, with Qwen3-32B reaching
+Table 11 presents complete token consumption                0.64 pipes per bash call, reflecting the need for com-
+statistics for all tools across all models on SWE-          plex command chaining in multilingual codebases
+bench Verified. Bash output tokens exhibit the high-        with diverse build systems and directory structures.
+est variance across models. The view operation
+shows consistent input requirements (25.7–29.0 to-          A.7.2    Token Consumption by Tool
+kens) but substantial output variance (448–1682             Table 14 presents complete token consumption
+tokens), indicating models inspect similar file re-         statistics for all tools across all models on Poly-
+gions but receive different context lengths based           Bench Verified. Bash output tokens increase
+on file structure. The str_replace operation reveals        dramatically on PolyBench: GPT-5-mini reaches
+model-specific editing patterns: Qwen models re-            21460 tokens (vs 1497 on SWE-bench), a 14× in-
+
+                                                       13
+Table 10: Complete Efficiency Metrics (SWE-bench Verified). Columns: µtool mean tool calls per trajectory; µLLM
+mean LLM invocations per trajectory; µbash mean bash invocations per trajectory; Ppipe mean pipe (|) operators
+per bash command (a count, not a probability; values > 1 indicate multi-pipe chains); Loc. total localization-class
+commands across all trajectories; Loc.% fraction of bash commands classified as localization. Qwen3-8B was run
+on SWE-Agent + SWE-bench (n=500 trajectories, included in the failure-mode partition Table 1) but is excluded
+from per-tool aggregate tables due to its shorter average trajectories (7–10 tool calls vs. 20–40 for other models),
+which yield insufficient per-tool-type samples for reliable aggregation.
+
+                    Agent                   µtool    µLLM      µbash     Ppipe    Loc.     Loc.%
+                    GPT-5                   30.71    30.71    15.36      0.22     2558      33.3
+                    GPT-5-mini              32.16    32.16    16.84      0.24     3493      41.5
+                    Qwen3-235B              42.53    42.53    15.25      0.20     1682      22.1
+                    Qwen3-Coder-30B         50.45    50.45    27.44      0.42     2815      20.5
+                    Qwen3-32B               48.59    48.59    13.62      0.23     2469      36.2
+                    Qwen3-Coder-480B        50.30    50.30    24.80      0.36     2900      23.4
+
+
+
+
+Table 11: Complete Token Consumption (SWE-bench Verified). Qwen3-8B excluded from per-tool aggregates; see
+Table 10 caption.
+
+           Tool                   GPT-5     GPT-5-mini       Q-235B       Q-30B       Q-32B      Q-480B
+                            In      76.0              96.8       41.8        87.0         44.7     54.2
+           bash
+                            Out    5210              1497         906        315         1301      593
+                            In      25.7              27.1       27.4        26.6        29.0      27.2
+           view
+                            Out    1682              1406         902        776         448       715
+                            In       322              327         560           616       190       555
+           str_replace
+                            Out      316              379         418           457       132       432
+                            In       253              228         258           721       235       570
+           create
+                            Out       15               16          18            15        20        16
+                            In       149              111         132            61       103        —
+           insert
+                            Out      231              244         261           182       234        —
+                            In      17.0             17.3        17.8            —       20.4      17.1
+           undo_edit
+                            Out     14.3             15.0        15.0            —       15.7      14.4
+                            In      5.3               5.3          5.3        5.3          5.3       5.3
+           submit
+                            Out    1864               351        2407       2583          614      1318
+
+
+
+
+                                                        14
+Table 12: Complete Tool Success Rates (SWE-bench Verified). Qwen3-8B excluded from per-tool aggregates; see
+Table 10 caption.
+
+             Tool            GPT-5     GPT-5-mini      Q-235B        Q-30B     Q-32B     Q-480B
+             bash            96.2%        96.4%         96.3%         97.3%    94.5%       97.7%
+                             (7213)       (7953)        (7149)       (13225)   (6417)     (11905)
+             view            99.7%        99.9%         99.9%         99.8%    99.2%       99.7%
+                             (4549)       (4200)        (4843)        (5970)   (7521)      (6165)
+             str_replace     98.8%        98.9%         97.2%         99.5%    92.6%       98.4%
+                             (1467)       (1656)        (4665)        (2086)   (8137)      (2748)
+             create          98.8%        98.9%         92.7%         99.3%    78.9%       97.2%
+                              (659)        (264)        (1035)        (2901)   (1816)      (2493)
+             insert           100%         100%          100%          100%    92.6%         —
+                               (94)         (23)          (12)          (1)     (122)
+             undo_edit        100%         100%          100%           —      71.7%       100%
+                               (67)         (15)           (1)                   (46)       (2)
+             submit          99.9%        99.9%         26.5%         100%     93.2%      99.9%
+                             (1305)       (1897)        (3557)       (1042)     (236)     (1838)
+
+
+
+
+                           Table 13: Complete Efficiency Metrics (PolyBench Verified)
+
+                 Agent                     µtool    µLLM     µbash    Ppipe    Loc.     Loc.%
+                 GPT-5                     38.38   38.38    18.06      0.34    2204     35.6
+                 GPT-5-mini                34.62   34.62    18.89      0.37    2447     44.4
+                 Qwen3-235B                43.12   43.12    18.26      0.41    2081     32.3
+                 Qwen3-32B                 48.45   48.45    30.26      0.64    7644     71.6
+                 Qwen3-8B                  24.89   24.89    24.89      0.02     362      4.1
+                 Qwen3-Coder-30B           46.05   46.05    23.66      0.57    2149     25.7
+                 Qwen3-Coder-480B          50.21   50.21    24.53      0.53    2435     28.1
+
+
+
+
+                                                      15
+crease reflecting verbose compilation errors and             showing anomalously high usage (1.10 pipes per
+test output in Java/TypeScript projects. The                 bash call), indicating command chaining patterns
+str_replace output tokens for GPT-5 reach 1396               with multiple pipes per invocation.
+on PolyBench versus 316 on SWE-bench, a 4.4×                    Table 17 presents token consumption for Open-
+increase indicating more complex edit contexts               Hands tools on SWE-bench. The fsWrite operation
+in multilingual codebases. File creation (create)            shows substantial variance in input tokens (230–
+requires substantially more input tokens on Poly-            694), reflecting different code generation verbosity
+Bench (283–647 tokens) compared to SWE-bench                 across models. Bash output tokens range from
+(228–721 tokens), reflecting boilerplate require-            195 (Qwen3-Coder-480B) to 4503 (Qwen3-32B),
+ments and import statements in statically-typed              a 23× difference indicating divergent command
+languages. The insert operation shows extreme                strategies.
+variance for GPT-5-mini (2537 output tokens), sug-              Table 18 presents tool success rates for Open-
+gesting verbose feedback when inserting code into            Hands on SWE-bench. The fsWrite operation
+Java/TypeScript files with complex type annota-              exhibits the most variance, ranging from 29.0%
+tions.                                                       (Qwen3-8B) to 97.7% (Qwen3-Coder-480B). This
+                                                             3.4× difference highlights model-specific chal-
+A.7.3 Tool Success Rates
+                                                             lenges with file creation and modification. The
+Table 15 presents complete tool success rates for all        fsRead operation shows degraded performance for
+models on PolyBench Verified. Cross-benchmark                GPT-5-mini (63.2%) and Qwen3-32B (59.8%), sug-
+degradation is evident: Qwen3-32B’s create suc-              gesting file path resolution issues. System and
+cess drops from 78.9% (SWE-bench) to 58.7%                   think tools maintain 100% success across all mod-
+(PolyBench), and str_replace falls from 92.6% to             els, confirming their reliability as non-destructive
+83.5%. The undo_edit operation shows severe                  operations.
+degradation for Qwen3-32B, dropping from 71.7%
+to 43.8%, indicating that edit state management              A.8.2   PolyBench Verified
+becomes increasingly problematic in multilingual             Table 19 presents efficiency metrics for OpenHands
+contexts. Qwen3-235B’s submit success improves               on PolyBench Verified. Cross-benchmark compari-
+from 26.5% (SWE-bench) to 65.3% (PolyBench),                 son reveals increased complexity: GPT-5 requires
+though this remains substantially below other mod-           20% more tool invocations on PolyBench (29.03)
+els, suggesting partial but incomplete resolution of         compared to SWE-bench (24.18). Qwen3-Coder-
+patch formatting issues. Qwen3-8B shows com-                 480B maintains the highest tool usage (47.45) with
+plete absence of editor tool usage (all marked as            moderate localization (66.2%). The Qwen3-Coder-
+—), confirming that this model fails to engage with          30B configuration shows elevated pipe usage (0.88
+file manipulation operations and relies exclusively          pipes per bash call), reflecting complex command
+on bash commands. The GPT-5 family maintains                 chaining requirements in multilingual codebases.
+robust performance across benchmarks, with view                 Table 20 presents token consumption for Open-
+operations achieving 100% success and str_replace            Hands on PolyBench. Bash output tokens increase
+remaining above 98.5%.                                       substantially: GPT-5 reaches 2329 tokens (vs 1046
+                                                             on SWE-bench), while Qwen3-8B shows extreme
+A.8   OpenHands Results
+                                                             output (6628 tokens), indicating verbose error mes-
+A.8.1 SWE-bench Verified                                     sages in multilingual compilation. The fsWrite
+Table 16 presents efficiency metrics for OpenHands           input tokens remain relatively stable across bench-
+on SWE-bench Verified. OpenHands demonstrates                marks, suggesting consistent code generation pat-
+distinct behavioral patterns compared to SWE-                terns regardless of target language.
+agent: lower average tool usage (13.98–45.71 vs                 Table 21 presents tool success rates for Open-
+30.71–50.45) but higher localization command per-            Hands on PolyBench. The fsWrite operation
+centages, with Qwen3-32B reaching 97.6% local-               shows degraded performance across most models:
+ization. The Qwen3-Coder-480B configuration re-              GPT-5 drops from 89.0% (SWE-bench) to 66.7%
+quires the most tool invocations (45.71) while main-         (PolyBench), and Qwen3-8B falls from 29.0% to
+taining moderate localization (61.7%), suggesting            20.6%. This cross-benchmark degradation reflects
+a more balanced exploration-exploitation strategy.           increased complexity in multilingual file manipu-
+Pipe usage varies substantially, with Qwen3-235B             lation. The fsRead operation also degrades, with
+
+                                                        16
+                 Table 14: Complete Token Consumption (PolyBench Verified)
+
+Tool                GPT-5 GPT-5-mini Q-235B Q-32B Q-8B Q-30B Q-480B
+              In      88.7               102.0          45.0      64.0     51.7      53.5      49.2
+bash
+              Out    12297              21460          3983      4344      968      2472      1539
+              In       26.8              30.1           32.1     30.8         —      28.3      29.0
+view
+              Out      1800              1501          1012       711         —     1244      1068
+              In        306               314           438       190         —      597       565
+str_replace
+              Out      1396              1313           611       130         —      544       555
+              In        336                 341         293       283         —      647       625
+create
+              Out        62                  97          38        16         —      143       189
+              In        161               220            84        67         —      352          —
+insert
+              Out       510              2537           161       197         —      518          —
+              In       19.3              17.0            —       19.7         —       —           —
+undo_edit
+              Out      16.7              14.2            —       13.9         —       —           —
+              In         5.3               5.3           5.3       5.3        —       5.3       5.3
+submit
+              Out      3699              2882          6411      8258         —     4961     12060
+
+
+                 Table 15: Complete Tool Success Rates (PolyBench Verified)
+
+Tool          GPT-5      GPT-5-mini          Q-235B        Q-32B         Q-8B     Q-30B     Q-480B
+bash          96.2%            95.9%          94.5%        92.9%     82.8%        95.9%     96.3%
+              (5921)           (5266)         (6152)      (10514)    (8786)       (8043)    (8368)
+view           100%            99.9%          99.8%        96.6%       —          99.9%     99.9%
+              (4239)           (2846)         (4177)       (2993)                 (4676)    (5391)
+str_replace   99.4%            99.8%          98.2%        83.5%          —       99.9%     99.2%
+              (1757)           (1177)         (2946)       (3032)                 (1381)    (1957)
+create        99.1%            99.6%          92.4%        58.7%          —       99.8%     98.2%
+               (450)            (233)         (1106)        (387)                 (1545)    (1448)
+insert         100%             100%           100%        96.9%          —        100%       —
+               (109)             (19)           (38)         (64)                   (1)
+undo_edit      100%             100%             —         43.8%          —         —         —
+                (44)             (20)                        (16)
+submit        99.8%            98.1%          65.3%        94.7%          —       100%      100%
+               (646)            (521)         (801)          (95)                 (610)     (561)
+
+
+               Table 16: OpenHands Efficiency Metrics (SWE-bench Verified)
+
+         Agent                      µtool     µLLM       µbash    Ppipe    Loc.    Loc.%
+         GPT-5                     24.18      24.18      18.84    0.56     7048      74.8
+         GPT-5-mini                20.06      20.06      15.15    0.49     5627      74.3
+         Qwen3-235B                26.26      26.26       9.65    1.10     3650      75.7
+         Qwen3-32B                 13.98      13.98       4.49    0.42     2192      97.6
+         Qwen3-8B                  26.55      26.55       8.97    0.45     4188      93.4
+         Qwen3-Coder-480B          45.71      45.71      20.61    0.74     6354      61.7
+         Qwen3-Coder-30B           37.48      37.48      18.92    0.76     5579      59.0
+
+
+                                                  17
+                Table 17: OpenHands Token Consumption (SWE-bench Verified)
+
+Tool                   GPT-5        GPT-5-mini          Q-235B       Q-32B      Q-8B      Q-480B       Q-30B
+              In         31.6                 34.3          28.1       33.0      22.9        31.6        41.0
+executeBash
+              Out        1046                1555            549      4503      1962         195         208
+              In         18.7                 17.4           18.4     18.7       18.7        18.2        18.5
+fsRead
+              Out        1694                1610           1305      510         500        695         753
+              In             277                417          324         230     374          593         694
+fsWrite
+              Out            332                250          267         141     131          206         244
+              In         3104                3104           3528      3528      3528         3528        3528
+system
+              Out          5.8                 5.8            5.8       5.8       5.8          5.8         5.8
+              In             481                296          252         537     391          479         634
+think
+              Out             7.3                7.3          7.3         7.3     7.3          7.3         7.3
+
+
+
+
+                Table 18: OpenHands Tool Success Rates (SWE-bench Verified)
+
+  Tool              GPT-5      GPT-5-mini         Q-235B        Q-32B       Q-8B       Q-480B     Q-30B
+  executeBash       95.4%           96.3%          91.5%        98.0%      97.0%         94.9%       95.1%
+                    (9418)          (7575)         (4823)       (2246)     (4483)       (10304)      (9462)
+  fsRead            87.4%           63.2%          98.2%        59.8%      95.5%         97.8%       98.2%
+                     (952)           (960)         (2953)       (3260)     (4159)        (7930)      (5345)
+  fsWrite           89.0%           74.1%          76.1%        44.5%      29.0%         97.7%       95.6%
+                    (1168)           (953)          (927)        (483)     (1143)        (2803)      (1817)
+  system             100%            100%           100%         100%       100%          100%        100%
+                     (498)           (492)          (500)        (500)      (500)         (500)       (500)
+  think              100%            100%           100%         100%       100%          100%        100%
+                      (55)            (20)         (3929)        (501)     (1964)        (1317)      (1618)
+
+
+
+
+                    Table 19: OpenHands Efficiency Metrics (PolyBench Verified)
+
+            Agent                       µtool     µLLM       µbash    Ppipe     Loc.     Loc.%
+            GPT-5                      29.03      29.03      20.18    0.56      5884      76.3
+            GPT-5-mini                 25.45      25.45      19.59    0.51      5449      72.8
+            Qwen3-235B                 30.40      30.40      14.68    0.84      4511      80.5
+            Qwen3-32B                  18.03      18.03       8.83    0.93      2786      82.6
+            Qwen3-8B                   25.43      25.43      10.98    0.30      3463      82.6
+            Qwen3-Coder-480B           47.45      47.45      19.58    0.66      4956      66.2
+            Qwen3-Coder-30B            37.80      37.80      17.38    0.88      4421      66.6
+
+
+
+
+                                                       18
+                      Table 20: OpenHands Token Consumption (PolyBench Verified)
+
+        Tool                GPT-5 GPT-5-mini Q-235B Q-32B Q-8B Q-480B Q-30B
+                      In      40.3            38.6           30.8      41.5    26.5      26.0     35.3
+        executeBash
+                      Out     2329           3086           1016      1290    6628       524      623
+                      In      23.5            24.4           24.2     23.9    25.0       23.0     23.1
+        fsRead
+                      Out     1516           1122           1348       575    498         690      823
+                      In       311            383            363       279     472        572     606
+        fsWrite
+                      Out      308            253            240       154     124        270     285
+                      In      3104           3104           3528      3528    3528       3528    3528
+        system
+                      Out       5.8           5.8             5.8       5.8     5.8        5.8     5.8
+                      In       688            349            281       138     455        523     701
+        think
+                      Out       7.3           7.3             7.3       7.4     7.3        7.3     7.3
+
+
+GPT-5-mini dropping from 63.2% to 61.0%.                   execution as a reliable operation, though the vari-
+                                                           ance suggests model-specific command formatting
+A.9     LiveSWEAgent Results                               issues.
+A.9.1    SWE-bench Verified
+                                                           A.9.2    PolyBench Verified
+Table 22 presents efficiency metrics for
+LiveSWEAgent on SWE-bench Verified.                        Table 25 presents efficiency metrics for
+LiveSWEAgent operates exclusively through                  LiveSWEAgent on PolyBench Verified. Cross-
+bash commands, with tool usage equal to bash               benchmark comparison shows mixed patterns:
+usage across all models. The GPT-5 family shows            GPT-5 requires slightly more invocations on Poly-
+efficient operation (13.45–14.67 calls per task),          Bench (15.23 vs 13.45), while Qwen3-235B shows
+while Qwen models require substantially more               reduced usage (25.10 vs 43.76). Localization
+invocations (42.38–50.56). Localization percent-           percentages increase for most models on Poly-
+ages range from 50.9% (Qwen3-Coder-30B) to                 Bench, with Qwen3-Coder-480B reaching 68.9%,
+66.4% (Qwen3-Coder-480B), indicating moderate              reflecting additional navigation requirements in
+exploration overhead. Pipe usage is notably higher         multilingual codebases. Pipe usage increases
+for GPT-5 models (0.74–0.75 pipes per bash call)           substantially for GPT-5 (0.89 vs 0.75 pipes per
+compared to Qwen3-235B (0.26), suggesting                  bash call), indicating more complex command
+different command composition strategies.                  chaining for multilingual tasks.
+   Table 23 presents token consumption for                    Table 26 presents token consumption for
+LiveSWEAgent on SWE-bench. Bash input to-                  LiveSWEAgent on PolyBench. Bash input tokens
+kens range from 79.8 (Qwen3-Coder-30B) to 158.8            remain relatively stable across benchmarks, with
+(GPT-5), reflecting different command verbosity.           GPT-5 at 148.8 tokens (vs 158.8 on SWE-bench).
+Output tokens show extreme variance: Qwen3-                Output tokens decrease substantially for Qwen3-
+235B generates 14688 tokens per command on                 235B (230 vs 14688), suggesting more efficient
+average, compared to 152 tokens for Qwen3-Coder-           command execution in multilingual contexts, pos-
+480B—a 97× difference indicating fundamentally             sibly due to different error handling patterns or
+different execution patterns, likely due to verbose        reduced test verbosity.
+error handling or extensive test output.                      Table 27 presents tool success rates for
+   Table 24 presents tool success rates for                LiveSWEAgent on PolyBench. Success rates
+LiveSWEAgent on SWE-bench. Bash success rates              remain high across all models (93.3–97.9%),
+range from 92.9% (Qwen3-Coder-30B) to 98.2%                with Qwen3-Coder-30B achieving the highest rate
+(Qwen3-Coder-480B). The GPT-5 family main-                 (97.9%) despite moderate efficiency. GPT-5-mini
+tains consistent performance (94.3–95.8%), while           shows slight degradation (93.3% vs 95.8% on
+Qwen models show more variance. The high suc-              SWE-bench), while Qwen3-Coder-480B maintains
+cess rates across all models confirm bash command          consistent performance (97.6% vs 98.2%). These
+
+                                                      19
+                         Table 21: OpenHands Tool Success Rates (PolyBench Verified)
+
+       Tool              GPT-5     GPT-5-mini         Q-235B        Q-32B        Q-8B     Q-480B      Q-30B
+       executeBash       98.2%        97.8%           96.2%         98.6%       98.1%       95.3%     96.0%
+                         (7710)       (7483)          (5607)        (3374)      (4195)      (7481)    (6641)
+       fsRead            89.2%        61.0%           97.3%         66.3%       90.0%       93.2%     97.7%
+                         (1217)        (677)          (2883)        (2401)      (2465)      (7016)    (4621)
+       fsWrite           66.7%        55.4%           54.5%         39.8%       20.6%       90.5%     77.8%
+                         (1722)       (1140)          (1264)         (530)       (880)      (2087)    (1540)
+       system             100%         100%            100%          100%        100%        100%      100%
+                          (365)        (375)           (382)         (382)       (380)       (382)     (382)
+       think              100%         100%            100%          100%        100%        100%      100%
+                           (75)         (47)          (1478)         (200)       (824)      (1158)    (1255)
+
+
+Table 22: LiveSWEAgent Efficiency Metrics (SWE-bench Verified). Qwen3-8B and Qwen3-32B excluded due to
+OpenRouter API errors (Section 3, coverage note).
+
+                 Agent                     µtool     µLLM      µbash     Ppipe     Loc.      Loc.%
+                 GPT-5                     13.45     13.45     13.45     0.75      4224       62.8
+                 GPT-5-mini                14.67     14.67     14.67     0.74      4545       61.9
+                 Qwen3-235B                43.76     43.76     43.76     0.26     14447       66.0
+                 Qwen3-Coder-30B           42.38     42.38     42.38     0.44     10782       50.9
+                 Qwen3-Coder-480B          50.56     50.56     50.56     0.21     16793       66.4
+
+
+Table 23: LiveSWEAgent Token Consumption (SWE-bench Verified). Qwen3-8B and Qwen3-32B excluded due to
+OpenRouter API errors.
+
+               Tool                   GPT-5        GPT-5-mini          Q-235B     Q-30B       Q-480B
+                               In      158.8                 96.7        122.3       79.8        97.5
+               executeBash
+                               Out       528                  430       14688         817        152
+
+
+Table 24: LiveSWEAgent Tool Success Rates (SWE-bench Verified). Qwen3-8B and Qwen3-32B excluded due to
+OpenRouter API errors.
+
+                 Tool             GPT-5      GPT-5-mini         Q-235B       Q-30B        Q-480B
+                 executeBash      94.3%            95.8%         97.8%        92.9%          98.2%
+                                  (5434)           (6010)       (20880)      (17701)        (24474)
+
+
+Table 25: LiveSWEAgent Efficiency Metrics (PolyBench Verified). Qwen3-8B and Qwen3-32B excluded due to
+OpenRouter API errors.
+
+                 Agent                     µtool     µLLM      µbash     Ppipe     Loc.      Loc.%
+                 GPT-5                     15.23     15.23     15.23     0.89     3906        67.1
+                 GPT-5-mini                14.28     14.28     14.28     0.86     3674        67.3
+                 Qwen3-235B                25.10     25.10     25.10     0.31      6299       65.7
+                 Qwen3-Coder-30B           42.33     42.33     42.33     0.46     7703        47.6
+                 Qwen3-Coder-480B          46.78     46.78     46.78     0.26     12311       68.9
+
+
+                                                        20
+Table 26: LiveSWEAgent Token Consumption (PolyBench Verified). Qwen3-8B and Qwen3-32B excluded due to
+OpenRouter API errors.
+
+              Tool                   GPT-5     GPT-5-mini           Q-235B     Q-30B      Q-480B
+                              In       148.8                 95.5     143.6       89.3      101.1
+              executeBash
+                              Out        501                  466      230         131       191
+
+
+results confirm bash-only operation as a robust              A.11.2 Agent Action Extraction
+strategy across benchmark types.                             For each agent framework, we extract actions from
+                                                             trajectory logs:
+A.10     Algorithm: Trajectory Feature
+         Extraction                                          SWE-Agent Actions:
+                                                               • view: File opened for inspection →
+Algorithm 1 Trajectory Feature Extraction                        files_viewed
+Require: Trajectory T = {(at , ot )}nt=1 , Refer-
+    ence patch P ∗ , Tool mapping ϕ                            • str_replace: Edit operation → files_edited
+Ensure: Feature vector m ∈ R6                                  • bash: Commands like cat, grep →
+ 1: F ∗ , H∗ ← PARSE PATCH(P ∗ )
+                                                                 files_viewed
+ 2: FT , HT , HP̂ ← ∅, ∅, ∅
+ 3: for (at , ot ) ∈ T do                                    OpenHands Actions:
+ 4:   if ϕ(at ) = view then
+                                                               • fsRead: File read operation → files_viewed
+ 5:       FT ← FT ∪ E XTRACT F ILES(at )
+ 6:       HT ← HT ∪ E XTRACT F UNCTIONS(ot )                   • fsWrite: File write operation → files_edited
+ 7:   else if ϕ(at ) = edit then
+ 8:       HP̂             ←                 HP̂     ∪          • executeBash: Shell commands parsed for
+          E XTRACT E DIT TARGETS(at )                            file references
+ 9:   end if                                                 LiveSWEAgent Actions:
+10: end for
+11: m ← [Ps , Rs , Pr , Rr , Pe , Re ] using Eqs. 1–3          • executeBash: All operations via bash com-
+12: Return m                                                     mands
+
+                                                               • Parse cat, head, vim, sed for files_viewed
+
+A.11     Trajectory Feature Extraction                         • Parse patch, sed        -i, file redirects for
+         Methodology                                             files_edited
+This section details the feature extraction pipeline         A.11.3 Metric Computation
+used to compute the six trajectory metrics.                  Given golden context G and agent actions A:
+A.11.1    Golden Context Definition
+We define golden context as the minimal code                                       |Gfiles ∩ Aviewed |
+                                                               Search Precision =                              (4)
+elements required to generate the correct patch:                                        |Aviewed |
+                                                                                   |Gfiles ∩ Aviewed |
+                                                                  Search Recall =                              (5)
+  1. Golden Files: Files modified in the ground-                                          |Gfiles |
+     truth patch, extracted from diff headers (diff                                |Gfuncs ∩ Afuncs_read |
+     –git a/... b/...)                                           Read Precision =                              (6)
+                                                                                         |Afuncs_read |
+                                                                                   |Gfuncs ∩ Afuncs_read |
+  2. Golden Functions: Functions containing                        Read Recall =                               (7)
+     modified lines, extracted from hunk headers                                           |Gfuncs |
+     (@@ ... @@ function_name)                                                     |Gfuncs ∩ Afuncs_edited |
+                                                                  Edit Precision =                             (8)
+                                                                                         |Afuncs_edited |
+  3. Golden Lines: Line ranges modified in each                                    |Gfuncs ∩ Afuncs_edited |
+     file, extracted from hunk markers                              Edit Recall =                              (9)
+                                                                                            |Gfuncs |
+
+                                                        21
+Table 27: LiveSWEAgent Tool Success Rates (PolyBench Verified). Qwen3-8B and Qwen3-32B excluded due to
+OpenRouter API errors.
+
+                   Tool              GPT-5      GPT-5-mini          Q-235B      Q-30B     Q-480B
+                   executeBash       94.5%        93.3%              95.3%      97.9%       97.6%
+                                     (4653)       (4235)             (8657)    (14358)     (17184)
+
+
+A.12    Threshold Sensitivity for Failure-Mode                   Findings. Three observations support the robust-
+        Buckets                                                  ness of the Section 4.1 claims. (1) Edit-Quality
+                                                                 remains the modal failure mode for all five capa-
+The failure-mode partition in Section 4.1 uses a                 ble models (GPT-5, GPT-5-mini, Qwen3-Coder-
+cascading 0.5 threshold on stage-wise recall. We re-             480B/30B, Qwen3-235B) at every threshold; the
+bucket the same SWE-Agent + SWE-bench failures                   rate spans 53–72%, well above any other bucket.
+at τ ∈ {0.3, 0.5, 0.7} to test whether the qualitative           (2) The capable-vs-capability-bound split is pre-
+findings depend on this choice. Lower τ relaxes                  served: Qwen3-8B and Qwen3-32B remain in the
+the bar for “reaching” a stage; higher τ makes it                upstream-failure regime (Search + Read ≥ 50%
+stricter.                                                        at τ =0.7), while GPT-5-family models stay Edit-
+                                                                 Quality-dominated. (3) The shift at τ =0.7 is con-
+Table 28: Failure-mode distribution under varying re-            centrated in Search at the expense of Edit-Quality
+call thresholds τ , SWE-Agent on SWE-bench Veri-                 (capable models lose 10–14 points of Edit-Quality,
+fied. Each row sums to 100%. Bold entries mark                   gain ∼10 points of Search), consistent with stricter
+the modal bucket per row. Edit-Quality remains the               bars demoting “barely reached” trajectories from
+modal bucket for all five capable models at every thresh-
+                                                                 downstream to upstream buckets—an effect on la-
+old (53–72%); Qwen3-32B and Qwen3-8B move be-
+tween Search-modal and Edit-Quality-modal but stay in            bels rather than on the underlying behavior. The
+the upstream-failure regime (Search + Read ≥ 50% at              qualitative conclusions of Section 4.1 are stable.
+τ = 0.7).
+                                                                 A.13   Reference-Tier Sensitivity: Tier-0 vs.
+Model                 τ      n Search Read E.-Tgt. E.-Qual.             Tier-1 Golden Context
+                     0.3    163    5.5   4.9    19.6        69.9The golden context G used throughout the paper
+GPT-5                0.5    163    6.7   4.3    20.9        68.1
+                     0.7    163   18.4   4.9    20.9        55.8(Section 2) is the strict set of files and functions
+                     0.3    162    6.8   7.4    14.2        71.6modified by the reference patch (Tier-0). A natural
+GPT-5-mini           0.5    162    8.6   8.0    14.2        69.1alternative is to expand the reference one hop
+                     0.7    162   16.7   8.6    16.0        58.6along the call graph—the patched function plus
+                 0.3        187    7.0    7.5   15.0        70.6its direct callers and callees and their containing
+Qwen3-Coder-480B 0.5        187    9.1   10.7   13.4        66.8
+                 0.7        187   18.7   15.0   10.7        55.6
+                                                                files (Tier-1)—on the grounds that an agent that
+                                                                 reads a caller of the buggy function is doing
+                     0.3    231   10.0    8.2   11.7        70.1
+Qwen3-Coder-30B      0.5    231   11.7   10.8   10.8        66.7useful work even if the caller is not itself patched.
+                     0.7    231   22.1   11.7   11.3        55.0We re-extract the golden context under Tier-1
+                     0.3    249   15.7   6.0    10.8        67.5and recompute every stage-wise precision/recall
+Qwen3-235B           0.5    249   17.7   7.2    10.4        64.7and failure-mode bucket on the same 16,758
+                     0.7    249   28.1   6.0    12.4        53.4
+                                                                 trajectories. The script is included in the artifact
+                     0.3    362   24.6   9.9    27.1        38.4(scripts/recompute_tier1_breakdown.py);
+Qwen3-32B            0.5    362   25.7   9.4    27.3        37.6
+                     0.7    362   32.0   9.4    24.6        34.0the recomputed per-trajectory data is released as
+                     0.3    253   39.1    9.9    2.4        48.6
+                                                                 failure_mode_breakdown_tier1.csv alongside
+Qwen3-8B             0.5    253   41.1   11.1    2.4        45.5the Tier-0 CSV.
+                     0.7    253   47.8    9.1    2.8        40.3
+Weighted avg.              1607                                  Tier-1 expansion. On average, Tier-1 reference
+ at τ = 0.3                       17.6   8.0    15.0        59.4sets contain 11.7× more files than Tier-0 (1 patched
+ at τ = 0.5                       19.3   9.0    14.8        56.9
+ at τ = 0.7                       28.0   9.3    14.5        48.2
+                                                                file → ∼12 files in the Tier-1 reference). The Tier-1
+                                                                 reference is therefore an upper bound on what an
+                                                                 agent could reasonably need to inspect; Tier-0 is a
+
+                                                            22
+lower bound (only what was actually changed).                  the function-level reference set, larger than Tier-1’s
+                                                               11.7× file-level expansion. Under this interme-
+Effect on stage-wise recall and failure-mode
+                                                               diate tier, 94.5% of trajectories collapse into the
+buckets. Mean Search recall drops from 0.756
+                                                               Read-failure bucket, exceeding the Search-failure
+(Tier-0) to 0.292 (Tier-1) across all trajectories:
+                                                               concentration produced by Tier-1 itself. The inter-
+agents rarely view every one-hop dependency, even
+                                                               mediate tier is therefore not a useful middle ground:
+on tasks they ultimately resolve. The cascading
+                                                               any reference broader than “the functions actually
+0.5-threshold partition (Section 4.1) is sensitive to
+                                                               modified” becomes too permissive at the function
+this drop: 4,379 trajectories that were assigned to
+                                                               granularity T RAJ E VAL operates on, because gold
+downstream failure buckets under Tier-0 shift to the
+                                                               files typically contain many functions unrelated to
+Search bucket under Tier-1, because their Search
+                                                               the bug. This finding sharpens the design choice:
+recall falls below 0.5 once measured against the
+                                                               function-level Tier-0 is the appropriate granularity
+larger denominator. The Tier-1 partition therefore
+                                                               for the search/read/edit decomposition, not because
+concentrates almost all failure mass at Search and
+                                                               intermediate tiers were untested but because they
+loses the discrimination among Read, Edit-Target,
+                                                               fail the discrimination criterion empirically.
+and Edit-Quality that Section 4.1 relies on.
+What does survive under Tier-1. We verified                    A.14    Failure-Mode Distribution: Remaining
+two consistency properties: (i) every trajectory’s                     (Scaffold, Benchmark) Cells
+Tier-1 recall is ≤ its Tier-0 recall at every stage,
+                                                               This section extends the failure-mode breakdown
+as required by set inclusion (0 violations across
+                                                               introduced in Section 4.1 to the remaining five
+16,758 trajectories); and (ii) the model ranking by
+                                                               (scaffold, benchmark) cells. Every failed trajec-
+aggregate recall is identical under Tier-0 and Tier-
+                                                               tory (Pass@1 = 0) is partitioned into one of four
+1 (Spearman ρ = 1.00). The decomposition is
+                                                               mutually exclusive, exhaustive buckets using a cas-
+therefore robust to the choice of reference tier in the
+                                                               cading 0.5 threshold on stage-wise recall: Search
+relative sense—which model is more recall-bound
+                                                               (Rs < 0.5), Read (Rs ≥ 0.5, Rr < 0.5), Edit-
+than which—but the absolute stage-wise rates and
+                                                               Target (Rr ≥ 0.5, Re < 0.5), and Edit-Quality
+the failure-mode partition depend on the tier.
+                                                               (Re ≥ 0.5). Rows sum to 100%.
+Why we report Tier-0 in the main paper. Two
+reasons. First, Tier-0 has an unambiguous se-                      Table 29: OpenHands on SWE-bench Verified.
+mantics: a trajectory that fails to view a Tier-0
+                                                               Model                  n Search Read E.-Tgt. E.-Qual.
+file failed to view a file the agent demonstrably
+needed to modify. Tier-1 includes files an agent               GPT-5                158   11.4   3.2    17.7     67.7
+                                                               GPT-5-mini           204   10.3   4.4    24.5     60.8
+might have benefited from viewing but did not                  Qwen3-Coder-480B     196    9.7   10.2   15.3     64.8
+strictly need; treating those as required inflates the         Qwen3-Coder-30B      278    8.6   12.2   14.7     64.4
+apparent failure rate at Search and obscures the               Qwen3-235B           276   14.9    9.8   10.9     64.5
+                                                               Qwen3-32B            445   41.8   18.9   17.5     21.8
+very downstream failure modes (Edit-Target, Edit-              Qwen3-8B             444   43.0   19.8   12.6     24.5
+Quality) that motivate this paper. Second, Tier-0              Weighted avg.       2001   25.0   13.3   15.6     46.0
+is benchmark-portable: any benchmark with ref-
+erence patches yields a Tier-0 reference for free,
+whereas Tier-1 requires a working call-graph ex-
+                                                               Table 30: LiveSWEAgent on SWE-bench Verified.
+tractor per language. Reporting Tier-1 as a sensi-             Qwen3-8B and Qwen3-32B were excluded due to Open-
+tivity check rather than as the primary reference              Router API errors with the bash-only LiveSWEAgent
+preserves portability and discriminative power si-             harness (Section 3, coverage note).
+multaneously.
+                                                               Model                  n Search Read E.-Tgt. E.-Qual.
+Why an intermediate “Tier-0.5” is also too
+                                                               GPT-5                176   5.1    11.9   15.3     67.6
+coarse. A natural objection to the Tier-0 vs. Tier-            GPT-5-mini           214   8.4    13.1   15.4     63.1
+1 dichotomy is that the right reference might lie              Qwen3-Coder-480B     238   15.5   40.3    4.6     39.5
+between the two—e.g., the patched function plus                Qwen3-Coder-30B      386   33.4   30.3    3.1     33.2
+                                                               Qwen3-235B           363   12.1   19.8   10.5     57.6
+all other functions in the same file. We tested this
+                                                               Weighted avg.       1377   17.2   24.3    8.8     49.7
+intermediate tier: the mean number of functions
+per gold file is 102, yielding a 66× expansion of
+
+                                                          23
+                                                      Cross-cell observations. Three patterns are vis-
+                                                      ible across the six tables. (1) On SWE-bench,
+                                                      capable models (GPT-5 family, Qwen3-Coder-
+Table 31: SWE-Agent on PolyBench Verified (also re-   480B/30B)   consistently exhibit Edit-Quality as the
+produced inline as Table 1, bottom).                  modal failure mode (60–70%), regardless of scaf-
+                                                      fold. (2) PolyBench shifts the modal failure cat-
+ Model                 n Search Read E.-Tgt. E.-Qual. egory upstream: Search becomes the dominant
+ GPT-5               208 18.8 41.3     8.7     31.2   mode for SWE-Agent (47.0% weighted avg.), and
+ GPT-5-mini          216 27.8 30.1     8.8     33.3   Read for LiveSWEAgent (52.8%), reflecting that
+ Qwen3-Coder-480B 261 28.0 39.8        11.1    21.1
+ Qwen3-Coder-30B     287 26.8 36.6     11.5    25.1   multilingual repositories stress localization more
+ Qwen3-235B          295 38.3 25.8     11.2    24.7   than monolingual ones. (3) Smaller Qwen variants
+ Qwen3-32B           339 61.4 15.3     10.9    12.4
+ Qwen3-8B            353 99.2      0.6 0.3      0.0
+                                                      (8B, 32B) show consistently higher Search-failure
+                                                      rates than larger Qwen and GPT-5 models across
+ Weighted avg.      1959 47.0 25.0      8.7    19.3
+                                                      every cell, supporting the interpretation that file
+                                                      localization is partially capability-bound.
+
+                                                             A.15      Dataset Statistics
+
+                                                                       Table 34: Complete dataset statistics.
+
+                                                              Metric                    SWE-bench         PolyBench
+
+    Table 32: OpenHands on PolyBench Verified.                Total instances                500              382
+                                                              Languages                  1 (Python)    4 (Py/Java/TS/JS)
+                                                              Unique repositories            12                20
+Model                 n Search Read E.-Tgt. E.-Qual.          Avg files per patch            1.4              1.6
+GPT-5               202   19.8   36.6   9.9      33.7         Avg functions per patch        2.1              2.4
+GPT-5-mini          233   27.5   33.5   10.7     28.3         Avg lines changed               42               38
+Qwen3-Coder-480B    244   24.2   39.8   5.7      30.3         Models evaluated                7                   7
+Qwen3-Coder-30B     293   25.6   38.9   6.1      29.4         Agents evaluated                3                   3
+Qwen3-235B          301   30.9   33.6   7.6      27.9         Total trajectories            9,500               7,258
+Qwen3-32B           348   52.9   25.9   2.9      18.4
+Qwen3-8B            361   65.7   18.6   4.4      11.4
+Weighted avg.      1982   37.9   31.3   6.4      24.4
+                                                             A.16      Assumptions and Limitations
+                                                       Reference Patch Assumption. We assume the
+                                                       reference patch represents the canonical solution.
+                                                       Our convergence analysis (93.7% exact function-
+                                                       level match, 100% partial overlap) covers 350 in-
+                                                       stances solved by multiple models. A key ques-
+                                                       tion is whether harder, unsolved instances exhibit
+Table 33: LiveSWEAgent on PolyBench Verified.          greater solution diversity. We cannot directly mea-
+Qwen3-8B and Qwen3-32B were excluded due to Open-      sure this since unsolved instances lack successful
+Router API errors with the bash-only LiveSWEAgent      agent patches to compare. However, SWE-bench
+harness (Section 3, coverage note).                    instances were designed to have well-defined so-
+                                                       lutions verified by test suites, suggesting canoni-
+ Model                  n Search Read E.-Tgt. E.-Qual. cal fix locations exist even for hard instances. Fu-
+ GPT-5                239 16.7 54.8      4.6    23.8   ture work could incorporate alternative reference
+ GPT-5-mini           279 20.8 53.8      6.1    19.4
+ Qwen3-Coder-480B 297 31.0 59.9          1.3     7.7   patches where available in the dataset, enabling
+ Qwen3-Coder-30B      348 50.6 42.5      1.1     5.7   multi-reference evaluation that computes recall
+ Qwen3-235B           329 24.0 55.0      3.0    17.9   against the union of valid fix locations.
+Weighted avg.      1492   29.8   52.8   3.1      14.3
+                                                             Function Extraction. Function extraction uses
+                                                             tree-sitter parsing with regex fallback for robust-
+                                                             ness. While tree-sitter achieves high accuracy on
+                                                             well-formed code, the regex fallback may miss
+
+                                                        24
+complex constructs such as nested functions, deco-               the Tier-1 call-graph-expanded reference for
+rators, or metaprogramming patterns. The hybrid                  the sensitivity analysis in Appendix A.13,
+approach trades some accuracy for broad language                 along with the recomputation script
+support and handling of partial code snippets in                 (scripts/recompute_tier1_breakdown.py).
+trajectory observations.                                         This is the single source of truth for every
+                                                                 quantitative claim in the paper.
+Intervention Study Design. The two interven-
+tions in Section 4.3 have specific scope: (1) Edit-            • Reproduction notebooks. One per agent ar-
+commit checkpointing is reported as a 5/5 existence              chitecture, each running end-to-end from a
+proof on the EXACT-classified Near-Correct Cor-                  small bundled trajectory sample to the corre-
+rupted cases (Appendix A.21); the realistic ceiling              sponding row of Tables 6a and 1, so reviewers
+within Near-Correct Corrupted is bounded above                   can verify the pipeline without re-executing
+by 30 (the EXACT + NEAR set) and remains an                      16,758 agent runs.
+open empirical question, and a deployment-grade
+variant must gate the test invocation on cheaper               • Checkpoint validation artifacts.         The
+signals to control cost. (2) Parallel-sample con-                5 EXACT intermediate-edit patches sub-
+sensus is measured end-to-end on a single (model,                mitted to the SWE-bench Docker harness
+scaffold, benchmark) cell—GPT-5 + SWE-Agent +                    (intermediate_predictions_dedup.jsonl),
+SWE-bench Verified, n=500—and the +3.0 pp re-                    per-instance test reports, and the structured
+sult is sub-threshold at α = 0.05 (p = 0.08); repli-             5/5 pass result (final_results.json) for
+cation on Qwen3-Coder-480B and on the Open-                      direct reproduction of Appendix A.21.
+Hands and LiveSWEAgent scaffolds, and a held-
+                                                               Random seed 42 is used throughout. The reposi-
+out instance set to rule out leakage from the leave-
+                                                            tory README documents which files reproduce
+one-out construction, are immediate follow-ups.
+                                                            which figures and tables in this paper.
+Benchmark Scope. Our evaluation focuses on
+                                                            A.18   Edit-Quality Taxonomy: Assignment
+SWE-bench and PolyBench, emphasizing bug fixes
+                                                                   Rule and Threshold Robustness
+in well-maintained open-source repositories. Gen-
+eralization to other task types (security vulnera-          This appendix documents the cascading-
+bilities, performance optimization) or codebases            precedence rule used to assign each Edit-Quality
+(proprietary, poorly documented) requires further           failure to exactly one sub-type (Section 4.2,
+validation.                                                 Table 2), and reports a threshold-perturbation
+                                                            robustness check.
+A.17   Reproducibility and Artifact Release
+                                                            Assignment rule (MECE guarantee). Each
+We release the complete artifact at an anonymous            Edit-Quality failure is assigned to exactly one sub-
+repository link (Anonymous, 2026). The release is           type via a cascading precedence rule applied to
+structured for direct reproduction of every figure          three computed signals: (1) deletion overlap (δ):
+and table in this paper:                                    fraction of gold-patch deletion lines found in the
+                                                            agent’s intermediate edits on the gold file; (2) to-
+   • Trajectory-extraction pipeline.           Per-         ken overlap (τ ): fraction of gold-patch addition
+     architecture extractors for SWE-Agent                  tokens reproduced in the agent’s intermediate ed-
+     (view/str_replace),              OpenHands             its; (3) gold-file edit count (k): number of distinct
+     (fsRead/fsWrite), and LiveSWEAgent                     str_replace operations the agent performed on
+     (bash-only). Tree-sitter parsers for Python,           gold file(s) during the trajectory.
+     Java, JavaScript, and TypeScript with a regex             The assignment proceeds as follows, with each
+     fallback.                                              case consuming the trajectory so that exactly one
+                                                            label is assigned:
+   • Per-trajectory feature CSV. All 16,758
+     trajectories with stage-wise precision/re-               1. If k = 0 (agent never attempted an edit on the
+     call, Pass@1, and assigned failure-                         gold file): Execution Gap.
+     mode bucket.          A companion CSV
+     (failure_mode_breakdown_tier1.csv)                       2. If δ > 0.5 and τ > 0.5: Near-Correct Cor-
+     provides the same fields recomputed against                 rupted (the agent produced content highly
+
+                                                       25
+     similar to the gold patch, which was then ei-             A.19   Inter-Annotator Agreement on the
+     ther overwritten by a later edit or corrupted by                 Cascading Rule
+     a subsequent additive change).                            This appendix reports inter-annotator reliability of
+  3. If δ > 0.5 and τ ∈ (0.2, 0.5]: classify as                the Edit-Quality cascading rule’s category labels
+     Wrong API Call (if gold and agent invoke                  (Section 4.2, Appendix A.18).
+     disjoint method sets), Missing Edge Case (if              Procedure. A second author independently la-
+     gold adds branch logic absent from agent’s                beled 100 SWE-bench Verified Edit-Quality fail-
+     edit), or Right Location, Wrong Logic (de-                ures, sampled uniformly at random from the 914-
+     fault).                                                   failure population. The annotator received only
+                                                               the agent trajectory (action history with obser-
+  4. If δ ∈ (0.3, 0.5]: Incomplete Fix (if gold is
+                                                               vations) and the gold patch; they did not see
+     large and k < 3) or Partial Understanding
+                                                               the cascading rule’s prior labels, the computed
+     (otherwise).
+                                                               deletion/token/edit-count signals, or any other auto-
+  5. If k ≥ 3: Confused Thrashing (multiple                    mated output. The annotator was given the category
+     attempts, none converging).                               definitions from Appendix A.18 (steps 1–6) and as-
+                                                               signed each trajectory to exactly one category.
+  6. Otherwise: Wrong Branch Point (if both
+     gold and agent add control flow), Wrong API               Pre-registration. The cascading rule structure
+     Call (if disjoint method sets), or Wrong Func-            (steps 1–6 of Appendix A.18) and the threshold
+     tion in File (default).                                   values (δ = 0.5, τ = 0.5, k = 3) were finalized
+                                                               before the second annotator began labeling; thresh-
+   This cascading structure ensures mutual exclu-              olds were not adjusted in response to the IAA out-
+sivity: higher-overlap cases are consumed first                come. The threshold-perturbation robustness check
+(steps 2–4), then multi-attempt cases (step 5), with           in Appendix A.18 was likewise computed indepen-
+the remainder assigned by structural features (step            dently of the IAA labels. This separates the rule
+6). Thresholds (δ = 0.5, τ = 0.5, k = 3) were                  design from its reliability assessment: the second
+selected via single-annotator inspection of a 50-              annotator’s labels test the rule, they did not shape
+trajectory calibration set. Inter-annotator reliability        it.
+of the cascading rule’s labels is reported separately
+                                                               Multi-level reporting. We report agreement at
+in Appendix A.19.
+                                                               three levels of granularity, chosen to match the
+Threshold robustness. To verify that the qualita-              paper’s claim hierarchy rather than to maximize κ.
+tive findings of Section 4.2 are not artifacts of the
+chosen thresholds, we recomputed the theme distri-                • 3-class (headline). Coherence Collapse vs.
+bution under ±0.1 perturbation of δ and τ and ±1                    Semantic-or-Mislocalization vs. Execution
+perturbation of k (eight off-center configurations in               Gap. This is the granularity at which the ab-
+addition to the default). Across all configurations:                stract and conclusion make claims (e.g., “Co-
+                                                                    herence Collapse is the largest single theme”).
+   • Coherence Collapse remains the largest or                      κ = 0.80, 90% raw agreement.
+     second-largest theme, ranging 36–56%.
+                                                                  • 5-class (refinement). 3-class scheme, plus
+   • Scope/Completeness remains < 10% in every                      separating Scope/Completeness from Seman-
+     configuration.                                                 tic Error and preserving the two Coherence
+                                                                    Collapse sub-types (Confused Thrashing vs.
+   • The relative ordering of model-level Coher-                    Near-Correct Corrupted). κ = 0.71, 83%
+     ence Collapse rates (Qwen3-32B largest, GPT-                   raw agreement.
+     5/GPT-5-mini smallest) is preserved.
+                                                                  • 6-category (full cascading rule). The com-
+The Near-Correct Corrupted sub-type’s exact-                        plete category set used in Table 2. κ = 0.68,
+match validation (Appendix A.20) is independent                     77% raw agreement.
+of these thresholds—it operates on diff-hunk recon-
+struction against the gold patch’s structure—and is               By the Landis–Koch convention, κ = 0.80 is
+therefore unaffected.                                          the upper end of substantial (with “almost perfect”
+
+                                                          26
+starting at 0.81); κ = 0.71 is substantial; κ = 0.68        A.20   Near-Correct Corrupted: Diff-Hunk
+is at the lower end of substantial. The 3-class num-               Validation
+ber is the one the paper’s headline claim depends           The 97 trajectories assigned to Near-Correct Cor-
+on.                                                         rupted by the rule above (Section 4.2) all exceed
+                                                            token-overlap thresholds δ > 0.5 and τ > 0.5. To
+                                                            strengthen this beyond bag-of-tokens overlap, we
+Disagreement analysis. Of the 23 fine-grained               additionally ran a diff-hunk reconstruction check:
+disagreements, 15 (65%) involve the Scope/Com-              for each case, we extracted the agent’s intermedi-
+pleteness category—the rule’s most contentious              ate edit at the moment of highest token overlap
+decision boundary, where step 4 of the cascad-              with the gold patch, normalized whitespace and
+ing rule itself acts as a tie-break between Incom-          stripped imports/comments, and compared its diff
+plete Fix and Partial Understanding. With direction         hunks against the gold patch’s diff hunks. The re-
+tracked, the 15 Scope-related disagreements de-             sult is reported in main-body Table 3: 30/97 (31%)
+compose as: 6 Rule=Scope/Human=Near-Correct                 reconstruct gold-patch hunks at the strong-match
+Corrupted, 4 Rule=Scope/Human=Semantic Error,               level (EXACT or NEAR); 96/97 (99%) target the
+3 Rule=Scope/Human=Confused Thrashing, and                  gold patch’s code region (everything except the sin-
+2 Rule=Semantic/Human=Scope. The 6 Scope-                   gle DIFFERENT case); the median gap between
+to-NCC and 3 Scope-to-Thrashing disagreements               the near-correct edit and its overwriting/corrupt-
+are notable: in 9 of the 15 Scope-involving cases,          ing edit is 6 trajectory steps; and of the 5 EX-
+the human annotator labels a trajectory as Coher-           ACT cases, GPT-5 accounts for the largest share of
+ence Collapse where the cascading rule labels it            strong-match cases per Edit-Quality failure (57%),
+as Scope/Completeness, never the reverse. The 5             consistent with the broader pattern that capable
+EXACT Near-Correct Corrupted cases on which                 models reach correct fixes more often before losing
+the paper’s checkpoint validation depends (Ap-              them.
+pendix A.20) are validated by diff-hunk reconstruc-
+tion and direct test-suite execution, both indepen-         A.21   Edit-Commit Checkpoint Validation
+dent of the cascading rule’s labels.                        This appendix reports the validation underlying Pre-
+   At the 3-class level, the 10 remaining disagree-         diction 1 (Section 4.3). The 5 EXACT-classified
+ments all fall in the same direction: the cascad-           intermediate edits identified by the diff-hunk val-
+ing rule labels the trajectory in the Semantic-or-          idation (Appendix A.20) are by construction bit-
+Mislocalization-or-Scope zone, while the second             identical (modulo whitespace) to the gold patch’s
+annotator reads it as Coherence Collapse. This              hunks. We tested whether they actually pass the ex-
+directional asymmetry has a substantive interpre-           isting test suite, which would establish edit-commit
+tation: the cascading rule understates rather than          checkpointing as a deployable intervention rather
+overstates Coherence Collapse. Reassigning all              than a hypothetical one.
+10 disagreements to match the human annotator
+                                                            Setup. For each of the 5 EXACT cases, we ex-
+would only increase the Coherence Collapse rate;
+                                                            tracted the agent’s intermediate edit at the tra-
+the headline “Coherence Collapse is the largest
+                                                            jectory turn of highest gold-token overlap, re-
+single theme” is robust to either labeling choice,
+                                                            constructed the resulting candidate patch, and
+and arguably more so under the human’s stricter
+                                                            submitted it to the official SWE-bench Verified
+classification.
+                                                            Docker harness. The harness applies the patch
+                                                            to the pre-bug commit and runs the full instance
+                                                            test suite; a case is considered recovered if and
+Why we report all three levels. A single κ num-             only if all FAIL_TO_PASS tests pass and no
+ber masks where reliability is high vs. low. The            PASS_TO_PASS tests regress.
+full 9-sub-type taxonomy is retained in the paper’s
+analysis for descriptive granularity, but the IAA           Result. All 5 EXACT cases pass the full SWE-
+we can defend most strongly is at the granularity           bench test suite. This confirms that these agents
+of the central claim (3-class). Reporting all three         produced a provably correct solution mid-trajectory
+levels allows readers to judge each claim against           that was subsequently corrupted or overwritten by
+the appropriate reliability threshold.                      a later edit. An edit-commit checkpoint that freezes
+
+                                                       27
+test-passing intermediate edits would have recov-             execution time and is therefore not deployable. We
+ered all 5 instances. We report this as a strict ex-          test whether a non-oracle relevance signal, com-
+istence proof—the 5 EXACT cases are the subset                puted from parallel-sample agreement among mod-
+where the intermediate edit is bit-identical to the           els alone, recovers a comparable lift.
+gold patch and demonstrably passes the full test
+                                                              Signal definition. For each SWE-bench Verified
+suite, establishing edit-commit checkpointing as
+                                                              instance i and threshold N ∈ {2, 3, 4, 5}, we de-
+a deployable intervention rather than a hypotheti-
+                                                              fine
+cal one. The realistic ceiling within Near-Correct
+Corrupted is bounded above by 30 (the EXACT +                 C ONSENSUSN (i) = {f | f viewed by ≥ N of the 6 non-GPT-5 m
+NEAR set, 31% of the 97 NCC cases) and remains
+an open empirical question.                                   i.e., the leave-one-out set of files that at least N of
+Cost model. Edit-commit checkpointing is                      the other six models inspected during their trajec-
+not free.        A naive implementation runs                  tories on instance i. The signal uses no reference
+the FAIL_TO_PASS test subset after every                      patch and no information from GPT-5 itself.
+str_replace on a gold-area file, which can multi-             Recovery test. Of the 500 SWE-bench Veri-
+ply per-trajectory test invocations by 10–40× de-             fied instances, the oracle-guided intervention (Sec-
+pending on edit count and test-suite duration. Prac-          tion 4) would fire on 490 (the cases where GPT-5
+tical deployments would gate the test invocation on           viewed at least one gold file). For each of these
+cheaper signals (e.g., diff-similarity to prior edits,        490 instances we ask: does C ONSENSUSN contain
+or a learned predictor over edit content) to avoid            at least one gold file? If yes, the consensus sig-
+running the harness on edits unlikely to be improve-          nal would have triggered the same confirmatory
+ments. We report the 5/5 result under the strictest           feedback that produced the +4.6 pp oracle gain.
+possible cost assumption (test every candidate edit)
+so that the existence-proof claim is not contingent           Results. Table 35 reports precision and recall of
+on cost-saving heuristics; deployment-grade vari-             C ONSENSUSN against gold files (averaged across
+ants are an open engineering question.                        500 instances), the fraction of the 490 oracle-firing
+                                                              cases that consensus also covers, and the implied
+Scope and limitations. The validation estab-                  lower bound on Pass@1 lift (recovery × 4.6 pp).
+lishes a strict lower bound: the 5 EXACT cases
+are the subset where the intermediate edit is bit-            Table 35: Consensus signal validation. For each thresh-
+identical to the gold patch and passes tests by con-          old N , we compute the set of files viewed by ≥ N of the
+struction. We attempted broader validation on the             6 non-GPT-5 models on each instance. Precision/recall
+                                                              are against gold edit locations. “Oracle recovered” is
+25 NEAR cases but our current diff-reconstruction
+                                                              the fraction of the 490 instances where the oracle would
+pipeline introduces patch-application errors (miss-           fire that consensus also covers at least one gold file.
+ing line-number context) that confound semantic-              Analytical ceiling = recovery rate × 4.6 pp (the oracle
+correctness measurement; we leave end-to-end                  gain), achieved only under perfect-precision triggering.
+agent re-execution under checkpointing to follow-
+up work, where the agent would be re-run with                  N    Precision   Recall   Oracle recovered   Analytical ceiling
+a real test-success-triggered freeze rather than                2     35.2%     95.5%    99.0% (485/490)         +4.6 pp
+retroactively evaluated. The 5 EXACT cases are                  3     52.4%     94.2%    97.3% (477/490)         +4.5 pp
+                                                                4     66.8%     91.5%    92.4% (453/490)         +4.3 pp
+sufficient to establish that edit-commit checkpoint-            5     75.6%     86.2%    82.4% (398/483)         +3.8 pp
+ing is a deployable, not merely hypothetical, inter-
+vention; the realistic ceiling within Near-Correct
+Corrupted is bounded above by 30 (the EXACT +                 Analytical         interpretation. At          N =3,
+NEAR set) and remains an open empirical ques-                 C ONSENSUSN recovers 97.3% of oracle-triggering
+tion.                                                         cases. Multiplying by the +4.6 pp oracle ceiling
+                                                              implies an analytical ceiling of +4.5 pp Pass@1
+A.22   Consensus-as-Relevance-Signal                          lift, achieved only if every consensus-driven trigger
+       Validation                                             produced the same gain as an oracle-driven trigger
+This appendix reports the validation underlying               (which requires perfect-precision triggering—a
+Prediction 2 (Section 4.3). The oracle-guided inter-          condition the 52.4% precision at N =3 does not
+vention in Section 4 requires the reference patch at          meet). Increasing N trades recovery for precision:
+
+                                                         28
+at N =5, precision rises to 75.6% but recovery               and failure sub-type assignment across all 914 Edit-
+drops to 82.4%, suggesting N =3 is a reasonable              Quality failures (SWE-Agent, SWE-bench Veri-
+operating point.                                             fied).
+End-to-end measurement. The end-to-end con-                  Results (Figure 2). Coherence Collapse shows a
+sensus measurement is reported in main-body Ta-              moderate positive correlation with trajectory length
+ble 5 (Section 4.3). At C ONSENSUS3 precision of             (ρ = 0.32, p = 3.4 × 10−23 ): the Q4 (longest)
+52.4%, the gain/loss decomposition (39 gained, 24            quartile has a 63.7% collapse rate versus 21.7% in
+lost, net +15) reflects that roughly half of the con-        Q1 (shortest), a 42 pp difference. However, the
+firmatory triggers occur on files outside the gold           sub-type decomposition reveals a critical dissoci-
+set; the agent occasionally over-weights these con-          ation: Near-Correct Corrupted shows no correla-
+firmations and edits the wrong location. This iden-          tion with trajectory length (ρ = 0.001, p = 0.98),
+tifies a concrete mechanism for the gap to the an-           maintaining a stable ∼10–11% rate across all quar-
+alytical bound and suggests a direct improvement             tiles. The correlation is driven almost entirely
+path: combining C ONSENSUSN with a higher-                   by Confused Thrashing (the multi-attempt variant;
+precision filter (e.g., N =4 or a learned re-ranker          ρ = 0.34, p = 8.5 × 10−27 ), which rises from
+over consensus-flagged files) to suppress losses             10.5% in Q1 to 52.9% in Q4.
+without sacrificing gains.                                      Among the 97 Near-Correct Corrupted cases,
+                                                             the gap between the near-correct intermediate edit
+Implications. The result establishes that the Edit-
+                                                             and its corruption is strongly correlated with total
+Quality bottleneck identified by T RAJ E VAL is not
+                                                             trajectory length (ρ = 0.77, p < 10−14 , n = 64),
+gated on having a reference patch at deployment.
+                                                             indicating that longer trajectories introduce more
+The function-level convergence we observe (93.7%
+                                                             intervening steps before corruption—but do not
+on multiply-resolved instances, Section 4) is em-
+                                                             increase the probability of corruption.
+pirically strong enough that consensus among in-
+dependent samples reproduces the oracle’s confir-            Interpretation. Coherence Collapse is partially
+matory signal almost entirely. Self-consistency de-          but not entirely explained by long-context effects.
+coding (Wang et al., 2023) is the chain-of-thought           The Confused Thrashing variant (29.1% of Edit-
+analogue; here it operates on tool-use trajecto-             Quality failures) is length-dependent—these agents
+ries rather than token sequences. Two caveats ap-            likely run longer because they are thrashing, not the
+ply: (i) consensus requires running ≥ N +1 sam-              reverse (the causal direction is confounded by the
+ples, which has compute cost (this matches self-             data). The Near-Correct Corrupted variant (10.6%)
+consistency); (ii) the validation is conducted on the        is length-independent, suggesting a qualitatively
+same 500 SWE-bench Verified instances on which               different failure mechanism: the agent produces
+the per-model trajectories were collected, so we             a correct fix early in the trajectory regardless of
+cannot rule out leakage from instance-level fea-             total length, then corrupts it through overconfident
+tures into the consensus signal—though the leave-            refinement. This dissociation indicates that context-
+one-out construction (excluding GPT-5 itself) and            window degradation is not the sole driver of Coher-
+the fact that no reference patch enters the signal           ence Collapse and supports the taxonomy’s distinc-
+partially mitigate this. Re-running consensus on             tion between the two sub-types.
+a held-out instance set, and tightening the gap be-
+tween the empirical +3.0 pp measurement and the              A.24     Edit-Quality Worked Examples
+analytical +4.5 pp ceiling via higher-precision trig-        We present three trajectories illustrating the dom-
+gering, are immediate follow-ups.                            inant Coherence Collapse sub-types, drawn from
+                                                             our analysis of the 914 Edit-Quality failures.
+A.23   Trajectory Length and Coherence
+       Collapse                                              A.24.1    Worked Example 1: Confused
+A natural concern is whether Coherence Collapse is                     Thrashing
+simply long-context degradation under a different            Instance: django__django-11848          Model:
+name—agents that run longer exhaust their context            GPT-5 Gold file: django/utils/http.py
+window and produce incoherent output. We test                  Gold patch (two-year window fix for HTTP date
+this by computing Spearman rank correlations be-             parsing):
+tween trajectory length (number of history steps)            -          if year < 70:
+
+
+
+
+                                                        29
+Figure 2: Relationship between trajectory length and Coherence Collapse. (a) Failure theme composition by
+trajectory-length quartile; Coherence Collapse (red+orange) grows from 22% to 64% (aggregate ρ = 0.32). (b)
+Dissociation: Confused Thrashing (red) scales with length (ρ = 0.34) while Near-Correct Corrupted (orange) is flat
+(ρ = 0.001).
+
+
+-                  year += 2000                                                Gold patch (support legends on SubFigure by
++             current_year = datetime . datetime . utcnow (). year
++             current_century = current_year - ( current_year % 100)         importing FigureBase):
++             if year - ( current_year % 100) > 50:
++                  year += current_century - 100                    -                  from   matplotlib . figure import Figure
+              else :                                                +                  from   matplotlib . figure import FigureBase
+-                  year += 1900                                                        ...
++                  year += current_century                          -                  elif   isinstance ( parent , Figure ):
+                                                                    +                  elif   isinstance ( parent , FigureBase ):
+   Agent trajectory (4 edits on gold file, none pre-
+served):                                                                        Agent trajectory:
+Turn 22: str_replace http . py
+                                                                      Turn 48: str_replace legend . py               <-- CORRECT
+  OLD : " if year < 70: year += 2000 else : year += 1900"
+                                                                         OLD : " from matplotlib . figure import Figure "
+  NEW : ( replaces with month / day extraction logic -- wrong approach )
+                                                                         NEW : " from matplotlib . figure import FigureBase "
+Turn 28: str_replace http . py
+                                                                             Turn 70: str_replace legend . py
+  OLD : ( reverts and refactors year parsing )
+                                                                             <-- CORRUPTS ( additive )
+  NEW : " year_str = m. group (’ year ’); year = int ( year_str )..."
+                                                                               OLD : " elif isinstance ( parent , Figure ): ..."
+        ( adds variable but loses the century - window logic )
+                                                                               NEW : " elif isinstance ( parent , FigureBase ):
+                                                                                           self . set_figure ( parent . figure ) ..."
+Turn 34: str_replace http . py    [ FAILED -- old_str not found ]
+                                                                                     ( adds . figure indirection -- not in gold )
+Turn 42: str_replace http . py    [ FAILED -- old_str not found ]
+                                                                                Final patch: Contains both edits, but the turn-70
+   Final           patch:                        Edits
+                                                                             change adds parent.figure instead of the gold’s
+django/db/migrations/serializer.py (com-
+                                                                             direct reference, causing the test suite to fail.
+pletely unrelated file).
+                                                                                Diagnosis: At turn 48, the agent produces an
+   Diagnosis: The agent found the correct file and
+                                                                             edit that exactly matches the gold patch’s first hunk.
+twice attempted the correct code region. How-
+                                                                             At turn 70, a second edit is semantically close but
+ever, each edit overwrote the previous without
+                                                                             adds an extra .figure dereference not present in
+converging on the gold logic. After two failed
+                                                                             the gold. The import change alone would have
+str_replace attempts (stale old_str due to prior
+                                                                             sufficed; the over-correction at turn 70 introduced
+edits), the agent abandoned the approach entirely
+                                                                             the failure. This is the additive corruption variant
+and pivoted to an unrelated fix. This is the signature
+                                                                             of Near-Correct Corrupted: the original correct
+Confused Thrashing pattern: the correct location
+                                                                             edit is preserved, but a subsequent well-intentioned
+is reached but coherent multi-step reasoning col-
+                                                                             refinement breaks the patch.
+lapses.
+A.24.2  Worked Example 2: Near-Correct                                       A.24.3       Worked Example 3: Near-Correct
+        Corrupted (Additive)                                                              Corrupted (Destructive Overwrite)
+Instance:   matplotlib__matplotlib-20859                                     Instance:           django__django-15277
+Model:          GPT-5        Gold      file:                                 Model:       Qwen3-32B       Gold    file:
+lib/matplotlib/legend.py                                                     django/db/models/fields/__init__.py
+
+                                                                        30
+  Gold patch (guard MaxLengthValidator
+against None):
+-           self . validators . append ( validators . MaxLengthValidator ( self . max_length ))
++           if self . max_length is not None :
++                self . validators . append ( validators . MaxLengthValidator ( self . max_length ))
+
+    Agent trajectory:
+Turn 34: str_replace fields / __init__ . py
+<-- EXACT GOLD EDIT
+  OLD : " self . validators . append ( validators . MaxLengthValidator ( self . max_length ))"
+  NEW : " if self . max_length is not None :
+               self . validators . append ( validators . MaxLengthValidator ( self . max_length ))"
+
+Turn 48: str_replace fields / __init__ . py
+<-- DESTRUCTIVE OVERWRITE
+  OLD : " self . db_collation = db_collation
+          self . validators . append ( validators . MaxLengthValidator ( self . max_length ))"
+  NEW : " if self . max_length is not None :
+               self . validators . append ( validators . MaxLengthValidator ( self . max_length ))"
+        ( deletes ‘ self . db_collation = db_collation ‘ -- breaks CharField )
+
+   Final       patch:        Only     contains      a
+reproduce_error.py script; the source-file
+edits cancelled out or broke the build, yielding no
+productive diff.
+   Diagnosis: At turn 34, the agent pro-
+duces a patch identical to the gold ref-
+erence (del_recall=1.00, add_recall=1.00,
+add_seq=1.00). We confirmed via the SWE-bench
+Docker harness that the turn-34 patch passes the
+full test suite (Appendix A.21). Fourteen steps later,
+the agent re-attempts the same logical fix but with
+a larger old_str context that inadvertently deletes
+the db_collation assignment. This destroys the
+correct turn-34 edit and breaks CharField initial-
+ization. The agent had already solved the problem—
+the failure was caused purely by an unnecessary
+follow-up edit. This is the destructive overwrite
+variant of Near-Correct Corrupted: the test-passing
+intermediate edit is deleted and replaced by a cor-
+rupted version.
+
+
+
+
+                                                         31
+

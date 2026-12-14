@@ -1,0 +1,18 @@
+URL: https://patents.google.com/xhr/query?url=q%3D%22speculative%22%2B%22tool%2Bcall%22%2B%22language%2Bmodel%22%26before%3Dpriority%3A20261214&exp=
+Scaricata: 2026-12-14 12:23 UTC
+HTTP: 503 text/html; charset=UTF-8 
+---
+Sorry...
+G
+o
+o
+g
+l
+e
+Sorry...
+We're sorry...
+... but your computer or network may be sending automated queries. To protect our users, we can't process your request right now.
+See
+Google Help
+for more information.
+Google Home

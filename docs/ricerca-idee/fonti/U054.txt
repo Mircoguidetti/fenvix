@@ -1,0 +1,1108 @@
+URL: https://arxiv.org/pdf/2605.22781
+Scaricata: 2026-12-14 12:23 UTC
+HTTP: 200 application/pdf 
+---
+                                         DeltaBox: Millisecond-Scale Sandbox Checkpoint and
+                                                   Rollback for Stateful AI Agents
+                                                  Yunpeng Dong                           Jingkai He                       Shiqi Liu                      Yuze Hou
+                                               Shanghai Jiao Tong                    Shanghai Jiao Tong              Shanghai Jiao Tong             Shanghai Jiao Tong
+                                                   University                            University                       University                     University
+                                                shanghai, China                       shanghai, China                  shanghai, China                shanghai, China
+                                            dongyunpeng@sjtu.edu.cn                hjk020101@sjtu.edu.cn            sjtu_666@sjtu.edu.cn           hyzhyzsh@sjtu.edu.cn
+
+                                                      Dong Du                          Zhonghu Xu                           Si Yu                    Baochuan Yang
+                                                Shanghai Jiao Tong               Huawei Technologies Co.,          Huawei Technologies Co.,      Huawei Technologies Co.,
+arXiv:2605.22781v3 [cs.OS] 13 Nov 2026
+
+
+
+
+                                                    University                             Ltd.                             Ltd.                           Ltd.
+                                                 shanghai, China                     shenzhen, China                  shenzhen, China                shenzhen, China
+                                              dd_nirvana@sjtu.edu.cn             xuzhonghu1@huawei.com               si.yu@huawei.com               bc.y@huawei.com
+
+                                                                                         Yubin Xia                      Haibo Chen
+                                                                                    Shanghai Jiao Tong               Shanghai Jiao Tong
+                                                                                         University                      University
+                                                                                      shanghai, China                 shanghai, China
+                                                                                   xiayubin@sjtu.edu.cn            haibochen@sjtu.edu.cn
+
+                                         Abstract                                                                  checkpoint work (10.83 ms) under inference and rolls back in
+                                         Emerging LLM-powered AI agent workloads, such as test-                    a mean 1.86 ms, with the same warm-template fork driving
+                                         time tree search and reinforcement learning (RL), require                 low-cost RL rollout fan-out. DeltaBox is open-sourced at
+                                         high-frequency state exploration, relying on rapid check-                 https://github.com/delta-box.
+                                         point/restore (C/R) of the complete sandbox state, including              CCS Concepts: • Software and its engineering → Oper-
+                                         files and process state. Existing mechanisms duplicate the                ating systems; Checkpoint / restart; File systems manage-
+                                         entire state, causing hundreds of milliseconds to seconds of              ment.
+                                         latency per C/R, which severely bottlenecks deep search and
+                                         large-scale fan-outs.                                                     Keywords: AI agents, sandbox, checkpoint/restore, Over-
+                                            We observe that consecutive sandbox states between                     layFS, copy-on-write
+                                         checkpoints differ only marginally. Therefore, instead of full            ACM Reference Format:
+                                         duplication, a sandbox should only duplicate the changes                  Yunpeng Dong, Jingkai He, Shiqi Liu, Yuze Hou, Dong Du,
+                                         between consecutive checkpoints (Key Insight), yet the lack               Zhonghu Xu, Si Yu, Baochuan Yang, Yubin Xia, and Haibo
+                                         of OS support makes this hard to realize. We propose a new                Chen. 2026. DeltaBox: Millisecond-Scale Sandbox Checkpoint
+                                         OS-level abstraction, DeltaState, that delivers change-based              and Rollback for Stateful AI Agents. In The 2026 ACM SIGOPS
+                                         C/R for agents through co-designed OS mechanisms. First,                  Annual Technical Conference (SIGOPS ATC 2026), November 15–18,
+                                                                                                                   2026, Hong Kong, China. ACM, New York, NY, USA, 16 pages.
+                                         DeltaFS checkpoints file state by freezing the writable layer
+                                                                                                                   https://doi.org/10.1145/3828523.3857015
+                                         and inserting a new one, turning updates into copy-on-write
+                                         and rollback into a layer switch. Second, DeltaCR quickly                 1   Introduction
+                                         restores process state by forking from a frozen template
+                                         process. A coordinator pairs the two so each checkpoint is                LLM-powered agents now automate complex, multi-step
+                                         one consistent (filesystem, memory) state. Building on these              tasks, from code repair [1] to web and app navigation [2, 3].
+                                         mechanisms, we present DeltaBox, an agent sandbox with                    An agent runs an iterative loop: it generates an action [4],
+                                         millisecond-level C/R. On SWE-bench, DeltaBox hides its                   executes it in a sandbox [5], observes the outcome, and
+                                                                                                                   refines its next step. To push capability further, agents in-
+                                                                                                                   creasingly scale test-time compute [6] through tree search
+                                                                                                                   such as Monte Carlo Tree Search (MCTS) [7] and Tree of
+                                         This work is licensed under a Creative Commons Attribution 4.0 Interna-   Thoughts [8], exploring multiple candidate paths, checking
+                                         tional License.
+                                                                                                                   them against execution feedback, and backtracking from
+                                         SIGOPS ATC 2026, Hong Kong, China
+                                         © 2026 Copyright held by the owner/author(s).
+                                                                                                                   failures.
+                                         ACM ISBN 979-8-4007-2818-1/2026/11                                           In early text-based tasks (e.g., HotPotQA), backtracking
+                                         https://doi.org/10.1145/3828523.3857015                                   cost almost nothing: the agent simply truncated its prompt
+SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China                                                                    Dong et al.
+
+
+history. A coding agent, by contrast, acts on real OS state [9]      Challenge-2: Whole-state dump and materialization
+through commands like rm, pip install, and sed. These                limit process C/R efficiency. An agent’s process state
+side effects persist on disk and cannot be undone by editing         is not just heap bytes: it includes the Python interpreter,
+history. Reverting them requires checkpointing and restoring         loaded indexes, tool context, open descriptors, and SDK
+the complete sandbox state. Because tree search backtracks           helper threads that make a sandbox warm. Existing process
+constantly, this expensive rollback repeatedly hits the critical     C/R exposes a whole-state dump/materialize interface: check-
+path—an infrastructure bottleneck.                                   point serializes the warm footprint, and restore reconstructs
+   The sandbox state encompasses two tightly coupled                 it, even when the agent changed little since the previous step.
+dimensions: durable filesystem state and ephemeral process           This model is acceptable for serverless cold-start systems
+state. These dimensions must be captured and restored                that optimize restore and treat snapshot creation as offline
+jointly to prevent state divergence or context loss.                 work [20, 22, 24–29], but mismatched with agents, which
+                                                                     checkpoint after nearly every action and restore on every
+   Test-time search stresses checkpoint/restore (C/R) along
+                                                                     backtrack or fork-out. Whole-VM snapshots pause and copy
+two axes at once: horizontally, Best-of-N sampling spreads
+                                                                     unrelated guest state (E2B reports ∼4 s per GiB [17]), while
+the inference budget across many parallel trajectories, each
+                                                                     process-level CRIU [16] avoids VM scope but still serializes
+needing a fast initial clone [6, 10]; vertically, tree search such
+                                                                     and reloads process pages, file mappings, and descriptors.
+as MCTS backtracks to arbitrary historical nodes, demanding
+fine-grained C/R of intermediate states.                             Challenge-3: Coupled sandbox state requires explicit
+   Beyond test-time inference, RL training of agent policies is      consistency management. Even if filesystem and process
+a second pressure point [11–13]. Each training step must spin        C/R are optimized in isolation, agents cannot restore the two
+up 𝑁 independent sandboxes from the same warm starting               dimensions independently. Process memory contains open
+state, run them as rollouts, and tear them down. Today’s             descriptors, mmap’d files, Python import caches, tool out-
+systems rebuild this warm state per rollout with a fresh             puts, and assumptions about packages or tests on disk; the
+Docker container or a microVM snapshot-restore, both in              filesystem records the edits and side effects that this memory
+the hundreds-of-milliseconds to seconds regime. With 𝑁               will continue to use after rollback. A naive composition of
+in the tens to low hundreds, fork latency bounds training            overlayfs and CRIU can capture the two dimensions at differ-
+throughput.                                                          ent logical times, register a partially completed checkpoint
+                                                                     after a failure, or resume a process before its target filesystem
+   Existing systems manage filesystem and process state sep-
+                                                                     is installed. Agent sandboxes therefore need explicit consis-
+arately, achieving C/R by duplicating the entire state into
+                                                                     tency management for an atomic, failure-aware (filesystem,
+a checkpoint image [14–18]. Full duplication is acceptable
+                                                                     process) state pair, not two unrelated snapshots.
+for serverless cold starts [19–22], but prohibitively slow for
+agents that checkpoint and roll back frequently on the critical         This paper observes that consecutive checkpoints in agent
+path. This creates three obstacles for agent workloads:              workloads differ only marginally, with only a few new files or
+                                                                     modified memory pages between steps. Therefore, instead of
+Challenge-1: Existing durable filesystem C/R is coarse-              duplicating the entire state, a sandbox should only duplicate
+grained and disruptive. A significant challenge is how to            the changes between consecutive checkpoints (Key Insight).
+efficiently checkpoint and restore the durable filesystem state         To this end, we present DeltaBox, an OS-level rollback-
+of an agent sandbox, including repository edits, installed           able sandbox tailored for stateful agents. DeltaBox achieves
+packages, caches, and temporary files. Naive file-level copy-        millisecond-level checkpoint/rollback through a new OS ab-
+ing (e.g., copytree) scales with the directory size, Docker          straction, DeltaState, which treats the filesystem and process
+commits scale with the mutated layer, and VM/block snap-             memory as a transactional, change-based state pair. We in-
+shots [18] operate at a coarse whole-VM granularity. These           troduce two co-designed OS mechanisms in DeltaBox, coor-
+approaches are tolerable for occasional resets, but too slow         dinated by a StateManager:
+for per-step rollback in MCTS or large fan-out in RL. Over-             Firstly, to support efficient filesystem C/R, we propose
+layfs appears to be a natural alternative because each check-        DeltaFS. DeltaFS extends overlayfs with runtime layer
+point could demote the current writable upper into a read-           switching, which reconfigures the layer stack without
+only lower and install a fresh upper, turning later writes           unmounting or closing open file descriptors. This makes a
+into copy-on-write (CoW). However, stock Linux overlayfs             checkpoint a metadata-only layer insertion that preserves
+freezes its layer stack at mount time: changing the stack            history, while restore selects a recorded layer-stack con-
+requires umount/mount, which is impossible while an agent            figuration in 𝑂 (1) time. Reference-counted generations
+keeps files or working directories open and also flushes den-        keep cached dentries and inodes safe while old stacks drain.
+try/inode caches [23]. Moreover, ordinary overlayfs copy-up          To keep the switch transparent to a live agent, DeltaFS
+can duplicate an entire inherited file for a small edit, causing     adds a lazy switch for open files: per-inode version tags
+file-size-proportional write amplification.                          detect open files or mmap’d regions resolved before the
+ DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents                                   SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China
+
+
+                       filesystem           process / VM   guest-ready         other         replay         mutually consistent, and serves rollback, evaluation-time
+                                                                                                            test isolation, and batched RL fork-out.
+                1200                                                                              14220.6
+                       1072.0                                                                                  We implement DeltaFS as an overlayfs kernel module
+                                                              10k                                   51%
+                1000
+                        24%                                                                                 and DeltaCR as a userspace framework, integrating both in
+                                    839.8
+blocking (ms)
+
+
+
+
+                800                                                                                   45%
+                        19%                                                                                 DeltaBox, an agent sandbox based on a Firecracker microVM.
+                600                                            1k                  643.9
+                                                                         424.7
+                                                                                    54%
+                                                                                                            End-to-end evaluations show that a checkpoint’s 10.83 ms
+                400                 84%           313.2                  61%                                of work is hidden under inference (zero agent-perceived
+                        52%
+                                                                                       30%            4%
+                200                                           100
+                                                  100%                   34%
+                                                                                       11%
+                                                                                                            blocking), while template-fork restore completes in a mean
+                  0                                                                                         1.86 ms. The CRIU lazy-pages fallback after template evic-
+                        E2B CubeSandbox copy+replay                      E2B CubeSandbox copy+replay
+                              (a) Checkpoint                                     (b) Restore                tion restores in 9.29 ms. On SWE-bench MCTS workloads,
+                                                                                                            DeltaBox reduces state-management overhead from 39–51%
+ Figure 1. Per-event checkpoint/restore cost of existing                                                    of total time on the baselines to 1–2%. For RL training fan-out,
+ approaches on SWE-Search, decomposed into filesystem,                                                      DeltaBox’s batched fork_n forks up to 64 rollouts from one
+ process/VM, and other phases (restore on a log axis).                                                      warm template at 0.55–5.1 ms per child. End-to-end fan-out
+                                                                                                            is 10.4×–24.7× faster than CubeSandbox and E2B.
+checkpoint and re-resolve/copy them up on the next write.
+Finally, DeltaFS uses XFS reflink under overlayfs copy-up,                                                  2     Background and Motivation
+so unchanged extents remain shared across renamed                                                           2.1   Search and Exploration for AI Agents
+generations and file updates pay only block-level CoW
+                                                                                                            Modern LLM-based agents increasingly rely on search and
+rather than file-size-proportional duplication.
+                                                                                                            exploration, whether tree-structured or parallel sampling, to
+   Secondly, to C/R process memory state efficiently, we
+                                                                                                            solve complex tasks such as math and code [1].
+design DeltaCR. DeltaCR builds process checkpoints
+around a warm-template fast path: between actions,                                                          MCTS. MCTS is a tree-search algorithm that cycles through
+the agent inline-forks a frozen template while DeltaCR                                                      selection, expansion, evaluation, and backpropagation [32,
+asynchronously dumps that template with CRIU, giving                                                        33]. LATS [7] adapts it to LLM agents, using UCT-guided
+each checkpoint both a low-millisecond restore target and a                                                 selection to pick the most promising node and then gener-
+durable fallback, with the work hidden inside the LLM I/O                                                   ating and executing candidate actions in a sandbox. SWE-
+window. On a template hit, fork-based restore spawns the                                                    Search [34] specializes this loop to SWE-bench code repair,
+restored agent by copying page tables rather than memory                                                    improving the success rate over single linear generation.
+pages; on a miss, CRIU lazy-pages restore reconstructs the                                                  Best-of-N. BoN runs 𝑁 independent trajectories from the
+process on demand and reinserts it into the pool. The                                                       same initial state and keeps the best by execution feedback [6,
+template serves the common single-threaded agent at                                                         10], i.e., 𝑁 clones of the initial environment.
+fork speed, while the CRIU image captures the whole                                                         RL training. RL post-training fans out rollouts (i.e., infer-
+process tree, extending the same protocol to multithreaded                                                  ence and agent exploration) at every training step. Chain-
+and multi-process agents. To keep deep search bounded,                                                      based algorithms such as GRPO [12] launch 𝑁 independent
+DeltaCR skips read-only nodes to avoid snapshots for                                                        rollouts from the same initial state and score the completed
+cheap-to-recompute actions, and reachability-aware garbage                                                  trajectories. Tree-based variants such as Tree-GRPO [35]
+collection reclaims only snapshots the search can no longer                                                 instead branch additional rollouts from intermediate states
+select. Finally, we propose async-warm to absorb post-fork                                                  of existing trajectories, sharing the common prefix instead
+CoW faults off the critical path. A network proxy daemon                                                    of re-executing it. Either way the fan-out recurs at every
+keeps LLM sockets and SDK threads outside the template so                                                   training step, so sandbox cloning latency directly gates train-
+fork is safe. For RL fan-out, DeltaBox implements batched                                                   ing throughput. Tree-based RL additionally requires forking
+fork_n on top of the same template protocol.                                                                from arbitrary mid-trajectory states.
+   Thirdly, to keep memory and file views consistent,
+DeltaBox adds a StateManager and a coupled C/R protocol.                                                    2.2 Agent Sandbox and Coupled Checkpoint/Restore
+The StateManager maintains a snapshot index tree mirroring                                                  Sandbox runtimes [18, 20] typically provide two critical prim-
+the search tree, where each node records the target overlay                                                 itives for agent exploration—checkpoint and rollback—letting
+layer-stack configuration, CRIU dump path, and live tem-                                                    agents execute code in isolation, capture milestone snap-
+plate when available. On checkpoint, the boundary between                                                   shots, and safely revert after failures. RL fan-out (§2.1) uses
+actions lets DeltaCR capture the post-action process and                                                    the same mechanism: the runtime checkpoints one warm
+DeltaFS freeze the matching filesystem generation before                                                    environment and restores it 𝑁 times, once per rollout.
+the node becomes visible; on restore, DeltaBox switches                                                        While most modern agent frameworks utilize some form
+the filesystem first and resumes the restored process only                                                  of checkpoint and rollback, their implementations are often
+afterward. This ordering keeps memory and file views                                                        inefficient or incomplete. For example, SWE-agent [36] and
+SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China                                                                                                                Dong et al.
+
+
+                        Table 1. Comparison of sandbox state management approaches for agents.
+
+            Approach                     Ckpt         Restore       Write        Mem.           FS        Process        Arbitrary                  Low control
+                                        Latency       Latency      Amplif.      Sharing        State       State         Rollback                    overhead
+            Git worktree               100 ms–1 s     100 ms–1 s   𝑂 (files)          ✗            ✓            ✗                    ✓                       ✓
+            copytree                   100 ms–10 s   100 ms–10 s    𝑂 (dir)           ✗            ✓            ✗                    ✓                       ✓
+            Docker commit + restart     50 ms–10 s      1–10 s     𝑂 (layer)          ✗            ✓            ✗                    ✓                       ✓
+            Btrfs/LVM snapshot          10–100 ms     10 ms–1 s      Low              ✗            ✓            ✗                    ✓                       ✓
+            Firecracker VM snapshot     200 ms–2 s   120–700 ms    𝑂 (VM)             ✗            ✗            ✓                    ✓                       ✓
+            DSec [30]                      —           replay      𝑂 (log)            ✗            ✗            ✗                    ✗                       ✓
+            CubeSandbox [31]           839.8 ms§      643.9 ms§    𝑂 (VM)             ✓            ✓            ✓                    ✓                       ✗
+            E2B [17]                   1072.0 ms§     424.7 ms§    𝑂 (VM)             ✗            ✓            ✓                    ✓                       ✗
+            DeltaBox (ours)             10.83 ms      1.86 ms¶     𝑂 (4KB)            ✓            ✓            ✓                    ✓                       ✓
+§ CubeSandbox v0.3.0 (CubeCoW) and self-hosted E2B, measured locally per event on our SWE-bench MCTS workload (§6).                            ¶ Fast path (fork): 1.86 ms. Slow
+                                  path (CRIU lazy-pages fallback): 9.29 ms. See Table 3 for component breakdowns.
+OpenHands [37] run the agent control logic on the host                                      Per-step Δ         Total                           File edit Δ       Worker dirty pages
+
+and reset the in-sandbox repository using Git. However, this                                 Filesystem (log)
+                                                                                                                                     0.4                                   150
+
+
+
+
+                                                                                                                                                                                 Worker dirty (MB)
+approach fails to checkpoint the running process, leading                             100B 10KB        1MB 100MB
+
+
+
+
+                                                                                                                       File Δ (KB)
+                                                                                                                                     0.3                                   100
+to a loss of the execution context (e.g., debugging history).                                ~1 KB       ∼ 104 ×
+                                                                                 FS                         ~20 MB
+To preserve this context, current frameworks interact with                                                                           0.2
+                                                                                                                                                                           50
+the environment via a persistent daemon process inside the                                 68.9 MB          ~8×                      0.1
+                                                                               Mem                        ~566 MB
+sandbox (e.g., E2B’s envd [5]). In this setup, a rollback only                                                                       0.0                                   0
+undoes file edits, leaving the process state desynchronized.                           0     200   400   600                               0         10    20         30
+Recovering the true process state requires replaying every                                 Memory (MB, linear)                                       MCTS step
+                                                                                       (a) Per-step Δ vs. total                            (b) Per-step changes
+prior action from the initial state, which is a latency-heavy
+operation proportional to the search depth and may severely
+bottleneck the critical path of backtracking search.                           Figure 2. Each MCTS step changes only a tiny fraction
+                                                                               of the total sandbox state. (a) Mean per-step change vs.
+Coupled C/R matters. The state of a sandbox spans two                          total state for the filesystem and process memory. (b) Per-
+interdependent dimensions: the filesystem (FS) (working di-                    step filesystem edit size and worker dirty pages.
+rectories, installed packages) and the process memory (ex-
+ecution context, open file descriptors). A partial rollback
+inevitably desynchronizes them. If only the FS is rolled back,
+                                                                               forcing expensive agent restarts. Conversely, Process/VM-
+the still-live process retains memory of file contents that no
+                                                                               only methods (e.g., Firecracker snapshots [18], CRIU) capture
+longer exist on disk. Conversely, if only the process is rolled
+                                                                               memory but fail to coordinate with the underlying block de-
+back, its restored memory operates on files that have been
+                                                                               vice, necessitating separate, uncoupled filesystem snapshots.
+mutated beyond its expected state. Either mismatch breaks
+the strict consistency required for correct tree search (§6.3.3),              A quantitative analysis. Fig. 1 breaks down the per-event
+necessitating a truly coupled C/R mechanism.                                   C/R latency we measured for self-hosted E2B [17] (incremen-
+                                                                               tal snapshots), CubeSandbox [31], and a copytree+replay
+2.3   Why Existing Approaches Fall Short                                       baseline. Both VM-based sandboxes spend little time on
+We summarize existing agent sandboxes in Table 1.                              the filesystem (at most 11% of any operation), with most
+                                                                               time spent on VM state management and guest readiness.
+Checkpoint latency matters in agents. Although sand-                           CubeSandbox spends 84% of its 839.8 ms checkpoint creat-
+boxing is well studied in contexts like serverless computing,                  ing the VM memory snapshot, and E2B’s 1072.0 ms check-
+existing optimizations predominantly focus on minimizing                       point pauses the VM, snapshots it, and resumes it before
+restore latency to mitigate cold starts [18, 20, 28, 38]. How-                 the agent can respond again. On restore, waiting for the
+ever, in agents, the checkpoint operation also sits squarely                   agent’s first response after the VM resumes takes 61% of
+on the critical path: an agent cannot proceed until its state is               E2B’s 424.7 ms (85% including envd re-initialization) and 54%
+safely snapshotted. This creates a new performance require-                    of CubeSandbox’s 643.9 ms. The copytree+replay baseline
+ment that prior systems overlook.                                              keeps no process checkpoint: copying files takes only 4% of
+Efficient coupled C/R is difficult. Furthermore, existing                      its 14.2 s restore, while restarting the agent and reloading its
+systems manage filesystem and process states in isolation,                     indexes (45%) and re-executing prior actions (51%) take the
+failing to provide the coupled C/R efficiency required by                      rest. These costs make repeated state transitions expensive,
+agents, as shown in Table 1. Filesystem-only methods (e.g.,                    even though each MCTS step changes only a small fraction
+Git worktree [39]) version files but discard process memory,                   of sandbox state (Fig. 2).
+DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents      SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China
+
+
+2.4   Insight: Delta-Based Checkpoint and Restore                            parent process (template) to remain resident in memory,
+We analyzed state changes in SWE-Search MCTS trajectories                    scaling poorly for agent exploration; (2) CoW page faults
+(Fig. 2). Per step, process memory and filesystem deltas aver-               add latency right after each restore; and (3) both CRIU and
+age only 12.2% and ∼0.005% of their total state, respectively                fork() are only safe if the process holds no long-lived
+(Fig. 2(a)), consistently across rounds and workloads. Small                 external state. Standard Python LLM SDKs (e.g., OpenAI)
+state deltas persist across MCTS steps (Fig. 2(b)).                          violate this by holding long-lived connections.
+   This observation leads to our core idea: rather than dupli-                   To this end, DeltaBox introduces DeltaCR, a hybrid pro-
+cating the entire sandbox state, an efficient agent sandbox                  cess C/R mechanism that synthesizes the durability of CRIU
+should only capture and restore the state deltas between con-                with the speed of fork(). During a checkpoint, DeltaCR
+secutive checkpoints (Key Insight), bypassing the I/O and                    simultaneously executes an asynchronous CRIU incremental
+memory-copy overheads of full-system C/R.                                    dump and a template-creating fork(), hiding both opera-
+                                                                             tions within the LLM I/O window. During a restore, DeltaBox
+3     Overview                                                               prioritizes the fast-path by forking the resident template.
+                                                                             To bound memory costs, DeltaCR employs a template pool,
+Based on the insight, we present DeltaBox, a new agent
+                                                                             transparently falling back to CRIU’s lazy-pages restore if
+sandbox realizing millisecond-scale C/R.
+                                                                             the template has been evicted. DeltaCR includes an optional
+3.1   System Architecture                                                    async-warm thread that absorbs post-fork CoW faults off the
+                                                                             critical path (§4.2.2), alongside a network proxy daemon that
+DeltaBox extends existing sandboxes (e.g., microVMs) with
+                                                                             keeps persistent I/O connections outside the agent process
+two key components: DeltaFS and DeltaCR.
+                                                                             so the frozen template remains forkable.
+DeltaFS: Delta-based filesystem. A fundamental challenge
+                                                                             Coordination and optimizations. To ensure atomic, cou-
+for DeltaBox is efficient C/R of filesystem state. A natural
+                                                                             pled state transitions, DeltaBox employs a two-tiered State-
+approach is to apply CoW to the filesystem: keep existing
+                                                                             Manager to orchestrate DeltaFS and DeltaCR, maintaining
+files read-only and copy them only when modified, so each
+                                                                             each checkpoint as one DeltaState: a consistent, transactional
+checkpoint need only record changes since the previous
+                                                                             (filesystem, memory) pair. The global Sandbox Controller
+checkpoint.
+                                                                             runs on the host, maintaining a snapshot index tree isomor-
+   Overlayfs [23] offers the closest realization of this idea. It            phic to the search tree, where each node records its CRIU
+provisions a writable upper layer for apps while maintaining                 dump path and overlay layer-stack configuration. Simultane-
+a read-only lower layer that encapsulates the base sandbox                   ously, the Guest Daemon executes the local C/R sequences
+image. However, overlayfs suffers from a critical limitation:                inside the VM, keeping state management off the host’s crit-
+its layer stack is fixed and static at mount time.                           ical path (§5).
+   To resolve this, we introduce DeltaFS, a new filesystem                       DeltaBox also introduces agent-specific optimizations to
+extending overlayfs that supports dynamic, runtime over-                     further minimize overhead. First, a semantic-aware light-
+lay reconfiguration. When an agent completes a task step                     weight skip mechanism avoids unnecessary snapshots. Sec-
+and requests a checkpoint, DeltaFS does not duplicate the                    ond, DeltaBox utilizes a reachability-aware garbage collector,
+underlying files. Instead, it dynamically freezes the current                to reclaim unused checkpoints.
+writable layer into a read-only state and seamlessly inserts
+a new writable upper layer on top of it. Consequently, all                   3.2     System Workflow
+subsequent file updates trigger CoW to this new upper layer.
+                                                                             Fig. 3 shows the overall workflow of DeltaBox. DeltaBox
+Through this mechanism, a checkpoint operation is reduced
+                                                                             efficiently supports two critical workloads: millisecond-scale
+to a lightweight layer-insertion, and a rollback becomes a
+                                                                             rollback to a prior node for tree search, and rapid 𝑁 -way
+simple layer-removal, aligning with our diff-based C/R in-
+                                                                             fork-out from a frozen template for parallel RL training.
+sight. DeltaFS further uses reflink-enabled XFS, whose block-
+level CoW keeps copy-up cost proportional to the blocks                      3.2.1 Coupled deltaCheckpoint and deltaRestore. We
+actually written (§4.1).                                                     introduce the workflow of two primitives.
+DeltaCR: Delta-based process checkpoint/restore.                             deltaCheckpoint. A checkpoint operation is orchestrated
+Process-level state management has seen extensive prior                      by the StateManager and executed entirely off the host’s crit-
+research. Methods like CRIU [16] and fork() [20, 40] are                     ical path by the Guest Daemon inside the sandbox. First, the
+widely used. However, applying them directly to agent                        daemon captures the process state via DeltaCR: the agent
+workloads presents severe challenges. While recent efforts                   executes a fork() at a quiescent point to create a frozen
+have optimized CRIU’s restore latency, its checkpoint                        template, while a CRIU incremental dump is asynchronously
+latency, even using incremental dumps [41], remains                          submitted. Concurrently, the daemon triggers the DeltaFS
+100–1,000 ms. While fork() offers millisecond-scale                          ioctl to freeze the current FS upper layer and install a fresh
+cloning, it introduces its own limitations: (1) it requires the              writable layer. The agent remains perfectly quiescent across
+SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China                                                                               Dong et al.
+
+
+                Memory states
+                                        Changes made by Step-1       Changes made by Step-2
+                File states                                                                                     Discard all changes aCer Step-1
+
+                                                                                                  rollback to Step-1
+             Agent App                    Agent App                   Agent App                                           Agent App
+  Agent                                                                                           !
+ lifecycle
+             DeltaBox (microVM)           DeltaBox (microVM)          DeltaBox (microVM)                                  DeltaBox (microVM)
+
+                   Step-0                      Step-1                       Step-2                                              Step-1’
+                      deltaCheckpoint              deltaCheckpoint              deltaCheckpoint           deltaRestore
+                                                                                                       (Layer switch + fork)
+
+ Sandbox
+  states     Delta sandbox states        Delta sandbox states         Delta sandbox states    !         tpl-1                         tpl-0
+                                                                                                                   fork_n    childtpl-0
+                                                                                                                                   xN
+                     tpl-0                      tpl-1                         tpl-2
+                                          Frozen template
+                                                                                                                (RL fan-out)
+               Frozen template                                          Frozen template
+
+
+Figure 3. Design Overview. The agent worker runs inside the sandbox, so every step is C/R-protected. From one diff-based
+checkpoint/restore primitive, DeltaBox serves two workloads: millisecond rollback to a prior node for tree search, and 𝑁 -way
+fork-out from a frozen template for parallel fan-out.
+both operations. This guarantees that every deltaCheckpoint                                         App’s view            a b        c
+registers a strictly consistent (FS, memory) state delta. Be-
+                                                                 App’s view            a b        c Step-2 layer (RW)
+cause this entire sequence executes concurrently while the
+agent awaits its LLM response, the checkpoint cost is hidden     Upper layer (RW)           b     c Step-1 layer               b     c check
+                                                                                                                                       point_
+behind inference latency.                                                                                                              gen++
+                                                                 Lower layer (RO)      a          c Lower layer (RO)      a          c
+deltaRestore. A restore operation seamlessly reverses this
+process. On rollback, the Sandbox Controller instructs the             Base layer (sandbox Image)         Base layer (sandbox Image)
+
+Guest Daemon to discard the current active agent. The dae-
+                                                                    (a) Traditional OverlayFS                    (b) DeltaFS
+mon then uses the DeltaFS ioctl to dynamically revert the                  (static overlay)                  (dynamic overlay)
+FS layer stack to the target checkpoint’s exact configura-
+tion. Simultaneously, DeltaCR rebuilds the process memory.      Figure 4. DeltaFS architecture. (a) Standard overlayfs
+If the target’s frozen template is still resident in the pool,  has a static layer stack. (b) DeltaFS reconfigures it at run-
+DeltaCR executes a millisecond fork() (the fast path); oth-     time: a checkpoint inserts a fresh writable upper, and a roll-
+erwise, it falls back to a CRIU lazy-pages restore. The new     back switches to the target configuration; checkpoint_gen
+agent process then resumes execution from the exact instruc-    stamps each switch with a new generation.
+tion immediately following the original checkpoint, entirely
+unaware of the rollback, with its FS and memory perfectly       one branch thus leaves its siblings untouched. Existing agent
+synchronized.                                                   sandboxes (e.g., E2B [5] and CubeSandbox [31]) usually snap-
+                                                                shot and clone whole VMs, so each branch typically runs
+3.2.2 Fork-out. Fork-out composes the same two prim-            in its own VM, whereas DeltaBox isolates many branches
+itives differently: rather than restoring one past state, it    inside one.
+instantiates 𝑁 children from one checkpoint, chain-based
+                                                                External effects. DeltaBox rolls back only state inside the
+RL from the warm initial state and tree-based RL from any
+                                                                sandbox: the network proxy keeps communication contin-
+mid-trajectory checkpoint (§2.1). The StateManager takes
+                                                                uous across checkpoints and restores (§ 4.2.3) but undoes
+a deltaCheckpoint at the source state, then forks the check-
+                                                                nothing remotely. Stateless LLM requests and idempotent
+point’s frozen template 𝑁 times in one batched fork_n re-
+                                                                operations (e.g., package downloads) [42] are simply reis-
+quest, each child receiving a private filesystem view over
+                                                                sued after a restore, whereas stateful remote operations (e.g.,
+the frozen layers (§4.2.1). Each child starts with its memory
+                                                                database writes) need cooperation beyond the sandbox [43],
+CoW-shared with its siblings, at the same millisecond-scale
+                                                                such as service-side transactions, deferred outputs, or com-
+per-child cost as a fast-path deltaRestore (§6.2.2).
+                                                                pensating actions.
+3.3   Branch-Level Containment Model
+                                                                          4       Detailed Design
+A branch is one search path or forked rollout of a task, and
+DeltaBox isolates branches within a single VM at process                  4.1     DeltaFS: Dynamic Overlay Filesystem
+and file granularity: each branch runs in a separate process              Overlayfs fixes its layer stack at mount time. With live file
+with a private writable overlay upper, while frozen ancestor              references, remounting either fails or leaves the agent on a
+layers and read-only base layers are shared. The guest kernel,            stale stack, and releasing those references means restarting
+network proxy, and files outside the DeltaFS-managed task                 the agent worker (0.4–17 s in our workloads). As shown in
+repository are shared and not checkpointed. Rolling back                  Fig. 4, DeltaFS lifts this restriction and supports dynamic
+DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents        SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China
+
+                                                                                                checkpoint                                 restore
+layers, switching the stack in 0.19 ms (Table 3) while the
+agent keeps its process and descriptor state.                                                                    DeltaCR Controller
+                                                                                                                                                                 HOST
+
+Interface. To expose this dynamic capability, DeltaFS intro-                              Checkpoint                          Restore                              VM
+duces a hotswitch ioctl that reconfigures the overlay layer
+stack in place to a target state: a writable upper layer above               Async Dump
+                                                                                           Guest
+                                                                                                        ioctl    DeltaFS
+                                                                                                                               Guest
+                                                                                          Daemon                              Daemon
+an ordered chain of read-only lower layers.
+   During a checkpoint, if the current upper is dirty, the State-                         FIFO Req                           Lookup Pool
+                                                                               CRIU
+Manager uses this interface to sink it into a frozen lower                     Chain                                                                           CRIU
+                                                                                                                                         Miss
+layer and install a new writable upper layer above it. Con-                                Active                                                              Chain
+                                                                                           Agent
+                                                                                                                                 Hit                 ioctl
+sequently, files in the prior layer remain reachable, but any                                                   LLM Reply
+subsequent modifications trigger CoW to the new upper                                     Fork(child)
+                                                                                                                NPD                     ioctl   DeltaFS
+layer, isolating the state delta. The restore path is even sim-                                                                                              CRIU Restore
+                                                                                                                  LLM
+pler: the StateManager invokes the ioctl to specify the exact                             Template               Socket
+lower layer chain of the target checkpoint and installs a fresh                             Pool
+                                                                                                                                                                New
+writable upper layer above it. Because this process is purely                                                                Template
+                                                                                                                                                               Active
+                                                                                                                               Pool
+a layer reconfiguration, it takes 𝑂 (1) time regardless of how                                                                                                 Agent
+
+far back in the search tree the target checkpoint lies. Path
+lookups still walk the active stack, so their latency grows                  Figure 5. DeltaCR architecture. Checkpointing creates
+with its depth (Fig. 9(c)). Since only dirty checkpoints add                 both a CRIU image and a frozen template. Restores use the
+a layer, the stack stays within the search-tree depth (≤15 in                template fast path on hit, or the CRIU image on miss; the
+our workloads). The ioctl is entirely synchronous; once it                   network proxy (NPD) keeps external I/O off the agent path.
+returns, subsequent path resolution observes the new stack;
+                                                                             descriptor copies up from its frozen backing into the current
+already-open descriptors are handled by the lazy rebinding
+                                                                             upper, so checkpointed history remains immutable. After
+mechanism below.
+                                                                             a restore, a descriptor whose path exists in the target state
+Layer lifetime. A hot-switch completes without freezing                      rebinds reads and later copy-ups to that state. If the file
+the filesystem, so open files and in-flight lookups may still                existed only in a discarded upper, the descriptor continues
+reference the old layer stack after the ioctl returns. DeltaFS               through an anonymous backing copy and never resurrects
+therefore reference-counts each retired stack: a cached over-                the old path.
+lay entry holds a reference to the stack it was resolved
+                                                                             XFS reflink. Layer switching and lazy rebinding work over
+against, and the kernel frees a retired stack only after its
+                                                                             any backing FS that overlayfs supports. Reflink only bounds
+last reference drops and an RCU grace period has elapsed.
+                                                                             copy-up cost. DeltaBox uses reflink-enabled XFS, on which
+Open files across checkpoint and restore. Files opened                       stock overlayfs copy-up clones extents by reference: an edit
+prior to a checkpoint present a challenge: their FDs may                     duplicates only the 4 KB blocks it overwrites, and unmodified
+point to backing files within an outdated layer stack. DeltaFS               extents stay shared across generations. On other FSes (e.g.,
+resolves this via a generation-based lazy rebinding mecha-                   ext4), copy-up duplicates whole files (§6.3.2).
+nism. Each inode caches the checkpoint_gen at which it
+was last resolved. During any file access, the kernel compares               4.2       DeltaCR: Diff-based Checkpoint/Restore
+this cached generation against the current global filesystem                 DeltaCR manages the process (memory) dimension of each
+generation. If the generations match, the access proceeds di-                checkpoint around two paths: a warm-template fast path,
+rectly via the fast path with near-zero overhead. If they differ,            which checkpoints by forking off a frozen template and re-
+the kernel re-resolves the inode against the new layer stack:                stores by forking it back in low milliseconds, and a durable
+read-side accesses only refresh stale references and keep                    CRIU [16] fallback, with incremental dumps via soft-dirty
+reading from read-only layers, while write-side accesses first               page tracking and lazy-pages restores via userfaultfd [44]
+detach the descriptor from its stale backing and redirect it to              (Fig. 5).
+the current writable upper, copying file data when needed.
+Both paths update the inode’s generation and backing under                   4.2.1 Template Pool and Fork-Based Restore. The fast-
+a per-inode mutex. Furthermore, if concurrent threads race                   path restore mechanism relies on a template pool, which
+to copy up the same file, the loser simply reuses the already-               maintains a registry of frozen (SIGSTOP’d) processes, each
+created upper layer rather than retaining its stale backing                  keyed to a specific snapshot ID.
+file.                                                                        Inference-masked checkpointing. A checkpoint runs
+Descriptor semantics. A rollback replaces the filesystem                     while the agent awaits its LLM response, so both its fork and
+view underneath live file descriptors. DeltaFS makes this                    its dump are hidden inside the inference window. Checkpoint
+deterministic. After a checkpoint, writing through a stale                   𝑘 starts once the agent finishes an action and is quiescent (no
+SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China                                                                  Dong et al.
+
+
+syscalls in flight, no files half-written): the agent forks, and   snapshots for cheap-to-recompute nodes, caps the resident
+the frozen child registers as template_k in the pool while the     template set, and reclaims snapshots the search can no longer
+active worker continues in the main loop. DeltaCR then takes       reach.
+an incremental dump in the background as a durable fallback        Skipping read-only nodes. Many agent actions, such as
+for crash recovery and cold-path restores. Meanwhile, the          grep, cat, and find, are read-only and idempotent: they
+agent’s LLM connection lives in the network proxy (§4.2.3),        leave the filesystem untouched, so re-executing one repro-
+so the request keeps progressing.                                  duces its effect on the agent. Our rule-based classifier marks
+Fast-path restore (template hit). To restore checkpoint 𝑘          an action read-only only if every command in it, including
+while template_k is alive, the Guest Daemon kills the current      each pipeline stage, is on a read-only allowlist (e.g., cat,
+agent, reverts the layer stack, and forks template_k. The child    grep, sed without -i) and nothing is redirected to a file.
+resumes via SIGCONT from the instruction right after the           Any other or unparsable action gets a standard checkpoint.
+original checkpoint, with the filesystem already switched to       For a read-only node, DeltaBox skips the template fork and
+match. The fork duplicates only page tables, so restore com-       CRIU dump, recording only a metadata marker (parent snap-
+pletes in low milliseconds. An optional async-warm thread          shot ID and action). The layer switch still runs whenever
+absorbs the post-fork CoW faults off the critical path. The        the upper layer is dirty, so a misclassified write is not lost. A
+C/R protocol makes the worker single-threaded at the mo-           restore to that node restores its nearest fully checkpointed
+ment it forks: the fork happens only at a quiescent point,         ancestor and re-issues the read-only actions skipped since
+after transient thread pools are shut down, and long-lived         then, reproducing the node’s state. Because read-only steps
+network threads live in the separate proxy process (§4.2.3).       dominate a typical trajectory (77% of checkpoints in Fig. 6b),
+If threads or child processes remain alive at a checkpoint,        this avoids creating most snapshots and sharply lowers the
+DeltaBox forgoes the template and restores from the CRIU           snapshot-store footprint, at the cost of a replay on restore.
+image, which captures the whole process tree, including its        DeltaBox therefore enables it only when snapshot memory,
+threads, descriptors, and internal pipes.                          rather than restore latency, is the bottleneck.
+Slow-path restore (template miss). If template_k has been          Bounded template pool. When resident template memory
+evicted, DeltaCR falls back to CRIU lazy-pages restore. CRIU       becomes the bottleneck, the pool caps the live set at 𝑁 tpl
+reconstructs the process skeleton, registers all anonymous         frozen templates under LRU eviction. Evicting a template
+VMAs with userfaultfd, and resumes the process, faulting in        increases restore latency but preserves correctness. Its CRIU
+pages on demand from the dump images.                              image remains on the snapshot store, so a later re-selection
+𝑁 -way fork-out (fork_n). RL fan-out (§ 3.2.2) reuses the          falls back to the slow path (§4.2.1).
+template-fork protocol through a batching primitive that we        Reachability-aware garbage collection. A recency- or
+implement in DeltaBox: fork_n wakes the frozen template            visit-count policy is unsafe for MCTS: discarding a node
+once, forks all 𝑁 children in one cycle, and re-suspends it,       UCT may still select, or an ancestor whose delta image a
+eliminating 𝑁 −1 per-child resume/suspend round-trips com-         reachable node’s incremental dump chains back to, triggers a
+pared with issuing 𝑁 one-at-a-time template restores. FS           restore-fail re-selection loop that wastes the iteration budget.
+isolation is per child: the source’s overlay layers are frozen     DeltaBox instead drives GC from a persistent node-to-image
+once at the branch point (one DeltaFS ioctl), and each child       index, in which each node records its parent, children, and
+receives its own overlay mount whose read-only lowers are          delta-image ID. A pass marks the reachable set and reclaims
+the frozen chain and whose writable upper is private, so           the rest at leaf or whole-subtree granularity. A delta image is
+isolating a child costs one mount and no data copy. These          freed only when its node is unreachable and no reachable de-
+mounts are pre-created before the fork, so every child re-         scendant or shared node depends on it, so reclamation never
+sumes directly into a ready, private filesystem view.              breaks the –prev-images-dir chain. Since an unreachable
+4.2.2 Bounding Memory under Deep Search. By de-                    node is never re-selected, GC drops both its frozen template
+fault DeltaCR writes each CRIU dump to an image file on            and, when on-disk image storage is scarce, its delta image. GC
+the FS, kept in the page cache for fast cold-path restore          runs asynchronously, off the checkpoint critical path. Fig. 6a
+but reclaimable under memory pressure. A checkpoint’s un-          shows the combined effect: with no policy, resident memory
+reclaimable resident cost is therefore just its frozen tem-        climbs with tree depth; lightweight-skip and reachability-
+plate (CoW page tables and privatized pages). Unlike fan-          GC keep it flat. Lightweight-skip additionally diverts most
+out, whose children share one template’s pages, deep search        read-only nodes to a near-free metadata write (Fig. 6b).
+keeps a template per historical checkpoint, each pinning the       Async-warm. After a fork, the child shares all pages with
+pages its branch has since modified. Left unbounded, resi-         the template using CoW, so its first write to each page takes a
+dent memory grows 4.7× within 28 checkpoints (Fig. 6a) and         synchronous CoW fault. An async-warm thread in the Guest
+keeps growing until the guest exhausts memory. DeltaBox            Daemon (keeping the agent single-threaded) absorbs these
+bounds it along three complementary axes: it avoids creating       faults off the critical path: right after the fork it walks the
+DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents                            SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China
+
+
+                        LW-skip    reachability GC                 none     async-warm              command. The fork (memory) and the DeltaFS ioctl (filesys-
+Memory (MB)
+
+
+
+                                                                            Std (1081)
+                                                                                                    tem) therefore observe the same post-action state, and the
+
+
+
+
+                                                     ckpt events
+              103                                                  200      LW (831)                asynchronous dump serializes the corresponding quiescent
+                                                                            std (250)
+                                                                                                    process state. During a restore, the restored child blocks at
+              102                                                                                   the same control point, and the StateManager issues it com-
+                                                                     0
+                    0      10       20                                      100        102          mands only after both the layer switch and the fork have
+                          MCTS iteration                            Per-event ckpt latency (ms)     completed, so the agent never executes against mismatched
+                    (a) Memory vs. search depth                      (b) Lightweight-skip latency
+                                                                                                    files.
+                                                                                                    Failure atomicity and concurrency. DeltaBox is failure-
+Figure 6. Bounding memory under deep search. (a) Res-
+                                                                                                    atomic at the level of checkpoint visibility: a checkpoint
+ident memory (template pool and active worker) vs. MCTS
+                                                                                                    becomes restore-visible only at its final registration step, so
+iteration under four retention policies. (b) Per-event check-
+                                                                                                    a crash mid-sequence leaves the partial checkpoint unrefer-
+point latency with and without lightweight-skip.
+                                                                                                    enced, and registered checkpoints keep their frozen layers,
+child’s anonymous writable VMAs via /proc/[pid]/mem,                                                which are immutable. A slow-path restore that needs the
+forcing each page’s private copy in the background while the                                        CRIU image waits for any in-flight dump to complete; the
+child runs. The latency win is not free: privatizing every page                                     fast path reads only the frozen template. On restore, the tem-
+destroys CoW sharing with the template (over 5× resident                                            plate fork proceeds concurrently with the layer switch (the
+inflation, Fig. 6a) and marks every touched page soft-dirty,                                        two touch disjoint kernel state); the synchronization point
+degrading the next incremental dump to a full one. Since post-                                      is the next-command boundary above, not the fork itself.
+restore CoW faults are small next to LLM and tool latency,                                          Evaluation-time test isolation. Evaluating a node often
+DeltaBox disables async-warm by default, enabling it only                                           runs tests (e.g., SWE-Search [34]), whose side effects such as
+when they, rather than memory, are the bottleneck.                                                  __pycache__, pytest caches, and temporary files would per-
+4.2.3 Reusable I/O during Checkpoint with a Network                                                 manently pollute a stateful, in-process worker. Stateless sand-
+Proxy. Fork-based restore is safe only if the frozen tem-                                           boxes avoid this only by discarding the sandbox, whereas
+plate’s address space holds no long-lived external state, such                                      DeltaBox instead uses its own millisecond C/R primitive as
+as live network threads. However, Python LLM clients keep                                           a transaction bracket: the StateManager checkpoints before
+connection pools and background threads in the agent pro-                                           the test, restores once the result is collected, and then records
+cess. Forking such a template leaves half-open sockets and                                          the result as the node’s observation and reward. This is only
+locks held by threads that fork does not copy, causing run-                                         practical because DeltaBox makes coupled C/R a millisecond-
+time failures.                                                                                      scale primitive rather than a second-scale sandbox operation.
+   DeltaBox resolves this with a network proxy daemon, a
+separate process in the same sandbox that owns all LLM                                              5   Implementation and Deployment
+clients and connections. The agent never links the SDKs.                                            DeltaBox is deployed inside Firecracker [18] microVMs.
+It exchanges small FIFO tokens (each ≤ PIPE_BUF, hence                                              The design is not Firecracker-specific and carries over to
+atomic) with the proxy over a shared directory, keeping ev-                                         container- or other VM-based sandboxes. DeltaFS adds
+ery socket and SDK thread out of its address space. Being a                                         ∼1.8K LOC of C to overlayfs, all inside its loadable kernel
+separate process, the proxy is excluded from both the CRIU                                          module. It builds against stock Linux 6.8 and needs no VFS
+dump and the template fork, so a template carries only the                                          or other kernel changes. DeltaCR is ∼3.8K LOC of Python
+agent’s own short-lived threads. During a checkpoint the                                            orchestrating CRIU, the template pool, the async-warm
+agent pauses only to inline-fork. The in-flight LLM request                                         thread, and the network proxy (§ 4.2). The fork-out path
+keeps progressing inside the proxy, which buffers the re-                                           (§ 4.2.1) is a separate ∼330-LOC module that adds the
+sponse until the agent resumes. After a fork-based restore                                          batched fork_n op to the template pool’s control-FIFO
+the child inherits the FIFO descriptors from the template,                                          protocol. CRIU dump images and overlay uppers both reside
+resuming communication with no reconnection protocol.                                               on the XFS rootfs, where reflink CoW is block-granular.
+Network side effects are discussed in §3.3.                                                         Recent dump images stay in the page cache for fast restore
+                                                                                                    and are reclaimed under memory pressure.
+4.3             StateManager Coupling Protocol
+                                                                                                    Deployment model. The StateManager’s two tiers (§3) map
+StateManager coordinates the system to enforce an invariant:                                        onto a Host–Guest split: the host-side Sandbox Controller
+every saved state is a consistent (filesystem, memory) pair.                                        manages VM lifecycle and workload provisioning, while
+Consistency protocol. During a checkpoint, consistency                                              the in-VM Guest Daemon owns the entire per-event C/R
+rests on a quiescence invariant: the worker replies only after                                      sequence, keeping all latency-sensitive work in a closed loop
+finishing its action and returning to a single-threaded con-                                        inside the guest; the KVM host is unmodified. Branches of a
+trol point, where it blocks on its control FIFO until the next                                      task share its VM under the containment model of §3.3.
+SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China                                                                                                     Dong et al.
+
+
+Integrations. We integrated DeltaBox with several agent                                                          DeltaBox         CubeSandbox
+                                                                                                                 E2B (diff)       1.0× = LLM+action
+systems via out-of-tree adapters tailored to where each                                        2.5
+
+
+
+
+                                                                   Time / LLM+action latency
+keeps its state. Sandbox-resident execution workers (e.g.,                                                                                                       2.04×
+                                                                                               2.0      1.80× 1.74×           1.83×            1.86×     1.86×
+SWE-agent [36]): at action boundaries, coupled C/R (§4.3)                                                             1.64×            1.65×
+checkpoints the worker and binds each search node to                                           1.5
+its checkpoint (∼500 LOC). Host-side orchestration (e.g.,                                            1.01×        1.01×           1.02×            1.02×
+                                                                                               1.0
+LangGraph [45]): LangGraph provides no sandbox, so the
+integrator defines the execution boundary; the framework                                       0.5
+keeps logical state on the host, while DeltaBox keeps                                          0.0
+the sandbox’s filesystem and process state (∼800 LOC).                                                  Django        SymPy           Scientific       Tools/Small
+Multithreaded agent loops that spawn tool processes (e.g.,
+Codex): a wrapper launches the agent under a managed              Figure 7. Execution time for 30-iteration MCTS trajectories,
+process-tree root and invokes coupled C/R at action               normalized per group to each system’s LLM+action latency
+boundaries, where CRIU captures the agent’s threads and           (1.0×).
+live tool subprocesses; Codex’s exec-server interface can
+also forward tool execution into DeltaBox (∼2.2K LOC).            • FC-Diff+dm: filesystem state via a dm-snapshot CoW
+Porting DeltaBox to Kata Containers took ∼600 LOC for               layer; process state via Firecracker’s incremental
+sidecar-worker C/R integration.                                     VM-memory snapshots.
+                                                                  • CRIU+cp: filesystem state via rsync hard-link snapshots;
+                                                                    process state via incremental CRIU dumps and CRIU lazy-
+6     Evaluation
+                                                                    pages restore of the agent process.
+6.1   Experimental Setup                                          • CubeSandbox [31]: the self-hosted v0.3.0 runtime pro-
+Hardware. All experiments run on a four-socket server (96           vides filesystem state via reflink snapshots and process
+physical cores), with experiment data and snapshot images           state via soft-dirty incremental memory snapshots.
+placed on an NVMe SSD. RL training fan-out (Fig. 8b–c)            • E2B (diff) [5]: the self-hosted e2b-dev/infra runtime
+additionally uses a single-node 4-GPU cluster (96 GB each),         provides filesystem state via incremental rootfs snapshots
+which also hosts the Qwen3-Coder-30B inference endpoint             and process state via incremental VM-memory snapshots.
+that provides the MCTS search trajectories. DeltaBox (based
+on a Firecracker microVM) is configured with 4 vCPUs, 8 GB        6.2                           End-to-End Performance
+RAM, and an XFS rootfs block device plus a read-only XFS          We evaluate two workloads that invoke coupled C/R at high
+data image (target repository source and conda environment).      frequency: MCTS search, where each tree expansion check-
+Unless noted, experiments use DeltaBox’s default configura-       points at a parent node and restores at a node; and RL rollout
+tion: each checkpoint takes an incremental CRIU dump plus         fan-out, where each training step forks 𝑁 parallel rollout
+a warm-template fork, while the lightweight-skip and async-       sandboxes from a single warm template.
+warm optimizations (§4.2.2) are optional and left disabled.
+                                                                  6.2.1 MCTS Search Throughput. We evaluate MCTS
+Workloads. We draw four MCTS-trajectory archetypes from           performance in two stages. First, we replay recorded MCTS
+SWE-bench Verified: Django (fat process), SymPy (read-            state-management events to measure per-event C/R latencies
+heavy exploration), Scientific (Astropy, Matplotlib, scikit-      across the six backends in Table 2. Second, we run trajectory
+learn, Xarray; process-dominated), and Tools/small repos          replays on DeltaBox, E2B, and CubeSandbox to determine
+(pylint, requests, pytest; lightweight). Each 30-iteration SWE-   whether the per-event savings translate into lower trajectory
+Search [34] trajectory expands up to two children per node        execution time (Fig. 7).
+and reaches depth 15, averaging 26.4 checkpoints and 27.8
+                                                                  Checkpoint costs. DeltaBox’s standard checkpoint creates
+restores.
+                                                                  a warm template and submits an asynchronous incremen-
+Baselines. All baselines capture both dimensions, since           tal CRIU dump, both masked by LLM inference (§ 4.2). FC
+rollback determinism would otherwise break (§ 2.2).               -Diff+dm, E2B, and CubeSandbox all take incremental VM-
+Throughout, ck/rs report the request-to-return latency of         level snapshots, yet still average 0.57–1.31 s per checkpoint
+checkpoint/restore operations. FC-Diff+dm, CubeSandbox,           (Table 2).
+and E2B branch at VM granularity, whereas replay+cp,              Restore costs. Restore lies directly on the agent’s critical
+CRIU+cp, and DeltaBox branch processes and files inside a         path because the next MCTS iteration cannot begin until it
+sandbox (§3.3).                                                   completes. DeltaBox restores a checkpoint in 1.46–2.23 ms
+• replay+cp: filesystem state via shutil.copytree of the          across workloads, with an event-weighted mean of 1.86 ms
+  testbed directory; process state recovered by re-executing      (Table 2). It achieves this low latency by overlapping the
+  the recorded commands.                                          DeltaFS layer switch with a fork from the warm template;
+DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents         SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China
+
+
+Table 2. Per-event mean latency (ms) on SWE-bench MCTS trajectories. ck/rs = checkpoint/restore; column naming follows
+process-recovery+FS-recovery (see §6.1 for baseline definitions).
+
+                         replay+cp             FC-Diff+dm              CRIU+cp              CubeSandbox                 E2B (diff)             DeltaBox
+
+Workload               ck†           rs        ck           rs        ck          rs        ck            rs          ck             rs       ck          rs
+
+Django               631.2       11336       589.4      2222       586.7      975.7       928.3       758.8         1053         449.5      12.12     2.23
+SymPy                187.0       19887       767.0      3305       745.9      529.4       1008        638.4         1308         439.8      11.96     2.21
+Scientific           303.2       15224       672.8      2643       546.5      600.6       831.4       645.3         1090         427.3      10.86     1.82
+Tools/Small repos    201.8       10625       566.0      2173       468.8      442.6       681.4       571.2         895.8        394.6       9.16     1.46
+
+Event Avg            313.2       14221       647.9      2568       567.6      609.5       839.8       643.9          1072        424.7      10.83     1.86
+† For replay+cp, ck is the per-trace pristine-repo copy and rs replays recorded completions. Entries are per-event means; the Event Avg is event-weighted
+                                                 across archetypes by each backend’s own event counts.
+
+
+template-pool management and the slow-path fallback are                          compares the native fan-out paths of the three agent sand-
+discussed in §4.2.                                                               boxes. Starting from a frozen source that has touched 64 MiB
+   The baselines perform substantially more work during                          of memory, each system creates 𝑁 children using its na-
+restore. E2B and CubeSandbox restore an entire VM at ev-                         tive fork/clone interface (DeltaBox fork_n, CubeSandbox
+ery rollback, taking 0.39–0.45 s and 0.57–0.76 s, respectively.                  clone, E2B createSnapshot+create) and is timed until ev-
+Most of this time goes to waiting for the agent in the re-                       ery child has read back and verified the inherited state.
+sumed guest to respond (Fig. 1), a step DeltaBox skips by                           DeltaBox is 10.4×–24.7× faster than both baselines
+restoring processes inside a running VM. FC-Diff creates                         (Fig. 8(a)).
+a reflink copy of the base image and merges the diff chain                       Implication for synchronous RL training. Let 𝑇sandbox
+along the MCTS ancestor path, taking 2.17–3.31 s. Replay                         denote the time to create all 𝑁 rollout sandboxes (GPU idle),
+cold-rebuilds the target search state, including agent startup,                  𝑇gen the GPU rollout-generation time, and 𝑇train the GPU
+index loading, and action re-execution, taking approximately                     training time. Synchronous GPU occupation over a complete
+14.2 s. E2B, CubeSandbox, FC-Diff, and replay are therefore                      training step is then
+approximately 230×, 350×, 1400×, and 7600× slower than
+DeltaBox, respectively.                                                                                             𝑇gen + 𝑇train
+                                                                                                  𝑈 sync =                              .                 (1)
+   As shown in Fig. 7, we replay the same 12 Qwen3-Coder-                                                      𝑇sandbox + 𝑇gen + 𝑇train
+30B MCTS trajectories on DeltaBox, self-hosted E2B (diff),
+                                                                                    We measure 𝑇gen using batched vLLM [46] and 𝑇train using
+and CubeSandbox. DeltaBox stays within 1.01–1.02× of the
+                                                                                 Qwen2.5-7B LoRA forward and backward passes across 𝑁 =1–
+LLM+action reference, whereas E2B reaches 1.64–1.86× and
+                                                                                 64 rollouts (Fig. 8(b)). Applying Equation 1 at 𝑁 ∈{16, 64}
+CubeSandbox 1.74–2.04×; C/R accounts for 41.5% and 46.3%
+                                                                                 shows that DeltaBox sustains near-saturating GPU occupa-
+of their execution time, respectively. Checkpoints contribute
+                                                                                 tion (95–97%), while CubeSandbox reaches 47–57% and E2B
+most of this overhead (71% for E2B and 55% for CubeSand-
+                                                                                 reaches 66–67% (Fig. 8(c)).
+box), because each VM snapshot blocks the agent for 0.7–1.3 s
+(Table 2). DeltaBox instead overlaps its incremental CRIU                        Asynchronous training. Production frameworks such as
+dump with LLM inference, leaving only millisecond-scale                          verl [47] (fully_async) and OpenRLHF [48] decouple the
+DeltaFS switching and restore on the iteration path.                             trainer from the rollout workers, removing sandbox fan-out
+                                                                                 from the training critical path at the cost of rollout staleness: a
+6.2.2 RL Rollout Fan-out. A motivating workload for                              rollout is 𝑆 = (𝑇sandbox +𝑇gen )/𝑇train policy versions old when
+DeltaBox is RL training, in which a single warm template                         consumed, reusing the same three quantities as Equation 1.
+spawns 𝑁 parallel children per training step. The underlying                     We adopt 𝑆 <1 (at most one stale version) as the target. At
+coupled fork-out primitive (§3.2.2) is cheap and scales well:                    𝑁 =16 the trainer step is short enough that all three backends
+across 9 SWE-bench MCTS trajectories, each per-child spawn                       exceed it: 1.67 for DeltaBox, 3.56 for CubeSandbox, and 2.94
+(a template fork plus the DeltaFS overlay layer-switch) stays                    for E2B, with DeltaBox closest. At 𝑁 =64, the larger training
+at 0.55–5.1 ms for 𝑁 up to 64, and each child shares the                         batch increases 𝑇train to 4.51 s. DeltaBox’s 𝑆 drops to 0.81,
+template’s pages using CoW so its marginal memory cost is                        meeting the 𝑆 <1 target, while CubeSandbox (2.71) and E2B
+only the pages it later writes.                                                  (1.58) fail.
+End-to-end sandbox fan-out. The preceding measurement
+isolates DeltaBox’s batched fork-out primitive. We next eval-                    6.3   Extended Studies
+uate whether this advantage carries over to complete sand-                       6.3.1 Checkpoint/Restore Latency. We present the de-
+box fan-out, where each child must inherit the source pro-                       tailed latency breakdown in Table 3, alongside the corre-
+cess state and receive an isolated filesystem view. Fig. 8(a)                    sponding phases of CRIU+cp to separate the contributions
+  SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China                                                                                                                                                                Dong et al.
+
+
+                       104                                                                      6       Tgen Qwen2.5-7B                                                                                                   97
+Fan-out latency (ms)
+
+
+                                                                                                                                                   DeltaBox
+
+
+
+
+                                                                            Time per step (s)
+                                                                                                        Ttrain Qwen2.5-7B                                                                                                 95
+
+                       103                                                                      4                                                                                                            57
+                                                                                                                                            CubeSandbox                                                 47
+                                                              DeltaBox                                                                                                                                                        N = 16
+                                                              CubeSandbox                       2                                                                                                                             N = 64
+                       102                                                                                                                                                                                        66
+                                                              E2B                                                                                             E2B                                                 67
+                                                                                                0
+                             1     4      16      64                                               1       4      16      64                                         0     25    50    75    100
+                                   N (forks)                                                    B (batch / concurrent rollouts)                                           Sync GPU occupation (%)
+                         (a) Substrate fan-out latency                                                 (b) Tgen vs Ttrain                                            (c) Expected GPU occupation (7B)
+
+  Figure 8. RL training fan-out characterization. (a) End-to-end time to fork 𝑁 ∈{1, 4, 16, 64} memory-bearing children from one
+  frozen source (64 MiB source, each child reads it back and verifies). (b) 𝑇gen and 𝑇train for Qwen2.5-7B (LoRA-r16, 4 GPUs). (c)
+  Expected synchronous GPU occupation 𝑈 sync at 𝑁 ∈{16, 64} (Equation 1).
+  Table 3. Per-component C/R latency (ms) for CRIU+cp and                                                                         (a) Copy-up write I/O                                             (c) DeltaFS lookup
+                                                                                                                                         w/o reflink (ext4)                                             cold cache
+  DeltaBox over the SWE-bench MCTS replay. In DeltaBox,                                                               1024
+                                                                                                                                         w/o reflink (xfs)                              103             after switch
+
+
+
+
+                                                                                                                                                                          lookup (μs)
+                                                                                                                 KiB/edit
+                                                                                                                                         with reflink
+  the fast path forks the warm template. The slow path uses
+                                                                                                                         512                                                            102
+  the default CRIU-lazy restore mechanism.
+                                                                                                                              0                                                         101
+                                                                                                                                  0             512K                1M                                  2          16         128
+                                               CRIU+cp              DeltaBox                                                                file size                                                     overlay layers
+                                                                                                                                  (b) Physical I/O                                                  (d) CRIU lazy restore
+                       Component               ck        rs       ck rsfast rsslow
+
+
+
+
+                                                                                                                                                                                Δrestore (ms)
+                                                                                                                                                                                                5
+                                                                                                                 bytes/edit
+
+                       Filesystem            143.4 334.0   0.07         0.19                    0.25
+                       Fork                     —     —    8.87         1.34                      —                       105
+                       CRIU C/R              348.8 102.7 async            —                     8.72
+                       Coordination§         205.1 176.5     —          0.52                    0.57                                                                                            0
+                                                                                                                                  1-8K        16-32K           128-256K                             0       10     20    30         40
+                       Agent-perceived      91.1 ∥ 613.2           0∥   1.86                    9.29                                       edited file size                                             CRIU chain length
+                       blocking
+  § Serialized coordination outside the FS, fork, and CRIU phases.                                             Figure 9. (a) Write I/O for fixed 4 KiB overwrites vs. file
+  ∥ Mean checkpoint blocking after inference overlap: 91.1 ms for CRIU+cp                                      size; (b) physical I/O per replayed SWE-bench agent edit vs.
+  due to unhidden checkpoint tails, and 0 ms for DeltaBox.                                                     edited-file size; (c) DeltaFS lookup latency of a bottom-layer
+                                                                                                               file vs. layer depth; (d) CRIU restore time added by the CRIU
+                                                                                                               incremental chain. Shaded: typical edited-file sizes (a, b) and
+  of DeltaFS and DeltaCR. DeltaFS replaces the file copy with                                                  our search-tree depths (c, d).
+  a sub-millisecond layer switch, and DeltaCR replaces the
+  synchronous dump and lazy-pages restore with an asynchro-
+  nous dump and a millisecond-scale template fork.                                                             6.3.2 Write Amplification. We measure physical I/O
+                                                                                                               (bytes written to the block device, including journal and
+  Checkpoint latency. Per-step checkpoint latency is domi-                                                     metadata) across ext4, XFS, and XFS+reflink under two
+  nated by the template-fork tail. The incremental CRIU dump                                                   workloads: a fixed 4 KiB overwrite of 4 KiB–1 MiB files,
+  runs asynchronously (Table 3).                                                                               which isolates the copy-up cost (Fig. 9(a)), and replayed real
+ Restore latency. On the fast path, the template fork domi-                                                    SWE-Search agent edits on 1–256 KiB files (Fig. 9(b)).
+ nates and the DeltaFS ioctl overlaps with it inside the fork                                                  Copy-up savings. Fig. 9(a) shows that ext4 and XFS without
+ window. The slow path, taken only after template eviction, is                                                 reflink both recopy the whole file on every edit, growing
+ dominated by CRIU restore (Table 3). The layer switch like-                                                   linearly with file size, whereas reflink copy-up stays flat
+ wise overlaps CRIU on the slow path. In contrast, CRIU+cp                                                     because it duplicates only the dirtied blocks.
+ must finish its file copy before CRIU reopens files by path,                                                  Physical I/O. Fig. 9(b) shows that XFS’s lighter metadata
+ so its restore phases add up. Both slow paths use CRIU lazy-                                                  dominates the I/O savings on small files (136 KiB → 27 KiB at
+ pages restore. DeltaBox keeps persistent LLM connections                                                      1–8 KiB), and reflink’s block sharing on large files (320.5 KiB
+ and SDK threads in a separate proxy daemon (§4.2.3), out-                                                     → 174 KiB at 128–256 KiB).
+ side the process state reconstructed by CRIU. CRIU restore
+ latency increases with incremental-chain length (Fig. 9(d)).                                                  6.3.3 Correctness. An integration suite of 61 checks
+ DeltaBox implements asynchronous merging of incremental                                                       drives the DeltaFS ioctl directly, covering checkpoint
+ checkpoint chains to mitigate this overhead.                                                                  semantics across generations, file and directory operations
+DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents      SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China
+
+
+after a switch, stale and deleted-but-open descriptors, mmap,                Spice [55] moves restore-path fault resolution into the kernel
+and copy-up integrity; all pass. Invalid requests are rejected               with Overlay VMAs. Dandelion [56] cold-starts syscall-free
+atomically with the mount still writable, and layer chains                   compute functions in hundreds of microseconds, but runs
+stay valid up to overlayfs’s 500-layer cap.                                  each function to completion and keeps no long-lived exe-
+7    Related Work                                                            cution state to roll back. They are orthogonal to DeltaBox.
+                                                                             A serverless instance typically restores a compute image
+Agent sandboxes. Recent agent sandboxes [5, 14, 15, 49]                      and then runs one request, whereas DeltaBox repeatedly
+primarily optimize isolation and startup latency, but                        descends and backtracks within one task.
+provide only coarse-grained rollback. Daytona’s OCI
+workspaces [14] use Docker-layer commits and do not                          Checkpointing optimizations. Existing checkpointing
+capture live process state. E2B [5] uses Firecracker mi-                     systems [57–62] provide important building blocks, but
+croVMs and pre-warmed templates, improving isolation                         none provide the coupled, fine-grained rollback interface
+but retaining VM-granularity snapshot costs. ZeroBoot [49]                   needed by stateful agents. CRIU [16] (which DeltaCR
+pushes VM cloning further with KVM-level CoW memory,                         builds on) and DMTCP [63] do process-level C/R but
+but it forks from a fixed template whose update needs a                      not the coupled, high-frequency rollback agents require.
+full ∼15 s re-snapshot without incremental checkpoints,                      Firecracker [18] and Sabre [64] restore whole VMs, too
+and each branch remains an entire VM, with a shared                          coarse for branches isolated inside one VM. Btrfs [65] and
+block device, kernel-level dirty state, and no independent                   ZFS [66] snapshots give block-level CoW but need a separate
+rollback for multiple in-VM trajectories. Yan’s fault-tolerant               storage stack, and EROFS [67] offers read-only overlay layers
+sandbox [15] moves toward transactional agent execution,                     without a writable upperdir; DeltaFS instead hot-switches
+but its filesystem rollback based on tool interception and                   overlayfs layers over XFS reflinks. LangGraph [45] and
+userspace CoW simulation yields second-scale checkpoints                     LangChain [68] checkpoint only logical agent state, which
+and no coupled memory snapshot.                                              cannot undo executed commands’ OS-level effects.
+   A position paper [50] frames agentic exploration as a sys-                8       Conclusion
+tems problem and, like DeltaBox, identifies fast forking and                 We present DeltaBox, an OS-level rollbackable sandbox de-
+fork-aware state management as foundational gaps; it re-                     signed to accelerate agent workloads such as test-time tree
+mains a diagnostic framing, whereas DeltaBox contributes                     search and RL. Recognizing that subsequent agent states are
+a concrete millisecond-scale OS mechanism. BranchFS [51]                     highly similar, DeltaBox eschews full state duplication in
+likewise targets agentic exploration, offering fork/explore/-                favor of diff-based C/R. To achieve this, DeltaFS enables dy-
+commit branch contexts with first-commit-wins semantics.                     namic, unmount-free overlayfs layer switching for filesystem
+Its FUSE prototype isolates only filesystem state, whereas                   C/R, while DeltaCR utilizes CRIU dumps and warm-template
+DeltaBox checkpoints and restores coupled filesystem and                     forking for memory C/R. The DeltaBox artifact is available
+process state.                                                               at https://doi.org/10.5281/zenodo.23202152.
+   Concurrent work Crab [52] tackles the same gap from a
+different angle. Crab proposes a semantics-aware approach
+using an eBPF-based inspector to determine checkpoint gran-
+                                                                             Acknowledgments
+ularities. In contrast, DeltaBox focuses on optimizing the full              We are grateful to our shepherd for his detailed suggestions.
+OS-level C/R mechanism itself to achieve millisecond la-                     We thank the anonymous ACM ATC reviewers for their
+tency. The two approaches are complementary. DSec [53],                      constructive feedback. This work was supported in part
+DeepSeek’s production platform for agentic training, hosts                   by the Fundamental and Interdisciplinary Disciplines
+over 380K concurrent sandboxes. Like DeltaBox, it layers                     Breakthrough Plan of the Ministry of Education of
+sandbox filesystems with overlayfs, but composes the lay-                    China (JYB2025XDXM113), the National Natural Science
+ers only at creation and does not roll back running sand-                    Foundation of China (No. 62472279 and No. 62432010),
+boxes; DeltaBox switches layers at runtime to restore cou-                   and the Advanced Research Center for Agent-Oriented
+pled filesystem and process state.                                           OS (TC20260106010). Corresponding author: Dong Du
+                                                                             (dd_nirvana@sjtu.edu.cn).
+Sandboxes for serverless computing. Serverless systems
+have long optimized sandbox reuse, cold start, and snapshot
+restore, but their unit of reuse is a function invocation rather             References
+than a rollback point inside a long-lived agent trajectory.                   [1] Carlos E Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin
+TrEnv-X [28] repurposes sandboxes across invocations using                        Pei, Ofir Press, and Karthik Narasimhan. 2024. SWE-bench: Can
+OS-level memory templates backed by CXL or RDMA mem-                              Language Models Resolve Real-world Github Issues?. In Inter-
+                                                                                  national Conference on Learning Representations, B. Kim, Y. Yue,
+ory pools, while earlier cold-start systems accelerate pro-                       S. Chaudhuri, K. Fragkiadaki, M. Khan, and Y. Sun (Eds.), Vol. 2024.
+cess creation, language runtime initialization, or post-restore                   54107–54157. https://proceedings.iclr.cc/paper_files/paper/2024/file/
+fault handling for short-lived functions [19–21, 38, 54, 55];                     edac78c3e300629acfe6cbe9ca88fb84-Paper-Conference.pdf
+SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China                                                                                        Dong et al.
+
+
+ [2] Shuyan Zhou, Frank F Xu, Hao Zhu, Xuhui Zhou, Robert Lo,                      System at Scale. In Advances in Neural Information Processing Sys-
+     Abishek Sridhar, Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel               tems, D. Belgrave, C. Zhang, H. Lin, R. Pascanu, P. Koniusz, M. Ghas-
+     Fried, Uri Alon, and Graham Neubig. 2024. WebArena: A Real-                   semi, and N. Chen (Eds.), Vol. 38. Curran Associates, Inc., 113222–
+     istic Web Environment for Building Autonomous Agents. In In-                  113244. https://proceedings.neurips.cc/paper_files/paper/2025/file/
+     ternational Conference on Learning Representations, B. Kim, Y. Yue,           a4277440d50f1f15d2cb4c14f7e0c0d2-Paper-Conference.pdf
+     S. Chaudhuri, K. Fragkiadaki, M. Khan, and Y. Sun (Eds.), Vol. 2024.     [14] Daytona. 2024. Daytona. https://daytona.io.
+     15585–15606. https://proceedings.iclr.cc/paper_files/paper/2024/file/    [15] Boyang Yan. 2025.         Fault-Tolerant Sandboxing for AI Coding
+     4410c0711e9154a7a2d26f9b3816d1ef-Paper-Conference.pdf                         Agents: A Transactional Approach to Safe Autonomous Execution.
+ [3] Cheng Zhang, Erhu Feng, Xi Zhao, Yisheng Zhao, Wangbo Gong,                   arXiv:2512.12806 [cs.AI] https://arxiv.org/abs/2512.12806
+     Jiahui Sun, Dong Du, Zhichao Hua, Yubin Xia, and Haibo Chen. 2025.       [16] The CRIU Project. 2011. CRIU: Checkpoint/Restore In Userspace.
+     MobiAgent: A Systematic Framework for Customizable Mobile Agents.             https://criu.org.
+     arXiv:2509.00531 [cs.MA] https://arxiv.org/abs/2509.00531                [17] E2B. 2026. E2B Sandbox persistence. https://e2b.dev/docs/sandbox/
+ [4] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik             persistence.
+     Narasimhan, and Yuan Cao. 2023. ReAct: Synergizing Reasoning and         [18] Alexandru Agache, Marc Brooker, Andreea Florescu, Alexandra Ior-
+     Acting in Language Models. In International Conference on Learning            dache, Anthony Liguori, Rolf Neugebauer, Phil Piwonka, and Diana-
+     Representations (ICLR).                                                       Maria Popa. 2020. Firecracker: lightweight virtualization for serverless
+ [5] E2B. 2026. E2B Documentation. https://e2b.dev/docs. Accessed:                 applications. In Proceedings of the 17th Usenix Conference on Networked
+     2026-06-10.                                                                   Systems Design and Implementation (Santa Clara, CA, USA) (NSDI’20).
+ [6] Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Kumar. 2025. Scaling        USENIX Association, USA, 419–434.
+     LLM Test-Time Compute Optimally Can be More Effective than Scaling       [19] Lixiang Ao, George Porter, and Geoffrey M. Voelker. 2022. FaaSnap:
+     Parameters for Reasoning. In International Conference on Learning             FaaS made fast using snapshot-based VMs. In Proceedings of the Sev-
+     Representations, Y. Yue, A. Garg, N. Peng, F. Sha, and R. Yu (Eds.),          enteenth European Conference on Computer Systems (Rennes, France)
+     Vol. 2025. 10131–10165. https://proceedings.iclr.cc/paper_files/paper/        (EuroSys ’22). Association for Computing Machinery, New York, NY,
+     2025/file/1b623663fd9b874366f3ce019fdfdd44-Paper-Conference.pdf               USA, 730–746. https://doi.org/10.1145/3492321.3524270
+ [7] Andy Zhou, Kai Yan, Michal Shlapentokh-Rothman, Haohan Wang,             [20] Dong Du, Tianyi Yu, Yubin Xia, Binyu Zang, Guanglu Yan, Chenggang
+     and Yu-Xiong Wang. 2024. Language agent tree search unifies rea-              Qin, Qixuan Wu, and Haibo Chen. 2020. Catalyzer: Sub-millisecond
+     soning, acting, and planning in language models. In Proceedings of the        Startup for Serverless Computing with Initialization-less Booting. In
+     41st International Conference on Machine Learning (Vienna, Austria)           Proceedings of the Twenty-Fifth International Conference on Architec-
+     (ICML’24). JMLR.org, Article 2572, 23 pages.                                  tural Support for Programming Languages and Operating Systems (Lau-
+ [8] Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Tom Grif-                   sanne, Switzerland) (ASPLOS ’20). Association for Computing Machin-
+     fiths, Yuan Cao, and Karthik Narasimhan. 2023.                Tree of         ery, New York, NY, USA, 467–481. https://doi.org/10.1145/3373376.
+     Thoughts: Deliberate Problem Solving with Large Language                      3378512
+     Models. In Advances in Neural Information Processing Sys-                [21] Dmitrii Ustiugov, Plamen Petrov, Marios Kogias, Edouard Bugnion,
+     tems, A. Oh, T. Naumann, A. Globerson, K. Saenko, M. Hardt,                   and Boris Grot. 2021. Benchmarking, analysis, and optimization
+     and S. Levine (Eds.), Vol. 36. Curran Associates, Inc., 11809–                of serverless function snapshots. In Proceedings of the 26th ACM
+     11822. https://proceedings.neurips.cc/paper_files/paper/2023/file/            International Conference on Architectural Support for Programming
+     271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf                         Languages and Operating Systems (Virtual, USA) (ASPLOS ’21). As-
+ [9] The OpenClaw Project. 2026. openclaw/openclaw: Your own personal              sociation for Computing Machinery, New York, NY, USA, 559–572.
+     AI assistant. Any OS. Any Platform. The lobster way. https://github.          https://doi.org/10.1145/3445814.3446714
+     com/openclaw/openclaw.                                                   [22] Xiaohu Chai, Tianyu Zhou, Keyang Hu, Jianfeng Tan, Tiwei Bie, Anqi
+[10] Bradley Brown, Jordan Juravsky, Ryan Ehrlich, Ronald Clark, Quoc V.           Shen, Dawei Shen, Qi Xing, Shun Song, Tongkai Yang, Le Gao, Feng
+     Le, Christopher Ré, and Azalia Mirhoseini. 2024. Large Lan-                   Yu, Zhengyu He, Dong Du, Yubin Xia, Kang Chen, and Yu Chen. 2025.
+     guage Monkeys: Scaling Inference Compute with Repeated Sampling.              Fork in the road: reflections and optimizations for cold start latency
+     arXiv:2407.21787 [cs.LG] https://arxiv.org/abs/2407.21787                     in production serverless systems. In Proceedings of the 19th USENIX
+[11] Jingkai He, Tianjian Li, Erhu Feng, Dong Du, Qian Liu, Tao Liu, Yubin         Conference on Operating Systems Design and Implementation (Boston,
+     Xia, and Haibo Chen. 2026. History Doesn’t Repeat Itself but Roll-            MA, USA) (OSDI ’25). USENIX Association, USA, Article 28, 20 pages.
+     outs Rhyme: Accelerating Reinforcement Learning with RhymeRL. In         [23] Neil Brown. 2026. Overlay Filesystem. https://docs.kernel.org/
+     Proceedings of the 31st ACM International Conference on Architectural         filesystems/overlayfs.html.
+     Support for Programming Languages and Operating Systems, Volume 2        [24] Lazar Cvetković, François Costa, Mihajlo Djokic, Michal Friedman, and
+     (USA) (ASPLOS ’26). Association for Computing Machinery, New York,            Ana Klimovic. 2024. Dirigent: Lightweight Serverless Orchestration. In
+     NY, USA, 929–945. https://doi.org/10.1145/3779212.3790172                     Proceedings of the ACM SIGOPS 30th Symposium on Operating Systems
+[12] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao            Principles (Austin, TX, USA) (SOSP ’24). Association for Computing
+     Bi, Haowei Zhang, Mingchuan Zhang, Y. K. Li, Y. Wu, and Daya Guo.             Machinery, New York, NY, USA, 369–384. https://doi.org/10.1145/
+     2024. DeepSeekMath: Pushing the Limits of Mathematical Reasoning              3694715.3695966
+     in Open Language Models. arXiv:2402.03300 [cs.CL] https://arxiv.org/     [25] Dong Du, Qingyuan Liu, Xueqiang Jiang, Yubin Xia, Binyu Zang, and
+     abs/2402.03300                                                                Haibo Chen. 2022. Serverless computing on heterogeneous computers.
+[13] Qiying Yu, Zheng Zhang, Ruofei Zhu, Yufeng Yuan, Xiaochen Zuo, Yu             In Proceedings of the 27th ACM International Conference on Architectural
+     Yue, Weinan Dai, Tiantian Fan, Gaohong Liu, Juncai Liu, Lingjun               Support for Programming Languages and Operating Systems (Lausanne,
+     Liu, Xin Liu, Haibin Lin, Zhiqi Lin, Bole Ma, Guangming Sheng,                Switzerland) (ASPLOS ’22). Association for Computing Machinery,
+     Yuxuan Tong, Chi Zhang, Mofan Zhang, Ru Zhang, Wang Zhang,                    New York, NY, USA, 797–813. https://doi.org/10.1145/3503222.3507732
+     Hang Zhu, Jinhua Zhu, Jiaze Chen, Jiangjie Chen, Chengyi Wang,           [26] Zijun Li, Jiagan Cheng, Quan Chen, Eryu Guan, Zizheng Bian, Yi Tao,
+     Hongli Yu, Yuxuan Song, Xiangpeng Wei, Hao Zhou, Jingjing Liu,                Bin Zha, Qiang Wang, Weidong Han, and Minyi Guo. 2022. RunD:
+     Wei-Ying Ma, Ya-Qin Zhang, Lin Yan, Yonghui Wu, and Mingxuan                  A Lightweight Secure Container Runtime for High-density Deploy-
+     Wang. 2025. DAPO: An Open-Source LLM Reinforcement Learning                   ment and High-concurrency Startup in Serverless Computing. In 2022
+DeltaBox: Millisecond-Scale Sandbox Checkpoint and Rollback for Stateful AI Agents         SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China
+
+
+     USENIX Annual Technical Conference (USENIX ATC 22). USENIX As-                 OpenHands: An Open Platform for AI Software Developers as Gen-
+     sociation, Carlsbad, CA, 53–68. https://www.usenix.org/conference/             eralist Agents. In International Conference on Learning Representa-
+     atc22/presentation/li-zijun-rund                                               tions, Y. Yue, A. Garg, N. Peng, F. Sha, and R. Yu (Eds.), Vol. 2025.
+[27] Hanfei Yu, Rohan Basu Roy, Christian Fontenot, Devesh Tiwari, Jian             65882–65919. https://proceedings.iclr.cc/paper_files/paper/2025/file/
+     Li, Hong Zhang, Hao Wang, and Seung-Jong Park. 2024. Rainbow-                  a4b6ad6b48850c0c331d1259fc66a69c-Paper-Conference.pdf
+     Cake: Mitigating Cold-starts in Serverless with Layer-wise Container      [38] Edward Oakes, Leon Yang, Dennis Zhou, Kevin Houck, Tyler Harter,
+     Caching and Sharing. In Proceedings of the 29th ACM International              Andrea Arpaci-Dusseau, and Remzi Arpaci-Dusseau. 2018. SOCK:
+     Conference on Architectural Support for Programming Languages and              Rapid Task Provisioning with Serverless-Optimized Containers. In
+     Operating Systems, Volume 1 (La Jolla, CA, USA) (ASPLOS ’24). As-              2018 USENIX Annual Technical Conference (ATC). USENIX Association,
+     sociation for Computing Machinery, New York, NY, USA, 335–350.                 57–70. https://www.usenix.org/conference/atc18/presentation/oakes
+     https://doi.org/10.1145/3617232.3624871                                   [39] Anthropic. [n. d.]. Best practices for Claude Code. Claude Code Docu-
+[28] Jialiang Huang, Teng Ma, Zheng Liu, Sixing Lin, Kang Chen, Jinlei              mentation. https://code.claude.com/docs/en/best-practices Accessed:
+     Jiang, Xia Liao, Yingdi Shan, Yongwei Wu, Ning Zhang, Mengting Lu,             2026-10-16.
+     Tao Ma, Haifeng Gong, and Mingxing Zhang. 2026. TrEnv-X: Trans-           [40] Xingda Wei, Fangming Lu, Tianxia Wang, Jinyu Gu, Yuhan Yang,
+     parently Share Serverless Execution Environments Across Different              Rong Chen, and Haibo Chen. 2023. No Provisioned Concurrency: Fast
+     Functions and Nodes. ACM Trans. Comput. Syst. 44, 3, Article 16 (July          RDMA-codesigned Remote Fork for Serverless Computing. In 17th
+     2026), 39 pages. https://doi.org/10.1145/3805475                               USENIX Symposium on Operating Systems Design and Implementation
+[29] Ariel Szekely, Adam Belay, Robert Morris, and M. Frans Kaashoek. 2024.         (OSDI 23). USENIX Association, Boston, MA, 497–517. https://www.
+     Unifying serverless and microservice workloads with SigmaOS. In                usenix.org/conference/osdi23/presentation/wei-rdma
+     Proceedings of the ACM SIGOPS 30th Symposium on Operating Systems         [41] The CRIU Project. 2016. Incremental dumps. https://criu.org/
+     Principles (Austin, TX, USA) (SOSP ’24). Association for Computing             Incremental_dumps.
+     Machinery, New York, NY, USA, 385–402. https://doi.org/10.1145/           [42] Haoran Ding, Zhaoguo Wang, Zhuohao Shen, Rong Chen, and Haibo
+     3694715.3695947                                                                Chen. 2023. Automated Verification of Idempotence for Stateful Server-
+[30] DeepSeek-AI et al. 2026. DeepSeek-V4: Towards Highly Efficient                 less Applications. In 17th USENIX Symposium on Operating Systems De-
+     Million-Token Context Intelligence. arXiv:2606.19348 [cs.CL] https:            sign and Implementation (OSDI 23). USENIX Association, Boston, MA,
+     //arxiv.org/abs/2606.19348                                                     887–910. https://www.usenix.org/conference/osdi23/presentation/
+[31] Tencent Cloud. 2026. CubeSandbox v0.3.0: Instant, Concurrent, Se-              ding
+     cure & Lightweight Sandbox for AI Agents. https://github.com/             [43] E. N. (Mootaz) Elnozahy, Lorenzo Alvisi, Yi-Min Wang, and David B.
+     TencentCloud/CubeSandbox/releases/tag/v0.3.0. CubeCoW Copy-on-                 Johnson. 2002. A survey of rollback-recovery protocols in message-
+     Write snapshot engine (reflink volume + soft-dirty memory); accessed           passing systems. ACM Comput. Surv. 34, 3 (Sept. 2002), 375–408. https:
+     June 2026.                                                                     //doi.org/10.1145/568522.568525
+[32] Levente Kocsis and Csaba Szepesvári. 2006. Bandit Based Monte-Carlo       [44] The CRIU Project. 2019. Userfaultfd. https://criu.org/Userfaultfd.
+     Planning. In Proceedings of the 17th European Conference on Machine       [45] LangChain, Inc. 2024. LangGraph: Building Stateful, Multi-Actor Ap-
+     Learning (ECML). 282–293.                                                      plications with LLMs. https://github.com/langchain-ai/langgraph.
+[33] Cameron B. Browne, Edward Powley, Daniel Whitehouse, Simon M.             [46] Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin
+     Lucas, Peter I. Cowling, Philipp Rohlfshagen, Stephen Tavener, Diego           Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, and Ion Sto-
+     Perez, Spyridon Samothrakis, and Simon Colton. 2012. A Survey of               ica. 2023. Efficient Memory Management for Large Language Model
+     Monte Carlo Tree Search Methods. IEEE Transactions on Computational            Serving with PagedAttention. In Proceedings of the ACM SIGOPS 29th
+     Intelligence and AI in Games 4, 1 (2012), 1–43.                                Symposium on Operating Systems Principles (SOSP ’23).
+[34] Antonis Antoniades, Albert Örwall, Kexun Zhang, Yuxi Xie, Anirudh         [47] Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang,
+     Goyal, and William Wang. 2025. SWE-Search: Enhancing Soft-                     Ru Zhang, Yanghua Peng, Haibin Lin, and Chuan Wu. 2025. Hybrid-
+     ware Agents with Monte Carlo Tree Search and Iterative Re-                     Flow: A Flexible and Efficient RLHF Framework. In Proceedings of the
+     finement. In International Conference on Learning Representations,             Twentieth European Conference on Computer Systems (EuroSys ’25).
+     Y. Yue, A. Garg, N. Peng, F. Sha, and R. Yu (Eds.), Vol. 2025.            [48] Jian Hu, Xibin Wu, Wei Shen, Jason Klein Liu, Zilin Zhu, Weixun
+     64485–64515. https://proceedings.iclr.cc/paper_files/paper/2025/file/          Wang, Songlin Jiang, Haoran Wang, Hao Chen, Bin Chen, Weikai
+     a1e6783e4d739196cad3336f12d402bf-Paper-Conference.pdf                          Fang, Xianyu, Yu Cao, Haotian Xu, and Yiming Liu. 2025. OpenRLHF:
+[35] Yuxiang Ji, Ziyu Ma, Yong Wang, Guanhua Chen, Xiangxiang Chu, and              An Easy-to-use, Scalable and High-performance RLHF Framework.
+     Liaoni Wu. 2026. Tree Search for LLM Agent Reinforcement Learning.             arXiv:2405.11143 [cs.AI] https://arxiv.org/abs/2405.11143
+     In The Fourteenth International Conference on Learning Representations.   [49] ZeroBoot. 2026. ZeroBoot: Sub-millisecond VM Sandboxes for AI
+     https://openreview.net/forum?id=ZpQwAFhU13                                     Agents via Copy-on-Write Forking. https://github.com/zerobootdev/
+[36] John Yang, Carlos Jimenez, Alexander Wettig, Kilian Lieret, Shunyu             zeroboot.
+     Yao, Karthik Narasimhan, and Ofir Press. 2024. SWE-agent: Agent-          [50] Jiakai Xu, Tianle Zhou, Eugene Wu, and Kostis Kaffes.
+     Computer Interfaces Enable Automated Software Engineering. In                  2025.     Toward Systems Foundations for Agentic Exploration.
+     Advances in Neural Information Processing Systems, A. Globerson,               arXiv:2510.05556 [cs.DC] https://arxiv.org/abs/2510.05556
+     L. Mackey, D. Belgrave, A. Fan, U. Paquet, J. Tomczak, and C. Zhang       [51] Cong Wang and Yusheng Zheng. 2026. Fork, Explore, Commit: OS
+     (Eds.), Vol. 37. Curran Associates, Inc., 50528–50652. https://doi.org/        Primitives for Agentic Exploration. arXiv:2602.08199 [cs.OS] https:
+     10.52202/079017-1601                                                           //arxiv.org/abs/2602.08199
+[37] Xingyao Wang, Boxuan Li, Yufan Song, Frank F Xu, Xiangru Tang,            [52] Tianyuan Wu, Chaokun Chang, Lunxi Cao, Wei Gao, and Wei Wang.
+     Mingchen Zhuge, Jiayi Pan, Yueqi Song, Bowen Li, Jaskirat Singh,               2026. Crab: A Semantics-Aware Checkpoint/Restore Runtime for
+     Hoang Tran, Fuqiang Li, Ren Ma, Mingzhang Zheng, Bill Qian, Daniel             Agent Sandboxes. arXiv:2604.28138 [cs.OS] https://arxiv.org/abs/2604.
+     Shao, Niklas Muennighoff, Yizhe Zhang, Binyuan Hui, Junyang Lin,               28138
+     Robert Brennan, Hao Peng, Heng Ji, and Graham Neubig. 2025.               [53] Jialiang Huang et al. 2026. DeepSeek Elastic Compute (DSec):
+                                                                                    A Sandbox Infrastructure for Effective Agentic Training at Scale.
+                                                                                    arXiv:2609.22978 [cs.DC] https://arxiv.org/abs/2609.22978
+SIGOPS ATC 2026, November 15–18, 2026, Hong Kong, China                                                                                          Dong et al.
+
+
+[54] James Cadden, Thomas Unger, Yara Awad, Han Dong, Orran Krieger,            [60] A. Dearle and D. Hulse. 1995. On page-based optimistic process check-
+     and Jonathan Appavoo. 2020. SEUSS: skip redundant paths to make                 pointing. In Proceedings of International Workshop on Object Orienta-
+     serverless fast. In Proceedings of the Fifteenth European Conference            tion in Operating Systems. 24–32. https://doi.org/10.1109/IWOOS.1995.
+     on Computer Systems (Heraklion, Greece) (EuroSys ’20). Association              470583
+     for Computing Machinery, New York, NY, USA, Article 32, 15 pages.          [61] Emil Tsalapatis, Ryan Hancock, Tavian Barnes, and Ali José Mash-
+     https://doi.org/10.1145/3342195.3392698                                         tizadeh. 2021. The Aurora Single Level Store Operating System.
+[55] Ben Holmes, Baltasar Dinis, Lana Honcharuk, Joshua Fried, and Adam              In Proceedings of the ACM SIGOPS 28th Symposium on Operating
+     Belay. 2025. Taming Serverless Cold Starts Through OS Co-Design.                Systems Principles (Virtual Event, Germany) (SOSP ’21). Association
+     arXiv:2509.14292 [cs.OS] https://arxiv.org/abs/2509.14292                       for Computing Machinery, New York, NY, USA, 788–803. https:
+[56] Tom Kuchler, Pinghe Li, Yazhuo Zhang, Lazar Cvetković, Boris Gora-              //doi.org/10.1145/3477132.3483563
+     nov, Tobias Stocker, Leon Thomm, Simone Kalbermatter, Tim Notter,          [62] James S. Plank, Micah Beck, Gerry Kingsley, and Kai Li. 1995.
+     Andrea Lattuada, and Ana Klimovic. 2025. Unlocking True Elasticity              Libckpt: transparent checkpointing under Unix. In Proceedings of
+     for the Cloud-Native Era with Dandelion. In Proceedings of the ACM              the USENIX 1995 Technical Conference Proceedings (New Orleans,
+     SIGOPS 31st Symposium on Operating Systems Principles (Seoul, Repub-            Louisiana) (TCON’95). USENIX Association, USA, 18.
+     lic of Korea) (SOSP ’25). Association for Computing Machinery, New         [63] Jason Ansel, Kapil Arya, and Gene Cooperman. 2009. DMTCP: Trans-
+     York, NY, USA, 944–961. https://doi.org/10.1145/3731569.3764803                 parent checkpointing for cluster computations and the desktop. In
+[57] Yanning Yang, Dong Du, Haitao Song, and Yubin Xia. 2024. On-demand              Proceedings of the 2009 IEEE International Symposium on Parallel and
+     and Parallel Checkpoint/Restore for GPU Applications. In Proceedings            Distributed Processing (IPDPS ’09). IEEE Computer Society, USA, 1–12.
+     of the 2024 ACM Symposium on Cloud Computing (Redmond, WA, USA)                 https://doi.org/10.1109/IPDPS.2009.5161063
+     (SoCC ’24). Association for Computing Machinery, New York, NY, USA,        [64] Nikita Lazarev, Varun Gohil, James Tsai, Andy Anderson, Bhushan
+     415–433. https://doi.org/10.1145/3698038.3698510                                Chitlur, Zhiru Zhang, and Christina Delimitrou. 2024. Sabre: hardware-
+[58] P. Tullmann, J. Lepreau, B. Ford, and M. Hibler. 1996. User-level               accelerated snapshot compression for serverless MicroVMs. In Proceed-
+     checkpointing through exportable kernel state. In Proceedings of the            ings of the 18th USENIX Conference on Operating Systems Design and
+     Fifth International Workshop on Object-Orientation in Operation Systems.        Implementation (Santa Clara, CA, USA) (OSDI’24). USENIX Association,
+     85–88. https://doi.org/10.1109/IWOOOS.1996.557874                               USA, Article 1, 18 pages.
+[59] Dirk Vogt, Armando Miraglia, Georgios Portokalidis, Herbert Bos,           [65] The Btrfs Project. 2009. Btrfs Documentation. https://btrfs.readthedocs.
+     Andy Tanenbaum, and Cristiano Giuffrida. 2015. Speculative Mem-                 io.
+     ory Checkpointing. In Proceedings of the 16th Annual Middleware            [66] OpenZFS. 2013. OpenZFS Documentation. https://openzfs.github.io/
+     Conference (Vancouver, BC, Canada) (Middleware ’15). Association                openzfs-docs/.
+     for Computing Machinery, New York, NY, USA, 197–209. https:                [67] Linux Kernel Project. 2018. EROFS: Enhanced Read-Only File System.
+     //doi.org/10.1145/2814576.2814802                                               https://erofs.docs.kernel.org.
+                                                                                [68] LangChain, Inc. 2022. LangChain: Building Applications with LLMs
+                                                                                     through Composability. https://github.com/langchain-ai/langchain.
+

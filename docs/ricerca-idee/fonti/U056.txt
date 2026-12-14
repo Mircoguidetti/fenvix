@@ -1,0 +1,4 @@
+URL: https://www.freepatentsonline.com/result.html?sort=relevance&srch=top&query_txt=%28speculative+AND+%22tool+call%22+AND+%22language+model%22+AND+agent%29&submit=&patents_us=on&patents_other=on
+Scaricata: 2026-12-14 12:24 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

@@ -1,0 +1,1656 @@
+URL: https://arxiv.org/pdf/2605.21965
+Scaricata: 2026-12-14 12:22 UTC
+HTTP: 200 application/pdf 
+---
+                                          S PEC H OP: Continuous Speculation for Accelerating
+                                                      Multi-Hop Retrieval Agents
+
+
+                                                                     Mehrdad Saberi∗ Keivan Rezaei∗† Soheil Feizi
+                                                                          University of Maryland, College Park
+                                                                       {msaberi, krezaei, sfeizi}@umd.edu
+arXiv:2605.21965v2 [cs.CL] 13 Nov 2026
+
+
+
+
+                                                               § Project: https://github.com/mehrdadsaberi/spechop
+
+
+
+                                                                                            Abstract
+                                                    Large language models increasingly use external tools such as web search and
+                                                    document retrieval to solve information-intensive tasks. However, multi-hop tool
+                                                    use in complex tasks introduces substantial latency, since the model must repeatedly
+                                                    wait for tool observations before continuing. We study how to accelerate such
+                                                    trajectories without changing the final trajectory the model would have taken
+                                                    without acceleration, assuming access to faster but less reliable speculator tools.
+                                                    We develop a theoretical framework for lossless speculation in multi-hop tool-
+                                                    use settings, characterizing the optimal achievable latency gain. We propose
+                                                    S PEC H OP, a continuous speculation framework that maintains multiple speculative
+                                                    threads, verifies predicted observations asynchronously as target tool outputs arrive,
+                                                    commits correct branches, and rolls back incorrect ones. This preserves accuracy
+                                                    while reducing wall-clock latency. We show that S PEC H OP can approach oracle
+                                                    latency gains with enough active threads. Empirically, on retrieval-augmented
+                                                    multi-hop tasks, S PEC H OP closely matches theoretical predictions and reduces
+                                                    latency by up to 40% in some settings.
+
+
+                                         1     Introduction
+                                         Large language models (LLMs) are increasingly equipped with external tools, including web search,
+                                         document retrieval, code execution environments, and APIs [15, 34, 12, 4, 1]. This enables more com-
+                                         plex tasks, such as deep research, agentic workflows, interactive decision making, and information-
+                                         intensive reasoning that requires interaction with external environments [25, 24, 11, 3, 29]. In
+                                         these settings, the model’s trajectory is no longer a single forward generation, but a multi-step
+                                         process of reasoning, tool calls, observations, and further reasoning. In this work, we focus on
+                                         information-gathering tools, such as web search and database retrieval [33, 6, 23, 26].
+                                         Enabling language models to call external tools improves performance, but also introduces substantial
+                                         execution latency [35, 20]. Because inference trajectories are sequential, the model may reason, wait
+                                         for a web search result, reason again, retrieve documents from a database, and continue this process
+                                         over multiple hops. Thus, total latency depends not only on model decoding, but also on external tool
+                                         calls. Recent profiling studies show that this bottleneck is significant in practice: in deep-research
+                                         agents, web search can account for 73% of end-to-end latency on average for GPT-5, and up to 91%
+                                         in more complex cases [13]. In this work, we accelerate such multi-hop tool-use trajectories without
+                                         changing the trajectory the model would have taken without acceleration.
+                                         Ye et al. [35] propose Speculative Actions, which assume access to a speculator that predicts a
+                                         tool call return with non-zero success probability p. They show that such speculators can predict
+                                             ∗ Equal contribution
+                                             † Now at Google Research.
+
+
+
+                                         Accepted at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026).
+STANDARD SEQUENTIAL                                                                                                              target (𝒯)
+        𝑎1 , 𝑜1                         𝑎2 , 𝑜2                      𝑎3 , 𝑜3                  𝑎4 , 𝑜4                        speculator (𝓢)
+ 𝑞                                                                                                                      𝑓    LLM decoding
+
+
+                         𝑜1 ready                     𝑜2 ready         𝑜3 ready
+ SPECHOP                                                                                      q: Which film has the director born later,
+         𝑎1 , 𝑜1                        𝑎2 , 𝑜2                                               The Wayward Wife or Pelli Sandadi?
+                         (T1)                         (T1)
+ 𝑞
+                                                                                              𝒂𝟏 : Who directed The Wayward Wife?
+                                (T2) 𝑎2 , 𝑜                                                   𝒂𝟐 : Who directed Pelli Sandadi?
+      𝑎1 , 𝑜ෝ1     𝑎2 , 𝑜2                ෞ2       𝑎3 , 𝑜3         (T4)
+                                                                                              𝒂𝟑 : What is Mario Soldati’s birth year?
+                                                                                       (T5)   𝒂𝟒 : What is K. Raghavendra Rao’s birth year?
+                                                  𝑎3 , 𝑜
+                                                       ෞ3        𝑎4 , 𝑜4
+                   𝑎2 , 𝑜
+                        ෞ2      (T3)                                                   𝑓
+
+
+                                                               𝑎4 , 𝑜
+                                                                    ෞ4          (T6)          𝒐𝟏 : Mario Soldati            ෞ𝟏 : Mikio Naruse
+                                                                                                                            𝒐
+                                                                               𝑓መ             𝒐𝟐 : K. Raghavendra Rao       ෞ𝟐 : K. Raghavendra Rao
+                                                                                                                            𝒐
+                                                                                              𝒐𝟑 : 1906                     ෞ𝟑 : 1906
+                                                                                                                            𝒐
+                                                                                              𝒐𝟒 : 1942                     ෞ𝟒 : 1910
+                                                                                                                            𝒐
+                        𝒱 𝑜1 , 𝑜ෝ1                 𝒱 𝑜2 , 𝑜
+                                                          ෞ2         𝒱 𝑜3 , 𝑜
+                                                                            ෞ3
+
+Figure 1: Overview of S PEC H OP with continuous speculative execution, maintaining k = 3 active
+threads on a query requiring 4 external calls. Initially, T1 calls the target tool for (a1 , o1 ). In parallel,
+T2 speculates the first observation as ô1 and continues to the next hop, where it calls the target tool
+for (a2 , o2 ); T3 is created similarly. When o1 returns, the verifier V compares it with ô1 . Since
+verification fails, T2 and its downstream speculative thread T3 are discarded, and the method resumes
+from the last verified thread. The system then creates new speculative threads T4 and T5 while T1
+waits for the target output of (a2 , o2 ). When o2 returns, verification against ô2 from T4 succeeds, so
+the system commits to T4 and continues speculation with T6 . Subsequent verifications also succeed:
+the system commits to T5 after o3 returns, and once o4 returns, T5 produces the final answer f . By
+keeping the pipeline active instead of waiting sequentially at each hop, S PEC H OP reduces wall-clock
+latency while preserving the original verified trajectory.
+
+
+
+
+target tool outcomes with lower latency in practice. Their method speculates one hop while the
+original tool call runs in parallel, then verifies the result to preserve accuracy and reduce latency
+when speculation succeeds. Building on this setup, we develop a theoretical framework for lossless
+speculation in multi-hop tool-use trajectories. We first study an oracle-verification setting, where
+speculative correctness is known immediately, yielding an upper bound on the latency improvement
+achievable by any lossless speculative method.
+Motivated by our theoretical analysis of such setup, we propose S PEC H OP, a continuous speculation
+framework that pushes toward the oracle latency gain. Rather than waiting idly for each target tool
+call to return, S PEC H OP keeps a speculative pipeline active throughout the trajectory. It maintains
+multiple parallel threads, each corresponding to a different speculative stage of the same underlying
+trajectory, and continues speculating future hops while previous target calls are still running. New
+threads are created only while the earliest target tool call has not yet returned, so a slower target tool
+admits more threads and a larger latency reduction (Section 3.4). Those threads wait on the target
+tool rather than on the model: in our runs, concurrent model calls stay about 2 instead of growing
+with the number of threads (Appendix C.1), and the resulting per-call times increase only slightly
+(Table 5). When a target output becomes available, a verifier checks whether the corresponding
+speculative observation is equivalent to the target observation. If verification succeeds, S PEC H OP
+commits the speculative branch and extends it with new speculative threads; if verification fails, it
+discards downstream speculative work and resumes from the last verified state (See Figure 1). Thus,
+S PEC H OP preserves the original trajectory under verification while reducing wall-clock latency.
+We theoretically study S PEC H OP and show that it can close the gap to the oracle latency gain while
+remaining lossless. We characterize the required number of active threads in terms of the speculator’s
+relative latency and the fraction of time spent on external tool calls. Empirically, we evaluate
+S PEC H OP on retrieval-augmented multi-hop QA tasks (2WikiMultihopQA [6], MuSiQue [23], and
+DeepResearch-9K [29]) with web search or Wikipedia retrieval as the external tool, and either an
+LM-based speculator or a fast cache-based speculator. Across these settings, latency matches our
+theoretical predictions, with S PEC H OP preserving task accuracy while achieving up to 40% latency
+gain over standard multi-hop execution.
+
+
+                                                                         2
+2   Related Work
+Speculative decoding. Autoregressive token generation in large language models can create
+memory-bandwidth bottlenecks during inference [8, 30]. Speculative decoding mitigates this through
+a “draft-then-verify” paradigm, where a smaller draft model proposes tokens that are verified by
+a larger target model, yielding mathematically lossless outputs that match the target model dis-
+tribution [2, 8]. Recent work extends this idea with multiple drafters [10], parallel speculative
+pipelines [37], and draft/target models with different vocabulary spaces [21]. Our work shares the
+draft-then-verify philosophy, but speculates over tool observations rather than tokens.
+
+Foundations of speculative execution. Speculative execution originates in computer architec-
+ture, where it is used to overcome instruction-level bottlenecks and avoid stalls from conditional
+branches [18]. Branch-prediction methods estimate future control flow using history registers and
+execution patterns [36], while speculative mechanisms execute predicted instructions before they
+are guaranteed to be needed, verify them once the true control flow is known, and roll back upon
+misprediction [19, 22]. S PEC H OP adapts this classical systems principle from instruction-level
+execution to trajectory-level tool use in language model agents.
+
+Agentic tool use and retrieval-augmented generation. Equipping language models with external
+tools, especially retrieval [9] and search, has become central to retrieval-augmented generation and
+agentic frameworks [14, 27, 17, 32]. Accelerating retrieval-augmented agents has recently been
+studied from several complementary angles. Wang et al. [28] focus on static retrieval at the beginning
+of the pipeline, using multiple speculative RAG models with different retrieved documents and later
+verifying with a larger generalist LLM to reduce latency without sacrificing accuracy. Sui et al. [20]
+propose anticipating tool-call needs earlier by identifying patterns in the model’s generation, allowing
+the system to launch tools before the model explicitly reaches the tool-call point. Closest to our work,
+Ye et al. [35] show that some external calls can be replaced by faster speculative models, providing
+empirical evidence that individual tool-use hops can sometimes be accelerated through speculation.
+Their procedure speculates one hop ahead and then waits. Section 4.2 compares it with continuous
+S PEC H OP on the same traces.
+
+3   Accelerating Multihop Tool-Use Trajectories
+Language models capable of tool use answer queries by invoking external tools when additional
+information or computation is needed. They often decompose a query into intermediate steps, each
+resolved either from parametric knowledge or through tools such as web search, document retrieval,
+or databases of documents such as Wikipedia articles. This behavior is common in settings studied by
+DeepResearch [29] and multihop question-answering datasets [6, 23, 33]. Given a query q, the model
+M follows an iterative tool-augmented trajectory: it generates intermediate reasoning, calls tools,
+receives observations, updates its state, and repeats this process until producing the final answer.
+Formally, for a query q, the model M follows an inference trajectory over states s0 , s1 , . . . , sN ,
+where s0 is induced by the query and sN is terminal. At each state si for 0 ≤ i < N , the model
+conditions on the prior context, generates an intermediate segment τ i , and selects a tool action ai .
+The tool returns an observation oi , which is added to the context to form the next state si+1 . From
+sN , the model generates the final answer f .
+
+                                             (τ i , (ai , oi ))
+                 q     s0     ···      si                         si+1   ···   sN    f
+                                                   hop
+
+
+Thus, the trajectory consists of N hops. Because the model typically waits for each tool response
+before proceeding, inference latency includes both language-model decoding time and external-tool
+latency from web search, retrieval, code execution, or database queries.
+
+System latency. Processing a query q requires the model to complete all N hops: generating
+intermediate segments τ i , selecting tool actions ai , receiving observations oi , and transitioning to
+the next state. We model the wall-clock time of each component as a random variable. Let Tseg be
+the time to generate an intermediate segment, and let Ttarget be the time for the target tool to return
+
+
+                                                     3
+its result and for the model to consume the observation before continuing. Thus, the latency of one
+sequential hop is
+                                      Thop = Tseg + Ttarget .
+For a query requiring N hops, the expected total time to reach the final state is N E [Thop ].
+
+3.1   Access to a Speculator Tool
+
+Following [35], we assume access to a speculator tool that can replace the original target tool. The
+speculator has two key properties. First, unlike the target tool, the speculator is approximate: there is
+uncertainty about whether its returned observation is true. Second, the speculator is faster than the
+target tool, and therefore can potentially reduce wall-clock latency when its output is correct.
+
+Speculator accuracy. The speculator’s accuracy depends on the target tool and task. Following
+Ye et al. [35], we model the speculator as succeeding at each hop with probability p > 0, where
+success means that the speculative observation leads the model to the same next state as the target-
+tool observation. This can occur when the needed factual information is already captured by an
+off-the-shelf model’s parametric knowledge, or is available in a smaller database or cache. Prior work
+suggests such speculators can be useful in practice, achieving nontrivial success probabilities.
+
+Speculator latency. Let Tspec be the random variable denoting the latency of the speculator,
+including the time required to produce the speculative observation and enable the model to transition to
+the next state. We assume that the speculator is more efficient than the target tool, i.e., Tspec < Ttarget .
+We make the following assumptions to leverage speculators while preserving the target-tool trajectory.
+
+Assumption 1 (Fast approximate speculator) There exists a speculator S that can be used in place
+of the target tool T . Given the same action ai , the speculator produces a speculative observation
+ôi = S(ai ) in time Tspec < Ttarget . With probability p > 0, this speculative observation induces the
+same next state as the target-tool observation oi = T (ai ). That is, with probability p, we have
+                           Update(si , τ i , ai , ôi ) = Update(si , τ i , ai , oi ).
+
+Assumption 2 (Verifiable equivalence) There exists a verifier V that can determine whether the
+speculative observation is equivalent to the target-tool observation for the purpose of the model’s
+next state. Formally, the verifier takes the current state, generated segment, action, speculative
+observation, and target observation, and returns
+                                      V(si , τ i , ai , ôi , oi ) ∈ {0, 1}.
+When V(si , τ i , ai , ôi , oi ) = 1, the system is allowed to commit the speculative transition. When the
+verifier returns 0, the system has to discard the speculative branch.
+
+Verification in information retrieval. In information-retrieval setups, verification can check
+whether the target tool and speculator provide the required information, e.g., the same factual
+knowledge or semantically equivalent evidence for the model’s inquiry. A restrictive verifier lowers
+the success rate p, while a looser verifier that ensures the speculative observation is sufficiently
+informative can preserve the trajectory to some extent and maintain task accuracy with higher p.
+
+3.2   Leveraging Speculation for Fast and Accurate Trajectories
+
+We parameterize the latency profile of the system using two dimensionless quantities. First, we
+define the relative speculator latency α ≜ E [Tspec ]/E [Ttarget ]. Since the speculator is assumed to
+be faster than the target tool, we have α < 1. Second, we define the decoding-to-tool latency ratio
+β ≜ E [Tseg ] /E [Ttarget ]. This quantity measures how much time is spent on model-side segment
+generation relative to target-tool execution.
+We first characterize the best theoretical latency gain achievable with the speculator S. To do so, we
+analyze an idealized oracle-verification setting that upper bounds the possible gain from speculation.
+
+Observation 1 (Oracle speculative hop latency) Assume an idealized oracle-verification setting in
+which, at each hop, the system runs the speculator S and the target tool T in parallel. As soon as
+
+
+                                                        4
+the speculative observation is produced, an oracle verifier determines whether it would match the
+target-tool result, without waiting for the target tool to finish. If speculation succeeds, which happens
+with probability p, the system proceeds using the speculative result; otherwise, it waits for and falls
+back to the target-tool result. Then the expected latency of a single hop is
+                         h       i
+                            spec
+                       E Thop      = E [Tseg ] + p E [Tspec ] + (1 − p) E [Ttarget ] .
+
+Corollary 1 (Oracle relative latency) Under the setting of Observation 1, the relative latency of
+oracle speculation compared to sequential execution is
+                    h       i
+                       spec
+                  E Thop        E [Tseg ] + pE [Tspec ] + (1 − p)E [Ttarget ]     p(1 − α)
+      RelLat∗ ≜               =                                               =1−          .
+                   E [Thop ]               E [Tseg ] + E [Ttarget ]                1+β
+
+Corollary 1 shows that latency gain depends on three quantities: the speculation success probability p,
+relative speculator latency α, and decoding-to-tool latency ratio β. Gains increase with more accurate
+or cheaper speculation, and decrease when model decoding dominates tool execution.
+So far, we assumed an oracle verifier that immediately determines whether the target-tool output
+induces the same next state as the speculator. In practice, verification requires observing the target-
+tool output and checking the speculative result. S PEC H OP addresses this issue through asynchronous
+verification while pushing speculation forward.
+
+3.3   S PEC H OP with a Bounded Speculative Window
+
+We describe an algorithm that maintains up to k parallel threads, enabling speculation while verifying
+each speculative transition against the target tool. Suppose the model is at state si . It generates the
+segment τ i and action ai . We create an original verifier thread T1 that calls the target tool on ai . In
+parallel, we invoke the speculator on the same action; using the speculative observation, the model
+transitions to a speculative next state and continues execution, creating a speculative continuation T2 .
+Then, T2 generates the next segment and action, launches the target tool, and in parallel invokes the
+speculator again to create T3 . This process repeats: each thread calls the target tool for its current
+action, while the next thread is created by speculating that action’s observation and continuing from
+the speculative state. The system continues until it maintains k active threads, denoted by T1:k .
+When the target tool result from T1 returns, the verifier V compares it with the speculative observation
+used to create T2 . If verification fails, then all T(2:k) are discarded, and the system resumes the
+thread T1 for next hop at state si+1 . If verification succeeds, then T1 is discarded and T(2:k) remain
+valid continuations from the verified state. The same procedure is then applied recursively: when
+the target-tool result from T2 returns, it is compared against the speculative observation used to
+create T3 . If verified, T2 is discarded and T(3:k) remain valid; otherwise, all threads are discarded
+and the system resumes T2 from the verified state si+2 . In general, the algorithm either verifies all
+speculative transitions and advances to si+k , or encounters the first failed verification at some Tj ,
+discards all downstream threads T(j+1:k) , and resumes from the corresponding verified state si+j .
+Let Lk (N ) denote the expected latency of S PEC H OP with window size k on a trajectory with N
+remaining hops. We characterize this latency in the following theorem.
+
+Theorem 2 (Expected runtime with a bounded speculative window) For a trajectory with N re-
+maining hops, suppose S PEC H OP uses a speculative window of size k, and each speculative hop
+succeeds independently with probability p. Then the expected wall-clock latency satisfies
+                                                                          
+                                        µk − 1              1
+              Lk (N ) = N E [Tseg ] +          E [Tspec ] +    E [Ttarget ] + O(1),
+                                           µk               µk
+                 k
+where µk = 1−p
+            1−p is the expected number of hops advanced in one speculative round.
+
+Corollary 3 (Relative latency of bounded-window speculation) Under the setting of Theorem 2,
+the relative latency of S PEC H OP with window size k is
+                                                                            
+                                           (1−α)(1−p)                    1−p
+                    Lk (N )      β +  α +                 (1 − α)   1 − 1−pk
+                                                                                   
+                                                                                   1
+                                              1−pk
+     RelLatk ≜                =                       =1−                      +O      .
+                  N E [Thop ]           1+β                      1+β               N
+
+                                                    5
+Algorithm 1 S PEC H OP: Continuous Speculative Execution with k Active Threads
+Require: query q, model M, target tool T , speculator S, verifier V, window size k
+Ensure: Final answer f
+ 1: T1 ← Init(M, q)
+ 2: W ← {T1 }                                                                                   ▷ Initialize with the first thread
+ 3: while true do
+ 4:    if |W| < k then                                                                       ▷ Extend the speculative window
+ 5:         Extend the last thread in W by one hop using model M and the speculator S
+ 6:         Launch the corresponding target-tool call T asynchronously
+ 7:    end if
+                                                                             ▷ Verify speculation with target-tool observations
+ 8:    if the earliest target-tool call in W has returned then
+ 9:         Verify its result against the corresponding speculative observation using V
+10:         if verification succeeds then
+11:             Commit the earliest speculative hop and shift W forward
+12:         else
+13:             Roll back to the verified thread with target-tool called
+14:             W ← {Tverified }                                                                     ▷ Keep the verified thread
+15:         end if
+16:    end if
+17:    if the verified trajectory reaches a final answer then
+18:         return f
+19:    end if
+20: end while
+
+
+
+
+As shown in Corollary 3, S PEC H OP approaches the ideal oracle performance as k → ∞ when N is
+sufficiently large. In particular, limk→∞ RelLatk = RelLat∗ . See Appendix B.1 for the proof.
+
+
+3.4    S PEC H OP with Continuous Speculation but Bounded Active Threads
+
+Motivated by Corollary 3, we introduce a continuous version of S PEC H OP that avoids the stop-and-
+wait bottleneck of a fixed speculative window. We first describe a variant that maintains k active
+threads throughout execution, and then discuss how to choose k to approximate the k → ∞ behavior.
+In the bounded-window version, the system creates up to k threads and then waits for verification
+before deciding which speculative trajectory to retain. When speculation is consistently successful,
+this can still create a bottleneck: once the window is exhausted, the system may wait for the target-tool
+output of the last thread before creating further speculative continuations.
+The continuous version avoids this by keeping k active threads at all times. Whenever the earliest
+unresolved speculation is verified, the corresponding verifier thread is discarded, the window shifts
+forward, and the system immediately extends the frontier by speculating from the last active thread.
+If verification fails, all downstream speculative threads are discarded and execution resumes from the
+verified target-tool state. Thus, as long as speculation remains valid, the system keeps speculating
+ahead rather than stopping at the end of a finite window. Algorithm 1 gives an abstract implementation,
+with full implementation-level pseudocode in Appendix 2.
+
+
+Selecting k for S PEC H OP with continuous speculation. The continuous version of S PEC H OP
+does not need an unbounded number of active threads to emulate the k → ∞ behavior. The key
+observation is that a new speculative thread is only useful if it can be created before the earliest
+unresolved target-tool call returns. Otherwise, the system would already have verified the earliest
+speculation and shifted the window forward. Threads opened during that wait are blocked on T ,
+so concurrent calls to M stay about 2 in our runs rather than growing with k (Appendix C.1), and
+per-call times increase only slightly (Table 5). To provide theoretical insight into how many active
+threads are required, we let ν denote the maximum coefficient of variation of the system, defined
+such that for any latency variable X ∈ {Tseg , Tspec , Ttarget }, its standard deviation is bounded by its
+expectation: std(X) ≤ νE [X] .
+
+Theorem 4 (Probability of S PEC H OP with k active threads starves) Under a CLT approxima-
+tion, for S PEC H OP with k active speculative threads, the probability that the pipeline starves
+
+
+                                                                6
+Table 1: Latency reduction achieved by S PEC H OP. We report the empirical speculation success
+probability (p̂), relative speculator latency (α̂), and the decoding-to-tool latency ratio (β̂). S PEC H OP
+consistently achieves empirical relative latencies (RelLat) that closely approach the theoretical
+             ˆ ∗ ) across three datasets, two target tools (T ), and various speculative models (S).
+optimal (RelLat
+                                        2WikiMultihopQA [6]                      MuSiQue [23]                   DeepResearch-9K [29]
+
+Target Tool (T ) Speculator (S)    p̂   α̂   β̂      ˆ ∗ ↓ RelLat ↓
+                                                   RelLat              p̂   α̂   β̂      ˆ ∗ ↓ RelLat ↓
+                                                                                       RelLat              p̂   α̂   β̂      ˆ ∗ ↓ RelLat ↓
+                                                                                                                           RelLat
+
+                Llama 3.1 8B      0.27 0.30 0.74     0.89     0.91    0.42 0.30 0.64     0.82    0.86     0.39 0.29 0.82     0.85      0.88
+ E5 Retrieval
+                Qwen 3 8B         0.15 0.35 0.74     0.95     0.95    0.34 0.29 0.64     0.85    0.89     0.25 0.30 0.81     0.90      0.92
+
+                Llama 3.1 8B      0.28 0.03 0.10     0.75     0.78    0.41 0.05 0.11     0.65    0.72     0.35 0.05 0.13     0.70      0.76
+                Qwen 3 8B         0.18 0.05 0.10     0.85     0.88    0.33 0.05 0.11     0.72    0.78     0.31 0.05 0.13     0.74      0.78
+ Web Search
+                GPT-4o mini       0.41 0.16 0.10     0.68     0.76    0.49 0.20 0.11     0.65    0.72     0.44 0.22 0.13     0.69      0.74
+                GPT-4o            0.68 0.19 0.10     0.50     0.60    0.50 0.19 0.11     0.63    0.69     0.45 0.18 0.13     0.68      0.71
+
+
+
+
+before the target tool resolves is bounded using the standard normal CDF Φ:
+                                                                      !
+                                                (1 + β) − k(α + β)
+                             Pstarve (k) ≤ Φ   p
+                                             ν kα2 + (k − 1)β 2 + 1
+
+According to Theorem 4 (see Appendix B.2 for proof and details), choosing k ⋆ = ⌈(1 + β)/(α + β)⌉
+ensures Pstarve ≤ 0.5. To illustrate what a reliable choice of k looks like in practice, we consider two
+representative settings motivated by our empirical measurements, aiming for a starvation probability
+below 5% under the volatility bound ν ≤ 0.4. Using Theorem 4, when (α, β) = (0.2, 0.15),
+           ⋆                                                                     ⋆
+choosing k0.05  = 6 satisfies this goal; when (α, β) = (0.3, 0.75), choosing k0.05    = 3 suffices. Thus,
+near-optimal latency can be achieved with a small number of threads in realistic stochastic settings.
+
+4     Experiments
+In this section, we empirically evaluate S PEC H OP. We first describe the experimental setup in
+Section 4.1. We then present our main results in Section 4.2, showing that S PEC H OP substantially
+reduces wall-clock latency. Additional analyses and ablations can be found in Appendix C).
+
+4.1     Experimental Setup
+
+Datasets. We evaluate S PEC H OP on three multi-hop question-answering datasets: 2WikiMulti-
+hopQA [6], MuSiQue [23], and DeepResearch-9K [29]. For 2WikiMultihopQA and MuSiQue, the
+per-example hop budget is derived from their dataset attributes (i.e., number of distinct Wikipedia titles
+appearing in supporting_facts for 2WikiMultihopQA, and length of question_decomposition
+for MuSiQue), ranging from 2 to 4 hops. We allow our model the budget of 2 extra hops for each
+sample. For DeepResearch-9K we evaluate samples with difficulty 2 (difficulty ranges from 1 to 3),
+as they provide challenging tasks that need multiple hops of retrieval for answering, and are not too
+complex for models in our parameter range, and we allow fix budget of 10 hops for samples.
+
+Generator Model (M). Our primary generator is CoRAG-Llama3.1-8B-MultihopQA [26], which
+is trained to generate intermediate sub-questions hop-by-hop, making it a natural fit for continuous
+speculative execution. Appendix C.2 also reports additional experiments with GPT-5 [16] as M.
+
+Target Tool (T ). We evaluate two distinct retrieval backends as our target tools. (1) E5 Retrieval: A
+local HTTP service querying a KILT/Wikipedia passage corpus, returning the top 5 nearest-neighbor
+passages for each sub-question (2) Web Search: A DuckDuckGo-based web retrieval tool returning 5
+search results per query, with a 3-second page-fetch timeout.
+
+Speculator (S) and verifer (V) We mainly use LLMs as speculator, including Llama 3.1 8B [5],
+Qwen 3 8B [31], GPT-4o mini, and GPT-4o [7]. These models span different speed–accuracy trade-
+offs, inducing distinct (p, α) values. Since S PEC H OP only requires a fast substitute for the target tool
+T , we also evaluate a cached retrieval backend as the speculator in Section 4.2. We use a deterministic
+
+
+                                                                       7
+Table 2: End-to-end task performance (EM/F1) and absolute wall-clock latency (seconds). S PEC H OP
+preserves the accuracy of the standard trajectory (which uses M and T without S), while substantially
+reducing execution time. Here, S is Llama 3.1 8B. Full Speculation uses only the speculator for all
+hops without target-tool verification, leading to severe accuracy degradation.
+                                                                     2WikiMultihopQA [6]                             MuSiQue [23]                   DeepResearch-9K [29]
+       Target Tool (T ) Method                                       EM        F1        Latency (s) EM                  F1       Latency (s) EM            F1      Latency (s)
+
+                                          Standard                   68.7 73.8               21.13             10.0 25.1            15.59           32.0 35.6           20.17
+          Web Search
+                                          S PEC H OP                 69.3 73.8               16.10             10.7 25.3            11.17           32.0 35.6           15.07
+                                          Standard                   72.3 76.9               3.81              23.7 36.5            3.89            22.0 30.1           5.49
+          E5 Retrieval
+                                          S PEC H OP                 72.3 76.9               3.47              23.7 36.6            3.37            22.3 30.3           4.83
+                         –                Full Speculation 38.7 42.1                         2.46              5.7       15.4       2.35            12.3 16.9           3.66
+
+
+                                      2WikiMultihopQA                                          MuSiQue                                             DeepResearch-9k
+               1.0                                         RelLat       1.0                                                        1.0
+               0.9                                         RelLat*      0.9                                                        0.9
+               0.8                                                      0.8                                                        0.8
+      RelLat
+
+
+
+
+               0.7                                                      0.7                                                        0.7
+               0.6                                                      0.6                                                        0.6
+               0.5                                                      0.5                                                        0.5
+
+                20                # calls                                 20                                                        20
+                                  # calls
+                15                # calls                                 15                                                        15
+      # calls
+
+
+
+
+                10                                                        10                                                        10
+                 5                                                         5                                                         5
+                 0S               2      3       4     5        6          0S            2     3           4         5        6      0S        2    3   4       5   6    7     8
+                    tanda                                                     tanda                                                     tanda
+                             rd              k                                      rd                 k                                      rd            k
+Figure 2: The effect of active thread limit (k) on relative latency (RelLat) and computational cost
+(average number of calls to the target tool T , speculator S, and generator model M). The evaluation
+setting uses GPT-4o as the speculator (S) and Web Search as the target tool (T ). The dashed line
+is the theoretical optimal relative latency (RelLat∗ ). The “Standard” setting refers to not using
+S PEC H OP. Additional trade-off results for other configurations are provided in Appendix (Figure 4).
+
+
+rule-based verifier that compares the target-tool sub-answer with the speculative sub-answer for each
+hop and decides whether to accept the speculation. The verifier relies on normalization, exact match,
+and token-set Jaccard similarity. Appendix D.1 provides implementation details, and Appendix C.4
+reports a human evaluation of its reliability.
+
+Standard multi-hop execution. Given an input question, M generates a sub-question at each hop.
+The target tool T retrieves top documents containing the answer to the sub-question, and M uses
+them to produce a sub-answer. The resulting (sub-question, sub-answer) pair is added to the context
+for generating the next sub-question. After the hop budget is reached, M uses the original question
+and all N (sub-question, sub-answer) pairs to generate the final answer.
+Appendix D.1 contains more details on the experimental setup, including generation hyperparameters,
+specific target tool configurations, early stopping criteria, and how latency is measured.
+In our experiments, a single thread replays the events of every speculative thread and closely
+approximates the latency that parallel execution would have had. Parallel execution can still add
+overhead from contention on calls, which we measure in Appendix C.1.
+
+4.2      Results
+
+We run continuous S PEC H OP with k → ∞ setting, meaning that we do not impose a limit on the
+number of active threads. The algorithm dynamically creates new threads until the first unresolved
+thread is verified, allowing speculative continuations to yield additional latency reduction.
+
+
+                                                                                                   8
+Table 3: Relative latency of Ye et al. [35] and S PEC H OP on the same web-search traces (CoRAG as
+M, GPT-4o as S, 150 examples per dataset). Ye et al. speculate one hop ahead and then wait. Call
+counts are in Table 10.
+
+                      Method               2Wiki   MuSiQue     DeepResearch-9K
+                      Standard              1.00       1.00           1.00
+                      Ye et al. [35]        0.78       0.83           0.84
+                      S PEC H OP, k = 2     0.74       0.80           0.81
+                      S PEC H OP, k = 3     0.66       0.74           0.75
+                      S PEC H OP, k → ∞     0.60       0.69           0.71
+
+
+
+S PEC H OP achieves significant latency reduction across settings. We use hat notation (e.g., p̂, α̂,
+β̂) to denote empirical values measured in our experiments, distinguishing them from their theoretical
+counterparts. As shown in Table 1, S PEC H OP achieves latency gains that closely match the optimal
+theoretical limits (RelLat∗ ) across three datasets, two target tools T , and diverse speculators S. In
+the Web search setting, network-bound fetching creates a large bottleneck, making local speculative
+generation much faster and yielding low relative speculator latency (α̂). GPT-based speculators incur
+API overhead and thus have higher α̂ than local Llama and Qwen models, but they achieve higher
+speculation success rates p̂. We omit GPT speculators for the E5 target tool as their API latency is
+not consistently lower than local E5 retrieval latency (α̂ > 1), violating faster speculator assumption.
+Overall, S PEC H OP’s empirical relative latency (RelLat) tightly approaches the optimal bounds. For
+example, using GPT-4o as the Web-search speculator on 2WikiMultihopQA achieves RelLat = 0.60,
+corresponding to a 40% reduction in total execution time, close to its optimal limit of 0.50.
+
+Comparison to one-step speculation. Speculative Actions [35] launches the next tool call from a
+speculative observation and then waits for the current target call to resolve. Table 3 compares that
+schedule with S PEC H OP on the same web-search traces. At k = 2, S PEC H OP is lower by 0.04,
+0.03, and 0.03 relative latency on the three datasets. The gap is larger at k → ∞ (0.60 vs. 0.78 on
+2WikiMultihopQA). Speculative Actions uses fewer M calls because it does not keep a window
+open (Table 10).
+
+S PEC H OP fully preserves trajectory and answer quality. As detailed in Tables 2, S PEC H OP
+tightly preserves the task accuracy and final answer quality of the standard sequential execution.
+Across all datasets and speculator configurations, deviations in EM and F1 scores (Exact Match and
+token F1 on SQuAD-normalized answers) are marginal. By employing a strictly defined verifier
+(V), S PEC H OP ensures that no unauthorized deviations occur in the multi-hop trajectory. This
+verification step keeps the system consistent. On a blind check of 500 decisions across datasets, target
+tools, and speculators, verifier precision is 0.996 and recall is 0.91 (Appendix C.4). Conversely, the
+“Full Speculation” approach, i.e., for all hops only the speculator is called, demonstrates the danger
+of unverified generation. While this method is significantly faster (particularly when bypassing
+an expensive T like Web Search) it heavily degrades answer quality. As shown in Table 2, Full
+Speculation causes EM to plummet from 68.7 to 38.7 on 2WikiMultihopQA and nearly halves it
+from 10.0 to 5.7 on MuSiQue. S PEC H OP effectively eliminates this accuracy trade-off, securing
+substantial speedups while maintaining reliability.
+
+S PEC H OP offers a latency-compute cost trade-off via k. Theorem 4 provides insights on how
+increasing k results in smaller chance of starvation. However, maintaining a large number of active
+threads inherently increases the total number of parallel executions. By restricting S PEC H OP to
+smaller active threads, it provides a flexible trade-off between maximizing latency reduction and
+controlling computational overhead. Figure 2 illustrates this dynamic for the continuous S PEC H OP
+framework, utilizing GPT-4o as the speculator (S) and Web Search as the target tool (T ). The plots
+track both the relative latency and the total number of model/tool calls across different values of k.
+For instance, on DeepResearch-9K, restricting the window to k = 3 achieves a highly competitive
+RelLat of 0.75, close to the k → ∞ limit of 0.71. At this reduced capacity, the system incurs a
+moderate compute overhead: the average number of T calls increases from 5.48 in standard sequential
+execution to 10.69, while M calls increase from 5.48 to 17.83. Pricing those DeepResearch-9K
+
+
+                                                   9
+                          p                                                              RelLat
+                  = E5                   0.5
+     0.6          = Web
+                                         0.4                              0.9
+     0.5
+     0.4                                 0.3                              0.8
+     0.3                                 0.2
+     0.2                                                                  0.7
+                                         0.1
+           0.05           0.1     0.25         0.05      0.1       0.25         0.05      0.1       0.25
+                     Cache Size                       Cache Size                       Cache Size
+Figure 3: Performance of S PEC H OP using a fast E5-cache as the speculator (S) on the 2WikiMulti-
+hopQA dataset. The cache size varies from 5% to 25% of the full index. The plots show the empirical
+success probability (p̂), relative speculator latency (α̂), and resulting relative latency (RelLat) when
+accelerating both the full E5 retriever and Web Search target tools (T ).
+
+call counts at the API rates in Table 11 gives $0.06 per query for sequential execution and $0.16
+at k = 3. Finally, we note that while our theoretical analysis focuses on avoiding starvation and
+derives bounds based on (α̂, β̂), the shape of this trade-off curve is also strongly influenced by the
+speculator’s empirical success probability p̂ and behavior; when the speculator is weak, larger values
+of k are less useful. Evaluation of this trade-off across additional configurations, including GPT-5 as
+M, is provided in Figure 4.
+
+S PEC H OP is not limited to LLM speculators. In retrieval-augmented systems, a small optimized
+cache can answer queries much faster than full retrieval or web search, but a naive cache-first strategy
+is unreliable because incomplete or misleading cache results can compound errors. S PEC H OP instead
+uses the cache as a speculator, using its low latency while verifying outputs against the target tool T .
+We implement a fast E5-cache backend containing only 5%, 10%, or 25% of the Wikipedia index,
+selecting “heavy-hitter” passages by Wikipedia in-degree as a proxy for centrality. As shown in
+Figure 3, increasing the cache fraction from 0.05 to 0.25 steadily improves p̂, exceeding 60% for E5
+retrieval and 50% for Web Search. Since the local cache is much faster than web search (α̂ ≈ 0.05),
+this yields substantial speedups; at 0.25 cache fraction, S PEC H OP reduces Web Search relative latency
+to RelLat = 0.64, demonstrating that simple, high-speed data subsystems can seamlessly accelerate
+complex reasoning agents when paired with continuous verification.
+
+5   Limitations
+S PEC H OP requires a fast, approximate speculator (S) and a reliable verifier (V), as formalized
+in Assumptions 1 and 2. In domains where these tools are unavailable, or where verifying an
+answer is as expensive as executing the full target tool (T ), the latency reduction from continuous
+speculation cannot be achieved. Furthermore, while S PEC H OP achieves significant latency reduction
+in many settings, it generally introduces a noticeable increase in the number of M, S, and T calls.
+Nevertheless, S PEC H OP remains a highly practical solution in scenarios where minimizing wall-clock
+latency is critical and a higher computational overhead is a tolerable trade-off.
+
+6   Conclusion
+We accelerate multi-hop information-intensive trajectories by proposing S PEC H OP, which leverages
+a speculator to continuously advance speculative execution. We provide a theoretical framework to
+study the latency of our algorithm and compare it with the optimal achievable gain. Empirically, we
+show that S PEC H OP closely follows the theory and reduces latency while preserving task accuracy.
+
+Acknowledgement
+This project was supported in part by a grant from an NSF CAREER AWARD 1942230, the ONR
+PECASE grant N00014-25-1-2378, ARO’s Early Career Program Award 310902-00001, Army Grant
+No. W911NF2120076, the NSF award CCF2212458, NSF Award No. 2229885 (NSF Institute
+for Trustworthy AI in Law and Society, TRAILS), a MURI grant 14262683, DARPA AIQ grant
+HR00112590066 and an award from meta 314593-00001.
+
+
+                                                        10
+References
+ [1] Anthropic.    Computer use tool.    https://docs.anthropic.com/en/docs/
+     agents-and-tools/tool-use/computer-use-tool, 2026. Accessed: 2026-05-01.
+ [2] Charlie Chen, Sebastian Borgeaud, Geoffrey Irving, Jean-Baptiste Lespiau, Laurent Sifre, and
+     John Jumper. Accelerating large language model decoding with speculative sampling. arXiv
+     preprint arXiv:2302.01318, 2023.
+ [3] Google AI for Developers. Gemini deep research agent. https://ai.google.dev/
+     gemini-api/docs/deep-research, 2026. Accessed May 1, 2026.
+ [4] Google AI for Developers. Function calling with the gemini api. https://ai.google.dev/
+     gemini-api/docs/function-calling, 2026. Accessed: 2026-05-01.
+ [5] Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian,
+     Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Alex Vaughan, et al. The llama
+     3 herd of models. arXiv preprint arXiv:2407.21783, 2024.
+ [6] Xanh Ho, Anh-Khoa Duong Nguyen, Saku Sugawara, and Akiko Aizawa. Constructing a
+     multi-hop qa dataset for comprehensive evaluation of reasoning steps. In Proceedings of the
+     28th International Conference on Computational Linguistics, pages 6609–6625, 2020.
+ [7] Aaron Hurst, Adam Lerer, Adam P Goucher, Adam Perelman, Aditya Ramesh, Aidan Clark,
+     AJ Ostrow, Akila Welihinda, Alan Hayes, Alec Radford, et al. Gpt-4o system card. arXiv
+     preprint arXiv:2410.21276, 2024.
+ [8] Yaniv Leviathan, Matan Kalman, and Yossi Matias. Fast inference from transformers via
+     speculative decoding. In International Conference on Machine Learning, pages 19274–19286.
+     PMLR, 2023.
+ [9] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman
+     Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, et al. Retrieval-augmented
+     generation for knowledge-intensive nlp tasks. Advances in neural information processing
+     systems, 33:9459–9474, 2020.
+[10] Bradley McDanel, Sai Qian Zhang, Yunhai Hu, and Zining Liu. Pipespec: Breaking stage
+     dependencies in hierarchical llm decoding. In Findings of the Association for Computational
+     Linguistics: ACL 2025, pages 12909–12920, 2025.
+[11] OpenAI.       Introducing deep research.           https://openai.com/index/
+     introducing-deep-research/, 2025. Accessed May 1, 2026.
+[12] OpenAI. Using tools. https://developers.openai.com/api/docs/guides/tools,
+     2026. Accessed May 1, 2026.
+[13] Qi Qi, Reyna Abhyankar, and Yiying Zhang. Demystifying delays in reasoning: A pilot
+     temporal and token analysis of reasoning systems. In NeurIPS 2025 Workshop on Efficient
+     Reasoning, Vancouver, Canada, Dec 2025.
+[14] Prashanth Radhakrishnan, Jennifer Chen, Bo Xu, Prem Ramaswami, Hannah Pho, Adriana
+     Olmos, James Manyika, and Ramanathan V Guha. Knowing when to ask–bridging large
+     language models and data. arXiv preprint arXiv:2409.13741, 2024.
+[15] Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, Roberta Raileanu, Maria Lomeli, Eric Hambro,
+     Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom. Toolformer: Language models
+     can teach themselves to use tools. Advances in neural information processing systems, 36:
+     68539–68551, 2023.
+[16] Aaditya Singh, Adam Fry, Adam Perelman, Adam Tart, Adi Ganesh, Ahmed El-Kishky, Aidan
+     McLaughlin, Aiden Low, AJ Ostrow, Akhila Ananthram, et al. Openai gpt-5 system card. arXiv
+     preprint arXiv:2601.03267, 2025.
+[17] Aditi Singh, Abul Ehtesham, Saket Kumar, and Tala Talaei Khoei. Agentic retrieval-augmented
+     generation: A survey on agentic rag. arXiv preprint arXiv:2501.09136, 2025.
+
+
+                                               11
+[18] James E. Smith. A study of branch prediction strategies. In Proceedings of the 8th Annual
+     Symposium on Computer Architecture, ISCA ’81, page 135–148, Washington, DC, USA, 1981.
+     IEEE Computer Society Press.
+[19] James E. Smith and Andrew R. Pleszkun. Implementing precise interrupts in pipelined proces-
+     sors. IEEE Transactions on Computers, 37(5):562–573, 1988.
+[20] Yifan Sui, Han Zhao, Rui Ma, Zhiyuan He, Hao Wang, Jianxun Li, and Yuqing Yang. Act while
+     thinking: Accelerating llm agents via pattern-aware speculative tool execution. arXiv preprint
+     arXiv:2603.18897, 2026.
+[21] Nadav Timor, Jonathan Mamou, Daniel Korat, Moshe Berchansky, Gaurav Jain, Oren Pereg,
+     Moshe Wasserblat, and David Harel. Accelerating llm inference with lossless speculative
+     decoding algorithms for heterogeneous vocabularies. arXiv preprint arXiv:2502.05202, 2025.
+[22] R. M. Tomasulo. An efficient algorithm for exploiting multiple arithmetic units. IBM Journal
+     of Research and Development, 11(1):25–33, 1967. doi: 10.1147/rd.111.0025.
+[23] Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. Musique:
+     Multihop questions via single-hop question composition. Transactions of the Association for
+     Computational Linguistics, 10:539–554, 2022.
+[24] Guanzhi Wang, Yuqi Xie, Yunfan Jiang, Ajay Mandlekar, Chaowei Xiao, Yuke Zhu, Linxi Fan,
+     and Anima Anandkumar. Voyager: An open-ended embodied agent with large language models.
+     arXiv preprint arXiv:2305.16291, 2023.
+[25] Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan Chen,
+     Jiakai Tang, Xu Chen, Yankai Lin, et al. A survey on large language model based autonomous
+     agents. Frontiers of Computer Science, 18(6):186345, 2024.
+[26] Liang Wang, Haonan Chen, Nan Yang, Xiaolong Huang, Zhicheng Dou, and Furu Wei. Chain-
+     of-retrieval augmented generation. arXiv preprint arXiv:2501.14342, 2025.
+[27] Ruobing Wang, Qingfei Zhao, Yukun Yan, Daren Zha, Yuxuan Chen, Shi Yu, Zhenghao Liu,
+     Yixuan Wang, Shuo Wang, Xu Han, et al. Deepnote: Note-centric deep retrievalaugmented
+     generation. Preprint, 2025.
+[28] Zilong Wang, Zifeng Wang, Long Le, Huaixiu Steven Zheng, Swaroop Mishra, Vincent Perot,
+     Yuwei Zhang, Anush Mattapalli, Ankur Taly, Jingbo Shang, et al. Speculative rag: Enhancing
+     retrieval augmented generation through drafting. arXiv preprint arXiv:2407.08223, 2024.
+[29] Tongzhou Wu, Yuhao Wang, Xinyu Ma, Xiuqiang He, Shuaiqiang Wang, Dawei Yin, and
+     Xiangyu Zhao. Deepresearch-9k: A challenging benchmark dataset of deep-research agent.
+     arXiv preprint arXiv:2603.01152, 2026.
+[30] Minghao Yan, Saurabh Agarwal, and Shivaram Venkataraman. Decoding speculative decoding.
+     In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association
+     for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), pages
+     6460–6473, 2025.
+[31] An Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu,
+     Chang Gao, Chengen Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu, Fan Zhou, Fei Huang,
+     Feng Hu, Hao Ge, Haoran Wei, Huan Lin, Jialong Tang, Jian Yang, Jianhong Tu, Jianwei
+     Zhang, Jianxin Yang, Jiaxi Yang, and Jing Zhou. Qwen3 technical report. arXiv, 2025. doi:
+     10.48550/arxiv.2505.09388.
+[32] Yuxin Yang, Gangda Deng, Ömer Faruk Akgül, Nima Chitsazan, Yash Govilkar, Akasha
+     Tigalappanavara, Shi-Xiong Zhang, Sambit Sahu, and Viktor Prasanna. Sparc-rag: Adaptive
+     sequential-parallel scaling with context management for retrieval-augmented generation. arXiv
+     preprint arXiv:2602.00083, 2026.
+[33] Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William Cohen, Ruslan Salakhutdinov,
+     and Christopher D Manning. Hotpotqa: A dataset for diverse, explainable multi-hop question
+     answering. In Proceedings of the 2018 conference on empirical methods in natural language
+     processing, pages 2369–2380, 2018.
+
+
+                                                12
+[34] Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao.
+     React: Synergizing reasoning and acting in language models. arXiv preprint arXiv:2210.03629,
+     2022.
+[35] Naimeng Ye, Arnav Ahuja, Georgios Liargkovas, Yunan Lu, Kostis Kaffes, and Tianyi
+     Peng. Speculative actions: A lossless framework for faster agentic systems. arXiv preprint
+     arXiv:2510.04371, 2025.
+[36] Tse-Yu Yeh and Yale N. Patt. Two-level adaptive training branch prediction. In Proceedings
+     of the 24th Annual International Symposium on Microarchitecture, MICRO 24, page 51–61,
+     New York, NY, USA, 1991. Association for Computing Machinery. ISBN 0897914600. doi:
+     10.1145/123465.123475. URL https://doi.org/10.1145/123465.123475.
+[37] Haofei Yin, Mengbai Xiao, Tinghong Li, Xiao Zhang, Dongxiao Yu, and Guanghui Zhang.
+     Specpipe: Accelerating pipeline parallelism-based llm inference with speculative decoding.
+     arXiv preprint arXiv:2504.04104, 2025.
+
+
+
+
+                                               13
+A     Full Implementation of the Algorithm
+
+
+Algorithm 2 S PEC H OP: Continuous Speculative Execution with k Active Threads
+Require: Query q, model M , target tool T , speculator S, verifier V , window size k
+Ensure: Final answer f
+ 1: s ← Init(M, q)
+ 2: while true do
+ 3:    (τ , a) ← M (s)
+ 4:    if τ contains a final answer then
+ 5:         return ExtractAnswer(τ )
+ 6:    end if
+ 7:    Launch T (a) asynchronously
+ 8:    verifier_thread ← (s, τ , (a, T (a)))
+ 9:    W ← [verifier_thread]
+10:    while true do
+11:         if |W| < k then
+12:             (s′ , τ ′ , (a′ , ·)) ← Back(W)
+13:             if τ ′ does contain a final answer then
+14:                  ô′ ← S(a′ )
+15:                  ŝ′ ← Update(s′ , τ ′ , a′ , ô′ )
+16:                  (τ spec , aspec ) ← M (ŝ′ )
+17:                  Launch T (aspec ) asynchronously
+18:                  spec_thread ← (ŝ′ , τ spec , (aspec , T (aspec )))
+19:                  W.push_back(spec_thread)
+20:             end if
+21:         end if
+22:         if verifier_thread is done then
+23:             (s0 , τ 0 , (a0 , o0 )) ← verifier_thread
+24:             W.pop_front()
+25:             spec_thread ← Front(W)
+26:             ((s0 , τ 0 , (a0 , ô0 )) , τ spec , (aspec , ·)) ← spec_thread
+27:             if V (o0 , ô0 ) = true then
+28:                  verifier_thread ← spec_thread
+29:             else
+30:                  s ← Update(s0 , τ 0 , a0 , o0 )
+31:                  W←∅
+32:                  break
+33:             end if
+34:         end if
+35:    end while
+36: end while
+
+
+
+
+B     Proofs
+
+B.1   Proof of Theorem 2
+
+Let Lk (N ) denote the expected wall-clock latency of S PEC H OP with a bounded speculative window
+of size k on a trajectory with N remaining hops. We assume the latencies of individual segment
+generations, speculative tool calls, and target tool calls are independent observations of the random
+variables Tseg , Tspec , and Ttarget , respectively.
+For 1 ≤ j < k, the system advances by j hops when the first j − 1 speculative hops are verified
+and the j-th speculative hop fails. This event has probability pj−1 (1 − p). For j = k, the system
+advances by k hops when the first k − 1 speculative hops are all verified, which has probability pk−1 .
+We can compact these probabilities by defining the weight sequence:
+                                           j−1
+                                           p (1 − p), 1 ≤ j < k,
+                                   wj =
+                                           pk−1 ,     j = k.
+
+                                                     14
+These weights form a valid probability distribution for the number of hops advanced in a single round,
+summing to one:
+                              Xk         k−1
+                                         X
+                                 wj =         pj−1 (1 − p) + pk−1 = 1.
+                                    j=1            j=1
+
+If the system advances by j hops, it must sequentially wait for the generation of j segments, j − 1
+speculative tool calls, and exactly one target-tool call to resolve the final state. Because expectation is
+a linear operator, the expected wall-clock cost of this round is:
+                            E [Cj ] = jE [Tseg ] + (j − 1)E [Tspec ] + E [Ttarget ] .
+
+By the Law of Total Expectation, we can formulate the recurrence relation for the remaining trajectory
+as:
+                                        Xk
+                                                                     
+                             Lk (N ) =      wj E [Cj ] + Lk (n − j) .
+                                                   j=1
+
+We now solve this recurrence asymptotically. Assume
+                                                 Lk (N ) = λk N + O(1),
+where λk is the expected latency per completed hop. Substituting into the recurrence gives:
+                                          k
+                                          X
+                    λk N + O(1) =               wj (E [Cj ] + λk (N − j) + O(1))
+                                          j=1
+                                          k
+                                          X                         k
+                                                                    X                k
+                                                                                     X
+                                    =           wj E [Cj ] + λk N         wj − λ k         jwj + O(1).
+                                          j=1                       j=1              j=1
+        Pk
+Since    j=1 wj = 1, canceling the λk N terms from both sides yields:
+                                                         Pk
+                                                           j=1 wj E [Cj ]
+                                                 λk =      Pk               .
+                                                               j=1 jwj
+
+           Pk
+Let µk ≜ j=1 jwj denote the expected number of hops advanced in one speculative round. Using
+the definition of wj , we obtain:
+                                           k−1
+                                           X                                    1 − pk
+                                  µk =           jpj−1 (1 − p) + kpk−1 =               .
+                                           j=1
+                                                                                1−p
+
+Moreover, the expected number of speculative tool calls in a round is:
+                                  k
+                                  X             k
+                                                X       k
+                                                        X
+                                    (j − 1)wj =   jwj −   wj = µk − 1.
+                                  j=1                    j=1         j=1
+
+
+We now evaluate the numerator of λk by substituting E [Cj ] and pulling the expectations out of the
+summations:
+             k
+             X                    k
+                                  X
+                   wj E [Cj ] =         wj (jE [Tseg ] + (j − 1)E [Tspec ] + E [Ttarget ])
+             j=1                  j=1
+                                            k
+                                            X                        k
+                                                                     X                          k
+                                                                                                X
+                             = E [Tseg ]          jwj + E [Tspec ]     (j − 1)wj + E [Ttarget ]   wj
+                                            j=1                      j=1                            j=1
+
+                             = E [Tseg ] µk + E [Tspec ] (µk − 1) + E [Ttarget ] .
+
+
+                                                               15
+Dividing by µk yields the expected latency per hop:
+       E [Tseg ] µk + E [Tspec ] (µk − 1) + E [Ttarget ]               µk − 1             1
+λk =                                                     = E [Tseg ] +        E [Tspec ] + E [Ttarget ] .
+                             µk                                          µk               µk
+
+Substituting this exact rate back into our asymptotic assumption Lk (N ) = λk N + O(1) gives the
+final expected runtime:
+                                                                            
+                                          µk − 1              1
+               Lk (N ) = N E [Tseg ] +           E [Tspec ] +    E [Ttarget ] + O(1),
+                                            µk                µk
+                 k
+where µk = 1−p
+            1−p . This proves Theorem 2.
+
+
+B.2    More details on Pipeline Starvation
+
+Proof of Theorem 4 Let the latencies Tseg , Tspec , and Ttarget be independent random variables with
+                                            2      2       2
+means µseg , µspec , µtarget and variances σseg , σspec , σtarget .
+Pipeline starvation occurs when the target tool outlasts the cumulative execution of k active speculative
+threads. More specifically, starvation occurs if:
+                                                k
+                                                X                 k
+                                                                  X
+                                    Ttarget >         Tspec,i +         Tseg,i
+                                                i=1               i=2
+
+We define the time difference variable Dk , representing the latency buffer generated by the speculative
+pipeline:
+                                       Xk             k
+                                                      X
+                                Dk =        Tspec,i +    Tseg,i − Ttarget
+                                        i=1               i=2
+Starvation occurs when Dk < 0. Assuming independence among the discrete execution steps, the
+                                 2
+expectation (µD ) and variance (σD ) of Dk are:
+                                 µD = kµspec + (k − 1)µseg − µtarget
+                                  2     2              2      2
+                                 σD = kσspec + (k − 1)σseg + σtarget
+By the Central Limit Theorem (CLT), for a sufficient sequence of steps, Dk approximates a normal
+                      2
+distribution N (µD , σD ). The probability of starvation is therefore evaluated using the standard
+normal cumulative distribution function Φ:
+                                                                                       
+                            0 − µD          µtarget + (k − 1)µseg + µseg − kµspec − kµseg
+        P (Dk < 0) = Φ               =Φ
+                              σD                                  σD
+Simplifying the numerator yields the generalized stochastic probability:
+                                                                              
+                                        (µ target + µ seg ) − k(µspec + µ    )
+                                                                          seg 
+                      Pstarve (k) ≈ Φ  q
+                                                2                2      2
+                                            kσspec + (k − 1)σseg + σtarget
+
+To generalize this bound without relying on absolute wall-clock metrics, we leverage ν, such that
+σX ≤ νµX for all system latencies. We substitute this bound into the denominator:
+                                     q
+                             σD ≤ ν kµ2spec + (k − 1)µ2seg + µ2target
+
+Next, we divide both the numerator and the variance components inside the square root by the target
+mean µtarget , allowing us to substitute the dimensionless relative cost ratios α = µspec /µtarget and
+β = µseg /µtarget :                                                    !
+                                                (1 + β) − k(α + β)
+                            Pstarve (k) ≤ Φ    p
+                                              r kα2 + (k − 1)β 2 + 1
+This completes the proof, establishing a strict upper bound on starvation probability parameterized
+entirely by relative system costs and network volatility.
+
+
+                                                       16
+Table 4: Parallel target-tool execution of S PEC H OP at k → ∞. RelLatlive is measured wall-clock
+over sequential execution on the same examples. RelLat and RelLat∗ use the latency calculation in
+Appendix D.1.
+
+                Setting                        p̂     RelLatlive ↓ RelLat ↓ RelLat∗ ↓
+                E5, Llama 3.1 8B, 2Wiki    0.258          0.950      0.899       0.866
+                E5, Llama 3.1 8B, MuSiQue 0.353           0.903      0.859       0.807
+                E5, Llama 3.1 8B, DeepRes. 0.261          0.959      0.900       0.893
+                Web, GPT-4o, 2Wiki           0.532        0.718      0.749       0.506
+                Web, GPT-4o, MuSiQue         0.546        0.732      0.719       0.501
+                Web, GPT-4o, DeepRes.        0.423        0.783      0.712       0.612
+
+
+Corollary 5 (Risk-Adjusted Capacity) To bound the starvation probability below an error rate ϵ,
+the required active window kϵ⋆ for S PEC H OP is:
+                            &                  p                              '
+                                                  k    α 2 + (k     − 1)β 2+1
+                                                   det          det
+                       kϵ⋆ ≈ kdet + z1−ϵ · ν ·
+                                                            α+β
+                                                                                   1+β
+where z1−ϵ is the (1 − ϵ)-quantile of the standard normal distribution, and kdet = α+β .
+
+Theorem 4 shows that the required number of active threads depends on the relative latency profile of
+the system, captured by α and β. Intuitively, when the speculator is much faster than the target tool, α
+is small, so the system can sustain a larger speculative window before verification returns. In contrast,
+when model decoding dominates the hop latency, β is larger, and fewer active threads are sufficient
+because the model cannot speculate far ahead before the target-tool result becomes available.
+Practical Examples (ϵ = 0.05 for 95% reliability). Based on our empirical results, system latencies
+exhibit a maximum volatility bound of ν ≤ 0.4. We consider two representative settings. First,
+in a fast-speculator and tool-intensive setting (α = 0.2, β = 0.15), the deterministic baseline is
+                                                     ⋆
+kdet ≈ 3.28, and the stochastic bound requires k0.05      = 6 active threads. Second, in a setting with
+a slower speculator and a less tool-intensive task (α = 0.3, β = 0.75), the deterministic baseline is
+                          ⋆
+kdet ≈ 1.67, and only k0.05    = 3 active threads are required. This suggests that, with high probability,
+near-optimal latency reduction can be achieved with a strictly limited amount of parallelism in
+realistic stochastic settings.
+
+C     Additional Results
+C.1   Live Execution
+
+We also run S PEC H OP with the target-tool calls executing in parallel, at k → ∞. The E5 setting
+uses Llama 3.1 8B as S and 300 examples per dataset. The web setting uses GPT-4o as S and
+42–44 examples. Table 4 reports the measured wall-clock ratio RelLatlive next to RelLat from the
+procedure in Appendix D.1 on the same examples. On E5, a second M replica moves RelLatlive
+from 0.950, 0.903, and 0.959 to 0.925, 0.880, and 0.909.
+Table 5 compares per-call times on the 2Wiki runs with the same stages timed in isolation. On E5,
+tseg rises from 216 ms to 227 ms and ttarget from 426 ms to 457 ms. With a second M replica those
+times are 181 ms and 376 ms. On web search, tseg stays at 179 ms and ttarget rises from 10377 ms to
+10739 ms. On the E5 DeepResearch-9K run, the mean peak number of concurrent M calls is 2.2 and
+of S calls is 1. On the web DeepResearch-9K run, the mean peak number of concurrent T calls is
+6.6.
+
+C.2   Generalization to State-of-the-Art Off-the-Shelf M (GPT-5)
+
+While our primary experiments utilize CoRAG, we demonstrate the generalizability of S PEC H OP
+by applying it to an off-the-shelf GPT-5 model. Rather than fine-tuning, we provide GPT-5 with a
+single-shot prompt (refer to Appendix D.2 for more details) demonstrating the desired multi-hop
+
+
+                                                     17
+Table 5: Mean per-call time (ms) on the 2Wiki runs in Appendix C.1. Parallel is under concurrent
+target-tool calls. Isolated is the same stage timed alone.
+
+                  Setting                   tseg parallel tseg isolated ttarget parallel ttarget isolated
+                  E5, Llama 3.1 8B                   227           216                  457              426
+                  Web, GPT-4o                        179           179                 10739            10377
+
+
+                                 2WikiMultihopQA                             MuSiQue                         DeepResearch-9K
+                                                 ∗                                      ∗
+      Speculator (S)    p    α     β    RelLat ↓ RelLat ↓      p    α    β     RelLat ↓ RelLat ↓    p    α     β    RelLat∗ ↓ RelLat ↓
+
+Web GPT-4o mini        0.44 0.15 0.34     0.72         0.78   0.56 0.14 0.23     0.61       0.70   0.67 0.15 0.26     0.55      0.60
+
+
+Table 6: Latency reduction achieved by S PEC H OP using an off-the-shelf GPT-5 as the generator
+model (M). The target tool is Web Search, and the speculator is GPT-4o mini. The results demonstrate
+that even when wrapping a highly capable, generalized reasoning model, continuous speculation
+yields significant wall-clock speedups across all multi-hop datasets.
+
+
+sub-query and answer format. We wrap this standard GPT-5 agent in our continuous speculation and
+verification framework, replacing its native sequential tool calls with our speculative threads.
+Table 6 shows the relative latency achieved by our method, using GPT-4o mini as S and Web Search
+as T . We can see that our method consistently achieves high relative latency in all settings, while
+preserving EM and F1 (Table 7). One notable point about using GPT-5 as M is the higher generator
+latency, which can be observed directly in Figure 5 (top right plot), and higher β for results in Table 6
+compared to Table 1.
+
+C.3     Effect of S PEC H OP on EM/F1
+
+While the primary advantage of S PEC H OP is substantial wall-clock latency reduction, it is critical
+that these speedups do not compromise the task performance of the underlying retrieval-augmented
+trajectory. Because S PEC H OP employs a strict verification step using the verifier V before committing
+to any prediction from the speculator model S, the final trajectory effectively mirrors the one that
+would have been produced by the generator model M operating sequentially with the target tool T .
+Table 7 details the Exact Match (EM) and F1 scores for both the standard sequential baseline and
+S PEC H OP across all available experimental configurations, spanning three datasets, two target tools
+(T ), and multiple speculator models (S). As shown, the task metrics remain nearly identical across
+all settings. Minor deviations (typically < 1%) arise strictly from benign variations accepted by the
+verifier V (e.g., functionally equivalent string variations or negligible API noise). This comprehensive
+breakdown confirms that S PEC H OP successfully accelerates inference without degrading the reason-
+ing or retrieval accuracy of either local generator models (CoRAG) or highly capable off-the-shelf
+generator models (GPT-5).
+
+C.4     Human Evaluation of Verifier Performance
+
+S PEC H OP’s losslessness depends on the verifier (V) not accepting a divergent observation. We labeled
+500 verification decisions, 50 accepted and 50 rejected in each of five settings: 2WikiMultihopQA
+with Llama 3.1 8B and E5, and with GPT-4o and web search; MuSiQue with GPT-4o and web search,
+and with Llama 3.1 8B and web search; and DeepResearch-9K with GPT-4o and web search. Table 8
+reports precision and recall against the human label. Precision is 1.00 on four of the five settings
+and 0.98 on DeepResearch-9K with GPT-4o and web search. Overall precision is 0.996 and recall is
+0.91.
+Table 9 splits the same labels by answer length. On answers of at most 50 characters (474 of 500
+hops), precision is 1.00. On the 26 longer answers, precision is 0.88 and recall is 0.35. The default
+thresholds are 72% token coverage or Jaccard similarity 0.55. Lowering coverage to 0.50, with
+Jaccard held at 0.55, moves precision from 0.996 to 0.97 and recall from 0.91 to 0.93. Raising
+
+
+                                                                   18
+                                                    M: CoRAG, S: Llama 3.1 8B, T : E5 Retrieval
+                                     2WikiMultihopQA                                      MuSiQue                                DeepResearch-9k
+          1.00                                            RelLat    1.00                                       1.00
+                                                          RelLat*
+          0.95                                                      0.95                                       0.95
+ RelLat
+          0.90                                                      0.90                                       0.90
+          0.85                                                      0.85                                       0.85
+          0.80                                                      0.80                                       0.80
+
+                                 # calls
+             15                  # calls                             15                                         15
+                                 # calls
+   # calls
+
+
+
+
+             10                                                      10                                         10
+
+              5                                                        5                                         5
+
+              0S                 2      3       4     5         6      0S             2   3        4   5   6     0S          2    3   4       5   6   7   8
+                 ta    nda                                                ta  nda                                   ta   nda
+                          rd                k                                    rd            k                            rd            k
+
+                                                    M: CoRAG, S: Llama 3.1 8B, T : Web Search
+                                 2WikiMultihopQA                                          MuSiQue                                DeepResearch-9k
+          1.0                                             RelLat    1.0                                        1.0
+                                                          RelLat*
+          0.9                                                       0.9                                        0.9
+ RelLat
+
+
+
+
+          0.8                                                       0.8                                        0.8
+          0.7                                                       0.7                                        0.7
+
+
+            25               # calls                                25                                          25
+                             # calls
+            20               # calls                                20                                          20
+  # calls
+
+
+
+
+            15                                                      15                                          15
+            10                                                      10                                          10
+             5                                                       5                                           5
+             0S              2          3       4     5        6     0S               2   3        4   5   6     0S
+                 tan                                                      tan                                        tan 2        3   4       5   6   7   8
+                     dar                                                       dar                                      dar
+                        d                   k                                     d            k                           d              k
+
+                                                     M: GPT-5, S: GPT-4o mini, T : Web Search
+                                 2WikiMultihopQA                                          MuSiQue                                DeepResearch-9k
+          1.0                                             RelLat    1.0                                        1.0
+          0.9                                             RelLat*   0.9                                        0.9
+ RelLat
+
+
+
+
+          0.8                                                       0.8                                        0.8
+          0.7                                                       0.7                                        0.7
+          0.6                                                       0.6                                        0.6
+
+
+                             # calls
+            30               # calls                                30                                          30
+                             # calls
+  # calls
+
+
+
+
+            20                                                      20                                          20
+            10                                                      10                                          10
+             0S              2          3       4     5        6      0S              2   3        4   5   6     0S         2     3   4       5   6   7   8
+                tanda                                                    tanda                                      tanda
+                        rd                  k                                    rd            k                           rd             k
+Figure 4: The effect of the active thread limit (k) on relative latency (RelLat) and computational cost
+across various extended configurations. The plots track the average number of calls to the target tool
+(T ), speculator (S), and generator model (M). The first two rows utilize CoRAG as the standard
+generator model, exploring different combinations of speculators and target tools. The final row
+demonstrates the k-capacity trade-off when wrapping a highly capable off-the-shelf GPT-5 model
+(refer to Appendix C.2 for more details).
+
+
+                                                                                          19
+                                     2WikiMultihopQA                   MuSiQue                DeepResearch-9K
+                                    Standard      S PEC H OP    Standard      S PEC H OP     Standard      S PEC H OP
+      Speculator Model (S)          EM     F1     EM      F1    EM     F1     EM      F1     EM     F1     EM     F1
+
+      Llama 3.1 8B                  72.3 76.9 72.3 76.9 23.7 36.5 23.7 36.6 22.0 30.1 22.3 30.3
+E5    Qwen 3 8B                     72.3 76.7 72.3 76.7 23.3 36.6 23.7 37.0 26.0 34.1 26.3 34.2
+      GPT-4o mini                   73.3 80.7 73.3 80.7 23.3 36.6 23.3 36.8 27.0 34.6 26.7 34.6
+    Llama 3.1 8B                    68.7   73.8   69.3   73.8   10.0   25.1   10.7    25.3   32.0   35.6   32.0   35.6
+    Qwen 3 8B                       67.3   71.1   67.3   71.1   10.0   23.3   10.0    23.2   26.7   32.4   26.7   32.4
+Web
+    GPT-4o mini                     65.3   70.7   66.0   70.7   14.0   26.9   15.3    27.3   28.7   32.3   28.0   32.0
+    GPT-4o                          69.3   74.2   70.0   74.5   10.7   24.4   10.7    24.4   26.0   31.3   26.0   31.3
+    GPT-4o mini (M: GPT-5)          66.0   77.1   64.7   76.2   20.0   37.6   20.7    37.8   30.0   40.2   30.7   40.6
+
+Table 7: Comprehensive breakdown of Exact Match (EM) and F1 scores across all evaluated
+configurations. S PEC H OP tightly preserves the task accuracy of the standard sequential execution.
+Unless otherwise noted, the generator model (M) is CoRAG. The final row reflects experiments
+where the standard trajectory was produced using GPT-5 as the generator model (M), maintaining
+accuracy even with a highly capable off-the-shelf model.
+
+Table 8: Blind human evaluation of the verifier, 50 accepted and 50 rejected decisions per row (500
+total). Precision and recall treat the human label as ground truth.
+
+                          Dataset                 S/T                       Prec.    Rec.
+                          2WikiMultihopQA         Llama 3.1 8B / E5         1.00     0.98
+                          2WikiMultihopQA         GPT-4o / Web              1.00     0.88
+                          MuSiQue                 GPT-4o / Web              1.00     0.91
+                          DeepResearch-9K         GPT-4o / Web              0.98     0.93
+                          MuSiQue                 Llama 3.1 8B / Web        1.00     0.89
+                          Overall                 500 samples               0.996 0.91
+
+
+
+coverage to 0.90 leaves recall at 0.91 and raises precision to 1.00. Changing Jaccard from 0.55 to
+0.30 or 0.80, with coverage held at 0.72, gives precision/recall 0.97/0.93 and 0.996/0.91.
+
+C.5   Speculative Actions Call Counts
+
+Table 10 lists the call counts behind Table 3. Ye et al. [35] do not keep speculating after the one-step
+lookahead, so the M count stays closer to the sequential baseline.
+
+C.6   Projected API Cost
+
+Table 11 converts the DeepResearch-9K web-search call counts into a dollar figure using the rates in
+the caption. The underlying run uses local CoRAG. The M and S columns are priced as GPT-4o and
+GPT-4o mini.
+
+C.7   Latency Gain on Correct Predictions (EM=True)
+
+The global latency gains reported in our main experiments encompass all evaluated samples, re-
+gardless of whether the generator model (M) ultimately produced the correct final answer. As
+detailed in Table 7, the intrinsic difficulty of the tasks varies significantly; for instance, MuSiQue is
+highly challenging for the baseline models (resulting in low Exact Match and F1 scores), whereas
+2WikiMultihopQA is relatively easier (yielding high EM and F1 scores).
+In datasets with lower base performance, it is critical to ensure that the reported latency reductions
+are not simply an artifact of failing trajectories (e.g., the model getting confused or failing to retrieve
+
+
+                                                         20
+      Table 9: Verifier precision and recall by answer length on the 500 human labels in Table 8.
+
+                                   Answer length     N    Prec.     Rec.
+                                   ≤ 5 chars        151    1.00     0.96
+                                   6–20 chars       257    1.00     0.96
+                                   21–50 chars       66    1.00     0.91
+                                   > 50 chars        26    0.88     0.35
+
+
+Table 10: Average target-tool (T ), speculator (S), and generator (M) calls for the comparison in
+Table 3.
+
+                       Dataset            Method                   T        S    M
+                                          Standard                4.87     0.00 4.87
+                                          Ye et al. [35]          5.72     2.61 7.48
+                       2Wiki              S PEC H OP, k = 2       7.31     3.37 11.89
+                                          S PEC H OP, k = 3       8.29     4.42 13.81
+                                          S PEC H OP, k → ∞       9.06     5.31 15.40
+                                          Standard                4.60     0.00 4.60
+                                          Ye et al. [35]          5.96     2.61 7.21
+                       MuSiQue            S PEC H OP, k = 2       7.11     3.23 11.24
+                                          S PEC H OP, k = 3       8.49     4.61 13.85
+                                          S PEC H OP, k → ∞       9.28     5.75 15.88
+                                       Standard           5.48 0.00 5.48
+                                       Ye et al. [35]     7.53 3.37 8.85
+                       DeepResearch-9K S PEC H OP, k = 2  8.67 4.01 13.76
+                                       S PEC H OP, k = 3 10.69 6.14 17.83
+                                       S PEC H OP, k → ∞ 12.07 8.22 21.65
+
+
+
+useful context). To validate this, we filter the evaluation pipeline to isolate the subset of samples
+where the model successfully reasons through the problem and outputs the correct final answer
+(EM=True).
+Table 12 compares the overall relative latency (RelLat) with the relative latency on this successful
+subset (RelLatEM =true ). The results demonstrate that the lower overall accuracy on challenging
+datasets like MuSiQue does not invalidate S PEC H OP’s efficiency gains. Across all datasets and spec-
+ulator configurations, S PEC H OP consistently achieves similar—and frequently even greater—latency
+reductions on the accurately predicted samples. This confirms that continuous speculation reliably
+accelerates successful, complex reasoning paths across all sample difficulties without bias toward
+failing trajectories.
+
+C.8    Distribution of Latency Components
+
+To better understand where time is spent during speculative execution, we plot the empirical distribu-
+tion of stage runtimes, specifically the time spent on model generation (tseg ), target tool execution
+(ttarget ), and speculative execution (tspec ). Figure 5 visualizes these distributions, providing critical
+insight into the system’s temporal bottlenecks and the resulting efficiency gains.
+Looking at the individual stage latencies (top row), we observe a stark contrast between the target
+tools. The local E5 retriever is highly deterministic and fast (µ = 0.44s), whereas Web Search
+introduces a massive temporal bottleneck with a heavy right tail (µ = 4.15s, σ = 1.68s) due to
+network-bound page fetching. The speculator latency (tspec ) highlights the architectural divide
+between local and API-based models: local speculators like Llama 3.1 8B and Qwen 3 8B resolve in
+under 0.2 seconds, while API-dependent models like the GPT-4o series suffer from network overhead,
+pushing their mean execution times to roughly 0.6 seconds. Similarly, the generator latency (tseg )
+shows that while the local CoRAG model is tightly optimized (µ = 0.33s), querying the off-the-shelf
+GPT-5 model introduces significantly higher base latency (µ = 1.48s).
+
+
+                                                   21
+Table 11: DeepResearch-9K call counts from the web-search k sweep (GPT-4o as S), with a projected
+API cost. Web search is priced at $0.005 per request. S is priced as GPT-4o mini ($0.15 / $0.60 per
+1M input/output tokens) and M as GPT-4o ($2.50 / $10.00), which gives about $0.0003 and $0.0060
+per call. The sweep itself uses local CoRAG; the M and S prices are a projection onto those APIs.
+
+                               k     RelLat        T      S       M       $ / query
+                               1          1.00    5.48   0.00     5.48      0.06
+                               2          0.81    8.67   4.01    13.76      0.13
+                               3          0.75   10.69   6.14    17.83      0.16
+                               4          0.73   11.66   7.53    20.40      0.18
+                               5          0.72   12.01   8.08    21.41      0.19
+                               10         0.71   12.07   8.22    21.65      0.19
+
+
+                                    2WikiMultihopQA                      MuSiQue             DeepResearch-9K
+      Speculator Model (S)     RelLat        RelLatEM =true     RelLat    RelLatEM =true   RelLat   RelLatEM =true
+
+      Llama 3.1 8B                 0.91           0.91           0.87          0.86         0.88         0.84
+E5    Qwen 3 8B                    0.95           0.96           0.89          0.91         0.92         0.87
+      Llama 3.1 8B                 0.78           0.77           0.72          0.71         0.76         0.65
+      Qwen 3 8B                    0.88           0.87           0.78          0.75         0.78         0.65
+Web   GPT-4o mini                  0.76           0.76           0.72          0.76         0.75         0.63
+      GPT-4o                       0.60           0.59           0.69          0.64         0.72         0.60
+      GPT-4o mini (M: GPT-5)       0.78           0.76           0.70          0.66         0.60         0.56
+
+
+Table 12: Comparison of overall empirical relative latency (RelLat) against the relative latency
+isolated to the subset of queries answered correctly by the base model (RelLatEM =true ). S PEC H OP
+consistently delivers robust speedups on successful multi-hop trajectories, confirming that latency
+reductions hold steady regardless of the underlying sample difficulty (e.g., the challenging MuSiQue
+versus the easier 2WikiMultihopQA).
+
+
+The bottom row translates these component latencies into system-wide speedups. Because Web
+Search dominates the sequential trajectory time, it offers the greatest opportunity for optimization.
+Consequently, the empirical relative latency (RelLat) for Web Search tasks exhibits much lower
+medians and wider variance compared to E5 tasks, which naturally cluster closer to 1.0 due to their
+already low base latency. Finally, the scatter plot comparing Oracle to Empirical Relative Latency
+demonstrates that S PEC H OP is highly efficient in practice; across all dataset and tool combinations,
+the empirical speedups closely hug the ideal y = x line, proving that our continuous speculation
+framework successfully captures the vast majority of the theoretical maximum latency gain.
+
+D     Implementation Details
+D.1   Additional Implementation and Setup Details
+
+This section details the system configurations and execution rules omitted from the main text for
+brevity. All of our experiments are done with two NVIDIA L40 48GB GPUs, to load and use the
+generator model (M), speculator (S), and target tool (T ).
+
+Generation Hyperparameters. To ensure deterministic evaluation and minimize generation vari-
+ance, all local generator models (M) are served using vLLM with greedy decoding (temperature
+= 0.0). During standard multi-hop execution, the generator produces sub-queries with a 64-token
+cap, and intermediate/final answers with a 128-token cap. When utilizing LLMs as speculators (S),
+we enforce a strict 16-token generation cap to minimize the speculative latency (tspec ).
+
+Dataset Splits and Early Stopping. We evaluate on the validation splits for 2WikiMultihopQA
+and MuSiQue, and the train split for DeepResearch-9K (as it is the standard release split for the
+
+
+                                                         22
+                          Target Tool Latency                                                             Speculator Latency                                                                7
+                                                                                                                                                                                                               Generator Latency
+                                      E5 ( = 0.44, = 0.11)                                                                                                                                                 CoRAG (Llama3.1-8B) ( = 0.33, = 0.08)
+           10                         WEB ( = 4.15, = 1.68)                             1.0                                = 0.60                                                                          GPT-5 ( = 1.48, = 1.09)
+                                                                                                                           = 0.32                                                           6
+                                                                                                                                    = 0.58
+            8                                                                           0.8                                         = 0.27                                                  5
+
+
+
+
+                                                                      tspec (seconds)
+                                                                                                                                                                                            4
+ Density
+
+
+
+
+                                                                                                                                                                               Density
+            6                                                                           0.6
+                                                                                                                                                                                            3
+            4                                                                           0.4      = 0.14
+                                                                                                 = 0.06      = 0.16                                                                         2
+                                                                                                             = 0.05
+            2                                                                           0.2                                                                                                 1
+
+            0                                                                                                                                                                               0
+                0          2          4          6            8                                                                                                                                    0              1          2             3            4
+                                                                                                    3.1-8B Qwen3-8B GPT-4o-mini     GPT-4o
+                               ttool (seconds)                                                Llama                                                                                                                   tseg (seconds)
+                     Empirical Relative Latency                                                       Oracle Relative Latency                                                                Oracle vs. Empirical Relative Latency
+                                                                                                                                                                                                                              2Wiki (E5)
+                                                                                        1.0                                                                                               0.90            Ideal (y = x)
+         1.2
+
+
+
+
+                                                                                                                                                    Empirical Relative Latency (RelLat)
+                                                                                                                                                                                                                                            DeepResearch9k (E5)
+                                                                                                                                                                                                                                       MuSiQue (E5)
+         1.0                                                                            0.8                                                                                               0.85
+
+         0.8                                                                            0.6                                                                                               0.80
+
+
+                                                                       RelLat *
+RelLat
+
+
+
+
+                                                                                                                                                                                                                         2Wiki (WEB)
+         0.6                                                                                                                                                                                                      DeepResearch9k (WEB)
+                                                                                        0.4                                                                                               0.75
+                                                                                                                                                                                                       MuSiQue (WEB)
+         0.4
+                                                                                                                                                                                          0.70
+                                                                                        0.2
+         0.2
+                                                                                                                                                                                          0.65
+                     (E5)     EB) e (E5) ue (WEB) h9k (E5) 9k (WEB)                                (E5)     EB) e (E5) ue (WEB) h9k (E5) 9k (WEB)                                                0.65      0.70       0.75    0.80       0.85    0.90
+                2Wiki 2Wiki (WMuSiQuM uSiQ eepResearcpResearch                                2Wiki 2Wiki (WMuSiQuM uSiQ eepResearcpResearch                                                             Oracle Relative Latency (RelLat * )
+                                          D     Dee                                                                     D     Dee
+
+
+
+
+Figure 5: Empirical distributions of hop-level latency components and resulting relative latency
+metrics. Mean (µ) and standard deviation (σ) are annotated for temporal components. Unless
+otherwise specified on the axes, the default configuration uses CoRAG as the generator model (M),
+Llama 3.1 8B as the speculator (S), 2WikiMultihopQA as the dataset, and Web Search as target
+tool (T ). The top row isolates the variance inherent to the target tool (ttool ), the speculator (tspec ),
+and the generator model (tseg ), including a direct comparison between local CoRAG and API-based
+GPT-5 generation speeds. The bottom row highlights the practical speedups (RelLat) achieved across
+different datasets and target tools compared to their theoretical limits (RelLat∗ ).
+
+
+benchmark). During inference, to prevent infinite loops or degenerate trajectories, the pipeline
+halts if M generates the exact same sub-query twice (determined via normalized string matching).
+Furthermore, if the target tool (T ) repeatedly fails to find relevant context—returning the literal string
+“No relevant information found”—we terminate the trajectory early. We allow one such failure for
+2WikiMultihopQA and MuSiQue, and two failures for DeepResearch-9K before aborting.
+
+Target Tool (T ) Backends. For the E5 Retrieval target tool, queries are encoded with a maximum
+length of 64 tokens using the intfloat/e5-large-v2 model. For memory efficiency during parallel
+retrieval, the passage index is loaded via shards and queried using int8 row-wise quantization. For
+the Web Search target tool, the system fetches the HTML of the returned DuckDuckGo URLs in
+parallel. Each page’s visible text is extracted and truncated to 10,000 characters. The total target tool
+latency (ttarget ) incorporates both the search API response time and the maximum page-fetch time
+across the parallel requests (capped strictly by the 3-second timeout).
+
+Cached-Retrieval Speculator (S). For the experiments evaluating a fast cache retriever as the
+speculator, the speculative backend is implemented as a smaller E5 index built from a heavily sharded
+subset of Wikipedia passages. The generator (M) then produces the speculative observation (ôi )
+using this truncated, rapidly retrieved context, following the same intermediate-answer prompt
+template as the target-tool path but strictly bounded by the shorter speculative token cap.
+
+Latency Measurement and Simulation. To ensure strict comparability and isolate the temporal
+gains of S PEC H OP, we execute the full set of required trajectory calls sequentially, recording the
+exact wall-clock times for every atomic stage: sub-query generation (tseg ), target tool execution
+(ttarget ), and speculative execution (tspec ). The end-to-end relative latency (RelLat) for S PEC H OP is
+then calculated using a deterministic discrete-event simulator that applies the continuous speculation
+schedule (Algorithm 1) over the empirically recorded stage times. This ensures that the reported
+
+
+                                                                                                                      23
+speedups are unaffected by transient hardware loads or background system noise. Appendix C.1
+reports runs in which the target-tool calls execute in parallel.
+
+Metrics. Answer quality (Exact Match and F1) is computed using standard SQuAD-style text
+normalization. In addition to measuring accuracy against the dataset’s gold answers, we report the
+agreement between the speculative trajectory and the baseline trajectory to verify our theoretical
+losslessness.
+
+D.2   System Prompts for M
+
+For experiments utilizing CoRAG as the generator model (M), we use the exact system prompts
+provided in the official implementation.3
+For our off-the-shelf evaluation using GPT-5 as the generator model (M), we design a structured,
+one-shot prompting pipeline to enforce the required multi-hop reasoning and tool-use trajectory. The
+pipeline consists of a universal system instruction and step-specific user prompts for each stage of the
+generation process. To ensure strict structural compliance and easy parsing by the verifier (V), we
+utilize XML-style tags.
+
+Universal System Instruction
+This system prompt establishes the strict behavioral constraints and provides a single-shot example to
+align the off-the-shelf model with our trajectory format.
+
+  You are a strict multi-hop QA agent.           Follow the required XML-like tags
+  exactly.
+  Rules: 1) Only output one of the allowed tags at a time based on the
+  current instruction. 2) Allowed tags: <subquestion>...</subquestion>,
+  <subanswer>...</subanswer>, <final_answer>...</final_answer>. 3) Never output
+  explanations, markdown, JSON, or any text outside the required tag. 4) Keep
+  subquestions simple and answerable via web search snippets. 5) Subquestions
+  should target a single short factual answer (name, year, place, yes/no). 6)
+  Subanswers should be a single short factual answer (name, year, place, yes/no).
+  7) Use at most {max_hops} subquestions, but stop as soon as the final answer
+  can be derived from the subanswers with certainty.
+  Format example to imitate: question: "Which film has the director who was
+  born earlier, Face Of A Fugitive or Cage Of Gold?" output: <subquestion>
+  Who directed Face Of A Fugitive? </subquestion><subanswer> Paul Wendkos
+  </subanswer><subquestion> What is the birth year of Paul Wendkos?
+  </subquestion><subanswer> 1925 </subanswer><subquestion> Who directed Cage Of
+  Gold </subquestion><subanswer> Basil Dearden </subanswer><subquestion> What is
+  the birth year of Basil Dearden? </subquestion><subanswer> 1911 </subanswer>
+  <final_answer> Cage Of Gold </final_answer>
+
+
+Step-Specific User Prompts
+At each step of the trajectory, the generator model (M) receives the universal system prompt along
+with one of the following specific instructions, depending on the current state of the inference loop.
+
+1. Next Sub-question Generation.       Invoked when the model needs to query the target tool (T ) or
+speculator (S).
+  Main question:
+  {question}
+  Current hop index: {hops_done + 1} / {max_hops}
+  Existing reasoning trace:
+  {trace_blob}
+
+  3 https://github.com/microsoft/LMOps/tree/main/corag
+
+
+
+
+                                                  24
+  Output exactly one next subquestion in this format:
+  <subquestion> ... </subquestion>
+
+2. Sub-answer Generation.        Invoked to process the retrieved documents from the tool.
+  Main question:
+  {question}
+  Current subquestion:
+  {subquestion}
+  Search results:
+  {search_snippets}
+  Answer the current subquestion only using the search results.                   If uncertain,
+  return a short best-effort answer.
+  Output exactly:
+  <subanswer> ... </subanswer>
+
+3. Final Answer Generation. Invoked when the hop budget is exhausted or sufficient information
+is gathered.
+  Main question:
+  {question}
+  Reasoning trace:
+  {trace_blob}
+  Output exactly one final answer tag:
+  <final_answer> ... </final_answer>
+
+Formatting Fallback Mechanism. In the rare event that the off-the-shelf model outputs reasoning
+tokens outside the designated XML tags or deviates from the schema, we use a lightweight fallback
+prompt to force structural compliance before advancing the trajectory:
+  Your previous output violated the required format.
+  Previous output:
+  {bad_output}
+  Return ONLY one valid {required_tag} tag and nothing else.
+
+
+D.3   System Prompts for S
+
+For all LLM-based speculator models (S), we employ a highly concise, few-shot prompting strategy
+designed to minimize generation latency and enforce strictly formatted, direct answers. The speculator
+is explicitly instructed to act as a “fast assistant” and bypass any conversational filler or step-by-step
+reasoning.
+
+Universal System Instruction
+This system prompt establishes the rapid-response persona and provides four diverse few-shot
+examples to demonstrate the expected question-answer mapping using XML-style tags.
+
+  You are a fast assistant.         Return only the direct answer, with no explanation.
+  <question>What is the name of the performer of the song Velvet
+  Goldmine?</question>
+  <answer>T. Rex</answer>
+  <question>Where is Babu Nanthankode from?</question>
+  <answer>Thiruvananthapuram, India.</answer>
+  <question>What is the birthdate of Hans Olsen (Cyclist)?</question>
+  <answer>1 January 1885</answer>
+
+
+
+
+                                                   25
+  <question>Is Reservoir High School located in Victoria?</question>
+  <answer>Yes.</answer>
+
+
+Sub-query Speculation Prompt
+At inference time, the specific sub-query generated by M is injected into the user prompt. We append
+the opening <answer> tag to force the speculator model to immediately begin generating the factual
+response without preamble.
+  <question>{subquery}</question>
+  <answer>
+
+Generation Parameters and Post-Processing. To further ensure optimal latency and deterministic
+behavior, all speculator calls are executed using greedy decoding (temperature = 0.0) and a strict
+length limit (max_new_tokens = 16). After generation, a lightweight post-processing step auto-
+matically strips any residual <answer> or </answer> tags before passing the predicted observation
+to the verifier (V).
+
+D.4   Deterministic Rule-Based Verifier (V) Implementation
+
+To ensure trajectory losslessness without the latency overhead of an LLM-based evaluator, we utilize a
+lightweight, deterministic rule-based verifier (V). Because the integrity of the speculative framework
+relies entirely on preventing false positives, our implementation employs a set of conservative
+heuristics to guarantee that only factually equivalent observations are accepted.
+The verifier compares the speculative observation (ôi ) with the target tool’s observation (oi ) through
+a strict evaluation pipeline. First, both texts undergo standard normalization (lowercasing, diacritic
+and punctuation removal). The verifier then immediately rejects any speculative outputs that match
+common refusal or uncertainty patterns (e.g., “I don’t know,” “information unavailable”) to prevent
+the trajectory from absorbing uninformative responses.
+For factual verification, the system enforces a strict numeric consistency check: if the target obser-
+vation contains multi-digit numbers (such as years or quantities), the speculative observation must
+contain matching numeric values, otherwise it is automatically rejected. Final acceptance requires
+either a direct substring match or a high degree of lexical overlap. Specifically, after filtering out
+standard English stopwords, the speculation must achieve either ≥ 72% token coverage or a Jaccard
+similarity of ≥ 0.55. For exceptionally short answers (under 5 characters), the verifier defaults to
+requiring a perfect token match. This robust, cautious design ensures that speculative threads only
+commit when they deliver the precise factual payload required by the generator model (M).
+
+
+
+
+                                                   26
+

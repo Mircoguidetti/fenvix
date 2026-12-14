@@ -1,0 +1,1197 @@
+URL: https://arxiv.org/pdf/2612.00940
+Scaricata: 2026-12-14 12:22 UTC
+HTTP: 200 application/pdf 
+---
+                                                                Speculate Wide, Answer Narrow:
+                                                    Lossless Speculative Tool Execution for Reasoning Agents
+
+                                        Zihe Song1 Wenting Zhao2 Ye Liu2 Yuanjie Zhu1 Weizhi Zhang1 Liangwei Yang2
+                                         Henry Peng Zou1 Yibo Wang1 Yuqing Liu1 Ke Xu3 Shanghao Li1 Philip S. Yu1
+                                           1
+                                             University of Illinois Chicago 2 Salesforce Research 3 The University of Hong Kong
+                                                                              zsong29@uic.edu
+
+
+                                                              Abstract                               operations, including test suites, large database
+                                                                                                     queries, and page rendering, extend the agent’s
+                                            Reasoning agents alternate between reason-
+                                                                                                     critical path. As model inference becomes faster
+arXiv:2612.00940v1 [cs.CL] 1 Dec 2026
+
+
+
+
+                                            ing and tool execution, but each tool call
+                                            adds waiting time to the agent’s critical path.          through techniques such as speculative decoding
+                                            Speculative tool execution reduces this la-              (Leviathan et al., 2023; Chen et al., 2023; Song
+                                            tency by predicting and executing calls dur-             et al., 2026), tool execution accounts for a growing
+                                            ing reasoning. Existing methods require pre-             fraction of end-to-end latency. Reducing this
+                                            dictions to match the eventual calls exactly.            waiting time is therefore increasingly important
+                                            Early predictions leave more time to hide tool
+                                                                                                     for efficient agentic inference.
+                                            latency but often miss the final arguments,
+                                            while accurate predictions arrive too late to
+                                                                                                        Speculative tool execution addresses this prob-
+                                            save much time. Our key insight is that a                lem by predicting and executing tool calls while the
+                                            wider tool result can serve a narrower call ex-          agent is still reasoning (Bai et al., 2026; Ye et al.,
+                                            actly, even when the predicted arguments differ.         2026; Sui et al., 2026; Chen et al., 2026; Ji et al.,
+                                            We present Speculate Wide, Answer Narrow,                2026). The prefetched result can eliminate the sub-
+                                            a lossless speculative tool-execution frame-             sequent wait if the prediction matches the actual
+                                            work. S WAN combines early probing, budget-              call. However, existing approaches typically rely
+                                            aware region widening, and cross-turn result
+                                                                                                     on exact matching between predicted and issued
+                                            pooling. It serves calls through provable con-
+                                            tainment, preserving serial-equivalent observa-          calls. This creates a trade-off between prediction
+                                            tions and guaranteeing dominance over exact-             accuracy and execution lead time. Early predic-
+                                            match speculation on the same probes. We                 tions leave more time to hide tool latency, but the
+                                            evaluate S WAN on SWE-bench Verified, BIRD-              agent may not yet have determined the exact ar-
+                                            Bigscale, and GAIA-Text-103 with Qwen3-8B                guments. Later predictions are more accurate, but
+                                            and Qwen3-4B. With Qwen3-8B, S WAN hides                 offer less time for execution (fig. 1). For example,
+                                            85.7%, 29.5%, and 67.2% of serial tool time,
+                                                                                                     on BIRD-Bigscale, predictions made at the first
+                                            respectively, compared with 55.2%, 10.8%, and
+                                            37.5% for S PORK. Across both model sizes,
+                                                                                                     reasoning token match the eventual SQL call on
+                                            S WAN hides 1.5–3.4 times as much tool time as           only 22% of turns. Exact-match accuracy reaches
+                                            S PORK. On SWE-bench Verified, it achieves               95% only near the end of reasoning, when little
+                                            70% of the attainable end-to-end latency reduc-          time remains for overlap (fig. 2).
+                                            tion.                                                       Our key observation is that many slow tool calls
+                                                                                                     admit a natural containment relation. A test file
+                                        1   Introduction
+                                                                                                     contains its individual tests, a database relation can
+                                        Reasoning agents solve complex tasks by alternat-            support queries with more restrictive predicates,
+                                        ing between model reasoning and tool execution               and a collection of retrieved pages can contain the
+                                        (Yao et al., 2023; Schick et al., 2023). In a standard       page an agent later visits. When a prefetched result
+                                        agent loop, these two stages are sequential. The             covers the eventual call, the exact requested obser-
+                                        model must finish reasoning and issue a tool call            vation can be derived without executing that call
+                                        before execution begins, and it cannot continue un-          again. This makes exact prediction unnecessary.
+                                        til the tool returns its observation. This introduces        Moreover, many tools incur substantial fixed costs
+                                        waiting time in tasks such as software repair (Yang          from process initialization, data loading, or page
+                                        et al., 2024; Wang et al., 2025), database querying,         rendering, making wider execution practical within
+                                        and web research (Mialon et al., 2024). Slow                 a bounded cost. On BIRD-Bigscale, a budgeted re-
+
+                                                                                                 1
+    decode          tool runs at         model idle      probe fork           spec         wider spec
+               turn t starts                                  at is written         serial resumes
+ Serial                            think ct , write at                model idle for Tt    turn t+1     What counts as a hit
+ tool starts after at                                                     run at                         test_utils.py                   wider spec
+                                                                                                                                     the whole file
+ Exact-match                             think                         idle   turn t+1                                                   spec
+ speculation                                                                                                                         early probe
+ e.g. S PORK                   wrong                  exact     but late        saved                                                    actual call
+                                                                                                                                     three tests
+ S WAN (ours)                            think                       turn t+1
+ speculate wide,                                                                                        Equality a different call        wait
+ answer narrow                     wider spec                         ot at once
+                                                                                                        Contain. in the wider spec       no wait
+                                                                       saved: all of Tt
+
+
+Figure 1: One agent turn under three tool-execution strategies. Serial execution waits until the agent issues
+its call at . Exact-match speculation executes predicted calls during reasoning, but only identical calls can reuse
+their results. S WAN starts from early predictions and prefetches wider regions that contain possible calls. When at
+is issued, S WAN derives its exact observation from a covering result, hiding tool latency even when the original
+prediction differs from at . Right: a prediction of one test is widened to its file, allowing the result to serve other
+tests in that file.
+
+
+gion predicted at the first reasoning token contains                                        test execution, SQL queries, and rendered web
+the eventual call on 51% of turns, compared with                                            pages.
+22% under exact matching (fig. 2). Region contain-
+                                                                                          • We evaluate S WAN on SWE-bench Verified,
+ment therefore allows early, imprecise predictions
+                                                                                            BIRD-Bigscale, and GAIA-Text-103 using
+to remain useful for latency hiding.
+                                                                                            Qwen3-8B and Qwen3-4B. A lockstep proto-
+   We introduce S WAN (Speculate Wide, Answer
+                                                                                            col ensures identical agent transcripts and task
+Narrow), a framework for lossless speculative tool
+                                                                                            performance across methods. S WAN hides
+execution. S WAN separates the region prefetched
+                                                                                            1.5–3.4 times as much tool time as S PORK
+during reasoning from the exact call eventually is-
+                                                                                            across all benchmarks and both model sizes.
+sued by the agent. To speculate wide, it probes
+                                                                                            On SWE-bench Verified, it achieves 70% of
+the agent at multiple points along its reasoning and
+                                                                                            the attainable end-to-end latency reduction.
+generates additional predictions from task context
+and previous observations. It expands these pre-                                     2     Preliminaries
+dictions into wider regions under tool-specific cost
+budgets and retains the results in pools that per-                                   Self-Speculative Probing. S PORK (Bai et al.,
+sist across turns. To answer narrow, it identifies                                   2026) predicts tool calls by forking probes from
+a valid pooled region containing the issued call                                     the agent’s partial reasoning. Each probe closes
+and derives the requested observation from that re-                                  the thinking and generates a predicted call â while
+gion. Pool entries are invalidated when relevant                                     the agent continues decoding. A prefetched result
+environment state changes. This design preserves                                     is served only if â = at , where at is the eventual
+the observations of serial execution while allowing                                  call. To hide more tool latency, speculation should
+speculative results to serve calls beyond their origi-                               begin as early as possible, leaving more time for
+nal predictions. It also retains the exact predicted                                 the prefetched tool to finish before at is issued.
+call as a candidate, guaranteeing dominance over                                     Yet early predictions are less likely to match the
+exact-match speculation on the same probes.                                          eventual call exactly.
+   Our contributions are summarized as follows:
+                                                                                     Probe Timing and Coverage. Figure 2 evaluates
+   • We introduce S WAN, which replaces exact                                        predictions at different points along the agent’s rea-
+     tool-call matching with provable region con-                                    soning. A probe’s exact-match coverage measures
+     tainment. We establish losslessness and dom-                                    whether its predicted call equals the eventual call.
+     inance guarantees over exact-match specula-                                     Containment coverage instead measures whether
+     tion.                                                                           a budgeted region covers that call. At the first rea-
+   • We develop a tool-agnostic runtime that com-                                    soning token, exact matching covers 22% of calls,
+     bines early speculation, budget-aware re-                                       while containment covers 51%. This difference
+     gion widening, and cross-turn result pooling.                                   motivates the region-based speculation and serving
+     Lightweight tool-specific contracts support                                     mechanism introduced next.
+
+                                                                                2
+                                           more time left to hide the tool                       The end-to-end speedup is the ratio of serial ex-
+                         100             containment: a region                                ecution
+                                                                                                   P timePto speculative execution time. Let
+    Probe accepted (%)
+
+                                     within budget contains the call
+                          75
+                                                                                              s = t Tt / t (Dt + Tt ) denote the fraction of se-
+                                                                                              rial execution time spent on tools. The achievable
+                          50
+                                    2.3×
+                                                                                              speedup is bounded by
+                          25                        equality: the prediction
+                                                      is the call (S PORK)                                                1      1
+                           0                                                                             speedup ≤            ≤     .              (3)
+                           first token             40%                 80%     the call                                1 − fs   1−s
+                                  Where the probe forks in the chain of thought
+                                                                                              While the model, hardware, and tool backend de-
+Figure 2: Containment makes early speculation more                                            termine the tool share s, speculative execution in-
+effective. Earlier probes have more time to hide tool                                         creases speedup by hiding a larger fraction f of
+latency but are less likely to predict the exact call. On                                     tool latency.
+76 BIRD-Bigscale query turns, containment increases
+first-token probe acceptance 2.3×, enabling earlier tool                                      3.2   Regions and Containment
+execution.
+                                                                                              S WAN replaces exact tool-call matching with re-
+                                                                                              gion containment. Rather than requiring a spec-
+3                        Method                                                               ulative call to match the agent’s eventual action,
+3.1                      Problem Formulation                                                  a prefetched result can serve any call it provably
+                                                                                              covers. This allows an early, imprecise prediction
+A reasoning agent operates in sequential turns, al-                                           to remain useful even when the agent later issues a
+ternating between model reasoning and tool exe-                                               different call.
+cution. At turn t, the model generates a chain of                                                For each tool, we define a namespace of regions
+thought ct and a tool call at in time Dt . The en-                                            ordered by containment ⊑, where r1 ⊑ r2 means
+vironment then executes at on state st and returns                                            that r1 is contained in r2 . The key κ(a) identifies
+an observation ot = obs(at , st ) after time Tt . In                                          the region requested by a tool call a. For exam-
+serial execution, the next turn begins only after the                                         ple, a test file contains its individual tests, while a
+observation is available.                                                                     database query with fewer predicates may cover a
+   Speculative tool execution reduces latency by                                              more restrictive query. We also define the footprint
+overlapping tool execution with model reasoning.                                              ϕ(a) as the part of the environment state on which
+We measure its effectiveness using two comple-                                                the observation of a depends, such as the source
+mentary metrics: hit rate and hidden share. Let C                                             tree imported by a test run. Regions determine
+denote the set of slow-tool calls, with Tc the serial                                         which prefetched results can serve a call, while
+latency of call c, Wc the remaining wait time after                                           footprints determine whether those results remain
+the call is issued, and σc = 1 if the call is served                                          valid after state changes.
+from the speculative pool, else 0; a served call that                                            Given environment state s, fetch(r, s) material-
+loses a race to the real call can have Wc > Tc , and                                          izes a region r into a pool entry m. A derivation
+is counted as hiding nothing. The hit rate h mea-                                             π(a, m) recovers the exact observation of a from
+sures the fraction of calls served from speculative                                           the pooled result, or returns ⊥ if it cannot. We
+results:                 P                                                                    require the following properties:
+                                σc
+                   h = c∈C .                      (1)
+                            |C|                                                               Definition 1 (Derivation). A derivation π is
+The hidden share f measures the fraction of serial                                            sound if π(a, fetch(r, s)) ∈ {obs(a, s), ⊥}, and
+tool latency successfully hidden:                                                             complete on containment if κ(a) ⊑ r implies
+               P                                                                              π(a, fetch(r, s)) = obs(a, s).
+                      σc max(0, Tc − Wc )
+         f = c∈C P                         .      (2)                                             In practice, a derivation can filter individual tests
+                            c∈C Tc                                                            from a file-level report or re-execute a SQL query
+Additional waiting caused by losing races or back-                                            over pooled relations, at much lower cost than the
+end contention is accounted for in the measured                                               original tool execution. Containment is certified ei-
+end-to-end latency and reported separately in sec-                                            ther statically or dynamically. A static check proves
+tion E. Under exact-match speculation, a hit re-                                              it, as with test-within-file membership or predicate
+quires an identical predicted call. S WAN also serves                                         subsumption for conjunctive queries (Chandra and
+calls through containment.                                                                    Merlin, 1977; Halevy, 2001). A dynamic check
+
+                                                                                          3
+ Target agent                                                          thinks ct                                  at    ot           turn t+1
+ turn t
+                      k=0 200         400              800                                 1,600
+                      fork
+ S WAN runtime                                                                      hidden under thinking                     pooled for later
+                       1     2    3 prefetch w1                          6s                                        4 serve
+ share context
+
+  1 Predict                  2 Widen                          3 Prefetch                           4 Serve
+  probe at k=0               w2 test directory                pool P                               at runs contained tests
+  run_tests                                                    test_utils.py                        w1 from P                 ot , exact as
+                sure          w1 test_utils.py                                        ready                                   serial output
+  test_utils.py                                                probed this turn                     ::test_cut PASS
+  ::test_join unsure             w0 ::test_join                                                     ::test_join PASS          ::test_cut PASS
+                                                                                     ready
+                                                               previously executed tests                                  π
+                                                                                                    ::test_pad FAIL           ::test_pad FAIL
+  context spec                              B=10 s                                                  ::test_trim PASS          ::test_trim PASS
+                                                               test_io.py
+  last test command                                            ϕ changed           dropped          . . . 40 tests in all
+                             0.8 s          6s       25 s
+
+ Probe at grid points k∈G Widest rung within budget B        Kept until a write hits footprint ϕ   Derive ot =π(at , m), exact as serial output
+
+
+
+Figure 3: S WAN serves a call its probe did not predict. A turn-start probe forks at k=0 and predicts ::test_join.
+It is sure of the file but not of the test (1). The width rule picks the whole file w1 , the widest rung within budget
+B (2). Its prefetch finishes under the thinking (3). The agent then runs three contained tests, and S WAN derives ot
+from w1 , exact as serial output (4). Steps 1–3 speculate wide and step 4 answers narrow.
+
+
+restricts re-execution to the prefetched region and                         measured seconds for tests. The runtime fetches
+rejects accesses outside it.                                                that rung if the probe is confident about its rela-
+                                                                            tion, file or URL, and otherwise fetches the spec.
+3.3       Speculate Wide: Probes, Widening and                              Confidence is measured with S PORK’s statistic and
+          Pools                                                             threshold on those tokens. Confidence decides how
+Early Speculation. S WAN takes S PORK’s probe                               wide to fetch, never whether. A context spec’s
+and fires it at every point k of a grid G of thinking-                      tokens come from the context. Only its cost is
+token counts. The first point is 0, with the prompt                         checked, against an absolute cap. If fetching a
+alone (the turn-start probe). The rest are 200, 400,                        widened region can finish later or fail where fetch-
+800 and onward, doubling up to the turn’s cap. For                          ing the spec would succeed, both are fetched. Can-
+a thought of any length L ≥ 200, the last probe                             didates covered by entries that will be ready in time
+before the call forks after more than half of it. The                       are not fetched again.
+thought gets at most log2 (L/200) + 2 probes, so                            Cross-Turn Result Pooling. Pool entries stay
+the schedule needs no estimate of L. Probes are                             valid until a write meets their footprint, allowing
+never shown to the agent. An early correct spec                             calls to be served from results fetched in earlier
+keeps its whole lead, because its pool entry outlives                       turns. This includes entries from context specs
+the probe.                                                                  issued at the beginning of an epoch.
+   Specs also come from the context. Previous ac-
+tions and observations can imply subsequent calls,                          3.4 Answer Narrow: Serving by Containment
+such as rerunning previously executed tests after
+a code edit or visiting a page returned by a search.                        When the agent writes at , S WAN looks for valid
+Such context specs are issued when the context                              pool entries whose regions provably cover κ(at ). It
+changes, at a new epoch or after an observation.                            checks ready entries in order of arrival and serves
+They are issued before the turn’s reasoning starts                          the call using the first entry from which the observa-
+and cost no decoding.                                                       tion can be successfully derived. If covering entries
+                                                                            are still being built, an identical one is waited on,
+Budget-Aware Region Widening. Each tool has                                 since it is the serial call begun earlier. Otherwise
+a ladder w0 ⊑ w1 ⊑ . . . ⊑ wJ of successively                               they race a serial execution of at . With no covering
+wider regions of a spec, with w0 = κ(â) the spec                           entry, at runs serially.
+itself. Wider rungs cover more calls and cost more.
+                                                                            Losslessness and Dominance. Serving by con-
+The width rule selects the widest rung within bud-
+                                                                            tainment provides two guarantees.
+get B using a cost gate, ĉ ≤ B. The cost esti-
+mate ĉ is known before fetching: rows for SQL or                           Proposition 1 (Losslessness). Every observation
+
+                                                                        4
+S WAN serves equals obs(at , st ).1                                     Tool   Order ⊑      Ladder: spec ⊑ wider rungs Derive π
+Proposition 2 (Dominance over exact match). On                          Tests test ⊑ file   spec’s tests ⊑ files      filter the
+                                                                              ⊑ directory ⊑ directory                 per-test
+the same probes, S WAN can serve from its pool                                                                        report
+every call an exact-match speculator serves.
+                                                                        SQL    predicate      spec query           re-execute
+   Losslessness follows from soundness and va-                                 implication; ⊑ SELECT *             on pooled
+                                                                               column       ⊑ one conjunct dropped relations
+lidity, since no write after the fetch has touched                             inclusion    ⊑ whole table
+ϕ(at ). Dominance holds because the spec rung
+                                                                        Pages window          window                  cut the
+w0 (â) = κ(â) is always affordable, so every equal-                         ⊑ page        ⊑ whole page              window
+ity hit is a containment hit (proofs in section A).                                         ⊑ last search’s top pages
+Fetching the spec beside its widened region pre-
+serves its head start. The time hidden also depends                     Table 1: Three example tool contracts: tests on SWE-
+                                                                        bench Verified, SQL on BIRD-Bigscale and pages on
+on fetch cost and contention.
+                                                                        GAIA-Text-103.
+3.5    Runtime Architecture
+S WAN combines these components in a tool-                              240 training questions over the 13 databases whose
+agnostic runtime that probes, widens, pools and                         largest table exceeds three million rows BIRD-
+serves tool calls (fig. 3, algorithm 1).                                Bigscale. On the small development databases a
+   The runtime speculates only on read-only or                          query takes milliseconds. GAIA-Text-103 (Mialon
+sandboxable actions. A read-only action leaves                          et al., 2024) consists of text-only validation ques-
+the state unchanged. A sandboxable action runs                          tions on a frozen web, which pins each query or
+on a discardable copy of the state and returns the                      URL’s first response within a task. Later requests
+same observation, as with tests in a copy-on-write                      still run at their actual latency but return the pinned
+sandbox. Other actions run serially, and state-                         content.
+changing ones start a new epoch. A canonical
+rendering makes observations reproducible. It                           Models and Baselines. The main comparison
+removes timings and addresses, and sorts output                         uses Qwen3-8B and Qwen3-4B (Yang et al., 2025)
+whose order the tool does not guarantee.                                with thinking enabled, sampling as the model
+   Each tool joins through a small contract. It states                  card prescribes, served by vLLM (Kwon et al.,
+which actions may be speculated, how containment                        2023). A turn may write 8,192 tokens, and probes
+is certified, how exact observations are derived and                    decode greedily for every method. Besides serial
+how regions widen within a cost budget. It may                          execution, we compare with two recent speculative
+also list the calls an observation implies. Table 1                     tool-execution methods that are lossless, run beside
+shows three example contracts, one per benchmark                        the reasoning models without training, and have
+(details in section A.1).                                               public code. They represent the two ways prior
+   The contract is not limited to these tools. File                     work predicts a call. S PORK probes the agent’s
+reads, grep and schema lookups can define con-                          own reasoning, with its own probe prompt and con-
+tainment over path prefixes and line ranges. For                        troller. Speculative Actions (SA) predicts from the
+tools without a useful containment relation, such                       history, with Qwen3-1.7B as the smaller model that
+as free-text search, the ladder has a single rung and                   guesses observations. We run S PORK without its
+S WAN reduces to exact-match speculation.                               D3, which drafts rejected probes into decoding and
+                                                                        would speed up every method that probes alike (sec-
+4     Experiments                                                       tion C). All three speculate on the agent’s next tool
+                                                                        call. They differ in where their predictions come
+4.1    Setup
+                                                                        from, when they are taken and what they accept.
+Benchmarks. We evaluate three benchmarks,
+with one trial per instance (section B.1). SWE-                         Lockstep Evaluation. Two sampled runs of an
+bench Verified (Jimenez et al., 2024; Chowdhury                         agent diverge within a few hundred tokens even
+et al., 2024), run and scored in each instance’s                        with the same prompt and seed, because batched in-
+official image. We call BIRD’s (Li et al., 2023)                        ference numerics depend on which requests share a
+    1
+                                                                        batch (He and Thinking Machines Lab, 2025). For
+      For output the call does not determine, such as a test that
+prints the time or SQL rows in an order the query leaves open,          a call-by-call comparison, we run every method
+losslessness requires an output serial execution can return.            in lockstep with the serial agent. Batch-invariant
+
+                                                                    5
+                                            Qwen3-8B                                          Qwen3-4B
+  Method                 Hit    Hidden       Speedup (×)   Saving (%)     Hit     Hidden       Speedup (×)   Saving (%)
+
+  SWE-bench Verified                                          slow tool: run_tests
+  Serial                 tool share 3.26%         ceiling 1.034×           tool share 1.94%         ceiling 1.020×
+  S PORK                 60.0      55.2         1.016           49        62.1       43.6         1.007          35
+  Speculative Actions    20.5      16.5         0.982           <0        14.4         7.8        0.974          <0
+  S WAN (ours)           94.9      85.7         1.023           70        90.8       65.6         1.010          52
+  BIRD-Bigscale                                              slow tool: execute_sql
+  Serial                 tool share 5.33%         ceiling 1.056×           tool share 6.98%         ceiling 1.075×
+  S PORK                 20.7      10.8         1.002            5        18.5         7.5        1.007          10
+  Speculative Actions     3.4        0.9        0.950           <0          7.2        4.3        0.944          <0
+  S WAN (ours)           64.6      29.5         1.010           19        56.4       25.2         1.018          25
+  GAIA-Text-103                                              slow tool: visit, search
+  Serial                 tool share 9.53%         ceiling 1.105×          tool share 11.21%         ceiling 1.126×
+  S PORK                 36.2      37.5         1.010            10       28.1       19.5         1.019          17
+  Speculative Actions    10.6        9.6        1.006             7       13.5        5.4         1.000            0
+  S WAN (ours)           72.9      67.2         1.060            59       76.4       46.5         1.058          49
+
+Table 2: S WAN hides 1.5–3.4× as much tool time as S PORK on every benchmark and model. Every method
+writes the serial transcript, so all methods meet the same slow-tool calls. Hit: calls served from the pool (%).
+Hidden: serial tool time hidden (%). Speedup: serial episode time over the method’s. Saving: how much of the
+attainable saving a method realizes. A method can at most remove all tool time, so the attainable saving is the serial
+tool share s, and Saving is (1 − 1/speedup)/s. The serial row gives s and the speedup ceiling 1/(1 − s). In every
+block, S WAN’s speedup is above 1, and its lead in hidden time over every baseline and in wall clock over S PORK is
+above zero, all at 95% confidence.
+
+
+kernels (He and Thinking Machines Lab, 2025)                    against 55.2% for S PORK, 67.2% of GAIA-Text-
+keep probes and pools from changing the main                    103’s tool time against 37.5%, and 29.5% of BIRD-
+stream’s numerics. Each turn uses a fixed seed,                 Bigscale’s query time against 10.8%. Every dif-
+and each episode starts with an empty prefix cache.             ference is significant at the 95% level (table 4).
+Speculative decoding is off. Tools return the same              The hit rates show where the gain comes from.
+observation for the same call on the same state,                S WAN serves 94.9% of the paired test runs and ev-
+as GAIA-Text-103’s frozen web does. The main                    ery paired visit on GAIA-Text-103. It also serves
+stream then depends on the transcript alone. Propo-             63.8% of GAIA-Text-103’s searches, which have
+sition 1 establishes observation-level losslessness             no containment order and are served by verbatim
+under the tool contract; under reproducible tool                probes. No served observation was wrong. Every
+observations and decoding, a method whose served                difference from re-executing a served call is output
+observations equal serial execution thus also pre-              the call does not determine: one Django test that
+serves the agent’s trajectory, writing the serial tran-         prints the time, in every method, and SQL rows
+script token for token, which we verify through                 whose order or LIMIT tie the query leaves open
+token-level transcript comparisons. All methods                 (table 7).
+meet the same calls on the same state and solve
+the same tasks. A wrong served observation would                End-to-End Speedup. With Qwen3-8B, S WAN
+show up as a divergence. Details are in section B.2.            is 1.023× faster than serial on SWE-bench Verified
+                                                                (fig. 4), where tests take 3.26% of the wall clock
+Metrics. We report the hit rate, hidden share f ,               (ceiling 1.034×). It is 1.060× faster on GAIA-
+and end-to-end speedup, as defined in section 3.1.              Text-103 (1.105×) and 1.010× on BIRD-Bigscale
+Confidence intervals (95%) come from 10,000                     (1.056×). S PORK reaches 1.016×, 1.010× and
+bootstrap resamples of task instances (Efron and                1.002×. Lockstep runs every method on identi-
+Tibshirani, 1994).                                              cal work, so even a small lead is resolved. With
+                                                                Qwen3-8B, S PORK takes 0.71% (95% CI 0.52–
+4.2   Overall Performance                                       0.89), 0.74% (0.35–1.18) and 4.90% (1.26–11.48)
+Table 2 compares the methods on every benchmark                 longer than S WAN on SWE-bench Verified, BIRD-
+and both models. With Qwen3-8B, S WAN hides                     Bigscale and GAIA-Text-103. With Qwen3-4B it
+85.7% of serial test time on SWE-bench Verified                 takes 0.33% (0.20–0.47), 1.07% (0.48–1.81) and
+
+                                                            6
+                                                            ceiling, 100%                                             issued in an earlier turn                 at the turn’s start
+  End-to-end speedup (×)                                                             75%                              in the first half of the thought          in the second half
+                           1.10
+                                                                                     50%                           SWE-bench Verified
+                                                                                                      S PORK                                             55.2
+                           1.05
+                                                                                     25%               S WAN                                                                 85.7
+
+                                                                                                                   BIRD-Bigscale
+                           1.00                                                      serial           S PORK           10.8
+                                                                                                       S WAN                        29.5
+
+                           0.95                                                                                    GAIA-Text-103
+                                                                                                      S PORK                               37.5
+                                  0               5                 10                                 S WAN                                                    67.2
+                                       Serial tool share s (% of the episode)
+                                                                                                               0          20            40               60            80             100
+                              S WAN    S PORK      SA    filled: Qwen3-8B, open: Qwen3-4B
+                                                                                                                              Serial slow-tool time hidden (%)
+                                • SWE-bench Verified ■ BIRD-Bigscale ▲ GAIA-Text-103
+                                              with n-gram spec. decoding
+                                                                                                  Figure 5: S WAN issues its prefetches earlier. Hidden
+Figure 4: The gain is the hidden time applied to the                                              slow-tool time with Qwen3-8B, split by when the fetch
+tool share. Main lockstep runs against serial tool share                                          for each serving entry was issued: in an earlier turn,
+s. Curves hide the labelled share of the tool time, and no                                        at the turn’s start, or in the first or second half of the
+method can pass the ceiling into the shaded region. On                                            thought.
+SWE-bench Verified and GAIA-Text-103 S WAN turns
+49–70% of the attainable saving into wall-clock time
+with both models. Ringed markers show projections                                                 time as S PORK across both model sizes and all
+from the recorded lockstep runs using measured n-gram                                             three benchmarks. With Qwen3-32B on GAIA-
+decoding speedups (section F.2).                                                                  Text-103, S WAN hides 88.9% of tool time against
+                                                                                                  65.4% for S PORK, achieving a 1.011× end-to-end
+3.82% (2.40–5.62) longer. Of the attainable sav-                                                  speedup (section F.4).
+ing s, S WAN realizes 19 to 70% with both models,
+against 5 to 49% for S PORK. SA is slower than                                                    5     Analysis
+serial on SWE-bench Verified and BIRD-Bigscale,
+                                                                                                  S WAN Prefetches Earlier. In fig. 5, most of
+because the agent decodes its candidates beside the
+                                                                                                  S PORK’s hidden time comes from its probe at the
+next turn.
+                                                                                                  start of the turn. S WAN’s comes from earlier and
+Cost of Speculation. S WAN’s pools cost 4.4 to                                                    from more points of the thought. On SWE-bench
+9.2 times the serial tool time in work. This work                                                 Verified, entries fetched in an earlier turn hide 74
+runs on CPU cores beside the agent, off its crit-                                                 of its 86 points. The agent’s last test command
+ical path. On the GPU, self-speculation shares                                                    is prefetched at the beginning of a new epoch,
+the agent’s model weights and prefix KV cache,                                                    anticipating subsequent test runs during iterative
+avoiding a separate drafter and redundant context                                                 debugging. On GAIA-Text-103 the grid hides 28
+prefill. Probes run in the agent’s serving batch                                                  points during the thought, against 10 for S PORK.
+and fork from its partial reasoning. The agent’s                                                  Entries from earlier turns, such as the pages of the
+own token probabilities give their confidence. Un-                                                last search, hide 28 more. On BIRD-Bigscale the
+like smaller-model speculation, this requires no                                                  grid hides 16 points during the thought, against 3
+additional model memory, training or alignment.                                                   for S PORK.
+Despite the extra probe decoding, S WAN’s GPU
+time per episode is no higher than serial’s (table 6).                                            Cost-Aware Widening Improves Prefetch
+S WAN achieves greater speedups under moderate                                                    Effectiveness and Efficiency. Wider regions
+concurrency and remains beneficial through 32 con-                                                cover more potential calls, but their prefetches
+current agents sharing a single inference engine                                                  must finish in time to hide tool latency. S WAN
+on both BIRD-Bigscale and GAIA-Text-103 (sec-                                                     balances coverage and execution cost by selecting
+tion F.5).                                                                                        the widest region within a per-tool budget. On
+                                                                                                  BIRD-Bigscale, cost gating increases hidden
+Performance Across Model Sizes. Qwen3-4B                                                          tool time from 10.5% to 29.5% (table 3). On
+produces shorter reasoning traces than Qwen3-8B                                                   SWE-bench Verified, it reduces pool work by 3.7×
+before slow calls on SWE-bench Verified (median                                                   while still hiding 85.7% of tool time.
+686 vs. 968 tokens) and GAIA-Text-103 (835 vs.
+1,201), leaving less lead time for prefetching. Nev-                                              Containment Also Lifts Another Method’s Pre-
+ertheless, S WAN hides 1.5–3.4 times as much tool                                                 dictions. SA + S WAN passes SA’s candidates,
+
+                                                                                              7
+                          SWE-bench BIRD- GAIA-                  observations together, and SpecHop (Saberi et al.,
+Hidden (%)                 Verified Bigscale Text-103
+                                                                 2026) speculates observations with faster but less
+ S WAN                       85.7       29.5      64.3           reliable tools. All of these accept a speculation only
+   − context specs and       77.0       29.3      63.8
+   wider rungs                                                   if the predicted call or observation equals the real
+   − cross-turn pools        72.5       29.9      60.9           one. S WAN keeps the fork and replaces equality
+   − cost gate               86.8       10.5      64.3           with provable containment, which also lets it widen
+ S PORK                      55.2       10.8      37.5           calls that the task or the last observation implies.
+                                                                 Speculative planning (Hua et al., 2025; Choi et al.,
+Table 3: What each part of S WAN adds (Qwen3-8B).                2026) speculates whole plans, and ToolSpec (Xia
+Each row removes one design choice; without context
+specs and wider rungs, S WAN keeps its grid, contain-
+                                                                 et al., 2026) accelerates the decoding of tool-call
+ment and pool lifetime but fetches only the probes’              tokens.
+verbatim specs. On GAIA-Text-103, S WAN and its
+                                                                 Parallel and Asynchronous Tool Calling. LLM-
+variants run as one batch of their own. The cross-turn
+row is a later live run whose hidden share of each call is
+                                                                 Compiler (Kim et al., 2024) runs independent calls
+applied to that call’s latency in the S WAN run. Without         in parallel once they are known. Asynchronous
+the cost gate, SWE-bench Verified keeps its hidden               function calling (Gim et al., 2024; Feng et al.,
+share at 3.7 times S WAN’s pool work; GAIA-Text-103’s            2026) lets the model keep decoding while calls
+budget is a width cap, so there the gate never narrows.          run, and Conveyor (Xu et al., 2024) starts a tool
+                                                                 on the part of a call already decoded. S WAN starts
+                                                                 tools while reasoning about their calls.
+which come from the history rather than the reason-
+ing, through S WAN’s width rule and serves them by               Speculative Decoding. Draft-and-verify decod-
+containment. It serves 59.3% of SWE-bench Veri-                  ing (Leviathan et al., 2023; Chen et al., 2023)
+fied’s paired test runs against SA’s 20.5%, 14.7% of             speeds token generation losslessly, with drafts from
+BIRD-Bigscale’s queries against 3.4% and 21.6%                   a smaller model, extra decoding heads (Cai et al.,
+of GAIA-Text-103’s calls against 10.6%. It also                  2024; Li et al., 2024), the model itself (Zhang et al.,
+hides more tool time than SA on every benchmark,                 2024) or n-grams (Fu et al., 2024; Yang et al.,
+each difference significant at the 95% level (ta-                2023). It shortens Dt and composes with S WAN
+ble 5). Candidates that name the right test file,                (section F.3).
+table or page but not the exact call become hits.
+                                                                 Speculation, Prefetching and Containment in
+Independent Contribution of Containment.                         Systems. S WAN builds on speculative execution
+To isolate the contribution of containment-based                 (Smith, 1981; Nightingale et al., 2005), prefetching
+serving, we compare it with exact-match-only                     (Patterson et al., 1995) and semantic caching with
+serving under the same candidate stream, probe                   query containment (Dar et al., 1996; Chandra and
+schedule, and pooling policy. On SWE-bench                       Merlin, 1977; Halevy, 2001). It never rolls back,
+Verified, containment increases the hit rate from                since it prefetches only read-only and sandboxable
+73.4% to 87.4% and hidden tool time from 64.6%                   actions. It extends containment from queries to test
+to 77.0% (section F.1). These results demonstrate                runs and web pages. S WAN differs from SpeQL (Li
+the independent benefit of containment beyond                    et al., 2025), which explores speculative query plan-
+multi-point probing and cross-turn pooling.                      ning and the materialization of intermediate tables
+   The ablations in table 3 (with confidence                     for interactive SQL querying, anticipating queries
+intervals in table 8) support S WAN’s design                     while users are still typing: S WAN performs specu-
+choices: context specs and widening, cross-turn                  lative tool execution during LLM agent reasoning,
+pools and the cost gate.                                         where tool calls are dynamically determined across
+                                                                 multiple reasoning and execution turns.
+6   Related Work
+                                                                 7   Conclusion
+Speculative Tool Execution. Besides S PORK
+(Bai et al., 2026) and Speculative Actions (Ye                   Speculating on a call string asks a reasoning agent
+et al., 2026), an agent can be trained to predict                to know its next action before it has reasoned about
+its own next call (Ji et al., 2026). PASTE (Sui et al.,          it. Speculating on a region asks only that the action
+2026) predicts calls from recurring agent patterns.              fall inside something the reasoning, the task or the
+AOSpec (Chen et al., 2026) speculates actions and                last observation already points to. S WAN turns
+
+                                                             8
+that weaker requirement into prefetches that start          Tianle Cai, Yuhong Li, Zhengyang Geng, Hongwu Peng,
+early, cover near misses and outlive the turn. It              Jason D. Lee, Deming Chen, and Tri Dao. 2024.
+                                                               Medusa: Simple LLM inference acceleration frame-
+serves only observations that provably equal serial
+                                                               work with multiple decoding heads. In International
+execution, and a tool joins through one contract that          Conference on Machine Learning, volume 235 of
+serves every task. In the main lockstep comparison,            Proceedings of Machine Learning Research, pages
+S WAN hides 1.5 to 3.4 times as much tool time as              5209–5235.
+exact-match speculation on every benchmark and
+                                                            Ashok K. Chandra and Philip M. Merlin. 1977. Optimal
+model. It hides 85.7% of serial test time on SWE-             implementation of conjunctive queries in relational
+bench Verified with Qwen3-8B and realizes up to               data bases. In Proceedings of the ACM Symposium
+70% of the attainable end-to-end saving. As token             on Theory of Computing, pages 77–90.
+decoding continues to accelerate, tool execution
+                                                            Charlie Chen, Sebastian Borgeaud, Geoffrey Irving,
+will account for a growing share of agent latency,            Jean-Baptiste Lespiau, Laurent Sifre, and John
+creating greater opportunities for SWAN to hide               Jumper. 2023. Accelerating large language model
+tool time and deliver increasingly substantial end-           decoding with speculative sampling. arXiv preprint
+to-end speedups.                                              arXiv:2302.01318.
+
+                                                            Hao Mark Chen, Jinnan Guo, Wayne Luk, and Hongx-
+Limitations                                                   iang Fan. 2026. AOSpec: Action and observation
+S WAN hides the time an agent waits for its tools, so         co-speculation for low-latency agent serving. arXiv
+                                                              preprint arXiv:2608.00881.
+its end-to-end gain is bounded by the share of the
+episode spent in slow tools. For today’s reasoning          Daewon Choi, Kyunghyun Park, Woomin Song, Saket
+agents on our benchmarks this share is a few per-             Dingliwal, Sai Muralidhar Jayanthi, Jinwoo Shin,
+cent, because thinking takes most of each episode.            and Aram Galstyan. 2026. IdleSpec: Exploiting idle
+                                                              time via speculative planning for LLM agents. arXiv
+S WAN’s gain grows with it as decoding gets faster            preprint arXiv:2605.22154.
+or tools get slower. S WAN widens only calls to
+tools whose arguments are ordered by containment            Neil Chowdhury, James Aung, Chan Jun Shern, Oliver
+and whose observations are reproducible, so that              Jaffe, Dane Sherburn, Giulio Starace, Evan Mays,
+                                                              Rachel Dias, Marwan Aljubeh, Mia Glaese, Carlos E.
+the observation of a narrower call can be derived
+                                                              Jimenez, John Yang, Leyton Ho, Tejal Patwardhan,
+from that of a wider one. It prefetches only actions          Kevin Liu, and Aleksander Madry. 2024. Introducing
+that leave the agent’s state unchanged, and every             SWE-bench verified. OpenAI.
+action that writes to that state runs when the agent
+calls it.                                                   Shaul Dar, Michael J. Franklin, Björn Þór Jónsson, Di-
+                                                              vesh Srivastava, and Michael Tan. 1996. Semantic
+                                                              data caching and replacement. In Proceedings of the
+Ethical Considerations                                        International Conference on Very Large Data Bases,
+                                                              pages 330–341.
+S WAN serves only observations equal to serial
+execution and prefetches only actions that leave            Bradley Efron and Robert J. Tibshirani. 1994. An Intro-
+the agent’s state unchanged. Under the tool                   duction to the Bootstrap. Chapman and Hall/CRC.
+contract and reproducible execution, the agent
+therefore takes the same actions and gives the              Guangyu Feng, Huanzhi Mao, Prabal Dutta, and
+                                                              Joseph E. Gonzalez. 2026. Concurrency without
+same answers. Its prefetches add requests to                  model changes: Future-based asynchronous function
+tool backends, including web services when the                calling for LLMs. arXiv preprint arXiv:2605.15077.
+agent browses. The cost budget bounds them per
+dispatch, and a deployment should keep them                 Yichao Fu, Peter Bailis, Ion Stoica, and Hao Zhang.
+                                                              2024. Break the sequential dependency of LLM
+within each service’s terms of use. We use public             inference using lookahead decoding. In International
+benchmarks only for evaluation, as their creators             Conference on Machine Learning, volume 235 of
+intend, and collect no data from people.                      Proceedings of Machine Learning Research, pages
+                                                              14060–14079.
+
+References                                                  In Gim, Seung-seob Lee, and Lin Zhong. 2024. Asyn-
+                                                               chronous LLM function calling. arXiv preprint
+Huajun Bai, Weiwei Lv, Huichuan Zheng, Youyou                  arXiv:2412.07017.
+  Lu, and Jiwu Shu. 2026. SPORK: Self-speculative
+  forking to accelerate agentic LLM inference. arXiv        Alon Y. Halevy. 2001. Answering queries using views:
+  preprint arXiv:2607.03333.                                  A survey. The VLDB Journal, 10(4):270–294.
+
+
+                                                        9
+Horace He and Thinking Machines Lab. 2025. Defeat-             Grégoire Mialon, Clémentine Fourrier, Thomas Wolf,
+  ing nondeterminism in LLM inference. Thinking                  Yann LeCun, and Thomas Scialom. 2024. GAIA: A
+  Machines Lab: Connectionism.                                   benchmark for general AI assistants. In International
+                                                                 Conference on Learning Representations.
+Wenyue Hua, Mengting Wan, Shashank Vadrevu, Ryan
+  Nadel, Yongfeng Zhang, and Chi Wang. 2025. Inter-            Edmund B. Nightingale, Peter M. Chen, and Jason
+  active speculative planning: Enhance agent efficiency          Flinn. 2005. Speculative execution in a distributed
+  through co-design of system and user interface. In             file system. In Proceedings of the ACM Symposium
+  International Conference on Learning Representa-               on Operating Systems Principles, pages 191–205.
+  tions.
+                                                               R. Hugo Patterson, Garth A. Gibson, Eka Ginting,
+Jiabao Ji, Yujian Liu, Li An, Rohit Jain, Gungor Po-             Daniel Stodolsky, and Jim Zelenka. 1995. Informed
+   latkan, Siyu Zhu, and Shiyu Chang. 2026. Speculate            prefetching and caching. In Proceedings of the ACM
+   while you reason: Teaching agents to predict their            Symposium on Operating Systems Principles, pages
+   next tool call via joint agent-speculator RL. arXiv           79–95.
+   preprint arXiv:2607.25816.
+
+Carlos E. Jimenez, John Yang, Alexander Wettig,                Mehrdad Saberi, Keivan Rezaei, and Soheil Feizi.
+  Shunyu Yao, Kexin Pei, Ofir Press, and Karthik                2026.     SpecHop: Continuous speculation for
+  Narasimhan. 2024. SWE-bench: Can language mod-                accelerating multi-hop retrieval agents. arXiv
+  els resolve real-world GitHub issues? In Interna-             preprint arXiv:2605.21965.
+  tional Conference on Learning Representations.
+                                                               Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, Roberta
+Sehoon Kim, Suhong Moon, Ryan Tabrizi, Nicholas                  Raileanu, Maria Lomeli, Eric Hambro, Luke Zettle-
+  Lee, Michael W. Mahoney, Kurt Keutzer, and Amir                moyer, Nicola Cancedda, and Thomas Scialom. 2023.
+  Gholami. 2024. An LLM compiler for parallel func-              Toolformer: Language models can teach themselves
+  tion calling. In International Conference on Machine           to use tools. In Advances in Neural Information
+  Learning, volume 235 of Proceedings of Machine                 Processing Systems, volume 36, pages 68539–68551.
+  Learning Research, pages 24370–24391.
+                                                               James E. Smith. 1981. A study of branch prediction
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying                     strategies. In Proceedings of the 8th Annual Sym-
+ Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gon-               posium on Computer Architecture, pages 135–148.
+ zalez, Hao Zhang, and Ion Stoica. 2023. Efficient               IEEE Computer Society Press.
+ memory management for large language model serv-
+ ing with PagedAttention. In Proceedings of the ACM            Zihe Song, Wenting Zhao, Ye Liu, Yuanjie Zhu, Ke Xu,
+ Symposium on Operating Systems Principles, pages                Shanghao Li, and Philip S. Yu. 2026. SpecMem:
+ 611–626.                                                        Accelerating agentic tool calling via live memory
+                                                                 management. arXiv preprint arXiv:2610.31840.
+Yaniv Leviathan, Matan Kalman, and Yossi Matias.
+  2023. Fast inference from transformers via spec-             Yifan Sui, Han Zhao, Rui Ma, Zhiyuan He, Hao Wang,
+  ulative decoding. In International Conference on               Jianxun Li, Kaiqiang Xu, Kai Chen, and Yuqing
+  Machine Learning, volume 202 of Proceedings of                 Yang. 2026. Parallelizing tool execution and LLM
+  Machine Learning Research, pages 19274–19286.                  generation for low-latency agent serving. arXiv
+                                                                 preprint arXiv:2603.18897.
+Haoyu Li, Srikanth Kandula, Maria Angels de Luis Bal-
+  aguer, Aditya Akella, and Venkat Arun. 2025.
+                                                               Xingyao Wang, Boxuan Li, Yufan Song, Frank F. Xu,
+  Speculative ad-hoc querying.       arXiv preprint
+                                                                 Xiangru Tang, et al. 2025. OpenHands: An open
+  arXiv:2503.00714v1.
+                                                                 platform for AI software developers as generalist
+Jinyang Li, Binyuan Hui, Ge Qu, Jiaxi Yang, Binhua Li,           agents. In International Conference on Learning
+   Bowen Li, Bailin Wang, Bowen Qin, Rongyu Cao,                 Representations.
+   Ruiying Geng, Nan Huo, Xuanhe Zhou, Chenhao
+   Ma, Guoliang Li, Kevin C. C. Chang, Fei Huang,              Heming Xia, Yongqi Li, Cunxiao Du, Mingbo Song, and
+   Reynold Cheng, and Yongbin Li. 2023. Can LLM                  Wenjie Li. 2026. ToolSpec: Accelerating tool calling
+   already serve as a database interface? a BIg bench            via schema-aware and retrieval-augmented specula-
+   for large-scale database grounded text-to-SQLs. In            tive decoding. arXiv preprint arXiv:2604.13519.
+   Advances in Neural Information Processing Systems,
+   volume 36, pages 42330–42357.                               Yechen Xu, Xinhao Kong, Tingjun Chen, and Danyang
+                                                                 Zhuo. 2024. Conveyor: Efficient tool-aware LLM
+Yuhui Li, Fangyun Wei, Chao Zhang, and Hongyang                  serving with tool partial execution. arXiv preprint
+  Zhang. 2024. EAGLE: Speculative sampling re-                   arXiv:2406.00059.
+  quires rethinking feature uncertainty. In Interna-
+  tional Conference on Machine Learning, volume 235            An Yang, Anfeng Li, Baosong Yang, Beichen Zhang,
+  of Proceedings of Machine Learning Research, pages             Binyuan Hui, et al. 2025. Qwen3 technical report.
+  28935–28948.                                                   arXiv preprint arXiv:2505.09388.
+
+
+                                                          10
+John Yang, Carlos E. Jimenez, Alexander Wettig,               Algorithm 1 S WAN on one turn. The contract
+  Kilian Lieret, Shunyu Yao, Karthik Narasimhan,              gives κ, ⊑, the ladder w0 =κ ⊑ . . . ⊑ wJ , the cost
+  and Ofir Press. 2024. SWE-agent: Agent-computer             estimate ĉ, the derivation π and the footprint ϕ; P
+  interfaces enable automated software engineering. In
+  Advances in Neural Information Processing Systems,          and the epoch persist across turns. A probe decodes
+  volume 37, pages 50528–50652.                               a call greedily from the thought cut at k; a context
+                                                              spec counts as sure, with an absolute budget B; sib
+Nan Yang, Tao Ge, Liang Wang, Binxing Jiao, Daxin             marks tools for which fetching a widened region
+  Jiang, Linjun Yang, Rangan Majumder, and Furu
+  Wei. 2023. Inference with reference: Lossless               can lose to fetching the spec.
+  acceleration of large language models. arXiv                 1: procedure T URN(ht )
+  preprint arXiv:2304.04487.                                   2:    W IDEN(ŝ) for each context spec ŝ
+                                                               3:    at each k ∈ G of ct : W IDEN(PROBE(ht , ct [:k]))
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak               4:    if at writes then
+  Shafran, Karthik Narasimhan, and Yuan Cao. 2023.             5:        ot ← exec(at ); invalidate ϕ(at ); new epoch
+  ReAct: Synergizing reasoning and acting in language          6:    else ot ← S ERVE(at )
+  models. In International Conference on Learning              7: procedure W IDEN(â)
+                                                               8:    j ← max{i : ĉ(wi (â)) ≤ B(â)}
+  Representations.
+                                                               9:    sure ← j > 0∧ confident on the tokens wj reads
+                                                              10:    if sure then D ISPATCH(wj (â))
+Naimeng Ye, Arnav Ahuja, Georgios Liargkovas,                 11:    if ¬sure ∨ sib then D ISPATCH(w0 (â))
+  Yunan Lu, Kostis Kaffes, and Tianyi Peng. 2026.
+                                                              12: procedure D ISPATCH(r)
+  Speculative actions: A lossless framework for faster        13:    unless r is covered in time, build fetch(r) into P
+  AI agents. In International Conference on Learning
+                                                              14: procedure S ERVE(a)
+  Representations.                                            15:    for ready valid e ∈ P with κ(a) ⊑ re , oldest first do
+                                                              16:         if π(a, me ) ̸= ⊥ then return π(a, me )
+Jun Zhang, Jue Wang, Huan Li, Lidan Shou, Ke Chen,
+                                                              17:    return an identical building entry, else race covering
+  Gang Chen, and Sharad Mehrotra. 2024. Draft &                   ones with exec(a)
+  verify: Lossless large language model acceleration
+  via self-speculative decoding. In Proceedings of
+  the 62nd Annual Meeting of the Association for
+  Computational Linguistics, pages 11263–11282.               A static certificate also covers file reads by a path-
+                                                              prefix check. A derivation can also fold finer partial
+Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue           results into an action’s grain, for decomposable ag-
+   Sun, Jeff Huang, Cody Hao Yu, Shiyi Cao, Christos
+   Kozyrakis, Ion Stoica, Joseph E. Gonzalez, Clark           gregates; in every case cost(π) ≪ cost(exec(a)).
+   Barrett, and Ying Sheng. 2024. SGLang: Efficient           A tool contract is a region system together with
+   execution of structured language model programs. In        a ladder and a cost estimate, a safety class and,
+  Advances in Neural Information Processing Systems,          optionally, the calls an observation of the tool im-
+  volume 37, pages 62557–62583.
+                                                              plies; nothing in a contract refers to a task, so one
+                                                              contract serves every task that uses the tool.
+A    Method Details
+                                                              Proofs. Proposition 1.           A served value is
+Region Systems. Formally, a tool environment
+                                                              π(at , m) with m = fetch(r, s0 ) valid for at and
+is E = (S, A, O, exec) with exec : A × S →
+                                                              κ(at ) ⊑ r certified. Soundness gives π(at , m) ∈
+O × S; we write obs(a, s) and next(a, s) for its
+                                                              {obs(at , s0 ), ⊥}, and a served value is not ⊥. Va-
+two components, and an action is read-only if
+                                                              lidity means that no write since s0 touched ϕ(at ),
+next(a, s) = s for all s. A region system for a
+                                                              so obs(at , s0 ) = obs(at , st ). Proposition 2. The
+tool is a tuple (R, ⊑, κ, ϕ, fetch, π). (R, ⊑) is a
+                                                              spec rung is w0 (â) = κ(â), and it is always afford-
+partial order, the tool’s namespace at every gran-
+                                                              able. If â = at , then κ(at ) ⊑ w0 (â) holds trivially,
+ularity. The key κ : A → R maps an action to
+                                                              so every exact-match hit is also a containment hit;
+the region its result is selected from, the footprint
+                                                              wider rungs can only add hits.
+ϕ : A → 2S is the part of the state the observation
+may depend on, fetch(r, s) materializes region r              The Grid. The offset of 200 tokens is the median
+at state s into a pool entry m, and the derivation            thinking length on BIRD-Bigscale’s training ques-
+π : A × M → O ∪ {⊥} is sound and complete on                  tions. On every benchmark S WAN hides more tool
+containment (definition 1). The key and the foot-             time with its full grid than with the turn-start probe
+print differ in general: a test run’s key is its node         alone or with the grid without it (table 9). For L ≥
+set, but its observation depends on the whole source          400 the probe before the last was forked after more
+tree, since the tests import it. S WAN looks up pool          than a quarter of the thought, and the later specs an
+entries by key and invalidates them by footprint.             early correct spec covers are not fetched again.
+
+                                                         11
+The Width Rule in Detail. Both the probability               tree the agent sees. The report contains canoni-
+that a rung covers the real call and the rung’s fetch        calized per-test outcomes sorted by test id. For a
+cost are non-decreasing in the rung index. A rung            contained test call, the requested outcomes are ex-
+is affordable when ĉ(wi (â)) ≤ B(â) for a budget          tracted from the pooled report. Any edit invalidates
+stated relative to the spec, and the spec w0 is al-          every test entry, since tests may depend on the en-
+ways affordable; a context spec has no deadline,             tire source tree. A rung is affordable if its measured
+so its budget is an absolute cap rather than a mul-          cost is at most max(10 s, 4×) the spec’s own run
+tiple of the spec’s cost. Containment in space is            and at most 300 s; a rung with an unmeasured file
+not enough; a covering entry must also be ready              is unaffordable. On SWE-bench Verified, the agent
+in time, and its fetch must succeed. A whole test            identifies relevant tests or writes its own tests and
+file can take ten times as long as the one test the          decides when to execute them. After a code edit,
+agent asks for, and an edit that breaks an import            the last test command is used as a context spec.
+turns a module-wide test run into a collection error,
+from which only the identical call can be served. If         Trapped Re-Execution for SQL. Each pool en-
+fetching a widened region can lose a call in either          try holds relations inside an in-memory engine that
+way, S WAN also fetches the spec for each com-               attaches only those tables, the real query is rewrit-
+plete prediction on separate workers, so it never            ten onto them, and any reference to an unpooled
+queues behind the widened region; on the same                table fails loudly. Costs are estimated row counts,
+probe S WAN’s dispatches are then a superset of              entries are capped at 2 × 105 rows, and the cap
+S PORK’s. When both fetches cost the same, as                is the budget; the context spec is the schema of
+when a scan’s superset is another scan, the sibling          the question’s database. Results are compared as
+would only compete for the backend, and S WAN                multisets unless the query fixes an order.
+does not fetch it. A still-building entry counts as          Pages. A page entry holds the whole rendered
+covering a prediction only if it will be ready no            page, so it covers every window of its URL. A
+later than a fresh fetch of that prediction. An entry        width cap of five pages beside the spec replaces the
+that ended in an error serves only the identical call        cost estimate, and the context specs are the pages a
+and hands any other call to the next entry. The bud-         search lists and the URLs in the task.
+get bounds contention, a speculative fetch delaying
+the real call on a shared backend, and table 6 counts        B     Experimental Details
+every such event.
+                                                             B.1    Benchmarks
+The Baselines in the Same Terms. Every                       SWE-bench Verified contains 500 instances that
+method runs the loop of algorithm 1 and differs              human annotators verified as well specified; in-
+in where its specs come from, how wide it fetches            stances run, and are scored, in their official images.
+and what it accepts. S PORK probes on its own                BIRD-Bigscale: our subset of 240 training ques-
+schedule, has a one-rung ladder, dispatches the first        tions over the 13 databases whose largest table
+spec whose D2 statistic passes θ and then stops              exceeds three million rows; on the source bench-
+probing, and serves only the identical call of the           mark’s small development databases a query takes
+same turn. Speculative Actions takes its specs from          milliseconds and there is nothing to hide. GAIA-
+the agent’s three candidates, proposed once per turn         Text-103: the 103 text-only validation questions
+from a smaller model’s guess of the last observa-            that deep-research agents commonly report, since
+tion, and also serves only the identical call of that        the remaining questions require file or vision tools.
+turn; SA + S WAN passes the same specs through the           Search results and rendered pages drift between
+width rule and serves by containment. The epochs             repeated requests, which would break both lossless-
+are shared, while the pool that outlives a turn and          ness and lockstep, so we run a frozen web: within
+the dedupe by containment are S WAN’s.                       a task the first real execution of a query or URL
+                                                             is pinned, and every later execution of it is still
+A.1   The Three Contracts
+                                                             made, so its latency is real, but returns the pinned
+Sandboxed Test Runs. A pool entry holds the                  content. All methods within a run observe the same
+report from a test-runner process executed on a              web. The frozen web fixes what a page or a search
+copy-on-write snapshot of the repository inside the          returns but not how long it takes, so all methods
+instance’s image, so a prefetch never changes the            run a GAIA-Text-103 task on one worker within
+
+                                                        12
+one time window.                                                    same logits; probes decode greedily and draw
+                                                                    none.
+Agent Harnesses. We use ReAct-style agent har-
+                                                                3. An empty prefix cache. The engine’s prefix
+nesses (Yao et al., 2023). The agent alternates
+                                                                   cache, which reuses the key-value cache of
+between reasoning, tool calling, and observing tool
+                                                                   shared prompt prefixes (Zheng et al., 2024), is
+results, with benchmark-specific tools. All meth-
+                                                                   emptied before every episode, so the prefixes
+ods share the same harness within each benchmark.
+                                                                   it serves from cache and the ones it recom-
+Licenses and Intended Use. The harness for                         putes, which take different kernel paths, line
+SWE-bench Verified is released under the MIT li-                   up across methods.
+cense; its dataset card states no license of its own,           4. No speculative decoding. With probes in
+and the repositories its tasks come from carry li-                 flight, speculative decoding does not keep the
+censes that permit this use (Jimenez et al., 2024).                main stream identical to serial (section F.3).
+BIRD-Bigscale’s source dataset is released under
+                                                                5. Reproducible tools. A call on the same state
+CC BY-SA 4.0; GAIA-Text-103’s source dataset
+                                                                   returns the same observation: GAIA-Text-103
+card states no license and asks that its validation
+                                                                   runs on the frozen web, SWE-bench Veri-
+and test sets not be reshared in a crawlable form,
+                                                                   fied tests run in the instance’s official image
+and we do not reshare them. The Qwen3 models,
+                                                                   with outcomes reported sorted by test id, and
+vLLM, Playwright and the code of Speculative Ac-
+                                                                   BIRD-Bigscale’s queries are read-only.
+tions are released under Apache 2.0, the code of
+S PORK under the MIT license, and SQLite is in the            We validate lockstep execution by comparing each
+public domain; search results come from the Serper            speculative episode’s transcript with its serial coun-
+API under its terms of service. We use the bench-             terpart byte for byte. All methods therefore pro-
+marks only to evaluate agents, and the models and             duce identical reasoning, tool calls, observations,
+code only for research, as their creators intend. All         and task outcomes, enabling fair call-by-call com-
+three benchmarks are in English, we collect no data           parisons on the same actions and environment
+from people, and the frozen web keeps the pages               states. Task performance is identical across meth-
+and search results retrieved during a task only to            ods and reported once per block in table 4.
+replay them within that task.
+                                                              B.3    Hardware
+B.2   Lockstep                                                Unless otherwise stated, results are reported on an
+Lockstep makes the agent’s main decoding stream               H200 GPU. The exceptions are:
+a function of its transcript alone, so that every
+                                                                 • A100: the probe trajectories in fig. 2;
+method whose served observations equal serial ex-
+                                                                   the cost and liveness measurements in ta-
+ecution writes the serial transcript. It has five com-
+                                                                   ble 6; and the additional GAIA-Text-103 n-
+ponents and one check.
+                                                                   gram speculative-decoding comparison in sec-
+                                                                   tion F.3.
+  1. Batch-invariant kernels. The agent’s engine,
+     and SA’s speculator engine beside it, run                   • A40: the BIRD-Bigscale reasoning-budget
+     vLLM’s batch-invariant mode (He and Think-                    experiment in section 5.
+     ing Machines Lab, 2025), in which matrix
+                                                              Databases and test trees are staged on node-local
+     multiplications, attention and normalizations
+                                                              storage; section B.4 lists compute resources.
+     reduce in an order that does not depend on
+     the batch. Probes and pool requests share the            B.4    Compute and Software
+     engine with the main stream, and without this
+                                                              The project used approximately 3,100 GPU-hours,
+     mode a request in flight beside it changes the
+                                                              including preliminary experiments and develop-
+     main stream’s logits in their last bits and, a
+                                                              ment, on NVIDIA H200 (141 GB), A100 (40 GB)
+     few hundred tokens later, its tokens.
+                                                              and A40 (48 GB) GPUs. The evaluations use
+  2. A seed per turn. Both agents sample at temper-           one GPU per worker, with independent workers
+     ature 0.6, top-p 0.95 and top-k 20 with seed             running in parallel, AMD EPYC or Intel Xeon
+     1234 plus the turn index for every method, so            CPUs, and 24–96 GB of host memory per worker.
+     the sampler draws the same numbers from the              Prefetches run on CPU cores beside the agent;
+
+                                                         13
+each worker runs six probe threads and three pool-            score is identical across methods, since identical
+building threads. All runs use Python 3.12, vLLM              transcripts end in identical answers, and is printed
+0.28.0, PyTorch 2.13.0 with CUDA 13.0 and                     once per block. Thinking lengths below are me-
+Transformers 5.17.0; the tools use SQLite 3.49.1              dians over serial turns that call a slow tool; call
+and Playwright 1.63 with Chromium. The main                   counts are means per serial episode.
+comparison uses Qwen3-8B with 8.2B parameters,
+                                                              SWE-bench Verified. Test execution is 97.4%
+Qwen3-4B with 4.0B, and SA’s speculator Qwen3-
+                                                              of serial tool time. Iterative debugging involves
+1.7B with 2.0B, all in bfloat16. We also evaluate
+                                                              repeated test execution, where previously executed
+Qwen3-32B on GAIA-Text-103 (section F.4).
+                                                              tests provide context specs and wider prefetched
+C     Baselines in Our Setting                                test regions can serve narrower subsequent test
+                                                              calls through containment. S WAN serves 94.9%
+We run S PORK and SA from their authors’ released             of the paired runs, 526 of its 610 serves from con-
+code, in the same agent, engine, tools and lockstep           text pools, 482 of those dispatched in an earlier
+as S WAN. Each keeps its own prompts and accep-               turn. Before a slow call, Qwen3-8B and Qwen3-
+tance rule, S PORK its probe schedule and D2 gate             4B think for 968 and 686 tokens, respectively. The
+(θ = 0.90) and SA its Qwen3-1.7B speculator and               smaller model runs the tests less often, 0.63 times
+three candidates per call, and neither receives any           per episode against 1.32, so tests take 1.94% of
+part of S WAN. We change only what our setting                its episode against 3.26%, and S WAN still serves
+forces:                                                       90.8% of the paired test runs.
+    1. S PORK’s probe may write 512 tokens instead            BIRD-Bigscale. The slowest queries scan tables
+       of 160, since 37% of the probes that predict a         of millions of rows, and the cost gate keeps their
+       SWE-bench Verified test run are longer; D2             entries within the row budget: it narrows the rung
+       still scores the same first fifteen tokens.            on 58% of query dispatches and falls back to the
+    2. All methods accepting by equality treat calls          spec itself on 47%. S WAN serves 97.3% of the
+       differing only in whitespace, default argu-            schema-tool calls, which the context specs antic-
+       ments or test-selection order as equal, extend-        ipate. Qwen3-8B and Qwen3-4B think for 546
+       ing S PORK’s sorting of argument keys.                 and 820 tokens before a slow call and make 1.23
+                                                              and 0.81 slow-tool calls per episode, respectively.
+    3. SA dispatches a candidate proposed during
+                                                              With Qwen3-4B, queries take 6.98% of episode
+       a write once the write has landed; its own
+                                                              time against 5.33%; context specs serve 95.7% of
+       benchmarks have no writes.
+                                                              schema-tool calls.
+    4. S PORK runs without D3, which reuses probe
+       tokens for speculative decoding. Our lock-             GAIA-Text-103. S WAN serves every paired
+       step protocol disables speculative decoding            visit call, whose pages sit in the top results of
+       for all methods to preserve identical serial           the last search, and 63.8% of the 149 search calls,
+       transcripts. This is a shared evaluation con-          which its probes predict verbatim. Qwen3-8B and
+       straint. Enabling speculative decoding can             Qwen3-4B think for 1,201 and 835 tokens before
+       benefit both S PORK and S WAN.                         a slow call and make 1.93 and 0.86 slow-tool calls
+                                                              per episode, respectively. Tools take a larger share
+  SA is slower than serial on SWE-bench Verified              of the smaller model’s episode, 11.21% against
+and BIRD-Bigscale, as its separate small-model                9.53%, and S WAN reaches nearly the same speedup
+speculator and agent-decoded candidates introduce             as with Qwen3-8B: it serves as many calls, 76.4%
+overhead that outweighs the tool latency saved (ta-           against 72.9%, and hides 46.5% of the tool time
+bles 4 and 6).                                                against 67.2%, since a served call still waits for any
+                                                              part of its entry not yet built.
+D     Full Results
+                                                              E   Cost, Liveness and Losslessness
+Table 4 gives both model sizes with their intervals
+and S WAN’s lead in hidden time over each method,             Cost and Liveness. In table 6, dispatches count
+and table 5 applies S WAN’s design to SA’s candi-             pool entries built per agent turn. Probe tokens are
+dates. Speedups are serial over method episode                decoded beside the main stream by the actor, and
+time on whole episodes identical to serial. The task          for SA they are its three candidates; speculator
+
+                                                         14
+               Method      Hit (%)      f (%)      S WAN gain (pp) [95% CI]     Speedup vs. serial [95% CI]
+
+               SWE-bench Verified
+               Qwen3-8B: 643 paired run_tests calls; s = 3.26%, ceiling 1.034×; resolved 12.2%
+               S PORK      60.0        55.2            1.17 [0.98, 1.36]          1.0163 [1.0140, 1.0187]
+               SA          20.5        16.5            2.65 [2.40, 2.92]          0.9823 [0.9789, 0.9854]
+               S WAN       94.9        85.7                    –                  1.0234 [1.0208, 1.0261]
+               Qwen3-4B: 306 paired run_tests calls; s = 1.94%, ceiling 1.020×; resolved 11.8%
+               S PORK      62.1        43.6            0.79 [0.62, 0.99]          1.0069 [1.0051, 1.0088]
+               SA          14.4         7.8            2.08 [1.84, 2.36]          0.9741 [0.9703, 0.9770]
+               S WAN       90.8        65.6                    –                  1.0102 [1.0083, 1.0122]
+               BIRD-Bigscale
+               Qwen3-8B: 294 paired execute_sql calls; s = 5.33%, ceiling 1.056×; accuracy 51.7%
+               S PORK      20.7        10.8           0.91 [0.55, 1.30]          1.0025 [0.9999, 1.0054]
+               SA           3.4         0.9           1.39 [1.05, 1.76]          0.9498 [0.9461, 0.9534]
+               S WAN       64.6        29.5                   –                  1.0100 [1.0058, 1.0146]
+               Qwen3-4B: 195 paired execute_sql calls; s = 6.98%, ceiling 1.075×; accuracy 49.6%
+               S PORK      18.5         7.5           1.11 [0.58, 1.78]          1.0069 [1.0034, 1.0114]
+               SA           7.2         4.3           1.31 [0.77, 1.98]          0.9441 [0.9363, 0.9518]
+               S WAN       56.4        25.2                   –                  1.0178 [1.0099, 1.0276]
+               GAIA-Text-103
+               Qwen3-8B: 50 paired visit and 149 search calls; s = 9.53%, ceiling 1.105×; accuracy 16.5%
+               S PORK       36.2       37.5          2.83 [2.04, 3.69]            1.0100 [0.9509, 1.0552]
+               SA           10.6        9.6          5.49 [4.25, 6.97]            1.0065 [0.9956, 1.0183]
+               S WAN        72.9       67.2                   –                   1.0595 [1.0416, 1.0834]
+               Qwen3-4B: 11 paired visit and 78 search calls; s = 11.21%, ceiling 1.126×; accuracy 6.8%
+               S PORK       28.1       19.5          3.03 [2.13, 4.07]            1.0189 [1.0014, 1.0364]
+               SA           13.5        5.4          4.60 [3.35, 6.02]            1.0002 [0.9865, 1.0146]
+               S WAN        76.4       46.5                   –                   1.0578 [1.0419, 1.0769]
+
+Table 4: Full results with Qwen3-8B and Qwen3-4B; SWAN gain measures the additional tool time hidden over
+each baseline, in percentage points of serial episode time. Higher is better; positive values favor SWAN.
+
+
+      Method        Hit (%) f (%)    ∆ hidden (pts)             it lost is reported here. The header line of each
+      SWE-bench Verified                                        block gives the tool time that an exact cache of
+      SA            20.5      16.5           –                  repeated calls within an episode would have saved
+      SA + S WAN 59.3         52.4   1.38 [1.20, 1.58]          serial, the saving available without speculation.
+      BIRD-Bigscale
+      SA            3.4       0.9            –                  S WAN spends 5.82× the serial test time on pools
+      SA + S WAN 14.7         4.6    0.18 [0.03, 0.40]          on SWE-bench Verified, against 2.35× for S PORK;
+      GAIA-Text-103                                             this work runs on CPU cores beside the agent,
+      SA            10.6      9.6            –
+      SA + S WAN 21.6         19.5   0.94 [0.56, 1.36]          off its critical path, and every end-to-end speedup
+                                                                includes any contention it causes, because wall
+Table 5: S WAN’s width rule and containment applied to          clocks are measured with active pools.
+the candidates of Speculative Actions, with Qwen3-8B.
+∆ is SA + S WAN’s hidden slow-tool time minus SA’s on
+the same paired calls, in points of serial episode time.
+
+                                                                Losslessness. Table 7 audits every pool-served
+tokens are SA’s guesses of observations, decoded                observation by re-executing its call on the same
+by Qwen3-1.7B. Pool cost counts every fetch                     environment state. Losslessness requires agree-
+made for a pool once, in tool time, over the serial             ment on all outputs determined by the call (propo-
+run’s tool time. A losing race is a served call                 sition 1). On SWE-bench Verified, we compare
+that waited longer than a serial execution would                test outcomes and deterministic report content. On
+have, and contention is a real call delayed by a                BIRD-Bigscale, SQL results are compared as mul-
+prefetch on the same backend; both are given as                 tisets unless the query specifies an order, respect-
+a count and the total seconds lost. A served call in            ing SQL semantics for unspecified ordering and
+a losing race has Wc > Tc ; it hides nothing under              LIMIT ties. On GAIA-Text-103, observations are
+eq. (2) (the max clips it to zero), and the time                compared against the task’s pinned web content.
+
+                                                           15
+                        Dispatches Probe tok. Speculator          Pool    Losing races   Contention   GPU-s
+                         per turn   per turn tok. per turn        cost       (n, s)        (n, s)     per ep.
+               SWE-bench Verified; an exact within-episode cache would save 4.21% of serial tool time
+               Serial       0            0             0          0          –              –         668
+               S PORK     1.29         85.0           0        2.35×     0 (0.0 s)    24 (88.6 s)     652
+               SA         2.46         645.4         54.5      4.52×    1 (10.3 s)   34 (585.5 s) 671
+               S WAN      4.44         170.8          0        5.82× 6 (245.2 s)       9 (87.0 s)     652
+               BIRD-Bigscale; an exact within-episode cache would save 2.04% of serial tool time
+               Serial       0            0             0          0          –              –         121
+               S PORK     1.25         39.5           0        1.99×     0 (0.0 s)      0 (0.0 s)     120
+               SA         2.32         484.4         54.5      2.24×     0 (0.0 s)      3 (4.5 s)     129
+               S WAN      2.98          95.4          0        4.36×     2 (6.9 s)      1 (1.1 s)     120
+               GAIA-Text-103; an exact within-episode cache would save 3.02% of serial tool time
+               Serial       0            0             0          0          –              –         213
+               S PORK     0.89           59           0        1.29×     0 (0.0 s)   39 (764.5 s) 211
+               SA         2.67          701           51       4.37×     0 (0.0 s)   60 (383.2 s) 212
+               S WAN      4.51          147           0        9.18×     0 (0.0 s)   32 (175.5 s) 201
+
+                        Table 6: Cost and liveness with Qwen3-8B, measured on an A100.
+
+
+ Method       Served Identical    Differs only in   Lost         F.1     Design Ablations
+                                  output the call
+                                     does not                    Context Specs, Pooling, and Cost Gating. ta-
+                                    determine                    ble 3 isolates the contributions of S WAN’s design
+ SWE-bench Verified                                              choices. On SWE-bench Verified, context specs
+ S PORK       905        904             1           0           anticipate repeated test runs during iterative debug-
+ SA           410        408             2           0
+ SA + S WAN 1,351       1,350            1           0           ging, increasing hidden tool time from 79.8% to
+ S WAN       2,361      2,359            2           0           85.7%. Cross-turn pooling preserves prefetched
+ BIRD-Bigscale                                                   results for later calls, raising hidden share from
+ S PORK       558        558             0           0
+ SA           188        188             0           0
+                                                                 72.5% to 85.7% on SWE-bench Verified and from
+ SA + S WAN 358          357             1           0           60.9% to 64.3% on GAIA-Text-103. Cost gating
+ S WAN        812        809             3           0           raises hidden share from 10.5% to 29.5% on BIRD-
+ GAIA-Text-103                                                   Bigscale while reducing pool work from 21.73×
+ S PORK        72        72              0           0
+ SA            21        21              0           0           to 5.82× serial tool time on SWE-bench Verified.
+ SA + S WAN    43        43              0           0
+ S WAN        145        145             0           0           Containment-Based Serving. We compare
+                                                                 exact-match-only serving with containment-based
+Table 7: Losslessness audit with Qwen3-8B: every                 serving while keeping the candidate stream,
+served observation re-executed on its own state and
+                                                                 probe schedule, and pooling policy fixed. Both
+compared with the one served.
+                                                                 configurations use Qwen3-8B on a single H200
+                                                                 GPU. As shown in table 10, containment improves
+                                                                 the hit rate by 14.0 percentage points and hidden
+F    Additional Analyses                                         tool time by 12.4 percentage points on SWE-bench
+                                                                 Verified.
+
+The Probe Grid. With the turn-start probe as                     Probe Timing. The probe-grid ablation shows
+its only probe, S WAN hides 84.1% of serial test                 the benefit of speculating throughout the reasoning
+time on SWE-bench Verified, since entries built                  process. Compared with turn-start probing alone,
+in earlier turns carry most of its hidden time there             the full grid increases hidden share from 10.4%
+(fig. 5); the later grid points add 1.6 points (table 9).        to 29.5% on BIRD-Bigscale and from 37.5% to
+On GAIA-Text-103 they carry much more, 37.5%                     67.2% on GAIA-Text-103. The turn-start probe
+against 67.2% with the full grid, and on BIRD-                   provides the longest lead time, while subsequent
+Bigscale the full grid nearly triples the hidden share,          probes exploit newly generated reasoning to iden-
+29.5% against 10.4%. Without the turn-start probe                tify calls that earlier probes missed. Together, they
+the grid loses 3.4, 3.8 and 7.0 points on SWE-bench              achieve the highest hidden share across all three
+Verified, BIRD-Bigscale and GAIA-Text-103.                       benchmarks.
+
+                                                            16
+                                                              SWE-bench Verified                                       BIRD-Bigscale                     GAIA-Text-103
+                                                                        Adds (pts)                                            Adds (pts)                      Adds (pts)
+ Variant                                                f (%)           [95% CI]           f (%)                              [95% CI]          f (%)         [95% CI]
+ S WAN                                                   85.7         –                    29.5         –                                        64.3         –
+  − context specs and wider rungs                        77.0 +0.34 [0.21, 0.45]           29.3 +0.01 [−0.07, 0.11]                              63.8 +0.05 [−0.40, 0.44]
+  − context specs                                        79.8 +0.23 [0.11, 0.34]           29.7 −0.01 [−0.02, 0.01]                              62.5 +0.16 [−0.10, 0.48]
+  − cross-turn pools                                     72.5 +0.42 [0.29, 0.54]           29.9 −0.02 [−0.05, 0.03]                              60.9 +0.31 [0.01, 0.66]
+  − cost gate                                            86.8 −0.04 [−0.12, 0.02]          10.5 +0.92 [0.64, 1.23]                                     = S WAN
+
+Table 8: Design ablations of S WAN with Qwen3-8B. Each row removes one design choice: without context specs
+and wider rungs S WAN fetches only the probes’ verbatim specs, without cross-turn pools its entries serve only their
+own turn, and without the cost gate every dispatch fetches the widest rung. Adds is S WAN’s hidden slow-tool time
+minus the variant’s on the same paired calls, in points of serial episode time.
+
+                           1.08                                                                                      1.08
+  End-to-end speedup (×)
+
+
+
+
+                                                                                            End-to-end speedup (×)
+                                             1.07
+                                  1.06
+                           1.06                        1.05                                                          1.06
+
+                           1.04                                                                                      1.04              1.03
+                                                                 1.02                                                                             1.02       1.02
+                           1.02                                                                                      1.02   1.01
+                                                                            1.00
+                           1.00                                                                                      1.00
+                                  Baseline                                                                                  Baseline
+                                                                                                                                                                           0.99
+                           0.98                                                                                      0.98
+                                     1        8      16       32           64                                                  1           8      16       32           64
+                                              Concurrent agents                                                                            Concurrent agents
+
+                     (a) Scaling tool-backend capacity (GAIA-Text-103).                                              (b) Fixed tool-backend capacity (BIRD-Bigscale).
+
+Figure 6: End-to-end speedup of S WAN under two concurrent workload settings: scaling web-backend capacity and
+fixed local compute resources. Both settings use Qwen3-8B on a single H200 GPU with 16 vCPUs. Speedups are
+measured against non-speculative tool execution at the same concurrency level.
+
+
+                                                                  Probes                                                Serving strategy      Hit (%)      Hidden (%)
+  Probe points                                      Hit (%) f (%) per turn
+                                                                                                                        Exact matching          73.4          64.6
+  SWE-bench Verified                                                                                                    Containment             87.4          77.0
+  S WAN’s full grid                                   94.9      85.7      3.86
+  Turn-start probe only                               91.9      84.1      1.00
+                                                                                          Table 10: Independent contribution of containment-
+  Grid without the                                    89.1      82.3      2.86
+  turn-start probe                                                                        based serving on SWE-bench Verified with Qwen3-
+  BIRD-Bigscale                                                                           8B. Both configurations use the same candidate stream,
+  S WAN’s full grid                                   64.6      29.5      2.77            probe schedule, and pooling policy.
+  Turn-start probe only                               27.8      10.4      1.00
+  Grid without the                                    61.9      25.7      1.77
+  turn-start probe                                                                        and GAIA-Text-103, respectively. We shorten the
+  GAIA-Text-103                                                                           recorded decoding durations in each benchmark’s
+  S WAN’s full grid                                   72.9      67.2      4.05
+  Turn-start probe only                               34.2      37.5      1.00            serial and S WAN runs by its measured factor, keep-
+  Grid without the                                    68.8      60.2      3.05            ing transcripts and tool execution durations fixed,
+  turn-start probe
+                                                                                          and recompute pool readiness, tool waits and end-
+Table 9: The probe grid with Qwen3-8B. All rows keep
+                                                                                          to-end speedup. These projections in fig. 4 give
+context specs, widening and the cross-turn pool, differ-                                  serial tool shares of 4.28%, 5.67% and 11.73%
+ing only in probe timing; the two sub-grid rows are re-                                   and S WAN speedups of 1.0323×, 1.0106× and
+computed exactly from the logged probes, since probes                                     1.0746× on SWE-bench Verified, BIRD-Bigscale
+never change the lockstep transcript.                                                     and GAIA-Text-103, respectively. The correspond-
+                                                                                          ing 95% intervals are [1.0288, 1.0358], [1.0063,
+                                                                                          1.0152] and [1.0523, 1.1042].
+F.2                         Speculative-Decoding Projections
+On H200, we measure n-gram decoding speedups                                              F.3                         Speculative Decoding in Lockstep
+of 1.33×, 1.07× and 1.26× for Qwen3-8B at                                                 We evaluate S WAN with n-gram speculative decod-
+T = 0.6 on SWE-bench Verified, BIRD-Bigscale                                              ing on GAIA-Text-103 using Qwen3-8B (20 draft
+
+                                                                                     17
+tokens, matches of 2–20 tokens). On the 92% of                the benefits of speculation diminish as shared re-
+tasks with identical trajectories, decoding is 1.72×          sources approach saturation.
+faster [1.66, 1.79], raising the serial tool share               On BIRD-Bigscale, even at 64 concurrent agents,
+from 9.77% to 15.91%. S WAN hides 59.0% of                    average CPU utilization increases from approxi-
+tool time and achieves a 1.091× speedup [1.056,               mately 3 cores for serial tool execution to 8 cores
+1.136], compared with 65.4% and 1.065× [1.045,                for S WAN, within the 16 available vCPUs and with-
+1.089] without speculative decoding.                          out noticeable degradation in SQL execution la-
+   We disable speculative decoding in the main                tency. Despite the additional speculative queries,
+experiments, given 8% of trajectory inconsistency.            the local tool backend does not become saturated.
+This is an evaluation constraint rather than a com-              On GAIA-Text-103, high concurrency intro-
+patibility limitation. Lossless speculative decoding          duces both GPU contention and web-backend queu-
+preserves the target model’s sampling distribution,           ing. Adapting speculation budgets to runtime re-
+while S WAN preserves serial-equivalent tool                  source availability is a direction for future work.
+observations.
+F.4   Qwen3-32B on GAIA-Text-103
+With Qwen3-32B, S WAN hides 88.9% of tool time,
+against 65.4% for S PORK and 12.7% for Specu-
+lative Actions, and leads on hit rate, speedup and
+saving (table 11).
+
+                                     Speedup Saving
+ Method              Hit   Hidden      (×)    (%)
+ Serial              tool share 1.42% ceiling 1.0144×
+ S PORK              46.1      65.4    1.007      57
+ Speculative Actions 10.8      12.7    0.997      <0
+ S WAN (ours)        81.7      88.9    1.011      79
+
+Table 11: Qwen3-32B on GAIA-Text-103, in the format
+of table 2: every method is measured against serial in
+lockstep on an H200.
+
+
+F.5   Performance under Concurrent
+      Workloads
+We evaluate S WAN under two concurrent work-
+load settings with different tool-backend resource
+scaling policies. GAIA-Text-103 represents a set-
+ting where the number of web-backend slots scales
+with agent concurrency, while BIRD-Bigscale rep-
+resents a setting where speculative and actual tool
+calls compete for fixed local CPU and memory re-
+sources. In both settings, concurrent agents share
+a single inference engine running Qwen3-8B on
+an H200 GPU with 16 vCPUs. Speedups are mea-
+sured against non-speculative tool execution at the
+same concurrency level.
+   As shown in fig. 6, S WAN achieves greater
+speedups under moderate concurrency, suggesting
+that batching can better amortize speculation over-
+head. S WAN remains beneficial through 32 con-
+current agents on both benchmarks and approaches
+break-even at 64. This trend resembles that of spec-
+ulative decoding under continuous batching, where
+
+                                                         18
+

@@ -1,0 +1,626 @@
+URL: https://arxiv.org/pdf/2608.00881
+Scaricata: 2026-12-14 12:21 UTC
+HTTP: 200 application/pdf 
+---
+                                                                    AOSpec: Action and Observation Co-Speculation
+                                                                           for Low-Latency Agent Serving
+
+                                                                    Hao (Mark) Chen, Jinnan Guo, Wayne Luk, Hongxiang Fan
+                                                                                               Imperial College London, UK
+
+
+
+
+                                                                    Abstract                                   loop: (i) action speculation predicts and launches future tool
+                                          Large language model agents increasingly act through state-          calls (Ye et al. 2025; Sui et al. 2026; Nichols et al. 2025; Song
+                                          ful tools, yet model generation and environment execution            2026; Bai et al. 2026), whereas (ii) observation speculation
+                                          remain serialized at every step. As decoding accelerates, tool       continues generation from provisional observations verified
+                                          execution becomes a growing bottleneck. Existing action- or          asynchronously (Saberi, Rezaei, and Feizi 2026).
+                                          observation-only speculation leaves much of this latency ex-            However, existing speculation methods fall short on het-
+arXiv:2608.00881v1 [cs.LG] 1 Aug 2026
+
+
+
+
+                                          posed: value is concentrated in a few slow calls, some out-          erogeneous stateful tool workloads, exposing three barriers to
+                                          comes emerge only through execution, and longer lookahead            effective speculation. (1) Latency concentration: a few slow
+                                          typically requires an increasingly unlikely chain of action          calls dominate tool time, decoupling hit rate from latency
+                                          predictions. We present AOSpec, a lossless framework that            savings (Section 3.1). (2) Environment dependence: some
+                                          co-speculates actions and observations across the full agent–
+                                                                                                               environment-dependent observations emerge only through
+                                          environment loop. Expected Value Decoding (EVD) directs
+                                          observation speculation toward outcomes with the greatest            execution, making observation prediction alone insufficient
+                                          expected latency benefit, optimizing expected time hidden            and requiring sandboxed action speculation (Section 3.2). (3)
+                                          rather than hit rate. For outcomes only execution can re-            Lookahead tradeoff: launching speculative actions earlier
+                                          veal, AOSpec launches latency-critical target actions in iso-        increases their overlap with model generation, but lossless
+                                          lated forks that contain their effects, while Joint Action–State     generation requires the intervening action chain to match;
+                                          Verification (JASV) verifies both the action and its origin          compounding errors collapse accuracy and erase the po-
+                                          state against committed execution before reuse. JASV recasts         tential speedup (Section 3.3). Together, these findings de-
+                                          long-horizon action dependency from full-chain prediction            mand a new approach to speculation across the full agent–
+                                          into target action–state verification, breaking the lookahead–       environment loop.
+                                          accuracy tradeoff and unlocking long-range overlap without
+                                                                                                                  We present AOSpec, a lossless framework that jointly
+                                          sacrificing serial semantics. Across Terminal-Bench serving
+                                          settings spanning four harnesses, five actor models, and five        speculates actions and observations across the disaggregated
+                                          serving speeds, AOSpec outperforms every practical baseline,         agent loop (Section 4). To address latency concentration,
+                                          reducing mean end-to-end latency by 11.8–32.5% and p99 la-           Expected Value Decoding (EVD) generates observation can-
+                                          tency by up to 42.8%. Its gains increase as decoding acceler-        didates by combining their probability and estimated tool
+                                          ates, and its observation model transfers from Terminal-Bench        time, directly optimizing expected time hidden rather than
+                                          to SWE-bench Verified without retraining.                            hit rate. For observations only execution can reveal, AOSpec
+                                                                                                               launches latency-critical target actions in isolated forks that
+                                                             1     Introduction                                contain their effects (Tencent Cloud 2026; Dong et al. 2026).
+                                        Modern large language model (LLM)-based agents interact                To break the lookahead–accuracy tradeoff, Joint Action–State
+                                        with external environments through iterative cycles of rea-            Verification (JASV) recasts long-horizon action dependency
+                                        soning, action, and observation (Yao et al. 2022). They in-            from full-chain prediction into target action–state verifica-
+                                        creasingly rely on stateful tools that inspect or modify evolv-        tion: a fork is verified and selected only when its predicted
+                                        ing runtime environments, extending beyond simple informa-             action and origin state match the emitted action and commit-
+                                        tion retrieval. Frameworks such as Claude Code and Open-               ted state. This unlocks long-range overlap without predicting
+                                        Claw decouple model serving from the tool-execution en-                intervening actions, while exact verification preserves serial
+                                        vironment (Anthropic 2026; OpenClaw Foundation 2026),                  semantics and lossless. Together, these mechanisms yield
+                                        forming what we term a disaggregated agent loop. Because               11.8–32.5% end-to-end latency savings, with gains increas-
+                                        the standard loop serializes model generation and tool execu-          ing as decoding accelerates as shown in Figure 1.
+                                        tion, tools account for a growing share of end-to-end latency             We make three contributions:
+                                        as decoding accelerates (Tile-AI 2026; Artificial Analysis               • We characterize and quantify the latency concentration,
+                                        2026a,b; Groq 2024; Cerebras Systems 2025).                                information boundary, and lookahead tension that limit
+                                           Speculation can break this serialization by starting likely             speculation over stateful tools.
+                                        future work early. Existing systems target one side of the               • We introduce AOSpec, combining EVD for latency-
+End-to-end saved (%)             AOSpec                                         32.5      3.1   Latency Concentration Decouples Hits from
+                                                                AOSpec
+                       30        Spec. Obs.                     SpecHop
+                                 Spec. Act. w/ lookahead                                        Savings
+                                 Spec. Act.
+                                                                                          As shown in Figure 2(a), tool time of computer-using agents
+                       20                                              17.0
+                                                                                          is highly concentrated: the 17% of calls lasting at least one
+                                                              11.8                 12.2
+                                                                                          second account for 97% of total tool time. Figure 2(b) shows
+                       10                                                 6.3
+                                                                 4.3                      the same mismatch at the step level: execution spans both
+                                                                                          model-bound and tool-bound regimes, so equal hit counts
+                        0
+                            20      15       10     5   1       20      10        1
+                                                                                          need not hide equal amounts of time. A predictor correct
+                                             Actor TPOT (ms/token) → faster
+                                                                                          only on these long-running calls would hide 97% of tool
+                                                                                          time by achieving only 17% hit rate. Conversely, a predictor
+Figure 1: End-to-end latency savings under trace replay, aver-                            correct on all remaining calls would achieve an 83% hit
+aged over nine (harness, model) configurations on Terminal                                rate but hide only 3%. Thus, hit rate alone poorly reflects
+Bench. Left: ceiling gaps among the Spec. Act, Spec. Act w/                               speculative latency savings.
+lookahead, Spec. Obs, and AOSpec. Right: AOSpec versus                                      ⋆ Insight 1: Speculation value is concentrated: predicting a
+SpecHop at 20/10/1 ms per token.                                                            few slow calls can hide nearly all tool time.
+
+
+           aware observation drafting, isolated action execution for                      3.2   Environment Dependence Limits Observation
+           environment-dependent observations, and JASV for loss-                               Prediction
+           less long-range lookahead without full-chain prediction.                       Observation speculation is limited by the information avail-
+         • Across 4 different harnesses and 5 models on Terminal-                         able in the actor’s context. Figure 2(c) contrasts a predictable
+           Bench, AOSpec achieves 11.8–32.5% end-to-end latency                           file-comparison result with training metrics revealed only
+           savings, reduces p99 latency by up to 42.8% and outper-                        through execution. More broadly, many latency-critical ob-
+           forms practical baselines.                                                     servations depend on hidden environment state, such as files,
+                                                                                          running processes, or available resources, and therefore can-
+                                             2        Related Work                        not be predicted reliably from the actor’s context alone.
+                                                                                             For observations beyond this information boundary, exe-
+Speculative execution for LLM agents. Speculative de-                                     cuting a predicted action early can supply the missing re-
+coding accelerates generation through draft-and-verify exe-                               sult, but only conditionally. Since a mispredicted action may
+cution (Cai et al. 2024; Li et al. 2026; Chen et al. 2024). Agent                         corrupt the environment, speculative execution can safely
+systems extend this principle by pre-executing predicted ac-                              complement observation prediction only when contained in
+tions or tool calls (Ye et al. 2025; Song 2026; Nichols et al.                            a sandbox that supports snapshotting and forking.
+2025; Bai et al. 2026; Zhong et al. 2026; Sui et al. 2026), or
+by continuing from provisional observations (Saberi, Rezaei,                                ⋆ Insight 2: Environment-dependent outcomes demand ex-
+and Feizi 2026; Cao et al. 2026). Unlike prior approaches,                                  ecution, not prediction: sandboxed action speculation reveals
+AOSpec jointly optimizes both forms in a lossless frame-                                    them early without risking committed state.
+work designed for stateful runtime tools with highly skewed
+latency, environment-dependent outputs, and side effects.                                 3.3   Longer Lookahead Creates Runway but
+Agent sandboxes. Agent sandboxes such as CubeSandbox                                            Collapses Prediction Accuracy
+and DeltaBox isolate and revert file and process effects, en-                             A speculative action launched when its issuing decode be-
+abling speculation over side-effecting tools (Tencent Cloud                               gins can hide at most min(Di , Ti ). As decoding accelerates,
+2026; Dong et al. 2026). AOSpec uses these primitives to                                  this runway shrinks: Figure 2(d) shows that the one-step over-
+implement its isolation contract, while effects that cannot be                            lap ceiling falls from 43.3% to 25.7% as per-token latency
+isolated remain ineligible.                                                               decreases from 20 ms to 1 ms.
+                                                                                              Looking farther ahead restores the lost runway: at 1 ms,
+                                                  3    Motivation                         increasing the horizon from one to five steps raises the ide-
+We model a disaggregated agent as an actor and an environ-                                alized ceiling from 25.7% to 65.2%. However, prior multi-
+ment runtime. At step i, the actor takes Di time to generate                              step approaches require the entire predicted action chain to
+action ai , and the runtime takes Ti time toP  execute it and re-                         match (Sui et al. 2026; Song 2026; Ye et al. 2025), causing
+turn observation oi , yielding serial latency i (Di +Ti ). Ob-                            accuracy to collapse multiplicatively from 20.9% at one step
+servation speculation drafts ôi so the actor can advance while                           to 2.4% at three and 1.2% at five. The speculative timing that
+ai executes. Action speculation drafts and begins executing                               offers the most runway is therefore the least likely to realize
+âi before ai is emitted. By profiling 1,921 training-set trajec-                         it.
+tories across nine Terminal Bench harness–model configura-                                  ⋆ Insight 3: Farther lookahead creates runway, but multi-
+tions (Merrill et al. 2026), we identify three fundamental                                  plicative chain errors erase the overlap it is meant to unlock.
+challenges: latency concentration, environment-dependent
+observations, and the tension between longer overlap and                                    Together, these findings identify three barriers to useful
+compounding chain-prediction error.                                                       speculation and motivate the design of AOSpec.
+Cum. tool time (%)                                                                      TOOL                                     Environment-Independent           Environment-Dependent                           100
+
+
+
+
+                                                                                                                                                                                                  Max hidden (%)
+                     100                                                                                           M
+                                                                                                                T LL                                                                                                        20 ms   5 ms   1 ms
+
+
+
+
+                                                                Tool time (s)
+                                                                                 102                        =
+
+
+
+
+                                                                                                                                                                                                                                                       Hit rate (%)
+                                                                                                         ol
+                                                                                                                                 Bash command                     Bash command                                                                    20
+                                     17% calls                                                       T to                                                                                                                       20.9%
+                                     → 97% time                                  101                                             $ cmp /input.csv /expected.csv   $ python run_training.py
+
+                     50                                                                                                          Observation                      Observation
+                                                                                                                                                                                                                   50
+                                                                                 100                                                                                                                                                              10
+                                                                                                                                 <exit_code>0</exit_code>         <exit_code>0</exit_code>
+                                                                                                                                                                                                                                    2.4%   1.2%
+                                                                                10−1                                             <stdout></stdout>                <stdout>
+                                                                                                                MODEL                                             (steps, train_loss, val_loss)
+                                                                                                                                                                                                                    0                             0
+                      0                                                                                                                                           (65000, 0.5476, 0.5476)
+                           0             50               100                            100         101                102               Predictable             </stdout>                                                 1        3      5
+                                                                                              LLM time (s)                                                               Unpredictable                                      Horizon (steps)
+                               Calls, longest first (%)
+
+                           (a) Concentration                                      (b) Latency scatter                                       (c) Qualitative examples                                                     (d) Overlap ceiling
+
+Figure 2: Motivating measurements from Terminal Bench. (a) A small fraction of long calls accounts for almost all tool time. (b)
+Per-step latency spans both model-bound and tool-bound regimes. (c) Qualitative examples of costly environment-dependent
+observations. (d) Longer lookahead raises the oracle overlap ceiling, but empirical exact-chain hit rate collapses.
+
+                       actor genera*on                                           target action execution                                        ✓/✗ verified
+                       actor generation from speculative observation ô                                                                                  forked execu*on from specula1ve ac1on â
+                                                                                                                                                                    actor idle                                                             !me
+                     Actor                 r₁ · reason                                          r₂                                        r₃                                                                        final
+                                              env idle                           a₁                                         a₂                                      a₃ · install                                   C1 · latency concentrated
+                      Env                                                                                                                                                                                               in a few tool calls
+                                                                (a) Serial baseline — a₁, a₂ read-only; install a₃ dominates tool time (C1)
+
+                     Actor                 r₁ · reason                                 r₂ ← ô₁✓                        r₃✓             ✗          ô₃ ✗ — redo a>er a₃ ﬁnal                                   saved
+
+                                                                                 a₁                                    a₂                           a₃ · install                                                                C2 · outcome only
+                      Env                                                                                                                                                                                                            in the env
+                                                                (b) Observa-on specula-on — install outcome is env-dependent (C2)
+
+                     Actor                 r₁ · reason                                  r₂            C3 · chain
+                                                                                                                                 r₃            C3 · min(D₃,T₃) hidden                  ﬁnal                saved
+                                                                                                       breaks
+
+                      Env                 â₁✓ ✓ cheap (C1)                             â₂ ✗                     a₂                               â₃ ✓ · install
+
+                                                                 (c) Ac-on specula-on — wrong â₂ breaks the chain; short runway (C3)
+
+                     Actor                 r₁ · reason                                 r₂ ← ô₁✓                        r₃✓        final                              time saved
+                                                                                                                                                        EVD — high-value drafts (C1 ✓)
+                                                                   a₁                                                  a₂                               act + obs — two-level speculation (C2 ✓)
+                      Env
+                                               â₃ install · isolated fork                                                             JASV ✓            JASV — env equivalent ⇒ reuse (C3 ✓)
+                                                                                  (d) AOSpec (ours) — EVD + (act/obs) + JASV ⇒ C1 · C2 · C3 ✓
+
+
+Figure 3: Overview of AOSpec on a representative agentic trajectory. (a) Serial execution exposes tool latency. (b) Observation
+only speculation advances predictable outputs but cannot infer environment dependent results. (c) Action only speculation offers
+little same step overlap and fragile exact chain lookahead. (d) AOSpec drafts observation with EVD and combines them with
+isolated target action lookahead, verifying action forks with JASV.
+
+
+                                               4    Methodology                                                                                action and the original environment matches the commit-
+                                                                                                                                               ted environment; otherwise, a executes from the committed
+4.1                        Algorithm Overview
+                                                                                                                                               environment.
+AOSpec addresses the three requirements identified in Sec-
+tion 3: prioritize latency over hit rate, combine predicted and
+environment-produced observations, and extend action over-
+lap without predicting an entire future trajectory. Figure 3                                                                                      A completed action supplies its actual observation imme-
+illustrates how AOSpec resolves the identified challenges.                                                                                     diately. While execution remains pending, Expected Value
+   At each verified observation boundary, the actor begins                                                                                     Decoding (EVD) drafts candidate observations, each of
+generating next action while speculative actions are launched                                                                                  which may start a provisional actor continuation. When the
+in isolated sandbox forks. Speculative candidates may target                                                                                   actual observation returns, only the continuation whose draft
+the current or a later window. When the actor emits the tar-                                                                                   is identical to the actual observation is kept. The resulting
+get action a, Joint Action–State Verification (JASV) selects                                                                                   environment is then committed, and invalid forks are pruned.
+a fork only if both the speculative action matches the target                                                                                  Algorithm 1 summarizes the control flow of AOSpec.
+Algorithm 1 AOSpec: Action–Observation Co-Speculation                 where K measures outcome similarity. Candidates are
+ 1: H, S ← verified history and committed environment                 ranked by
+ 2: B ← StartActor(H)                                                            Vo (c) = pθ (c | Ht , at ) Tb(c),    (3)
+ 3: F ← LaunchActions(H, S)
+ 4: while true do
+                                                                      a proxy for expected tool time hidden. The highest-scoring
+ 5:   x ← FinishActor(B)                                              candidates are drafted subject to the branch budget. K may
+ 6:   if x is a terminal response then                                compare discrete outcome forms or learned representations;
+ 7:      return x                                                     it affects ranking but not verification.
+ 8:   end if                                                             Observation decoding races action execution. Unfinished
+ 9:   a←x                                                             drafts are cancelled if execution finishes first; a draft that fin-
+10:   f ← a fork in F satisfying VerifyAction(f, a, S), if one        ishes first starts provisional target-model generation for step
+      exists                                                          t + 1. EVD selects what to draft, while the race determines
+11:   if no such f exists then                                        the realized saving.
+12:      f ← Execute(S, a)
+13:   end if                                                          Observation Verification When execution returns ot ,
+14:   P←∅                                                             AOSpec retains only a continuation whose predicted ob-
+15:   if f has not finished then                                      servation is byte-identical to ot . Mismatching continuations
+16:      Start PredictObservations(H, a)                              and their descendants are discarded; if none matches, gener-
+17:      for each candidate ô that finishes before f do              ation restarts from ot . Canonicalizing inconsequential fields
+18:          P[ô] ← StartActor(H ◦ (a, ô))
+19:      end for
+                                                                      such as process UUIDs could improve acceptance without
+20:   end if                                                          changing application-level semantics.
+21:   (o, S + ) ← Wait(f )
+22:   if o ∈ dom(P) then                                              4.3   Speculative Action
+23:      B ′ ← P[o]                                                   Observation prediction cannot recover outcomes determined
+24:   else                                                            by the execution environment (Section 3.2). Speculative ac-
+25:      B ′ ← StartActor(H ◦ (a, o))                                 tion instead executes speculative, latency-critical actions in
+26:   end if
+                                                                      isolated forks, obtaining their actual observations while con-
+27:   Cancel unfinished drafts and discard all provisional branches
+      except B ′                                                      taining their effects. JASV verifies each speculative action
+28:   H ← H ◦ (a, o); S ← Commit(S + )                                and its original environment before reuse.
+29:   F ← PruneInvalid(F \{f }, S)∪LaunchActions(H, S)                Joint Action–State Verification Each fork f records its
+30:   B ← B′
+                                                                      speculative action âf and the version ν(Sf ) of its original
+31: end while
+                                                                      environment. When the actor emits the target ai from the
+                                                                      committed environment Si , JASV accepts the fork only if
+                                                                      both actions and pre-execution environments match:
+4.2   Speculative Observation
+While action execution remains pending, observation specu-              ValidAct(f, ai , Si ) = [âf = ai ] ∧ [ν(Sf ) = ν(Si )]. (4)
+lation advances actor generation. Because a small fraction of
+                                                                      Action equality covers the tool and its arguments. A valid
+calls contains most tool time (Section 3.1), it targets expected
+                                                                      fork executed the same action from the same environment,
+time hidden rather than hit rate.
+                                                                      so its observation and effects can be reused; otherwise, it is
+Optional Observation-Model Fine-Tuning Observation-                   discarded and ai executes from Si .
+model training could improve accuracy at smaller model                   JASV replaces explicit dependency analysis by discarding
+sizes and candidate widths, reducing the compute required             outstanding speculative forks upon commit. By performing
+for drafting. Given verified history Ht , action at , and obser-      speculative execution within the isolated fork, AOSpec’s ex-
+vation ot , we fine-tune a small model by minimizing                  ecution is semantically identical to the serial execution, mak-
+                            X                                         ing it a lossless speculation. In Algorithm 1, PruneInvalid
+         Lobs (θ) = −              log pθ (o | Ht , at ).    (1)      removes stale forks after each commit, and VerifyAction
+                        (Ht ,at ,ot )∈D                               checks the action and version before reuse.
+We oversample costly windows to retain rare, latency-critical         State-Verified Action Lookahead Longer lookahead in-
+outcomes. Execution traces provide supervision directly,              creases overlap, but conventionally requires a longer chain of
+without manual labels or observation classes.                         correct predictions, whose acceptance probability decreases
+                                                                      multiplicatively with the lookahead depth (Section 3.3).
+Expected Value Decoding EVD separates observation
+                                                                      JASV instead predicts only the latency-critical target action
+probability from tool time. Given (Ht , at ), it constructs a
+                                                                      and later verifies its launch environment.
+candidate set C(Ht , at ) using one or more proposal mech-
+                                                                         If an action issued at step i is launched at boundary j, its
+anisms and estimates each candidate’s associated tool time
+                                                                      available runway is
+from historical executions {(oj , Tj )}:
+                           P                                                                      i            i−1
+                              j K(c, oj ) Tj
+                                                                                                  X            X
+                  Tb(c) = P                  ,            (2)                            Rj,i =         Dk +         Tk ,            (5)
+                                j K(c, oj )                                                       k=j          k=j
+allowing it to hide up to min(Ti , Rj,i ) of its execution time.    Table 1: End-to-end latency distribution (seconds) per trial
+   A candidate may launch at any verified boundary and re-          at 10 ms actor TPOT.
+mains valid across intervening calls that leave the managed
+environment unchanged. Thus, these calls need not be pre-           Method                   p10 p30 p50       p90    p95   p99
+dicted, although forecasting a more distant target may remain       Serial                    56   129   229 1038 1842 7780
+harder. Calls apparent from task context may also launch be-        Spec-Actions              56   129   226 1036 1812 7765
+fore the first actor step, similar to prefetching before task       SpecHop-cache             55   129   223 1003 1624 5052
+execution.                                                          SpecHop-LLM               55   128   223 1008 1779 7449
+Runtime Support The sandboxed runtime provides snap-                Oracle-action             53   124   220 971 1669 7750
+shot, fork, execute, commit, and discard operations. Our im-        AOSpec                    49   114   204 929 1285 4449
+plementation assigns each sandbox’s copy-on-write (CoW)             AOSpec reduction (%) 12.1 11.1 10.7 10.5 30.3 42.8
+filesystem image an immutable version, which is uniquely
+identified by its root hash. Forks record their origin version,
+and commit the verified speculative path, reducing JASV
+to a version comparison rather than a recursive scan. Non-          Hardware. Drafter generation runs on 2 NVIDIA H200
+filesystem inputs and effects are excluded. Our implementa-         GPUs. Tool calls are run on a Microsoft Azure Stan-
+tion adopts a CoW agent runtime from concurrent work un-            dard_D4s_v5 VM. The VM has four vCPUs and 16 GiB
+der anonymous review; we will add its public citation when          of memory with an Intel Xeon Platinum 8370C (Ice Lake)
+available.                                                          processor at 2.80 GHz. Storage consists of a 64 GB Premium
+                                                                    SSD OS disk and a 256 GB P15 Premium SSD data disk.
+                     5    Experiments                               Implementation. The observation drafter is Qwen3-0.6B,
+5.1    Experimental Setup                                           fine-tuned for each harness. The action drafter is Qwen3.6-
+Benchmarks and metrics. We evaluate AOSpec through                  35B-A3B-FP8 without additional training. vLLM (Kwon
+trace replay on Terminal-Bench 2.0 (Merrill et al. 2026) and        et al. 2023) is used as the serving backend for drafting. Un-
+SWE-bench Verified (Jimenez et al. 2024), spanning four             less stated otherwise, AOSpec uses five observation branches
+agent harnesses—mini-swe-agent (MSA) (Yang et al. 2024),            and eight action forks.
+OpenHands (Wang et al. 2025), Gemini CLI (Google 2025),
+and Judy1 —and five actor models and nine harness–model             5.2   End-to-End Performance and Tail Latency
+configurations on Terminal-Bench 2.0, plus MSA on SWE-              Comparison with baselines. As shown in Figure 4,
+bench Verified with traces from the official “Bash Only”            AOSpec outperforms every practical baseline across all
+leaderboard. We split Terminal-Bench tasks into disjoint            45 configuration and TPOT combinations. Its mean saving
+training and test sets, ensuring that every task category is        across equally weighted configurations rises from 11.8% at
+represented in the test set. Predictors use only training tasks.    20 ms TPOT to 32.5% at 1 ms, compared with 4.3% and
+Because the actors are accessed through APIs as black boxes         12.2% for the strongest baseline. Spec-Actions provides neg-
+and all optimizations operate within the harness, live schedul-     ligible savings in most settings because long tool executions
+ing could cause methods to follow different trajectories. We        overlap only with much shorter actor decodes. SpecHop-
+therefore follow the community convention to replay all             cache performs well when observations recur, particularly
+methods on identical actor trajectories (Xia et al. 2026), en-      with Gemini 2.5 Pro under MSA and OpenHands and in the
+abling reproducible comparisons across serving regimes. We          Judy configurations, but offers little benefit for Gemini CLI
+compute actor latency from recorded output token counts and         and most GPT-5 mini settings, where costly outputs are less
+sweep TPOT over {20, 15, 10, 5, 1} ms/token, spanning con-          reusable. In contrast, AOSpec remains effective across all
+ventional to low-latency serving regimes (Artificial Analysis       configurations. It also exceeds the one step action oracle in
+2026a,b; Groq 2024; Cerebras Systems 2025). We primar-              41 of 45 settings because observation speculation and cross
+ily report total latency reduction relative to serial execution,    step action lookahead extend beyond the one step action only
+alongside tool time hidden and exact prediction rate.               ceiling. Its advantage grows as faster decoding exposes more
+                                                                    tool time while reducing same step overlap.
+Baselines. We compare against Speculative Actions (Spec-
+Actions), which uses Qwen3.6-35B-A3B-FP8 (Qwen Team                 Tail latency. Table 1 reports trial-level latency at the rep-
+2026) to predict and launch the next action (Ye et al.              resentative 10 ms TPOT. AOSpec achieves the lowest latency
+2025), and two Speculative Observation baselines, the Spe-          at every reported quantile. It reduces median and p90 latency
+cHop variants (Saberi, Rezaei, and Feizi 2026): SpecHop-            by 10.7% and 10.5%, while the reductions grow to 30.3% at
+cache reuses prior observations, while SpecHop-LLM uses             p95 and 42.8% at p99. The larger tail gains agree with the
+Qwen3.6-35B-A3B-FP8 to draft observations. Oracle-action            latency concentration identified in Section 3.1.
+receives the correct next action from the trace and defines
+the one-step action speculation ceiling. Serial execution is        5.3   Generalization to an Unseen Benchmark
+the vanilla baseline.                                               Figure 5 evaluates SWE-bench using the observation model
+   1                                                                trained only on Terminal-Bench traces. At 1 ms TPOT,
+     Judy is an anonymous submission listed on the Terminal-Bench
+2.0 leaderboard.                                                    AOSpec achieves 18.9% latency savings, compared with
+                                                                       Oracle-action                           Spec. Actions         SpecHop-cache       SpecHop-LLM        AOSpec (Ours)
+
+                                                   MSA × Sonnet 4.5                                                           MSA × Gemini 2.5 Pro                              MSA × GPT-5 mini
+                                    40                                                                          80                                               20
+
+
+                                    20                                                                          40                                               10
+End-to-end latency saved (%)
+
+
+
+
+                                     0                                                                           0                                                0
+                                              OpenHands × Sonnet 4.5                                                  OpenHands × Gemini 2.5 Pro                             OpenHands × GPT-5 mini
+                                    20                                                                          60                                               30
+
+
+                                    10                                                                          30                                               15
+
+
+                                     0                                                                           0                                                0
+                                          Gemini CLI × Gemini 2.5 Pro                                                           Judy × Opus 4.6                               Judy × Gemini 3.1 Pro
+                                    30
+                                                                                                                20                                               20
+                                    15
+                                                                                                                10                                               10
+
+                                     0                                                                           0                                                0
+                                         20        15          10                           5         1              20         15        10         5      1          20        15         10   5    1
+                                                                                                               Actor TPOT (ms/token) ⟶ faster serving
+
+Figure 4: End-to-end latency savings across nine Terminal-Bench harness and actor configurations and five actor TPOTs. Solid
+curves invoke an LLM for speculation; dashed curves do not.
+
+
+                                               Spec. Actions    SpecHop-cache                             AOSpec                         Similarity function. Figure 6(d) compares two implemen-
+                                     (a) E2E saved                                               (b) Tool time                           tations of K: Pattern-EVD groups observations matched
+                                                                    Hidden tool time (s)
+
+
+
+
+                               20                                                          900
+                                                                                                                                         by the same mined regular expression pattern, whereas
+E2E saved (%)
+
+
+
+
+                                                                                                                                         Embedding-EVD groups observations that are nearby in a
+                                                                                           600
+                                                                                                                                         learned representation space. Pattern-EVD hides 40.9 ver-
+                               10
+                                                                                           300
+                                                                                                                                         sus 22.3 seconds per trial on MSA × Sonnet 4.5 and 80.1
+                                                                                                                                         versus 61.2 seconds on Judy × Opus 4.6. We therefore use
+                               0                                                            0
+                                                                                                                                         Pattern-EVD in the main evaluation.
+                                    20        15   10    5      1                                20       15     10       5     1
+                                                                                                                                         5.5   Ablation Studies
+                                                         Actor TPOT (ms/token)
+                                                                                                                                         Two-level speculation. Figure 7(a) shows that, at 10 ms
+Figure 5: SWE-bench transfer with the observation model                                                                                  TPOT, observation and action speculation alone save 12.0%
+trained on Terminal-Bench: (a) end-to-end latency savings                                                                                and 7.1% on average, respectively, while their combination
+and (b) total tool time hidden across actor TPOTs.                                                                                       saves 17.0%. At 1 ms TPOT, the joint savings reach 32.5%.
+                                                                                                                                         The two levels are complementary: observation speculation
+                                                                                                                                         advances generation past predictable observations, while ac-
+4.2% for the strongest baseline, demonstrating transfer to                                                                               tion speculation executes tools early to resolve environment-
+an unseen benchmark without retraining.                                                                                                  dependent outputs.
+                                                                                                                                         Observation-model training. On the same MSA×Sonnet
+5.4                                 Expected-Value Decoding Targets Costly Calls                                                         trials, fine-tuning the 0.6B observation model raises top-1
+                                                                                                                                         accuracy from 2.4% to 29.1% (Figure 7(b)). As candidate
+Effect of latency weighting. Figure 6(a–b) compares three
+                                                                                                                                         width increases to five, however, the frozen model reaches
+decoding rules over candidates from the same observation
+                                                                                                                                         28.1% versus 32.9% for the fine-tuned model, narrowing the
+model: estimated tool time, model likelihood, and their EVD
+                                                                                                                                         gap from 26.7 to 4.8 percentage points. This convergence
+product. Tool time alone favors costly but implausible out-
+                                                                                                                                         suggests that, with sufficient compute for multiple attempts,
+comes, whereas likelihood favors probable outcomes regard-
+                                                                                                                                         AOSpec can operate training-free using an off-the-shelf ob-
+less of their latency. By balancing both, EVD hides 60.5
+                                                                                                                                         servation model.
+seconds per trial, versus 47.6 seconds for likelihood and 39.4
+seconds for tool time. It redirects correct predictions toward                                                                           Action-speculator accuracy. Increasing candidate width
+costly calls, raising the hit rate above 60 seconds from 18.4%                                                                           from 1 to 32 raises mean trace-matched accuracy from 11.0%
+to 21.0% while slightly reducing it for subsecond calls (Fig-                                                                            to 23.7%, trading additional forks for greater coverage (Fig-
+ure 6(c)). Thus, EVD hides more time without requiring more                                                                              ure 8(a)). At width 32, target-action accuracy declines from
+correct predictions.                                                                                                                     23.7% at distance one to 7.7% at distance ten (Figure 8(b)).
+                            (a) Time hidden                                                (b) Exact accuracy                                    (c) Hits by duration                                                                                        (d) Similarity function
+
+
+
+
+                                                      Prediction accuracy (%)
+                                           60.5                                                    28.1    27.8                                                                                                                               100
+                                                                                30
+
+
+
+
+                                                                                                                       Exact hit rate (%)
+                                                                                                                                                    EV only                            Obs. only   EV + obs.                                                   Pattern-EVD
+                       60
+Seconds / trial
+
+
+
+
+                                                                                                                                                                                                                   Seconds / trial
+                                                                                                                                                                                                                                                               Embedding-EVD
+                                    47.6                                                                                                    30                                                                                                          75
+                             39.4                                               20
+                       40
+                                                                                           13.1                                             20                                                                                                          50
+
+                       20                                                       10
+                                                                                                                                            10                                                                                                          25
+
+                        0                                                          0                                                        0                                                                                                           0
+                              EV    Obs. EV +                                               EV     Obs. EV +                                       <1                             1–10        10–60    >60                                                      MSA ×           Judy ×
+                             only   only obs.                                              only    only obs.                                                                                                                                                  Sonnet 4.5       Opus 4.6
+                                                                                                                                                    Tool-call time interval (s)
+
+Figure 6: Expected-value decoding over MSA × Sonnet 4.5 and Judy × Opus 4.6 (width 1, 10 ms TPOT): (a) hidden tool time,
+(b) exact-match accuracy, and (c) exact-match hit rate are averaged across cells; (d) compares mined- and embedding-based
+value estimates for each cell.
+
+
+                            (a) Components                                                  (b) Observation model                                                                       (a) Action width                                                      (b) Lookahead distance
+
+
+
+
+                                                                                                                                                        Prediction accuracy (%)
+
+
+
+
+                                                                                                                                                                                                                              Prediction accuracy (%)
+End-to-end saved (%)
+
+
+
+
+                                                                                                                      32.9
+                               Obs. only                                                   29.1                                                                                   30                                                                    30
+                       30      Action only                                         30                                                                                                                          23.7                                          23.7
+                                                                    Accuracy (%)
+
+
+
+
+                               Obs. + action
+                                                                                                                      28.1                                                        20                                                                    20
+                       20                                                          20
+                                                                                                                                                                                       11.0
+                       10                                                          10                                                                                             10                                                                    10
+                                                                                           2.4         Fine-tuned 0.6B
+                                                                                                       Frozen 0.6B                                                                                                                                                                  7.7
+                        0                                                              0                                                                                           0                                                                     0
+                              20      10          1                                         1      2      3       4       5                                                              1    2    4   8   16 32                                              1 2    4     6    8   10
+                            Actor TPOT (ms/token)                                               Observation width k                                                                      Action width k (forks)                                                     Step ahead
+
+Figure 7: Component and observation-model ablations. (a)                                                                                                Figure 8: Action-model ablations across nine Terminal-Bench
+Mean latency savings from observation speculation, action                                                                                               cells: trace-matched action accuracy versus (a) candidate width
+speculation, and their combination across nine Terminal-                                                                                                and (b) lookahead distance. Curves show the nine-cell means;
+Bench cells. (b) Observation accuracy for fine-tuned and                                                                                                bands show the interquartile ranges.
+frozen 0.6B models on the same MSA×Sonnet trials.
+
+Table 2: Observation model input ablation on MSA × Sonnet                                                                                                                                                  6    Conclusion
+4.5. Each variant removes the indicated component during                                                                                                AOSpec hides the latency of environment-execution in agen-
+both training and inference; history contains all prior reason-                                                                                         tic serving by jointly speculating observations and actions.
+ing, tool calls, and observations.                                                                                                                      EVD targets latency-critical observations by their expected
+                                                                                                                                                        time savings, while isolated execution and JASV safely ob-
+                                                                                    Tool time             Exact hit                                     tain environment-dependent outputs and enable long-range
+                             Removed input                                         hidden (%)             rate (%)
+                                                                                                                                                        action speculation without predicting entire action chains. On
+                             None (full context)                                           27.1               33.3                                      representative agentic workloads, AOSpec reduces end-to-
+                             Task query                                                    28.7               33.6                                      end latency by 11.8–32.5% and p99 latency by up to 42.8%.
+                             Reasoning text                                                27.3               33.6                                      These results demonstrate that co-speculating model outputs
+                             Prior observations                                            26.5               30.1                                      and stateful environment execution is an effective approach
+                             All prior steps (history)                                     27.2               29.9
+                                                                                                                                                        to low-latency agent serving.
+
+                                                                                                                                                                                                               References
+By verifying the target action and its launch state directly,
+JASV keeps these long-range predictions usable without re-                                                                                              Anthropic. 2026. How Claude Code Works. https://code.
+quiring the intervening action chain to match, whose accu-                                                                                              claude.com/docs/en/how-claude-code-works. Accessed July
+racy is effectively zero at this distance.                                                                                                              24, 2026.
+                                                                                                                                                        Artificial Analysis. 2026a. Anthropic: Models Intelligence,
+5.6                         Observation-Model Context                                                                                                   Performance & Price Analysis. https://artificialanalysis.ai/
+                                                                                                                                                        providers/anthropic.
+Effect of input components. As shown in Table 2, remov-
+ing the task query or reasoning text does not decrease both                                                                                             Artificial Analysis. 2026b. OpenAI: Models Intelligence,
+hit rate and tool time hidden. Removing prior observations or                                                                                           Performance & Price Analysis. https://artificialanalysis.ai/
+the entire interaction history lowers exact hit rate from 33.3%                                                                                         providers/openai.
+to 30.1% and 29.9%, respectively, while hidden time remains                                                                                             Bai, H.; Lv, W.; Zheng, H.; Lu, Y.; and Shu, J. 2026. SPORK:
+stable. We therefore condition the observation model on the                                                                                             Self-Speculative Forking to Accelerate Agentic LLM Infer-
+current action and prior interaction history.                                                                                                           ence. arXiv preprint arXiv:2607.03333.
+Cai, T.; Li, Y.; Geng, Z.; Peng, H.; Lee, J. D.; Chen, D.; and   Song, Y. 2026. B-PASTE: Beam-Aware Pattern-Guided
+Dao, T. 2024. Medusa: Simple llm inference acceleration          Speculative Execution for Resource-Constrained LLM
+framework with multiple decoding heads. arXiv preprint           Agents. arXiv preprint arXiv:2604.16469.
+arXiv:2401.10774.                                                Sui, Y.; Zhao, H.; Ma, R.; He, Z.; Wang, H.; Li, J.; Xu, K.;
+Cao, S.; Chang, Z.; Li, C.; Li, H.; Fu, L.; and Tang, J.         Chen, K.; and Yang, Y. 2026. Parallelizing Tool Execution
+2026. The Auton Agentic AI Framework. arXiv preprint             and LLM Generation for Low-Latency Agent Serving. arXiv
+arXiv:2602.23720.                                                preprint arXiv:2603.18897.
+Cerebras Systems. 2025. Cerebras Sets New AI Speed               Tencent Cloud. 2026. CubeSandbox: Instant, Concurrent,
+Record on MBZUAI and G42’s K2 Think at 2,000 To-                 Secure & Lightweight Sandbox Service for AI Agents. https:
+kens/Second Inference Performance. https://www.cerebras.         //github.com/tencentcloud/CubeSandbox.
+ai/press-release/k2-think-pr.                                    Tile-AI. 2026. TileRT: Tile-Based Runtime for Ultra-Low-
+Chen, H. M.; Luk, W.; Yiu, K. F. C.; Li, R.; Mishchenko, K.;     Latency LLM Inference. https://github.com/tile-ai/TileRT.
+Venieris, S. I.; and Fan, H. 2024. Hardware-aware parallel       Wang, X.; Li, B.; Song, Y.; Xu, F. F.; Tang, X.; Zhuge, M.;
+prompt decoding for memory-efficient acceleration of llm         Pan, J.; Song, Y.; Li, B.; Singh, J.; et al. 2025. Openhands: An
+inference. arXiv preprint arXiv:2405.18628.                      open platform for ai software developers as generalist agents.
+Dong, Y.; He, J.; Liu, S.; Hou, Y.; Du, D.; Xu, Z.; Yu, S.;      In International Conference on Learning Representations,
+Yang, B.; Xia, Y.; and Chen, H. 2026. DeltaBox: Scaling          volume 2025, 65882–65919.
+Stateful AI Agents with Millisecond-Level Sandbox Check-
+                                                                 Xia, T.; Li, H.; Li, Z.; Chen, X.; Kang, H.; Qiao, Y.; Xu, Y.;
+point/Rollback. arXiv preprint arXiv:2605.22781.
+                                                                 and Stoica, I. 2026. Idleness is Relative: Exploiting Tool-
+Google. 2025. Gemini CLI. https://github.com/google-             Call Idle Windows for Offloading in Agentic Systems with
+gemini/gemini-cli.                                               MORI. arXiv preprint arXiv:2606.00866.
+Groq. 2024.         Groq First Generation 14nm Chip              Yang, J.; Jimenez, C. E.; Wettig, A.; Lieret, K.; Yao, S.;
+Just Got a 6x Speed Boost: Introducing Llama                     Narasimhan, K. R.; and Press, O. 2024. SWE-agent: Agent-
+3.1 70B Speculative Decoding on GroqCloud.                       Computer Interfaces Enable Automated Software Engineer-
+https://groq.com/blog/groq-first-generation-14nm-chip-           ing. In The Thirty-eighth Annual Conference on Neural In-
+just-got-a-6x-speed-boost-introducing-llama-3-1-70b-             formation Processing Systems.
+speculative-decoding-on-groqcloud.
+                                                                 Yao, S.; Zhao, J.; Yu, D.; Shafran, I.; Narasimhan, K. R.; and
+Jimenez, C. E.; Yang, J.; Wettig, A.; Yao, S.; Pei, K.; Press,
+                                                                 Cao, Y. 2022. React: Synergizing reasoning and acting in
+O.; and Narasimhan, K. R. 2024. SWE-bench: Can Language
+                                                                 language models. In NeurIPS 2022 Foundation Models for
+Models Resolve Real-world Github Issues? In The Twelfth
+                                                                 Decision Making Workshop.
+International Conference on Learning Representations.
+Kwon, W.; Li, Z.; Zhuang, S.; Sheng, Y.; Zheng, L.; Yu,          Ye, N.; Ahuja, A.; Liargkovas, G.; Lu, Y.; Kaffes, K.;
+C. H.; Gonzalez, J.; Zhang, H.; and Stoica, I. 2023. Efficient   and Peng, T. 2025. Speculative Actions: A Lossless
+memory management for large language model serving with          Framework for Faster Agentic Systems. arXiv preprint
+pagedattention. In Proceedings of the 29th symposium on          arXiv:2510.04371.
+operating systems principles, 611–626.                           Zhong, S.; Lu, B.; Chen, Q.; Liu, C.; Yang, F.; and
+Li, Y.; Wei, F.; Zhang, C.; and Zhang, H. 2026. Eagle-3:         Li, M. 2026. DualSpec: Accelerating Deep Research
+Scaling up inference acceleration of large language models       Agents via Dual-Process Action Speculation. arXiv preprint
+via training-time test. Advances in Neural Information Pro-      arXiv:2603.07416.
+cessing Systems, 38: 136737–136756.
+Merrill, M. A.; Shaw, A. G.; Carlini, N.; Li, B.; Raj, H.;
+Bercovich, I.; Shi, L.; Shin, J. Y.; Walshe, T.; Buchanan,
+E. K.; et al. 2026. Terminal-bench: Benchmarking agents
+on hard, realistic tasks in command line interfaces. arXiv
+preprint arXiv:2601.11868.
+Nichols, D.; Singhania, P.; Jekel, C.; Bhatele, A.; and Menon,
+H. 2025. Optimizing Agentic Language Model Inference via
+Speculative Tool Calls. arXiv preprint arXiv:2512.15834.
+OpenClaw Foundation. 2026. OpenClaw Agent Run-
+time Architecture. https://docs.openclaw.ai/agent-runtime-
+architecture. Accessed July 24, 2026.
+Qwen Team. 2026. Qwen3.6-35B-A3B: Agentic Coding
+Power, Now Open to All. https://qwen.ai/blog?id=qwen3.6-
+35b-a3b.
+Saberi, M.; Rezaei, K.; and Feizi, S. 2026. SpecHop: Con-
+tinuous Speculation for Accelerating Multi-Hop Retrieval
+Agents. arXiv preprint arXiv:2605.21965.
+

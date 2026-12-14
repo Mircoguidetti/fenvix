@@ -1,0 +1,381 @@
+URL: https://dev.to/shridhar_shah2297/stop-making-your-agent-wait-branch-prediction-for-tool-calls-1284
+Scaricata: 2026-12-14 12:22 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Stop Making Your Agent Wait: Branch Prediction for Tool Calls - DEV Community
+Skip to content
+Powered by Algolia
+Log in
+Create account
+DEV Community
+Add reaction
+Like
+Unicorn
+Exploding Head
+Raised Hands
+Fire
+Jump to Comments
+Save
+Boost
+Pick as gem
+Copy link
+Copied to Clipboard
+Share to X
+Share to LinkedIn
+Share to Facebook
+Share to Mastodon
+Report Abuse
+Shridhar Shah
+Posted on
+Aug 5
+•
+Edited on
+Aug 5
+Stop Making Your Agent Wait: Branch Prediction for Tool Calls
+#
+ai
+#
+go
+#
+architecture
+#
+concurrency
+Speculative tool execution guesses the next tool while the model is still reasoning, runs it in parallel, and hides the latency — discarding the guess when it's wrong.
+TL;DR:
+An agent's think→act→observe loop is serial, so it burns a huge share of wall-clock sitting idle while a tool runs.
+Speculative tool execution
+borrows branch prediction from CPUs: a cheap predictor guesses the next tool call and runs it
+during
+the model's reasoning. If the guess matches, the result is already there and the wait disappears; if not, it's discarded and the real call runs — never a wrong answer. A confidence gate avoids wasting compute on low-odds guesses. In a runnable Go demo, a 58% hit rate cut wall-clock by
+1.3×
+with zero correctness impact. Four 2026 papers (
+Speculative Actions
+,
+SPORK
+,
+PASTE
+,
+Speculate While You Reason
+) report 20–48% real speedups.
+Mental model:
+a chef who starts searing the steak they're
+pretty sure
+you'll order while you're still reading the menu. If you order it, dinner is early. If you don't, they toss it and cook what you asked — you never get served the wrong dish, they just did some work in the background.
+The problem: the agent loop wastes its own time
+Agents run a strictly serial loop: reason, emit a tool call,
+wait
+for the result, reason again. That wait — a web request, a database query, a code execution — is dead time. The GPU (or your API budget) idles while the tool runs. Prior work measures this idle at 16–37% of wall-clock in typical workloads and up to 61% in tool-heavy ones. For a chatty, multi-step agent, that's the single biggest lever on latency, and no amount of prompt tuning touches it.
+The catch is that the loop is only
+logically
+serial. The model doesn't strictly need to finish reasoning before the tool runs — it just needs the tool's result to be there when it's done.
+The pattern: predict, pre-execute, verify
+CPUs solved this with branch prediction: guess which way a branch goes and execute ahead speculatively, rolling back if wrong. LLM inference reuses the idea in speculative decoding. Applied to agents it becomes
+speculative tool execution
+:
+Predict
+the next tool call from the trajectory so far (a cheap draft model, a probe on the agent's own logits, or — as here — a learned pattern of recurring tool sequences).
+Pre-execute
+the guessed call in parallel
+while the model keeps reasoning
+.
+Verify
+when the model emits its real call. Exact match → reuse the ready result. Mismatch → discard and run the real one.
+The correctness guarantee is the whole point: the agent's actual output is always the ground truth. Speculation can only ever
+remove waiting
+, never change the answer.
+A learned predictor over recurring tool patterns:
+func
+(
+p
+*
+predictor
+)
+predict
+(
+last
+string
+)
+(
+guess
+string
+,
+confidence
+float64
+)
+{
+row
+:=
+p
+.
+counts
+[
+last
+]
+best
+,
+bestN
+,
+total
+:=
+""
+,
+0
+,
+0
+for
+tool
+,
+n
+:=
+range
+row
+{
+total
++=
+n
+if
+n
+>
+bestN
+{
+best
+,
+bestN
+=
+tool
+,
+n
+}
+}
+return
+best
+,
+float64
+(
+bestN
+)
+/
+float64
+(
+total
+)
+}
+And the speculate-while-thinking core — the guessed tool runs in a goroutine, overlapping the model's reasoning; a confidence gate keeps us from speculating when the odds are poor:
+guess
+,
+conf
+:=
+pred
+.
+predict
+(
+last
+)
+if
+guess
+!=
+""
+&&
+conf
+>=
+gate
+{
+specCh
+=
+make
+(
+chan
+string
+,
+1
+)
+go
+func
+(
+t
+string
+)
+{
+specCh
+<-
+runTool
+(
+t
+)
+}(
+guess
+)
+// runs in parallel with think
+}
+time
+.
+Sleep
+(
+thinkMS
+*
+time
+.
+Millisecond
+)
+// the model reasons
+if
+specCh
+!=
+nil
+&&
+guess
+==
+actual
+{
+<-
+specCh
+// correct: result already ready — latency hidden
+hits
+++
+}
+else
+{
+runTool
+(
+actual
+)
+// miss: discard the speculation, run the real tool
+}
+The result
+Speculative Tool Execution — guess the next tool and run it while the model thinks
+24-step agent loop; think=40ms, tool=60ms per step.
+serial agent loop        2.443s   (think, then wait for the tool, every step)
+speculative loop         1.869s   (14 hits / 4 misses / 1 gated out)
+next-tool hit rate          58%
+wall-clock speedup        1.31x  (tool latency hidden behind reasoning)
+wasted speculations          4   (discarded on a miss — never a wrong answer)
+The four misses cost some throwaway background work; the one gated-out step shows the confidence gate declining to gamble. The 14 hits each hid a tool call behind reasoning that was going to happen anyway. Correctness is untouched — every actual tool call still ran (or was proven already run).
+Reality check:
+the wall-clock here comes from fixed sleeps (and drifts a little run-to-run), so read the
+hit rate
+and the mechanism, not the exact milliseconds. The direction is real: the 2026 papers report 20–48% speedups on live agents — SPORK predicts the next tool at 74–99% accuracy, PASTE cuts task-completion time ~48% — and your gain scales with how predictable your tool sequences are and how much of each step is actually tool latency.
+Why this is where 2026 is heading
+This jumped from theory to a small research wave in 2026, and the designs converge on the same shape.
+SPORK
+forks a probe off the agent's own KV cache to predict the next tool with 74–99% accuracy and gates dispatch on confidence — exactly the gate-and-discard structure above.
+PASTE
+mines recurring tool-call
+patterns
+(the assumption this demo's predictor encodes) and reports up to 48% lower task completion time.
+Speculative Actions
+frames it generally: a fast model stages likely actions so that
+validation, not waiting, is the critical path
+. And
+Speculate While You Reason
+shows the agent is its own best predictor.
+The transferable engineering idea needs no training:
+any time your agent has predictable structure and idle wait, you can overlap them.
+Recurring tool sequences, known data-fetch fan-outs, and retry-then-reopen patterns are all speculatable today with a controller sitting over a normal completion API.
+How faithful is this demo?
+It models control flow and timing, not reasoning: "thinking" and "tool latency" are fixed sleeps and the predictor is a first-order Markov count over tool names — real speculators also predict tool
+arguments
+(much harder) and pay for a draft model. Two caveats the papers stress: speculation only helps when tool latency is a real slice of step time, and mispredicted
+side effects
+must be safe to discard (a read-only call is free to speculate; a
+charge_customer
+is not). Start by speculating idempotent, read-only tools on your most predictable loops.
+When not to use this
+Unpredictable next tools.
+A low hit rate means you mostly discard speculative work — you burn extra compute for little latency win.
+Side effects that aren't safe to discard.
+Speculate read-only calls freely; never speculate a
+charge_customer
+or any write you can't cleanly roll back.
+Tool latency is a small slice of step time.
+If reasoning dominates, there's little wait to hide, and compute is better spent elsewhere.
+Try it
+go run
+.
+# standard library only
+Sources & further reading
+Papers (2026)
+Zhou et al. —
+Speculative Actions: A Lossless Framework for Faster Agentic Systems
+(ICLR 2026)
+— fast models predict and stage actions; up to 55% next-action accuracy → up to 20% latency reduction, with a cost–latency analysis for tuning speculative breadth.
+SPORK: Self-Speculative Forking to Accelerate Agentic LLM Inference
+(arXiv 2607.03333)
+— training-free controller; a prefix-cache fork predicts the next tool at 74.6–99.6% accuracy, a confidence gate filters mispredictions, serial fallback on rejection.
+Act While Thinking: Pattern-Aware Speculative Tool Execution (PASTE)
+(arXiv 2603.18897)
+— exploits recurring tool-call sequences and parameter dependencies; 48.5% lower task completion time, 1.8× tool throughput.
+Speculate While You Reason: Teaching Agents to Predict Their Next Tool Call via Joint Agent–Speculator RL
+(arXiv 2607.25816)
+— the agent itself is the speculator; Hit@1 improves from ~44% to ~61% while preserving task success.
+Background
+Speculative decoding for LLMs and branch prediction in CPUs — the same predict-execute-verify lineage this pattern descends from.
+Top comments
+(0)
+Subscribe
+Submit
+Preview
+Dismiss
+Code of Conduct
+•
+Report abuse
+Shridhar Shah
+Follow
+Senior Software Engineer -AI at Cisco
+Education
+San Jose State University
+Work
+Senior Software Engineer at Cisco
+Joined
+Jun 27, 2026
+More from
+Shridhar Shah
+Stop Paying the Worst Case on Every Query: Adaptive Test-Time Compute
+#
+ai
+#
+python
+#
+architecture
+#
+machinelearning
+One Long Prompt Shouldn't Freeze Everyone's Tokens: Prefill/Decode Disaggregation
+#
+ai
+#
+go
+#
+architecture
+#
+distributedsystems
+DEV Community
+— A space to discuss and keep up software development and manage your software career
+Home
+DEV Challenges
+DEV++
+Videos
+DEV Help
+Advertise on DEV
+Organization Accounts
+Organization Showcase
+About
+Contact
+DEV Shop
+MLH
+Code of Conduct
+Privacy Policy
+Terms of Use
+Built on
+Forem
+— the
+open source
+software that powers
+DEV
+and other inclusive communities.
+Made with love and
+Ruby on Rails
+. DEV Community
+©
+2016 - 2026.
+We're a place where coders share, stay up-to-date and grow their careers.
+Log in
+Create account

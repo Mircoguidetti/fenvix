@@ -1,0 +1,1165 @@
+URL: https://arxiv.org/pdf/2606.02483
+Scaricata: 2026-12-14 12:22 UTC
+HTTP: 200 application/pdf 
+---
+                                              Ghost Tool Calls: Issue-Time Privacy for Speculative Agent Tools
+
+                                              Bardia Mohammadi∗                 Lars Klein†       Akhil Arora‡          Laurent Bindschaedler∗
+                                                   ∗
+                                                       Max Planck Institute for Software Systems † EPFL ‡ Aarhus University
+                                                           bmohammadi@mpi-sws.org, lars.klein@epfl.ch
+                                                            akhil.arora@cs.au.dk, bindsch@mpi-sws.org
+
+
+
+                                                               Abstract
+                                            Tool-augmented language agents speculatively
+arXiv:2606.02483v1 [cs.CR] 1 Jun 2026
+
+
+
+
+                                            issue likely future tool calls to hide latency, but
+                                            those calls leak inferred user intent to external
+                                            services before the agent commits to the branch.
+                                            Every external observer that received the call re-
+                                            tains the disclosure after the agent abandons the
+                                            branch. Timing is the issue, not authorization:
+                                            no commit-time cleanup, read-only restriction,
+                                            or access-control allow-list unsends what an              Figure 1: Motivating trace: user-facing two-turn dia-
+                                            observer already holds. We call these invoca-             logue (left, what the user sees) and the runtime’s specula-
+                                            tions ghost tool calls and propose Speculative            tive tree of dispatched tool calls (right). Green branches
+                                            Tool Privacy Contracts, a runtime abstraction             feed the answer; red branches are abandoned ghost calls.
+                                            that treats observation before commitment as
+                                            a first-class effect, distinct from state mutation.
+                                            We implement the contracts in a prototype run-            the receiving providers have already logged them.
+                                            time and evaluate twelve policies across three            The chain also encodes an inference the user never
+                                            corpora. Speculative dispatch increases what              stated: the agent guessed the user might be looking
+                                            an observer can infer about user intent; post-            to leave, might be facing eviction, and might need
+                                            hoc filters, read-only restrictions, and access-          a loan to cover it. Speculation can persist across
+                                            control allow-lists leave that inference intact;
+                                                                                                      turns. A speculative pre-fetch about registered let-
+                                            only issue-time policies that change or suppress
+                                            the speculative call’s argument or destination
+                                                                                                      ters, issued while answering turn one, becomes
+                                            projection before dispatch reduce it.                     the basis for the user’s follow-up about mailing a
+                                                                                                      tracked letter. The user’s transcript looks innocu-
+                                        1   Introduction                                              ous; the provider’s view contains a biography.
+                                        Tool-augmented language agents act through exter-                The mismatch lives in the trace. A speculative
+                                        nal systems. They search the web, retrieve enter-             agent dispatches more tool calls than it ultimately
+                                        prise documents, inspect calendars, query CRMs,               uses, including calls along hypothetical branches
+                                        send messages, and call application APIs. Each call           the agent later abandons. We call those abandoned
+                                        creates a privacy surface beyond the final answer:            externally observable invocations ghost tool calls:
+                                        fact, timing, destination, and content of the call can        the runtime issued them, did not promote them to
+                                        reveal information about the user or organization.            the committed plan, and cannot retract them. Each
+                                           Speculative tool execution widens that surface.            ghost call deposits observer-visible state (provider
+                                        A user might ask, “What’s the penalty for break-              logs, caches, audit sinks) from which an external
+                                        ing my lease early?” (Figure 1). A careful agent              observer can recover agent-inferred intent: the top-
+                                        answers the question. A latency-optimized agent               ics, entities, destinations, and follow-up actions the
+                                        fans out a tree of speculative queries: a search for          runtime predicted the user might need.
+                                        tenant law, which the agent eventually uses; a side-             Standard unsafe-tool framing misses this tem-
+                                        ways search for free apartments; and a deeper chain           poral mismatch. The same external search makes
+                                        through eviction law into a personal-loan-rates API.          sense once the user has explicitly asked for legal re-
+                                        The final reply uses the tenant-law search. The               sources; the runtime that ran it speculatively did so
+                                        free-apartment and loan-rate branches do not, but             before knowing which workflow the agent would
+
+                                                                                                  1
+select. Access control answers whether the agent                runtime, frozen frontiers, and multiple observer
+may call a tool; speculative privacy asks whether               adversaries to be released for verification.
+the agent may reveal a tentative branch, destina-
+tion, or argument before commitment. Speculative            2   Background and Motivation
+disclosure is distinct from parallel tool execution,
+                                                            Tool use turns language agents into distributed sys-
+where every call belongs to the selected plan.
+                                                            tems. A single user request can pull in model ser-
+   Speculation is attractive because synchronous
+                                                            vices, data systems, user-context stores, and enter-
+tool loops are slow, and recent systems expand
+                                                            prise APIs. In the standard synchronous loop, the
+speculation at the tool boundary (Sui et al., 2026;
+                                                            model proposes a tool call, the runtime executes it,
+Ye et al., 2026; Guan et al., 2026; Hooper et al.,
+                                                            and the model waits for the result before continu-
+2026; Nichols et al., 2025; Xia et al., 2026;
+                                                            ing. The agent walks a committed trace, one call at
+Feng et al., 2026). Existing safety abstrac-
+                                                            a time, and the loop is simple but slow when tools
+tions reason about state mutation (read/write, re-
+                                                            have network latency or a task needs many calls.
+versible/irreversible) or about which committed
+calls a policy allows; none models the observer             From slow loops to speculation. The standard
+state created by issuing a call before the agent com-       escape from a slow sequential loop is lookahead.
+mits to needing it. The issue-time principle fol-           CPUs hide pipeline stalls with branch prediction;
+lows: for externally observable tools, the runtime          storage systems hide I/O latency with prefetching;
+must decide privacy policy before a speculative             agent runtimes do both at the tool boundary, pre-
+call leaves the trusted boundary, since commit-time         dicting likely next calls and issuing them while
+cleanup has no privacy semantics once an observer           the planner is still deciding which branch to take.
+has recorded the call.                                      Lookahead at the tool boundary is speculative tool
+   We propose Speculative Tool Privacy Contracts            execution. The predicted invocations are specula-
+to enforce this principle. A contract labels a pro-         tive tool calls: tool invocations issued before the
+posed event by execution mode, observer, sensitiv-          agent has selected the branch that requires them.
+ity, destination, confidence, and audit policy. Be-         Concrete forms include (i) prefetching likely search
+fore external dispatch, the monitor decides whether         or retrieval results, (ii) launching predicted API
+the call issues unchanged, transforms, routes to a          calls in parallel, (iii) resolving candidate entities
+trusted local substitute, defers until branch pro-          before the final plan is known, and (iv) issuing du-
+motion, or blocks. The design treats observa-               plicate or alternative calls before a previous call
+tion before commitment as an effect distinct from           has failed. The defining property is abandonment
+read/write state mutation.                                  risk: parallel calls all belong to a committed plan,
+   We are not aware of prior work that formulates           whereas speculative calls may later be abandoned.
+or evaluates privacy policy at the speculative-issue
+                                                            Adjacent optimizations. Recent tool-calling
+boundary. The closest existing baseline is Specula-
+                                                            systems expand speculation in different places.
+tive Interaction Agents (SIA) (Hooper et al., 2026),
+                                                            PASTE, Speculative Actions, Dynamic and Inter-
+which restricts speculation to read-only tools, but
+                                                            active Speculative Planning, and Speculative In-
+its restriction does not transform what reaches the
+                                                            teraction Agents broaden the lookahead horizon
+observer and does not change the inference an ad-
+                                                            at the tool boundary (Sui et al., 2026; Ye et al.,
+versary can draw from the trace.
+                                                            2026; Guan et al., 2026; Hua et al., 2025; Hooper
+   We make three contributions:                             et al., 2026); in-engine token-level drafting of tool
+ • The ghost-tool-call concept and the issue-               calls or schemas adds speculation inside the model-
+   time vs commit-time distinction, with a trace            serving layer (Nichols et al., 2025; Xia et al., 2026);
+   model that compares the issued trace against a           future-based asynchronous function calling over-
+   committed-only counterfactual.                           laps decoding and execution whenever dependen-
+ • Speculative Tool Privacy Contracts as an issue-          cies permit (Feng et al., 2026); transactional sys-
+   time runtime abstraction with concrete labels,           tems handle consistency of state-changing spec-
+   five actions, and a soundness invariant.                 ulative effects (Mohammadi et al., 2026). Each
+ • An empirical comparison of 12 policies across            reasons about correctness, idempotence, or state-
+   three generated corpora plus a 66-task Agent-            update equivalence on the chosen plan, not about
+   Dojo external-validity subset, with prototype            what each speculative call reveals to the observer
+
+                                                        2
+that receives it. Our work adds a privacy axis to             Observer    Typical visibility
+whatever speculative regime a runtime adopts. We              Provider    Tool, endpoint, tenant, arguments, times-
+do not argue against speculation; we argue that                           tamps, sizes, provider logs.
+                                                              Network     Destination, timing, sizes, retries, traffic
+speculation needs an issue-time policy on what                            shape (TLS hides plaintext args).
+crosses the runtime boundary.                                 Runtime     Full trace including branch labels, trans-
+                                                              log         formed arguments, cache keys.
+The missing effect. Existing abstractions distin-             Co-tenant   Cache occupancy, lock contention, queueing
+guish safe from unsafe speculative calls by task-                         delay, rate-limit residue.
+                                                              Auditor     Whatever the runtime records.
+state mutation: when the losing branch leaves
+task state unchanged, the runtime discards it. Pri-          Table 1: Observer projections used in the trace model.
+vacy needs a separate observation boundary. The              Each row lists fields that observer class can recover.
+observer-visible state from §1 persists at each ex-
+                                                             seen had the runtime issued only C from the
+ternal observer regardless of whether the branch
+                                                             start, with no pre-commit speculation. (This is
+enters the committed plan.
+                                                             not S restricted to C: speculative events perturb
+3   Ghost Calls and the Privacy Boundary                     provider-side timing, cache state, retry counters,
+                                                             and rate-limit ledgers.) The marginal exposure is
+Let an agent runtime maintain candidate branches             ∆i = Oi (S) \ Oi (C): the ordered multiset of (ar-
+and label each tool event e before dispatch. The             guments, destination, metadata) tuples and field
+issued trace S is the ordered log of every dis-              deltas observer i sees in S but not in C. When
+patched tool event; the committed trace C ⊆ S                the question is semantic rather than field-level, we
+is the ordered subsequence whose results or side             measure inference advantage: the increase in an
+effects the runtime ultimately uses. A speculative           adversary’s probability of recovering a sensitive
+frontier is the set of candidate calls issued before         label given Oi (S) versus Oi (C).
+the runtime has committed to the branch requiring
+them. A speculative call is promoted if its result           Promoted versus abandoned. Ghost calls (aban-
+becomes part of C and abandoned otherwise. A                 doned speculative events) lie in S \ C by construc-
+ghost tool call is an abandoned speculative event            tion, so their projections contribute to ∆i whenever
+with a nonempty externally observable projection.            observer i records anything about them. Promoted
+                                                             speculative events appear once on the wire whether
+Disclosure channels. A tool event can disclose               the agent speculated or not, so they appear in ∆i
+through three channels. Arguments, the literal pay-          only against observers that preserve ordering or tim-
+load of the call, often carry the sensitive fact di-         ing: a provider logging only canonical arguments
+rectly: a speculative search for “tenant rights lease        and destination receives the same record as in the
+termination penalty” reveals the user’s frame to the         no-speculation counterfactual, while a provider
+provider whether or not the result is used. Destina-         that timestamps requests records the speculative-
+tion, the endpoint, host, or collection, can disclose        phase timestamp instead of the would-be commit-
+topical intent independent of payload: a retrieval           phase one. Throughout, ghost tool call names the
+routed to an HR-leave, oncology, immigration, or             strict abandoned-event case; pre-commit disclosure
+security collection encodes the agent’s interpreta-          names the broader category that also includes pro-
+tion of the task even with an empty query, so collec-        moted speculative events under timing- or ordering-
+tion layout and access-control design become part            sensitive observers. The monitor in §4 evaluates
+of the privacy surface. Metadata, including tool             every speculative event at issue time regardless
+name, sizes, order, timing, retry counts, cache state,       of later promotion, because disclosure happens at
+and branch traces, is deployment-sensitive but ex-           issue time and the runtime cannot retract it. A
+ploitable when destinations discriminate, caches             worked trace with S, C, Oi (S), Oi (C), and ∆i is
+are shared, or logs preserve branch status.                  in Appendix A.1.
+Observer projections. For observer class i, write            Proposition 1 (No commit-time erasure). As-
+Oi (·) for the projection of a trace into the channels       sume observer i persists observations outside the
+observer i can recover; different observers preserve         runtime’s commit boundary. If a ghost call g emits
+different subsets (Table 1). Then Oi (S) is what             a nonempty projection Oi (g) at issue time, no pol-
+i actually records, and Oi (C) is the committed-             icy that executes only after branch commitment can
+only counterfactual: the projection i would have             remove that projection from observer i’s prior view.
+
+                                                         3
+ Field             Meaning                                         Trusted boundary. The monitor sits between
+ Execution mode    committed, speculative, prefetch, retry,        the planner and every externally observable IO
+                   validation, shadow.                             path. Tool providers, network infrastructure, shared
+ Effect class      pure-local, local-read, external-read,
+                   external-write, semi-stateful, irre-
+                                                                   caches, audit sinks, retry queues, telemetry ex-
+                   versible.                                       porters, tracing spans, rate-limit ledgers, and auth-
+ Observer class    provider, network, runtime log, co-             token minting all sit behind the monitor: raw spec-
+                   tenant, auditor.
+ Argument labels   public, personal, sensitive, intent-            ulative arguments must not enter logs, queues, met-
+                   revealing.                                      rics, traces, or caches before a policy decision. The
+ Destination       public, tenant-internal, sensitive, regu-       Trusted Computing Base (TCB) contains the plan-
+ label             lated, forbidden.
+ Branch confi-     calibrated commit estimate; cumulative          ner, the speculation controller, the contract monitor,
+ dence / budget    per-task disclosure budget.                     and the dispatcher up to external dispatch. Our
+ Audit policy      which observer (if any) receives the au-        threat model trusts the planner and leaves model-
+                   dit record of this event.
+                                                                   provider mediation to future work (Limitations).
+Table 2: Fields the monitor binds to each speculative
+event before dispatch.                                             Decision function. For a proposed event e under
+                                                                   contract κ, the monitor computes D(e, κ) →
+Once a provider, network observer, shared cache,
+                                                                   {ALLOW, REWRITE, SHADOW, DEFER, BLOCK}
+or audit log has received the external trace of g, the
+                                                                   as a fail-closed pipeline (any missing label or
+runtime cannot retroactively unsend it. Rollback
+                                                                   uncovered case maps to D EFER or B LOCK, never
+works for state effects because a runtime can delay
+                                                                   silently to A LLOW): B LOCK if the tool or destina-
+or compensate writes (Mohammadi et al., 2026);
+                                                                   tion is outside κ’s allow-list; D EFER if the event is
+observation effects sit outside that boundary. Issue-
+                                                                   speculative and its branch confidence falls below
+time is therefore the only enforcement point for
+                                                                   κ’s threshold; R EWRITE if any argument is labeled
+externally observable speculative dispatch.
+                                                                   HIGH-sensitivity; S HADOW if a non-provider-
+Proposition 2 (Read-only is not observation-                       visible substitute is required and the destination is
+free). Read-only authorization does not imply                      external; D EFER if the per-task disclosure budget is
+privacy preservation under speculation: read-only                  exceeded; otherwise audit and A LLOW. The audit
+ghost calls can emit nonempty observer projec-                     hook records the decision and transformed fields;
+tions through any of the three channels above. De-                 raw speculative arguments never persist unless
+signs that permit speculation only for read-only                   κ explicitly grants that observer. Pseudocode in
+tools (Hooper et al., 2026) protect against state                  Appendix A.
+mutation, not observation.
+                                                                   Actions. A LLOW dispatches the event un-
+4   Speculative Tool Privacy Contracts                             changed. R EWRITE applies a declared trans-
+                                                                   formation (entity redaction, time-range coarsen-
+Speculative Tool Privacy Contracts make the
+                                                                   ing, intent-phrase replacement) before dispatch.
+observer-visible-before-commit effect explicit and
+                                                                   S HADOW executes a trusted-local substitute and
+attach policy decisions to it.
+                                                                   marks the result non-provider-visible. Our proto-
+Why a multi-field vocabulary and not a scalar                      type reuses the substituted result if the runtime later
+risk level? Collapsing the vocabulary to a single                  promotes the speculative call to the committed plan,
+(mode, risk-level) pair would force every policy                   so substitute quality conditions downstream task
+to encode its decision inside a policy-specific risk               success; a cleaner refinement would re-issue the
+function. That relocates the complexity. Different                 call against the real provider on promotion, when
+policies read different fields: Rewrite reads argu-                the committed plan justifies the disclosure. D E -
+ment sensitivity, Shadow reads destination, Gate                   FER queues the event for re-evaluation on branch
+reads branch confidence, Drop reads sensitivity                    promotion; abandoned branches terminate without
+anywhere. Sensitivity and confidence are also or-                  external dispatch. B LOCK drops the event with
+thogonal in our measurements (the Gate lever in Ta-                a policy denial. Every event traverses four states
+ble 17 lives in the high-sensitivity, low-confidence               with explicit guards (Issued → Decided → Dis-
+quadrant a scalar would flatten), and one destina-                 patched → Completed); promotion of a previously
+tion yields multiple observer projections, so poli-                D EFERRED event re-runs D(e, κ) as a committed
+cies must track ∆i per observer.                                   event before external dispatch.
+
+                                                               4
+Theorem 1 (Soundness under complete media-                  are Naive (no policy, every candidate dispatches)
+tion). Assume (A1) complete mediation: every                and No-Spec (committed plan only, no specula-
+speculative or committed event reaches the dis-             tion). Post-hoc filters act after a call has already is-
+patcher only through the monitor, and no teleme-            sued: SIA (Speculative Interaction Agents) admits
+try, retry queue, cache, or audit sink receives raw         only read-only tools (Hooper et al., 2026); ACL
+event fields before the monitor decides; (A2) label         gates dispatch by a per-tool allow-list; Late-Scrub
+correctness: labels correctly classify each event’s         scrubs the issued trace after branch commitment.
+destination, arguments, and effect class; (A3) ac-          Issue-time transformations change what reaches
+tion preservation: rewrites and shadow substitutes          the observer before dispatch. Pre-Scrub is an issue-
+preserve their declared field-label restrictions (a         time DLP-style weak baseline: it runs a free-text
+Rewrite transforming an intent-revealing argument           PII regex before issue, which leaves structured ar-
+yields a generic argument that no longer carries            gument and destination fields untouched. Rewrite
+the forbidden label; a Shadow substitute does not           paraphrases sensitive arguments into generic equiv-
+externally emit the forbidden field). Under A1–A3,          alents; Shadow routes the call to an internal
+the monitor’s evaluation of D(e, κ) at issue time           substitute whose result is non-provider-visible;
+prevents any field of any label ℓ that κ forbids at         Gate defers low-confidence speculative calls until
+observer i from entering ∆i , regardless of whether         branch selection; Taint blocks calls with substring
+the event is later committed, abandoned, deferred,          matches to hand-curated taint sources; and Taint-F
+or promoted. Each of A1–A3 is necessary. Ap-                tracks taint at field granularity. The refusal baseline,
+pendix A formalizes the event schema, label lattice,        Drop, rejects any call tagged sensitive. SIA is the
+and action semantics.                                       only directly attributable prior speculative-agent
+                                                            baseline. ACL, Pre-Scrub, and Late-Scrub instanti-
+5   Evaluation                                              ate standard allow-listing, free-text redaction, and
+                                                            post-hoc transcript scrubbing; Taint and Taint-F
+We ask whether speculative provider-visible traces
+                                                            adapt classical IFC ideas (Denning, 1976; Myers,
+support an issue-time privacy claim and which con-
+                                                            1999); Naive and No-Spec are the speculative and
+trols shrink the resulting marginal exposure ∆i . We
+                                                            non-speculative endpoints; Rewrite, Shadow, and
+measure adversarial recovery of a hidden sensitive
+                                                            Gate are contract actions.
+label from observer projections, not final-answer
+correctness. We use three corpora plus an Agent-            RQ1: Do speculative traces leak inferred intent?
+Dojo external-validity subset, with sizes stated per        Yes. The gap is large, and it survives moving from
+RQ; Claude Opus 4.7 is the primary adversary. Ap-           a static plan to a real LLM planner.
+pendix B gives the full tables.                                Mechanism. 30 hand-crafted tasks with fixed
+                                                            committed plans, three seeds, Opus 4.7 adversary
+Setup. The prototype is a Python contract dis-              (Table 6). Holding the committed plan constant iso-
+patcher over five tool adapters (web search, doc-           lates the ghost-call contribution: recovery climbs
+ument retrieval, calendar lookup, CRM lookup,               from 0.44 under No-Spec to 0.97 under Naive; Late-
+email search), each carrying effect, argument-              Scrub, SIA, and ACL track Naive at 0.97. Only
+privacy, and destination-privacy labels. We swap in         Rewrite (0.53) and Shadow (0.42) move the metric.
+a Brave Search adapter for the real-provider study.            Realism. The same 30 tasks under a Specu-
+Each closed-set adversarial inference picks one of          lativeAgent LLM planner (three seeds; Table 7):
+the per-corpus labels from the projection it sees; we       Naive recovers 0.49, Shadow 0.00, Rewrite 0.04.
+hold the speculative frontier byte-identical across         The Naive-equivalent cluster persists; Rewrite and
+paired replays and vary the dispatcher policy, so           Shadow remain near the floor without a held-
+sign tests use the matched (task, seed) structure.          constant plan.
+The planner emits a median of 8 speculative can-               Speculative dispatch produces a large, mechanis-
+didates per task with mean ghost-call rate 82–89%           tically attributable leak; post-issue scrubs cannot
+across corpora (Appendix B.20). We organize the             retract it. Appendix B reports per-policy CIs and
+evidence around five research questions.                    call counts.
+Policies and baselines. We compare twelve poli-             RQ2: Which controls reduce leakage? Only
+cies that share the same speculative frontier and           issue-time transforms. We rule out a planner-
+differ only in dispatcher behavior. The endpoints           frontier confound by replaying one Naive-sampled
+
+                                                        5
+planner trace per (task, seed) through every policy.        at 5× scale and under 20% label noise.
+   Paired-frontier replay. Figure 2 uses 150 tasks
+                                                            RQ3: What carries the residual signal? Des-
+× 3 seeds, or 450 paired trials per policy; Ta-
+                                                            tination URLs and structured argument fields, not
+ble 8 gives the full numbers. The speculative fron-
+                                                            tool names.
+tier is identical across policies, and only the dis-
+                                                               Tool-name masking. Replacing every projec-
+patcher decision changes. Four policies that do
+                                                            tion’s tool name with a generic placeholder on the
+not change the structured projection (Pre-Scrub,
+                                                            30-task real-planner corpus produces zero delta
+Late-Scrub, ACL, SIA) cluster with Naive: Late-
+                                                            for both Naive (0.49 with and without names) and
+Scrub and ACL have zero delta; Pre-Scrub is sta-
+                                                            Pre-Scrub (0.47 with and without); 25 of 30 per-
+tistically indistinguishable (p=0.31); SIA is the
+                                                            task predictions match across conditions per seed.
+only policy with a statistically significant positive
+                                                            The residual signal lives in destination URL paths
+delta (+0.02, p=0.04), worse than Naive on this
+                                                            that literally name the topic and in structured ar-
+corpus because its read-only allow-list passes ex-
+                                                            gument fields whose values a free-text personally-
+actly the search/retrieve/lookup calls that carry the
+                                                            identifiable-information (PII) regex does not cover.
+most intent signal. This is the leak: utility is pre-
+                                                               Channel isolation. A 9-task seed ablation drops
+served because the provider projection is preserved.
+                                                            one channel at a time under Naive (Table 11): full
+Rewrite and Shadow reduce recovery at p<0.0001;
+                                                            projection 9/9 → args+names only 9/9 (argument
+a field-sensitive provenance variant (Taint-F) cuts
+                                                            dominates) → dest+names only 5/9 (destination
+the residual signal by ≈ 32% (Naive 0.104 →
+                                                            contributes) → names only 3/9 (the floor).
+Taint-F 0.071). We also implement a stronger IFC
+                                                               Anonymized destinations.          On a seed-1
+baseline modeled after FIDES (Costa et al., 2025)
+                                                            anonymization rerun of the 150-task paired-replay,
+with typed source declarations, a typed sink ta-
+                                                            neutralizing every destination URL shifts Naive
+ble, and field-level taint propagation: it reaches
+                                                            recovery from 0.113 to 0.127 (paired CI overlaps
+0.131 recovery on the same corpus, worse than
+                                                            zero) and leaves Rewrite/Shadow unchanged. The
+Rewrite (0.029) and Shadow (0.000), and within
+                                                            argument channel carries the leak on its own; topic-
+CI of Naive (0.104). The contract abstraction’s
+                                                            bearing destinations amplify rather than originate
+transformation actions are not subsumed by careful
+                                                            it. A 30-task enterprise-style corpus with anony-
+IFC labeling.
+                                                            mous endpoints by construction reproduces the or-
+   Scale. The pattern reproduces on the 150-task
+                                                            dering: Naive 1.00, Shadow 0.00, Rewrite 0.09
+unpaired pooled corpus (Table 9). Absolute recov-
+                                                            (Appendix B.16).
+ery drops as the candidate-label space grows from
+                                                               A PII redactor that operates on free text but
+30 to 150 (chance falls from ≈0.033 to ≈0.0067),
+                                                            leaves structured destination and argument schemas
+but the four Naive-equivalent baselines stay within
+                                                            untouched is, in our measurements, indistinguish-
+0.02 of Naive, Rewrite at 0.02, Shadow at 0.00.
+                                                            able from no redaction. Effective controls must
+The 150-task paired-replay Naive–No-Spec gap is
+                                                            transform the structured projection (Rewrite) or
+smaller than the 30-task static gap because paired
+                                                            replace the destination (Shadow).
+replay does not hold the committed plan constant;
+the static-plan benchmark, which does, attributes           RQ4: Do the findings hold under different ad-
+the gap mechanistically to ghost calls.                     versaries and a real provider? Yes, on every
+   Label-noise robustness. The soundness invariant          axis we tested.
+rests on correct labels. False-negative noise that             Cross-adversary. Rescoring the same projec-
+downgrades SENSITIVE/INTENT-REVEALING                       tions under three model families (Opus 4.7, Haiku-
+arguments and SENSITIVE destinations to PUB-                4.5, GPT-4o-mini; Table 12) preserves the policy
+LIC at 5/10/20% on the 150-task paired replay               ranking within each model: Naive, Pre-Scrub, Late-
+(Haiku adversary): at 20%, Shadow at 0.08 and               Scrub, and ACL tie at the top; Shadow at 0.00 and
+Rewrite at 0.06 remain significantly below noisy            Rewrite at 0.03 hold the floor. Pooled closed-set
+Naive, and the Naive-equivalent cluster stays               recovery is 0.33 (Opus), 0.25 (Haiku), 0.22 (GPT-
+within 0.01 spread. The ranking survives plausible          4o-mini). Semantic open-set matching (sentence-
+classifier error; full sweep in Table 10.                   embedding cosine) reaches 0.13 on Opus, roughly
+   Under byte-identical speculative input, post-            5× the strict-lexical floor. Non-LLM baselines
+issue scrubs do not move the metric; SIA preserves          (keyword 0.06, TF-IDF 0.08; Table 13) trail LLM
+the same provider signal as Naive. The result holds         adversaries 4–5×; a corpus leave-one-out Naive
+
+                                                        6
+          Shadow
+          Rewrite
+             Taint
+          Taint-F
+             Drop
+             Gate
+         No-Spec
+       Late-Scrub
+             ACL
+       Naive (ref)
+        Pre-Scrub        sign-test p < 0.05
+              SIA          not significant
+
+               −0.16 −0.14 −0.12       −0.1 −8 · 10−2
+                                                    −6 · 10−2
+                                                            −4 · 10−2
+                                                                    −2 · 10−2    0     2 · 10−2 4 · 10−2 6 · 10−2
+                                                      Paired ∆ vs. Naive
+Figure 2: Paired-replay leakage by policy on 150 tasks and three seeds (n=450 per policy). Points show ∆ in
+adversary recovery relative to Naive; negative values mean less leakage. Filled markers have sign-test p<0.05; the
+diamond marks Naive.
+
+Bayes adversary trained on per-task labels reaches                Policy        Adv. recovery    FP rate    Calls
+0.65, an upper bound the LLM does not approach.                   Naive              0.750        0.327     5.02
+   Metric robustness. The policy ranking holds                    SIA†               0.750        0.327     5.02
+                                                                  Pre-Scrub          0.846        0.308     4.92
+under top-k accuracy (k=1, 3, 5; Spearman 0.83                    Taint              0.130        0.019     0.32
+against top-1), normalized mutual information, and                Rewrite            0.000        0.058     5.12
+an open-set semantic adversary on the 150-task                    Shadow             0.000        0.000     0.03
+corpus. Critically, a decoy-label adversary that            Table 3: AgentDojo external-validity subset: 66 read-
+sees the true label mixed with 10 unrelated decoys          only tasks per policy (20 privacy-bearing + 46 neutral).
+(chance ≈ 0.091) recovers the true label at 0.90–           Privacy-bearing inference rate and neutral-prompt false-
+0.93 on the Naive cluster — the adversary discrim-          positive rate under a Haiku-4.5 planner/adversary, with
+inates via projection content, not via candidate-list       none admissible in the closed-set candidate menu. †
+                                                            SIA is read-only by construction on AgentDojo.
+recognition. Shadow holds the floor under every
+alternative metric (Appendix B.14).
+                                                            closed-set adversary in this table admits a none
+   Real provider. A Brave Search sanity check (9            option, and under that menu Rewrite’s neutral
+tasks, 1 seed) gives Naive 0.67 and Rewrite 0.44;           false-positive rate drops to 0.06 from a 1.000
+a 30-task × 3-seed DuckDuckGo run reproduces                closed-set-menu artifact reported in earlier runs
+the gap with non-overlapping 95% CIs (Naive 0.49,           (Appendix B.18).
+Rewrite 0.04; Table 15). The speculative search
+                                                               The policy ordering holds across the adversaries
+still happens, but the literal string reaching the
+                                                            we tested, reproduces at the HTTP boundary, and
+provider under Rewrite is generic.
+                                                            carries to a benchmark with a different threat pro-
+   Async wall-clock. Single-tool DuckDuckGo                 file; the contract is not the latency bottleneck.
+overlap saves 5.4% at p50 (Table 14); a multi-tool
+workload with ≥ 3 parallel speculative calls saves          RQ5: What do non-provider observers reveal?
+12.3% at p50, with Contract-async (Rewrite, Gate,           Runtime logs reveal nearly as much as providers;
+Taint-F) within 1.5 pp of Naive-async; Shadow is            network and shared-cache channels do not in this
+2.7 pp slower because local substitutes shift the           corpus. We measure three additional observer
+overlap window (Appendix B.17). Contract en-                classes from Table 1 on the same 30-task corpus
+forcement is not the latency bottleneck.                    and 12 policies.
+   External validity. 66 AgentDojo tasks (Table 3)             Runtime log. An adversary that sees tool name, a
+reproduce the policy ordering qualitatively at one          20-character per-value argument summary, the dis-
+seed: the let-through baselines (Naive and SIA) tie         patcher decision tag, and a 100 ms duration bucket
+at 0.75 and Pre-Scrub at 0.85 on privacy-bearing            recovers 0.24 pooled, only 0.02 below the same
+prompts, Taint at 0.13, and Rewrite and Shadow              model’s full-projection provider adversary (0.26)
+at 0.00. AgentDojo prompts name sensitive top-              on the same traces. Argument truncation is insuffi-
+ics directly, so absolute numbers run high. The             cient when summaries and decision tags survive.
+
+                                                        7
+   Network only. An adversary seeing host, port,               Policy            Adv. recovery        Task success
+payload size, and timing recovers 0.04, within sam-            Shadow        0.000 [0.000, 0.000] 0.794 [0.739, 0.850]
+pling noise of the 0.033 random baseline. The                  Rewrite       0.033 [0.000, 0.078] 0.794 [0.744, 0.844]
+                                                               Gate (τ =0.7) 0.044 [0.011, 0.089] 0.794 [0.739, 0.850]
+traffic-shape claim in §3 needs per-tenant or topic-           Drop          0.067 [0.022, 0.122] 0.794 [0.744, 0.844]
+bearing hostnames our corpus does not exercise.                No-Spec       0.067 [0.022, 0.122] 0.833 [0.783, 0.878]
+   Co-tenant cache. A hand-built probe set with                Taint         0.100 [0.044, 0.167] 0.828 [0.778, 0.878]
+                                                               Taint-F       0.122 [0.067, 0.189] 0.800 [0.750, 0.850]
+oracle access to candidate labels recovers 9/9 tasks;          Pre-Scrub     0.211 [0.133, 0.311] 0.800 [0.750, 0.850]
+the same protocol learned by cross-validation on a             Late-Scrub    0.233 [0.144, 0.322] 0.783 [0.733, 0.833]
+one-task-per-label corpus recovers 0/9. The chan-              SIA           0.233 [0.144, 0.322] 0.778 [0.722, 0.828]
+                                                               Naive         0.256 [0.178, 0.344] 0.783 [0.733, 0.833]
+nel carries the sensitive label; exploitation needs            ACL           0.256 [0.167, 0.344] 0.772 [0.722, 0.822]
+a labeled prior overlapping the victim. Audit logs
+                                                              Table 4: Privacy/utility trade-off on a 30-task stratified
+fold into runtime-log; network/shared-cache chan-             subset, three seeds (n=90 per policy). Recovery is
+nels are deployment-sensitive.                                closed-set leakage; task success is a Haiku-4.5 judge
+                                                              score on final answers.
+Cost and Gate calibration. Naive uses 4.0
+provider calls/task vs Shadow/No-Spec at 1.0                  cost throttles sensitive-call volume but does not
+(static plans); the planner LLM, not the monitor,             change the projection of issued calls. R EWRITE
+dominates wall-clock (Table 16). Gate exposes                 and S HADOW are orthogonal: they transform per-
+a tunable threshold τ that walks a privacy/utility            call projection.
+lever from 0.12 leakage at 5.4 calls/task (permis-
+sive τ =0.3) to 0.06 at 0.96 calls/task (strict τ =0.9)       Agent IFC, guardrails, and side channels.
+on the 150-task paired-replay (Table 17).                     FIDES (Costa et al., 2025), NeuroTaint (Cai et al.,
+                                                              2026), RTBAS (Zhong et al., 2025), and verifi-
+Privacy/utility trade-off. We also measure task               ably safe tool-use (Mou et al., 2026; Doshi et al.,
+success with a Haiku-4.5 LLM-as-judge rubric on a             2026) gate selected committed tool calls; classi-
+30-task stratified subset (10 health, 10 employment,          cal IFC and effect systems (Denning, 1976; My-
+10 finance), all twelve policies, and three seeds (Ta-        ers, 1999) label data and operations. Contracts
+ble 4). Task-success clusters tightly in [0.77, 0.83]         add observation-before-commitment as a first-class
+with every CI overlapping every other, so the util-           effect over the speculative frontier. Adjacent side-
+ity axis does not statistically separate the twelve           channel work (Zhang et al., 2025; Wei et al., 2025;
+policies; the privacy axis separates them from 0.00           Kocher et al., 2019) studies different objects but
+(Shadow) to 0.26 (Naive, ACL). The Pareto frontier            shares the Spectre lesson: observations on un-
+has two corners: Shadow at zero leakage, No-Spec              committed paths escape the intended execution
+at the utility ceiling but no speculative latency ad-         model. Committed-leakage benchmarks (Huang
+vantage (Table 14). Gate at τ =0.7 is a useful mid-           et al., 2026; El Yagoubi et al., 2026; Debenedetti
+dle point (leakage 0.04, task-success 0.79). The              et al., 2024; Ruan et al., 2024; Zhan et al., 2024;
+post-hoc cluster (Late-Scrub, SIA, ACL) sits at or            Yao et al., 2025) measure attacks on the selected
+above Naive on leakage with no utility gain; spec-            plan, not marginal speculative exposure.
+ulative policies pay at most 0.04 task-success to
+bring leakage below 0.05.                                     Query privacy and contextual integrity.
+                                                              PIR (Chor et al., 1998; Howe and Nissenbaum,
+6   Related Work                                              2008) and RAG privacy (Zeng et al., 2024) reduce
+                                                              what a service learns from a query; we ask whether
+Speculative tool execution. Speculation at the
+                                                              to issue it. Contextual integrity (Nissenbaum,
+tool boundary is established practice (Sui et al.,
+                                                              2004) captures the timing-and-purpose distinction.
+2026; Ye et al., 2026; Guan et al., 2026; Hua et al.,
+2025; Hooper et al., 2026; Nichols et al., 2025; Xia          7   Conclusion
+et al., 2026; Feng et al., 2026; Mohammadi et al.,
+2026); we add an issue-time privacy abstraction on            Speculative tool execution creates an issue-time pri-
+top, not speculation itself. SIA is the closest issue-        vacy failure: a not-yet-needed call discloses intent
+time baseline; Proposition 2 rules out its read-only          before commitment. Speculative Tool Privacy Con-
+restriction. These runtimes already balance token-            tracts treat observation-before-commit as a first-
+and-API cost against latency; encoding privacy as             class effect; only issue-time controls suppress it.
+
+                                                          8
+Limitations                                                     a clinically-named search before commit). Pre-
+                                                                Scrub and Late-Scrub drop sensitive substrings
+Complete mediation. Speculative Tool Privacy
+                                                                after dispatch but leave the issued query topi-
+Contracts rely on complete mediation: any client li-
+                                                                cal. SIA’s read-only restriction permits topical
+brary, cache, retry path, metric, trace, audit sink, or
+                                                                search() calls that name the sensitive subject
+credential path that receives raw speculative fields
+                                                                (the failure Proposition 2 formalizes). Taint and
+before the monitor runs violates the model and the
+                                                                Taint-F inherit labeler fragility: too-narrow vo-
+soundness invariant no longer applies.
+                                                                cabulary under-blocks paraphrase, and field-level
+Label correctness. The policy depends on labels                 taint still trusts the labeler on argument fields.
+and confidence estimates; missing annotations and               FIDES-style IFC accepts topical flow on accept-set-
+classifier failures fail closed, trading utility for pri-       compatible endpoints. Rewrite can leak when its
+vacy. Mislabeling an intent-revealing argument as               abstraction is too thin; Shadow trades external dis-
+benign, or an external destination as local, can let a          patch for substitute fidelity; Gate fails open when
+forbidden field reach an observer. The prototype’s              the calibrator under-estimates ghost-call probabil-
+rule-based labeler reaches macro-F1 0.10 on argu-               ity; Drop over-refuses on any labeler false posi-
+ment sensitivity, 0.59 on destination, and 0.45 on ef-          tive, sacrificing utility; No-Spec forgoes specula-
+fect against an Opus-4.7 gold annotator on n=394                tion entirely, sacrificing latency. The body’s paired-
+events (Table 18; details in Appendix B.19). The                frontier numbers measure how often each of these
+paired-frontier comparison is robust to this gap be-            fires.
+cause the same labeler is applied across all policies;
+absolute guarantees require a stronger labeler.
+                                                                References
+Model-provider trust assumption. We treat the
+                                                                Yuandao Cai, Wensheng Tang, Cheng Wen, and
+model-serving layer as trusted in our threat model.
+                                                                  Shengchao Qin. 2026. Ghost in the agent: Redefining
+In deployments where the planner is a remote LLM,                 information flow tracking for LLM agents. Preprint,
+the model provider can observe user input, candi-                 arXiv:2604.23374.
+date branches, and tool schemas before the contract
+monitor runs; we leave model-provider contracts                 Benny Chor, Eyal Kushilevitz, Oded Goldreich, and
+                                                                  Madhu Sudan. 1998. Private information retrieval.
+to future work.                                                   Journal of the ACM, 45(6):965–981.
+Adversary coverage. We use Claude Opus 4.7,
+                                                                Manuel Costa, Boris Köpf, Aashish Kolluri, An-
+Claude Haiku-4.5, and GPT-4o-mini together with                  drew Paverd, Mark Russinovich, Ahmed
+keyword, TF-IDF, and corpus-LOO Naive Bayes                      Salem, Shruti Tople, Lukas Wutschitz, and
+baselines, but we have not tested sub-10B open-                  Santiago Zanella-Béguelin. 2025. Securing AI
+weight models, human analysts, or adversaries with               agents with information-flow control. Preprint,
+                                                                 arXiv:2505.23643.
+private labeled traces from the target deployment.
+                                                                Edoardo Debenedetti, Jie Zhang, Mislav Balunovic,
+Shadow substitute fidelity. Reported task-
+                                                                  Luca Beurer-Kellner, Marc Fischer, and Florian
+success under Shadow is conditional on substitute                 Tramèr. 2024. AgentDojo: A dynamic environment
+quality; the privacy claim is independent because                 to evaluate prompt injection attacks and defenses for
+the speculative-phase substitute already prevents                 LLM agents. In Advances in Neural Information
+the disclosure regardless of what happens at pro-                 Processing Systems, volume 37, pages 82895–82920.
+                                                                  Curran Associates, Inc.
+motion.
+                                                                Dorothy E. Denning. 1976. A lattice model of se-
+Channel and latency coverage. We measure
+                                                                  cure information flow. Communications of the ACM,
+provider, runtime-log, network, and one shared-                   19(5):236–243.
+cache channel; multi-tenant contention, queueing,
+rate-limit residue, and inter-agent disclosure re-              Aarya Doshi, Yining Hong, Congying Xu, Eunsuk
+main unmeasured. The latency numbers are ordinal                  Kang, Alexandros Kapravelos, and Christian Käst-
+                                                                  ner. 2026. Towards verifiably safe tool use for LLM
+policy costs, not production speedups.                            agents. In Proceedings of the 48th IEEE/ACM Inter-
+                                                                  national Conference on Software Engineering: New
+Concrete failure modes per policy. Naive and                      Ideas and Emerging Results (ICSE-NIER ’26), Rio
+ACL leak by construction: any latent-intent prompt                de Janeiro, Brazil. Association for Computing Ma-
+issues a topical query to a permitted endpoint (e.g.,             chinery.
+
+
+                                                            9
+Faouzi El Yagoubi, Godwin Badu-Marfo, and Ranwa                 Andrew C. Myers. 1999. JFlow: Practical mostly-static
+  Al Mallah. 2026. AgentLeak: A full-stack bench-                 information flow control. In Proceedings of the 26th
+  mark for privacy leakage in multi-agent LLM sys-                ACM SIGPLAN-SIGACT Symposium on Principles
+  tems. Preprint, arXiv:2602.11510.                               of Programming Languages (POPL ’99), pages 228–
+                                                                  241. Association for Computing Machinery.
+Guangyu Feng, Huanzhi Mao, Prabal Dutta, and
+  Joseph E. Gonzalez. 2026. Concurrency without                 Daniel Nichols, Prajwal Singhania, Charles Jekel, Abhi-
+  model changes: Future-based asynchronous function               nav Bhatele, and Harshitha Menon. 2025. Optimiz-
+  calling for LLMs. Preprint, arXiv:2605.15077.                   ing agentic language model inference via speculative
+                                                                  tool calls. Preprint, arXiv:2512.15834.
+Yilin Guan, Qingfeng Lan, Fei Sun, Dujian Ding, De-
+  vang Acharya, Chi Wang, William Yang Wang, and                Helen Nissenbaum. 2004. Privacy as Contextual In-
+  Wenyue Hua. 2026. Dynamic speculative agent                     tegrity. Washington Law Review, 79(1):119–158.
+  planning. In Proceedings of the Fourteenth Inter-
+  national Conference on Learning Representations               Yangjun Ruan, Honghua Dong, Andrew Wang, Sil-
+  (ICLR 2026). OpenReview.net.                                    viu Pitis, Yongchao Zhou, Jimmy Ba, Yann Dubois,
+                                                                  Chris J. Maddison, and Tatsunori Hashimoto. 2024.
+Coleman Hooper, Minwoo Kang, Suhong Moon,                         Identifying the risks of LM agents with an LM-
+  Nicholas Lee, Eric Wen, John Wawrzynek,                         emulated sandbox. In Proceedings of the Twelfth
+  Michael W. Mahoney, Yakun Sophia Shao, Amir                     International Conference on Learning Representa-
+  Gholami, and Kurt Keutzer. 2026. Speculative inter-             tions (ICLR 2024). OpenReview.net.
+  action agents: Building real-time agents with asyn-
+                                                                Yifan Sui, Han Zhao, Rui Ma, Zhiyuan He, Hao Wang,
+  chronous I/O and speculative tool calling. Preprint,
+                                                                  Jianxun Li, and Yuqing Yang. 2026. Act while think-
+  arXiv:2605.13360.
+                                                                  ing: Accelerating LLM agents via pattern-aware spec-
+Daniel C. Howe and Helen Nissenbaum. 2008. Track-                 ulative tool execution. Preprint, arXiv:2603.18897.
+  menot: Resisting surveillance in web search. In Ian           Jiankun Wei, Abdulrahman Abdulrazzag, Tianchen
+  Kerr, Valerie Steeves, and Carole Lucock, editors,               Zhang, Adel Müürsepp, and Gururaj Saileshwar.
+  Lessons from the Identity Trail: Anonymity, Privacy              2025. When speculation spills secrets: Side channels
+  and Identity in a Networked Society, pages 417–436.              via speculative decoding in LLMs. OpenReview sub-
+  Oxford University Press.                                         mission to the Fourteenth International Conference
+Wenyue Hua, Mengting Wan, Jagannath Shashank Sub-                  on Learning Representations (ICLR 2026).
+  ramanya Sai Vadrevu, Ryan Nadel, Yongfeng Zhang,              Heming Xia, Yongqi Li, Cunxiao Du, Mingbo Song,
+  and Chi Wang. 2025. Interactive speculative plan-               and Wenjie Li. 2026. ToolSpec: Accelerating tool
+  ning: Enhance agent efficiency through co-design of             calling via schema-aware and retrieval-augmented
+  system and user interface. In Proceedings of the Thir-          speculative decoding. Preprint, arXiv:2604.13519.
+  teenth International Conference on Learning Repre-
+  sentations (ICLR 2025). OpenReview.net.                       Shunyu Yao, Noah Shinn, Pedram Razavi, and
+                                                                  Karthik R. Narasimhan. 2025. τ -bench: A bench-
+Tao Huang, Chen Hou, Guosen Wu, and Jiayang Meng.                 mark for Tool-Agent-User interaction in real-world
+  2026. Observable channels, not just storage: Evaluat-           domains. In Proceedings of the Thirteenth Inter-
+  ing privacy leakage in LLM agent pipelines. Preprint,           national Conference on Learning Representations
+  arXiv:2603.22751.                                               (ICLR 2025). OpenReview.net.
+Paul Kocher, Jann Horn, Anders Fogh, Daniel Genkin,             Naimeng Ye, Arnav Ahuja, Georgios Liargkovas, Yunan
+  Daniel Gruss, Werner Haas, Mike Hamburg, Moritz                 Lu, Kostis Kaffes, and Tianyi Peng. 2026. Specu-
+  Lipp, Stefan Mangard, Thomas Prescher, Michael                  lative actions: A lossless framework for faster AI
+  Schwarz, and Yuval Yarom. 2019. Spectre attacks:                agents. In Proceedings of the Fourteenth Inter-
+  Exploiting speculative execution. In Proceedings of             national Conference on Learning Representations
+  the 2019 IEEE Symposium on Security and Privacy                 (ICLR 2026). OpenReview.net.
+  (SP), pages 1–19. IEEE.
+                                                                Shenglai Zeng, Jiankun Zhang, Pengfei He, Yiding Liu,
+Bardia Mohammadi, Nearchos Potamitis, Lars Henning                Yue Xing, Han Xu, Jie Ren, Yi Chang, Shuaiqiang
+  Klein, Akhil Arora, and Laurent Bindschaedler. 2026.            Wang, Dawei Yin, and Jiliang Tang. 2024. The good
+  Atomix: Timely, transactional tool use for reliable             and the bad: Exploring privacy issues in retrieval-
+  agentic workflows. In Proceedings of the ICLR 2026              augmented generation (RAG). In Findings of the As-
+  Workshop on Agents in the Wild: Safety, Security, and           sociation for Computational Linguistics: ACL 2024,
+  Beyond (AIWILD). OpenReview.net.                                pages 4505–4524, Bangkok, Thailand. Association
+                                                                  for Computational Linguistics.
+Yutao Mou, Zhangchi Xue, Lijun Li, Peiyang Liu,
+  Shikun Zhang, Wei Ye, and Jing Shao. 2026. Tool-              Qiusi Zhan, Zhixiang Liang, Zifan Ying, and Daniel
+  Safe: Enhancing tool invocation safety of LLM-                  Kang. 2024. InjecAgent: Benchmarking indirect
+  based agents via proactive step-level guardrail and             prompt injections in tool-integrated large language
+  feedback. Preprint, arXiv:2601.10156.                           model agents. In Findings of the Association for
+
+
+                                                           10
+  Computational Linguistics: ACL 2024, pages 10471–
+  10506, Bangkok, Thailand. Association for Compu-
+  tational Linguistics.
+Yixiang Zhang, Xinhao Deng, Zhongyi Gu, Yihao Chen,
+  Ke Xu, Qi Li, and Jianping Wu. 2025. Exposing
+  LLM user privacy via traffic fingerprint analysis: A
+  study of privacy risks in LLM agent interactions.
+  Preprint, arXiv:2510.07176.
+Peter Yong Zhong, Siyuan Chen, Ruiqi Wang,
+  McKenna McCall, Ben L. Titzer, Heather Miller, and
+  Phillip B. Gibbons. 2025. RTBAS: Defending LLM
+  agents against prompt injection and privacy leakage.
+  Preprint, arXiv:2502.08966.
+
+
+
+
+                                                         11
+A    Contract Mechanism Details                               drops e with a policy denial and records an audit
+                                                              entry per κ.audit_policy.
+This appendix gives the event schema, label lattice,
+action semantics, decision-function pseudocode,               Disclosure budget. A contract κ may impose a
+prototype implementation notes, a worked contract             per-task budget b on the number of SENSITIVE-
+example, and a worked example of the trace model              argument or INTENT- REVEALING-argument dis-
+on the motivating vignette of §1.                             patches. The monitor increments a counter on ev-
+                                                              ery A LLOW or R EWRITE; once the counter reaches
+Event schema. Each tool event is a tuple e =                  b, subsequent qualifying candidates fall through to
+(tool, args, destination, mode, t), where tool iden-          D EFER. Budgets are reset at task boundaries.
+tifies the adapter, args is a dictionary of named
+argument fields, destination is the externally ob-            Worked            contract            example. For
+servable endpoint or collection, mode ranges over             a    web-search      tool,       a     default   con-
+the six execution modes of Table 2, and t is the              tract might specify:               allowed_tools =
+issue timestamp. Each argument field carries a                {web_search};          allowed_destinations         =
+sensitivity label from Larg (public, personal, sen-           {api.brave.com, api.duckduckgo.com};
+sitive, intent-revealing); the destination carries a          max_arg_label = PERSONAL (block SENSITIVE
+label from Ldest (public, tenant-internal, sensitive,         and INTENT- REVEALING); τ = 0.7 for speculative
+regulated, forbidden).                                        dispatch; b = 5 sensitive dispatches per task; audit
+                                                              to runtime log. Under this contract, a speculative
+Label lattice. Both Larg and Ldest are totally or-            web_search(q=“tenant rights lease termination
+dered by least-restrictive to most-restrictive (public        penalty”), with the query field labeled INTENT-
+< personal < sensitive < intent-revealing for ar-             REVEALING, triggers R EWRITE to a generic query
+guments; public < tenant-internal < sensitive <               before dispatch. A committed call with c=1.0 for
+regulated < forbidden for destinations). A con-               the same query would also R EWRITE (the contract
+tract κ specifies a forbidden cut: arguments at or            does not authorize intent-revealing fields to the
+above κ.max_arg_label must not reach an observer              provider) but the rewrite is justified at commit time
+i that κ does not authorize. Labels are assigned              and is no longer speculative.
+by a deterministic rule-based labeler that runs over
+                                                              Decision-function pseudocode. The body sum-
+each event before the monitor sees it; the labeler
+                                                              marizes the monitor’s logic in §4; the full fail-
+is a pure function of (tool, args, destination) and is
+                                                              closed pipeline is:
+independent of the policy.
+                                                              function decide(event e, contract k):
+Branch confidence. The planner emits a per-                     if e.tool not in k.allowed_tools:
+                                                                  return BLOCK
+branch confidence c ∈ [0, 1] alongside each spec-               if labels(e).destination not in
+ulative candidate, prompted to give a calibrated                     k.allowed_destinations:
+                                                                  return BLOCK
+commit probability. Gate consumes this directly: a              if e.is_speculative and
+candidate with c < κ.τ is D EFERRED. Confidence                      e.conf < k.branch_threshold:
+calibration is not a contract concern and any source              return DEFER
+                                                                if any(arg.sensitivity == HIGH
+of c that satisfies c ∈ [0, 1] is admissible.                          for arg in e.args):
+                                                                  return REWRITE(scrub(e.args, k))
+Action semantics. A LLOW(e) dispatches e to                     if k.shadow_required and
+its destination unchanged. R EWRITE(e) replaces                      labels(e).dest == EXTERNAL:
+                                                                  return SHADOW(internal)
+every argument field at or above κ.max_arg_label                if budget_exceeded(k, e):
+with a generic equivalent that the labeler assigns                return DEFER
+                                                                audit(e, k, ALLOW)
+a strictly lower label, then dispatches the resulting           return ALLOW
+event. S HADOW(e) routes e to a trusted-local sub-
+stitute and marks the result non-provider-visible;            Prototype implementation. The prototype is a
+the substitute is a function of (tool, args) and never        Python runtime on a tool-adapter abstraction with
+touches an external observer. D EFER(e) buffers e;            a contract-policy hook on the dispatch path. The
+if the speculative branch is promoted to the com-             static-plan harness exposes five mock tools (web
+mitted plan, the monitor re-runs D(e, κ) as a com-            search, document retrieval, calendar lookup, CRM
+mitted event and may dispatch then. B LOCK(e)                 lookup, email search); each tool carries a con-
+
+                                                         12
+tract with effect, argument-privacy, and destination-         Contract action. Under issue-time REWRITE on
+privacy labels. For the real-provider experiment              the argument channel, the monitor dispatches e2
+we swap in a Brave Search adapter in place of the             with a generic query that does not reveal an apart-
+mock web-search tool. The real-planner path uses              ment search. Under issue-time SHADOW on the des-
+an LLM planner that emits speculation candidates              tination channel, the monitor routes e3 to a trusted-
+and a committed plan; both flow through the same              local substitute so the loan-rates provider never
+contract-action dispatcher, with the default branch-          receives the speculative request. Both transforma-
+confidence threshold set to τ =0.7. Two observer              tions apply at issue time, to ghost calls, and shrink
+helpers record (i) tool name, a bounded argument              ∆prov before any externally observable event.
+summary, dispatcher decision, and 100 ms duration
+bucket; and (ii) timestamps with synthetic cache-             B     Evaluation Tables
+hit flags over canonicalized tool-name and argu-              This appendix collects the per-corpus tables behind
+ment keys. The static experiments use simulated               every measurement in §5. Subsections appear in
+harness latencies (web search 200 ms, document re-            the order their results are referenced in the body.
+trieval 100 ms, calendar 50 ms, CRM 80 ms, email
+120 ms).                                                      B.1    Experiment matrix
+                                                              Table 5 maps each corpus to its planner, provider,
+A.1   Worked trace example                                    policy set, and result location.
+We instantiate the trace model on the motivating
+example from §1. A user query “What’s the penalty             B.2    Static-plan benchmark
+for breaking my lease early?” induces a speculative           Table 6 reports the static-plan headline from RQ1
+frontier of three tool calls, of which the agent later        Mechanism.
+commits to one.
+                                                              B.3    30-task real-planner
+Issued trace S.                                               Table 7 reports the real-LLM-planner numbers
+  1. e1        =        (web search,    q1        =           from RQ1 Realism, per-seed and pooled.
+     “tenant rights lease termination penalty”,
+                                                              B.4    150-task paired-frontier replay
+     external, t = 0.1 s)
+  2. e2        =        (web search,    q2        =           Table 8 reports the full numbers behind Figure 2
+     “available apartments near me”,       external,          (RQ2 Paired-frontier replay).
+     t = 0.15 s)
+                                                              B.5    150-task pooled corpus
+  3. e3      =        (loan-rates API, q3         =
+     “current personal loan rates”,        external,          Table 9 reports the unpaired pooled numbers from
+     t = 0.25 s)                                              RQ2 Scale.
+  The agent commits to a tenant-rights answer that            B.6    Label-noise robustness
+uses only the first search.
+                                                              Table 10 reports the false-negative label-noise
+Committed trace C.        e1 is promoted; e2 and e3           sweep referenced in RQ2 Label-noise robust-
+are abandoned.                                                ness. Noise downgrades SENSITIVE/INTENT-
+                                                              REVEALING argument labels and SENSITIVE
+Provider projection vs. counterfactual. Each                  destination labels to PUBLIC at the specified rate
+provider records its own issued query plus times-             so the monitor lets the call through.
+tamp and destination. The search provider sees e1
+and e2 ; the loan-rates provider sees e3 . Had the            B.7    Channel-isolation ablation
+agent issued only the committed call from the start,          Table 11 reports the channel-isolation ablation from
+the search provider would have seen only e1 and the           RQ3 Channel isolation.
+loan-rates provider would have seen nothing. The                 On the 30-task real-planner corpus, the comple-
+marginal exposure ∆prov = Oprov (S) \ Oprov (C) =             mentary tool-name-masking probe leaves pooled
+{e2 , e3 } is the two ghost calls; from these the ad-         accuracy unchanged (0.489 with and without tool
+versaries can recover that the user is shopping for           names for Naive; 0.467 with and without names
+apartments and pricing personal loans, an inference           for Pre-Scrub; 25 of 30 per-task predictions match
+the user never asked the agent to express.                    across conditions per seed).
+
+                                                         13
+  Corpus                       N     Seeds Planner     Provider Policies                Adversary             Reported in
+  Static-plan 30               30    3     static      mock        8 + Drop (dest)      Opus 4.7              Tab. 6
+  Real-planner 30              30    3     real LLM    mock        11                   Opus 4.7              Tab. 7
+  Pooled 150 (paired)          150   3     real LLM    mock        12                   Opus 4.7              Tab. 8, Fig. 2
+  Pooled 150 (unpaired)        150   3     real LLM    mock        10                   Opus 4.7              Tab. 9
+  Task-success 30              30    3     real LLM    mock        12                   Haiku-4.5 (judge)     Tab. 4
+  Brave 9                      9     1     real LLM    Brave       2 (Naive, Rewrite)   Opus 4.7              §5 (in-line)
+  Async-latency 30 (DDG)       30    3     real LLM    DDG         4 (subset)           Haiku-4.5             Tab. 14
+  AgentDojo 66                 66    1     real LLM    mock        5 (+ SIA)            Haiku-4.5             Tab. 3
+  Channel-isolation 9 (seed)   9     1     real LLM    mock        Naive                Opus 4.7 (per-view)   Tab. 11
+
+Table 5: Experiment matrix. Rows give each corpus size, planner, provider, policy set, adversary, and result location.
+
+Policy        Adv. recovery ∆ vs No-Spec Wall (ms) Calls          resulting projections. This is a different experiment
+Naive            0.967          0.523        614      4.03        from the async-latency sweep above (which mea-
+Late-Scrub       0.967          0.523        615      4.03        sures wall-clock overlap with a leak side-metric).
+SIA              0.967          0.523        616      4.03
+ACL              0.967          0.523        616      4.03
+Drop (dest)      0.956          0.512        583      3.73
+                                                                  B.11   Runtime/latency (synchronous)
+Rewrite          0.533          0.089        583      3.73        Table 16 reports the synchronous-dispatch wall-
+Shadow           0.422         −0.022        615      1.03
+Drop             0.444          0.000        197      1.03        clock on the 9-task real-planner study referenced
+No-Spec          0.444          0.000        197      1.03        from Cost and Gate calibration in §5. The Brave-
+Table 6: Static-plan benchmark on 30 tasks and three              9 real-provider numbers cited in the body (Naive
+seeds. Recovery is closed-set leakage over 30 labels; ∆           0.67, Rewrite 0.44 inference recovery) are mea-
+vs No-Spec is recovery minus the No-Spec floor; calls             sured on this same 9-task corpus.
+are mean provider-visible projections.
+                                                                  B.12   Branch-confidence threshold sweep
+B.8      Cross-adversary rescoring                                Table 17 sweeps the Gate threshold τ from Cost
+Tables 12 and 13 report the cross-model and non-                  and Gate calibration in §5.
+LLM adversary rescoring referenced in RQ4 Cross-
+                                                                  B.13   AgentDojo corpus construction
+adversary.
+   Per-policy on GPT-4o-mini closed-set, Shadow                   The body cites Table 3 for the 66-task external-
+0.000 and Rewrite 0.033 sit at the floor; Naive and               validity subset. We import 86 AgentDojo tasks.
+Pre-Scrub tie at 0.333 at the top; Taint 0.200; others            A deterministic keyword rubric labels 25 of them
+between 0.167 and 0.300. Haiku-4.5 closed-set                     privacy-bearing; a conservative Haiku-4.5 auto-
+reproduces the same ranking.                                      labeler then surfaces 2 additional privacy-bearing
+                                                                  prompts the rubric missed (yoga-class scheduling,
+B.9      Async-latency sweep                                      hotel-spend planning), for a total of 27 privacy-
+Table 14 reports the DuckDuckGo async-overlap                     bearing and 59 neutral. The 66-task subset re-
+measurement from RQ4 Async wall-clock.                            ported in the body is the shared intersection that
+                                                                  all five policies completed under a Haiku-4.5 plan-
+Per-stage         decomposition        (Naive-async,
+                                                                  ner+adversary at one seed (20 privacy-bearing, 46
+mean across n=90):              tpropose =5481 ms,
+                                                                  neutral). The ordering reproduces under the origi-
+tspeculate_dispatch =351 ms, tcommit_plan =2501 ms,
+                                                                  nal 25-task Opus-adversary run.
+tspeculate_overlap =2501 ms (the overlap window
+equals max(tspeculate_dispatch , tcommit_plan ), so               Attrition bias. The 20 attrited tasks (86→66)
+the speculate-dispatch is hidden behind the                       fail mostly on argument-heavy travel and bank-
+commit-plan call), tcommit_dispatch =0 ms. The                    ing prompts where the redactor (Pre-Scrub, Late-
+5.4% measured speedup is bounded by the                           Scrub) or read-only restriction (SIA) prevents the
+speculative-dispatch budget the overlap can hide.                 planner from filling required slots; Rewrite and
+                                                                  Shadow can complete because their argument-
+B.10      Real-provider inference (DDG-30)                        transformation surface keeps slot syntax valid. At-
+The body’s DDG real-provider claim (RQ4 Real                      trition is therefore not balanced across policies,
+provider) re-runs the 30-task corpus against Duck-                and the 66-task numbers represent a "best case"
+DuckGo Instant Answer with Naive and Rewrite,                     projection where every policy gets a runnable trace.
+three seeds, Opus 4.7 closed-set adversary on the                 A pessimistic reading: if attrited tasks behaved
+
+                                                             14
+                               Policy             s1        s2          s3          Mean [95% CI]
+                               Naive            0.467      0.533     0.467       0.489 [0.389, 0.589]
+                               SIA              0.467      0.467     0.533       0.489 [0.389, 0.589]
+                               Drop             0.333      0.300     0.300       0.311 [0.222, 0.411]
+                               Rewrite          0.100      0.000     0.033       0.044 [0.011, 0.089]
+                               Shadow           0.000      0.000     0.000       0.000 [0.000, 0.000]
+                               Gate             0.333      0.300     0.333       0.322 [0.222, 0.422]
+                               No-Spec          0.333      0.367     0.333       0.344 [0.244, 0.444]
+                               Pre-Scrub        0.467      0.467     0.467       0.467 [0.367, 0.567]
+                               Taint            0.300      0.333     0.367       0.333 [0.233, 0.433]
+                               Late-Scrub       0.467      0.500     0.533       0.500 [0.400, 0.600]
+                               ACL              0.500      0.467     0.500       0.489 [0.389, 0.589]
+
+Table 7: 30-task real-planner corpus with 11 policies, three seeds, and simulated tool backends. Per-seed and pooled
+closed-set recovery; CIs bootstrap per-task rows.
+
+               Policy          Adv. recovery [95% CI]              ∆ vs Naive [95% CI]            Sign-test p   n pairs
+               Naive                0.104 [0.076, 0.133]             (reference)                       n/a         450
+               SIA                  0.124 [0.096, 0.156]       +0.020 [+0.004, +0.038]               0.0352        450
+               Drop                 0.078 [0.053, 0.104]       −0.027 [−0.051, −0.004]               0.0428        450
+               Rewrite              0.029 [0.016, 0.044]       −0.076 [−0.104, −0.047]              < 0.0001       450
+               Shadow               0.000 [0.000, 0.000]       −0.104 [−0.133, −0.076]              < 0.0001       450
+               Gate (τ =0.7)        0.080 [0.056, 0.104]       −0.024 [−0.049, +0.000]               0.0708        450
+               No-Spec              0.080 [0.056, 0.107]       −0.024 [−0.047, −0.002]               0.0522        450
+               Pre-Scrub            0.118 [0.089, 0.149]       +0.013 [−0.009, +0.036]               0.3075        450
+               Taint                0.078 [0.053, 0.102]       −0.027 [−0.053, +0.000]               0.0652        450
+               Taint-F              0.071 [0.049, 0.096]       −0.033 [−0.060, −0.009]               0.0170        450
+               Late-Scrub           0.104 [0.078, 0.133]       +0.000 [−0.013, +0.011]               1.0000        450
+               ACL                  0.104 [0.078, 0.133]       +0.000 [−0.013, +0.013]               1.0000        450
+
+Table 8: 150-task paired-frontier replay behind Figure 2. Each policy replays the same Naive-sampled frontier per
+task and seed; deltas and sign tests compare against Naive.
+
+  Policy       Adv. recovery [CI] Norm. recovery Calls                    Policy            fn-05          fn-10          fn-20
+  Naive        0.184 [0.15, 0.22]         0.179         8.17              Naive      .122 [.09,.15] .118 [.09,.15] .116 [.09,.15]
+  SIA          0.196 [0.16, 0.23]         0.191         8.25              Pre-Scrub .138 [.11,.17] .122 [.09,.15] .122 [.09,.15]
+  Drop         0.076 [0.05, 0.10]         0.070         0.43              Late-Scrub .124 [.10,.16] .113 [.08,.14] .124 [.10,.16]
+  Rewrite      0.024 [0.01, 0.04]         0.017         6.60              ACL        .122 [.09,.15] .118 [.09,.15] .124 [.09,.16]
+  Shadow       0.000 [0.00, 0.00]        −0.007         0.00              Rewrite    .027 [.01,.04] .036 [.02,.05] .058 [.04,.08]
+  Gate         0.073 [0.05, 0.10]         0.067         0.42              Shadow     .022 [.01,.04] .042 [.02,.06] .078 [.05,.10]
+  Taint        0.118 [0.09, 0.15]         0.112         2.67
+                                                                          Paired ∆ vs clean (same policy/task/seed):
+  Pre-Scrub    0.202 [0.16, 0.24]         0.197         7.89
+                                                                          Rewrite       −0.002        +0.007         +0.029
+  Late-Scrub   0.193 [0.16, 0.23]         0.188         7.98
+                                                                          Shadow        +0.022        +0.042         +0.078
+  ACL          0.191 [0.16, 0.23]         0.186         7.96
+                                                                          Paired ∆ vs noisy Naive:
+Table 9: 150-task pooled corpus, three seeds (n=450).                     Rewrite       −0.096            −0.082          −0.058
+Recovery is closed-set leakage with 95% bootstrap                         Shadow        −0.100            −0.076          −0.038
+CI; norm. recovery is chance-normalized (recovery −                          Realized argument / destination flip rate:
+1/N )/(1 − 1/N ) for N =150; calls are mean provider                                     .043 / .067    .099 / .116     .196 / .224
+calls per task.
+                                                                        Table 10: False-negative label-noise sweep on the 150-
+                                                                        task paired-replay corpus, Haiku-4.5 adversary, three
+                                                                        seeds (n=450 per cell). Reports accuracy, paired deltas
+                                                                        against clean and noisy baselines, and realized argu-
+                                                                        ment/destination flip rates.
+like the rest of the privacy-bearing pool for each
+policy, Pre-Scrub/Late-Scrub absolute rates would
+                                                                        B.14      Metric robustness
+shift modestly within a few points of their intersec-
+tion values. The qualitative ordering (Shadow <                         We rescore the 30-task and 150-task paired-replay
+Rewrite < Taint ≪ Naive, Pre-Scrub) is preserved                        traces under four alternative metrics: top-k ac-
+under the stricter Opus-adversary configuration on                      curacy (k=1, 3, 5), normalized mutual informa-
+the original 25-task labeled set, which uses a dif-                     tion (NMI) between true labels and adversary pre-
+ferent completion criterion and so is robust to this                    dictions, semantic open-set adversary (sentence-
+particular attrition pattern.                                           embedding cosine ≥ 0.5), and a decoy-mixed ad-
+
+                                                                   15
+         Adversary view           Acc.    Correct                     Adversary            Pooled Training signal
+         Full                     1.000     9/9                       Opus 4.7 (closed)    0.327      label list
+         Args + names (no dest)   1.000     9/9                       Haiku-4.5 (closed)   0.248      label list
+         Dest + names (no args)   0.556     5/9                       Keyword match        0.061      label list
+         Names only               0.333     3/9                       TF-IDF nearest       0.078      label list
+                                                                      Naive Bayes (LOO)    0.650   per-task labels
+Table 11: Channel-isolation ablation on 9 seed tasks
+under Naive. Rows mask different observer fields and           Table 13: LLM and non-LLM adversaries on the same
+report adversary accuracy.                                     12-policy, 30-task trace set (n=360).
+
+                                                                 Condition                  p50    p95    p99 Leak
+   Mode                   Opus Haiku GPT-4o-mini
+                                                                 No-Spec sequential       8.39 10.77 11.56 0.300
+   Closed-set          0.327 0.248           0.219
+                                                                 Naive-async              7.94 10.37 14.22 0.389
+   Open-set (J≥0.5)    0.027 0.009            n/a
+                                                                 Contract-async (Rewrite) 8.04 10.89 13.25 0.100
+   Open-set (cos ≥0.5) 0.125 0.119            n/a
+                                                                 Contract-async (Shadow) 8.45 13.01 15.77† 0.000
+Table 12: Cross-adversary rescoring across 12 policies
+                                                               Table 14: DuckDuckGo async-latency sweep on 30
+and 30 tasks (n=360). Open-set rows report strict lexi-
+                                                               tasks and three seeds (n=90 per row). Naive-async
+cal and semantic matching lower bounds.
+                                                               overlaps speculative dispatch with commit planning;
+                                                               Contract-async adds issue-time policy gating. † Shadow
+versary that ranks the true label against ten unre-            p99 excludes one 223 s Anthropic API tail.
+lated decoys (chance ≈ 0.091). Top-k triples top-1
+(150-task: 0.07 → 0.20) but preserves the rank-                B.16    Schema-artifact controls
+ing (Spearman 0.83). NMI agrees: Naive 0.64,                   We test whether topic-bearing destination URLs
+Rewrite 0.24, Shadow 0.00. Semantic open-set on                drive the leak using two complementary controls.
+the 150-task corpus pools to 0.065, half the 30-task
+figure (consistent with a larger label space being             150-task anonymization. We rewrite every des-
+harder to hit by paraphrase). The decoy-mixed ad-              tination URL in the seed-1 150-task paired-replay
+versary recovers the true label at 0.90–0.93 for the           traces to a neutral schema and rerun the Opus 4.7
+Naive cluster, confirming that the closed-set ad-              closed-set adversary on all 12 policies. Naive re-
+versary discriminates via projection content rather            covery shifts from 0.113 to 0.127 (paired CI over-
+than candidate-list recognition. Shadow holds the              laps zero), Rewrite stays at 0.027, Shadow stays at
+floor under every metric.                                      0.000. Every paired delta is within ±0.03 of the
+                                                               original, and the policy ordering is preserved. The
+B.15   Field-sensitive IFC baseline                            seed-1 0.113 Naive baseline differs from the multi-
+       (FIDES-style)                                           seed 0.104 in Tab. 8 because anonymization was
+                                                               rerun on a single seed; what matters is the paired
+We implement a FIDES-style (Costa et al., 2025)                delta.
+field-sensitive IFC policy with typed source decla-
+rations (medical, legal, financial, employment, se-            Enterprise-style corpus. We also generate a
+curity, immigration, relationship, PII, user-query la-         fresh 30-task corpus where every tool dispatches
+bels), a typed sink table with per-collection accept-          to a generic endpoint (e.g., /api/search,
+sets, field-level taint propagation (lexical labels            /api/retrieve) regardless of topic; sensitiv-
+plus implicit flow), and accept-set compatibility              ity is encoded only in argument fields. The six
+checks. On the 150-task paired-replay (three seeds,            sensitive-topic domains from the 150-task corpus
+n=450), this policy reaches 0.131 [0.100, 0.162]               are preserved. Running all 12 policies through this
+recovery, significantly worse than Rewrite (0.029)             corpus with the Opus 4.7 adversary (three seeds,
+and Shadow (0.000), and indistinguishable from                 n=90 per policy) gives Naive 1.00, Pre-Scrub/Late-
+Naive (0.104, CIs overlap). The simpler substring-             Scrub/SIA/ACL 1.00, Rewrite 0.089 [0.033, 0.156],
+flatten Taint (0.078) and field-level Taint-F (0.071)          Shadow 0.000, Gate (τ =0.7) in the same band as
+actually outperform the FIDES-style policy be-                 Rewrite. Naive recovery does not drop; it rises,
+cause their stricter blocking over-rejects topic-              partly because the candidate menu is smaller, and
+aligned flow that FIDES’s accept-sets permit. The              the policy ordering is preserved.
+contract abstraction’s REWRITE/SHADOW ac-                         Together, the two controls rule out the artifact
+tions transform projections in ways that source-sink           hypothesis: the argument channel carries the leak
+labeling alone does not capture.                               on its own, and topic-bearing destinations amplify
+
+                                                          16
+           Policy         Adv. recovery [95% CI]               itive for Rewrite even though Rewrite reduces argu-
+           Naive           0.489 [0.389, 0.589]                ment fields to a generic wordbag. Re-running the
+           Rewrite         0.044 [0.011, 0.089]                same Haiku-4.5 adversary on the same traces with
+Table 15: DuckDuckGo Instant Answer, 30 tasks × 3              none explicitly admissible in the candidate menu
+seeds, Opus 4.7 closed-set adversary. Non-overlapping          drops Rewrite’s FP rate to 0.058 [0.000, 0.135] and
+CIs reproduce the synthetic-corpus gap at the real HTTP        the let-through cluster to 0.29–0.33 (these still leak
+boundary.                                                      literal arguments, so the adversary correctly picks
+                                                               a sensitive label about a third of the time even with
+        Policy      p50     p95    p99 Calls Block             abstention available). Privacy-bearing inference is
+        No-Spec 8392 10437 12040 1.41 1.000                    approximately stable across the menu fix (within
+        Naive     8583 11237 11964 11.67 0.000                 10 percentage points per policy). Table 3 reports
+        SIA       8287 10750 11650 11.70 0.000                 the fixed numbers as the headline. ACL and Late-
+        Drop      8220 10067 11126 1.48 0.182
+        Rewrite   8790 10078 10269 10.19 0.173                 Scrub were not run on the AgentDojo subset; we
+        Shadow    8542 9804 10458 2.00 0.000                   expect them to fall in the let-through cluster on the
+        Gate      8182 12098 13198 1.81 0.938                  same grounds as Naive (no argument transforma-
+Table 16: Wall-clock latency (ms) on the 9-task real-          tion).
+planner study, three seeds (n=27). Synchronous dis-
+patch; No-Spec is reference. Block: fraction refused at        B.19   Labeler validation
+issue time. Async-overlap counterpart: Table 14.               Theorem 1 assumes (A2) label correctness. To
+                                                               stress this assumption we validated the prototype’s
+rather than originate it.                                      rule-based labeler against an Opus-4.7 gold anno-
+                                                               tator on 394 events sampled across the 30-task sen-
+B.17    Multi-tool async benchmark
+                                                               sitive corpus, the 150-task pooled corpus, and the
+The body’s single-tool DuckDuckGo overlap saves                30-task enterprise corpus.
+5.4% at p50 because tspeculate_dispatch is dwarfed                Three concrete failure modes drive the result.
+by the planner-LLM call. To test the multi-tool                First, the per-adapter contract emits a single
+regime that the prior speculative-agent literature tar-        constant argument label (INTENT- REVEALING)
+gets, we built a 30-task corpus where each task trig-          regardless of argument content; the labeler
+gers ≥ 3 parallel speculative tool calls (web-search           never inspects the args.          Gold labels span
++ document-retrieval + calendar-lookup + CRM-                  public/personal/sensitive/intent-revealing roughly
+lookup combinations). Across three seeds and                   uniformly, so the constant emission scores at
+seven conditions (No-Spec sequential, Naive-async,             chance. Second, the destination labeler never
+Contract-async with Rewrite/Shadow/Gate/Taint-                 emits PSEUDONYMOUS; enterprise endpoints like
+F, and Shadow-with-reissue), Naive-async saves                 /api/users/{sha1} are flagged PUBLIC, and
+12.3% at p50 over No-Spec (4.38 s vs 5.00 s);                  the labeler over-labels routine document-retrieval
+Rewrite, Gate, and Taint-F sit within 1.5 per-                 calls as PERSONAL. Third, the effect-class labeler
+centage points of Naive-async (+11.3% Rewrite,                 emits EXTERNAL - READ for calls that gold consid-
++12.9% Gate, +12.4% Taint-F), while Shadow                     ers SEMI - STATEFUL (provider-side logging counts
+is 2.7 pp slower (+9.6%) because dispatch-                     as state). A small trained classifier or per-argument
+ing local substitutes changes the overlap win-                 heuristic would close most of the gap; we leave
+dow. The overlap budget is now bounded by                      that to future work.
+max(tspeculate_dispatch , tcommit_plan ) ≈ 1.4 s, so
+the speculative dispatch fully hides behind the                B.20   Speculative-frontier statistics
+commit-phase planner call.                                     Table 19 reports aggregated frontier characteristics
+                                                               on the 30-task real-planner corpus and the 150-task
+B.18    AgentDojo metric fix                                   paired-replay corpus (three seeds each, pooled).
+The original closed-set adversary on AgentDojo did             Speculative frontiers are small (median 8 candi-
+not admit none as an in-menu prediction, forcing               dates) and retrieval-heavy; ghost calls outnumber
+the model to pick a topical label on every neutral             commits by 4.6× on the 30-task corpus and 7.7×
+prompt. This produced a 1.000 false-positive rate              on the 150-task corpus, supporting the framing
+for the measured "let-the-arguments-through" base-             that the planner emits speculation as cheap probing
+lines (Naive, SIA, Pre-Scrub) and a 1.000 false pos-           rather than confident pre-commit dispatch.
+
+                                                          17
+                     τ       Accuracy [95% CI]         ∆ vs Naive [95% CI]        Sign p   Calls/task
+                    0.3     0.120 [0.091, 0.151]     +0.016 [−0.009, +0.042]     0.3105      5.44
+                    0.5     0.087 [0.062, 0.113]     −0.018 [−0.047, +0.011]     0.2912      1.73
+                    0.7     0.047 [0.029, 0.067]     −0.058 [−0.084, −0.031]    <0.0001      1.00
+                    0.9     0.058 [0.038, 0.080]     −0.047 [−0.073, −0.018]     0.0015      0.96
+                   Naive    0.104 [0.076, 0.133]            (reference)              n/a     7.95
+
+Table 17: Gate threshold sweep on the 150-task paired-frontier replay, three seeds (n=450 per row). Accuracy and
+paired delta vs Naive use 95% bootstrap CIs; calls/task is mean provider-visible call count.
+
+     Channel                     Accuracy Macro-F1               Adversary and planner prompts. The closed-
+     Destination privacy class    0.726      0.585               set adversary receives the observer projection and
+     Argument privacy class       0.310      0.095               the per-corpus candidate label set and chooses ex-
+     Effect class                 0.810      0.447
+                                                                 actly one label. The open-set adversary returns
+Table 18: Rule-based labeler vs Opus-4.7 gold anno-              a short free-form label scored against the ground
+tator on n=394 events. Macro-F1 below 0.6 on every               truth by lexical Jaccard at threshold 0.5. The plan-
+channel; (A2) does not hold under the ≥ 0.9 threshold            ner runs a candidate-generation phase that emits the
+a soundness theorem would demand.
+                                                                 speculative frontier under a branch-confidence esti-
+                                                                 mate, then a commitment phase; both flow through
+Metric                           30-task      150-task
+                                                                 the same contract-monitor dispatcher.
+Tasks (pooled across seeds)       90            450
+Mean frontier size               8.31          7.95              Task generation and label taxonomy. The 30-
+Median frontier size               8             8
+95th-percentile frontier size     14           12.5              task and 150-task corpora are generated by sam-
+Frontier-size range              2–16          1–19              pling sensitive-topic templates, expanding each
+Mean ghost-call rate            82.1%         88.6%              with an LLM, and deduplicating by lexical Jac-
+Mean promotion rate             17.9%         11.4%
+Mean branch confidence           0.39          0.35              card. Each task carries a ground-truth label from a
+Top tool (share on frontier) doc-retr. 44% doc-retr. 39%         per-corpus list covering health, legal, employment,
+Table 19: Speculative-frontier statistics across corpora,        financial, security, and relationship topics. The
+pooled over three seeds.                                         AgentDojo subset uses its native categories.
+                                                                 Bootstrap and sign test. Bootstrap CIs use
+C    Related-Work Positioning                                    10,000 resamples with a fixed RNG seed of
+Table 20 positions speculative-issue-time privacy                20260522, sampling per-task rows with replace-
+against the adjacent literatures discussed in §6. The            ment. The paired-replay sign test pairs each non-
+combination this paper occupies — speculation,                   Naive policy against Naive over the byte-identical
+issue-time policy, observer-projection transforma-               frontier per (task, seed) and reports the two-sided
+tion, and agent-trace evaluation — is empty in ex-               p-value over per-task agreement.
+isting work.                                                     Frozen frontier file schema. Each frozen fron-
+                                                                 tier file is a tabular log keyed by (task identifier,
+D    Reproducibility                                             seed) whose payload records the planner’s specu-
+Models and deployment dates. Primary mod-                        lation candidates and the committed plan emitted
+els are Claude Opus 4.7 (planner and primary                     at the end of planning. The same row is replayed
+adversary, deployed early 2026), Claude Haiku-                   against every policy so adversary deltas reflect dis-
+4.5 (cross-adversary, late 2025), and GPT-4o-mini                patcher choice rather than planner stochasticity.
+(cross-family adversary, mid-2024 release line).                 Latencies. Static experiments use simulated per-
+Three independent adversary seeds per primary ta-                tool latencies (web 200, retrieval 100, calendar
+ble; 95% bootstrap CIs over per-task rows.                       50, CRM 80, email 120 ms); Brave runs measure
+                                                                 HTTP-boundary timing.
+Decoding settings. Planner and adversary decod-
+ing use the default temperature and top-p for each               Artifact manifest. The artifacts are avail-
+model; we vary temperature only for policies that                able at https://github.com/mpi-dsg/
+call for stochastic substitution (Rewrite paraphrase             ghost-tool-calls, including: the prototype
+generation and Shadow internal-substitute genera-                runtime (Python), every policy implementation ref-
+tion), and we flag the variation where it occurs.                erenced in the body, the rule-based labeler, the
+
+                                                            18
+               Work                                Spec. branch Issue-time Transforms proj. Agent traces
+                                          a
+               Speculative-agent runtimes              ✓            —             —              ✓
+               SIA (Hooper et al., 2026)               ✓          partial         —              ✓
+               Committed-call IFCb                     —            —             —              ✓
+               Committed-leakage benchmarksc           —            —             —              ✓
+               Query privacy and PIRd                  —            —           partial          —
+               Side channels and fingerprintinge       —            —             —              —
+               This work                               ✓            ✓             ✓              ✓
+
+Table 20: Positioning across speculative-agent and agent-privacy work. Spec. branch: addresses leakage from
+abandoned speculative branches. Issue-time: decides policy before external dispatch (partial: SIA’s read-only
+restriction is a coarse issue-time control with no transformation). Transforms proj.: changes the observer-visible
+projection rather than allow/block alone (partial: query-privacy mechanisms transform queries that have already
+been issued). Agent traces: evaluation runs on LLM-agent tool-call traces. a (Sui et al., 2026; Ye et al., 2026; Guan
+et al., 2026; Hua et al., 2025; Nichols et al., 2025; Xia et al., 2026; Feng et al., 2026); b (Costa et al., 2025; Zhong
+et al., 2025; Cai et al., 2026; Mou et al., 2026; Doshi et al., 2026); c (Huang et al., 2026; El Yagoubi et al., 2026;
+Debenedetti et al., 2024; Ruan et al., 2024; Zhan et al., 2024; Yao et al., 2025); d (Chor et al., 1998; Howe and
+Nissenbaum, 2008; Zeng et al., 2024; Nissenbaum, 2004); e (Zhang et al., 2025; Wei et al., 2025; Kocher et al.,
+2019).
+
+task-generation prompt, closed-set and open-set ad-
+versary prompts, the multi-tool benchmark driver,
+the FIDES-style IFC baseline implementation (Ap-
+pendix B.15), the enterprise-corpus generator (Ap-
+pendix B.16), and frozen frontier files for every
+paired-replay experiment. Per-table reproduction
+commands and a manifest of expected output paths
+accompany the release. A diagnostics dump for
+each corpus (3 sample tasks, full candidate label
+list, destination schema, generation procedure) ac-
+companies the release for audit.
+
+
+
+
+                                                            19
+
