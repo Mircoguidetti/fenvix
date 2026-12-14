@@ -142,9 +142,14 @@ Quindi "spostare la KV cache su DRAM/NVMe" è una configurazione del software ch
   cache-pinning request extension" e "TTL or per-token-range retention directives are future API work" [fonte: T5003
   righe 72, 124; R7001 righe 196-198, 341-344]. La versione sperimentale era "available on development branches only",
   spenta di default e con TTL "clamped to [300, 3600] seconds. You cannot pin for less than 5 minutes" [fonte: T5002
-  righe 115, 257-259]: troppo grossolana per pause di 2-30 secondi [R7001 riga 309]. Per vLLM la priorità nella
-  ritenzione **non risulta** ancora unita [solo ricerca, pagina del forum T5001 vuota]. Il buco esiste, ma è stretto e
-  dentro c'è Nvidia, che lo ha in programma: per le regole questo prova la domanda, non scarta.
+  righe 115, 257-259]: troppo grossolana per pause di 2-30 secondi [R7001 riga 309]. (giro 3) Per vLLM: "in current
+  vLLM releases, request priority only affects scheduling order ... not KV cache eviction" (risposta automatica del
+  forum, RunLLM, 9/7/2026) [fonte: RG002]; la stessa risposta dice che c'è "active discussion and ongoing work" (issue
+  #47802, PR #47837) e cita la **RFC #37003 "Context-Aware KV-Cache Retention API"**, che propone di annotare i blocchi
+  con priorità di eliminazione [fonte: RG002]. La RFC **non l'ho letta** (GitHub bloccato, RG001); che proponga anche
+  priorità per intervalli di token e una durata lo dicono solo i risultati di ricerca [solo ricerca]. Quindi in vLLM la
+  ritenzione per agenti **non è ancora unita, ma è in lavorazione**. Il buco esiste, ma è stretto e dentro ci sono
+  Nvidia e la comunità vLLM, che lo hanno in programma: per le regole questo prova la domanda, non scarta.
 - Le pause degli agenti: i motori buttano la KV cache di una richiesta finita se ci sono altre richieste in coda;
   con gli agenti (chiamata a uno strumento, poi si riprende) questo rompe il riuso. Continuum (Berkeley, Stoica)
   tiene la KV in GPU per un tempo deciso dal costo di ricarica e dalla coda, e dichiara tempi di completamento
@@ -160,7 +165,10 @@ Quindi "spostare la KV cache su DRAM/NVMe" è una configurazione del software ch
   loro piano].
 
 **(1) Chi lo vende già:** (giro 2) Nvidia Dynamo con agent hints e priorità, gratuito, e il TTL in programma
-[fonte: R7001, T5003]; Tensormesh (LMCache): 4,5 M$ seed + 20 M$ (Nvidia, AMD, CoreWeave, Laude, Valley),
+[fonte: R7001, T5003]; (giro 3) **un campo di ricerca affollato**: Continuum [T1031], RD001 (prototipo su vLLM di
+"resident KV claims"), RD002 (ritenzione per attese di minuti-ore; batte vLLM del 23-51%, MORI del 22-29% e Continuum
+del 41-52% in goodput, con l'offload in RAM pieno), RD003 (Penelope su SGLang), e quelli citati da RD002: MORI,
+InferCept, KVFlow, Autellix [fonte: RG003 righe 216, 937-1195, 1786-1820]; vLLM ci lavora (RFC #37003, RG002). Tensormesh (LMCache): 4,5 M$ seed + 20 M$ (Nvidia, AMD, CoreWeave, Laude, Valley),
 prodotto SaaS "Tensormesh Inference", clienti con colpi in cache oltre il 70% (venditore), nessun cliente nominato
 [fonte: T1009]. WEKA Augmented Memory Grid: incluso in NeuralMesh, provato su Oracle OCI [fonte: T1004]. VAST:
 35 GB/s verso una H100 con Dynamo [fonte: T1001]. Nvidia Dynamo KVBM: gratuito [fonte: T1001]. Prezzi: non trovati
@@ -170,14 +178,22 @@ nascosti) [fonte: T1003]; DeepSeek ha 3FS, ByteDance InfiniStore [fonte: T1003].
 **(3) Chi paga e quanto** (`T1_valore.py`, A e R). Si conta: dollari l'anno per una H100 se il riuso della KV toglie
 una quota s del tempo-GPU. Per chi **affitta** vale l'affitto 3,00-3,90 $/h [fonte: T1039]: con s = 10-50% [ipotesi]
 2.628-17.082 $, a noi 657-4.270 $.
-(giro 2) **Per chi ha GPU proprie vale la regola unica** (la stessa di T1-B e T2-A; `T1_valore.py` sezione R):
-- domanda **ferma**: la GPU liberata non vale nulla come capacità; al massimo l'energia, se si spegne: 350-700 W
+(giro 2) **Per chi ha GPU proprie vale la regola unica** (la stessa di T1-B e T2-A). (giro 3, rilievo M2) Ora applicata
+davvero allo stesso modo: `T1_T2_regola_unica.py`; capacità guadagnata k = s/(1-s), crescita della domanda g [ipotesi,
+caso base 20% come T2-A]:
+- domanda **ferma** (g = 0): la GPU liberata non vale nulla come capacità; al massimo l'energia, se si spegne: 350-700 W
   [fonte: T5005 riga 376] a 9,52-14,27 c/kWh [fonte: T5006, media USA] = 292-875 $ per GPU l'anno. Con s = 10-50%:
-  **29-438 $ l'anno, a noi 7-109 $**;
-- domanda che **cresce**: vale la capacità nuova evitata, al prezzo di quella che si comprerebbe davvero. Chi cresce
-  compra B200, che per token costa 4,2-6,3 volte meno dell'H100 [fonte: T4007 righe 51-52, un solo modello grande]:
-  un'ora-H100 liberata vale 0,19-0,28 $. Con s = 10-50%: **163-1.220 $ l'anno, a noi 41-305 $**. Solo se si
-  ricomprassero H100 (non verificato che convenga) varrebbe il conto di prima: 1.025-5.125 $, a noi 256-1.281 $.
+  **29-438 $ l'anno, a noi 7-109 $** (in un parco di molte GPU: una quota s di lavoro su 1 GPU non ne spegne nessuna).
+  (giro 3, rilievo B4) È un **tetto**: 350-700 W è il consumo massimo (TDP) [T5005 riga 376]; una GPU poco usata
+  consuma meno, e spegnendola si risparmia solo quello (quanto, non l'ho verificato: nessuna fonte letta lo dice);
+- domanda che **cresce** di g: vale la capacità nuova evitata, **min(g, k)**, al prezzo di quella che si comprerebbe
+  davvero, più l'energia (tetto) delle GPU che restano libere. Chi cresce compra B200 [deduzione: nessuna fonte lo
+  dice; CoWoS "booked through 2027" [T2030] può renderle introvabili, quindi stampo anche il caso H100], che per token
+  costa 4,2-6,3 volte meno dell'H100 [fonte: T4007 righe 51-52, un solo modello grande]: un'ora-H100 liberata vale
+  0,19-0,28 $. Con **g = 20%**: s = 10% → **181-271 $ l'anno, a noi 45-68 $**; s = 50% → capacità 325-488 $ (a noi
+  81-122 $), con l'energia di 0,4 GPU libere (tetto) 442-838 $ (a noi 111-210 $). Il controllo mese per mese su 3 anni
+  (awk) dà 169-1.129 $ (a noi 42-282 $): stesso ordine. Prima scrivevo 163-1.220 $ (a noi 41-305 $): era il **tetto**
+  (crescita ≥ s, fino al 50% della GPU). Se si ricomprassero H100: 1.139-2.400 $, a noi 285-600 $.
 - 1,17 $/h è il costo di possesso di un **grande** compratore ("Large-hyperscaler-volume ownership" [T4007 riga 45]): un
   piccolo paga di più.
 Secondi modi:
@@ -188,13 +204,52 @@ Secondi modi:
   turni [R7001 righe 328, 349], pause 2-30 s [R7001 riga 309], ricarica a 4 GB/s (rete da 32 Gbps [T1003]) o 35 GB/s
   (VAST verso una H100 [T1001 riga 40]); velocità di prefill 5.000-20.000 token/s, token per turno: ipotesi. Esito:
   - tenere la KV in HBM batte la **ricarica** da un offload veloce (35 GB/s) solo per pause sotto **1,7 s**; le pause
-    degli agenti sono 2-30 s: **s = 0%**. Con offload lento (4 GB/s) s = 0-66%;
+    degli agenti sono 2-30 s: **s = 0%**. Con offload lento (4 GB/s): s = 0-66% se la ricarica **blocca** la GPU,
+    0-0,4% se è **sovrapposta** al calcolo (giro 3, rilievo B1: prima scrivevo solo il primo caso);
   - batte il **ricalcolo** per pause sotto 24-96 s: senza offload s = 0-91%.
-  - Quindi contro un motore con offload veloce già configurato (il caso della regola severa) il cuneo vale **circa
-    zero**; vale solo dove la ricarica è lenta o l'offload non è acceso.
+  - (giro 3, rilievo M1) **Ipotesi che decide, prima non scritta:** il modello conta la HBM tenuta come tempo-GPU perso
+    **1:1** (KV × durata / HBM). È vero solo a GPU **piena** di KV di altre richieste. **Non conta** i tempi di attesa in
+    coda né la latenza (TTFT): solo tempo-GPU. E suppone che senza ritenzione il motore butti sempre la KV.
+  - (giro 3) **Sensibilità** (`T1_ritenzione_sens.py`, `.awk`; phi = costo vero della HBM tenuta rispetto all'1:1;
+    pause anche 1,1 s e 2,03 s, mediana e 90% delle chiamate a strumenti nelle tracce MORI riportate da RD002 [RG003
+    riga 154]; HBM per la KV 60 GB su H100 o 160 GB su B200 da 180 GB [T2030 riga 192]; ricarica anche a 57,5 GB/s,
+    misurata da RD002 [RG003 riga 1433]). Quota s massima contro un offload già configurato:
+
+    | Caso (pause 1,1-30 s) | ricarica sovrapposta, 35-57,5 GB/s | ricarica che blocca, 57,5 GB/s | ricarica che blocca, 35 GB/s | offload lento 4 GB/s (blocca) |
+    |---|---|---|---|---|
+    | H100, phi = 1,7 (GPU satura, misura RD002) | 0% | 0% | 0% | 0-67% |
+    | H100, phi = 1 (conto 1:1) | 0% | 0% | 0-9,5% | 0-70% |
+    | H100, phi = 0,5 / 0,25 (GPU non piena) | 0% | 0-8,6% / 0-13,3% | 0-18% / 0-22% | 0-73% / 22-75% |
+    | B200 160 GB, phi = 1 | 0% | 0-13,6% | 0-24,5% | 15-78% |
+
+    Il "circa zero" di prima regge **solo** con la ricarica sovrapposta al calcolo (0% in tutti i casi, anche B200 e GPU
+    non piena) oppure con ricarica che blocca ma GPU piena di KV e HBM da H100. Con ricarica che blocca, pause brevi
+    (1-2 s), GPU non piena o B200 la ritenzione toglie **fino al 9-25%** del tempo-GPU (i massimi vengono dalle pause di
+    1,1-2 s; con le sole pause 2-30 s di R7001: fino al 6-18%).
+  - (giro 3) **Controllo indipendente, misurato (RD002, testo intero RG003):** RD002 usa **lo stesso conto 1:1** come
+    prezzo della HBM ("capacity-accounting price": 0,0176 GPU-s/s [RG003 riga 1417]) e lo misura a GPU satura: 0,023-0,030
+    GPU-s/s, "bracketing this accounting price from above" [RG003 riga 1426]; cioè a GPU piena l'1:1 è **prudente a
+    favore del cuneo** (phi misurato 1,3-1,7). A GPU non satura la KV tenuta "can consume unused headroom without reducing
+    measured goodput" [RG003 riga 1314], ma allora vLLM **non la butta**: a 1,5 richieste/s "both arms retain 97–100%"
+    [RG003 riga 1295]: il cuneo vale zero per l'altra ragione. Il pareggio HBM/RAM misurato da RD002, con ricarica DMA
+    sovrapposta, è t1 = 1,13 s su H100 NVL, 0,86 s su A100, 0,17 s su L40S [RG003 righe 1577-1630], e RD002 ne conclude
+    che "t1 ≈ 1 s is short enough that we offload at suspension" [RG003 righe 672-678]. Caricando invece tutto il
+    trasferimento su 4 GPU (0,19 GPU-s [RG003 riga 1447]) t1 sale a 10,8 s (tetto molto prudente).
+  - (giro 3) **Cosa resta, dalle fonti nuove (a sfavore del "circa zero"):** il valore che le ricerche trovano **non**
+    sta nel tenere la KV in HBM durante pause di secondi, ma nel **governare il livello in RAM quando è pieno**: RD002
+    con 380 GB di RAM già accesi migliora il goodput del 23-51% contro vLLM con offload [RG003 righe 216, 845-849], ma
+    con attese umane di minuti-ore e il livello RAM saturo apposta (carico doppio della capacità); RD003 (Penelope)
+    toglie il 46-76% del TTFT e il 36-60% del tempo di completamento contro SGLang con offload [RG004 righe 875-882],
+    ma con le cache "capped ... to create memory pressure" [RG004 riga 754]; quando la cache basta "TTFT and JCT
+    differ by less than 3%" [RG004 riga 936]. E sono guadagni di **tempo** (code, TTFT), che il mio modello non conta.
+  - Quindi: contro un motore con offload veloce già configurato e **con spazio in RAM** il cuneo "ritenzione in HBM"
+    vale **circa zero in tempo-GPU** se la ricarica è sovrapposta al calcolo (come misura RD002) e fino al 9-25% se la
+    ricarica blocca la GPU; vale molto (23-76%, ricerche) **sui tempi** e quando la RAM dell'offload è piena. Non ho
+    verificato se Dynamo, LMCache o vLLM sovrappongono la ricarica al calcolo.
 - **I due modi NON danno lo stesso ordine di grandezza** (prima avevo scritto il contrario): 5-60% (tetto, senza costo
-  della HBM) contro 0% (offload veloce) - 66% (offload lento). La parte che decide è la velocità della ricarica, che la
-  prova sotto misura.
+  della HBM) contro 0% (offload veloce, ricarica sovrapposta) - 25% (ricarica che blocca, B200) - 66-78% (offload
+  lento). (giro 3) Le parti che decidono sono **se la ricarica blocca la GPU** e la **velocità della ricarica**; la prova
+  sotto le misura.
 Chi firma: il capo dell'infrastruttura di un piccolo cloud GPU o di un team che serve modelli propri.
 **(4) Difendibile contro "lo rifaccio con Claude e open source"?** No per la parte base (è già open source e di
 Nvidia). (giro 2) No neanche per il cuneo: priorità per agente in Dynamo + SGLang e in TensorRT-LLM sono gratuite, il
@@ -213,9 +268,14 @@ Non si fa sulla macchina Linux da 4 CPU e 16 GB: serve una GPU. Serve il sì di 
 giro 2.** La scarsità è vera e il mercato è validato, ma la parte "architettura diversa" è già una configurazione
 gratuita (vLLM, Dynamo, LMCache, llm-d) e (giro 2) **il cuneo è in arrivo come funzione gratuita di Dynamo**: la
 priorità per agente è già configurazione (SGLang, TensorRT-LLM), il TTL è "future API work" di Nvidia [R7001, T5003,
-T5004]. Il secondo modo indipendente dice che contro un offload veloce già acceso la ritenzione vale circa zero. Con GPU
-proprie il valore è zero a domanda ferma e 41-305 $ a noi per GPU l'anno se la domanda cresce (capacità nuova B200).
-Non scartata: oggi il TTL in produzione non c'è (T5003) e vLLM non ha la priorità nella ritenzione (solo ricerca); la
+T5004]. (giro 3) Il secondo modo indipendente dice che contro un offload veloce già acceso, con spazio in RAM, la
+ritenzione in HBM vale **circa zero in tempo-GPU se la ricarica è sovrapposta al calcolo** (lo conferma la misura di
+RD002: pareggio HBM/RAM 0,17-1,13 s) e **fino al 9-25%** se la ricarica blocca la GPU (pause di 1-2 s, GPU non piena o
+B200); tempi di coda e latenza non contati, e lì le ricerche trovano guadagni grandi (RD002, RD003) quando la RAM
+dell'offload è piena. Con GPU proprie il valore è **circa zero a domanda ferma (solo energia, tetto: 7-109 $ a noi per
+GPU l'anno)** e, con domanda che cresce del 20%, 45-210 $ a noi per GPU l'anno (prima 41-305 $: era il tetto).
+(giro 3) Il campo è **affollato** (RD001-RD003, MORI, InferCept, KVFlow, Autellix) e vLLM ci lavora (RFC #37003, RG002).
+Non scartata: oggi il TTL in produzione non c'è (T5003) e vLLM non ha ancora la priorità nella ritenzione (RG002); la
 prova sopra dice quanto vale.
 
 ---

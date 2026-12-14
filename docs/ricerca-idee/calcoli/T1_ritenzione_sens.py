@@ -15,7 +15,7 @@ Valori di phi: 0,25 e 0,5 (GPU non piena, IPOTESI); 1 (conto 1:1); 1,7 (RD002 mi
 0,023-0,030 GPU-s/s contro 0,0176 del conto 1:1 [RG003 righe 1417-1426]: 0,030/0,0176 = 1,7).
 NON CONTATO: i tempi di attesa in coda e la latenza (TTFT): qui solo tempo-GPU.
 FAVOREVOLE AL CUNEO: si suppone che senza ritenzione il motore butti SEMPRE la KV nella pausa; RD002 misura che a
-carico basso vLLM non la butta (97-100% tenuta a 1,5 richieste/s [RG003 righe 1300-1320]).
+carico basso vLLM non la butta (97-100% tenuta a 1,5 richieste/s [RG003 righe 263, 1295]).
 
 METODO: FORMULA IN FORMA CHIUSA (somme aritmetiche). Il controllo e' T1_ritenzione_sens.awk, che fa lo stesso
 modello turno per turno con un ciclo: stesso modello, calcolo diverso (NON e' un modello indipendente).

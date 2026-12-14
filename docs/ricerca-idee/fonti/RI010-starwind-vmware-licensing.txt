@@ -1,0 +1,485 @@
+URL: https://www.starwindsoftware.com/blog/vmware-licensing-changes/
+Scaricata: 2026-12-14 02:45 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+VMware Licensing Changes: The 72-Core Reversal & Migration Paths
+Search
+Request a Call
+Download
+EN
+FR
+DE
+ES
+[[!getUserAuthorized? &chunkTrue=`chunk-logout` &chunkFalse=`chunk-login`]]
+Why us
+WHY US
+What's Hyperconvergence?
+What's Software-Defined Storage?
+What's All-Flash Exactly?
+Why Hyperconvergence?
+Why Software-Defined Storage?
+Why All-Flash Exactly?
+Who's Virtual SAN?
+Who's HCI Appliance?
+Who's Virtual Tape Library?
+Products
+HCI Appliance
+Modern data center building block, a powerful and easy-to-use hyperconverged platform
+Request a quote
+Request a quote
+Virtual HCI Appliance
+StarWind HCI Appliance software stack, pre-packaged and ready for installation on your own hardware
+Book a demo
+Book a demo
+Virtual HCI Appliance Free
+Self-supported, KVM-based version of StarWind Virtual HCI Appliance, available for free
+Virtual SAN
+“Software replaces hardware” for SAN, application that eliminates a requirement in a physical shared storage
+Download
+Download
+Virtual SAN Free
+Experience all the essential features in a self-supported, free version of StarWind Virtual SAN
+Virtual Tape Library Appliance
+Immutable, ransomware-proof backup and archive target
+Virtual Tape Library
+“Software replaces hardware” for tape libraries
+Virtual Tape Library Free
+Essential features of StarWind Virtual Tape Library, for free
+Backup Appliance
+All-in-one choice to safeguard your mission-critical data
+Virtual Backup Appliance
+StarWind Backup Appliance, deployable on your hardware
+Virtual Backup Appliance Free
+Free, self-supported version of Virtual Backup Appliance
+NVMe-oF Initiator
+High-performance NVMe over Fabrics initiator for Windows
+NVMe-oF Initiator Free
+Core functionality of NVMe-oF Initiator, available at no cost
+Free tools
+V2V Converter / P2V Converter
+RDMA Performance Benchmark
+Deduplication Analyzer
+Tape Redirector
+RAM Disk
+Collaborations
+StarWind x Proxmox VE SAN Integration Services
+Pricing
+Pricing
+Got Prices?
+End-User Licensing
+OEM Licensing
+Get Your Pricing
+Interested in StarWind offerings? Click below to quickly get a pricing quote for our software, hardware products, and services.
+Request a quote
+Resources
+Resources
+Technical Papers
+Best Practices
+Features
+Release Notes
+Use Cases
+Webinars
+Success Stories
+White Papers
+Search Resources
+Search and explore the latest StarWind product resources, like technical guides, use cases, white papers, and expert insights.
+Search
+Blog
+Blog
+Virtualization
+VMware vSphere
+Microsoft Hyper-V
+Proxmox VE
+High Availability
+Data Protection
+Disaster Recovery
+Benchmarking
+Search Blog Post
+Get the latest IT insights from StarWind experts and renowned industry bloggers! Find articles on the topics that matter to you.
+Search
+Support
+SUPPORT
+Community Forums
+Knowledge Base
+StarWind VSAN Help
+StarWind V2V Help
+FAQ
+Product Lifecycle
+Product Security
+System Requirements
+Contact Support
+If you facing any challenges or technical issues with our products, we encourage you to reach our Technical Support department.
+Submit ticket
+Partners
+Partners
+OEM Program
+Become an OEM
+VAR Portal
+Become a VAR
+Find a Reseller
+Find experienced partners who deliver, integrate, and help to support StarWind solutions tailored to your needs.
+Locate a reseller
+About us
+About us
+Management Team
+Our Customers
+Success Stories
+Products
+Product Reviews
+Press Releases
+Certifications
+Events
+Contact Us
+Whether you're just starting your virtualization journey or fine-tuning the final solution, our team of experts is here to assist you.
+Send us a message
+FR
+DE
+ES
+[[!getUserAuthorized? &chunkTrue=`chunk-logout` &chunkFalse=`chunk-login`]]
+Book a demo
+Why us
+Why us
+What's Hyperconvergence?
+Why Hyperconvergence?
+Who's Virtual SAN?
+What's Software-Defined Storage?
+Why Software-Defined Storage?
+Who's HCI Appliance?
+What's All-Flash Exactly?
+Why All-Flash Exactly?
+Who's Virtual Tape Library?
+Products
+HCI Appliance
+Virtual HCI Appliance
+Virtual HCI Appliance Free
+Virtual SAN
+Virtual SAN Free
+Virtual Tape Library Appliance
+Virtual Tape Library
+Virtual Tape Library Free
+Backup Appliance
+Virtual Backup Appliance
+Virtual Backup Appliance Free
+NVMe-oF Initiator
+NVMe-oF Initiator Free
+Free tools
+V2V Converter / P2V Converter
+RDMA Performance Benchmark
+Deduplication Analyzer
+Tape Redirector
+RAM Disk
+Collaborations
+StarWind x Proxmox VE SAN Integration Services
+Pricing
+Pricing
+Got Prices?
+End-User Licensing
+OEM Licensing
+Resources
+Resources
+Technical Papers
+Best Practices
+Features
+Release Notes
+Use Cases
+Webinars
+Success Stories
+White Papers
+Blog
+Blog
+Virtualization
+VMware vSphere
+Microsoft Hyper-V
+Proxmox VE
+High Availability
+Data Protection
+Disaster Recovery
+Benchmarking
+Support
+Support
+Contact Support
+StarWind FAQ
+Support Forum
+Knowledge Base
+Product Lifecycle
+System Requirements
+Product Security
+StarWind VSAN Help
+StarWind V2V Help
+Partners
+Partners
+OEM Program
+Become an OEM
+VAR Portal
+Become a VAR
+About us
+About us
+Management Team
+Our Customers
+Success Stories
+Products
+Product Reviews
+Press Releases
+Certifications
+Events
+Request a Call
+Downloads
+[[!getUserAuthorized? &chunkTrue=`chunk-logout` &chunkFalse=`chunk-login`]]
+EN
+DE
+ES
+Search
+Submit
+Home
+Blog
+VMware Licensing Changes: The 72-Core Reversal & Migration Paths
+Join the Technical Preview Program
+See how
+NVMe-oF
+removes
+iSCSI
+bottlenecks
+in your
+HCI
+Get access now
+The Best Hyperconverged
+Infrastructure
+(HCI)
+for Enterprise
+ROBO, SMB & Edge
+Learn more
+The Best Virtual SAN
+for Enterprise ROBO, SMB & Edge
+Learn more
+VMware Licensing Changes: The 72-Core Reversal & Migration Paths
+November 28, 2025
+13 min read
+Roman Bytsiuk
+StarWind Senior Technical Customer Engineer. Roman specializes in virtualization, server management, and storage architecture. With a proven track record in designing, deploying, and maintaining robust infrastructure, he provides technical leadership in backups and monitoring setups. Roman delivers expert guidance on optimizing diverse workloads and automated IT ecosystems.
+StarWind Senior Technical Customer Engineer. Roman specializes in virtualization, server management, and storage architecture. With a proven track record in designing, deploying, and maintaining robust infrastructure, he provides technical leadership in backups and monitoring setups. Roman delivers expert guidance on optimizing diverse workloads and automated IT ecosystems.
+Broadcom effectively evicted the SMB market with its recent pricing overhaul. The shift from perpetual to subscription was expected, but the aggressive bundling and minimum core counts introduced in 2025 made the new reality clear: if you aren’t big enough, you aren’t, probably, the target demographic.
+Last year, the end of perpetual licensing killed predictable 3-5 year budget cycles. In early 2025, VMware attempted to enforce a
+72-core minimum purchase per CPU,
+a move that would have quadrupled licensing costs for small clusters. While they walked it back, the intent is obvious.
+Quick recap (2023-2024): How we got here?
+As we covered in our
+January 2024 analysis
+, Broadcom dismantled the entry-level tier in three specific ways:
+Perpetual is no more:
+You can no longer buy a license and run it for 5 years. If you stop paying the subscription, your hosts stop being managed. Existing support contracts (SnS) continue to expire but cannot be renewed, forcing customers to get onto subscription models whether they planned for that budget cycle or not.
+Retirement of Essentials kits:
+The Essentials Plus kit (the go-to option for small 3-host clusters) was phased out. Those users are now pushed toward
+vSphere Foundation
+, which often costs 3-5x more because it bundles features (like Aria/vRealize) that small shops often don’t use.
+Product bundles (Foundation and VCF)
+: You can no longer buy just “vSphere Enterprise Plus.” You must buy a bundle. If you only need the hypervisor, you are paying for shelfware. As a result, vSphere 9+ is only sold as part of these bundles, and all other “Standard” or “Enterprise Plus” editions up to v8 have been retired.
+Most recent changes
+The “72-Core” Controversy
+In April 2025, VMware announced a controversial licensing change:
+every product purchase would require a minimum of 72 licensed CPU cores
+, regardless of the customer’s actual usage.
+Figure 1: An SMB Admin. 72-core processor packs have made many edge/mini cluster owners think twice.
+The math was brutal.
+Previously, the minimum was 16 cores per CPU. If you ran a 2-node compact/edge cluster (single-socket, 16 cores per node), you simply bought 32 cores of licensing.
+Under the proposed rule, Broadcom would not sell a license pack smaller than 72 cores. This meant that for your 32-core cluster, you would be forced to buy
+72 cores,
+paying for 40 cores you couldn’t use. For these 2-node clusters with 32 cores total, this represented a
+125% price hike
+for no additional value.
+The decision triggered immediate backlash from SMBs, ROBO sites, municipal and government data centers with fixed yearly budgets, test labs, and the broader virtualization community. Analysts widely criticized the move as financially unsustainable for small environments.
+The Reversal.
+The backlash was immediate because it effectively made vSphere financially toxic for Edge and ROBO (Remote Office/Branch Office) deployments. VMware reversed the decision later in 2025, returning to the 16-core minimum.
+However, the direction is set. The company is optimizing for massive, dense enterprise clusters, not your 2-node branch office.
+Product lineup simplification in 2025
+The SKU list is now incredibly short. vSphere 9 is sold in two flavors:
+vSphere Foundation (VVF):
+The “mid-tier” bundle.
+VMware Cloud Foundation (VCF):
+The full stack.
+The old “Standard” and “Enterprise Plus” SKUs are effectively gone for new contracts. Any new vSphere purchase must be one of these two bundles. Combined with VMware’s broader licensing direction, these changes clearly prioritize large enterprises and make traditional SMB buying patterns significantly harder.
+Alternatives to explore
+With the pricing floor rising, “staying on VMware” is now a luxury decision. Many conversations on IT forums show that hypervisor migrations are happening at a big scale in real production environments. Here is the reality of the migration paths:
+Proxmox VE
+An open‑source KVM hypervisor with no per‑CPU license fees. It has become a primary VMware exit path for many companies. Proxmox offers an enterprise-class feature set (live migration, HA clustering, backup, etc.) at minimal cost.
+What’s good:
+No per-core licensing fees. You pay for support only if you need it.
+What’s to keep in mind:
+Backups. For years, Veeam didn’t support Proxmox. That has changed, and with the recent release of Veeam 13, the App-aware backups have finally became available for Proxmox users. That’s being saidm, the native “Proxmox Backup Server” (PBS) is still the most popular way to handle deduped, incremental backups out of the box and for free.
+For a detailed comparison of features, performance, and costs, visit our blog:
+Proxmox vs Hyper-V: Features, Performance & Cost Comparison
+Microsoft Hyper-V
+Included with Windows Server Datacenter at no extra hypervisor cost, Hyper-V is a natural choice for Microsoft-centric shops. It integrates deeply with Active Directory and Azure hybrid cloud services. (Windows Server Standard also includes Hyper-V but is limited to two VMs per license. Datacenter edition lifts VM limits.) Customers heavily invested in the Microsoft stack can leverage Hyper-V with existing Windows licenses and tools.
+What’s good:
+If you license your hosts for Windows Server Datacenter (to run unlimited Windows VMs), Hyper-V is included at no extra cost.
+What’s to keep in mind:
+Storage Spaces Direct (S2D). While Hyper-V itself is rock solid, Microsoft’s native vSAN equivalent (S2D) can be fragile. It is known for issues with ReFS corruption and allows fewer hardware configurations than vSAN.
+Full disclosure:
+We know this sounds biased coming from a competitor. And yes, S2D appreciators will argue that failures usually result from improper configuration. So don’t just take our word for it, check the forums and ask for real user feedback before implementation.
+XCP-ng
+A
+clone of the good old vCenter Thick Client.
+fully open-source Xen-based virtualization platform. When paired with Xen Orchestra (XO), it provides, subjectively, the most “VMware-like” experience of the bunch, bundling backup, orchestration, and monitoring into a single stack without subscription-based per-CPU licensing.
+What’s good:
+If your team hates learning CLI, XCP-ng combined with XO offers a web UI that feels very similar to vCenter. It handles backups and live migration natively without the complexity of Proxmox’s separate Backup Server.
+What’s to keep in mind:
+KVM (used by Proxmox) has largely won the industry battle for driver support and ecosystem momentum, while Xen is stable but stagnant. Also, be aware: while XCP-ng is free, the “turn-key” version of Xen Orchestra requires a license. To get the full feature set for free, you must build it from source yourself (or use a community script), which adds an extra hurdle for setup.
+Conclusion
+For two decades, buying VMware guaranteed stability. Broadcom’s attempt to enforce a 72-core minimum has inverted that logic. The platform is now a source of volatility.
+Walking back the policy doesn’t change the intent. Broadcom is optimizing for the Fortune 500. If you run a 2/3-node cluster, you are no longer the target customer, you are “long-tail” revenue that they are willing to squeeze or lose.
+What to do?:
+Audit your renewal risk:
+Calculate your 2026 costs assuming near-zero discounts. If the number breaks your budget, move before the invoice arrives.
+Treat licensing like hardware failure:
+You wouldn’t run a data center without storage redundancy. Stop running your virtualization stack without a licensing contingency plan.
+Validate the “exit ramp”:
+Don’t just read about Proxmox or Hyper-V. Spin them up in a lab and test the specific “gotchas” we highlighted.
+The era of “default” virtualization provider is over. Planning an exit strategy is now standard risk management. Fortunately, hypervisor-agnostic storage solutions by
+StarWind
+and
+DataCore
+allow you to decouple your data from the OS, supporting your freedom and whatever decision you make next.
+Related articles
+VMware Licensing Shift: Critical Patches Stay, but Sub-72 Core Users Get Squeezed
+Changes to VMware licensing policy at the end of 2023
+Tags
+Hyper-V
+VMware Alternatives (Proxmox
+VMware Licensing Changes 2025
+vSphere Foundation & VCF
+XCP-NG
+Share on social media
+Hey! Found Roman’s insights useful? Looking for a cost-effective, high-performance, and easy-to-use hyperconverged platform?
+Taras Shved
+StarWind HCI Appliance Product Manager
+Look no further! StarWind HCI Appliance (HCA) is a plug-and-play solution that combines compute, storage, networking, and virtualization software into a single easy-to-use hyperconverged platform. It's designed to significantly trim your IT costs and save valuable time. Interested in learning more?
+Book your StarWind HCA demo
+now to see it in action!
+We are social
+Site map
+We are social
+Site map
+Why us
+Why us
+What is Hyperconvergence?
+What is Software-Defined Storage?
+What is All-Flash Exactly?
+Why Hyperconvergence?
+Why Software-Defined Storage?
+Why All-Flash Exactly?
+Software
+PAID
+Virtual SAN
+Virtual HCI Appliance
+Virtual Tape Library
+NVMe-oF Initiator
+Free
+VSAN Free
+V2V Converter
+VTL Free
+NVMe-oF Initiator Free
+RAM Disk
+P2V Migrator
+Deduplication Analyzer
+Tape Redirector
+RDMA Performance Benchmark
+Hardware
+Hardware
+HCI Appliance
+Backup Appliance
+HCA for Video Surveillance
+VTL Appliance
+Legacy products
+SOFTWARE
+SAN & NAS
+SAN & NAS Free
+HARDWARE
+Storage Appliance
+Pricing
+Pricing
+Virtual SAN
+Virtual Tape Library
+Virtual HCI Appliance
+NVMe-oF Initiator
+HCI Appliance
+HCA for Video Surveillance
+VTL Appliance
+Backup Appliance
+Pricing
+Pricing
+Virtual SAN
+Virtual Tape Library
+Virtual HCI Appliance
+NVMe-oF Initiator
+HCI Appliance
+HCA for Video Surveillance
+VTL Appliance
+Backup Appliance
+Solutions
+Solutions
+IT & Services
+Finance
+Education
+Healthcare
+Military & Law Enforcement
+Maritime & Marine
+Legal
+Oil & Gas
+Resources
+Resources
+Use Cases
+White
+Papers
+Success
+Stories
+Technical
+Papers
+Webinars
+Best Practices
+Release Notes
+Support
+Support
+Contact Support
+Support Forum
+Product Lifecycle
+System Requirements
+Product Security
+StarWind FAQ
+Knowledge Base
+StarWind VSAN Help
+StarWind V2V Help
+Partners
+Partners
+OEM Solutions
+Become a Reseller
+VAR Portal
+About us
+About us
+Management
+Events
+Press Releases
+Product Reviews
+Certifications
+Our Customers
+Contact us
+Partners
+Partners
+OEM Solutions
+Become a Reseller
+VAR Portal
+About us
+About us
+Management
+Events
+Press Releases
+Product Reviews
+Certifications
+Our Customers
+Contact us
+Terms of Use
+Privacy Policy
+GDPR Policy
+ProActive Terms of Service
+SLA
+Refund Policy
+©
+StarWind Software Inc.

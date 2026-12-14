@@ -1,0 +1,4 @@
+URL: https://regulor.com/
+Scaricata: 2026-12-14 02:45 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---
