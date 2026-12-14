@@ -1,0 +1,10 @@
+C pay: max evitabile 3156 EUR, fee 947
+C pay: min evitabile 379 EUR, fee 114
+B EUDR 50 DDS x 1 h x 35 EUR = 1750, fee 525
+B EUDR 50 DDS x 3 h x 35 EUR = 5250, fee 1575
+D CONAI 200 t x 110 EUR/t, export 0.3: recup 6600, fee 1980
+D CONAI 200 t x 110 EUR/t, export 0.6: recup 13200, fee 3960
+D CONAI 500 t x 110 EUR/t, export 0.3: recup 16500, fee 4950
+D CONAI 500 t x 110 EUR/t, export 0.6: recup 33000, fee 9900
+D CONAI 500 t x 228 EUR/t, export 0.3: recup 34200, fee 10260
+D CONAI 500 t x 228 EUR/t, export 0.6: recup 68400, fee 20520

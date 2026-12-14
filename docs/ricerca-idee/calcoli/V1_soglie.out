@@ -1,0 +1,16 @@
+A1 valore domande IVA estera presentate (EU-26, 2016): 3.28 mld euro/anno
+A2 valore medio domanda via agente: 2,390 euro (fonte dice ~2.400)
+A3 agenzia 50% + minimo 230 euro: il minimo scatta sotto 460 euro di IVA; sotto 230 euro il cliente non incassa nulla
+A4 fatto in casa: 2 ore x 40 euro = 80 euro per domanda
+A4 fatto in casa: 5 ore x 40 euro = 200 euro per domanda
+A5 agente software 20%, costo 10 euro: in pareggio da 50 euro di IVA (minimo di legge: 50 euro annuale, 400 trimestrale [V1002])
+A6 domanda    50 euro: al cliente con agenzia       0 | con agente 20%      40
+A6 domanda   100 euro: al cliente con agenzia       0 | con agente 20%      80
+A6 domanda   250 euro: al cliente con agenzia      20 | con agente 20%     200
+A6 domanda   460 euro: al cliente con agenzia     230 | con agente 20%     368
+A6 domanda  1000 euro: al cliente con agenzia     500 | con agente 20%     800
+B1 compensazioni EU261 non pagate (stima 2025): 1.95 mld euro/anno
+B2 quota pagata sul dovuto: 55%
+C1 ARERA: 25.4 mln euro; 1,639 euro per procedura positiva
+C2 telefonia (Co.re.com + AGCOM) 2025: 5.21 mln euro
+C3 pool commissioni al 20% su ARERA+telefonia: 6.1 mln euro/anno
