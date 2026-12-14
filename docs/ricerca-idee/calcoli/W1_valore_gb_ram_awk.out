@@ -1,0 +1,7 @@
+modulo  1364.00 $ -> RAM server 1 TB     21824 $ -> 0.355 $/GB-mese (60m) 0.592 (36m)
+modulo  1426.00 $ -> RAM server 1 TB     22816 $ -> 0.371 $/GB-mese (60m) 0.619 (36m)
+modulo  2560.00 $ -> RAM server 1 TB     40960 $ -> 0.667 $/GB-mese (60m) 1.111 (36m)
+modulo  2488.00 $ -> RAM server 1 TB     39808 $ -> 0.648 $/GB-mese (60m) 1.080 (36m)
+modulo  2799.99 $ -> RAM server 1 TB     44800 $ -> 0.729 $/GB-mese (60m) 1.215 (36m)
+regressione on-demand: 0.003637 $/GiB-ora = 2.66 $/GiB-mese = 31.86 $/GiB-anno
+regressione riservata 3 anni: 0.001723 $/GiB-ora = 1.26 $/GiB-mese = 15.10 $/GiB-anno
