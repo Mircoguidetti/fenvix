@@ -29,12 +29,13 @@ function interna(L,   g, r, t0, ultimo_calc, ultimo_car) {
 }
 function esterna(lam,   a, T) {             # arrivi Poisson, lam query al minuto, 30 giorni, 4 s a query
   fatt = 0; lavoro = 0; on = 0; T = 30*86400; a = 0
-  while (1) { a += -log(1 - rand()) * 60 / lam; if (a > T) break; query(a, 4) }
+  while (1) { a += -log(1 - rnd()) * 60 / lam; if (a > T) break; query(a, 4) }
   chiudi(); if (lavoro > fatt) fatt = lavoro   # se il carico supera 1 warehouse si paga almeno il lavoro
   return fatt / 3600
 }
+function rnd() { seme = (seme * 16807) % 2147483647; return seme / 2147483647 }
 BEGIN {
-  srand(7)
+  seme = 7  # generatore proprio (Park-Miller): srand() di mawk non da risultati ripetibili
   print "SIMULAZIONE (awk) crediti/mese, da confrontare con T3_snowflake_configurato.py"
   split("5 60 1440", Lv, " ")
   for (i = 1; i <= 3; i++) { c = interna(Lv[i]); printf "  interna, dati ogni %4d min: %7.1f crediti/mese -> %5.0f-%5.0f $/mese; DuckDB VM 132 $/mese\n", Lv[i], c, 2*c, 3*c }

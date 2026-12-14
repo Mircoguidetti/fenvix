@@ -12,8 +12,9 @@
 # B) GPU come cache dei modelli: invece di ceil(N*u/0.60) (formula), simula minuto per minuto N modelli
 #    che si accendono a raffiche (catena di Markov con uso medio u e raffiche lunghe in media 10 minuti),
 #    e conta le GPU che servono per coprire il 99% dei minuti (1 GPU per modello attivo).
+function rnd() { seme = (seme * 16807) % 2147483647; return seme / 2147483647 }
 BEGIN {
-  srand(42)
+  seme = 42  # generatore proprio (Park-Miller): srand() di mawk non da risultati ripetibili
   H = 8760; RAMANNO = 160 * (3066.99/64) / 3     # RAM per 10 modelli 8B, 3 anni [T4001]
   print "== A (simulazione sessioni di agenti) =="
   print "  turni D(token) e  phi  R | s=quota tempo GPU tolta | valore $/GPU/anno a 1,17 e 3,90 $/h"
@@ -25,7 +26,7 @@ BEGIN {
     for (s=1;s<=NS;s++) {
       ctx = 0
       for (t=1;t<=T;t++) {
-        if (t>1 && rand()<e) senza += phi*ctx + D; else senza += D
+        if (t>1 && rnd()<e) senza += phi*ctx + D; else senza += D
         con += D
         senza += R*O; con += R*O
         ctx += D + O
@@ -39,11 +40,11 @@ BEGIN {
   split("0.05 0.20 0.50", Uv, " ")
   for (i=1;i<=3;i++) {
     u = Uv[i]; poff = 1/L; pon = u/(1-u)/L        # probabilita' di spegnersi / accendersi ogni minuto
-    for (m=1;m<=N;m++) st[m] = (rand()<u)
+    for (m=1;m<=N;m++) st[m] = (rnd()<u)
     delete cnt
     for (k=1;k<=MIN;k++) {
       att = 0
-      for (m=1;m<=N;m++) { if (st[m]) { if (rand()<poff) st[m]=0 } else { if (rand()<pon) st[m]=1 }; att += st[m] }
+      for (m=1;m<=N;m++) { if (st[m]) { if (rnd()<poff) st[m]=0 } else { if (rnd()<pon) st[m]=1 }; att += st[m] }
       cnt[att]++
     }
     cum = 0; need = 0
