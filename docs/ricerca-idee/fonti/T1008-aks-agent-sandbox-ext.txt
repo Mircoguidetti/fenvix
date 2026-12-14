@@ -1,0 +1,52 @@
+URL: https://mc.merill.net/message/AZ580916
+Scaricata: 2026-12-14 11:25 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+AZ580916 - Public Preview: Agent Sandbox cluster extension | Microsoft 365 Message Center Archive
+New
+You can now like and comment on Message Center posts.
+See how it works
+M365 Archive
+Microsoft 365 Message Center Archive
+Home
+Discuss
+About
+Agent Skill
+Merill.Net
+Entra.News
+Maester.Cloud
+Toggle theme
+AZ580916 - Public Preview: Agent Sandbox cluster extension
+Azure Updates
+Discussion
+powered by zap.ms
+Azure update ID
+580916
+View in Azure Updates
+Published
+Nov 17, 2026
+Status
+In preview
+Timeline
+November 2026
+Preview
+Product
+Azure Kubernetes Service (AKS)
+Tag
+Microsoft Ignite
+Category
+Compute
+Containers
+Description
+Running AI agents that execute untrusted, model-generated code requires isolated environments for each session. Today, teams building on Kubernetes assemble their own sandbox lifecycle, storage, and warm-up logic, adding operational overhead and making users wait while fresh environments initialize.
+We’re introducing the Agent Sandbox cluster extension. Built on the open-source Kubernetes Agent Sandbox project, the managed extension provides declarative sandbox creation, lifecycle management, and pre-warmed pools. Together, Agent Sandbox cluster extension and Pod Snapshot cluster extension enable isolated agent environments to be snapshotted and restored while preserving runtime state across the sandbox lifecycle.
+Learn more
+.
+Discussion
+All Message Center discussions
+Privacy
+Terms
+Community guidelines
+RSS feed
+GitHub
+Twitter
