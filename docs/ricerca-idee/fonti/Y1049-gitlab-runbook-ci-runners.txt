@@ -1,0 +1,1914 @@
+URL: https://runbooks.gitlab.com/ci-runners/
+Scaricata: 2026-12-14 14:14 UTC
+HTTP: 200 text/html 
+---
+CI Runners Service | Runbooks
+Skip to content
+Runbooks
+Search
+Ctrl
+K
+Cancel
+GitLab
+Select theme
+Dark
+Light
+Auto
+Menu
+GitLab Runbooks
+about
+about.gitlab.com Service
+agentic-duo-chat
+index
+ai-active-context
+ActiveContext
+ai-assisted
+AI-Assisted Service
+ai-gateway
+AI Gateway Service
+alerts
+AiGatewayServiceRunwayIngressTrafficCessationRegional
+Code Suggestions
+AI Gateway: LLM Provider Failover Procedure
+Is a missing billing event billable?
+Pre-launch model releases
+AI Gateway rate limits
+alerts
+ApdexSLOViolation
+ErrorSLOViolation
+TrafficAbsent and TrafficCessation
+amp
+Amp Service
+api
+GitLab API Service
+apt-mirror
+Internal apt mirror Service
+alerts
+AptMirrorContentUnavailable
+AptMirrorSyncJobFailed
+AptMirrorSyncStale
+argocd
+ArgoCD Service
+artifact-registry-gke
+Artifact Registry (Runway) Service
+atlantis
+Atlantis Service
+Atlantis Setup Guide for Infrastructure Deployments
+Atlantis Web UI
+audit-evidence-gathering
+Runbook for audit evidence gathering procedures
+autoflow-gke
+AutoFlow (Runway) Service
+backup-restore-testing
+Backup & Restore Testing Service
+bastions
+db-benchmarking-bastions
+db-lab bastion hosts
+dev.gitlab.org host
+gprd-bastions
+gstg-bastions
+ops-bastions
+pre-bastions
+release-bastions
+SSH client config (`glsh ssh-config`)
+blackbox
+Blackbox Exporters Service
+alerts
+BlackboxProbeFailures
+Blackbox git exporter is down
+brand-list-validator
+Brand-List Validator (Runway) Service
+build-tooling
+Distribution Build Tooling Service
+camoproxy
+Camoproxy Service
+Camoproxy troubleshooting
+Upgrade camoproxy
+cells
+Cells
+Cells and Amp Documentation
+Cells and Auto-Deploy
+Auto-upgrading Dependency Versions
+Breakglass
+Create AWS DMS Source Filter Rules for an Organization Migration
+Cells DNS
+Cell Infrastucture Debugging and Development
+patching
+Patch Cell's Tenant Model
+Creating Patches
+Debugging Patches
+Deleting a Patch
+Retrying a Failed Patch
+Using [`ringctl`] operations in pipelines
+Post deployment migrations in cells
+Cell Provisioning and De-Provisioning
+Cells QA: Running E2E Tests Through the HTTP Router
+Topology Service Database Restore Runbook
+Connecting to a Cell's Toolbox Pod
+Validate Instrumentor Changes within Cells Infrastructure
+cells-rails-feature-flags
+Cells Rails Feature Flags (Global Hub and Membrane) Service
+certificates
+Gitlab Certificate Run Books
+AWS Managed Certificates
+chef_hybrid
+chef_server
+chef_vault
+cloudflare
+forum
+gcp
+gkms
+zendesk
+charter
+Charter Service
+charts-e2e-testing
+Charts and Operator E2E Testing Service
+ci
+CI (Pipeline Authoring) Runbooks
+Artifact object storage size reconciliation
+CI/CD Variables Troubleshooting Guide
+CI Inputs
+Pipeline Creation
+CI Protected Variables
+ci_deleted_objects_processing
+CI Deleted Objects Processing Triage
+ci-orchestration
+CI Orchestration Service
+alerts
+CiOrchestrationServiceJobInfraFailureRatioErrorSLOViolation
+Job Queue Duration Apdex SLO Violations
+Pipeline Creation Sidekiq Worker SLO Violations
+Pipeline Processing Sidekiq Worker SLO Violations
+CiOrchestrationServicePipelinesCreatedRequestRateDrop
+CiOrchestrationServicePipelinesFinishedRequestRateDrop
+ci-runners
+CI Runners Service
+alerts
+ci_pending_builds
+ci_too_many_archiving_trace_failures
+ci_workhorse-queuing
+ci-apdex-violating-slo
+CiRunnersServiceCiRunnerJobsApdexSLOViolationSingleShard
+CiRunnersServicePollingErrorSLOViolation
+CiRunnersServiceQueuingQueriesDurationApdexSLOViolation
+ReaperBudgetRefusal
+ReaperNotSweeping
+RunnerManagerNotRequestingJobs
+RunnerShardFallingBackFromJobRouter
+RunnerSystemFailuresRisingPlatformHealthy
+RunnerTokenRateLimit
+ci_graphs
+Network Info
+linux
+Linux CI/CD Runners fleet
+Linux CI Runners: Architecture
+autoscaling
+Hosted Runners Debugging Guide
+docker-machine
+Docker machine fails to create machine
+Deploy docker-machine
+Kubernetes runner managers
+Provisioning a new shard
+Scaling an existing shard
+macos
+MacOS Runners
+access
+Blue Green Deployments
+macOS runner managers: configuration changes
+Debugging macOS Runners
+AWS macOS Dedicated Host Characteristics
+macOS runner fleet deployments
+macOS runner managers: graceful shutdown procedure
+macOS Images
+macOS Runner Performance
+macOS resources in AWS
+Handing over a provider maintenance or support case
+providers
+gcp
+Google Cloud Metrics Investigation
+Quotas
+release-cycle
+Blue_Green_Deployment
+runner-projects
+CI Runner Troubleshooting Guide
+windows
+Windows runners
+clickhouse
+ClickHouse Cloud Service
+ClickHouse Cloud Failure Remediation, Backup & Restore Process
+cloud_connector
+Cloud Connector
+alerts
+AI Gateway JWKS fetch failed (Slack notification)
+CloudflareCloudConnectorRateLimitExhaustion
+Cloud Connector - Cloudflare
+cloud-cost-analysis
+Cloud Cost Analysis (SQLMesh Catalog) Service
+cloud-sql
+Google Cloud SQL Service
+alerts
+CloudSQLDatabaseDown
+Cloud SQL Troubleshooting
+cloudflare
+Cloudflare Web Application Firewall Service
+alerts
+CloudflareGitlabZoneErrorRatioHigh
+Cloudflare Audit Log Rule Processing
+Cloudflare is Down
+Cloudflare
+Cloudflare Logs
+Cloudflare: Blocking and Managing Traffic
+Cloudflare for the on-call
+Service Locations
+CloudFlare Troubleshooting
+Accessing and Using CloudFlare
+console
+Console Access Service
+Accessing the Rails Console as an SRE
+consul
+Consul Service
+alerts
+ConsulRaftSnapshot
+Interacting with Consul
+contributors
+contributors.gitlab.com Service
+contributors.gitlab.com
+customersdot
+CustomersDot Service
+customers.gitlab.com
+Backups
+clickhouse
+CustomersDot ClickHouse - Restore Process
+Disk space alerts (production)
+CustomersDot main troubleshoot documentation
+Scaling CustomersDot VMs
+CustomersDot service recovery (Puma, NGINX, redeploy)
+Usage Billing Enrichment & Consumption - Production Runbook
+data-insights-platform
+Data Insights Platform Service
+environments
+product-usage-data
+Data Insights Platform - Product Usage Data via Snowplow
+usage-billing
+Data Insights Platform - Usage Billing
+troubleshooting
+Troubleshooting: Usage Billing - Data Enrichment
+Troubleshooting: Usage Billing - Data Ingestion
+Data Insights Platform - Message queueing with NATS/Jetstream
+Data Insights Platform Runbooks
+data-server-rebuild-ansible
+Data-Server Rebuild Ansible Service
+Troubleshooting `data-server-rebuild-ansible` Pipeline Failures
+db-benchmarking
+Database Benchmarking Service
+dblab
+Database Lab (postgres.ai) Service
+decomposition
+CI Mirrored Tables
+dedicated-audit
+Dedicated Audit Service
+dedicated-backups
+Dedicated Backups Service
+dedicated-common
+Dedicated Common Service
+dedicated-geo-tracking-postgres
+Dedicated Geo Tracking Postgres Service
+dedicated-lb
+Dedicated Load Balancing Service
+dedicated-logging
+Dedicated Logging Service
+dedicated-nat
+Dedicated NAT Service
+dedicated-networking
+Dedicated Networking Service
+dedicated-provisioning
+Dedicated Provisioning Service
+dedicated-rails-postgres
+Dedicated Rails Postgres Service
+dedicated-rds
+Dedicated RDS Service
+dedicated-secrets
+Dedicated Secrets Service
+dejavu
+Déjà Vu Service
+design
+design.gitlab.com Service
+design.gitlab.com Runbook
+dev-gitlab-org
+dev.gitlab.org Service
+dev.gitlab.org - Automated tasks
+dev.gitlab.org - Maintenance tasks
+disaster-recovery
+index
+alerts
+GCPScheduledSnapshots
+gameday
+Disaster Recovery Gameday Schedule
+Google Cloud Snapshots
+Zonal and Regional Recovery Guide
+Measuring Recovery Activities
+docs-analytics
+docs.gitlab.com Analytics (SQLMesh Catalog) Service
+docs-website
+docs.gitlab.com Service
+duo
+GitLab Code Suggestion Failover Solution
+Duo Enterprise License Access Process for Staging Environment
+Duo dependencies on GitLab.com authentication
+GitLab Duo Triage
+duo-agent-platform
+Duo Agent Platform Service
+GitLab Duo in Slack
+duo-chat
+Duo Chat Runbook
+duo-code-review
+Duo Code Review Runbook
+duo-workflow-svc
+Duo Workflow Service
+alerts
+DuoWorkflowSvcServiceCheckpointErrorsErrorSLOViolation
+DuoWorkflowSvcServiceLlmErrorSLOViolation
+DuoWorkflowSvcServiceServerApdexSLOViolation
+DuoWorkflowSvcServiceServerErrorSLOViolation
+DuoWorkflowSvcServiceServerTrafficAbsent
+DuoWorkflowSvcServiceServerTrafficCessation
+DuoWorkflowSvcServiceToolUseErrorSLOViolation
+dx-triage-ops
+Triage-ops reactive webhook processor (Runway) Service
+editor-extensions
+Editor Extensions Runbook
+elastic
+Elastic
+Advanced Search cluster metrics in Mimir
+Advanced Search
+alerts
+ElasticsearchExporterClusterUnreachable
+disaster_recovery
+Advanced Search Disaster recovery
+Elastic Nodes Disk Space Saturation
+Elastic Cloud
+exercises
+elastic_ebay_exercise
+Elastic exercises
+Kibana exercises
+Kibana
+troubleshooting
+Troubleshooting
+elk_mapper_parsing_exception
+engineering-portal
+Engineering Portal Service
+environment-gke
+Environment (Runway) Service
+errortracking
+ErrorTracking Service
+ErrorTracking main troubleshooting document
+events-exporter
+Events Exporter Service
+example-service-eks
+Example Runway EKS Service
+example-service-gke
+Example Runway GKE Service
+ext-pvs
+External Pipeline Validation Service
+external_license_db
+External License DB Service
+External License DB main troubleshooting documentation
+external-dns
+ExternalDNS Service
+fleet-management
+Fleet Management Service
+config_management
+Config Management
+alerts
+ChefClientErrorCritical
+ComponentResourceRunningOut_disk_space
+Break-glass: Deploying chef-repo changes via ops.gitlab.net during a high-severity incident
+Chef Cookbook Process
+Chef Guidelines
+Chef Cookbook Onboarding: Using the Playground Cookbook
+Chef Remove Node
+Chef Server
+Chef troubleshooting
+Chef Vault Basics
+VM Build Process with Terraform and Chef
+Chefspec
+Debug failed chef provisioning
+disable-chef-runs-on-a-vm
+Chef secrets using GKMS
+Managing Chef User Accounts
+forum
+forum.gitlab.com Service
+Management for forum.gitlab.com
+gamedays
+Game days
+scenarios
+Databasebase backup health check
+GCP snapshot health check
+Complete zonal failure recovery procedure
+git
+Git Access Service
+Deploying a change to gitlab.rb
+Git
+Git Stuck Processes
+gitlab-review-app-certs
+Summary
+Purge Git data
+Workhorse Session Alerts
+gitaly
+Gitaly Service
+Access Git repository through Teleport
+alerts
+FilesystemExt4Errors
+GitalyAdaptiveLimiterBackoff
+GitalyFileServerDown
+GitalyOOMKillLoop
+GitalyRequestsDropped
+GitalyRPCCPUAnomaly
+GitalyServiceGoserverTrafficCessationSingleNode
+GitalyShardWeightsAssignerFailed
+GitalyShardWeightsAssignerStale
+GitalyVersionMismatch
+Find a project from its hashed storage path
+Copying or moving a Git repository by hand
+git-high-cpu-and-memory-usage
+Debugging gitaly with gitaly-debug
+Gitaly is down
+Gitaly error rate is too high
+Gitaly latency is too high
+Upgrading the OS of Gitaly VMs
+Gitaly profiling
+Gitaly Queuing
+Gitaly repository cgroups
+Recovering a repository with a broken object pool relationship (alternates file)
+Restoring gitaly data corruption on a project after an unclean shutdown
+Gitaly Repository Export
+Gitaly Stale Locks
+Gitaly token rotation
+Gitaly unusual activity alert
+Gitaly version mismatch
+`gitalyctl`
+Gracefully restart gitaly-ruby
+Moving repositories from one Gitaly node to another
+Gitaly multi-project migration
+Adding new storage capacity
+Partial Gitaly Storage Rebalancing
+Prometheus Storage Inconsistent
+Gitaly Snapshot Verification
+GitLab Storage Re-balancing
+Managing GitLab Storage Shards (Gitaly)
+gitlab-com-artifact-registry
+Artifact Registry Service
+overview
+gitlab-com-pkgs
+Package GCS Bucket Service
+overview
+gitlab-static
+gitlab-static.net zone hosted on Cloudflare Service
+Web IDE Assets
+gitway
+gitway Service
+glab
+glab Runbook
+glgo
+Identity layer service for the Google Cloud integration
+glql
+GitLab Query Language (GLQL) Service
+GitLab Query Language (GLQL)
+google-cloud-storage
+Google Cloud Storage Service
+CI Artifacts CDN
+growth
+Growth – Trials Health Runbook
+hackystack
+Hackystack Service
+haproxy
+HAProxy on Kubernetes Service
+gitlab-haproxy-agent: draining HAProxy servers via consul KV
+alerts
+HAProxyAgentConsulSyncStale
+Blocking individual IPs and Net Blocks on HA Proxy
+Blocking and Disabling Things in HAProxy
+gitlab-com-is-down
+HAProxy Management at GitLab
+HAProxy on Kubernetes
+HAProxy Logging
+Increased Error Rate
+SSL Certificate Expiring or Expired
+hosted-runners
+Hosted Runner On-call Run Books
+HostedRunnersServiceApiRequestsErrorSLOViolationSingleRunnerManager
+Hosted Runner maintenance for {customer} has failed
+IMDS Throttling
+inaccuracies-between-deployment_status-ssm-parameter-and-state-of-infrastructure
+Troubleshooting HostedRunnersLoggingServiceUsageLogsErrorSLOViolation
+Performance Troubleshooting: Low Apdex & High Queue Duration on Dedicated Hosted Runners (DHR)
+prepare_error_state_lock
+provision_post_deploy_healthcheck_failed
+provision_pre_deploy_healthcheck_failed
+HostedRunnersServiceCiRunnerJobsErrorSLOViolationSingleRunnerManager
+HostedRunnersServiceRunnerManagerDown
+security_incidents
+Troubleshooting Hosted Runners Usage Events
+Troubleshooting HostedRunnersLoggingServiceUsageReplicationErrorSLOViolation
+http-router
+Cloudflare HTTP Router Service
+Deployments
+Disabling routing requests through `http-router`
+HTTP Router: On-Call Survival Guide
+HTTP Router Worker Logs
+Missing Metrics in HTTP Router Dashboard
+iam-auth-ext-gke
+IAM Auth HTTP (Runway) Service
+iam-auth-gke-grpc
+IAM Auth gRPC (Runway) Service
+iam-data-gke-grpc
+IAM Data Access (Runway) Service
+importers
+Importers Runbooks
+Bitbucket Cloud Importer Runbook
+Bitbucket Server Importer Runbook
+Canceling running imports
+Direct Transfer Importer Runbook
+FogBugz Importer Runbook
+Gitea Importer Runbook
+GitHub Importer Runbook
+Import/Export Importer Runbook
+Manifest File Importer Runbook
+Repository by URL Importer Runbook
+inc-automate
+Incident Automation (inc-automate) Service
+incident-automation
+Incident Automation (inc-automate)
+incident-io
+Incident.io Service
+Changelog
+GitLab Production Onboarding for Incident.io
+incident.io Sandbox
+On-Call
+Incident Workflow
+incidents
+Incidents
+When GitLab.com is down
+internal-api
+GitLab Internal API Service
+ir.gitlab.com
+Investors Relations (ir.gitlab.com) main troubleshoot documentation
+istio
+Istio Service
+jaeger
+Jaeger Service
+kas
+GitLab Relay (KAS) Service
+alerts
+KasServiceJobRouter alerts
+Job Router
+`kas` Basic Troubleshooting
+`kas` Disable Integrations
+kube
+Kubernetes Service
+alerts
+GitLabZonalComponentVersionsOutOfSync
+GKENodeCountCritical
+HPAScaleCapability
+component_saturation_slo_out_of_bounds:kube_persistent_volume_claim_disk_space
+component_saturation_slo_out_of_bounds:kube_persistent_volume_claim_inodes
+KubeContainersWaitingInError
+KubernetesClusterZombieProcesses
+KubeSchedulingFailures
+Helm Upgrade is Stuck
+Ad hoc observability tools on Kubernetes nodes
+Rebuild a GKE cluster
+GKE cluster upgrade
+Isolate a pod
+Provision a new GKE cluster
+Kubernetes on-call setup
+Kubernetes operations
+Resize a PersistentVolumeClaim
+StatefulSet Guidelines
+Snapshot and restore a StatefulSet volume
+GKE/Kubernetes Administration
+Kubernetes on GitLab.com
+logging
+Logging Service
+exercises
+ILM exercise
+logging_exercies_1
+logging_bigquery_schemas
+Cloudflare Logpush Schema
+Loading StackDriver(SD) Archives from Google Cloud Storage (GCS) into BiqQuery
+Scaling Elastic Cloud Clusters
+troubleshooting
+Troubleshooting
+Vector
+lore
+Lore Service
+mailgun
+Mailgun Service
+How GitLab.com uses Mailgun
+Mailgun Events
+mailroom
+Mailroom Incoming Mail Service
+mcp-server
+GitLab MCP Server Service
+memorystore
+Google Cloud Memorystore Service
+memorystore-ops-gitlab-valkey
+Memorystore Valkey for ops.gitlab.net Service
+memorystore-redis-concurrency-limit
+Memorystore Redis Concurrency Limit Service
+memorystore-redis-sk-quarantine
+Memorystore Redis Sidekiq Quarantine Service
+alerts
+MemorystoreRedisSkQuarantineServicePrimaryServerTrafficAbsent
+memorystore-redis-tracechunks
+Memorystore Redis TraceChunks Service
+alerts
+MemorystoreRedisTracechunksServicePrimaryServerTrafficAbsent
+Memorystore Redis TraceChunks Service
+metrics-catalog
+Metrics Catalog
+Configurable per-node traffic cessation thresholds
+Cost Attribution
+Monitoring Overrides
+Request Rate Drop Alerts
+Service-Level Monitoring
+Traffic Cessation Alerts
+mimir
+Grafana Mimir Service
+Auditing Metrics
+Cardinality Management
+Mimir Onboarding
+monitoring
+Monitoring Service
+Advisory Database Unresponsive Hosts/Outdated Repositories
+Tuning and Modifying Alerts
+Alertmanager Notification Failures
+alerts
+AlertmanagerNotificationsFailing
+Accessing a GKE Alertmanager
+Alerting
+Apdex alerts troubleshooting
+Get a list of Prometheus jobs
+Service Apdex
+Service Error Rate
+Service Operation Rate
+An impatient SRE's guide to deleting alerts
+Filesystem errors are reported in LOG files
+filesystem_alerts_inodes
+Grafana graph is empty
+Mixins
+Node memory alerts
+Prometheus Checkpointing Slow
+Prometheus Empty Service Discovery
+prometheus-failed-checkpoints
+prometheus-failed-compactions
+prometheus-failed-wal-truncations
+prometheus-failing-rule-evaluations
+Prometheus FileSD read errors
+Prometheus High Memory Utilization
+Prometheus Indexing Backlog
+Prometheus Invalid Configuration File
+prometheus-is-down
+Prometheus Not Ingesting
+Prometheus Notifications Backlog
+Prometheus Invalid Configuration File
+Prometheus Persist Errors
+Prometheus Persistence Pressure Too High
+Prometheus pod crashlooping
+prometheus-scrape-errors
+Prometheus Rule Evaluation Slow
+Prometheus Scraping Slowly
+Prometheus Series Maintenance Stalled
+Prometheus Dead Man's Snitch
+Prometheus WAL Corruptions
+Push Gateway
+set_maintenance_window
+Thanos
+Upgrading Monitoring Components
+nat
+NAT Service
+Cloud NAT Troubleshooting
+NAT Gateway Port Allocation
+nats
+NATS Service
+NATS Backup
+NATS monitoring
+NATS Operations
+Planned NATS restarts and rollouts
+nats-audit-events
+NATS for audit event streaming
+nginx
+NGINX Service
+ntp
+Host clock skew / clock not synchronising
+observer
+Development metrics collection Service
+omnibus
+GitLab Omnibus Package Service
+onboarding
+Onboarding
+Session: Application architecture
+Gitlab.com on Kubernetes
+Diagnosis with Kibana
+ops-gitlab-net
+ops.gitlab.net Service
+Database dump of ops.gitlab.net
+Restore Gitaly data on `ops.gitlab.net`
+ops.gitlab.net License Management
+orbit
+Orbit Service
+org-mover
+Org Mover Service
+alerts
+OrgMoverReplicationSlotInactive
+OrgMoverReplicationSlotWALHigh
+Onboard a tenant cell to Org Mover
+organizations
+alerts
+DeletionScheduledBacklogOverdueRecords / DeletionScheduledBacklogOldestAgeTooHigh
+NamespaceStatePropagationStalePending / NamespaceStatePropagationStuckProcessing / NamespaceStatePropagationCronNotRunning
+package-registry
+Package registry
+Dependency proxy for containers runbook
+Generic package runbook
+Maven packages runbook
+NPM runbook
+NuGet runbook
+PyPI runbook
+Terraform module registry runbook
+packaging
+Generating GPG Key Pairs
+GPG Keys for Package Signing
+Managing Repository Metadata Signing Keys
+packhorse
+Packhorse Service
+Evaluate a hot repository for Packhorse caching
+packhorse
+pages
+Pages Service
+Block specific pages domains through HAproxy
+GitLab Pages returning 404
+Determine The GitLab Project Associated with a Domain
+Troubleshooting LetsEncrypt for Pages
+patroni
+Postgres (Patroni) Service
+Adding a Patroni node that catches up from the WAL archive (`nostream`)
+alerts
+DatabasePartitionSyncStalled
+PatroniArchiveReplicaNoData
+PatroniClusterPaused
+PatroniDeadlocksDetected
+PatroniDelayedReplicaLagOutOfBand
+PatroniDelayedReplicaNoData
+PatroniGCSSnapshotDelayed
+PatroniIsDown
+PatroniKernelHungTask
+PatroniLeadershipAlertsNoData
+PatroniLongRunningTransactionDetected
+PatroniNoHealthyPrimary
+PatroniNoReplicaStreaming
+PatroniPauseAlertNoData
+PatroniPrimaryDiskDegraded
+PatroniPrimaryDiskIOSaturated
+PatroniPrimaryDiskStalled
+PatroniScrapeFailures
+PostgresSplitBrain
+walgBaseBackupDelayed, WALGBaseBackupFailed, WALGFullBaseBackupMissing
+WalReceiverCleanupKeepingFiles
+WalReceiverCleanupNotSucceeding
+WalReceiverDiskFilling
+WalReceiverFencedButStillPrimary
+WalReceiverGapDetected
+WalReceiverMetricsMissing
+WalReceiverNotConnected
+WalReceiverSlotRetainingTooMuchWal
+Steps to create (or recreate) a Standby CLuster using a Snapshot from a Production cluster as Master cluster (instead of pg_basebackup)
+Check the status of transaction wraparound Runbook
+Custom PostgreSQL Package Build Process for Ubuntu Xenial 16.04
+Alertmanager Silence Management Tool
+database_peak_analysis
+How and when to deprovision the db-benchmarking environment
+Fluentd stopped shipping PostgreSQL logs from a Patroni host
+GCP Quota Analysis - Quick Reference Guide
+Patroni GCS Snapshots
+Geo Patroni Cluster Management
+gitlab-com-wale-backups
+gitlab-com-walg-backups
+Log analysis on PostgreSQL, Pgbouncer, Patroni and consul Runbook
+Making a manual clone of the DB for the data team
+Mapping Postgres Statements, Slowlogs, Activity Monitoring and Traces
+OS Upgrade Reference Architecture
+Patroni Cluster Management
+performance-degradation-troubleshooting
+pg_collect_query_data
+Postgresql minor upgrade
+Pg_repack using gitlab-pgrepack
+`pg_xid_wraparound` Saturation Alert
+`pg_txid_xmin_age` Saturation Alert
+pg-ext-manager
+PostgreSQL HA
+pgbadger Runbook
+Postgresql troubleshooting
+postgres_exporter
+GitLab application-side reindexing
+postgres-backups-verification-failures
+postgres-checkup
+Dealing with Data Corruption in PostgreSQL
+Diagnosing long running transactions
+Postgres maintenance
+Postgresql
+PostgreSQL Backups: WAL-G
+postgresql-buffermapping-lwlock-contention
+PostgreSQL
+postgresql-locking
+How to evaluate load from queries
+PostgreSQL Trigram Indexes
+Adding a PostgreSQL replica
+Credential rotation
+PostgreSQL subtransactions
+PostgreSQL VACUUM
+Primary Database Node CPU Saturation Analysis
+Primary Database Node WAL Generation Saturation Analysis
+Primary unresponsive or no Leader: recover it without losing data
+How to provision the benchmark environment
+SQL query analysis and optimization for Postgres
+Rails SQL Apdex alerts
+Rotating Rails' PostgreSQL password
+Running Post-deployment Migrations Manually through a Change Request
+Scale Down Patroni
+Scale Up Patroni
+High-level performance analysis and troubleshooting of a Postgres node
+Handling Unhealthy Patroni Replica
+Roles/Users grants and permission Runbook
+using-wale-gpg
+Postgres wait events analysis (a.k.a. Active Session History; ASH dashboard)
+WAL logs analysis
+WAL receiver: hand over to a new primary without losing writes
+WAL receiver: save the old primary's files before it starts again
+WAL receiver: the replication password changed
+WAL receiver: restore with the receiver's files
+WAL receiver: the receiver was off too long and its slot is lost
+WAL receiver: wal-g upgrade or compression change
+Zero Downtime Postgres Database Decomposition
+patroni-ci
+CI Postgres (Patroni) Service
+CI partition sync lock contention on `p_ci_builds`
+Recovering from CI Patroni cluster lagging too much or becoming completely broken
+patroni-registry
+Registry Postgres (Patroni) Service
+patroni-sec
+Sec Postgres (Patroni) Service
+pd-event-logger-7760xa
+Logs PagerDuty incident events to ElasticSearch Service
+events
+pgbouncer
+PGBouncer Primary Database Pool Service
+alerts
+component_saturation_slo_out_of_bounds:pgbouncer_single_core
+patroni-consul-postgres-pgbouncer-interactions
+Add a new PgBouncer instance
+pgbouncer-applications
+PgBouncer connection management and troubleshooting
+Removing a PgBouncer instance
+Sidekiq or Web/API is using most of its PgBouncer connections
+Pgbouncer Service
+pgbouncer-ci
+CI PGBouncer Primary Database Pool Service
+pgbouncer-registry
+Registry PGBouncer Primary Database Pool Service
+pgbouncer-sec
+Sec PGBouncer Primary Database Pool Service
+pingdom
+Pingdom Service
+Pingdom
+pipeline-validation-service
+Pipeline Validation Service
+plantuml
+PlantUML Service
+PlantUML
+pmdb-dist-svc
+PMDB distribution service
+pmdb-dist-svc-gke
+PMDB distribution service (GKE)
+policy-platform-gke
+Policy Platform (Runway) Service
+postgres-archive
+Postgres DR Archive Service
+Postgres archive replicas
+postgres-dr-delayed
+Postgres DR Delayed Replica Service
+Postgres Replicas
+psql-timings
+PSQL Timings Service
+pubsub
+Pubsub for Logging Service
+PubSub Queuing Rate Increasing
+pulp
+Pulp (pulp.pre.gitlab.net) Service
+Pulp Backup and Restore
+CloudFlare Analytics Engine Queries
+Pulp Runbook - Deleting a Package
+Pulp Runbook - Functional Operations
+Pulp Infrastructure Setup
+Pulp Repository Metadata Signing Keys
+Pulp Runbook - Package File Cache in Cloudflare
+Pulp SLIs
+troubleshooting
+Pulp User Management
+pvs
+Pvs Service
+rate-limiting
+Rate Limiting Service
+Rate limits in the Admin area
+Is my endpoint being rate limited?
+LabKit cohort flags: levers by symptom
+redis
+Persistent Redis Service
+Blocking individual IPs using Redis and Rack Attack
+Clearing sessions for anonymous users
+Redis on Kubernetes
+Memory space analysis with cupcake-rdb
+Redis Password Rotation
+Provisioning Redis Cluster
+Troubleshooting
+Redis Cluster
+Functional Partitioning
+Redis RDB Snapshots
+Redis-Sidekiq catchall workloads reduction
+A survival guide for SREs to working with Redis at GitLab
+Scaling Redis Cluster
+redis-actioncable
+Redis ActionCable Service
+redis-cluster-cache
+Redis Cluster Cache Service
+Removing cache entries from Redis
+redis-cluster-chat-cache
+Redis Cluster Chat Cache Service
+redis-cluster-database-lb
+Redis Cluster Database Loadbalancing Service
+redis-cluster-feature-flag
+Redis Cluster Feature Flag Service
+redis-cluster-queues-meta
+Redis Cluster Queues Meta Service
+redis-cluster-ratelimiting
+Redis Cluster RateLimiting Service
+redis-cluster-registry
+Redis Cluster Registry Service
+redis-cluster-repo-cache
+Redis Cluster Repo Cache Service
+redis-cluster-sessions
+Redis Cluster Sessions Service
+redis-cluster-shared-state
+Redis Cluster SharedState Service
+redis-feature-flag
+Redis-feature-flag Service
+redis-pubsub
+Redis Pub/Sub Service
+redis-ratelimiting
+Redis-ratelimiting Service
+redis-registry-cache
+Redis Registry Cache Service
+redis-sessions
+Redis Sessions Service
+redis-sidekiq
+Redis Sidekiq Service
+alerts
+component_saturation_slo_out_of_bounds:redis_memory
+redis-tracechunks
+Redis TraceChunks Service
+registry
+Container Registry Service
+alerts
+ContainerRegistryDBHighReplicaConnectivityQuarantineRate
+ContainerRegistryDBHighReplicaLagQuarantineRate
+ContainerRegistryDBHighReplicaPoolChurnRate
+ContainerRegistryDBLoadBalancerReplicaPoolSize
+ContainerRegistryDBNoReplicasAvailable
+ContainerRegistryDBReplicaPoolDegraded
+ContainerRegistryDBReplicaPoolSizeInstability
+ContainerRegistryNotifications
+PatroniRegistryServiceDnsLookupsApdexSLOViolation
+Database Connection Pool Saturation
+Container Registry Batched Background Migrations
+Container Registry CDN
+Container Registry Database Index Bloat
+Container Registry Database Load Balancing
+Container Registry database post-deployment migrations
+gitlab-registry
+Builds failing with `MANIFEST_INVALID: manifest invalid; http: request body too large`
+High Number of Overdue Online GC Tasks
+Container Registry Prefer Mode
+High Number of Pending or Failed Outgoing Webhook Notifications
+release-management
+High build pressure
+High deploy pressure
+release-tooling
+Delivery Release Tooling Service
+renovate
+Renovate at GitLab: Current Implementation Documentation
+repository-mirroring
+Repository Mirroring Service
+Mirror Updates Silently Failing
+Pull Mirroring Timeout with Large LFS Files
+runway
+Runway Platform Service
+Runway cert-manager-sync Failure
+Restore/Backup Runway-managed Cloud SQL
+Connect DB Lab to a Runway production Cloud SQL instance
+Cloud SQL Restore Pipeline Troubleshooting
+Privileged Access Management
+runway-db-artifact-registry-gke
+Artifact Registry GKE Database (Postgres) Service
+runway-db-dx-observer
+Observer Database (Postgres) Service
+runway-db-example
+Example Runway-managed Postgres Service
+runway-db-policy-platform-gke
+Policy Platform GKE Database (Postgres) Service
+runway-db-sahand-eks-test
+Test Runway-managed Postgres (RDS) Service
+runway-db-secrets-manager-gke
+Secrets Manager GKE Database (Postgres) Service
+runway-db-smgke-dr
+Secrets Manager GKE DR Clone Database (Postgres) Service
+runway-dev
+Runway (Development) Service
+runway-redis-artifact-registry-gke
+Artifact Registry GKE Redis (Memorystore) Service
+runway-redis-example
+Example Runway-managed Redis Service
+sage-mcp-server
+SAGE MCP Server Service
+sample-collector
+Distributed Tracing Sample Collector Service
+sast-service
+SAST Scanner Service for SAST in the IDE
+search
+Global Search Service
+alerts
+GlobalSearchAdvancedApdexBudgetBurnHigh
+GlobalSearchAdvancedApdexBurstCountHigh
+secret-detection
+Detects secret leaks in the given payloads Service
+Secret Detection Partner Token Verification Troubleshooting
+secret-revc-worker
+Secret Revocation Worker Service
+secret-revocation
+Secret Revocation Service
+secrets-manager-gke
+Secrets Manager GKE (OpenBao) Service
+security-patching
+alerts
+UbuntuLivepatch
+linux-os
+Linux OS Patching
+Patching Notifications
+systems
+Bastions
+Console
+Deploy
+Gitaly
+GKE
+HAProxy
+Patroni
+PGBouncer
+Redis
+Runner Managers
+sentry
+Monitoring Service
+Troubleshooting
+service_desk
+Debugging Service Desk
+sidekiq
+Sidekiq Background Jobs Service
+alerts
+DuoWorkflowSessionCreditsSyncBacklogPersistent
+DuoWorkflowSessionCreditsSyncStale
+PackageMetadataMalwareAdvisorySyncStalled
+Title: SidekiqQueueTooLarge
+SidekiqServiceDuoWorkflowSessionCreditsSyncErrorSLOViolation
+Disabling Sidekiq workers
+Pull mirror overdue queue is too large
+Project and group deletions failing on GitLab.com
+The Sidekiq quarantine shard and its dedicated MemoryStore Redis (`memorystore-redis-sk-quarantine`)
+Sidekiq queue migration
+Removing a slow Sidekiq worker from SLI/SLO alerting
+Runaway Sidekiq backlog saturating redis-sidekiq
+Security policy sync fan-out saturating the database
+sharding
+sidekiq_error_rate_high
+Sidekiq Concurrency Limit
+Poking around at sidekiq's running state
+Sidekiq queue no longer being processed
+`sidekiq_queueing` apdex violation
+Sidekiq SLIs
+A survival guide for SREs to working with Sidekiq at GitLab
+Exporting projects silently
+siphon
+Siphon Service
+alerts
+SiphonEmergencyModeActive
+SiphonLogicalReplicationSlotInactive
+SiphonLogicalReplicationSlotLagHigh
+Siphon Logical Replication Slot (LRS) Resilience
+siphon-iceberg
+Siphon to Iceberg (CDC to Snowflake) Service
+sitespeed
+Sitespeed (Runway) Service
+spamcheck
+Spamcheck Service
+sqlmesh-catalog
+SQLMesh Catalog Service
+sscs
+auth
+SSCS - Authentication & Authorization Runbooks
+Managing Yugabyte support access
+Blocked user login attempts are high
+Cloud Connector - Authentication
+JWKS keys fetch for token-based Authentication
+Email-based One Time Passwords (OTP)
+GATE - iam-data-access — Runbook
+Project authorization refresh fan-out
+YugabyteDB Aeon — Runbook
+YugabyteDB Aeon — Immutable & mutable cluster settings
+Rate of successful user logins is zero
+stackdriver
+Stackdriver Metrics Service
+staging-ref
+Staging ref
+GET Monitoring Setup
+storage
+fs
+zfs
+zlonk
+Zlonk Service
+switchboard
+Switchboard Service
+teleport
+Teleport
+admin
+Adding New Resources
+Checking Status of Teleport
+Updating Enterprise License
+Teleport SIEM Integration
+Teleport Slack Integration
+teleport_terraform_integration
+Database Access via Teleport
+Rails Console Access via Teleport
+Getting Access to Teleport
+GKE Cluster Access via Teleport
+SSH Access to a Host via Teleport
+Teleport Administration
+Teleport Approver Workflow
+Teleport Disaster Recovery
+(Title: Name of alert)
+(Title: Service Name)
+thanos
+thanos Service
+token-rotation-management
+Token rotation management Service
+topology-grpc
+Topology Service gRPC
+topology-rest
+Topology Service Rest
+Breakglass
+topology-service
+Performance Test Topology Service
+Topology Service: On-Call Survival Guide
+topology-spanner
+Topology Service Cloud Spanner
+tracing
+Distributed Tracing Service
+tracing-app-ruby
+Distributed Tracing Sample App - Ruby Service
+trigger-gke
+Trigger (Runway) Service
+tutorials
+Tutorials
+Incident Diagnosis in a Symptom-based World
+Example Tutorial Template
+How to use flamegraphs for performance profiling
+Life of a Git Request
+Life of a Web Request
+Provisioning a GitLab Instance on an AWS VM
+Tips for writing tutorials
+uncategorized
+about.gitlab.com
+access-gcp-hosts
+Access Requests
+Alert about SSL certificate expiration
+Alert Routing
+alerts
+component_saturation_slo_out_of_bounds:gcp_quota_limit
+Alerts Should Have Runbook Annotations
+Aptly
+Auto DevOps
+Benchmarking Database Instances
+Blocking a project causing high load
+Canary in GCP production and staging
+Cloud SQL Data Export
+Create:Code Review Group Runbook
+Release Artifact Bucket
+Deleting a project manually
+Deleted Project Restoration
+Deploy Cmd for Chatops
+Domain Registration
+Error budget weekly reporting
+externalvendors
+Getting help with GCP support and Rackspace
+Feature Flags
+Getting setup with Google gcloud CLI
+gcp-network-intelligence
+GCP Projects
+Managing Geekbot standups
+gke-runner
+index
+INSTRUCTIONS
+GitLab Flavored Markdown (GLFM)
+granting-rails-or-db-access
+GitLab Job Completion
+Manage DNS entries
+Migration Skipping
+Missing Repositories
+Google mtail for prometheus metrics
+namespace-restore
+Node CPU alerts
+Node Reboots
+Omnibus package troubleshooting
+OPS-GITLAB-NET Users and Access Tokens
+OSQuery
+patching-production
+Periodic Job Monitoring
+Project exports
+Rails is down
+Remove Blobs
+Removing kernels from fleet
+Ruby profiling
+Shared Configurations
+snowplow
+index
+GitLab staging environment
+subnet-allocations
+Terraform Broken Main
+Application Database Queries
+Upgrades and Rollbacks of Application Code
+How to upload a file to Google Cloud Storage from any system without a credentials configuration
+Uploads
+Workers under heavy load because of being used as a CDN
+Configuring and Using the Yubikey
+vault
+Hashicorp Vault for Infrastructure Service
+Access Management for Vault
+Vault Administration
+alerts
+VaultRaftSnapshot
+Troubleshooting Hashicorp Vault
+How to Use Vault for Secrets Management in Infrastructure
+Vault Audit Log Analysis
+Vault Secrets Management
+version
+version.gitlab.com Service
+version.gitlab.com Runbook
+web
+GitLab.com Web Service
+alerts
+GroupTasksByTypeSlowRequests
+Diagnostic Reports
+Identity Verification
+Rails middleware: path traversal
+Diagnose Before Delete: Single-Pod 5xx Incidents
+Static objects caching
+Static repository objects caching
+Workhorse Image Scaler
+web-ide
+Web IDE runbook
+web-pages
+GitLab Pages Service
+websockets
+Websockets Service
+Custom Websocket Alerts
+wikis
+Wikis
+wiz-runtime-sensor
+Wiz Sensor Service
+woodhouse
+Woodhouse Service
+woodhouse-slack
+Woodhouse Slack bot Service
+Woodhouse-Slack Overview
+workhorse
+Workhorse Service
+Workhorse Apdex Degradation
+workspaces
+Remote Development Workspaces Service
+zoekt
+Exact code search Service
+alerts
+ZoektContainersRestartsDueToOOM
+ZoektNodeOfflineWarning
+ZoektNodesOffline
+ZoektNodeStorageCritical
+ZoektNodeStorageHigh
+ZoektPushIndexingLagHigh
+ZoektRolloutCapacityExhausted
+ZoektSearchApdexBurn
+ZoektSearchErrorRateHigh
+ZoektTaskQueueNotDraining
+ZoektVersionBehindGitLab
+GitLab
+Select theme
+Dark
+Light
+Auto
+On this page
+Overview
+Logging
+CI Runner Overview
+What are CI Runners?
+Projects overview
+Runner Types
+High-Level Runner Architecture
+Key Takeaways for CI Runners
+Manager access
+SSH Access
+Steps to Configure SSH
+External Runners
+Runner Deployments
+Linux and Windows: rolling deploys through ArgoCD
+macOS: Blue-Green Deployment
+Benefits
+Cost Factors
+Overview
+Cost Factor Table (WIP)
+Key Insights
+Monitoring
+Purpose
+Shard and worker labels
+Architecture
+External Access
+Authentication
+Example Diagram showing monitoring stack
+Terraform Integration
+Production Change Lock (PCL)
+Purpose
+Standard PCL Events
+Provider maintenance and support cases
+Alerts
+On this page
+Overview
+Logging
+CI Runner Overview
+What are CI Runners?
+Projects overview
+Runner Types
+High-Level Runner Architecture
+Key Takeaways for CI Runners
+Manager access
+SSH Access
+Steps to Configure SSH
+External Runners
+Runner Deployments
+Linux and Windows: rolling deploys through ArgoCD
+macOS: Blue-Green Deployment
+Benefits
+Cost Factors
+Overview
+Cost Factor Table (WIP)
+Key Insights
+Monitoring
+Purpose
+Shard and worker labels
+Architecture
+External Access
+Authentication
+Example Diagram showing monitoring stack
+Terraform Integration
+Production Change Lock (PCL)
+Purpose
+Standard PCL Events
+Provider maintenance and support cases
+Alerts
+CI Runners Service
+Service Overview
+Alerts
+:
+https://alerts.gitlab.net/#/alerts?filter=%7Btype%3D%22ci-runners%22%2C%20tier%3D%22sv%22%7D
+Label
+: gitlab-com/gl-infra/production~“Service::CI Runners”
+Logging
+Section titled “Logging”
+shared runners
+Note:
+This documentation covers
+GitLab.com runners
+. For
+GitLab Dedicated Hosted Runners
+documentation, see
+hosted-runners
+.
+CI Runner Overview
+Section titled “CI Runner Overview”
+What are CI Runners?
+Section titled “What are CI Runners?”
+CI Runners are the backbone of GitLab’s CI/CD workflows. They are specialized components responsible for executing the tasks and jobs defined in a given project’s
+.gitlab-ci.yml
+configuration file. Runners interact with GitLab’s API to receive jobs and run them in isolated environments, ensuring clean states for every pipeline execution.
+Key Responsibilities
+Section titled “Key Responsibilities”
+Job Execution
+: Execute scripts, commands, and test suites provided in the CI/CD configuration.
+Resource Isolation
+: Maintain isolated environments to ensure jobs do not interfere with each other.
+Environment Management
+: Set up required dependencies, containers, or virtual machines dynamically.
+Scalability
+: Scale infrastructure dynamically based on job load.
+Artifact Management
+: Handle the storage and transfer of job artifacts between pipeline stages.
+Cache Management
+: Manage caching mechanisms to speed up subsequent pipeline runs.
+Security Scanning
+: Execute security scans and vulnerability checks as part of the pipeline.
+Why CI Runners Matter
+Section titled “Why CI Runners Matter”
+Reliability
+: Each job runs in a clean, reproducible environment, reducing flakiness.
+Automation
+: Automates testing, deployment, and integration processes.
+Scalability
+: Accommodates thousands of jobs simultaneously through autoscaling.
+Flexibility
+: Supports different environments, platforms, and architectures (Linux, Windows, macOS).
+Cost Efficiency
+: Optimizes resource usage by spinning up environments only when needed.
+Compliance
+: Helps maintain compliance requirements through consistent, tracked execution environments.
+Debug Capability
+: Provides detailed logs and execution traces for troubleshooting.
+Projects overview
+Section titled “Projects overview”
+CI Runners are managed from multiple GitLab
+projects
+.
+Runner Types
+Section titled “Runner Types”
+GitLab supports two main categories of CI Runners:
+Internal Runners
+Section titled “Internal Runners”
+These runners are used exclusively for GitLab-managed projects. They operate within dedicated infrastructure, ensuring higher performance, reliability, and security. Examples include:
+private
+: Dedicated to internal teams and private instances.
+shared-gitlab-org
+: Dedicated for projects managed under
+gitlab-org
+namespace.
+saas-macos-staging
+: Specialized runners for macOS jobs on staging environments.
+External Runners
+Section titled “External Runners”
+These runners are used by external users of GitLab.com. A list of the shards (also see
+Hosted runners for GitLab.com
+):
+saas-linux-small-amd64
+saas-linux-medium-amd64
+saas-linux-large-amd64
+saas-linux-xlarge-amd64
+saas-linux-2xlarge-amd64
+saas-linux-medium-amd64-gpu-standard
+saas-linux-small-arm64
+saas-linux-medium-arm64
+saas-linux-large-arm64
+saas-macos-medium-m1
+saas-macos-large-m2pro
+saas-windows-medium-amd64
+(
+Windows runners
+)
+Comparison of Internal vs. External Runners:
+Feature
+Internal Runners
+External Runners
+Infrastructure
+Managed by GitLab
+Self-hosted or GitLab-managed
+Access
+Restricted to GitLab projects
+Available to all users
+Performance
+Optimized for GitLab workflows
+Dependent on host environment
+Security
+Jobs may share resources as VMs are reused
+Enhanced isolation & dedicated resources
+Runner Workflow
+Section titled “Runner Workflow”
+The workflow of a CI Runner involves multiple steps:
+Pre-job Checks
+:
+Verify runner capabilities match job requirements
+Ensure required resources are available
+Job Retrieval
+: Runners fetch job details from the GitLab API.
+Cache Restoration
+:
+Restore cached dependencies
+Download artifacts from previous stages
+Environment Setup
+: Prepare the required execution environment (e.g., Docker containers or VMs).
+Job Execution
+: Run the scripts, commands, or pipelines as specified.
+Health Checking
+:
+Regular status reporting to GitLab
+Monitor resource usage and job progress
+Job Reporting
+: Send job status, logs, and artifacts back to GitLab.
+Cleanup
+: Terminate or clean up the environment to ensure isolation.
+High-Level Runner Architecture
+Section titled “High-Level Runner Architecture”
+graph TB
+subgraph GitLab.com
+API[GitLab API]
+Registry[Container Registry]
+end
+subgraph CI_Runner_Infrastructure
+subgraph Runner_Managers
+Private[Private Runner Manager]
+GitLab-org[GitLab-org Runner Manager]
+Other[All other Runner Manager]
+Windows[Windows Runner Manager]
+MacOS[MacOS Runner Manager]
+end
+subgraph Load_Balancing
+ILB[Internal Load Balancer]
+HAProxy[HAProxy Cluster]
+end
+subgraph Compute_Resources
+subgraph VM_Pools
+PrivatePool[Private Runner Manager]
+GitLab-orgPool[GitLab-org Runner Manager]
+OtherPools[All other Runner Manager]
+WindowsPool[Windows Runner Manager]
+MacOSPool[MacOS Runner Manager]
+end
+end
+subgraph Monitoring
+Prometheus[Prometheus]
+Mirmir[Mirmir]
+AlertManager[Alert Manager]
+end
+end
+%% Connections
+API --> ILB
+ILB --> HAProxy
+HAProxy --> Runner_Managers
+Private --> PrivatePool
+GitLab-org --> GitLab-orgPool
+Other --> OtherPools
+Windows --> WindowsPool
+MacOS --> MacOSPool
+PrivatePool --> Registry
+GitLab-orgPool --> Registry
+OtherPools --> Registry
+WindowsPool --> Registry
+MacOSPool --> Registry
+%% Monitoring connections
+Runner_Managers --> Prometheus
+VM_Pools --> Prometheus
+Prometheus --> Mirmir
+Prometheus --> AlertManager
+%% Styling
+classDef primary fill:#00c7b7,stroke:#333,stroke-width:2px;
+classDef secondary fill:#6666ff,stroke:#333,stroke-width:2px;
+classDef monitoring fill:#ff9900,stroke:#333,stroke-width:2px;
+classDef compute fill:#99cc00,stroke:#333,stroke-width:2px;
+class API,Registry primary;
+class Runner_Managers secondary;
+class Prometheus,Mirmir,AlertManager monitoring;
+class VM_Pools compute;
+Below is a description of the runner components and their relationships:
+Components of the Runner System
+Section titled “Components of the Runner System”
+Runner Managers
+:
+Purpose: Coordinate the retrieval and execution of jobs.
+Functionality: Manage scaling, orchestration, and job lifecycle.
+The Linux and Windows managers are pods on GKE deployed through ArgoCD (
+kubernetes-runner-managers.md
+,
+windows
+); the macOS managers are VMs managed with Chef.
+GitLab.com specifically has several types:
+Private-runners-manager
+shared-gitlab-org-runners-manager
+saas-macos-staging-runners-manager
+saas-linux-large-amd64-runners-manager
+saas-linux-xlarge-amd64-runners-manager
+saas-linux-2xlarge-amd64-runners-manager
+saas-linux-medium-amd64-gpu-standard-runners-manager
+saas-linux-medium-amd64-runners-manager
+saas-linux-small-amd64-runners-manager
+saas-linux-small-arm64-runners-manager
+saas-linux-medium-arm64-runners-manager
+saas-linux-large-arm64-runners-manager
+saas-macos-medium-m1-runners-manager
+saas-macos-large-m2pro-runners-manager
+Load Balancers
+:
+Purpose: Distribute job load across multiple runner managers.
+Implementation: CI runners use Internal Load Balancers (ILBs) called “ci-gateway” to reduce traffic costs and improve performance. There are ILBs in both GSTG (staging) and GPRD (production) environments and each environment has ILBs across different availability zones (us-east1-b, us-east1-c, us-east1-d). The ILBs connect to HaProxy nodes that have interfaces in both the main VPC and ci-gateway VPC and the load balancers are accessible through specific internal FQDNs like:
+git-us-east1-b.ci-gateway.int.gprd.gitlab.net
+git-us-east1-c.ci-gateway.int.gprd.gitlab.net
+git-us-east1-d.ci-gateway.int.gprd.gitlab.net
+git-us-east1-b.ci-gateway.int.gstg.gitlab.net
+git-us-east1-c.ci-gateway.int.gstg.gitlab.net
+git-us-east1-d.ci-gateway.int.gstg.gitlab.net
+The setup helps optimize costs by keeping traffic within GCP’s internal network when possible, only routing to the public internet when necessary (like for artifact uploads/downloads).
+Compute Resources
+:
+Virtual Machines or containers provisioned dynamically for job execution.
+Categories: Private pools, macOS pools, and Windows pools, Other pools where each shard has it’s own.
+Specific resource tiers (S, M, L, XL, 2XL)
+On the Kubernetes-based private shard,
+Déjà Vu
+sizes each job pod from that job’s own history instead of the tier’s static defaults.
+Monitoring Stack
+:
+Components: Prometheus, Grafana, and Mirmir.
+Functionality: Monitor job performance, health, and resource usage.
+Network Components
+:
+Purpose: Handle secure communication between runners and GitLab
+Implementation: Shared VPC architecture, Strict firewall rules and network policies
+Security: Manage access controls and network isolation
+For more details see
+ci-runner-networking.md
+Key Takeaways for CI Runners
+Section titled “Key Takeaways for CI Runners”
+Consistency
+: Jobs always run in clean, isolated environments.
+Scalability
+: Autoscaling ensures that infrastructure adapts to workload.
+Flexibility
+: Supports multiple platforms, programming languages, and containerized workflows.
+Control
+: Internal runners offer optimized performance for GitLab projects, while external runners provide user flexibility.
+Manager access
+Section titled “Manager access”
+The Linux runner managers are pods: access is
+kubectl
+through
+glsh kube use-cluster runner-managers-<env>-1
+, see
+access and logs
+.
+There is no SSH into a Linux manager.
+SSH Access
+Section titled “SSH Access”
+The macOS runner managers (
+runners-manager-saas-macos-*
+) and the QA runner managers are still VMs. The following instructions outline how to set up secure SSH access to these VMs hosted in the
+gitlab-ci-155816
+GCP project.
+Steps to Configure SSH
+Section titled “Steps to Configure SSH”
+To SSH into any VM under the
+gitlab-ci-155816
+GCP project:
+Open or create the file
+~/.config/ssh/config
+.
+You may also need to open or create the same file at
+~/.ssh/config
+.
+Add the following configuration block:
+# CI Runner Manager VMs
+Host *.gitlab-ci-155816.internal
+ProxyJump lb-bastion.ci.gitlab.com
+To SSH into any VM under the
+gitlab-qa-runners-2
+GCP project:
+## Bastion for QA runners
+Host *.gitlab-qa-runners-2.internal
+ProxyCommand bash -c "ssh lb-bastion.qa-runners.gitlab.com -W %h:%p"
+From there you can ssh into different Runner Managers as follows
+ssh {your-username}@{runner-manager-name}.c.gitlab-ci-155816.internal
+for example
+ssh zbraddock@runners-manager-saas-macos-medium-m1-blue-1.c.gitlab-ci-155816.internal
+You may need to type yes enter to continue connecting on your first connection
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+You will need to touch your yubikey on every attempt to ssh into a Runner Manager.
+External Runners
+Section titled “External Runners”
+See
+Hosted runners for -com
+.
+Runner Deployments
+Section titled “Runner Deployments”
+Linux and Windows: rolling deploys through ArgoCD
+Section titled “Linux and Windows: rolling deploys through ArgoCD”
+The Linux and Windows managers are deployed as Kubernetes Deployments: a version or
+configuration change is a merge request in argocd/apps, rolled out by
+ArgoCD with
+maxSurge: 100%
+/
+maxUnavailable: 0
+and a termination grace
+period sized to the shard’s job timeout, so the old pods drain their jobs
+while the new ones take over. Rollback is a revert MR. See
+configuration changes, deploys, rollbacks
+for Linux and
+upgrading the runner or the driver
+for Windows.
+macOS: Blue-Green Deployment
+Section titled “macOS: Blue-Green Deployment”
+A blue-green deployment strategy is used to enhance the reliability and speed of GitLab Runner releases. This method involves running two clusters in parallel:
+Blue Cluster
+: Handles active traffic and production jobs.
+Green Cluster
+: Hosts the next release candidate for testing and gradual rollout.
+Benefits
+Section titled “Benefits”
+Zero Downtime
+: Ensures continuous operation during upgrades.
+Rollbacks
+: Allows seamless traffic shift to a stable cluster in case of issues.
+Faster Releases
+: Traffic can be moved between clusters instantly.
+The macOS shards are the ones deployed this way; see
+macos/blue-green-deployment.md
+. The
+Windows managers are pods, see
+windows/README.md
+.
+For additional details, refer to the
+Blue-Green Deployment README
+.
+Cost Factors
+Section titled “Cost Factors”
+Overview
+Section titled “Overview”
+Cost factors determine the number of minutes deducted from a user’s account based on the type of runner and the nature of the project (public vs. private). This helps balance resource allocation and encourages efficient usage.
+Cost Factor Table (WIP)
+Section titled “Cost Factor Table (WIP)”
+Runner Type
+Public Project Factor
+Private Project Factor
+0.0
+1.0
+0.0
+1.0
+0.0
+1.0
+0.0
+1.0
+Key Insights
+Section titled “Key Insights”
+Public Projects
+: Benefit from free execution minutes with a cost factor of
+0.0
+.
+Private Projects
+: Deduct minutes at a
+1.0
+cost factor per minute of execution.
+Specialized Runners
+: All specialized runners have the same cost factor, simplifying billing.
+Monitoring
+Section titled “Monitoring”
+Purpose
+Section titled “Purpose”
+Monitoring ensures the health, performance, and reliability of CI Runner infrastructure. A robust monitoring stack is in place, leveraging tools like Prometheus, Thanos, and Traefik.
+Shard and worker labels
+Section titled “Shard and worker labels”
+Every runner manager metric has a
+shard
+and a
+worker
+label.
+shard
+is a GCP project family: the projects whose VM quota, subnets and IP ranges a set of managers share.
+private
+is
+gitlab-r-saas-l-p-amd64-*
+,
+saas-linux-small-amd64
+is
+gitlab-r-saas-l-s-amd64-*
+,
+shared-gitlab-org
+is
+gitlab-r-saas-l-m-amd64-org-*
+. A shard is one capacity pool with one SLO, one capacity-planning dimension and one
+shard
+cost label on its VMs.
+worker
+is a runner manager group within that pool: one Helm release, one runner token, one
+limit
+.
+private
+has one worker per internal runner (
+com-gitlab-org
+,
+com-gitlab-org-large
+,
+com-gitlab-com-duo
+,
+com-tamland
+, …),
+saas-linux-small-amd64
+has
+default
+and
+duo
+. The VMs have it as the
+runner_manager_runner
+cost label.
+A runner that shares existing projects is a new worker. The
+CI Runners overview
+is the generic service dashboard and is per shard. The runner dashboards (queuing overview, incident dashboards, deployment, stockouts) have a
+worker
+filter, and runner utilization saturation is per worker because
+limit
+is.
+Architecture
+Section titled “Architecture”
+Prometheus Instances
+: Deployed with high availability (minimum two replicas).
+Thanos Sidecar
+:
+Facilitates long-term metrics storage in Google Cloud Storage (GCS).
+Exposes gRPC endpoints for querying data.
+Traefik Ingress
+:
+Acts as the load balancer for gRPC services.
+Enforces HTTPS with Let’s Encrypt certificates.
+External Access
+Section titled “External Access”
+Each monitoring project uses reserved public IP addresses. These addresses are mapped to DNS records:
+monitoring-lb.[ENVIRONMENT].ci-runners.gitlab.net
+: Used for accessing the Traefik dashboard and Thanos Query store.
+prometheus.[ENVIRONMENT].ci-runners.gitlab.net
+: Directly connects to Prometheus deployments.
+Authentication
+Section titled “Authentication”
+Access is restricted via OAuth using Google as the identity provider.
+Only
+@gitlab.com
+accounts are allowed access.
+Example Diagram showing monitoring stack
+Section titled “Example Diagram showing monitoring stack”
+Terraform Integration
+Section titled “Terraform Integration”
+The monitoring stack is managed entirely via Terraform, ensuring consistency across deployments. For details, see the
+CI Runners Monitoring Terraform Module
+.
+Production Change Lock (PCL)
+Section titled “Production Change Lock (PCL)”
+Purpose
+Section titled “Purpose”
+To minimize disruptions, GitLab enforces a
+Production Change Lock
+during critical periods such as holidays and summits.
+Standard PCL Events
+Section titled “Standard PCL Events”
+Dates
+Type
+Reason
+Recurring: Friday
+Soft
+Friday
+Recurring: Weekend (Sat - Sun)
+Soft
+Weekend
+Provider maintenance and support cases
+Section titled “Provider maintenance and support cases”
+When another responder takes over cloud-provider maintenance or an open support case affecting CI runners, use the handoff guide below to record the case, latest provider update, decision owner and contingency.
+Handing over a provider maintenance or support case
+Alerts
+Section titled “Alerts”
+ApdexSLOViolation
+ErrorSLOViolation
+CiRunnersServicePollingErrorSLOViolation
+CiRunnersServiceQueuingQueriesDurationApdexSLOViolation
+CiRunnersServiceCiRunnerJobsApdexSLOViolationSingleShard
+RunnerTokenRateLimit
+:
+RunnerTokenRateLimitedOnJobRouter
+,
+RunnerTokenRateLimitedOnDirectPath
+RunnerShardFallingBackFromJobRouter
+: a shard with
+FF_USE_JOB_ROUTER
+on is polling GitLab directly
+RunnerSystemFailuresRisingPlatformHealthy
+:
+runner_system_failure
+is rising while the Rails API and Sidekiq are healthy
+Edit page
+Previous
+CiOrchestrationServicePipelinesFinishedRequestRateDrop
+Next
+ci_pending_builds

@@ -1,0 +1,14 @@
+URL: https://en.wikipedia.org/wiki/Bitrise
+Scaricata: 2026-12-14 14:21 UTC
+HTTP: 429 text/html; charset=utf-8 
+---
+Wikimedia Error
+Error
+Too many requests (f061ab2)
+Wikimedia Status
+If you report this error to the Wikimedia System Administrators, please include the details below.
+Request served via cp2045 cp2045, Varnish XID 52832005
+Upstream caches: cp2045 int
+Error: 429, Too many requests (f061ab2) at Mon, 14 Dec 2026 14:21:33 GMT
+Sensitive client information
+IP address: 160.79.106.153

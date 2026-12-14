@@ -1,0 +1,126 @@
+URL: https://www.blacksmith.sh/blog/blacksmith-achieves-soc-2-type-2-compliance
+Scaricata: 2026-12-14 14:20 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Blacksmith achieves SOC 2 Type 2 compliance | Blacksmith
+Announcing our Series C led by Sequoia at a $1B valuation.
+Read more
+MENU
+Close
+Pricing
+Customers
+Resources
+/ Resources
+Documentation
+How to use Blacksmith
+Blog
+Engineering, product, and news
+Security
+Can you trust us?
+Self-hosting
+When to move to managed CI
+Guides
+Docker, GitHub Actions, and CI/CD
+/ Company
+About
+Meet the team
+Careers
+We’re hiring
+Support
+Log In
+LOG IN
+[
+Sep 19, 2024
+]
+Blacksmith achieves SOC 2 Type 2 compliance
+Aayush Shah
+Co-founder
+TL;DR
+We passed our SOC 2 Type 2 audit. That means our security controls not only look good on paper (Type 1), but actually work in practice (Type 2). From Firecracker-isolated ephemeral VMs to tight access controls and disaster recovery, we take your data seriously. Security isn’t a checkbox — it’s the product.
+Get started!
+Try us Free
+At Blacksmith, we're committed to providing our customers with the highest level of security and trust. We're proud to announce that Blacksmith has successfully passed its SOC 2 Type 2 audit and observation period. This achievement builds upon our
+SOC 2 Type 1 compliance
+, which we attained in early May 2024, demonstrating our ongoing dedication to maintaining robust security practices.
+What is SOC 2 Type 2?
+SOC 2 is one of the world's highest recognized standards for information security compliance. Developed by the American Institute of CPAs (AICPA), it allows an independent third-party auditor to validate a service company's internal controls with respect to information security.
+While SOC 2 Type 1 assesses the design of security processes at a specific point in time, Type 2 reports on the operational effectiveness of those controls over a period of time (typically 6-12 months). This provides a higher level of assurance to our customers about the consistent application of our security practices.
+Our commitment to security
+Achieving SOC 2 Type 2 compliance is a significant milestone in our ongoing commitment to security. Blacksmith has been built from the ground up with security in mind, and we've implemented several advanced measures to protect our customers' data and workflows:
+Ephemeral VMs with Firecracker
+: We use Firecracker to manage ephemeral virtual machines for executing GitHub Actions. Firecracker, maintained by AWS, provides KVM hardware isolation and runs on a memory-safe stack. This technology, which powers millions of untrusted workloads for AWS Lambda and Fargate, ensures that each job runs in complete isolation, with all state destroyed upon completion.
+Minimal Data Retention
+: We store only essential metadata related to job executions. Our GitHub app doesn't have access to your secrets, ensuring that sensitive information remains protected.
+Access Control
+: We maintain rigorous access management policies and procedures to ensure that only authorized personnel can access critical systems and data.
+Incident Response
+: We have a robust incident response plan in place to address any potential security issues promptly and effectively.
+Disaster Recovery
+: We've implemented a comprehensive disaster recovery plan for our database and backend instances to safeguard against potential outages and ensure business continuity.
+What this means for our customers
+Our SOC 2 Type 2 compliance provides our customers with:
+Assurance that we have rigorous security controls in place
+Confidence in our ability to protect their sensitive information
+Validation of our commitment to maintaining the highest standards of security and compliance
+Looking ahead
+While achieving SOC 2 Type 2 compliance is a significant accomplishment, we view it as just one step in our ongoing journey to provide the most secure and reliable service possible. We are committed to continually improving our security posture and will undergo regular audits to maintain our compliance.
+For more information about our security practices or to request a copy of our SOC 2 Type 2 report, please contact us at
+hello@blacksmith.sh
+.
+Copy Link
+/ More articles
+■
+Building the CI cloud: our Series C
+News
+Oct 21, 2026
+Announcing Blacksmith’s Series B led by Peak XV Partners
+News
+Aug 12, 2026
+The GitHub Actions control plane is no longer free
+News
+Dec 16, 2025
+Start with 3,000 free minutes per month or book a live demo with our engineers
+Try for free
+Contact Our Team
+/ Sign up for news
+Thanks for subscribing!
+Oops! Something went wrong while submitting the form.
+/ Product
+Pricing
+Docs
+Security
+■ Status
+/ Resources
+Support
+Customers
+Blog
+Guides
+/ Company
+About
+Careers
+Terms
+Privacy
+Cookie settings
+©
+2026
+Blacksmith Software Inc
+We use cookies for performance and analytics. Accept or manage in Settings. View
+Privacy Policy
+.
+ACCEPT
+SETTINGS
+Close Cookie Preference Manager
+Cookie settings
+By clicking 'Accept all cookies', you agree to storing cookies on your device to enhance site navigation, analyze site usage and assist in our marketing efforts as outlined in our
+privacy policy
+.
+Strictly necessary (always active)
+Cookies required to enable basic website functionality.
+Marketing
+Cookies used to deliver advertising that is more relevant to you and your interests.
+Personalization
+Cookies allowing the website to remember choices you make (such as your user name, language, or the region you are in).
+Analytics
+Cookies helping understand how this website performs, how visitors interact with the site, and whether there may be technical issues.
+ACCEPT
+SAVE SETTINGS

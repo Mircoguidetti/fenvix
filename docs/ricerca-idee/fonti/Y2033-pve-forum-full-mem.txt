@@ -1,0 +1,221 @@
+URL: https://forum.proxmox.com/threads/how-can-i-make-proxmox-allocate-the-full-configured-vm-memory-at-startup-similar-to-vmware.185109/
+Scaricata: 2026-12-14 14:15 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How can I make Proxmox allocate the full configured VM memory at startup, similar to VMware? | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+How can I make Proxmox allocate the full configured VM memory at startup, similar to VMware?
+Thread starter
+McShadow
+Start date
+Jul 16, 2026
+Tags
+ballooning
+ksm
+memory
+ram
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+M
+McShadow
+New Member
+Sep 24, 2025
+16
+2
+3
+Jul 16, 2026
+#1
+Hi,
+I am trying to understand how memory allocation works in Proxmox VE compared to VMware.
+My environment contains both Linux and Windows VMs. For all VMs, the following memory options are enabled:
+Ballooning Device
+Allow KSM
+For each VM, Memory and Minimum Memory are configured with the same value. Therefore, there should be no dynamic ballooning range.
+Based on this configuration, I would expect each VM to use or reserve a constant amount of host memory while it is running. Is this assumption correct?
+However, I observe different behavior after rebooting the VMs:
+After rebooting the Windows VMs, the amount of free host memory decreases by ~10GB (happened once a week until now).
+Immediately after rebooting the Linux VM, the amount of free host memory increases by ~the amount of configured RAM.
+The Linux VM then gradually consumes more host memory again as applications inside the guest require additional RAM.
+This looks as though Proxmox/QEMU allocates host memory on demand when guest memory pages are actually touched (in Linux environments), rather than immediately allocating the VM’s complete configured memory.
+With VMware, I am used to seeing the configured VM memory appear as allocated on the host as soon as the VM is started.
+My main questions are:
+Is this expected behavior in Proxmox VE when Memory and Minimum Memory are identical?
+Is there a supported way to make Proxmox/QEMU allocate or preallocate the VM’s complete configured RAM when the VM starts, similar to the behavior I am used to from VMware?
+Thanks and best wishes,
+McShadow
+J
+Johannes S
+Distinguished Member
+Sep 7, 2024
+2,935
+2,704
+213
+Jul 16, 2026
+#2
+This is the first time I heard something like this. Usually VMs consume as much memory as you configure on the host. . Even KSM (which saves some memory by deduplicating identical contents from different vms (e.g. due to the same os)  can save some RAM it shouldn't have such a big impact. In fact most of the time people come here, because they complain that the VMs internal monitoring shows less memory usage than the host since on the host the vm memory is reserved completly while inside the vm parts are not used. I even wrote a piece (
+https://forum.proxmox.com/threads/f...ram-usage-of-the-vms-in-the-dashboard.165943/
+) to have a reference if said question is asked one more time
+And the enabled Baloon  is necessary to "look" inside the VM and the memory usage from it's perspective but normally VMs are launched with the normal memory, balooning starts only if the host memory usage reaches 80% and the minimum memory is less than the default. Even then it usually takes some time and has some caveats (since memory gets swapped from the vm applications might crash with outofmemory errors). But in your case I don't see any reason for this since the values are identical.
+So I wonder how the behaviour you monitored can be explained. The temporary changes during reboot wouldn't bother me to much though because basically the vm is stopped and started again so I would expect that this will reflect in RAM usage. What I don't get is the difference between Linux and Windows but this might be  explained by possible differences (just a guess on my part, I didn't read the source code) between the Baloon drivers in Linux and Windows.
+Did you already try to disable both options independently and together from each other and if yes, did you see any difference? As said I don't think that they have something to do with it but that's more a guess, now knowing.
+Reactions:
+uzumo
+fabian
+Proxmox Staff Member
+Staff member
+Jan 7, 2016
+13,368
+4,162
+315
+Jul 16, 2026
+#3
+yes, this is normal - for Linux VMs, the memory is only allocated on the host when the guest demands it (though without KSM and active ballooning, it is not freed again afterwards if no longer used). Windows will map all the memory during boot, which causes it to be allocated on the host side.
+Toggle signature
+Best regards,
+Fabian
+Do you already have a Commercial Support Subscription? - If not,
+Buy now
+and read the
+documentation
+Reactions:
+Johannes S
+M
+McShadow
+New Member
+Sep 24, 2025
+16
+2
+3
+Jul 16, 2026
+#4
+Johannes S said:
+This is the first time I heard something like this. Usually VMs consume as much memory as you configure on the host. . Even KSM (which saves some memory by deduplicating identical contents from different vms (e.g. due to the same os)  can save some RAM it shouldn't have such a big impact. In fact most of the time people come here, because they complain that the VMs internal monitoring shows less memory usage than the host since on the host the vm memory is reserved completly while inside the vm parts are not used. I even wrote a piece (
+https://forum.proxmox.com/threads/f...ram-usage-of-the-vms-in-the-dashboard.165943/
+) to have a reference if said question is asked one more time
+And the enabled Baloon  is necessary to "look" inside the VM and the memory usage from it's perspective but normally VMs are launched with the normal memory, balooning starts only if the host memory usage reaches 80% and the minimum memory is less than the default. Even then it usually takes some time and has some caveats (since memory gets swapped from the vm applications might crash with outofmemory errors). But in your case I don't see any reason for this since the values are identical.
+So I wonder how the behaviour you monitored can be explained. The temporary changes during reboot wouldn't bother me to much though because basically the vm is stopped and started again so I would expect that this will reflect in RAM usage. What I don't get is the difference between Linux and Windows but this might be  explained by possible differences (just a guess on my part, I didn't read the source code) between the Baloon drivers in Linux and Windows.
+Did you already try to disable both options independently and together from each other and if yes, did you see any difference? As said I don't think that they have something to do with it but that's more a guess, now knowing.
+Click to expand...
+The strange part is that we have three clusters, but only one of them shows this behavior for Windows guest reboots.
+The two clusters that do not show it use AMD CPUs, while the affected cluster uses Intel CPU. At the moment, this is the most obvious hardware difference between them (well the nodes of the affected cluster also have only 1/4 RAM in total, compared with other cluster nodes). However, I am not sure whether the CPU vendor is actually relevant.
+All thre clusters host a similar mix of Windows and Linux VMs, and the VMs follow comparable reboot schedules.
+I have not tested disabling the Ballooning Device and KSM separately. Since Memory and Minimum Memory are configured with identical values, I originally expected the memory behavior to remain effectively static.
+Currently the VMs are productive, so it's hard to test the different scenarios. But I will try to tomorrow.
+fabian said:
+yes, this is normal - for Linux VMs, the memory is only allocated on the host when the guest demands it (though without KSM and active ballooning, it is not freed again afterwards if no longer used). Windows will map all the memory during boot, which causes it to be allocated on the host side.
+Click to expand...
+The VM is only rebooted from inside the guest, so the QEMU process itself remains running.
+I understand that the complete guest memory address space can remain assigned to the VM while only the pages actually touched by the guest are resident in host RAM.
+However, I still don't understand why Linux and Windows VMs behave completly different, or how I can achieve VMware-like behavior where the full configured memory appears to be allocated on the host from VM startup.
+M
+McShadow
+New Member
+Sep 24, 2025
+16
+2
+3
+Jul 16, 2026
+#5
+Because I have not mentioned it in my original post:
+fabian
+Proxmox Staff Member
+Staff member
+Jan 7, 2016
+13,368
+4,162
+315
+Jul 16, 2026
+#6
+McShadow said:
+However, I still don't understand why Linux and Windows VMs behave completly different, or how I can achieve VMware-like behavior where the full configured memory appears to be allocated on the host from VM startup.
+Click to expand...
+because the guest OS behaves differently. windows actively touches *all* memory (to zero it), which causes it to be allocated on the host.
+Toggle signature
+Best regards,
+Fabian
+Do you already have a Commercial Support Subscription? - If not,
+Buy now
+and read the
+documentation
+Reactions:
+Johannes S
+and
+McShadow
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

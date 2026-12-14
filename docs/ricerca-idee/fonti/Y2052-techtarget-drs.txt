@@ -1,0 +1,320 @@
+URL: https://www.techtarget.com/searchvmware/definition/VMware-DRS
+Scaricata: 2026-12-14 14:16 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+VMware DRS (Distributed Resource Scheduler) | TechTarget
+Skip to main content
+CONTINUE TO SITE ➞
+Informa TechTarget
+|
+Channel Dive
+CIO Dive
+Computer Weekly
+Dark Reading
+InformationWeek
+Explore our brands
+An Informa TechTarget Publication
+Infrastructure
+AI
+Models, agentic systems & emerging tech
+CIO
+Strategy, leadership & enterprise architecture
+Cybersecurity
+Threat detection, incident response & SecOps
+Data
+Management, governance, resilience & analytics
+Infrastructure
+Data center, storage, network, cloud & app dev
+Topics
+Expert Advice
+Opinion
+Partners
+Webinars
+Sign up
+Sign up
+Search
+Searching our publications…
+People also ask
+Loading questions...
+Application Architecture
+Cloud Computing
+Data Center
+IT Operations
+Networking
+Storage
+Infrastructure
+AI
+Models, agentic systems & emerging tech
+CIO
+Strategy, leadership & enterprise architecture
+Cybersecurity
+Threat detection, incident response & SecOps
+Data
+Management, governance, resilience & analytics
+Infrastructure
+Data center, storage, network, cloud & app dev
+Application Architecture
+Cloud Computing
+Data Center
+IT Operations
+Networking
+Storage
+An article from
+VMware DRS (Distributed Resource Scheduler)
+Published May 22, 2019
+By
+TechTarget Contributor
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+Add us on Google
+VMware
+DRS (Distributed Resource Scheduler) is a utility that balances computing workloads with available resources in a virtualized environment. The utility is part of a
+virtualization
+suite called VMware Infrastructure 3.
+With VMware DRS, users define the rules for the allocation of physical resources among virtual machines (
+VMs
+). The utility can be configured for manual or automatic control. VMware resource pools can be easily added, removed or reorganized. If desired, resource pools can be isolated between different business units. If the
+workload
+on one or more virtual machines drastically changes, VMware DRS redistributes the virtual machines among the physical servers. If the overall workload decreases, some of the physical servers can be temporarily powered-down and the workload consolidated.
+Additional VMware DRS features
+Dedicated
+infrastructures
+for individual business units
+Centralized control of hardware parameters
+Continuous monitoring of hardware utilization
+Optimization of the use of hardware resources as conditions change
+Prioritization of resources according to application importance
+Downtime-free server maintenance
+Continuous monitoring for automatic energy optimization
+Reduced power and cooling costs -- as much as 20% -- during low utilization periods
+DRS functionality
+VMware DRS runs within the
+VMware vCenter Server
+to automatically balance the memory load on all virtual machines within a
+cluster
+. DRS intelligently allocates resources and can be configured to automatically take care of workload Migration (with
+VMotion
+) or assign migrations based on rules defined by an administrator.
+Using resource pools that combine multiple host resources into one, DRS enables optimal workload distribution on virtual machines based on business needs and changing priorities. DRS migrates VMs based on the availability and utilization of CPU and memory resources.
+When an increased VM load is encountered, DRS evaluates its priority against
+resource allocation
+rules and redistributes VMs so that capacity is dedicated to the highest-priority applications.
+DRS increases productivity by allowing one administrator to monitor a large pool of resources. DRS also reduces maintenance downtime. When a physical server is put into maintenance mode, DRS automatically migrates all VMs to other servers.
+DRS configuration
+DRS can be set up in a cluster either during or after initial setup. To enable DRS, the user simply chooses the cluster name, clicks configure -> vSphere -> vSphere DRS and sets the various parameters.
+Requirements:
+The VM cluster must have shared storage
+The cluster must be part of a Storage vMotion network
+vSphere
+Enterprise or Enterprise Plus License (more on
+VMware, vCenter and vSphere licensing and pricing
+)
+CPU compatibility or Enhanced vMotion compatibility (EVC)
+Automation options
+Manual - requires the user to provide placement and migration recommendations (rules)
+Partially automated - DRS provides migration recommendations -- user interaction is required to apply those recommendations
+Fully automated - DRS checks for imbalanced clusters or loads and adjusts automatically -- no user interaction is required
+Over 80% of customers use DRS in fully automated mode, which allows for automatic placement and rebalance operations. However, many administrators begin by running DRS in manual or partially automated mode to discover whether distribution recommendations work for their business needs. Administrators can then configure the individual VM automation levels for how DRS will run when fully automated.
+Migration threshold
+The migration threshold is where a user determines how aggressively or conservatively they want DRS to run. Most businesses choose a middle/moderately aggressive setting. Choosing the highest migration threshold will cause DRS to move VMs extremely often -- which could result in performance issues -- while choosing the lowest setting could cause VMs to move too late.
+Predictive DRS
+Introduced in vSphere 6.5, Predictive DRS leverages information from
+vRealize Suite
+operations to provide better placement, load balancing and resource contention prevention. Predictive DRS enables the user to mitigate potential host failures. A user can enable Predictive DRS in the vSphere cluster settings by selecting DRS -> Predictive DRS and checking the checkbox.
+VMware
+, a subsidiary of Dell EMC (formerly EMC Corporation), is headquartered in Palo Alto, California and provides virtualization software for X86-compatible computers.
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+Filed Under:
+Infrastructure
+,
+Data Center
+Continue reading for free
+Sign up for our daily newsletter to access this article.
+YOU MUST AGREE TO OUR TERMS OF USE AND PRIVACY POLICY.
+Read now
+Already a subscriber? Sign in with your email above.
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+All set! You'll get a confirmation email from us shortly.
+TechTarget Infrastructure news delivered to your inbox
+Get the free newsletter read by industry experts
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Editors' pick
+Brand Experience Team/TechTarget
+How CISOs can balance AI innovation and security risk
+AI represents a powerful new tool for cybersecurity professionals, but the technology is not without risk. Discover what CISOs need to know when deciding how to use AI.
+By Damon Garn •
+Feb. 12, 2026
+Keep up with the story. Subscribe to the free TechTarget Infrastructure newsletter
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Get the free Infrastructure newsletter
+Subscribe to TechTarget for top news, trends & analysis
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Most Popular
+Nvidia to retain ownership of AI systems sold to regional cloud providers
+HashiCorp takes HCP Terraform offline after confirmed intrusion
+Experts question FAA ground stop narrative as more details emerge
+HashiCorp tells users to pause upgrades after signing keys stolen
+Webinars
+December 17, 2026, 1:00 PM ET
+Before the Storm Hits: Better Decisions, Faster Recovery
+December 15, 2026, 2:00 PM ET
+Data Quality: The Hidden Risk Behind Your Customer-Facing AI
+December 15, 2026, 1:00 PM ET
+Scaling AI on Open Ethernet: Architecture for Growth with Supermicro, AMD, and Arista
+December 15, 2026, 1:00 PM ET
+The AI Tokenomics Gap: Why AI Spend Keeps Outpacing AI Value
+View all
+What We're Reading
+Channel Dive
+VMware takes Rimini Street to court
+WIRED
+Nvidia Warns Investors of Potential Financial Fallout From Jensen Huang Scandal
+The Verge
+Silicon Valley, is this your king?
+View all
+Partner sites
+Leaders in Tech: Conversations from UAE
+sponsored
+by AWS GITEX
+Discover Your VMware Alternative
+sponsored
+by WindRiver
+Maximize your ROI on cloud spend with Red Hat
+sponsored
+by RedHat
+Accelerate Your Transformation With Lenovo & AMD
+sponsored
+by Lenovo + AMD
+View all
+TechTarget Communities
+AI
+Models, agentic systems & emerging tech
+CIO
+Strategy, leadership & enterprise architecture
+Cybersecurity
+Threat detection, incident response & SecOps
+Data
+Management, governance, resilience & analytics
+Infrastructure
+Data center, storage, network, cloud & app dev
+TechTarget Infrastructure news delivered to your inbox
+Get the free newsletter read by industry experts
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Read next
+Brand Experience Team/TechTarget
+How CISOs can balance AI innovation and security risk
+AI represents a powerful new tool for cybersecurity professionals, but the technology is not without risk. Discover what CISOs need to know when deciding how to use AI.
+By Damon Garn •
+Feb. 12, 2026
+Latest in Infrastructure
+OpenAI details water and energy use for AI inference
+By Shane Snider
+5 top data storage trends for 2027
+By Brien Posey
+Shadow AI is writing checks that IT will have to cash
+By David Linthicum
+Explore
+About
+Editorial Team
+Contact Us
+Newsletter
+What We're Reading
+Reach our audience
+Advertising
+Submit an opinion piece
+Related Publications
+Channel Dive
+CIO Dive
+Computer Weekly
+Dark Reading
+InformationWeek
+This website is owned and operated by
+Informa TechTarget
+,
+a global network that informs, influences and connects the world's technology buyers and sellers.
+© 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+Privacy policy
+|
+Terms of use
+|
+Take down policy
+|
+Cookie Preferences / Do Not Sell
+Search
+Searching our publications…
+Home
+Topics
+Application Architecture
+Cloud Computing
+Data Center
+IT Operations
+Networking
+Storage
+Expert Advice
+Opinion
+Partners
+Webinars
+TechTarget Infrastructure news delivered to your inbox
+The free newsletter covering the top industry headlines
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.

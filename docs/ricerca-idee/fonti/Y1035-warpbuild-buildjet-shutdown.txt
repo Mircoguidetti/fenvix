@@ -1,0 +1,318 @@
+URL: https://warpbuild.com/blog/buildjet-shutting-down
+Scaricata: 2026-12-14 14:13 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+BuildJet Is Shutting Down: Migrate to WarpBuild - WarpBuild Blog
+WarpBuild
+WarpBuild
+Search
+⌘
+K
+Blog
+Docs
+Your CI Wasn't Built for AI-Assisted Development
+Cost comparison: GitHub Actions Runner Controller (ARC) and WarpBuild
+Blacksmith vs WarpBuild Comparison
+BuildJet Is Shutting Down: Migrate to WarpBuild
+BuildJet vs WarpBuild Comparison - 2025 May
+BuildJet vs WarpBuild Comparison
+Cirrus CI Is Shutting Down: Migrate to GitHub Actions + WarpBuild
+WarpBuild 🤝 Claude Managed Agents
+Concurrent tests in GitHub Actions
+Debug GitHub Actions in live CI environment with AI
+Depot vs WarpBuild Comparison - 2025 May
+Design files: Onboarding
+Cached Docker Builders - ARM64 support
+The World's Fastest Docker Builders
+Docker registry mirror setup
+Using GitHub Actions Cache with popular languages
+Common challenges with GitHub Actions
+Reducing GitHub Actions Costs
+The Complete Guide to GitHub Actions for Monorepos: Turborepo, Nx, and pnpm Workspaces
+GitHub Actions Price Change
+How to Speed Up GitHub Actions: Measure What's Slow, Then Fix It
+Github Actions runners in your AWS account
+M4Pro powered MacOS Runners for GitHub Actions
+WarpBuild's Observability Architecture
+Optimizing Dockerfiles for Fast Builds
+Optimizing Self-Hosted GitHub Actions Runner Costs
+Rate Limit Cheatsheet for Self-Hosting Github Runners
+Region-Specific Infrastructure: Data Residency and Zero Egress Costs for CI
+RSS feed generator from Markdown files
+Scaling Docker Builders
+Scheduling millions of CI jobs across diverse infra
+A Complete Guide to Self-hosting GitHub Actions Runners
+Self-host GitHub Actions runners with Actions Runner Controller (ARC) on AWS
+Supercharge your CI with Snapshot Runners
+WarpBuild's SOC 2 Certification
+Ubicloud vs WarpBuild Comparison
+Observability at WarpBuild: Designing for Uptime and Reliability
+BuildJet Is Shutting Down: Migrate to WarpBuild
+BuildJet Is Shutting Down: Migrate to WarpBuild
+By
+Surya Oruganti
+.
+Published
+February 10, 2026
+.
+Updated
+November 16, 2026
+.
+BuildJet is shutting down on March 31, 2026. Learn why WarpBuild is the best alternative for fast, affordable GitHub Actions runners.
+Copy markdown
+Open
+Update: BuildJet announced March 31, 2026 as its shutdown date.
+On February 6, 2026, BuildJet
+announced
+that it is shutting down. The service will stop running jobs on March 31, 2026, and new signups have already been halted. If you're a BuildJet customer, you need to migrate your workflows before the deadline.
+BuildJet was one of the first to prove that teams needed faster GitHub Actions runners. They showed that the default 2-core VMs weren't cutting it - and thousands of teams agreed. Credit where it's due: BuildJet helped establish the market for third-party CI runners.
+Teams with demanding CI workloads still need more - snapshots, unlimited concurrency, multi-cloud infrastructure, and fast caching at scale. This is even more essential now, with so much more code being generated everyday by AI tools that CI is fast becoming the bottleneck. That's exactly where WarpBuild comes in.
+What This Means for Your Team
+Copy Anchor Link
+Here's the timeline:
+February 6, 2026:
+New signups halted. All concurrency subscriptions are now free.
+March 31, 2026:
+BuildJet stops running jobs entirely.
+If your workflows use
+buildjet-*
+runner labels, they will fail after March 31. You need to migrate before then.
+You have two options: go back to GitHub's stock runners, or move to WarpBuild and keep the fast CI experience your team is used to.
+Why Not Just Go Back to GitHub Runners?
+Copy Anchor Link
+If your team chose BuildJet, it was because you needed faster builds. That need doesn't go away when BuildJet does.
+GitHub’s standard x64 Ubuntu runners have 2 vCPUs for private repositories and 4 vCPUs for public repositories, and while their larger runners offer more CPU, they still lack features that modern CI demands - snapshots, bring-your-own-cloud, unlimited concurrency, and fast caching at scale.
+If fast CI matters to your team, it's worth looking at what's available today.
+Why WarpBuild
+Copy Anchor Link
+WarpBuild is a natural next step for BuildJet users. Same one-line setup, same drop-in replacement model - with additional capabilities on top. For a detailed feature-by-feature comparison, see our
+BuildJet vs WarpBuild comparison
+. Here's what matters most:
+Snapshots: Up to 2.3x Faster Builds
+Copy Anchor Link
+WarpBuild provides fast hardware plus
+snapshots
+- the ability to save and restore runner state across builds on WarpBuild Cloud Ubuntu. Instead of reinstalling dependencies, rebuilding caches, and setting up environments from scratch every run, your CI reuses the saved dependencies and build files. This is the single biggest unlock for CI performance.
+Unlimited Concurrency
+Copy Anchor Link
+WarpBuild has no concurrency limits and no extra fees. Run as many parallel jobs as your workflows need - no caps, no add-on pricing.
+Fast, Unlimited Cache
+Copy Anchor Link
+WarpBuild provides unlimited
+cache storage
+with 7-day retention from last access, designed to stay fast even at 100+ concurrent jobs. It works with the standard
+actions/cache
+action - no proprietary tooling needed.
+Multi-Cloud and 29+ Regions
+Copy Anchor Link
+WarpBuild supports AWS, GCP, and Azure across 29+ regions globally. Pick the region closest to your source code and artifact storage to minimize latency and data transfer costs.
+Bring Your Own Cloud (BYOC)
+Copy Anchor Link
+For teams that want maximum control and savings,
+WarpBuild BYOC
+lets you run CI runners in your own AWS, GCP, or Azure account. WarpBuild manages the control plane while runners execute in your infrastructure - giving you your own cloud pricing and discounts, plus static IPs, custom images, and full network control. BuildJet never offered this.
+Full OS Coverage
+Copy Anchor Link
+BuildJet supported Ubuntu 20.04 and 22.04 only. WarpBuild runs Ubuntu 20.04/22.04/24.04, Windows Server 2022/2025, and macOS 14/15/26 on M4 Pro and M5 Pro hardware. Whatever your workflows need, WarpBuild covers it.
+Enterprise Ready
+Copy Anchor Link
+WarpBuild is SOC2 Type 2 compliant, supports SSO through Microsoft Entra ID, Google, Okta, Auth0, and JumpCloud, and offers a 99.9% SLA with dedicated support. BuildJet was not SOC2 compliant and charged $500 just for a security assessment.
+Active Development
+Copy Anchor Link
+BuildJet's product was essentially unchanged for over 2.5 years before the shutdown announcement. WarpBuild ships new features every week - remote Docker builders, configurable disks, analytics dashboards, and more. You're migrating to a platform that's investing in the future, not winding down.
+Migrating from BuildJet to WarpBuild
+Copy Anchor Link
+Migration takes under 10 minutes for most teams. Here's how:
+1. Sign up and install the WarpBuild bot
+Copy Anchor Link
+Create an account at
+app.warpbuild.com
+and install the WarpBuild GitHub bot on your repositories. See the
+quick start guide
+for details.
+2. Update your runner labels
+Copy Anchor Link
+Replace BuildJet runner labels with their WarpBuild equivalents in your workflow files:
+BuildJet Label
+WarpBuild Label
+buildjet-2vcpu-ubuntu-2204
+warp-ubuntu-2204-x64-2x
+buildjet-4vcpu-ubuntu-2204
+warp-ubuntu-2204-x64-4x
+buildjet-8vcpu-ubuntu-2204
+warp-ubuntu-2204-x64-8x
+buildjet-16vcpu-ubuntu-2204
+warp-ubuntu-2204-x64-16x
+buildjet-2vcpu-ubuntu-2204-arm
+warp-ubuntu-latest-arm64-2x
+buildjet-4vcpu-ubuntu-2204-arm
+warp-ubuntu-latest-arm64-4x
+For a full list of available runner configurations, see the
+cloud runners documentation
+.
+Here's what the change looks like in a workflow file:
+Before (BuildJet)
+Copy Text
+jobs
+:
+build
+:
+runs-on
+:
+buildjet-4vcpu-ubuntu-2204
+steps
+:
+-
+uses
+:
+actions/checkout@v4
+-
+run
+:
+make build
+After (WarpBuild)
+Copy Text
+jobs
+:
+build
+:
+runs-on
+:
+warp-ubuntu-2204-x64-4x
+steps
+:
+-
+uses
+:
+actions/checkout@v4
+-
+run
+:
+make build
+3. Swap the cache action
+Copy Anchor Link
+If you're using
+buildjet/cache
+, replace it with
+actions/cache
+. WarpBuild's caching infrastructure is fully compatible with the standard GitHub Actions cache action.
+Before
+Copy Text
+-
+uses
+:
+buildjet/cache@v4
+After
+Copy Text
+-
+uses
+:
+actions/cache@v4
+That's it. Your workflows will now run on WarpBuild's infrastructure with faster hardware, better caching, and no concurrency limits.
+Get Started
+Copy Anchor Link
+BuildJet helped prove that teams deserve faster CI. WarpBuild is where that journey continues - with snapshots, unlimited concurrency, multi-cloud support, and pricing that's 50% cheaper than GitHub.
+Don't wait until March 31.
+Sign up for WarpBuild
+and migrate your workflows today. For a deeper technical comparison, read our
+full BuildJet vs WarpBuild breakdown
+.
+FAQ
+Copy Anchor Link
+Will changing the cache action move my existing BuildJet cache entries?
++
+−
+Do not assume it will transfer stored data between providers. Plan for an initial cold run, verify the new backend in the action logs, and measure a later warm run separately. WarpBuild’s
+cache configuration guide
+covers keys, restore behavior, and supported actions.
+Does the ARM runner mapping keep the same Ubuntu version?
++
+−
+No, the table maps Ubuntu 22.04 ARM runners to a latest label, which can select a different OS release. Check native dependencies and system packages before adopting that mapping. Use an explicitly supported OS label when the workflow needs a predictable base environment.
+What should I check before removing the last BuildJet label?
++
+−
+Search reusable workflows and matrix values as well as ordinary job definitions for the old labels and cache action. Verify the replacement checks succeed and branch protection expects their names. Keep a tested fallback configuration that uses an available provider, since a retired service cannot serve as rollback capacity.
+How do I get started with WarpBuild?
++
+−
+Create a WarpBuild account, install the GitHub app through the dashboard, and grant access to the repositories you want to use. Change a job’s runs-on label to a supported WarpBuild label, then run the workflow.
+Blacksmith vs WarpBuild Comparison
+Compare Blacksmith and WarpBuild GitHub Actions runners: Persistent Runners, Warp Drives and sticky disks, caching, pricing, OS support, BYOC, regions, and SSO.
+BuildJet vs WarpBuild Comparison - 2025 May
+BuildJet features, performance, pricing, and how it compares to WarpBuild.
+On this page
+What This Means for Your Team
+Why Not Just Go Back to GitHub Runners?
+Why WarpBuild
+Snapshots: Up to 2.3x Faster Builds
+Unlimited Concurrency
+Fast, Unlimited Cache
+Multi-Cloud and 29+ Regions
+Bring Your Own Cloud (BYOC)
+Full OS Coverage
+Enterprise Ready
+Active Development
+Migrating from BuildJet to WarpBuild
+1. Sign up and install the WarpBuild bot
+2. Update your runner labels
+3. Swap the cache action
+Get Started
+FAQ
+CI runners
+Cloud runners
+ARM64 runners
+x86-64 runners
+macOS runners
+Windows runners
+Caching and builds
+Unlimited caching
+Warp Drives
+Persistent Runners
+Docker layer cache
+Docker builders
+Your cloud
+Bring your own cloud
+BYOC on AWS
+BYOC on GCP
+BYOC on Azure
+Enterprise
+Enterprise plan
+Dedicated cloud
+Region-specific infrastructure
+Security and access control
+Resources
+Pricing
+Docs
+FAQ
+Glossary
+Blog
+Changelog
+Company
+About
+Customers
+Jobs
+Book a demo
+Brand assets
+Legal
+Privacy policy
+Subprocessors
+Terms of service
+Compare
+Best GitHub Actions runners
+GitHub vs WarpBuild
+Blacksmith vs WarpBuild
+Customer stories
+SonarQube
+Samaya AI
+Trust
+Trust center
+Security
+Status page
+© WarpBuild
+2026
+Cookie settings
+Twitter
+GitHub
+LinkedIn
+SOC 2 Type 2

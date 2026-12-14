@@ -1,0 +1,339 @@
+URL: https://www.credativ.de/en/portfolio/support/proxmox-virtualization/
+Scaricata: 2026-12-14 14:12 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Proxmox virtualization: Advantages for IT infrastructure
+Portfolio
+Support
+PostgreSQL® Competence Center
+Proxmox virtualization
+Open Source Support Center
+Support model
+Availability
+All about Support
+Services
+Consulting
+Infrastructure
+Operations
+Migration
+Monitoring
+All about Services
+Solutions
+Proxmox – Solutions
+Migration to Proxmox VE
+Database migration to PostgreSQL®
+Kubernetes
+Storage
+All about Solutions
+credativ
+®
+Company Profile
+Certification and Compliance
+Philosophy
+Open Source Engagement
+20 Reasons for credativ
+®
+Partners
+Sustainability & Social Responsibility
+Training
+Upcoming trainings
+Proxmox VE Training
+PostgreSQL® training
+Workshops
+Ansible training
+Puppet training
+References
+Blog
+Contact
+Events
+Locations
+DE
+EN
+DE
+EN
+Toggle navigation
+DE
+EN
+X
+Portfolio
+Support
+PostgreSQL® Competence Center
+Proxmox virtualization
+Open Source Support Center
+Support model
+Availability
+24×7 support
+Scalability and costs
+Security
+Ad-hoc Support
+Long-term support
+PostgreSQL® Enterprise Support
+Services
+Consulting
+Infrastructure
+Operations
+Migration
+Monitoring
+Update services
+Software management
+Packaging
+Integration
+Solutions
+Proxmox – Solutions
+Migration to Proxmox VE
+Database migration to PostgreSQL®
+Kubernetes
+Storage
+Monitoring
+Automation
+Elephant Shed
+Web
+Message brokers
+Open Security Filter
+PostgreSQL 14 LTS
+credativ
+®
+Company Profile
+Certification and Compliance
+Philosophy
+Open Source Engagement
+20 Reasons for credativ
+®
+Partners
+Sustainability & Social Responsibility
+Training
+Upcoming trainings
+Proxmox VE Training
+PostgreSQL® training
+Workshops
+Ansible training
+Puppet training
+References
+Blog
+Contact
+Events
+Locations
+Contact
+Careers
+credativ
+Portfolio
+Support
+Proxmox virtualization
+Service & support for Proxmox VE
+Proxmox virtualization
+Your authorized partner for Proxmox VE virtualization
+Proxmox virtualization is a hot topic. For certain applications, Proxmox Virtual Environment (VE) is an excellent open-source replacement for commercial virtualization environments. With an open-source solution, you avoid vendor lock-in and are free to continue working with other partners or independently at any time.
+Schedule a free initial consultation
+Contact
+Careers
+As an authorised reseller for all
+Proxmox products
+,
+credativ®
+offers you much more than just Proxmox subscriptions. We combine in-depth technical expertise with flexible support models that are specifically tailored to the requirements of corporate customers. Put your trust in our many years of expertise and secure your IT infrastructure with a future-proof open source platform.
+We would be happy to offer you a free, no-obligation initial consultation to assess your individual requirements for your planned virtualization setup.
+credativ
+positions itself as one of the leading specialists in open source software, with many years of proven experience in administering Proxmox VE.
+24/7 Incident Support
+Guaranteed response time of one hour for critical issues – even outside business hours.
+Deep Linux expertise
+Decades of experience in operating Linux-based infrastructure and virtualization solutions.
+ProxLB Loadbalancer
+Unique open source tool for automated VM load balancing in Proxmox clusters.
+Why choose Proxmox VE with credativ?
+For technical decision-makers:
+In-depth expertise in Proxmox VE,
+Ceph
+, NFS, DRBD or external block storage
+Clearly defined support priorities and response times
+Specialised advice on network setups and cluster configurations
+Proactive optimisation of existing environments
+Many years of expertise in
+automation
+and integration
+For commercial decision-makers:
+Predictable monthly costs instead of unclear expenses
+Minimisation of downtime and business interruptions
+Transparent pricing models with volume discounts
+Long-term cost control through flexible support packages
+A single business contact for many open source technologies, including
+Kubernetes
+,
+PostgreSQL
+,
+Linux
+and more.
+AI-Generated Image
+credativ
+combines technical excellence with business value – for smooth operation of your virtual infrastructure while keeping costs under control.
+Optimal support model for business-critical Proxmox VE systems
+AI-Generated Image
+Our support concept differs fundamentally from conventional manufacturer models. Instead of offering limited support hours or pay-per-incident, we secure your business-critical systems with an innovative flat-rate model.
+Key benefits of our support model:
+The Premium package includes unlimited calls for priority 1 to 3 incidents for a fixed monthly fee per socket, with a guaranteed response time of one hour.
+This model turns unpredictable, costly downtime into a predictable monthly expense – ideal for long-term IT budget planning and risk minimisation.
+For non-critical requirements and proactive maintenance, we also offer flexible hourly packages that you can use as needed.
+Our support is available in two packages:
+Support package
+Standard
+Ideal for small and medium-sized environments with defined operating hours:
+Guaranteed response time of one hour for priority 1 to 3 incidents
+12 calls per year included
+24/7 support for P1/P2 incidents for a fee per call
+Support package
+Premium
+For business-critical systems with the highest availability requirements:
+Guaranteed response time of one hour for priority 1 to 3 incidents
+Flat rate: unlimited calls for priority 1 to 3 incidents
+Optional 24/7 support for P1/P2 incidents by subscription or for a fee per call
+Priority 4 and 5 incidents are billed through flexible hourly packages in both packages.
+Prioritized support for maximum operational reliability in the Premium package
+Our support service distinguishes between clearly defined priority levels, enabling incidents to be classified precisely and guaranteeing you maximum operational reliability.
+Guaranteed response time
+1 h
+For all priority 1–3 incidents – that’s how quickly we start working on a solution.
+Availability
+24/7
+Our break-fix support for P1/P2 faults in production environments is available around the clock as an option.
+Unlimited calls
+∞
+For priority 1 to 3 incidents, all support calls are covered by the monthly fee – with no hidden costs.
+Priority 1 (P1)
+Imminent or actual failure of a productive hypervisor host that affects a large number of users or causes a significant disruption to operations.
+Priority 2 (P2)
+Imminent or actual failure of a productive hypervisor host that affects only a small number of users or causes a limited disruption to operations.
+Priority 3 (P3)
+Impending or actual failure of a production hypervisor host, affecting a small number of users or causing a minor disruption to operations.
+Priorities 4–5
+Low-impact disruptions that can be billed via flexible hourly packages.
+ProxLB – Our unique load balancer
+Maximise the efficiency of your Proxmox infrastructure with our exclusive open-source tool
+ProxLB
+. This specially developed load balancer automates the load distribution of virtual machines within your Proxmox cluster.
+Main advantages:
+Automatic rebalancing of VMs for optimal hardware utilisation
+Avoiding resource bottlenecks on individual hosts
+Improved overall performance of the cluster
+Simplified resource management
+As part of our commitment to the open source community, we support the further development of ProxLB. Nevertheless, ProxLB is available free of charge. Our experts will assist you in optimally configuring and integrating the solution into your existing Proxmox environment.
+Flexible hourly packages for comprehensive requirements
+In addition to our flat-rate support for critical incidents, we offer flexible time based packages for all other requirements relating to your Proxmox environment.
+Maintenance work
+Regular maintenance, updates, and upgrades to ensure optimal performance and security for your Proxmox environment.
+Migrations
+Professional planning and execution of migrations to Proxmox VE or between different Proxmox versions.
+Optimisation
+Performance and security optimisations for existing Proxmox environments through targeted configuration adjustments.
+Remote training courses
+Tailor-made training courses for your team on how to effectively manage and use your Proxmox infrastructure.
+Billing is based on flexible 15-minute units from person days booked in advance (1 PT = 8 hours). These can be called up as needed within 12 months – for maximum flexibility and planning security.
+Administration & Optimization
+We develop customised automation solutions for customers with a large number of
+Proxmox VE clusters
+. Our goal is to simplify and accelerate both the setup and management of your infrastructure.
+Setup and automation
+We support you in implementing processes for the automated provisioning of new Proxmox VE clusters. This ensures consistency, reduces manual errors and speeds up your infrastructure scaling.
+Management and optimisation
+By automating routine tasks such as updates, configuration adjustments and monitoring, we optimise the management of your existing Proxmox environments and ensure smooth operation.
+Benefit from our expertise in developing intelligent scripts,
+automation
+with
+Ansible
+,
+Puppet
+, Terraform and other systems, and integrations that streamline your operations and maximise the efficiency of your IT resources.
+Transparent pricing models for Proxmox support
+credativ
+offers clear and value-oriented pricing structures for all Proxmox support services. Our pricing allows for precise budget planning and scales with your requirements.
+We offer a Proxmox VE subscription bundled with our fixed-price support and optional 24/7 support for one year. Support and subscription run concurrently from the activation of the subscription and are payable in advance. You can choose which Proxmox VE subscription you would like.
+We offer
+attractive volume discounts
+on our services starting at 25 CPU sockets. Please contact us; we will be happy to provide you with a quote.
+Arrange a free initial consultation now
+Long-term partnership with advantages
+5-year commitment = 20% discount
+For a five-year contract, we offer a 20% discount on the base price and optional 24/7 support. Proxmox VE subscription fees are excluded from this.
+Transparent price adjustments
+We reserve the right to adjust the price of our support services annually by a maximum of 5% and pass on any increases in Proxmox subscription prices at the same rate.
+Predictable cost structure
+Our clear pricing structure enables precise budgeting and cost forecasting as you scale your infrastructure – with no hidden surprises.
+As your strategic partner, we provide long-term support on your journey to an efficient, stable and future-proof virtualization infrastructure – with transparent costs and measurable added value without vendor lock-in.
+Expert knowledge for your Proxmox setup
+There are many factors to consider when planning and implementing Proxmox environments. credativ brings comprehensive expertise to all aspects of your virtualization infrastructure:
+Optimal network configuration
+We advise you on the optimal network architecture for your specific requirements to avoid bottlenecks and ensure maximum performance.
+Storage solutions
+Benefit from our in-depth expertise in storage technologies such as Ceph, NFS and DRBD for optimal data storage. External block storage is no problem for us either.
+Scalable cluster architectures
+We help you plan clusters that can grow with your requirements without running into dead ends later.
+AI-Generated Image
+Our experts not only take current requirements into account, but also plan ahead to ensure that your infrastructure is optimally positioned to meet future challenges.
+A virtualization cluster rarely stands alone:
+credativ
+also supports you in running your workloads. Whether you use open source databases such as
+PostgreSQL
+, MySQL and
+MariaDB
+, other systems or
+Kubernetes
+, we are happy to provide advice and support.
+Ready for the next level of virtualization?
+Take the next step in your virtualization strategy with credativ as your trusted partner at your side.
+Free initial consultation
+Arrange a no-obligation consultation to assess your requirements for the planned Proxmox VE setup.
+Personalised quote
+We will prepare a tailor-made offer that is precisely tailored to your specific requirements and needs.
+Long-term partnership
+Benefit from a trusting collaboration with an experienced partner who will provide long-term support for your Proxmox environment.
+Get in touch now
+Secure the advantages of a professional Proxmox environment with credativ’s unique support model – for maximum operational reliability at predictable costs.
+Book an initial consultation
+Up to 90 minutes, free of charge and requiring no preparation on your part. We listen, assess your situation, and tell you if we are the right partner. This service is free and non-binding.
+Please note that our services are exclusively intended for companies, public authorities, and institutions. We regret that we cannot provide support for private individuals.
+Alexandra Feldbusch, Manager Inside Sales
+Takes care of your inquiry. The team steps in if she is away.
+Or call us directly: +49 2161 9174200
+Company
+Name
+Business email
+Phone (optional)
+What would you like to discuss?
+I have read the
+privacy policy
+and agree that my details will be stored for the purpose of processing my request.
+We will respond no later than the next business day. Business hours Mon–Fri 9 AM–5 PM, excluding public holidays in North Rhine-Westphalia as well as December 24 and 31.
+credativ GmbH
+Hennes-Weisweiler-Allee 23
+41179 Mönchengladbach
+Meet us
+Do you have any questions?
+0800 credati(v)
+0800-2733284
++49 2161 9174200
+Write e-mail
+Contact us
+From our blog
+9 December 2026
+Proxmox Training vs. Self-Study: Which Delivers Faster Results?
+9 December 2026
+How Do You Create a Study Plan for Proxmox VE Training?
+Support
+Open Source Support Center
+PostgreSQL® Competence Center
+Support model
+Availability
+24×7 support
+Software
+Information
+Partners
+References
+Career
+2
+2 offene Stellen
+Blog
+Privacy
+Site notice
+Legal notice
+© Copyright credativ GmbH
+Postgres, PostgreSQL and the Slonik Logo are trademarks or registered trademarks of the PostgreSQL Community Association of Canada, and used with their permission.
+Search

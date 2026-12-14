@@ -1,0 +1,361 @@
+URL: https://forum.proxmox.com/threads/are-there-any-companies-that-extensively-use-pve-in-daily-production-environments.183460/
+Scaricata: 2026-12-14 14:15 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+[SOLVED] - Are there any companies that extensively use PVE in daily production environments? | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+[SOLVED]
+Are there any companies that extensively use PVE in daily production environments?
+Thread starter
+chenwb
+Start date
+May 12, 2026
+Tags
+daily production environments?
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+C
+chenwb
+New Member
+May 8, 2026
+7
+0
+1
+May 12, 2026
+#1
+Are there any companies that extensively use PVE in daily production environments?
+Our data center currently utilizes commercial virtualization software. When issues arise, we rely on the vendor for support. However, the downside is the high cost, particularly regarding maintenance and support fees. I am considering switching to open-source PVE, but I’m concerned that my technical expertise might be insufficient to handle troubleshooting during a failure. I am still hesitating.
+Last edited:
+May 14, 2026
+C
+chenwb
+New Member
+May 8, 2026
+7
+0
+1
+May 12, 2026
+#2
+I Will install pve in 3 server
+EllerholdAG
+Active Member
+Proxmox Subscriber
+Dec 18, 2024
+136
+94
+28
+Saxony, Germany
+www.ellerhold.de
+May 12, 2026
+#3
+Yes we have 3 cluster in production.
+Reactions:
+flames
+LnxBil
+Distinguished Member
+Feb 21, 2015
+10,598
+2,768
+303
+Saarland, Germany
+May 12, 2026
+#4
+chenwb said:
+Are there any companies that extensively use PVE in daily production environments?
+Click to expand...
+What do you mean by extensively? Most people use it as their only virtualization platform in various setups for many years, even decades. A few years ago, there was a post by Proxmox stuff about the install numbers, yet I cannot find it anymore. It was IIRC 5-digit numbers.
+Reactions:
+flames
+,
+gfngfn256
+and
+Johannes S
+bbgeek17
+Distinguished Member
+Nov 20, 2020
+6,957
+2,957
+278
+Blockbridge
+www.blockbridge.com
+May 12, 2026
+#5
+While these threads are storage-slanted, the feedback it the threads is from companies running successful businesses, almost exclusively on Proxmox Virtualization Environment:
+D
+Thread 'New cluster - storage solution'
+Mar 17, 2023
+For a new cluster we are investigating storage solutions. Cluster(s) will be 20 nodes in size, so nothing local and had to do failover and such.
+Current clusters running on ultra-low-latency nvme, so ceph, NFS and zfs over iscsi ruled out.
+Been speaking to various suppliers this week. Some of them offer a solution not natively integrating with proxmox, some of them. Well.. one does: blockbridge.
+Does anyone have experience running on blockbridge, since they seem to be the only guys to have a native integration with promox?
+@bbgeek17
+you are not allowed to comment, although I do...
+dignus
+Replies: 29
+Forum:
+Proxmox VE: Installation and configuration
+R
+Thread 'Storage for small clusters, any good solutions?'
+Feb 24, 2026
+Hi there,
+the Title may be a bit deceptive as I know there are good solutions that work for many but for me/my workplace we face a bit of a dilemma.
+I know I'm opening this can of worms again and this is also partly me venting a bit of my frustration and I'm sorry about that.
+We wanna use Proxmox VE more or rather be able to get more of our customers to be able to switch to it. Many are already interested but for most of them the lack of a true cluster-aware filesystem is a problem.
+I know that you can have a shared-lvm on a SAN storage and now even make snapshots with it since Version...
+RoxyProxy
+blockbridge
+ceph
+cluster
+filesystem
+glusterfs
+ocfs2
+storage
+Replies: 25
+Forum:
+Proxmox VE: Installation and configuration
+Blockbridge : Ultra low latency all-NVME shared storage for Proxmox -
+https://www.blockbridge.com/proxmox
+Reactions:
+flames
+and
+UdoB
+J
+Johannes S
+Distinguished Member
+Sep 7, 2024
+2,935
+2,704
+213
+May 12, 2026
+#6
+They have some success stories on their page:
+https://www.proxmox.com/en/about/about-us/stories
+There was also a survey on reddit:
+https://www.reddit.com/r/Proxmox/s/aGMBgJqm0L
+Last edited:
+May 13, 2026
+Reactions:
+flames
+,
+chenwb
+and
+UdoB
+C
+chenwb
+New Member
+May 8, 2026
+7
+0
+1
+May 13, 2026
+#7
+Our data center currently utilizes commercial virtualization software. When issues arise, we rely on the vendor for support. However, the downside is the high cost, particularly regarding maintenance and support fees. I am considering switching to open-source PVE, but I’m concerned that my technical expertise might be insufficient to handle troubleshooting during a failure. I am still hesitating.
+cwt
+Well-Known Member
+May 30, 2022
+979
+485
+88
+May 13, 2026
+#8
+You can purchase different subscriptions to receive support directly from Proxmox (fast and very professional) if desired. Proxmox VE and their other products are very mature. We use their products on every customer site, ranging from small single node systems to large clusters on a wide scale of different hardware. And (thumbs up to the Proxmox team) we never had a real downtime within the last 8 years which resulted from the OS / software itself. Only „regular“ fails like dead mobos, drives, cooling, etc. which happens regardless of the OS.
+The forum is always a good place to get help.
+Reactions:
+Johannes S
+,
+flames
+and
+UdoB
+G
+gfngfn256
+Distinguished Member
+Mar 29, 2023
+3,084
+1,119
+183
+May 13, 2026
+#9
+LnxBil said:
+It was IIRC 5-digit numbers.
+Click to expand...
+According to this
+page
+- in 2025 it was 6-digits (1,500,000 +)!
+Reactions:
+UdoB
+LnxBil
+Distinguished Member
+Feb 21, 2015
+10,598
+2,768
+303
+Saarland, Germany
+May 13, 2026
+#10
+gfngfn256 said:
+According to this
+page
+- in 2025 it was 6-digits (1,500,000 +)!
+Click to expand...
+Technically 1,500,000 has 7-digits
+Sadly, the page you refered to does not quote any real sources, but I just found the press release from Proxmox itself and yes, the 1,5M hosts is valid:
+https://proxmox.com/en/about/company-details/press-releases/proxmox-celebrates-20-years
+I also found my source again and it was the 10 years celebration with 73k Hosts:
+https://proxmox.com/en/about/company-details/press-releases/10-years-of-proxmox
+Reactions:
+UdoB
+LnxBil
+Distinguished Member
+Feb 21, 2015
+10,598
+2,768
+303
+Saarland, Germany
+May 13, 2026
+#11
+chenwb said:
+Our data center currently utilizes commercial virtualization software. When issues arise, we rely on the vendor for support. However, the downside is the high cost, particularly regarding maintenance and support fees. I am considering switching to open-source PVE, but I’m concerned that my technical expertise might be insufficient to handle troubleshooting during a failure. I am still hesitating.
+Click to expand...
+Why the hell are you editing your first post and replace the whole text? Do we need a policy like Reddit does for this behaviour here too?
+Reactions:
+Johannes S
+G
+gfngfn256
+Distinguished Member
+Mar 29, 2023
+3,084
+1,119
+183
+May 13, 2026
+#12
+LnxBil said:
+Technically 1,500,000 has 7-digits
+Click to expand...
+Typo (the 2 keys are not far apart
+).
+LnxBil said:
+Why the hell are you editing your first post
+Click to expand...
+I agree that behavior seems odd, only to remove (I believe) "Are there any companies that extensively use PVE in daily production environments?"
+I must also say, I found the initial query rather perplexing. I wonder what this is actually about.
+Reactions:
+Johannes S
+C
+chenwb
+New Member
+May 8, 2026
+7
+0
+1
+May 14, 2026
+#13
+Johannes S said:
+ver on reddit:  在reddit上：
+Click to expand...
+Sorry, I just wanted to add a few of my thoughts. It might have been an operational mistake.
+LnxBil said:
+Why the hell are you editing your first post and replace the whole text? Do we need a policy like Reddit does for this behaviour here too?
+Click to expand...
+C
+chenwb
+New Member
+May 8, 2026
+7
+0
+1
+May 14, 2026
+#14
+gfngfn256 said:
+Typo (the 2 keys are not far apart
+).
+I agree that behavior seems odd, only to remove (I believe) "Are there any companies that extensively use PVE in daily production environments?"
+I must also say, I found the initial query rather perplexing. I wonder what this is actually about.
+Click to expand...
+C
+chenwb
+New Member
+May 8, 2026
+7
+0
+1
+May 14, 2026
+#15
+Sorry, I just wanted to add a few of my thoughts. It might have been an operational mistake.
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences
