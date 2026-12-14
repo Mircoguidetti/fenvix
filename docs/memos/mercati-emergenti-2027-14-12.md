@@ -31,11 +31,11 @@ lo stesso in tutti i temi: dove la difesa non è codice, è uno status che costa
 licenze, accreditamenti, contratti con le società elettriche o con gli editori). Dove un fondatore solo ci arriva, è
 solo codice e si copia in settimane.
 
-**La più vicina, una sola: codifica automatica dei ricoveri (modello: Solventum, AKASA) → SDO in ICD-10-IM e CIPI per
+**La più vicina: codifica automatica dei ricoveri (modello: Solventum, AKASA) → SDO in ICD-10-IM e CIPI per
 le 567 case di cura private accreditate italiane.** È buona su due punti e debole su quattro:
 
 - **Cambiamento nuovo, con data certa:** dal 1° gennaio 2027 tutte le SDO passano da ICD-9-CM a ICD-10-IM e CIPI
-  [X4041 art. 1]. CIPI esiste solo in Italia: i prodotti USA (AKASA, Arintra) non la coprono [X4038, X4057].
+  [X4041 art. 1]. CIPI esiste solo in Italia: nelle pagine lette di AKASA e Arintra non c'è né CIPI né l'Italia [X4038, X4057] (assenza, non prova).
 - **Scarsità di persone, misurata:** ricodificare una SDO richiede 5-60 minuti negli ospedali pilota; a Piacenza
   "la rimanente attività di controllo SDO, purtroppo, ha subito una consistente flessione" [X4044 r.52, X4052 r.60,
   X4053 r.35].
@@ -98,12 +98,20 @@ Saidot, Zenity, Lakera, Keycard, Astrix, Reality Defender, GetReal (X3); Basis, 
 Freight Hero, accreditamento al FSE 2.0 come difesa (X4). Delve, nata nel 2023, fa la stessa cosa di Vanta (scheda X3) e ha superato 500
 clienti in due anni [X3004 r.82]: è la prova che in questi mercati il codice da solo non difende.
 
+**Due casi con la stessa forma della SDO (difesa fatta di dati che si accumulano con i clienti), fermi ai ricavi:**
+- **Yottar** (Regno Unito, 2025): capacità di rete per chi chiede 1-5 MW; il primo giorno è copiabile, poi crescono i
+  dati delle connessioni dei clienti; clienti Tesla e NHS; nessun ricavo, pre-seed da 1 M$ [X1041 r.83-90; scheda X1].
+- **Perizie delle GPU date in garanzia** per chi finanzia in Europa H100/A100: i prestatori più rigidi accettano solo
+  GPU nuove [X2031 r.184]; la difesa (archivio delle vendite) il primo giorno non c'è; nessuno della categoria dichiara
+  ricavi [scheda X2].
+La SDO resta davanti perché ha una data di obbligo e una scarsità di persone misurate in fonti italiane.
+
 ## 3. Cosa insegna questo giro
 
 Con il filtro 1 applicato prima di tutto, i prodotti nati nel 2023-2026 che fanno milioni si dividono in due: quelli
 con una difesa fisica, finanziaria o regolatoria (fuori dalla portata di un fondatore solo) e quelli fatti di codice
 (copiabili). L'unico spazio trovato tra i due è dove una regola nuova crea lavoro per persone scarse **e** la difesa
-sono i dati che si raccolgono servendo i clienti: oggi, nei temi guardati, è solo la codifica SDO italiana.
+sono i dati che si raccolgono servendo i clienti: oggi, nei temi guardati, il caso più forte è la codifica SDO italiana (con Yottar e le perizie GPU più indietro).
 
 ## 4. KILL/CONTINUE (proposta, da decidere con Mirko)
 
@@ -136,3 +144,9 @@ come modello un prodotto nato prima del 2023). Altrimenti si ferma.
   - giro 4: 0 critici, 0 alti, 1 medio, 1 basso; **pulito**. Medio: i 19.000 € non sono tutti errori di codifica
     (corretto: la parte legata alla codifica è 5.000-7.000 €, calcolo X0). Basso: la riduzione degli altri controlli
     è solo in X4053 (corretto). Correzioni del giro 4: giro 5.
+  - giro 5: 0 critici, 0 alti, 1 medio, 1 basso; **pulito**. Medio: "una sola" non era fedele alle schede (Yottar e
+    perizie GPU hanno la stessa forma; aggiunti in sezione 2). Basso: "i prodotti USA non coprono CIPI" era
+    un'assenza nelle pagine lette, non una prova (riscritto).
+- **Esito dell'ultimo giro: pulito.** Giri: 5 (rilievi critici/alti/medi/bassi: giro 1 0/1/0/2, giro 2 0/0/1/2,
+  giro 3 0/0/1/2, giro 4 0/0/1/1, giro 5 0/0/1/1). Le correzioni del giro 5 **non sono state rilette** da un
+  revisore: con il limite di 5 giri di CLAUDE.md mi fermo qui e lo dichiaro.
