@@ -1,0 +1,50 @@
+dato LoadProfile_20IPs_2016.csv sha256 48814e75e3532809b14f1efceb1bcdf4afcd2544216661d64f037dc9e35f6235
+dato LoadProfile_30IPs_2017.csv sha256 6308c16a759ac40261da1a4a0b304a4401172066f5000ffd4fa28dd21609c49a
+KIT 2016: 20 aziende; KIT 2017: 29 aziende (LG 28 duplicata tolta)
+
+== 2016 N=8: 300 gruppi; costo kW per kW di somma picchi = 66.37 EUR/anno (atteso 70,32 se contratto = picco)
+   rapporto naturale annuo (picco gruppo / somma picchi): mediana 0.856  p10 0.816  p90 0.893
+   rapporto naturale mensile (somma picchi mese gruppo / somma picchi mese individuali): mediana 0.893
+   risparmio NATURALE (firma GTO + EMS qualsiasi): 8.15 EUR/kW/anno (12.3% della voce kW)
+   phi=5%: risparmio da COORDINAMENTO 2.98 EUR/kW/anno (p10 2.82, p90 3.11); kW liberati per crescere 4.3% della somma picchi
+   phi=10%: risparmio da COORDINAMENTO 5.37 EUR/kW/anno (p10 4.29, p90 5.91); kW liberati per crescere 7.7% della somma picchi
+   phi=15%: risparmio da COORDINAMENTO 6.67 EUR/kW/anno (p10 5.10, p90 7.92); kW liberati per crescere 9.4% della somma picchi
+
+== 2016 N=20 (tutte): 1 gruppi; costo kW per kW di somma picchi = 66.49 EUR/anno (atteso 70,32 se contratto = picco)
+   rapporto naturale annuo (picco gruppo / somma picchi): mediana 0.798  p10 0.798  p90 0.798
+   rapporto naturale mensile (somma picchi mese gruppo / somma picchi mese individuali): mediana 0.850
+   risparmio NATURALE (firma GTO + EMS qualsiasi): 11.39 EUR/kW/anno (17.1% della voce kW)
+   phi=5%: risparmio da COORDINAMENTO 2.79 EUR/kW/anno (p10 2.79, p90 2.79); kW liberati per crescere 4.0% della somma picchi
+   phi=10%: risparmio da COORDINAMENTO 5.04 EUR/kW/anno (p10 5.04, p90 5.04); kW liberati per crescere 7.4% della somma picchi
+   phi=15%: risparmio da COORDINAMENTO 6.22 EUR/kW/anno (p10 6.22, p90 6.22); kW liberati per crescere 8.9% della somma picchi
+
+== 2017 N=8: 300 gruppi; costo kW per kW di somma picchi = 64.62 EUR/anno (atteso 70,32 se contratto = picco)
+   rapporto naturale annuo (picco gruppo / somma picchi): mediana 0.764  p10 0.687  p90 0.823
+   rapporto naturale mensile (somma picchi mese gruppo / somma picchi mese individuali): mediana 0.829
+   risparmio NATURALE (firma GTO + EMS qualsiasi): 12.88 EUR/kW/anno (20.0% della voce kW)
+   phi=5%: risparmio da COORDINAMENTO 2.69 EUR/kW/anno (p10 2.42, p90 2.89); kW liberati per crescere 3.8% della somma picchi
+   phi=10%: risparmio da COORDINAMENTO 5.21 EUR/kW/anno (p10 4.65, p90 5.67); kW liberati per crescere 7.5% della somma picchi
+   phi=15%: risparmio da COORDINAMENTO 7.14 EUR/kW/anno (p10 5.93, p90 8.22); kW liberati per crescere 10.4% della somma picchi
+
+== 2017 N=20: 300 gruppi; costo kW per kW di somma picchi = 64.36 EUR/anno (atteso 70,32 se contratto = picco)
+   rapporto naturale annuo (picco gruppo / somma picchi): mediana 0.709  p10 0.676  p90 0.742
+   rapporto naturale mensile (somma picchi mese gruppo / somma picchi mese individuali): mediana 0.791
+   risparmio NATURALE (firma GTO + EMS qualsiasi): 15.70 EUR/kW/anno (24.4% della voce kW)
+   phi=5%: risparmio da COORDINAMENTO 2.49 EUR/kW/anno (p10 2.38, p90 2.61); kW liberati per crescere 3.5% della somma picchi
+   phi=10%: risparmio da COORDINAMENTO 4.82 EUR/kW/anno (p10 4.49, p90 5.16); kW liberati per crescere 6.9% della somma picchi
+   phi=15%: risparmio da COORDINAMENTO 6.27 EUR/kW/anno (p10 5.46, p90 6.79); kW liberati per crescere 8.8% della somma picchi
+
+== Fee per hub (caso principale 2016 N=8, mediane), fee 25% del valore da coordinamento
+   valore di 1 kW di crescita = batteria evitata: 312-500 EUR/kW/anno
+   hub medio fonti 7,9 x 200 kW   phi=5%: tariffa    4,702 EUR -> fee   1,175; x500 hub    587,721 | crescita    67 kW =   21,076-  33,722 EUR/anno -> fee25% x500    2,634,528-   4,215,244
+   hub medio fonti 7,9 x 200 kW   phi=10%: tariffa    8,485 EUR -> fee   2,121; x500 hub  1,060,661 | crescita   122 kW =   38,046-  60,873 EUR/anno -> fee25% x500    4,755,709-   7,609,134
+   hub medio fonti 7,9 x 200 kW   phi=15%: tariffa   10,536 EUR -> fee   2,634; x500 hub  1,317,021 | crescita   148 kW =   46,206-  73,929 EUR/anno -> fee25% x500    5,775,703-   9,241,125
+   hub medio fonti 7,9 x 200 kW   (riferimento) risparmio naturale   12,882 EUR/anno
+   7,9 x 400 kW                   phi=5%: tariffa    9,404 EUR -> fee   2,351; x500 hub  1,175,441 | crescita   135 kW =   42,152-  67,444 EUR/anno -> fee25% x500    5,269,055-   8,430,489
+   7,9 x 400 kW                   phi=10%: tariffa   16,971 EUR -> fee   4,243; x500 hub  2,121,322 | crescita   243 kW =   76,091- 121,746 EUR/anno -> fee25% x500    9,511,418-  15,218,268
+   7,9 x 400 kW                   phi=15%: tariffa   21,072 EUR -> fee   5,268; x500 hub  2,634,043 | crescita   296 kW =   92,411- 147,858 EUR/anno -> fee25% x500   11,551,407-  18,482,251
+   7,9 x 400 kW                   (riferimento) risparmio naturale   25,763 EUR/anno
+   20 x 400 kW (caso alto U1)     phi=5%: tariffa   23,806 EUR -> fee   5,952; x500 hub  2,975,801 | crescita   341 kW =  106,715- 170,744 EUR/anno -> fee25% x500   13,339,381-  21,343,009
+   20 x 400 kW (caso alto U1)     phi=10%: tariffa   42,963 EUR -> fee  10,741; x500 hub  5,370,435 | crescita   616 kW =  192,636- 308,218 EUR/anno -> fee25% x500   24,079,539-  38,527,262
+   20 x 400 kW (caso alto U1)     phi=15%: tariffa   53,348 EUR -> fee  13,337; x500 hub  6,668,462 | crescita   749 kW =  233,953- 374,324 EUR/anno -> fee25% x500   29,244,068-  46,790,508
+   20 x 400 kW (caso alto U1)     (riferimento) risparmio naturale   65,224 EUR/anno

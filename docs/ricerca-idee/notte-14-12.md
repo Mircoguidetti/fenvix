@@ -37,3 +37,15 @@ Ogni decisione presa da me senza Mirko è segnata **[deciso da Claude, da rivede
   quanto vale il picco di un gruppo di 5-30 aziende rispetto alla somma dei picchi (`lab/gto-picco/`).
 - Nuovo giro avviato [deciso da Claude, da rivedere]: V1 soglie che crollano con gli agenti, V2 colli di bottiglia
   fisici fuori dai datacenter, V3 obblighi UE 2026-2028 (escluso il CRA).
+- U2 dopo la revisione: la forma scritta del drawback (prepariamo noi, firma il broker, a percentuale) cade per tre
+  regole (preparazione riservata 19 CFR 111.1, divisione dei compensi 111.36, luogo 111.3). Restano aperte 4 varianti
+  (software all'importatore, software ai broker a canone, analisi a prezzo fisso, protest con procura): le decide una
+  richiesta di ruling a CBP, che è scrivere a terzi → serve il sì di Mirko. La decisione finale resta a Mirko.
+- Da correggere nel registro del ramo `claude/agenti` (riga J3, non posso scrivere su quel ramo): H350722 riguarda una
+  piattaforma estera e le dichiarazioni d'importazione, non il drawback; aggiungere HQ 114199 (1998) e H097816 (2010).
+- U1 dopo la revisione: GTO olandese da "forte" a "debole con condizioni" (fee solo sul valore del coordinamento:
+  ~4-11 k€ per hub l'anno; Bergeijk: picco di gruppo "nauwelijks lager"; hub medio 7,9 aziende). V2 è arrivata
+  da sola a un'idea vicina (dossier per allacci di gruppo e flessibili).
+- Dato NVMe: OVHcloud (post del fondatore) RAM ×6, SSD ×3,2: il rapporto RAM/disco sale, a favore della memoria a livelli.
+- S3 dopo il giro 2: "dipende da tre misure" (latenza per pagina su KVM, RAM bloccata, latenza NVMe del provider).
+- Avviati [deciso da Claude, da rivedere]: W1 (shock della RAM, chi è limitato), W2 (esperti scarsi + agenti).

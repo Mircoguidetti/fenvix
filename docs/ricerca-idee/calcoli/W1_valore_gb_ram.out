@@ -1,0 +1,19 @@
+== Metodo 1: acquisto (capex) ==
+contratto_stimato_4Q26_basso       21.31 $/GB  -> 5 anni   4.26 $/GB-anno  | 3 anni   7.10 $/GB-anno  | al mese (5a) 0.355
+contratto_stimato_4Q26_alto        22.28 $/GB  -> 5 anni   4.46 $/GB-anno  | 3 anni   7.43 $/GB-anno  | al mese (5a) 0.371
+WWT_inizio_2026                    40.00 $/GB  -> 5 anni   8.00 $/GB-anno  | 3 anni  13.33 $/GB-anno  | al mese (5a) 0.667
+Amazon_RDIMM_4800_dic2026          38.88 $/GB  -> 5 anni   7.78 $/GB-anno  | 3 anni  12.96 $/GB-anno  | al mese (5a) 0.648
+Amazon_RDIMM_5600_dic2026          43.75 $/GB  -> 5 anni   8.75 $/GB-anno  | 3 anni  14.58 $/GB-anno  | al mese (5a) 0.729
+Intervallo capex: 21.31 - 43.75 $/GB; annuo 4.26 - 14.58 $/GB-anno
+Se si compra in 1Q27 (+3..8%): 21.95 - 47.25 $/GB
+
+== Metodo 2: affitto (AWS, differenza r7i - m7i) ==
+on-demand: 0.003938 $/GiB-ora = 2.87 $/GiB-mese = 34.49 $/GiB-anno
+riservata 3 anni: 0.001812 $/GiB-ora = 1.32 $/GiB-mese = 15.88 $/GiB-anno
+
+== Controllo 3: indice OVH ==
+se oggi 21.31 $/GB e indice x6.04 -> prezzo implicito giugno 2025 = 3.53 $/GB
+se oggi 43.75 $/GB e indice x6.04 -> prezzo implicito giugno 2025 = 7.24 $/GB
+Counterpoint: server DDR5 ~1.50 $/Gbit a fine 2025 = 12.00 $/GB [W1012]
+Rapporto RAM/SSD: cresciuto di x1.87 da giugno 2025 (indice OVH) [U1023]
+Rapporto assoluto WWT inizio 2026: DDR5 40 $/GB / NVMe 1 $/GB = 40 : 1 [W1043]
