@@ -17,7 +17,7 @@ ramo `claude/festive-planck-nqs3n9` (`docs/ricerca-idee/`); le misure del labora
 - **Verificato:** che le funzioni gratuite di OpenJDK (JEP 346, 351, 546, bozze G1) lavorano sulla memoria vuota e non
   sugli oggetti vivi freddi (lette le JEP e gli articoli InfoQ); che Clove misura la temperatura per oggetto dentro ZGC/JDK 21
   ma non toglie il freddo dal lavoro del GC (letto il paper); l'heap della NameNode di LinkedIn (380 GB, 1,1 miliardi di oggetti); il valore in $ della RAM
-  liberabile su tutte le NameNode di quel cluster (calcolo in due modi indipendenti nella quantità e nei prezzi; numero di Observer ipotizzato);
+  liberabile su tutte le NameNode di quel cluster (calcolo in due modi: indipendenti nei prezzi e nel peso per oggetto, ma con la stessa misura dei byte freddi; numero di Observer ipotizzato);
   che Hitachi ha già un heap fuori dal GC, ma contro le pause; che Azul non pubblica i ricavi.
 - **NON verificato:** i ricavi di Azul (solo una stima di terzi); il prezzo di MEXT; quanta parte dei job Spark tiene
   oggetti nell'heap; il tempo e il costo per costruire la JVM modificata (stima mia); che un cliente paghi; se TeraHeap
@@ -47,7 +47,8 @@ volte più lente), **SoftMaxHeapSize** −25% senza rallentare. Il nostro valore
 1. **La NameNode non è un mercato, è solo un banco di prova.** Anche contando tutte le NameNode del cluster Hadoop più
    grande pubblicato (LinkedIn: 3 volumi, 1,6 miliardi di oggetti, cluster satellite, 12 nodi in tutto nel caso
    generoso) la RAM liberata vale **6-22 mila $ l'anno**; la nostra quota **1.900-6.500 $ l'anno** [calcolo,
-   `docs/ricerca-idee/calcoli/J_namenode_valore.*`, due modi indipendenti nella quantità e nei prezzi]. Non paga
+   `docs/ricerca-idee/calcoli/J_namenode_valore.*`; i due modi hanno prezzi diversi ma la stessa misura dei byte freddi.
+   Anche raddoppiando la quota fredda, la nostra quota resta sotto 13 mila $ l'anno]. Non paga
    un pilot.
 2. **La tecnica è già stata dimostrata dalla ricerca, in pubblico.** TeraHeap (ASPLOS 2023) usa 1,3-4,6 volte meno
    DRAM su Spark e a pari DRAM è più veloce di G1 del 21-48% [fonte: W4002]; Clove (maggio 2026) misura la temperatura
@@ -93,7 +94,10 @@ ma lavora a pagine e non vede gli oggetti.
   nostra quota 30%: 0,8-5,3 mila $/anno.
 - **NameNode** [calcolo, `J_namenode_valore.*`]: le NameNode del cluster più grande di LinkedIn più il satellite (caso
   generoso, 12 nodi): modo 1 dall'heap (~2,8 TB × 21,3% = 596 GB), modo 2 dai byte freddi per oggetto misurati da noi
-  (55,8 B × 8,1 miliardi = 421 GiB) → 6-22 mila $/anno di RAM, nostra quota 1.900-6.500 $/anno. Il numero di Observer e i
+  (55,8 B × 8,1 miliardi = 421 GiB) → 6-22 mila $/anno di RAM, nostra quota 1.900-6.500 $/anno. Limite: i due modi
+  usano la stessa misura dei byte freddi (il 21,3% è quei byte divisi per la RSS), quindi non si controllano sulla quota
+  fredda, che è il dato più incerto (catalogo sintetico, 70% di file freddi preso da Yahoo). Il satellite è contato come
+  1,1 miliardi di oggetti, ma secondo J15 r.68, 75 ne ha circa 0,2-0,3: sovrastima voluta (caso generoso). Il numero di Observer e i
   nodi del satellite sono un'IPOTESI (la fonte non li conta). Troppo poco per il primo mercato.
 - **Cosa manca:** nessun numero pubblico su quanta RAM dei server sta in heap Java con dati in cache (ricerca del
   12/12: non trovato). Nessun cliente ha detto sì: oggi non si può verificare senza contatti.
@@ -149,7 +153,7 @@ e freddi), dove il metodo dei grandi non funziona.
   W4022]: solo per dire che l'angolo sta dentro un mercato grande, non è il nostro mercato.
 - **NameNode:** LinkedIn 380 GB di heap per 1,1 miliardi di oggetti, 3 volumi e 1,6 miliardi di oggetti nel cluster
   [fonte: J15]; Cloudera cresce sul "on-prem e ibrido" ma non pubblica cifre lette [fonte: J16]. Valore per noi su
-  tutto il cluster di LinkedIn: 2.500-6.500 $/anno [calcolo].
+  tutto il cluster di LinkedIn: 1.900-6.500 $/anno [calcolo].
 - **Cache e grafi Java** (Ehcache, H2, JGraphT): Clove li usa come casi di prova [fonte: J06]; nessun numero di mercato.
   Ehcache 3 ha già, gratis, livelli fuori dall'heap e su disco (con serializzazione) [fonte: J23]: lo stesso confronto
   "off-heap gratis contro noi" di Spark vale anche qui, non misurato.
@@ -259,3 +263,12 @@ i bassi provati sono stati corretti (prima ho riletto le fonti per difendere ogn
 - MEDIO, Ehcache 3 ha livelli gratuiti fuori dall'heap: **accettato** dopo aver letto la documentazione (J23). Le
   cache Java scendono dopo Spark nell'angolo.
 - BASSI (perimetro "tutte le NameNode", etichetta MEXT, tesi G1 scritta come fatto, fonte del +149%): corretti.
+
+**Giro 3 — PULITO: 0 critici, 0 alti, 2 medi, 1 basso.** Calcoli rilanciati: identici. Correzioni:
+- MEDIO, numero vecchio (2.500-6.500) rimasto nella risposta 6: corretto a 1.900-6.500.
+- MEDIO, il modo 2 non è indipendente sulla quota fredda (il 21,3% del modo 1 è la stessa misura dei byte freddi, exp2b
+  README r.112-116): **accettato**, l'ho verificato rifacendo il conto del revisore (1.095.032 kB ≈ 1.121.310.856 byte;
+  diviso 5.018 MiB = 21,3%). Non c'è una seconda misura pubblica della quota fredda di una NameNode (i cataloghi veri
+  sono privati, memo `idee-stile-olix.md`, "Rischi aperti"); ho scritto il limite nel testo e una prova di robustezza:
+  anche raddoppiando la quota la nostra parte resta sotto 13 mila $/anno, quindi la conclusione non dipende da questo.
+- BASSO, satellite contato come 1,1 miliardi di oggetti: dichiarato come sovrastima (va nella direzione del caso generoso).
