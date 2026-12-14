@@ -44,3 +44,7 @@
   on-prem acquisto (A): 19.8 - 43.2 $/GB una tantum
   hosting noleggio (B): 24.5 - 36.3 $/GB-anno
   cloud AWS (C), NVMe gia' presente: 14.8 (riservata 3a, r6i-m6i) - 34.5 (on-demand, r7i-m7i) $/GiB-anno
+
+=== Hetzner AX102 con costo di attivazione (rilievo C9) [W1029:28-30,80-81; W1027:190,195] ===
+  12 mesi: prima 1,517 EUR, oggi 3,237 EUR -> +113%
+  36 mesi: prima 4,013 EUR, oggi 9,453 EUR -> +136%

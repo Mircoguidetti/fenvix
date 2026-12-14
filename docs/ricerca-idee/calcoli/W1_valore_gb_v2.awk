@@ -39,3 +39,8 @@ BEGIN {
   printf "C) regressione c7i/m7i/r7i on-demand: %.2f $/GiB-mese = %.1f $/GiB-anno\n", b*730, b*8760
   printf "C) EMR Serverless memoria: %.1f $/GB-anno [W4023:282]\n", 0.0057785*8760
 }
+END {}
+BEGIN {
+  # Hetzner AX102: aumento medio al mese, attivazione spalmata sui mesi (altro ordine dei conti)
+  for (m = 12; m <= 36; m += 24) printf "AX102 %d mesi: (259+129/%d)/(104+269/%d) = +%.0f%%\n", m, m, m, ((259+129/m)/(104+269/m)-1)*100
+}

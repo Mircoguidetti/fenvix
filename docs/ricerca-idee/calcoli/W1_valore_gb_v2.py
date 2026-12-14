@@ -99,3 +99,8 @@ print(f"  hosting noleggio (B): {netB_lo*12:.1f} - {netB_hi*12:.1f} $/GB-anno")
 c_lo = (0.114 - 0.087) / 16 * 8760 - 0   # riservata 3 anni, NVMe gia' presente (prudente)
 c_hi = (0.2646 - 0.2016) / 16 * 8760
 print(f"  cloud AWS (C), NVMe gia' presente: {c_lo:.1f} (riservata 3a, r6i-m6i) - {c_hi:.1f} (on-demand, r7i-m7i) $/GiB-anno")
+
+print("\n=== Hetzner AX102 con costo di attivazione (rilievo C9) [W1029:28-30,80-81; W1027:190,195] ===")
+for mesi in (12, 36):
+    prima, dopo = 104 * mesi + 269, 259 * mesi + 129
+    print(f"  {mesi} mesi: prima {prima:,} EUR, oggi {dopo:,} EUR -> +{dopo/prima-1:.0%}")

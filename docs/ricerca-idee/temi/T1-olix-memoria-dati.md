@@ -8,6 +8,8 @@ Ruolo: prima avvocato del diavolo, poi difensore. Nessun commit, nessun contatto
 `risposta-revisione-T-giro1.md`). Le parti cambiate sono segnate "(dopo revisione)".
 **Aggiornata ancora dopo il giro 2** (`revisione-T-giro2.md`; risposta in `risposta-revisione-T-giro2.md`). Le parti
 cambiate sono segnate "(giro 2)".
+**Aggiornata dopo il giro 3** (`revisione-T-giro3.md`; risposta in `risposta-revisione-T-giro3.md`). Le parti
+cambiate sono segnate "(giro 3)".
 
 ## Fonti
 
@@ -35,15 +37,31 @@ R7001: grep mirato su TTL, priority, retention), T5004 (TensorRT-LLM, "How to Ch
 T5005 (scheda Nvidia H100: solo la riga del consumo), T5006 (EIA, prezzi dell'elettricità USA, settembre 2026).
 Vuota: T5001 (forum vLLM sulla priorità nella ritenzione della KV: la pagina scaricata contiene solo il titolo).
 
+**(giro 3) Aggiunte:** RD001, RD002, RD003 (riassunti arXiv scaricati dal revisore, riletti per intero: sono solo il
+riassunto); **RG003** (testo intero HTML di RD002, "Adaptive KV Retention for LLM Agents at Human-Approval Timescales",
+letto per intero tranne l'elenco dei riferimenti); **RG004** (testo intero HTML di RD003, Penelope, letto nelle parti
+metodo, prove e risultati); **RG002** (forum vLLM, testo grezzo della pagina che in T5001 era vuota, letto per intero).
+Bloccate: **RG001** (RFC vLLM #37003 su GitHub, 403: accesso a GitHub non abilitato per questa sessione) e la pagina
+del progetto agentic-api (non scaricata). La RFC quindi **non l'ho letta**: so solo quello che ne dicono RG002 e i
+risultati di ricerca.
+
 Fatti dalle pagine: [fonte: ID]. Numeri dei venditori: segnati "(venditore)". Mie deduzioni: [deduzione].
 Calcoli: `docs/ricerca-idee/calcoli/T1_valore.py` (uscita `T1_valore.out`). (giro 2) `T1_valore.awk` (uscita
-`T1_valore_awk.out`) è **solo un controllo aritmetico** di tutte le righe del Python (A, B con la RAM tolta, C0, R),
-non un secondo modo. Secondi modi:
+`T1_valore_awk.out`) è **solo un controllo aritmetico**, non un secondo modo. (giro 3, rilievo B7) Prima controllava
+solo 2 righe di R e niente di C1; ora controlla A, B, C0, C1, C2 (per GB) e tutte le righe di R (T1-A s = 10% e 50%,
+T1-B con 9, 7, 6, 5, 1 GPU liberate): tutte uguali al Python. Secondi modi:
 - T1-B: `T1_indipendente.awk` parte B (simulazione minuto per minuto): **indipendente** (modello diverso).
 - T1-A: `T1_indipendente.awk` parte A **non è indipendente come stima**: non fa pagare la HBM occupata durante la pausa,
   quindi dà solo un **tetto**. (giro 2) Il secondo modo davvero indipendente è `T1_ritenzione.awk` (uscita
   `T1_ritenzione.out`): conta il tempo-GPU e fa pagare la HBM tenuta durante la pausa.
 - Regola unica per le GPU proprie liberate (giro 2): `T1_valore.py`, sezione R (la stessa regola è in `T2_calcoli.py`).
+  (giro 3, rilievo M2) Le righe "domanda che cresce" di quella sezione sono un **tetto** (la crescita assorbe tutta la
+  capacità liberata). La regola applicata **allo stesso modo** a T1-A, T1-B e T2-A, `min(g, k)` con g = 20% come caso
+  base, è in `T1_T2_regola_unica.py` (uscita `.out`) con secondo modo `T1_T2_regola_unica.awk` (`_awk.out`; per T1-B
+  simulazione minuto per minuto indipendente, per T1-A percorso mese per mese = controllo).
+- (giro 3, rilievo M1) Sensibilità del secondo modo di T1-A: `T1_ritenzione_sens.py` (forma chiusa, `.out`) e
+  `T1_ritenzione_sens.awk` (turno per turno, `_awk.out`): stesse uscite; stesso modello, quindi è un controllo. Il
+  controllo indipendente è la misura di RD002 (sotto).
 
 ## La scarsità di fondo (vale per tutte le idee)
 
