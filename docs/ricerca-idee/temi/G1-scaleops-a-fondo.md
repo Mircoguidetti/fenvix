@@ -178,8 +178,8 @@ GKE lo configura Google e i gruppi di nodi si creano con l'API cloud. Quindi non
 
 ### 2e. Perché prima AWS: i soldi
 
-- 8 casi cliente su 10 nella prima pagina sono "Cloud provider: AWS" (uno "AWS and Air-Gapped"); Booksy è GCP, Roku
-  "Multi-Cloud" [G1025]. Adobe: "hundreds of Amazon Elastic Kubernetes Service (Amazon EKS) clusters", "more than one
+- 7 casi cliente su 10 nella prima pagina sono "Cloud provider: AWS" (uno "AWS and Air-Gapped"); Booksy è GCP, Roku
+  "Multi-Cloud", uno senza cloud scritto [G1025] (corretto il 14/12: prima diceva 8 su 10). Adobe: "hundreds of Amazon Elastic Kubernetes Service (Amazon EKS) clusters", "more than one
   million CPUs and thousands of GPUs" [G1050].
 - Vendita insieme ad AWS: "co-sell with AWS teams", "procurement via ... AWS co-sell support shortens the time to
   value" [G1050]; offerta di lavoro "AWS Alliance Manager" [elenco Greenhouse]; il Technical Partner Manager deve
