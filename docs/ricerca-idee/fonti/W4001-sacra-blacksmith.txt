@@ -1,0 +1,288 @@
+URL: https://sacra.com/c/blacksmith/
+Scaricata: 2026-12-14 13:32 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Blacksmith revenue, valuation & news | Sacra
+Features
+Customers
+Docs
+Pricing
+Unlock
+Full Access
+Sign In
+Your Feed
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+About
+Features
+Customers
+Docs
+Pricing
+Community
+New Chat
+Your Feed
+Briefings
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+Community
+Home
+>
+Companies
+>
+Blacksmith
+Blacksmith
+Follow
+Save
+Managed computing infrastructure for automated software builds, tests and coding agents
+#devtools
+Revenue
+$50.00M
+2026
+Valuation
+$1.00B
+2026
+View PDF
+Embed PDF
+View Model
+Details
+Headquarters
+San Francisco, United States
+CEO
+Aditya Jayaprakash
+Website
+blacksmith.sh
+Milestones
+FOUNDING YEAR
+2024
+Listed In
+#devtools
+Blacksmith
+Overview
+Metrics
+Reports
+News
+Filings
+Highlight
+Unhighlight
+Revenue
+Sacra estimates that
+Blacksmith
+reached $50M in annualized revenue in July 2026. It charges engineering teams by the minute to build and test software, so a customer can spend more as its developers and coding agents submit more code for testing.
+Blacksmith
+reached $1M in annual recurring revenue in February 2025 with four employees. By September 2025, it was generating about $4M on an annualized basis across more than 700 customers.
+Teams could try the service by changing one line in an existing GitHub Actions workflow to send builds to Blacksmith’s machines.
+Higher usage also changed the size of
+Blacksmith
+’s largest accounts. In August 2026, CEO Aditya Jayaprakash said some customers were spending more than $1M a year. By October, more than 10,000 companies used the service, and weekly build and test jobs had climbed from 5M at the start of the year to 90M.
+Running those jobs on its own servers lets Blacksmith spread the cost of its hardware across more billable minutes.
+Valuation & Funding
+Blacksmith
+raised a $66M Series C led by Sequoia Capital in October 2026 at a $1B valuation, with participation from Premji Invest and existing backers Peak XV Partners, GV and Y Combinator. The financing followed a $45M Series B led by Peak XV in August at a $550M valuation. Total funding reached approximately $125M.
+The company plans to use the capital to expand its computing capacity and team. At the Series C announcement,
+Blacksmith
+managed just under 10 megawatts of compute across American and European data centers and
+was targeting a fivefold expansion of that footprint in 2027, rather than reporting that capacity as already available.
+Aditya Jayaprakash, Aditya Maru and Aayush Shah founded
+Blacksmith
+in 2024 after working in engineering roles at companies including
+Cockroach Labs
+and
+Faire
+. Jayaprakash serves as CEO. The founders built the business around a recurring frustration for developers: waiting for code to build and pass tests before they can ship it.
+Product
+Blacksmith
+runs the computers that execute automated software builds and tests, a process called continuous integration, or CI. A development team uses it to check whether a proposed code change compiles, passes its tests and can be safely merged into the application. It supplies the execution infrastructure rather than replacing the team's own tests or deciding what correct software should do.
+A customer connects its GitHub organization and changes the runner setting in its existing GitHub Actions workflow to use a
+Blacksmith
+machine. When a developer submits a change, GitHub dispatches the job to
+Blacksmith
+, which starts an isolated virtual machine, downloads the code, runs the workflow and returns logs and results. Teams can choose Linux, Windows or macOS machines and different processor and memory configurations.
+A substantial part of the work in a build is repetitive: installing the same dependencies, downloading similar files and rebuilding unchanged components.
+Blacksmith
+keeps caches near the machines running the jobs and retains reusable build outputs, including Docker image layers. This reduces how much setup and compilation each run must repeat, while preserving the customer's existing workflow.
+The console adds run history, logs and information about slow or failing jobs. Developers can investigate why a check failed or where their pipeline spends time without operating the underlying fleet themselves. These tools support the same build-and-test workflow rather than constituting a separate application-monitoring platform.
+Blacksmith is also developing environments for coding agents.
+Its Testbox tooling lets an agent execute commands in a real CI virtual machine, while its early CodeSmith and private-beta Proof products explore generating and verifying changes using the environment the project actually needs. Those early offerings should be distinguished from the established hosted-runner service.
+Business Model
+Customers pay for computing used to run their jobs, with rates varying by machine configuration and operating system. Enterprise arrangements add support, onboarding and service commitments.
+Blacksmith can therefore grow when a customer submits more changes, runs more checks or requires larger machines, rather than relying only on the number of engineers with an account.
+Unlike a service built entirely on rented public-cloud machines, Blacksmith buys servers and operates its own computing footprint in data centers.
+Its costs include equipment, power, space, networking, storage and engineers who keep workloads isolated and available. Owning hardware provides control over performance and purchasing, but commits capital before the company knows exactly how much capacity customers will consume.
+Caching and faster processors can shorten jobs and improve customer economics.
+Blacksmith
+must still retain enough of the price paid for each job to cover equipment utilization, operating expenses and support; a customer saving money does not by itself establish the provider's margin. Large, unpredictable bursts make scheduling and capacity planning particularly important.
+The company reported more than 10,000 customers in October 2026, up from about 5,000 in August, with weekly checks increasing from five million at the start of the year to more than 90 million by the Series C announcement. Customers named in its materials include
+Granola
+,
+Handshake
+and
+LangChain
+. These are adoption and workload measures, rather than a disclosed dollar revenue figure.
+AI coding tools change the demand pattern.
+Producing code becomes easier, but each proposed change still needs validation, potentially multiplying the work sent to CI.
+Blacksmith
+benefits if that produces sustained paid usage, while sudden increases also require it to have enough machines ready when a stronger coding model is released.
+Competition
+Blacksmith
+competes with GitHub-hosted runners, companies operating their own CI fleets and other managed build-infrastructure providers. The central decision is whether a team values an integrated default, control over its infrastructure or a specialist that manages execution while keeping its existing GitHub workflow.
+GitHub Actions
+GitHub supplies both the workflow system and its own hosted machines, giving it a default position with developers already using its repositories and pull requests.
+Blacksmith plugs into that workflow rather than requiring teams to replace it, reducing migration work but leaving the company dependent on GitHub's interfaces and policies.
+Blacksmith
+competes on execution speed, caching and cost. GitHub could improve those same features or change the economics of third-party runners, so performance advantages must persist as the underlying platform evolves.
+Self-hosted infrastructure
+A company can run its own build machines on a cloud provider or physical servers. That approach offers control over access, networking and unusual dependencies, but requires staff to manage images, upgrades, job queues, security and spare capacity.
+Blacksmith
+sells relief from that operational work. The tradeoff is whether a managed provider can meet a customer's requirements well enough to justify giving up direct control and depending on another vendor for a critical development step.
+Coding-agent platforms
+Cursor
+,
+OpenAI
+and
+Anthropic
+increasingly let agents run tests while generating code.
+They can supply additional workloads to Blacksmith, but may also build or bundle more of the validation environment themselves.
+The competitive boundary is therefore execution infrastructure versus a complete coding-and-verification product.
+Blacksmith
+'s ability to reproduce a project's real environment could support partnerships with agent tools, while
+those tools' access to developers gives them distribution leverage.
+TAM Expansion
+Blacksmith
+'s current base is teams outsourcing GitHub Actions execution.
+Its existing machine fleet, environment tooling and operating-system coverage create possible routes into additional developer markets
+, provided each offering solves a problem beyond running more of the same CI jobs.
+Infrastructure for cloud coding agents
+Developers building coding agents need isolated environments where software can be changed, executed and tested repeatedly. Testbox and the company's early agent products
+provide a route into that application-runtime budget, including potential buyers who build developer tools rather than operate a conventional CI pipeline.
+Blacksmith
+can reuse its knowledge of project setup and fast machine provisioning. To earn that market, it must demonstrate reliable isolation, environment reproduction and economics for long-running agent sessions, which differ from a short build triggered by a commit.
+Native application development
+Windows and macOS runners let
+Blacksmith
+address teams building desktop and mobile applications that cannot validate everything on standard Linux servers. These customers face different hardware, operating-system and software-distribution requirements from a backend web-service team.
+The existing runner catalog provides an entry mechanism rather than requiring an entirely new infrastructure stack. Expanding adoption would require dependable access to the right machines, current operating-system images and compatibility with specialized build tooling, especially where hardware supply limits concurrent jobs.
+Risks
+Capacity and capital requirements
+:
+Blacksmith
+purchases hardware to serve workloads that can surge after new coding-model releases. Overbuilding would reduce utilization, while insufficient capacity could delay the checks customers depend on to ship software.
+Dependence on GitHub
+: The service's low-friction adoption depends on compatibility with GitHub Actions. Changes to interfaces, pricing or third-party-runner policies could weaken its economics or distribution.
+Validation platforms moving upstream
+: Coding-agent vendors already execute tests as part of development.
+If they bundle comparable infrastructure and verification more tightly, Blacksmith may face pricing pressure even as the total volume of generated code grows.
+DISCLAIMERS
+This report is for information purposes only and is not to be used or considered as an offer or the solicitation of an offer to sell or to buy or subscribe for securities or other financial instruments.  Nothing in this report constitutes investment, legal, accounting or tax advice or a representation that any investment or strategy is suitable or appropriate to your individual circumstances or otherwise constitutes a personal trade recommendation to you.
+This research report has been prepared solely by Sacra and should not be considered a product of any person or entity that makes such report available, if any.
+Information and opinions presented in the sections of the report were obtained or derived from sources Sacra believes are reliable, but Sacra makes no representation as to their accuracy or completeness.  Past performance should not be taken as an indication or guarantee of future performance, and no representation or warranty, express or implied, is made regarding future performance.  Information, opinions and estimates contained in this report reflect a determination at its original date of publication by Sacra and are subject to change without notice.
+Sacra accepts no liability for loss arising from the use of the material presented in this report, except that this exclusion of liability does not apply to the extent that liability arises under specific statutes or regulations applicable to Sacra.  Sacra may have issued, and may in the future issue, other reports that are inconsistent with, and reach different conclusions from, the information presented in this report.  Those reports reflect different assumptions, views and analytical methods of the analysts who prepared them and Sacra is under no obligation to ensure that such other reports are brought to the attention of any recipient of this report.
+All rights reserved.  All material presented in this report, unless specifically indicated otherwise is under copyright to Sacra.  Sacra reserves any and all intellectual property rights in the report.   All trademarks, service marks and logos used in this report are trademarks or service marks or registered trademarks or service marks of Sacra.  Any modification, copying, displaying, distributing, transmitting, publishing, licensing, creating derivative works from, or selling any report is strictly prohibited.  None of the material, nor its content, nor any copy of it, may be altered in any way, transmitted to, copied or distributed to any other party, without the prior express written permission of Sacra.  Any unauthorized duplication, redistribution or disclosure of this report will result in prosecution.
+Create a free account, or log in.
+Gain access to limited free reports, models, datasets, interviews and memos.
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Free article limit reached.
+Upgrade your account to get unlimited access to all reports, interviews, and community features.
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Upgrade your account to get unlimited access to all reports, interviews, and community features
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Sign up or log in to your Standard account to get unlimited access to all reports, interviews, and community features
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Drop files to attach
+Add files
+Skills
+›
+View PDF
+Embed PDF
+View Model
+Details
+Headquarters
+San Francisco, United States
+CEO
+Aditya Jayaprakash
+Website
+blacksmith.sh
+Milestones
+FOUNDING YEAR
+2024
+Listed In
+#devtools
+Outline
+Revenue
+Valuation & Funding
+Product
+Business Model
+Competition
+TAM Expansion
+Risks
+Embed Document PDF
+Embed code is missing!
+Embed options
+Height
+Width
+By embedding Sacra content on your site, you are agreeing to
+Sacra Terms of Service
+Copy
+The private markets research you need to be a better investor.
+Privacy Policy
+|
+Terms of Service
+Sacra 2025 © All Rights Reserved
+Home
+Features
+Customers
+Pricing
+About
+Sign Up
+Login
+Support
+Companies
+Categories
+Reports
+Q&A
+Search
+Docs
+Integrations
+Join the Sacra community and get private markets research and data straight to your inbox.
+Join

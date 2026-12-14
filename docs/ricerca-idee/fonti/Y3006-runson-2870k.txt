@@ -1,0 +1,140 @@
+URL: https://runs-on.com/blog/2870k-jobs-per-day/
+Scaricata: 2026-12-14 14:20 UTC
+HTTP: 200 text/html 
+---
+RunsOn handled 2.87 million GitHub Actions jobs in a single day - RunsOn
+runs
+-
+on
+:
+v3.8
+changelog
+pricing
+benchmarks
+docs
+blog
+1.4k
+search
+⌘
+K
+Quickstart →
+runs
+-
+on
+:
+Search docs
+⌘
+K
+Pricing
+Benchmarks
+Docs
+Blog
+Changelog
+Troubleshooting
+GitHub
+Install in 10 min
+← All posts
+github
+actions
+alternatives
+runners
+stats
+RunsOn handled 2.87 million GitHub Actions jobs in a single day
+RunsOn reached a new daily peak of 2.87 million GitHub Actions jobs, up 35% from the previous record of 2.13 million.
+RunsOn Team
+September 9, 2026
+·
+1 min read
+RunsOn has hit a new daily peak:
+2.87 million GitHub Actions jobs in a single day
+.
+Our
+previous record was 2.13 million jobs
+in July. That is another
+740,000 jobs in a day
+, an increase of roughly
+35%
+.
+In January, we celebrated
+990,000 jobs in a day
+. This latest peak is nearly three times that number.
+Thank you to every team trusting RunsOn with its CI. Seeing this number grow as we build the product is a pleasure.
+Run GitHub Actions in your own AWS account
+.
+self-hosted runners on aws
+Cut GitHub Actions compute cost without Kubernetes
+RunsOn launches ephemeral EC2 runners inside your AWS account at AWS spot cost, under one CloudFormation or Terraform stack.
+Quickstart →
+Pricing
+Calculator
+← Previous post
+Taking Omarchy's nightly ISO build from 13 minutes to under 5
+Next post →
+Making Rust build faster on RunsOn
+More posts
+From freelancer to 1.5% of GitHub Actions jobs: building RunsOn
+Feb 4, 2026
+GitHub Actions are slow and expensive, what are the alternatives?
+May 17, 2024
+Run your GitHub Actions jobs in the AWS region you choose
+Oct 22, 2026
+All posts →
+More posts
+From freelancer to 1.5% of GitHub Actions jobs: building RunsOn
+Feb 4, 2026
+GitHub Actions are slow and expensive, what are the alternatives?
+May 17, 2024
+Run your GitHub Actions jobs in the AWS region you choose
+Oct 22, 2026
+All posts →
+Self-hosted GitHub Actions runners, in your own AWS account.
+Bootstrapped and self-funded: no VC, just paying customers.
+Quickstart →
+star on github
+Product
+quickstart
+self-hosted runners
+pricing
+github enterprise
+changelog
+blog
+testimonials
+Docs
+docs home
+runners
+magic cache
+security
+troubleshooting
+Compare
+benchmarks
+customer stories
+vs hosted runners
+vs ARC
+vs Blacksmith
+vs WarpBuild
+vs CodeBuild
+vs Namespace
+vs Depot
+vs terraform-aws-github-runner
+vs CircleCI
+vs Buildkite
+calculator
+Free tools
+bill bonsai
+state of actions
+actions lens
+github actions guide
+all tools
+© 2026 RunsOn
+·
+about
+·
+support
+·
+legal
+·
+built by
+Cyril Rohr
+ask AI about RunsOn
+runs-on
+:

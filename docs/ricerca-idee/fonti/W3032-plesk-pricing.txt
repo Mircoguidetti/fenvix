@@ -1,0 +1,442 @@
+URL: https://www.plesk.com/pricing/
+Scaricata: 2026-12-14 13:26 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Plesk Pricing | Flexible Plans for Hosting & Server Management
+Skip to content
+Solutions
+By Role
+For Developers
+For Content Managers
+For Agencies
+For IT Admins
+For Web Hosters
+For Developers
+For Content Managers
+For Agencies
+For IT Admins
+For Web Hosters
+By Infrastructure
+Overview
+SolusVM
+AWS
+Microsoft Azure
+Alibaba Cloud
+Google Cloud Platform
+Vultr
+Overview
+SolusVM
+AWS
+Microsoft Azure
+Alibaba Cloud
+Google Cloud Platform
+Vultr
+Digital Ocean
+Linode
+Upcloud
+IBM Cloud
+OVH
+Digital Ocean
+Linode
+Upcloud
+IBM Cloud
+OVH
+Product
+Plesk Features
+Plesk Editions
+What’s new
+Pricing
+Roadmap
+Lifecycle Policy
+Extensions Catalogue
+Pricing
+Extensions
+Featured Extensions
+SocialBee
+WP Toolkit
+WP Guardian
+Sitejet Builder for Plesk
+SEO Toolkit
+Premium Email
+Email Security
+SocialBee
+WP Toolkit
+WP Guardian
+Sitejet Builder for Plesk
+SEO Toolkit
+Premium Email
+Email Security
+Bundles and packs:
+Business and Collaboration Edition
+WP pack
+Hosting pack
+Power pack
+Language pack
+Business and Collaboration Edition
+WP pack
+Hosting pack
+Power pack
+Language pack
+See all Extensions
+For Partners
+Plesk Contributor Program
+Plesk Partner Program
+Affiliate program
+Plesk University
+Help Center
+Documentation
+Professional Services
+Support
+Blog
+Contact Us
+Wiki
+Forum
+Plesk 360 login
+Free Trial
+Solutions
+By Role
+For Developers
+For Content Managers
+For Agencies
+For IT Admins
+For Web Hosters
+By Infrastructure
+Overview
+Plesk on Amazon Web Services (AWS & Lightsail)
+Microsoft Azure
+Alibaba Cloud
+Google Cloud Platform
+Vultr
+DigitalOcean
+Linode
+UpCloud
+IBM Cloud
+OVH
+Products
+Pricing
+Extensions
+Featured Extensions
+SocialBee
+WP Toolkit
+Sitejet Builder for Plesk
+SEO Toolkit
+WP Guardian
+Premium Email
+Email Security
+Bundles and packs:
+Business and Collaboration Edition
+WP pack
+Hosting pack
+Power pack
+Language pack
+See all Extensions
+For Partners
+Plesk Contributor Program
+Plesk Partner Program
+Affiliate Program
+Plesk University
+Help Center
+Documentation
+Professional Services
+Support
+Blog
+Contact Us
+Wiki
+Forum
+Plesk 360 login
+Free Trial
+Solutions
+By Role
+For Developers
+For Content Managers
+For Agencies
+For IT Admins
+For Web Hosters
+By Infrastructure
+Overview
+Plesk on Amazon Web Services (AWS & Lightsail)
+Microsoft Azure
+Alibaba Cloud
+Google Cloud Platform
+Vultr
+DigitalOcean
+Linode
+UpCloud
+IBM Cloud
+OVH
+Products
+Pricing
+Extensions
+Featured Extensions
+SocialBee
+WP Toolkit
+Sitejet Builder for Plesk
+SEO Toolkit
+WP Guardian
+Premium Email
+Email Security
+Bundles and packs:
+Business and Collaboration Edition
+WP pack
+Hosting pack
+Power pack
+Language pack
+See all Extensions
+For Partners
+Plesk Contributor Program
+Plesk Partner Program
+Affiliate Program
+Plesk University
+Help Center
+Documentation
+Professional Services
+Support
+Blog
+Contact Us
+Wiki
+Forum
+Plesk 360 login
+Free Trial
+Plesk 360 login
+Free Trial
+Pricing
+Choose the perfect plan for your business goals and start building today
+Dear customer,
+At this time, we are unable to accept payments from any banks, payment cards, PayPal accounts, or any other payment services located in Russia. Regrettably, we are also unable to render services to account holders located in Russia who are unable to make payments. This includes payments for existing products as well as any new purchases. If you have an existing license with us, and you are unable to make payment, your license will no longer be active after the payment due date. For more information on license expiration, please review the
+Plesk End-User License Agreement
+.
+While we understand that this situation will undoubtedly be challenging for customers in Russia, the current evolvement of the political situation in Europe does not leave us any chance to act in another way. If you have any further questions, please do not hesitate to reach out to our team.
+Dear customer,
+You are about to be redirected to our partner site where you can purchase Plesk products in your region. Please click ‘Proceed’ button to continue to the partner site and explore their offering.
+Proceed
+A plan for every business, with 24/7 built-in support.
+Choose the Plan That Fits Your Needs
+Dedicated
+VPS
+Monthly
+Yearly (Save 8%)
+Web Admin Edition
+VPS
+$15.57/mo
+For 12 month term Renews at $15.57/mo, paid annually
+For a 1-month term Renews at $16.99/mo, paid monthly
+(for VPS and Dedicated)
+BUY YEARLY
+- Plesk Web Admin Edition, VPS, paid annually
+Built for website and
+server administration
+10 domains
+Sitejet Builder
+WP Toolkit SE
+Subscription Management
+Account Management
+PostgreSQL & MSSQL modules
+Reseller Management
+Web Pro Edition
+VPS
+$27.49/mo
+For 12 month term Renews at $27.49/mo, paid annually
+For a 1-month term Renews at $29.99/mo, paid monthly
+(for VPS and Dedicated)
+BUY YEARLY
+- Plesk Web Pro Edition, VPS, paid annually
+Complete solution for
+web developers and designers
+30 domains
+Sitejet Builder
+WP Toolkit
+Subscription Management
+Account Management
+PostgreSQL & MSSQL modules
+Reseller Management
+Web Host Edition
+VPS
+$57.74/mo
+VPS:
+For 12 month term Renews at $57.74/mo, paid annually
+For a 1-month term Renews at $62.99/mo, paid monthly
+Dedicated:
+For 12 month term Renews at $64.16/mo, paid annually
+For a 1-month term Renews at $69.99/mo, paid monthly
+BUY YEARLY
+- Plesk Web Host Edition, VPS, paid annually
+Build and grow your
+hosting business on Plesk
+Unlimited domains
+Sitejet Builder
+WP Toolkit
+Subscription Management
+Account Management
+PostgreSQL & MSSQL modules
+Reseller Management
+Partners
+Business Plans
+APPLY TODAY
+The ultimate solution
+for scaling your business
+Offer all Plesk Editions
+and extensions
+Sitejet Builder
+Partner Discounts up to 45%
+Priority 24/7 support
+Dedicated Account Manager
+VAT may apply depending on your country.
+Important Notice: Please note that effective January 1, 2027, Plesk license pricing will be adjusted, affecting new orders and all renewals on or after that date.
+For more information,
+click here
+Not Sure Which Plesk Plan Is Right for You?
+See comparison chart
+Web Admin Edition
+Manage simple websites and domains with essential Plesk tools for straightforward website and server administration.
+Web Pro Edition
+Build, secure, optimize, and automate websites with advanced tools, full WP Toolkit, and flexible project management.
+Web Host Edition
+Build and grow a hosting business with unlimited domains, multi-tenant management, provisioning, and maximum flexibility.
+FEATURE
+WEB ADMIN EDITION
+For website owners
+WEB PRO EDITION
+For web professionals
+WEB HOST EDITION
+For hosting providers
+Domains and Use Case
+Up to 10 domains
+Up to 30 domains
+Unlimited domains
+Service Provider Management
+Reseller management
+Subscription management
+Account management
+Cgroups Manager
+(resources management)
+*
+User Interface Views
+Power user View
+(server + site admin)
+Service Provider View
+Restricted Mode
+(previously known as Custom View)
+User Features
+WP Tookit
+SE Only
+(Limited features edition)
+Developer pack
+PostgreSQL and MSSQL management modules
+Plesk Premium Email
+by Kolab
+Security Features
+DNSSEC
+Security Core with ModSecurity Rules
+by Atomicorp
+Let’s Encrypt
+Plesk Email Security*
+Email antivirus
+WP Guardian
+GET WEB ADMIN
+– Plesk Web Admin Edition, Dedicated server or VPS, in the next step, you will be able to choose monthly or annual payment
+GET WEB PRO
+– Plesk Web Pro Edition, Dedicated server or VPS, in the next step, you will be able to choose monthly or annual payment
+GET WEB HOST
+– Plesk Web Host Edition, Dedicated server, in the next step, you will be able to choose monthly or annual payment
+* subject to OS being supported, check supported OS in the documentation
+Included
+Not included
+Optional add-on
+No server? Get Plesk on our hyperscaler partners
+Frequently Asked Questions
+How do I test or trial Plesk?
+We offer a completely free and fully functional 2 weeks trial
+here
+.
+No credit card required.
+How is Plesk licensed?
+Plesk is a per server license, with pricing options for virtual or physical servers, also know as VPS (virtual private servers) or dedicated servers. In addition Plesk offers multiple editions that are all licensed by a number of domains per such server.
+Is my license renewed automatically at the end of the billing period?
+All licenses purchased in our Online Store have automatic renewal enabled by default.
+A renewal order will be created and paid automatically at the end of your billing period (monthly or yearly, depending on the type of license you purchased). The license will be renewed shortly after the renewal order is processed and paid.
+What's the best way to pay for my Online Store order?
+We accept all major credit cards and PayPal.
+Can I get a refund if I change my mind?
+Yes. Licenses purchased directly through the Plesk Online Store are eligible for a refund request within 14 days of purchase. Purchases made through third-party resellers, cloud marketplaces, or hosting providers are subject to their individual refund policies.
+Do I need to pay VAT?
+All our prices are VAT exclusive. Depending on your country of residence and options to add your own VAT ID, VAT is being added to your order.
+Who is Plesk for?
+Plesk is a web hosting and server management platform for infrastructure and hosting providers, IT administrators, developers, digital agencies and content managers. Hosting providers use it to deliver and resell hosting. Agencies, freelancers and SMBs use it to manage client sites and WordPress. IT admins and developers use it to manage servers and applications.
+empty
+empty
+What´s the commitment?
+With Plesk there is no agreement to sign and you can upgrade or downgrade between different editions at any time.
+In case you want to go big with Plesk, you can also check out our options to become a hosting partner to resell and/or use Plesk for larger installations and platforms. If you are an agency, a cloud or hosting provider or even indepedent developer or designer – Plesk can help you growing your business faster. We offer strong discounts between 15 and 45% on our retail licenses. The minimum commitment starts at 500$/month and includes a premium support SLA, a dedicated account manager and access to many partner-only resources. Visit our
+Plesk Partner Program
+page for more details.
+Does Plesk offer hosting services?
+No, we do not. You’ll need get your own server/hosting service from
+one of our partners
+, or quickly spin up a virtual server on either one of the
+leading cloud hyperscalers
+(AWS, Google Cloud, Microsoft Azure or Alibaba Cloud).
+Does Plesk run on my computer?
+Plesk is a software made for servers that run in the cloud or any other remote datacenter or hosting company of your choice. Plesk can be accessed through any industry standard browser on your desktop or any mobile device, but it requires prior installation on a server. We strongly recommend to first check out our
+hardware
+and
+software
+requirements, so you can install it on your server quickly.
+What's the difference between a VPS and a dedicated license?
+License types are based on the operating environment in which Plesk will be running. A VPS license can be installed only on a virtual server (
+see all supported virtualizations here
+). A dedicated license can be installed on a dedicated server or on a virtual server. There is no difference in the features included.
+Do You Offer Non-Profit And Educational Discounts?
+We offer discounted licenses for non-profits and academic institutions.
+Contact us
+f
+or more information and to find out if you’re eligible.
+Which countries and regions does Plesk serve?
+Plesk is available worldwide. Plesk is offered in more than 32 languages across 140 countries, and its headquarters is in Schaffhausen, Switzerland.
+Need more Help?
+Download Plesk Obsidian Licensing Guide
+Check SUS for your license
+License number:
+Check SUS
+Contact Sales
+Want Plesk events and updates directly in your inbox?
+The newsletter form is rendering here
+X-twitter
+Linkedin
+Youtube
+Reddit
+Github
+Editions
+Product
+Pricing
+Login
+Partners
+Partner Program
+Contributor Program
+Affiliate Program
+Plesk University
+About Plesk
+Company
+Our Brand
+Careers
+Events
+Blog
+Resources
+User and Admin guides
+Help Center
+Hosting Wiki
+Forum
+Migrate to Plesk
+Contact Us
+Legal
+Privacy Policy
+Imprint
+Legal
+© 2026 WebPros International GmbH
+Part of the
+WebPros®
+Family
+Complete site & server monitoring at your fingertips
+Keeping tracking of your sites & servers is vital for success. We offer a solution that provides power and usability in a single platform.
+Website uptime monitoring
+Process & server monitoring
+Auto-integrated with top monitoring technologies

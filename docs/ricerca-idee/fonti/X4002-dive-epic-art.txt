@@ -1,0 +1,370 @@
+URL: https://www.healthcaredive.com/news/epic-rolls-out-ai-charting-art-notetaking-documentation-scribe/811462/
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Epic rolls out AI charting tool as scribe market heats up | Healthcare Dive
+Skip to main content
+CONTINUE TO SITE ➞
+Don't miss tomorrow's healthcare industry news
+Let Healthcare Dive's free newsletter keep you informed, straight from your inbox.
+Daily Dive
+M-F
+Payer Weekly
+Every Wednesday
+IT Weekly
+Every Thursday
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Informa TechTarget
+|
+BioPharma Dive
+MedTech Dive
+Xtelligent Healthcare Payers
+Xtelligent Health IT
+Explore our brands
+An Informa TechTarget Publication
+Deep Dive
+Opinion
+Library
+Events
+Press Releases
+Topics
+Sign up
+Search
+Sign up
+Search
+Searching our publications…
+People also ask
+Loading questions...
+Hospitals
+Payer
+Health IT
+Government
+Finances
+Medical Groups
+Telehealth
+An article from
+Dive Brief
+Epic rolls out AI charting tool as scribe market heats up
+The vendor could prove a significant competitor in the AI notetaking space, given Epic’s leading position in EHRs.
+Published Feb. 5, 2026
+Emily Olsen
+Reporter
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Add us on Google
+AI Charting, part of Epic’s AI tool called Art geared toward clinicians, listens during patients’ appointments with providers and can suggest orders based on the conversation.
+Rebecca Pifer/Healthcare Dive
+Listen to the article
+3 min
+This audio is auto-generated. Please let us know if you have
+feedback
+.
+Dive Brief:
+Epic rolled out an artificial intelligence tool this week that
+drafts clinical notes
+,
+setting up the nation’s largest electronic health record vendor as a major competitor in the ambient scribe market.
+AI Charting, part of Epic’s AI tool called Art geared toward clinicians, listens during patients’ appointments with providers and can suggest orders based on the conversation. The product also allows clinicians to personalize the note’s structure using voice commands, like asking the tool to format current conditions as a bulleted list, according to a press release.
+Epic plans to expand beyond documentation to make the tool “an active assistant in the room,” Corey Miller, Epic’s vice president of research and development, said via email. “This is really just the start for Art,” he said.
+Dive Insight:
+Epic first announced plans to
+roll out its AI Charting tool
+at the company’s annual meeting in August, joining a growing number of firms offering AI products that help automate clinical notetaking and other tasks.
+The market includes
+tech giants like Microsoft
+and startups like
+Abridge
+and
+Ambience
+— which both raised six-digit funding rounds last year. Fellow EHR vendor Oracle Health
+has its own AI assistant
+and in 2025
+rolled out an AI-backed EHR
+, allowing clinicians to use voice commands to access patient information.
+Epic could
+prove a significant competitor
+, given the company’s leading position in the EHR market — already a critical technology for providers. The vendor controlled
+more than 42% of the acute care hospital
+market, and nearly 55% of acute care beds in the U.S. in 2024, according to a report published in April by Klas Research.
+The newly released AI Charting tool allows clinicians to focus on patients during appointments and create a more complete record of the visit, Epic said. Providers are required to review note drafts and suggested orders before they’re placed, Miller said.
+Additionally, when Art is used, Epic and its customers monitor metrics like the number of changes made to drafts, as part of guardrails to prevent
+AI hallucinations or errors
+.
+“As is the case with all Epic AI, we’ve tested and validated AI Charting extensively before general release. For AI Charting specifically, this process included a lot of time spent side-by-side with the clinicians who pioneered its use,” Miller said. “This level of immersion was key to making sure Art performs well and is truly helpful to clinicians and patients.”
+Epic plans to continue to use provider feedback to update the tool. For example, the company is looking to release diagnosis-aware notes in March that connect assessments and plans to specific diagnoses, Miller said.
+Eventually, Art should be able to show relevant information to clinicians without requiring them to search for it, like automatically pulling up a patient’s blood pressure trends when discussing the condition.
+Epic says more customers are adopting its AI offerings. A feature in Art that creates summaries of patients’ charts to help providers prepare for visits is used more than 16 million times each month, a nearly threefold increase from November, Epic said.
+The company also offers an AI-backed operations product called Penny, used by more than 200 healthcare organizations to help automate billing and coding, and patient-facing tool Emmie, which helps users schedule appointments, understand bills and make payments.
+Recommended Reading
+Top healthcare AI trends in 2026
+By
+Emily Olsen
+•
+Jan. 14, 2026
+EHR vendors turn to artificial intelligence to modernize health records
+By
+Rebecca Pifer Parduhn
+•
+March 6, 2025
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Filed Under:
+Health IT
+Healthcare Dive news delivered to your inbox
+Get the free daily newsletter read by industry experts
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Payer Weekly
+Every Wednesday
+Select Newsletter:
+IT Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Editors' picks
+Kevin Dietsch/Getty Images via Getty Images
+Tracker
+The Trump administration is overhauling healthcare policy. Follow the changes here.
+The FDA said it’s sending letters to drugmakers demanding they take down or modify ads that don't comply with federal guidelines, out of concern consumers aren’t seeing a “fair balance” of risks and benefits in drug ads.
+By Healthcare Dive staff •
+Updated Sept. 10, 2025
+Anna Moneymaker via Getty Images
+Stopping a ‘moral obscenity’: Senate Judiciary Committee expresses support for PBM reform
+Sen. Chuck Grassley, R-Iowa, suggested Congress could once again move to overhaul PBMs’ controversial business practices after legislators pass President Donald Trump’s conservative megabill this summer.
+By Rebecca Pifer Parduhn •
+May 14, 2025
+Get the free newsletter
+Subscribe to Healthcare Dive for top news, trends & analysis
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Payer Weekly
+Every Wednesday
+Select Newsletter:
+IT Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Take your
+knowledge further with
+Sign up for the free
+newsletter.
+Interested? Explore more of what
+has to offer.
+One-click newsletter signup
+You're all set
+Thanks for signing up!
+Please keep an eye out for a confirmation email from
+[email protected]
+To ensure we make it into your inbox regularly,
+add us to your allow list, mark us as a safe sender, or add us to your address book.
+Check out more from
+Most Popular
+Oracle’s Ellison in the hot seat as lawmakers scrutinize VA EHR project
+Half of state Medicaid programs expect budget deficits in 2027: KFF
+Physician shortage to reach 208K by 2039, with rural areas hit hardest
+Senate releases year-end health package
+Library resources
+Webinar - on demand
+Missed Calls, Missed Revenue: 5 Breakdowns Healthcare Leaders Admit To
+Custom content for
+GoTo
+Webinar - on demand
+Beyond pay-and-chase: How agentic AI prevents improper payments at scale
+Custom content for
+EXL
+Webinar - on demand
+Building Infrastructure Observability to Support Resilient Connected Care
+Custom content for
+Entuity Software
+View all
+Company Announcements
+View all
+|
+Post a press release
+What We're Reading
+The Hill
+House GOP seeks fast-track vote on health reforms next week
+STAT
+As health care costs soar, one CEO’s pay hit $514 million
+KFF Health News
+In a Post-Election Haze, MAHA’s Path Snarled by Varying Priorities and Identities
+View all
+Events
+View all
+|
+Promote an event
+Industry Intel
+Leveraging Competitor Rate Data for Success
+Webinar - on demand
+•
+Provided by Zelis
+HEALTH LEADER Q+A: Using AI to boost back-office automation 300%
+Webinar - on demand
+•
+Provided by Waystar
+From AI Models to Agentic Workflows: Building Healthcare AI with Local Compute
+Webinar - on demand
+•
+Provided by HP
+Healthcare Dive news delivered to your inbox
+Get the free daily newsletter read by industry experts
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Payer Weekly
+Every Wednesday
+Select Newsletter:
+IT Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Company Announcements
+View all
+|
+Post a press release
+TaeWoong Medical USA Awarded LAMS Contract by Advantus Health Partners, Expanding Access to It…
+From TaeWoong Medical USA
+December 06, 2026
+Execution Is the Strategy: R. Scott Poston Offers Leaders a Practical Path from Plan to Perfor…
+From The Pioneer Publishers
+December 02, 2026
+Availity Names Tim Tompkins Chief Information Security Officer
+From Availity
+December 02, 2026
+93% of Surveyed Healthcare Providers Deploy AI, Yet 31% Don't Measure Value — ScienceSoft
+From ScienceSoft
+November 26, 2026
+Editors' picks
+Kevin Dietsch/Getty Images via Getty Images
+Tracker
+The Trump administration is overhauling healthcare policy. Follow the changes here.
+The FDA said it’s sending letters to drugmakers demanding they take down or modify ads that don't comply with federal guidelines, out of concern consumers aren’t seeing a “fair balance” of risks and benefits in drug ads.
+By Healthcare Dive staff •
+Updated Sept. 10, 2025
+Anna Moneymaker via Getty Images
+Stopping a ‘moral obscenity’: Senate Judiciary Committee expresses support for PBM reform
+Sen. Chuck Grassley, R-Iowa, suggested Congress could once again move to overhaul PBMs’ controversial business practices after legislators pass President Donald Trump’s conservative megabill this summer.
+By Rebecca Pifer Parduhn •
+May 14, 2025
+Latest in Health IT
+Oracle’s Ellison in the hot seat as lawmakers scrutinize VA EHR project
+By Jill Hughes
+Labcorp partners with OpenAI to integrate test results into ChatGPT
+By Nick Paul Taylor
+Cotiviti rebrands to Structure Health, targets waste in healthcare
+By Jill Hughes
+Majority of prior authorizations sent, approved electronically: AHIP
+By Anuja Vaidya
+Explore
+About
+Editorial Team
+Contact Us
+Newsletter
+Purchase Licensing Rights
+Press Releases
+What We're Reading
+Reach our audience
+Advertising
+Post a press release
+Submit an opinion piece
+Promote an event
+Related Publications
+BioPharma Dive
+MedTech Dive
+Xtelligent Healthcare Payers
+Xtelligent Health IT
+This website is owned and operated by
+Informa TechTarget
+,
+a global network that informs, influences and connects the world's technology buyers and sellers.
+© 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+Privacy policy
+|
+Terms of use
+|
+Take down policy
+|
+Cookie Preferences / Do Not Sell
+Search
+Searching our publications…
+Home
+Topics
+Hospitals
+Payer
+Health IT
+Government
+Finances
+Medical Groups
+Telehealth
+Deep Dive
+Opinion
+Library
+Events
+Press Releases
+Get Healthcare Dive in your inbox
+The free newsletter covering the top industry headlines
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Payer Weekly
+Every Wednesday
+Select Newsletter:
+IT Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.

@@ -1,0 +1,173 @@
+URL: https://www.iatrox.com/blog/alternative-openevidence-medici-italiani-ssm-ecm
+Scaricata: 2026-12-14 13:59 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Alternative a OpenEvidence per medici italiani: fonti AIFA, studio SSM e CPD
+skip to main content
+brainstorm
+ask
+iatroX
+medicines
+q-banks
+simulations
+beta
+daily games
+cpd
+academy
+academy
+journal
+Learning paths
+IMG Hub
+UKMLA
+USMLE
+MCCQE1
+Study & Exams
+Toolkits
+UK / NICE
+US · CA · AU
+Medicines
+Tools
+Journal
+More
+iatroX
+Journal
+/
+CPD
+Alternative a OpenEvidence per medici italiani: fonti AIFA, studio SSM e CPD
+Editorial policy
+|
+30 ottobre 2026
+|
+7
+min read
+Share
+Per scegliere un’alternativa a OpenEvidence in Italia conviene partire da una domanda concreta: stai cercando un documento su un medicinale, preparando il Concorso SSM oppure approfondendo un dubbio nato durante il lavoro? Le tre attività possono partire dallo stesso argomento, ma richiedono fonti e risultati diversi.
+Questa guida è pubblicata da iatroX. Presentiamo iatroX per primo perché collega lo studio con quesiti, la discussione del ragionamento e la documentazione dell’apprendimento. Le altre piattaforme sono selezionate per esigenze specifiche: la posizione nell’articolo non rappresenta una graduatoria indipendente di accuratezza. Informazioni verificate il 30 ottobre 2026.
+1. iatroX: dal quesito SSM al ragionamento che vuoi consolidare
+Il
+catalogo iatroX
+comprende il Concorso SSM, con quesiti in italiano, oltre a percorsi di altri Paesi. Per la preparazione italiana il punto di partenza è scegliere quel contesto, quindi lavorare su un argomento preciso: per esempio, la distinzione fra due diagnosi plausibili oppure il significato di un dato che cambia la risposta.
+Dopo aver tentato il quesito, il
+Tutor
+mantiene il contesto della domanda e aiuta a esaminare il ragionamento. Un uso produttivo consiste nello spiegare prima perché un’opzione sembrava convincente, poi individuare la caratteristica che distingue la risposta migliore. In questo modo l’errore diventa un obiettivo per il ripasso successivo.
+La funzione
+CPD di iatroX
+permette di collegare una sessione mirata, la revisione e una riflessione personale a un documento esportabile. Il profilo professionale e la libreria di contenuti supportata vengono scelti separatamente. Questa selezione rende esplicito quale contesto stai studiando, anche quando lavori in Italia e prepari una qualifica internazionale.
+Per iniziare, scegli un solo problema ricorrente. «Riconoscere il dato che distingue due cause di anemia» orienta una sessione molto meglio di «ripassare ematologia». Conserva la domanda di apprendimento e una frase che spieghi come è cambiato il tuo ragionamento.
+Prima dell’account: cosa prevedono i termini di OpenEvidence
+I
+termini ufficiali di OpenEvidence
+, aggiornati il 17 settembre 2026, dichiarano il servizio non disponibile nell’Unione europea, nel Regno Unito e nello Spazio economico europeo e ne vietano l’accesso o l’utilizzo da queste regioni. Si tratta della restrizione contrattuale del fornitore: descriverla come un divieto imposto dalla legge italiana sarebbe inesatto.
+Per le alternative, verifica il prodotto effettivamente offerto in Italia e il tipo di account. Una biblioteca già disponibile in ospedale può avere condizioni diverse dal relativo assistente AI.
+2. Mediately: una scelta da esaminare per i medicinali italiani
+L’edizione italiana di
+Mediately
+indica fra le proprie fonti AIFA, EMA e Secure Farma DB. Presenta inoltre una modalità AI basata sui documenti locali delle caratteristiche del prodotto. È quindi un’opzione pertinente quando la necessità principale è consultare informazioni sui medicinali nel contesto italiano.
+Durante una prova, parti dal principio attivo e dalla formulazione. Apri il documento collegato e controlla che corrisponda al prodotto cercato. Questa verifica è particolarmente utile quando conosci un marchio estero e vuoi orientarti fra denominazioni e documenti italiani.
+3. ClinicalKey AI: seguire il passaggio della fonte citata
+Elsevier
+include l’Italia nell’elenco dei Paesi con disponibilità individuale di ClinicalKey AI e descrive risposte collegate a passaggi precisi dei propri contenuti e di quelli dei partner.
+Valutalo con una domanda bibliografica ben delimitata. Apri il passaggio citato e chiediti se sostiene la conclusione proposta oppure offre un inquadramento generale. Se ti serve una raccomandazione nazionale, prosegui poi sulla fonte italiana pertinente. Sono passaggi complementari, soprattutto quando studi un tema attraverso letteratura internazionale e documenti nazionali.
+4. AMBOSS AI Mode Learning: conversazione in italiano, risorse da verificare
+Le
+FAQ ufficiali di AMBOSS AI Mode Learning
+distinguono la conversazione multilingue dalle risorse recuperate, attualmente in inglese. L’esperienza collega spiegazioni, materiali didattici e quesiti AMBOSS.
+Può interessare chi studia anche in inglese. Nella valutazione, controlla separatamente la chiarezza della spiegazione italiana e l’utilità del materiale originale per il tuo programma. Per lo SSM, confronta sempre la struttura delle esercitazioni con l’obiettivo di preparazione scelto: parlare italiano e allenare un particolare concorso sono caratteristiche diverse.
+AIFA e SNLG: assegna a ogni fonte il suo compito
+AIFA
+spiega il ruolo del riassunto delle caratteristiche del prodotto e del foglio illustrativo e indirizza alla consultazione dei medicinali autorizzati. Per un dubbio sulle informazioni approvate di un prodotto, questo è il tipo di documento da identificare.
+Il
+Sistema nazionale linee guida dell’ISS
+risponde a un’altra esigenza di consultazione. La sua
+pagina di consultazione
+distingue documenti conclusi, in valutazione e in progress. Lo stato è parte dell’informazione: il titolo di un progetto in sviluppo non equivale al testo di una linea guida conclusa.
+Una buona abitudine consiste nel formulare la richiesta con il nome della fonte attesa: «Aiutami a individuare l’RCP italiano pertinente» oppure «Quale documento SNLG tratta questo argomento e in quale stato si trova?». Poi apri l’originale. Ottieni così una ricerca verificabile, invece di una risposta ampia in cui articoli, schede e raccomandazioni sembrano equivalenti.
+Tre esercizi diversi, senza confondere gli obiettivi
+Per lo SSM: ricostruisci il distrattore.
+Scegli un quesito già tentato e scrivi due frasi: perché la risposta corretta è preferibile e quale dato rende attraente l’opzione che avevi scelto. Chiedi poi al Tutor di concentrarsi sulla seconda frase. Se il problema era aver usato una caratteristica condivisa da due condizioni, il nuovo obiettivo è trovare il discriminante, non memorizzare un altro elenco di sintomi. Alla sessione successiva, prova un quesito pertinente prima di rileggere la spiegazione.
+Per la consultazione dei medicinali: ricostruisci il documento.
+Prendi un argomento didattico e annota principio attivo, formulazione, Paese e tipo di informazione cercata. Individua il documento AIFA pertinente e la sezione utile. Riassumi in una frase ciò che hai trovato, mantenendo distinto il testo del prodotto dall’eventuale raccomandazione clinica. L’esercizio allena l’identificazione della fonte; non richiede di trasformare una chat in una prescrizione.
+Per l’apprendimento professionale: ricostruisci il cambiamento.
+Parti da un dubbio generale incontrato nel tuo lavoro, senza riportare dati di pazienti. Scrivi cosa volevi chiarire, quali documenti hai consultato e quale distinzione sai spiegare meglio. Aggiungi un’azione concreta, come rivedere una procedura con il gruppo o programmare un nuovo approfondimento. Il valore del documento sta nel collegamento fra bisogno iniziale, attività e risultato osservabile.
+Questi esercizi sono proposte editoriali. La stessa area clinica può generare tutti e tre, ma conviene mantenere separati il punteggio di un quesito, la verifica di una fonte e la riflessione professionale. Così sai cosa valutare quando provi una piattaforma.
+Documentare lo studio e orientarsi nell’ECM
+L’
+ECM
+è il sistema italiano di educazione continua in medicina. Il riconoscimento dei crediti dipende dall’attività e dalle regole applicabili: un documento di studio esportato da iatroX non attribuisce automaticamente crediti ECM. Per una specifica attività verifica il percorso previsto attraverso AGENAS e il provider; le
+FAQ ufficiali
+indicano inoltre Co.Ge.A.P.S. come riferimento per l’anagrafe dei crediti.
+Puoi comunque rendere il tuo apprendimento più utile e leggibile. Nella riflessione registra il dubbio iniziale, le fonti effettivamente aperte, ciò che hai imparato e il passo successivo. Scrivi con parole tue: una breve spiegazione precisa consente di riprendere l’argomento dopo settimane, confrontarlo con un aggiornamento e discuterlo con un collega.
+Scegli una combinazione sostenibile
+Prima di acquistare un altro abbonamento, chiedi alla biblioteca universitaria o ospedaliera quali risorse comprende già il tuo accesso. Prova ogni candidato con due attività che svolgi davvero: una ricerca documentale e una sessione di studio. Annota quanto facilmente raggiungi la fonte giusta e se riesci a recuperare il ragionamento il giorno dopo.
+Per lo SSM, dai priorità a quesiti pertinenti e revisione degli errori. Per i medicinali, alla corrispondenza fra Paese, prodotto e documento. Per l’approfondimento professionale, alla qualità delle fonti e alla possibilità di spiegare il cambiamento che ne deriva. Questa distinzione aiuta a scegliere una combinazione che userai regolarmente, anche quando due piattaforme descrivono entrambe la propria funzione come «AI clinica».
+Domande frequenti
+OpenEvidence è disponibile per l’utilizzo dall’Italia?
+I termini attuali escludono l’Unione europea e vietano l’accesso o l’utilizzo da queste regioni. Consulta i
+termini ufficiali
+per verificare eventuali aggiornamenti prima di progettare un flusso di lavoro sul servizio.
+Come uso iatroX per preparare il Concorso SSM?
+Seleziona il percorso SSM nel catalogo, tenta un quesito e rivedi il motivo della tua scelta con Tutor. Trasforma l’errore in una distinzione precisa da recuperare nella sessione successiva.
+Cosa conviene annotare dopo un approfondimento professionale?
+Il bisogno iniziale, i documenti consultati, la distinzione appresa e un’azione successiva. Conserva anche titolo e data delle fonti, così potrai confrontare il tuo ragionamento con gli aggiornamenti futuri.
+Allena la prossima decisione con iatroX
+Scegli il tuo percorso nel
+catalogo iatroX
+, affronta una sessione mirata e usa Tutor per consolidare la distinzione che vuoi ricordare.
+Turn this reading into evidence you can use
+Build a targeted session from this topic, learn through questions and Tutor, then review and finalise a draft reflection and suggested framework mapping. CPD is included in iatroX all-access.
+start this topic in CPD
+Continue learning
+Choose your exam
+start this topic in CPD
+ask a clinical question
+sign in to save your learning
+Continue in the Journal
+Clinical insight
+Dipendenze e oppioidi sintetici: la nuova priorità ECM e un metodo per studiarla
+Clinical insight
+SSM 2026: 15.221 contratti, 36 nuove scuole e il passaggio alla specializzazione
+Clinical insight
+Simulazione SSM, come calcolare il punteggio e gestire i 210 minuti
+More related articles
+Clinical AI
+Elsevier, OpenEvidence and ClinicalKey AI. What happened to the partnership?
+More from the Journal
+learn & practise
+exams
+international doctors
+free questions
+Socratic Tutor
+rounds
+stat
+clinical connections
+pearls
+academy
+journal
+tool guides
+clinical reference
+askiatroX
+knowledge centre
+medicines
+UK / NICE guidance
+international guidance
+calculators
+q&a library
+trust & support
+how it works
+methodology
+account & support
+frequently asked questions
+about us
+clinical safety consultancy
+legal
+privacy
+terms
+cookie settings
+mobile app
+iatroX AI Ltd
+· Registered in
+England and Wales
+· Company number
+16174510
+Registered office:
+3rd Floor, 86-90 Paul Street, London, England, United Kingdom, EC2A 4NE

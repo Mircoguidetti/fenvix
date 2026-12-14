@@ -1,0 +1,200 @@
+URL: https://www.agid.gov.it/en/node/402
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Linee guida su IA nella PA: al via la consultazione pubblica su sviluppo e procurement | Agid
+Skip to main content
+Header Link
+Presidenza del Consiglio dei Ministri
+Ita
+Eng
+Language Select
+Close
+Agency
+Areas of intervention​
+Areas of intervention​
+Go to section
+Areas of intervention​
+Digital Identity
+Artificial Intelligence
+Accessibility and usability
+Innovative procurement
+E-procurement
+Contract monitoring
+Open data
+Opinions
+Public Connectivity System
+Reuse and Open source
+Security
+Vigilance
+Document management and preservation
+Digital Transition Manager
+The Digital Ombudsman
+key figure
+Digital Transition Manager
+key figure
+The Digital Ombudsman
+Platforms and technologies​
+Guidelines
+Academy
+Communication
+Search site
+Agency
+Areas of intervention​
+Areas of intervention​
+Go to section
+Areas of intervention​
+Digital Identity
+Artificial Intelligence
+Accessibility and usability
+Innovative procurement
+E-procurement
+Contract monitoring
+Open data
+Opinions
+Public Connectivity System
+Reuse and Open source
+Security
+Vigilance
+Document management and preservation
+Digital Transition Manager
+The Digital Ombudsman
+key figure
+Digital Transition Manager
+key figure
+The Digital Ombudsman
+Platforms and technologies​
+Guidelines
+Academy
+Communication
+Search site
+Close
+Search site
+Search
+Search...
+Search
+Home
+/
+Linee guida su IA nella PA: al via la consultazione pubblica su sviluppo e procurement
+Tell us what you think
+Close
+We want to ensure that everyone can find all the information they need through simple and clear navigation. You can help us improve our site by answering these simple questions. Items marked with an asterisk are mandatory.
+1.
+Rate the site navigation.
+*
+The range is from 1 to 5: 1 indicates a low level of satisfaction, while 5 indicates a high level.
+Esprimi un voto da 1 a 5
+1
+2
+3
+4
+5
+2.
+How much do you agree or disagree with the statement "The content of the page is complete and easily accessible"?
+*
+Strongly agree
+Agree
+Moderately agree
+Disagree
+Strongly disagree
+3.
+Please indicate whether there were any navigation issues by selecting the corresponding item.
+*
+No, never
+Yes
+Type of anomaly
+Select the anomaly
+Technical problems
+Inadequate content
+Unintelligible language
+Difficulty finding information
+4.
+Please indicate your status:
+*
+A Public Administration
+A Citizen
+A Journalist and/or Press Officer
+An Enterprise
+Another
+By clicking on "Confirm and send", you confirm that you have read and understood the
+privacy policy
+.
+CONFIRM AND SEND
+Grazie per il tuo feedback
+ci sarà utile per continuare a migliorarci
+Linee guida su IA nella PA: al via la consultazione pubblica su sviluppo e procurement
+Fino all’11 aprile è possibile inviare commenti, suggerimenti e proposte di modifica o di integrazione sulle nuove linee guida.
+News
+• 03/12/2026
+Da oggi e fino all’11 aprile sono in consultazione pubblica le “
+Linee Guida per lo sviluppo di sistemi di Intelligenza Artificiale nella pubblica amministrazione
+” e le
+“
+Linee Guida per il procurement di IA nella Pubblica Amministrazione
+” adottate con la
+Determinazione
+n.43/2026
+.
+Previste dal Piano triennale per l’informatica nella Pubblica Amministrazione 2024-2026, le linee guida di AgID per l’acquisto e lo sviluppo di sistemi di IA nella pubblica amministrazione sono emanate seguendo l’iter previsto all’articolo 71 del Codice dell’Amministrazione Digitale (CAD).
+Attraverso la consultazione pubblica tutti gli interessati possono avanzare proposte di revisioni, modifiche e/o integrazioni al fine di migliorare il testo delle linee guida sia in termini prettamente editoriali, che, soprattutto, tecnici e di contenuto, in modo da garantire una loro più efficace implementazione da parte dei destinatari.
+I contenuti
+Le Linee Guida per lo sviluppo dei sistemi di IA nella Pubblica Amministrazione sono uno strumento strategico per progettare nuovi sistemi basati sull’intelligenza artificiale. Collegano i principi delle Linee Guida sull’adozione con il quadro metodologico e operativo del procurement, garantendo coerenza e continuità lungo tutto il ciclo di vita dei sistemi di IA nelle PA.
+Introducono elementi innovativi, tra cui: i livelli tecnologici dello
+stack
+IA, i livelli di autonomia dei sistemi, un’architettura logica di riferimento e l’uso delle
+personas
+nella PA.
+Le Linee guida per il procurement di sistemi di IA nella Pubblica Amministrazione forniscono un quadro metodologico e operativo per supportare le amministrazioni nell’acquisizione, gestione e monitoraggio di soluzioni basate su intelligenza artificiale, caratterizzate da elevata complessità tecnica e rapida evoluzione.
+Il procurement diventa così una leva strategica per orientare l’uso dell’IA nella PA, collegando le scelte tecnologiche agli aspetti economici, organizzativi e contrattuali, per garantire sostenibilità degli investimenti, controllo pubblico e adattabilità nel tempo.
+Il documento introduce inoltre strumenti e criteri operativi per rafforzare la capacità delle amministrazioni di progettare e gestire gare complesse, individuando tre elementi chiave per guidare le decisioni di approvvigionamento.
+Come partecipare alla consultazione
+E' possibile partecipare alla consultazione sulle linee guida pubblicate fino all'11 aprile 2026 attraverso i commenti su Forum Italia:
+Consultazione Linee Guida Sviluppo
+Consultazione Linee Guida Procurement
+Feedback Banner
+Your opinion is important! Let us know if you found this page useful,
+leave your feedback
+.
+footer information
+CONTACTS
+CONTACTS
+Via Liszt 21 - 00144 Roma
+Phone:
++39 06852641
+Fiscal code: 97735020584
+Fiscal code: 97 73 50 20 58 4
+PEC:
+protocollo@pec.agid.gov.it
+email:
+direzione.generale@agid.gov.it
+LINK UTILI
+Amministrazione Trasparente
+FAQs
+Whistleblowing
+Feed RSS
+Colonna siti tematici footer
+Related websites
+Sistema Pubblico di Identità Digitale
+Nodo eIDAS italiano
+Catalogo servizi SDG (Single Digital Gateway)
+Indice nazionale dei domicili digitali
+Indice delle Pubbliche Amministrazioni
+Developers Italia
+Designers Italia
+Codice dell'Amministrazione Digitale
+Sito tematico Accessibilità digitale
+Monitoraggio Accessibilità
+Dati.gov.it: i dati aperti della PA
+Geodati.gov.it: il repertorio nazionale dei dati territoriali
+Appalti innovativi
+Fascicolo Sanitario Elettronico
+PEPPOL Authority Italia
+Form AgID
+Follow us
+Footer Link
+Accessibility statement
+Transparent administration
+Media Policy
+Legal notes
+Privacy Policy
+Sitemap

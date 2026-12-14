@@ -1,0 +1,230 @@
+URL: https://sacra.com/c/depot/
+Scaricata: 2026-12-14 13:34 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Depot analysis | Sacra
+Features
+Customers
+Docs
+Pricing
+Unlock
+Full Access
+Sign In
+Your Feed
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+About
+Features
+Customers
+Docs
+Pricing
+Community
+New Chat
+Your Feed
+Briefings
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+Community
+Home
+>
+Companies
+>
+Depot
+Depot
+Follow
+Save
+Cloud platform for building container images, running automated tests and hosting coding agents
+#devtools
+View PDF
+Embed PDF
+Details
+Headquarters
+Beaverton, United States
+CEO
+Kyle Galbraith
+Website
+depot.dev
+Milestones
+FOUNDING YEAR
+2022
+Listed In
+#devtools
+Depot
+Overview
+Metrics
+Reports
+Highlight
+Unhighlight
+Valuation & Funding
+Depot announced a $10M Series A in March 2026 from existing investors Felicis, Y Combinator and Pioneer Fund. The round brought its announced seed and Series A financing to $14.1M.
+Two weeks later, Depot released its own continuous integration system, expanding from accelerating individual jobs to scheduling and running a team's entire Linux build and test workflow.
+Kyle Galbraith and Jacob Gillespie started Depot after waiting as long as 45 minutes to package the same application for two types of processor at work. Their prototype ran their own builds five times faster. They developed it as a side project, launched publicly in July 2022 and joined Y Combinator in January 2023 after finding their first customers.
+Felicis led Depot's $4.1M seed round in August 2024, with participation from Y Combinator, Aviso Ventures, Tokyo Black and angel investors. By then, Depot had added machines that could run a customer's GitHub Actions jobs alongside its original Docker build service. Customers included PostHog, Wistia and Semgrep.
+Product
+Depot sells software engineering teams the machines and software that turn source code into a deployable application and test it before release. A developer can send Depot one slow step from an existing workflow, such as packaging a new version of a web service, or give it responsibility for running the sequence of checks after every code change.
+For a Docker build, the developer sends source files and a Dockerfile, the recipe for packaging an application with the tools and libraries it needs. Depot runs the recipe on machines with the processor the application will use, so a team shipping to both Intel-compatible and Arm servers can build both versions without simulating either chip. Depot can send the finished container image directly to the customer's registry, where the deployment system picks it up. A new machine can reuse the previous build's results, including libraries that haven't changed, even when a different developer starts the next build.
+A team using GitHub Actions can change the machine label on an existing job. GitHub still decides when to run the job, supplies its credentials and displays its results. Depot supplies the Linux, macOS or Windows machine that executes it. The team can try the change on one job and compare the results in GitHub.
+With Depot CI, Depot also schedules the jobs, starts Linux machines as they are needed and sends logs back to the developer. Teams can bring over compatible GitHub Actions workflow files or run a workflow from their terminal against changes they have yet to commit. Depot Code, its Git hosting service in public beta, can hold the repository itself or mirror it from GitHub. Depot Packages stores the team's private libraries alongside copies of the public dependencies its builds use.
+Depot also rents out isolated Linux machines, called sandboxes, through an API. A software company can give each of its coding agents a machine with the customer's code and test tools, save its files between sessions and discard the machine when the work ends. With Managed Agents, a team connects a provider such as Anthropic or OpenAI and Depot starts the machine when the provider requests one. With Review Agents, a team specifies what to check in a code change and gets a decision with findings tied to the relevant files.
+Business Model
+Depot sells monthly subscriptions with included computing time and storage, then charges for additional usage. The $20-per-month Developer plan covers one user. The $200-per-month Startup plan covers unlimited users and includes 5,000 container build minutes, 20,000 GitHub Actions runner minutes, 20,000 sandbox minutes and 250 GB of storage each month. Adding developers to the Startup plan raises spending only to the extent that their work consumes more resources or prompts a plan change.
+Each type of work draws against a different allowance. Beyond the allowance, a default 16-vCPU container builder costs $0.04 per minute and a base two-vCPU Linux GitHub Actions runner costs $0.006 per minute. Depot CI, direct sandbox sessions, Managed Agents and Review Agents share the sandbox allowance. Additional sandbox capacity costs $0.00005 per virtual CPU per second, so doubling the number of CPUs doubles the rate while the machine is running.
+The distinction matters for AI workloads. A team bringing an OpenAI or Anthropic agent pays its provider for the model and pays Depot for the machine that checks out files and runs commands.
+For Depot's own Review Agents, Depot bills model tokens separately at Amazon Bedrock's on-demand rates with no markup.
+Storage for cached files, container images and packages costs $0.20 per GB per month above the pooled allowance.
+Enterprise customers can negotiate volumes, purchase through AWS Marketplace and run dedicated infrastructure in their own AWS account. For its hosted CI and sandboxes, Depot runs multiple small virtual machines on AWS bare-metal servers and stores their disk data on dedicated storage machines and in Amazon S3. Reusing a downloaded dependency can cut the customer's billable time.
+Depot's return on the faster build depends in part on whether it can put the freed capacity to work on another paying job.
+Competition
+Depot competes with GitHub for the machines that run automated tests, Blacksmith for teams seeking faster GitHub Actions and Docker for the machinery that packages applications.
+An engineering manager can route the same job to two providers and compare the time to a result, the charge for that job and the work required to maintain the integration.
+GitHub Actions
+GitHub has the repository, pull request, workflow file and billing relationship before an outside compute provider gets involved. Standard hosted runners are free for public repositories, and private accounts get an included allowance. A team with light usage may be able to run all its tests on GitHub at no incremental cost.
+Both vendors list $0.006 per minute for a base two-core x86 Linux runner above included usage. GitHub rounds each job up to a whole minute, while Depot tracks runner time by the second, which matters for a team with thousands of short jobs. Customers can also use Depot's scheduler to bypass a GitHub Actions queue, though a workflow that still fetches code or other assets from GitHub continues to depend on those services.
+Blacksmith
+Blacksmith offers the same low-friction starting point as Depot's runners. A team changes the runner label on an existing GitHub Actions job and leaves the remainder of its workflow with GitHub. Blacksmith runs jobs on bare-metal hardware and keeps Docker layers and other cached files near the machines that need them.
+A team choosing between the two can measure its own wait times on both services, including repeat runs that reuse cached files.
+Depot has a second sale to make if the bottleneck turns out to be GitHub's scheduler, since its own CI can take over that part of the workflow.
+That capability carries less weight with a buyer who wants GitHub to keep managing every job.
+Docker Build Cloud
+Docker sells a hosted builder through the same subscription engineering teams use for Docker Desktop.
+It offers native Intel-compatible and Arm builds and a cache shared across a team, two of the main reasons to buy Depot's original product.
+Existing Docker customers can use included build minutes and keep issuing the Docker build command they already know.
+For a group whose only bottleneck is assembling container images, Docker can win without a second vendor evaluation. Depot can address work on either side of that step, including running tests and serving cached dependencies. A platform team that owns the whole release pipeline has more reason to buy those capabilities together than a developer who only occasionally builds an image.
+TAM Expansion
+Depot originally sold faster builds to engineers shipping their own software. The same machines and storage can also serve software platforms that build on behalf of their customers, developers building commercial AI agents, and teams responsible for distributing approved software packages.
+Embedded build infrastructure
+A hosting service that accepts uploads from customers must turn their code into something it can deploy.
+Hathora, a game-server hosting platform, integrated Depot behind its own API
+so a game studio could upload code and a Dockerfile without installing Docker or publishing an image itself. Hathora's CTO said the integration handled hundreds of customer builds per day.
+Winning another hosting platform would give Depot access to builds from that platform's customers through a single integration.
+Entire, a source-code host, opened a similar route into the CI market by launching with Depot as a suggested provider. A platform has reason to outsource this work when Depot can return results and failure logs reliably enough for the platform to put them in front of its own users.
+Compute for commercial AI agents
+A software company selling an agent that modifies a customer's code needs an isolated machine for each session, sometimes long before anyone opens a pull request. Depot's sandbox API lets the company create that machine, run a command, keep files for a future session and shut it down from its own application.
+This gives Depot access to the cost of serving the software company's end users as well as the cost of testing its internal code.
+Depot already knows how to make dependencies and test tools available quickly on a fresh machine. That matters to an agent provider whose own customer waits while the machine starts and the agent works.
+If providers use Depot as their execution environment, each additional active session can generate compute charges for Depot while the provider retains the customer and model relationship.
+Software package management
+Platform engineers and security teams need a way to distribute private libraries and govern which public dependencies developers can install. Depot Packages, released in December 2026, gives those teams a registry for private packages and a local copy of public packages from sources including npm and PyPI. Administrators can block packages or versions that fail their security policy, while developers continue using familiar install commands.
+Depot can win part of a company's software distribution budget if teams start routing package installs from developer laptops and other build systems through its registry.
+That reaches beyond the dependencies consumed on Depot's own builders. All plans include the product, so the direct opportunity is incremental storage and larger contracts where the customer's repository and policy requirements justify them.
+Risks
+Bundled infrastructure:
+GitHub includes compute in its account plans and Docker includes build minutes with its paid subscriptions.
+A customer whose jobs fit inside either allowance has to value the engineering time saved enough to take on an additional bill.
+Idle compute capacity:
+Depot sells CI and sandbox compute by the second but must make physical server and storage capacity available for simultaneous jobs. Shorter runs can free up machines quickly, yet idle capacity between bursts can erode the gross profit on the minutes Depot sells.
+Agent economics:
+Customers can run third-party agents on Depot, but the model provider owns the agent relationship and can change its support for outside compute. Depot's own Review Agents pass model charges through at cost, so an increase in tokens consumed per review can raise the customer's bill without adding a corresponding markup for Depot.
+DISCLAIMERS
+This report is for information purposes only and is not to be used or considered as an offer or the solicitation of an offer to sell or to buy or subscribe for securities or other financial instruments.  Nothing in this report constitutes investment, legal, accounting or tax advice or a representation that any investment or strategy is suitable or appropriate to your individual circumstances or otherwise constitutes a personal trade recommendation to you.
+This research report has been prepared solely by Sacra and should not be considered a product of any person or entity that makes such report available, if any.
+Information and opinions presented in the sections of the report were obtained or derived from sources Sacra believes are reliable, but Sacra makes no representation as to their accuracy or completeness.  Past performance should not be taken as an indication or guarantee of future performance, and no representation or warranty, express or implied, is made regarding future performance.  Information, opinions and estimates contained in this report reflect a determination at its original date of publication by Sacra and are subject to change without notice.
+Sacra accepts no liability for loss arising from the use of the material presented in this report, except that this exclusion of liability does not apply to the extent that liability arises under specific statutes or regulations applicable to Sacra.  Sacra may have issued, and may in the future issue, other reports that are inconsistent with, and reach different conclusions from, the information presented in this report.  Those reports reflect different assumptions, views and analytical methods of the analysts who prepared them and Sacra is under no obligation to ensure that such other reports are brought to the attention of any recipient of this report.
+All rights reserved.  All material presented in this report, unless specifically indicated otherwise is under copyright to Sacra.  Sacra reserves any and all intellectual property rights in the report.   All trademarks, service marks and logos used in this report are trademarks or service marks or registered trademarks or service marks of Sacra.  Any modification, copying, displaying, distributing, transmitting, publishing, licensing, creating derivative works from, or selling any report is strictly prohibited.  None of the material, nor its content, nor any copy of it, may be altered in any way, transmitted to, copied or distributed to any other party, without the prior express written permission of Sacra.  Any unauthorized duplication, redistribution or disclosure of this report will result in prosecution.
+Create a free account, or log in.
+Gain access to limited free reports, models, datasets, interviews and memos.
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Free article limit reached.
+Upgrade your account to get unlimited access to all reports, interviews, and community features.
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Upgrade your account to get unlimited access to all reports, interviews, and community features
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Sign up or log in to your Standard account to get unlimited access to all reports, interviews, and community features
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Drop files to attach
+Add files
+Skills
+›
+View PDF
+Embed PDF
+Details
+Headquarters
+Beaverton, United States
+CEO
+Kyle Galbraith
+Website
+depot.dev
+Milestones
+FOUNDING YEAR
+2022
+Listed In
+#devtools
+Outline
+Valuation & Funding
+Product
+Business Model
+Competition
+TAM Expansion
+Risks
+Embed Document PDF
+Embed code is missing!
+Embed options
+Height
+Width
+By embedding Sacra content on your site, you are agreeing to
+Sacra Terms of Service
+Copy
+The private markets research you need to be a better investor.
+Privacy Policy
+|
+Terms of Service
+Sacra 2025 © All Rights Reserved
+Home
+Features
+Customers
+Pricing
+About
+Sign Up
+Login
+Support
+Companies
+Categories
+Reports
+Q&A
+Search
+Docs
+Integrations
+Join the Sacra community and get private markets research and data straight to your inbox.
+Join

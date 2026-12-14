@@ -1,0 +1,6 @@
+URL: https://techzine.eu/news/infrastructure/130027/broadcom-raises-minimum-requirement-for-vmware-licenses-from-16-to-72-cores
+Scaricata: 2026-12-14 13:26 UTC
+HTTP: 403 text/html 
+---
+Error 403 Forbidden
+403 Forbidden

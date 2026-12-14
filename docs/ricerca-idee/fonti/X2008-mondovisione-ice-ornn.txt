@@ -1,0 +1,61 @@
+URL: https://www.mondovisione.com/media-and-resources/news/ice-and-ornn-to-launch-gpu-compute-futures-contracts-offers-new-price-discover-2026519/
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+ICE And Ornn To Launch GPU Compute Futures Contracts - Offers New Price Discovery And Hedging Tools For The Global Compute Market
+Skip to main Content
+Mondo Visione Worldwide Financial Markets Intelligence
+Advertise with us
+Online Exchange Handbook
+search
+Login
+Subscribe
+Home
+Exchanges
+Exchange Directory
+FTSE Mondo Visione Exchanges Index
+Index News
+News
+Publications
+Acronyms
+Glossary
+White Papers
+Regulators/Associations
+close
+Track all markets on TradingView
+FTSE Mondo Visione Exchanges Index:
+News
+ICE And Ornn To Launch GPU Compute Futures Contracts - Offers New Price Discovery And Hedging Tools For The Global Compute Market
+Date
+19/05/2026
+Intercontinental Exchange, Inc. (NYSE: ICE), one of the world’s leading providers of financial market technology and data powering global capital markets, and Ornn, a market leading compute company building financial markets for AI, today announced plans to launch a suite of GPU compute futures contracts based on Ornn’s Compute Price Index (OCPI), which tracks live-traded spot prices for GPU compute across major hardware types.
+“As AI has rapidly moved from research labs and academic campuses to becoming one of the most important drivers for the global economy, the market for compute has evolved just as quickly and is in desperate need of a globally accepted pricing mechanism and risk management tool,” said Trabue Bland, SVP of Futures Markets at ICE. “Ornn’s index, which is bringing greater transparency into the volatile cost of GPUs, is a natural fit for futures markets and we’re excited to offer a new tool for price discovery and risk management.”
+The new futures contracts will be U.S. dollar denominated and cash-settled.
+“As one of the largest GPU marketplaces serving AI developers and enterprises globally, we’ve seen firsthand how volatile and fragmented the compute market has become,” said Jasper Zhang, Co-Founder and CEO of Hyperbolic Labs. “The GPU market today increasingly resembles a global commodity market more than a traditional cloud market, yet the financial infrastructure around it is still in its early stages. Reliable benchmark pricing and hedging tools are becoming essential for both neocloud providers and AI labs managing large-scale compute exposure. We see Ornn’s index as an important foundation for bringing greater transparency, liquidity, and efficiency to the compute economy.”
+OCPI is the first compute index to be built only from printed transactions, and will serve as the reference rate for cleared GPU compute derivatives. Contracts may reference the OCPI series covering H100, H200, B200, RTX 5090, and additional GPU types as the market develops.
+“Compute has grown into a trillion-dollar market, yet it still lacks the pricing and risk-transfer infrastructure that every other major commodity relies on,” said Kush Bavaria, Co-Founder and CEO of Ornn. “Ornn puts a foundational piece of that infrastructure into place. Listing futures on ICE puts the risk-transfer layer in front of the institutional buyers and operators who need it most.”
+The contracts will be launched subject to regulatory approval.
+To learn more about ICE’s global markets, please visit
+www.ice.com/about/exchanges-clearing
+.
+To learn more about Ornn, please visit
+www.ornn.com
+.
+Back to List
+About Us
+Online Exchange Handbook
+Subscribe To News Alerts
+Advertise With Us
+News Centre
+FTSE Mondo Visione Exchanges Index
+Index News
+Exchange Directory
+Resources
+Contact Us
+RSS Feed
+Twitter
+Terms
+Privacy
+Disclaimer
+Cookies
+© Mondo Visione 2026

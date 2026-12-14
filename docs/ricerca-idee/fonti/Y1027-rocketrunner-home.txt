@@ -1,0 +1,133 @@
+URL: https://rocketrunner.io/
+Scaricata: 2026-12-14 14:12 UTC
+HTTP: 200 text/html 
+---
+Dedicated GitLab CI/CD Runners, Hosted for You | RocketRunner
+Products
+Dedicated GitLab CI/CD Runners
+Your own isolated machine. No queue, warm cache.
+GitLab Runners for Self-Hosted Instances
+Your own GitLab ships with none. We register one against it.
+Pricing
+FAQs
+Blog
+Start free trial
+Get started
+Private by default
+Fast, low-cost dedicated GitLab runners
+Your own private VM from just $0.020/hr, on GitLab.com or your own self-hosted instance. No queue, no setup, no server to patch.
+48-hour free trial.
+Card required. No charge until your trial ends.
+Start free trial
+See it in action
+// companies already running on RocketRunner
+Two starting points
+A self-managed GitLab ships with no runners, so where you begin depends on which one you're on.
+// on gitlab.com
+You use GitLab.com
+Your runners are too slow
+Jobs queue behind everyone else's workload
+Every job starts with a cold cache
+400 CI minutes a month on the Free tier
+Start free trial
+How dedicated runners work
+// self-managed
+You run your own GitLab
+You have no runners at all
+Omnibus installs CI/CD and no runners
+Pipelines stay pending until you supply compute
+Then you own patching that machine forever
+Connect your instance
+How this works with your own GitLab
+// setup
+How it works
+One click, and your private runner is live in 3 to 4 minutes.
+No SSH, no config files
+Delete anytime. No contracts, no minimums.
+provision-runner
+~3-4 min total
+00:30
+Connect GitLab
+Sign in and pick the project or group your runner will serve.
+03:30
+Choose and provision
+Pick a size and region. Your private VM spins up and registers with GitLab automatically.
+live
+Put it to work
+Your pipelines run on it from the next job.
+Runners that just work
+// isolation
+Isolated VMs
+Your own dedicated machine. No other CI jobs sharing your runner. Every runner is a private VM, torn down the moment you delete it.
+·
+dedicated RAM and disk
+·
+destroyed on delete
+1 tenant per VM
+// latency
+No queue
+0s in queue
+// caching
+Persistent Docker cache
+warm cache every run
+// regions
+EU & US regions
+5 locations, EU + US
+// pricing
+Flat, capped price
+from $0.020/hr
+Simple pricing
+Billed by the minute, capped monthly. No surprises.
+CI/CD Runner
+// ci-cd
+from
+$0.020
+/hr
+per minute, capped monthly by size
+Start free trial
+Persistent Docker layer caches
+Cheaper than GitLab CI minutes
+EU & US regions
+// server sizes
+Small
+4 GB · 2 vCPU · 40 GB
+$0.020/hr
+≤ $14.58/mo
+Medium
+8 GB · 4 vCPU · 160 GB
+$0.074/hr
+≤ $53.08/mo
+Large
+16 GB · 8 vCPU · 320 GB
+$0.145/hr
+≤ $104.41/mo
+// faq
+Frequently asked questions
+Everything about runners, billing, and setup.
+Still stuck? Get in touch.
+Contact us
+Is my code safe?
+Yes. Your runner is your own private VM. It is single-tenant, never shared with other customers' jobs. When you delete the runner, the server is destroyed.
+Is there a free trial?
+How does billing work?
+Can I have multiple runners?
+What happens if my payment fails?
+Private CI, in 3 to 4 minutes
+One click to set up on your own private runner. Flat, capped pricing. 48-hour free trial.
+Start free trial
+Dedicated GitLab Runners, Billed by the Hour
+Terms & Conditions
+Privacy Policy
+Quick Links
+Features
+Pricing
+Frequently Asked Questions
+Features
+Isolated VMs
+Persistent Docker Cache
+Resources
+Dedicated GitLab Runners
+Blog
+Email:
+[email protected]
+2026 RocketRunner. All rights reserved.

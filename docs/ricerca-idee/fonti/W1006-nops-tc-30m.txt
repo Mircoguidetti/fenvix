@@ -1,0 +1,171 @@
+URL: https://techcrunch.com/2024/08/27/nops-lands-30m-to-optimize-aws-customers-cloud-spend
+Scaricata: 2026-12-14 13:24 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+nOps lands $30M to optimize AWS customers' cloud spend | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+Khanchit Khirisutchalual / Getty Images
+Startups
+nOps lands $30M to optimize AWS customers’ cloud spend
+Kyle Wiggers
+4:00 AM PDT · August 27, 2024
+Companies don’t necessarily have to produce breakthrough technology to gain market traction. Undercutting rivals on price can be enough to make a dent in a competitive sector. So can leaning on connections to land customers in need of a timely solution to a problem.
+A good example of the latter is
+nOps
+.
+Like
+countless
+other
+vendors
+, nOps sells software designed to “optimize” the budgets that businesses allocate to cloud products and services. But the firm has managed to expand faster — and bigger — than many of its rivals, perhaps in part because it serves AWS customers exclusively.
+The company claims that its customer base grew 450% over the past 18 months and that it’s helping clients manage more than $1.5 billion in AWS cloud spend. That’s evidently impressed investors; this month, nOps closed a $30 million Series A funding round led by PE firm Headlight Partners, which brought nOps’ total raised to $40.5 million.
+JT Giri, the founder and CEO of nOps, got his start in the cloud industry as a network engineer and DevOps consultant. In 2012, he decided to take those skills and co-found a consulting company, nClouds, focused on AWS solutions. In 2017, nOps launched as a spin-out from nClouds, and after Charles Thayne Capital acquired nClouds in 2022, Giri turned his attention to nOps full-time.
+“There’s a growing issue in the cloud space,” Giri told TechCrunch. “As companies tighten budgets ahead of fiscal 2025 planning, a solution providing a comprehensive, automated view of cloud costs is critical.”
+To Giri’s point, efficient cloud usage remains an aspiration, not a reality, for many companies, particularly as companies invest more in cloud-hosted AI projects. (Gartner
+projects
+that spending on cloud services will reach $675.4 billion in 2024, up from $561 billion in 2023.) In a 2024 Statista
+survey
+, 84% of organizations said that they found managing cloud spend to be a “significant” challenge thanks to blockers around governance, security and tech expertise.
+nOps tackles cloud optimization roadblocks from a few different angles. It generates dashboards and reports showing all of a company’s AWS spend, and it automatically handles tasks that could potentially deliver savings. That includes steps like resource scheduling and “rightsizing,” stopping idle instances and containers, and dynamically adjusting storage volumes.
+Giri said, “nOps uses AI and machine learning to analyze compute needs and automatically optimize for efficiency, reliability and cost. For most of its products, nOps has a unique and flexible pricing structure where it doesn’t get paid until the client saves money; nOps receives a percentage of the cost saved.”
+Giri wouldn’t say where nOps stands in terms of revenue, nor would he say exactly how many customers nOps has today. But he implied that the Series A positions the startup well for the coming months.
+So what’s next for nOps? Giri says that the plan is to grow headcount from 60 employees today to 80 by the end of the year, and to build new integrations with AWS products and open source cost optimization tools.
+“In our experience processing more than $1.5 billion in AWS cloud spend, 30% of cloud cost is waste and 20% leverages on-demand, the most expensive purchase type, leaving a massive opportunity for organizations to reduce their monthly cloud costs,” Giri said. “nOps offers insights, identifies inefficiencies and enables resource optimization through built-in automation or single-click changes.”
+Topics
+AWS
+,
+cloud
+,
+cloud optimization
+,
+cloud spend
+,
+Enterprise
+,
+finops
+,
+Funding
+,
+Fundraising
+,
+nops
+,
+Startups
+,
+Startups
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Kyle Wiggers
+AI Editor
+Kyle Wiggers was TechCrunch’s AI Editor until June 2025. His writing has appeared in VentureBeat and Digital Trends, as well as a range of gadget blogs including Android Police, Android Authority, Droid-Life, and XDA-Developers. He lives in Manhattan with his partner, a music therapist.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses
+Jagmeet Singh
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

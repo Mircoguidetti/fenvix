@@ -1,0 +1,139 @@
+URL: https://dealroom.co/news/151239-gaia-dynamics-raises-7m-seed-to-expand-ai-trade-compliance-platform
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Gaia Dynamics raises $7M seed to expand AI trade compliance platform | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Gaia Dynamics raises $7M seed to expand AI trade compliance …
+Fundraise
+Sep 16, 2026, 13:48 UTC
+Gaia Dynamics raises $7M seed to expand AI trade compliance platform
+What's the deal?
+Gaia Dynamics
+, an AI-powered trade compliance platform, has closed an oversubscribed $7 million seed round led by
+Corazon Capital
+.
+Lobby Capital
+joined, alongside existing backers
+Andrew Ng's AI Fund
+and
+Zenda Capital
+.
+What's the endgame?
+Palo Alto-based Gaia is expanding beyond compliance workflows into strategic trade intelligence, planning, and tariff optimization. Since launching in late 2024, it has built a platform that classifies products, calculates tariffs, audits customs entries, and manages compliance across 48 countries.
+The money will fund team growth and new AI capabilities for strategic trade planning, due before year-end.
+By the numbers:
+Gaia's annual recurring revenue grew eightfold over the past 12 months as it added close to 800 accounts, including Fortune 500 importers and exporters, customs brokerages, and law firms. The company says its platform runs at up to 200 times the capacity of manual workflows.
+Why now?
+Trade rules are growing more complex as regulations shift and customs authorities tighten enforcement, raising the cost of errors. "Global trade is changing too quickly for companies to manage it through disconnected systems, spreadsheets, and periodic reviews," said Emil Stefanutti, co-founder and chief executive officer of Gaia Dynamics.
+Those pressures have pushed global trade decisions higher up the agenda for chief financial officers, general counsels, and corporate boards.
+The signal:
+At $7 million, the round lands in the top 10% of all-time US seed rounds for enterprise software, based on 12,166 comparable deals. As tariffs reshape sourcing and margins, investors are backing tools that treat trade compliance as a strategic lever rather than a back-office task.
+Image credit: Gaia Dynamics
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+Key deal info
+Type
+Seed
+Amount
+$7M
+Gaia Dynamics
+Company
+Go deeper
+From SaaSpocalypse to SaaSapalooza: enterprise software VC on track for a record 2026
+Two stacked-bar charts of global VC funding into enterprise software, 2010 to 2026: all stages, then early-st…
+Vertical AI Market Map, April 2026
+This map showcases AI startups built specifically for industry verticals, from healthcare and legal to constr…
+Deal multiples
+→
+EV/revenue on comparable rounds, by sector, region and year.
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+30m ago
+Anthropic's $124M Series A lead turns critic over AI safety
+3h ago
+Hillhouse pulls in $2.5B first close, far below $7B cap
+9h ago
+Chart of the day: Revolut is 21% of Index Ventures’ $22.9B in estimated holdings
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

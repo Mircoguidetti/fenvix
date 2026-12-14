@@ -1,0 +1,313 @@
+URL: https://www.proxmox.com/en/proxmox-ve/comparison
+Scaricata: 2026-12-14 13:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Comparison - Proxmox VE vs vSphere, Hyper-V, Xen...
+Search
+Select your language
+English
+German
+Home
+Products
+Proxmox Virtual Environment
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Proxmox Backup Server
+Overview
+Features
+Get Started
+Requirements
+Pricing
+Proxmox Mail Gateway
+Overview
+Features
+Get Started
+Requirements
+Virtual Appliance
+Pricing
+Proxmox Datacenter Manager
+Overview
+Benefits
+Features
+Downloads
+Proxmox Virtual Environment
+ISO
+Documentation
+Agreements
+Proxmox Backup Server
+ISO
+Documentation
+Agreements
+Proxmox Mail Gateway
+ISO
+Documentation
+Agreements
+Proxmox Datacenter Manager
+ISO
+Documentation
+Services
+Support & Services
+Enterprise Support Services
+Online Support Services
+Customer Portal
+Community Forum
+Training
+Training
+Course Catalog
+Videos
+FAQ
+Partners
+Find a Partner
+Explore
+Reseller Partner
+Success Stories
+All Partners
+Not yet a Partner?
+Become a partner
+About
+About us
+Company
+Careers
+Events
+Success Stories
+Open Source
+Community
+Developers
+Bug and feature requests
+Source Code (Git)
+Company Details
+Press Releases
+Media Kit
+In the News
+Newsletter
+Contact us →
+Get Help
+Customer Portal
+Community Forum
+Support
+Contact Us
+Buy now
+Search
+Select your language
+English
+German
+Home
+Products
+Proxmox Virtual Environment
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Proxmox Backup Server
+Overview
+Features
+Get Started
+Requirements
+Pricing
+Proxmox Mail Gateway
+Overview
+Features
+Get Started
+Requirements
+Virtual Appliance
+Pricing
+Proxmox Datacenter Manager
+Overview
+Benefits
+Features
+Downloads
+Proxmox Virtual Environment
+ISO
+Documentation
+Agreements
+Proxmox Backup Server
+ISO
+Documentation
+Agreements
+Proxmox Mail Gateway
+ISO
+Documentation
+Agreements
+Proxmox Datacenter Manager
+ISO
+Documentation
+Services
+Support & Services
+Enterprise Support Services
+Online Support Services
+Customer Portal
+Community Forum
+Training
+Training
+Course Catalog
+Videos
+FAQ
+Partners
+Find a Partner
+Explore
+Reseller Partner
+Success Stories
+All Partners
+Not yet a Partner?
+Become a partner
+About
+About us
+Company
+Careers
+Events
+Success Stories
+Open Source
+Community
+Developers
+Bug and feature requests
+Source Code (Git)
+Company Details
+Press Releases
+Media Kit
+In the News
+Newsletter
+Contact us →
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Comparing Server Virtualization Software
+Many companies choose an open-source virtualization solution to simplify their IT infrastructure with server virtualization and consolidation. It helps them quickly reduce operating costs as well as maintenance and administration time. The open-source platform Proxmox VE comes with zero license cost, provides full access to all functionalities, and increases the flexibility, security, and reliability of your IT infrastructure.
+Comparing Proxmox VE to alternatives
+Proxmox VE is already the best choice for
+thousands of satisfied customers
+when it comes to choosing an alternative to VMware vSphere, Microsoft Hyper-V or Citrix XenServer. The following list will help you to compare Proxmox VE with alternatives in the server virtualization market:
+Overview
+Base OS:
+Debian GNU/Linux
+License:
+GNU Affero GPL, v3
+Full virtualization:
+KVM/QEMU
+OS-level virtualization:
+Linux Container (LXC)
+Architecture:
+x86_64
+Installation:
+Bare-metal ISO installer
+max. RAM and CPU per host:
+128 TiB [64 PiB] RAM, 8192 logical CPUs, 8 sockets
+Key Features
+100% software-based
+yes
+Clustering:
+yes, any node in Proxmox VE can manage the cluster (no master node)
+High Availability (HA):
+yes
+Storage:
+LVM, LVM-thin, iSCSI/kernel, iSCSI/libiscsi, Ceph/RBD, ZFS over iSCSI, ZFS (local), directory, NFS, CIFS, GlusterFS, Proxmox Backup Server
+Virtual networking:
+Bridged-Networking, Open vSwitch
+Guests:
+Linux, Windows, other operating systems are known to work
+Memory deduplication/sharing:
+yes, KSM
+Firewall:
+built-in, cluster-wide, IPv4 and IPv6
+Cloud-ready:
+yes
+Hyper-Converged Infrastructure (HCI):
+yes
+Management
+GUI:
+full-featured, web-based user interface
+CLI:
+yes
+API:
+yes (REST)
+Monitoring:
+yes (InfluxDB, Graphite), plugins for external monitoring solutions
+User Management:
+LDAP, AD, two-factor authentication for GUI
+Permission Management:
+yes, granular
+3rd party tools:
+yes
+VM Lifecycle
+Backup/Restore:
+yes, integrated (vzdump) & Proxmox Backup Server
+Live Restore:
+yes (virtual machines with Proxmox Backup Server)
+Migration:
+yes
+Live Migration:
+yes, interchangeable CPU *configure oldest CPU type
+Storage Live Migration:
+yes
+Snapshot:
+yes
+Template and Clone:
+yes
+Replication:
+yes
+Export / Import:
+yes
+Virtual CPU Overcommit:
+yes
+V2V:
+yes
+P2V:
+yes
+Support and Pricing
+Free software license:
+yes, AGPL,v3
+License cost:
+no
+Enterprise support:
+commercial, subscription-based
+Forum support:
+public community forum with free access
+Training courses:
+yes
+Mailing lists:
+yes, for discussion, support, feature requests
+Bugtracker:
+yes
+Code repository:
+public (Git)
+Self-learning paths:
+documentation, project page, videos, books, etc.
+I recommend Proxmox for those IT professionals who want to increase the availability of their servers, to reduce the administration complexity and also to make the most of their IT budget...
+Valentín Ortiz Ferretiz
+Read more >
+Products
+Proxmox Virtual Environment
+Proxmox Datacenter Manager
+Proxmox Backup Server
+Proxmox Mail Gateway
+Downloads
+Support
+Resources
+Community
+Developers
+Success Stories
+Press Room
+Videos
+Training
+Newsletter
+Email
+*
+I agree with the
+privacy policy
+*
+Subscribe
+About Proxmox
+Careers
+Contact Us
+Legal
+Sitemap
+Privacy Policy
+Copyright © 2004 - 2026 Proxmox Server Solutions GmbH. All rights reserved.

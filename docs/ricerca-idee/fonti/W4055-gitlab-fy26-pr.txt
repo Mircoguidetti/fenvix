@@ -1,0 +1,190 @@
+URL: https://about.gitlab.com/press/releases/2026-03-03-gitlab-reports-fourth-quarter-fiscal-year-2026-financial-results/
+Scaricata: 2026-12-14 13:36 UTC
+HTTP: 200 text/html 
+---
+GitLab Reports Fourth Quarter and Full Year Fiscal Year 2026 Financial Results; Board of Directors Authorizes $400 million for Share Repurchase Program
+Close
+To search repositories and projects, login to
+gitlab.com
+.
+Suggestions
+GitLab Duo Agent Platform
+Code Suggestions (AI)
+CI/CD
+GitLab on AWS
+GitLab on Google Cloud
+Why GitLab?
+Platform
+DevOps
+CI/CD
+Source Code Management
+Agile Delivery
+Artifact Management
+Security & Governance
+Application Security Testing
+Governance & Compliance
+Secrets Management
+Supply Chain Security
+Agentic AI & Context
+Duo Agent Platform
+Orbit Context Graph
+Visibility & Measurement
+Explore the Platform
+GitLab Orbit is generally available
+Higher agent accuracy, lower token cost
+Read the announcement
+Solutions
+Outcomes
+DevOps Modernization
+Security Modernization
+AI Modernization
+By size
+Enterprise
+Small Business
+Startups
+Industries
+Financial Services
+Public Sector
+Telecommunications
+Automotive
+Education
+Aerospace
+View all Solutions
+GitLab Security Standard
+Learn how to harden your software factory and let AI agents earn autonomy, without trading away security.
+Explore the standard
+Pricing
+Resources
+Discover
+Docs
+University
+Demo Series
+Demo Hub
+Services
+Well Architected
+Connect
+Blog
+Community
+Customers
+Partners
+Events
+View all resources
+What’s new in GitLab
+Stay updated with our latest features and improvements.
+Read the latest
+Company
+About
+Jobs
+Press
+Handbook
+Leadership
+Investor relations
+Trust Center
+AI Transparency Center
+Newsletter
+Contact us
+Talk to sales
+Support portal
+Customer portal
+Request a demo
+Get free trial
+Sign in
+Get free trial
+GitLab Orbit is generally available. Increase agent accuracy and lower token cost
+Read the announcement
+GitLab Reports Fourth Quarter and Full Year Fiscal Year 2026 Financial Results; Board of Directors Authorizes $400 million for Share Repurchase Program
+San Francisco (March 3, 2026) - All-Remote-GitLab Inc. (NASDAQ: GTLB), the intelligent orchestration platform for DevSecOps, today reported financial results for its fourth quarter fiscal year of 2026, ended January 31, 2026.
+“GitLab sits at the heart of how enterprises build and deliver software,” said Bill Staples, GitLab chief executive officer. “The launch of the GitLab Duo Agent Platform brings intelligent orchestration to the full software lifecycle, with all of the context needed to unlock step-function gains across every task in software engineering. As code volume explodes, security, compliance, and governance are no longer optional; they're existential. GitLab was built for this environment.”
+“Fiscal year 2026 saw GitLab cross $1 billion in ARR and deliver $220 million of free cash flow,” said Jessica Ross, GitLab chief financial officer. “We are building new multi-year growth drivers with GitLab Duo Agent Platform and hybrid pricing. Our new $400 million share repurchase authorization reflects confidence in the business and our commitment to delivering shareholder value."
+For the full press release, visit
+GitLab's Investor Relations site
+About GitLab
+GitLab is the intelligent orchestration platform for DevSecOps. GitLab enables organizations to increase developer productivity, improve operational efficiency, reduce security and compliance risk, and accelerate digital transformation. More than 50 million registered users and more than 50% of the Fortune 100* trust GitLab to ship better, more secure software faster.
+*Fortune 500® is a registered trademark of Fortune Media IP Limited, used under license. Claim based on GitLab data. Fortune 100 refers to the top 20% ranked companies in the 2025 Fortune 500 list, published in June 2025. Fortune and Fortune Media IP Limited are not affiliated with, and do not endorse products or services of GitLab.
+Contacts
+Media Contact
+Lisa Boughner
+press@gitlab.com
+Investor Contact
+Yaoxian Chew
+ir@gitlab.com
+Start building faster today
+See what your team can do with the intelligent orchestration platform for DevSecOps.
+Get your free trial
+Contact sales
+®
+Footer links
+Pricing
+View plans
+Why Premium?
+Why Ultimate?
+Contact Us
+Contact sales
+Support portal
+Customer portal
+Status
+Terms of use
+Privacy statement
+Platform
+Explore the platform
+Duo Agent Platform
+CI/CD
+Orbit Context Graph
+Secrets Management
+Why GitLab
+Topics
+CI/CD
+GitOps
+DevOps
+Version Control
+DevSecOps
+Cloud Native
+AI for Coding
+Agentic AI
+Solutions
+DevOps modernization
+Security modernization
+AI modernization
+Financial services
+Public sector
+Telecommunications
+Automotive
+Education
+Aerospace
+Enterprise
+Small business
+Startups
+GitOps
+Software composition analysis
+Value stream management
+All solutions
+Resources
+Install
+Quick start guides
+Docs
+University
+Demo Series
+Demo Hub
+Services
+Blog
+Community
+Customers
+Partners
+Events
+Newsletter
+What's new
+All resources
+Company
+About
+Jobs
+Press
+Handbook
+Leadership
+Investor relations
+Trust Center
+AI Transparency Center
+Sustainability
+Diversity, inclusion and belonging (DIB)
+Modern Slavery Transparency Statement
+Git is a trademark of Software Freedom Conservancy and our use of 'GitLab' is under license
+© 2026 GitLab Inc.

@@ -1,0 +1,172 @@
+URL: https://freightwaves.com/news/freight-hero-broker-back-office
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Freight Hero raises $5 million for broker back offices - FreightWaves
+SONAR Demo
+|
+SONAR Login
+|
+Customer Support
+|
+SONAR Demo
+|
+Subscribe
+|
+Newsletters
+Contact Us
+Brands
+Search
+Close
+Search for:
+Search
+News
+Analysis & Insights
+Top Stories
+Technology & Startups
+Fuel & Energy
+Compliance & Regulation
+Freight Fraud
+Legal Issues
+Layoffs & Bankruptcies
+Cross-Border (Mexico/Canada)
+Equipment & OEM
+Drivers & Workforce
+Company Earnings
+Payments & Finance
+M&A
+Trade & Tariffs
+Trade Compliance
+Infrastructure & Reindustrialization
+Logistics & Brokerage
+Warehousing
+E-Commerce & Fulfillment
+Weather & Critical Events
+Modes
+Truckload
+LTL
+Maritime
+Intermodal
+Rail
+Air Cargo
+Parcel & Last Mile
+Markets & Data
+Inside SONAR
+SONAR Sitreps
+SONAR Chart of the Week
+Pricing Power Index
+Freightonomics
+SONAR
+Learn More
+Request a Demo
+SONAR Self-Serve Data
+SONAR API
+SONAR Knowledge Center
+Media
+FreightWaves Today
+What the Truck?!?
+Brake Check
+The Long Haul
+Events
+Cross Border Logistics Summit 2026
+FreightWaves Roadshow - Chicago
+3PL Summit
+Family Business Summit
+FreightWaves Capacity Summit - Spring
+Small Fleet & Owner Operator Summit
+Freight Fraud Symposium
+Domestic Supply Chain Summit
+Supply Chain AI Symposium
+Future of Last Mile Summit
+Enterprise Fleet Summit
+F3 Awards Dinner
+Supply Chain Day
+F3: Future of Freight Festival 2027
+Cross Border Summit
+Awards
+Fraud Fighters Awards
+AI Excellence in Supply Chain Awards
+FreightTech Awards
+Shipper of Choice Awards
+Resources
+Sponsored Insights
+Insurance & Risk Management
+Webinars
+White Papers
+FreightWaves Playbook
+FreightWaves Checkpoint
+FreightWaves Health
+CFCO (Compliance Certification)
+CFPA (Pricing Certification)
+Advertise With Us
+RSS
+Facebook
+Twitter
+LinkedIn
+YouTube
+Instagram
+●
+Watch
+Now
+Click here to open Menu
+Click to close the product launchpad
+Home
+/
+News
+/
+Analysis & Insights
+/
+Technology & Startups
+/
+Freight Hero raises $5 million for broker back offices
+Logistics & Brokerage
+News
+Technology & Startups
+Freight Hero raises $5 million for broker back offices
+The Durham, North Carolina, startup has managed more than 50,000 loads and now moves into billing, accounting and carrier sales.
+Thomas Wasson
+·
+Thursday, July 30, 2026
+(Photo: Jim Allen/FreightWaves)
+Freight Hero, a Durham, North Carolina, startup that runs freight brokers’ back-office operations outright, has raised $5 million in a seed round led by Field Ventures. Flybridge Capital, Tip Top VC and Front Porch Venture Partners also participated, bringing the company’s total funding past $6 million.
+The company is selling brokers something different from software. Freight Hero charges a flat fee per load and takes over each shipment from rate confirmation through
+proof of delivery
+, working inside the broker’s existing systems. AI agents handle more than 90% of customer load touches. A team of human operators, which the company calls Heroes, picks up the exceptions.
+The pitch lands in a brokerage market with thin margins and no appetite for another implementation. Roughly 41% of brokers are adding AI or machine learning tools to lift productivity, according to a Truckstop.com and Bloomberg Intelligence survey of 187 brokerage professionals, while 48% are not. The $19 billion sector is still reeling from the lingering impact of the Great Freight Recession, which brought years of soft spot rates alongside rising insurance, labor and technology costs. Freight Hero’s argument is that the tools were never the problem.
+Selling the Work, Not the Tool
+“Everyone in this industry is selling AI as a technology product, and that’s the mistake,” said André Luis Martins Filho, founder and CEO of Freight Hero. “When you sell broker software and promise results, you’re handing them the responsibility to make it work. ROI depends on implementation, adoption and change management, which are hard to get right. We do the opposite. Brokers pay a flat fee per load, and we run it end-to-end as an extension of their team. If it doesn’t run efficiently, that’s on us.”
+Brokerage runs on exceptions, and the company was built to handle them. The Heroes take what the agents cannot: the upset driver demanding a person on the line, the data discrepancy that needs untangling.
+Why the Freight Broker Back Office Draws Capital
+The bet tracks a broader venture thesis. Sequoia’s “Services: The New Software” argues the next generation of large companies will sell finished work rather than tools, a view Y Combinator shares. Field Ventures calls the category Service-as-a-Software, and the pitch fits industries that are operationally brutal, relationship-driven and run by people whose job is moving freight, not managing technology.
+“Traditional industries like freight brokerage don’t have large software budgets, but instead have enormous labor budgets,” said Jillian Williams, a partner at Field Ventures. “AI alone struggles to properly serve these markets because of the operational complexity. Freight Hero reduces that friction by focusing on outcomes, doing the work for the customer rather than giving them a tool.”
+50,000 Loads and a Push Into Billing
+By the end of July, Freight Hero expects to have managed more than 50,000 loads and handled millions of carrier communications. The company says customers have turned fixed labor costs into variable ones and are tracking toward 100%-plus ROI.
+Ally Logistics, a Michigan brokerage, brought Freight Hero in early to automate track and trace.
+“Track and trace is one of the areas in brokerage operations with the most human touches and manual interventions,” said Dan Manshaem, CEO of Ally Logistics. “It’s very hard to automate due to the depth of nuance that exists in the process. Freight Hero’s team has consistently been willing to build that depth into their system. The results speak for themselves: they’re now fielding the vast majority of all touches on our loads post rate confirmation. We’ve grown our revenue by 82.4% year-over-year without meaningfully increasing operations headcount. Freight Hero was certainly one of the enablers of that.”
+The new capital funds go-to-market expansion, engineering and operations hiring, and a move into adjacent functions: billing, accounting and carrier sales.
+Ted Alling, co-founder of Dynamo Ventures, former CEO of Access America Transport and an early Freight Hero investor, thinks the structure applies well past brokerage.
+“Freight brokerage was built on trust, on carriers and brokers who knew they could count on each other,” Alling said. “Two decades of paperwork and tracking buried that trust. Logistics is full of businesses too relational to fully automate, too heavy to run without help. Freight Hero is the first company to nail that balance. I believe the model holds up across the whole industry, not just brokerage.”
+Why it matters:
+Freight brokers are under pressure to do more with less. Freight Hero’s model of AI agents plus human operators that own the work, instead of selling another tool, offers a path to scale without ballooning headcount in a still-tight market.
+Thomas Wasson
+Based in Chattanooga, Tenn., Thomas is a writer and trucking analyst at FreightWaves. He reports on emerging truck technology trends and hosts the Truck Tech and Loaded and Rolling newsletters and podcasts. Previously, he worked at the digital trucking startup aifleet, Arrive Logistics and U.S. Xpress Enterprises. While at U.S. Xpress, he focused on fleet management, load planning, freight analysis and truckload network design.
+Twitter
+LinkedIn
+WATCH FWTV IN HD
+© Copyright 2026, All Rights Reserved, FreightWaves, Inc
+Home
+About
+Advertise
+FreightWaves Health
+Contact
+Terms
+Privacy
+Logout
+Do Not Sell
+RSS
+Facebook
+Twitter
+LinkedIn
+YouTube
+Instagram
+Close AI search

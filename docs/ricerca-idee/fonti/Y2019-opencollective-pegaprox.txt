@@ -1,0 +1,393 @@
+URL: https://opencollective.com/pegaprox
+Scaricata: 2026-12-14 14:13 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+PegaProx - Open Collective
+Platform
+Solutions
+Resources
+Search
+PegaProx
+COLLECTIVE
+pegaprox
+Open source
+javascript
++ 4 more
+python
+Association
+proxmox
+proxmox-ve
+Fiscal Host
+:
+Open Source Collective
+PegaProx is an open-source datacenter management platform. We develop and maintain tools for virtualization, infrastructure management, and server orchestration. Funds are used to support development, infrastructure costs, and community growth.
+This is PegaProx's page
+PegaProx
+Contribute
+All ways to contribute
+Budget
+Transactions
+Expenses
+About
+Submit Expense
+Contact
+Actions
+Submit expense
+Contact
+Today's Balance
+$12,859.77
+Estimated Annual Budget
+$35,951
+Contribute
+Become a financial contributor.
+Financial Contributions
+Recurring contribution
+Bronze Sponsor
+Small logo in README with link to your website
+$50
+USD
+/ month
+Contribute
+Latest activity by
+Recurring contribution
+Silver Sponsor
+Medium logo in README + mention in major release notes (e.g., v1.0, v0.9) + Your name and logo featured in the "Our Sponsors" section on docs.pegap...
+Read more
+$150
+USD
+/ month
+Contribute
+Latest activity by
+Recurring contribution
+Gold Sponsor
+Large logo in README with link to your website. Mention in release notes. Social media shoutout. Prioritized consideration of feature requests. You...
+Read more
+$250
+USD
+/ month
+Contribute
+Latest activity by
+Be the first one to contribute!
+Recurring contribution
+Platinum Sponsor
+LIMITED: 1 LEFT OUT OF 6
+Premium logo placement on pegaprox.com, docs.pegaprox.com and within the Software itself + all Gold benefits.
+$350
+USD
+/ month
+Contribute
+Latest activity by
++
+2
+Recurring contribution
+Backer
+Become a backer for $5.00 per month and support us
+Starts at
+$5
+USD
+/ month
+Contribute
+Latest activity by
++
+22
+Custom contribution
+Donation
+Every donation counts! Whether it's $1 or $100, your support helps keep PegaProx alive and growing. Thank you for being part of our journey.
+Starts at
+$1
+USD
+Contribute
+Latest activity by
++
+72
+Top financial contributors
+Individuals
+1
+Netwolk.ch
+$
+3,150
+USD
+since
+Apr 2026
+2
+uvensys GmbH
+$
+1,200
+USD
+since
+Apr 2026
+3
+FACTORFX
+$
+700
+USD
+since
+Nov 2026
+4
+IDKMANAGER
+$
+400
+USD
+since
+Apr 2026
+5
+Andreas Hümmer
+$
+400
+USD
+since
+May 2026
+6
+Andreas Huemmer
+$
+150
+USD
+since
+Apr 2026
+7
+Orlando Amador
+$
+100
+USD
+since
+Aug 2026
+8
+ZeroTrustOps
+$
+80
+USD
+since
+May 2026
+9
+Incognito
+$
+70
+USD
+since
+Apr 2026
+10
+Sebastien Desbois
+$
+70
+USD
+since
+Jun 2026
+Organizations
+1
+eXpertiZe
+$
+4,210.28
+USD
+since
+Jun 2026
+2
+Impressive.Solutions
+$
+2,450
+USD
+since
+Jun 2026
+3
+Netzware GmbH
+$
+2,450
+USD
+since
+Jun 2026
+4
+Occentus
+$
+2,100
+USD
+since
+Jul 2026
+5
+TechniData
+$
+1,693.05
+USD
+since
+Jul 2026
+6
+Datimo IT Solutions
+$
+1,050
+USD
+since
+Jun 2026
+7
+Identiom
+$
+400
+USD
+since
+Apr 2026
+8
+LINET Services
+$
+300
+USD
+since
+Jul 2026
+9
+iQuest Open
+$
+175
+USD
+since
+Nov 2026
+PegaProx is all of us
+Our contributors
+118
+Thank you for supporting PegaProx.
+All contributors
+Team
+Financial contributors
+Nico Schmidt
+Admin
+Lead Developer
+Marcus Keller...
+Admin
+Backend Developer
+Jan-Philipp B...
+Core Contributor
+Mango
+Core Contributor
+eXpertiZe
+Platinum Sponsor
+$4,210
+USD
+Netwolk.ch
+Platinum Sponsor
+$3,150
+USD
+Thank you and keep up the good work!
+Impressive.So...
+Platinum Sponsor
+$2,450
+USD
+Netzware GmbH
+Platinum Sponsor
+$2,450
+USD
+Occentus
+Platinum Sponsor
+$2,100
+USD
+TechniData
+Silver Sponsor
+$1,693
+USD
+uvensys GmbH
+Silver Sponsor
+$1,200
+USD
+Datimo IT Sol...
+Silver Sponsor
+$1,050
+USD
+FACTORFX
+Platinum Sponsor
+$700
+USD
+Identiom
+backer
+$400
+USD
+Budget
+Transparent and open finances.
+All
+Expenses
+Transactions
+Cybersecurity - Aikido
+Category
+Hosting & Subscriptions
+from
+Nico Schmidt
+to
+PegaProx
+•
+December 13, 2026
+-
+€251.16
+EUR
+~
+$270.08
+USD
+Approved
+Monthly financial contribution to PegaProx (backer)
+Credit
+from
+Arild
+to
+PegaProx
+•
+December 13, 2026
++
+$5.00
+USD
+Completed
+Contribution
+#959578
+View Details
+Monthly financial contribution to PegaProx (Platinum Spon...
+Credit
+from
+Netzware GmbH
+to
+PegaProx
+•
+December 12, 2026
++
+$350.00
+USD
+Completed
+Contribution
+#959265
+View Details
+$
+Today’s balance
+$12,859.77
+USD
+Total raised
+$19,732.25
+USD
+Total disbursed
+$6,872.48
+USD
+Estimated annual budget
+$35,951.32
+USD
+About
+PegaProx
+is the ultimate open source datacenter management solution for
+Proxmox VE
+and
+XCP-ng
+.
+Manage multiple clusters from a single, beautiful dashboard — with live monitoring, intelligent load balancing, automated backups, and seamless cross-hypervisor VM migration (ESXi ↔ Proxmox VE ↔ XCP-ng).
+Built by a small team of 3 developers, PegaProx is
+100% free and open source
+— no premium tiers, no hidden costs. Your sponsorship helps us keep it that way.
+What your support funds:
+🛠️ Ongoing development of new features
+🖥️ Infrastructure & testing environments
+📖 Documentation & community support
+🚀 Keeping PegaProx free forever
+⭐ 800+ GitHub Stars | 🔓 AGPL-3.0 Licensed
+Collaborative, transparent, financial management tool
+Change language
+Platform
+Home
+Explore
+About Us
+Contact
+Solutions
+For Organizations
+For Collectives
+Resources
+Help & Support
+Documentation
+Legal
+Privacy policy
+Terms of Service

@@ -1,0 +1,136 @@
+URL: https://hitconsultant.net/2026/11/13/xpertdox-raises-20m-series-a-savant-growth-ai-medical-coding/
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+XpertDox Raises $20M to Scale Neuro-Symbolic AI Medical Coding
+Skip to main content
+Skip to secondary menu
+Skip to primary sidebar
+Skip to secondary sidebar
+Skip to footer
+Opinion
+Health IT
+Behavioral Health
+Care Coordination
+EMR/EHR
+Interoperability
+Patient Engagement
+Population Health Management
+Revenue Cycle Management
+Social Determinants of Health
+Digital Health
+AI
+Blockchain
+Precision Medicine
+Telehealth
+Wearables
+Life Sciences
+Investments
+M&A
+Value-based Care
+Accountable Care (ACOs)
+Medicare Advantage
+XpertDox Raises $20M to Scale Neuro-Symbolic AI Medical Coding Across Thin-Margin Providers
+by
+Fred Pennic
+11/13/2026
+Leave a Comment
+What You Should Know
+Scottsdale, Arizona-based AI healthcare company
+XpertDox
+announced a $20M Series A investment round led by
+Savant Growth
+with funding from investment partner
+Kennet Partners
+.
+XpertDox’s flagship XpertCoding platform automates medical coding by converting unstructured clinical documentation inside
+electronic health records (EHRs)
+into compliant, auditable coded billing data.
+Over the trailing 12 months, XpertDox doubled its annual revenue while achieving 126% net revenue retention and 95% gross customer retention across more than 40 healthcare organizations.
+XpertCoding autonomously codes more than 91% of incoming claims without human intervention, returns coded encounters in under 24 hours, and maintains coding-related denial rates below 2%.
+Neuro-Symbolic Architecture: Moving Beyond General-Purpose Language Models
+Founded in 2015 by physician-scientists Sameer Ather, MD, PhD, and Bhupesh Panwar, MD,
+XpertDox
+architected XpertCoding specifically to avoid the clinical hallucination and compliance risks associated with general-purpose large language models. Rather than relying solely on generative text prediction, the platform combines neural networks and ensemble machine learning models with deterministic Symbolic AI and payer-specific billing rules. This hybrid neuro-symbolic architecture parses unstructured clinical notes inside the electronic health record and translates them into auditable, specialty-specific CPT and ICD-10 codes.
+In live production environments, XpertCoding autonomously codes more than 91 percent of incoming claims without human intervention, returning finalized claims in under 24 hours while maintaining coding-related denial rates below two percent. Beyond automated claim generation, the system identifies clinical documentation gaps in real time, flagging missing specificity so coding specialists can shift away from routine chart processing toward proactive physician education and complex case auditing.
+FQHC Validation and Financial Retention Metrics
+XpertDox’s commercial momentum reflects strong unit economics and rapid enterprise expansion. Over the trailing 12 months, the company doubled its annual revenue while achieving 95 percent gross customer retention and 126 percent net revenue retention as existing clients expanded claim volumes across additional clinical specialties. Currently processing millions of claims annually, the company is scaling its cloud infrastructure to support tens of millions of encounters.
+The platform has found particular traction among Federally Qualified Health Centers, which manage complex, multi-disciplinary encounters spanning primary care, behavioral health, dental, and women’s health under strict federal compliance and narrow reimbursement margins. Serving seven major community health centers across six states, XpertDox has delivered measurable operational gains. At Texas-based Lone Star Circle of Care, deploying XpertCoding reduced manual coding effort by 94 percent, improved overall charge capture by 10 percent, and compressed average claims turnaround times to under 24 hours.
+“Healthcare organizations need coding that is accurate, fast and defensible, and they need it today,” said Sameer Ather, MD, PhD, co-founder and CEO of XpertDox. “XpertCoding delivers that by turning clinical documentation into reliable, consistent data. Nowhere does that matter more than in community health centers, which deliver primary care, behavioral health, dental and women’s health under one roof on the thinnest margins in American medicine. This investment helps us bring XpertCoding to more of those organizations, gets them live faster, and keeps improving the results they see.”
+Tagged With:
+Artificial Intelligence
+,
+medical coding
+,
+Revenue Cycle Management
+Tap Native
+Get in-depth healthcare technology analysis and commentary delivered straight to your email weekly
+Reader Interactions
+Leave a Reply
+Your email address will not be published.
+Required fields are marked
+*
+Comment
+*
+Name
+*
+Email
+*
+Website
+Primary Sidebar
+Search the site ...
+Subscribe to HIT Consultant
+Latest insightful articles delivered straight to your inbox weekly.
+Submit a Tip or Pitch
+Featured Insights
+How eClinicalWorks Agentic AI Is Helping Revenue Cycle Leaders Improve Financial Performance
+Most-Read
+Google Releases MedGemma 2 on Gemma 4 for Tool-Using, Offline-Capable Clinical Workflows
+Innovaccer-CHIME 2030 Survey Reveals AI Will Automate Nearly Two-Thirds of Administrative Work and Do 3x the Work With the Same Staff
+CB Insights’ 2026 Digital Health 50 Reveals How Agentic AI Is Becoming the Clinical Provider and Medication Access Engine
+M&A: Oura Acquires Counsel Health for $625M: Scaling Continuous Biometrics into On-Demand Medical Care
+WittKieffer 2026 Healthcare CIO Survey: 82% Sit on Executive Teams, Yet Only 36% Have Formal Succession Plans
+CVS Health Formalizes Tax-Free Split-Off to Carve Out CVS Pharmacy by 2028
+ONC Finalizes HTI-5 Deregulatory Rule to Cut $1.55B in Health IT Compliance and Accelerate FHIR APIs
+Redesign Health Merges with Sheba Medical Center’s ARC Global and Agrees to Acquire AVIA
+M&A: Sword Acquires Headspace in All-Cash Deal Worth Up to $300M to Unify Physical and Mental AI Care
+M&A: Francisco Partners to Acquire Weave in $650M Take-Private Deal
+Secondary Sidebar
+Footer
+Company
+About Us
+2026 Editorial Calendar
+Advertise with Us
+Reprints and Permissions
+Op-Ed Submission Guidelines
+Contact
+Subscribe
+Editorial Coverage
+Opinion
+Health IT
+Care Coordination
+EMR/EHR
+Interoperability
+Population Health Management
+Revenue Cycle Management
+Digital Health
+Artificial Intelligence
+Blockchain Tech
+Precision Medicine
+Telehealth
+Wearables
+Startups
+Value-Based Care
+Accountable Care
+Medicare Advantage
+Connect
+Subscribe to HIT Consultant Media
+Latest insightful articles delivered straight to your inbox weekly
+Copyright © 2026 ·
+Magazine Pro
+on
+Genesis Framework
+·
+WordPress
+·
+Log in

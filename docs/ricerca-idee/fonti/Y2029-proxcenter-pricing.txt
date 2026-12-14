@@ -1,0 +1,265 @@
+URL: https://proxcenter.io/pricing
+Scaricata: 2026-12-14 14:14 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+ProxCenter - Centralized Proxmox VE & PBS Management
+Customer
+Partner
+GitHub
+Features
+Comparison
+Editions
+Blog
+Partners
+Contact
+🇬🇧
+EN
+ProxCenter
+The
+Datacenter Management Platform
+Management
+Your clusters and resources, together in one place.
+Automation
+Balance workloads, migrate and keep systems up to date.
+Continuity
+Protect your workloads and prepare for recovery.
+Security
+Control access and strengthen your security posture.
+Observability
+Understand performance, changes and capacity.
+Kubernetes
+Deploy and operate Kubernetes on Proxmox (Enterprise add-on).
+Dashboard
+Inventory
+Storage
+Templates
+REST API
+Cloud & vDC
+IPAM
+Management
+Modular Dashboard
+A fully customizable dashboard with drag-and-drop widgets providing real-time visibility into your entire infrastructure. Monitor cluster health, node performance, VM status, backup jobs and alerts, all from a single pane of glass.
+Drag-and-drop customizable widgets
+Real-time cluster health & node metrics
+Single pane of glass for your entire infra
+Backup jobs & alerts at a glance
+Enlarge screenshot
+Modular dashboard
+1
+/
+3
+Live Demo
+GitHub
+Docs
+They trust us
+Migration
+Migrate to Proxmox
+from any hypervisor
+Read the migration documentation
+Choose your source hypervisor
+VMware
+XCP-ng
+Nutanix
+Hyper-V
+Migration assistant
+ProxCenter
+Orchestrates, converts & transfers automatically.
+Destination
+Proxmox VE
+Your destination: open-source, enterprise-grade.
+VMware ESXi & vCenter
+VMware
+Proxmox VE
+Full VM migration with disk conversion and hardware config mapping.
+Migration modes
+Offline + Warm
+Standalone ESXi hosts, vCenter and clusters, vSAN storage included
+Warm mode keeps the VM in production during the copy, with a short cutover at the end
+VMDK disks converted and Windows drivers installed automatically
+01
+Connect
+02
+Check
+03
+Transfer
+04
+Cut over
+Press
+What experts say
+ProxCenter is getting noticed by the virtualization community.
+That buttery smooth interface that many are accustomed to with the vSphere Client
+Brandon Lee
+Senior Writer & Engineer
+Read the full article
+Ergonomics is a key element. When adopting a new solution for teams that have worked for years with vCenter, user experience plays a determining role.
+Cédric
+IT Architect & Blogger
+Read the full article
+The arrival of ProxCenter marks a major shift in the Proxmox open source scene. I recommend installing and testing it, even the community version.
+Cédric
+IT Architect & Blogger
+Read the full article
+ProxCenter feels snappier and lighter, with more features, advanced automation and a sleeker UI, making it a strong contender for production use.
+Vladan Seget
+IT Consultant & VMware vExpert
+Read the full article
+45HomeLab
+Homelab hardware, a division of 45Drives
+Is ProxCenter the Best Proxmox Dashboard for Multi-Cluster Homelab?
+Zack runs the Community Edition across two Proxmox clusters and a dedicated PBS node: modular dashboard, Ceph CRUSH and OSD monitoring, multi-server PBS management and VMware migration.
+Watch on YouTube
+Testimonials
+In their own words
+Partners and customers who run ProxCenter every day, on what it changed for them.
+Over the past few months, we have introduced ProxCenter to multiple customers and partners in Korea, and the feedback has been consistently positive. In particular, customers appreciate the platform's intuitive user interface, ease of use, and powerful multi-cluster management capabilities.
+Read the full testimonial
+Dae Sung Kim
+Team Manager, Storage Division
+Makus Systems
+🇰🇷
+South Korea
+As a Technical Manager at Jia Nan Computer Co. Ltd., I frequently help clients explore open-source enterprise solutions. During one of my searches, I came across ProxCenter and immediately deployed it in our lab environment.
+Read the full testimonial
+Oscar Wang
+Technical Manager
+Jia Nan Computer Co. Ltd.
+🇹🇼
+Taiwan
+Code Quality
+Audited & transparent
+Open engineering
+Inspect the code.
+Follow every release.
+Explore the source, review the changes, and check the code quality results for yourself.
+Source code
+adminsyspro/proxcenter-ui
+Release history
+Changes, fixes and improvements.
+Automated code analysis
+Security
+Vulnerabilities identified by static analysis.
+-
+…
+Reliability
+Bugs and potential reliability issues.
+-
+…
+Maintainability
+Code smells and technical debt.
+-
+…
+Loading ratings…
+View full report on SonarCloud
+Quick Start
+Deploy in seconds
+One command to install ProxCenter on any Linux server with Docker, or native packages for Debian 12 and 13.
+Community Edition
+Free
+Docker
+Debian packages
+curl -fsSL https://proxcenter.io/install/community | sudo bash
+Copy
+Download
+Configure
+Start
+ProxCenter
+SHA-256
+b1d5068416734a2640152d0b47642d88601f41dc46ce7a12ce62feaee7bbed5e
+Enterprise Edition
+Get your Enterprise license, then deploy with a single command or install the Debian packages from your customer portal.
+Contact us
+Choose your edition
+A free version to get started, an enterprise version to go further.
+Community
+Perfect for discovering and managing your first clusters
+Free
+forever
+Unlimited clusters & nodes
+Modular dashboard
+Real-time Proxmox & Ceph monitoring
+Multi-server PBS management
+Complete VM/CT inventory
+Unified storage view
+Basic email alerts
+Community support (GitHub)
+View on GitHub
+Enterprise
+All features for production environments
+Custom
+annual license
+Everything in Community
+DRS - Automatic load balancing
+Micro-segmentation: observe, then enforce
+Cross-cluster replication
+Advanced RBAC + LDAP/AD/SSO
+AI-powered analytics & predictions
+Multi-channel alerts (Email, Teams...)
+Green IT & energy metrics
+Advanced reporting
+Hypervisor migration (ESXi, XCP-ng, Nutanix, Hyper-V)
+Kubernetes on Proxmox (add-on, per node)
+Priority support & SLA
+Contact us
+Contact
+Get in Touch
+Have a question, need support, or want to discuss a partnership? We'd love to hear from you.
+Contact Information
+Email
+contact@proxcenter.io
+GitHub
+adminsyspro/proxcenter-ui
+Response Time
+Within 24 hours
+Newsletter
+Stay updated on new features and releases.
+Subscribe
+Name *
+Email *
+Company
+Category
+-
+Technical Support
+Sales / Enterprise
+General Information
+Partnership
+Careers
+Feedback
+Message *
+Send Message
+PROX
+CENTER
+The centralized management platform for Proxmox VE and PBS.
+Features
+•
+Comparison
+•
+Blog
+•
+Media Kit
+•
+Security
+•
+Contact
+•
+Docs
+•
+GitHub
+•
+X
+© 2026 ProxCenter.
+All rights reserved.
+Designed and developed in France
+Community License
+•
+Enterprise EULA
+•
+Service Level Agreement
+•
+Terms of Sale
+•
+Terms of Use
+•
+Privacy Policy
+•
+Legal Notice
+Proxmox is a registered trademark of Proxmox Server Solutions GmbH. ProxCenter is an independent product and is not affiliated with or endorsed by Proxmox Server Solutions GmbH.

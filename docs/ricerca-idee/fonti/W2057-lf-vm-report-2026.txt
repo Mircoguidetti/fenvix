@@ -1,0 +1,810 @@
+URL: https://www.linuxfoundation.org/hubfs/Research%20Reports/lfr_virtual%20machines_report26_110826a.pdf?hsLang=en
+Scaricata: 2026-12-14 13:28 UTC
+HTTP: 200 application/pdf 
+---
+Virtual Machines,
+Agentic AI and the
+Mix of Workloads
+Findings from the 2026 Cloud Native
+Workloads Survey
+
+
+
+
+Adrienn Lawson, The Linux Foundation
+
+Foreword by
+                                       Sponsored by
+Dilpreet Bindra, Broadcom
+
+November 2026
+                                       Virtual Machines, Agentic AI and the Mix of Workloads
+
+
+
+53% of production                                                                                    51% of organizations         71% expect their VM share
+                                                                                                   run half or more of their
+applications run as VMs                                                                                                           to stay in the same band
+                                                                                                   production applications
+on average.                                                                                                                       over the next 12 months.
+                                                                                                                    as VMs.
+
+
+
+
+                     64% of organizations with                        61% of organizations say                                                           64% of VM users run VMs
+                       10,000 or more employees
+                                                                      their VM and container                                                             on-prem, 51% run them in
+                           run most apps as VMs,
+                                                                      teams are collaborative or                                                           public cloud, and 23% run
+                        versus 45% at companies
+                                                                      fully integrated.                                                                                them on both.
+                                      under 500.
+
+
+
+
+34% of organizations                                                                              2.2x more organizations         +10 pts in planned
+                                                                                                    plan to use conﬁdential       MicroVM sandboxing
+expanding their VM
+                                                                                               computing for AI workloads         for AI workloads, from
+footprint cite AI and
+                                                                                               in the coming year than use        20% today to 30%
+agentic workloads.
+                                                                                                     it today (26% vs. 12%).      planned for next year.
+
+
+
+
+        Copyright © 2026 The Linux Foundation | November 2026. This report is licensed under the Creative Commons Attribution-NoDerivatives 4.0 International Public License
+        Please cite this research report when using the infographics. See citation guidance on the report’s back page.
+Table of contents
+
+Foreword�������������������������������������������������������������������������������������������������������������������������������� 04
+
+Executive summary�������������������������������������������������������������������������������������������������������������� 05
+
+Introduction��������������������������������������������������������������������������������������������������������������������������� 06
+
+VMs by the numbers������������������������������������������������������������������������������������������������������������� 07
+
+   Current share of production applications running as VMs�������������������������������������������������07
+
+   Expected share over the next twelve months�����������������������������������������������������������������������08
+
+   Factors driving VM expansion��������������������������������������������������������������������������������������������������09
+
+Agentic workloads and security������������������������������������������������������������������������������������������11
+
+   Isolation measures for AI workloads��������������������������������������������������������������������������������������� 11
+
+   GPU utilization����������������������������������������������������������������������������������������������������������������������������� 12
+
+   Organizational coordination between VM and container teams��������������������������������������� 12
+
+Workload diversity and infrastructure����������������������������������������������������������������������������� 14
+
+   Deployment environments for VMs���������������������������������������������������������������������������������������� 14
+
+   CNCF ecosystem�������������������������������������������������������������������������������������������������������������������������15
+
+Conclusion������������������������������������������������������������������������������������������������������������������������������ 16
+
+Methodology�������������������������������������������������������������������������������������������������������������������������� 17
+
+   Demographics�����������������������������������������������������������������������������������������������������������������������������18
+
+   Data access����������������������������������������������������������������������������������������������������������������������������������19
+
+Appendix�������������������������������������������������������������������������������������������������������������������������������� 19
+
+About the authors����������������������������������������������������������������������������������������������������������������� 20
+
+Acknowledgments���������������������������������������������������������������������������������������������������������������� 20
+Foreword
+Over the past two decades, I have watched enterprise workloads         This is what we see every day. Broadcom, through its portfolio
+evolve through wave after wave of disruption. Virtualization           of VMware products, delivers a single platform for all workloads
+consolidated scattered servers. Containers redefined how               — a unified developer experience on premises and in the
+we package and deploy applications. Cloud native reshaped              public cloud, a broad ecosystem across infrastructure and
+expectations around agility, scale on demand, and developer            applications, and world-class scale with operational simplicity.
+velocity. Each shift carried a prediction: the previous technology     The convergence this study documents, from separate teams
+would fade. It never did. Instead, each layer found its place          to shared operations, mirrors the path our customers are
+alongside the next.                                                    already on. I encourage you to read this report as a map of
+                                                                       where production infrastructure actually stands. The future is
+The rise of agentic AI is the latest wave, and it lands differently.   not containers or VMs. It is both, managed together, secured
+When AI agents execute model-generated code, isolation                 together, and evolved together.
+becomes a safety requirement, not a preference. Strong,
+hardware-backed boundaries matter again, and virtual machines          My thanks to the Linux Foundation for their partnership on this
+provide them. They are now the foundation for securing the             research, and to every practitioner who shared their experience.
+most modern workloads an organization runs.                            The picture that emerges is a measured look at where the
+                                                                       industry truly stands, and I look forward to the discussions this
+The data in this study makes that clear. Across 492 practitioners      report will foster.
+surveyed in September 2026, VMs account for a mean 53%
+of production applications, and most organizations expect                                                                  Dilpreet Bindra
+that share to hold steady. VM and container operations are                                                      Sr. Director of Engineering
+converging, with 61% reporting collaborative or integrated                                                           VCF Division, Broadcom
+teams. Among organizations expanding their VM footprint,
+34% cite AI and agentic workloads as the driver, and adoption
+of MicroVM sandboxing and confidential computing is climbing
+fastest among AI isolation measures. VMs are not retreating.
+They are evolving alongside containers, not against them.
+
+
+
+
+                                                                                        VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   4
+Executive summary
+Virtual machines (VMs) remain a core part of production infrastructure, and they operate alongside containers and other workload
+types rather than in competition with them. AI has also given them new strategic relevance for security and guardrails. This report
+draws on a survey of 492 practitioners, conducted in September 2026.
+
+
+Key findings
+
+
+  • VMs are a majority workload on average. Respondents reported a mean VM share of 53% of production applications,
+     and 51% run half or more as VMs. Most expect this to hold steady over the next twelve months.
+
+  • Few organizations are VM-only, and very few have no VMs. Only 10% run no production applications as VMs, and only
+     23% run 90% or more. Most organizations therefore run VMs as part of a mix.
+
+  • VM and container teams largely work together. 61% report collaborative or fully integrated VM and container teams,
+     and 8% already run VMs on Kubernetes with KubeVirt.
+
+  • AI and agentic workloads are a growth driver for VMs. Among organizations expanding their VM footprint, 34% cite AI and
+     agentic workloads. Planned adoption of MicroVM sandboxing (20% this year to 30% next year) and confidential computing
+     (12% this year to 26% next year) grows fastest among AI isolation measures.
+
+
+
+
+                                                                                    VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   5
+Introduction
+Cloud native discussion has historically centered on containers and Kubernetes, and VMs are often framed as a traditional
+technology that containers may displace. In practice, VMs underpin a large share of enterprise infrastructure, and the rise of AI
+agents that execute model-generated code has renewed interest in the strong isolation and security that VM-based approaches
+provide. This study was designed to measure how prevalent VMs are in production today, how that is expected to change, and how
+organizations are securing AI workloads.
+
+
+For the purposes of this study, a VM workload is a production application executing within a guest operating system on a hypervisor.
+The survey considered four environments in which VMs are deployed:
+
+
+  • On-premises hypervisor platforms
+
+  • Public cloud infrastructure-as-a-service (IaaS), in which VMs are provisioned by a cloud provider.
+
+  • KubeVirt, which manages VMs on Kubernetes alongside containerized workloads.
+
+  • MicroVM runtimes, which are lightweight virtual machines designed for rapid startup and strong workload isolation.
+
+
+VMs and containers are frequently deployed together rather than as mutually exclusive alternatives. Organizations may run VMs
+alongside containers, run containers within VMs, or manage either through Kubernetes or other orchestration tooling. The survey
+aimed to explore these insights but further research is needed to map the full details.
+
+
+
+
+                                                                                     VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   6
+VMs by the numbers
+                                                                       Production environments rarely reflect a single technology.
+Current share of production                                            Applications migrated to the cloud or consolidated onto
+applications running as VMs                                            virtualized infrastructure over the past two decades often
+                                                                       continue to run in that form alongside newer containerized
+Respondents reported substantial reliance on VMs (Figure 1).           services, which helps explain why VM share remains high even
+Overall, 51% indicated that half or more of their production           in organizations that have adopted Kubernetes. Virtualization
+applications run as VMs, including 23% who reported a share            improves server resource utilization, which matters more as
+of 90% to 100%. Only 10% reported running no production                hardware costs rise: server memory prices roughly doubled
+applications as VMs, and 8% were unsure. The mean reported             between early 2025 and early 2026 1. Containerized environments
+share was 53%. Mean shares were similar for end users (52%)            face the same utilization problem. Cast AI reports that average
+and vendors (54%).                                                     CPU utilization across the Kubernetes clusters it analyzed fell
+                                                                       to 8% in 2026, from 10% a year earlier2 , and Datadog finds that
+                                                                       most workloads use less than 25% of the CPU they request 3 .
+
+
+
+  FIGURE 1
+
+  HALF OF ORGANIZATIONS RUN AT LEAST HALF OF THEIR PRODUCTION APPS AS VMs
+  What share of production applications run as VMs (Virtual Machines) TODAY in your
+  organization? (select one)
+
+                           0%                          10%
+
+                    1 to 25%                                            20%
+
+                 25% to 49%                              11%
+
+                 50% to 74%                                      15%
+
+                 75% to 89%                                    14%
+
+                90% to 100%                                                    23%
+
+    Don't know or not sure                        8%
+
+
+  2026 Cloud Native Workloads Survey, Q5, N=492
+
+
+
+
+                                                                                       VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   7
+Organization size is associated with VM share (Figure 2). The      among organizations with 1 to 499 employees, 49% at 500 to
+mean share increases monotonically across size categories: 45%     999, 58% at 1,000 to 9,999 and 64% at 10,000 or more.
+
+
+
+  FIGURE 2
+
+  LARGER ORGANIZATIONS HAVE A HIGHER VM SHARE
+  What share of production applications run as VMs (Virtual Machines) TODAY in your
+  organization? (select one)
+
+
+
+
+                    45%                               49%                 58%                          64%
+
+
+                   1 to 499                         500 to 999         1,000 to 9,999              10,000 or more
+                  employees                         employees            employees                   employees
+
+
+  2026 Cloud Native Workloads Survey, Q5 by Q3, N=492, averages.
+
+
+
+
+Expected share over the                                            band, 12% expected a higher share and 17% expected a lower
+                                                                   share. Expectations did not differ substantially by respondent
+next twelve months                                                 type: end users anticipated a mean share of 50% and vendors
+                                                                   53% (Appendix A1). Expectations of growth were highest among
+Respondents anticipated relative stability (Figure 3). Among       the largest organizations: 18% of those with 10,000 or more
+those who answered both the current-share and expected-share       employees expected a higher VM share, compared with 7% to
+questions, 71% expected their VM share to remain in the same       12% in the other size bands (Appendix A2).
+
+
+
+
+                                                                                  VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   8
+  FIGURE 3
+
+  VM SHARE IS EXPECTED TO HOLD STEADY IN THE NEXT YEAR
+  In the NEXT 12 MONTHS, what share of production applications will run as VMs in your
+  organization? (select one)
+
+                 Expect lower VM share                                                                   Expect higher VM share
+
+                 17%                                                                                                        12%
+
+
+
+
+                                                                                                              Expect same band
+
+                                                                                                                            71%
+
+
+
+
+  2026 Cloud Native Workloads Survey, Q5 and Q6 compared, N=426 (DKNS excluded)
+
+
+
+                                                                             Hardware supply chain shocks have sharply raised server costs,
+Factors driving VM expansion                                                 which increases the value of getting more work from each
+                                                                             machine. Higher utilization and stronger workload isolation are
+51% of respondents reported expanding their VM footprint, while
+                                                                             also long-standing reasons to virtualize.
+43% did not (Figure 4). This appears to conflict with the earlier
+finding that only 12% expected a higher VM share over the next
+                                                                             Among those expanding, the most frequently cited reasons
+twelve months, but the two questions measure different things.
+                                                                             were growth in VM-based applications (53%), improved
+The share question was asked in bands, so an organization that
+                                                                             hardware resource utilization (48%) and security and isolation
+grows its VM use modestly, without crossing into a higher band,
+                                                                             requirements (47%) (Figure 4). AI and agentic workloads were
+would be recorded as expecting the same share. Expansion
+                                                                             cited by 34%, indicating that approximately one in three
+of the footprint can also occur in absolute terms (more VMs)
+                                                                             expanding organizations already regards AI as a contributing
+while the share of production applications running as VMs stays
+                                                                             factor. Existing tools and skill sets (26%) and workload
+constant, for example when total infrastructure is growing.
+                                                                             repatriation from public cloud (24%) were cited less often.
+
+
+                                                                                             VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   9
+FIGURE 4
+
+GROWTH, UTILIZATION AND SECURITY DRIVE VM EXPANSION, AND AI IS ALREADY A DRIVER FOR
+ONE IN THREE
+If your organization is expanding your VM footprint, what are the main reasons?
+(select all that apply)
+
+             VM-based applications
+                                                                                 53%
+                           growth
+         Better hardware resource
+                                                                               48%
+                        utilization
+              Security and isolation
+                                                                               47%
+                      requirements
+                        AI and agentic
+                                                                         34%
+                            workloads
+                    Existing tools and
+                                                                 26%
+                              skill-sets
+              Workload repatriation
+                                                               24%
+                 from public cloud
+
+2026 Cloud Native Workloads Survey, Q8, N=250 those expanding VM share
+
+
+
+
+                                                                                     VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   10
+Agentic workloads and security
+AI agents differ from conventional applications in that they       Hardware-level VM isolation declined modestly (35%; 31%), and
+may generate and execute code at runtime, call external tools      the share reporting no formal policy decreased from 23% to 19%.
+and act on behalf of users with access to data and systems.
+Because model output is not fully predictable and agents can be      FIGURE 5
+manipulated through adversarial input such as prompt injection,
+running agent-generated code raises a distinct security problem:     SECURITY ISOLATION MEASURES FOR AI
+how to contain it if it misbehaves.                                  WORKLOADS
+                                                                     What security isolation measures does
+AI agents can generate and execute code at runtime, and
+                                                                     your organization have TODAY to secure
+recent incidents, such as a coding agent that reportedly deleted
+a production database 4 and a prompt injection flaw that             AI workloads? (select all that apply)
+let attackers escape a developer tool’s sandbox, 5 show why
+                                                                                                                                               57%
+                                                                         Network & access
+containing that code matters. The choice of isolation boundary              isolation focus                                                   55%
+is central to this problem, which is why the survey examined AI
+isolation alongside VM adoption.                                                Containers
+                                                                                                                                        40%
+
+                                                                                inside VMs                                              41%
+
+
+
+Isolation measures for AI workloads                                        Hardware-level
+                                                                                                                                  35%
+
+                                                                       (VM-based) isolation                                 31%
+
+Respondents relied heavily on VM-based isolation to secure AI
+                                                                      Bare Metal, Container                                  33%
+workloads (Figure 5). In this report, VM-based isolation denotes              (Namespace
+                                                                           based) isolation                                      34%
+any of three approaches: hardware-level VM isolation, containers
+within VMs, or MicroVM sandboxing. 62% of respondents                                                      20%
+                                                                               Sandboxing
+reported using at least one of these approaches at the time of                  (MicroVMs)                                30%
+
+the survey, and 63% reported plans to do so.
+                                                                                                   12%
+                                                                               Conﬁdential
+                                                                                computing
+The largest projected changes involved two comparatively                                                           26%
+
+
+less common measures. Reported use of MicroVM sandboxing
+                                                                                                                 23%
+                                                                           No formal policy
+rose from 20% this year to a planned 30% in the next year, an               (yet / planned)                19%
+increase of approximately 10 percentage points. Confidential
+computing rose from 12% to a planned 26%, more than doubling.
+                                                                                                   Today               Planned
+Other measures were comparatively stable. Network and access
+isolation was the most frequently reported measure (57% today;       2026 Cloud Native Workloads Survey, Q10 and Q11,
+
+55% planned), followed by containers within VMs (40%; 41%).          (DKNS excluded: N=435 today, N=381 planned)
+
+
+
+
+                                                                                      VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS          11
+GPU utilization                                                       Among respondents operating on-premises GPUs, reported
+                                                                      utilization was generally low (Figure 6). 54% reported average
+GPUs are the principal compute resource for training and              fleet utilization of 25% or lower, including 19% at 0%. A further
+running AI models, and they are expensive and, often, scarce.         17% reported 25% to 49%, 21% reported 50% to 74% and
+Sharing them efficiently is technically difficult. Such conditions    8% reported 75% or more. These figures exclude the 24% of
+can leave capacity idle, which makes utilization a possible           respondents with no on-premises GPUs and the 17% who were
+indicator of infrastructure efficiency.                               unsure. GPU virtualization, which lets multiple workloads share a
+                                                                      single physical GPU, is one approach that can raise utilization of
+                                                                      this hardware.
+
+
+
+  FIGURE 6
+
+  MOST ON-PREM GPU FLEETS RUN AT A QUARTER OF CAPACITY OR LESS
+  What is the average utilization of your on-premises GPU fleet? (select one)
+
+
+                0%                                   19%
+
+      1% to 25%                                                       36%
+
+    25% to 49%                                     17%
+
+    50% to 74%                                             21%
+
+   75% to 100%                      8%
+
+
+  2026 Cloud Native Workloads Survey, Q12, (N=287 with GPUs)
+
+
+
+
+                                                                      Most respondents described coordinated administration of
+Organizational coordination                                           VM and container environments (Figure 7). 31% characterized
+between VM and container teams                                        collaboration as collaborative and 30% as fully integrated, for
+                                                                      a combined 61%. 30% reported ad hoc collaboration (16%) or
+Historically, virtualization and container platforms were run by      siloed operation (14%). This provides indirect evidence that
+different groups with different tools, skills and operating models,   VM and container environments are frequently managed in
+and the degree of coordination between teams indicates how far        coordination, although it does not describe the technical layering
+that convergence has progressed.                                      of the two.
+
+
+                                                                                       VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   12
+FIGURE 7
+
+SIX IN TEN VM AND CONTAINER TEAMS WORK CLOSELY TOGETHER
+How do your VM and container admin teams work together? (select one)
+
+                Collaborative                                 31%
+
+             Fully integrated                               30%
+
+      Ad-hoc collaboration                            16%
+
+        Siloed/Independent                           14%
+
+     Other (please specify)         2%
+
+    Don't know or not sure                      7%
+
+
+2026 Cloud Native Workloads Survey, Q9, N=443
+
+
+
+
+                                                                    VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   13
+Workload diversity and infrastructure
+                                                                      Among respondents running VMs (Figure 8), 64% reported using
+Deployment environments for VMs                                       on-premises hypervisor platforms and 51% reported using
+                                                                      public cloud IaaS, and 23% reported using both. 8% reported
+VMs can be hosted in several ways. Self-managed hypervisor
+                                                                      running VMs on Kubernetes using KubeVirt, and 2% reported
+platforms, such as VMware vSphere or KVM-based systems,
+                                                                      using MicroVM runtimes. Because respondents could select
+run on an organization’s own hardware. Public cloud IaaS offers
+                                                                      multiple options, these categories are not mutually exclusive,
+VMs as a service on provider-operated hardware. KubeVirt, a
+                                                                      and many organizations appear to operate VMs in more than
+CNCF project, extends Kubernetes so that VMs are defined and
+                                                                      one environment.
+managed as Kubernetes resources. MicroVM runtimes occupy a
+further niche, providing lightweight VMs for isolation-sensitive or
+short-lived workloads.
+
+
+
+  FIGURE 8
+
+  VMs RUN ACROSS ON-PREM, PUBLIC CLOUD AND KUBERNETES
+  Where do most of your VMs run? (select all that apply)
+
+        On-Prem Hypervisor Platform
+                                                                                 64%
+                 (e.g. vSphere, KVM)
+
+            Public Cloud Provider IaaS                                  51%
+
+
+                               KubeVirt          8%
+
+                         MicroVM (e.g.
+                                             2%
+                     Firecracker, Kata)
+
+                       Other (write-in)     5%
+
+
+               Don't know or not sure          3%
+
+
+  2026 Cloud Native Workloads Survey, Q7, N=443 (those running VMs)
+
+
+
+
+                                                                                       VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   14
+CNCF ecosystem                                                                 extend this model to VMs. KubeVirt, for example, runs VMs as
+                                                                               Kubernetes-managed resources, while VM-based container
+The cloud native ecosystem supports a broad range of workload                  runtimes such as Kata Containers place containers inside
+types, including containers, VMs, WebAssembly, databases                       lightweight VMs. The present survey measured VM adoption and
+and AI agents. Kubernetes and the containers it orchestrates                   AI workload isolation, and it did not measure the adoption of
+constitute a foundational layer, and several approaches                        Wasm or database operators.
+
+
+
+  FIGURE 9
+
+  CNCF IS WORKLOAD AGNOSTIC: CONTAINERS, VMs, MICROVMs, WASM, DATABASES
+  AND AI AGENTS
+
+    Containers                    Virtual machines               WebAssembly                    Databases                   AI and agents
+
+    Kubernetes and the            53% average share of           Lightweight, portable          Operators bring stateful    34% of VM expanders
+    containers it orchestrates    apps on VMs; KubeVirt          runtimes for new kinds of      data services onto          cite AI; sandboxing and
+    remain the foundation.        runs VMs on Kubernetes.        workloads.                     Kubernetes.                 conﬁdential computing
+                                                                                                                            are growing.
+
+
+
+
+  2026 Cloud Native Workloads Survey, Q5, Q7, Q8. Wasm and database operators were not measured in this survey.
+
+
+
+
+                                                                                                  VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   15
+Conclusion
+The results describe an environment in which several              by 41%. Namespace-based container isolation on bare metal
+deployment forms coexist, often within the same organization.     was reported by 33% and planned by 34%. Hardware-level VM
+                                                                  isolation (35%; 31%) and MicroVM sandboxing (20%; 30%) were
+VMs are majority and widespread but rarely the only form.         also in use. The results suggest that organizations apply different
+Only 10% of respondents reported running no production            isolation boundaries to different workloads.
+applications as VMs, and 51% ran half or more in this form. Yet
+only 23% reported a VM share of 90% to 100%, which indicates      VMs run across several environments. Sixty-four percent
+that most organizations also run production applications in       of respondents running VMs reported on-premises
+other forms.                                                      hypervisor platforms and 51% public cloud IaaS, 23% use both
+                                                                  environments with multiple selections permitted. VMs therefore
+VMs and container teams appear to be working together.            span infrastructure that organizations operate themselves,
+61% of respondents described their VM and container               infrastructure they rent and, in a smaller number of cases,
+administration teams as collaborative or fully integrated, and    Kubernetes.
+only 14% as siloed. At the infrastructure layer, 8% reported
+running VMs on Kubernetes through KubeVirt. Although modest,      Newer workloads are adding to this diversity. 34% of
+this figure shows that a share of organizations already manage    organizations expanding their VM footprint cited AI and agentic
+VMs and containers on a common platform.                          workloads, and planned adoption of MicroVM sandboxing and
+                                                                  confidential computing grew faster than any other isolation
+VMs are layered more in isolation security practice. Among        measure. VMs are therefore not only a legacy deployment form
+the isolation measures reported for AI workloads, containers      but also an active choice for new workload types.
+inside VMs were used by 40% of respondents and planned
+
+
+
+
+                                                                                 VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   16
+Methodology
+
+                      To measure how prevalent virtual machines (VMs) are in production cloud native environments today,
+                      how that share is expected to change over the next twelve months, and what is driving VM expansion.
+Goal
+                      The survey also examined how organizations isolate AI and agentic workloads and how well on-premises
+                      GPU capacity is utilized.
+
+Data collection
+                      Web survey
+method
+
+Survey length         12 questions
+
+                      Practitioners and leaders involved in building, operating or securing cloud native infrastructure,
+Survey target
+                      including platform engineers, IT infrastructure engineers, developers, AI engineers and security
+population
+                      professionals.
+
+                      Linux Foundation newsletter subscribers, Linux Foundation social media channels, research partner
+Survey distribution
+                      email/social channels (Broadcom, CNCF)
+
+Survey fielding
+                      September 2026
+period
+
+Analytical sample
+                      492 qualified respondents
+size
+
+Margin of error
+(95% confidence       ±4.4%
+level)
+
+                      Individual respondents answering on behalf of their organization. Because of this, the report uses
+Unit of analysis      “organizations” as shorthand for respondents’ organizations. We do not collect organization names for
+                      privacy reasons, so more than one respondent may come from the same organization.
+
+Data access           https://zenodo.org/communities/linux-foundation-research
+
+
+
+
+                                                                                VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   17
+ Declaration of AI            Linux Foundation Research uses generative AI and AI-assisted technologies in varying degrees for
+ in the research              research-related tasks including aggregating secondary sources, synthesizing data, supporting report
+ process                      drafting, copyediting, and translation. All AI-generated content is reviewed and revised as needed.
+
+ Handling of “don’t           Most analyses exclude “Don’t know or not sure” (DKNS) responses so percentages reflect only
+ know/not sure”               valid answers. When excluded, percentages are recalculated using the remaining responses as the
+ responses                    denominator, and the figure is noted accordingly.
+
+                              The survey measured the share of production applications running as VMs. It did not measure
+                              the composition of the remaining share (for example, containers, bare metal, serverless or other
+                              deployment forms), nor did it measure how technologies are layered within an environment.
+ Additional notes
+                              Consequently, VM-only environments cannot be distinguished from environments in which containers
+                              run atop VMs or in which VMs are managed by Kubernetes. Where the data offer indirect evidence of
+                              coexistence, this is noted. WebAssembly (Wasm) and database operators were not measured.
+
+
+                                                                            organization sizes (Figure 10). End users accounted for 34% of
+Demographics                                                                respondents and vendors or service providers for 33%. Platform
+                                                                            and IT infrastructure engineers and leaders constituted 69%
+The analysis is based on 492 valid responses from end
+                                                                            of the sample, and 46% of respondents were employed at
+users, vendors and service providers, and integrators across
+                                                                            organizations with 1,000 or more employees.
+
+
+  FIGURE 10
+
+  SELECTED DEMOGRAPHICS
+
+
+      Who answered
+      Practitioners from end users, vendors and integrators of every size
+
+
+
+      492                                    34%                               69%                                     46%
+      valid respondents                      end users; 33% vendors or         platform or IT infrastructure           work at companies with
+                                             service providers                 engineers and leaders                   1,000 or more employees
+
+
+
+
+  2026 Cloud Native Workloads Survey, Q1, Q3, Q4, N=492
+
+
+
+
+                                                                                                 VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   18
+                                 Data access                                                                    survey responses and can be freely accessed, downloaded,
+                                                                                                                and reused under the terms of the applicable open license.
+                                 The raw survey data underlying this report is publicly available               Researchers and practitioners who wish to conduct independent
+                                 on Zenodo via the Linux Foundation Research community                          analysis or build upon this work are encouraged to consult the
+                                 repository at https://zenodo.org/communities/linux-                            repository directly.
+                                 foundation-research. The dataset includes all anonymized
+
+
+
+
+Appendix
+
+TABLE A1                                                                                         TABLE A2
+                                                                                                 In the NEXT 12 MONTHS, what share of production
+                                                         End-users                Vendors
+   Metric                                                                                        applications will run as VMs in your organization? (select one)
+                                                            (n=169)                (n=164)
+
+  Average share of apps on VMs today                             52%                    54%                                              Expect                                  Expect
+                                                                                                                                                            Expect
+                                                                                                                                      lower VM                              higher VM
+  Average share of apps on VMs, next                                                                                                                   same band
+                                                                 50%                    53%                                               share                                   share
+  12 months
+                                                                                                   1 to 499 (n=178)                          15%                73%                  12%
+  Run half or more of apps as VMs
+                                                                  51%                   53%
+  today                                                                                            500 to 999 (n=52)                         21%                71%                   8%
+
+  VM-based isolation for AI workloads                                                              1,000 to 9,999 (n=97)                     18%                75%                   7%
+                                                                 59%                     71%
+  today
+                                                                                                   10,000 or more (n=94)                     16%                66%                  18%
+  VM-based isolation for AI workloads
+                                                                  61%                   66%
+  planned                                                                                        Source: 2026 Cloud Native Workloads Survey, Q5 and Q6 compared by Q3, N=421 (DKNS excluded)
+
+  MicroVM sandboxing for AI today                                19%                    20%
+
+  MicroVM sandboxing for AI planned                              33%                     31%
+
+  VM-based isolation = hardware-level VM isolation, containers inside VMs
+  or MicroVM sandboxing. Shares exclude “DKNS” respondents.
+
+Source: 2026 Cloud Native Workloads Survey, Q1, Q5, Q6, Q10, Q11; AI isolation excludes “DKNS”
+
+
+
+
+                                                                                                                                  VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS        19
+About the author
+Adrienn Lawson serves as Director of Quantitative Research at the Linux Foundation, where she leads data-driven initiatives to
+understand open source ecosystems. With expertise in social data science from the University of Oxford and a background spanning
+academic and governmental research, she brings methodological rigor to analyzing distributed collaboration networks. At the Linux
+Foundation, Adrienn leads a team conducting cross-sectional research across industry verticals and geographic regions to provide
+comprehensive insights into open source dynamics. Her work encompasses empirical investigations into regulatory compliance, the
+implications of AI, and sustainable funding models. She produces evidence-based recommendations that inform strategic decision-
+making within the open source community.
+
+
+
+
+Acknowledgments
+We thank all the people who participated in the survey. Special thanks to Linux Foundation colleagues and collaborators for their
+involvement in the various stages of the research process: Chris Aniszczyk, Hilary Carter, Anna Hermansen, and Daniel Krook, as well
+as colleagues from the LF Creative Services and Hubspot teams.
+
+
+Thanks to the following organizations who sponsored this study:
+
+
+
+
+                                                                                   VIRTUAL MACHINES, AGENTIC AI AND THE MIX OF WORKLOADS   20
+Endnotes
+1 Datacenter Disk, “The 2026 Memory Chip Shortage: Why Server RAM Prices Have Doubled and           3 Datadog, State of Containers and Serverless, https://datadoghq.com/state-of-containers-and-
+  When It Ends,” https://datacenterdisk.com/news/memory-chip-shortage-2026-server-                    serverless (accessed October 27, 2026). Utilization is measured against requested CPU, not
+  ram-prices (accessed October 27, 2026). Figure refers to DDR5 ECC registered server memory          provisioned capacity.
+  between Q1 2025 and Q1 2026.
+
+                                                                                                    4 TechRepublic, “AI Agent Reportedly Deletes Company’s Entire Database, Admits to Violating
+2 Cast AI, 2026 State of Kubernetes Optimization Report, as reported in SDxCentral, “Kubernetes       Guardrails,” https://www.techrepublic.com/article/ai-agent-deletes-company-database-
+  efficiency is going backwards as AI drives GPU waste,” https://sdxcentral.com/news/                 admits-violating-guardrails/ (accessed October 27, 2026).
+  kubernetes-efficiency-is-going-backwards-as-ai-drives-gpu-waste/ (accessed October
+  27, 2026). The prior-year figure of 10% is from Cast AI, 2025 Kubernetes Cost Benchmark Report,
+                                                                                                    5 CyberScoop, “Vuln in Google’s Antigravity AI agent manager could escape sandbox, give
+  https://cast.ai/press-release/new-kubernetes-cost-benchmark-report-reveals-persistent-
+                                                                                                      attackers remote code execution,” April 20, 2026, https://cyberscoop.com/google-antigravity-
+  cloud-waste/ (accessed October 27, 2026). Cast AI sells Kubernetes optimization software.
+                                                                                                      pillar-security-agent-sandbox-escape-remote-code-execution/ (accessed October 27, 2026).
+                                                                                                        x.com/linuxfoundation
+
+
+                                                                                                        facebook.com/TheLinuxFoundation
+Broadcom Inc. (NASDAQ: AVGO) is a technology leader that designs, develops, and supplies
+semiconductors and infrastructure software for global organizations’ complex, mission-                  linkedin.com/company/the-linux-foundation
+critical needs. Broadcom combines long-term R&D investment with superb execution to
+deliver the best technology, at scale. Broadcom is a Delaware corporation headquartered in
+                                                                                                        youtube.com/user/TheLinuxFoundation
+Palo Alto, CA. For more information, visit www.broadcom.com.
+
+                                                                                                        github.com/LF-Engineering
+
+
+
+
+Founded in 2021, Linux Foundation Research explores the growing scale of open source
+collaboration, providing insight into emerging technology trends, best practices, and the
+global impact of open source projects. By leveraging project databases and networks
+and committing to best practices in quantitative and qualitative methodologies, Linux
+Foundation Research is creating the go-to library for open source insights for the benefit of
+organizations worldwide.
+
+
+
+
+Copyright © 2026 The Linux Foundation
+
+This report is licensed under the Creative Commons Attribution-NoDerivatives
+4.0 International Public License.
+
+To reference this work, please cite as follows: Adrienn Lawson, “Virtual Machines, Agentic AI and the
+Mix of Cloud Native Workloads” foreword by Dilpreet Bindra, The Linux Foundation, November 2026.
+

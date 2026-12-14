@@ -1,0 +1,5 @@
+URL: https://libreddit.winscloud.net/r/Proxmox/comments/1n8ag45/features_lost_when_switching_from_vmware_to_pve
+Scaricata: 2026-12-14 14:16 UTC
+HTTP: 502 text/plain; charset=UTF-8 
+---
+error code: 502

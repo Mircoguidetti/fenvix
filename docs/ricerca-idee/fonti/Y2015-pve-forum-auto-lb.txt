@@ -1,0 +1,394 @@
+URL: https://forum.proxmox.com/goto/post?id=764049
+Scaricata: 2026-12-14 14:12 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+[SOLVED] - Automated Load Balancing Features or Recommended Implementations | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+[SOLVED]
+Automated Load Balancing Features or Recommended Implementations
+Thread starter
+Sebi-S
+Start date
+Jul 8, 2024
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+Sebi-S
+Active Member
+Proxmox Subscriber
+Apr 19, 2022
+62
+10
+28
+Germany
+Jul 8, 2024
+#1
+Hello Proxmox Community,
+I'm currently managing a Proxmox VE cluster and am looking into solutions for automated load balancing across multiple nodes. My goal is to ensure that VMs can be dynamically redistributed among available nodes based on resource utilization to optimize performance and prevent any single node from being overwhelmed.
+I understand that Proxmox provides tools for manual live migrations and has a robust API that could potentially be scripted to automate this process. However, I am curious if there are any built-in features within Proxmox itself or any community-recommended practices or third-party tools specifically geared towards this kind of automation.
+Has anyone successfully implemented an automated load balancing system in their Proxmox environment? If so, could you share insights into how you achieved this, any particular scripts, or external monitoring tools you used?
+Any advice on potential pitfalls to avoid or documentation that could guide the setup would be greatly appreciated. Also, if such features are in development for future Proxmox releases, information on that would also be very useful.
+Thank you for your assistance and looking forward to your expert advice.
+Best regards,
+Sebastian
+Reactions:
+rocapp
+and
+babis430
+jsterr
+Renowned Member
+Jul 24, 2020
+959
+293
+108
+35
+Jul 8, 2024
+#2
+Hi, I read about:
+https://github.com/cvk98/Proxmox-load-balancer
+but seems the developer does not have any time to maintain it anymore:
+Unfortunately, I no longer have time to support the project and answer questions. I am ready to transfer all rights to it to anyone who wants to support and develop it. I will post a link to your repository. There are many interesting ideas in the pool request. If you are interested, write to me. I hope he helped a lot and made admin life easier =)Unfortunately, I no longer have time to support the project and answer questions. I am ready to transfer all rights to it to anyone who wants to support and develop it. I will post a link to your repository. There are many interesting ideas in the pool request. If you are interested, write to me. I hope he helped a lot and made admin life easier =)
+Click to expand...
+Currently theres only a rebelance on ha-start -> cluster-ressource-scheduling with static load option.
+Toggle signature
+visit
+www.thomas-krenn.com
+for proxmox appliances
+checkout our wiki for howtos:
+wiki.thomas-krenn.com
+and connect with me on linkedin:
+Jonas Sterr
+​
+Reactions:
+Sebi-S
+S
+sw-omit
+Active Member
+Proxmox Subscriber
+Apr 22, 2024
+558
+134
+53
+Netherlands
+Jul 8, 2024
+#3
+On top of that, from the roadmap:
+Cluster Resource Scheduling Improvements
+(...)
+Mid/Long-Term:
+Add Dynamic-Load scheduling mode
+Add option to schedule non-HA virtual guests too
+Click to expand...
+https://pve.proxmox.com/wiki/Roadmap#Roadmap
+In other words: built-in load balancing is already being worked on (and re-balancing on startup is already implemented even since 7.4), but when it's being released is unsure for now still.
+Reactions:
+truongdpham
+and
+Sebi-S
+Sebi-S
+Active Member
+Proxmox Subscriber
+Apr 19, 2022
+62
+10
+28
+Germany
+Jul 8, 2024
+#4
+Thanks a lot, this works for me so far.
+Jean-Paul van Hamond
+Well-Known Member
+Proxmox Subscriber
+Jan 20, 2014
+15
+5
+68
+Zaltbommel, The Netherlands
+www.gouwit.nl
+Apr 15, 2025
+#5
+Hi there, is there any update on the status of this item on the roadmap?
+Last we heard, built-in load balancing was already being worked on and some functionality (like re-balancing on startup) was implemented in 7.4.
+Just wondering if there’s any ETA or more recent info available.
+jsterr
+Renowned Member
+Jul 24, 2020
+959
+293
+108
+35
+Apr 15, 2025
+#6
+I wonder if the author of ProxLB (
+https://github.com/gyptazy/ProxLB
+) is trying to get this into upstream pve by talking to the devs via dev-maillinglist?
+Edit: I did not tryout ProxLB, but it seems people like it.
+Last edited:
+Apr 15, 2025
+Toggle signature
+visit
+www.thomas-krenn.com
+for proxmox appliances
+checkout our wiki for howtos:
+wiki.thomas-krenn.com
+and connect with me on linkedin:
+Jonas Sterr
+​
+Reactions:
+rocapp
+and
+gyptazy
+UdoB
+Distinguished Member
+Proxmox Subscriber
+Nov 1, 2016
+4,040
+2,803
+273
+Germany
+Apr 15, 2025
+#7
+jsterr said:
+I wonder if the author of ProxLB...
+Click to expand...
+The author is here, by the way:
+@gyptazy
+Also:
+[TUTORIAL]
+Thread 'ProxLB - (Re)Balance your CT/VM workloads across nodes in your Proxmox cluster'
+Aug 3, 2024
+Introduction​
+ProxLB (PLB) is an advanced tool designed to enhance the efficiency and performance of Proxmox clusters by optimizing the distribution of virtual machines (VMs) or Containers (CTs) across the cluster nodes by using the Proxmox API. ProxLB meticulously gathers and analyzes a comprehensive set of resource metrics from both the cluster nodes and the running VMs. These metrics include CPU usage, memory consumption, and disk utilization, specifically focusing on local disk resources. So basically, it is something like DRS for VMware.
+PLB collects resource usage data from...
+gyptazy
+Replies: 6
+Forum:
+Proxmox VE: Installation and configuration
+Toggle signature
+Best regards, Udo B.
+I always advocate using ZFS. Please, don't feel pushed to use it. You just should know what you're missing, if you do
+not
+use it
+Note that I'm talking about my Homelab usually, except otherwise noted.
+Reactions:
+PmUserZFS
+,
+gyptazy
+and
+Johannes S
+D
+dhcolesj
+Member
+Mar 9, 2022
+25
+7
+23
+60
+May 7, 2025
+#8
+UdoB said:
+The author is here, by the way:
+@gyptazy
+Also:
+[TUTORIAL]
+Thread 'ProxLB - (Re)Balance your CT/VM workloads across nodes in your Proxmox cluster'
+Aug 3, 2024
+Introduction​
+ProxLB (PLB) is an advanced tool designed to enhance the efficiency and performance of Proxmox clusters by optimizing the distribution of virtual machines (VMs) or Containers (CTs) across the cluster nodes by using the Proxmox API. ProxLB meticulously gathers and analyzes a comprehensive set of resource metrics from both the cluster nodes and the running VMs. These metrics include CPU usage, memory consumption, and disk utilization, specifically focusing on local disk resources. So basically, it is something like DRS for VMware.
+PLB collects resource usage data from...
+gyptazy
+Replies: 6
+Forum:
+Proxmox VE: Installation and configuration
+Click to expand...
+Anyone here used this?
+My question is do I need a separate server to run this on, or can it be installed on a Proxmox Host?
+R
+rééégis
+New Member
+Mar 27, 2024
+1
+0
+1
+Aug 5, 2025
+#9
+dhcolesj said:
+Anyone here used this?
+My question is do I need a separate server to run this on, or can it be installed on a Proxmox Host?
+Click to expand...
+Did you even read the documentation before asking that
+P
+PmUserZFS
+Well-Known Member
+Feb 2, 2018
+167
+10
+83
+Nov 25, 2025
+#10
+ProxLB should be integrated into pve/proxmox! Look svery good!
+Reactions:
+jtremblay
+J
+jtremblay
+Member
+Dec 14, 2022
+33
+5
+13
+Jan 2, 2026
+#11
+dhcolesj said:
+Anyone here used this?
+My question is do I need a separate server to run this on, or can it be installed on a Proxmox Host?
+Click to expand...
+I run it on my primary host. but since it interacts with the API I bet it could be run on standalone host or possibly a VM. I was thinking about trying in on my DEV PDM VM....
+J
+jtremblay
+Member
+Dec 14, 2022
+33
+5
+13
+Jan 2, 2026
+#12
+jsterr said:
+I wonder if the author of ProxLB (
+https://github.com/gyptazy/ProxLB
+) is trying to get this into upstream pve by talking to the devs via dev-maillinglist?
+Edit: I did not tryout ProxLB, but it seems people like it.
+Click to expand...
+I REALLY HOPE SO!
+B
+burtaxz
+New Member
+Aug 19, 2026
+2
+0
+1
+Aug 19, 2026
+#13
+jsterr said:
+I wonder if the author of ProxLB (
+https://github.com/gyptazy/ProxLB
+) is trying to get this into upstream pve by talking to the devs via dev-maillinglist?
+Edit: I did not tryout ProxLB, but it seems people like it.
+Click to expand...
+Hi there, any update?
+Even if it is out of support, is it still a valid item?
+Thank you in advance
+J
+Johannes S
+Distinguished Member
+Sep 7, 2024
+2,935
+2,704
+213
+Aug 19, 2026
+#14
+ProxLB is still getting developed, it's developer
+@gyptazy
+works at Proxmox Partner Credativ, I'm sure they are happy to provide support for it (for a price)
+ProxmoxVE 9.2 also introduced a new feature for dynamic load balancing:
+https://forum.proxmox.com/threads/proxmox-virtual-environment-9-2-available.183742/
+Whether ProxLB or ProxmoxVE 9.2 native feature suits your usecase better can only be checked by yourself.
+Reactions:
+gyptazy
+B
+burtaxz
+New Member
+Aug 19, 2026
+2
+0
+1
+Aug 24, 2026
+#15
+Damn, I forgot to read the 9.2 change log. I'll try the native solution provided by Proxmox. I'll let you know!
+Thx you
+J
+Johannes S
+Distinguished Member
+Sep 7, 2024
+2,935
+2,704
+213
+Aug 24, 2026
+#16
+AFIK both (ProxLB and the native implementation) differs in features/configuration although I never bothered to try them out. So it propably won't hurt to check out both and see which one suits your usecase better. Both are open source after all and trying them out only will cost some time but no money.
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

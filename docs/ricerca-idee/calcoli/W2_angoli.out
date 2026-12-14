@@ -1,0 +1,14 @@
+A) Piccolo cliente VMware, 96 core, bisogno +768 GB di memoria logica, 3 anni
+  1. Resta su Express/Standard e compra DRAM: 31404 $
+  2. Passa a VVF 135 per avere il tiering: +3360 $/anno di licenza, + NVMe 15702 $ = 25782 $ in 3 anni
+  2. Passa a VVF 190 per avere il tiering: +8640 $/anno di licenza, + NVMe 15702 $ = 41622 $ in 3 anni
+  2. Passa a VCF 350 per avere il tiering: +24000 $/anno di licenza, + NVMe 15702 $ = 87702 $ in 3 anni
+  3. Nostro modo (dentro la VM, NVMe uguale): risparmio sulla DRAM 15702 $, a noi 3925 $, al cliente 11776 $
+  Prezzo totale cliente con noi: 19627 $ (NVMe + nostra quota)
+
+B) Nutanix: ARR medio per cliente
+  80256 $ per cliente all'anno
+
+C) OpenShift Virtualization Engine contro VVF sullo stesso nodo da 128 core (listini)
+  OVE 4703 $/nodo/anno; VVF 135 -> 17280; VVF 190 -> 24320; VCF -> 44800
+  DRAM equivalente all'abbonamento OVE di un anno: 115.0 GB

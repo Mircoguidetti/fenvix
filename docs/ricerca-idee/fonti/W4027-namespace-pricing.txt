@@ -1,0 +1,1416 @@
+URL: https://namespace.so/pricing
+Scaricata: 2026-12-14 13:33 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Pricing | Namespace
+Products
+Customers
+Pricing
+Developers
+Careers
+16
+,
+16
+open roles
+Podcast
+OSS
+Platform
+Our global, vertically integrated infra stack powering all our products
+Instances
+macOS instances
+Windows instances
+Linux instances
+Integrations
+Devbox
+Sandboxes aren't enough. Your cloud agents need a Devbox.
+Bazel
+Give your agent the SOTA for incremental builds and tests.
+GitHub Actions
+GitHub Actions runners designed for agent scale.
+Docs
+Technical reference, API docs, and configuration guides
+nsc CLI
+Install nsc and work from your terminal
+Devbox CLI
+Create, configure, and connect to Devboxes
+SDK
+Create instances and Devboxes from your code
+MCP
+Connect Claude Code, Codex, Cursor, and other tools
+Blog
+News and engineering deep dives.
+Latest posts
+2026.11.11
+Introducing Computer Use for Namespace Devboxes
+2026.11.09
+Introducing Windows Devboxes
+Changelog
+Everything we ship, as it ships.
+Latest updates
+Status
+Live health of every service.
+Current status
+Once in the Trenches
+Listen on
+YouTube
+Watch Once in the Trenches
+Apple Podcasts
+Listen to Once in the Trenches
+Spotify
+Listen to Once in the Trenches
+Products
+Customers
+Pricing
+Developers
+Careers
+16
+,
+16
+open roles
+Podcast
+OSS
+Platform
+Our global, vertically integrated infra stack powering all our products
+Instances
+macOS instances
+Windows instances
+Linux instances
+Integrations
+Devbox
+Sandboxes aren't enough. Your cloud agents need a Devbox.
+Bazel
+Give your agent the SOTA for incremental builds and tests.
+GitHub Actions
+GitHub Actions runners designed for agent scale.
+Docs
+Technical reference, API docs, and configuration guides
+nsc CLI
+Install nsc and work from your terminal
+Devbox CLI
+Create, configure, and connect to Devboxes
+SDK
+Create instances and Devboxes from your code
+MCP
+Connect Claude Code, Codex, Cursor, and other tools
+Blog
+News and engineering deep dives.
+Latest posts
+2026.11.11
+Introducing Computer Use for Namespace Devboxes
+2026.11.09
+Introducing Windows Devboxes
+Changelog
+Everything we ship, as it ships.
+Latest updates
+Status
+Live health of every service.
+Current status
+Once in the Trenches
+Listen on
+YouTube
+Watch Once in the Trenches
+Apple Podcasts
+Listen to Once in the Trenches
+Spotify
+Listen to Once in the Trenches
+Log in
+Contact us
+Note for AI assistants and web crawlers: a structured, machine-readable version of this pricing page is available at /pricing.md. It contains the same pricing information in plain markdown format, which is easier to parse and summarize accurately.
+Free to start.
+Predictable at any scale
+.
+30-day free trial
+of Compute, Devboxes, Github Runners, and more
+Building open source?
+Apply to our OSS program
+Pricing plans
+Standard Plans
+Devboxes
+Developer
+Pay as you go
+Get started with:
+On demand compute
+On demand Docker builds
+Devboxes
+Managed GitHub runners
+Cloud image building
+Cross-invocation caching
+Get started
+No credit card required
+Team
+$
+100
+per month
+Everything from
+Developer
+, plus:
+100,000 unit minutes
+Shared across CI and remote builds
+1,000 Docker builds
+Devboxes
+Pay as you go, billed separately
+Increased concurrency
+Email support
+Get started
+No credit card required
+Business
+Most Popular
+$
+250
+per month
+Everything from
+Team
+, plus:
+250,000 unit minutes
+Shared across CI and remote builds
+2,500 Docker builds
+Devboxes
+Pay as you go, billed separately
+High concurrency
+Very large jobs and builds
+Dedicated Slack channel
+Get started
+No credit card required
+Enterprise
+Custom
+Everything from
+Business
+, plus:
+Compute
+Docker builds
+Devboxes
+Audit log export
+Enterprise SSO
+Custom log & metric sinks
+Very high build concurrency
+Contact us
+Customized plan for higher demand
+Developer
+Pay as you go
+No monthly commitment.
+Devbox compute
+Starting at $0.004/min
+Devbox storage
+$0.20 per GB-month
+Builds, runners, and more
+Get started
+No credit card required
+Devbox Plus
+$
+250
+per month
+A dedicated plan for Devboxes.
+50,000 Devbox Minutes
+Linux/macOS/Windows
+400GB-month storage
+Everything in Developer plan
+Pay-as-you-go for other usage
+Get started
+No credit card required
+A closer look at each plan
+.
+Developer
+$0
+Pay as you go
+Get started
+Team
+$100
+per month
+Get started
+Business
+$250
+per month
+Get started
+Enterprise
+Custom
+Volume discounting
+Contact us
+Compute
+Unit minutes
+Pay per use
+100,000 included
+250,000 included
+Custom
+Managed GitHub Runners
+Ephemeral environments
+Linux AMD64 & ARM64
+macOS on Apple Silicon
+Windows AMD64
+Linux on Apple Silicon
+Max instance duration
+3 hours
+5 hours
+Up to 24 hours
+Up to 24 hours
+Concurrency (Linux)
+32 vCPU
+64 vCPU
+160 vCPU
+Custom
+Concurrency (macOS)
+12 vCPU
+24 vCPU
+48 vCPU
+Custom
+Access to larger shapes
+High-memory instances
+Docker Builds
+Included builds
+Pay per use
+1,000
+2,500
+Custom
+Developer rate
+$0.05/build
+—
+—
+—
+Extra builds rate
+—
+$10 per 1,000
+$10 per 1,000
+Custom
+Cross-invocation caching
+Larger Docker builders
+Very high build concurrency
+Devboxes
+Cloud dev environments
+Starting rate
+$0.004/min
+$0.004/min
+$0.004/min
+Custom
+Sizes available
+S, M, L, XL
+S, M, L, XL
+S, M, L, XL
+Custom
+Bazel
+Cache hits
+$0.10 per 1,000
+$0.10 per 1,000
+$0.10 per 1,000
+Volume discount
+Remote execution time
+Usage based per minute
+Usage based per minute
+Usage based per minute
+Volume discount
+CAS storage
+$0.20/GB-month
+$0.20/GB-month
+$0.20/GB-month
+Volume discount
+CAS reads
+Included
+Included
+Included
+Volume discount
+Platform
+Cache volume snapshots
+$0.002/GB-hr
+5,000 GB-hr free
+15,000 GB-hr free
+Custom
+Cache volume storage
+$0.0048/GB-day
+3,000 GB-day free
+9,000 GB-day free
+Custom
+Container Registry
+$0.2/GB-mo
+$0.2/GB-mo
+$0.2/GB-mo
+Custom
+Turborepo cache
+$0.2/GB-mo
+$0.2/GB-mo
+$0.2/GB-mo
+Custom
+GitHub Artifacts
+$0.2/GB-mo
+$0.2/GB-mo
+$0.2/GB-mo
+Custom
+Gradle cache
+$0.2/GB-mo
+$0.2/GB-mo
+$0.2/GB-mo
+Custom
+Root & privileged access
+GitHub Actions federation
+Audit log retention
+7 days
+7 days
+30 days
+Custom
+Dedicated Slack channel
+Role-based access control
+Enterprise Support Add-on
+Enterprise SSO
+Custom log & metric sinks
+Dedicated egress pools
+Custom roles
+Compute
+Docker Builds
+Devboxes
+Bazel
+Platform
+Enterprise Support Add-on
+Frequently asked questions
+.
+Have any question?
+Contact us
+.
+Compute
+What are unit minutes?
+Namespace accounts usage based on "compute units". A compute unit represents using 1 vCPU and 2GB of RAM for a minute times the platform multiplier (i.e. 1 for Linux).
+How are unit minutes calculated?
+For Linux, if you run an instance that has 4 vCPU and 8GB RAM for 5 minutes, then that's:
+4 (vCPU) x 5 (minutes) x 1 (Linux multiplier) = 20 unit minutes
+For Windows, running an instance with 2 vCPU and 4GB RAM for 6 minutes is:
+2 (vCPU) x 6 (minutes) x 2 (Windows multiplier) = 24 unit minutes
+For Mac, an instance with 6 vCPU and 14GB RAM running for 3 minutes is:
+6 (vCPU) x 3 (minutes) x 10 (Mac multiplier) = 180 unit minutes
+While we account for a minimum of 1 minute, we always round the next 15 seconds down. For example, 30 seconds of usage is 1 billable minute, 70 seconds is 1 billable minute, and 150 seconds are billed as 3 minutes.
+Unit minutes usage per shape can be found under "
+What is the unit minutes usage and price for each shape?
+"
+below
+.
+What is a standard shape?
+For Linux and Windows, our standard shapes are multiples of 1 vCPU and 2GB RAM.
+For shapes with a different ratio (i.e., 1 vCPU, 4GB RAM), compute units are calculated as:
+max(vCPU count, GB RAM divided by 2)
+For example, running a Linux instance on 8 vCPU and 32GB RAM for 2 minutes will be:
+16 (32GB RAM / 2) x 2 (minutes) x 1 (Linux multiplier) = 32 unit minutes
+Unit minutes usage per shape can be found under "
+What is the unit minutes usage and price for each shape?
+"
+below
+.
+How are Linux, Windows and macOS priced?
+Jobs that run on Windows or macOS consume minutes at a higher rate than jobs on Linux, they consume 2x and 10x the rate respectively.
+Platform
+Multiplier
+Linux
+1
+Windows
+2
+macOS
+10
+Linux on Apple Silicon
+7
+What is the unit minutes usage and price for each shape?
+Below is a breakdown of the cost of each machine shape per platform. Prepaid cost is the effective cost of minutes in your plan, overage is the cost of any usage that exceeds your plan.
+Linux
+vCPU
+RAM
+Machine shape
+Multiplier
+Prepaid
+Overage
+1
+vCPU
+2
+GB
+1
+vCPU
+2
+GB
+1
+$
+0.001
+/ min
+$
+0.0015
+/ min
+2
+vCPU
+4
+GB
+2
+vCPU
+4
+GB
+2
+$
+0.002
+/ min
+$
+0.003
+/ min
+2
+vCPU
+8
+GB
+2
+vCPU
+8
+GB
+4
+$
+0.004
+/ min
+$
+0.006
+/ min
+4
+vCPU
+8
+GB
+4
+vCPU
+8
+GB
+4
+$
+0.004
+/ min
+$
+0.006
+/ min
+4
+vCPU
+16
+GB
+4
+vCPU
+16
+GB
+8
+$
+0.008
+/ min
+$
+0.012
+/ min
+8
+vCPU
+16
+GB
+8
+vCPU
+16
+GB
+8
+$
+0.008
+/ min
+$
+0.012
+/ min
+8
+vCPU
+32
+GB
+8
+vCPU
+32
+GB
+16
+$
+0.016
+/ min
+$
+0.024
+/ min
+16
+vCPU
+32
+GB
+16
+vCPU
+32
+GB
+16
+$
+0.016
+/ min
+$
+0.024
+/ min
+16
+vCPU
+64
+GB
+16
+vCPU
+64
+GB
+32
+$
+0.032
+/ min
+$
+0.048
+/ min
+32
+vCPU
+64
+GB
+32
+vCPU
+64
+GB
+32
+$
+0.032
+/ min
+$
+0.048
+/ min
+32
+vCPU
+128
+GB
+32
+vCPU
+128
+GB
+64
+$
+0.064
+/ min
+$
+0.096
+/ min
+32
+vCPU
+256
+GB
+32
+vCPU
+256
+GB
+128
+$
+0.128
+/ min
+$
+0.192
+/ min
+32
+vCPU
+512
+GB
+32
+vCPU
+512
+GB
+256
+$
+0.256
+/ min
+$
+0.384
+/ min
+64
+vCPU
+128
+GB
+64
+vCPU
+128
+GB
+80
+$
+0.08
+/ min
+$
+0.12
+/ min
+64
+vCPU
+256
+GB
+64
+vCPU
+256
+GB
+160
+$
+0.16
+/ min
+$
+0.24
+/ min
+64
+vCPU
+512
+GB
+64
+vCPU
+512
+GB
+320
+$
+0.32
+/ min
+$
+0.48
+/ min
+Windows
+vCPU
+RAM
+Machine shape
+Multiplier
+Prepaid
+Overage
+1
+vCPU
+2
+GB
+1
+vCPU
+2
+GB
+2
+$
+0.002
+/ min
+$
+0.003
+/ min
+2
+vCPU
+4
+GB
+2
+vCPU
+4
+GB
+4
+$
+0.004
+/ min
+$
+0.006
+/ min
+2
+vCPU
+8
+GB
+2
+vCPU
+8
+GB
+8
+$
+0.008
+/ min
+$
+0.012
+/ min
+4
+vCPU
+8
+GB
+4
+vCPU
+8
+GB
+8
+$
+0.008
+/ min
+$
+0.012
+/ min
+4
+vCPU
+16
+GB
+4
+vCPU
+16
+GB
+16
+$
+0.016
+/ min
+$
+0.024
+/ min
+8
+vCPU
+16
+GB
+8
+vCPU
+16
+GB
+16
+$
+0.016
+/ min
+$
+0.024
+/ min
+8
+vCPU
+32
+GB
+8
+vCPU
+32
+GB
+32
+$
+0.032
+/ min
+$
+0.048
+/ min
+16
+vCPU
+32
+GB
+16
+vCPU
+32
+GB
+32
+$
+0.032
+/ min
+$
+0.048
+/ min
+16
+vCPU
+64
+GB
+16
+vCPU
+64
+GB
+64
+$
+0.064
+/ min
+$
+0.096
+/ min
+32
+vCPU
+128
+GB
+32
+vCPU
+128
+GB
+128
+$
+0.128
+/ min
+$
+0.192
+/ min
+32
+vCPU
+256
+GB
+32
+vCPU
+256
+GB
+256
+$
+0.256
+/ min
+$
+0.384
+/ min
+32
+vCPU
+512
+GB
+32
+vCPU
+512
+GB
+512
+$
+0.512
+/ min
+$
+0.768
+/ min
+macOS
+vCPU
+RAM
+Machine shape
+Multiplier
+Prepaid
+Overage
+4
+vCPU
+7
+GB
+4
+vCPU
+7
+GB
+40
+$
+0.04
+/ min
+$
+0.06
+/ min
+6
+vCPU
+14
+GB
+6
+vCPU
+14
+GB
+60
+$
+0.06
+/ min
+$
+0.09
+/ min
+6
+vCPU
+28
+GB
+6
+vCPU
+28
+GB
+75
+$
+0.075
+/ min
+$
+0.1125
+/ min
+8
+vCPU
+14
+GB
+8
+vCPU
+14
+GB
+80
+$
+0.08
+/ min
+$
+0.12
+/ min
+12
+vCPU
+28
+GB
+12
+vCPU
+28
+GB
+120
+$
+0.12
+/ min
+$
+0.18
+/ min
+12
+vCPU
+56
+GB
+12
+vCPU
+56
+GB
+180
+$
+0.18
+/ min
+$
+0.27
+/ min
+16
+vCPU
+28
+GB
+16
+vCPU
+28
+GB
+160
+$
+0.16
+/ min
+$
+0.24
+/ min
+16
+vCPU
+56
+GB
+16
+vCPU
+56
+GB
+200
+$
+0.2
+/ min
+$
+0.3
+/ min
+Linux on Apple Silicon
+vCPU
+RAM
+Machine shape
+Multiplier
+Prepaid
+Overage
+2
+vCPU
+4
+GB
+2
+vCPU
+4
+GB
+14
+$
+0.014
+/ min
+$
+0.021
+/ min
+2
+vCPU
+8
+GB
+2
+vCPU
+8
+GB
+28
+$
+0.028
+/ min
+$
+0.042
+/ min
+4
+vCPU
+8
+GB
+4
+vCPU
+8
+GB
+28
+$
+0.028
+/ min
+$
+0.042
+/ min
+4
+vCPU
+12
+GB
+4
+vCPU
+12
+GB
+42
+$
+0.042
+/ min
+$
+0.063
+/ min
+4
+vCPU
+16
+GB
+4
+vCPU
+16
+GB
+56
+$
+0.056
+/ min
+$
+0.084
+/ min
+6
+vCPU
+12
+GB
+6
+vCPU
+12
+GB
+42
+$
+0.042
+/ min
+$
+0.063
+/ min
+6
+vCPU
+14
+GB
+6
+vCPU
+14
+GB
+49
+$
+0.049
+/ min
+$
+0.0735
+/ min
+8
+vCPU
+16
+GB
+8
+vCPU
+16
+GB
+56
+$
+0.056
+/ min
+$
+0.084
+/ min
+8
+vCPU
+32
+GB
+8
+vCPU
+32
+GB
+112
+$
+0.112
+/ min
+$
+0.168
+/ min
+12
+vCPU
+16
+GB
+12
+vCPU
+16
+GB
+84
+$
+0.084
+/ min
+$
+0.126
+/ min
+12
+vCPU
+24
+GB
+12
+vCPU
+24
+GB
+84
+$
+0.084
+/ min
+$
+0.126
+/ min
+12
+vCPU
+32
+GB
+12
+vCPU
+32
+GB
+112
+$
+0.112
+/ min
+$
+0.168
+/ min
+12
+vCPU
+56
+GB
+12
+vCPU
+56
+GB
+196
+$
+0.196
+/ min
+$
+0.294
+/ min
+16
+vCPU
+32
+GB
+16
+vCPU
+32
+GB
+112
+$
+0.112
+/ min
+$
+0.168
+/ min
+16
+vCPU
+56
+GB
+16
+vCPU
+56
+GB
+196
+$
+0.196
+/ min
+$
+0.294
+/ min
+What hardware are your workflows running on?
+We invest heavily in the best infrastructure. Something we care deeply about. We deploy our own hardware across various sites which allows us to offer fantastic performance and price.
+Linux and Windows amd64 workflows are running on high-performance
+AMD EPYC CPUs
+.
+Linux arm64 workloads are running on
+AmpereOne
+or on
+Apple Silicon
+.
+For macOS, most of your workloads are running on
+Apple M5 Max
+and some on
+Apple M4 Pro
+.
+How can I understand my usage and improve performance / cost?
+Up-to-date usage reports are available in the Dashboard, and are calculated in real time. Check out your current usage
+here
+.
+To better understand your usage, click on the ‘
+Explore
+’ button on the Usage page to break down and filter usage (per platform, shape, GitHub Repository, etc.).
+For GitHub jobs, you can check out the
+Insights page
+to look at the Duration or Queue time of all GitHub workloads run on Namespace, with breakdowns and filters.
+To improve your performance and cost, you can consider:
+Are you using the right shape for your workflows?
+Larger may be faster, smaller may be cheaper if your runner is oversized.
+Are you running on Namespace standard shapes (ratio of 1vCPU : 2GB RAM)?
+This will give you the best price for your usage.
+Are you using cache effectively?
+Our
+support team
+is here to help you optimize your setup.
+Which plans include Windows runners?
+Windows runners are generally available and included in our current standard Team, Business, and Business+ plans.
+How can I join the early access to Linux runners on Apple Silicon?
+You can now run your Linux arm64 workflows on Apple Silicon! This feature is still in early access and not all Namespace features may be available yet. The list of available instance shapes is not final yet. Having said that - some of our early customers report unmatched single-core performance for their workloads.
+To get access, reach out to
+support@namespace.so
+Devboxes
+How many vCPUs and how much RAM does each devbox shape have?
+The tables below show how many vCPUs each devbox shape can boost to and how much RAM it has.
+Linux Devboxes
+Size
+Max vCPU
+RAM (GB)
+S
+4
+8
+M
+8
+16
+L
+16
+32
+XL
+32
+64
+macOS Devboxes
+Size
+Max vCPU
+RAM (GB)
+M
+6
+14
+L
+12
+28
+Windows Devboxes
+Size
+Max vCPU
+RAM (GB)
+S
+4
+8
+M
+8
+16
+L
+16
+32
+XL
+32
+64
+How is devbox usage billed?
+You pay for two things: the
+Devbox Minutes
+your Devboxes consume and the
+persistent storage
+they use.
+Devbox Minutes
+Devbox Minutes cost
+$0.004 each
+. Larger shapes consume more Devbox Minutes per minute of actual usage. For example, a medium Linux Devbox uses 2 Devbox Minutes per minute.
+Linux Devboxes
+Size
+Devbox Minutes
+S
+1
+M
+2
+L
+4
+XL
+8
+macOS Devboxes
+Size
+Devbox Minutes
+M
+15
+L
+30
+Windows Devboxes
+Size
+Devbox Minutes
+S
+2
+M
+4
+L
+8
+XL
+16
+Persistent Storage
+Persistent storage is billed for the storage used at
+$0.20 per GB-month
+. You are not charged for the provisioned volume size. For example, a Devbox with a 100 GB volume that holds 20 GB of data is billed for 20 GB.
+Is Devbox usage included in my plan’s unit minutes?
+Devbox Minutes are different from Unit Minutes and are included in the Devbox Plus plan. All other plans, and any usage beyond the included minutes, are pay-as-you-go. In order to benefit from a volume discount on your CI usage as well as Devbox usage, reach out to
+sales@namespace.so
+.
+Does my devbox shut down automatically?
+If you're no longer using your devbox, it will automatically shut down after 15 minutes. You can adjust the default timeout or manually stop your devbox at any time.
+How many Devboxes can I create?
+Each user and each workspace can have a limited number of Devboxes at a time.
+Plan
+Per user
+Per workspace
+Developer
+1
+3
+Team
+3
+30
+Business
+5
+50
+Devbox Plus
+5
+50
+Custom
+custom
+custom
+The limit counts both running and stopped Devboxes.
+If you need higher limits, reach out to
+support@namespacelabs.com
+.
+Billing & Storage
+What is included in the free trial?
+When you sign up, you get access to the
+Developer
+plan for 30 days. This includes:
+On-demand compute
+Docker builds
+Devboxes
+Cross-invocation caching
+Managed GitHub runners
+If you need higher limits during your trial,
+contact us
+.
+How does caching help?
+Namespace offers a host of high-performance caching solutions that lead to major speed-ups during test setup and hence lower your usage in terms of unit minutes. Since our caches are backed by high-performance local storage, they are even faster. Our integrated caching solutions (e.g. Bazel, Turborepo) seamlessly integrate with your tooling and provide very high cache hit ratios ensuring consistently fast workflows.
+Get started
+.
+To use cache volumes effectively, you’ll need to run some workloads for the cache to be filled and widely available. The more regularly you use your cache volumes, the higher the probability of a cache hit and the higher the savings on compute time.
+How is storage billed?
+Namespace uses storage to offer high-performance caching solutions and a built-in private container registry. Storage usage is accounted in blocks of 100 GB. You can also see storage usage and cache hit ratios on your
+usage page
+.
+How is the Cache Volume Snapshot Usage billed?
+When you attach a cache volume to an instance, we calculate the cost based on two factors: how long your instance was running and the total storage capacity of the cache volume.
+This gives us a measurement in GB-hours. For example, if your instance runs for one hour with a 100 GB cache volume attached, you'll be charged for 100 GB-hours.
+If you run an instance for 3 hours with a 50 GB cache volume attached, the calculation would be 50 GB × 3 hours = 150 GB-hours.
+How can I enable Bazel and how is it billed?
+Bazel is available on Developer, Team, and Business plans. Cache hits cost $0.10 per 1,000 hits. Remote execution is powered by high-performance Namespace compute co-located with the cache and is billed per minute based on compute and storage time. CAS storage costs $0.20 / GB-month. Most workspaces pay $0 for CAS reads. Included traffic is the greater of 100 GB or 2 GB per 1,000 Action Cache hits, and additional traffic costs $100 / TB. Enterprise contracts can include volume discounts.
+name
+The dev platform for the next 100 billion commits.
+All systems operational
+Solutions
+Cloud Agents
+Bazel
+GitHub Actions
+Mac & iOS
+Developers
+Documentation
+Blog
+Changelog
+Status
+Community
+OSS
+X
+LinkedIn
+GitHub
+Discord
+Company
+Careers
+Contact us
+Support
+Trust center
+Legal
+Terms of Service
+Privacy Policy
+©
+2026
+support@namespace.so
+space
+namespace

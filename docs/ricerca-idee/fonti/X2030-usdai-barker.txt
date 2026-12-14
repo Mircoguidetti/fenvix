@@ -1,0 +1,245 @@
+URL: https://usd.ai/stories/usdai-barker-insured-gpu-loan-coverage
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+USD.AI and Barkr Add Residual Value Protection to GPU Loans | USD.AI
+Products
+Solutions
+Resources
+Earn yield
+Contact Us
+Offerings
+Earn
+Earn yield from AI capex
+Borrow
+Finance your GPU cluster
+Integrate
+Add USD.AI to your platform
+Institutional
+Direct loan purchases
+Platform
+GLX
+Capital markets for compute
+Compute IQ
+Agentic underwriting
+GPU Loans
+Apply for GPU financing
+Digital Assets
+USDai
+The stablecoin for AI payments
+sUSDai
+Trade AI credit onchain
+CHIP
+The pricing engine for AI debt
+GLX
+The GPU Loans Marketplace connects compute loans with institutional capital markets
+Find out how
+For Operators
+Neoclouds
+HPC Operators
+GPU-as-a-Service
+Data Center Operators
+Compute Marketplaces
+AI Companies
+For Institutions
+Private Credit Funds
+Family Offices
+Banks
+Fintech Treasury
+For Partners
+Infrastructure
+Fintech Platforms
+Integrations
+Become a Partner
+Get a quote
+Start a GPU financing request through Borrow.
+Contact Us
+Discover
+Documentation
+Technical guides
+Blog
+Ideas and analysis
+USD.AI on Video
+Talks and explainers
+Research & Reports
+Market research
+Team
+Meet the people
+Learn
+Core concepts
+Transparency
+Reports and disclosures
+Proof of Loans
+Verified loan reports
+For Everyone
+Careers
+Join the team
+Brand Kit
+Logos and guidelines
+Events
+Meet USD.AI
+Bug Bounty
+Report vulnerabilities
+Blog
+Perspectives on AI infrastructure, GPU financing and onchain credit.
+Read the blog
+Products
+Offerings
+Earn
+Earn yield from AI capex
+Borrow
+Finance your GPU cluster
+Integrate
+Add USD.AI to your platform
+Institutional
+Direct loan purchases
+Platform
+GLX
+Capital markets for compute
+Compute IQ
+Agentic underwriting
+GPU Loans
+Apply for GPU financing
+Digital Assets
+USDai
+The stablecoin for AI payments
+sUSDai
+Trade AI credit onchain
+CHIP
+The pricing engine for AI debt
+Solutions
+For Operators
+Neoclouds
+HPC Operators
+GPU-as-a-Service
+Data Center Operators
+Compute Marketplaces
+AI Companies
+For Institutions
+Private Credit Funds
+Family Offices
+Banks
+Fintech Treasury
+For Partners
+Infrastructure
+Fintech Platforms
+Integrations
+Become a Partner
+Resources
+Discover
+Documentation
+Technical guides
+Blog
+Ideas and analysis
+USD.AI on Video
+Talks and explainers
+Research & Reports
+Market research
+Team
+Meet the people
+Learn
+Core concepts
+Transparency
+Reports and disclosures
+Proof of Loans
+Verified loan reports
+For Everyone
+Careers
+Join the team
+Brand Kit
+Logos and guidelines
+Events
+Meet USD.AI
+Bug Bounty
+Report vulnerabilities
+Earn yield
+Contact Us
+New research: The Compute Middle Market and its $225B financing need.
+Read the report
+Back to Blog
+USD.AI Team
+February 6, 2026
+USD.AI and Barkr Add Residual Value Protection to GPU Loans
+Product
+How the Warranty Works
+About Barkr's Proven Track Record
+Implementation and Timeline
+Update (October 2026):
+This post has been revised to reflect the current terms of the Barkr residual value warranty. Barker has since rebranded as Barkr.
+NEW YORK, NY – USD.AI, the leading protocol for GPU-backed lending, today announced a partnership with
+Barkr
+, an institutional risk transfer platform, to provide residual value protection on GPU collateral where a deal includes it. The integration marks a significant evolution in USD.AI's risk management capabilities and will serve as a core component of the protocol's operating model going forward.
+Under the partnership, GPU loans that include the warranty come with independent, AI-driven valuations from Barkr. Barkr warranties their accuracy backed by an A-rated reinsurer with hundreds of billions in insured value and over 140 years of operating history. This institutional-grade protection helps protect USD.AI holders in the event of collateral liquidations, representing a major upgrade to the protocol's risk architecture.
+"Residual value protection from Barkr adds another layer of downside protection on the GPU loans where it applies, alongside conservative loan-to-value ratios, debt service reserves and real-time hardware monitoring," said
+Conor Moore, COO of USD.AI Inc., the developer of the USD.AI Protocol
+.
+How the Warranty Works
+Barkr's residual value warranty applies to GPU loans where a deal includes it, if a borrower defaults and the servers have to be sold.
+When It Applies
+: The warranty is required where the offtaker is not investment-grade or the compute is sold as on-demand rental.
+What It Covers
+: If the servers are sold below an agreed floor, Barkr covers part of the shortfall, subject to the warranty's conditions, including suspension during a market-wide shock.
+Sale Type
+: The warranty applies to a sale of the servers. It does not apply to a sale of the SPV as a whole.
+Institutional Reinsurance Backing:
+The warranty is backed by an A-rated institutional reinsurer, ensuring institutional-grade counterparty strength.
+About Barkr's Proven Track Record
+Barkr’s domain specific LLM values loan collateral and warranties the accuracy. Having established itself as a leading valuation platform, they facilitated approximately $2 billion in collateral valuations for a diversified client base spanning bulge-bracket banks and specialty asset-backed lenders. The platform maintains strict lender eligibility criteria and is deeply embedded into client credit workflows through rigorous vetting processes. The partnership represents a natural evolution for both platforms, with Barkr's proven expertise in valuation risk transfer complementing USD.AI's position as the dominant GPU lending protocol.
+“At Barkr, our AI ensures accuracy for underwriting and our warranty delivers trust and protection. The Permian Labs team recognized this fast and we’re thrilled to be working with them” said
+Thomas Galbraith, CEO of Barkr
+.
+Implementation and Timeline
+The residual value warranty will be applied to new GPU loans where a deal includes it, with implementation beginning immediately.
+The partnership underscores USD.AI's commitment to institutional-grade infrastructure and risk management, positioning the protocol for continued growth as enterprise demand for GPU financing continues to accelerate.
+About USD.AI
+USD.AI is the leading decentralized protocol for GPU-backed lending, enabling data center operators and AI companies to unlock liquidity from their compute infrastructure. The protocol has facilitated millions in GPU-backed loans while maintaining industry-leading risk management standards.
+About Barkr
+Barkr is an institutional valuation risk transfer platform that enables banks and asset-backed lenders to offload collateral value risk through independent valuations and contractual price warranties, backed by A-rated insurance counterparties.
+Earn from AI infrastructure
+Finance your next GPU deployment
+Earn yield
+Contact Us
+Products
+Borrow
+GLX
+Compute IQ
+Digital Assets
+CHIP
+Resources
+Documentation
+Blog
+GPULoans
+USD.AI Video
+Calculator
+Contact
+Newsletter
+Brand Kit
+Financing
+GPU Financing
+Underwriting
+Rates
+Terms
+Partners
+Infrastructure
+Fintech
+Integrations
+Become a Partner
+Hardware
+NVIDIA
+AMD
+GPU Glossary
+Server Type
+Safety
+Legal
+Audits
+Security
+Get USD.AI updates
+Subscribe
+*
+Yield information: Current net and gross APYs are the staking yields reported by the USD.AI app at the displayed observation time. Net APY (CHR) is net APY including any top-up under the CHIP Hurdle Rate (CHR). Under the CHR, the CHIP Foundation intends to support net APY toward 7.00%, subject to available capital. Top-ups come from the Yield Reserve, which is funded over time from GLX gain-on-sale proceeds. The CHR is not a guaranteed minimum, and net APY can fall below 7.00% if capital is not available. Projected gross APY is a forward-looking estimate and may rely on assumptions about loan deployment, borrower performance, reserve or escrow earnings, utilization and fees. Loan APRs describe loan interest rates and are distinct from staking APYs. Figures refresh periodically; a stale or unavailable source is identified beside the metric. No yield or projection is guaranteed. Actual performance may be lower, zero or negative. Withdrawal requests are processed in 30-day cycles and paid in order from available cash. When cash is short, unfilled requests carry into later cycles and payment can take longer. Loan defaults, collateral losses, and smart contract or operational failures can cause losses.
+**
+All financing subject to underwriting, eligibility and definitive documentation. Application submission begins a review. It does not establish a financing commitment. Calculator results and Compute IQ's sample deal are illustrative scenarios based on the inputs shown, not a financing offer or approval; the final loan amount depends on GPU condition and verification. Listing a system is not a statement of eligibility; equipment and transaction eligibility are reviewed individually.
+Residual-value warranty: where a loan carries one, it may cover part of a shortfall on qualifying server sales, subject to its terms. Coverage may be briefly suspended during a market-wide shock and does not apply when the SPV holding the assets is sold. Holders can lose principal.
+This communication is not directed at residents of the United States, United Kingdom, or other jurisdictions where the distribution of such content may be restricted. The USD.AI Protocol is non-custodial, decentralized software providing structured lending infrastructure. The Protocol does not custody assets, execute trades, or act as a broker, dealer, or investment adviser. Nothing herein constitutes investment advice, a recommendation, or an offer or solicitation to purchase any digital asset. All interactions are executed directly between users and on-chain smart contracts, subject to applicable protocol terms. Participation involves risk including potential loss of funds. Do your own research.
+Product names are trademarks of their owners and imply no partnership or endorsement. 3D hardware renderings are illustrative and may differ from the actual products.
+© 2026 USD.AI. All Rights reserved

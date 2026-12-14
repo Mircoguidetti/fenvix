@@ -1,0 +1,189 @@
+URL: https://www.agid.gov.it/it/notizie/agid-pubblica-le-linee-guida-ladozione-di-ia-nella-pubblica-amministrazione
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+AgID pubblica le Linee Guida per l’adozione di IA nella Pubblica Amministrazione | Agid
+Salta al contenuto principale
+Header Link
+Presidenza del Consiglio dei Ministri
+Ita
+Eng
+Language Select
+Chiudi
+L'Agenzia
+Ambiti di intervento
+Ambiti di intervento
+Vai alla sezione
+Ambiti di intervento
+Identità digitale
+Intelligenza artificiale
+Accessibilità e usabilità
+Appalti innovativi
+E-Procurement
+Monitoraggio contratti
+Open Data
+Pareri
+Sistema Pubblico di Connettività
+Riuso e Open source
+Sicurezza
+Vigilanza
+Gestione Documentale e conservazione
+Il Responsabile per la Transizione al Digitale
+Il Difensore Civico per il Digitale
+Figura chiave
+Il Responsabile per la Transizione al Digitale
+Figura chiave
+Il Difensore Civico per il Digitale
+Piattaforme e tecnologie
+Linee Guida
+Academy
+Comunicazione
+Cerca nel sito
+L'Agenzia
+Ambiti di intervento
+Ambiti di intervento
+Vai alla sezione
+Ambiti di intervento
+Identità digitale
+Intelligenza artificiale
+Accessibilità e usabilità
+Appalti innovativi
+E-Procurement
+Monitoraggio contratti
+Open Data
+Pareri
+Sistema Pubblico di Connettività
+Riuso e Open source
+Sicurezza
+Vigilanza
+Gestione Documentale e conservazione
+Il Responsabile per la Transizione al Digitale
+Il Difensore Civico per il Digitale
+Figura chiave
+Il Responsabile per la Transizione al Digitale
+Figura chiave
+Il Difensore Civico per il Digitale
+Piattaforme e tecnologie
+Linee Guida
+Academy
+Comunicazione
+Cerca nel sito
+Chiudi
+Cerca nel sito
+Cerca
+Cerca...
+Cerca
+Dicci cosa ne pensi
+Chiudi
+Il nostro obiettivo è garantire una navigazione semplice e chiara per tutti, permettendo a ciascuno di trovare tutte le informazioni di cui ha bisogno. Puoi aiutarci a migliorare rispondendo a queste semplici domande. I punti contrassegnati con asterisco sono obbligatori.
+1.
+Dai un voto alla navigazione della pagina
+*
+La scala va da 1 a 5: 1 identifica un livello di soddisfazione basso, 5 invece un livello molto alto.
+Esprimi un voto da 1 a 5
+1
+2
+3
+4
+5
+2.
+"I contenuti della pagina sono completi e facilmente raggiungibili": indica quanto sei in accordo o disaccordo con questa affermazione
+*
+Completamente d'accordo
+D'accordo
+Moderatamente d'accordo
+In disaccordo
+Completamente in disaccordo
+3.
+Qualcosa è andato storto durante la navigazione? Comunicacelo selezionando la voce corrispondente
+*
+No, mai
+Si
+Tipo di anomalia
+Seleziona l’anomalia
+Problemi tecnici
+Contenuti inadeguati
+Linguaggio poco comprensibile
+Difficoltà nel trovare informazioni
+4.
+Sei:
+*
+Una Pubblica Amministrazione
+Un Cittadino
+Un Giornalista e/o addetto stampa
+Un’Impresa
+Altro
+Cliccando su “Conferma e invia” dichiari di avere letto e compreso l’
+informativa privacy
+.
+Conferma e invia
+Grazie per il tuo feedback
+ci sarà utile per continuare a migliorarci
+AgID pubblica le Linee Guida per l’adozione di IA nella Pubblica Amministrazione
+Il documento costituisce un quadro operativo per introdurre l’IA nei servizi pubblici in modo sicuro, trasparente e conforme all’AI Act.
+News
+• 09/11/2026
+L’Agenzia per l’Italia Digitale ha pubblicato - con
+Determinazione n.169 del 9 novembre 2026
+- le Linee Guida per l’adozione di IA nella Pubblica Amministrazione, previste dal Piano Triennale per l’Informatica nella Pubblica Amministrazione 2024-2026 con l’obiettivo di supportare le amministrazioni pubbliche nell’utilizzo consapevole, efficace e responsabile delle tecnologie basate sull’IA.
+Il documento è stato elaborato nell’ambito del Tavolo di concertazione del Piano triennale, con la partecipazione di ACN, ANAC, ANCI, Conferenza delle Regioni, Consip, Dipartimento della Funzione Pubblica, Dipartimento per la Trasformazione Digitale, INAIL, INPS, ISTAT, IPZS, MEF, MIMIT, PagoPA e UPI.
+Le Linee Guida - emanate seguendo l’iter previsto all’articolo 71 del Codice dell’Amministrazione Digitale (CAD) - forniscono indicazioni operative sulle modalità di adozione dei sistemi di Intelligenza Artificiale, con particolare riferimento agli aspetti di conformità normativa e di impatto organizzativo. Esse recepiscono il quadro normativo europeo e nazionale e si articolano in alcune macroaree fondamentali, tra cui:
+Classificazione del rischio e conformità:
+Le PA sono tenute a classificare i sistemi di IA in base ai livelli di rischio definiti dall'AI Act, applicando requisiti di trasparenza, sorveglianza umana e responsabilità, soprattutto per le soluzioni ad alto rischio.
+Modello di adozione (Ciclo PDCA):
+Viene introdotto un modello di adozione basato sul miglioramento continuo Plan-Do-Check-Act (PDCA) e sugli standard ISO/IEC 42001, affiancato da strumenti pratici di autovalutazione della maturità organizzativa e tecnologica.
+Qualità dei dati e sicurezza:
+La gestione dei dati viene riconosciuta come prerequisito essenziale per sistemi di IA affidabili. Il documento integra i principi di qualità dei dati (accuratezza, coerenza, completezza e attualità) con rigorose misure di cybersecurity per mitigare minacce specifiche dell'IA (
+evasion, poisoning, privacy e abuse attacks
+).
+Codice Etico e Competenze:
+Viene promosso un modello di IA antropocentrico che prevede l’adozione di un codice etico di comportamento, un forte investimento sull'alfabetizzazione digitale e la valorizzazione dei profili professionali specializzati all'interno degli Uffici per la Transizione al Digitale (UTD).
+Leggi il testo completo delle
+Linee Guida per l’adozione di IA nella Pubblica Amministrazione
+.
+Feedback Banner
+Il tuo punto di vista è importante! Facci sapere se hai trovato utile questa pagina,
+lascia un parere
+.
+Informazioni a piè di pagina
+CONTACTS
+CONTATTI
+Via Liszt 21 - 00144 Roma
+Telefono:
++39 06852641
+Codice fiscale: 97735020584
+Codice fiscale: 97 73 50 20 58 4
+PEC:
+protocollo@pec.agid.gov.it
+email:
+direzione.generale@agid.gov.it
+LINK UTILI
+Amministrazione Trasparente
+Domande frequenti
+Whistleblowing
+Feed RSS
+Colonna siti tematici footer
+Siti tematici
+Sistema Pubblico di Identità Digitale
+Nodo eIDAS italiano
+Catalogo servizi SDG (Single Digital Gateway)
+Indice delle Pubbliche Amministrazioni
+Indice nazionale dei domicili digitali
+Developers Italia
+Designers Italia
+Codice dell'Amministrazione Digitale
+Sito tematico Accessibilità digitale
+Monitoraggio Accessibilità
+I dati aperti della PA
+Repertorio nazionale dati territoriali
+Appalti innovativi
+Fascicolo Sanitario Elettronico
+PEPPOL Authority Italia
+Form AgID
+Seguici su
+Footer Link
+Dichiarazione di accessibilità
+Media Policy
+Note legali
+Informativa sulla privacy
+Mappa del sito

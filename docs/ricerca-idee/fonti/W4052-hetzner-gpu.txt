@@ -1,0 +1,563 @@
+URL: https://www.hetzner.com/dedicated-rootserver/matrix-gpu/
+Scaricata: 2026-12-14 13:35 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Server with GPU: for your AI and machine learning projects.
+THIS WEBSITE USES COOKIES
+We want you to have the best possible user experience on our website. We use cookies to analyze how visitors like you use our website, so we can make improvements. And we use cookies to make sure that the website functions normally. For more info, see our
+privacy policy
+. You can edit your cookie settings there at any time.
+Allow all cookies
+Allow necessary cookies
+×
+Choose your location settings
+Language
+Deutsch
+English
+Français
+Español
+Currency
+€
+EUR
+$
+USD
+Country (VAT)
+Country (VAT)
+All others
+Australia
+Austria
+Belgium
+Bulgaria
+Croatia
+Cyprus
+Czech Republic
+Denmark
+Estonia
+Finland
+France
+Germany
+Greece
+Hungary
+Ireland
+Italy
+Latvia
+Lithuania
+Luxembourg
+Malta
+Netherlands
+Norway
+Poland
+Portugal
+Romania
+Singapore
+Slovakia
+Slovenia
+South Africa
+Spain
+Sweden
+Switzerland
+Ukraine
+United Kingdom
+USA
+Save settings
+Ask AI
+Console
+Robot
+konsoleH
+Accounts
+AI
+New
+Inference API
+With open-weight AI models
+GPU-Line
+For AI workloads
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Dedicated
+Server Finder
+Find the right server for you
+AX-Line
+AMD based performance
+EX-Line
+Intel based performance
+GPU-Line
+Maximum workloads & ai
+SX-Line
+For large amounts of data
+DX-Line
+Dell server for heavy computing
+Server Auction
+Refurbished dedicated deals
+Server Auction
+Save money and do good for the planet with refurbished servers
+from
+€ 86.70 per month, excl. VAT
+Cloud
+Cloud Overview
+Affordable Cloud Hosting
+Cost-Optimized
+Perfect for test environments
+Regular Performance
+Best price-performance ratio
+General Purpose
+Ideal for business applications
+European Cloud
+Lower costs, more data sovereignty – with Hetzner Cloud
+Storage
+Object Storage
+S3-compatible storage
+Storage Box
+Cheap backup servers
+Sovereignty starts with hosting it yourself
+Start self-hosting with Hetzner
+Managed
+Web & Mail
+Webhosting
+Simple & cheap web hosting
+Domain Check
+Search for domains
+Registration Robot
+Domain registration
+Servers
+Managed Server
+Fully managed servers
+Cloud Storage
+Storage Share
+GDPR-compliant storage
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Services
+Domain & Security
+DNS Management
+Manage DNS entries and zones
+SSL-Certificate
+For any usecase
+Network
+Load Balancer
+Automatically distributing traffic
+For Business
+Custom Solutions
+Customized IT infrastructure
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Resources
+New
+Blog
+Inspiration, usecases & insights
+Newsletter
+Product news & updates
+Docs
+Self service and technical docs
+Tutorials
+Guides and how-tos
+Forum
+Community support & discussion
+Status
+System and service status
+API
+Automate via REST API
+Downloads
+Documents and forms
+Current topics
+Engineering
+Inference Experiment
+Engineering
+One-click self-hosting with coolify
+Engineering
+Your own vpn server with wireguard
+We noticed you're browsing from a different part of the world.
+Switch to settings tailored to your location?
+yes
+no
+Your Hetzner server with GPU  for every AI project
+Generative AI
+AI-Inference
+AI-Training
+AI Fine-Tuning
+Whether you need a single- or multi-GPU server: Our GEX line features powerful NVIDIA GPUs—perfect for AI workloads.
+GEX45
+for AI inference
+1
+Type
+€ 214.00 per month, excl. VAT
+monthly
+€ 0.3429 per hour, excl. VAT
+or hourly
++
+€ 209.00 one-time setup fee, excl. VAT
+1x setup
+Specs
+14
+Cores ▪ Intel® Core™ i5-13500
+64
+GB DDR4 RAM
+NVIDIA RTX PRO™ 4000 Blackwell SFF Edition ▪︎
+24
+GB GDDR7 vRam
+ECC
+Details
+Configure
+GEX63
+for AI training
+1
+Type
+€ 999.00 per month, excl. VAT
+monthly
+€ 1.6009 per hour, excl. VAT
+or hourly
++
+€ 999.00 one-time setup fee, excl. VAT
+1x setup
+Specs
+20
+Cores ▪ Intel® Core™ Ultra 7 265
+128
+GB DDR5 RAM
+NVIDIA RTX PRO™ 6000 Blackwell Max-Q  ▪︎
+96
+GB GDDR7 vRam
+ECC
+Details
+Configure
+GEX131
+for AI training & large data workloads
+3
+Types
+€ 1,499.00 per month, excl. VAT
+from monthly
+€ 2.4022 per hour, excl. VAT
+or hourly
++
+€ 1,499.00 one-time setup fee, excl. VAT
+1x setup
+Specs
+24
+Cores ▪ Intel® Xeon® Gold 5412U
+from
+256
+GB DDR5 RAM ECC reg.
+NVIDIA RTX PRO™ 6000 Blackwell Max-Q  ▪︎
+96
+GB GDDR7 vRam
+ECC
+Details
+Configure
+New
+GEX430
+For demanding AI workloads
+1
+Type
+€ 3,599.00 per month, excl. VAT
+monthly
+€ 5.7676 per hour, excl. VAT
+or hourly
++
+€ 3,599.00 one-time setup fee, excl. VAT
+1x setup
+Specs
+24
+Cores ▪ Intel® Xeon® Gold 5412U
+128
+GB DDR5 RAM ECC
+4x
+NVIDIA RTX PRO™ 6000 Blackwell Max-Q  ▪︎
+4x 96
+GB GDDR7 vRam
+ECC
+Details
+Configure
+100% renewable grid electricity
+Waterless cooling
+GDPR-compliant
+Price incl. IPv4
+▪
+Available locations
+eu-central
+HEL1
+FSN1
+What's included:
+More technical details
+Fast VRAM
+GDDR7 GPU memory with ECC
+FP4 support
+Lower memory requirements and better performance for AI inference
+Multi-instance GPU
+MIG supports multiple separate instances on a single GPU (available for GEX63, GEX131, and GEX430)
+AI performance
+3,511 AI TOPS with the RTX PRO™ 6000 Blackwell,
+770 AI TOPS with the RTX PRO™ 4000 SFF Blackwell
+GEX45
+Intel® Core™ i5-13500
+14
+Cores
+20
+Threads
+2.5
+GHz
+Raptor Lake-S, Hyper-Threading Technology, Virtualization (Intel-VT)
+64
+GB DDR4
+2x 512
+GB
+NVMe
+1
+GBit/s Connection
+NVIDIA RTX PRO™ 4000 Blackwell SFF Edition
+770
+KI-Tops
+24
+GB GDDR7 vRam
+ECC
+available locations
+eu-central
+HEL1
+power consumption
+39 Watt
+Idle Power Usage
+188 Watt
+Max Power Usage
+software
+Ubuntu
+Linux
+Cent OS
+All operating systems are 64 Bit.
+€ 214.00 per month, excl. VAT
+monthly
+€ 0.3429 per hour, excl. VAT
+or hourly
++
+€ 209.00 one-time setup fee, excl. VAT
+1x setup
+Configure
+Traffic usage is unlimited and free of charge.
+Please note that our unlimited traffic policy does not apply to servers that have the 10G uplink addon. In this special case, we will charge the usage over 20TB with€ 1.19/ TB (The basis for calculation is for outgoing traffic only. Incoming and internal traffic is not calculated.) There is no bandwidth limitation.
+GEX63
+Intel® Core™ Ultra 7 265
+20
+Cores
+20
+Threads
+2.4
+GHz
+Arrow Lake, Virtualization (Intel-VT)
+128
+GB DDR5 UDIMM
+2x 1.92
+TB Gen4 DC-Edition
+NVMe
+1
+GBit/s Connection
+NVIDIA RTX PRO™ 6000 Blackwell Max-Q
+3511
+KI-Tops
+96
+GB GDDR7 vRam
+ECC
+available locations
+eu-central
+HEL1
+power consumption
+62 Watt
+Idle Power Usage
+456 Watt
+Max Power Usage
+software
+Debian
+Ubuntu
+All operating systems are 64 Bit.
+€ 999.00 per month, excl. VAT
+monthly
+€ 1.6009 per hour, excl. VAT
+or hourly
++
+€ 999.00 one-time setup fee, excl. VAT
+1x setup
+Configure
+Traffic usage is unlimited and free of charge.
+Please note that our unlimited traffic policy does not apply to servers that have the 10G uplink addon. In this special case, we will charge the usage over 20TB with€ 1.19/ TB (The basis for calculation is for outgoing traffic only. Incoming and internal traffic is not calculated.) There is no bandwidth limitation.
+GEX131
+Intel® Xeon® Gold 5412U
+24
+Cores
+48
+Threads
+2.1
+GHz
+Sapphire Rapids SP, Hyper-Threading Technology, Virtualization (Intel-VT)
+up to
+768
+GB DDR5
+ECC reg.
+up to
+4x 3.84
+TB DC-Edition
+NVMe
+1
+GBit/s Connection
+NVIDIA RTX PRO™ 6000 Blackwell Max-Q
+3511
+KI-Tops
+96
+GB GDDR7 vRam
+ECC
+available locations
+eu-central
+HEL1
+FSN1
+power consumption
+115 Watt
+Idle Power Usage
+575 Watt
+Max Power Usage
+software
+Debian
+Ubuntu
+All operating systems are 64 Bit.
+€ 1,499.00 per month, excl. VAT
+from monthly
+€ 2.4022 per hour, excl. VAT
+or hourly
++
+€ 1,499.00 one-time setup fee, excl. VAT
+1x setup
+Configure
+Traffic usage is unlimited and free of charge.
+Please note that our unlimited traffic policy does not apply to servers that have the 10G uplink addon. In this special case, we will charge the usage over 20TB with€ 1.19/ TB (The basis for calculation is for outgoing traffic only. Incoming and internal traffic is not calculated.) There is no bandwidth limitation.
+GEX430
+Intel® Xeon® Gold 5412U
+24
+Cores
+48
+Threads
+2.1
+GHz
+Sapphire Rapids SP, Hyper-Threading Technology, Virtualization (Intel-VT)
+128
+GB DDR5 RDIMM
+ECC
+2x 1.92
+TB Gen4 DC-Edition
+NVMe
+1
+GBit/s Connection
+4x
+NVIDIA RTX PRO™ 6000 Blackwell Max-Q
+3511
+KI-Tops
+4x 96
+GB GDDR7 vRam
+ECC
+available locations
+eu-central
+HEL1
+power consumption
+173 Watt
+Idle Power Usage
+1520 Watt
+Max Power Usage
+software
+Debian
+Ubuntu
+All operating systems are 64 Bit.
+€ 3,599.00 per month, excl. VAT
+monthly
+€ 5.7676 per hour, excl. VAT
+or hourly
++
+€ 3,599.00 one-time setup fee, excl. VAT
+1x setup
+Configure
+Traffic usage is unlimited and free of charge.
+Please note that our unlimited traffic policy does not apply to servers that have the 10G uplink addon. In this special case, we will charge the usage over 20TB with€ 1.19/ TB (The basis for calculation is for outgoing traffic only. Incoming and internal traffic is not calculated.) There is no bandwidth limitation.
+Selected AI use-cases
+Generative AI
+Generative AI creates creative content such as images, text, audio or even code. GPU servers provide the massive parallel computing power required by diffusion or transformer models. A typical example is the hosting of an AI image generator based on stable diffusion, which uses powerful GPUs to generate detailed, realistic images in a matter of seconds.
+Natural Language Processing
+AI models from the field of NLP are designed to enable computers to understand human language in all its complexity. Artificial intelligence should understand and interpret text and spoken words in a way that is natural and useful.
+Specific applications include speech recognition, translation, chatbots and text classification.
+Analytics and science
+For data analysis and research, GPU servers accelerate computationally intensive workflows such as large statistical calculations, feature engineering and the training of complex machine learning models.Large data sets can be analyzed quickly using neural networks and deep learning algorithms. This enables precise predictions and pattern recognition in research data in the fields of medicine, finance or climate research.
+Data Sovereignty
+Maximum data privacy for your AI projects
+Want to use LLMs (Large Language Models) without sharing sensitive data with third parties? Host Open Weight models such as GLM, Mistral, or Qwen on your own dedicated hardware in the EU. Internal documents, customer data, and source code all remain on your infrastructure.
+Our GPU servers are operated in our certified (DIN ISO/IEC 27001) data centers in Germany and Finland. This allows you to maintain full control over your models, data, and costs while laying the foundation for AI deployment that complies with data protection regulations.
+We do IT infrastructure, mainly for doctors, lawyers and financial service providers. We have a big focus on data protection. All our customers can only have their data in Germany or Europe, but not with American cloud providers. This is the digital sovereignty that we now hear about all over politics, and this is what we are doing.
+Philipp Zeitschel
+,
+Geschäftsführer, Zeitschel IT-DIenstleistungen GmbH
+Find your perfect GPU server for your work with AI
+GEX63 & GEX131 – Maximum power for AI training
+To tailor AI models like DeepSeek to your needs, you need to train them. During AI training, an artificial intelligence model is fed large datasets so that it can perform specific tasks. This is an iterative process in which the model is optimized by adjusting its parameters to deliver the best results. The GEX63 and GEX131, equipped with the NVIDIA RTX PRO™ 6000 Blackwell Max-Q GPU, provide the performance needed for such demanding processes. 96 GB of graphics memory and 5th-generation Tensor Cores ensure maximum AI performance with FP4 and DLSS 4. This is particularly helpful for handling image and speech processing, generative models, and time-series analysis.
+GEX430 – multi-GPU server for enterprise AI workloads
+The GEX430 is equipped with four NVIDIA RTX PRO™ 6000 Blackwell Max-Q GPUs, each with 96 GB of GDDR7 VRAM. This gives you a total of 384 GB of graphics memory for computationally intensive AI workloads.
+Whether you want to run large language models, analyze extensive documents, or train AI models with your own data, the four GPUs provide ample computing power and graphics memory for these tasks.
+You can also run multiple large language models simultaneously. For example, one model can analyze complex documents while another answers your customers’ inquiries.
+For AI inference, the server has enough power to process many requests at the same time. This is particularly useful for customer service chatbots that need to provide quick responses even under heavy load, or for internal AI assistants accessed by multiple team members simultaneously.
+Read the article
+GEX45 – Highly efficient AI inference
+When you want to use a trained AI model like Llama on your own server, this is called inference. During inference, data is analyzed by the AI model, and predictions or decisions are made based on that analysis. This process is crucial for the practical application of AI systems, as it applies learned knowledge to new, unknown data. The GEX45 is optimized for such scenarios and delivers fast, precise answers with minimal latency. By leveraging the 280 Tensor Cores in the NVIDIA RTX PRO™ 4000 Blackwell SFF Edition GPU, it can accelerate demanding computations and thus significantly increase efficiency. This is important for applications such as real-time image recognition, speech processing, and complex data analysis. In addition, the RTX PRO™ 4000 Blackwell SFF Edition is particularly energy-efficient.
+What else you need for your AI tech stack
+Object Storage:
+Storage for your AI models
+Explore object storage
+AX42:
+Manage multiple AI agents
+Explore AX42
+CPX12:
+Host your personal AI agent
+Explore cloud server
+Start your AI project now
+We'll show you how to host and use AI models on your own GPU server. Here's how to get started on your first AI project.
+Find your right GPU server
+Run the DeepSeek AI chatbot with Ollama
+Tutorial
+Fine-Tuning of Small Embedding Models
+Tutorial
+Deploy a private AI chat interface with Libre WebUI and Ollama
+Tutorial
+Frequently asked questions
+Are the GEX servers suitable for AI training?
+Whether a server is suitable for AI training depends on the size (number of parameters) of the AI model being used. The GEX63 and GEX131 each have 96 GB of VRAM, providing sufficient performance for training most popular AI models. For particularly large models with high graphics memory requirements, the GEX430—with four GPUs, each featuring 96 GB of VRAM—offers significantly more headroom.
+Do the GEX servers support CUDA technology?
+Our GEX servers are equipped with NVIDIA RTX GPUs and therefore support CUDA technology.
+At which locations are the GEX servers available?
+The GEX131 is available in our data centers in Falkenstein (FSN1) and Helsinki (HEL1). The GEX45, GEX63, and GEX430 servers are available exclusively in Helsinki (HEL1).
+Can the GEX servers also be configured with multiple GPUs?
+With the GEX430, we offer a multi-GPU server equipped with four GPUs. The GEX45, GEX63, and GEX131 servers each have one GPU and cannot be configured with multiple GPUs.
+Discover other deals
+Storage Box
+Explore Storage Box
+Load Balancer
+Explore load balancer
+Domains
+Explore domains
+Custom Solutions
+Explore custom solutions
+Subscribe to our Newsletter
+Hetzner
+Hetzner
+Company
+Our Customers
+Sustainability
+new
+Blog
+Career
+Pressroom
+Support
+Support
+Support Center
+Contact
+Downloads
+Hetzner Docs
+Status
+Legal
+Legal
+Legal notice
+Data privacy
+System policies
+Terms and conditions
+Digital Services Act
+Abuse form
+© 2026
+Hetzner Online GmbH. All Rights Reserved.
+Prices

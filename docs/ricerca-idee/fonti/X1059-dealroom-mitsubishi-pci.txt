@@ -1,0 +1,142 @@
+URL: https://dealroom.co/news/146014-mitsubishi-electric-to-buy-energy-software-firm-pci-for-1-4b/
+Scaricata: 2026-12-14 13:59 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Mitsubishi Electric to buy energy software firm PCI for $1.4B | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Mitsubishi Electric to buy energy software firm PCI for $1.4…
+M&A
+Aug 20, 2026, 08:19 UTC
+Mitsubishi Electric to buy energy software firm PCI for $1.4B
+What's the deal?
+Mitsubishi Electric
+has agreed to acquire
+PCI Energy Solutions
+, a US-based enterprise software provider, for $1,400 million. The agreement was signed on August 20, 2026, and would make PCI a wholly owned subsidiary of the Japanese conglomerate.
+What does PCI do?
+The company builds energy management and optimisation platforms for power companies, including utilities, public power entities, and independent power producers. Its software supports power trading, generation and transmission operations, supply-demand planning, risk management, and settlement, primarily in North America.
+Why now?
+Mitsubishi Electric points to growing complexity in power systems and electricity markets. It cites the rise of renewable energy, the spread of distributed energy resources, rising electricity demand, and greater price volatility as drivers of demand for advanced optimisation tools.
+What's the endgame?
+The acquisition adds a mission-critical software layer to Mitsubishi Electric's transmission and distribution business. PCI's platforms handle integrated forecasting, scheduling, trading, and operational decision-making — capabilities utilities increasingly need as grids grow harder to balance.
+What could go wrong?
+The deal is expected to close in 2026, but remains subject to regulatory approvals and customary closing conditions. Cross-border acquisitions of US software firms can face lengthy reviews.
+The signal:
+The purchase reflects how industrial hardware giants are moving up the stack into software as energy systems digitise. For Mitsubishi Electric, owning the tools that run power markets — not just the equipment behind them — is a bet on where grid value is shifting.
+Image credit: Generated with Gemini
+Read more:
+Business Wire
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+Key deal info
+Type
+Acquisition
+Amount
+$1.4B
+Mitsubishi Electric
+Buyer
+Others in this story
+PCI Energy Solutions
+Energy
+→
+Funding, companies and investors in this sector.
+Go deeper
+600+ Global Grid technology & infrastructure startups
+The Grid Technology & Infrastructure sector encompasses the systems and innovations that ensure the reliable…
+GE Vernova buys Trench Group for $9B
+Three charts on GE Vernova’s agreed purchase of Trench Group from Triton, announced 28 October 2026: Trench’s…
+Schneider Electric buys PTC for $22.6B
+Four charts on Schneider Electric’s PTC acquisition: PTC’s value from its 1985 founding and 1989 IPO to the o…
+Deal multiples
+→
+EV/revenue on comparable exits, by sector, region and year.
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+34m ago
+Anthropic's $124M Series A lead turns critic over AI safety
+3h ago
+Hillhouse pulls in $2.5B first close, far below $7B cap
+9h ago
+Chart of the day: Revolut is 21% of Index Ventures’ $22.9B in estimated holdings
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

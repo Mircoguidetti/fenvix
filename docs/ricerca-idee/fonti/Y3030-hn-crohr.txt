@@ -1,0 +1,232 @@
+URL: https://news.ycombinator.com/threads?id=crohr
+Scaricata: 2026-12-14 14:22 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+crohr's comments | Hacker News
+Hacker News
+new
+|
+past
+|
+comments
+|
+ask
+|
+show
+|
+jobs
+|
+submit
+|
+crohr's comments
+login
+crohr
+6 months ago
+|
+parent
+|
+context
+|
+next
+[–]
+|  on:
+Surprise, pay $1000
+Skip the middleman, just use AWS with runs-on.com (I'm the developer). Better instance choice, much cheaper, and you can setup an AWS budget alert.
+mplanchard
+6 months ago
+|
+parent
+|
+next
+[–]
+TBF, I believe Blacksmith runs their own hardware, so they aren’t just middlemen. I still think the billing thing feels scummy, though.
+crohr
+6 months ago
+|
+parent
+|
+context
+|
+prev
+|
+next
+[–]
+|  on:
+Why I built wrkflw to validate and run GitHub Acti...
+Really nice, thanks!
+bahdotshxx
+6 months ago
+|
+parent
+|
+next
+[–]
+Thank you!
+crohr
+8 months ago
+|
+parent
+|
+context
+|
+prev
+|
+next
+[–]
+|  on:
+Launch HN: Twill.ai (YC S25) – Delegate to cloud a...
+I’m the founder of runs-on.com, we should talk!
+crohr
+8 months ago
+|
+parent
+|
+context
+|
+prev
+|
+next
+[–]
+|  on:
+Show HN: GitHub Actions for Agents
+So cool, thanks for sharing. Do you think it might be easier to maintain than something like `act` over the long run?
+pistoriusp
+8 months ago
+|
+parent
+|
+next
+[–]
+Pleasure! Yeah it's just the standard runner - the only thing we've built is a duplicate control-pane, which is just HTTP. Since I have the standard runners source code it's pretty trivial for agents to know what to implement on the other end.
+crohr
+8 months ago
+|
+parent
+|
+context
+|
+prev
+|
+next
+[–]
+|  on:
+Self-hosting our GitHub Action runners
+Love the observability you’ve built into it. But push a little bit further the scale and you’ll probably hit limits with the persistent self hosted runner approach, and end up with something like runs-on (runs-on.com)
+crohr
+10 months ago
+|
+parent
+|
+context
+|
+prev
+|
+next
+[–]
+|  on:
+GitHub Actions is slowly killing engineering teams
+> You know how I know GitHub’s runners are bad? Because there’s an entire cottage industry of companies whose sole product is “GitHub Actions, but the runners don’t suck.” Namespace, Blacksmith, Actuated, Runs-on, BuildJet
+He's not wrong. Buildjet just announced they were shutting down though, citing recent improvements to the GitHub Actions platform.
+For the record I maintain the Runs-on [1] he's talking about, as a solo developer.
+[1]
+https://runs-on.com
+crohr
+10 months ago
+|
+parent
+|
+context
+|
+prev
+|
+next
+[–]
+|  on:
+Buildjet Shuts Down
+For alternatives, I maintain a benchmark at
+https://runs-on.com/benchmarks/github-actions-cpu-performanc...
+crohr
+10 months ago
+|
+parent
+|
+context
+|
+prev
+|
+next
+[–]
+|  on:
+GitHub Incidents with Actions and Codespaces
+Not fully OSS, but you can have a look at
+https://github.com/runs-on/runs-on
+crohr
+12 months ago
+|
+parent
+|
+context
+|
+prev
+|
+next
+[–]
+|  on:
+RunsOn: Self-hosted GitHub Actions runners with th...
+Thanks for posting this :) runs-on.com domain posts never get traction, wonder if this could be due to YCombinator investment in 5+ startups in that space... Oh well.
+crohr
+12 months ago
+|
+parent
+|
+context
+|
+prev
+|
+next
+[–]
+|  on:
+Pricing Changes for GitHub Actions
+I am developing a self-hosted solution for this [1]. It’s true that it’s somewhat of a pain but JIT runners allow a lot of flexibility that we don’t find elsewhere.
+[1]
+https://runs-on.com
+paulddraper
+12 months ago
+|
+parent
+|
+next
+[–]
+I did something very similar.
+Create/start/stop/terminate EC2.
+https://github.com/redoapp/fast-actions-runner-ec2
+novok
+12 months ago
+|
+parent
+|
+prev
+|
+next
+[–]
+In my experience even with runs-on it is a bit painful with runner cancellations.
+More
+Consider applying for YC's Spring 2027 batch!
+Applications
+are open till February 15.
+Guidelines
+|
+FAQ
+|
+Lists
+|
+API
+|
+Security
+|
+Legal
+|
+Apply to YC
+|
+Contact
+Search:

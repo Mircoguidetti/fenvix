@@ -1,0 +1,48 @@
+URL: https://docs.blacksmith.sh/blacksmith-runners/concurrency.md
+Scaricata: 2026-12-14 13:32 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.blacksmith.sh/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.blacksmith.sh/llms.txt
+> Use this file to discover all available pages before exploring further.
+# Unlimited concurrency
+> Blacksmith never caps how many jobs or vCPUs you run at once
+Blacksmith has no concurrency limits. Run as many jobs and vCPUs at once as your pipeline needs. There's no plan tier to upgrade and no support ticket to file.
+## What a concurrency limit costs you
+A concurrency limit caps how many jobs run at the same time. Anything past the cap waits in a queue. GitHub-hosted runners, for example, allow 60 concurrent jobs on the Team plan and 5 concurrent macOS jobs ([GitHub's Actions limits](https://docs.github.com/en/actions/reference/limits)).
+The cap bites when you push for speed. Shard a test suite 32 ways to finish faster, and if teammates' pushes leave your pull request three free slots, most shards wait in line for over an hour while the first checks pass in a minute or two.
+## Queues compound
+When pushes arrive faster than the cap can run them, the queue never clears. Each push waits behind everything queued before it, so the wait grows all afternoon.
+In this simulated workday, every push starts 48 five-minute jobs, so a 60-job limit gets through about 15 pushes an hour. From late morning the team pushes closer to 20 an hour. By 4:30pm a new push waits over an hour and a half to start, and a hotfix pushed then doesn't start until after 6pm. On Blacksmith, every push starts within seconds.
+before a new push starts
+queued
+500
+1,000 jobs queued
+## CI is bursty
+CI traffic spikes on every push and goes quiet in between. One Blacksmith customer went from 76 running vCPUs to 15,682 in one minute. Another went from 150 to 10,190 in two minutes, then back under 500 two minutes later. Our busiest customers peak above 70,000 concurrent vCPUs.
+Blacksmith runs a multi-tenant fleet of bare-metal machines. Customers' spikes rarely line up, so one team's burst fits into the fleet's spare capacity. If you're curious about the math, we break it down in [How the economics of multitenancy work](https://www.blacksmith.sh/blog/the-economics-of-operating-a-ci-cloud):
+> From a distance, what once looked like sharp spikes from individual customers smooths into a predictable pattern. The more customers we serve, the less intense each individual spike appears.
+So even a spike of 15,000 vCPUs is a small slice of the fleet, and we have no reason to queue it. A cap sized to your average would block your peaks, and a cap sized to your peaks would sit idle most of the day.
+## Shard as wide as you want
+Pick the shard count that makes CI fastest, not one that fits a concurrency budget. Every job gets its own runner in seconds: microVMs boot in under 3 seconds, every runner size is available on demand, and when the fleet has room, jobs get a [free upgrade](https://docs.blacksmith.sh/blacksmith-runners/overview.md#free-upgrades) to the next size.
+```yml .github/workflows/test.yml theme={"system"}
+jobs:
+test:
+runs-on: blacksmith-16vcpu-ubuntu-2404
+strategy:
+matrix:
+shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+steps:
+- uses: actions/checkout@v4
+- run: npm ci
+- run: npx playwright test --shard=${{ matrix.shard }}/16
+```
+GitHub Actions itself allows up to 256 jobs per matrix and 500 queued workflow runs per repository every 10 seconds. If jobs queue, check that the Blacksmith GitHub App is installed on the repository ([runner FAQ](https://docs.blacksmith.sh/blacksmith-runners/overview.md#faq)).
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -1,0 +1,382 @@
+URL: https://www.utilitydive.com/news/national-grid-gridcare-partnership-could-cut-time-to-power-for-large-loa/816344/
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+National Grid, GridCARE partnership could cut ‘time to power’ for large loads in New York | Utility Dive
+Skip to main content
+Don't miss tomorrow's electric utility industry news
+Let Utility Dive's free newsletter keep you informed, straight from your inbox.
+Daily Dive
+M-F
+Storage Weekly
+Every Tuesday
+Load Management Weekly
+Every Wednesday
+In partnership with
+Renewable Energy Weekly
+Every Thursday
+In partnership with
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Informa TechTarget
+|
+Smart Cities Dive
+Waste Dive
+Explore our brands
+An Informa TechTarget Publication
+Deep Dive
+Opinion
+Library
+Events
+Press Releases
+Topics
+Sign up
+Search
+Sign up
+Search
+Searching our publications…
+People also ask
+Loading questions...
+Generation
+T&D
+Grid Reliability
+Electrification
+Load Management
+Renewables
+Storage
+DER
+Regs
+Corp News
+An article from
+Dive Brief
+National Grid, GridCARE partnership could cut ‘time to power’ for large loads in New York
+The initiative aims to boost grid utilization and keep bills in check in a region that has drawn high-profile data center and advanced manufacturing projects.
+Published April 1, 2026
+By
+Brian Martucci
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Add us on Google
+Aerial view of data centers in Ashburn, Va. Data center construction costs rose from $7.7 million/MW in 2020 to $10.7 million/MW in 2025, commercial real estate firm JLL said in a January 2026 report.
+Getty Images
+Dive Brief:
+National Grid is teaming up with
+GridCARE
+to “identify and unlock” interconnection capacity for large-load customers in New York,
+the companies said
+on March 25.
+GridCARE’s
+Energize platform uses AI modeling, grid simulations and “real-time system intelligence” to find spare capacity on the grid, potentially reducing interconnection
+headways
+from several years to “as little as six to 12 months,” the companies said.
+The announcement did not mention specific customers that might benefit from the initiative. In an email,
+GridCARE
+CEO Amit Narayan said his company’s capabilities had drawn “significant interest from various sectors,” including large-scale manufacturers and data centers.
+Dive Insight:
+In a statement, National Grid President and Group Chief Strategy Officer Steve Smith said finding and utilizing spare grid capacity is the “fastest and least expensive way” to add new load.
+“By responsibly unlocking latent capacity through modern, physics-based AItools, we can support economic growth, strengthen reliability, and protect affordability for the customers and communities we serve,” he said.
+Data center construction costs rose from $7.7 million/MW in 2020 to $10.7 million/MW in 2025, commercial real estate firm JLL said in a
+January report
+on the state of the industry. Those figures exclude computing equipment but do encompass electrical infrastructure, which JLL said is a significant driver of project costs and siting decisions.
+Still, speed to power remains “the primary criteria driving site selection,” JLL said.
+GridCARE uses generative AI to sift through “quadrillions” of operating scenarios and identify conditions under which the grid could become constrained, according to last week’s announcement. Its platform then identifies potential capacity-boosting solutions, including flexibility assets like batteries and other forms of distributed energy.
+The need to identify and unlock spare grid capacity is especially acute in regions with “new or phased expansions of large loads that would typically face multi-year connection delays due to required transmission upgrades,” Narayan said.
+In October, GridCARE and Portland General Electric said the California-based company’s platform would
+free up 80 MW of capacity
+for data center interconnections this year. PGE already serves 800 MW of data center capacity in and around the Portland suburb of Hillsboro and anticipates energizing 400 MW more — much of it in the same area — by 2029, Larry Bekkedahl, PGE’s senior vice president of strategy and advanced energy delivery, told Utility Dive at the time.
+Narayan said GridCARE’s collaboration with National Grid would focus mostly on “concentrated areas with minimal supply resources” or locations near both dispatchable and renewable generation resources. National Grid’s
+upstate New York territory
+stretches from Lake Erie to the Adirondack Mountains and draws power from a mix of nuclear, gas, hydro and wind generation.
+The region has recently
+seen a wave of interest
+from data center developers attracted by the relatively cheap, clean power and spare interconnection capacity at retired power plants and manufacturing sites.
+High-tech manufacturing projects could also boost regional power demand in the years ahead. Micron
+broke ground
+earlier this year on a $100 billion foundry complex north of Syracuse that could host up to four chip production facilities within 20 years. To support the project, which
+Sustain CNY says
+will consume 7.15 TWh/year in 2032 and up to 16.17 TWh/year in 2043, National Grid will expand a nearby substation and lay eight “underground ultra-high-voltage lines,” according to a local media report.
+In addition to reducing “time to power,” GridCARE’s solution can boost grid utilization, which the company says could help address customers’ and ratepayer advocates’ affordability concerns. It
+released a study
+in December showing that a hypothetical 1-GW data center in a mid-sized utility territory could reduce costs by 5% across all customer classes or free up more than $1.35 billion in capital for the utility by incorporating a “modest amount of flexibility.”
+Recommended Reading
+Grid operators, ratepayers shouldn’t fear flexible data centers: GridCARE
+By Brian Martucci •
+Dec. 16, 2025
+Portland General Electric invests in AI-powered flexibility to speed data center connection
+By Brian Martucci •
+Oct. 20, 2025
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Filed Under:
+Transmission & Distribution
+,
+Load Management, Efficiency & Demand Response
+Utility Dive news delivered to your inbox
+Get the free daily newsletter read by industry experts
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Storage Weekly
+Every Tuesday
+Select Newsletter:
+Load Management Weekly
+Every Wednesday
+Select Newsletter:
+Renewable Energy Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Editors' picks
+Jon Cherry via Getty Images
+Grid operators file closely watched large load interconnection reforms at FERC
+The PJM Interconnection proposed revamping its interconnection process by studying large load and generation interconnection requests in a single, one-year review. Others focused on load flexibility, bring-your-own-capacity rules and cost transparency.
+By Ethan Howland •
+Nov. 17, 2026
+Andrew Harnik via Getty Images
+What the permitting reform bill could do for renewable energy
+The bill speeds construction and shields existing permits, but groups like the Natural Resources Defense Council said they expect the Trump administration to find other ways to limit clean energy development.
+By Diana DiGangi •
+Dec. 3, 2026
+Get the free newsletter
+Subscribe to Utility Dive for top news, trends & analysis
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Storage Weekly
+Every Tuesday
+Select Newsletter:
+Load Management Weekly
+Every Wednesday
+Select Newsletter:
+Renewable Energy Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Take your
+knowledge further with
+Sign up for the free
+newsletter.
+Interested? Explore more of what
+has to offer.
+One-click newsletter signup
+You're all set
+Thanks for signing up!
+Please keep an eye out for a confirmation email from
+[email protected]
+To ensure we make it into your inbox regularly,
+add us to your allow list, mark us as a safe sender, or add us to your address book.
+Check out more from
+Most Popular
+Most data centers planned in Texas ‘have no end-use customer under contract’
+NextEra, Dominion reach agreement with South Carolina stakeholders on $66.8B merger
+‘The most detailed utility data ever made public’ could level playing field, experts say
+Deep Dive
+FERC to flex new transmission powers, but staffing could pose challenge
+Library resources
+Webinar - on demand
+Tackling Affordability:  Strategies for Better Customer Engagement
+Custom content for
+Kraken Technologies Ltd
+Playbook
+How Utilities Can Boost Engagement and Address Affordability
+Custom content for
+Kraken Technologies
+Webinar - on demand
+Why Better Customer Communication Matters More Than Ever
+Custom content for
+Convey
+View all
+Company Announcements
+View all
+|
+Post a press release
+What We're Reading
+Reuters
+Orsted’s Sunrise Wind project off US Northeast coast generates first electricity
+The New York Times
+Top Executive of Utility Linked to the Eaton Fire Will Retire
+Wall Street Journal
+Here’s One Place Where Data Centers Are Lowering Residents’ Electric Bills
+View all
+Events
+View all
+|
+Promote an event
+Industry Intel
+Integrating Geospatial Data and Analytics Into Your Cloud Strategy: A Game Changer For Utilities
+Webinar - on demand
+•
+Provided by Korem
+The New Rate Case for Gas AMI
+Webinar - on demand
+•
+Provided by Sensus
+Reducing Grid Strain With Automated Energy Management for EV Charging
+Webinar - on demand
+•
+Provided by Amply
+Utility Dive news delivered to your inbox
+Get the free daily newsletter read by industry experts
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Storage Weekly
+Every Tuesday
+Select Newsletter:
+Load Management Weekly
+Every Wednesday
+Select Newsletter:
+Renewable Energy Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Company Announcements
+View all
+|
+Post a press release
+Nodiac and Syrcuit Partner to Build Colorado and the Mountain West into Nodiac’s Next Regional…
+From Nodiac
+December 14, 2026
+Students Are Turning Back to Teachers for Trusted Energy Information. Utilities Should Pay Att…
+From National Energy Foundation
+December 09, 2026
+Survey: Half of Americans Cannot Identify Their Electricity Rate Plan
+From Smart Energy Consumer Collaborative (SECC)
+December 09, 2026
+LineVision and Idaho Power Bring Dynamic Line Ratings to Critical Circuits
+From LineVision, Inc.
+December 01, 2026
+Editors' picks
+Jon Cherry via Getty Images
+Grid operators file closely watched large load interconnection reforms at FERC
+The PJM Interconnection proposed revamping its interconnection process by studying large load and generation interconnection requests in a single, one-year review. Others focused on load flexibility, bring-your-own-capacity rules and cost transparency.
+By Ethan Howland •
+Nov. 17, 2026
+Andrew Harnik via Getty Images
+What the permitting reform bill could do for renewable energy
+The bill speeds construction and shields existing permits, but groups like the Natural Resources Defense Council said they expect the Trump administration to find other ways to limit clean energy development.
+By Diana DiGangi •
+Dec. 3, 2026
+Latest in Transmission & Distribution
+Most data centers planned in Texas ‘have no end-use customer under contract’
+By Robert Walton
+FERC to flex new transmission powers, but staffing could pose challenge
+By Ethan Howland
+‘The most detailed utility data ever made public’ could level playing field, experts say
+By Herman K. Trabish
+NextEra, Dominion reach agreement with South Carolina stakeholders on $66.8B merger
+By Ethan Howland
+Explore
+About
+Editorial Team
+Contact Us
+Newsletter
+Purchase Licensing Rights
+Press Releases
+What We're Reading
+Reach our audience
+Advertising
+Post a press release
+Submit an opinion piece
+Promote an event
+Related Publications
+Smart Cities Dive
+Waste Dive
+This website is owned and operated by
+Informa TechTarget
+,
+a global network that informs, influences and connects the world's technology buyers and sellers.
+© 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+Privacy policy
+|
+Terms of use
+|
+Take down policy
+|
+Cookie Preferences / Do Not Sell
+Search
+Searching our publications…
+Home
+Topics
+Generation
+T&D
+Grid Reliability
+Electrification
+Load Management
+Renewables
+Storage
+DER
+Regs
+Corp News
+Deep Dive
+Opinion
+Library
+Events
+Press Releases
+Get Utility Dive in your inbox
+The free newsletter covering the top industry headlines
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Storage Weekly
+Every Tuesday
+Select Newsletter:
+Load Management Weekly
+Every Wednesday
+Select Newsletter:
+Renewable Energy Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.

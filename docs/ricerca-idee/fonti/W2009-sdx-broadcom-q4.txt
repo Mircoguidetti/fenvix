@@ -1,0 +1,239 @@
+URL: https://www.sdxcentral.com/news/broadcom-posts-record-q4-revenue-driven-by-booming-ai-chip-and-software-demand/
+Scaricata: 2026-12-14 13:24 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Broadcom posts record Q4 revenue driven by booming AI chip and software demand - SDxCentral
+Channels
+The AI Channel
+The Networking Channel
+The Cybersecurity Channel
+The Distributed Infrastructure Channel
+The Telecom Channel
+The Silicon & Supercomputing Channel
+The Cloud & Storage Channel
+Media
+News
+Analysis
+Editors' Views
+Industry Views
+Supplements & Magazines
+Video Interviews
+Broadcasts
+On Demand Broadcasts
+Explainers
+MarketWatch
+Press Releases
+Resources
+Live Events
+Xcelerated Compute Series
+The Xcelerated Compute Show | LDN 2026
+The Xcelerated Compute Show | MEX 2026
+The Xcelerated Compute Show | NYC 2027
+Digital Infrastructure Series
+Yotta 2026
+Search
+Show Menu
+Channels
+Back
+The AI Channel
+The Networking Channel
+The Cybersecurity Channel
+The Distributed Infrastructure Channel
+The Telecom Channel
+The Silicon & Supercomputing Channel
+The Cloud & Storage Channel
+Media
+Back
+News
+Analysis
+Editors' Views
+Industry Views
+Supplements & Magazines
+Video Interviews
+Broadcasts
+On Demand Broadcasts
+Explainers
+MarketWatch
+Press Releases
+Resources
+Live Events
+Back
+Xcelerated Compute Series
+The Xcelerated Compute Show | LDN 2026
+The Xcelerated Compute Show | MEX 2026
+The Xcelerated Compute Show | NYC 2027
+Digital Infrastructure Series
+Yotta 2026
+Close modal
+Search Suggestions
+The Networking Supplement - out now
+Home
+News
+The Silicon & Supercomputing Channel
+Broadcom posts record Q4 revenue driven by booming AI chip and software demand
+Stage set for 2027 debut of 200-terabit Tomahawk 7
+December 11, 2026
+By
+Ben Wodecki
+Have your say
+– Giacomo Lee/SDxCentral
+Broadcom brought an end to its fiscal 2026 with record revenues of $35.4 billion for the fourth quarter (Q4), a 97% year-over-year increase, with AI chip sales and infrastructure software its growth vehicles.
+Financial results for its Q4 ending November 1 saw Broadcom’s net income almost double to $15.7 billion compared with $8.5 billion just a year earlier. Annual revenue for the full year stood at $106.5 billion, a 67% year-over-year increase, with AI buildout demands helping to propel the firm to new heights.
+Demand for custom silicon was the leading driver, with XPU-related revenue growing 270% year-over-year and representing around 75% of Broadcom’s AI revenue. Mega-deals with
+Anthropic
+,
+OpenAI
+,
+Google
+, and
+Meta
+helped accelerate Broadcom’s top line in 2026, with CEO Hock Tan telling investors that XPU demand “also drives the growth of our AI networking solutions.”
+“For both XPUs and networking, demand for AI compute among our frontier model customers continues to exceed our ability to supply,” Tan added.
+Broadcom’s Q4 semiconductor revenue reached $26.5 billion, up 140% year on year, with AI chip revenue alone up 245% year on year to $22.3 billion.
+Broadcom expects its AI chip tailwind to continue going into fiscal 2027, with the company raising its AI revenue guidance to $125 billion, up from the previous $115 billion.
+“With each addition of XPU comes a customer that's able to deploy at high volume. And that's pretty much what we are seeing,” Tan said. “That's not ending where we are because we are seeing [2027] … where we now have four working XPUs to be deployed or already deployed among four customers. And we are working with all our frontier model customers to be able to scale even more XPUs with all of them, eventually all five of them by [2028, 2029] timeframe.”
+Tan also confirmed Tomahawk 7 will debut in 2027. The next-generation switch will hit 200 terabits and is expected to launch late next year.
+Tan expects the switch silicon to surpass Tomahawk 6 due to increasing demand for inference, which he said was “just going up fairly exponentially.”
+“We've been pushed to come out [with] Tomahawk 7 as quickly as we can. And we'll be the first one and probably the only one for the next couple of years in doing that. So there will be great demand,” Tan added.
+Broadcom's server storage and enterprise networking revenues also increased year on year. Tan said Broadcom anticipates non-AI semiconductor revenue would be flat going into 2027, with the first quarter “to be flat year-on-year at $4.1 billion.”
+Enterprise AI adoption driving software segment growth
+The story of strength stayed true on the software side for Broadcom, with its infrastructure software segment – which houses VMware – growing 28% year over year to $8.9 billion. Gross margin for the business unit was 94%, and operating margin was 83% of revenue.
+For the full fiscal year, infrastructure software revenue stood at $32 billion, a 17% year-on-year rise.
+Talk of AI semiconductors dominated the vendor’s final earnings call for 2026, but software got a brief turn when an analyst asked about overlap between Broadcom's custom-chip customers and VMware users.
+Tan didn't give a figure, instead pointing to enterprises increasingly trying to run AI workloads on-premises rather than through cloud services. Tan argued that VMware's hypervisor, which can virtualize GPUs as well as CPUs, is well placed to manage them, though he also stressed that it is still early days.
+“We are seeing a lot of large enterprises very seriously trying to run frontier models, basically trying to run their AI workloads [on-premises],” Tan said.
+Broadcom projects further growth for software going into 2027 with a revenue forecast of $8.6 billion for the first quarter, which would represent a 27% year-on-year rise.
+“Our software portfolio ... is well positioned for AI adoption in enterprises,” Tan added.
+More in AI Hardware
+SDxCentral Magazine - Issue 2
+08 Dec 2026
+Nvidia CEO defends Mellanox deal, denying ‘secret’ onshoring agreement with China
+23 Oct 2026
+4 things from GTC Berlin: Sovereignty, sparks, and spending
+More in IT Hardware & Semiconductors
+Beyond the rack: Reinventing high-efficiency infrastructure to power the next generation of hosting and online gaming
+02 Sep 2026
+Canada commits $140M to Xanadu quantum manufacturing project
+11 Sep 2026
+Intel secures AI agents at the edge for autonomous ride performance
+Tags
+Broadcom
+Custom silicon
+XPU
+XPUs
+AI chips
+Hock Tan
+Networking
+Tomahawk 7
+Earnings
+Financial results
+Switch silicon
+AI hardware
+VMware
+Software
++11
+Comments
+Resources
+More
+Making AI traffic visible to your security & networking platform
+11 Dec 2026
+The art of connections - From the hyperscaler to the edge
+04 Dec 2026
+Cadence brings chip verification to the next level with AI agents
+03 Dec 2026
+Hyperscale data center solutions for confident decommissioning
+27 Nov 2026
+More
+18:26
+SDx Interviews: Will the biggest GTA VI traffic jam be outside the game? With Doug Madory, Infoblox
+Thank you! You will receive a confirmation email shortly.
+SDx Explainers
+More
+01 Dec 2026
+What are SDN controllers and why are they still relevant?
+What is scale-up, scale-out and scale-across networking?
+18 Nov 2026
+HCI today: Hyperconverged infrastructure and the convergence trend
+12 Nov 2026
+5G-Advanced and beyond: Where 6G stands today
+04 Nov 2026
+More
+Browse by Topic
+Security Operations
+Network Threat Detection & Response
+Cloud Security & Posture Management
+Security Automation
+Storage Security & Encryption
+CVE & Vulnerability Tracker
+AI & Machine Learning
+Agentic AI
+AI & HPC
+Analytics & Monitoring
+AI Hardware
+Cloud & Hyperscale
+Multi-Cloud Network Connectivity
+Multi-Cloud Management
+Hybrid Cloud Connectivity
+Distributed Cloud Models
+Cloud-Native Networking
+Kubernetes
+Storage & Memory
+Connectivity
+Network Programmability & APIs
+SD-WAN & SASE
+Automation & Virtualization
+Open Networking Standards
+Edge & IoT
+Content Delivery Networks
+Distributed Data Centers
+Edge Architectures
+IoT Network Management
+Space & Satellites
+IT Hardware & Semiconductors
+SmartNICs, DPUs & ASICs
+NVMe & Storage Protocols
+Data Center Interconnects
+Quantum
+Quantum Networks
+Quantum Security & Post-Quantum Cryptography
+Telecoms 5G/6G
+5G Core Network Virtualization
+Open RAN & Disaggregated Hardware
+Telecom Infrastructure Automation
+Carrier Ethernet & SDN
+6G
+Regulations & Spectrum
+Fiber, Backhaul & Transport
+People & Appointments
+Channel & Partners
+Mergers, Acquisitions & Funding
+Create Your Free Account
+Create your free SDxCentral Account today
+Our Team
+Our Team
+Platform
+News
+On Demand Broadcasts
+Analysis
+Industry Views
+Broadcasts
+MarketWatch
+Resources
+© 2026 SDxCentral
+Data Protection / Privacy Policy
+Terms & Conditions
+Work With Us
+Your Privacy Choices
+Cookie Preferences
+SDxCentral, 32-38 Saffron Hill, London, EC1N 8FH
+Email.
+[email protected]
+SDxCentral is a subsidiary of
+InfraXmedia
+More from InfraXmedia
+:
+DatacenterDynamics
+-
+Data Center Nation
+-
+The AI Cities Summit

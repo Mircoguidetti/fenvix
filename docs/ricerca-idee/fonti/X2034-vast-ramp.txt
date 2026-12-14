@@ -1,0 +1,187 @@
+URL: https://vast.ai/article/ramp-brex-fastest-growing-vendor
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Vast.ai Named Among Fastest Growing Vendors by Ramp and Brex
+Developers
+Quickstart
+CLI
+Python SDK
+API
+Docs
+Pricing
+Products
+GPU Cloud
+Clusters
+Serverless
+Model Library
+Hosting
+Hosting
+Data Centers
+Financing
+Hardware
+Earnings Calculator
+Docs
+Use Cases
+AI/ML Frameworks
+AI Text Generation
+AI Image + Video Generation
+AI Agents
+Batch Data Processing
+Audio-to-Text Transcription
+AI Fine Tuning
+Virtual Computing
+GPU Programming
+Graphics Rendering
+Company
+About
+Blog
+Jobs
+Enterprise
+Case Studies
+Startup Program
+FAQ
+Press Releases
+Contact Sales
+Console
+Contact Sales
+Console
+Developers
+Quickstart
+CLI
+Python SDK
+API
+Docs
+Pricing
+Products
+GPU Cloud
+Clusters
+Serverless
+Model Library
+Hosting
+Hosting
+Data Centers
+Financing
+Hardware
+Earnings Calculator
+Docs
+Use Cases
+All Use Cases
+AI Agents
+AI Fine Tuning
+AI Image + Video Generation
+AI Text Generation
+AI/ML Frameworks
+Audio-to-Text Transcription
+Batch Data Processing
+GPU Programming
+Graphics Rendering
+Virtual Computing
+Company
+About
+Blog
+Jobs
+Enterprise
+Case Studies
+Startup Program
+FAQ
+Press Releases
+Vast.ai Named Among Fastest Growing Vendors by Ramp and Brex
+March 4, 2026
+3
+Min Read
+By
+Team Vast
+Share
+Subscribe
+Tags
+Vast.ai
+Growth
+Enterprise
+AI Infrastructure
+Two of the largest corporate spend platforms in the US have independently named Vast.ai one of their fastest-growing vendors — not based on fundraising announcements or press coverage, but on what companies are actually spending money on.
+Ramp
+, which tracks spend across 50,000+ businesses, named Vast.ai a breakout growth vendor in their March 2026 Velocity report. They categorized us under "Agent hosting" and noted that half the trending vendors on the platform are compute infrastructure providers. Their analysis:
+"AI agent workloads are moving from prototypes to production systems, and the constraint is shifting from 'which model is best' to 'where can I run this reliably.'"
+Three months earlier,
+Brex
+ranked Vast.ai
+#11
+in their 50 fastest-growing software vendors of 2025, based on transaction data from 35,000+ customers.
+Fortune covered the report
+, highlighting Vast.ai as a key infrastructure-layer company drawing real dollars alongside Groq (#12) and Supabase (#23).
+That's 85,000+ businesses across two independent platforms telling the same story.
+What's driving the growth
+The numbers behind these rankings reflect a shift we've been seeing on our own platform. Over the past twelve months:
+New signups grew 27x year-over-year.
+In February 2026 alone, more than 19,000 new users signed up for Vast.ai — compared to roughly 700 in February 2025.
+Monthly active paying customers grew 16x
+, from under 1,000 to over 14,000.
+GPU supply scaled to meet demand.
+By March 2026, GPU supply had grown 48% year-over-year across 5,000 machines from over 1,000 independent hosts. As of December 2026, the marketplace offers 30K+ GPUs.
+Revenue grew 13x
+, crossing seven figures per month for the first time.
+This isn't growth driven by a single large customer or a one-time event. It's thousands of teams — researchers, startups, and enterprises — independently discovering that they can get GPU compute faster, cheaper, and with more flexibility on Vast.ai than anywhere else.
+Why corporate spend data matters
+Fundraising rounds and press mentions are leading indicators. Corporate spend is a lagging one — it only moves after teams have evaluated, tested, and committed. When Ramp and Brex both flag the same company, it means real budgets are shifting. Not pilot programs. Not free-tier experiments. Paid production workloads.
+Ramp's observation that the bottleneck is moving from "which model" to "where do I run it" is exactly the opportunity we built Vast.ai for. The platform is model-agnostic, cloud-agnostic, and contract-free. Teams deploy in seconds and pay by the second. That simplicity compounds — once a team starts, their usage tends to grow.
+What's next
+We're investing in the areas that matter most to production teams: reliability, autoscaling, and deeper integrations for agentic workloads. The infrastructure layer for AI is still being built, and we plan to keep earning our position in these rankings month over month.
+Thank you to the 100,000+ users who've signed up for Vast.ai, and to the 1,000+ hosts whose GPUs make this marketplace possible.
+One more thing: we're also a Ramp customer ourselves. We use Ramp to manage our own corporate spend. Vendor and customer — it's a good sign when the tools you rely on are also relying on you.
+Links:
+Ramp Velocity: Top SaaS Vendors — March 2026
+Brex: 50 Fastest-Growing Software Vendors of 2025
+Fortune: AI Startups Attracting Serious Customer Cash in 2025
+Vast.ai Ranks Among Brex's Fastest-Growing Vendors in Fall 2026
+October 23, 2026
+What Is a Neocloud? The Business Model Explained
+May 26, 2026
+Running OpenAI's GPT-OSS on Vast.ai
+August 5, 2025
+Subscribe for our product updates.
+→
+©
+2026
+Vast.ai. All rights reserved.
+Products
+GPU Cloud
+Clusters
+Hosting
+Model Library
+Earnings Calculator
+Developers
+CLI
+Python SDK
+API Reference
+Documentation
+Resources
+Enterprise
+Startup Program
+Pricing
+Use Cases
+Docs
+FAQs
+Press Kit
+Community
+Discord
+GitHub
+Twitter
+YouTube
+Contact
+Get in Touch
+Contact Sales
+Jobs
+Investor Inquiries
+Legal
+Terms of Service
+Privacy Policy
+Compliance
+Vulnerability Disclosure
+Data Processing
+©
+2026
+Vast.ai. All rights reserved.
+Need help finding something?
+?
+Quick Help

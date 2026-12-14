@@ -1,0 +1,7 @@
+URL: https://itdaily.com/news/business/vmware-zet-kleine-klanten-nieuwe-hak-met-afvoeren-vsphere-foundation
+Scaricata: 2026-12-14 13:27 UTC
+HTTP: 429 text/html 
+---
+429 Too Many Requests
+429 Too Many Requests
+nginx

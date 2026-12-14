@@ -1,0 +1,273 @@
+URL: https://flexera.com/about-us/press-center/flexera-expands-its-finops-solution-with-agentic-and-ai-enabled-cost-optimization
+Scaricata: 2026-12-14 13:24 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Flexera acquires ProsperOps and Chaos Genius for FinOps AI | Flexera
+Skip to main content
+Menu
+Ask
+How do I identify wasted cloud spend?
+How Does Flexera One FinOps help control AI spend?
+How do I reduce Kubernetes costs?
+How do I implement cloud cost governance?
+What business value does Flexera One Data Cloud Optimization deliver?
+How do I allocate cloud costs to business units?
+How does Flexera provide optimization recommendations?
+Main navigation v2
+Platform
+Back
+Platform
+Flexera One
+The unified platform for IT visibility, cost optimization and risk management across cloud, SaaS and on-prem.
+See How It Works
+Solution Areas
+Column 1
+AI Cost Management
+The only AI Cost Management solution spanning apps, agents, models, data and compute
+FinOps
+The only platform that spans every technology category and autonomously optimizes cloud workloads and commitment discounts
+SaaS Management
+Flexera’s market-leading SaaS management solution to detect known and shadow SaaS and AI waste
+IT Asset Management
+The most accurate and complete system of record for reducing compliance risk and improving vendor renewal outcomes
+Technology vendors supported
+The Flexera One platform provides visibility and control across your entire technology ecosystem.
+See All Vendors
+See All Products
+Solutions
+Back
+Solutions
+AI Cost Management
+Column 1
+AI Apps & Agents
+Visibility of your AI consumption across apps and agents
+AI Models & Tokenomics
+Allocate and track AI usage across vendors, models and projects
+AI Data Cloud Management
+Optimize AI data cloud spend with visibility and control
+AI Cost Management
+Manage and optimize AI compute for performance and cost efficiency
+FinOps
+Column 2
+Cloud Cost Optimization
+Multi-cloud and multi-tenant visibility to forecast and control spend
+Rate Optimization
+Autonomous discount management of RIs, SPs and CUDs
+Data Cloud Optimization
+Visibility and rightsizing for Databricks and Snowflake
+Workload Optimization
+Autonomous rightsizing, autoscaling and spot management for VMs and K8s
+SaaS & IT Asset Management
+Column 3
+SaaS Management
+Reduce SaaS spend and find shadow AI
+IT Asset Management
+Spend less on contract renewals and vendor audits
+Lifecycle & Risk Management
+Strengthen compliance, reduce tech debt, risks and redundancies
+Cloud License Management
+Find where you are overpaying for cloud licenses
+Flexera’s 2026 AI Innovation Roadmap
+Discover how Flexera One restores clarity and control so you can unlock the full value of your technology investments.
+Watch Now
+Ask Flexera
+Customers
+Back
+Customers
+Driven by Results
+Column 1
+Customer Support
+Learn how Flexera supports customers throughout their journey
+Case Studies
+See how organizations use Flexera to reduce cost and risk
+By Industry
+Column 2
+Financial Services
+Gain full visibility and control across your technology estate
+Healthcare and Insurance
+Gain full visibility across your technology estate
+High Tech
+Get full visibility across cloud, SaaS and AI so engineering moves fast
+Column 3
+Manufacturing
+Get full visibility across software, Saas, cloud and AI—globally
+Public Sector
+Get the precise, accurate, comprehensive insights needed
+Trade and Transportation
+Connect technology spend to operations so you can optimize costs
+Flexera Live
+Flexera Live is a one-day, in-person roadshow for ITAM and FinOps leaders seeking clarity across SaaS, cloud, and technology spend. Connect with peers, explore best practices, and learn how to drive smarter business decisions.
+Register Now
+Resources
+Back
+Resources
+Learn & Explore
+Column 1
+Blog
+Insights and perspectives on IT, cloud, and SaaS management
+White Papers & Reports
+In-depth research and strategic guidance
+Webinars
+On-demand sessions with experts and practitioners
+Demos & Trials
+Experience Flexera solutions firsthand with guided demos and product trials
+Column 2
+Videos
+Watch product overviews, expert insights, and customer stories
+Events
+Upcoming conferences, webinars, and live sessions
+Datasheets
+Product and capability overviews at a glance
+View All Resources
+Customer Resources
+Column 3
+Community
+Documentation
+Learning Center
+Flexera 2026 State of ITAM Report: Insights from 500+ ITAM professionals
+See how IT teams manage rising costs, reduce audit risk and navigate AI adoption—and where to focus next to improve visibility and drive value.
+View Report
+Company
+Back
+Company
+Inside Flexera
+Column 1
+About Us
+Learn about Flexera’s mission and history
+Leadership
+Meet the team guiding Flexera’s strategy
+Careers
+Explore opportunities to join Flexera
+Partners
+Technology and strategic partner ecosystem
+Column 2
+Press Center
+News, announcements, and media resources
+Social Responsibility
+Advancing environmental, social and governance commitments
+Belonging and Inclusion
+Ensuring every employee feels they can bring their whole self to work
+Column 3
+ROI & Business Value
+Quantify the financial impact of Flexera solutions
+Analyst Recognition
+Independent validation from leading industry analysts
+Flexera 2026 AI Pulse Report
+AI is everywhere. Control isn’t. Discover what it takes to manage AI at scale in the
+Flexera 2026 AI Pulse Report
+.
+Read the Report
+External Links
+Login
+Community
+Flexera One Login
+Snow Atlas Login
+Data Cloud Optimization Login
+Spot Login
+Partner Portal
+Community
+Contact
+Book a demo
+How can we help?
+Ask
+How do I identify wasted cloud spend?
+How Does Flexera One FinOps help control AI spend?
+How do I reduce Kubernetes costs?
+How do I implement cloud cost governance?
+What business value does Flexera One Data Cloud Optimization deliver?
+How do I allocate cloud costs to business units?
+How does Flexera provide optimization recommendations?
+View all press releases
+Flexera acquires ProsperOps and Chaos Genius to expand its FinOps solution with agentic and AI-enabled cost optimization
+Flexera extends its FinOps leadership position by adding AI capabilities to autonomously optimize costs for AWS, Azure, Google Cloud, Snowflake and Databricks.
+Itasca, IL - January 6, 2026
+Flexera
+, the global leader in technology spend and risk intelligence, today announced two major moves in its continued expansion in FinOps. It has acquired ProsperOps, an AI-enabled FinOps automation solution for public cloud, and Chaos Genius, a fast-growing innovator in AI-driven cost optimization for Snowflake and Databricks.
+These strategic additions augment Flexera’s capabilities to deliver the most comprehensive, intelligent, and autonomous FinOps solution on the market including cost reporting and allocation, workload optimization, and rate optimization. They also expand Flexera’s product reach into the emerging areas of
+FinOps for AI
+and
+FinOps for Data Clouds
+.
+ProsperOps brings an autonomous approach to managing cloud commitments across AWS, Azure, and Google Cloud, helping enterprises move beyond passive recommendations and into active savings outcomes. ProsperOps extends Flexera’s FinOps for AI capabilities and supports finance, engineering, and procurement teams with intelligent automation that takes action without human intervention. As a Flexera company, ProsperOps, growing more than 90% with $6B of annual cloud usage under management, will continue operating under its own brand to ensure continuity for customers and partners while integrating complementary Flexera FinOps features.
+“As enterprises adopt AI across their infrastructure, the need for intelligent, automated execution has never been greater,” said Jim Ryan, CEO of Flexera. “ProsperOps strengthens our ability to deliver on that promise, helping organizations govern cloud spend with precision and scale outcomes that were previously out of reach.”
+“ProsperOps was founded on the belief that many of the critical cloud cost optimization use cases, particularly rate optimization, could be delivered through AI-enabled management. As the market matures, customers are asking for more than point solutions; they want unified rate optimization, workload optimization, and cost visibility,” said Chris Cochran, CEO and Co-Founder of ProsperOps. “Together, we are uniquely positioned to deliver the comprehensive FinOps platform organizations have been asking for.”
+Another fast-growing challenge in cloud spend management is the runaway costs of Snowflake and Databricks, as data analytics and AI workloads scale rapidly. Chaos Genius delivers agentic-based
+FinOps for AI
+that autonomously optimizes inefficient usage across Snowflake and Databricks and has already helped Fortune 500 enterprises reduce costs by up to 30%.
+“Chaos Genius brings the autonomous automation through agentic AI for Snowflake and Databricks optimization that our customers and partners need,” said Jim Ryan, CEO of Flexera. “It delivers real-time intelligence and control that puts them back in command of their cloud and AI investments.”
+“Joining Flexera allows us to scale our impact globally and empower more organizations to govern data cloud costs amid exponential AI growth,” said Preeti Shrimal, CEO of Chaos Genius.
+Flexera is accelerating toward a unified FinOps future as cloud costs surge and AI reshapes enterprise technology strategy. The additions of ProsperOps and Chaos Genius build on Flexera’s integration of Spot and Snow, reinforcing its position as the only provider with comprehensive capabilities across the entire FinOps Framework as defined by the FinOps Foundation.
+“Organizations need more than dashboards. They need execution,” added Ryan. “With ProsperOps and Chaos Genius, Flexera delivers the AI-powered execution layer for modern FinOps.”
+To learn more about Flexera’s expanding capabilities in FinOps and AI spend optimization, visit
+https://www.flexera.com
+.
+Follow Flexera
+on
+LinkedIn
+on
+X
+on
+Instagram
+About Flexera
+Flexera helps organizations understand and maximize the value of their technology, including the rising costs and risks introduced by AI, saving billions of dollars in wasted spend. Our Flexera One platform connects the dots between what technology you have, how it is used, what it costs, and where it creates risk, helping teams take control of the increasingly complex IT estate across cloud, SaaS and on-premises. We are leading the way to unify IT Asset Management, FinOps, and SaaS Management with high fidelity data from Technopedia, our proprietary reference library of technology asset data, and intelligent automation fueled by AI. That's why thousands of global organizations rely on the Flexera One platform and Technopedia. Learn more at
+flexera.com
+.
+About ProsperOps
+ProsperOps is the leading FinOps Automation Platform for cloud cost optimization on Amazon Web Services (AWS), Google Cloud, and Microsoft Azure. Eliminating waste and achieving cost savings goals is challenging when cloud usage is dynamic but commitments are manual. Founded in 2018, ProsperOps automates and synchronizes rate optimization with workload optimization, eliminating waste, reducing costs and risk, and improving efficiency for FinOps teams. With ProsperOps, customers achieve world-class Effective Savings Rates, lower Commitment Lock-In Risk, and maximum flexibility. ProsperOps autonomously manages $6 billion of annual cloud usage and has generated over $3 billion of lifetime savings.
+About Chaos Genius
+Chaos Genius is a leading Data FinOps platform focused on optimizing costs across modern data clouds, including Snowflake and Databricks. The platform combines granular spend observability with intelligent recommendations and Autonomous Agents to optimize Data and AI costs. Trusted by Fortune 500 enterprises and fast-growing startups alike, Chaos Genius helps organizations reduce data cloud waste through instance right-sizing, workload optimization, and autonomous cost-saving agents—without compromising performance or innovation.
+For more information, contact:
+publicrelations@flexera.com
+View all press releases
+* All third-party trademarks are the property of their respective owners.
+Footer Menu
+Column
+Business challenge
+Software renewals and audits
+Software license management and optimization
+SaaS spend management
+IT asset lifecycle management
+CMDB data quality
+Accurate IT inventory
+Security and regulatory risk management
+Sustainable IT
+AI-powered transformation
+Public sector
+Column
+Spend management by vendor
+IBM
+Oracle
+Microsoft
+SAP
+VMware
+ServiceNow
+AWS
+Salesforce
+BMC
+Adobe
+Column
+Products
+Flexera One
+Snow Atlas
+Application Readiness
+Security
+Integrations
+All products
+FAQ hub
+Column
+Company
+About
+Careers
+Contact us
+Contact support
+Leadership
+Media / press center
+Partners
++1.800.374.4353
+© 2026 Flexera. All Rights Reserved.
+Footer
+Privacy policy
+Terms and conditions
+Impressum
+×
+...

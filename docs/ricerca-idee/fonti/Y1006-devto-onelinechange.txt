@@ -1,0 +1,385 @@
+URL: https://dev.to/ryantsuji/github-actions-getting-expensive-we-cut-ci-costs-to-a-quarter-with-a-one-line-change-31a4
+Scaricata: 2026-12-14 14:11 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+GitHub Actions Getting Expensive? We Cut CI Costs to a Quarter With a One-Line Change - DEV Community
+Skip to content
+Powered by Algolia
+Log in
+Create account
+DEV Community
+Add reaction
+Like
+Unicorn
+Exploding Head
+Raised Hands
+Fire
+Jump to Comments
+Save
+Boost
+Pick as gem
+Copy link
+Copied to Clipboard
+Share to X
+Share to LinkedIn
+Share to Facebook
+Share to Mastodon
+Report Abuse
+Ryosuke Tsuji
+Posted on
+Jul 29
+•
+Originally published at
+ryantsuji.dev
+GitHub Actions Getting Expensive? We Cut CI Costs to a Quarter With a One-Line Change
+#
+ci
+#
+devops
+#
+githubactions
+#
+namespace
+AI assistance disclosure: This article was drafted with the help of Claude. All technical content, design decisions, code references, and screenshots reflect production systems I designed and operate at airCloset; the prose was revised by me prior to publication.
+Hi, I'm
+Ryan
+, CTO at airCloset.
+We've migrated our GitHub Actions runners twice:
+GitHub-hosted to Blacksmith, then Blacksmith to Namespace
+. The results, up front:
+Per-run CI cost is roughly a quarter of what we paid on GitHub-hosted
+The slow tail (p90) is 37% shorter
+Runs that silently never finish went from 32 to zero
+Each migration was a one-line change
+This post is the measured record: how we measured, what we found, and the one migration that failed. If you're deciding whether to move off GitHub-hosted runners, the numbers here should help.
+With AI in the loop, CI swells quietly
+First, why this matters now. Once AI agents become the main driver of development, CI cost grows on two axes at the same time.
+The first axis is
+run count
+. Agents open PRs and push fixes faster than humans do, so the number of pushes climbs. In our environment, a single test workflow runs
+3,000 to 3,500 times a month
+. Reviews are done by AI too, and every fix push triggers CI again, so this number only grows as development accelerates.
+The second axis is
+task count
+. When development gets faster, you start wanting CI to do all the things that never used to be worth the cost. Another lint layer, stricter coverage gates, docs consistency checks. Each run gets longer.
+It's run count multiplied by task count. Leave it unattended and the bill grows quietly, but steadily.
+First things first: if you fit in the free tier, stay put
+Let me state the opposite conclusion before anything else:
+if you fit inside the free tier, there is no reason to migrate
+. Public repositories get standard runners for free, and private ones come with 2,000 minutes a month on the Free plan and 3,000 on Team.
+In fact, across airCloset, some repositories are still on GitHub-hosted runners today. Anything that fits inside the 3,000 free minutes stays where it is. There is no reason to move something that runs for free onto something you pay for.
+This post is for teams that blew past the free tier a long time ago and are watching the bill climb every month.
+The migration path
+Here's the road we took.
+Period
+Runner
+Trigger
+Until late March
+GitHub-hosted (2-core)
+--
+Late March to June
+Blacksmith (4 vCPU)
+Speed and cost
+Late June to now
+Namespace (4 vCPU/8GB)
+Speed, cost, and the hang problem below
+Along the way we also evaluated
+self-hosting on AWS spot instances, and decided against it because every job would pay the instance startup overhead
+. CI is a world where boot latency compounds, so always-pooled runners win.
+Each migration is literally a one-line change to
+runs-on
+:
+jobs:
+test:
+-    runs-on: ubuntu-latest
++    runs-on: nscloud-ubuntu-24.04-amd64-4x8
+The rest is a one-time GitHub App connection in the provider's console, and the whole edit takes a few minutes. Standard features like
+actions/cache
+keep working as-is. With migration cost this close to zero, the decision comes down to measurements.
+Migration 1: GitHub-hosted to Blacksmith
+The motivation was simple: speed and cost. We compared successful runs of the same test workflow in the two weeks on either side of the migration, a window where
+the workflow content was identical
+, using run history from the GitHub API. Note that run counts were far lower back then, which is why the sample sizes look modest.
+Median
+p90
+n
+GitHub-hosted (2-core)
+340s
+598s
+237
+Blacksmith (4 vCPU)
+139s (-59%)
+157s (-74%)
+130
+To be clear about what this is: it is not "Blacksmith is 2.4x faster at the same size." We doubled the machine, from 2-core to 4 vCPU.
+The real point is the unit price. GitHub-hosted 2-core costs $0.006/min, and the 4-core larger runner costs $0.012/min. Blacksmith charges $0.004/min for 2 vCPU and $0.008/min for 4 vCPU. In other words,
+for 1.33x what GitHub charges for 2 cores, you rent twice the machine
+. Run time shrank to 41%, so per-run cost worked out to roughly
+45% less
+(1.33x price times 0.41x time), while runs got 2.4x faster. Faster and cheaper. "The same money buys twice the machine" is the actual nature of this kind of migration.
+The snag with Blacksmith: flaky install hangs
+Blacksmith earned its keep at that price, but one problem in daily operation was impossible to ignore:
+dependency installation (the npm install step) would occasionally hang in silence, and CI would never finish
+.
+We never pinned down a reproduction; it was flaky. GitHub Actions jobs default to a 6-hour timeout, so left alone, a hung run keeps billing and occupying a runner for 6 hours. For a while, people noticed stuck runs, cancelled them by hand, and re-ran them, and that happened a lot. We then tightened the timeout to 30 minutes, and even after that,
+32 runs died at the timeout without anyone noticing, over about two and a half months
+. Manual cancels aren't in that count, so 32 is a floor. In our first three weeks on Namespace:
+zero
+.
+The raw number may look small. But when this lands in the middle of an autonomous agent loop, a silent stall becomes a stall of the whole loop. A human notices "huh, CI is stuck," cancels, and re-runs. An agent loop needs detection and retry machinery built separately, and that quietly piled up operational cost.
+One note in fairness: this is what we observed during our usage window, March through June of this year. It may well be improved by now, and I can't guarantee it reproduces elsewhere.
+Migration 2: Blacksmith to Namespace, including the failure
+The motivation was again speed and cost, plus the hang problem above. But this migration
+failed once, and we rolled it back
+. The failure seems worth sharing as-is, so here is what happened.
+We didn't estimate our concurrency
+Namespace's plans cap
+concurrent capacity, counted in vCPUs
+. The Developer plan (the cheapest, with a free trial) allows 32 vCPUs on Linux. With 4 vCPU/8GB machines, that's
+8 machines at a time
+.
+Because AI agents develop in parallel, our CI concurrency is high, and peaks blow well past 8 machines. From day one of the migration, runs piled up in the queue and CI clogged.
+We rolled back to Blacksmith after two days
+, upgraded to the Business plan (160 vCPUs, or 40 machines), re-migrated, and it has been stable since.
+The lesson is simple:
+measure your repository's peak concurrency before you switch
+. Pull run history from the GitHub API and the peak number of simultaneously running jobs falls out mechanically. Pick a plan on price and speed alone and you'll take the same detour we did.
+Measured: the median shrank, and the tail shrank more
+Amusingly, the rollback handed us a
+clean controlled experiment
+. The two rollback days and the five days right after re-migration ran exactly the same workflow content, so the runner is the only variable.
+Median
+p90
+n
+Blacksmith (4 vCPU, rollback window)
+378s
+839s
+335
+Namespace (4 vCPU/8GB)
+339s (-10%)
+526s (-37%)
+311
+The median improved by about 10%, but the bigger story is the
+tail
+. p90 dropped from 839s to 526s, 37% shorter, and the hangs went to zero. "Occasionally slow, occasionally stuck" simply disappeared, and for agent-loop operation that is worth more than a median improvement, because the duration of a loop iteration is set by its slowest link.
+The cost math
+Published unit prices (Linux x64, as of July 2026):
+Runner
+Size
+Price/min
+GitHub-hosted standard
+2-core
+$0.006
+GitHub larger runner
+4-core
+$0.012
+Blacksmith
+2 vCPU
+$0.004
+Blacksmith
+4 vCPU
+$0.008
+Namespace
+4 vCPU/8GB
+$0.004
+(prepaid)
+A 4 vCPU Namespace machine costs
+less per minute than GitHub's 2-core
+. That's the single biggest lever. Normalize per run with the measured times, and GitHub-hosted to Blacksmith cut about 45%, Blacksmith to Namespace roughly halved it again.
+In total, about a quarter of the GitHub-hosted era.
+Three caveats.
+Namespace has a plan fee
+: $100/month on Team, $250/month on Business, each with the same amount of usage included. And if you fit in the free tier, GitHub Actions costs zero. No unit price beats free. That's why the earlier "stay put" advice comes first.
+$0.004/min is the prepaid rate
+(the usage included in your plan). Overage runs at $0.006/min, which is the same as GitHub's 2-core. The assumption is that you pick a plan your usage fits inside.
+Prices change. These are published rates at the time of writing, so check the pricing pages (
+GitHub
+/
+Blacksmith
+/
+Namespace
+) when you decide.
+Which tier are you in?
+Three stages, by scale.
+You fit in the free tier
+: stay on GitHub-hosted. Do nothing
+You're past the free tier and the bill is starting to sting
+: Blacksmith or Namespace, either way a one-line
+runs-on
+change buys twice the machine for the same money. Blacksmith has 3,000 free minutes a month and Namespace has a 30-day trial, so trying costs nothing
+AI agents are your main developers and CI concurrency is high
+: choose on tail latency and stability, and
+estimate peak concurrency before you migrate
+Wrap-up
+With AI-driven development, CI cost grows as run count times task count
+GitHub-hosted to Blacksmith: 1.33x the unit price for twice the machine, 59% faster runs, about 45% cheaper per run
+Blacksmith to Namespace: median -10%, p90 -37%, hangs from 32 to zero, at half the unit price
+Namespace caps concurrency by plan.
+Estimate your peak concurrency before switching
+If you fit in the free tier, don't migrate. If you're past it, start with one line of
+runs-on
+If your GitHub Actions bill keeps growing, Namespace is a choice I can recommend with measurements behind it. I hope the numbers help you make your own call.
+Top comments
+(5)
+Subscribe
+Submit
+Preview
+Dismiss
+Yunetzi
+Yunetzi
+Yunetzi
+Follow
+All about artificial dumbness
+Joined
+May 4, 2026
+•
+Jul 30
+Copy link
+Hide
+Impressive cost drop, but the real lesson isn't the line change. Design CI for predictability: fixed concurrency, sane retries, clear rollback paths. Rollbacks prove risk baked in; measurement beats bravado—don't let CI gamble with your budget.
+2
+likes
+Like
+Reply
+AESHA RHEL
+AESHA RHEL
+AESHA RHEL
+Follow
+Joined
+Nov 3, 2026
+•
+Nov 14
+Copy link
+Hide
+Hi Ryan,
+I'm Aisha Raheel, an aspiring software founder researching a product called
+GitHub Actions Cost & Reliability Intelligence
+.
+I found your article about reducing CI costs by moving from GitHub-hosted runners to Blacksmith and Namespace. Your measurements of cost, hanging runs, and concurrency issues were very interesting.
+I'd love to ask one question:
+After building your own monitoring and comparing runner providers, do you still see value in an independent tool that continuously tracks CI costs, identifies wasted minutes, detects hanging jobs, and highlights reliability issues across repositories?
+Would your team consider paying for such a tool if it provided useful insights beyond the monitoring and reports you already have?
+I'd really appreciate your perspective.
+Best regards,
+Aisha Raheel
+2
+likes
+Like
+Reply
+Ryosuke Tsuji
+Ryosuke Tsuji
+Ryosuke Tsuji
+Follow
+I'm CTO at airCloset, Inc. airCloset is Japan's leading fashion rental subscription service.
+Location
+Shibuya, Tokyo, Japan
+Education
+Sophia University
+Pronouns
+he/him
+Work
+CTO at airCloset, Inc.
+Joined
+Mar 25, 2026
+•
+Nov 17
+Copy link
+Hide
+Hey Aisha, thanks for reading and for the thoughtful question.
+To be honest, my team probably wouldn't pay for this ourselves. Everything in the post came from pulling the GitHub API run history and running a few quick scripts. Since we're already used to measuring this stuff before making decisions, a continuous monitoring dashboard wouldn't really tell us anything we can't figure out on our own.
+That said, I do think there's real value in a slightly different angle—less "here's where your minutes went" and more "here's what to change, what it saves, and how much faster it gets." Just to make up an example: "Switch these 3 workflows to a 4 vCPU runner on Provider X—you'll save ~$1,200/mo and cut p90 by 35%. Your peak concurrency is 22 jobs, so go with Plan Y." Translating raw data into concrete, priced recommendations is the hard part, and most teams skip it.
+If I were building this, a couple of things would be top of mind for me:
+First, the people who immediately get the value are usually the ones who can build it themselves, while the teams who actually need it often don't realize they have a problem.
+Second, it feels much more like a one-off audit than a daily tool. Once you migrate and right-size things, the ongoing value drops off pretty fast. That makes a standard SaaS subscription tough, and points more toward either a consulting-style model (taking a cut of the savings) or licensing the engine directly to runner providers like Blacksmith or Namespace as a sales tool. They have a massive incentive to show prospects exact numbers on what they'd save by switching.
+Hope that helps, and best of luck with the research!
+1
+like
+Like
+Reply
+Andrew R
+Andrew R
+Andrew R
+Follow
+Just a developer that likes to think about the real picture
+Joined
+Jul 25, 2026
+•
+Jul 31
+Copy link
+Hide
+Your setup has a job timeout at thirty minutes rather than any hang detector. I once had a wait loop whose pgrep matched its own command string and waited on itself with no entry in any log. From the outside it looked like any other stalled job
+2
+likes
+Like
+Reply
+Some comments may only be visible to logged-in visitors.
+Sign in
+to view all comments.
+Code of Conduct
+•
+Report abuse
+Ryosuke Tsuji
+Follow
+I'm CTO at airCloset, Inc. airCloset is Japan's leading fashion rental subscription service.
+Location
+Shibuya, Tokyo, Japan
+Education
+Sophia University
+Pronouns
+he/him
+Work
+CTO at airCloset, Inc.
+Joined
+Mar 25, 2026
+More from
+Ryosuke Tsuji
+When Shipping Gets Cheap, Deciding Gets Expensive: Guardrails for AI-Era Cloud Costs
+#
+ai
+#
+cloudrun
+#
+devops
+#
+gcp
+AI Isn't Something to Trust — It's Something to Design
+#
+ai
+#
+architecture
+#
+devops
+#
+engineering
+DEV Community
+— A space to discuss and keep up software development and manage your software career
+Home
+DEV Challenges
+DEV++
+Videos
+DEV Help
+Advertise on DEV
+Organization Accounts
+Organization Showcase
+About
+Contact
+DEV Shop
+MLH
+Code of Conduct
+Privacy Policy
+Terms of Use
+Built on
+Forem
+— the
+open source
+software that powers
+DEV
+and other inclusive communities.
+Made with love and
+Ruby on Rails
+. DEV Community
+©
+2016 - 2026.
+We're a place where coders share, stay up-to-date and grow their careers.
+Log in
+Create account

@@ -1,0 +1,715 @@
+URL: https://blog.jetbrains.com/teamcity/2026/10/state-of-cicd-2026-report/
+Scaricata: 2026-12-14 14:12 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+The State of CI/CD in 2026: Key Findings, Trends, and What They Mean for Your Team - The JetBrains Blog
+Skip to content
+Topics
+Search
+Burger menu icon
+IDEs
+CLion
+DataGrip
+GoLand
+IntelliJ IDEA
+PhpStorm
+PyCharm
+RustRover
+Rider
+RubyMine
+WebStorm
+Plugins & Services
+JetBrains Platform
+Scala
+Toolbox App
+JetBrains AI
+Junie
+JetBrains for Data
+Air
+Team Tools
+Datalore
+TeamCity
+YouTrack
+Qodana
+Databao
+.NET & Visual Studio
+.NET Tools
+ReSharper C++
+Languages & Frameworks
+Kotlin
+Ktor
+MPS
+Amper
+Education & Research
+JetBrains Academy
+Research
+Company
+Company Blog
+Security
+Community Programs
+Life at JetBrains
+JetBrains for Startups
+TeamCity
+Powerful CI/CD for DevOps-centric teams
+Follow
+Follow:
+X
+Youtube
+RSS
+Subscribe
+Get TeamCity
+All
+News
+Releases
+Features
+Livestreams
+How-To's
+Guest posts
+News
+The State of CI/CD in 2026: Key Findings, Trends, and What They Mean for Your Team
+Olga Bedrina
+CI/CD has stopped being a question of
+whether
+. According to
+the JetBrains Developer Ecosystem Survey 2026
+, 83.4% of developers who use DevOps practices run CI/CD pipelines – more than any other DevOps practice.
+The real questions in 2026 are different: Which tools do teams actually run, and why do so many run more than one? Where does the pipeline live? And now that AI agents write a growing share of code, what happens to the system that is supposed to check it?
+This post brings together data from four JetBrains studies: the CI/CD Tools Adoption Survey 2026 (598 respondents), the Developer Ecosystem Survey 2026 (more than 21,900 respondents), and two AI Pulse surveys (13,401 respondents in total).
+Below, you’ll find every chart from the report, what changed since our
+2025 edition
+, and what we think it means for teams that build and run pipelines.
+TL;DR: The State of CI/CD in 2026 in six findings
+CI/CD is nearly universal.
+83.4% of developers who use DevOps practices run CI/CD pipelines, well ahead of containerization (50%) and infrastructure as code (39%). Having CI/CD no longer sets teams apart – how well it runs does.
+Consolidation is the plan.
+The two-tool stack shrank from 33% of organizations to 25%, while three-or-more-tool setups grew from 12% to 17%. Toolchain consolidation is now a top-three reason teams switch CI/CD tools.
+Self-hosting is on the rise.
+On-premises CI/CD reached a five-year high of 30.5%, and 72.8% of developers self-host their primary CI/CD tool in some form. Fully managed cloud CI has lost seven points since its 2022 peak.
+AI works around the pipeline, almost never inside it.
+About half of organizations (48.8%) use AI for at least one CI/CD task, but only 8% run an AI-powered step inside a build or test.
+Teams bring their own agents.
+28% of organizations reach their CI/CD tool through MCP servers or agent skills, nearly three times as many as use an AI assistant built into the CI/CD product (10%).
+The bottleneck has moved downstream.
+Among teams using AI in CI/CD, the top problems are review capacity (36%) and judging whether AI-generated changes are reliable (35%), not AI code breaking the build (20%).
+State of CI/CD 2026
+The landscape in numbers
+83.4%
+of developers who use DevOps practices run CI/CD pipelines
+72.8%
+self-host their primary CI/CD tool, on premises or on self-managed cloud
+48.8%
+of organizations use AI for at least one CI/CD task
+8%
+run AI-powered steps directly inside a build or test
+28%
+reach their CI/CD tool through MCP or agent skills – vs. 10% via built-in AI assistants
+36%
+of AI-using teams say the volume of AI-generated changes causes review bottlenecks
+Sources: Developer Ecosystem Survey 2026; State of CI/CD Tools Survey 2026.
+CI/CD overview: The baseline is set
+CI/CD is the most widely adopted DevOps practice
+Developers · 2025 vs. 2026
+CI/CD is still the center of software delivery
+Which DevOps practices do you use? (Multiple answers allowed)
+2025
+2026
+CI/CD pipelines
+82%
+83%
++1
+Containerization and orchestration
+56%
+50%
+-6
+Infrastructure as code (IaC)
+43%
+39%
+-4
+GitOps
+29%
+23%
+-6
+DevSecOps
+17%
+17%
+±0
+Platform engineering
+17%
+16%
+-1
+AI-driven operations
+7%
+14%
++7
+Serverless (FaaS) solutions
+16%
+13%
+-3
+We don't use any DevOps practices
+5%
+7%
++2
+Developer Ecosystem Survey 2026 (2025 values from the 2025 edition). Multi-select – the sum of the shares exceeds 100%.
+CI/CD pipelines lead every other DevOps practice by a wide margin: 83% of respondents who use DevOps practices run them, compared to 50% for containerization and orchestration and 39% for infrastructure as code. Only 7% say they use no DevOps practices at all.
+Two things stand out in the year-over-year view:
+CI/CD held steady while almost everything else dipped.
+Containerization (−6 points), IaC (−4), GitOps (−6), and serverless (−3) all appear lower than in 2025. Part of that is likely sample variation, so we wouldn’t read it as a decline in those practices. But CI/CD’s stability at the top is consistent: it is the one practice that nearly every DevOps-minded team keeps.
+AI-driven operations doubled, from 7% to 14%.
+It is the only practice with meaningful growth, and it now sits ahead of serverless. AI is entering the operations side of software delivery, even if, as we’ll see below, it is entering cautiously.
+What it means:
+CI/CD is no longer a capability teams are deciding whether to adopt. It is infrastructure they already have. The differentiation has moved to how fast, how reliable, how affordable, and how trustworthy that infrastructure is – and, increasingly, how well it copes with changes that weren’t written by a human.
+The most popular CI/CD tools in organizations
+Organizations · 2025 vs. 2026
+The most popular CI/CD tools in organizations
+Which CI/CD tools does your organization use? (Multiple answers allowed)
+2025
+2026
+GitHub Actions
+41%
+47%
++6
+GitLab CI
+34%
+32%
+-2
+Jenkins
+31%
+28%
+-3
+Azure DevOps Server
+14%
+15%
++1
+TeamCity
+7%
+10%
++3
+AWS CodePipeline / AWS CodeBuild
+n/a – in 2025: CodePipeline / CodeStar, 6%
+7%
+Bitbucket Pipelines
+7%
+6%
+-1
+Custom tool
+5%
+5%
+±0
+Google Cloud Build
+4%
+4%
+±0
+CircleCI
+3%
+3%
+±0
+Bamboo
+2%
+3%
++1
+Buildkite
+not asked
+1%
+Travis CI
+not asked
+1%
+Bitrise
+not asked
+1%
+CloudBees CI
+not asked
+1%
+Harness CI/CD
+not asked
+1%
+Other
+8%
+6%
+-2
+Our organization does not use any CI/CD tools
+2%
+3%
++1
+Show 8 more
+State of CI/CD Tools Survey 2025/2026. Multi-select – the sum of the shares exceeds 100%. “Not asked” marks tools that were not offered as an option in 2025. The AWS option changed from “AWS CodePipeline / AWS CodeStar” (2025) to “AWS CodePipeline / AWS CodeBuild” (2026).
+GitHub Actions remains the most widely used CI/CD tool in organizations and grew the most: 47% of respondents say their organization uses it, up from 41% in 2025. GitLab CI (32%) and Jenkins (28%) follow, each down two to three points. Azure DevOps Server holds at 15%, TeamCity grew from 7% to 10%, and AWS CodePipeline / CodeBuild is used by 7%.
+Some context helps interpret these numbers:
+The “adoption lag” is closing.
+In 2025, we noted that 62% of respondents used GitHub Actions for personal projects but only 41% used it at work, and predicted that personal popularity would gradually turn into organizational adoption. A six-point jump in one year is exactly that pattern playing out.
+Legacy tools decline slowly.
+Jenkins lost three points, not thirty. Mission-critical pipelines, plugin ecosystems, and years of accumulated configuration make CI/CD one of the stickiest categories in the toolchain.
+Tools are rarely used alone.
+The sum of shares is well above 100%, because many organizations run several tools at once – which is the subject of the next section.
+Multi-tool reality: Fewer two-tool stacks, more sprawl
+Organizations · 2025 vs. 2026
+Two-tool stacks shrink, tool sprawl grows
+Share of organizations by number of CI/CD tools used simultaneously
+2025
+2026
+Two CI/CD tools
+33%
+25%
+-8
+Three or more CI/CD tools
+12%
+17%
++5
+State of CI/CD Tools Survey 2025/2026.
+A quarter of organizations (25%) use two CI/CD tools, and 17% use three or more. Compared to 2025, the picture has polarized:
+Two-tool stacks are shrinking (33% → 25%).
+A two-tool setup is usually transitional: a team migrating from Jenkins to GitHub Actions, for example, runs both until the move is done. Fewer such stacks suggests many of those migrations have finished.
+Three-plus-tool setups are growing (12% → 17%).
+These are rarely transitional. They are structural: different departments, different clients, different tech stacks, or acquired companies that brought their own pipelines.
+“We have different departments working with different customers, each with specific requirements regarding tool usage. Our choice of tools is based on those requirements.”
+– Anonymous respondent, State of CI/CD Tools Survey 2026
+The organizations running three or more tools are also the ones feeling the cost of it.
+Toolchain consolidation is now among the top three reasons teams consider switching CI/CD tools
+(22%), alongside scaling costs (24%) and maintenance effort (23%).
+Why teams switch CI/CD tools – and why most don’t
+Developers · 2026
+Teams switch CI/CD tools for operational reasons
+Plans and reasons for switching the primary CI/CD tool
+No plans to switch
+62%
+Top reasons among those considering a switch
+Scaling costs
+24%
+Maintenance effort
+23%
+Toolchain consolidation
+22%
+Complex configuration
+21%
+State of CI/CD Tools Survey 2026.
+Most teams are not shopping: 62% of developers have no plans to switch their CI/CD tool. The rest name operational reasons, not missing features. Scaling costs, maintenance effort, tool consolidation, and complex configuration are all within three points of each other.
+What it means:
+Teams don’t leave a CI/CD tool because a competitor shipped a new feature. They leave when running their current setup becomes too expensive, too time-consuming, or too fragmented. If you’re evaluating your own stack, total cost of ownership, including the engineering hours spent maintaining pipelines and agents, is the metric your peers are using.
+Self-hosting is here to stay
+Developers · 2026
+Self-hosting is here to stay
+How is your primary CI/CD tool hosted? (Single answer)
+On my own premises – 30.5%
+Managed cloud instances (self-managed) – 42.3%
+Fully managed cloud service – 24.4%
+Other – 2.8%
+30.5%
+42.3%
+24.4%
+72.8%
+self-host
+Developer Ecosystem Survey 2026. Single select – the shares sum to 100%. On-premises installations are at their highest level in the five years this question has been asked.
+Cloud services dominate the conversation in much of the software industry, but CI/CD tells a different story.
+72.8% of developers run their primary CI/CD system on infrastructure they control
+: 30.5% on their own premises and 42% on self-managed cloud instances. Only 24.4% use a fully managed CI/CD service.
+On-premises installations reached their highest level in the five years this question has been tracked, while fully managed cloud CI has lost seven points since its peak in 2022.
+Why would self-hosting grow in 2026? The report points to control over hardware, networks, data, build environments, security, and cost. We’d add that AI makes several of these concerns sharper:
+Data and IP protection
+is the number-two barrier to AI adoption in CI/CD (36%, see below). Teams that worry about where their code goes are also likely to care where it’s built.
+Cost predictability
+matters more when compute-heavy workloads – larger test suites, more frequent builds triggered by AI-generated changes, and AI steps themselves – start landing in the pipeline. Scaling costs are already the top reason teams consider switching tools.
+Specialized build environments
+– GPUs, specific hardware, air-gapped networks – are easier to guarantee on infrastructure you manage.
+What it means:
+The future of CI/CD looks less like an inevitable move from self-hosted to SaaS and more like a mix of deployment models, chosen depending on the work at hand. When evaluating CI/CD tools, the ability to run on your own infrastructure, in the cloud, or both, is a requirement for most teams.
+AI in CI/CD: Around the pipeline, not inside it
+CI/CD is one of the least AI-penetrated stages of software development
+Organizations · 2026
+AI agents fade as work moves toward production
+Which areas of the software development cycle does your company use AI agents in, if any? (Multiple answers allowed)
+Implementing features or programs
+67%
+Writing tests
+62%
+Code review
+60%
+Refactoring
+53%
+System design / architecture
+52%
+Documentation creation
+46%
+Debugging
+44%
+Requirement analysis / gathering
+43%
+QA / Testing
+25%
+Software maintenance
+25%
+CI/CD
+22%
+Migrating code to another language / stack
+20%
+Project management
+20%
+Deployment / Monitoring
+15%
+Security / DevSecOps
+11%
+Incident management
+10%
+I don’t know
+5%
+None
+4%
+Other
+1%
+Show 3 more
+State of CI/CD Tools Survey 2026. Multi-select – the sum of the shares exceeds 100%.
+When we asked where companies use AI agents across the software development lifecycle, a clear gradient appeared. Agents are most common in the stages closest to writing code: implementing features (67%), writing tests (62%), and code review (60%). Adoption drops sharply as work moves toward production: CI/CD (22%), deployment and monitoring (15%), security (11%), and incident management (10%).
+What it means:
+The closer a stage is to production, the less AI is trusted with it. This isn’t surprising: a bad suggestion in the IDE costs a developer a few seconds, while a bad change to a deployment pipeline can take down production. But it also means that the stages with the highest stakes are the ones where the operational knowledge for safely adopting AI is still being built.
+How AI is actually used in CI/CD pipelines
+Organizations · 2026
+AI works around the pipeline, rarely inside it
+How is AI currently used in your CI/CD pipelines? (Multiple answers allowed)
+Around the pipeline
+Reviewing code changes before they're merged
+34%
+Diagnosing build or test failures
+24%
+Writing or fixing tests that run in the pipeline
+23%
+Creating or maintaining pipeline configurations
+18%
+Assisting with deployments, releases, or incident response
+13%
+Inside the pipeline
+AI-powered quality or security checks that can block a build
+15%
+Running AI-powered steps as part of a build or test
+8%
+My organization doesn't use AI in its CI/CD
+43%
+I'm not sure
+8%
+Other
+2%
+State of CI/CD Tools Survey 2026. Multi-select – the sum of the shares exceeds 100%. The “around / inside” grouping is our editorial classification.
+48.8% of organizations use AI for at least one CI/CD-related task. The most common uses are practical and targeted:
+Reviewing code changes before they’re merged
+(34%)
+Diagnosing build or test failures
+(24%)
+Writing or fixing tests that run in the pipeline
+(23%)
+Creating or maintaining pipeline configurations
+(18%)
+Only
+8% run AI-powered steps as part of a build or test
+. This number is remarkably robust: two independent surveys landed on it within 0.1 points of each other.
+There is a pattern here worth noticing. AI is used far more often as an
+advisor
+– a reviewer, a debugger, a test writer whose output a human checks – than as an
+executor
+that runs unattended inside the pipeline. Interestingly, 15% of organizations already let AI-powered quality or security checks block a build. In other words, teams are more willing to give AI a veto than to give it a production role.
+“We use AI-powered steps to analyze code quality, identify potential security issues, summarize test failures, and assist with troubleshooting failed builds. AI also helps review pull requests by suggesting improvements and highlighting potential risks, which speeds up debugging and code reviews while reducing manual effort.”
+– Anonymous respondent, State of CI/CD Tools Survey 2026
+The AI Pulse surveys show the same caution over time. Between September 2025 and January 2026, the share of developers using AI to write deployment configs and scripts grew by nine points, while the share using it to create CI/CD pipelines grew by five.
+Developers · Sep 2025 vs. Jan 2026
+Developers hand over scripts before pipelines
+Share of developers using AI for deployment-related activities
+Sep 2025
+Jan 2026
+Writing deployment configs & scripts
+38%
+47%
++9
+Planning the deployment approach
+35%
+43%
++8
+Creating CI/CD pipelines
+39%
+44%
++5
+AI Pulse Survey, wave 1 (Sep 2025) and Q1 2026 (Jan 2026). Base: respondents using AI for the activity, depending on activity and wave.
+Developers are handing over the scripts before they hand over the pipeline: the more consequential the artifact, the slower the handover. Meanwhile, 13.4% say they want no AI involved in their CI/CD pipelines at all, and that figure did not change between waves.
+Developers are bringing their own agents to CI/CD
+Organizations · 2026
+Developers bring their own agents to CI/CD
+How do people in your organization interact with your CI/CD tool? (Multiple answers allowed)
+Web UI
+64%
+CLI provided by the CI/CD tool
+37%
+MCP server or agent skills (combined)
+28%
+REST API or custom scripts
+20%
+MCP server provided by the CI/CD tool
+18%
+Agent skills provided by the CI/CD tool (e.g. for Claude or Codex)
+18%
+In-product AI assistant provided by the CI/CD tool
+10%
+Other
+7%
+State of CI/CD Tools Survey 2026. Multi-select. The highlighted row is a derived combination of the MCP and agent-skills answers, not a separate option.
+The web UI is still the main way people interact with CI/CD tools (64%), followed by the tool’s own CLI (37%). But a new front door has appeared:
+18% use an MCP server provided by the CI/CD tool, and 18% use agent skills (for example, for Claude or Codex). Combined, 28% of organizations reach their CI/CD tool through MCP or agent skills.
+Only 10% use an AI assistant built into the CI/CD product.
+This is one of the most consequential findings in the report. Developers are not waiting for CI/CD vendors to build a separate AI experience. They are connecting the agents they already use – in the IDE, in the terminal, in chat – to the tools in their workflow, and CI/CD is one of those tools.
+What it means:
+For teams,
+the agent becomes a new kind of CI/CD user. It needs permissions, scopes, and an audit trail, just like a human or a service account. Decide what an agent may do – read build logs? rerun a failed build? change a pipeline? – before it starts doing it.
+For tool evaluation,
+a well-designed API, CLI, and MCP server now matter as much as the UI. A CI/CD tool that agents can’t reliably talk to will feel increasingly closed.
+Barriers to AI adoption: From “why” to “how”
+Organizations not using AI in CI/CD · 2025 vs. 2026
+What holds back AI in CI/CD
+What prevents your company or organization from integrating AI into its CI/CD workflows? (Multiple answers allowed)
+2025
+2026
+AI in CI/CD is not a priority for us
+not asked
+47%
+Data privacy, security, or IP protection concerns
+33%
+36%
++3
+Concerns about the cost of AI usage
+not asked
+33%
+Our current CI/CD works well enough without AI
+not asked
+33%
+Lack of trust in AI-generated results
+36%
+29%
+-7
+Unclear use cases or uncertain value
+60%
+27%
+-33
+Company or team policies restricting AI usage
+18%
+16%
+-2
+Lack of in-house expertise or skills
+not asked
+15%
+Vendor lock-in or dependency on specific AI providers
+not asked
+14%
+Regulatory or compliance restrictions
+not asked
+14%
+No suitable AI functionality available
+14%
+8%
+-6
+Complexity of integration or setup
+10%
+7%
+-3
+Past negative experience with AI in CI/CD
+not asked
+4%
+Organizational readiness issues
+19%
+not asked
+I'm not sure
+8%
+5%
+-3
+Other
+7%
+5%
+-2
+Show 6 more
+State of CI/CD Tools Survey 2025/2026. Base: organizations reporting no AI use in CI/CD. Multi-select – the sum of the shares exceeds 100%. “Not asked” means the option was not included in that year’s survey.
+The barriers to AI in CI/CD changed character in a single year. In 2025, 60% of organizations not using AI in CI/CD said they didn’t see a clear use case or value. In 2026, that dropped to 27%. The share saying no suitable AI functionality exists fell from 14% to 8%.
+The objections that remain are practical. Among organizations not using AI in CI/CD:
+47%
+say it simply isn’t a priority
+36%
+cite data privacy, security, or IP concerns
+33%
+are concerned about the cost of AI usage
+33%
+say their current CI/CD works well enough without AI
+29%
+don’t trust AI-generated results
+Company size changes the picture.
+52% of small companies say their CI/CD works well enough without AI, compared to just 21% of large companies.
+Organizations not using AI in CI/CD · 2026
+“Our CI/CD works well enough without AI”
+Share selecting this reason, by company size
+Small companies
+52%
+Large companies
+21%
+State of CI/CD Tools Survey 2026. Base: organizations reporting no AI use in CI/CD.
+For smaller teams, holding back may simply mean being satisfied with a setup that isn’t causing pain. Large organizations, with more pipelines, more builds, and more failures to triage, are much less likely to see their current process as good enough.
+What it means:
+The debate is no longer about whether AI can help with CI/CD. It’s about priority, cost, and control. Notice that the top concerns – privacy, cost, and trust – are the same ones that drive teams toward self-hosted infrastructure. Solutions that let organizations choose their own models and keep data in their environment address exactly what’s holding adoption back.
+AI agents have moved the bottleneck downstream
+Organizations using AI in CI/CD · 2026
+The bottleneck moved from writing code to verifying it
+Which issues has your company or organization faced when using AI in its CI/CD workflows, if any? (Multiple answers allowed)
+The volume of AI-generated changes causes review bottlenecks
+36%
+It’s difficult to assess the reliability of AI-generated changes
+35%
+Cost of AI usage in our pipelines is high or unpredictable
+29%
+It’s difficult to track which changes were made by AI
+21%
+AI-generated code fails during building or testing
+20%
+It’s difficult to debug or trace issues introduced by AI
+20%
+CI/CD run time or cost is increased by AI
+17%
+AI-generated code introduces security or compliance issues
+16%
+AI-generated changes break CI/CD pipelines or infrastructure
+15%
+AI causes issues during or after application deployment
+13%
+We haven’t experienced any issues
+12%
+I'm not sure
+10%
+Other
+5%
+Show 3 more
+State of CI/CD Tools Survey 2026. Base: organizations using AI in CI/CD. Multi-select – the sum of the shares exceeds 100%.
+For organizations already using AI in CI/CD, the main challenges are no longer about generating code. They’re about verifying it:
+36%
+say the volume of AI-generated changes causes review bottlenecks
+35%
+find it difficult to assess the reliability of AI-generated changes
+29%
+say the cost of AI usage in pipelines is high or unpredictable
+21%
+find it difficult to track which changes were made by AI
+20%
+find it difficult to debug issues introduced by AI
+AI-generated code failing the build – the problem many would have predicted two years ago – ranks below most of those, at 20%. Only 12% say they haven’t experienced any issues.
+What it means:
+Generating code has become cheap. Verifying it has not. When agents open more pull requests than humans can review, the limiting factor in software delivery shifts from writing code to deciding, quickly and reliably, whether a change is safe to merge and ship. That is precisely the job CI/CD already does.
+Three key takeaways
+1. CI/CD is becoming the verification layer for AI-generated code
+AI makes writing code faster, but reviewing and trusting it harder. CI/CD already sits between every change and production, which makes it the natural place for automated checks of AI output. To be clear, this is a hypothesis: the survey measured the problem, not where developers want it solved. But the pieces line up – review capacity and reliability are the top issues, and 15% of organizations already let AI-powered checks block builds.
+2. Agents are gaining ground faster than built-in AI
+28% of organizations use MCP or agent skills to access CI/CD, compared to 10% using a built-in assistant. Across the software development lifecycle, AI agent adoption runs well ahead of AI use within CI/CD products. The interface to CI/CD is expanding beyond the web UI and CLI to include the agents developers already work with.
+3. Maintenance effort, not features, drives tool switching
+62% of developers have no plans to switch CI/CD tools. Those who do cite scaling costs (24%), maintenance effort (23%), toolchain consolidation (22%), and complex configuration (21%). Teams switch when their current setup becomes too expensive or difficult to run.
+What this means for your team: A practical checklist
+Based on these findings, here’s where we’d focus if we were responsible for a CI/CD setup in 2026:
+Treat your test suite as AI infrastructure.
+If CI/CD is going to verify AI-generated changes, its signal has to be trustworthy. Flaky tests, slow feedback, and low coverage were annoyances before; with a growing volume of machine-written changes, they become a bottleneck.
+Make AI-made changes traceable.
+21% of teams struggle to tell which changes AI made. Label agent-authored commits and pull requests, and make that metadata visible in build results.
+Put AI where it advises before you put it where it acts.
+The data shows a clear adoption path: review, failure diagnosis, and test fixes first; config generation next; autonomous steps inside builds last. Each step builds the trust needed for the next.
+Give agents a proper identity.
+If developers connect agents to your CI/CD tool via MCP or skills, define scoped permissions and audit logging now, rather than after an incident.
+Watch the bill.
+29% of AI-using teams report high or unpredictable AI costs, and 17% say AI increases CI/CD run time or cost. Track build minutes and AI spend per pipeline, not just per month.
+Count the real cost of your toolchain.
+If you’re running three or more CI/CD tools, the maintenance hours, duplicated configuration, and fragmented visibility are likely costing more than they appear to. Your peers name exactly these costs as the reasons they switch.
+Choose deployment models deliberately.
+Self-hosted, self-managed cloud, and fully managed services each fit different workloads. With 73% of developers self-hosting, flexibility in where you run builds is a mainstream requirement.
+What’s next for CI/CD
+Based on the trends in this year’s data, here is what we expect to watch in 2027:
+AI moving from around the pipeline to inside it
+– gradually, starting with checks that can block a build rather than steps that change artifacts.
+Agent-facing interfaces becoming standard.
+MCP servers and agent skills are likely to become an expected part of any CI/CD tool, similar to how REST APIs did a decade ago.
+Continued consolidation
+, driven by cost and maintenance pressure rather than features.
+Self-hosting holding its ground
+, reinforced by AI-related privacy and cost concerns.
+Frequently asked questions
+What percentage of developers use CI/CD in 2026?
+According to the JetBrains Developer Ecosystem Survey 2026, 83.4% of developers who use DevOps practices run CI/CD pipelines. That makes CI/CD the most widely adopted DevOps practice, ahead of containerization (50%) and infrastructure as code (39%).
+What is the most popular CI/CD tool in 2026?
+GitHub Actions is the most widely used CI/CD tool in organizations: 47% of respondents to the State of CI/CD Tools Survey 2026 say their organization uses it. It is followed by GitLab CI (32%), Jenkins (28%), Azure DevOps Server (15%), and TeamCity (10%).
+How many organizations use more than one CI/CD tool?
+25% of organizations use two CI/CD tools and 17% use three or more. Multi-tool setups are usually driven by structural reasons: different departments, clients, or tech stacks, or legacy systems that are too risky to migrate.
+Is CI/CD moving to the cloud?
+Not entirely. 72.8% of developers run their primary CI/CD system on infrastructure they control – 30.5% on premises and 42% on self-managed cloud instances. Only 24.4% use a fully managed CI/CD service, and on-premises installations are at a five-year high.
+How is AI used in CI/CD?
+48.8% of organizations use AI for at least one CI/CD task. The most common uses are reviewing code changes before merge (34%), diagnosing build or test failures (24%), writing or fixing tests (23%), and maintaining pipeline configurations (18%). Only 8% run AI-powered steps inside builds or tests.
+What are the biggest challenges of using AI in CI/CD?
+Among organizations already using AI in CI/CD, the top challenges are review bottlenecks caused by the volume of AI-generated changes (36%), difficulty assessing the reliability of AI-generated changes (35%), and high or unpredictable AI costs (29%).
+What stops companies from using AI in CI/CD?
+Among organizations that don’t use AI in CI/CD, 47% say it isn’t a priority, 36% cite data privacy, security, or IP concerns, 33% cite cost, and 33% say their current setup works well enough without AI. The share of organizations citing unclear value dropped from 60% in 2025 to 27% in 2026.
+Methodology: How we got these numbers
+This report uses four separate datasets. We haven’t combined them, because the samples and questions differ.
+The State of CI/CD Tools Survey 2026
+covered 598 people, including 576 who use at least one CI/CD tool. It provides the data on tools, AI use, and barriers.
+The Developer Ecosystem Survey 2026
+ran from May to July 2026 and received 22,082 responses. We use it for insights about DevOps practices, hosting, and pipeline observability.
+Two AI Pulse surveys
+allowed us to track the shift toward agentic workflows. The September 2025 wave had 4,830 responses, and the January 2026 wave had 8,751.
+Respondents were recruited through developer blogs, newsletters, social media, and community lists. The results are weighted, but they reflect an audience of engaged developers rather than the whole industry. Sample sizes vary by question, from roughly 1,400 to more than 20,000. Totals may exceed 100% when respondents could choose several answers. The AI adoption question in the AI Pulse surveys changed between 2025 and 2026, so those responses are not directly comparable.
+The two 2026 surveys sometimes yielded different results. For example, the share of developers using Jenkins was 28% in one and 37% in the other, and TeamCity’s share was 9% in one and 4% in the other. One survey looks at organizations and the other at individuals, and each recruited respondents differently.
+Get the next report
+We run this study every year.
+Subscribe to our newsletter
+, and we’ll send you the 2027 edition when it lands, along with the underlying data tables for this one.
+Want to compare? Read
+The State of CI/CD in 2025
+.
+News
+report
+survey
+Share
+Facebook
+Twitter
+Linkedin
+Prev post
+Introducing Warm Agents, a TeamCity Plugin
+CI/CD Pipeline Observability Tools: How to Choose the Right Setup
+Next post
+Subscribe to TeamCity Blog updates
+Subscribe form
+By submitting this form, I agree to the JetBrains
+Privacy Policy
+Notification icon
+By submitting this form, I agree that JetBrains s.r.o. ("JetBrains") may use my name, email address, and location data to send me newsletters, including commercial communications, and to process my personal data for this purpose. I agree that JetBrains may process said data using
+third-party
+services for this purpose in accordance with the
+JetBrains Privacy Policy
+. I understand that I can revoke this consent at any time in
+my profile
+. In addition, an unsubscribe link is included in each email.
+Submit
+Thanks, we've got you!
+Discover more
+Our Commitment to TeamCity and What’s Next
+On December 1, JetBrains shared an update on our priorities and how the company is changing the way we operate. Since then, some of you have asked what this means for TeamCity.
+TeamCity remains a priority for JetBrains. We’re continuing to develop both TeamCity Cloud and TeamCity On-Premises, and…
+Daniel Gallo
+Critical Security Issue Affecting TeamCity On-Premises (CVE-2026-136858): Update to 2026.1.7, 2026.2.3, or 2026.3 Now
+Summary
+A critical security vulnerability has been identified in TeamCity On-Premises and assigned the Common Vulnerabilities and Exposures (CVE) identifier CVE-2026-136858.
+If exploited, this vulnerability may allow an unauthenticated attacker who can reach a TeamCity server over HTTP(S) to …
+Daniel Gallo
+Java4Shell (CVE-2026-114938): What It Means for TeamCity
+This is not a vulnerability in TeamCity itself. The article covers recommended actions after Java4Shell (CVE-2026-114938) was disclosed.
+Andrey Koltsov
+The eMudhra Certificate Authority Compromise: What It Means for TeamCity
+Summary
+In October 2026, the private keys of eight intermediate certificate authorities operated by eMudhra were found to be weak and recoverable from public data. According to eMudhra’s official statement, none of the affected intermediate CAs had issued end-entity …
+Andrey Koltsov
+Privacy & Security
+Terms of Use
+Legal
+Genuine tools
+Twitter
+Facebook
+Linkedin
+Instagram
+Youtube
+RSS
+Tiktok
+Merchandise store icon
+Merchandise store
+Copyright © 2000
+JetBrains
+s.r.o.
