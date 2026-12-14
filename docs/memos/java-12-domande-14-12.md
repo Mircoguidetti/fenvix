@@ -17,7 +17,8 @@ ramo `claude/festive-planck-nqs3n9` (`docs/ricerca-idee/`); le misure del labora
 - **Verificato:** che le funzioni gratuite di OpenJDK (JEP 346, 351, 546, bozze G1) lavorano sulla memoria vuota e non
   sugli oggetti vivi freddi (lette le JEP e gli articoli InfoQ); che Clove separa caldo e freddo per oggetto in ZGC/JDK 21
   (letto il paper); l'heap della NameNode di LinkedIn (380 GB, 1,1 miliardi di oggetti); il valore in $ della RAM
-  liberabile su quella NameNode (calcolo in due modi); che Azul non pubblica i ricavi.
+  liberabile su tutte le NameNode di quel cluster (calcolo con due prezzi indipendenti; numero di Observer ipotizzato);
+  che Hitachi ha già un heap fuori dal GC, ma contro le pause; che Azul non pubblica i ricavi.
 - **NON verificato:** i ricavi di Azul (solo una stima di terzi); il prezzo di MEXT; quanta parte dei job Spark tiene
   oggetti nell'heap; il tempo e il costo per costruire la JVM modificata (stima mia); che un cliente paghi; se TeraHeap
   batte G1 a metà DRAM (è la prova proposta).
@@ -34,14 +35,18 @@ Pilot a prezzo fisso, poi percentuale della RAM non pagata. Ogni numero fuori da
 
 ## Verdetto (mia responsabilità)
 
-**Va avanti, ma con l'angolo cambiato.** Nessun dato trovato oggi uccide l'idea: non esiste un prodotto che faccia
-questo, le soluzioni gratuite di Java restituiscono solo la memoria *vuota*, e i prodotti a pagine (MEXT/AMD, VMware,
-zswap) falliscono proprio sugli oggetti Java, come abbiamo misurato. Ma due fatti nuovi cambiano la strada:
+**Va avanti, ma con l'angolo cambiato.** Nessun dato trovato oggi uccide l'idea: non esiste un prodotto che tenga gli
+oggetti freddi fuori dal GC **per risparmiare RAM** (Hitachi ha un "Explicit heap" fuori dal GC, ma per evitare le
+pause, e la memoria usata cresce [fonte: J22]); le soluzioni gratuite di Java restituiscono solo la memoria *vuota*; i
+prodotti a pagine (MEXT/AMD, VMware, zswap) falliscono proprio sugli oggetti Java, come abbiamo misurato. Il punto debole
+più serio: su Spark la cache **fuori dall'heap**, gratis, libera già più RAM di quanto stimiamo per noi (−45% contro
+−24%), ma rende le query 2,1-2,4 volte più lente; il nostro vantaggio è la velocità, e non è misurato (domanda 4). Ma due fatti nuovi cambiano la strada:
 
-1. **La NameNode non è un mercato, è solo un banco di prova.** Anche la NameNode più grande pubblicata (LinkedIn, heap
-   380 GB) libererebbe RAM per circa **1.400-7.000 $ una tantum** per la coppia attiva+standby, o **1.700-5.900 $
-   l'anno** in noleggio [calcolo, `docs/ricerca-idee/calcoli/J_namenode_valore.*`]. La nostra quota: **500-1.800 $
-   l'anno**. Non paga un pilot.
+1. **La NameNode non è un mercato, è solo un banco di prova.** Anche contando tutte le NameNode del cluster Hadoop più
+   grande pubblicato (LinkedIn: 3 volumi, 1,6 miliardi di oggetti, cluster satellite, 12 nodi in tutto nel caso
+   generoso) la RAM liberata vale **8-22 mila $ l'anno**; la nostra quota **2.500-6.500 $ l'anno** [calcolo,
+   `docs/ricerca-idee/calcoli/J_namenode_valore.*`, due prezzi indipendenti: noleggio Hetzner e listino AWS]. Non paga
+   un pilot.
 2. **La tecnica è già stata dimostrata dalla ricerca, in pubblico.** TeraHeap (ASPLOS 2023) usa 1,3-4,6 volte meno
    DRAM su Spark [fonte: W4002]; Clove (maggio 2026) separa caldo e freddo per oggetto dentro ZGC/OpenJDK 21 senza
    cambiare il codice dell'applicazione [fonte: J06]. Quindi "si può fare?" ha già una risposta parziale; la domanda
@@ -63,7 +68,8 @@ rincarata pesa e i prodotti a pagine non funzionano.** La NameNode resta il banc
 | **OpenJDK gratis** (Oracle, Red Hat, Amazon Corretto, Microsoft) | Restituire memoria vuota: JEP 346 (G1), JEP 351 (ZGC), SoftMaxHeapSize; **nuovo**: ZGC heap adattivo (JEP 546, in JDK 28, esce il 9/3/2027, spento di default) [fonte: J02, J04]; G1 heap automatico (bozza) [fonte: J03]; G1 restituzione a tempo (bozza, −15-45% di memoria "committed" quando l'app è ferma) [fonte: J05]; Compact Object Headers −22% di heap in SPECjbb [fonte: W1032] | **No.** Tutte lavorano sulla memoria *vuota* o sulla dimensione degli oggetti; nessuna smette di visitare gli oggetti vivi freddi. Ricerca di JEP sul tema: nessuna trovata (ricerca negativa, non prova) | Gratis |
 | **Rightsizing Kubernetes** (ScaleOps, CloudBolt/StormForge, Cast AI) | Scelgono heap e limiti del container | No: tagliano lo spreco di configurazione, non il freddo vivo [fonte: D042, D043] | Non letti |
 | **Memoria a pagine**: AMD MEXT (3,99 $/GB/anno, NON VERIFICATO), VMware Memory Tiering, Meta TMO, zswap/MGLRU | Spostano pagine fredde su NVMe | **No per Java con oggetti**: il GC rilegge tutto e riporta in RAM il 100% delle pagine [misurato, `lab/exp1-pageout/RISULTATI.md`, `lab/exp3-spark/README.md`]. Sì per i `byte[]` (Spark DataFrame): lì bastano loro | MEXT: prezzo di listino da una sola fonte letta in riassunto |
-| **Ricerca** | TeraHeap (FORTH, Red Hat; JDK 8/17, solo Parallel GC; serve un aiuto da Spark) [fonte: W4002, RB001, RB004]; **Clove** (ZGC, OpenJDK 21, senza cambiare l'app; ma per CXL, non NVMe) [fonte: J06]; FlexHeap (G1, JDK 21) [fonte: W1049]; MemLiner, Semeru, HCSGC, Panthera | Sì, nei prototipi | Nessuno: non sono prodotti |
+| **Hitachi** uCosminexus, "Explicit Memory Management" | "Explicit heap": zona fuori dall'heap che il GC non visita; alcuni oggetti ci vengono spostati durante il GC [fonte: J22-HJ080201] | **Il meccanismo sì, lo scopo no:** serve a evitare il GC completo; la documentazione avverte che l'uso di memoria cresce; gli oggetti non sono scelti per temperatura [fonte: J22] | Non pubblici |
+| **Ricerca** | TeraHeap (FORTH, Red Hat; JDK 8/17, solo Parallel GC; serve un aiuto da Spark) [fonte: W4002, RB001, RB004]; **Clove** (ZGC, OpenJDK 21, senza cambiare l'app; ma per CXL, non NVMe) [fonte: J06]; MemLiner, Semeru, HCSGC, Panthera. FlexHeap (stesso gruppo di TeraHeap, G1/JDK 21) invece **ridimensiona** l'heap e non tratta il freddo [fonte: W1049 r.17] | Sì nei prototipi (FlexHeap escluso) | Nessuno: non sono prodotti |
 | **Cloud** (AWS, Azure, Google) | Non vendono una JVM che faccia questo; AWS fa pagare la memoria degli executor a parte (EMR Serverless) [fonte: W4023] | No (trovato) | — |
 
 **Lettura:** il mercato "pagare per una JVM diversa" esiste (Azul), ma è piccolo in valore pubblico e guidato dalla
@@ -80,34 +86,47 @@ ma lavora a pagine e non vede gli oggetti.
 - **Quanto vale per cliente** [calcolo, `W1_risparmio_A_v2.*`, ramo festive; la riduzione di DRAM è un'ipotesi 17-50%]:
   per 1 TB di RAM degli executor Spark, on-prem 3,4-22,1 mila $ una tantum; cloud con NVMe locale 2,5-17,7 mila $/anno;
   nostra quota 30%: 0,8-5,3 mila $/anno.
-- **NameNode** [calcolo, `J_namenode_valore.*`]: vedi verdetto. Valore troppo piccolo per essere il primo mercato.
+- **NameNode** [calcolo, `J_namenode_valore.*`]: tutte le NameNode di LinkedIn (caso generoso, 12 nodi, ~2,8 TB di
+  heap) → 555-596 GB liberabili → 8-22 mila $/anno di RAM, nostra quota 2.500-6.500 $/anno. Il numero di Observer e i
+  nodi del satellite sono un'IPOTESI (la fonte non li conta). Troppo poco per il primo mercato.
 - **Cosa manca:** nessun numero pubblico su quanta RAM dei server sta in heap Java con dati in cache (ricerca del
   12/12: non trovato). Nessun cliente ha detto sì: oggi non si può verificare senza contatti.
 
 ## 3. Perché i concorrenti non ci vanno
 
 - **OpenJDK/Oracle:** il loro obiettivo dichiarato è "meno regolazioni a mano" e pause brevi (JEP 546, bozza G1) [fonte:
-  J02, J03]. Mettere oggetti vivi su NVMe vuol dire accettare ritardi di accesso di microsecondi: va contro la loro
-  promessa di prevedibilità. NON VERIFICATO: è una mia lettura, non una frase loro.
-- **Azul:** vende velocità (JIT Falcon, pause basse) e uscita da Oracle; rallentare gli accessi agli oggetti freddi è
-  contro il suo marchio. NON VERIFICATO.
+  J02, J03]. NON VERIFICATO, mia lettura e non una frase loro: mettere oggetti vivi su NVMe vuol dire accettare ritardi
+  di accesso di microsecondi, contro la loro promessa di prevedibilità.
+- **Azul:** NON VERIFICATO, mia lettura: vende velocità (JIT, pause basse) e uscita da Oracle; rallentare gli accessi
+  agli oggetti freddi è contro il suo marchio.
+- **Hitachi:** ha già il meccanismo (Explicit heap) ma lo usa contro le pause, non per la RAM [fonte: J22]; vende in
+  Giappone dentro il suo application server. Che non lo porti verso la RAM: NON VERIFICATO.
 - **MEXT/VMware:** sono sotto il sistema operativo, non vedono gli oggetti; per farlo dovrebbero entrare nella JVM.
-- **Ricercatori:** pubblicano e passano oltre. TeraHeap è fermo da gennaio 2024 sul ramo principale; nessun porting su
-  G1 o ZGC pubblicato [fonte: W1, lettura del repository].
+- **Ricercatori:** non fanno prodotti, ma **non hanno lasciato l'argomento**: il gruppo di TeraHeap ha commit fino al
+  17/7/2025 e pubblica FlexHeap (giugno 2026); un porting di TeraHeap su G1 esiste come tesi (non letta, bloccata)
+  [fonte: W1-shock-ram.md r.251, 303-304, ramo festive]. Il ramo principale di TeraHeap è fermo a gennaio 2024. Rischio:
+  uno di loro può fondare una startup; NON VERIFICATO che lo stia facendo.
 
 ## 4. Perché comprare da noi
 
-Perché è l'unico modo per avere meno RAM sui programmi Java con oggetti in cache **senza riscriverli**: le alternative di
-oggi sono (a) cache serializzata o fuori dall'heap, che costa fino al 47% del tempo in serializzazione [fonte: RB003] e
-nelle nostre misure ha reso Spark 2,1-2,4 volte più lento [misurato, `lab/exp3-spark/README.md`]; (b) comprare RAM
-rincarata; (c) prodotti a pagine, che sugli oggetti Java non funzionano [misurato]. Il cliente paga solo una parte del
-risparmio misurato: rischio basso. **Debolezza:** "cambiare la JVM" chiede fiducia; il precedente che la rende possibile
-è Azul [venditore].
+Perché promette meno RAM sui programmi Java con oggetti in cache **senza rallentarli e senza riscriverli**. Le
+alternative di oggi, con i numeri:
+- **cache fuori dall'heap (gratis):** sulla sola RAM **ci batte**: −45% contro il nostro −24% su Spark RDD, −43% contro
+  −10% su DataFrame [calcolo e misura, `lab/exp3-spark/README.md` r.178-185, ramo memo-e-laboratorio]. Ma le query
+  diventano 2,1-2,4 volte più lente e usano ~2,8 volte la CPU [misurato, stesso README]; in letteratura la
+  serializzazione arriva al 47% del tempo [fonte: RB003];
+- **prodotto + SoftMaxHeapSize:** −48% contro −45% dell'off-heap: è STIMATO (calcolo, non misura) [stesso README];
+- **comprare RAM rincarata**, o **prodotti a pagine**, che sugli oggetti Java non funzionano [misurato].
+Quindi il motivo per sceglierci è **la velocità a pari RAM**, non la RAM da sola. NON VERIFICATO: la nostra velocità
+(il prodotto non esiste). L'indizio a favore viene dalla ricerca: a pari DRAM TeraHeap è fino al 73% più veloce di Spark
+con cache su disco [fonte: W4002]. **Altra debolezza:** "cambiare la JVM" chiede fiducia; il precedente è Azul [venditore].
 
 ## 5. Cosa facciamo di diverso (non il prezzo)
 
-I prodotti attuali decidono **per pagina, da fuori**. Noi decidiamo **per oggetto, da dentro il GC**, e il GC smette di
-visitare il freddo. Esempio semplice: in una cantina i prodotti a pagine spostano scatoloni interi, ma il magazziniere
+I prodotti attuali per la RAM decidono **per pagina, da fuori**. Noi decidiamo **per oggetto, da dentro il GC**, e il GC
+smette di visitare il freddo. Il meccanismo "zona che il GC non visita" esiste già (Hitachi Explicit heap [J22], TeraHeap
+nella ricerca): il nuovo non è il meccanismo ma **sceglierci gli oggetti freddi in automatico e farli comprimere o
+spostare su NVMe per pagare meno RAM**. Esempio semplice: in una cantina i prodotti a pagine spostano scatoloni interi, ma il magazziniere
 (il GC) li riapre ogni giorno per contarli; noi diciamo al magazziniere di non riaprire gli scatoloni chiusi. È lo
 stesso schema Bumble/Tinder: stesso bisogno (meno RAM), metodo diverso per un cliente preciso (chi ha oggetti Java vivi
 e freddi), dove il metodo dei grandi non funziona.
@@ -119,8 +138,9 @@ e freddi), dove il metodo dei grandi non funziona.
   Spark sono così e quanti usano DataFrame (dove non serviamo): NON VERIFICATO.
 - **Spark in generale:** Databricks 7 miliardi $ di ricavi annualizzati, più di 1.000 clienti sopra 1 M$/anno [fonte:
   W4022]: solo per dire che l'angolo sta dentro un mercato grande, non è il nostro mercato.
-- **NameNode:** LinkedIn 380 GB di heap per 1,1 miliardi di oggetti [fonte: J15]; Cloudera cresce sul "on-prem e
-  ibrido" ma non pubblica cifre lette [fonte: J16]. Valore per noi: 500-1.800 $/anno anche nel caso più grande [calcolo].
+- **NameNode:** LinkedIn 380 GB di heap per 1,1 miliardi di oggetti, 3 volumi e 1,6 miliardi di oggetti nel cluster
+  [fonte: J15]; Cloudera cresce sul "on-prem e ibrido" ma non pubblica cifre lette [fonte: J16]. Valore per noi su
+  tutto il cluster di LinkedIn: 2.500-6.500 $/anno [calcolo].
 - **Cache e grafi Java** (Ehcache, H2, JGraphT): Clove li usa come casi di prova [fonte: J06]; nessun numero di mercato.
 
 ## 7. Farlo in casa con Claude Code: costo per costruire e mantenere
@@ -143,7 +163,7 @@ e freddi), dove il metodo dei grandi non funziona.
 ## 8. Crescendo diventa difficile da copiare?
 
 **In parte.** Il codice no: la JVM è GPLv2, va data con i sorgenti [fonte: W1, licenza verificata sul repo TeraHeap].
-Diventa difficile da copiare con: (1) i profili di temperatura per programma (Spark, Ehcache, Kafka...) raccolti dai
+Il meccanismo di base esiste già (Hitachi, TeraHeap), quindi non è lì la difesa. Diventa difficile da copiare con: (1) i profili di temperatura per programma (Spark, Ehcache, Kafka...) raccolti dai
 clienti, che migliorano la scelta degli oggetti; (2) la storia di correttezza (anni senza bug in produzione), che conta
 più del codice per chi cambia la JVM; (3) la misura del risparmio accettata come base della fattura. NON VERIFICATO: che
 questi tre bastino contro Oracle o Azul se decidessero di farlo.
@@ -170,10 +190,12 @@ TeraHeap chiede un compilatore vecchio (gcc ≤ 8.5) e il paper usava 256 GB di 
 
 | Detto prima | Oggi | Cambio? | Fatto nuovo |
 |---|---|---|---|
-| "Primo programma: NameNode" (handoff Java) | Primo **banco di prova** sì, primo **mercato** no | **Sì** | Calcolo `J_namenode_valore.*`: 500-1.800 $/anno di nostra quota anche su LinkedIn (380 GB) |
+| "Primo programma: NameNode" (handoff Java) | Primo **banco di prova** sì, primo **mercato** no | **Sì** | Calcolo `J_namenode_valore.*`: 2.500-6.500 $/anno di nostra quota su tutto il cluster di LinkedIn |
+| "Nessuno tiene oggetti vivi fuori dal GC in un prodotto" (implicito nei memo Java) | Falso per il meccanismo, vero per lo scopo (RAM) | **Sì** | Hitachi uCosminexus Explicit heap [J22] |
+| "Spark RDD sopra soglia, prodotto meglio dell'off-heap" | Sulla sola RAM l'off-heap ci batte; il nostro vantaggio è la velocità, non misurata | Precisato | Era già scritto in `lab/exp3-spark/README.md`; la bozza di questo memo lo aveva tralasciato |
 | "Nessun concorrente diretto" (confronto-java-pagine) | Ancora vero tra i prodotti | No | Clove (2026) è ricerca, non prodotto |
 | "Difendibilità alta: serve conoscere il GC" | **In parte**: il codice è GPL e la tecnica è pubblicata | **Sì** | Clove su ZGC/JDK 21 [J06]; licenza GPLv2 di TeraHeap [W1] |
-| "OpenJDK non lavora ai dati freddi" | Ancora vero; lavora alla memoria vuota (JEP 546 in JDK 28) | No | JEP 546 integrata il 7/12/2026 [J02]: non tocca gli oggetti vivi |
+| "OpenJDK non lavora ai dati freddi" | Ancora vero; lavora alla memoria vuota (JEP 546 in JDK 28) | No | JEP 546 integrata in JDK 28 (articolo del 7/12/2026 [J02]; uscita 9/3/2027 [J04]): non tocca gli oggetti vivi |
 | W1: "candidato forte da provare" (Spark, due heap) | Confermato come angolo | No | — |
 | Registro notte 14/12: "Mirko ha detto 'Java non serve', non avvio la prova TeraHeap" | La prova resta ferma finché Mirko non dice sì | No | — |
 | Spark DataFrame "non è un mercato" | Confermato | No | — |
@@ -182,10 +204,31 @@ TeraHeap chiede un compilatore vecchio (gcc ≤ 8.5) e il paper usava 256 GB di 
 
 Lette per intero in questo giro (copie in `docs/ricerca-idee/fonti/java-12-domande/`): J01 Azul FY26; J02 InfoQ JEP 546;
 J03 JEP bozza G1 heap automatico; J04 InfoQ JEP 545; J05 JEP bozza G1 restituzione a tempo; J10 Thoma Bravo su Azul;
-J11 IT Brief su Azul; J13 GetLatka Azul (stima); J15 LinkedIn, HDFS esabyte; J16 Cloudera FY26; J21 JEP 439.
+J11 IT Brief su Azul; J13 GetLatka Azul (stima); J15 LinkedIn, HDFS esabyte; J16 Cloudera FY26; J21 JEP 439;
+J22 Hitachi uCosminexus, due pagine del manuale (HJ080201, HJ080214; trovate dal revisore esterno).
 Lette in parte: J06 Clove (abstract, introduzione, valutazione; cercate le parole chiave nel resto); J19 OBASE (sezione
 2); J08 Infotech su Oracle (solo il riassunto è pubblico).
 Bloccate o vuote: blog Oracle sui prezzi PMI (vuoto), Redress (404), MemLiner su NSF (solo titoli), Uber NameNode (pagina
 vuota), PR di ZGC generazionale e blog ZGC di Oracle (vuoti senza JavaScript).
 Riprese da giri precedenti (lette lì, non rilette per intero oggi): W1-shock-ram.md e sue fonti W/RB; memo
 `idee-stile-olix.md` e `confronto-java-pagine.md`; misure `lab/exp1`, `lab/exp2b`, `lab/exp3`.
+
+## Revisione esterna (seconda opinione di gstack office-hours: un'altra istanza di Claude, solo file e domanda)
+
+Codex non è installato: si usa il revisore di riserva previsto dalla skill (istanza di Claude con contesto nuovo).
+
+**Giro 1 — NON PULITO: 0 critici, 1 alto, 4 medi, 3 bassi.** Calcoli rilanciati dal revisore: uscite identiche;
+citazioni J, W, RB e lab controllate: combaciano. Rilievi e cosa ho fatto (prima ho cercato di difendere ogni punto):
+- ALTO, la domanda 4 tralasciava che l'off-heap gratuito libera più RAM (−45% contro −24%): **accettato** dopo aver
+  riletto `lab/exp3-spark/README.md` r.178-192. Difesa che resta: l'off-heap rende le query 2,1-2,4 volte più lente
+  [misurato]. Risposta 4 riscritta: il motivo per sceglierci è la velocità a pari RAM, NON VERIFICATA. Aggiunto al verdetto.
+- MEDIO, NameNode contata su una sola coppia: **accettato** (J15 r.28, r.66: 3 volumi, satellite, Observer). Calcolo
+  rifatto su tutto il cluster: la nostra quota passa da 500-1.800 a 2.500-6.500 $/anno. La conclusione "non è il primo
+  mercato" regge.
+- MEDIO, manca Hitachi uCosminexus Explicit heap: **accettato** dopo aver scaricato e letto le due pagine del manuale
+  (J22). Cambiano le risposte 1, 3, 5, 8, 11 e il verdetto ("non esiste un prodotto" vale solo per lo scopo RAM).
+- MEDIO, risposta 3 citava W1 al contrario e FlexHeap classificato male: **accettato** (W1 r.251, 303-304; W1049 r.17).
+- MEDIO, secondo modo del calcolo non indipendente: **accettato**. Ora il secondo modo somma nodo per nodo in GiB e usa
+  prezzi di una fonte diversa (listino AWS, metodo C di W1), e i due modi danno lo stesso ordine di grandezza
+  (8-19 mila contro 15-22 mila $/anno).
+- BASSI (data di JEP 546, sezione di revisione mancante, NON VERIFICATO in fondo alla frase): corretti.

@@ -1,10 +1,15 @@
-# Modo 2 (dati diversi): RAM minima del catalogo stimata dagli oggetti, non dall'heap configurato.
-# 1,1e9 oggetti x ~150 byte per oggetto [W1044/W1045, regola Cloudera] = byte vivi; x 21,3% liberabile.
+# Secondo modo: stessi GB (nodo per nodo, sommando in GiB), ma prezzi da una fonte diversa e indipendente:
+# listino AWS, prezzo della RAM ricavato dalle istanze r/m (W1_valore_gb_v2.out, metodo C): on-demand 2,74-2,87 $/GiB-mese,
+# riservata 3 anni 1,23-1,32 $/GiB-mese.
 BEGIN {
-  vivi_gb = 1.1e9 * 150 / 1e9
-  gb = vivi_gb * 0.213
-  printf "GB vivi stimati: %.1f; GB liberati: %.1f\n", vivi_gb, gb
-  printf "Acquisto, una tantum, coppia HA: %.0f - %.0f $\n", gb*19.8*2, gb*43.2*2
-  printf "Noleggio, all'anno, coppia HA: %.0f - %.0f $\n", gb*24.5*2, gb*36.3*2
-  printf "Nostra quota 30%% (noleggio, anno): %.0f - %.0f $\n", 0.3*gb*24.5*2, 0.3*gb*36.3*2
+  n = 0
+  # nodi del primario: 3 volumi; il volume piu' grande ha 1,1e9 oggetti, gli altri si dividono 0,5e9 (proporzione)
+  split("1.1e9 0.25e9 0.25e9", vol, " ")
+  for (v = 1; v <= 3; v++) for (k = 1; k <= 3; k++) { heap += vol[v] * 380 / 1.1e9; n++ }
+  for (k = 1; k <= 3; k++) { heap += 380; n++ }          # satellite
+  gib = heap * 0.213 * 1e9 / 1073741824
+  printf "Nodi: %d; GiB liberabili: %.0f\n", n, gib
+  printf "AWS on-demand, all'anno: %.0f - %.0f $\n", gib*2.74*12, gib*2.87*12
+  printf "AWS riservata 3 anni, all'anno: %.0f - %.0f $\n", gib*1.23*12, gib*1.32*12
+  printf "Nostra quota 30%%, intervallo totale: %.0f - %.0f $/anno\n", 0.3*gib*1.23*12, 0.3*gib*2.87*12
 }
