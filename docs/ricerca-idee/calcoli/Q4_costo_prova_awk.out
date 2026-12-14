@@ -1,0 +1,6 @@
+PROVA 1 (somma ora per ora): 217.83 $ ; con margine x1.5: 326.75 $
+PROVA 2 (somma ora per ora): 482.29 $ ; con margine x1.5: 723.44 $
+PROVA 1 + 2 con margine: 1050.18 $
+16 H100: spesa 0.964 M$/anno | risp 0%: cliente 0.0 k$, noi 0.0 k$ | risp 10%: cliente 96.4 k$, noi 24.1 k$ | risp 25%: cliente 241.1 k$, noi 60.3 k$
+64 H100: spesa 3.857 M$/anno | risp 0%: cliente 0.0 k$, noi 0.0 k$ | risp 10%: cliente 385.7 k$, noi 96.4 k$ | risp 25%: cliente 964.3 k$, noi 241.1 k$
+256 H100: spesa 15.429 M$/anno | risp 0%: cliente 0.0 k$, noi 0.0 k$ | risp 10%: cliente 1542.9 k$, noi 385.7 k$ | risp 25%: cliente 3857.2 k$, noi 964.3 k$

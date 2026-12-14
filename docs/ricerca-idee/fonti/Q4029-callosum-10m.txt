@@ -1,0 +1,169 @@
+URL: https://fortune.com/2026/02/26/startup-callosum-cambridge-trained-neuroscientists-raises-10-million-venture-funding-orchestrate-ai-workloads-different-chips/
+Scaricata: 2026-12-14 09:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Exclusive: Startup aiming to break Nvidia’s stranglehold on AI workloads raises $10.25 million | Fortune
+Search
+Subscribe
+Home
+Latest
+Fortune 500
+Finance
+Tech
+Leadership
+Lifestyle
+Rankings
+Multimedia
+For Subscribers
+Trending
+now
+1
+Dutch Bros got 780,000 applications for only 19,000 jobs. Its CEO says Gen Z and Alpha staffers don’t want to be ‘micromanaged by 1,000 little rules’
+2
+The destruction of a Serbian explosives plant leaves U.S. and European military supply chains more vulnerable as Russia's hybrid warfare gets bolder
+3
+China spent as much as $5 trillion in recent years to give its companies a competitive edge amid a global industrial policy 'arms race,' study says
+1
+Dutch Bros got 780,000 applications for only 19,000 jobs. Its CEO says Gen Z and Alpha staffers don’t want to be ‘micromanaged by 1,000 little rules’
+2
+The destruction of a Serbian explosives plant leaves U.S. and European military supply chains more vulnerable as Russia's hybrid warfare gets bolder
+3
+China spent as much as $5 trillion in recent years to give its companies a competitive edge amid a global industrial policy 'arms race,' study says
+AI
+Chips
+Exclusive: Startup aiming to break Nvidia’s stranglehold on AI data center workloads raises $10.25 million
+By
+Jeremy Kahn
+Jeremy Kahn
+Editor, AI
+By
+Jeremy Kahn
+Jeremy Kahn
+Editor, AI
+February 26, 2026, 12:01 AM ET
+Callosum cofounders Jascha Achterberg (left) and Danyal Akarca.
+Courtesy of Callosum
+Add Fortune on Google for similar content.
+Add us on Google
+Add us on Google
+A London-based startup founded by two Cambridge-trained neuroscientists has raised $10.25 million for their startup Callosum, which is building software that orchestrates AI workloads across a mix of different chip types—challenging the industry’s dependence on running ever bigger models on banks of identical
+Nvidia
+GPUs.
+Recommended Video
+The company also announced it is receiving research funding from the U.K. government, which is looking for ways to build so-called sovereign cloud infrastructure for AI that would be independent, or at least not solely reliant, on U.S. technology providers.
+Callosum
+cofounders Danyal Akarca and Jascha Achterberg, who met during their PhD studies at Cambridge around 2019, have software that can distribute AI tasks across chips from different manufacturers—be it Nvidia GPUs, AMD processors,
+Amazon
+Web Services’ custom Trainium and Inferentia silicon, or newer designs from startups like Cerebras and SambaNova—extracting performance advantages from each.
+The funding round was led by Plural, the European early-stage venture fund cofounded by Wise’s Taavet Hinrikus and Ian Hogarth, who also served as the first chair of the U.K.’s AI Safety Institute. Angel investors including Charlie Songhurst, Stan Boland of FiveAI, and John Lazar of the Royal Academy of Engineering also participated. Separately, the U.K. government’s Advanced Research and Invention Agency (ARIA) is providing grant funding to the company to accelerate R&D on integrating novel chip technologies into its platform—though ARIA is not an investor in the round itself, Akarca said in an interview with
+Fortune
+.
+The company’s thesis is rooted in the cofounders’ academic research at the intersection of neuroscience and computing: The human brain doesn’t achieve intelligence by copying one type of neuron billions of times, but by combining many different specialized cell types and circuits that work together. They believe AI computing should follow the same principle.
+“Big labs are currently betting that one model will rule them all. We think that’s wrong, and our work proves this,” Akarca said. “Nature shows that real intelligence emerges from many systems working together.”
+Callosum enters a market undergoing a profound structural shift. After years in which AI spending was dominated by training massive foundation models on racks of identical Nvidia GPUs, the industry is now
+pivoting
+toward inference—the process of actually running trained models to produce outputs. Deloitte has estimated that inference workloads will account for roughly two-thirds of all AI compute in 2026, up from a third in 2023, and that the market for inference-optimized chips will grow to more than $50 billion this year. That shift is creating openings for
+a diverse array of chipmakers
+to challenge Nvidia’s dominance.
+Callosum is betting it can be the software layer that ties this increasingly fragmented hardware landscape together. Its platform works across multiple cloud providers, including AWS, Google Cloud, and
+Microsoft
+Azure, and is designed so that customers don’t have to re-architect their existing cloud setups to use it. “It’s a software product which takes your AI workload and orchestrates it across the different multi-cloud setup that you might use,” Akarca said.
+The cofounders argue the approach yields large gains on complex, real-world tasks that involve many different types of decisions—such as automating computer use or processing enterprise workflows. For tasks like these, Callosum says, its system can deliver twice the accuracy, sevenfold faster performance, and at a fourfold lower cost compared with running the same workloads on identical hardware.
+Achterberg explained that the accuracy gains come from the nature of the problems being solved. “Simple problems, single models are perfectly fine,” he said. But complex enterprise tasks are a different matter. “Automating how computers are used, automating payments, for example—these are problems that we focus on. They are inherently heterogeneous,” Achterberg said. “There’s actually many, many, many steps involved in solving the problem, and a single model actually isn’t always optimal.”
+Different parts of a complex workflow may require different things: Some steps need very fast, cheap models that can iterate rapidly through trial and error, while others require larger, more capable reasoning. By matching each subtask to the right model running on the right hardware, Callosum says it can outperform the conventional approach of throwing one powerful model at the entire problem.
+Callosum is targeting two types of customers: companies building multi-agent AI systems that need superior performance across complex workflows, and emerging chip manufacturers that want to demonstrate their hardware’s capabilities at scale. “What we want is that all these new chip technologies, which are amazing, have amazing performance, amazing benefits, find a way into the market where we can actually realize them,” Achterberg said.
+The company is also collaborating with companies working on new ways to connect racks of AI chips within data centers—which is called “interconnect”—including those developing networking based on photonics, technology that transmits data using light instead of electrical pulses. These technologies are designed to address bottlenecks that come from having to shuffle data around within a data center—a challenge that grows more complex as different chip types need to communicate with one another.
+Looking ahead, the cofounders say they plan to use the funding to expand their London-based team, begin scaling into the U.S., and start building out their own complementary hardware infrastructure. Their longer-term ambition extends beyond software to fundamentally rethinking data center design itself.
+“Everyone assumed chip diversity was a disadvantage to be managed. We saw the opposite, that it’s an advantage to be exploited,” Achterberg said. “We’re not optimizing one algorithm on top of the existing stack. We’re using software to control all the levers across the entire system, extracting benefits from diversity that others dismiss.”
+Hogarth, the partner at Plural, said in a statement: “[Callosum’s] vision for a multi-model, multi-chip future could be transformative and positions them to compete with the world’s biggest chip and model makers. These are serious founders tackling a serious mission.”
+Fortune Daily
+breaks the traditional barrier between audience and newsroom. The show transforms
+Fortune
+’s trusted reporting into actionable, conversational, and entertaining insights for an emerging class of business leaders.
+Watch here.
+About the Author
+By
+Jeremy Kahn
+Editor, AI
+Jeremy Kahn is the AI editor at
+Fortune
+, spearheading the publication's coverage of artificial intelligence. He also co-authors
+Eye on AI
+,
+Fortune
+’s flagship AI newsletter.
+See full bio
+Add Fortune on Google for similar content.
+Add us on Google
+Latest in AI
+Most Popular
+Rankings
+100 Best Companies
+Fortune 500
+Global 500
+Fortune 500 Europe
+Most Powerful Women
+World's Most Admired Companies
+See All Rankings
+Lists Calendar
+Sections
+Finance
+Fortune Crypto
+Features
+Leadership
+Health
+Commentary
+Success
+Retail
+Mpw
+Tech
+Lifestyle
+CEO Initiative
+Asia
+Politics
+Conferences
+Europe
+Newsletters
+Personal Finance
+Environment
+Magazine
+Education
+Customer Support
+Frequently Asked Questions
+Customer Service Portal
+Privacy Policy
+Terms Of Use
+Single Issues For Purchase
+International Print
+Commercial Services
+Advertising
+Fortune Brand Studio
+Fortune Analytics
+Fortune Conferences
+Business Development
+Group Subscriptions
+About Us
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Rankings
+Sections
+Customer Support
+Commercial Services
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Recommended For You
+© 2026 Fortune Media IP Limited. All Rights Reserved. Use of this site constitutes acceptance of our
+Terms of Use
+and
+Privacy Policy
+|
+CA Notice at Collection and Privacy Notice
+|
+Do Not Sell/Share My Personal Information
+FORTUNE is a trademark of Fortune Media IP Limited, registered in the U.S. and other countries. FORTUNE may receive compensation for some links to products and services on this website. Offers may be subject to change without notice.

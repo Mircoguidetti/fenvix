@@ -1,0 +1,28 @@
+controllo: p5.48xlarge/8 = 6.8800 $/GPU-h ; p5.4xlarge = 6.8800 $/GPU-h
+controllo: g6e.12xlarge/4 = 2.6232 $/GPU-h ; g6e.xlarge = 1.8610 $/GPU-h
+rapporto prezzo per GPU H100 / L40S = 3.70 ; H100 / A10G = 6.84 ; H100 / L4 = 8.55
+== PROVA 1 (modello 8B, 1 GPU per istanza)
+  installazione e messa a punto (1 H100 + 1 L40S)     8.741 $/h x  8 h =    69.93 $
+  base omogenea H100: 2 x H100 aggregato             13.760 $/h x  4 h =    55.04 $
+  base omogenea L40S: 2 x L40S aggregato              3.722 $/h x  4 h =    14.89 $
+  misto A: prefill 1 H100, decode 2 L40S             10.602 $/h x  4 h =    42.41 $
+  misto B: prefill 1 H100, decode 2 A10G              8.892 $/h x  4 h =    35.57 $
+  totale senza margine:   217.83 $ ; ore-istanza di calendario: 24 h
+  totale con margine x1.5:   326.75 $
+== PROVA 2 facoltativa (modello 70B)
+  misto 70B: prefill 8 H100, decode 4 L40S           65.533 $/h x  4 h =   262.13 $
+  base 70B: 8 H100 aggregato                         55.040 $/h x  4 h =   220.16 $
+  totale senza margine:   482.29 $ ; ore-istanza di calendario: 8 h
+  totale con margine x1.5:   723.44 $
+== PROVA 1 + PROVA 2 con margine: 1050.18 $
+== valore annuo per cliente (H100 su AWS on-demand, 24/7)
+    16 H100: spesa  0.964 M$/anno | risp  0% -> cliente     0.0 k$, noi    0.0 k$ ; risp 10% -> cliente    96.4 k$, noi   24.1 k$ ; risp 25% -> cliente   241.1 k$, noi   60.3 k$
+    64 H100: spesa  3.857 M$/anno | risp  0% -> cliente     0.0 k$, noi    0.0 k$ ; risp 10% -> cliente   385.7 k$, noi   96.4 k$ ; risp 25% -> cliente   964.3 k$, noi  241.1 k$
+   256 H100: spesa 15.429 M$/anno | risp  0% -> cliente     0.0 k$, noi    0.0 k$ ; risp 10% -> cliente  1542.9 k$, noi  385.7 k$ ; risp 25% -> cliente  3857.2 k$, noi  964.3 k$
+== cache KV per token (classe 8B, BF16): 131072 byte = 128 KiB
+  prompt   1000 token:    131.1 MB ; a  20 Gbit/s =    52.4 ms (rete ideale)
+  prompt   1000 token:    131.1 MB ; a 100 Gbit/s =    10.5 ms (rete ideale)
+  prompt   4000 token:    524.3 MB ; a  20 Gbit/s =   209.7 ms (rete ideale)
+  prompt   4000 token:    524.3 MB ; a 100 Gbit/s =    41.9 ms (rete ideale)
+  prompt  16000 token:   2097.2 MB ; a  20 Gbit/s =   838.9 ms (rete ideale)
+  prompt  16000 token:   2097.2 MB ; a 100 Gbit/s =   167.8 ms (rete ideale)
