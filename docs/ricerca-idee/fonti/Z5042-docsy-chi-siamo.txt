@@ -1,0 +1,186 @@
+URL: https://www.docsy.it/chi-siamo
+Scaricata: 2026-12-14 14:30 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Chi siamo | Docsy, AI per la medicina legale
+Per chi
+Per medici e medici legali
+CTU, CTP, fiduciari e studi medico-legali
+Per avvocati e studi legali
+Il caso valutato sul piano medico, prima di decidere
+Per le società di risarcimento
+Infortunistica e litigation funding sul danno alla persona
+Funzionalità
+Prezzi
+Chi siamo
+Risorse
+Calcolatori
+Calcolo macropermanenti
+Calcolo micropermanenti
+Calcolo riduzionistico
+Calcolo danno biologico INAIL
+Contenuti
+Blog
+Pagina LinkedIn
+Pagina Facebook
+Pagina Instagram
+Prenota una demo
+Per chi
+Per medici e medici legali
+CTU, CTP, fiduciari e studi medico-legali
+Per avvocati e studi legali
+Il caso valutato sul piano medico, prima di decidere
+Per le società di risarcimento
+Infortunistica e litigation funding sul danno alla persona
+Funzionalità
+Prezzi
+Chi siamo
+Risorse
+Calcolatori
+Calcolo macropermanenti
+Calcolo micropermanenti
+Calcolo riduzionistico
+Calcolo danno biologico INAIL
+Contenuti
+Blog
+Pagina LinkedIn
+Pagina Facebook
+Pagina Instagram
+Prenota una demo
+Prova Docsy
+sui tuoi casi
+Nome*
+Cognome*
+Email*
+Cellulare*
+In che veste ci contatti?*
+Seleziona un'opzione
+Sono medico / medico-legale
+Sono avvocato
+Sono un'azienda / ente di settore
+Sono un privato / paziente
+Come ci hai scoperti?
+Acconsento al trattamento dei dati personali come specificato nella
+Privacy Policy
+.
+Dopo l'invio scegli data e ora della demo.
+Grazie! Ti portiamo al calendario per scegliere data e ora della demo.
+Non siamo riusciti a inviare la richiesta. Controlla i campi e riprova tra qualche istante.
+In una chiamata rapida ti mostriamo come funziona Docsy, rispondiamo alle tue domande e ti presentiamo i piani. Poi attiviamo per te una
+prova gratuita
+.
+1
+Compili il modulo
+e scegli giorno e ora nel calendario.
+2
+Una demo di circa
+30 minuti
+con il team Docsy, sui casi del tuo lavoro.
+3
+Dopo la demo attiviamo per te una
+prova gratuita
+, con formazione 1-1 e assistenza dalla chat in piattaforma.
+4
+Al termine della prova scegli se attivare l'abbonamento o il piano a consumo, con un
+preventivo senza impegno
+.
+Docsy è pensato per i professionisti del settore
+Al momento Docsy è riservato a medici legali, avvocati e aziende o enti del settore.
+Ho capito
+Chi siamo
+Docsy nasce
+dalla medicina legale
+,
+per chi lavora sul danno alla persona
+Docsy è l'intelligenza artificiale per la medicina legale di Docsy S.r.l., società con sede a Genova. Legge la documentazione sanitaria del caso e prepara il lavoro di medici legali, avvocati e società di risarcimento danni.
+La costruiamo insieme: ingegneri con esperienza in software, startup e intelligenza artificiale, medici legali con oltre trent'anni di esperienza peritale e studi legali partner. Gli ingegneri ne curano la tecnologia, i medici legali ne validano metodo, output e fonti.
+Made in Italy
+Verticale medico-legale
+Co-costruito con medici legali
+Per medici e medici legali
+Per avvocati e studi legali
+Per le società di risarcimento
+Perché Docsy
+Perché abbiamo costruito Docsy
+Quattro fatti che hanno reso necessaria un'intelligenza artificiale italiana verticale per la medicina legale.
+01
+La documentazione divora il tempo del professionista
+Cartelle cliniche disorganizzate, referti strumentali in formati eterogenei, atti giudiziari da incrociare con esami obiettivi e anamnesi. Ore di lettura prima di poter scrivere una riga di perizia o valutare la procedibilità di un caso. Il tempo divorato dalla documentazione è tempo sottratto al giudizio, che è la parte del lavoro che davvero conta.
+02
+Le AI generaliste non parlano medicolegalese
+ChatGPT e Gemini non distinguono un barème INAIL da una tabella di Milano, non riconoscono la differenza tra la causalità "più probabile che non" del danno civile e la "causa diretta ed esclusiva" delle polizze infortuni, non sanno citare la Legge Gelli-Bianco quando un caso lo richiede. Per la medicina legale italiana servono verticalità, padronanza della normativa di riferimento e terminologia tecnica precisa.
+03
+Costruito dall'incontro fra ingegneria e medicina legale
+Docsy nasce dall'incontro tra un team di ingegneri e un gruppo di medici legali con oltre trent'anni di esperienza peritale. Chi conosce la medicina legale dall'interno ha trasferito il proprio metodo di lavoro a un assistente digitale verticale, costruito sulla casistica reale del settore italiano.
+04
+Messo alla prova sui casi reali
+Nel 2025 circa 30 medici legali italiani hanno partecipato alla fase sperimentale di Docsy: hanno usato il prodotto sui propri casi reali, segnalato i limiti, suggerito correzioni, validato gli output. È questa collaborazione che ha trasformato un prototipo in uno strumento operativo affidabile, oggi usato da centinaia di medici legali e avvocati.
+Metodo
+Come lavoriamo
+Verticalità medico-legale
+Ogni modulo è costruito su normativa italiana, barème ufficiali e casistica peritale reale. Docsy parla medicolegalese.
+L'AI è un alleato, non un sostituto
+Docsy prepara il lavoro. Il professionista decide, modifica, firma. La responsabilità professionale resta dove deve stare: sull'esperto che la legge riconosce.
+Rigore metodologico
+Citazioni puntuali della documentazione, applicazione corretta del barème per ambito, struttura dell'elaborato a prova di contestazione. Ogni affermazione resta tracciabile alla fonte.
+Privacy by design
+Conformità a GDPR e AI Act, nessun addestramento dei modelli sui dati, cancellazione automatica dei documenti caricati, hosting dei dati in UE, crittografia a riposo e in transito. I dati sanitari trattati come merita la categoria di rischio a cui appartengono.
+Privacy e sicurezza
+Sicurezza e conformità
+La medicina legale lavora su dati sanitari di terzi, spesso in contesti giudiziari. Docsy è progettato di conseguenza: trattamento dei dati conforme al Regolamento UE 2016/679 e all'AI Act, valutazione d'impatto (DPIA) completata, crittografia in transito (TLS 1.3) e a riposo (AES-256). I documenti caricati restano sui server di Docsy per il tempo necessario all'elaborazione e poi si cancellano in automatico.
+Scopri come proteggiamo i dati
+Approfondisci nella Privacy Policy
+GDPR & AI Act Compliant
+Conformità a GDPR e AI Act, DPIA completata.
+Nessun addestramento sui dati
+I nostri provider garantiscono il non addestramento dei modelli sui dati forniti.
+Crittografia a riposo e in transito
+TLS 1.3 in transito, AES-256 a riposo.
+Hosting dei dati in UE
+Dati in data-center europei.
+La società
+Informazioni aziendali
+Ragione sociale
+Docsy S.r.l.
+Sede legale
+Corso Buenos Aires 10/13, 16129 Genova (GE)
+C.F. / P.IVA
+03060660994
+REA
+GE - 530197
+Capitale sociale
+€ 10.000 i.v.
+Email
+info@docsy.it
+PEC
+docsy@namirialpec.it
+Vuoi provarlo?
+Prenota una demo guidata sui tuoi casi reali. Vediamo insieme se Docsy ha senso per il tuo lavoro.
+Prenota una demo
+Vuoi parlarci?
+Per richieste informative, partnership o domande generali, scrivici. Rispondiamo entro 24 ore lavorative.
+Contattaci
+L'intelligenza artificiale
+per la medicina legale
+© 2026 Docsy S.R.L.
+Corso Buenos Aires 10/13, 16129 Genova
+P.IVA 03060660994
+GE - 530197
+Cap. Soc. € 10.000 i.v.
+Azioni
+Prenota una demo
+Login
+Contattaci
+Prodotto
+Funzionalità
+Moduli
+Prezzi
+Sicurezza
+Blog
+About
+Chi siamo
+Stampa
+Privacy Policy
+Cookie Policy
+Gestisci cookie
+Trasparenza IA

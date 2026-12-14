@@ -1,0 +1,156 @@
+URL: https://www.odmeo.re.it/wp-content/uploads/2026/03/PARERE_ANDI_signed.pdf
+Scaricata: 2026-12-14 14:00 UTC
+HTTP: 200 application/pdf 
+---
+                                                                                           Dott. Carlo Ghirlanda
+                                                                                     Presidente Nazionale ANDI
+
+                                                                                       Dott. Lauro Ferrari
+                                                                     Segretario Sindacale Nazionale ANDI
+
+                                                                                              info@andinazionale.it
+
+                                                                                                                      e, p.c.
+
+                                                                                             AI PRESIDENTI CAO
+
+Oggetto: riscontro a richiesta di chiarimenti in materia di alimentazione del
+Fascicolo sanitario elettronico (FSE) da parte degli esercenti la libera
+professione di odontoiatra.
+
+In merito alla nota del 27.2.2026 (all. n. 1) concernente la fattispecie indicata in
+oggetto si rileva quanto segue.
+
+In via di premessa occorre precisare che la materia in esame appartiene in
+primis alla competenza del Ministero della salute.
+Ad ogni buon conto questa Federazione non si esime dal rispondere alla
+richiesta di parere posta da codesta organizzazione sindacale.
+
+Occorre, inoltre, ricordare, come evidenziato nella comunicazione n. 6/2025, che la
+Legge 30 dicembre 2024 n. 207 (Bilancio di previsione dello Stato per l’anno
+finanziario 2025 e bilancio pluriennale per il triennio 2025-2027) all’articolo 1,
+commi 317-318 (“Dematerializzazione delle ricette mediche cartacee per la
+prescrizione di farmaci a carico del SSN, dei SASN e dei cittadini”), prevede
+che “317. al fine di potenziare il monitoraggio dell'appropriatezza prescrittiva
+nonché garantire la completa alimentazione del fascicolo sanitario elettronico,
+tutte le prescrizioni a carico del Servizio sanitario nazionale, dei servizi
+territoriali per l'assistenza sanitaria al personale navigante, marittimo e
+dell'aviazione civile (SASN) e dei cittadini sono effettuate nel formato
+elettronico di cui al decreto del Ministero dell'economia e delle finanze 2
+novembre 2011, pubblicato nella Gazzetta Ufficiale n. 264 del 12 novembre
+2011, e al decreto del Ministero dell'economia e delle finanze 30 dicembre
+2020, pubblicato nella Gazzetta Ufficiale n. 11 del 15 gennaio 2021. 318. Le
+regioni, nell'esercizio delle proprie funzioni di vigilanza e controllo, assicurano, per
+mezzo delle autorità competenti per territorio, l'attuazione del comma 317”.
+
+ FNOMCeO Federazione Nazionale degli Ordi ni dei Medici Chirurghi e degli Odontoiatri
+     Via Ferdinando di Savoia, 1 – 00196 Roma – Tel. 06 36 20 31 Fax 06 32 22 794 – e-mail: presidenza@fnomceo.it – C.F. 02340010582
+La suddetta norma prevede quindi che dal 2025 tutte le ricette mediche siano
+emesse in formato elettronico (comma 317) anche allo scopo di poter affluire
+direttamente al sistema del Fascicolo sanitario elettronico (FSE).
+
+Si rileva, altresì, che il comma 10-quinquies dell’articolo 5, (Norme in materia
+di ricetta elettronica) del D.L. n. 200/2025, convertito in legge 27 febbraio 2026,
+n. 26, recante “Disposizioni urgenti in materia di termini normativi”, modifica il
+comma 6 dell’articolo 4 del D.L. n. 198 del 2022, rendendo permanente
+l’applicazione, prevista fino al 31 dicembre 2025 dalla disposizione oggetto di
+modifica, delle modalità di utilizzo di strumenti alternativi al promemoria
+cartaceo della ricetta elettronica e di utilizzo del promemoria della ricetta
+elettronica presso le farmacie, stabilite dagli articoli 2 e 3 dell’ordinanza n. 884 del
+31 marzo 2022 del Capo del Dipartimento della protezione civile. Come previsto dal
+citato articolo 4, comma 6, del D.L. n. 198 del 2022, tali modalità si applicano anche
+all’invio del numero di ricetta elettronica (NRE) mediante posta elettronica.
+
+Occorre all’uopo precisare che tale suddetta disposizione (in materia
+strumenti alternativi al promemoria cartaceo della ricetta elettronica) prevede
+una statuizione ben diversa da quella di cui ai commi 317-318 dell’art. 1 della
+Legge 30 dicembre 2024 n. 207, disciplinanti più nello specifico la
+dematerializzazione delle ricette cartacee.
+
+Con riferimento al primo quesito dal complesso delle disposizioni richiamate
+emerge che l’obbligo di alimentazione del FSE è strettamente correlato ai flussi
+informativi del Servizio Sanitario Nazionale e all’attività svolta nell’ambito del
+medesimo, con particolare riferimento alle strutture pubbliche e private accreditate e
+agli esercenti le professioni sanitarie che operano in tale contesto.
+Infatti, l'alimentazione del FSE è prevista per aziende sanitarie locali, strutture
+pubbliche del SSN, strutture private accreditate, strutture autorizzate e esercenti
+professioni sanitarie, anche convenzionati con il SSN, quando operano in
+autonomia, nei limiti delle responsabilità assegnate.
+
+Allo stato della normativa primaria nazionale, non si rinviene una previsione
+espressa che imponga in modo generalizzato l’obbligo di alimentazione del
+FSE in capo all’odontoiatra che eserciti esclusivamente in regime libero-
+professionale privatistico puro, in assenza di accreditamento o
+convenzionamento con il SSN.
+Resta tuttavia ferma la necessità di verificare eventuali disposizioni regionali
+attuative o specifiche previsioni organizzative che possano disciplinare forme di
+interoperabilità o di conferimento documentale anche per i professionisti non
+ FNOMCeO Federazione Nazionale degli Ordi ni dei Medici Chirurghi e degli Odontoiatri
+     Via Ferdinando di Savoia, 1 – 00196 Roma – Tel. 06 36 20 31 Fax 06 32 22 794 – e-mail: presidenza@fnomceo.it – C.F. 02340010582
+accreditati o convenzionati.
+Pertanto, in assenza di specifiche disposizioni regionali che dispongano
+diversamente, il libero professionista medico o odontoiatra in regime
+privatistico puro non risulta destinatario di un obbligo diretto e automatico di
+alimentazione del FSE analogo a quello previsto per i soggetti del SSN, potendosi,
+eventualmente, se e ove previsto, configurare invece un’eventuale facoltà del
+professionista in tal senso .
+
+Con riguardo al secondo quesito si rileva che dal 1° gennaio 2025, ai sensi
+della Legge 30 dicembre 2024 n. 207, articolo 1, commi 317-318, sia
+obbligatoria la dematerializzazione delle ricette bianche tramite il portale
+Sistema TS. La dematerializzazione è quindi obbligatoria per tutte le ricette
+mediche, incluse le "ricette bianche" (fascia C, a carico del cittadino).
+I liberi professionisti (medici e odontoiatri) devono usare il portale SISTEMA
+TS (con SPID/CIE) per generare il codice NBRE (Numero Ricetta Bianca
+Elettronica), da fornire al paziente per il ritiro in farmacia, anche senza
+promemoria cartaceo. Permane, pertanto, l’obbligo da parte del professionista
+puro così come previsto dalla legge.
+Ciò detto, risulta allo stato attuale, che le ricette in formato cartaceo vengano
+ancora accettate dalle farmacie non essendo prevista alcuna sanzione al
+riguardo.
+
+Quanto, infine, al terzo quesito, concernente il profilo sanzionatorio, si rileva
+che le norme sopra richiamate non prevedono, allo stato, una specifica
+sanzione amministrativa diretta e tipizzata nei confronti del libero
+professionista in regime privatistico puro che non alimenti il FSE, in assenza
+di un obbligo giuridico espresso.
+Diversamente, nell’ambito del SSN, l’alimentazione dei flussi informativi può
+assumere rilevanza contrattuale e organizzativa, con eventuali conseguenze
+amministrative.
+Resta fermo che, qualora il professionista sia tenuto, in forza di disposizioni
+regionali o di accordi specifici, all’utilizzo di determinati sistemi informativi,
+l’eventuale inadempimento potrà assumere rilievo sotto il profilo amministrativo o
+contrattuale;
+Permangono, in ogni caso, gli obblighi generali in materia di corretta tenuta della
+documentazione sanitaria, tutela dei dati personali (Reg. UE 2016/679 e D.Lgs.
+196/2003 e s.m.i.) e rispetto dei principi deontologici.
+Dunque, per gli odontoiatri e/o medici liberi professionisti senza obbligo
+giuridico espresso in tal senso non si applicano sanzioni relative al mancato
+utilizzo del FSE; tuttavia, l'obbligo di dematerializzazione delle ricette dal 2025
+ FNOMCeO Federazione Nazionale degli Ordi ni dei Medici Chirurghi e degli Odontoiatri
+     Via Ferdinando di Savoia, 1 – 00196 Roma – Tel. 06 36 20 31 Fax 06 32 22 794 – e-mail: presidenza@fnomceo.it – C.F. 02340010582
+(Legge 30 dicembre 2024 n. 207 all’articolo 1 commi 317-318) impone
+l’adeguamento per le prescrizioni farmaceutiche, dal momento in cui le farmacie non
+potranno più provvedere all’erogazione dei farmaci sulla base della prescrizione non
+dematerializzata.
+
+Cordiali saluti
+
+IL PRESIDENTE CAO                                                               IL PRESIDENTE
+Andrea Senna                                                                      Filippo Anelli
+           ANDREA
+           SENNA                                                                                 FILIPPO
+           05.03.2026                                                                            ANELLI
+           10:26:51                                                                              05.03.2026
+All.n.1    GMT+00:00                                                                             10:21:07
+MF/CDL                                                                                           GMT+00:00
+
+
+Documento informatico firmato digitalmente ai sensi del T.U. 445/2000 e del D.Lgs 82/2005
+
+
+
+
+ FNOMCeO Federazione Nazionale degli Ordi ni dei Medici Chirurghi e degli Odontoiatri
+      Via Ferdinando di Savoia, 1 – 00196 Roma – Tel. 06 36 20 31 Fax 06 32 22 794 – e-mail: presidenza@fnomceo.it – C.F. 02340010582
+

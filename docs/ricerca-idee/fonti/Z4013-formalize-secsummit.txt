@@ -1,0 +1,378 @@
+URL: https://api.securitysummit.it/files/6a203360493c7300023dc4c3/2026_Formalize_securitysummit-Napoli_Bechelli_1920x1080FINAL.pdf
+Scaricata: 2026-12-14 14:27 UTC
+HTTP: 200 application/pdf 
+---
+                    Governare la complessità normativa:
+ il ruolo strategico della piattaforma GRC per NIS2 e DORA
+
+Laura Santeusanio | Country Manager Italia - Formalize
+Paolo Cerciello | Account Executive - Formalize
+Luca Bechelli
+Membro del Comitato Direttivo
+Partner @P4I – GRUPPO DIGITAL360
+
+
+
+Laura Santeusanio
+Country Manager Italia
+Formalize
+laura.santeusanio@formalize.com
+
+Paolo Cerciello
+Account Executive
+Formalize
+paolo.cerciello@formalize.com
+
+
+
+
+                                   2
+Chi è Formalize?
+Formalize       Cosa facciamo    Numeri chiave        Visione
+
+Forniamo        Trasformiamo     Fondata nel          Fare di
+soluzioni       normative        2021, 8.000+         compliance e
+digitali per    come NIS2,       clienti, uffici in   cybersecurity
+compliance e    DORA, ISO/IEC    Europa, team di      leve di resilienza
+cybersecurity   27001, GDPR in   190+                 e competitività
+                pratiche         professionisti,
+                operative        50M €
+                semplici e       finanziamenti
+                concrete
+
+
+
+
+                                                                           3
+Premessa
+● Il mercato cybersecurity non può più
+  ragionare per use case isolati.
+
+● La complessità oggi è strutturale, non solo
+  tecnica o regolatoria.
+
+● Una piattaforma GRC è la risposta per
+  orchestrare informazioni, processi e
+  responsabilità in modo integrato.
+
+
+
+
+                                                4
+Il contesto è cambiato
+                                                           Siamo in grado
+                                                           di governare il
+                                                           rischio nel
+                           Quali rischi                    tempo?
+                           stiamo                          Rischio continuo
+                           correndo?                       Responsabilità
+                           Risk assessment                 del
+                           Framework                       management
+                           Priorità tecniche               Visione integrata
+
+
+
+
+     Siamo protetti?                           Siamo
+     Firewall, antivirus                       conformi?
+     Perimetro                                 Checklist
+     IT-Driven                                 Evidenze
+                                               Approccio
+                                               reattivo
+
+
+
+
+                                                                         5
+Non è cambiata la tecnologia.
+È cambiata la domanda
+
+  Prima                          Oggi
+  ● “Che strumento ci serve?”    ● “Come governiamo il rischio?”
+
+  ● “Siamo protetti?”            ● “Chi è responsabile?”
+
+  ● “Abbiamo passato l’audit?”   ● “Abbiamo una visione unica?”
+
+  ● Sicurezza come costo         ● Sicurezza come fattore
+                                   strategico
+
+
+
+
+                                                                   6
+Il contesto normativo
+
+
+                                                           Legge 28 Giugno 2024 n. 90
+ Cyber-Security: NIS2 -       DORA: Regolamento UE             “Cybersicurezza”             AI: Regolamento UE in
+ Direttiva UE in vigore       in vigore dal 17.01.2025                                       vigore dal 01.08.2024
+                                                                 Target: Pubbliche
+     dal 18.10.2024
+                                   Target: settore         amministrazioni, Soggetti nel    Target: tutti i settori che
+Target: tutti i settori che         assicurativo,             perimetro di sicurezza          usano, producono e
+  hanno sistemi e reti        intermediari, finanziario,      nazionale cibernetica.             importano AI
+                                      bancario               Soggetti sottoposti alla
+                                                            Direttiva NISe NIS2, Organi
+                                                            dello Stato essenziali per la
+                                                                   cybersicurezza
+
+
+
+
+                                                                                                                     7
+Punti comuni tra le norme
+
+
+                                           Definizione chiara della struttura organizzativa -
+                        Governance &
+ Le normative                              Policy e procedure - per la corretta applicazione
+                        Organizzazione     delle norme di sicurezza
+ europee mirano a
+ creare un quadro       Approccio basato   Analisi del rischio specifica per pianificare le
+                                           attività di protezione dei dati
+ regolamentare          sul rischio
+ integrato che tuteli                      Identificare, analizzare e valutare gli incidenti oltre
+                        Gestione
+ la società                                a verificare l’efficacia delle misure di sicurezza
+                        incidenti          applicate.
+ dell’informazione
+                        Gestione           Valutazione delle misure di sicurezza adottate dai
+                        Fornitori          fornitori per garantire una catena di fornitura
+                                           sicura
+
+
+
+
+                                                                                              8
+Modello a silos
+
+
+
+      Policies      Rischi     Incidenti    Fornitori
+
+
+
+
+     Governance   Compliance    Audit      Reportistica
+
+
+
+
+                                                          9
+Limiti del modello a silos
+
+
+1   Inefficienza operativa
+
+2   Processo decisionale farraginoso
+
+3   Mancanza di governance chiara
+
+4   Reporting incoerente
+
+
+
+
+                                       10
+Dai silos a sistemi integrati
+
+                                                                      Rischi     Incidenti
+
+
+   Policies      Rischi     Incidenti    Fornitori
+
+                                                       Policies                              Fornitori
+
+
+  Governance   Compliance    Audit      Reportistica
+
+
+
+
+                                                       Governance                            Reportistica
+
+
+
+
+                                                                                  Audit
+                                                                    Compliance
+
+
+
+
+                                                                                               11
+Benefici di un sistema integrato
+
+
+
+                Single source    Responsabilità
+                      of truth   chiare
+
+
+                      Visione    Processi
+                   strategica    orchestrati
+                   del rischio
+
+
+
+
+                                                  12
+Takeaways
+
+1. La complessità odierna richiede un approccio
+   integrato, non soluzioni puntuali
+
+
+1. Questa complessità sta forzando una transizione
+   che porta le aziende a passare da semplici
+   strumenti a sistemi di governo.
+
+
+1. Una piattaforma GRC è l’abilitatore della resilienza
+   digitale sostenibile.
+
+
+
+
+                                                          13
+Un sistema integrato, collaborativo e multi-
+framework
+
+ Connetti e                   Raccogli, condividi e        Gestisci più framework
+ automatizza                  collabora                    normativi in parallelo
+ Formalize è una              Formalize offre una          Formalize è la piattaforma
+ piattaforma intuitiva per    visione chiara di            per gestire la compliance
+ gestire la compliance        stakeholder e dati,          su più framework
+ aziendale, automatizzare     permettendo di               normativi (DORA, NIS2,
+ i processi, monitorare       coinvolgere utenti interni   ISO27001, ecc.) in modo
+ attività e generare report   ed esterni in progetti       semplice e integrato,
+ in pochi click.              strutturati secondo i        grazie a contenuti
+                              rispettivi ruoli.            specifici e funzionalità su
+                                                           misura.
+
+
+
+
+                                                                                     14
+Aggiornamento normativo
+
+
+                                     La mission di Formalize è quella di garantire che i
+                     Aggiornamento
+ Costante                            propri clienti usufruiscano di sistemi sempre in
+                     normativo       linea con quanto previsto dalla normativa. E’
+ aggiornamento                       quindi una nostra priorità assicurare un costante
+ normativo, grazie                   monitoraggio di eventuali evoluzioni normative e
+                                     tradurle in funzionalità o contenuti coerenti.
+ all’evoluzione
+ continua dei                        Avete la possibitilià di:
+                     Aggiornamento
+ processi gestiti    sistema          ● Monitorare la roadmap di sviluppo della
+                                        piattaforma
+                                      ● Richiedere eventuali funzionalità aggiuntive
+                                      ● Votare funzionalità richieste da altri clienti e
+                                        influenzare le attività di sviluppo della
+                                        piattaforma
+
+
+
+
+                                                                                  15
+Dashboard    Rischi      Incidenti
+
+
+
+
+DEMO Formalize
+ Controlli   Report   Automazione
+
+
+
+
+                                     16
+CASE STUDIES
+
+
+
+
+               17
+Case Study: NIS 2
+Identikit Cliente
+                        Da dove siamo partiti:
+Industry:               Documentazione NIS 2 frammentata su Excel, email e cartelle condivise. Nessuna visione
+Distribuzione           centralizzata dello stato di conformità. Difficoltà nel produrre evidenze in caso di audit.
+Segmento: 50-250
+dipendenti
+Acquisto: Fine 2025 ·   Cosa è stato fatto:
+Onboarding
+                        Onboarding e configurazione del framework NIS 2 (ACN) su Formalize. Centralizzazione di tutta la
+completato
+                        documentazione normativa in un'unica piattaforma, mappatura dei controlli e dei processi di gestione
+                        del rischio, formazione degli utenti interni.
+
+
+                        Benefici per il cliente
+                        ● −20% di carico operativo nella gestione dei processi NIS 2, grazie alla centralizzazione di tutta la
+                          documentazione in un'unica piattaforma
+                        ● Audit-readiness immediata — tutta l'evidenza disponibile in pochi click
+                        ● Eliminazione degli errori da gestione manuale
+
+
+
+
+                                                                                                                                 18
+Case Study: DORA
+Identikit Cliente
+                        Da dove siamo partiti:
+Industry: Asset         Registro ROI gestito in modo isolato, senza integrazione con gli altri obblighi normativi. Processi DORA,
+Management / SGR        GDPR e reportistica CONSOB frammentati su strumenti e persone diverse.
+
+Segmento
+11-50 dipendenti        Cosa è stato fatto:
+
+Acquisto: Fine 2024 ·   Ingresso con il solo registro ROI. Espansione progressiva: aggiunta del framework DORA
+Adozione progressiva    completo, poi gestione GDPR, poi integrazione della reportistica (es: CONSOB). La piattaforma
+nel tempo               sta diventando il sistema unico di governo della compliance.
+
+
+                        Benefici per il cliente
+                        ● Da 4 strumenti separati a 1 unica piattaforma — ROI register, DORA, GDPR e reportistica oggi gestiti
+                          in modo integrato
+                        ● Zero data mismatch — i dati sono condivisi tra framework, senza duplicazioni né disallineamenti
+                        ● Adozione organica — ogni nuovo obbligo è stato aggiunto senza cambiare sistema, solo ampliando
+                          quello esistente
+
+
+
+
+                                                                                                                          19
+Q&A
+
+
+
+
+      20
+                         Contatti:
+
+
+
+
+Laura Santeusanio                    Paolo Cerciello
+Country Manager Italia               Account Executive
+laura.santeusanio@formalize.com      paolo.cerciello@formalize.com
+
+
+
+
+                                                                     21
+   GRAZIE DELL’ATTENZIONE
+
+
+Venite a trovarci al nostro Stand!
+
+
+
+
+                                     22
+

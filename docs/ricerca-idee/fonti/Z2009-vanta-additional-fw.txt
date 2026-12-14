@@ -1,0 +1,575 @@
+URL: https://www.vanta.com/products/additional-frameworks
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+All security and compliance frameworks Vanta supports | Vanta
+Platform
+Products
+Platform
+Compliance
+Get compliant quickly and painlessly with automation.
+Continuous GRC
+Join the modern way to GRC.
+Personnel and Access
+Easily control user access and permissions.
+Risk Management
+Proactively manage risk to drive smarter decisions.
+Third Party Risk Management
+Manage vendor onboarding and security reviews in one place.
+Questionnaire Automation
+Automate security questionnaire responses.
+Trust Center
+Showcase your compliance status and documentation.
+Streamlined audits
+Automate audit prep and evidence collection.
+Customer Commitments
+Centralize, track and act on every customer commitment.
+AI Governance
+Govern AI as fast as you adopt it.
+Vanta AI
+Automate compliance and uncover insights with AI.
+Vanta Platform
+Build and prove trust from a single, unified platform.
+Integrations
+Automatically pull data from 400+ tools.
+Vanta API
+Build custom integrations and workflows.
+NEW RELEASE
+See what's new from
+VantaCon 2026
+Learn more
+PRODUCTS
+Compliance
+Get compliant quickly and painlessly with automation.
+Personnel and Access
+Easily control user access and permissions.
+Risk Management
+Proactively manage risk to drive smarter decisions.
+Third Party Risk Management
+Manage vendor onboarding and security reviews in one place.
+Questionnaire Automation
+Automate security questionnaire responses.
+Trust Center
+Showcase your compliance status and documentation.
+Streamlined audits
+Automate audit prep and evidence collection.
+Customer Commitments
+Centralize, track and act on every customer commitment.
+AI Governance
+Govern AI as fast as you adopt it.
+Vanta AI
+Automate compliance and uncover insights with AI.
+PLATFORM
+See an interactive demo
+Vanta Platform
+Build and prove trust from a single, unified platform.
+Integrations
+Automatically pull data from [integrations_count] tools.
+Vanta API
+Build custom integrations and workflows.
+Solutions
+Size
+Industry
+Frameworks
+Find a partner
+Startups
+Automate compliance so you can keep building.
+Mid-market
+Expand your security and compliance program as you scale.
+Enterprise
+Gain a unified view of your compliance, security, and trust workflows.
+Vanta is very clearly building an agentic platform that allows us to automate a variety of different GRC functions.
+Nick Hardy
+Sr. Director, Platform Security and Compliance
+Healthcare
+Protect sensitive info more easily by automating HIPAA and HITRUST.
+Government
+Proactively monitor emerging threats and automate security workflows.
+Fintech
+Stay ahead of evolving regulations and keep financial data secure with ease.
+Vanta has saved us hundreds of hours and well over six figures in potential lost deals or added headcount.
+Everett Berry
+GTM Engineering
+SOC 2
+ISO 27001
+GDPR
+HIPAA
+HITRUST
+USDP
+NIST AI Risk Management Framework
+ISO 42001
+Custom frameworks
+All frameworks
+Service provider directory
+Discover world-class service providers.
+Auditor directory
+Connect with top compliance auditors.
+AWS
+Continuous compliance for teams building with AWS
+Size
+Startups
+Automate compliance so you can keep building.
+Mid-market
+Expand your security and compliance program as you scale.
+Enterprise
+Gain a unified view of your compliance, security, and trust workflows.
+“
+Vanta just worked out of the box. It pulled in the right data and gave us a solid foundation for a secure, audit-ready program.”
+Industry
+Healthcare
+Protect sensitive info more easily by automating HIPAA and HITRUST.
+Government
+Proactively monitor emerging threats and automate security workflows.
+Fintech
+Stay ahead of evolving regulations and keep financial data secure with ease.
+How Ramp keeps its global financial operations platform compliant with Vanta
+Frameworks
+SOC 2
+ISO 27001
+GDPR
+HIPAA
+HITRUST
+USDP
+NIST AI Risk Management Framework
+ISO 42001
+Custom frameworks
+All frameworks
+Find a partner
+Service provider directory
+Discover world-class service providers.
+Auditor directory
+Connect with top compliance auditors.
+AWS
+Continuous compliance for teams building with AWS
+Partners
+Partner program overview
+Set yourself apart with Vanta.
+Service providers
+Build, scale, and grow your business.
+Auditors
+Elevate your clients' experiences.
+Partner program overview
+Set yourself apart with Vanta.
+Service providers
+Build, scale, and grow your business.
+Auditors
+Elevate your clients' experiences.
+We don’t partner with anyone else. We’ve gone all in on Vanta.
+Steve Spence
+CEO
+Resources
+Customers
+Company
+Compliance resources
+All resources
+Customer stories
+Hear from leaders who trust Vanta
+Help center
+Find the help you need to get started with Vanta.
+Vanta Academy
+Deepen your security knowledge and learn new skills.
+Vanta Community
+Connect with fellow Vanta users and security experts.
+Instructor-led training
+Live, interactive training to help you master the product and progress quickly.
+About
+Learn more about Vanta.
+Security
+Understand Vanta's security and compliance strategy.
+Press
+See the latest in Vanta news and press releases.
+Careers
+Join our team!
+SOC 2
+Learn everything you need to know about SOC 2.
+Trust
+Get the guide to all things trust.
+HIPAA
+Get the guide for HIPAA compliance.
+TPRM
+Implement and optimize your TPRM program.
+GRC
+Implement a GRC program with ease.
+ISO 27001
+Get the guide to ISO 27001 certification.
+ISO 42001
+Get your resource for ISO 42001 certification.
+GDPR
+Get the guide to GDPR compliance.
+CMMC
+Hear from leaders who trust Vanta
+Cyber essentials
+Get the guide to Cyber Essentials certification.
+HITRUST
+Get the guide to HITRUST certification.
+FedRAMP
+Get the guide to FedRAMP compliance.
+All resources
+Find all your security and compliance content here.
+Blog
+Explore security trends and thought leadership.
+Guides and reports
+Find ebooks, checklists, whitepapers, and more.
+Events
+Watch on-demand webinars on trending security topics.
+Videos
+Watch videos on security trends and expert insights
+Product updates
+See what's new across the Vanta platform.
+Register for the event ->
+NEW RELEASE
+See what's new from VantaCon 2026
+Learn more
+Customers
+Customer stories
+Hear from leaders who trust Vanta
+Help center
+Find the help you need to get started with Vanta.
+Vanta Academy
+Deepen your security knowledge and learn new skills.
+Community
+Connect with fellow Vanta users and security experts.
+Instructor-led training
+Live, interactive training to help you master the product and progress quickly.
+Product updates
+Learn what's new on the Vanta Platform.
+Company
+About
+Learn more about Vanta.
+Security
+Understand Vanta's security and compliance strategy.
+Press
+See the latest in Vanta news and press releases.
+Careers
+Join our team!
+Compliance resources
+SOC 2
+Learn everything you need to know about SOC 2.
+Trust
+Get the guide to all things trust.
+HIPAA
+Get the guide for HIPAA compliance.
+TPRM
+Implement and optimize your TPRM program.
+CMMC
+Learn everything to need to know about CMMC.
+GRC
+Implement a GRC program with ease.
+ISO 27001
+Get the guide to ISO 27001 certification.
+ISO 42001
+Get your resource for ISO 42001 certification.
+GDPR
+Get the guide to GDPR compliance.
+Cyber essentials
+Get the guide to Cyber Essentials certification.
+HITRUST
+Get the guide to HITRUST certification.
+FedRAMP
+Get the guide to FedRAMP compliance.
+All resources
+All resources
+Find all your security and compliance content here.
+Blog
+Explore security trends and thought leadership.
+Guides and reports
+Find ebooks, checklists, whitepapers, and more.
+Events
+Watch webinars and videos on trending security topics.
+Product updates
+See what's new across the Vanta platform.
+Plans
+Log in
+Log in
+Get a demo
+Get a demo
+Multiple frameworks without multiplying the work
+Automate evidence, reuse controls, and track progress all in one place. Vanta makes achieving new frameworks fast, easy, and worth it.
+Request a demo
+[frameworks_count] frameworks
+Manage your program today and easily expand to new frameworks over time. Backed by [integrations_count] integrations, [tests_count] tests, and expert-built workflows, Vanta gets you audit-ready fast and keeps you secure continuously.
+Frameworks
+Security
+Privacy
+AI
+Government
+Financial
+Other
+Reset all filters
+Thank you! Your submission has been received!
+Oops! Something went wrong while submitting the form.
+Security
+SOC 2
+Prove to customers that you meet the industry standard for managing and protecting customer data.
+Learn more
+Security
+ISO 27001
+Meet global expectations with an auditable security program for managing information risk—especially for customers outside the US.
+Learn more
+Privacy
+GDPR
+Protect EU personal data and comply with GDPR, including support for the EU–US Data Privacy Framework.
+Learn more
+Privacy
+HIPAA
+Secure protected health information (PHI) to meet U.S. regulatory requirements for healthcare providers and vendors.
+Learn more
+Privacy
+US Data Privacy
+Centralize compliance with 19+ state privacy laws and stay ready as new regulations emerge across the U.S.
+Learn more
+AI
+ISO 42001
+Establish an AI management system that emphasizes ethical use, transparency, and continuous improvement.
+Learn more
+Security
+PCI DSS
+Secure cardholder data with framework support for Service Providers and Merchants. Built for businesses that process payments.
+Learn more
+Security
+NIST CSF 2.0
+Strengthen governance and reduce cybersecurity risk using this voluntary framework.
+Learn more
+Security
+HITRUST CSF
+Safeguard health data with support for HITRUST e1, i1, and r2, aligned with HIPAA and other standards.
+Learn more
+Government
+FedRAMP
+Prove your cloud service is secure enough for U.S. federal agencies by aligning with FedRAMP’s control requirements.
+Learn more
+Government
+FedRAMP 20x
+Pursue FedRAMP Low and Moderate authorization through the new automated vision for FedRAMP.
+Learn more
+Government
+CMMC 2.0
+Protect sensitive federal information with required controls for U.S. Department of Defense contractors and subs.
+Learn more
+Financial
+DORA
+Build resilience to ICT disruptions with this EU regulation for financial services and third-party tech providers.
+Learn more
+Privacy
+ISO 27701
+Expand your ISO 27001 program to include privacy controls and align with global regulations like GDPR.
+Learn more
+Other
+Cyber Essentials
+Meet UK cybersecurity standards to protect your systems against common online threats and vulnerabilities.
+Learn more
+Government
+NIST 800-53
+‍NIST 800-53 is a catalog of security and privacy controls for all U.S. federal information systems except those related to national security.
+Learn more
+Government
+NIST 800-171
+Protect controlled unclassified information (CUI) when working with the U.S. government or its contractors.
+Learn more
+AI
+EU AI Act
+Align with the EU’s risk-based oversight for AI systems from minimal risk to high-risk use cases.
+Learn more
+Security
+NIS 2
+Apply essential cybersecurity protections to digital infrastructure and critical services across the EU.
+Learn more
+AI
+NIST AI RMF
+Mitigate risks in AI systems using NIST’s framework for responsible development, use, and evaluation of AI technologies.
+Learn more
+Security
+ISO 27017
+Secure cloud services and environments with cloud-specific controls that extend ISO 27001.
+Learn more
+Privacy
+ISO 27018
+Protect personal data in public cloud environments with privacy controls that extend ISO 27001.
+Learn more
+Other
+ISO 22301
+Build operational resilience and ensure continuity with a structured, auditable BCMS.
+Learn more
+Security
+AWS FTR
+Pass AWS’s Foundational Technical Review to unlock partner benefits like ISV Accelerate and Competency programs.
+Learn more
+Security
+MVSP
+Satisfy baseline security expectations quickly with this lightweight checklist for B2B SaaS and outsourcing vendors.
+Learn more
+Financial
+OFDSS
+Adopt cloud-first security best practices tailored to the needs of modern fintech and open finance companies.
+Learn more
+Other
+CIS v8.1
+Implement top-ranked safeguards to block common attacks—mapped to major security and regulatory frameworks.
+Learn more
+Security
+CPS 234
+Comply with APRA’s rules for securing sensitive data across Australia’s financial and insurance sectors.
+Learn more
+Financial
+CPS 230
+Prove operational resilience to APRA with continuous monitoring of critical operations, tolerances, and material service providers.
+Learn more
+Government
+CJIS
+Handle criminal justice data securely with FBI-mandated controls for public safety agencies and their vendors.
+Learn more
+Financial
+23 NYCRR 500
+Meet New York’s cybersecurity rules for financial institutions—covering risk, incident response, and access control.
+Learn more
+Security
+TISAX
+Prove compliance with the automotive industry’s information security standards, required by major OEMs in Europe.
+Learn more
+Privacy
+Microsoft SSPA
+Meet Microsoft’s compliance requirements for vendors handling personal or confidential Microsoft data.
+Learn more
+Other
+ISO 9001
+Demonstrate your commitment to quality and continuous improvement with this global standard for quality management.
+Learn more
+Other
+Essential Eight
+Harden your IT systems with Australia’s ACSC-mandated controls that raise the technical cost for cyber attackers.
+Learn more
+Financial
+CRI Profile
+Help financial service companies manage cyber risk by aligning to any of the four tiers in the Cyber Risk Institute Profile.
+Learn more
+Other
+SOX ITGC
+Establish IT general controls that support secure, reliable financial reporting for public companies.
+Learn more
+Security
+BSI C5
+Meet German cloud security requirements and prove your security posture to customers across the DACH region.
+Learn more
+Financial
+Agentic Trust Controls
+Stay aligned with APRA’s CPS 230 through a continuously monitored program for operational risk, business continuity, and third-party oversight.
+Learn more
+Other
+Custom Frameworks
+Build and manage custom frameworks using Vanta templates or import your own to match internal or customer requirements.
+Learn more
+Are we missing a framework?
+Request a framework
+Learn more about Vanta and trust management
+SOC 2 Compliance Checklist
+Achieving SOC 2 compliance proves to your customers that you prioritize protecting their data. In fact, this proof of compliance helps your company to raise capital, sell to larger customers, and rise above the competition.
+Read more
+SOC 2 Compliance Checklist
+SOC 2 Compliance Checklist
+The ISO 27001 Compliance Checklist
+ISO 27001 is the global gold standard for ensuring the security of information and its supporting assets. Obtaining ISO 27001 certification can help an organization prove its security practices to potential customers anywhere in the world.
+Read more
+The ISO 27001 Compliance Checklist
+The ISO 27001 Compliance Checklist
+The Audit Ready Checklist
+Get ready for your next audit with tips from Vanta’s team of GRC experts.
+Read more
+The Audit Ready Checklist
+The Audit Ready Checklist
+Get compliant and build trust—fast
+Request a demo
+Product
+Automated Compliance
+Continuous GRC
+Third Party Risk Management
+Streamlined Audits
+Questionnaire Automation
+Risk Management
+Trust Center
+Personnel and Access
+Customer Commitments
+AI Governance
+Vanta AI
+Frameworks
+SOC 2
+ISO 27001
+GDPR
+HIPAA
+HITRUST
+USDP
+NIST AI RMF
+ISO 42001
+CMMC
+CJIS
+NIS2
+DORA
+CPS 234
+EU AI Act
+Essential Eight
+Cyber Essentials
+FedRAMP
+CRI
+Custom frameworks
+Additional frameworks
+Platform
+Vanta integrations
+Vanta AI ✨
+Vanta API
+What's New
+Solutions
+Startup
+Mid-market
+Enterprise
+Customers
+Customer stories
+Release notes
+Become a partner
+Partner program overview
+Service providers
+Auditors
+Find a partner
+Service provider directory
+Auditor directory
+Integrations
+AWS
+Resources
+All resources
+SOC 2 collection
+ISO 27001 collection
+ISO 42001 collection
+GRC collection
+TPRM collection
+Trust collection
+HITRUST collection
+Cyber Essentials collection
+CMMC collection
+HIPAA collection
+GDPR collection
+FedRAMP collection
+Help center
+Vanta Academy
+Vanta Community
+Vanta for developers
+Articles
+SOC 2 compliance
+SOC 2 checklist
+ISO 27001 certification
+ISO 27001 documentation
+HIPAA checklist
+GDPR checklist
+Company
+About
+Careers
+HIRING
+Press
+Security
+System status
+Support status
+Trust center
+Legal Center
+Terms
+Privacy
+Do Not Sell or Share My Personal Information
+Modern Slavery Act Statement
+© 2026 Vanta. All rights reserved
+Request a demo to get started

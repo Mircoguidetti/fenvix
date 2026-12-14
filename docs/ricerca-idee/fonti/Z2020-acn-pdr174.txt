@@ -1,0 +1,167 @@
+URL: https://www.acn.gov.it/portale/web/guest/-/uni/pdr-174-2025-pubblicata-la-nuova-prassi-di-riferimento-a-supporto-dei-soggetti-nis-certificati-iso-27001
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+UNI/PdR 174:2025 – Pubblicata la nuova prassi di riferimento a supporto dei soggetti NIS certificati ISO 27001 - ACN
+UNI/PdR 174:2025 &#8211; Pubblicata la nuova prassi di riferimento a supporto dei soggetti NIS certificati ISO 27001
+seguici_su
+Agenzia:
+Linkedin: apre una nuova finestra
+Youtube: apre una nuova finestra
+seguici_su
+CSIRT Italia:
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+RSS: apre una nuova finestra
+Lingue disponibili:
+ITA
+ITA
+: italiano
+ENG
+: english
+Apri menu principale
+Agenzia per la
+cybersicurezza nazionale
+Segnala un incidente informatico
+apri_ricerca
+Menu
+Agenzia
+Agenzia
+L'ACN è l'Autorità nazionale per la cybersicurezza istituita con il D.L. 14 giugno 2021, n. 82, a tutela degli interessi nazionali nel cyberspazio.
+Chi siamo
+Organizzazione
+Strategia
+Attività
+Relazione annuale
+Comunicazione
+Avvisi
+Coordinamento interministeriale
+Relazioni Internazionali e Affari Europei
+Eventi
+PNRR
+NIS
+NIS
+Dal 16 ottobre 2024 è in vigore la nuova normativa Network and Information Security (NIS). ACN è l’Autorità competente NIS e punto di contatto unico.
+Scopri NIS
+La normativa
+Ambito
+Registrazione
+Obblighi
+Modalità e specifiche di base
+Aggiornamento delle informazioni
+Categorizzazione
+Notizie ed eventi
+Domande frequenti
+Cloud
+Cloud
+L’Agenzia per la cybersicurezza nazionale regola le modalità e i termini di qualificazione delle infrastrutture e dei servizi cloud per la Pubblica Amministrazione.
+Scopri Cloud
+Regolamento Cloud per la PA
+Catalogo delle Infrastrutture digitali e dei Servizi cloud
+Qualificazione e adeguamento
+Documentazione utile
+Domande frequenti
+CSIRT Italia
+CSIRT Italia
+Il Team dell'Agenzia per la risposta agli incidenti cyber
+Scopri CSIRT Italia
+Chi siamo
+Alert e Bollettini
+Pubblicazioni
+La settimana cibernetica
+Operational Summary
+Divulgazione coordinata delle vulnerabilità
+Feed Pubblico MISP
+Domande frequenti
+Glossario
+NCC Italia
+NCC Italia
+L’Agenzia è Centro nazionale di coordinamento per l’Italia (NCC) ai sensi del D.L. 14 giugno 2021, n. 82 e del Regolamento (UE) 2021/887.
+Scopri NCC Italia
+Chi siamo
+Opportunità di finanziamento
+Community
+Notizie ed eventi
+Contatti
+Domande frequenti
+Certificazione
+Certificazione
+L’Agenzia valuta prodotti ICT (Information and Communication Technology) nell’ambito del perimetro nazionale di sicurezza cibernetica attraverso il CVCN. Inoltre, ai sensi del Cybersecurity Act (Regolamento (UE) 2019/881), rilascia certificati di cybersicurezza tramite l’OCSI, e vigila, in qualità di NCCA, i certificati di cybersicurezza e le dichiarazioni UE di conformità emessi sul territorio nazionale.
+Scopri Certificazione
+Centro di Valutazione e Certificazione Nazionale
+Certificazione e vigilanza
+NCCA
+OCSI
+Glossario
+E-Academy
+Lavora con noi
+Segnala un incidente informatico
+Seguici su Agenzia
+linkedin: apre una nuova finestra
+youtube: apre una nuova finestra
+Seguici su CSIRT Italia
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+Home
+Comunicazione
+UNI/PdR 174:2025 – Pubblicata la nuova prassi di riferimento a supporto dei soggetti NIS certificati ISO 27001
+UNI/PdR 174:2025 – Pubblicata la nuova prassi di riferimento a supporto dei soggetti NIS certificati ISO 27001
+Dalla ISO/IEC 27001 al NIST CSF. Un supporto operativo che definisce i requisiti per un sistema di gestione per la cybersicurezza e la sicurezza delle informazioni armonizzati tra i due modelli
+Condividi
+Facebook
+Twitter
+LinkedIn
+Whatsapp
+Data
+15 maggio 2025
+Argomenti
+Normativa NIS
+NIS
+Cybersicurezza
+In data 30 aprile 2025 è stata pubblicata la Prassi di Riferimento UNI/PdR 174:2025, sviluppata con il supporto di ACN, che definisce un sistema di gestione per la cybersicurezza e la sicurezza delle informazioni armonizzato sia alla norma UNI CEI EN ISO/IEC 27001 che al NIST Cybersecurity Framework (CSF) 2.0.
+In particolare, la prassi costituisce un ponte metodologico che consente ai soggetti già certificati ISO/IEC 27001 di estendere il proprio sistema di gestione ai controlli e alle misure richieste dal NIST CSF. Da quest’ultimo sono stati ripresi e integrati una serie di elementi cardine per caratterizzare il Framework Nazionale per la Cybersecurity e la Data Protection in accordo al quale sono state sviluppate le “misure di sicurezza di base”, ossia le specifiche di base per gli obblighi di cui agli articoli 23 e 24 del decreto NIS, contenuti nella Determinazione ACN n.
+164179 del 14 aprile 2025
+.
+UNI/PdR 174:2025 “Sistema di gestione per la cybersicurezza e la sicurezza delle informazioni armonizzato alla norma UNI CEI EN ISO/IEC 27001 e al Framework NIST CSF 2.0 – Requisiti” è disponibile sul
+catalogo UNI
+Il documento è scaricabile liberamente previa registrazione al
+sito UNI
+.
+Informazioni su
+Agenzia per la
+cybersicurezza nazionale
+Contatti
+info@acn.gov.it
+Denunce, segnalazioni o esposti devono essere inviati alle competenti Forze di Polizia e/o Autorità amministrative e
+non all’indirizzo e-mail dell’Agenzia
+.
+Per interviste, inviti ad eventi o manifestazioni
+comunicazione@acn.gov.it
+Link utili
+Centro di Valutazione e Certificazione Nazionale
+: apre una nuova finestra
+Linee guida ACN
+Referente per la cybersicurezza
+Patrocinio
+Lavora con noi
+Domande frequenti
+Trasparenza
+Amministrazione trasparente
+Atti di notifica
+Piattaforma Whistleblowing
+: apre una nuova finestra
+Seguici su
+Agenzia
+linkedin: apre una nuova finestra
+youtube: apre una nuova finestra
+CSIRT Italia
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+RSS: apre una nuova finestra
+Altre informazioni
+Note legali
+Privacy policy
+Dichiarazione di accessibilità
+: apre una nuova finestra
+Social media policy
+Nascosta

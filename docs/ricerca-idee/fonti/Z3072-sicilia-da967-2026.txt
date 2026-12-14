@@ -1,0 +1,461 @@
+URL: https://www.regione.sicilia.it/system/files/2026-08/Allegato%20al%20D.A.%20n.967%20del%2030%20luglio%202026.pdf
+Scaricata: 2026-12-14 14:01 UTC
+HTTP: 200 application/pdf 
+---
+                                                                                          ALLEGATO B
+
+                                 NOTE PER LA COMPILAZIONE
+I dati da inserire sono riferiti alla situazione in essere della struttura alla data del 31/12/2025.
+Si precisa che devono essere considerate esclusivamente le prestazioni, gli spazi, il personale e le
+apparecchiature effettivamente utilizzati per l’erogazione di servizi per conto del Servizio Sanitario
+Nazionale (SSN).
+
+MEDICINA FISICA E RIABILITAZIONE
+
+       Categoria                                 Parametro                             Punteggio
+                      N. apparecchiature elettromedicali dedicate all’assistenza
+                      sanitaria presenti in struttura con anni di funzionamento ≤ 7
+    Strumentazione                                                                          0,015
+                      N.B. Considerare i soli macchinari con valore ≥ €1.000 e <
+                      €2.500
+                      N. apparecchiature elettromedicali dedicate all’assistenza
+                      sanitaria presenti in struttura con anni di funzionamento ≤ 7
+    Strumentazione                                                                           0,03
+                      N.B. Considerare i soli macchinari con valore ≥ €2.500 e <
+                      €20.000
+                      N. apparecchiature elettromedicali dedicate all’assistenza
+                      sanitaria presenti in struttura con anni di funzionamento ≤ 7
+    Strumentazione                                                                           0,05
+                      N.B. Considerare i soli macchinari con valore ≥ €20.000 e <
+                      €50.000
+                      N. apparecchiature elettromedicali dedicate all’assistenza
+    Strumentazione    sanitaria presenti in struttura con anni di funzionamento ≤ 7           0,1
+                      N.B. Considerare i soli macchinari con valore ≥ €50.000
+                      N. apparecchiature elettromedicali dedicate all’assistenza
+                      sanitaria presenti in struttura con anni di funzionamento > 7
+    Strumentazione                                                                           0,01
+                      N.B. Considerare i soli macchinari con valore ≥ €1.000 e <
+                      €2.500
+                      N. apparecchiature elettromedicali dedicate all’assistenza
+                      sanitaria presenti in struttura con anni di funzionamento > 7
+    Strumentazione                                                                           0,02
+                      N.B. Considerare i soli macchinari con valore ≥ €2.500 e <
+                      €20.000
+                      N. apparecchiature elettromedicali dedicate all’assistenza
+                      sanitaria presenti in struttura con anni di funzionamento > 7
+    Strumentazione                                                                           0,04
+                      N.B. Considerare i soli macchinari con valore ≥ €20.000 e <
+                      €50.000
+                                                                                          ALLEGATO B
+
+   Categoria                                 Parametro                                  Punteggio
+
+
+                 N. apparecchiature elettromedicali dedicate all’assistenza
+Strumentazione   sanitaria presenti in struttura con anni di funzionamento > 7               0,07
+                 N.B. Considerare i soli macchinari con valore ≥ €50.00
+
+
+                 Erogazione di prestazioni di Elettromiografia nella struttura
+Altro            -SI (1)                                                                     0,15
+                 -No (0)
+                 Numero di prestazioni inerenti ai PR1, PR3, PR4 e PR7
+                 superiore o uguale al 25% del totale delle prestazioni (PR1,
+                 PR3, PR4, PR5 mono-distrettuale, PR5 poli-distrettuale, PR6
+Altro            mono-distrettuale, PR6 poli-distrettuale, PR7, PR8 – patologie           0,00015
+                 internistiche/cardiologiche, PR8 – patologie
+                 internistiche/respiratorie, PR8 – patologie internistiche/vescicali,
+                 PR9).”
+                 Numero di prestazioni inerenti ai PR1, PR3, PR4 e PR7
+                 compreso tra il 15% e il 25% del totale delle prestazioni (PR1,
+                 PR3, PR4, PR5 mono-distrettuale, PR5 poli-distrettuale, PR6
+Altro            mono-distrettuale, PR6 poli-distrettuale, PR7, PR8 – patologie           0,00010
+                 internistiche/cardiologiche, PR8 – patologie
+                 internistiche/respiratorie, PR8 – patologie internistiche/vescicali,
+                 PR9).
+                 Numero di prestazioni (PR1, PR3, PR4 e PR7) compreso tra il
+                 5% e il 15% del totale delle prestazioni (PR1, PR3, PR4, PR5
+                 mono-distrettuale, PR5 poli-distrettuale, PR6 mono-distrettuale,
+Altro            PR6 poli-distrettuale, PR7, PR8 – patologie                              0,00005
+                 internistiche/cardiologiche, PR8 – patologie
+                 internistiche/respiratorie, PR8 – patologie internistiche/vescicali,
+                 PR9).
+                 Congruità operativa:
+                 N. prestazioni / N. ore presenza dei fisioterapisti e
+Altro            massofisioterapisti inscritti all’Albo ESE (TSRM-PSTRP)                     0,15
+                 -SI (1)
+                 -No (0)
+                 Dimensione degli spazi di ambulatorio/attività sanitaria dedicati
+Struttura        alla branca oggetto di accreditamento (mq), esclusi eventuali mq           0,002
+                 dedicati alla piscina
+                 Dimensione degli spazi dedicati all’accoglienza (mq) N.B. Nel
+Struttura        caso di strutture multi-branca, il totale dovrà essere diviso per il       0,001
+                 numero di branche accreditate
+                                                                                         ALLEGATO B
+
+   Categoria                                  Parametro                                Punteggio
+                 Piscina riabilitativa presente nella struttura
+Struttura        -SI (1)                                                                     0,2
+                 -No (0)
+                 Numero complessivo di box e/o palestre dedicati all’attività della
+Struttura        branca. Ai fini del calcolo, ogni 5 mq di superficie di palestra          0,003
+                 equivale a un box
+                 Personale dipendente – Fisioterapista
+Personale        Ore settimanali complessive del personale fisioterapista                   0,02
+                 dipendente dedicate alla struttura
+                 Personale libero professionista – Fisioterapista
+Personale        Ore settimanali complessive del personale fisioterapista libero            0,01
+                 professionista dedicate alla struttura
+                 Personale – Medico fisiatra
+Personale                                                                                    0,3
+                 Ore settimanali di presenza del medico fisiatra presso la struttura
+                 Personale dipendente – Altro personale amministrativo
+                 Ore settimanali complessive dell’altro personale dipendente
+Personale                                                                                   0,01
+                 amministrativo dedicato alla struttura, con esclusione dei
+                 professionisti già valorizzati nei criteri precedenti
+                 Personale libero professionista
+                 Ore settimanali complessive del personale libero professionista
+Personale                                                                                  0,005
+                 dedicato alla struttura, con esclusione dei professionisti già
+                 valorizzati nei criteri precedenti
+                 Applicazione ultimo rinnovo contrattuale
+Personale        -SI (1)                                                                    0,05
+                 -No (0)
+Ore Apertura     N. ore di apertura settimanali della struttura                            0,003
+                 Apertura tutti i sabati per almeno 4 ore
+Ore Apertura     -SI (1)                                                                     0,1
+                 -No (0)
+                 Disponibilità certificazione ISO 9001:2015 da almeno cinque
+                 anni
+Certificazione                                                                              0,15
+                 -SI (1)
+                 -No (0)
+                                                                                           ALLEGATO B
+
+LABORATORIO DI ANALISI
+
+      Categoria                               Parametro                                  Punteggio
+                  Dimensione degli spazi (mq dei laboratori e degli spazi dedicati
+   Struttura      all’accoglienza). N.B. Nel caso di strutture multi-branca, il totale        0,01
+                  dovrà essere diviso per il numero di branche accreditate.
+   Struttura      N. punti di accesso                                                          0,2
+                  Apertura tutti i sabati per almeno 4 ore
+   Ore Apertura   -SI (1)                                                                      0,1
+                  -No (0)
+                  N. ore di attività ambulatoriali settimanali (Somma delle ore di
+   Ore Apertura                                                                              0,002
+                  attività di ciascun punto di accesso)
+                  N. settori accreditati:
+                  1) Chimica clinica e tossicologia; 2) Ematologia;
+   Altro                                                                                      0,13
+                  3) Microbiologia e sieroimmunologia;
+                  4) Citoistopatologia; 5) Virologia; 6) Genetica medica.
+                  Prestazioni erogate (Flusso M)
+                  Da 200.000 a 400.000 prestazioni
+   Altro                                                                                       0,1
+                  -SI (1)
+                  -No (0)
+                  Prestazioni erogate (Flusso M)
+                  oltre 400.000
+   Altro                                                                                       0,2
+                  -SI (1)
+                  -No (0)
+                  Applicazione ultimo rinnovo contrattuale
+   Personale      -SI (1)                                                                     0,03
+                  -No (0)
+   Personale      Ore settimanali di personale dipendente dedicato alla struttura            0,008
+                  Ore settimanali di personale libero professionale dedicato alla
+   Personale                                                                                 0,004
+                  struttura
+
+                  N. referti trasmessi a FSE rispetto alle prestazioni erogate > 30%
+   Fascicolo      (percentuale della struttura moltiplicata per l’eventuale fattore           0,13
+                  correttivo definito da Sogei)
+                  Disponibilità a formare almeno il 50% del personale nell’ambito
+                  delle iniziative regionali di formazione
+   Fascicolo                                                                                  0,05
+                  -SI (1)
+                  -No (0)
+                                                                                 ALLEGATO B
+
+   Categoria                               Parametro                           Punteggio
+                 Certificazione ISO 9001:2015
+                 Disponibilità certificazione ISO 9001:2015 da almeno cinque
+Certificazione   anni                                                               0,15
+                 -SI (1)
+                 -No (0)
+                                                                                            ALLEGATO B
+
+MEDICINA NUCLEARE
+
+     Categoria                                 Parametro                                  Punteggio
+                   Dimensione degli spazi di ambulatorio/attività sanitaria dedicati
+  Struttura                                                                                   0,001
+                   alla branca oggetto di accreditamento (mq)
+                   Dimensione degli spazi dedicati all’accoglienza (mq) N.B Nel
+  Struttura        caso di strutture multi-branca, il totale dovrà essere diviso per il       0,001
+                   numero di branche accreditate
+                   Applicazione ultimo rinnovo contrattuale
+  Personale        -SI (1)                                                                     0,05
+                   -No (0)
+  Personale        Ore settimanali di personale dipendente dedicato alla struttura            0,002
+                   Ore settimanali di personale libero professionale dedicato alla
+  Personale                                                                                   0,001
+                   struttura
+                   N. referti trasmessi a FSE rispetto alle prestazioni erogate > 30%
+  Fascicolo        (percentuale della struttura moltiplicata per l’eventuale fattore           0,09
+                   correttivo definito da Sogei)
+                   Disponibilità a formare almeno il 50% del personale nell’ambito
+                   delle iniziative regionali di formazione
+  Fascicolo                                                                                    0,05
+                   -SI (1)
+                   -No (0)
+                   Disponibilità certificazione ISO 9001:2015 da almeno cinque
+                   anni
+  Certificazione                                                                               0,05
+                   -SI (1)
+                   -No (0)
+                   Tomografia a emissione di positroni (PET) non digitale
+  Strumentazione                                                                               0,35
+                   N. macchinari con anni di funzionamento ≤ 7
+                   Tomografia a emissione di positroni (PET) non digitale
+  Strumentazione                                                                               0,25
+                   N. macchinari con anni di funzionamento > 7
+                   Tomografia a emissione di positroni (PET) digitale
+  Strumentazione                                                                                0,5
+                   N. macchinari con anni di funzionamento ≤ 7
+                   Tomografia a emissione di positroni (PET) digitale
+  Strumentazione                                                                                0,4
+                   N. macchinari con anni di funzionamento >7
+                   Gamma camera tecnologia ibrida (Scintigrafia)
+  Strumentazione                                                                               0,35
+                   N. macchinari con anni di funzionamento ≤ 7
+                   Gamma camera tecnologia ibrida (Scintigrafia)
+  Strumentazione                                                                               0,25
+                   N. macchinari con anni di funzionamento > 7
+  Ore Apertura     N. ore di apertura settimanali della struttura                             0,002
+                                                            ALLEGATO B
+
+  Categoria                                Parametro      Punteggio
+               Apertura tutti i sabati per almeno 4 ore
+Ore Apertura   -SI (1)                                          0,1
+               -No (0)
+                                                                                            ALLEGATO B
+
+RADIOLOGIA
+
+     Categoria                                 Parametro                                  Punteggio
+                   Dimensione degli spazi di ambulatorio/attività sanitaria dedicati
+  Struttura                                                                                   0,001
+                   alla branca oggetto di accreditamento (mq)
+                   Dimensione degli spazi dedicati all’accoglienza (mq) N.B. Nel
+  Struttura        caso di strutture multi-branca, il totale dovrà essere diviso per il       0,001
+                   numero di branche accreditate
+                   Applicazione ultimo rinnovo contrattuale
+  Personale        -SI (1)                                                                     0,05
+                   -No (0)
+  Personale        Ore settimanali di personale dipendente dedicato alla struttura            0,001
+                   Ore settimanali di personale libero professionale dedicato alla
+  Personale                                                                                   0,001
+                   struttura
+                   N. referti trasmessi a FSE rispetto alle prestazioni erogate > 30%
+  Fascicolo        (percentuale della struttura moltiplicata per l’eventuale fattore           0,09
+                   correttivo definito da Sogei)
+                   Disponibilità a formare almeno il 50% del personale nell’ambito
+                   delle iniziative regionali di formazione
+  Fascicolo                                                                                    0,05
+                   -SI (1)
+                   -No (0)
+                   Numero di “telecomandati” digitali diretti con anni di
+  Strumentazione                                                                                0,1
+                   funzionamento ≤ 7
+                   Numero di “telecomandati” digitali diretti con anni di
+  Strumentazione                                                                               0,05
+                   funzionamento> 7
+                   Numero di ecografi con anni di funzionamento ≤ 7 esclusi i
+  Strumentazione                                                                               0,07
+                   portatili
+  Strumentazione   N. di cone beam presenti nella struttura                                    0,07
+                   Tomografia Assiale Computerizzata (TAC)
+  Strumentazione                                                                                0,3
+                   N. macchinari 64 strati con anni di funzionamento ≤ 7
+                   Tomografia Assiale Computerizzata (TAC)
+  Strumentazione                                                                               0,15
+                   N. macchinari 64 strati con anni di funzionamento > 7
+                   Tomografia Assiale Computerizzata (TAC)
+  Strumentazione                                                                                0,4
+                   N. macchinari > 64 strati con anni di funzionamento ≤ 7
+                   Tomografia Assiale Computerizzata (TAC)
+  Strumentazione                                                                                0,3
+                   N. macchinari > 64 strati con anni di funzionamento > 7
+                   Risonanza Magnetica Nucleare (RMN)
+  Strumentazione                                                                                0,3
+                   N. macchinari 1,5 Tesla con anni di funzionamento ≤ 7
+                                                                                   ALLEGATO B
+
+   Categoria                                 Parametro                           Punteggio
+                 Risonanza Magnetica Nucleare (RMN)
+Strumentazione                                                                         0,2
+                 N. macchinari 1,5 Tesla con anni di funzionamento > 7
+                 Risonanza Magnetica Nucleare (RMN)
+Strumentazione                                                                         0,2
+                 N. macchinari < 1,5 Tesla con anni di funzionamento ≤ 7
+                 Risonanza Magnetica Nucleare (RMN)
+Strumentazione                                                                        0,15
+                 N. macchinari < 1,5 Tesla con anni di funzionamento > 7
+                 Risonanza Magnetica Nucleare (RMN)
+Strumentazione                                                                         0,4
+                 N. macchinari 3 Tesla con anni di funzionamento ≤ 7
+                 Risonanza Magnetica Nucleare (RMN)
+Strumentazione                                                                         0,3
+                 N. macchinari 3 Tesla con anni di funzionamento > 7
+                 Numero di mammografi con tomosintesi presenti nella struttura
+Strumentazione   che non dispone di certificazione come Centro SPOKE, con              0,2
+                 contestuale alimentazione del flusso Screening
+                 Numero di mammografi con tomosintesi presenti nella struttura
+Strumentazione   in possesso della certificazione come Centro Spoke, con               0,3
+                 contestuale alimentazione del flusso Screening
+                 Disponibilità certificazione ISO 9001:2015 da almeno cinque
+                 anni
+Certificazione                                                                        0,05
+                 -SI (1)
+                 -No (0)
+Ore Apertura     N. ore di apertura settimanali della struttura                      0,001
+                 Apertura tutti i sabati per almeno 4 ore
+Ore Apertura     -SI (1)                                                               0,1
+                 -No (0)
+                                                                                            ALLEGATO B
+
+ODONTOSTOMATOLOGIA
+
+     Categoria                                 Parametro                                  Punteggio
+                   Dimensione degli spazi di ambulatorio/attività sanitaria dedicati
+  Struttura                                                                                   0,004
+                   alla branca oggetto di accreditamento (mq)
+                   Dimensione degli spazi dedicati all’accoglienza (mq) N.B. Nel
+  Struttura        caso di strutture multi-branca, il totale dovrà essere diviso per il       0,002
+                   numero di branche accreditate
+                   Applicazione ultimo rinnovo contrattuale
+  Personale        -SI (1)                                                                     0,05
+                   -No (0)
+  Personale        Ore settimanali di personale dipendente dedicato alla struttura            0,007
+                   Ore settimanali di personale libero professionale dedicato alla
+  Personale                                                                                   0,003
+                   struttura
+                   Disponibilità a formare almeno il 50% del personale nell’ambito
+                   delle iniziative regionali di formazione
+  Fascicolo                                                                                    0,02
+                   -SI (1)
+                   -No (0)
+                   N. referti trasmessi a FSE rispetto alle prestazioni erogate > 30%
+  Fascicolo        (percentuale della struttura moltiplicata per l’eventuale fattore           0,09
+                   correttivo definito da Sogei)
+                   Certificazione ISO 9001:2015
+                   Disponibilità certificazione ISO 9001:2015 da almeno cinque
+  Certificazione   anni-                                                                       0,05
+                   -SI (1)
+                   -No (0)
+                   Numero di apparecchiature elettromedicali dedicate all’assistenza
+  Strumentazione   sanitaria presenti nella struttura (compresa l’autoclave) con anni          0,03
+                   di funzionamento ≤ 7 e valore ≥ €2.500 e < €20.000
+                   Numero di apparecchiature elettromedicali dedicate all’assistenza
+  Strumentazione   sanitaria presenti nella struttura con anni di funzionamento ≤ 7 e          0,06
+                   valore ≥ €20.000
+                   Numero di apparecchiature elettromedicali dedicate all’assistenza
+  Strumentazione   sanitaria presenti nella struttura con anni di funzionamento > 7 e          0,02
+                   valore ≥ €2.500 e < €20.000
+                   Numero di apparecchiature elettromedicali dedicate all’assistenza
+  Strumentazione   sanitaria presenti nella struttura con anni di funzionamento > 7 e          0,04
+                   valore ≥ €20.000
+  Strumentazione   Riuniti: N. macchinari con anni di funzionamento > 7                        0,04
+  Strumentazione   Riuniti: N. macchinari con anni di funzionamento ≤ 7                        0,07
+
+  Ore Apertura     N. ore di apertura settimanali della struttura                             0,002
+                                                            ALLEGATO B
+
+  Categoria                                Parametro      Punteggio
+               Apertura tutti i sabati per almeno 4 ore
+Ore Apertura   -SI (1)                                          0,1
+               -No (0)
+                                                                                           ALLEGATO B
+
+BRANCHE A VISITA
+
+      Categoria                                  Criterio                                Punteggio
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento ≤ 7 e        0,02
+                    valore ≥ €1.000 e < €2.500
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento ≤ 7 e        0,03
+                    valore ≥ €2.500 e < €20.000
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento ≤ 7 e        0,06
+                    valore ≥ €20.000 e < €50.000
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento ≤ 7 e        0,12
+                    valore ≥ €50.000 e < €75.000
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento ≤ 7 e         0,2
+                    valore ≥ €75.000 e < €100.000
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento ≤ 7 e        0,25
+                    valore ≥ €100.000
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento > 7 e        0,01
+                    valore ≥ €1.000 e < €2.500
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento > 7 e        0,02
+                    valore ≥ €2.500 e < €20.000
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento > 7 e        0,04
+                    valore ≥ €20.000 e < €50.000
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento > 7 e        0,08
+                    valore ≥ €50.000 e < €75.000
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento > 7 e        0,16
+                    valore ≥ €75.000 e < €100.000
+                    Numero di apparecchiature elettromedicali dedicate all’assistenza
+   Strumentazione   sanitaria presenti nella struttura con anni di funzionamento > 7 e         0,2
+                    valore ≥ €100.000
+                    Dimensione degli spazi di ambulatorio/attività sanitaria dedicati
+   Struttura                                                                                 0,003
+                    alla branca oggetto di accreditamento (mq)
+                                                                                          ALLEGATO B
+
+   Categoria                                   Criterio                                 Punteggio
+                 Dimensione degli spazi dedicati all’accoglienza (mq) N.B. Nel
+Struttura        caso di strutture multi-branca, il totale dovrà essere diviso per il       0,002
+                 numero di branche accreditate
+                 Presenza della Sala Operatorio per attività ambulatoriali svolte
+                 per conto dell’SSN
+Struttura                                                                                    0,24
+                 -SI (1)
+                 -No (0)
+Personale        Ore settimanali di personale dipendente dedicato alla struttura            0,003
+                 Ore settimanali di personale medico dipendente dedicato alla
+Personale                                                                                   0,006
+                 struttura
+                 Ore settimanali di personale libero professionale dedicato alla
+Personale                                                                                   0,002
+                 struttura
+                 Applicazione ultimo rinnovo contrattuale
+Personale        -SI (1)                                                                     0,05
+                 -No (0)
+                 Apertura tutti i sabati per almeno 4 ore
+Ore Apertura     -SI (1)                                                                      0,1
+                 -No (0)
+                 N. referti trasmessi a FSE rispetto prestazioni erogate > 30%
+Fascicolo        (percentuale della struttura moltiplicata per l’eventuale fattore           0,09
+                 correttivo definito da Sogei)
+                 Disponibilità a formare almeno 50% del personale
+Fascicolo        -SI (1)                                                                     0,02
+                 -No (0)
+                 Certificazione ISO 9001:2015 – disponibilità da almeno cinque
+                 anni
+Certificazione                                                                               0,05
+                 -SI (1)
+                 -No (0)
+Ore Apertura     N. ore di apertura settimanali della struttura                             0,003
+

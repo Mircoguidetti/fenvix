@@ -1,0 +1,255 @@
+URL: https://www.teamsystem.com/magazine/novita-digitali/rentri-fir-digitale-obbligatorio-15-settembre-2026-sanzioni/
+Scaricata: 2026-12-14 14:01 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+RENTRI: FIR digitale obbligatorio dal 15 settembre 2026 | TeamSystem
+Sei in:
+TeamSystem Magazine
+Tutti i siti
+Cerca
+Sei in:
+TeamSystem Magazine
+Tutti i siti
+Aziende
+Commercialisti
+Partita IVA
+Amministratori di condominio
+Associazioni
+Engineering e Construction
+Horeca
+Legal
+Pubblica Amministrazione
+Retail
+Sport
+CRM
+Cybersecurity
+Ecommerce
+Email Marketing
+Fatturazione
+Financial Solutions
+HR
+Trust Services
+TeamSystem Corporate
+TeamSystem Store
+Gestione studio
+Gestione impresa e P.IVA
+Fatturazione e normativa
+Altro
+Guide
+Glossario
+Contattaci
+Construction
+CRM
+E-commerce
+Fintech
+Horeca
+Identità digitale
+Industry 4.0
+Industry 5.0
+Legal
+Novità digitali
+Risorse umane
+Settore agroalimentare
+Sport e Wellness
+Terzo settore
+Categorie
+Gestione studio
+Gestione impresa e P.IVA
+Fatturazione e normativa
+Altro
+Construction
+CRM
+E-commerce
+Fintech
+Horeca
+Identità digitale
+Industry 4.0
+Industry 5.0
+Legal
+Novità digitali
+Risorse umane
+Settore agroalimentare
+Sport e Wellness
+Terzo settore
+Guide
+Glossario
+Il software per la gestione digitale dei rifiuti aziendali
+Scopri TeamSystem Waste
+Magazine
+Novità digitali
+Rentri: due novità in arrivo a settembre
+Rentri: due novità in arrivo a settembre
+Autore:
+Redazione TeamSystem
+-
+Ultimo aggiornamento: 28.08.2026
+Tempo di lettura: 2'
+Aziende
+La digitalizzazione della gestione dell’impatto ambientale delle attività aziendali sta per entrare nella sua fase decisiva, sia a livello nazionale che a livello comunitario.
+A livello nazionale, il
+RENTRI
+(
+Registro Elettronico Nazionale per la Tracciabilità dei Rifiuti
+), introdotto dal Ministero dell’Ambiente e della Sicurezza Energetica (MASE), rappresenta il pilastro di questo nuovo sistema e, in particolare, della nuova
+tracciabilità dei rifiuti
+.
+Dopo un periodo transitorio concesso dal legislatore (tramite le disposizioni introdotte dal Decreto Milleproroghe), il prossimo
+15 settembre
+segna la vera linea spartiacque per migliaia di imprese e operatori del settore.
+Due sono le
+novità
+fondamentali che entreranno a pieno regime:
+l’entrata in vigore del
+FIR digitale
+;
+la conseguente entrata a regime del nuovo
+regime sanzionatorio
+.
+Il Formulario di identificazione del rifiuto (FIR) diventa digitale (in seguito alla proroga dello scorso mese di febbraio)
+Fino al prossimo 15 settembre sarà possibile continuare a utilizzare in via alternativa il modello cartaceo del Formulario di identificazione del rifiuto (FIR).
+Con la fine della fase transitoria, il
+FIR digitale (xFIR)
+e la sua gestione informatica diventeranno l’unica modalità ordinaria e obbligatoria per le categorie dei soggetti tenuti all’iscrizione.
+La
+prima importante conseguenza
+sarà l’
+addio al cartaceo vidimato:
+la gestione dei formulari si trasferirà sull’infrastruttura digitale del
+RENTRI
+e sui software gestionali.
+I dati di carico, trasporto e scarico del rifiuto saranno trasmessi contestualmente all’
+infrastruttura digitale pubblica (ministeriale)
+, riducendo drasticamente il margine di errore o di compilazione posticipata. E questo ovviamente determinerà la possibilità di
+aggiornamento in tempo reale dei dati
+.
+La validazione dei formulari avverrà tramite
+firme elettroniche
+e
+procedure digitali integrate
+, azzerando i tempi di archiviazione fisica delle copie di formulario.
+Da settembre in vigore il nuovo sistema sanzionatorio
+La seconda grande novità riguarda l’applicazione delle
+sanzioni
+amministrative pecuniarie previste dall’aggiornamento del
+Testo Unico Ambientale (D.Lgs. 152/2006)
+per il mancato o inesatto rispetto delle regole di tracciabilità digitale.
+Sospese durante la prima fase di sperimentazione per consentire l’adeguamento dei sistemi informatici aziendali,
+dal 15 settembre scatteranno ufficialmente tutte le nuove regole sulle sanzioni
+nei seguenti casi:
+l’ omessa o tardiva iscrizione al Rentri
+comporta sanzioni diverse a seconda che l’obbligo riguardi:
+rifiuti non pericolosi
+, per i quali sono previste sanzioni da 500 a 2.000 euro;
+rifiuti pericolosi
+, per i quali sono previste sanzioni da 1000 a 3.000 euro.
+l’ omessa o errata trasmissione dei dati richiesti, rilevanti ai fini della tracciabilità
+comporta le seguenti sanzioni:
+da 500 a 2.000 euro nel caso di
+rifiuti non pericolosi
+;
+da 1.000 a 3.000 euro nel caso di
+rifiuti pericolosi
+.
+l’omessa o incompleta tenuta del registro di carico e scarico
+comporta sanzioni molto pesanti, anche in questo caso distinguibili a seconda dell’oggetto dell’obbligo:
+per i
+rifiuti non pericolosi
+da 2.000 a 10.000 euro con sanzione accessoria la sospensione dalla carica rivestita se la violazione assume particolare gravità; questa sanzione pecuniaria è ridotta da 1.040 a 6.200 euro per le imprese con meno di 15 dipendenti;
+per i
+rifiuti pericolosi
+da 10.000 a 30.000 euro con sanzione accessoria la sospensione dalla carica rivestita se la violazione assume particolare gravità; questa sanzione pecuniaria è ridotta da 2.070 a 12.400 euro per le imprese con meno di 15 dipendenti.
+l’omessa o irregolare tenuta del FIR
+comporta sanzioni da 1.600 a 10.000 euro nel caso di rifiuti non pericolosi e da 1.600 a 10.000 euro nel caso dei rifiuti pericolosi. Attenzione: in questo secondo caso a seconda della gravità della violazione commessa può scattare anche il
+reato
+e quindi la pena della reclusione fino a 2 anni.
+Scopri TeamSystem Enterprise Waste
+Aziende
+TeamSystem Waste
+Il software per la gestione digitale dei rifiuti aziendali
+Scopri TeamSystem Waste
+Articoli correlati
+Gestione impresa e P.IVA
+Cos’è il forecast aziendale e come prevedere domanda, vendite e produzione
+Scopri come costruire un forecast aziendale partendo da dati affidabili e centralizzati. Ecco gli strumenti indispensabili per previsioni accurate e affidabili.
+02.12.2026
+|
+Redazione TeamSystem
+Gestione impresa e P.IVA
+Come gestire la tariffazione puntuale dei rifiuti con la digitalizzazione
+L’implementazione della tariffazione puntuale dei rifiuti richiede un adeguato supporto tecnologico. Ecco come i gestori possono superare le complessità tecniche.
+30.11.2026
+|
+Redazione TeamSystem
+Gestione impresa e P.IVA
+Cos’è un ERP composable e perché conviene all’azienda
+Scopri i vantaggi di un ERP composable per la tua azienda: costi ridotti e maggiore flessibilità per integrare nuove tecnologie. Ecco come implementarne uno.
+23.11.2026
+|
+Redazione TeamSystem
+Fintech, Novità digitali
+L’analisi dei flussi di cassa potenziata con l’AI
+Come usare l’AI nell’analisi dei flussi di cassa: automazione, scenari di liquidità e indicatori per migliorare pianificazione e solvibilità aziendale.
+23.11.2026
+|
+Redazione TeamSystem
+Gestione impresa e P.IVA
+Cos’è il Data Fabric: l’importanza di unificare i dati aziendali
+Cos’è il Data Fabric e come funziona? Scopri come integra dati aziendali distribuiti, ridurre i silos informativi e supportare decisioni data-driven.
+20.11.2026
+|
+Redazione TeamSystem
+Gestione impresa e P.IVA
+Rentri 2026: 3 consigli utili per le aziende
+RENTRI: tre consigli per integrare ERP e FIR digitale, prepararsi al DPP e usare i dati ambientali per migliorare efficienza e competitività.
+19.11.2026
+|
+Redazione TeamSystem
+Gestione impresa e P.IVA
+Dalla tracciabilità del rifiuto a quella del prodotto: le novità in arrivo per le aziende
+Dal RENTRI alla tracciabilità di prodotto: FIR digitale, CBAM, PPWR, EUDR e nuove regole UE trasformano la gestione dei dati ambientali in azienda.
+17.11.2026
+|
+Redazione TeamSystem
+Gestione impresa e P.IVA
+Perché si parla di “nuovo bilancio” in arrivo per le micro e piccole imprese?
+Nuovo principio OIC per micro e piccole imprese: cosa prevede la bozza, quali semplificazioni introduce e chi potrà applicarla.
+13.11.2026
+|
+Redazione TeamSystem
+PRODOTTI
+Software ERP
+TeamSystem Studio AI
+Fatture In Cloud
+Soluzioni per Commercialisti
+Software Cloud
+Gestione contabile fiscale
+Software Paghe
+Gestionali Gratis
+Software Professionisti Gratis
+Finanza Agevolata
+GRUPPO
+Il Gruppo
+Contatti
+Le sedi
+Referenze
+Dicono di noi
+Compliance
+Investors
+Careers
+Formazione
+LINK UTILI
+Assistenza Clienti
+Login Applicativi TeamSystem
+Terms & conditions
+Privacy Policy
+Cookie Policy
+Dichiarazione di Accessibilità
+Mappa del sito
+Link
+TeamPortal
+GDPR
+DPA
+FAQ
+TeamSystem S.p.A. società con socio unico soggetta all’attività di direzione e coordinamento di TeamSystem Holdco S.p.A. - Cap. Soc. € 24.000.000 I.v. - C.C.I.A.A. delle Marche - P.I. 01035310414
+Sede Legale e Amministrativa: Via Sandro Pertini, 88 - 61122 Pesaro (PU) - Tutti i diritti riservati
+Websolute

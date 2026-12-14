@@ -1,0 +1,413 @@
+URL: https://miolegale.it/calcolo/tabelle-milano/
+Scaricata: 2026-12-14 14:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Calcolo Tabelle di Milano 2024: risarcimento danno biologico
+Salta al contenuto
+Cerca in tutto MioLegale
+Professionisti
+Calcolatori
+Utilità legali
+Banca dati
+Consulenza legale
+Avvocato AI
+Accedi o registrati gratis con
+Email
+Google
+Microsoft
+LinkedIn
+Facebook
+Scopri MioLegale Premium →
+Codici italiani
+Testi unici
+Leggi e decreti
+Massime giurisprudenziali
+Sentenze complete
+Guide di diritto
+Notizie giuridiche
+Brocardi
+Premium
+Accedi o registrati gratis con
+Email
+Google
+Microsoft
+LinkedIn
+Facebook
+Scopri MioLegale Premium →
+Banca dati
+Codici italiani
+Testi unici
+Leggi e decreti
+Massime giurisprudenziali
+Sentenze complete
+Guide di diritto
+Notizie giuridiche
+Brocardi
+Per materia
+Civile e procedura civile
+Penale e procedura penale
+Lavoro e previdenza
+Amministrativo ed enti locali
+Fisco e tributi
+Famiglia e successioni
+Ordinamento forense
+Commerciale e fallimentare
+Ordine pubblico e sanità
+Codice della strada
+Consumatori
+Diritti fondamentali
+Assicurazioni e RC
+Urbanistica ed edilizia
+Banca e mercati finanziari
+Condominio e locazioni
+Europa e affari esteri
+Ambiente
+Affari costituzionali
+Diritto e nuove tecnologie
+Professionisti
+Premium
+Home
+Calcolatori
+Calcolo Tabelle di Milano 2024
+Risarcimento del danno non patrimoniale con le tabelle milanesi
+A cura di
+Calcolatori MioLegale
+Aggiornato il
+27 novembre 2026
+Danno biologico
+Stampa
+Invia per email
+Condividi su WhatsApp (si apre in una nuova scheda)
+Condividi su Telegram (si apre in una nuova scheda)
+Condividi su LinkedIn (si apre in una nuova scheda)
+Condividi su X (si apre in una nuova scheda)
+Condividi su Facebook (si apre in una nuova scheda)
+Copia link
+Calcolo gratuito del
+risarcimento del danno biologico
+e del danno non patrimoniale da lesione dell’integrità psico-fisica secondo le
+Tabelle del Tribunale di Milano
+, edizione 2024 e precedenti 2021 e 2018.
+Invalidità permanente per punti ed età del danneggiato, con danno biologico, sofferenza soggettiva e personalizzazione massima, e invalidità temporanea assoluta e parziale.
+Lesione da sinistro stradale o da responsabilità sanitaria?
+Si applicano le tabelle di legge: il
+calcolo del danno biologico
+le mette a confronto con le Tabelle di Milano.
+Valori del punto e criteri di liquidazione sono nelle
+tabelle del Tribunale di Milano
+; per la morte di un familiare c’è il
+calcolo del danno da perdita parentale
+.
+Calcolo Tabelle di Milano 2024
+Calcola il risarcimento del danno con le Tabelle di Milano
+Invalidità permanente
+Edizione delle Tabelle di Milano
+2024 – in vigore
+2021
+2018
+Il giudice applica le tabelle in vigore al momento della decisione: di regola l’edizione 2024.
+Età del danneggiato alla data del sinistro
+Anni compiuti, da 0 a 100.
+Punti di invalidità permanente
+Percentuale accertata dal medico legale, da 1 a 100.
+Invalidità temporanea (facoltativa)
+Valore di un giorno di inabilità assoluta €
+Valore standard; personalizzabile fino a € 172,50.
+Giorni di inabilità assoluta
+Inabilità %
+Giorni di inabilità parziale
+Inabilità %
+Giorni di inabilità parziale
+Inabilità %
+Giorni di inabilità parziale
+Inabilità %
+Calcola il risarcimento
+Hai liquidato il danno?
+Il
+calcolo di interessi e rivalutazione
+devaluta alla data del fatto l’importo liquidato in moneta attuale e calcola gli interessi compensativi sulle somme via via rivalutate, fino al pagamento.
+Come si calcola il risarcimento del danno biologico con le Tabelle di Milano
+Le
+Tabelle di Milano
+, elaborate dall’Osservatorio sulla Giustizia civile del Tribunale di Milano, liquidano in modo unitario il danno non patrimoniale da lesione permanente dell’integrità psico-fisica, comprensivo del danno biologico (oggi definito danno dinamico-relazionale) e della sofferenza soggettiva interiore, il c.d. danno morale. Il risarcimento dipende da due soli dati medico-legali e anagrafici: i
+punti di invalidità permanente
+e l’
+età del danneggiato alla data del sinistro
+.
+Danno permanente = valore del punto × punti di invalidità × demoltiplicatore per età
+Il valore del punto cresce più che proporzionalmente con la gravità dei postumi, perché a lesioni più gravi corrisponde un pregiudizio esistenziale più che proporzionale. Il demoltiplicatore riduce invece il risarcimento con l’avanzare dell’età, in ragione della minore aspettativa di vita residua: vale 1,000 a un anno e diminuisce di 0,005 per ogni anno in più, fino a 0,505 a cento anni.
+Il punto di danno non patrimoniale è la somma di due componenti, esposte separatamente dalle edizioni 2021 e 2024:
+il
+punto di danno biologico/dinamico-relazionale
+(colonna A);
+l’
+incremento per la sofferenza soggettiva interiore
+media presumibile (colonna B), pari al 25% fino a 9 punti, crescente di un punto percentuale per ogni punto da 10 a 34 (dal 26% al 50%) e fisso al 50% da 34 punti in su.
+I valori del punto per ogni grado di invalidità e per ogni età sono riportati nella pagina delle
+Tabelle del Tribunale di Milano 2024
+; quelli dell’edizione 2024 sono i valori del 2021 rivalutati secondo gli indici Istat fino al 31 dicembre 2023 (+16,2268%).
+Esempio
+Un danneggiato di 35 anni riporta postumi permanenti del 20%. Con le Tabelle di Milano 2024 il punto di danno non patrimoniale vale € 5.181,26 (€ 3.809,75 di danno biologico più € 1.371,51 di sofferenza soggettiva, +36%) e il demoltiplicatore per 35 anni è 0,830. Il risarcimento è € 5.181,26 × 20 × 0,830 =
+€ 86.008,92
+, di cui € 63.241,85 a titolo di danno biologico e € 22.767,07 a titolo di sofferenza soggettiva. Con la personalizzazione massima del 39% si arriva a € 119.552,40. Se il danneggiato ha avuto anche 30 giorni di inabilità temporanea assoluta e 40 giorni al 50%, si aggiungono 30 × € 115 + 40 × € 115 × 50% = € 5.750,00, per un totale di € 91.758,92.
+La personalizzazione del danno
+Accanto ai valori medi, la tabella indica per ogni grado di invalidità una
+percentuale massima di aumento
+: il 50% fino a 9 punti, decrescente di un punto per ogni punto da 10 a 33, il 25% da 34 punti in su. L’aumento consente di adeguare la liquidazione alle peculiarità del caso concreto, sia negli aspetti dinamico-relazionali (si pensi al musicista che perde la funzionalità di un dito) sia in quelli di sofferenza (un dolore cronico particolarmente intenso, modalità del fatto lesivo di speciale penosità).
+La personalizzazione non è automatica. Le conseguenze ordinarie della lesione, comuni a chiunque riporti la medesima invalidità, sono già comprese nel valore medio: l’aumento richiede l’allegazione e la prova, anche presuntiva, di circostanze specifiche ed eccezionali, che il giudice deve indicare in motivazione. Il calcolatore espone perciò sia il valore medio sia il limite massimo della liquidazione.
+Il danno da invalidità temporanea
+Per ogni giorno di inabilità temporanea assoluta le Tabelle di Milano 2024 indicano un valore standard di
+€ 115,00
+(€ 84,00 di danno dinamico-relazionale e € 31,00 di sofferenza soggettiva), aumentabile fino al 50%, cioè fino a € 172,50, in presenza di peculiarità allegate e provate. I giorni di inabilità parziale si liquidano in proporzione alla percentuale di inabilità: 20 giorni al 50% valgono quanto 10 giorni di inabilità assoluta. Nell’edizione 2021 il valore standard era di € 99,00 (fino a € 148,50), nell’edizione 2018 di € 98,00 (fino a € 147,00).
+Quale edizione delle Tabelle di Milano applicare
+Il danno non patrimoniale è un debito di valore: il giudice lo liquida con le tabelle in vigore al momento della decisione, non con quelle vigenti alla data del sinistro, e una tabella aggiornata durante il giudizio, anche in appello, va applicata subito. Oggi si applica quindi l’
+edizione 2024
+, approvata dall’Osservatorio il 4 giugno 2024. Le edizioni 2021 e 2018 restano utili per verificare sentenze, transazioni e conteggi del passato. Sulla somma liquidata spettano inoltre, dalla data del fatto, la rivalutazione monetaria e gli interessi compensativi, che si possono determinare con il
+calcolo degli interessi sul capitale rivalutato
+.
+Tabelle di Milano e Tabella Unica Nazionale dopo la sentenza n. 8630/2026
+Per i danni da circolazione dei veicoli e da responsabilità sanitaria il legislatore ha fissato tabelle proprie: per le lesioni di lieve entità, da 1 a 9 punti, la tabella delle micropermanenti dell’art. 139 del Codice delle assicurazioni private; per le lesioni da 10 a 100 punti la
+Tabella Unica Nazionale
+dell’art. 138, adottata con il D.P.R. 13 gennaio 2025, n. 12 e applicabile ai sinistri dal 5 marzo 2025.
+Con la sentenza n. 8630 del 7 aprile 2026, pronunciata su rinvio pregiudiziale del Tribunale di Milano, la Terza Sezione civile della Corte di cassazione ha stabilito che la Tabella Unica Nazionale trova applicazione generalizzata in via indiretta, quale parametro della valutazione equitativa ex artt. 1226 e 2056 c.c., anche per i sinistri anteriori al 5 marzo 2025 e per quelli estranei alla circolazione stradale e alla responsabilità sanitaria. Il giudice può discostarsene, anche applicando una tabella di elaborazione giurisprudenziale come quella milanese, solo con una motivazione che dia puntualmente conto di circostanze del tutto peculiari.
+Le Tabelle di Milano, che per oltre un decennio sono state il parametro di riferimento nazionale per la liquidazione equitativa (Cass. n. 12408/2011), conservano dunque un ruolo residuale ma non trascurabile: per i giudizi in cui il giudice ritenga motivatamente di farvi ricorso, per la verifica di liquidazioni e transazioni già concluse e per il confronto con la Tabella Unica Nazionale, che si può svolgere con il
+calcolo delle lesioni macropermanenti
+.
+Domande frequenti
+Come si calcola il danno biologico con le Tabelle di Milano?
+Si moltiplica il valore del punto previsto per il grado di invalidità per il numero dei punti e per il demoltiplicatore dell’età del danneggiato alla data del sinistro. Con le tabelle 2024, 20 punti a 35 anni danno € 5.181,26 × 20 × 0,830 = € 86.008,92, comprensivi della sofferenza soggettiva.
+Quanto vale un punto di invalidità con le Tabelle di Milano 2024?
+Il punto di danno non patrimoniale vale € 1.741,60 per un’invalidità dell’1%, € 3.291,62 per il 10%, € 5.181,26 per il 20%, € 11.102,70 per il 50% e € 14.368,20 per il 100%. Il valore va poi moltiplicato per i punti e ridotto in base all’età.
+Le Tabelle di Milano comprendono il danno morale?
+Sì. Il punto comprende il danno biologico/dinamico-relazionale e un incremento per la sofferenza soggettiva interiore media presumibile, dal 25% al 50% del danno biologico secondo la gravità della lesione. Le edizioni 2021 e 2024 indicano separatamente le due componenti, che il calcolatore espone nel risultato.
+Quanto vale un giorno di invalidità temporanea?
+Con le tabelle 2024, € 115,00 per un giorno di inabilità assoluta, personalizzabile fino a € 172,50. Per l’inabilità parziale si applica la percentuale: un giorno al 50% vale € 57,50.
+Quale edizione delle tabelle si applica a un sinistro di qualche anno fa?
+Di regola quella in vigore al momento della liquidazione, cioè oggi l’edizione 2024, anche se il sinistro è anteriore. Le edizioni 2021 e 2018 servono per ricostruire liquidazioni già effettuate.
+Le Tabelle di Milano si applicano ancora dopo la Tabella Unica Nazionale?
+Per i sinistri stradali e per la responsabilità sanitaria valgono le tabelle di legge: micropermanenti fino a 9 punti, Tabella Unica Nazionale da 10 punti. Dopo la sentenza della Cassazione n. 8630/2026 la Tabella Unica Nazionale è il parametro di riferimento anche negli altri casi e le Tabelle di Milano si applicano solo con adeguata motivazione.
+Il risultato del calcolatore è vincolante?
+No. Il calcolo applica i valori medi della tabella e indica il limite della personalizzazione, ma la liquidazione dipende dalla prova del danno e dalla valutazione del giudice. Non comprende il danno patrimoniale, le spese mediche, la rivalutazione e gli interessi.
+Bonus per gli avvocati · fino al 31 gennaio 2027
+Su MioLegale non paghi per farti trovare: sei tu a ricevere un bonus!
+Iscrizione gratuita per i professionisti
+, nessuna provvigione e, a chi
+verifica il profilo entro il 31 gennaio 2027
+:
+450 crediti e 6 mesi di livello 2 in omaggio pari a un valore di € 25,00
+per fruire di
+calcolatori senza limiti con PDF ed Excel dei prospetti, nessuna pubblicità, Avvocato AI nella versione estesa e il posto «In evidenza» nell’elenco della tua città
+. Nessun abbonamento, nessun rinnovo automatico.
+Per gli avvocati: una vetrina sobria e il contatto diretto con lo studio, senza aste di incarichi né intermediari, nel rispetto degli artt. 17 e 35 del Codice deontologico forense.
+Iscriviti gratis alla directory degli avvocati →
+Risorse correlate al risarcimento del danno con le Tabelle di Milano
+Tabelle del Tribunale di Milano 2024
+Criteri orientativi per la liquidazione del danno non patrimoniale 2024
+PDF
+(si apre in una nuova scheda)
+Calcolo del risarcimento delle lesioni macropermanenti
+Calcolo del risarcimento delle lesioni micropermanenti
+Calcolo del danno biologico: raffronto tra art. 139, Tabella Unica Nazionale, Milano e Roma
+Calcolo del danno con le Tabelle di Roma
+Calcolo del danno da perdita del rapporto parentale
+Calcolo di interessi e rivalutazione monetaria
+4,8
+su 5 · 1.457 voti
+Il tuo voto
+1 stella su 5
+2 stelle su 5
+3 stelle su 5
+4 stelle su 5
+5 stelle su 5
+Invia il voto
+Tag
+Danno non patrimoniale
+Tabelle di Milano
+Danno biologico
+Danno morale
+Calcolatori e utilità
+Tabelle di Milano
+Utilità
+Lesioni macropermanenti
+Calcolo
+Danno biologico: raffronto
+Calcolo
+Danno da perdita parentale
+Calcolo
+Tabelle di Roma
+Utilità
+Lesioni micropermanenti
+Calcolo
+Danno biologico Roma
+Calcolo
+Lesioni micropermanenti
+Utilità
+Risarcimento micropermanenti
+Utilità
+Indennizzo danno INAIL
+Utilità
+Tabella menomazioni INAIL
+Utilità
+Equo indennizzo
+Calcolo
+Tutti i calcolatori
+Tutte le utilità
+MioLegale.it
+– © 2006–2026 MioLegale® è un marchio registrato dell’Avv. Gianluca Lanciano. Contenuti informativi, non costituiscono consulenza legale.
+Fonte: https://miolegale.it/calcolo/tabelle-milano/
+Newsletter giuridica
+Novità normative e giurisprudenziali nella tua email
+Massime, norme e notizie scelte dalla redazione. Gratis.
+Indirizzo email
+Iscriviti
+L’email sarà utilizzata esclusivamente per l’invio della newsletter giuridica.
+Seguici
+Le novità ogni giorno sui social, su Telegram e su WhatsApp.
+MioLegale su LinkedIn (si apre in una nuova scheda)
+MioLegale su Facebook (si apre in una nuova scheda)
+MioLegale su X (si apre in una nuova scheda)
+MioLegale su Instagram (si apre in una nuova scheda)
+MioLegale su YouTube (si apre in una nuova scheda)
+MioLegale su Telegram (si apre in una nuova scheda)
+MioLegale su WhatsApp (si apre in una nuova scheda)
+Feed RSS di MioLegale (si apre in una nuova scheda)
+Attiva le notifiche
+Le hai bloccate per questo sito: per riaverle, consenti le notifiche di miolegale.it nelle impostazioni del browser.
+MioLegale Premium
+Calcoli senza limiti, nessuna pubblicità e Avvocato AI in versione estesa.
+Scopri Premium
+Banca dati giuridica, calcolatori, consulenza legale e assistente AI.
+Un progetto dell’
+Avv. Gianluca Lanciano
+Richiedi una consulenza legale
+Tutti i servizi legali dello studio
+Dove siamo: sedi e contatti
+Banca dati
+Codici italiani
+Testi unici
+Leggi e decreti
+Massime giurisprudenziali
+Sentenze complete
+Guide di diritto
+Notizie giuridiche
+Brocardi
+Strumenti
+Calcolo termini processuali
+Calcolo parcella avvocato
+Calcolo piano di ammortamento
+Calcolo patteggiamento
+Calcolo interessi legali
+Tabella contributo unificato
+Tutti i calcolatori
+Tutte le utilità
+Materie
+Civile e procedura civile
+Penale e procedura penale
+Lavoro e previdenza
+Amministrativo ed enti locali
+Fisco e tributi
+Famiglia e successioni
+Ordinamento forense
+Commerciale e fallimentare
+© 2006–2026 MioLegale
+®
+è un marchio registrato dell’
+Avv. Gianluca Lanciano
+. Contenuti informativi, non costituiscono consulenza legale.
+Consenso cookie
+Note legali e privacy
+Collabora
+Home
+Calcolatori
+Utilità
+Banca dati
+AI
+Consulenza
+App MioLegale
+Calcolatori e Codici sul tuo smartphone. Gratis.
+Installa
+×
+Installa l’app MioLegale
+Tocca il pulsante
+Condividi
+in basso nella barra di Safari.
+Scorri e scegli
+Aggiungi alla schermata Home
+.
+Conferma con
+Aggiungi
+: l’icona di MioLegale comparirà tra le tue app.
+Nel menu
+File
+di Safari scegli
+Aggiungi al Dock
+.
+Conferma con
+Aggiungi
+.
+Apri il menu del browser (i tre puntini
+⋮
+).
+Scegli
+Installa app
+oppure
+Aggiungi a schermata Home
+.
+Questo browser non installa le app dai siti. Apri miolegale.it con
+Chrome
+,
+Edge
+o, su iPhone, con
+Safari
+.
+Installa l’app MioLegale
+×
+Tocca l’icona
+≡
+a sinistra dell’indirizzo, nella barra in basso.
+Scegli
+Condividi
+.
+Tocca
+Aggiungi alla schermata Home
+. Se non c’è, in fondo all’elenco tocca
+Modifica azioni
+e aggiungila.
+Lascia attivo
+Apri come app web
+e tocca
+Aggiungi
+.
+Tocca i
+tre puntini
+accanto alla barra dell’indirizzo.
+Scegli
+Condividi
+.
+Scorri e tocca
+Aggiungi alla schermata Home
+.
+Lascia attivo
+Apri come app web
+e tocca
+Aggiungi
+.
+Tocca
+Condividi
+nella barra del browser.
+Scorri e tocca
+Aggiungi alla schermata Home
+.
+Lascia attivo
+Apri come app web
+e tocca
+Aggiungi
+.
+Da qui l’app non si può installare. Apri
+miolegale.it
+in
+Safari
+e tocca di nuovo «Installa».
+Copia l’indirizzo
+Poi incollalo nella barra di Safari.
+L’icona di MioLegale comparirà tra le tue app.

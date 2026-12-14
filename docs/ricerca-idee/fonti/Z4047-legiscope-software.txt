@@ -1,0 +1,343 @@
+URL: https://www.legiscope.com/blog/software-nis2-conformita.html
+Scaricata: 2026-12-14 14:31 UTC
+HTTP: 200 text/html 
+---
+Miglior software di conformità NIS2 2026 (Italia, ACN): criteri e strumenti
+Vai al contenuto
+Legiscope
+Piattaforma
+Modules
+RoPA
+Your Article 30 register, kept current for you
+Incidents
+Notify or not — decided in minutes, letters drafted
+Processors
+Every Article 28 contract read, clause by clause
+Rights requests
+Requests answered from the register, on deadline
+GDPR audits
+Your true compliance level, and the path to raise it
+Impact assessments
+Risks to people written as paths, not adjectives
+Prenota una demo
+→
+Prezzi
+Fiducia
+Contatti
+Blog
+Menu
+🇬🇧
+🇬🇧
+English
+🇫🇷
+Français
+home
+Piattaforma
+RoPA
+Incidents
+Processors
+Rights requests
+GDPR audits
+Impact assessments
+Prenota una demo
+Prezzi
+Fiducia
+Contatti
+Blog
+Accedi
+Prenota una demo
+🇬🇧
+🇬🇧
+English
+🇫🇷
+Français
+Accedi
+Prenota una demo
+Legiscope
+Italiano
+Miglior software di conformità NIS2 2026 (Italia, ACN): criteri e strumenti
+Software di conformità
+Miglior software di conformità NIS2 2026 (Italia, ACN): criteri e strumenti
+Software di conformità NIS2 per il 2026 in Italia: obblighi del D.lgs. 138/2024, registrazione ACN, gestione del rischio e notifica incidenti, strumenti a confronto.
+Disponibile anche in:
+English
+·
+Français
+·
+Deutsch
+·
+Español
+·
+Português
+·
+Nederlands
+·
+Polski
+·
+Svenska
+·
+Lietuvių
+·
+Dansk
+·
+Eesti
+·
+Suomi
+·
+Latviešu
+·
+Norsk
+Metti in pratica questa guida
+Scopri come Legiscope collega registri privacy, fonti e attività soggette a revisione.
+Prenota una demo personalizzata
+L
+Legiscope
+17 novembre 2026
+9
+min di lettura
+In questo articolo
+Perché la conformità NIS2 richiede un software dedicato?
+Quali criteri di valutazione contano di più?
+Chi è soggetto alla NIS2 in Italia?
+NIS2, DORA e GDPR: come non moltiplicare gli strumenti
+Quanto tempo serve per adeguarsi?
+Domande frequenti
+Quanto costa un software di conformità NIS2 in Italia?
+Chi è l’autorità competente per la NIS2 in Italia?
+Qual è la differenza tra soggetti essenziali e soggetti importanti?
+Conclusione
+Un software di conformità NIS2 automatizza gli obblighi che il
+D.lgs. 4 settembre 2024, n. 138
+(attuazione in Italia della Direttiva (UE) 2022/2555) impone ai soggetti essenziali e importanti: registrazione sulla piattaforma dell’
+ACN – Agenzia per la Cybersicurezza Nazionale
+, adozione delle misure di gestione del rischio (art. 21 della direttiva), notifica degli incidenti significativi secondo lo schema
+24 ore (pre-notifica) / 72 ore (notifica) / 1 mese (relazione finale)
+e la responsabilità diretta degli organi di amministrazione e direttivi. Le sanzioni arrivano fino a
+10 milioni di euro o il 2% del fatturato mondiale annuo
+per i soggetti essenziali e fino a 7 milioni di euro o l’1,4% per i soggetti importanti. Nel 2026 il prezzo di questi strumenti in Italia oscilla tra circa EUR 5.000–40.000/anno per le piattaforme rivolte alle PMI e EUR 50.000–200.000+/anno per le suite GRC enterprise.
+La NIS2 ha ampliato in modo radicale il perimetro della cybersicurezza europea: da poche migliaia di operatori di servizi essenziali della prima direttiva NIS si passa a un ordine di grandezza superiore di soggetti coinvolti, distribuiti su 18 settori. In Italia questo significa che decine di migliaia di imprese medie e grandi — insieme a una parte rilevante della pubblica amministrazione — sono ora tenute a dimostrare un livello di sicurezza documentato e verificabile. L’ACN ha gestito la prima finestra di registrazione dei soggetti tra dicembre 2024 e febbraio 2025, e la conformità non è più un esercizio teorico.
+Gestire tutto questo con fogli di calcolo e documenti sparsi è insostenibile alla scala richiesta. Un software dedicato serve a tre cose: mantenere aggiornato l’inventario degli asset e dei rischi, rispettare le finestre di notifica strettissime, e produrre la documentazione che gli organi di gestione devono approvare e che l’ACN può richiedere. Questa guida spiega quali criteri contano davvero, cosa deve fare uno strumento NIS2 e come capire se la vostra organizzazione rientra nel perimetro.
+Perché la conformità NIS2 richiede un software dedicato?
+Il D.lgs. 138/2024 non impone un singolo adempimento, ma un sistema di obblighi interconnessi che vanno mantenuti nel tempo e dimostrati su richiesta. Quattro categorie in particolare rendono impraticabile la gestione manuale.
+La prima è la
+gestione del rischio
+(art. 21 della direttiva): identificazione degli asset, analisi delle minacce, valutazione e trattamento del rischio, gestione delle vulnerabilità, sicurezza della catena di approvvigionamento ICT, continuità operativa, crittografia, controllo degli accessi e igiene informatica di base. Queste misure devono essere proporzionate ma documentate, e vanno riviste periodicamente.
+La seconda è la
+notifica degli incidenti
+con tempi molto stretti: una pre-notifica entro 24 ore dalla conoscenza dell’incidente significativo, una notifica completa entro 72 ore e una relazione finale entro un mese, il tutto veicolato attraverso la piattaforma dell’ACN. Un ritardo o una notifica incompleta è a sua volta una violazione.
+La terza complessità nasce dalla
+sovrapposizione con il GDPR
+. La maggior parte dei soggetti NIS2 tratta anche dati personali, e un incidente di sicurezza è spesso allo stesso tempo una violazione dei dati personali da notificare al
+Garante
+entro 72 ore ai sensi dell’art. 33 GDPR. Chi gestisce i due regimi in modo separato duplica le valutazioni del rischio e le procedure di notifica. La nostra guida alla
+notifica di violazione dei dati al Garante
+descrive nel dettaglio il flusso parallelo che uno strumento ben progettato riesce a coordinare da un’unica interfaccia.
+La quarta è la
+responsabilità degli organi di gestione
+: la direttiva rende gli amministratori personalmente responsabili dell’approvazione e della supervisione delle misure di sicurezza, con obbligo di formazione specifica. Questo richiede reportistica strutturata e tracciabilità delle decisioni, non presentazioni improvvisate.
+Quali criteri di valutazione contano di più?
+Nel controllo della filiera, la
+demo delle azioni correttive TPRM
+mostra se un rilievo del fornitore rimane visibile fino al retest, inclusi ritardi ed escalation.
+Per le prove raccolte da sistemi esterni, usate la
+scheda di manutenzione dell’automazione delle evidenze
+per verificare responsabilità, fallimenti di sincronizzazione e nuova valutazione.
+Quando confrontate un software NIS2, valutate ogni piattaforma rispetto a questi criteri, che sono anche quelli che separano nella pratica uno strumento maturo da un semplice repository documentale.
+Criterio
+Cosa deve fare lo strumento
+Perché è decisivo
+Gestione del rischio (art. 21)
+Inventario asset, mappatura minacce, scoring del rischio, tracciamento del trattamento e del rischio residuo
+Sostituisce revisioni manuali annuali da centinaia di ore
+Notifica incidenti 24h/72h/1 mese
+Modelli precompilati, scadenzario automatico, invio verso la piattaforma ACN
+Il rispetto della finestra è esso stesso un obbligo sanzionato
+Doppio binario NIS2 + GDPR
+Un unico incidente che alimenta sia la notifica ACN sia quella al Garante
+Evita duplicazioni e notifiche contraddittorie
+Sicurezza della catena di fornitura
+Mappatura dei fornitori ICT critici, valutazione della loro postura, clausole contrattuali
+Art. 21(2)(d): la supply chain è un obbligo esplicito
+Governance e reportistica al board
+Cruscotti per gli organi di gestione, tracciabilità delle approvazioni
+Gli amministratori rispondono personalmente
+Hosting e sovranità del dato
+Infrastruttura nell’Unione europea, garanzie sui trasferimenti
+Coerenza con GDPR e con la logica di sovranità della NIS2
+Aggiornamento normativo
+Adeguamento a linee guida e determinazioni ACN
+La cornice attuativa è ancora in evoluzione
+Un consiglio pratico: diffidate delle piattaforme che presentano la NIS2 come un semplice questionario da compilare una volta. La conformità è uno stato da mantenere, non un modulo da archiviare. Lo stesso principio vale, del resto, per il
+software di conformità GDPR
+: gli strumenti che funzionano sono quelli che trasformano l’adempimento in un processo continuo e verificabile.
+Prima del quaderno di collaudo con casi di errore, la
+matrice dei requisiti verificabili per un software GRC
+collega ciascun requisito a rischio, controllo, prova richiesta e criterio di esportazione.
+Prima dell’acquisto, tradurre i criteri in una
+prova GRC con casi di errore
+. Il quaderno verifica prove non più attuali, interruzioni di raccolta, cambio del titolare ed esportazione, registrando risultato osservato, assistenza necessaria e riserve di accettazione.
+10folds può aiutare con il lavoro preparatorio per l’acquisto di un software: organizzare le proposte dei fornitori rispetto ai vostri requisiti e preparare le domande per una dimostrazione. Usate le stesse evidenze e gli stessi criteri di confronto per ogni offerta prima di decidere.
+Chi è soggetto alla NIS2 in Italia?
+Il D.lgs. 138/2024 distingue tra
+soggetti essenziali
+e
+soggetti importanti
+, con obblighi analoghi ma regimi di vigilanza e sanzionatori differenziati. Il perimetro copre settori ad alta criticità — energia, trasporti, settore bancario, infrastrutture dei mercati finanziari, sanità, acqua potabile e acque reflue, infrastrutture digitali, gestione dei servizi ICT, pubblica amministrazione e spazio — e altri settori critici, tra cui servizi postali, gestione dei rifiuti, prodotti chimici, alimentare, fabbricazione, fornitori di servizi digitali e ricerca.
+La regola generale collega l’inclusione alla dimensione dell’impresa: rientrano di norma le medie e grandi imprese (indicativamente a partire da 50 dipendenti oppure oltre 10 milioni di euro di fatturato), con eccezioni per soggetti considerati critici a prescindere dalla taglia. La verifica dell’ambito di applicazione avviene attraverso la registrazione sulla piattaforma ACN, che è essa stessa il primo adempimento sostanziale: chi è tenuto e non si registra è già inadempiente. Il testo integrale della
+Direttiva (UE) 2022/2555
+è consultabile su EUR-Lex.
+Un errore frequente è pensare che la NIS2 riguardi solo il reparto IT. In realtà tocca la governance societaria, i contratti con i fornitori, la gestione delle risorse umane (formazione, controllo degli accessi) e la funzione privacy. È per questo che uno strumento che dialoga con l’impianto GDPR già in essere riduce sensibilmente il carico. Se state ancora scegliendo la base della vostra compliance, la nostra analisi del
+miglior software GDPR
+è un buon punto di partenza, perché molte piattaforme oggi estendono la stessa logica alla NIS2.
+NIS2, DORA e GDPR: come non moltiplicare gli strumenti
+Molte organizzazioni finanziarie scoprono di essere soggette contemporaneamente alla NIS2 e al DORA. In linea generale, per le entità finanziarie il DORA prevale come lex specialis sugli aspetti di rischio ICT, ma la mappatura degli asset, la gestione degli incidenti e la reportistica agli organi di gestione restano concettualmente sovrapponibili. Chi deve rispettare entrambi i regimi ha interesse a scegliere strumenti che condividano l’inventario e le valutazioni, invece di gestire silos separati: abbiamo dedicato una guida specifica al
+software di conformità DORA
+proprio per questo pubblico.
+Il filo conduttore è sempre lo stesso: un unico repository degli asset, un unico registro degli incidenti alimentato una sola volta, e uscite differenziate verso ACN, Garante o autorità di vigilanza finanziaria a seconda dell’obbligo attivato. Le sanzioni della NIS2 (fino a 10 milioni di euro o al 2% del fatturato mondiale) e quelle del GDPR non si escludono a vicenda: lo stesso incidente può attivarle entrambe.
+Quanto tempo serve per adeguarsi?
+L’adeguamento NIS2 richiede tipicamente tre fasi: la registrazione sulla piattaforma ACN e l’autovalutazione dell’ambito di applicazione; l’analisi delle lacune rispetto alle misure dell’art. 21; l’implementazione delle misure tecniche e organizzative con relativa documentazione. La parte più onerosa non è la tecnologia in sé, ma la produzione e il mantenimento della documentazione dimostrativa. È esattamente qui che un software fa la differenza: automatizzando l’inventario, i modelli di notifica e la reportistica, riduce la fase documentale da settimane a giorni e mantiene il tutto aggiornato senza ricominciare da capo a ogni revisione.
+Domande frequenti
+Quanto costa un software di conformità NIS2 in Italia?
+Nel 2026 le fasce di prezzo sono due. Le piattaforme rivolte a PMI e mid-market costano indicativamente
+EUR 5.000–40.000 all’anno
+, mentre le suite GRC enterprise (ad esempio quelle di grandi vendor internazionali) partono da
+EUR 50.000 e superano i 200.000 euro all’anno
+. Il costo dipende dal numero di asset e sedi, dalla profondità della gestione della supply chain e dal fatto che lo strumento copra o meno anche il GDPR dalla stessa interfaccia. Va aggiunto il costo interno di implementazione, che pesa più della licenza: uno strumento che riduce le ore-uomo di documentazione ha spesso un ritorno superiore a uno più economico ma solo documentale.
+Chi è l’autorità competente per la NIS2 in Italia?
+L’autorità nazionale competente e punto di contatto unico è l’
+ACN – Agenzia per la Cybersicurezza Nazionale
+(
+acn.gov.it
+), che gestisce la piattaforma di registrazione dei soggetti e riceve le notifiche di incidente. La registrazione dei soggetti essenziali e importanti avviene attraverso il portale dell’ACN, che pubblica anche le determinazioni attuative sulle misure di sicurezza e sugli obblighi di notifica.
+Qual è la differenza tra soggetti essenziali e soggetti importanti?
+Entrambe le categorie devono adottare le misure di gestione del rischio e notificare gli incidenti, ma cambiano il regime di vigilanza e le sanzioni. I soggetti essenziali sono sottoposti a vigilanza anche ex ante (proattiva) e rischiano sanzioni fino a 10 milioni di euro o al 2% del fatturato mondiale; i soggetti importanti sono soggetti a vigilanza prevalentemente ex post e a sanzioni fino a 7 milioni di euro o all’1,4% del fatturato. La classificazione dipende dal settore e dalla dimensione dell’impresa, e va confermata in sede di registrazione sulla piattaforma ACN.
+Conclusione
+La NIS2, recepita in Italia dal D.lgs. 138/2024, ha trasformato la cybersicurezza da buona pratica facoltativa a obbligo giuridico presidiato dall’ACN, con sanzioni che possono raggiungere i 10 milioni di euro. Alla scala del nuovo perimetro, la gestione manuale non regge: servono strumenti che tengano insieme inventario del rischio, notifica degli incidenti nelle finestre di 24 e 72 ore, sicurezza della catena di fornitura e reportistica agli organi di gestione, possibilmente condividendo la base con il GDPR per evitare duplicazioni. La scelta migliore è quella che riduce il tempo di produzione e mantenimento della documentazione dimostrativa, perché è lì che si concentra il vero costo della conformità. Per approfondire il fronte sanzionatorio e capire come si muovono le autorità italiane, è utile la nostra analisi delle
+sanzioni del Garante privacy nel 2025
+.
+L
+Scritto da
+Legiscope
+Indice
+1.
+Perché la conformità NIS2 richiede un software dedicato?
+2.
+Quali criteri di valutazione contano di più?
+3.
+Chi è soggetto alla NIS2 in Italia?
+4.
+NIS2, DORA e GDPR: come non moltiplicare gli strumenti
+5.
+Quanto tempo serve per adeguarsi?
+6.
+Domande frequenti
+6.1
+Quanto costa un software di conformità NIS2 in Italia?
+6.2
+Chi è l’autorità competente per la NIS2 in Italia?
+6.3
+Qual è la differenza tra soggetti essenziali e soggetti importanti?
+7.
+Conclusione
+Metti in pratica questa guida
+Scopri come Legiscope collega registri privacy, fonti e attività soggette a revisione.
+Prenota una demo personalizzata
+Legiscope
+Metti in pratica questa guida
+Scopri come Legiscope collega registri privacy, fonti e attività soggette a revisione.
+Prenota una demo personalizzata
+→
+Altro su
+GDPR
+Accountability GDPR
+Albo pretorio
+Amministratori di sistema
+anonimizzazione pseudonimizzazione
+Approvare la sicurezza di un sistema
+Articolo 12 GDPR
+Continua a leggere
+Articoli correlati
+01
+Software di conformità
+Legiscope vs OneTrust: processi, prove e criteri di acquisto
+Legiscope e OneTrust vanno confrontati in base al lavoro che il team deve completare: mantenere il registro, gestire richieste, documentare incidenti e produrre evidenze. Inserite Legiscope nella…
+4 luglio 2026
+→
+02
+Software di conformità
+Miglior software DORA 2026 per entità finanziarie (Consob, Banca d'Italia)
+Un software di conformità DORA automatizza gli obblighi che il Regolamento (UE) 2022/2554 (DORA), applicabile dal 17 gennaio 2025, impone alle entità finanziarie: gestione del rischio ICT, tenuta del…
+4 luglio 2026
+→
+03
+Software di conformità
+Miglior software GDPR 2026: guida alla scelta e prova di 6 soluzioni
+Qual è il miglior software GDPR nel 2026? Dipende dal lavoro che deve sostenere: tenere aggiornato il registro, coordinare responsabili del trattamento, valutare nuovi progetti, gestire richieste e…
+4 luglio 2026
+→
+04
+Software di conformità
+Quanto costa un software GDPR nel 2026: preventivo e costo totale
+Una piccola impresa che tiene poche schede nel registro dei trattamenti può avere bisogni diversi da un’impresa della stessa dimensione che gestisce molti responsabili esterni, dati sanitari e…
+4 luglio 2026
+→
+05
+Software di conformità
+Software di conformità AI Act 2026: come scegliere lo strumento giusto
+Un software di conformità AI Act aiuta a inventariare i sistemi di intelligenza artificiale, classificarli per livello di rischio secondo il Regolamento (UE) 2024/1689 (AI Act) e gestire gli obblighi…
+4 luglio 2026
+→
+06
+Software di conformità
+Software di conformità GDPR 2026: comparativa, criteri e prezzi
+Per un titolare del trattamento italiano la scelta non è più facoltativa. Il Garante per la protezione dei dati personali ha spostato il baricentro dell'attività ispettiva dalle azioni-simbolo contro…
+4 luglio 2026
+→
+07
+Software di conformità
+Software GDPR per PMI: come scegliere e confrontare le offerte
+Per una PMI italiana, scegliere un software GDPR significa decidere quale lavoro rendere controllabile: aggiornare il registro, seguire le richieste delle persone, governare i fornitori e documentare…
+4 luglio 2026
+→
+08
+Protezione dei dati
+Accesso civico generalizzato: valutare il pregiudizio ai dati personali
+Quando una richiesta di accesso civico generalizzato riguarda documenti con dati personali, l'amministrazione deve valutare se l'ostensione comporti un pregiudizio concreto alla protezione di quei…
+8 settembre 2026
+→
+Legiscope
+Un sistema GDPR basato sulle evidenze per i team privacy.
+Prenota una demo
+→
+Esplora
+Prezzi
+Blog
+Modules
+RoPA
+Impact assessments
+Applications
+Processors
+Incidents
+Rights requests
+GDPR audits
+Fiducia
+Fiducia
+Sicurezza
+Uso dell’IA
+DPA
+Sub-responsabili
+Hosting & transfers
+Portability & deletion
+Recovery objectives
+Azienda
+Chi siamo
+Contatti
+Note legali
+Privacy
+Termini di servizio
+DPA
+Modulo d'ordine
+©
+2026
+Legiscope UAB
+25 anni di esperienza nella privacy dei dati

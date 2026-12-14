@@ -1,0 +1,378 @@
+URL: https://beebeeboard.com/beebeedoc/en/software-accreditato-fse2-0-ministero-della-salute/
+Scaricata: 2026-12-14 14:34 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+FSE 2.0 software accredited by the Ministry | BeebeeDoc
+Skip to content
+BeebeeDoc
+Features
+Patients
+Patient management
+Medical records
+Video call
+Appointments
+Appointment diary
+Automatic reminders
+Online bookings
+Accounting
+Practice accounting
+Submission to Sistema TS
+Electronic invoicing
+Studio Management
+FSE 2.0 accredited
+Reports and statistics
+Graphometric signature
+Solutions
+For freelancers
+For medical practices
+For outpatient clinics
+For your specialty
+Compare practice software
+Resources
+Training
+Help Center
+Articles
+Tools
+Onboarding support
+Signature tablet
+Apps and integrations
+Partners and agreements
+Partner Program
+Partner agreements
+Facebook user group
+Pricing
+Contact
+Sign in
+Free Trial
+BeebeeBoard
+For medical practices
+For ski schools
+For businesses
+BeebeeBoard
+For medical practices
+For ski schools
+For businesses
+Italian
+Features
+FSE 2.0
+New
+Patients
+Patient management
+Medical records
+Video call
+Appointments
+Appointment diary
+Automatic reminders
+Online bookings
+Accounting
+Practice accounting
+Submission to Sistema TS
+Electronic invoicing
+Studio Management
+FSE 2.0 accredited
+Reports and statistics
+Graphometric signature
+Solutions
+For freelancers
+For medical practices
+For outpatient clinics
+For your specialty
+Compare practice software
+Resources
+Onboarding support
+Training
+Help Center
+Articles
+Tools
+Onboarding support
+Signature tablet
+Apps and integrations
+Partners and agreements
+Partner Program
+Partner agreements
+Facebook user group
+Pricing
+Contact
+Sign in
+Free Trial
+Menu
+Accredited by the Italian Ministry of Health
+FSE 2.0 accredited software: the report reaches the health record in three steps
+Write the report in the patient's clinical case, then generate it, sign it with the smart card and send it to the Electronic Health Record (FSE), without leaving BeebeeDoc.
+Work email
+Start your free trial
+A full 15 days
+No credit card
+No minimum term
+Rather see it with us? We'll call you back
+app.beebeedoc.it/referti-fse
+Health Record reports
+● Signing active · Galli Laura
+To send
+2
+Generated
+1
+Signed
+2
+In the Health Record
+4
+MG
+Moretti Gianluca
+Specialist · 01/11/2026
+To send
+Signed
+✓ In the Health Record
+SM
+Santoro Matteo
+Specialist · 29/10/2026
+Generated
+CD
+Conti Davide
+Laboratory · 26/10/2026
+Signed
+GM
+Gallo Martina
+Specialist · 21/10/2026
+✓ In the Health Record
+ACCREDITED
+FSE 2.0
+One step at a time
+Generate
+PDF ready
+Sign
+smart card
+Send to FSE
+Send to FSE
+app.beebeedoc.it
+Health Record reports
+MG
+Moretti G.
+To send
+CD
+Conti D.
+Signed
+GM
+Gallo M.
+✓ In the Health Record
+ACCREDITED
+FSE 2.0
+Report sent to the FSE
+Accredited by the Ministry of Health for FSE 2.0
+BeebeeDoc is one of the practice management software products accredited to send clinical documents to the Electronic Health Record 2.0 (FSE 2.0), in line with the national technical specifications.
+FSE 2.0
+Software accredited by the Italian Ministry of Health
+4 report types
+Specialist, radiology, laboratory, discharge letter
+Qualified signature
+With the doctor's smart card and PIN
+GDPR
+Health data processed under EU Regulation 2016/679
+From the clinical case
+Write the FSE report where you already write the visit
+From the patient's clinical case press New entry and choose the report type: specialist (RSA), radiology (RAD), laboratory (LAB) or discharge letter (LDO).
+If patient data required by the Health Record is missing, BeebeeDoc tells you before saving. Texts you write often can be saved as templates and reused.
+app.beebeedoc.it/contatti/gallo-martina
+GM
+Gallo Martina
+Clinical case · Low back pain
++ New entry
+Clinical entry
+FSE RSA · Specialist
+FSE RAD · Radiology
+FSE LAB · Laboratory
+FSE LDO · Discharge letter
+Patient data complete
+tax code and local health authority present
+app.beebeedoc.it/referti-fse
+Specialist report · Moretti Gianluca
+One step at a time
+Generate
+Prepares the report PDF
+Sign
+Galli Laura's smart card
+3
+Send to FSE
+To the regional gateway
+Send to FSE
+Signing session
+● Signature active
+PIN entered once
+Generate, sign, send
+Three steps, one after the other, with the doctor's smart card
+On the FSE reports page open the report and press Generate, then Sign, then Send to FSE: each step unlocks after the previous one.
+Signing uses the doctor's smart card through Beebee Utility Gateway: enter the PIN when you start the session and sign the day's reports.
+Bulk sending
+Several reports to the Health Record in one go
+Tick the reports in the list and press Send to FSE: before they go you see which ones will be signed and sent, and with whose smart card.
+The To send, Generated, Signed and In the Record views always tell you where each report stands.
+app.beebeedoc.it/referti-fse
+Confirm sending to the Health Record
+3 reports will be signed and sent
+MG
+Moretti Gianluca
+signed with Galli Laura's smart card
+SM
+Santoro Matteo
+signed with Galli Laura's smart card
+BL
+Bianchi Luca
+signed with Galli Laura's smart card
+CD
+Conti Davide
+left out: signed by Ferri Giulia
+Other doctor
+Cancel
+Send 3 to FSE
+app.beebeedoc.it/referti-fse
+Gallo Martina
+✓ In the Health Record
+Confidentiality
+Normal
+Masking
+From the guardian
+Update masking
+Remove from the Record
+Sending history
+Generated
+21/10 · 09:12
+Signed
+21/10 · 09:13
+Sent to the FSE
+21/10 · 09:13
+Masking updated
+24/10 · 16:40
+After sending
+Masking, replacement and history for every report
+If the patient asks to hide a report, you update the masking without removing it from the Health Record. To correct it you edit it and it is sent as a replacement.
+The sending history records every step with date and time: generated, signed, sent, masking updated.
+Talk to the person who handles the FSE
+Want to see FSE submission in your own practice?
+Leave your details: the person who handles FSE 2.0 in BeebeeDoc will call you back and show it to you with your own documents.
+We show you the three steps on the report types you write
+We tell you what you need to activate the FSE in your practice
+No commitment: decide afterwards
+Your data
+Type of study
+Freelancer
+Medical Office
+Outpatient clinic
+By submitting my personal information I allow BeebeeBoard to collect, process and store my data in accordance with the
+BeebeeBoard Privacy Policy.
+Before you start
+What you need to send reports to the Health Record
+1
+The FSE active for your practice
+We activate it on request: the FSE reports item appears in the menu and the Electronic Health Record page in the settings.
+2
+The doctors who sign
+In Settings add who signs the reports, with tax code, specialty and local health authority, and choose the report types you write.
+3
+Smart card and Beebee Utility Gateway
+The doctor's smart card with its PIN, a reader and Beebee Utility Gateway running on the computer, Windows or Mac.
+By specialty
+FSE 2.0 for your specialty
+Physiotherapists
+Psychologists
+Psychiatrists
+Nutritionists
+Dentists
+Ophthalmologists
+Cosmetic surgery
+Frequently asked questions
+FSE 2.0 in BeebeeDoc: frequently asked questions
+Can’t find the answer?
+Write to us using the form
+: the person who handles the FSE will call you back.
+Which reports can I send to the Health Record with BeebeeDoc?
++
+Four types: specialist report (RSA), radiology (RAD), laboratory (LAB) and discharge letter (LDO). In the settings you choose the ones you write: only those appear in the patient's file.
+What do I need to sign reports?
++
+The doctor's smart card with its PIN, a reader connected to the computer and Beebee Utility Gateway running, on Windows or Mac. You enter the PIN when you start the signing session and close it at the end of the day.
+Can I send several reports at once?
++
+Yes. Tick the reports in the list and press Send to FSE: before sending you see which ones will be signed and sent, and with whose smart card. Each report must be signed by the doctor who wrote it.
+How do I correct a report already sent?
++
+Open it and press Edit: a new version is created, which you generate, sign and send again as a replacement. If you sent it to the wrong patient, use Remove from the Record.
+The patient asks to hide a report: do I have to remove it from the Health Record?
++
+No. Use Update masking and choose who to hide it from: the report stays in the Health Record, but is not visible to the people you selected.
+My Region wrote to me about the Health Record: what should I do?
++
+Check with your Region whether and from when your practice has to send reports. If you do, ask us to activate the FSE: we help you set up the doctors and signing.
+Freelancer
+For practitioners working on their own, with no front desk
+Practice management software for working on your own
+Medical Office
+For several specialists working in the same practice
+Practice management software for a practice with a team
+Outpatient clinic
+For clinics with several specialists, rooms and a front desk
+Practice management software for a multi-specialty clinic
+Try BeebeeDoc for free for 15 days
+Your practice is created right away with your email. Within 24/48 hours we call you to set it up and import your data.
+Work email
+Start your free trial
+A full 15 days
+No credit card
+No minimum term
+app.beebeedoc.it
+Your trial
+Medical Practice Demo
+15
+days
+A full 15 days
+No credit card
+No minimum term
+Your practice is already set up
+Call within 24/48 hours
+app.beebeedoc.it
+Your trial
+Medical Practice Demo
+15
+days
+A full 15 days
+No credit card
+No minimum term
+Your practice is already set up
+Call within 24/48 hours
+Poppix Srl
+Registered office: Piazza Chanoux 28A
+11100 Aosta (AO)
+VAT number: 01213200072
+REA: AO-76789
+PEC: poppixsrl@pec.it
+ROC: 42044
+Resources
+Help Center
+Articles
+Partner Program
+System status
+Speed test
+API for developers
+Products
+BeebeeBoard
+For medical practices
+For ski schools
+For businesses
+BeebeeDoc
+For freelancers
+For medical practices
+For outpatient clinics
+For your specialty
+Compare with other software
+Legal
+Terms and conditions
+Privacy Policy
+Cookie Policy
+Code of Conduct
+AGCOM Resolution
+Security
+Get started
+Free trial
+Pricing
+Contact
+Social
+© 2026 Poppix Srl · VAT 01213200072 · Aosta ·
+System status

@@ -1,0 +1,4 @@
+URL: https://www.regione.piemonte.it/governo/bollettino/abbonati/2026/17/attach/dda1410000242_11200.pdf
+Scaricata: 2026-12-14 14:28 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

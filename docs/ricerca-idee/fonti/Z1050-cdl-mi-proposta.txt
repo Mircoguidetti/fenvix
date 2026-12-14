@@ -1,0 +1,146 @@
+URL: https://consulentidellavoro.mi.it/wp-content/uploads/2025/09/UNA-PROPOSTA.pdf
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 application/pdf 
+---
+  Sintesi R ASSEGNA DI GIURISPRUDENZ A E DI DOT TRINA
+ 			                                  			                           			
+ rubriche                                                                     una Proposta al Mese
+
+
+
+
+REGOLARIZZAZIONI SIG(H)
+Una proposta per semplificare il recupero degli esoneri contributivi spettanti ma non fruiti
+
+
+  · di chiara julia favaloro avvocato e consulente del lavoro in milano
+               luca bonetti consulente del lavoro in milano ·
+                                                                                                               “
+                                                                                           E non è necessario perdersi
+                                                                                           in astruse strategie,
+
+
+
+A
+                                                                                           tu lo sai, può ancora vincere
+           ll’interno del panorama giuslavori-               In tal caso, quest’ul-        chi ha il coraggio delle idee.
+           stico italiano non mancano gli inter-             timo potrà benefi-               (R. Zero, “Il coraggio delle idee”)
+           venti legislativi finalizzati ad argina-          ciare dell’esonero per
+re, almeno temporaneamente, l’impatto del                    il periodo residuo spettante, a condizione che
+costo del lavoro sull’equilibrio economico                   siano rispettati tutti i requisiti soggettivi e og-
+delle imprese.                                               gettivi previsti dalla disciplina vigente.
+Tra le iniziative più significative, sono certa-             Per agevolare la verifica di tali condizioni, già
+mente degne di nota le agevolazioni contribu-                dal 2018 l’Inps ha implementato una utility
+tive volte a promuovere l’ingresso dei giovani               informatica raggiungibile dal proprio sito isti-
+nel mondo del lavoro e la stabilizzazione dei                tuzionale attraverso la quale i datori di lavoro
+loro contratti di lavoro.                                    ed i loro intermediari possono acquisire (sen-
+Si pensi, ad esempio, all’esonero contributivo               za che tale verifica abbia alcun valore certifi-
+introdotto dal Decreto legge n. 60/2024 (c.d.                cativo, ama ricordarci l’Istituto) le informa-
+“Decreto Coesione”), convertito con modifica-                zioni in ordine allo svolgimento di rapporti di
+zioni dalla Legge n. 95/2024, finalizzato a pro-             lavoro a tempo indeterminato da parte di uno
+muovere le assunzioni effettuate nel periodo                 specifico lavoratore.
+compreso tra il 1° settembre 2024 e il 31 di-
+cembre 2025, attraverso il riconoscimento di                 Tuttavia, nella prassi quotidiana non è raro
+una decontribuzione totale (secondo specifici                imbattersi in situazioni in cui i datori di lavo-
+limiti mensili) per una durata complessiva di                ro si accorgano, anche a distanza di tempo,
+24 mesi, per i lavoratori che, alla data dell’as-            che per un lavoratore in possesso dei requisiti
+sunzione o della trasformazione, non abbiano                 normativamente previsti, non sia mai stato ef-
+ancora compiuto 35 anni e non siano mai stati                fettivamente applicato uno degli esoneri con-
+titolari, nel corso della propria vita lavorativa,           tributivi previsti dalla normativa vigente.
+di un contratto a tempo indeterminato, né con                Le cause di tale omissione possono essere mol-
+il medesimo, né con altro datore di lavoro.                  teplici: semplice disattenzione, scarsa condivi-
+                                                             sione delle informazioni necessarie da parte
+Un elemento ricorrente e di particolare rilievo              del lavoratore, fino a ritardi nella trasmissione
+degli ultimi interventi normativi è il fatto che             dei dati tra il cliente e il professionista. In tutti
+gli esoneri contributivi possano essere ricono-              questi casi, l’omesso utilizzo dell’agevolazione
+sciuti anche in “continuità” qualora il lavora-              contributiva non dipende da un’oggettiva ca-
+tore, già assunto a tempo indeterminato da                   renza dei presupposti di legge in capo al rap-
+un precedente datore di lavoro che abbia frui-               porto di lavoro o al lavoratore, ma da disfun-
+to solo parzialmente dell’incentivo, venga                   zioni organizzative o comunicative nella
+successivamente assunto da un nuovo datore.                  gestione operativa delle assunzioni.                  ➤
+
+
+                                                                                                   ▪   n.8 - Agosto 2025 ▪
+                                                        40
+ Sintesi R ASSEGNA DI GIURISPRUDENZ A E DI DOT TRINA
+ 			                                 			                          			
+ rubriche                                                                  una Proposta al Mese
+
+
+
+Si pensi, ad esempio, ad un datore di lavoro                in tal senso, il sistema potrebbe riconoscere se
+che abbia assunto un lavoratore il 1° gennaio               per tale soggetto, siano già stati fruiti periodi
+2023 e che solo nel mese di maggio 2025 si                  di esonero contributivo e per quale durata,
+renda conto che per lo stesso lavoratore risul-             così da consentire l’accesso a tali strumenti
+tava applicabile una specifica agevolazione                 anche ad eventuali successivi datori di lavoro.
+per le assunzioni a tempo indeterminato vi-
+gente al tempo della stabilizzazione (in questo             Tali dati, oggi accessibili solo tramite l’utility
+caso quella prevista dall’art. 1, co. 297, della            Inps, potrebbero essere restituiti in automatico
+L. n. 197/2022).                                            al soggetto che ha trasmesso l’Unilav, permet-
+Nell’ambito del termine prescrizionale tale                 tendo un riscontro immediato ed aggiornato.
+agevolazione non risulta “persa” e può essere               Si potrebbe introdurre, in tal senso, una fun-
+recuperata retroattivamente dal datore di la-               zione di alert automatico, ad esempio sotto
+voro, ma il recupero delle quote di esonero                 forma di pop-up, che, al momento della tra-
+spettanti e non fruite nei periodi di paga cor-             smissione dell’Unilav, fornisca al professioni-
+renti non risulta sicuramente essere un’opera-              sta un quadro informativo completo sia sull’e-
+zione agevole.                                              ventuale fruizione pregressa di agevolazioni
+                                                            contributive da parte di precedenti datori di
+Il processo di verifica e di recupero delle quo-            lavoro, con indicazione della relativa durata
+te spettanti si sostanzia, infatti, nel seguente            residua, sia sulla possibile applicazione di una
+processo:                                                   nuova agevolazione al rapporto di lavoro in
+• verifica “a ritroso” della sussistenza dei requi-         base ai dati presenti negli archivi contributivi
+siti normativamente richiesti in capo al lavora-            dell’Istituto e alle caratteristiche dichiarate
+tore e in capo al datore di lavoro (ad esempio,             nell’Unilav stesso. La comunicazione, stan-
+assenza di licenziamenti all’interno dell’unità             dardizzata e generata in tempo reale, riporte-
+produttiva per determinati periodi di tempo                 rebbe – in forma sintetica ma completa – le
+precedenti o successivi all’assunzione);                    informazioni oggi reperibili tramite interroga-
+• richiesta di variazione dei flussi Uniemens               zione manuale dell’utility, quali la data del pri-
+all’Inps attraverso il cassetto previdenziale;              mo rapporto di lavoro a tempo indeterminato,
+• modifica dei singoli flussi Uniemens di ogni              la data di inizio e i mesi effettivamente fruiti
+lavoratore per ogni mese interessato dal recupero;          di precedenti agevolazioni, oltre all’indicazio-
+• attesa della lavorazione del credito da parte             ne dell’agevolazione potenzialmente spettante
+dell’Istituto;                                              con il relativo periodo di fruizione disponibile.
+• verifica del credito contributivo emerso dalle
+regolarizzazioni Uniemens inoltrate;                        Un simile sistema consentirebbe al professio-
+• presentazione dell’istanza di compensazione               nista, in sinergia con il datore di lavoro, di
+del credito o richiesta di pagamento diretto                verificare immediatamente la sussistenza del-
+tramite accredito bancario.                                 le condizioni per applicare lo sgravio e di pro-
+                                                            cedere alla fruizione dello stesso già nel primo
+Insomma, non proprio una passeggiata! Ep-                   flusso contributivo utile. Ciò ridurrebbe sen-
+pure, ci sarebbe un modo semplice ed efficace               sibilmente il rischio di mancata applicazione
+per semplificare i processi e garantire la cor-             delle agevolazioni spettanti e, di conseguenza,
+retta fruizione degli strumenti a disposizione.             di successivi e complessi recuperi contributivi.
+L’Inps potrebbe automatizzare un sistema in                 In alternativa (o in aggiunta), si potrebbe ipo-
+grado di incrociare i dati anagrafici riportati             tizzare l’introduzione di una procedura sem-
+nell’Unilav di assunzione del lavoratore con i              plificata di recupero contributivo per tutti
+dati presenti nei propri archivi contributivi:              quei casi in cui l’esonero spettante non sia sta- ➤
+
+                                                                                              ▪   n.8 - Agosto 2025 ▪
+                                                       41
+ Sintesi R ASSEGNA DI GIURISPRUDENZ A E DI DOT TRINA
+ 			                                 			                           			
+ rubriche                                                                  una Proposta al Mese
+
+
+
+to fruito nei tempi corretti.                               consentendo al datore di lavoro di portare l’in-
+In tale scenario, il datore di lavoro potrebbe              tero importo a compensazione in un solo flus-
+trasmettere all’Inps tramite il c.d. “cassetto              so contributivo o, in alternativa, di richiedere il
+previdenziale” un prospetto riepilogativo uni-              pagamento diretto tramite accredito bancario.
+co, predisposto secondo un format standardiz-               Un simile sistema eliminerebbe l’obbligo di ret-
+zato, contenente l’indicazione del credito con-             tificare retroattivamente ciascun flusso Unie-
+tributivo complessivo da recuperare, i periodi              mens mese per mese, operazione oggi com-
+di paga interessati, il riferimento puntuale del-           plessa, onerosa e soggetta a lunghi tempi di
+le denunce Uniemens cui il credito si riferisce             lavorazione, garantendo al contempo una ridu-
+e i dati identificativi del lavoratore interessato.         zione significativa dei tempi amministrativi e
+Ricevuto il prospetto, l’Inps, a seguito dei do-            una maggiore certezza nella gestione dei crediti.
+vuti controlli documentali e degli incroci dei
+dati informatici in proprio possesso, potrebbe              Insomma, basterebbe così poco per semplifi-
+autorizzare il recupero in un’unica soluzione,              care il futuro!
+
+
+
+
+                                                                                               ▪   n.8 - Agosto 2025 ▪
+                                                       42
+

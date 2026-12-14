@@ -1,0 +1,146 @@
+URL: https://dealroom.co/news/171295-evenup-hits-150m-in-contracted-recurring-revenue-selling-ai-to-personal-/
+Scaricata: 2026-12-14 13:59 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+EvenUp hits $150M in contracted recurring revenue selling AI to personal injury lawyers, hires Vanta's CRO | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+EvenUp hits $150M in contracted recurring revenue selling AI…
+Milestone
+Nov 9, 2026, 14:50 UTC
+EvenUp hits $150M in contracted recurring revenue selling AI to personal injury lawyers, hires Vanta's CRO
+What happened?
+EvenUp
+, which sells AI software to plaintiff-side personal injury law firms, has reached $150 million in recurring revenue under contract, co-founder and CEO
+Rami Karabibar
+told Business Insider on 9 November.
+From one product to a platform:
+The seven-year-old company started by automating demand letters, the documents personal injury lawyers send insurers to argue for a settlement. In early 2025 those letters made up more than 90% of revenue; after 18 months of expanding into end-to-end case management, and a newer offering that pairs AI agents with human case managers for pre-litigation work, they are now less than a quarter. EvenUp serves more than 2,000 firms and supports 20,000 cases a week. Firms pay a fixed price per case and sign annual contracts committing to a case volume.
+Why the model fits:
+Hourly-billing firms risk cannibalising their own revenue when AI makes lawyers faster. Personal injury firms mostly work on contingency, so speeding up cases means getting paid sooner.
+New hire and competition:
+EvenUp has hired
+Stevie Case
+, previously chief revenue officer of
+Vanta
+, as president of field operations, overseeing sales, marketing and customer service. Rivals are growing too: Eve says it serves nearly 2,000 plaintiff firms, up from more than 1,400 in June, and Supio says it more than doubled its customer base in the first half of the year. EvenUp raised a $150 million Series E led by Bessemer Venture Partners last year, and Karabibar says it has not yet touched that money.
+Source:
+Business Insider
+. Investor Aaref Hilaly
+predicted
+EvenUp will one day be a Harvard Business School case study on how AI transformed an industry previously untouched by software.
+Image credit: Generated with Gemini
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+In this story
+Stevie Case
+EvenUp
+$370M raised
+·
+Signal 93
+→
+Rami Karabibar
+Vanta
+$503M raised
+·
+Signal 96
+→
+Fintech
+→
+Funding, companies and investors in this sector.
+Go deeper
+Harvey vs Legora Valuations
+Dual-axis line chart comparing the valuation trajectories of Harvey and Legora with log and linear toggle, sh…
+AI x Legal tech startup list
+The legal industry, a historically traditional sector, is now seeing rapid change with generative AI. In the…
+Vertical AI Market Map, November 2026
+Menlo Ventures' Vertical AI Market Map from 2026: The State of Enterprise AI, published 3 November 2026 (PDF…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+34m ago
+Anthropic's $124M Series A lead turns critic over AI safety
+3h ago
+Hillhouse pulls in $2.5B first close, far below $7B cap
+9h ago
+Chart of the day: Revolut is 21% of Index Ventures’ $22.9B in estimated holdings
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

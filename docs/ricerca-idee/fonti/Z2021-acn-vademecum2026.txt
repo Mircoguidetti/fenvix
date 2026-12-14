@@ -1,0 +1,271 @@
+URL: https://www.acn.gov.it/portale/documents/20119/600993/VademecumNIS_2026_v1.pdf/9631c10d-9157-ae43-43b3-a353aa962d09?t=1789134752314
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 application/pdf 
+---
+        A g e n zi a p er l a C y b er si c ur e z z a N a zi o n al e
+
+
+
+
+V a d e m e c u m NI S
+I n di c a zi o ni di c ar att er e g e n er al e e c al e n d ari o
+d e gli a d e m pi m e nti
+
+
+
+
+S ett e m br e 2 0 2 6
+1
+              A g e n zi a p er l a C y b er si c ur e z z a N a zi o n al e
+
+
+
+
+C o ntr oll o di v er si o n e
+ V E R SI O N E       D A T A P U B B LI C A ZI O N E                                                            N OTE
+
+1. 0                 S ett e m br e 2 0 2 6                   Pri m a p u b bli c a zi o n e .
+
+
+
+
+V a d e m e c u m NI S – I n di c a zi o ni di c ar att er e g e n er al e e c al e n d ari o d e gli a d e m pi m e nti.   i
+                A g e n zi a p er l a C y b er si c ur e z z a N a zi o n al e
+
+
+
+
+                                                                                        I N DI C E
+1. I ntr o d u zi o n e ........................................................................................................................................... 1
+
+2. C al e n d ari o d e gli a d e m pi m e nti ............................................................................................................... 2
+
+3. F o c u s s u al c u ni a d e m pi m e nti ................................................................................................................ 4
+
+   3. 1. L a r e gi str a zi o n e ....................................................................................................................................................................4
+
+   3. 2. A g gi or n a m e nt o d ell e i nf or m a zi o ni .................................................................................................................................4
+
+   3. 3. El e n c a zi o n e e c at e g ori z z a zi o n e d ell e atti vit à e d ei s er vi zi. ......................................................................................5
+
+
+
+
+V a d e m e c u m NI S – I n di c a zi o ni di c ar att er e g e n er al e e c al e n d ari o d e gli a d e m pi m e nti.
+              A g e n zi a p er l a C y b er si c ur e z z a N a zi o n al e
+
+
+
+
+1. I ntr o d u zi o n e
+Il pr e s e nt e d o c u m e nt o h a l o s c o p o di f or nir e i n di c a zi o ni di c ar att er e g e n er al e cir c a i pri n ci p ali
+a d e m pi m e nti NI S all e or g a ni z z a zi o ni ( s o g g etti NI S) c ui è st at a c o m u ni c at a l’i n cl u si o n e o l a p er m a n e n z a
+n ell’ el e n c o d ei s o g g etti e s s e n zi ali e d i m p ort a nti , di c ui all’ arti c ol o 7, c o m m a 2, d el d e cr et o l e gi sl ati v o 4
+s ett e m br e 2 0 2 4, n. 1 3 8 ( c.d. d e cr et o NI S) , c o n p o st a el ettr o ni c a c ertifi c at a ( P E C) i n vi at a d all’i n diri z z o n o -
+r e pl y @ p e c. a c n. g o v.it al d o mi cili o di git al e d ell’ or g a ni z z a zi o n e.
+Ult eri ori i nf or m a zi o ni s o n o di s p o ni bili n ell ’ar e a d e di c at a all a di s ci pli n a NI S NI S -N et w or k I nf or m ati o n
+S e c urit y e all e r el ati v e d o m a n d e fr e q u e nti pr e s e nti s ul sit o i stit u zi o n al e d ell’ A g e n zi a p er l a c y b er si c ur e z z a
+n a zi o n al e ( A C N) .
+
+
+
+
+V a d e m e c u m NI S – I n di c a zi o ni di c ar att er e g e n er al e e c al e n d ari o d e gli a d e m pi m e nti.                                       1
+                  A g e n zi a p er l a C y b er si c ur e z z a N a zi o n al e
+
+
+
+
+2. C al e n d ari o d e gli a d e m pi m e nti
+C o m e si p u ò e vi n c e r e d all a fi g ur a s ott o st a nt e, ai s e n si d el d e cr et o NI S, s o n o pr e vi sti s ei pri n ci p ali o b bli g hi p er i
+s o g g etti 1 o g n u n o c o n s p e cifi ci t er mi ni st a biliti d al d e cr et o m e d e si m o o d all e d et er mi n a zi o ni A C N att u ati v e
+(htt p s: / / w w w. a c n. g o v.it / p ort al e / ni s /l a - n or m ati v a ). Al c u ni t er mi ni s o n o ri c orr e nti s u b a s e a n n u al e, m e ntr e altri
+ri c orr o n o u n a t a nt u m e s o n o c orr el ati all’ a n n u alit à di i n s eri m e nt o n ell’ el e n c o d ei s o g g etti NI S .
+
+
+
+
+                                                                     Fi g ur a 1 . Pri nci p ali a d e m pi m e nti NI S.
+
+I n p arti c ol ar e, c o n rif eri m e nt o ai t er mi ni a n n u ali ri c orr e nti:
+
+         -      d al 1 ° g e n n ai o al 2 8 f e b br ai o di o g ni a n n o, t utti i s o g g etti NI S s o n o t e n uti a eff ett u ar e o a g gi or n ar e
+                l a r e gi str a zi o n e, pr e s e nt a n d o u n a n u o v a di c hi ar a zi o n e NI S tr a mit e il S er vi zi o NI S / R e gi str a zi o n e r e s o
+                di s p o ni bil e d al p ort al e d ei s er vi zi di A C N r a g gi u n gi bil e all’i n diri z z o htt p s:// p ort al e. a c n. g o v.it/ . I
+                s o g g etti c h e eff ett u a n o l a r e gi str a zi o n e n ei t er mi ni pr e vi sti ri c e v o n o l a c o m u ni c a zi o n e di
+                i n s eri m e nt o, p er m a n e n z a o e s p u n zi o n e d all’ el e n c o d ei s o g g etti NI S e ntr o il 1 4 a pril e di o g ni a n n o .
+
+
+
+
+1
+     P er i s o g g etti ri c o n d u ci bili a g e st or i di r e gi str o d ei n o mi di d o mi ni o di pri m o li v ell o (r e gi str y) e a f or nit or e di s er vi zi di
+     r e gi str a zi o n e di n o mi di d o mi ni o (r e gi str ar) v e n g o n o a n c h e i n rili e v o gli o b bli g hi di c ui all’ arti c ol o 2 9 d el d e cr et o NI S
+     (htt p s: / / w w w. a c n. g o v.it / p ort al e / ni s / m o d alit a - s p e cifi c h e - b a s e ) e l e pr e vi si o ni s ett ori ali s p e cifi c h e di c ui all’ arti c ol o
+     3 2, c o m m a 3.        I n oltr e, l e e ntit à fi n a n zi ar e di c ui al R e g ol a m e nt o 2 0 2 2 / 2 5 5 4 ( D O R A) s o n o s oll e v at e d a al c u ni
+     a d e m pi m e nti, c o sì c o m e di s ci pli n at o d al d e cr et o NI S e d all e d et er mi n a zi o ni att u ati v e. È c o m u n q u e s e m pr e p o s si bil e
+     e f a v or e v ol m e nt e c o n si d er at a l a l or o att u a zi o n e, d a p art e di t ali s o g g etti, s u b a s e v ol o nt ari a.
+
+    V a d e m e c u m NI S – I n di c a zi o ni di c ar att er e g e n er al e e c al e n d ari o d e gli a d e m pi m e nti.                                                           2
+                  A g e n zi a p er l a C y b er si c ur e z z a N a zi o n al e
+
+
+
+
+         -      d al 1 5 a pril e al 3 1 m a g gi o di o g ni a n n o, t utti i s o g g etti NI S s o n o t e n uti a tr a s m ett er e o a g gi or n ar e
+                l e i nf or m a zi o ni pr e vi st e d all’ arti c ol o 7, c o m mi 4 e 5, d el d e cr et o NI S, n o n c h é d all a r el ati v a
+                d et er mi n a zi o n e A C N att u ati v a , tr a mit e il S er vi zi o NI S / A g gi or n a m e nt o d ell e i nf or m a zi o ni r e s o
+                di s p o ni bil e d al p ort al e d ei s er vi zi di A C N r a g gi u n gi bil e, pr e vi a a ut e nti c a zi o n e, all’i n diri z z o
+                htt p s:// p ort al e. a c n. g o v.it/ . S ul p u nt o, si e vi d e n zi a c h e, i n c a s o di s o pr a v v e n ut a m o difi c a d ell e
+                pr e d ett e i nf or m a zi o ni , i s o g g etti NI S s o n o t e n uti al l or o a g gi or n a m e nt o t e m p e sti v o e, i n o g ni
+                c a s o, e ntr o 1 4 gi or ni d all a m o difi c a , tr a mit e il m e d e si m o s er vi zi o.
+
+         -      d al 1 ° m a g gi o al 3 0 gi u g n o di o g ni a n n o, t utti i s o g g etti NI S s o n o t e n uti a s v ol g er e o a g gi or n ar e l a
+                c at e g ori z z a zi o n e d ell e atti vit à e d ei s er vi zi , tr a mit e il S er vi zi o NI S / C at e g ori z z a zi o n e r e s o di s p o ni bil e
+                d al p ort al e d ei s er vi zi                    di      AC N        r a g gi u n gi bil e,        pr e vi a    a ut e nti c a zi o n e,      all’i n diri z z o
+                htt p s:// p ort al e. a c n. g o v.it/ .
+
+I n oltr e, i s o g g etti NI S i n s eriti n ell’ el e n c o d ei s o g g etti NI S n el 2 0 2 5 d e v o n o :
+
+         -      a p artir e d a g e n n ai o 2 0 2 6 2 , pr o c e d er e all a n otifi c a d e gli i n ci d e nti si g nifi c ati vi di b a s e all o C SI R T It ali a ;
+         -      e ntr o ott o br e 2 0 2 6 3 , c o m pl et ar e l’ a d o zi o n e d ell e mi s ur e di si c ur e z z a di b a s e .
+
+I nfi n e, i s o g g etti NI S i n s eriti n ell’ el e n c o d ei s o g g etti NI S n el 2 0 2 6 d e v o n o 4 :
+
+         -      a p artir e d a g e n n ai o 2 0 2 7 , pr o c e d er e all a n otifi c a d e gli i n ci d e nti si g nifi c ati vi di b a s e all o C SI R T It ali a;
+         -      e ntr o l u gli o 2 0 2 7, c o m pl et ar e l’ a d o zi o n e d ell e mi s ur e di si c ur e z z a di b a s e.
+
+L e mi s ur e di si c ur e z z a di b a s e e gli i n ci d e nti si g nifi c ati vi di b a s e s o n o di s ci pli n ati d all a d et er mi n a zi o n e A C N
+r e c a nt e l e c.d. s p e cifi c h e di b a s e , c orr e d at a d a li n e e g ui d a ( htt p s: / / w w w. a c n. g o v.it / p ort al e / ni s / m o d alit a -
+s p e cifi c h e - b a s e ).           I n oltr e,           è           p o s si bil e          c o n s ult ar e           le            FAQ            in             m at eri a
+(htt p s: / / w w w. a c n. g o v.it / p ort al e /f a q / ni s / mi s ur e - di - si c ur e z z a - e - n otifi c a - di - i n ci d e nti).
+
+I s o g g etti NI S d e v o n o eff ett u ar e t utt e l e c o m u ni c a zi o ni all’ A ut orit à n a zi o n al e c o m p et e nt e NI S
+p r e vi st e d al d e cr et o NI S tr a mit e i s e r vi zi NI S r e si di s p o ni bili – pr e vi a a ut e nti c a zi o n e e c e n si m e nt o
+d ell e ut e n z e, n o n c h é a s s o ci a zi o n e c o n l’ or g a ni z z a zi o n e – d al p ort al e d ei s er vi zi di A C N, r a g gi u n gi bil e
+all’i n diri z z o htt p s: / / p ort al e. a c n. g o v.it / .
+
+P er s e g n al ar e criti cit à o f or m ul ar e q u e siti i n m erit o all a di s ci pli n a NI S, al pr o pri o st at u s di s o g g ett o
+e s s e n zi al e o i m p ort a nt e, al f u n zi o n a m e nt o d el p ort al e, è p o s si bil e ri c hi e d er e a s si st e n z a tr a mit e il S er vi c e
+D e s k r a g gi u n gi bil e, pr e vi a a ut e nti c a zi o n e, all’i n diri z z o htt p s:// p ort al e. a c n. g o v.it/ s u p p ort/ .
+
+
+
+
+2
+     P er i s o g g etti c h e h a n n o eff ett u at o l a r e gi str a zi o n e e ntr o il 2 8 f e b br ai o 2 0 2 5, il t er mi n e pr e ci s o è fi s s at o d all’ arti c ol o
+     4 2 d el d e cr et o NI S i n n o v e m e si d all a ri c e zi o n e d ell a c o m u ni c a zi o n e di i n s eri m e nt o n ell’ el e n c o d ei s o g g etti NI S.
+3
+     P er i s o g g etti c h e h a n n o eff ett u at o l a r e gi str a zi o n e e ntr o il 2 8 f e b br ai o 2 0 2 5, il t er mi n e pr e ci s o è fi s s at o d all’ arti c ol o
+     4 2 d el d e cr et o NI S i n di ci ott o m e si d all a ri c e zi o n e d ell a c o m u ni c a zi o n e di i n s eri m e nt o n ell’ el e n c o d ei s o g g etti NI S.
+4
+     D e c or s o il p eri o d o di pri m a a p pli c a zi o n e, i t er mi ni p er i s o g g etti i n s eriti n ell’ el e n c o d ei s o g g etti NI S s o n o st ati fi s s ati
+     c o n s p e cifi c a D et er mi n a zi o n e d el Dir ett or e G e n er al e di A C N (htt p s: / / w w w. a c n. g o v.it / p ort al e / ni s /l a - n or m ati v a ).
+
+    V a d e m e c u m NI S – I n di c a zi o ni di c ar att er e g e n er al e e c al e n d ari o d e gli a d e m pi m e nti.                                                     3
+                  A g e n zi a p er l a C y b er si c ur e z z a N a zi o n al e
+
+
+
+
+3. F o c u s s u al c u ni a d e m pi m e nti
+3. 1. L a r e gi str a zi o n e
+L a r e gi str a zi o n e è il pr o c e s s o tr a mit e il q u al e il s o g g ett o NI S si m a nif e st a all’ A ut orit à n a zi o n al e c o m p et e nt e
+NI S , f or n e n d o e a g gi or n a n d o, tr a mit e u n’ a p p o sit a di c hi ar a zi o n e t el e m ati c a, l e i nf or m a zi o ni n e c e s s ari e p er
+d et er mi n ar e l’ eff etti v a ri c o n d u ci bilit à all’ a m bit o di a p pli c a zi o n e ri s p ett o all e s p e cifi c h e ti p ol o gi e di s o g g ett o di
+c ui a gli all e g ati I, II, III e I V, d el d e cr et o NI S 5 e l a v al ut a zi o n e q u al e s o g g ett o i m p ort a nt e o s o g g ett o e s s e n zi al e.
+
+M a g gi ori i nf or m a zi o ni s ul pr o c e s s o di r e gi str a zi o n e, i vi i n cl u s o il pr o c e s s o di a ut o v al ut a zi o n e, s o n o di s p o ni bili
+n ell e F A Q d e di c at e ( htt p s: / / w w w. a c n. g o v.it / p ort al e /f a q / ni s /r e gi str a zi o n e ). I n oltr e, è p o s si bil e c o n s ult ar e l e
+F A Q r el ati v e all’ a m bit o di a p pli c a zi o n e g e n er al e ( htt p s: / / w w w. a c n. g o v.it / p ort al e /f a q / ni s / a m bit o ) e s ett ori al e
+(htt p s: / / w w w. a c n. g o v.it / p ort al e /f a q / ni s / s ett ori - s ott o s ett ori - e - ti p ol o gi e- di - s o g g ett o ).
+
+L a r e gi str a zi o n e, i n vi a or di n ari a, si s v ol g e d al pri m o g e n n ai o al 2 8 f e b br ai o di o g ni a n n o .
+
+L a pri m a r e gi str a zi o n e, i n oltr e, è il m o m e nt o i n c ui il s o g g ett o NI S d e si g n a il p u nt o di c o nt att o, o v v er o l a
+p er s o n a fi si c a c o n il c o m pit o di c ur ar e l' att u a zi o n e d ell e di s p o si zi o ni d el d e cr et o NI S p er c o nt o d el s o g g ett o
+st e s s o . I n p arti c ol ar e, il p u nt o di c o nt att o a c c e d e ai S er vi zi NI S, eff ett u a, p er c o nt o d el s o g g ett o, l a r e gi str a zi o n e
+di c ui all’ arti c ol o 7 d el d e cr et o NI S, e i nt erl o q ui s c e c o n l’ A ut orit à n a zi o n al e c o m p et e nt e NI S.
+
+M a g gi ori i nf or m a zi o ni s ui r u oli pr e vi sti d al d e cr et o NI S, i vi i n cl u s o il p u nt o di c o nt att o, e l e pr o c e d ur e p er
+i nt er a gir e        c o n il        p ort al e     d ei    s er vi zi     e i       S er vi zi     NI S s o n o        di s p o ni bili    n ell e   FAQ    d e di c at e
+(htt p s: / / w w w. a c n. g o v.it / p ort al e /f a q / ni s /r u oli - e - pr o c e d ur e ).
+
+
+3. 2. A g gi or n a m e nt o d ell e i nf or m a zi o ni
+L’ a g gi or n a m e nt o d ell e i nf or m a zi o ni è il pr o c e s s o tr a mit e il q u al e il s o g g ett o NI S c o n di vi d e c o n l’ A ut orit à
+n a zi o n al e c o m p et e nt e NI S l e i nf or m a zi o ni pr e vi st e d al d e cr et o NI S e d all e d et er mi n a zi o ni att u ati v e al fi n e di
+r e n d ere m a g gi or m e nt e effi c a c e l’ atti vit à di s u p p ort o di q u e st’ ulti m a e d ell o C SI R T It ali a.
+
+Il pr o c e s s o pr e v e d e:
+
+         -      l’ o b bli g o di m a nt e n er e s e m pr e a g gi or na t o l’i nt er o b a g a gli o i nf or m ati v o c o n di vi s o c o n l’ A ut orit à
+                n a zi o n al e c o m p et e nt e NI S, pr o c e d e n d o all’ a g gi or n a m e nt o t e m p e sti v a m e nt e e, i n o g ni c a s o, e ntr o
+                q u att or di ci gi or ni d all a d at a d ell a m o difi c a ( arti c ol o 7, c o m m a 7, d el d e cr et o NI S);
+         -      u n a fi n e str a t e m p or al e a n n u al e , d al 1 5 a pril e al 3 1 m a g gi o, i n c ui i s o g g etti NI S s o n o c hi a m ati a
+                v erifi c ar e l’ eff etti v a att u alit à d ell’i nt er o b a g a gli o i nf or m ati v o c o n di vi s o c o n l’ A ut orit à n a zi o n al e
+                c o m p et e nt e NI S al fi n e di pr o c e d er e all’ e v e nt u al e a g gi or n a m e nt o ( arti c ol o 7, c o m m a 4, d el d e cr et o NI S) .
+
+
+
+
+5
+     U nit a m e nt e all ’ a p pli c a bilit à d ell a di s ci pli n a di c ui all’ arti c ol o 3, c o m m a 1 0, d el d e cr et o NI S i n r el a zi o n e ai gr u p pi di
+     i m pr e s e, all e i m pr e s e c oll e g at e e all e i m pr e s e a s s o ci at e.
+
+    V a d e m e c u m NI S – I n di c a zi o ni di c ar att er e g e n er al e e c al e n d ari o d e gli a d e m pi m e nti.                                               4
+                    A g e n zi a p er l a C y b er si c ur e z z a N a zi o n al e
+
+
+
+
+L a pri m a tr a s mi s si o n e d ell e i nf or m a zi o ni, i n oltr e, è il m o m e nt o i n c ui il s o g g ett o NI S d e si g n a il s o stit ut o
+p u nt o di c o nt att o, il r ef er e nt e C SI R T e i s u oi s o stit uti 6 .
+
+M a g gi ori i nf or m a zi o ni s ui r u oli pr e vi sti d al d e cr et o NI S, i vi i n cl u si il s o stit ut o p u nt o di c o nt att o, il r ef er e nt e C SI R T
+e i s u oi s o stit uti , n o n c h é l e pr o c e d ur e p er i nt er a gir e c o n il p ort al e d ei s er vi zi e i S er vi zi NI S s o n o di s p o ni bili n ell e
+F A Q d e di c at e ( htt p s: / / w w w. a c n. g o v.it / p ort al e /f a q / ni s /r u oli - e - pr o c e d ur e ).
+
+L e i nf or m a zi o ni c h e d e v o n o e s s er e c o n di vi s e e m a nt e n ut e a g gi or n at e s o n o l e s e g u e nti:
+    -        i d ati a n a gr afi ci e di c o nt att o d el s o g g ett o NI S. T ali i nf or m a zi o ni i n cl u d o n o il c o di c e fi s c al e, l a
+             d e n o mi n a zi o n e, l’i n diri z z o d ell a s e d e l e g al e, l’i n di c a zi o n e d el r a p pr e s e nt a nt e l e g al e, l’ el e n c o d ei pr o c ur at ori
+             g e n er ali, il n u m er o di t el ef o n o, il d o mi cili o di git al e e u n i n diri z z o di p o st a el ettr o ni c a or di n ari a f u n zi o n al e;
+    -        i d ati a n a gr afi ci e di c o nt att o d el p u nt o di c o nt att o e d el s u o s o stit ut o;
+    -        i d ati a n a gr afi ci e di c o nt att o d el r ef er e nt e C SI R T e d ei s u oi e v e nt u ali s o stit uti;
+    -        i d ati a n a gr afi ci e di c o nt att o d ei c o m p o n e nti d e gli or g a ni di a m mi ni str a zi o n e e dir etti vi, q u ali p er s o n e
+             fi si c h e r e s p o n s a bili ai s e n si d ell’ arti c ol o 3 8, c o m m a 5, d el d e cr et o NI S;
+    -        i d ati a n a gr afi ci e di c o nt att o d ell a s e gr et eri a, o v e pr e s e nt e;
+    -        o v e a p pli c a bil e, l’ el e n c o d ei s er vi zi c h e ri e ntr a n o n ell’ a m bit o di a p pli c a zi o n e d el d e cr et o NI S c h e il s o g g ett o
+             NI S offr e n ell’ U E ( c o n l’i n di c a zi o n e d ei r el ati vi St ati m e m bri );
+    -        l’ el e n c o d egli i n diri z zi I P st ati ci ( p u b bli ci) e d e i n o mi di d o mi ni o i n u s o o n ell a di s p o ni bilit à d el s o g g ett o NI S;
+    -        l’ el e n c o d eli a c c or di di c o n di vi si o n e d ell e i nf or m a zi o ni;
+    -        l’ el e n c o d ei f or nit ori ril e v a nti.
+
+I n oltr e, al c u n e ti p ol o gi e di s o g g ett o ( arti c ol o 7, c o m m a 5, d el d e cr et o NI S) d e v o n o a n c h e c o n di vi d er e e
+m a nt e n er e a g gi or n at o l’i n diri z z o d ell a s e d e pri n ci p al e e d ell e altr e s e di n ell’ U ni o n e e ur o p e a , o v v er o, q u al or a
+l’ or g a ni z z a zi o n e ri c o n d u ci bil e a u n a o pi ù di t ali ti p ol o gi e di s o g g ett o n o n si a st a bilit a n ell’ U ni o n e e ur o p e a , l a
+st e s s a d o vr à i n di c ar e l’i n diri z z o d ell a s e d e d el s u o r a p pr e s e nt a nt e, u nit a m e nt e ai d ati di c o nt att o a g gi or n ati .
+
+M a g gi ori i nf or m a zi o ni             s ull’ a g gi or n a m e nt o      d ell e i nf or m a zi o ni       sono        di s p o ni bili        n ell e    FAQ    d e di c at e
+(htt p s: / / w w w. a c n. g o v.it / p ort al e /f a q / ni s / a g gi or n a m e nt o - d ell e - i nf or m a zi o ni).
+
+
+3. 3. El e n c a zi o n e e c at e g ori z z a zi o n e d ell e atti vit à e d ei s er vi zi.
+L’ el e n c a zi o n e e l a c at e g ori z z a zi o n e d ell e atti vit à e d ei s er vi zi è il pr o c e s s o tr a mit e il q u al e il s o g g ett o NI S s v ol g e
+u n ’a n ali si d i i m p att o s e m plifi c at a i n b a s e a u n m o d ell o ar m o ni z z at o, c o n di vi d e n d o n e gli e siti c o n l’ A ut orit à
+n a zi o n al e c o m p et e nt e NI S al fi n e di st a bilir e o b bli g hi i n m at eri a di mi s ur e di si c ur e z z a pr o p or zi o n ati.
+
+L e m o d alit à p er s v ol g er e t al e e s er ci zi o, d al pri m o m a g gi o al 3 0 gi u g n o di o g ni a n n o , s o n o di s ci pli n at e d all a
+d et er mi n a zi o n e            r e c a nt e     il        m o d ell o      di     c at e g ori z z a zi o n e,      c orr e d at a           da        una    li n e a     g ui d a
+(htt p s: / / w w w. a c n. g o v.it / p ort al e / ni s / c at e g ori z z a zi o n e ).          M a g gi ori i nf or m a zi o ni s o n o di s p o ni bili n ell e F A Q
+d e di c at e ( htt p s: / / w w w. a c n. g o v.it / p ort al e /f a q / ni s / c at e g ori z z a zi o n e ).
+
+
+
+
+6
+     I n r el a zi o n e all a d e si g n a zi o n e d el r ef er e nt e C SI R T e d ei s u oi s o stit uti, il s o g g ett o NI S si p u ò a v v al er e d ell a f a c olt à di
+        ri m a n d ar e l a d e si g n a zi o n e al 3 1 di c e m br e d ell’ a n n o i n c ui è st at o i n s erit o n ell’ el e n c o d ei s o g g etti NI S.
+
+    V a d e m e c u m NI S – I n di c a zi o ni di c ar att er e g e n er al e e c al e n d ari o d e gli a d e m pi m e nti.                                                           5
+

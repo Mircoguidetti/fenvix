@@ -1,0 +1,4 @@
+URL: https://www.comune.maracalagonis.ca.it/uploads/allegati/20260330D.pdf
+Scaricata: 2026-12-14 14:29 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

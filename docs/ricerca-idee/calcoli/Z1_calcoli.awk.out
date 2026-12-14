@@ -1,0 +1,8 @@
+(1) importo fatture PA 2024 pagato oltre il termine: 38.33 mld EUR
+    mora maturata se il ritardo medio di quelle fatture fosse 15 gg (IPOTESI): 164 M EUR/anno
+    mora maturata se il ritardo medio di quelle fatture fosse 30 gg (IPOTESI): 328 M EUR/anno
+    mora maturata se il ritardo medio di quelle fatture fosse 60 gg (IPOTESI): 655 M EUR/anno
+    forfait 40 EUR per fattura in ritardo (IPOTESI quota numero = quota importo): 225 M EUR
+(2) fornitore tipo: mora 4744 EUR + forfait 1480 EUR = 6224 EUR/anno; a noi 25% = 1556 EUR/anno
+(3) Peppol AP: primo anno 4400 EUR, anni dopo 3350 EUR
+(4) BILL: commissioni sulle transazioni / ricavi totali = 70.3%  ; float = 11.1%

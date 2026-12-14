@@ -1,0 +1,259 @@
+URL: https://www.puntosicuro.it/gestione-rifiuti-C-122/scadenza-rentri-il-15-settembre-2026-finisce-il-doppio-binario-fir-AR-26721/
+Scaricata: 2026-12-14 14:01 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+RENTRI e FIR Digitale: la scadenza del 15 settembre 2026 -...
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+NEWSLETTER
+GRATUITA
+Iscriviti
+BANCA DATI PRIME
+A PAGAMENTO
+Abbonati ora
+UTENTI
+REGISTRATI
+Accedi
+Il quotidiano sulla sicurezza
+Home
+Articoli
+Sicurezza sul lavoro
+Incendio, emergenza e primo soccorso
+Security
+Ambiente
+Sicurezza
+Tutti gli articoli
+Documenti
+Banca Dati
+Banca Dati PuntoSicuro
+Servizio di attestazione
+Servizio I tuoi preferiti
+Approfondimenti
+Normativa sicurezza sul lavoro: D. Lgs. 81/2008
+Normativa antincendio: D.M. 10 marzo 1998
+Normativa primo soccorso: D.M. 388/2003
+Protezione Dati Personali: GDPR 2016/679
+Normativa Accordi Stato Regioni
+Normativa Coronavirus
+FORUM
+PUBBLICITÀ
+Ricerca
+Area riservata:
+×
+Username
+Password
+Password dimenticata?
+Username dimenticato?
+LOGIN
+Chiudi
+Per utilizzare questa funzionalità di condivisione sui social network è necessario
+accettare i cookie
+della categoria 'Marketing'.
+Accetta i cookie
+Scadenza RENTRI: il 15 settembre 2026 finisce il doppio binario FIR
+Autore:
+Redazione
+Categoria:
+Gestione Rifiuti
+14/09/2026
+Con lo stop alla fase transitoria, dal 15 settembre 2026 diventerà obbligatorio l'uso del FIR digitale (X-FIR). Le indicazioni del D.M. 59/2023 per garantire la compliance di RSPP, HSE e imprese nella gestione tracciabile dei rifiuti.
+Scadenza RENTRI: il 15 settembre 2026 finisce il doppio binario FIR
+Con lo stop alla fase transitoria, dal 15 settembre 2026 diventerà obbligatorio l'uso del FIR digitale (X-FIR). Le indicazioni del D.M. 59/2023 per garantire la compliance di RSPP, HSE e imprese nella gestione tracciabile dei rifiuti.
+Il D.M. 4 aprile 2023, n. 59, ha definito la disciplina del Registro Elettronico Nazionale per la Tracciabilità dei Rifiuti (
+RENTRI
+), introducendo un graduale processo di digitalizzazione della gestione documentale dei rifiuti. In questa fase di transizione, il 15 settembre 2026 rappresenta un termine cruciale per tutti gli operatori del settore: segna contemporaneamente l’obbligo di adozione del FIR digitale (X-FIR) e la conclusione del periodo del c.d. "doppio binario".
+Per i Responsabili del Servizio di Prevenzione e Protezione (RSPP), i tecnici ambientali e gli HSE manager, la corretta pianificazione e l'adeguamento delle procedure aziendali entro questa scadenza risultano fondamentali per garantire la compliance ed evitare le sanzioni previste dalla normativa vigente.
+Il contesto normativo: dal D.Lgs. 152/2006 al D.M. 59/2023
+L’art. 188-bis del D.Lgs. 3 aprile 2006, n. 152 (Codice dell'Ambiente), come riformulato dal D.Lgs. 116/2020, ha posto le basi per il nuovo sistema di tracciabilità dei rifiuti. L'attuazione pratica è arrivata con il Regolamento di cui al D.M. 59/2023, che disciplina sia le modalità di iscrizione al
+RENTRI
+sia i nuovi modelli per i registri di carico e scarico e per i Formulari di Identificazione del Rifiuto (FIR).
+L'obiettivo fondamentale della riforma è garantire la tracciabilità e la trasparenza della filiera aziendale, integrando la gestione ambientale con la digitalizzazione dei processi contabili.
+Pubblicità
+15 Settembre 2026: il termine del periodo transitorio
+L'introduzione dei nuovi modelli documentali previsti dal RENTRI non è avvenuta in modo simultaneo per tutti i soggetti coinvolti, ma segue un cronoprogramma scandito dall'art. 9 e dalle disposizioni transitorie del Regolamento.
+In particolare, per i soggetti tenuti ad aderire nella
+prima fase
+(imprese o enti produttori iniziali di rifiuti speciali pericolosi e non pericolosi con più di 50 dipendenti, oltre a enti e imprese che effettuano il trattamento dei rifiuti, intermediari, commercianti e trasportatori), la normativa stabilisce che entro il 15 settembre 2026 si compia un doppio passaggio operativo:
+Piena operatività del FIR digitale (X-FIR):
+La gestione del Formulario di Identificazione del Rifiuto deve avvenire esclusivamente in modalità digitale tramite i servizi interoperabili del RENTRI.
+Superamento del "doppio binario":
+Conclude la fase di coesistenza in cui era consentito l'utilizzo del modello cartaceo vidimato tramite le modalità tradizionali o la stampa su format predefiniti da
+RENTRI
+.
+┌─────────────────────────────────────────────────────────────┐
+│                FASE DI TRANSIZIONE RENTRI                  │
+└──────────────────────────────┬──────────────────────────────┘
+│
+┌────────────────────┴────────────────────┐
+│  Fase Transitoria (Doppio Binario)       │
+│  - Modello Cartaceo                      │
+│  - Test e Interoperabilità X-FIR          │
+└────────────────────┬────────────────────┘
+│
+▼
+★ 15 SETTEMBRE 2026 ★
+┌────────────────────────┴────────────────────────┐
+│                                                 │
+▼                                                 ▼
+┌──────────────────────────┐                      ┌──────────────────────────┐
+│  Conclusione Doppio      │                      │  Obbligo Esclusivo       │
+│  Binario                 │                      │  FIR Digitale (X-FIR)    │
+└──────────────────────────┘                      └──────────────────────────┘
+Le implicazioni operative dell'X-FIR
+A partire dal 15 settembre 2026, l'emissione, la compilazione e la trasmissione del FIR devono avvenire in formato digitale. Questo passaggio implica precise trasformazioni procedurali e tecnologiche all'interno delle organizzazioni:
+Firma Digitale e Validazione:
+Il formulario digitale richiede la sottoscrizione tramite strumenti di firma elettronica qualificata o avanzata da parte dei soggetti coinvolti nel trasporto (produttore/detentore, trasportatore e destinatario).
+Interoperabilità dei Sistemi Gestionale:
+Le aziende devono verificare l'integrazione tra i propri sistemi software ERP/gestionali e la piattaforma RENTRI tramite API dedicate, assicurando l'emissione del format X-FIR senza interruzioni operative.
+Modalità di Trasporto e Tracciamento:
+Durante il trasporto, la documentazione deve essere accessibile e verificabile dagli organi di controllo preposti (Carabinieri per la Tutela Ambientale, ARPA, Polizia Stradale) attraverso la lettura del codice identificativo unico o del QR Code associato al formulario digitale.
+Impatti e ruoli delle figure aziendali (RSPP e HSE Manager)
+Sebbene la gestione dei rifiuti rientri primariamente nelle responsabilità della direzione aziendale e dell'Ufficio Ambiente/HSE, la figura dell'RSPP partecipa al monitoraggio integrato dei rischi. Le irregolarità nella tracciabilità e nella gestione documentale dei rifiuti rilevano non solo sotto il profilo sanzionatorio amministrativo, ma anche in relazione ai Reati Ambientali previsti dal D.Lgs. 231/2001.
+Ambito di Intervento
+Attività Richiesta entro il 15.09.2026
+Audit di Processo
+Verificare il corretto completamento dell'iscrizione al RENTRI dei soggetti interessati nella prima tranche.
+Pianificazione IT
+Verificare il funzionamento dei certificati di firma digitale e la connessione applicativa tra software gestionale e RENTRI.
+Procedure Operative
+Aggiornare le Istruzioni Operative di Cantiere o Stabilimento relative all'accettazione e alla movimentazione dei rifiuti.
+Formazione del Personale
+Formare il personale addetto alla spedizione, alla pesa e alla firma dei formulari sull'uso dei dispositivi digitali.
+Il quadro sanzionatorio
+L'inadempimento degli obblighi legati al RENTRI e alla digitalizzazione dei formulari è sanzionato ai sensi dell'art. 258 del D.Lgs. 152/2006, come modificato dal D.Lgs. 116/2020.
+La mancata o errata compilazione del FIR digitally trasmesso, l'omessa iscrizione nei termini prescritti o la mancata trasmissione dei dati al RENTRI comportano sanzioni amministrative pecuniarie che variano da 1.000 a 10.000 euro (fino a 15.000 euro nei casi di rifiuti pericolosi), oltre alle possibili implicazioni penali previste in caso di traffico illecito di rifiuti o falsità materiale e ideologica negli atti.
+In vista della scadenza del 15 settembre 2026, si raccomanda alle aziende di effettuare una simulazione completa del ciclo di vita del FIR digitale con congruo anticipo per identificare ed eliminare eventuali colli di bottiglia operativi prima del definitivo blocco del sistema cartaceo.
+RXY
+Licenza
+Creative Commons
+I contenuti presenti sul sito PuntoSicuro non possono essere utilizzati al fine di addestrare sistemi di intelligenza artificiale.
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+Ordina commenti
+Ordina commenti
+Prima i più recenti
+Prima i più vecchi
+Prima quelli con più like
+Pubblica un commento
+Ad oggi, nessun commento è ancora stato inserito.
+Pubblica un commento
+Utente
+E-Mail (solo per ricevere le risposte)
+Inserisci il tuo commento:
+Ho letto e approvo la
+policy dei commenti
+: il post che sto inserendo non contiene offese e volgarità, non è diffamante, non è pubblicitario e non viola le leggi italiane. Confermo inoltre di aver letto l'
+Informativa sulla Privacy
+, di accettarne le condizioni e di autorizzare Mega Italia Media al trattamento dei dati personali.
+Banca Dati
+di PuntoSicuro
+Altri articoli sullo stesso argomento:
+Sicurezza e produzione di idrogeno da matrici organiche di scarto
+Amianto nei micro-cantieri: le regole su deposito, trasbordo e RENTRI
+Spedizioni transfrontaliere: MASE chiarisce prossimità e autosufficienza
+Gestione imballaggi e adempimenti CONAI: la scadenza del 20 ottobre
+Entra
+FORUM
+di PuntoSicuro
+Quesiti
+o discussioni
+? Proponili nel FORUM!
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+Notizie
+FLASH
+14
+DIC
+14 dicembre 2026
+Osservatorio IA e lavoro: approvata la Strategia 2027-2029
+10
+DIC
+10 dicembre 2026
+Impronta urbana e percorsi di sostenibilità
+09
+DIC
+9 dicembre 2026
+L'ECHA estende i controlli da gennaio 2027
+Consulta gli ultimi documenti della Banca Dati
+11/12/2026
+:
+Corte di Cassazione Penale, Sez. 4 - Sentenza n. 25753 del 02 luglio 2024 - Caduta dal tetto del container durante le operazioni di pulizia. Responsabilità del datore di lavoro e del preposto.
+11/12/2026
+:
+EDPB - Guidelines 1/2024 on processing of personal data based on Article 6(1)(f) GDPR - Version 2.0 - Adopted on 10 November 2026 - Versione 2.0 delle Linee guida 1/2024 sul trattamento dei dati personali basato sul legittimo interesse (art. 6, par. 1, lett. f del GDPR)
+10/12/2026
+:
+TESTO COORDINATO DEL DECRETO-LEGGE 8 ottobre 2026, n. 177 Testo del decreto-legge 8 ottobre 2026 n. 177 (in Gazzetta Ufficiale - Serie generale - n. 234 dell'8 ottobre 2026), coordinato con la legge di conversione 30 novembre 2026, n. 221 (in questa stessa Gazzetta Ufficiale alla pagina 1), recante: «Disposizioni urgenti per il rafforzamento delle istruttorie ambientali, la gestione dei problemi climatici, l'economia circolare e le bonifiche.».
+10/12/2026
+:
+Cgil, Cisl, Uil, Confindustria, Agci, Casartigiani, Claai, Cna, Confapi, Confartigianato, Confcooperative, Confesercenti, Confetra, Confservizi e Legacoop - Ipotesi di accordo quadro sulla rappresentanza, gli assetti contrattuali, i salari e i contenuti della contrattazione collettiva.
+ACCEDI
+ABBONATI ORA
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+Articoli per categorie
+MOVIMENTAZIONE CARICHI
+Il rischio movimentazione manuale dei carichi nel settore dell’igiene urbana
+RISCHIO ELETTRICO
+Veicoli elettrici e ibridi: la nuova CEI TS 78-24/1 e il rischio elettrico
+LUOGHI DI LAVORO
+Gestire la tutela dei lavoratori nei siti contaminati di interesse nazionale
+MANUTENZIONI E VERIFICHE PERIODICHE
+Sulla manutenzione straordinaria di apparecchi di sollevamento di tipo fisso
+TUTTE LE CATEGORIE
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+PuntoSicuro
+Media Partner
+REDAZIONE DI PUNTOSICURO
+Direttore:
+Luigi Meroni
+Redazione:
+Federica Gozzini e Tiziano Menduto
+CONTATTI
+redazione@puntosicuro.it
+(+39) 030.5531825
+CHI SIAMO
+Cos'è PuntoSicuro
+Newsletter
+FAQ Newsletter
+Forum
+Video PuntoSicuro
+Fai pubblicità su PuntoSicuro
+PUNTOSICURO È UN SERVIZIO
+SEGUICI SUI SOCIAL
+PuntoSicuro è la testata giornalistica di
+Mega Italia Media
+. Registrazione presso il Tribunale di Brescia, n. 56/2000 del 14.11.2000 - Iscrizione al Registro degli operatori della comunicazione n. 16562. ISSN 2612-2804. È sito segnalato dal servizio di documentazione INAIL come fonte di informazioni di particolare interesse/attualità, è media partner della Agenzia Europea per la salute e sicurezza nei luoghi di lavoro EU-OSHA per le campagne di sensibilizzazione su salute e sicurezza.
+I contenuti presenti sul sito PuntoSicuro non possono essere utilizzati al fine di addestrare sistemi di intelligenza artificiale.
+I contenuti degli articoli possono contenere pareri personali degli autori. Non si risponde per interpretazioni che dovessero risultare inesatte o erronee.
+I documenti della Banca dati di PuntoSicuro non possono essere considerati testi ufficiali: una norma con valore di legge può essere ricavata solo da fonti ufficiali (es. Gazzetta Ufficiale). Per informazioni su copyright e modalità di consultazione:
+Condizioni di abbonamento
+.
+I prodotti e i servizi pubblicitari sono commercializzati da Punto Sicuro con queste
+Condizioni di vendita
+.
+Mega Italia Media S.p.A. | Via Roncadelle, 70A - 25030 Castel Mella (BS) - Italia
+Tel.
+(+39) 030.2650661
+| E-Mail:
+info@megaitaliamedia.it
+| PEC:
+megaitaliamedia@legalmail.it
+C.F./P.Iva 03556360174 | Numero REA BS-418630 | Capitale Sociale € 500.000 | Codice destinatario SUBM70N | Codice PEPPOL 0211:IT03556360174
+Privacy Policy
+|
+Cookie Policy
+|
+Dichiarazione di accessibilità

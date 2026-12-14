@@ -1,0 +1,167 @@
+URL: https://hitconsultant.net/2022/03/07/health-gorilla-series-c-funding
+Scaricata: 2026-12-14 14:30 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Health Gorilla Raises $50M to Expand FHIR-Native Health Interoperability Platform
+Skip to main content
+Skip to secondary menu
+Skip to primary sidebar
+Skip to secondary sidebar
+Skip to footer
+Opinion
+Health IT
+Behavioral Health
+Care Coordination
+EMR/EHR
+Interoperability
+Patient Engagement
+Population Health Management
+Revenue Cycle Management
+Social Determinants of Health
+Digital Health
+AI
+Blockchain
+Precision Medicine
+Telehealth
+Wearables
+Life Sciences
+Investments
+M&A
+Value-based Care
+Accountable Care (ACOs)
+Medicare Advantage
+Health Gorilla Raises $50M to Expand FHIR-Native Health Interoperability Platform
+by
+Jasmine Pennic
+03/07/2022
+Leave a Comment
+What You Should Know:
+– Health Gorilla raises $50 million in Series C funding to securely enable the exchange of actionable and aggregated clinical data.
+– The new investment will accelerate Health Gorilla’s mission to connect everyone, everywhere, with actionable health data.
+Health Gorilla
+, a Sunnyvale, CA-based health interoperability platform, today announced it has raised $50M in Series C funding led by
+SignalFire
+with participation from
+Epsilon Health Investors
+,
+IA Capital
+, and
+Nationwide Ventures
+. With this latest round of funding,
+National Health Interoperability Platform
+To create a healthcare system with effective health information exchange, healthcare organizations need more than a series of connections between each other. They need assurance that the data being exchanged is meaningful and to know it will be delivered when and where they need it.
+While health information exchange has made tremendous strides over the last few years, unreliable patient data identifiers, information blocking, and disparate systems continue to cause various challenges. These paired with varying data standards have created a healthcare environment that is disconnected and difficult for patients to navigate.
+Founded in 2014, Health Gorilla is focused on streamlining access to clinical data with a suite of FHIR-based APIs that digital health developers integrate into their products. With enterprise-grade clinical data APIs, HIPAA-compliant user authentication, and an unparalleled master patient index, the Health Gorilla network makes it easy for providers to pull their patient’s information from any clinical records system. The platform supports a diverse set of clinical use cases and is
+improving outcomes across the country
+by ensuring providers have timely and efficient access to actionable information.
+Recent Milestones
+Last year, the company saw a 200% increase in Committed Annual Recurring Revenue, increasing its customer base by 87%, and experienced significant momentum in its business development initiatives. This latest round brings the total raised by Health Gorilla to $80 million. Health Gorilla also doubled its employee headcount in 2021 and announced new appointments to its senior executive team –
+Karla Mills
+to Chief Operating Officer and former Attorney at the U.S Department of Health and Human Services
+Carol Allis
+to Chief Compliance Officer.
+In 2022, the company aims to achieve a Qualified Health Information Network (QHIN) designation under the Trusted Exchange Framework and Common Agreement (TEFCA). Health Gorilla worked closely with the Office of the National Coordinator for Health Information Technology (ONC), and the Sequoia Project, TEFCA’s Recognized Coordinating Entity, as the framework and common agreement were developed and are well positioned to bridge the gap between TEFCA’s interoperability goals and the private sector.
+“This round of funding will be followed by a concentrated push to bring on industry-leading talent across the organization,” said Karla Mills, COO of Health Gorilla. “We already have various exciting opportunities available and will have a strong focus on expanding our sales, marketing, engineering, business development, and product teams throughout the year.”
+Tagged With:
+Department of Health and Human Services
+,
+digital health
+,
+FHIR
+,
+Health and Human Services
+,
+Health Gorilla
+,
+health information exchange
+,
+Health Information Technology
+,
+Health IT Interoperability
+,
+HIPAA
+,
+hipaa-compliant
+,
+Information Blocking
+,
+interoperability
+,
+master patient index
+,
+Office of the National Coordinator
+,
+ONC
+,
+Sequoia Project
+Tap Native
+Get in-depth healthcare technology analysis and commentary delivered straight to your email weekly
+Reader Interactions
+Leave a Reply
+Your email address will not be published.
+Required fields are marked
+*
+Comment
+*
+Name
+*
+Email
+*
+Website
+Primary Sidebar
+Search the site ...
+Subscribe to HIT Consultant
+Latest insightful articles delivered straight to your inbox weekly.
+Submit a Tip or Pitch
+Featured Insights
+How eClinicalWorks Agentic AI Is Helping Revenue Cycle Leaders Improve Financial Performance
+Most-Read
+Google Releases MedGemma 2 on Gemma 4 for Tool-Using, Offline-Capable Clinical Workflows
+Innovaccer-CHIME 2030 Survey Reveals AI Will Automate Nearly Two-Thirds of Administrative Work and Do 3x the Work With the Same Staff
+CB Insights’ 2026 Digital Health 50 Reveals How Agentic AI Is Becoming the Clinical Provider and Medication Access Engine
+M&A: Oura Acquires Counsel Health for $625M: Scaling Continuous Biometrics into On-Demand Medical Care
+WittKieffer 2026 Healthcare CIO Survey: 82% Sit on Executive Teams, Yet Only 36% Have Formal Succession Plans
+CVS Health Formalizes Tax-Free Split-Off to Carve Out CVS Pharmacy by 2028
+ONC Finalizes HTI-5 Deregulatory Rule to Cut $1.55B in Health IT Compliance and Accelerate FHIR APIs
+Redesign Health Merges with Sheba Medical Center’s ARC Global and Agrees to Acquire AVIA
+M&A: Sword Acquires Headspace in All-Cash Deal Worth Up to $300M to Unify Physical and Mental AI Care
+M&A: Francisco Partners to Acquire Weave in $650M Take-Private Deal
+Secondary Sidebar
+Footer
+Company
+About Us
+2026 Editorial Calendar
+Advertise with Us
+Reprints and Permissions
+Op-Ed Submission Guidelines
+Contact
+Subscribe
+Editorial Coverage
+Opinion
+Health IT
+Care Coordination
+EMR/EHR
+Interoperability
+Population Health Management
+Revenue Cycle Management
+Digital Health
+Artificial Intelligence
+Blockchain Tech
+Precision Medicine
+Telehealth
+Wearables
+Startups
+Value-Based Care
+Accountable Care
+Medicare Advantage
+Connect
+Subscribe to HIT Consultant Media
+Latest insightful articles delivered straight to your inbox weekly
+Copyright © 2026 ·
+Magazine Pro
+on
+Genesis Framework
+·
+WordPress
+·
+Log in

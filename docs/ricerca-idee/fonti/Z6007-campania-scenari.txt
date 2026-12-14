@@ -1,0 +1,169 @@
+URL: https://fascicolosanitario.regione.campania.it/sites/fascicolosanitario.regione.campania.it/files/allegati/user4/Scenari%20di%20alimentazione%20FSE_GTW_20260420_v_1.3.pdf
+Scaricata: 2026-12-14 14:26 UTC
+HTTP: 200 application/pdf 
+---
+15 Aprile 2026
+
+
+
+
+Processo invio FSE 2.0
+
+Regione Campania
+AGENDA
+
+
+
+
+         ▪   Processo di invio al FSE 2.0 – Aziende Sanitarie Pubbliche
+
+         ▪   Processo di invio al FSE 2.0 – Enti Privati Accreditati
+
+         ▪   Processo di invio al FSE 2.0 – MMG/PLS
+   PROCESSO DI INVIO AL FSE 2.0 – AZIENDE SANITARIE PUBBLICHE
+  Di seguito è riportato il processo di invio al FSE in modalità 2.0, inviando il documento in formato PDF/A3 firmato PAdES con CDA2
+  iniettato a fronte della validazione positiva del GTW:
+
+
+                                       Avvio processo di
+                                        produzione del                               Avvio processo         Invio al                        Chiamata ai servizi
+                                         documento*                                     di firma              CDR
+
+                                                                                                                            REPOSITORY                                   SERVIZI DI
+                  1        APPLICATIVO                                                     4                   5                                     6                 SUSSIDIARIETÀ
+                                                2                      APPLICATIVO                                         DOCUMENTALE
+                                                                                                                             AZIENDALE
+
+                                                                                                 Firma documento
+                                                                                                                                                                                                                    CITTADINO
+AZIENDA PUBBLICA                                      Produzione del
+                                                                                                     in PAdES
+                                                           PDF
+
+                                                                                                                                                 Pubblicazione del                      Esito                       Consultazione dal
+                                                                                                                                                                          7
+                                                                                                                                                   documento                      caricamento DCE               8     proprio FSE
+                                              Validazione del CDA2               Restituzione del
+                                              tramite GTW                  3     Workflow Instance ID
+
+
+
+
+                                                                                                                                       GATEWAY       FSE LIVELLO NAZIONALE                    INI
+
+
+
+
+                                                                                                                       Legenda
+                                                                                                                                 Flusso to be:
+*Mediante LIS, RIS, CCA, CCE presenti al seguente link: https://github.com/ministero-salute/it-fse-accreditati                                             Layer                  Layer             Layer
+                                                                                                                                 Gateway in
+                                                                                                                                                           nazionale              regionale         aziendale
+                                                                                                                                 produzione
+
+
+
+                                                                                                                                                                                                                                 3
+    PROCESSO DI INVIO AL FSE 2.0 - ENTI PRIVATI ACCREDITATI
+   Di seguito è riportato il processo di invio al FSE in modalità 2.0, inviando il documento in formato PDF/A3 firmato PAdES con CDA2
+   iniettato a fronte della validazione positiva del GTW:
+
+
+
+                                                  Avvio processo di
+                                                   produzione del                                      Avvio processo di
+                                                    documento*                                               firma                     Chiamata ai servizi
+                                                                                                                                                                        SERVIZI DI
+                   1                 SOFTWARE             2                             SOFTWARE                  4                             5                     SUSSIDIARIETÀ
+
+
+   STRUTTURA                                                     Produzione del                                       Firma documento                                                                                   CITTADINO
+SANITARIA PRIVATA                                                     PDF                                                 in PAdES
+  ACCREDITATA                                                                                                                                                                                                           Consultazione dal
+                                                                                                                                                Pubblicazione del                           Esito                   7     proprio FSE
+                                                                                                                                                                           6
+                                                               Validazione del CDA2                Restituzione del                               documento                           caricamento DCE
+                                                               tramite GTW                  3      Workflow Instance ID
+
+
+
+
+                                                                                                                                      GATEWAY       FSE LIVELLO NAZIONALE                       INI
+
+
+
+
+                                                                                                                      Legenda
+                                                                                                                                Flusso to be:
+ *Mediante LIS, RIS, CCA, CCE presenti al seguente link: https://github.com/ministero-salute/it-fse-accreditati                                           Layer                   Layer                 Layer
+                                                                                                                                Gateway in
+                                                                                                                                                          nazionale               regionale             aziendale
+                                                                                                                                produzione
+
+
+
+                                                                                                                                                                                                                                     4
+PROCESSO DI INVIO AL FSE 2.0 – MMG/PLS
+Di seguito è riportato il processo di invio al FSE in modalità 2.0, inviando il Profilo Sanitario Sintetico in formato PDF/A3 firmato
+PAdES con CDA2 iniettato a fronte della validazione positiva del GTW:
+
+
+
+                                       Avvio processo di
+                                        produzione del                                        Avvio processo di
+                                                                                                    firma                   Chiamata ai servizi
+                                              PSS
+                                                                             SOFTWARE*                                                                        SERVIZI DI
+          1           SOFTWARE*                                                                      4
+                                              2                            CARTELLA CLINICA                                          5                      SUSSIDIARIETÀ
+                    CARTELLA CLINICA
+
+MMG/PLS                                              Produzione del                                         Firma documento                                                                               CITTADINO
+                                                          PDF                                                   in PAdES
+
+                                                                                                                                                                                                          Consultazione dal
+                                                                                                                                                                              Esito                   7     proprio FSE
+                                                                                                                                         Pubblicazione          6
+                                                    Validazione del CDA2                 Restituzione del                                    PSS                        caricamento PSS
+                                                                                  3
+                                                    tramite GTW                          Workflow Instance ID
+
+
+
+
+                                                                                                                           GATEWAY         FSE LIVELLO NAZIONALE                    INI
+
+
+
+
+                                                                                                           Legenda
+                                                                                                                     Flusso to be:
+                                                                                                                                                Layer                   Layer             Layer
+                                                                                                                     Gateway in
+                                                                                                                                                nazionale               regionale         aziendale
+                                                                                                                     produzione
+
+
+
+                                                                                                                                                                                                                       5
+Rilascio certificato
+
+
+
+ La comunicazione con il Gateway non avverrà mediante CNS, ma tramite una coppia di certificati, che
+ garantiscono identificazione e coerenza dei flussi FSE.
+
+ Il rilascio dei certificati prevede i seguenti passaggi:
+
+ 1.   La software house richiede la coppia di certificati inviando la propria CSR a Regione Campania
+ 2.   La Regione Campania, tramite il sistema di provisioning dei certificati del Dipartimento per la
+      Trasformazione Digitale, rilascia la coppia di certificati
+
+
+
+ Contatti
+
+
+E-mail: fascicolosanitario@regione.campania.it
+GRAZIE
+

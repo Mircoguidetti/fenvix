@@ -1,0 +1,555 @@
+URL: https://www.mimit.gov.it/it/assistenza/domande-frequenti/sostegno-domanda-servizi-di-cloud-computing-e-cyber-security-risposta-alle-domande-frequenti-faq
+Scaricata: 2026-12-14 14:13 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Sostegno domanda servizi di cloud computing e cyber security - Risposte alle domande frequenti (FAQ)
+Questo sito utilizza solo cookie tecnici necessari per la fruizione dei contenuti.
+Per maggiori informazioni leggi l'informativa sul trattamento dei dati personali.
+Privacy Policy
+Continua
+Vai al contenuto principale
+Vai al menu principale
+Vai al menu di sezione
+Vai al pie di pagina
+Governo italiano
+Seleziona la tua lingua
+IT
+IT
+EN
+Ministero delle Imprese e del Made in Italy
+Seguici su
+Cerca
+Cerca
+Chiudi menu
+PER IL CITTADINO
+PER LE AZIENDE
+PER I MEDIA
+Amministrazione trasparente
+Il Ministero dalla A alla Z
+Domande frequenti
+Hai incontrato delle difficoltà?
+Accesso civico
+Mappa del sito
+Social media policy
+Accessibilità
+Contatti
+Home
+Assistenza
+Domande frequenti
+Sostegno domanda servizi di cloud computing e cyber security - Risposte alle domande frequenti (FAQ)
+Il Ministero dalla A alla Z
+Domande frequenti
+Hai incontrato delle difficoltà?
+Accesso civico
+Mappa del sito
+Social media policy
+Accessibilità
+Contatti
+Condividi
+Facebook
+Twitter
+Linkedin
+Sostegno domanda servizi di cloud computing e cyber security - Risposte alle domande frequenti (FAQ)
+Risposte alle domande frequenti sul
+Voucher Cloud & Cybersecurity
+(decreto ministeriale 18 luglio 2025, decreto direttoriale 21 novembre 2025 e decreto direttoriale 4 agosto 2026).
+Aggiornamenti al 12 ottobre 2026
+Indice
+Elenco fornitori
+Beneficiari e requisiti di accesso
+2.1
+Spese e servizi ammissibili
+2.2
+Scelta del fornitore
+2.3
+Presentazione della domanda
+2.4
+Erogazione e rendicontazione
+1. Elenco fornitori
+1) Chi può essere fornitore dei servizi agevolabili?
+Possono essere fornitori: (i) i soggetti abilitati dall’Agenzia per la Cybersicurezza Nazionale (ACN) con servizi qualificati almeno di livello QC1; (ii) in alternativa, i soggetti non qualificati ACN che dimostrano il possesso delle certificazioni indicate nell’Allegato 1 del Decreto Direttoriale 21 novembre 2025, in relazione alla categoria di servizi offerti.
+2) Solo i fornitori che erogano servizi agevolabili con qualifica almeno di livello 1 (QC1) possono iscriversi nell’elenco istituito dal Ministero di cui al decreto 21 novembre 2025?
+No, l’iscrizione all’elenco istituito dal Ministero è consentita sia ai fornitori che offrono, nell’ambito del presente intervento agevolativo, servizi ammissibili con qualifica almeno di livello 1 (QC1) nel catalogo delle infrastrutture digitali e dei servizi cloud di cui al regolamento n. 21007/24 dell’Agenzia per la Cybersicurezza Nazionale (ACN), sia ai fornitori che non presentano servizi con la predetta qualifica ma che risultano in possesso delle certificazioni indicate nell’allegato 1 del decreto 21 novembre 2025, relative alla categoria di appartenenza del servizio e/o prodotto agevolabile erogato.
+Uno stesso fornitore può offrire, pertanto, sia servizi agevolabili con qualifica almeno di livello 1 (QC1), sia servizi agevolabili sprovvisti di tale qualifica. In relazione a questi ultimi, è tenuto tuttavia a dimostrare il possesso delle relative certificazioni individuate nell’allegato 1.
+3) Come si può presentare la domanda di iscrizione all’elenco dei fornitori?
+La domanda deve essere presentata esclusivamente online, attraverso la procedura informatica e l’utilizzo degli schemi resi disponibili nell’area del portale del Ministero dedicata al presente intervento agevolativo.
+4) Nella domanda di iscrizione all’elenco dei fornitori, quali informazioni sono richieste?
+La domanda di iscrizione all’elenco di cui all’articolo 4 del decreto 21 novembre 2025, deve contenere, tra le altre informazioni eventualmente indicate negli schemi resi disponibili dal Ministero nell’area dedicate del portale, una descrizione sintetica dei servizi e/o prodotti erogati dal fornitore, l’indicazione della categoria di appartenenza dei predetti servizi e/o prodotti tra quelle individuate all’articolo 5 del decreto 21 novembre 2025, nonché, qualora lo stesso non presenti nell’ambito dell’intervento servizi ammissibili con qualifica almeno di livello 1 (QC1), la dimostrazione del possesso delle certificazioni individuate nell’allegato 1 del decreto 21 novembre 2025.
+5) È possibile aggiornare la domanda di iscrizione all’elenco dei fornitori?
+No, si conferma che il fornitore può presentare una sola istanza di iscrizione all’elenco di cui all’articolo 4 del decreto 21 novembre 2025.
+A seguito della proroga della scadenza dei termini per la presentazione delle istanze di iscrizione (fissata per il 27/05/2026), è possibile, in caso di errori o omissioni, effettuare richiesta di annullamento della domanda di accreditamento già presentata, al fine di consentire l'inserimento della nuova domanda corretta. La richiesta di annullamento va inviata via PEC all’indirizzo
+Questo indirizzo email è protetto dagli spambots. È necessario abilitare JavaScript per vederlo.
+, specificando il protocollo della domanda da annullare e le motivazioni della richiesta di annullamento. Al fine di poter elaborare le richieste e consentire al fornitore la compilazione e l’invio della nuova istanza di iscrizione, si garantisce l’evasione delle richieste di annullamento ricevute entro il 20 maggio 2026.
+6) Un fornitore iscritto all’elenco può presentare domanda di agevolazione?
+Sì, un fornitore iscritto all’elenco di cui all’articolo 4 del decreto 21 novembre 2025 può presentare domanda di agevolazione, purché in possesso dei requisiti di ammissibilità previsti dall’articolo 4 del decreto 18 luglio 2025, a condizione che si avvalga di servizi e/o prodotti offerti da altro fornitore.
+7) Siamo fornitori (rivenditori) di prodotti hardware e servizi di cybersecurity. Non è chiaro se anche i rivenditori di soluzioni devono essere presenti nell'elenco o tale elenco riguarda solo i fornitori di servizi cloud ed i produttori degli apparati hardware. Questo con particolare riferimento anche alla tabella delle certificazioni per categoria dove per la categoria "e - Servizi professionali di configurazione, monitoraggio e supporto continuativo" vengono richieste le certificazioni ISO 9001 ed ISO 27001. In questo caso se offriamo i servizi di configurazione degli apparati forniti ricadiamo in questa categoria?
+Sì, il system integrator che offre servizi di configurazione di prodotti e/o servizi di terzi deve iscriversi nell’elenco indicando servizi della categoria e) e fornendo le relative certificazioni.
+8)
+La nostra società opera prevalentemente come rivenditore di soluzioni di terze parti (hardware, software e servizi cloud). Vorremmo quindi sapere se, ai fini dell’ammissibilità, sia necessario che il rivenditore sia iscritto all’elenco dei fornitori oppure se sia sufficiente che il produttore (vendor) della soluzione risulti regolarmente iscritto
+.
+È necessario che anche il rivenditore sia iscritto all’elenco dei fornitori, indicando almeno un proprio prodotto o servizio tra quelli ammissibili, per il quale è qualificato almeno di livello 1 (QC1), oppure è in possesso delle certificazioni individuate nell’allegato 1 del decreto 21 novembre 2025.
+Nell’elenco non è possibile indicare tra i propri servizi e/o prodotti le soluzioni di terze parti
+.
+Le soluzioni di terze parti devono essere censite solo dal fornitore terzo (produttore).
+In sintesi:
+Il produttore (vendor) censisce i propri servizi/prodotti nell’elenco;
+Il rivenditore/integratore si iscrive per i servizi di categoria e) Servizi professionali di configurazione, monitoraggio e supporto continuativo, senza dover censire i servizi/prodotti del vendor;
+Successivamente, in fase di offerta al beneficiario, il rivenditore potrà proporre al beneficiario i servizi/prodotti censiti dal vendor.
+Pertanto, è necessario che il fornitore si accerti direttamente con il vendor del caricamento dei servizi/prodotti di interesse. Nel caso in cui il rivenditore non possieda le certificazioni richieste per tutte le categorie, potrà comunque integrare nelle soluzioni i servizi o prodotti di terzi, ma solo se questi risultano a loro volta censiti dal vendor.
+Diversamente, qualora il rivenditore sia in possesso delle certificazioni previste per le diverse categorie di servizi (come indicato nell’allegato 1 del decreto direttoriale 21 novembre 2025), potrà integrare nella propria offerta anche prodotti o servizi di terzi, purché rientranti nelle categorie per cui risulta certificato.
+9) Si richiede un chiarimento interpretativo in merito alla nozione di “rivenditore” utilizzata nelle FAQ rilevante ai fini dell’ammissibilità del voucher.
+In particolare, si chiede se rientri nella figura del rivenditore (e sia quindi soggetto agli obblighi di certificazione e di iscrizione nell’elenco dei fornitori ammessi) anche il partner commerciale che opera come intermediario, promuovendo i servizi al cliente finale, fermo restando che:
+il contratto è concluso direttamente tra il cliente finale e il fornitore ammesso;
+la fatturazione dei servizi è emessa esclusivamente dal fornitore ammesso;
+il partner, quindi, non intrattiene rapporti contrattuali né di fatturazione diretti con il beneficiario del voucher.
+Il quesito è volto a comprendere se, in tale modello, i requisiti previsti dalla misura debbano riferirsi esclusivamente al soggetto che fornisce e fattura il servizio al beneficiario finale, ovvero anche ai partner che svolgono attività di intermediazione commerciale.
+Il partner commerciale che opera come intermediario e non intrattiene rapporti contrattuali né di fatturazione diretti con il beneficiario del voucher non rientra tra i soggetti che devono iscriversi all’elenco dei fornitori.
+10) I fornitori devono avere sede in Italia?
+No. Possono essere soggetti UE o extra-UE, a condizione che le certificazioni siano emesse da ente certificatore accreditato da un organismo nazionale di accreditamento di un Paese membro dell’Unione Europea ovvero accreditato da un organismo nazionale di accreditamento beneficiario di un accordo di mutuo riconoscimento con l’organismo nazionale di accreditamento italiano.
+11) Le certificazioni indicate nell’allegato 1 del decreto 21 novembre 2025 sono certificazioni di prodotto?
+Le certificazioni indicate nell’allegato 1 afferiscono al fornitore che intende iscriversi all’elenco e non devono pertanto ricomprendere necessariamente nel loro ambito il servizio o prodotto agevolabile.
+12) È possibile iscriversi all’elenco se le certificazioni sono in fase di ottenimento?
+No. Le certificazioni devono essere valide e possedute alla data di presentazione dell’istanza di iscrizione. Non sono previste forme di ammissione provvisoria o transitoria.
+13) Quali prodotti e servizi sono ammissibili alle agevolazioni?
+Sono ammissibili alle agevolazioni i servizi e prodotti di cloud computing e cybersecurity ricompresi, ai sensi dell’articolo 5, comma 1 del decreto direttoriale 21 novembre 2025, in una o più delle seguenti categorie:
+soluzioni hardware cybersecurity, quali: firewall; firewall di nuova generazione (NGFW); router/switch; dispositivi di prevenzione delle intrusioni (IPS);
+soluzioni software cybersecurity, quali: antivirus e antimalware; software di monitoraggio delle reti; soluzioni di crittografia dei dati; sistemi di gestione delle informazioni e degli eventi di sicurezza (SIEM); software di gestione delle vulnerabilità;
+servizi cloud infrastrutturali (IaaS) e di piattaforma (PaaS), quali: virtual machine; servizi di storage & backup; network & security (inclusi connettività VPN e servizi DDoS), database;
+servizi Cloud SaaS, quali: software di contabilità; soluzioni per la gestione delle risorse umane (HRM); sistemi di gestione produttività/Workflow (ERP), incluse soluzioni di produttività aziendale integrate con funzionalità di intelligenza artificiale; software per la gestione di contenuti digitali (CMS) ed e-commerce; strumenti per gestire le interazioni con i clienti (CRM) che includono, tra gli altri, i servizi di collaborazione e centralino virtuale (UCC e PABX);
+servizi di configurazione, monitoraggio e supporto continuativo dei servizi, ivi inclusi i servizi professionali, fatta eccezione per i servizi di formazione. I servizi di cui alla presente lettera sono ammissibili nella misura massima del 30% del complessivo piano di spesa e devono essere connessi ad uno o più degli altri servizi individuati dal presente comma, in quanto intesi come servizi accessori funzionali a promuovere le finalità di transizione digitale e sviluppo di soluzioni tecnologiche individuate dal decreto 18 luglio 2025.
+Per quanto le categorie di appartenenza del servizio e/o prodotto agevolabile debbano essere tassativamente quelle individuate dal richiamato articolo 5, i servizi indicati in tali categorie rappresentano un elenco esemplificativo e non esaustivo dei servizi ammissibili.
+14) All’interno del portale ai fornitori verranno richiesti dati afferenti al DURC o al DGUE?
+Per quanto attiene alla presentazione dell’istanza di iscrizione all’elenco dei fornitori, non sono richiesti dati afferenti al DURC e al DGUE.
+15) Le soluzioni che rientrano al punto d) servizi Cloud SaaS, devono essere soluzioni già pronte all’uso oppure possono essere soluzioni che si andranno a sviluppare con il cliente?
+Sono ammissibili sia le soluzioni già pronte all’uso, sia le soluzioni configurabili o personalizzabili, sia gli sviluppi applicativi realizzati per il cliente, purché erogati in modalità SaaS. In ogni caso tutte le soluzioni devono essere censite dal fornitore al momento dell’iscrizione all’elenco dei fornitori e dei relativi servizi e/o prodotti erogabili.
+16)
+È ammissibile la vendita di servizi e/o prodotti erogati da fornitori terzi e qualificati almeno al livello 1 (QC1) nel catalogo ACN ma non censiti dal fornitore terzo nell’elenco di cui al comma 6 dell’articolo 4 del Decreto Direttoriale 21 novembre 2025 (elenco dei fornitori e dei relativi servizi e/o prodotti erogabili)?
+Le soluzioni ammissibili per la successiva fase di presentazione delle domande di agevolazione devono essere censite dai fornitori al momento dell’iscrizione ed ammesse nell’elenco dei fornitori e dei relativi servizi e/o prodotti erogabili.
+Tuttavia, qualora il rivenditore sia in possesso delle certificazioni previste per le diverse categorie di servizi (come indicato nell’allegato 1 del decreto direttoriale 21 novembre 2025), potrà integrare nella propria offerta anche prodotti o servizi di terzi, purché rientranti nelle categorie per cui risulta certificato.
+17) Una volta iscritti al registro, è possibile fornire esclusivamente beni e servizi presenti nel registro stesso o anche servizi non presenti, purché rientranti in una delle categorie di spese ammissibili?
+Le soluzioni ammissibili per la successiva fase di presentazione delle domande di agevolazione devono essere censite dai fornitori al momento dell’iscrizione ed ammesse nell’elenco dei fornitori e dei relativi servizi e/o prodotti erogabili.
+Tuttavia, qualora il fornitore sia in possesso delle certificazioni previste per le diverse categorie di servizi (come indicato nell’allegato 1 del decreto direttoriale 21 novembre 2025), potrà integrare nella propria offerta anche ulteriori prodotti o servizi, purché rientranti nelle categorie per cui risulta certificato.
+18) Quando si parla tra le spese ammissibili di ERP e CRM, le spese verrebbero rimborsate anche qualora questi sistemi fossero on prem oppure per essere rimborsabili devono essere solo ed esclusivamente in cloud.
+Ai sensi dell’art. 5, comma 1, del DM 18 luglio 2025, le tipologie di software ERP e CRM sono ammesse solo nella categoria d) servizi Cloud SaaS. Le uniche tipologie di software ammissibili in modalità on prem sono quelle della categoria b) soluzioni software cyber security.
+19) Nella categoria di spese ammissibili d) servizi Cloud SaaS possono rientrare anche dashboard power BI?
+Sì, nell’ambito della categoria d) servizi Cloud SaaS possono rientrare anche dashboard power BI: infatti le tipologie di servizi indicate nell’elenco delle quattro categorie a), b), c), d), rappresentano un elenco esemplificativo e non esaustivo delle tipologie di servizi/prodotti ammissibili.
+20) Nell’ambito della voce “Servizi di configurazione, monitoraggio e supporto continuativo dei servizi, ivi inclusi i servizi professionali, fatta eccezione per i servizi di formazione”, potreste comunicarci quali servizi rientrano? Cosa si intende in dettaglio per servizi professionali? Sono servizi di mera consulenza?
+I servizi professionali rientranti nella categoria e) di cui all’allegato 1 del decreto direttoriale 21 novembre 2025 sono diversi dalla mera consulenza: sono servizi operativi e tecnici direttamente collegati all’implementazione e gestione delle soluzioni. Restano esclusi i corsi di formazione e la consulenza pura (assessment teorici non seguiti da implementazione).
+21) In relazione alle certificazioni richieste per le varie categorie, è ammissibile anche solo la certificazione della sede principale del fornitore di servizi oppure il fornitore di servizi deve avere la certificazione per tutte le sedi dell’azienda?
+Ai fini dell’iscrizione nell’elenco fornitori, è ammissibile anche solo la certificazione della sede principale del fornitore.
+22) Possono iscriversi all’elenco fornitori anche startup, nuove imprese, società di capitali, di persone, ditte individuali e liberi professionisti?
+Sì, a condizione che i fornitori soddisfino i requisiti di cui all’articolo 4 del decreto direttoriale 21 novembre 2025
+23) Una società ha realizzato diverse applicazioni software per PMI locali che offre in modalità SaaS e utilizzando infrastrutture di public cloud a livello internazionale già certificate (es: Azure, AWS, Google, Oracle, etc.). La società ha recentemente ottenuto la certificazione ISO/IEC 27001, tuttavia non ha incluso le estensioni 27017 e 27018. Tali estensioni sono necessarie per essere ammessi come fornitori oppure, data l'architettura utilizzata, il requisito si considera già soddisfatto dai provider di hosting?
+Il fornitore che vuole iscriversi nell’elenco ed inserire applicazioni software erogate come Software as a Service (SaaS), deve possedere, oltre alla certificazione ISO 9001, la certificazione ISO/IEC 27001 con estensione ISO/IEC 27017 ovvero, quale alternativa la certificazione CSA Star Level 2.
+24) Siamo una PMI Innovativa che offre una piattaforma e-commerce ed appoggia la gestione hosting e protezione dati ad una società terza e su cloud di una grande azienda internazionale: oltre a noi anche loro devono dimostrare di avere le certificazioni?
+Le certificazioni devono essere possedute da chi eroga il servizio, il quale garantisce con la sua certificazione la compliance con tutti i requisiti del decreto. Solo se nell’offerta, e quindi nella fattura al beneficiario, sono riportati e quotati i servizi della società terza e del cloud provider, anche questi dovranno iscriversi nell’elenco dei fornitori e rispondere ai requisiti del Decreto 21 novembre 2025.
+25) Tra i servizi ammissibili possono rientrare software di e-learning per incentivare le imprese ad acquisire competenze interne in materia di cyber security? (Aggiornamento 3/3/2026)
+Le spese ammissibili riguardano soluzioni tecnologiche e/o servizi operativi. Sono esclusi i servizi di formazione o di miglioramento delle competenze, anche se erogati tramite piattaforme software di e-learning offerte in modalità cloud. Pertanto, le sole piattaforme software di e-learning prive di contenuti di formazione, offerte in modalità cloud, sono ammissibili.
+26) Riguardo alla necessità di possedere determinate certificazioni da parte dei fornitori, si chiede se sia possibile costituire un’ATI (associazione temporanea di imprese) di modo che, una azienda con ISO 9001 e una azienda con ISO 27001, possano insieme partecipare alla registrazione a fronte dell'ATI sottoscritta.
+Il Decreto 21 novembre 2025 (art. 4, c. 2, lett. b) e Allegato 1) richiede che il fornitore (singolo soggetto che presenta l’istanza) possegga le certificazioni coerenti con la categoria di servizi/prodotti che offrirà. Non è previsto un meccanismo di iscrizione come RTI/ATI che permetta la “somma” delle certificazioni tra imprese diverse.
+27) La nostra azienda non possiede una certificazione ISO 27001 o una qualificazione ACN del livello richiesto, ma, facendo parte di un gruppo, potremmo avvalerci delle certificazioni della capogruppo / controllante? Inoltre, in caso questo fosse possibile, è necessario che anche la capogruppo si iscriva alla lista dei fornitori?
+Ai fini dell’iscrizione all’elenco fornitori è necessario dimostrare il possesso delle certificazioni indicate nell’allegato 1 del Decreto 21 novembre 2025. Nel caso proposto si potrà iscrivere nell’elenco fornitori la società del gruppo che ha conseguito le certificazioni necessarie, quindi la capogruppo.
+In alternativa, ai fini dell’iscrizione all’elenco fornitori, l’impresa italiana controllata che non possiede autonomamente i requisiti, può avvalersi delle certificazioni conseguite dalla propria capogruppo o dei servizi qualificati ACN della capogruppo. In questo caso, l’impresa controllata che richiede l’iscrizione deve produrre una DSAN nella quale dichiari formalmente:
+Il legame di controllo e/o l’assoggettamento all’attività di direzione e coordinamento da parte della società titolare delle certificazioni o dei servizi qualificati ACN
+L’impegno a rivendere, nell’ambito del voucher cloud e cybersecurity, esclusivamente i servizi e prodotti della capogruppo come indicati in fase di registrazione
+Nel caso in cui intenda inserire nell’elenco ulteriori servizi e prodotti propri, diversi rispetto a quelli della capogruppo, di essere in possesso delle relative certificazioni, da allegare in fase di iscrizione all’elenco fornitori.
+28) Un consorzio stabile è costituito da 8 aziende, di cui due hanno le certificazioni richieste: una azienda ha la ISO 9001 e un’altra la ISO/IEC 27001 con estensione ISO/IEC 27017. Il consorzio stabile può candidarsi come fornitore di implementazione e sviluppo di soluzioni cloud ERP?
+Ai fini dell’iscrizione all’elenco fornitori è necessario dimostrare il possesso delle certificazioni indicate nell’allegato 1 del Decreto 21 novembre 2025. Nel caso proposto si potrà iscrivere nell’elenco fornitori il consorzio stabile.
+29) La risposta alla domanda 10 recita: “[…] a condizione che le certificazioni siano emesse da ente certificatore accreditato da un organismo nazionale di accreditamento di un Paese membro dell’Unione Europea ovvero accreditato da un organismo nazionale di accreditamento beneficiario di un accordo di mutuo riconoscimento con l’organismo nazionale di accreditamento italiano.”
+Se la certificazione viene rilasciata da un ente certificatore che opera sotto accreditamento internazionale rilasciato dall’organismo di accreditamento “International Accreditation Service (IAS)”, a sua volta membro dell’International Accreditation Forum (IAF), va bene o non è ammissibile come certificazione?
+Sì, sono ammissibili tutte le certificazioni rilasciate da enti di certificazione accreditati da organismi di accreditamento appartenenti alle seguenti organizzazioni internazionali: European co-operation for Accreditation (EA), International Accreditation Forum (IAF) e International Laboratory Accreditation Cooperation (ILAC) (queste ultime due ora riunite in Global Accreditation Cooperation Incorporated (GACI). Accredia, l’organismo nazionale di accreditamento italiano, è infatti membro di EA ed è firmataria degli accordi di mutuo riconoscimento IAF MLA – Multilateral Agreements e ILAC MRA – Mutual Recognition Arrangements
+30) Relativamente alla registrazione sul portale fornitori si chiede di chiarire se sarà necessario indicare il prezzo dei prodotti / servizi offerti;
+Sul portale fornitori non sarà richiesto di indicare il prezzo dei servizi e prodotti offerti.
+31) Relativamente alla registrazione sul portale fornitori si chiede di chiarire se sarà possibile registrare dei pacchetti commerciali con un unico codice identificativo (ID prodotto);
+Sul portale fornitori sarà possibile registrare dei pacchetti commerciali. Il fornitore potrà scegliere la "granularità" della rappresentazione della propria offerta, fatta salva la suddivisione in categorie e tipologie indicate nel decreto 21 novembre 2025.
+32) La nostra società opera come system integrator e progetta ed eroga servizi infrastrutturali in modalità cloud (IaaS), comprendenti virtual machine, storage & backup, network & security, anche attraverso l’integrazione di hardware e software di terze parti (fornitori certificati ISO/IEC 27001). Le soluzioni possono essere erogate sia presso data center esterni sia presso data center del cliente, in configurazione cloud o ibrida. Si chiede se tali servizi infrastrutturali, possano rientrare tra i piani di spesa ammissibili alla misura.
+I servizi e prodotti ammissibili nell’elenco dei fornitori devono rientrare nelle categorie di cui al decreto 21 novembre 2025 e possono essere combinati, anche con prodotti di terze parti, per comporre un servizio anche complesso. Rimangono le limitazioni indicate dalle categorie: per esempio, un software gestionale ERP installato presso il data center del cliente non è ammissibile in quanto la modalità di erogazione non è cloud (IaaS, PaaS o SaaS) ed il software ERP non rientra nella categoria b).
+33) Le certificazioni indicate nel Decreto 21 novembre 2025, per le diverse categorie di servizi e prodotti, devono intendersi come requisiti cumulativi o alternativi tra loro?
+Devono intendersi come requisiti cumulativi:
+per ogni categoria di prodotto o servizio, è necessario disporre di tutte le certificazioni indicate nell’allegato 1
+del decreto direttoriale 21 novembre 2025. Per le categorie c) e d), in aggiunta alla certificazione ISO 9001, in alternativa alla certificazione ISO/IEC 27001 con estensione ISO/IEC 27017, è possibile presentare la certificazione CSA Star Level 2.
+34) Nella sezione “Certificazioni” c’è il campo “URL di verifica”, cosa va messo?
+Si tratta di un campo obbligatorio all’interno del quale è necessario inserire il link di collegamento al sito dell’organismo di accreditamento, in particolare alla sezione in cui è possibile verificare l’effettiva validità della certificazione presentata.
+35) La mia azienda ha le certificazioni ISO 9001 e ISO/IEC 27001. Mi occupo di sviluppo software e non sono un cloud service provider: il cloud lo fornisce sempre il cliente pubblico o privato quindi la ISO/IEC 27017 è fuori dal mio perimetro d'azione. Devo comunque fare questa estensione? Perché chi fornisce il cloud ce l'ha già ed io installo presso la sua infrastruttura.
+Come da Allegato n. 1 del Decreto 21 novembre 2025, se non si offrono servizi cloud (IaaS, PaaS, SaaS), appartenenti alle categorie c) e d), non è necessario avere l’estensione 27017 o la CSA Star Level 2.
+Si rammenta però che il software è ammissibile come prodotto nella categoria b) se è una soluzione di cybersecurity o nella categoria d) se è venduto ed erogato come servizio SaaS. In alternativa, sono ammissibili nella categoria e) le giornate professionali utilizzate per sviluppare il software.
+36) L’acquisto di un nuovo server dotato di sistemi di virtualizzazione e Windows Server aggiornato rientra tra le soluzioni hardware cybersecurity ammissibili alle agevolazioni?
+No, l’acquisto di un hardware generico (come può essere un server) non rientra tra le soluzioni hardware di cybersecurity ammissibili.
+37) I servizi professionali e/o continuativi necessari a rendere operativo ed efficace un prodotto ricompreso tra le soluzioni software di cybersecurity di cui alla lettera b) devono essere considerati anch’essi rientranti nella medesima categoria, oppure devono essere classificati ai sensi della lettera e) – “servizi professionali di configurazione, monitoraggio e supporto continuativo”, con conseguente applicazione del relativo limite percentuale sulla spesa complessiva ammissibile?
+A titolo esemplificativo, nel caso di un servizio di monitoraggio della sicurezza basato su tecnologia antimalware (riconducibile tra le soluzioni di cui alla lettera b), si chiede di chiarire se i servizi professionali necessari all’erogazione del monitoraggio debbano essere qualificati:
+ai sensi della lettera b), e pertanto integralmente ammissibili;
+oppure
+ai sensi della lettera e), risultando quindi soggetti al limite del 30% della spesa complessiva ammissibile.
+I servizi professionali e/o continuativi tipici delle soluzioni di cybersicurezza di cui alla lettera b) (es. servizio di monitoraggio della sicurezza basato su tecnologia antimalware) possono essere considerati rientranti nella medesima categoria, a condizione che le soluzioni siano erogate in modalità SaaS. In alternativa è sempre possibile classificarli nella categoria e).
+38)Relativamente al punto "e) servizi di configurazione, monitoraggio e supporto continuativo”, tali servizi devono essere necessariamente riferiti ad un servizio/prodotto inserito nell’elenco dei fornitori dei servizi e prodotti agevolabili?
+Si conferma che, nei piani di spesa, ai fini dell’ammissibilità, i servizi di cui alla categoria e) servizi professionali di configurazione, monitoraggio e supporto continuativo, dovranno essere relativi ad uno o più dei servizi/prodotti delle altre categorie, inseriti nell’elenco.
+39) Le soluzioni software di cybersecurity di cui alla categoria b) (quali: antivirus e antimalware; software di monitoraggio delle reti; soluzioni di crittografia dei dati; sistemi di gestione delle informazioni e degli eventi di sicurezza (SIEM); software di gestione delle vulnerabilità), possono essere erogate anche in modalità cloud?
+Sì, le soluzioni software di cui alla categoria b) sono ammissibili anche in modalità cloud.
+40) Un contratto relativo all’acquisto di servizi Cloud SaaS deve essere qualificato come “sottoscrizione di un abbonamento” soggetto alla durata minima di 24 mesi, oppure può essere ricondotto anche alla fattispecie dell’“acquisto diretto”, con conseguente applicazione del termine di 12 mesi dalla concessione per il completamento del piano di spesa e l’effettuazione dei pagamenti?
+Un contratto relativo all’acquisto di servizi Cloud SaaS può essere ricondotto anche alla fattispecie dell’“acquisto diretto”.
+41) Consultando l’elenco dei fornitori ammessi alla misura, alla nostra società risultano associate categorie e tipologie di servizi per le quali non avevamo presentato richiesta di qualificazione. L’istanza trasmessa riguardava servizi della categoria D (Servizi Cloud SaaS) e non comprendeva soluzioni hardware né software in ambito cybersecurity. Tale associazione è corretta oppure è un’anomalia del sistema?
+Inoltre, poiché il portale non riporta il dettaglio delle singole soluzioni Cloud SaaS oggetto della richiesta di qualificazione, è corretto utilizzare il codice attribuito alla relativa tipologia per tutte le soluzioni di quella tipologia ricomprese nella domanda presentata?
+L’associazione tra fornitori e categorie/tipologie di servizi riportata in elenco è corretta, in quanto le tipologie di prodotti e servizi ammesse sono quelle abilitate dal possesso delle certificazioni, come indicate nell’Allegato 1 del Decreto Direttoriale 21 novembre 2025, o dalla qualificazione ACN.
+A queste tipologie di servizi sono associati i relativi codici identificativi, riportati in ultima colonna nell’elenco pubblicato, che dovranno essere indicati nell’offerta al Beneficiario e nella domanda di agevolazione, a seconda dei servizi effettivamente richiesti dal Beneficiario.
+Un singolo codice identificativo, inoltre, può essere associato a più servizi, se questi sono tutti della stessa tipologia (es: il fornitore VCCFA2600009999 potrà offrire ad uno stesso Beneficiario diversi servizi di cloud computing con lo stesso codice identificativo VCCFA2600009999-C1 della tipologia “
+C1. Virtual machine”
+).
+Potete ovviamente non considerare e non utilizzare i codici identificativi a voi assegnati ma che non sono di vostro interesse.
+42)
+Consultando l’elenco risultiamo accreditati per le categorie A (Soluzioni hardware cybersecurity), B (Soluzioni software cybersecurity) ed E (Servizi professionali di configurazione, monitoraggio e supporto continuativo), pur avendo noi inserito in domanda solo un servizio di categoria E.
+Pertanto, essendo accreditati anche per le categorie A e B, possiamo inserire nei nostri progetti verso i clienti che lo richiederanno, anche soluzioni hardware e software rientranti nelle categorie A e B di
+brand
+che non sono essi stessi presenti nell'elenco, dato che la garanzia di rispetto delle certificazioni/requisiti ricade sulla nostra stessa società che è accreditata?
+Sì, l’accreditamento ottenuto consente alla Vostra società di operare per le categorie per le quali risulta ammessa, nel rispetto delle disposizioni previste dalla misura. Si conferma pertanto la possibilità di rivendere servizi/prodotti di soggetti terzi anche non presenti nell’elenco delle società accreditate.
+43) Siamo un vendor e operiamo tramite partner con una modalità di vendita denominata Modello MSP (Managed Service Provider): le licenze sono vendute dal vendor al partner MSP ed a lui intestate, che rivende a sua volta al cliente finale tali licenze come servizio. Il cliente finale PMI può richiedere il contributo anche se la licenza non è intestata direttamente alla PMI ma al partner MSP? È riconducibile alla categoria D "Servizi Cloud SaaS"?
+L'ammissibilità non dipende esclusivamente dall'intestazione formale della licenza, bensì dalla configurazione contrattuale e dalla modalità di erogazione del servizio al beneficiario.
+Nel caso descritto, il modello MSP può essere considerato compatibile con la categoria D qualora:
+il Partner MSP che rivende e fattura al cliente finale tali licenze come servizio sia un fornitore accreditato nell’elenco;
+la tipologia di servizio/prodotto sia censita nell'elenco dei prodotti e servizi ammessi del fornitore o del vendor.
+il servizio sia effettivamente erogato alla PMI in modalità SaaS.
+44) Un fornitore iscritto all'elenco e in possesso delle certificazioni previste dall'Allegato 1 del Decreto Direttoriale 21 novembre 2025, può rivendere ai beneficiari prodotti o servizi di vendor NON iscritti nell’elenco? Il prodotto o servizio di terzi può essere commercializzato anche autonomamente oppure deve necessariamente costituire un elemento accessorio rispetto a un prodotto o servizio proprio del fornitore?
+Sì, il fornitore può offrire al beneficiario prodotti e servizi di vendor NON iscritti nell’elenco, purché riconducibili a una tipologia per la quale il fornitore risulta accreditato.
+Inoltre, il prodotto o servizio di terzi può essere commercializzato anche autonomamente. A titolo esemplificativo: un fornitore ammesso per la tipologia A.1 può offrire ad un beneficiario anche solo un firewall di un vendor produttore terzo.
+45) Un fornitore ammesso per la categoria E può offrire ad un beneficiario anche solo il servizio di configurazione, assistenza e manutenzione relativo, per esempio, a un ERP (categoria D.3) sviluppato e commercializzato da un produttore non presente nell’elenco dei fornitori ammessi?
+Sì, un fornitore ammesso per la categoria E può offrire ad un beneficiario anche solo il servizio di configurazione, assistenza e manutenzione. In questo caso però, poiché i servizi di cui alla lettera E sono ammissibili nella misura massima del 30% del complessivo piano di spesa e devono essere connessi ad uno o più dei servizi delle altre categorie, il beneficiario dovrà includere nel piano di spesa (per almeno il 70% del valore) anche, nell’esempio, il software ERP con il relativo codice identificativo della tipologia D.3 presente in elenco, appartenente allo stesso fornitore dei servizi E di configurazione, assistenza e manutenzione ovvero ad altro fornitore produttore del software.
+46) Un fornitore può offrire esclusivamente i prodotti e i servizi così come indicati espressamente nella propria domanda di ammissione all'elenco oppure anche altri prodotti e servizi riconducibili alle categorie e tipologie per le quali risulta ammesso, in base alle certificazioni possedute?
+L’offerta del fornitore non è limitata esclusivamente ai singoli prodotti o servizi indicati nell'istanza di ammissione. Le categorie e le tipologie di prodotti e servizi per cui il fornitore risulta ammesso, sono determinate sulla base delle certificazioni possedute e/o della qualificazione ACN, secondo quanto previsto dall'Allegato 1 del Decreto Direttoriale 21 novembre 2025.
+Pertanto, il fornitore può offrire al beneficiario prodotti e servizi ulteriori (sia propri sia di altri fornitori) anche non specificamente dichiarati nella domanda di iscrizione, purché riconducibili a una tipologia per la quale risulta accreditato e ricompresi nell’elenco dei codici identificativi ammessi.
+47) Si chiede di specificare se la sola attività di configurazione, attivazione e messa in esercizio di una VPN, realizzata utilizzando l'infrastruttura di rete e gli apparati già nella disponibilità del beneficiario (ad esempio mediante configurazione di firewall e/o router esistenti per l'attivazione di tunnel VPN site-to-site o client-to-site) sia ammissibile nella categoria E) e, conseguentemente, se trovi applicazione il relativo limite massimo del 30% del piano di spesa complessivo, nonché la condizione che tali attività siano collegate ad almeno uno degli altri servizi oggetto della richiesta di agevolazione.
+L’attività di configurazione, attivazione e messa in esercizio di una VPN ricade tra i servizi professionali della categoria E), tuttavia questi devono essere connessi ad uno o più degli altri servizi o prodotti delle categorie A, B, C o D; questi ultimi sono ammissibili nei piani di spesa solo se nuovi o migliorativi rispetto ai servizi già in uso.
+Nel caso specifico, l'infrastruttura di rete e gli apparati, essendo già nella disponibilità del beneficiario, non sono inclusi nel piano di spesa e pertanto le relative attività di configurazione non sono ammissibili.
+48) Nella predisposizione delle offerte commerciali, è necessario attenersi a un listino standard oppure è possibile elaborare offerte personalizzate in funzione delle specifiche esigenze del cliente? Si chiede inoltre di precisare quale documentazione tecnica debba essere prodotta per comprovare la differenza sostanziale tra la soluzione preesistente e quella oggetto della richiesta di agevolazione.
+Non è necessario attenersi a un listino standard in quanto le offerte devono essere elaborate e personalizzate in funzione delle specifiche esigenze del cliente: l’offerta del fornitore dovrà contenere una descrizione dello stato di partenza del soggetto richiedente in termini di adozione di servizi di cloud computing e cyber security e l’upgrade garantito attraverso i servizi e/o prodotti ricompresi nell’offerta stessa.
+In sede di presentazione della domanda il beneficiario dovrà dichiarare l’effettivo stato di partenza e il miglioramento previsto attraverso l’acquisizione dei servizi/prodotti indicati.
+Sarà infine possibile produrre, all’atto dell’inserimento della domanda, ogni altra documentazione ritenuta utile a comprova del miglioramento dichiarato.
+49) Il Decreto prevede che il soggetto richiedente disponga di un contratto per la fornitura di servizi di connettività con “velocità minima in download di 30 Mbps”. Si chiede di chiarire se si debba intendere come banda minima garantita/velocità minima garantita in download pari ad almeno 30 Mbps.
+No, deve intendersi come velocità nominale: il soggetto beneficiario, alla data di presentazione della domanda, deve disporre di un contratto per la fornitura di servizi di connettività che abbia una velocità nominale o massima in download pari o superiore a 30 Mbps.
+50) Con riferimento al modello distributivo multilivello (Vendor > Distributore B2B > Rivenditore/System Integrator > Cliente Finale Beneficiario), si richiede quali codici identificativi vadano utilizzati nel caso in cui un system integrator accreditato nell’elenco dei fornitori acquisti un prodotto (per esempio di tipologia C2) da un altro fornitore accreditato, per esempio un vendor. Quale codice identificativo del prodotto di tipologia C2 deve essere indicato nell’offerta e nella fattura, quello del rivenditore/system integrator o quello del vendor?
+Se il servizio agevolato è un prodotto del vendor, ma la fattura è emessa da un rivenditore, il codice da utilizzare è quello del rivenditore censito nell'elenco MIMIT.
+Tuttavia, qualora il rivenditore non sia abilitato per quella categoria di servizi (es. Categoria C o D), è necessario utilizzare il codice del vendor iscritto all’elenco.
+Più in generale:
+se il system integrator è
+accreditato
+per la tipologia interessata, può offrire al beneficiario prodotti o servizi di terzi, anche non accreditati nell'elenco dei fornitori, purché riconducibili a una tipologia per la quale risulta accreditato. In tal caso, nell'offerta e nella domanda di agevolazione deve essere indicato il
+codice identificativo del system integrator
+se il system integrator
+non è accreditato
+per la tipologia interessata, può includere nell'offerta prodotti o servizi forniti da un altro fornitore accreditato per quella tipologia. In tal caso, nell'offerta devono essere indicati il
+fornitore originario accreditato
+e il relativo
+codice identificativo
+, che dovrà essere riportato anche nella domanda di agevolazione, pur restando in capo al system integrator l'offerta e la fatturazione al beneficiario.
+51) Si richiede un chiarimento in merito all'ammissibilità di soluzioni di cybersecurity erogate in modalità servizio mediante contratto di abbonamento della durata non inferiore a 24 mesi.
+In particolare, si chiede di confermare se un fornitore accreditato per le categorie A, B ed E possa offrire al beneficiario una soluzione integrata di cybersecurity nella quale:
+gli apparati hardware di categoria A (quali firewall, NGFW, router/switch e dispositivi analoghi) siano messi a disposizione del beneficiario per l'intera durata dell'abbonamento senza trasferimento della proprietà (es. noleggio o comodato d’uso)
+i software di categoria B siano erogati mediante diritto d'uso o altra forma di fruizione del servizio, senza trasferimento della titolarità delle licenze.
+Ai fini dell'ammissibilità dell'investimento, la permanenza della proprietà degli apparati hardware e delle licenze software in capo al fornitore non costituisce elemento ostativo, purché il beneficiario disponga effettivamente della soluzione per la durata minima prevista dalla misura e siano rispettate tutte le ulteriori condizioni di ammissibilità.
+52) È ammissibile l’acquisizione di servizi cloud in modalità a consumo (pay-per-use), anche mediante credito prepagato successivamente utilizzato per la fruizione dei servizi? In tali casi, ai fini della rendicontazione, è possibile presentare la fattura di acquisto del credito unitamente a report periodici di utilizzo dei servizi?
+No. La modalità a consumo (
+pay-per-use
+), anche realizzata mediante l’acquisto anticipato di credito prepagato, non è ammissibile ai fini della misura.
+Ai sensi della disciplina agevolativa, i prodotti e i servizi possono essere acquisiti esclusivamente mediante:
+acquisto diretto
+, che comporta il pagamento di uno o più prodotti o servizi a fronte di un corrispettivo determinato;
+sottoscrizione di un abbonamento
+, caratterizzato da canoni predeterminati e da una durata non inferiore a 24 mesi.
+La modalità a consumo non è riconducibile a nessuna delle predette fattispecie, in quanto il corrispettivo finale dipende dall’effettivo utilizzo del servizio e non risulta determinabile in via preventiva. Inoltre, la misura richiede che, già in fase di domanda, siano indicati i servizi da acquisire, la modalità di acquisizione prescelta e il relativo importo delle spese ammissibili, elementi che non risultano compatibili con una tariffazione variabile basata sui consumi futuri.
+Pertanto, non sono ammissibili formule di acquisizione basate su consumo effettivo, credito prepagato, plafond di utilizzo o analoghe modalità
+pay-per-use
+, anche qualora il fornitore sia in grado di produrre report di dettaglio dei consumi e di riconciliare il credito acquistato con i servizi successivamente fruiti.
+53. Un’impresa acquista da un fornitore qualificato ed iscritto un servizio D4 (es. una piattaforma ecommerce in Saas). L’uso di detto servizio è da contratto di 36 mesi. L’acquisto può essere effettuato come “acquisto diretto”?
+Sì. Un contratto SaaS può essere ricondotto all'acquisto diretto anche se il servizio ha durata 36 mesi.
+Nel caso di acquisto diretto, le spese devono essere sostenute e pagate entro 12 mesi dal provvedimento di concessione. Sono ammessi anche pagamenti tramite acconti e saldo purché successivi alla domanda e nei termini dei 12 mesi.
+54. Come si distingue la modalità di acquisto diretto da quella in abbonamento?
+Quello che conta ai fini della distinzione tra le due modalità non è la durata del servizio ma la modalità di pagamento:
+acquisto diretto: pagamento del servizio/prodotto senza canoni ricorrenti;
+abbonamento: pagamento periodico mediante canoni e durata minima 24 mesi.
+55. Qual è la durata del programma da inserire nella domanda di agevolazione?
+Occorre inserire da 1 a 12 mesi nel caso di soli acquisti diretti e 24 mesi nel caso di abbonamento.
+Per l’acquisto diretto l’inizio del programma decorre dalla data del decreto di concessione e tutte le spese devono essere sostenute e pagate entro 12 mesi.
+Per l’abbonamento conta la data di sottoscrizione del contratto e le spese devono essere sostenute e pagate nei primi 24 mesi.
+56. L’impresa si è iscritta all’elenco Fornitori – ad esempio - per la Macrotipologia D) Servizi Cloud SaaS e Tipologia D4 e D3. Nell’elenco risulta abilitata anche per Macrotipologie per le quali non ha fatto richiesta di iscrizione. Si chiede:
+l’impresa può eventualmente offrire ulteriori prodotti o servizi previsti dalla misura purché ricompresi fra le tipologie abilitate nell’elenco?
+queste tipologie possono essere solo rivendute (in quanto prodotti di terzi) o possono essere fornite dall’impresa anche se non dichiarate al momento dell’iscrizione?
+a) Sì. Il fornitore può offrire servizi appartenenti a tutte le tipologie per le quali risulta abilitato, in base alle certificazioni possedute.
+b) Possono essere offerti sia prodotti propri sia di terzi, anche non dichiarati nella domanda di iscrizione, purché riconducibili a tipologie per cui il fornitore risulti accreditato e per le quali gli è stato assegnato un codice.
+57. Nell’offerta al beneficiario, i campi "Nome prodotto/servizio" e "Descrizione" possono essere compilati liberamente dal fornitore oppure devono coincidere con il catalogo censito? E nella domanda di agevolazione?
+I campi "Nome prodotto/servizio" e "Descrizione" non devono necessariamente coincidere con quelli presentati nella domanda di accreditamento al catalogo fornitori. Nell’offerta e nella domanda di agevolazione è invece importante descrivere chiaramente il prodotto o servizio proposto, indicando il produttore e tutti gli elementi utili a identificarne l’attinenza con la categoria e tipologia di servizio/prodotto associato, oltre a specificare se si tratta di una soluzione nuova, aggiuntiva o tecnologicamente più avanzata e sicura rispetto a quelle già utilizzate dal beneficiario.
+58. Si chiede se il costo di un server possa essere considerato ammissibile quando non viene acquistato come infrastruttura IT generica, ma come componente hardware indispensabile per l'implementazione e il funzionamento di una specifica soluzione di cybersecurity basata su intelligenza artificiale per il rilevamento di vulnerabilità e tentativi di intrusione.
+L'acquisto di un server generico non è ammissibile. Tuttavia, la spesa può essere ammessa se il server fa parte di una soluzione integrata hardware e software (da censire nella categoria A9) che realizza una specifica funzione di cybersecurity coerente con gli obiettivi della misura. In tal caso, il fornitore deve dimostrare che la soluzione introduce un effettivo miglioramento della sicurezza informatica dell'impresa e rappresenta un'innovazione o un significativo avanzamento rispetto agli strumenti già utilizzati.
+59. Un NAS (Network Attached Storage) utilizzato per backup può essere classificato nella categoria A9? E un software di backup può essere classificato nelle categorie B3 o B9?
+Sì, qualora NAS (e relative componenti accessorie quali DAS e HDD spare) o software di backup siano destinati alla realizzazione di una nuova architettura di backup, disaster recovery e protezione dei dati, finalizzata ad aumentare la resilienza informatica, la disponibilità delle informazioni e la capacità di ripristino a seguito di incidenti di sicurezza, tali apparati e software possono essere ricondotti alle soluzioni hardware di cybersecurity (categoria A9) o software di cybersecurity (categorie B3 o B9) ammissibili, purché non siano finalizzati al mero incremento della capacità di archiviazione e risultino nuovi o sostanzialmente migliorativi rispetto alle soluzioni già in uso del beneficiario.
+2. Beneficiari e requisiti di accesso
+1) Chi può richiedere il voucher MIMIT?
+Possono richiedere il Voucher Cloud e Cybersecurity del MIMIT le micro, piccole e medie imprese (PMI) e i lavoratori autonomi/liberi professionisti operanti in Italia. Per accedere all'agevolazione è necessario disporre, al momento della presentazione della domanda, di una connessione Internet con velocità di download pari ad almeno 30 Mbps e possedere gli ulteriori requisiti previsti dalla normativa.
+(Cfr. articolo 4 del D.M.18 luglio 2025 e articolo 3 del Decreto Direttoriale 4 agosto 2026)
+2) Quali sono i parametri dimensionali per la definizione di PMI ai fini della misura?
+Per PMI si intendono le microimprese, piccole imprese e medie imprese come definite dalla Raccomandazione 2003/361/CE della Commissione europea.
+In particolare:
+Media impresa
+: meno di 250 occupati e fatturato annuo non superiore a 50 milioni di euro oppure totale di bilancio annuo non superiore a 43 milioni di euro
+Piccola impresa
+: meno di 50 occupati e fatturato annuo oppure totale di bilancio annuo non superiore a 10 milioni di euro
+Microimpresa
+: meno di 10 occupati e fatturato annuo oppure totale di bilancio annuo non superiore a 2 milioni di euro.
+La verifica della dimensione d'impresa è effettuata secondo le modalità previste dalla normativa europea, tenendo conto, ove applicabile, dei rapporti di associazione e collegamento tra imprese.
+(Cfr. articolo 4 del DM 18 luglio 2025 e Raccomandazione 2003/361/CE della Commissione europea)
+3) Un’impresa che ha superato le soglie dimensionali delle PMI nell’ultimo esercizio può accedere al Voucher Cloud e Cybersecurity?
+Sì. Un’impresa che era qualificabile come PMI e che ha superato le soglie dimensionali previste dalla normativa europea
+in un solo esercizio non perde automaticamente tale qualifica
+. La variazione di dimensione assume rilevanza solo se il superamento delle soglie viene confermato per due esercizi consecutivi. Pertanto, un'impresa che nel 2024 possedeva i requisiti di PMI e nel 2025 ha superato le relative soglie dimensionali può, in linea generale, continuare a essere considerata PMI ai fini dell'accesso alla misura, fermo restando il rispetto di tutti gli altri requisiti previsti dal bando. Tuttavia, qualora il superamento di tali limiti continui per il secondo anno consecutivo, le agevolazioni maturate saranno oggetto di revoca per mancato rispetto dei requisiti di accesso della misura.
+(Cfr. Art. 1, lett. c), del Decreto 18 luglio 2025; Raccomandazione 2003/361/CE della Commissione europea, art. 4, par. 2; Allegato I al Regolamento (UE) n. 651/2014 (GBER); Parere della Commissione per la determinazione della dimensione aziendale, quinta riunione del 19 luglio 2010, quesito n. 32)
+4) Per accedere alla misura è necessario aver depositato almeno un bilancio approvato?
+No.
+Il deposito di uno o più bilanci non è indicato come un requisito di ammissibilità dalla normativa.
+5) Le imprese di recente costituzione possono presentare domanda?
+Sì.
+Le imprese di nuova costituzione possono accedere alla misura anche qualora non abbiano ancora depositato alcun bilancio, purché risultino regolarmente costituite, iscritte al Registro delle imprese, attive e in possesso di tutti gli altri requisiti previsti.
+(Cfr. articolo 4, comma 1, del D.M. 18 luglio 2025)
+6) Quali sono gli ulteriori requisiti per accedere al voucher?
+Al momento dell'invio della domanda servono:
+un contratto di connettività con velocità minima in download di 30 Mbps
+la regolarità dell'obbligo assicurativo contro calamità naturali ed eventi catastrofali, nel caso di PMI
+l'impresa deve essere regolarmente costituita, iscritta al Registro delle imprese e attiva, non in liquidazione volontaria né sottoposta a procedure concorsuali, e non operare nei settori esclusi dal regolamento de minimis. In caso di lavoratore autonomo, è in possesso della partita IVA.
+(Cfr. articolo 4, commi 1 e 2, del D.M, 18 luglio 2025)
+7) Se l’impresa opera in un immobile di terzi (in affitto, comodato o a titolo gratuito) deve stipulare la polizza catastrofale?
+Dipende dalla copertura già esistente sui beni utilizzati. Se il fabbricato in cui l’impresa svolge la propria attività è già coperto da una
+polizza Catastrofale conforme
+stipulata dal proprietario o da altro soggetto, non è necessario duplicare l’assicurazione sul medesimo immobile. L’impresa deve tuttavia verificare se utilizza terreni, impianti, macchinari o attrezzature industriali e commerciali che non risultano già coperti e che richiedono quindi una copertura autonoma. In generale, l’obbligo assicurativo riguarda i beni impiegati nell’attività d’impresa, anche quando non sono di proprietà dell’impresa stessa.
+8) Se l’impresa utilizza beni in affitto, leasing o comodato e non ne è proprietaria, chi deve stipulare la polizza obbligatoria contro le calamità naturali e gli eventi catastrofali?
+La norma chiarisce che l’obbligo assicurativo contro le calamità naturali riguarda tutti i beni utilizzati dall’impresa per svolgere la propria attività che rientrano nelle categorie di terreni, fabbricati, impianti, macchinari e attrezzature previste dal codice civile. L’obbligo non dipende dalla proprietà del bene: l’impresa deve assicurare anche beni utilizzati in locazione, leasing, comodato o con altro titolo, purché siano impiegati nell’attività aziendale. Fanno eccezione solo i beni che sono già coperti da un'assicurazione equivalente contro gli stessi rischi, anche se la polizza è stata stipulata da un soggetto diverso dall'impresa utilizzatrice, ad esempio dal proprietario dell'immobile o del macchinario.
+(Cfr.
+Polizze catastrofali - Risposte alle domande frequenti (FAQ)
+– FAQ 1)
+9) Dove posso trovare ulteriori informazioni circa la polizza catastrofale?
+Sul sito del MiMIT – Ministero delle Imprese e del Made in Italy – sono state pubblicate delle FAQ sulle polizze catastrofali (Decreto interministeriale 30 gennaio 2025, n. 18), disponibili al link:
+Polizze catastrofali - Risposte alle domande frequenti (FAQ)
+10) È ammissibile utilizzare una SIM dati o una connessione mobile dedicata per soddisfare il requisito dei 30 Mbps?
+No
+, non sono ammissibili servizi di connettività basati su rete mobile. Sono ammissibili, a titolo esemplificativo:
+connessioni in fibra ottica
+connessioni VDSL
+connessioni FWA
+connessioni satellitari.
+purché il contratto relativo ai servizi di connettività garantisca il requisito minimo previsto dall'articolo 4, comma 1, del D.M. 18 luglio 2025.
+(Cfr. dall'articolo 4, comma 1, del D.M. 18 luglio 2025)
+11) Quale documentazione deve essere presentata per dimostrare la disponibilità di una connessione di almeno 30 Mbps?
+In fase di presentazione della domanda, è sufficiente rendere una dichiarazione attestante la disponibilità di un servizio di connettività con velocità minima in download pari a 30 Mbps.
+La documentazione comprovante tale requisito sarà richiesta in fase di erogazione del contributo. In tale sede, il beneficiario dovrà presentare idonea documentazione attestante l'effettiva disponibilità del servizio, ad esempio il contratto sottoscritto con l'operatore di telecomunicazioni.
+Si precisa che il contratto di connettività prodotto in fase di erogazione dovrà risultare già in essere e valido alla data di presentazione della domanda, a conferma della veridicità della dichiarazione resa dal soggetto richiedente.
+(Cfr. Art. 5, comma 3, lettera c) e Art. 7, comma 4, lettera b) del Decreto Direttoriale 4 agosto 2026; Art. 7, comma 4, lettera b) del Decreto 18 luglio 2025)
+12) Nel caso in cui l'impresa o il libero professionista utilizzino un contratto di connettività intestato a un soggetto diverso da quello che presenta la richiesta di Voucher, è possibile soddisfare il requisito di connettività richiesto dalla misura?
+Sì
+. Il requisito di connettività può essere soddisfatto anche qualora il contratto sia intestato a un soggetto diverso dall'impresa o dal libero professionista richiedente il contributo, purché
+esista un rapporto dimostrabile tra le parti e che la connessione sia riferita alla sede indicata nella domanda di agevolazione
+. In sede di richiesta di erogazione, il beneficiario dovrà fornire idonea documentazione attestante la disponibilità del servizio di connettività e presentare il relativo contratto, anche se intestato a un soggetto terzo, accompagnato da una dichiarazione nella quale il soggetto terzo intestatario del contratto di connettività indica la disponibilità del suddetto servizio di connettività in favore del beneficiario.
+13) È possibile presentare più domande da parte di imprese appartenenti alla stessa Impresa Unica?
+Ciascun soggetto beneficiario può presentare una sola domanda di agevolazione. Tale limitazione deve intendersi riferita al singolo soggetto giuridico richiedente e non all'Impresa Unica nel suo complesso. Pertanto,
+due o più imprese giuridicamente distinte appartenenti alla medesima Impresa Unica possono presentare autonome domande di agevolazione
+, purché ciascuna sia in possesso dei requisiti di ammissibilità previsti. Resta fermo che, ai fini della concessione dell'agevolazione, trova applicazione il
+Regolamento (UE) 2023/2831
+relativo agli aiuti
+«de minimis»
+. Conseguentemente, la verifica del rispetto dei massimali previsti dalla disciplina «de minimis» è effettuata con riferimento all'Impresa Unica, come definita dalla normativa europea. Qualora la concessione dell'aiuto comporti il superamento del massimale «de minimis» disponibile per l'Impresa Unica, l'agevolazione non potrà essere concessa, in tutto o in parte, nei limiti previsti dalla normativa applicabile.
+14) Le PMI soggette agli obblighi NIS/NIS2 possono accedere al Voucher Cloud & Cybersecurity per realizzare investimenti finalizzati al raggiungimento dei suddetti obblighi?
+Le PMI soggette agli obblighi NIS/NIS2 possono beneficiare del Voucher Cloud & Cybersecurity anche quando gli investimenti sono finalizzati al rispetto di tali obblighi, purché risultino soddisfatti tutti i requisiti e le condizioni previsti dalla normativa agevolativa.
+15) Le aziende agricole possono accedere al Voucher Cloud & Cybersecurity?
+Le imprese operanti nel settore della produzione primaria di prodotti agricoli sono escluse dall'ambito di applicazione della misura. Tuttavia, qualora un'impresa eserciti, oltre alle attività escluse, anche attività economiche diverse rientranti nell'ambito di applicazione del Regolamento (UE) 2023/2831 (de minimis), l'agevolazione può essere riconosciuta con riferimento a tali attività, a condizione che:
+siano rispettati tutti i requisiti di ammissibilità previsti dalla misura
+il piano di spesa sia chiaramente riferibile alle attività ammissibili
+sia possibile distinguere le attività ammissibili da quelle escluse
+il codice ATECO riferibile all'attività ammissibile ai sensi del Regolamento (UE) 2023/2831 risulti già attivo alla data di presentazione della domanda di agevolazione.
+In tali casi, l'ammissibilità sarà valutata esclusivamente con riferimento all'attività economica rientrante nell'ambito di applicazione del regime de minimis e alle spese direttamente riconducibili a tale attività. Pertanto, la sola qualifica di impresa agricola non determina automaticamente l'esclusione dalla misura. A titolo esemplificativo, nel caso di imprese che svolgano anche attività quali la trasformazione di prodotti, l'attività agrituristica o altre attività economiche ammissibili, l'eventuale riconoscimento dell'agevolazione è subordinato alla verifica della riconducibilità del piano di spesa a tali attività e del rispetto delle condizioni previste dalla disciplina vigente.
+(Cfr. Articolo 4, comma 1 e Art. 1, comma 1, lett. b) e c) del D.M. 18 luglio 2025; Art. 3, commi 1 e 2 del Decreto Direttoriale 4 agosto 2026)
+16) Gli Ordini professionali e le Fondazioni degli Ordini professionali possono accedere alla misura?
+No
+. I beneficiari della misura sono le micro, piccole e medie imprese (PMI) e i lavoratori autonomi in possesso dei requisiti previsti dalla normativa. Gli Ordini professionali e le Fondazioni degli Ordini professionali non rientrano tra le categorie di soggetti beneficiari espressamente individuate dalla misura e, pertanto, non possono accedere alle agevolazioni.
+(Cfr. articolo 4 del D.M. 18 luglio 2025 e articolo 3 del Decreto Direttoriale 4 agosto 2026)
+17) Gli studi professionali associati possono accedere alla misura?
+No
+. I beneficiari della misura sono le micro, piccole e medie imprese (PMI) iscritte al Registro delle Imprese e i lavoratori autonomi in possesso dei requisiti previsti dalla normativa. Gli studi professionali non rientrano tra le categorie di soggetti beneficiari espressamente individuate dalla misura e, pertanto, non possono accedere alle agevolazioni. Possono invece accedere, i singoli professionisti, dotati di propria partita IVA, facenti parte dello studio e che rispettano i requisiti previsti dalla normativa.
+(Cfr. articolo 4 del D.M. 18 luglio 2025 e articolo 3 del Decreto Direttoriale 4 agosto 2026)
+18) Un CAF può accedere al Voucher Cloud & Cybersecurity?
+Sì
+. Un CAF può accedere alla misura qualora sia costituito in forma di impresa e risulti in possesso di tutti i requisiti previsti dalla normativa. L'ammissibilità è pertanto valutata sulla base della natura giuridica del soggetto richiedente e del possesso dei requisiti previsti dalla normativa, indipendentemente dall'attività di assistenza fiscale svolta.
+(Cfr. articolo 4 del D.M. 18 luglio 2025)
+19) Un Consorzio può accedere al Voucher Cloud & Cybersecurity?
+Sì
+. Un Consorzio può presentare domanda di agevolazione qualora sia qualificabile come PMI ai sensi della normativa europea e risulti in possesso di tutti i requisiti previsti dalla normativa. L'ammissibilità è verificata caso per caso sulla base della forma giuridica, della dimensione d'impresa e del possesso degli ulteriori requisiti previsti dalla misura.
+(Cfr. articolo 4 del D.M. 18 luglio 2025)
+20) Un Confidi può accedere alla misura Voucher Cloud & Cybersecurity?
+Sì
+. La normativa non prevede alcuna esclusione specifica per i Confidi né per le imprese operanti nel settore delle attività finanziarie e assicurative. La normativa stabilisce infatti che possono accedere alle agevolazioni tutte le PMI, indipendentemente dall'attività esercitata, purché rispettino i requisiti previsti.
+(Cfr. articolo 3, comma 2, del Decreto Direttoriale 4 agosto 2026 e articolo 4 del D.M. 18 luglio 2025)
+2.1 Spese e servizi ammissibili
+21) Quali servizi possono essere finanziati con il voucher?
+Sono finanziabili servizi e i prodotti, riportati nell’elenco dei fornitori ammessi, relativi alle seguenti categorie:
+soluzioni hardware cyber security
+: firewall; firewall di nuova generazione (NGFW); router/switch sicuri; dispositivi di prevenzione delle intrusioni (IPS)
+soluzioni software cyber security
+: antivirus e antimalware; software di monitoraggio delle reti; soluzioni di crittografia dei dati; sistemi di gestione delle informazioni e degli eventi di sicurezza (SIEM); software di gestione delle vulnerabilità
+servizi cloud infrastrutturali (IaaS) e di piattaforma (PaaS)
+: virtual machine; servizi di storage & backup; network & security (inclusi connettività VPN e servizi DDoS); database
+servizi Cloud SaaS
+: software di contabilità; soluzioni per la gestione delle risorse umane (HRM); sistemi di gestione produttività/Workflow (ERP), incluse soluzioni di produttività aziendale integrate con funzionalità di intelligenza artificiale; software per la gestione di contenuti digitali (CMS) ed e-commerce; strumenti per gestire le interazioni con i clienti (CRM) che includono, tra gli altri, i servizi di collaborazione e centralino virtuale (UCC e PABX). Rientrano tra i servizi di cui alla presente lettera anche i sistemi per erogare la formazione, fatta eccezione per le spese afferenti ai contenuti formativi
+i servizi di configurazione, monitoraggio e supporto continuativo dei servizi
+ivi inclusi i servizi professionali, fatta eccezione per i servizi di formazione delle PMI e lavoratori autonomi beneficiari del contributo. I servizi di cui alla presente lettera sono ammissibili nella misura massima del 30% del complessivo piano di spesa e devono essere connessi ad uno o più degli altri servizi individuati dal presente comma, in quanto intesi come servizi accessori funzionali a promuovere le finalità di transizione digitale e sviluppo di soluzioni tecnologiche individuate dal decreto 18 luglio 2025.
+I servizi e) sono ammissibili entro il limite del 30% del valore complessivo del piano di spesa.
+(Cfr. articolo 5 del D.M. 18 luglio 2025)
+22) Quali spese non sono finanziabili?
+Il voucher finanzia esclusivamente l'acquisto di
+soluzioni nuove o significativamente migliorative
+rispetto a quelle già in uso. Pertanto, non sono ammissibili le spese che non determinano un reale avanzamento tecnologico o un incremento del livello di sicurezza informatica dell'impresa. A titolo esemplificativo,
+non sono finanziabili
+:
+soluzioni o servizi con prestazioni analoghe a quelli già utilizzati dall'impresa
+estensioni di licenze già possedute
+aumenti del numero di postazioni, utenti o utenze di servizi già in uso
+semplici aggiornamenti di versione che non introducano un miglioramento sostanziale della soluzione esistente
+interventi che si limitino al mantenimento dell'infrastruttura tecnologica già disponibile senza apportare nuove funzionalità o maggiori livelli di sicurezza.
+(Cfr. articolo 2, comma 2, del D.M. 18 luglio 2025 e Art. 4, comma 3, del Decreto Direttoriale 4 agosto 2026)
+23) È possibile richiedere il contributo per servizi già acquistati, attivati, rinnovati o implementati presso clienti esistenti?
+Non sono ammissibili alle agevolazioni le spese connesse all’acquisizione di uno o più prodotti e/o servizi aventi prestazioni analoghe a quelle dei prodotti e/o servizi già in uso dei soggetti beneficiari. Sono da ritenersi, altresì, escluse le spese sostenute per effettuare un aggiornamento di versione di un servizio o prodotto già in uso qualora non realizzi contestualmente un miglioramento sostanziale rispetto alla soluzione in uso, ad esempio attraverso l’introduzione di nuove funzioni di automazione o di intelligenza artificiale. Sono altresì escluse le spese connesse all’estensione di una licenza già in possesso o all’aumento del numero di postazioni licenziate o di utenze del soggetto proponente.
+(Cfr. Art.4 comma 3 del Decreto Direttoriale 4 agosto 2026)
+24) Il voucher finanzia progetti di intelligenza artificiale?
+Sì
+. Il voucher può finanziare soluzioni basate sull'intelligenza artificiale quando rientrano tra i servizi agevolabili della misura, come ad esempio soluzioni SaaS che integrano funzionalità di intelligenza artificiale a supporto dei processi e della produttività aziendali.
+(Cfr. articoli 2 e 5 del D.M. 18 luglio 2025 e Art. 4 del Decreto Direttoriale 4 agosto 2026)
+25) Posso attivare i servizi adesso e chiedere il voucher dopo?
+No. Sono ammissibili esclusivamente le spese sostenute successivamente all'invio della domanda. Le spese effettuate prima della presentazione non possono essere agevolate.
+(Cfr. articolo 4, comma 5 del Decreto Direttoriale 4 agosto 2026)
+2.2 Scelta del fornitore
+26) È ammissibile l'acquisto di servizi agevolati da un fornitore collegato o riconducibile alla medesima compagine societaria del beneficiario?
+L'acquisto di servizi agevolati da un fornitore collegato o riconducibile alla medesima compagine societaria del beneficiario non è escluso in via automatica dalla misura, purché beneficiario e fornitore siano soggetti giuridici distinti, l'operazione sia reale ed economicamente giustificata e risultino rispettate tutte le condizioni previste dalla normativa agevolativa.
+27) Un'impresa beneficiaria può acquistare servizi da un fornitore appartenente alla stessa rete-contratto?
+L'appartenenza dell'impresa beneficiaria e dell'impresa fornitrice alla medesima rete-contratto, priva di soggettività giuridica e di fondo patrimoniale comune ai sensi dell'articolo 3, comma 4-ter, del decreto-legge n. 5/2009,
+non costituisce di per sé una causa di inammissibilità dell'investimento
+.
+Il decreto non prevede specifiche limitazioni con riferimento all'acquisizione di servizi da parte di imprese appartenenti alla medesima rete-contratto. Resta fermo che il beneficiario e il fornitore devono essere
+soggetti giuridicamente distinti e autonomi
+e che il rapporto contrattuale relativo ai servizi agevolati deve essere effettivo, tracciabile e conforme alle disposizioni della misura. L'Amministrazione si riserva inoltre di effettuare le verifiche istruttorie necessarie per accertare l'effettiva autonomia dei soggetti coinvolti e l'assenza di situazioni che possano compromettere la regolarità dell'operazione agevolata.
+28) Un fornitore può erogare, nell'ambito dell'offerta, servizi per i quali non è stato accreditato?
+Sì
+. Un fornitore può includere nella propria offerta servizi per i quali non risulta direttamente accreditato,
+purché tali servizi siano forniti da un altro soggetto regolarmente accreditato per la relativa tipologia
+. In tal caso, nell'offerta dovrà essere chiaramente indicato il fornitore originario del servizio e i relativi riferimenti identificativi (codice identificativo servizio e nome del fornitore), al fine di consentire la verifica del possesso dell'accreditamento richiesto. In sede di presentazione della Domanda, nell’indicazione del piano di spesa, il Proponente dovrà inserire il codice identificativo del servizio del fornitore originario, anche se la sua fatturazione ed effettiva erogazione saranno sempre in capo al fornitore – ad esempio un system integrator - con il quale il Proponente ha stipulato l’offerta.
+2.3 Presentazione della domanda
+29) Quando si può presentate la domanda?
+Apertura sportello precompilazione: dalle ore 12:00 del 20 ottobre 2026
+Apertura sportello per invio della domanda: ore 12:00 del 10 novembre 2026
+Chiusura dello sportello per la presentazione della domanda: ore 12:00 del 20 gennaio 2027.
+(Cfr. articolo 5 del Decreto Direttoriale 4 agosto 2026)
+30) Cosa serve per compilare la domanda?
+Per compilare la domanda occorrono:
+SPID, CIE o CNS
+firma digitale
+PEC attiva
+descrizione della situazione tecnologica iniziale e del miglioramento atteso
+offerte dei fornitori contenenti codici identificativi e dettaglio dei costi
+possesso dei requisiti richiesti dalla misura, compresa la disponibilità di una connessione Internet di almeno 30 Mbps
+DSAN polizza catastrofale (per le PMI).
+(Cfr. articolo 5 del Decreto Direttoriale 4 agosto 2026)
+31) È possibile presentare la domanda tramite un soggetto delegato?
+Sì
+. Il legale rappresentante dell'impresa può conferire una delega a un soggetto terzo, quale ad esempio un consulente, un professionista o un collaboratore, attraverso la funzionalità "
+Anagrafica e Deleghe
+" presente sulla piattaforma informatica di presentazione della domanda. La delega consente di autorizzare il soggetto incaricato a svolgere specifiche attività nell'ambito della procedura, sulla base dei permessi attribuiti dal legale rappresentante. Per attivare la delega è necessario accreditare preventivamente l'impresa sulla piattaforma sopracitata, compilare i dati del delegato e le autorizzazioni da assegnare, generare il modello di delega e firmarlo digitalmente. Una volta caricata la delega firmata, il delegato potrà operare per conto dell'impresa nei limiti delle autorizzazioni ricevute.
+(Cfr. Art. 5, comma 1, del Decreto Direttoriale 4 agosto 2026 e guida al sistema di anagrafica e deleghe di Invitalia)
+32) Chi deve firmare digitalmente il modulo di domanda in caso di delega?
+La firma digitale del modulo di domanda deve essere apposta dal legale rappresentante dell'impresa richiedente/ lavoratore autonomo che presenta domanda per sé stesso. Fa eccezione il caso del procuratore speciale, per il quale è prevista una specifica procedura di registrazione nel sistema di anagrafica e deleghe, presente nella piattaforma informatica di presentazione della domanda, che può sottoscrivere la domanda in luogo del legale rappresentante. Pertanto, il semplice soggetto delegato alla compilazione o presentazione della domanda non può sostituirsi al legale rappresentante nella firma del modulo.
+(Cfr. Art. 5, comma 2, lettere a.3) e a.4) del Decreto Direttoriale 4 agosto 2026)
+33) Nel caso di acquisti in abbonamento quali canoni sono effettivamente agevolabili?
+La misura richiede che l'abbonamento abbia una
+durata minima di 24 mesi
+e riconosce come agevolabili solo le spese riferite ai primi 24 mesi di contratto. Nella durata del programma di investimento andrà quindi indicata la
+durata di 24 mesi per la realizzazione del programma
+. Le spese devono essere sostenute
+entro 24 mesi
+dalla data di sottoscrizione del contratto e i canoni rendicontati devono essere riferiti ai primi 24 mesi di utilizzo dell’abbonamento.
+(Cfr. art.5 comma 3 lettera b del Decreto Ministeriale del 18 luglio 2025)
+34) Nel caso di acquisti in abbonamento quale importo devo inserire nel piano di spesa relativo ai servizi e/o prodotti richiesti?
+Nel caso di acquisiti tramite abbonamento, l’importo da indicare nel piano di spesa corrisponde al
+valore complessivo dei canoni riferiti ai primi 24 mesi di utilizzo dell’abbonamento
+, come risultanti dall’offerta del fornitore. Nella voce “Imponibile” dovrà quindi essere riportata la somma dei canoni ammissibili relativi a tale periodo, indipendentemente dall’eventuale maggiore durata dell’abbonamento.
+(Cfr. art. 5, comma 3, del Decreto Ministeriale del 18 luglio 2025 e art. 4, comma 4, lettera b), del Decreto Direttoriale 4 agosto 2026)
+35) Ai fini della domanda è obbligatorio allegare un preventivo firmato dal fornitore?
+Si.
+La disciplina della misura richiede l’invio di un preventivo, ovvero un’offerta dei beni/servizi richiesti nel piano di spesa. Tale documento dovrà essere firmato dal fornitore e dovrà consentire di identificare chiaramente:
+il fornitore
+i prodotti e/o servizi richiesti
+i relativi codici identificativi presenti nell'Elenco dei fornitori
+le voci di costo
+lo stato di partenza della dotazione tecnologica del soggetto richiedente e il miglioramento garantito dall'intervento oppure, in caso di nuovo servizio, la sua non disponibilità al momento della domanda.
+Verrà pubblicato a breve sul sito un format di offerta che il fornitore potrà utilizzare per proporre i propri beni o servizi ammessi.
+(Cfr. articolo 7, comma 4, lettera c), del D.M. 18 luglio 2025 e l'articolo 5, comma 4, lettera a), del Decreto Direttoriale 4 agosto 2026)
+2.4 Erogazione e rendicontazione
+36) A quanto ammonta il contributo del voucher MIMIT?
+Il voucher prevede un contributo a fondo perduto pari al 50% delle spese ammissibili, con un importo massimo di 20.000 euro per beneficiario. La spesa minima richiesta per accedere all'incentivo è di 4.000 euro.
+37) Come viene erogato il contributo?
+Le agevolazioni previste dalla misura sono riconosciute a rimborso delle spese sostenute dal beneficiario e regolarmente pagate al fornitore. Il soggetto beneficiario è pertanto tenuto a sostenere e pagare integralmente le spese relative ai servizi e ai prodotti agevolati e successivamente a presentare la richiesta di erogazione, allegando la documentazione di spesa e di pagamento prevista dalla normativa. Il contributo, erogato dal Ministero sul conto corrente indicato dal beneficiario, può essere richiesto:
+in due quote, la prima dopo aver sostenuto almeno il 50% delle spese, la seconda a conclusione del piano di spesa
+in un'unica soluzione al completamento del piano di spesa.
+Le fatture devono riportare il CUP associato alla domanda e il codice identificativo del servizio o prodotto agevolato.
+(Cfr. articolo 7 del Decreto Direttoriale 4 agosto 2026)
+38) È necessario anticipare le spese e presentare fatture quietanzate per ottenere il contributo?
+Sì. Le agevolazioni previste dalla misura sono erogate a fronte delle spese effettivamente sostenute e pagate dal beneficiario. Ai fini dell'erogazione del contributo, il beneficiario è tenuto a presentare la documentazione prevista dalla normativa, comprensiva dei titoli di spesa e della documentazione attestante l'avvenuto pagamento. Le richieste di erogazione sono valutate sulla base delle spese risultate ammissibili e correttamente rendicontate secondo le modalità previste dalla disciplina della misura.
+(Cfr. articolo 9, commi 1, 3, 4 e 5 del D.M. 18 luglio 2025 e articolo 7, commi 1, 3, 4 e 5 del Decreto Direttoriale 4 agosto 2026)
+39) Qual è la spesa minima che devo aver sostenuto per poter presentare una richiesta di erogazione del contributo?
+Per presentare una richiesta di erogazione è necessario aver sostenuto e pagato almeno il 50% del piano di spesa ammesso. Tale soglia consente di richiedere la prima quota del contributo (SAL 1). In alternativa, il beneficiario può attendere il completamento del progetto e richiedere l'intero contributo in un'unica soluzione a saldo, fermo restando l’obbligo di realizzazione di almeno il 50% del piano di spesa ammasso e che, in ogni caso, saranno riconosciute esclusivamente le spese effettivamente sostenute, pagate e ritenute ammissibili.
+(Cfr. art. 9 del Decreto Ministeriale del 18 luglio 2025; art. 7 del Decreto Direttoriale 4 agosto 2026)
+40) In caso di abbonamento, è possibile pagare in anticipo più annualità oppure sono ammessi solo canoni periodici?
+Sì. L'abbonamento può essere sostenuto anche attraverso il pagamento anticipato di una o più annualità, purché si tratti di un servizio in abbonamento della durata minima richiesta e le spese siano riferibili al periodo agevolabile. La misura non impone una specifica periodicità dei pagamenti (mensile, trimestrale o annuale), ma richiede che l'acquisizione del servizio avvenga tramite un abbonamento con durata non inferiore a 24 mesi. Di conseguenza, è ammissibile anche una modalità di fatturazione con canoni annuali anticipati. Resta fermo che, qualora l'abbonamento abbia una durata superiore a 24 mesi, sono considerate ammissibili esclusivamente le spese fatturate e pagate entro 24 mesi dalla sottoscrizione del contratto e relative ai primi 24 mesi dell’abbonamento.
+(Cfr. Art. 5, comma 3, lettera b) del Decreto Ministeriale 18 luglio 2025; Art. 4, comma 4, lettera b) del Decreto Direttoriale 4 agosto 2026)
+41) Per concludere il progetto è necessario aver completato tutti i 24 mesi (o più) di abbonamento?
+No. Ai fini della conclusione del progetto, non è necessario che siano trascorsi integralmente i 24 mesi (o più) di durata dell'abbonamento. Il progetto si considera concluso quando le spese ammissibili sono state sostenute, fatturate e pagate entro i termini previsti dalla misura sia in modalità acquisto diretto che in abbonamento.
+Nel caso di servizi erogati in modalità di abbonamento, è necessario che il contratto sottoscritto con il fornitore preveda una durata minima di 24 mesi, come richiesto dalla normativa di riferimento. In sede di rendicontazione ed erogazione del contributo, il beneficiario dovrà pertanto dimostrare la sottoscrizione del contratto e l'avvenuto sostenimento delle spese ammissibili nei termini previsti. L'effettiva fruizione del servizio potrà proseguire successivamente secondo la durata e le condizioni stabilite nel contratto.
+(Cfr. Art. 5, comma 3, lettera b), e Art. 10 del Decreto Ministeriale 18 luglio 2025; Art. 4, comma 5, del Decreto Direttoriale 4 agosto 2026)
+42) Quali sono i termini per la realizzazione del progetto, il sostenimento delle spese e la presentazione della rendicontazione finale?
+La durata del progetto e i relativi termini variano in base alla modalità di acquisizione dei prodotti e servizi agevolati:
+Nel caso di acquisto diretto, le spese devono essere sostenute successivamente alla presentazione della domanda di agevolazione e comunque entro 12 mesi dalla data del provvedimento di concessione. La rendicontazione finale dovrà essere presentata entro 30 giorni dalla conclusione del progetto
+Nel caso di servizi acquisiti tramite abbonamento, il contratto deve essere sottoscritto successivamente alla presentazione della domanda di agevolazione e comunque entro 30 giorni dalla data del provvedimento di concessione. Le spese ammesse saranno quelle sostenute relativamente ai primi 24 mesi, decorrenti dalla data di sottoscrizione del contratto di abbonamento. La rendicontazione finale dovrà essere presentata entro 30 giorni dalla conclusione del progetto
+Nel caso di acquisto misto, che prevede sia acquisti diretti sia servizi in abbonamento, il contratto di abbonamento deve essere sottoscritto successivamente alla presentazione della domanda ed entro 30 giorni dalla data del provvedimento di concessione. La durata massima complessiva del progetto è pari a 24 mesi a decorrere dalla data di sottoscrizione del contratto di abbonamento. Le spese relative agli acquisti diretti devono essere sostenute entro i 12 mesi dalla data del provvedimento di concessione, mentre le spese relative al contratto di abbonamento devono essere sostenute entro 24 mesi dalla data di sottoscrizione del contratto. La documentazione relativa agli acquisti diretti potrà essere presentata in sede di rendicontazione finale, insieme a quella relativa all'abbonamento. Anche in questo caso, la rendicontazione finale dovrà essere trasmessa entro 30 giorni dalla conclusione del progetto.
+(Cfr. Art. 5, comma 3, lettera b), e Art. 10 del Decreto Ministeriale 18 luglio 2025; Art. 4, comma 4, del Decreto Direttoriale 4 agosto 2026)
+Ultima modifica: 23 Ottobre 2026
+Ufficio competente
+Divisione IX. Interventi per il sostegno all'innovazione e alla competitività delle imprese
+Valutazione attuale:
+2.5
+/
+5
+Valuta
+Questa pagina ti è stata utile?
+Sì
+No
+Spiegaci perché e aiutaci a migliorare la qualità del sito.
+'Non hai validato correttamente la casella "Non sono un robot"'
+Condividi
+Condividi
+Facebook
+Twitter
+Linkedin
+Ministero delle Imprese e del Made in Italy
+Istituzione
+Ministero
+Concorsi
+Bandi e gare
+Avvisi e atti di notifica
+Amministrazione trasparente
+Contatti
+Via Veneto, 33 - 00187 Roma
+Centralino (+39) 06 4705 1
+URP - Ufficio Relazioni con il Pubblico
+PEC - Posta Elettronica Certificata
+Assistenza
+Temi
+Impresa
+Incentivi
+Digitale
+Mercato e consumatori
+Seguici su
+Link Utili
+Dichiarazione di accessibilità
+Note legali
+Privacy
+Area personale
+RSS

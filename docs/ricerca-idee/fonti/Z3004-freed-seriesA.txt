@@ -1,0 +1,296 @@
+URL: https://www.healthcareittoday.com/2025/04/07/freed-secures-30m-series-a-led-by-sequoia-capital-to-free-clinicians-from-administrative-burdens-with-ai-assistant/
+Scaricata: 2026-12-14 13:53 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Freed Secures $30M Series A Led by Sequoia Capital to Free Clinicians from Administrative Burdens with AI Assistant | Healthcare IT Today
+Home
+Browse By:
+Topic
+AI/Machine Learning
+Analytics/Big Data
+Career and Jobs
+Communication and Patient Experience
+EMR-EHR
+Genomics-Precision Medicine
+IT Infrastructure and Dev Ops
+Regulations
+Revenue Cycle Management
+Security and Privacy
+Telemedicine and Remote Monitoring
+Healthcare GIS
+More…
+Org Type
+Ambulatory
+Health IT Company
+Hospital – Health System
+LTPAC
+Role
+Administration
+C-Suite Leadership
+Clinical
+HIM
+IT
+|
+Resources
+Healthcare IT Conferences
+Healthcare IT Jobs
+Healthcare IT Companies
+Ambient Clinical Voice Companies
+Remote Patient Monitoring (RPM) and Telehealth Companies
+Revenue Cycle Management (RCM) Companies
+Digital Front Door Companies
+Healthcare GIS
+Podcasts
+Healthcare IT Today Podcast
+CIO Podcast
+Interviews Podcast
+About
+Events
+Advertise
+Editorial Calendar
+Contact
+Subscribe
+Bonus Features – December 13, 2026 – LLMs can flag 97% of portal messages physicians consider urgent, ONC says 76% of hospitals engage in interoperable exchange, plus 30 more stories
+Weekly Roundup – December 12, 2026
+Sister Skit on SNL Looks at Caregiving
+Why So Many Digital Health and MedTech Companies Are Doing Innovation in Ireland
+Home
+Browse By:
+Topic
+AI/Machine Learning
+Analytics/Big Data
+Career and Jobs
+Communication and Patient Experience
+EMR-EHR
+Genomics-Precision Medicine
+IT Infrastructure and Dev Ops
+Regulations
+Revenue Cycle Management
+Security and Privacy
+Telemedicine and Remote Monitoring
+Healthcare GIS
+More…
+Org Type
+Ambulatory
+Health IT Company
+Hospital – Health System
+LTPAC
+Role
+Administration
+C-Suite Leadership
+Clinical
+HIM
+IT
+|
+Resources
+Healthcare IT Conferences
+Healthcare IT Jobs
+Healthcare IT Companies
+Ambient Clinical Voice Companies
+Remote Patient Monitoring (RPM) and Telehealth Companies
+Revenue Cycle Management (RCM) Companies
+Digital Front Door Companies
+Healthcare GIS
+Podcasts
+Healthcare IT Today Podcast
+CIO Podcast
+Interviews Podcast
+About
+Events
+Advertise
+Editorial Calendar
+Contact
+Subscribe
+Home
+Browse By:
+Topic
+AI/Machine Learning
+Analytics/Big Data
+Career and Jobs
+Communication and Patient Experience
+EMR-EHR
+Genomics-Precision Medicine
+IT Infrastructure and Dev Ops
+Regulations
+Revenue Cycle Management
+Security and Privacy
+Telemedicine and Remote Monitoring
+Healthcare GIS
+More…
+Org Type
+Ambulatory
+Health IT Company
+Hospital – Health System
+LTPAC
+Role
+Administration
+C-Suite Leadership
+Clinical
+HIM
+IT
+|
+Resources
+Healthcare IT Conferences
+Healthcare IT Jobs
+Healthcare IT Companies
+Ambient Clinical Voice Companies
+Remote Patient Monitoring (RPM) and Telehealth Companies
+Revenue Cycle Management (RCM) Companies
+Digital Front Door Companies
+Healthcare GIS
+Podcasts
+Healthcare IT Today Podcast
+CIO Podcast
+Interviews Podcast
+About
+Events
+Advertise
+Editorial Calendar
+Contact
+Subscribe
+Freed Secures $30M Series A Led by Sequoia Capital to Free Clinicians from Administrative Burdens with AI Assistant
+April 7, 2025
+Healthcare IT News
+5 Min Read
+Healthcare IT News
+Share This!
+Facebook
+X
+Pinterest
+LinkedIn
+This Latest Round of Funding Fuels Freed’s Rapid Expansion Beyond AI Note Writing, Building a Next-Generation AI Clinician Assistant as the Company Surpasses 17,000 Paying Clinicians
+Freed
+, an AI clinician assistant designed to reduce the burdens of medical documentation, today announced it has raised $30 million in Series A funding, led by Sequoia Capital with participation from Scale Venture Partners, Daniel Gross, Gokul Rajaram, and Ted Zagat. This brings Freed’s total funding to $34 million, as the startup cements its position as one of the fastest-growing health-tech companies in the U.S.
+Tackling Clinician Burnout
+Freed exists to give clinicians time back in their day. Today’s clinicians face an overwhelming documentation workload, with many spending
+19 hours per week
+on paperwork and administration.
+As a result, the U.S. healthcare system is facing a crisis of clinician burnout, with
+50% of physicians reporting
+symptoms of burnout, and
+one-third of primary and acute care providers considering leaving the profession
+altogether. In fact, according to a
+recent report
+by the AAMC, the U.S. is set to face a shortage of 86,000 physicians by 2036.
+Freed tackles this burnout crisis head-on, using AI to automate documentation and reduce administrative friction. Freed’s AI scribe product, which automates the notetaking process, saves clinicians about 2 hours per day. Since Freed launched in 2023, the company has saved clinicians over 2.5 million cumulative hours.
+A Popular Solution Gives Rise to a Health-Tech Anomaly
+Widespread early adoption has fueled Freed’s meteoric growth. Since launching in 2023, the company has expanded its user base to more than 17,000 paying customers across 96 specialties. Driven by its direct-to-clinician model, which bypasses the often slow procurement cycles of traditional hospital systems, Freed is seeing 4x YoY ARR growth at scale—reflecting a growth rate more typical of consumer SaaS companies like Slack and Zoom. After gaining popularity primarily among individual and small practices, the company is now seeing increasing demand from larger enterprises and group practices, whose clinicians are also in need of a solution that relieves them of administrative burden.
+“Freed was built as a love letter to clinicians—starting with my wife, a family physician,” said Erez Druk, Co-Founder and CEO at Freed. “My wife and her fellow clinicians dedicate their careers to caring for others, and they deserve to have a company that dedicates itself to caring for them. They deserve to live balanced lives that allow them to recharge.“
+Freed’s origins stem from a deeply personal mission. After years of watching his wife, Dr. Gabi Meckler, spend nights and weekends finalizing patient notes, Druk teamed up with Freed CTO Andrey Bannikov to co-found the company. Both were former Meta engineers who brought years of tech and entrepreneurial experience to the project. They also collaborated with Druk’s longtime friend, Yonatan Loewidt, an entrepreneur who became an early investor.
+“What drew me to Freed in the beginning was the relentless focus on solving a real, urgent problem for clinicians,” said Yonatan Loewidt, Freed Founding Investor and Board Member. “Watching the early prototypes we built from scratch evolve into a tool that is now used and loved by thousands of clinicians is incredibly rewarding. Freed is more than a product—it’s a movement to help clinicians reclaim valuable time in their day-to-day lives.”
+Building New Features and Capabilities
+Alongside the funding announcement, Freed is unveiling new AI-powered and other advanced features that extend its capabilities beyond note writing, accelerating its evolution into a comprehensive AI clinician assistant. These include:
+Specialty-Specific Notes
+: Notes are tailored and optimized for different clinical specialties
+Custom Template Builder
+: Personalized documentation that adapts to each clinician’s preferences
+Pre-Charting
+: AI-generated patient summaries and follow-ups to prepare clinicians before patient visits
+EHR Integration via Browser Extension
+: Seamlessly integrates Freed’s AI assistant into existing clinical workflows
+“Freed’s AI clinician assistant is transformative, saving tens of thousands of clinicians’ hours each week. Time and joy are given back to clinicians who, in turn, can provide even better care,” said Josephine Chen, Partner at Sequoia Capital. “The healthcare industry is embracing AI technology at an unprecedented pace – and this is only the beginning.”
+Freed’s human-centered approach embodies the belief that addressing the clinician burnout crisis head-on equates to fewer clinicians leaving medicine, more people entering medicine, and a healthier healthcare system with better patient outcomes. With Freed, clinicians can finally reclaim what matters most: their precious time and energy.
+About Freed
+Freed is an AI clinician assistant designed to eliminate the burdens of medical documentation, giving clinicians their time back and helping them lead more balanced, fulfilling professional lives. Built with a clinician-first approach, Freed uses AI to automate note writing, streamline EHR workflows, and reduce burnout, freeing clinicians from late-night charting and administrative overload. By minimizing time spent on documentation, Freed enables clinicians to reclaim personal time, reduce stress, and deliver more efficient patient care.
+For more information about Freed, visit
+freed.ai
+.
+Originally announced March 5th, 2025
+Get Fresh Healthcare & IT Stories Delivered Daily
+Join thousands of your healthcare & HealthIT peers who subscribe to our daily newsletter.
+We respect your privacy and will never sell or give out your contact information
+You may also like
+Bonus Features – December 13, 2026 – LLMs can flag 97% of portal messages physicians consider urgent, ONC says 76% of hospitals engage in interoperable exchange, plus 30 more stories
+Weekly Roundup – December 12, 2026
+Sister Skit on SNL Looks at Caregiving
+About the author
+View All Posts
+Healthcare IT News
+Transforming Healthcare with AI and Deviceless Remote Patient Monitoring
+Bonus Features – April 6, 2025 – 81% of patients with chronic conditions want pharma to help them get care and medication, 63% of patients’ bills are higher than initial cost estimates, plus 30 more stories
+Share This!
+Facebook
+X
+Pinterest
+LinkedIn
+Just for You
+Ambient Clinical Voice Companies
+Digital Front Door Companies
+Healthcare IT Conferences
+Healthcare Marketing Community
+List of Telehealth & Remote Patient Monitoring (RPM) Companies
+Revenue Cycle Management (RCM) Companies
+Healthcare IT Podcasts
+CIO Podcast
+Health IT Interviews Podcast
+Healthcare IT Today Podcast
+Life Sciences Today
+Swaay.Health Marketing Podcast
+Featured Articles
+WellSpan Health Consolidates Medication History Across 3 EHRs
+How PocketHealth Transformed Imaging Access and Patient Engagement at UC Health
+Xsolis and Beacon Health System Leverage Gen AI to Make Medical Necessity Reviews More Efficient
+ETHERFAX and DirectTrust Guiding Security Standards for Cloud Fax Providers
+Is Your Fax Infrastructure Costing You Money and Putting Patients At Risk?
+Categories
+Categories
+Select Category
+#HITsm
+Administration
+AI/Machine Learning
+Ambulatory
+Analytics/Big Data
+C-Suite Leadership
+Career and Jobs
+Clinical
+Communication and Patient Experience
+EMR-EHR
+Genomics-Precision Medicine
+Health IT Company
+Healthcare CIO Podcasts
+Healthcare IT
+Healthcare IT Reviews
+Healthcare IT Today Podcasts
+HIM
+Hospital – Health System
+Interoperability
+Interviews Podcast by Healthcare IT Today
+IT
+IT Infrastructure and Dev Ops
+Life Sciences
+Life Sciences Today Podcasts
+LTPAC
+Org Type
+Regulations
+Revenue Cycle Management
+Role
+Security and Privacy
+Telemedicine and Remote Monitoring
+Healthcare IT Today Podcast
+Apple Podcasts
+Spotify
+Amazon Music
+Android
+Pandora
+iHeartRadio
+by Email
+TuneIn
+Youtube Music
+RSS
+More Subscribe Options
+Quick Links
+Healthcare IT Jobs
+Healthcare Marketing Community
+Contact Us
+Subscribe
+Follow Us
+About Healthcare IT Today
+With over 14,000 articles, Healthcare IT Today is the leading provider of healthcare IT news, insight, and analysis. As part of the Healthcare Scene media network, our mission is to share practical innovations in and the best uses of technology in healthcare.
+Privacy Policy
+Advertise
+Contact Us
+Copyright © 2005-
+[year]
+HealthcareScene.com
+.
+×

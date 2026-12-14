@@ -1,0 +1,605 @@
+URL: https://www.agendadigitale.eu/?p=261926
+Scaricata: 2026-12-14 14:30 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Il FSE oltre l'archivio digitale: dati, AI e sanità pubblica - Agenda Digitale
+Vai al contenuto principale
+Vai al footer
+Aggiungi tra i preferiti su Google
+I nostri servizi
+Menu
+Il FSE oltre l’archivio digitale: dati, AI e sanità pubblica
+Ultimi articoli
+Sovranità digitale
+People & Change
+Cittadinanza digitale
+Cittadinanza digitale
+Anagrafe unica
+Data management
+Identità digitale
+Pagamenti digitali
+Intelligenza Artificiale
+Sicurezza Informatica
+Sicurezza Informatica
+Cyber Security
+Privacy
+Sanità digitale
+Quantum Computing
+Documenti digitali
+Documenti digitali
+Giustizia digitale
+Esperto Risponde
+Industria 4.0/Innovazione in azienda
+Libri
+Procurement dell'innovazione
+Guide alla scelta tech
+Infrastrutture digitali
+Fatturazione elettronica
+Scuola digitale
+Cultura e società digitali
+Cultura e società digitali
+Competenze digitali
+Mercati digitali
+Mercati digitali
+E Commerce
+Turismo digitale
+Startup
+Sostenibilità e smart city
+Seguici
+linkedin
+X
+facebook
+Newsletter
+Rss Feed
+Chi siamo
+Comitato Scientifico
+AREA PREMIUM
+Whitepaper
+Eventi
+Webinar
+CANALI
+Ultimi articoli
+Sovranità digitale
+People & Change
+Cittadinanza digitale
+Anagrafe unica
+Data management
+Identità digitale
+Pagamenti digitali
+Intelligenza Artificiale
+Sicurezza Informatica
+Cyber Security
+Privacy
+Sanità digitale
+Quantum Computing
+Documenti digitali
+Giustizia digitale
+Esperto Risponde
+Industria 4.0/Innovazione in azienda
+Libri
+Procurement dell'innovazione
+Guide alla scelta tech
+Infrastrutture digitali
+Fatturazione elettronica
+Scuola digitale
+Cultura e società digitali
+Competenze digitali
+Mercati digitali
+E Commerce
+Turismo digitale
+Startup
+Sostenibilità e smart city
+Ultimi articoli
+Sovranità digitale
+People & Change
+Cittadinanza digitale
+Intelligenza Artificiale
+Sicurezza Informatica
+Sanità digitale
+Quantum Computing
+Documenti digitali
+Industria 4.0/Innovazione in azienda
+Libri
+Procurement dell'innovazione
+Guide alla scelta tech
+Infrastrutture digitali
+Fatturazione elettronica
+Scuola digitale
+Cultura e società digitali
+Mercati digitali
+Startup
+Sostenibilità e smart city
+scenari
+Il FSE oltre l’archivio digitale: dati, AI e sanità pubblica
+Commenta l'articolo
+Indirizzo copiato
+Il FSE 2.0 non è solo un archivio di referti: è un ecosistema nazionale di dati sanitari. Tra medicina predittiva, modelli di intelligenza artificiale e tutela della privacy, emerge una visione condivisa tra clinici e ricercatori per trasformare la sanità italiana
+Pubblicato il 10 apr 2026
+Renata Auricchio
+Professore di Pediatria, il Dipartimento di Scienze Mediche Traslazionali, Università degli Studi di Napoli Federico II
+Francesco Calabrò
+Professore associato di Analisi Numerica, Dipartimento di Matematica e Applicazioni, Università degli Studi di Napoli "Federico II", fondatore e socio dello Spin-off universitario D3C, socio della Camelia Tech
+Riassumi questo articolo
+Approfondisci con altre fonti
+Aggiungi tra i preferiti su Google
+Il
+Fascicolo Sanitario Elettronico (
+FSE
+)
+non è solo un archivio digitale di referti. Con il progetto
+FSE 2.0
+, finanziato dal
+PNRR
+, sta diventando un ecosistema nazionale di dati sanitari con due anime: migliorare l’assistenza al singolo paziente e alimentare la ricerca scientifica e la programmazione sanitaria.
+FSE, come farlo diventare un “quaderno di bordo”davvero utile
+Esploriamo allora il FSE da una doppia prospettiva: quella di una pediatra che ne osserva l’impatto sulla pratica clinica quotidiana e quella di un matematico che vede nei dati un’opportunità senza precedenti per sviluppare modelli predittivi e di
+intelligenza artificiale
+. Dall’incontro di questi due mondi emergono opportunità straordinarie per una
+medicina predittiva e personalizzata
+, ma anche sfide comuni legate a privacy,
+interoperabilità
+e qualità dei dati. L’obiettivo è trasformare il FSE in un “laboratorio permanente” per una sanità che impara da sé stessa.
+Indice degli argomenti
+L’evoluzione del Fascicolo sanitario Elettronico
+Cos’è il Fascicolo Sanitario Elettronico (FSE)
+Quali dati contiene il FSE
+La svolta del FSE 2.0: gli obiettivi del PNRR
+I quattro attori del FSE e i loro diversi accessi
+La doppia finalità: cura del singolo e analisi della collettività
+Prima finalità: la cura del paziente
+Seconda finalità: governo e ricerca
+Le sfide da affrontare: privacy, interoperabilità e infrastruttura
+La voce del matematico: il FSE come miniera per l’intelligenza artificiale
+La voce della pediatra: cosa sta già cambiando in ambulatorio
+Il FSE come laboratorio epidemiologico permanente
+Dalla pratica alla ricerca, e ritorno: la sfida culturale
+L’evoluzione del Fascicolo sanitario Elettronico
+Il
+Fascicolo Sanitario Elettronico
+sta attraversando una trasformazione profonda: da strumento di archiviazione digitale a infrastruttura capace di connettere la cura del singolo paziente con l’analisi di interi sistemi sanitari. Con il progetto
+FSE 2.0
+, finanziato dal
+PNRR
+, questa evoluzione è già in corso — e le sue implicazioni riguardano medici, ricercatori, istituzioni e cittadini.
+Cos’è il Fascicolo Sanitario Elettronico (FSE)
+Prima di tutto, mettiamo le basi. Il
+Fascicolo Sanitario Elettronico (FSE)
+è l’insieme di dati e documenti digitali di tipo sanitario e sociosanitario generati da ogni evento clinico di un cittadino.
+Immaginatelo come un diario clinico digitale che accompagna la persona per tutta la vita.
+Quali dati contiene il FSE
+È molto più di una semplice raccolta di referti. Alimentato principalmente da strutture sanitarie pubbliche e private accreditate, il FSE include:
+Documenti clinici
+: Referti di laboratorio e radiologia, lettere di dimissione ospedaliera, verbali di Pronto Soccorso, piani terapeutici.
+Dati sui percorsi di cura
+: Vaccinazioni effettuate, prescrizioni farmaceutiche e specialistiche.
+Informazioni amministrative
+: Esenzioni, consensi dati, dati di assistenza.
+Profilo Sanitario Sintetico (Patient Summary)
+: Un riepilogo della storia clinica essenziale per i casi di emergenza.
+La svolta del FSE 2.0: gli obiettivi del PNRR
+Sebbene i dati clinici siano raccolti digitalmente da tempo, l’interesse e il potenziale attuale del FSE derivano da una spinta decisiva: il progetto
+FSE 2.0
+, finanziato dal
+PNRR
+. I suoi obiettivi sono ambiziosi e puntano a:
+Uniformare i dati a livello nazionale.
+Migliorare l’
+interoperabilità
+, cioè la capacità di diversi sistemi regionali di scambiare e interpretare i dati.
+Abilitare l’uso dei dati per il governo della sanità e la ricerca scientifica.
+La normativa di riferimento principale include il D.L. 179/2012 che lo ha istituito, il
+GDPR
+(Regolamento Europeo sulla privacy) e i recenti decreti attuativi del 2022-2023 che ne potenziano le funzionalità.
+I quattro attori del FSE e i loro diversi accessi
+Non tutti possono vedere tutto. Il FSE distingue chiaramente chi può fare cosa, in base al ruolo e alle autorizzazioni. Possiamo identificare quattro attori principali:
+Il Cittadino
+: È il proprietario dei suoi dati. Può consultare i propri referti, scaricarli, gestire i consensi per la consultazione da parte dei medici e persino oscurare singoli documenti che non vuole condividere.
+Il Medico Curante
+(es. Pediatra, MMG, specialista): Può consultare il FSE di un paziente solo se è coinvolto nella sua cura, ha il titolo professionale per farlo e, soprattutto, se il paziente ha dato il consenso alla consultazione.
+Il Politico
+(Regioni e Stato): Utilizza i dati del FSE per finalità di programmazione sanitaria, monitoraggio della spesa e studi epidemiologici. Il suo accesso non è mai ai dati del singolo individuo, ma a dati in forma aggregata,
+anonimizzata
+o
+pseudonimizzata
+.
+Il Ricercatore
+: Può richiedere l’accesso ai dati per progetti di ricerca scientifica. Anche in questo caso, l’accesso è concesso su dataset
+anonimizzati
+o
+pseudonimizzati
+, con autorizzazioni specifiche da parte di comitati etici e nel pieno rispetto del
+GDPR
+.
+La doppia finalità: cura del singolo e analisi della collettività
+Questa diversità di accessi riflette la doppia anima del FSE, che ha due finalità distinte ma complementari.
+Prima finalità: la cura del paziente
+In questo caso, l’obiettivo è migliorare l’assistenza sanitaria del singolo individuo. Grazie alla consultazione del FSE da parte dei medici curanti, si ottengono benefici concreti:
+Continuità assistenziale
+: Il medico ha una visione completa della storia clinica del paziente, evitando frammentazioni e ripetizioni di esami.
+Migliore gestione dei pazienti cronici
+: Si possono monitorare meglio patologie che richiedono un follow-up costante nel tempo.
+Riduzione di esami duplicati
+: Un vantaggio per la salute del paziente e per l’ottimizzazione delle risorse del sistema sanitario.
+Seconda finalità: governo e ricerca
+Qui l’obiettivo è il miglioramento del sistema sanitario nel suo complesso, attraverso l’analisi di grandi volumi di dati. Rientrano in questa categoria:
+Governo e pianificazione sanitaria
+: Analisi dei trend epidemiologici, pianificazione delle risorse (es. posti letto, campagne vaccinali), monitoraggio dell’appropriatezza prescrittiva e controllo della spesa.
+Ricerca scientifica
+: Conduzione di studi clinici su larga scala, produzione di
+real world evidence
+(evidenze dal mondo reale, al di fuori degli studi clinici controllati), e sviluppo di modelli predittivi e di
+intelligenza artificiale
+applicata alla sanità.
+L’unione virtuosa di queste due finalità, in una prospettiva futura, è la chiave per una
+medicina predittiva e personalizzata
+:
+stratificazione del rischio
+dei pazienti, identificazione precoce delle fragilità e prevenzione mirata.
+Le sfide da affrontare: privacy, interoperabilità e infrastruttura
+Un progetto così ambizioso non è privo di ostacoli. Le principali criticità sono di natura normativa, tecnica e organizzativa.
+Privacy
+: I dati sanitari sono considerati dal
+GDPR
+(art. 9) come “categorie particolari di dati”. Per questo, il sistema è costruito attorno a rigide tutele: necessità di consenso per la consultazione (da parte dei medici), tracciamento di tutti gli accessi, e la possibilità per il cittadino di oscurare documenti sensibili.
+Interoperabilità
+: Per decenni, ogni Regione ha sviluppato sistemi informativi in modo autonomo. La sfida del
+FSE 2.0
+è proprio quella di far dialogare questi sistemi, adottando standard internazionali come
+HL7
+e
+FHIR
+, per creare un linguaggio comune.
+Infrastruttura tecnica
+: Si sta passando da architetture regionali federate a un vero e proprio ecosistema dati nazionale, integrato con l’
+Anagrafe Nazionale degli Assistiti (ANA)
+. Questo richiede investimenti e un’evoluzione tecnologica costante.
+La voce del matematico: il FSE come miniera per l’intelligenza artificiale
+Proviamo ora a indossare le lenti di un matematico esperto di
+machine learning
+. Per lui, il FSE rappresenta una miniera d’oro. Immaginate di voler sviluppare modelli per la valutazione realistica dell’efficacia delle cure o per creare sistemi di
+scoring del rischio paziente
+. Il FSE, con i suoi miliardi di eventi sanitari (anamnesi, esami, terapie, esiti), offre una base dati di dimensioni e ricchezza inimmaginabili fino a pochi anni fa.
+Certo, il matematico non può accedere direttamente ai dati grezzi e sensibili dei pazienti. Le normative sulla privacy glielo impediscono, e giustamente. Tuttavia, può collaborare con enti del Servizio Sanitario Nazionale (come ASL o IRCCS) per richiedere, attraverso protocolli di ricerca approvati e nel rispetto delle regole sulla
+pseudonimizzazione
+, l’accesso a dataset de-identificati. Oppure, può lavorare su piattaforme come l’
+Ecosistema Dati Sanitari (EDS)
+di
+AGENAS
+, che permettono di effettuare query aggregate su grandi volumi di dati.
+Le potenzialità per la ricerca e il
+machine learning
+sono immense:
+Addestrare modelli di
+intelligenza artificiale
+su trend reali e su intere popolazioni, non su campioni selezionati.
+Sviluppare
+modelli predittivi
+per prevedere esiti di terapie, rischio di ricovero o riaccesso al Pronto Soccorso.
+Creare sistemi di
+scoring
+per valutare l’efficacia di diversi protocolli clinici o, in prospettiva, fornire ai medici strumenti di supporto alle decisioni basati su dati reali.
+Per il matematico, il FSE non è solo un archivio, ma un’infrastruttura che può cambiare il modo in cui studiamo e comprendiamo la salute, trasformando la ricerca in un’impresa basata su evidenze di popolazione.
+La voce della pediatra: cosa sta già cambiando in ambulatorio
+Mettiamo ora i piedi per terra e spostiamoci in un ambulatorio pediatrico. Cosa vede la pediatra? Negli ultimi anni, l’integrazione tra i gestionali dei pediatri di famiglia e i flussi dati regionali (anagrafe vaccinale, referti ospedalieri) ha già portato cambiamenti tangibili:
+Continuità assistenziale
+reale: Un bambino che viene visitato al Pronto Soccorso e poi rivisto in ambulatorio porta con sé una storia clinica completa e aggiornata. Non più informazioni frammentate o referti cartacei dimenticati a casa.
+Prevenzione più efficace
+: Il FSE permette di identificare rapidamente i bambini non vaccinati o in ritardo con le vaccinazioni, e di monitorare l’andamento di patologie croniche in età pediatrica.
+Coordinamento delle cure
+: Facilita la comunicazione tra pediatra, ospedale e servizi territoriali, creando una rete attorno al bambino e alla sua famiglia.
+La pediatra intravede già le potenzialità future. In prospettiva, strumenti di
+stratificazione del rischio
+potrebbero aiutarla a individuare precocemente i bambini più fragili, quelli con maggiore probabilità di riacutizzazioni asmatiche o accessi ripetuti in ospedale.
+Tuttavia, la sua visione è anche lucida nel riconoscere le criticità quotidiane:
+Il livello di integrazione e digitalizzazione è ancora molto disomogeneo tra le diverse Regioni.
+I dati, pur essendo digitali, non sono sempre strutturati in modo uniforme, rendendo difficile una loro lettura rapida.
+L’usabilità e l’interfaccia degli strumenti che utilizza possono essere migliorate per renderli un reale supporto e non un ostacolo.
+La tecnologia c’è, ma serve ancora molto lavoro per trasformarla in un reale e intuitivo supporto clinico quotidiano.
+Il FSE come laboratorio epidemiologico permanente
+Il vero potenziale del
+Fascicolo Sanitario Elettronico
+emerge quando le due prospettive si incontrano e dialogano. La pediatra porta la conoscenza clinica, il contesto, la comprensione dei bisogni reali dei bambini e delle famiglie. Il matematico porta gli strumenti analitici, i
+modelli predittivi
+, la capacità di validazione quantitativa su larga scala. Insieme, possono trasformare il FSE in un laboratorio epidemiologico permanente.
+Cosa significa?
+Studi su larga scala
+: Invece di studi clinici che coinvolgono migliaia di pazienti, si possono analizzare milioni di individui. Questo permette di studiare eventi rari, valutare esiti a lunghissimo termine e ridurre i bias di selezione.
+Real World Evidence
+: Il FSE permette di generare evidenza dal mondo reale, dalla pratica clinica quotidiana. Non più solo da ambienti controllati come gli studi clinici. Si può rispondere a domande come: “Quanto è efficace un nuovo farmaco nella popolazione generale?”, “Qual è l’impatto reale di una campagna di screening?”.
+Analisi predittive e AI con cautela
+: Grazie alla longitudinalità dei dati, si possono costruire modelli che stimano il rischio futuro di ricovero, complicanze o cronicizzazione. Qui entrano in gioco il
+machine learning
+e l’
+AI
+. Ma sia il matematico che la pediatra sanno che in sanità questo richiede la massima cautela. I sistemi di
+scoring
+sono considerati ad alto rischio e devono essere trasparenti, spiegabili e sempre supervisionati dal clinico. L’obiettivo non è sostituire il medico, ma fornirgli strumenti di supporto basati su evidenze robuste e validate.
+Dalla pratica alla ricerca, e ritorno: la sfida culturale
+Il vero punto di incontro è proprio questo: la ricerca nata dall’analisi dei dati del FSE (il mondo del matematico) deve tornare a valere nella pratica clinica quotidiana (il mondo della pediatra). Un
+modello predittivo
+di rischio è utile solo se si traduce in un avviso che il pediatra vede nel suo gestionale, aiutandolo a programmare un controllo più ravvicinato per un bambino fragile.
+Le sfide che accomunano i due ricercatori sono le stesse che abbiamo elencato: qualità e completezza del dato, omogeneità tra regioni, complessità burocratica per l’accesso e, soprattutto, la tutela della privacy. Ma questa complessità, se gestita bene, può diventare un punto di forza, garantendo che l’innovazione avvenga in un quadro etico solido e con la fiducia dei cittadini.
+In conclusione, il
+Fascicolo Sanitario Elettronico
+non è soltanto una riforma digitale. È un’infrastruttura che può trasformare la sanità in un sistema capace di apprendere continuamente da sé stessa. La sfida più grande è culturale: far dialogare chi cura il singolo e chi analizza la popolazione, il clinico e il
+data scientist
+. Se questo dialogo funzionerà, il FSE potrà diventare uno dei più potenti strumenti di ricerca e innovazione mai messi a disposizione della sanità pubblica, a beneficio di tutti.
+Riferimenti e approfondimenti
+Norme e atti sul sito istituzionale del FSE:
+https://www.fascicolosanitario.gov.it/portale/norme-e-atti
+Decreto interministeriale sul FSE 2.0 (Gazzetta Ufficiale):
+https://www.gazzettaufficiale.it/atto/vediMenuHTML?atto.codiceRedazionale=23A05829&atto.dataPubblicazioneGazzetta=2023-10-24
+Linee guida di attuazione del FSE (AgID):
+https://www.agid.gov.it/it/agenzia/stampa-e-comunicazione/notizie/2022/07/19/fascicolo-sanitario-elettronico-20-pubblicate-linee-guida-lattuazione
+🩺 Definizioni, contenuti e finalità
+4. Cosa contiene il FSE:
+https://www.fascicolosanitario.gov.it/portale/cosa-contiene
+5. Vademecum del Garante Privacy sul FSE:
+https://www.garanteprivacy.it/documents/10160/0/Vademecum%2Binformativo%2BFSE%2B%28anno%2B2024%29.pdf
+🧠 Privacy e uso dei dati per ricerca
+6. GDPR:
+https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32016R0679
+📚 Altre risorse utili
+7. Studio accademico su sistemi sanitari e condivisione dati:
+https://arxiv.org/abs/2106.08737
+@RIPRODUZIONE RISERVATA
+Valuta la qualità di questo articolo
+La tua opinione è importante per noi!
+INVIA
+Iscriviti alla newsletter per ricevere articoli di tuo interesse
+email
+Prendi visione dell’
+Informativa Privacy
+e, se vuoi, seleziona la casella di consenso.
+Acconsento al tracciamento delle azioni da me effettuate all'interno di tutte le comunicazioni da me ricevute tramite tracking pixel
+Acconsento all’invio di comunicazioni promozionali e commerciali per conto di
+terzi
+.
+ISCRIVITI ALLA NEWSLETTER
+A
+Renata Auricchio
+Professore di Pediatria, il Dipartimento di Scienze Mediche Traslazionali, Università degli Studi di Napoli Federico II
+C
+Francesco Calabrò
+Professore associato di Analisi Numerica, Dipartimento di Matematica e Applicazioni, Università degli Studi di Napoli "Federico II", fondatore e socio dello Spin-off universitario D3C, socio della Camelia Tech
+Seguimi su
+Leggi anche:
+L’intelligence alla prova dell’AI: come cambia il lavoro dell’agente segreto
+L’IA non riconosce le bufale sulla salute: i numeri del crash test
+Come l’intelligenza artificiale cambierà il sistema energetico
+Partecipa alla community
+Label
+{}
+[+]
+Nome
+Email*
+Sito web
+Δ
+Label
+{}
+[+]
+Nome
+Email*
+Sito web
+Δ
+0
+Commenti
+Più recenti
+Più votati
+Inline Feedback
+Vedi tutti i commenti
+Argomenti
+Agid Agenzia per l'Italia Digitale
+F
+fascicolo sanitario elettronico
+F
+fse
+Intelligenza Artificiale
+M
+Machine Learning
+PNRR
+T
+Tutto su GDPR
+Canali
+S
+Soluzioni AI
+People&Change
+Tutti
+CARRIERE
+AI E LAVORO
+COMPETENZE
+Produttività e AI
+AI IN AZIENDA
+SCENARI
+FORMAZIONE
+CULTURA AZIENDALE
+AI in azienda
+Carriera
+AI leadership
+Filtra per topic
+CARRIERE
+AI E LAVORO
+COMPETENZE
+Produttività e AI
+AI IN AZIENDA
+SCENARI
+FORMAZIONE
+CULTURA AZIENDALE
+AI in azienda
+Carriera
+AI leadership
+competenze
+Primo lavoro e carriera: le dinamiche invisibili che guidano il successo
+scenari
+AI e lavoro, chi beneficerà davvero del tempo risparmiato?
+scenario
+Industria 5.0, chi difende le competenze quando decide l’AI
+l'analisi
+AI e lavoro in Italia: perché la formazione non può aspettare
+lo studio
+Produttività e AI: il vantaggio cresce ai vertici, meno tra i dipendenti
+policy
+Shadow AI in azienda: come governare rischi, dati e sicurezza
+collaborazione uomo-ai
+AI e lavoro: i rischi di adottarla senza riprogettare i processi
+la sentenza
+Diritto a un call center umano: banco di prova per il futuro con l’AI
+scenari
+Shadow AI, vietarla non basta: il problema sono i processi aziendali
+scenari
+Longevità e lavoro: come riprogettare la propria carriera
+lavoro e SOCIETÀ
+People Pleaser sul lavoro: perché è difficile dire di no
+imprese e formazione
+Master MIA a Cremona, il modello ibrido per portare l’AI in azienda
+competenze e lavoro
+Skills contro job title: le competenze trasformano i team nell’era dell’AI
+uso non approvato dell’AI
+Shadow AI in azienda: rischi, controlli e strumenti di governance
+risorse umane
+L’AI accelera la conoscenza, non l’esperienza: il nuovo compito delle HR
+la guida
+Gestione del cambiamento nell’AI: strategie per un’adozione efficace
+leader aumentato
+Team ibridi, le regole per coordinare persone e agenti IA
+scenari
+Dimissioni e carriera: quando e come decidere di lasciare un lavoro
+AI e organizzazioni
+AI leadership, come cambiare la governance delle organizzazioni
+Oltre l'AI Fatigue
+AI in azienda, l’adozione si blocca senza una nuova leadership
+competenze
+Primo lavoro e carriera: le dinamiche invisibili che guidano il successo
+scenari
+AI e lavoro, chi beneficerà davvero del tempo risparmiato?
+scenario
+Industria 5.0, chi difende le competenze quando decide l’AI
+l'analisi
+AI e lavoro in Italia: perché la formazione non può aspettare
+lo studio
+Produttività e AI: il vantaggio cresce ai vertici, meno tra i dipendenti
+policy
+Shadow AI in azienda: come governare rischi, dati e sicurezza
+collaborazione uomo-ai
+AI e lavoro: i rischi di adottarla senza riprogettare i processi
+la sentenza
+Diritto a un call center umano: banco di prova per il futuro con l’AI
+scenari
+Shadow AI, vietarla non basta: il problema sono i processi aziendali
+scenari
+Longevità e lavoro: come riprogettare la propria carriera
+lavoro e SOCIETÀ
+People Pleaser sul lavoro: perché è difficile dire di no
+imprese e formazione
+Master MIA a Cremona, il modello ibrido per portare l’AI in azienda
+competenze e lavoro
+Skills contro job title: le competenze trasformano i team nell’era dell’AI
+uso non approvato dell’AI
+Shadow AI in azienda: rischi, controlli e strumenti di governance
+risorse umane
+L’AI accelera la conoscenza, non l’esperienza: il nuovo compito delle HR
+la guida
+Gestione del cambiamento nell’AI: strategie per un’adozione efficace
+leader aumentato
+Team ibridi, le regole per coordinare persone e agenti IA
+scenari
+Dimissioni e carriera: quando e come decidere di lasciare un lavoro
+AI e organizzazioni
+AI leadership, come cambiare la governance delle organizzazioni
+Oltre l'AI Fatigue
+AI in azienda, l’adozione si blocca senza una nuova leadership
+InnovAttori
+Mobilità aziendale nelle PMI: la vera sfida è semplificare
+02 Dic 2026
+Carlsberg mappa il genoma del luppolo: cosa cambia per la birra
+19 Ott 2026
+Dalla fabbrica connessa all’AI, il percorso di innovazione delle PMI umbre
+16 Ott 2026
+Come l’ERP spinge la trasformazione organizzativa in azienda
+16 Ott 2026
+Costruzioni, comprare tecnologia è facile: farla funzionare molto meno
+01 Ott 2026
+Vedi tutti gli approfondimenti >
+Articoli correlati
+approfondimento
+L'intelligence alla prova dell'AI: come cambia il lavoro dell'agente segreto
+30 Giu 2026
+di
+Antonio Teti
+Condividi il post
+Condividi
+Ctrl+Alt+Health
+L'IA non riconosce le bufale sulla salute: i numeri del crash test
+05 Mar 2026
+di
+Sergio Pillon
+Condividi il post
+Condividi
+scenario
+Come l’intelligenza artificiale cambierà il sistema energetico
+13 Ago 2026
+di
+Susanna Dorigoni
+Condividi il post
+Condividi
+Seguici
+About
+Autori
+Tags
+Rss Feed
+Privacy e Cookie Policy
+Terms&Conditions Contenuti Specialistici
+Cookie Center
+Nextwork360
+è il più grande network in Italia di testate e portali B2B dedicati ai temi della Trasformazione Digitale e dell’Innovazione Imprenditoriale. Ha la missione di diffondere la cultura digitale e imprenditoriale nelle imprese e pubbliche amministrazioni italiane.
+Testata registrata al Tribunale di Milano, numero registrazione 1927. Testata scientifica ISSN 2421-4167
+Indirizzo
+Via Luigi Russolo 9
+Milano - Italia
+CAP 20138
+Contatti
+Contatta il nostro team per maggiori informazioni
+Nextwork360 - Codice fiscale e Partita IVA 13868590962 - © 2026 Nextwork360. ALL RIGHTS RESERVED. ISP AWS
+Mappa del sito
+close
+Codice Rss
+Clicca sul pulsante per copiare il link RSS negli appunti.
+RSS link
+Copia link
+close
+Codice Rss
+Clicca sul pulsante per copiare il link RSS negli appunti.
+RSS link
+Copia link
+I tuoi contenuti, la tua privacy!
+Su questo sito utilizziamo cookie tecnici necessari alla navigazione e funzionali all’erogazione del servizio.
+Utilizziamo i cookie anche per fornirti un’esperienza di navigazione sempre migliore, per facilitare le interazioni con le nostre funzionalità social e per consentirti di ricevere comunicazioni di marketing aderenti alle tue abitudini di navigazione e ai tuoi interessi.
+Puoi esprimere il tuo consenso cliccando su ACCETTA TUTTI I COOKIE. Chiudendo questa informativa, continui senza accettare.
+Potrai sempre gestire le tue preferenze accedendo al nostro COOKIE CENTER e ottenere maggiori informazioni sui cookie utilizzati, visitando la nostra
+COOKIE POLICY
+.
+ACCETTA
+PIÙ OPZIONI
+Cookie Center
+ACCETTA TUTTO
+RIFIUTA TUTTO
+Tramite il nostro Cookie Center, l'utente ha la possibilità di selezionare/deselezionare le singole categorie di cookie che sono utilizzate sui siti web.
+Per ottenere maggiori informazioni sui cookie utilizzati, è comunque possibile visitare la nostra
+COOKIE POLICY
+.
+ACCETTA TUTTO
+RIFIUTA TUTTO
+COOKIE TECNICI
+Strettamente necessari
+I cookie tecnici sono necessari al funzionamento del sito web perché abilitano funzioni per facilitare la navigazione dell’utente, che per esempio potrà accedere al proprio profilo senza dover eseguire ogni volta il login oppure potrà selezionare la lingua con cui desidera navigare il sito senza doverla impostare ogni volta.
+COOKIE ANALITICI
+I cookie analitici, che possono essere di prima o di terza parte, sono installati per collezionare informazioni sull’uso del sito web. In particolare, sono utili per analizzare statisticamente gli accessi o le visite al sito stesso e per consentire al titolare di migliorarne la struttura, le logiche di navigazione e i contenuti.
+COOKIE DI PROFILAZIONE E SOCIAL PLUGIN
+I cookie di profilazione e i social plugin, che possono essere di prima o di terza parte, servono a tracciare la navigazione dell’utente, analizzare il suo comportamento ai fini marketing e creare profili in merito ai suoi gusti, abitudini, scelte, etc. In questo modo è possibile ad esempio trasmettere messaggi pubblicitari mirati in relazione agli interessi dell’utente ed in linea con le preferenze da questi manifestate nella navigazione online.
+SALVA ED ESCI
+wpDiscuz
+0
+0
+Lascia un commento, la tua opinione conta.
+x
+Insert

@@ -1,0 +1,201 @@
+URL: https://sist.sanita.puglia.it/documents/76427961/0/Copia+con+segnatura+Prot.N.0263483-2026.pdf/6243a40a-d2b5-4616-b597-f8642475fbcc
+Scaricata: 2026-12-14 14:00 UTC
+HTTP: 200 application/pdf 
+---
+                                                                                                                                          DIPARTIMENTO PROMOZIONE DELLA SALUTE E EDEL BENESSERE ANIMALE
+                                                                                                                                          SEZIONE PROGRAMMAZIONE INVESTIMENTI SISTEMI INFORMATIVI E TELEMEDICINA
+
+
+                                                                                                                                                                       Direttore Generale/Commissario Straordinario
+                                                                                                                                                                       Direttore Sanitario delle ASL
+
+                                                                                                                                                                                 e, per il Loro tramite,
+                                                                                                                                                                                 Responsabile Sistemi Informativi Aziendali
+                                                                                                                                                                                 Responsabile aziendale Ricetta Dematerializzata
+                                                                                                                                                                                 Coordinatore unico aziendale flussi informativi
+                                                                                                                                                                                 Referenti CUP
+                                                                                                                                                                                 Responsabili dei rapporti con le strutture private
+                                                                                                                                                                                 accreditate
+
+                                                                                                                                                                       Ordine dei Medici Chirurghi e degli Odontoiatri
+
+                                                                                                                                                                       Ordine dei Farmacisti
+
+                                                                                                                                                                       e, p.c.
+
+                                                                                                                                                                       Sezione Programmazione e Monitoraggio Assistenza
+                                                                                                                                                                       Sanitaria e Medicina Convenzionata
+                 Protocollo N.0263483/2026 del 11/05/2026
+
+
+
+
+                                                                                                                                                                       Sezione Farmaci, Dispositivi Medici Ed Assistenza
+U
+                   COPIA CONFORME ALL'ORIGINALE DIGITALE
+
+
+                                                       Firmatario: Paola Barracano, Concetta Ladalardo
+
+
+
+
+                                                                                                                                                                       Integrativa
+
+
+                                                                                                                                                                       Organizzazioni sindacali di MMG e PLS
+
+                                                                                                                                                                       Federfarma Puglia
+                                                       AOO_RP - Class: 15.14
+REGIONE PUGLIA
+
+
+
+
+                                                                                                                                                                       Assofarm
+
+
+                                                                                                                                                                       Direttore Divisione IT InnovaPuglia
+                                                                                                                                                                             e, per il Suo tramite
+                                                                                                                                                                                    Responsabile Sezione Sanità Digitale
+                                                                                                                                                                                        e, per il Suo tramite ai seguenti uffici:
+                                                                                                                                                                                        Fascicolo Sanitario Elettronico
+                                                                                                                                                                                        Assistenza territoriale
+
+                                                                                                                                                                       Exprivia S.p.A.
+
+
+                                                                                                         Oggetto: Legge di Bilancio 2025 Art.54 “Dematerializzazione delle ricette mediche cartacee per la prescrizione
+                                                                                                                   di farmaci a carico del SSN, dei SASN e dei cittadini”. Obbligo prescrizione dal 1 gennaio 2025. –
+                                                                                                                   Chiarimenti.
+
+                                                                                                         Facendo seguito alla precedente nota Prot.N.0023622-2025 sull’argomento in parola, con la presente, si intende
+                                                                                                         fornire chiarimenti e precisazioni.
+
+                                                                                                         L’art. 1 comma 317 della Legge di Bilancio per l’anno 2025 (Legge n. 207 del 30/12/2024 entrata in vigore il
+                                                                                                         01/01/2025), di seguito riportato, introduce la dematerializzazione obbligatoria di tutte le ricette mediche per i
+                                                                                                         farmaci prescritti sul territorio nazionale, siano essi a carico del SSN o del cittadino, incluse dunque le
+                                                                                                         cosiddette “ricette bianche”:
+
+
+
+
+                                                                                                         via Gentile, 52 70126 Bari - PEC: risorsestrumentalisanitarie@pec.rupar.puglia.it
+                                                                                                         tel. 080.540.3431 - 3433 email: c.ladalardo@regione.puglia.it – p.barracano@regione.puglia.it
+                                 DIPARTIMENTO PROMOZIONE DELLA SALUTE E EDEL BENESSERE ANIMALE
+                                 SEZIONE PROGRAMMAZIONE INVESTIMENTI SISTEMI INFORMATIVI E TELEMEDICINA
+
+
+“Al fine di potenziare il monitoraggio dell'appropriatezza prescrittiva nonché garantire la completa
+alimentazione del fascicolo sanitario elettronico, tutte le prescrizioni a carico del Servizio sanitario nazionale,
+dei servizi territoriali per l'assistenza sanitaria al personale navigante, marittimo e dell'aviazione civile
+(SASN) e dei cittadini sono effettuate nel formato elettronico di cui al decreto del Ministero dell'economia e
+delle finanze 2 novembre 2011, pubblicato nella Gazzetta Ufficiale n. 264 del 12 novembre 2011, e al decreto del
+Ministero dell'economia e delle finanze 30 dicembre 2020, pubblicato nella Gazzetta Ufficiale n. 11 del 15
+gennaio 2021.”
+
+Dal 1 gennaio 2025, quindi, risulta obbligatoria la dematerializzazione della ricetta non SSN (cosiddetta “ricetta
+bianca”) e le principali categorie di medici prescrittori coinvolti dall’obbligo risultano pertanto essere:
+
+    -    medici ed odontoiatri liberi professionisti nel caso di rilascio di ricette bianche con prescrizione di
+         farmaci a carico del cittadino;
+    -    medici dipendenti o convenzionati con il SSN, nel caso di rilascio di ricette bianche per farmaci in fascia
+         C, non a carico del SSN.
+
+Al fine di effettuare una prescrizione su ricetta bianca dematerializzata, sarà necessario da parte dei medici
+prescrittori seguire la seguente procedura:
+
+    -    Medici dipendenti o convenzionati con il SSN:
+            o collegamento tramite SAR Regionale per la prescrizione del farmaco.
+
+    -    Medici ed odontoiatri liberi professionisti (censiti dal SistemaTS con la codifica "K - medico non
+         appartenente al SSN”):
+             o collegamento al portale SISTEMA TS (con autenticazione tramite SPID/CIE/smart card)
+                 (https://sistemats1.sanita.finanze.it/portale/ricetta-non-a-carico-ssn);
+             o compilazione dei dati richiesti del paziente e del farmaco;
+             o inoltro della prescrizione al sistema.
+
+
+Al termine della compilazione corretta di una ricetta bianca elettronica viene rilasciato (dal SAC – Sistema di
+Accoglienza Centrale) un numero di protocollo univoco, detto “NRBE” (Numero di Ricetta Bianca Elettronica) e
+un numero breve detto “PIN-NRBE”, più comodo da utilizzare, ad esempio, per comunicazioni verbali;
+contemporaneamente, viene prodotto un promemoria della ricetta in formato .pdf che può essere visualizzato
+dal paziente stesso nel proprio Fascicolo Sanitario Elettronico (modalità già disponibile per le ricette prescritte
+da medici dipendenti o convenzionati con il SSN ed in fase di implementazione, a seguito di indicazioni con le
+amministrazioni centrali, per le ricette prescritte da medici ed odontoiatri liberi professionisti).
+
+Pertanto le ricette mediche per la prescrizione di farmaci a carico dei cittadini possono essere prescritte in
+formato elettronico in entrambi i casi sopra descritti.
+
+
+
+Per la fase di erogazione da parte delle farmacie:
+
+    -    nel caso di ricetta bianca elettronica prescritta da un medico convenzionato o dipendente SSN:
+
+         il farmacista può recuperare il codice NRBE oppure il PIN-NRBE leggendo il codice fiscale del paziente e
+         accedendo al FSE dell'assistito, procedendo con la visualizzazione ed erogazione della ricetta bianca
+         elettronica tramite SAR Puglia;
+
+    -    nel caso di ricetta bianca elettronica prescritta da un medico ed odontoiatra libero professionista:
+
+
+
+
+via Gentile, 52 70126 Bari - PEC: risorsestrumentalisanitarie@pec.rupar.puglia.it
+tel. 080.540.3431 - 3433 email: c.ladalardo@regione.puglia.it – p.barracano@regione.puglia.it
+                                 DIPARTIMENTO PROMOZIONE DELLA SALUTE E EDEL BENESSERE ANIMALE
+                                 SEZIONE PROGRAMMAZIONE INVESTIMENTI SISTEMI INFORMATIVI E TELEMEDICINA
+
+
+         il farmacista può visualizzare la ricetta bianca elettronica ed erogarla, attraverso l’apposito servizio
+         predisposto dal SAR Puglia, disponendo del codice NRBE oppure il PIN-NRBE, unitamente al codice
+         fiscale del paziente (la funzionalità di recupero della ricetta tramite FSE dell’assistito sarà implementata
+         a seguito di indicazioni con le amministrazioni centrali).
+
+L’’erogazione da parte delle parafarmacie può, ad oggi, avvenire tramite accesso al portale SISTEMA TS (con
+autenticazione tramite SPID oppure CIE) disponendo del codice NRBE oppure il PIN-NRBE, unitamente al codice
+fiscale del paziente.
+
+La ricetta bianca elettronica di cui all’oggetto riguarda tutti i medicinali con AIC vendibili al pubblico, con le
+eventuali limitazioni previste per i medicinali soggetti a prescrizione medica limitativa (medicinali vendibili al
+pubblico su prescrizione di centri ospedalieri o di specialisti). Su ricetta bianca elettronica potranno essere
+indicati anche medicinali con AIC non soggetti a prescrizione medica (SOP e OTC).
+
+Per i farmaci di classe A la prescrizione può essere effettuata:
+1. Solo con gruppo di equivalenza AIFA;
+2. Con gruppo di equivalenza AIFA e un AIC di farmaco appartenente al gruppo come indicazione non vincolante
+per il farmacista;
+3. Solamente con codice AIC del farmaco.
+Per i farmaci di classe C la prescrizione deve essere effettuata solamente con l’AIC del farmaco, non esistendo
+Gruppi di Equivalenza codificati da AIFA che raggruppino farmaci equivalenti.
+I farmaci classificati come SOP e OTC non possono essere prescritti sulla stessa ricetta elettronica assieme a
+farmaci classificati con obbligo di prescrizione.
+Ulteriori informazioni sono reperibili nelle specifiche tecniche di cui si allega in basso il riferimento.
+Di seguito alcuni riferimenti utili:
+
+-   pagina del portale SISTEMA TS dedicato a ”Ricette elettroniche - Ricetta                    non a carico
+    SSN”: https://sistemats1.sanita.finanze.it/portale/ricetta-non-a-carico-ssn
+-   specifiche tecniche per “Prescrittore”: https://sistemats1.sanita.finanze.it/portale/web/guest/prescrittore-
+    ricetta-non-carico-ssn
+
+Si invitano i destinatari della presente a consultare la suddetta documentazione per approfondimenti relativi alla
+procedura.
+
+Resta inteso che anche nella redazione della prescrizione cartacea i medici sono tenuti al rispetto di tutti i
+formalismi assicurati dai controlli automatici della ricetta dematerializzata.
+Si invitano i destinatari in indirizzo a voler assicurare la massima diffusione della presente comunicazione.
+
+
+La Responsabile EQ
+Paola Barracano
+
+                                                                                                La Dirigente della Sezione
+                                                                                                Concetta Ladalardo
+
+
+
+
+via Gentile, 52 70126 Bari - PEC: risorsestrumentalisanitarie@pec.rupar.puglia.it
+tel. 080.540.3431 - 3433 email: c.ladalardo@regione.puglia.it – p.barracano@regione.puglia.it
+

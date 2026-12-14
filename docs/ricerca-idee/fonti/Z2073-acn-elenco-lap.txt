@@ -1,0 +1,203 @@
+URL: https://www.acn.gov.it/portale/documents/d/guest/elenco-lap
+Scaricata: 2026-12-14 14:12 UTC
+HTTP: 200 application/pdf 
+---
+  ELENCO DEI LABORATORI DI PROVA ACCREDITATI AI SENSI DEL DPCM N. 92/2022
+                      nell’area “Software e Network”
+
+                            Dati aggiornati al 24/11/2026
+
+
+
+LAP                         Ancharia S.r.l.
+Livello di accreditamento   MEDIO-BASSO
+Contatto                    Lorenzo Vulpio
+Sede operativa              Via G. Guerri 7, 60035, Jesi (AN)
+Telefono                    +39 071 2205423
+Sito Web                    https://www.ancharia.net/
+E-mail                      info@ancharia.net
+PEC                         ancharia@pec.it
+
+
+LAP                         atsec information security S.r.l.
+Livello di accreditamento   MEDIO-BASSO
+Contatto                    Garibaldi Conte
+Sede operativa              Via di Santa Croce in Gerusalemme 63, 00185, Roma
+Telefono                    +39 06 85383839
+Sito Web                    https://www.atsec.it/
+E-mail                      info@atsec.com
+PEC                         atsecinformationsecurity@legalmail.it
+
+
+LAP                         BaxEnergy Italia S.r.l.
+Livello di accreditamento   BASSO
+Contatto                    Andrea Volponi
+Sede operativa              Via Sclafani 40/B, 95024, Acireale (CT)
+Telefono                    +39 342 3641461
+Sito Web                    https://www.baxenergy.com
+E-mail                      administration@baxenergy.com
+PEC                         baxenergyitalia@pec.it
+
+
+LAP                         DEAS – Difesa e Analisi Sistemi S.p.A.
+Livello di accreditamento   MEDIO-ALTO
+Contatto                    Fabio Ingretolli
+Sede operativa              Via Nomentana 1325, 00137, Roma
+Telefono                    +39 06 62277648
+Sito Web                    https://deas.it/
+E-mail                      info@deas.it
+PEC                         deas-spa-lap@legalmail.it
+LAP                         Deep Lab S.r.l.
+Livello di accreditamento   BASSO
+Contatto                    Davide Simone Rosa
+Sede operativa              Via Nazionale 60, 00184, Roma
+Telefono                    +39 06 4725522
+Sito Web                    https://www.deeplab.it/
+E-mail                      info@deeplab.it
+PEC                         deeplab@pec.it
+
+
+LAP                         Digital Engineering Cyber Security Team S.r.l.
+Livello di accreditamento   BASSO
+Contatto                    Marco Caporro
+Sede operativa              Viale Palmiro Togliatti 1601, 00155, Roma
+Telefono                    +39 06 35510016
+Sito Web                    https://www.cybersecteam.it
+E-mail                      info@digitalengineering.it
+PEC                         digitalcyber@pec.it
+
+
+LAP                         DigitalPlatforms S.p.A.
+Livello di accreditamento   MEDIO-ALTO
+Contatto                    Fabio Rosa
+Sede operativa              Via Andrea Noale 351, 00155, Roma
+Telefono                    +39 0523 50161
+Sito Web                    https://www.dplatforms.it/
+E-mail                      info@dplatforms.it
+PEC                         difesa.selta@pec.it
+
+
+LAP                         E-Trace
+Livello di accreditamento   BASSO
+Contatto                    Alessandro Di Luzio
+Sede operativa              Via Cesare Pascoletti 25, 00163, Roma
+Telefono                    +39 06 66418202
+Sito Web                    https://www.etrace.it/it
+E-mail                      info@etrace.it
+PEC                         etrace_srl@pec.it
+LAP                         HWG Sababa S.r.l.
+Livello di accreditamento   BASSO
+Contatto                    Daniele Farronato
+Sede operativa              Via Isaac Newton 15, 20016, Pero (MI)
+Telefono                    +39 045 4932800
+Sito Web                    https://www.hwgsababa.com
+E-mail                      contacts@hwgsababa.com
+PEC                         posta@pec.hwgsrl.it
+
+
+LAP                         IMQ S.p.A.
+Livello di accreditamento   MEDIO-ALTO
+Contatto                    Giuseppe Battista
+Sede operativa              Via Quintiliano, 43, 20138, Milano
+Telefono                    +39 0250731
+Sito Web                    https://www.imq.it
+E-mail                      info@imq.it
+PEC                         direzione.imq@legalmail.it
+                            qualita.imq@legalmail.it
+
+
+LAP                         Innonation S.r.l.
+Livello di accreditamento   MEDIO-ALTO
+Contatto                    Jessica Chiara Catania
+Sede operativa              Via Vittorio Emanuele da Bormida, 51, 95125 Catania
+Telefono                    +39 095 3285401
+Sito Web                    https://www.innonation.it/
+E-mail                      info@innonation.it
+PEC                         innonation@pec.it
+
+
+LAP                         IPS Intelligence S.p.A.
+Livello di accreditamento   MEDIO-ALTO
+Contatto                    Carlo Lando
+Sede operativa              Via Monticello 7, 04011, Aprilia (LT)
+Telefono                    +39 06 927101
+Sito Web                    https://www.ips-intelligence.com/
+E-mail                      info@ips-intelligence.com
+PEC                         lap.ips@gigapec.it
+LAP                         Leonardo S.p.A.
+Livello di accreditamento   MEDIO-ALTO
+Contatto                    Fabrizio de Santis
+Sede operativa              Via Laurentina 760, 00143, Roma
+Telefono                    +39 06 324731
+Sito Web                    https://cybersecurity.leonardo.com/it/home
+E-mail                      cyberandsecurity@leonardo.com
+PEC                         cybersecurity@pec.leonardo.com
+
+
+LAP                         NEXT – Ingegneria dei Sistemi S.p.A.
+Livello di accreditamento   BASSO
+Contatto                    Maurizio Surio
+Sede operativa              Via Giacomo Peroni 452, 00131, Roma
+Telefono                    +39 06 45752720
+Sito Web                    https://t-defence.it/
+E-mail                      info@defencetech.it
+PEC                         fap_next@pec.it
+
+
+LAP                         Neverhack Italy S.p.A.
+Livello di accreditamento   MEDIO-ALTO
+Contatto                    Guido Moscarella
+Sede operativa              Via Benedetto Brin, 55 – Ufficio B11 – 80142, Napoli
+Telefono                    +39 06 51963439
+Sito Web                    https://www.neverhack.com/
+E-mail                      amministrazione@neverhack.com
+PEC                         amministrazione@cert.neverhack.com
+
+
+LAP                         Secure Network S.r.l.
+Livello di accreditamento   MEDIO-ALTO
+Contatto                    Lorenzo Repetto
+Sede operativa              Via dei Valtorta 48, 20127, Milano
+Telefono                    +39 02 8596171
+Sito Web                    https://www.securenetwork.it/
+E-mail                      info@securenetwork.it
+PEC                         lap.securenetwork@pec.bvtech.com
+
+
+LAP                         Sipal S.p.A.
+Livello di accreditamento   BASSO
+Contatto                    Sabrina Palanca
+Sede operativa              Via Adriano Olivetti 26, 00131, Roma
+Telefono                    +39 011 7176222
+Sito Web                    https://sipal.it/
+E-mail                      contact@sipal.it
+PEC                         sipal@pec.sipal.it
+LAP                         Sistemi e Automazione S.p.A.
+Livello di accreditamento   BASSO
+Contatto                    Fabrizio D'Ambrogio
+Sede operativa              Via Sante Bargellini 4, 00157, Roma
+Telefono                    +39 06 43530923
+Sito Web                    https://sealink.it/
+E-mail                      info@sealink.it
+PEC                         sistemiautomazione@pec.tetras.it
+
+
+LAP                         Tecninf S.p.A.
+Livello di accreditamento   BASSO
+Contatto                    Marco Pulicanò
+Sede operativa              Via Mosca 52, 00142, Roma
+Telefono                    +39 06 99330529
+Sito Web                    https://www.tecninf.it/
+E-mail                      info@tecninf.it
+PEC                         au.tecninf@pec.tecninf.it
+
+
+LAP                         Telsy S.p.A.
+Livello di accreditamento   BASSO
+Contatto
+Sede operativa              Via Bartolomeo Marliano 27, 00162, Roma
+Telefono                    +39 011 77 14 343
+Sito Web                    https://www.telsy.com/
+E-mail                      contact@telsy.it
+PEC                         lap_ftc@pec.telsy.it
+

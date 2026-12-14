@@ -1,0 +1,141 @@
+URL: https://nisd2.eu/it/wiki/attuazione/cost
+Scaricata: 2026-12-14 14:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Costi di attuazione di NIS2
+nisd2.eu
+Pricing
+For suppliers
+IT
+Get started
+Prova 30 giorni, rimborso
+NIS2
+Costi di attuazione di NIS2
+Quanto costa la conformità NIS2 a un'impresa tedesca di medie dimensioni, e su che cosa poggiano le cifre.
+Cory Hisey
+·
+Verifica continua
+Il divario di trasparenza sui costi
+Cerca 'costi di attuazione di NIS2' e troverai siti di consulenti che dicono 'dipende' e fornitori enterprise che nascondono i prezzi dietro le chiamate commerciali. È così per scelta: l'opacità avvantaggia i venditori. Per un'impresa tedesca di 100 persone che cerca di stabilire un budget per la conformità, questo è inutile. Servono numeri reali per prendere decisioni reali.
+L'unica stima ufficiale è quella del governo tedesco, nel progetto di legge per l'attuazione della NIS2 (BT-Drs. 21/1501, pp. 110-111). Parte dal presupposto che un soggetto essenziale spenda in media circa 2.752 ore di personale e 60.700 € di costi materiali all'anno per le misure di gestione del rischio (§§ 30, 31 e 38(1)
+BSIG
+), cifre tratte da un'indagine del 2020 sui gestori di infrastrutture critiche, e che un soggetto importante spenda il 60 percento in meno: circa 1.100 ore e 24.300 €. Alla tariffa oraria media del progetto di legge di 56,08 € l'ora, le ore corrispondono a circa 154.300 € e 61.700 €. Per il primo anno il progetto di legge aggiunge uno sforzo una tantum della stessa entità di quello di un anno. Sono ipotesi del governo per un soggetto medio, formulate in mancanza di dati migliori, non un preventivo per la tua azienda: la legge chiede misure proporzionate all'esposizione al rischio e alle dimensioni del soggetto (§ 30(1) BSIG).
+Quattro modi per diventare conformi
+Consulenti di direzione
+Big Four o società di consulenza specializzate in cibersicurezza. Valutano il tuo stato attuale, redigono le policy, attuano le misure e ti preparano all'audit.
+Vantaggi
+Competenza approfondita e conoscenza normativa
+Gestiscono la complessità: adatti agli operatori
+KRITIS
+Forniscono una validazione esterna difendibile
+Svantaggi
+Proibitivamente costosi per la maggior parte delle imprese del mid-market
+La conoscenza se ne va quando i consulenti se ne vanno
+Spesso sovradimensionano le soluzioni oltre quanto richiede la legge
+Tempi di incarico lunghi
+Piattaforme GRC enterprise
+Piattaforme come ServiceNow GRC, SAP GRC o Archer. Costruite per le grandi imprese con team GRC dedicati. Potenti ma complesse, richiedono progetti di implementazione e amministrazione continuativa.
+Vantaggi
+Funzionalità completa per le grandi organizzazioni
+Integrazione con gli ecosistemi IT enterprise
+Supporto e continuità consolidati del fornitore
+Svantaggi
+Richiedono personale GRC dedicato per il funzionamento
+Enormemente sovradimensionate per un'impresa di 100 persone
+Piattaforme di conformità statunitensi
+Piattaforme come Vanta, Drata o Secureframe. Progettate per la conformità SOC 2 e ISO 27001, servono principalmente le startup tecnologiche statunitensi. Alcune hanno aggiunto NIS2 come opzione di framework.
+Vantaggi
+UI moderna e buona esperienza utente
+Raccolta automatizzata delle evidenze tramite integrazioni cloud
+Prezzi ragionevoli rispetto alle soluzioni enterprise
+Svantaggi
+Costruite attorno a SOC 2 e ISO 27001; verifica come il modulo NIS2 copre gli obblighi del
+BSIG
+(§ 30, § 32, § 38) prima di acquistare
+Interno / fai-da-te
+Costruisci la tua conformità usando fogli di calcolo, modelli di documenti e il tempo del personale interno. L'opzione più economica in costi diretti, ma la più costosa in costi nascosti: curva di apprendimento, rischio di non conformità e assenza di validazione esterna.
+Vantaggi
+Costo diretto più basso
+Pieno controllo sul processo
+Mantenimento della conoscenza interna
+Svantaggi
+Grande investimento di tempo del personale
+Nessuna metodologia strutturata né monitoraggio dei progressi
+Le evidenze basate su fogli di calcolo sono difficili da mantenere e sottoporre ad
+audit
+La stima del governo per soggetto
+L'ipotesi media del governo federale per le misure di gestione del rischio (§§ 30, 31 e 38(1) BSIG) per ogni soggetto che deve attuarle per la prima volta (BT-Drs. 21/1501, pp. 110-111), a una tariffa oraria media di 56,08 € l'ora. È un'ipotesi formulata in mancanza di dati migliori, non un preventivo; lo sforzo della tua azienda dipende dall'esposizione al rischio e dalle dimensioni (§ 30(1) BSIG).
+Tipo di soggetto
+Una tantum (primo anno)
+Ogni anno
+Soggetto importante (media)
+Ipotizzato pari allo sforzo di un anno
+circa 1.100 ore di personale + 24.300 € di costi materiali
+Soggetto essenziale (media)
+Ipotizzato pari allo sforzo di un anno
+circa 2.752 ore di personale + 60.700 € di costi materiali
+L'approccio di NISD2.eu
+La piattaforma si fa carico delle parti del lavoro che sono uguali per ogni azienda: interpretazione, struttura della documentazione e tenuta dei registri.
+I 49 requisiti NIS 2 del percorso guidato, con il diritto tedesco (
+BSIG
+) come testo di riferimento
+Il percorso guidato scrive i documenti a partire dalle risposte specifiche della tua azienda, quindi le
+policy
+non partono da una pagina bianca
+La direzione approva i documenti nell'app e l'approvazione viene registrata con la sua data
+Monitoraggio dei progressi su tutte le 12 categorie di conformità, al posto dei fogli di calcolo
+Been asked to handle
+NIS2
+?
+In the end you have everything in one document: what is done, what is still open, and your management's approval with name and date. The texts are drafted from what you enter.
+Prova 30 giorni, rimborso
+Prenota una demo
+15 minuti, in tedesco o in inglese.
+Free training for your Managing Director
+Pricing and terms
+NIS2 documentation
+Example Waste Services Ltd
+Example
+Registration with the authority
+Done
+Management training
+Done
+Software and technology listed
+Done
+Risks rated
+Done
+Suppliers asked
+Open, with a reason
+Approved by management
+Anna Example
+12 Nov 2026
+Materiale di riferimento, non consulenza legale
+Questa pagina è un riepilogo strutturato di fonti primarie pubblicamente disponibili: Direttiva (UE) 2022/2555 (NIS 2), Regolamento di esecuzione (UE) 2024/2690 della Commissione, il BSIG tedesco, le pubblicazioni del BSI e il materiale dell'ENISA. I testi delle fonti citate sono l'autorità vincolante. Questa pagina non costituisce consulenza legale e non sostituisce un parere su una situazione specifica. Per decisioni concrete, consulta uno studio legale qualificato nella tua giurisdizione.
+Prodotto
+Accedi
+Funzionalità
+Prezzi
+Verifica di applicabilità
+Portale formazione
+Risorse
+Wiki
+Docs
+Azienda
+Team
+Trust Center
+Partner
+contact@nisd2.eu
+Note legali
+Note legali
+Informativa sulla privacy
+Termini di servizio
+Accordo sul trattamento dei dati (DPA)
+TOMs (Art. 32 GDPR)
+Cookie settings
+Hosting in Germania
+Conforme al GDPR
+©
+2026
+NISD2.eu - Piattaforma di conformità NIS2
+IT
+Questa piattaforma è uno strumento di gestione della conformità e non costituisce consulenza legale. Tutta la responsabilità di conformità resta in capo all'utente.

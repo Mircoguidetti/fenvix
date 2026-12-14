@@ -1,0 +1,288 @@
+URL: https://www.blogsicilia.it/oltrelostretto/fascicolo-sanitario-elettronico-2-0-obbligo-31-marzo-2026/1242992/
+Scaricata: 2026-12-14 14:29 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+FSE 2.0, dal 31 marzo obbligo per le strutture private | BlogSicilia
+Palermo
+Catania
+Siracusa
+Cronaca
+Politica
+Sport
+Food
+Talk Sicilia
+Oltre lo stretto
+Palermo
+Catania
+Le altre province
+Agrigento
+Caltanissetta
+Enna
+Messina
+Ragusa
+Siracusa
+Trapani
+Oltre lo stretto
+Monreale
+Nebrodi
+Cefalù
+Home
+Cronaca
+Politica
+Sport
+Salute
+Lavoro
+Blog
+Arte e Cultura
+Pubblicità
+Change privacy settings
+Accedi all'area riservata
+Palermo
+Catania
+Messina
+Siracusa
+Caltanissetta
+Enna
+Ragusa
+Agrigento
+Trapani
+Cronaca
+Politica
+Sport
+Food
+Blog
+TalkSicilia
+Oltre lo Stretto
+Invia Comunicato
+Contatti
+Cerca
+» Oltre lo stretto
+» Salute e Sanità
+Hai il fascicolo sanitario elettronico ma non lo sai: cosa cambia per i siciliani
+https://www.blogsicilia.it/oltrelostretto/fascicolo-sanitario-elettronico-2-0-obbligo-31-marzo-2026/1242992/
+Come accedere
+di
+Walter Giannò
+|
+30/03/2026
+ore 17:09
+Dal 31 marzo 2026 scatta la Fase III del FSE 2.0: referti in 5 giorni e obbligo alle cliniche private. In Sicilia solo il 3% lo usa. Guida completa.
+Da domani, 31 marzo, il
+Fascicolo Sanitario Elettronico
+entra nella sua fase definitiva.
+Aggiungi
+BlogSicilia
+alle tue
+Fonti preferite
+su Google
+AGGIUNGI
+Da questa data, ogni referto, verbale di pronto soccorso o lettera di dimissione deve essere caricato nel sistema entro cinque giorni dall’erogazione della prestazione. Per la prima volta, l’obbligo vale anche per poliambulatori, laboratori e studi specialistici che operano esclusivamente in regime privato.
+In
+Sicilia
+, il dato di partenza è scomodo
+: tra gennaio e marzo 2025
+solo il 3% dei cittadini
+aveva consultato almeno una volta il proprio FSE, tra le percentuali più basse del Mezzogiorno e dell’intero paese.
+La scadenza non riguarda direttamente il comportamento dei pazienti — nessun adempimento è richiesto agli assistiti entro il 31 marzo — ma ridisegna il sistema in modo che il fascicolo cominci a diventare davvero utile, anche per chi in
+Sicilia
+non lo ha mai aperto.
+Cos’è cambiato con la Fase III e perché conta
+Il
+FSE
+non nasce oggi. Lo strumento esiste da oltre dieci anni, ma ha funzionato con risultati fortemente disomogenei tra regione e regione. Fino al 30 marzo 2026, l’obbligo di alimentare il fascicolo riguardava solo le strutture convenzionate con il Servizio Sanitario Nazionale. Dal 31 marzo non è più così: rientrano nell’obbligo tutte le strutture sanitarie pubbliche e private, convenzionate e non.
+Tutti i referti e le lettere di dimissione dovranno essere prodotti in formati digitali standardizzati, come l’
+HL7 CDA2
+, per essere leggibili e interoperabili in ogni Regione d’Italia. Non basta più un PDF inviato via email: il documento deve essere firmato digitalmente, validato secondo gli standard nazionali e trasmesso attraverso il gateway FSE.
+La scadenza del 31 marzo come conclusione della fase definitiva era stata fissata da una serie di decreti attuativi e dal
+PNRR
+. Si tratta di una misura da oltre 610 milioni di euro complessivi. L’obiettivo dichiarato non è costruire un archivio di documenti, ma garantire la continuità assistenziale.
+Significa che un medico di pronto soccorso a
+Palermo
+potrà vedere le terapie di un paziente curato a
+Milano,
+e viceversa. Per chi si sposta, per chi ha patologie croniche, per chi si affida a strutture diverse nel corso dell’anno, la differenza è sostanziale.
+Cosa trovi nel fascicolo: fino a 21 tipologie di documenti
+La versione 2.0 prevede fino a ventuno categorie di documenti sanitari digitali che possono confluire nel fascicolo. Il nucleo obbligatorio — quello che le Regioni devono garantire entro oggi — comprende referti di laboratorio e radiologia, verbali di pronto soccorso, lettere di dimissione ospedaliera, prescrizioni specialistiche e farmaceutiche, cartelle cliniche e dati sulle vaccinazioni. Per ciascuno di questi documenti, il termine di caricamento è di cinque giorni dall’erogazione della prestazione.
+Fa eccezione il
+Profilo Sanitario Sintetico
+, l’unico documento redatto direttamente dal medico di medicina generale o dal pediatra di libera scelta. Si tratta di una sorta di
+carta d’identità
+clinica che riassume patologie croniche, allergie, terapie attive e vaccinazioni, aggiornata in modo continuativo dal medico di famiglia.
+La sua rilevanza è particolare: nei casi d’emergenza il personale sanitario può accedervi anche senza consenso preventivo, ma solo se l’assistito non ha attivato l’oscuramento, e l’accesso viene registrato e notificato.
+La novità più rilevante del 31 marzo riguarda però i
+documenti prodotti fuori dal circuito pubblico
+. Fino a ieri, la visita pagata dallo specialista privato o le analisi del laboratorio non convenzionato non finivano automaticamente nel fascicolo. Da domani questo cambia: qualsiasi struttura che eroga prestazioni sanitarie, indipendentemente dal regime in cui opera, è tenuta a trasmettere la documentazione clinica nel sistema nazionale.
+Il cittadino può anche integrare autonomamente il proprio fascicolo inserendo documenti ottenuti all’estero o in ambito privato tramite il taccuino personale dell’assistito, una sezione a compilazione volontaria.
+La situazione in Sicilia: medici sì, specialisti no, cittadini pochissimi
+Il quadro siciliano mostra squilibri marcati tra le diverse categorie di utenti del sistema. Il tasso di utilizzo del FSE da parte dei Medici di Medicina Generale
+in Sicilia si attesta al 91%
+, al di sotto della media nazionale ma comunque significativo. Più critico il dato sui medici specialisti: solo il 36% risulta abilitato alla consultazione del FSE, contro regioni come Lombardia, Marche, Piemonte e Veneto dove si è già raggiunto il 100%.
+Sul lato dei cittadini, i dati del Ministero della Salute per il trimestre luglio-settembre 2025 collocano la
+Sicilia
+al 3% di utilizzo effettivo — rispetto al 64% dell’Emilia-Romagna e al 66% del Veneto, che guidano la classifica nazionale. Il consenso alla consultazione dei propri documenti, a livello nazionale, rimane fermo al 44%.
+Questo vuol dire che in
+Sicilia
+la maggior parte degli assistiti ha un fascicolo attivo ma non lo usa, non lo conosce o non ha mai abilitato i medici a consultarlo. Nel Mezzogiorno, l’utilizzo resta sotto l’11%.
+La scadenza di domani interviene sul lato dell’offerta — obbligando le strutture a caricare dati — ma non risolve il problema dell’alfabetizzazione digitale, che resta la variabile più critica per l’isola.
+Come accedere al tuo FSE
+L’accesso al fascicolo non richiede nessun appuntamento e nessun modulo cartaceo. In
+Sicilia
+è possibile accedere tramite il
+portale dedicato della Regione Siciliana
+, autenticandosi con SPID,
+CIE
+(
+Carta d’Identità
+Elettronica) o CNS (
+Carta
+Nazionale dei Servizi).
+Dal portale regionale o dall’app IO è possibile visualizzare i documenti clinici disponibili, esprimere o revocare il consenso alla consultazione da parte dei professionisti sanitari, oscurare specifici documenti che si preferisce non rendere accessibili, verificare chi ha acceduto al fascicolo e quando, e inserire documenti prodotti in ambito privato o all’estero tramite il taccuino personale.
+Il cittadino può in qualsiasi momento modificare le indicazioni su chi può consultare il proprio FSE e su cosa può essere visualizzato, senza conseguenze sull’erogazione delle prestazioni del Servizio Sanitario Nazionale.
+Un aspetto che spesso non è chiaro: la revoca del consenso non cancella i documenti, ma disabilita l’accesso ai professionisti. I dati rimangono nel fascicolo e possono tornare visibili in qualsiasi momento con una nuova autorizzazione.
+Aggiungi
+BlogSicilia
+alle tue
+Fonti preferite
+su Google
+AGGIUNGI
+continuità assistenziale
+Fascicolo Sanitario Elettronico
+FSE 2.0
+HL7 CDA2
+ministero della salute
+obbligo 31 marzo 2026
+Patient Summary
+PNRR Sanità
+referti digitali
+regione siciliana
+sanità digitale
+Sicilia salute
+spid
+strutture private
+Accedi all'area riservata
+#
+contact us
+Oltre lo stretto
+Meteo, anticiclone fino a mercoledì poi due perturbazioni: pioggia, vento e neve verso Natale
+Oltre lo stretto
+Il miglior panettone del supermercato costa 5,49 euro al chilo: la classifica Altroconsumo 2026
+Oltre lo stretto
+Carminati di nuovo in carcere per estorsioni con metodo mafioso: arrestato anche Bryan Carelli di Futuro Nazionale
+#
+Il podcast di Talk Sicilia
+⁤⁡⁣⁢Ue, Moratti “Sull’ETS ottenuto un primo risultato, la partita si riapre”
+Vino, la Banca Toniolo: “Anche nella crisi le aziende non rinuncino agli investimenti”
+Meteo, anticiclone fino a mercoledì poi due perturbazioni: pioggia, vento e neve verso Natale
+Il miglior panettone del supermercato costa 5,49 euro al chilo: la classifica Altroconsumo 2026
+Carminati di nuovo in carcere per estorsioni con metodo mafioso: arrestato anche Bryan Carelli di Futuro Nazionale
+Conca d’Oro, Tamajo convoca un nuovo tavolo tecnico: “Verso la piena riapertura, priorità a lavoratori e imprese”
+⁤⁠⁢⁡Università Bergamo, Cavalieri “Territorio e crescita globale facce stessa medaglia”
+“Le Soste del Vino”, Etna e Nebrodi diventano un itinerario di cultura, territori e incontri
+Sentono le urla di una donna e fanno irruzione in casa, arrestato 46enne
+Commenta con Facebook
+Dal Web
+Ultimi Articoli Pubblicati
+Italpress
+⁤⁡⁣⁢Ue, Moratti “Sull’ETS ottenuto un primo risultato, la partita si riapre”
+..
+Continua a Leggere
+Palermo
+Vino, la Banca Toniolo: “Anche nella crisi le aziende non rinuncino agli investimenti”
+A Palazzo Bonocore, a Palermo, il vicedirettore generale Giuseppe Infantino ha incontrato i produttori del Consorzio DOC Monreale. Al centro gli strumenti finanziari per innovazione, sostenibilità e mercati esteri, nel momento difficile del comparto...
+Continua a Leggere
+Oltre lo stretto
+Meteo, anticiclone fino a mercoledì poi due perturbazioni: pioggia, vento e neve verso Natale
+Da giovedì 17 dicembre torna il maltempo, più intenso al Nord e sul Tirreno, con nevicate abbondanti sulle Alpi. Per il 25 la previsione resta incerta. Per ora non è atteso freddo intenso...
+Continua a Leggere
+Oltre lo stretto
+Il miglior panettone del supermercato costa 5,49 euro al chilo: la classifica Altroconsumo 2026
+Vince Le Grazie di Esselunga con 69 punti su 100. All’assaggio i consumatori preferiscono Motta, che costa più del doppio. Gli 11 panettoni testati con punteggi e prezzi al chilo, più i criteri del test...
+Continua a Leggere
+Oltre lo stretto
+Carminati di nuovo in carcere per estorsioni con metodo mafioso: arrestato anche Bryan Carelli di Futuro Nazionale
+L’inchiesta della Dda di Roma ruota attorno a lavori con il Superbonus: all’imprenditore sarebbero stati chiesti 1,2 milioni usando il nome del «Nero». Futuro Nazionale prende le distanze e annuncia l’espulsione prevista dallo statuto...
+Continua a Leggere
+Palermo
+Conca d’Oro, Tamajo convoca un nuovo tavolo tecnico: “Verso la piena riapertura, priorità a lavoratori e imprese”
+L’assessore regionale alle Attività produttive ha convocato per domani, alle 9.30, la riunione interistituzionale sugli interventi dopo l’incendio. «La riapertura parziale è un primo risultato, ma il lavoro non è concluso»...
+Continua a Leggere
+Italpress
+⁤⁠⁢⁡Università Bergamo, Cavalieri “Territorio e crescita globale facce stessa medaglia”
+..
+Continua a Leggere
+Dalla stessa Categoria
+Oltre lo stretto
+G20 di Miami al via: il programma in ora italiana e cosa sappiamo dell’incontro Trump-Meloni
+Foto di famiglia alle 16, prima sessione alle 16:30 e cena a Mar-a-Lago nella notte italiana. Meloni vedrà la premier giapponese Takaichi, mentre il faccia a faccia con Trump non ha ancora un orario ufficiale....
+Continua a Leggere
+Oltre lo stretto
+La Ruota della Fortuna, Mario da Capoterra vince 113.900 euro: la rimonta e l’abbraccio al padre
+Il 35enne sardo ha ribaltato la partita nelle ultime due manche e alla Ruota delle Meraviglie ha trovato la busta verde da 100mila euro. Gerry Scotti al padre: «Tuo figlio ha appena trovato 100 mila euro»....
+Continua a Leggere
+Oltre lo stretto
+Ferrari, Vasseur si dimette: la Scuderia passa a Vigna ad interim, il nuovo team principal prima del Mondiale 2027
+Il francese lascia per ragioni personali dopo quattro anni a Maranello. L'amministratore delegato coordina la squadra in vista del 2027, mentre parte la ricerca del successore tra candidati interni ed esterni....
+Continua a Leggere
+Oltre lo stretto
+Campo largo, strappo sull’Ucraina: oggi il faccia a faccia Conte-Schlein per salvare l’alleanza
+Sabato il tavolo del programma si è fermato sulle armi a Kiev. Conte ad Atreju: «se sei un patriota, oggi chiami Zelensky». Schlein lo cerca: «Vediamoci e troviamo una soluzione». In gioco programma, primarie e voto del 2027....
+Continua a Leggere
+Oltre lo stretto
+Instagram, WhatsApp e Facebook down all’alba: il blackout di Meta in mezzo mondo e cosa fare se i problemi continuano
+Segnalazioni dalle 5 del mattino, picco poco prima delle 7, coinvolte anche Messenger, Threads e Muse. Meta si è scusata e poi ha annunciato la risoluzione, senza spiegare la causa. In Italia oltre 3.200 segnalazioni per WhatsApp....
+Continua a Leggere
+Oltre lo stretto
+Qualità della vita 2026, Reggio Calabria ultima in Italia: tutte le province calabresi sotto il 90° posto
+Nella classifica del Sole 24 Ore la migliore della regione è Catanzaro, 90ª. Vibo e Crotone guadagnano quattro posizioni, Reggio resta 107ª. Pesano lavoro, stipendi e cure fuori regione. Lecco è prima per la prima volta....
+Continua a Leggere
+Oltre lo stretto
+Terremoto in Calabria, scossa di magnitudo 4.1 ad Acri all’alba: decine di repliche, evacuate alcune scuole
+Epicentro 4 chilometri a nord del paese, 12 chilometri sotto la superficie. Avvertita in mezza Calabria, attivato il centro operativo comunale. Il sindaco Capalbo: «Al momento non risultano danni a persone o cose»....
+Continua a Leggere
+Palermo
+Catania
+Le altre province
+Agrigento
+Caltanissetta
+Enna
+Messina
+Ragusa
+Siracusa
+Trapani
+Oltre lo stretto
+Monreale
+Nebrodi
+Cefalù
+Home
+Cronaca
+Politica
+Sport
+Salute
+Lavoro
+Blog
+Arte e Cultura
+Pubblicità
+Change privacy settings
+Blog
+Sicilia
+quotidiano online è una testata registrata.
+Aut. del tribunale di Palermo n.19 del 15/07/2010
+Editore: SiciliaOnDemand
+Srl
+Via Castellana Bandiera, 4/a – Palermo
+Tel: 3511369305
+P.IVA: 06220270828
+Direttore responsabile:
+Manlio Viola
+SiciliaOnDemand
+è iscritta al
+Registro degli Operatori di Comunicazione (ROC)
+con il numero 24809
+Per la tua pubblicità contatta:
+info@digitrend.it
+Termini e Condizioni
+Informativa Privacy
+Questo sito è associato alla
+×
+Scopri le notizie più importanti
+Esci

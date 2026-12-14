@@ -1,0 +1,4 @@
+URL: https://www.facile.it/assicurazioni/news/rc-auto-2025-relazione-dati-ania.html
+Scaricata: 2026-12-14 14:27 UTC
+HTTP: 000 curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)
+---

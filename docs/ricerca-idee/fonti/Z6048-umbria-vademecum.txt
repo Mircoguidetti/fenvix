@@ -1,0 +1,276 @@
+URL: https://insalute.regione.umbria.it/wp-content/uploads/2025/12/3.1-Vademecum.pdf
+Scaricata: 2026-12-14 14:30 UTC
+HTTP: 200 application/pdf 
+---
+ F                                    S                      E                                 2.0
+
+
+
+
+                        Vademecum FSE 2.0
+                                          Strumento num. 3
+
+
+
+
+Fascicolo Sanitario Elettronico 2.0                              Una rete di cura, in uno spazio sicuro
+   VADEMECUM
+          Descrizione dello strumento: Documento sintetico con nozioni chiave in merito al Fascicolo
+          Sanitario Elettronico quali: obiettivo, utilizzatori, tipologia di documenti, servizi disponibili,
+          ecc.
+
+          Obiettivi dello strumento: Permettere agli attori coinvolti nel percorso di formazione di avere
+          a disposizione informazioni chiare e sintetiche in merito al FSE, sia da consultare per proprie
+          necessità sia per la condivisione all’interno del proprio network.
+
+          INTRODUZIONE AL FSE 2.0
+          Definizione: «Il Fascicolo Sanitario Elettronico (FSE) è l’insieme di dati e documenti digitali di
+          tipo sanitario e sociosanitario generati da eventi clinici presenti e trascorsi, riguardanti
+          l'assistito, riferiti a prestazioni erogate all’interno e all’esterno del Servizio Sanitario Nazionale
+          (SSN)» (Decreto-legge n.179 del 18 ottobre 2012).
+
+          Obiettivi del FSE 2.0:
+
+              •    Accesso unico e uniforme ai servizi digitali sanitari in tutta Italia
+              •    Arricchimento dei dati nel FSE per diagnosi e cure più personalizzate
+              •    Condivisione sicura dei dati clinici tra tutti gli attori del sistema sanitario
+              •    Costruzione di una base informativa nazionale per prevenzione, ricerca e pianificazione
+                   sanitaria
+
+          Quali sono i contenuti minimi previsti nel FSE 2.0?
+
+          Tipologia di dati e documenti che devono essere consultabili all’interno del FSE 2.0 relativi sia
+          a prestazioni interne che esterne al SSN (decreto del 7 settembre 2023):
+
+              •    Dati identificativi e amministrativi dell’assistito
+              •    Referti (radiologia, laboratorio, specialistica ambulatoriale, anatomia patologica)
+              •    Verbali di pronto soccorso
+              •    Lettere di dimissione ospedaliera
+              •    Profilo Sanitario Sintetico (PSS), anche detto Patient Summary (PS)
+              •    Prescrizioni specialistiche e farmaceutiche
+              •    Cartelle cliniche di ricovero
+              •    Erogazione di farmaci a carico SSN e non a carico SSN
+              •    Vaccinazioni (certificati vaccinali e schede singola vaccinazione)
+              •    Erogazione di prestazioni di assistenza specialistica
+              •    Taccuino Personale dell’Assistito
+              •    Dati delle tessere per portatori di impianto
+              •    Lettere di invito per programmi di screening
+          Nel Vademecum sono inclusi i servizi previsti dalla Normativa vigente al 21 ottobre 2025.
+          I documenti e i servizi previsti potrebbero non essere ancora disponibili a livello regionale.
+
+
+
+
+Fascicolo Sanitario Elettronico 2.0                                                                        Una rete di cura, in uno spazio sicuro
+   VADEMECUM
+
+          Chi alimenta il FSE 2.0?
+
+      Aziende Unità Sanitarie Locali (USL)                           Processo di alimentazione trasparente in quanto le
+      Aziende Ospedaliere (AO)                                       strutture si sono dotate, o si stanno dotando, di
+      Strutture sanitarie pubbliche del SSN                          strumenti che garantiscono l’aderenza agli standard
+                                                                     documentali e l’invio automatico dei referti e
+                                                                     documenti al sistema FSE. In particolare, a seguito
+                                                                     della firma digitale dei referti, è garantita
+      Strutture Sanitarie Private
+                                                                     l’alimentazione automatica del FSE attraverso
+                                                                     l’utilizzo dei sistemi informativi aziendali (es: CCE, LIS,
+                                                                     ecc.)
+                                                                     Garantiscono l’alimentazione del Patient Summary e
+      MMG e PLS                                                      del FSE, attraverso l’utilizzo dei sistemi informativi in
+                                                                     dotazione
+      Assistiti                                                      Compilazione del taccuino personale dell’assistito
+
+          Le finalità del FSE 2.0
+
+      FINALITA’                       ATTORI COINVOLTI              DESCRIZIONE
+                                                                    L’accesso centralizzato e regolamentato al FSE
+                                           •    Medici e infermieri 2.0 consente una visione completa della storia
+                                           •    Farmacisti          clinica del paziente, migliorando diagnosi,
+      Finalità di cura                     •    MMG e PLS           trattamenti e continuità della cura, riducendo
+                                           •    Pazienti            errori e prescrizioni inappropriate e rafforzando
+                                                                    la collaborazione tra professionisti
+                                                                    Il FSE 2.0 permette di integrare dati clinici, stili di
+                                           •    Medici e
+                                                                    vita e predisposizioni genetiche, facilitando
+                                                infermieri
+      Finalità di                                                   l’individuazione dei pazienti a rischio, la
+                                           •    Uffici
+      prevenzione                                                   pianificazione di interventi e screening preventivi,
+                                                amministrativi di
+                                                                    oltre a supportare analisi epidemiologiche e
+                                                Ministeri e Regioni
+                                                                    politiche sanitarie
+                                                                    Il FSE 2.0 consente di pianificare le profilassi per
+                                                                    viaggiatori a rischio, tracciare vaccinazioni e
+                                           •    Ministero della
+      Finalità di profilassi                                        programmare eventuali richiami, coordinare i
+                                                Salute
+      internazionale                                                servizi sanitari a livello nazionale e internazionale
+                                                                    e supportare le campagne di salute pubblica con
+                                                                    dati epidemiologici
+
+
+
+          Nel Vademecum sono inclusi i servizi previsti dalla Normativa vigente al 21 ottobre 2025.
+          I documenti e i servizi previsti potrebbero non essere ancora disponibili a livello regionale.
+
+
+
+
+Fascicolo Sanitario Elettronico 2.0                                                                        Una rete di cura, in uno spazio sicuro
+   VADEMECUM
+
+                                             •    Ministero della
+                                                  Salute
+                                             •    Agenzia Nazionale
+                                                  per i Servizi Sanitari        Grazie al FSE 2.0 è possibile pianificare e
+                                                  Regionali (Agenas)            gestire le risorse sanitarie, monitorare
+       Finalità di
+                                             •    Istituto Superiore di         l’appropriatezza delle prestazioni attraverso la
+       programmazione e
+                                                  Sanità (ISS)                  centralizzazione dei dati, ottimizzare il patient
+       governance sanitaria
+                                             •    Centro Nazionale              journey, supportare le analisi previsionali e la
+                                                  per la Prevenzione            gestione delle emergenze
+                                                  e il Controllo delle
+                                                  Malattie (CCM)
+                                             •    Regione Umbria
+
+
+          Servizi offerti dal FSE 2.0 in Regione Umbria
+       ATTORI                                    SERVIZI DISPONIBILI
+                                                    • Consultazione di: dati anagrafici, referti diagnostici e
+                                                       Taccuino personale dell’Assistito
+       MMG, PLS E Medici
+                                                    • Accesso ai dati anamnestici
+       Specialisti
+                                                    • Gestione dei piani terapeutici
+                                                    • Compilazione del Profilo Sanitario Sintetico (PSS)
+                                                    • Consultazione dei piani di assistenza
+       Infermieri e Altri
+                                                    • Accesso ai dati clinici aggiornati
+       Professionisti Sanitari
+                                                    • Invio di report clinici ai medici di riferimento
+                                                    •    Consultazione dei dati identificativi e amministrativi
+                                                         dell’assistito, prescrizioni farmaceutiche, erogazione di
+       Farmacisti                                        farmaci
+                                                    •    Registrazione dell’avvenuta espressione del consenso alla
+                                                         consultazione
+                                                    •    Accesso al FSE 2.0
+                                                    •    Visualizzazione dei dati anagrafici personali
+                                                    •    Prenotazione di prestazioni sanitarie tramite CUP
+                                                    •    Pagamento delle prestazioni sanitarie
+       Pazienti                                     •    Scelta e revoca del MMG
+                                                    •    Gestione del consenso al trattamento dei dati sanitari
+                                                         (visualizzazione e modifica), della delega a terzi (attualmente
+                                                         tramite sportello, in futuro in formato digitale) e del Taccuino
+                                                         personale
+                                                    •    Consultazione degli accessi e dei consensi prestati
+          Nel Vademecum sono inclusi i servizi previsti dalla Normativa vigente al 21 ottobre 2025.
+          I documenti e i servizi previsti potrebbero non essere ancora disponibili a livello regionale.
+
+
+
+
+Fascicolo Sanitario Elettronico 2.0                                                                        Una rete di cura, in uno spazio sicuro
+   VADEMECUM
+
+          Consenso e oscuramento
+          Il consenso alla consultazione del FSE 2.0 è fondamentale per permettere ai professionisti
+          sanitari di accedere ai dati dell’assistito per finalità come:
+
+              •    Diagnosi, Cura e Riabilitazione
+
+              •    Prevenzione
+
+              •    Profilassi Internazionale
+
+              •    Ricerca scientifica
+
+          Il consenso deve essere libero, informato e può essere espresso o revocato in qualsiasi
+          momento, online o presso strutture sanitarie. Per modificare le scelte relative al consenso alla
+          consultazione è possibile avvalersi del supporto del proprio MMG, PLS o anche dei farmacisti
+          e degli sportelli dedicati presso le ASL. Gli Uffici Relazioni con il pubblico delle Aziende
+          Sanitarie e gli sportelli Digipass svolgono un ruolo di supporto per aiutare i cittadini
+          nell’effettuare modifiche in autonomia attraverso il proprio FSE. Ogni espressione o revoca del
+          consenso viene registrata telematicamente, garantendo un controllo rigoroso e la sicurezza
+          dei dati trattati. La mancata concessione del consenso limita la consultazione dei dati ai soli
+          professionisti che li hanno generati.
+
+          Vi sono alcuni casi particolarmente delicati, detti “a maggior tutela dell’anonimato” quali:
+
+              •    Sieropositività
+              •    Interruzione Volontaria di Gravidanza (IVG)
+              •    Violenza sessuale
+              •    Dipendenze
+              •    Parto in anonimato
+
+          I dati sanitari relativi a queste specifiche categorie sono accessibili esclusivamente
+          all’assistito e ai professionisti che li hanno generati. Informazioni e dati in merito a tali
+          prestazioni non sono visualizzabili da terzi. È previsto un aggiornamento che permetterà di
+          decidere se rendere visibili tali dati a terzi, previa espressione di un consenso esplicito,
+          informato e specifico da parte dell’assistito, che deve essere rilasciato al soggetto erogatore
+          della prestazione. Questo consenso deve essere chiaro e ben documentato, per assicurare
+          che il paziente sia pienamente consapevole di chi accederà alle sue informazioni e per quale
+          finalità. In mancanza di tale consenso, l'erogatore del servizio è responsabile del mancato
+
+          Nel Vademecum sono inclusi i servizi previsti dalla Normativa vigente al 21 ottobre 2025.
+          I documenti e i servizi previsti potrebbero non essere ancora disponibili a livello regionale.
+
+
+
+
+Fascicolo Sanitario Elettronico 2.0                                                                        Una rete di cura, in uno spazio sicuro
+   VADEMECUM
+          oscuramento dei dati o documenti, e deve assicurarsi di utilizzare correttamente l’apposita
+          funzionalità di oscuramento.
+
+          Solo i dati relativi ai referti di laboratorio vengono oscurati automaticamente al momento della
+          prenotazione/accettazione presso CUP.
+
+          Inoltre, se l’assistito opta per l'anonimato, i soggetti che erogano le prestazioni non possono
+          alimentare il Fascicolo Sanitario Elettronico con tali dati.
+
+          Queste tutele si estendono anche ai dati e ai documenti relativi ai servizi offerti dai consultori
+          familiari.
+
+          Destinatari del percorso di formazione
+          A partire dalle Linee Operative per la Formazione FSE 2.0 definite dal Dipartimento per la
+          Trasformazione Digitale e dall’analisi delle esigenze di formazione in base alle attività di
+          pertinenza di ciascun Professionista, per la formazione Spoke sono stati ipotizzati 9 target:
+
+
+
+
+          Nel Vademecum sono inclusi i servizi previsti dalla Normativa vigente al 21 ottobre 2025.
+          I documenti e i servizi previsti potrebbero non essere ancora disponibili a livello regionale.
+
+
+
+
+Fascicolo Sanitario Elettronico 2.0                                                                        Una rete di cura, in uno spazio sicuro
+   VADEMECUM
+
+          Nota aggiuntiva:
+          Per supportare l’utilizzo pratico del FSE, a completamento del Vademecum sono state
+          predisposte 6 Check-List Operative, procedure che guidano l’utente passo per passo
+          nell’utilizzo delle principali funzionalità del Fascicolo Sanitario Elettronico.
+
+
+
+
+          Le checklist sono state realizzate per riflettere l’attuale stato di implementazione del FSE.
+          Alcuni dei dati, documenti o servizi previsti potrebbero non essere ancora disponibili.
+
+
+
+
+          Nel Vademecum sono inclusi i servizi previsti dalla Normativa vigente al 21 ottobre 2025.
+          I documenti e i servizi previsti potrebbero non essere ancora disponibili a livello regionale.
+
+
+
+
+Fascicolo Sanitario Elettronico 2.0                                                                        Una rete di cura, in uno spazio sicuro
+

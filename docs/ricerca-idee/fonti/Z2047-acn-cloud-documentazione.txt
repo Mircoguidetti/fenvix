@@ -1,0 +1,212 @@
+URL: https://www.acn.gov.it/portale/cloud/documentazione-utile
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Documentazione utile - ACN
+Documentazione utile
+seguici_su
+Agenzia:
+Linkedin: apre una nuova finestra
+Youtube: apre una nuova finestra
+seguici_su
+CSIRT Italia:
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+RSS: apre una nuova finestra
+Lingue disponibili:
+ITA
+ITA
+: italiano
+ENG
+: english
+Apri menu principale
+Agenzia per la
+cybersicurezza nazionale
+Segnala un incidente informatico
+apri_ricerca
+Menu
+Agenzia
+Agenzia
+L'ACN è l'Autorità nazionale per la cybersicurezza istituita con il D.L. 14 giugno 2021, n. 82, a tutela degli interessi nazionali nel cyberspazio.
+Chi siamo
+Organizzazione
+Strategia
+Attività
+Relazione annuale
+Comunicazione
+Avvisi
+Coordinamento interministeriale
+Relazioni Internazionali e Affari Europei
+Eventi
+PNRR
+NIS
+NIS
+Dal 16 ottobre 2024 è in vigore la nuova normativa Network and Information Security (NIS). ACN è l’Autorità competente NIS e punto di contatto unico.
+Scopri NIS
+La normativa
+Ambito
+Registrazione
+Obblighi
+Modalità e specifiche di base
+Aggiornamento delle informazioni
+Categorizzazione
+Notizie ed eventi
+Domande frequenti
+Cloud
+Cloud
+L’Agenzia per la cybersicurezza nazionale regola le modalità e i termini di qualificazione delle infrastrutture e dei servizi cloud per la Pubblica Amministrazione.
+Scopri Cloud
+Regolamento Cloud per la PA
+Catalogo delle Infrastrutture digitali e dei Servizi cloud
+Qualificazione e adeguamento
+Documentazione utile
+Domande frequenti
+CSIRT Italia
+CSIRT Italia
+Il Team dell'Agenzia per la risposta agli incidenti cyber
+Scopri CSIRT Italia
+Chi siamo
+Alert e Bollettini
+Pubblicazioni
+La settimana cibernetica
+Operational Summary
+Divulgazione coordinata delle vulnerabilità
+Feed Pubblico MISP
+Domande frequenti
+Glossario
+NCC Italia
+NCC Italia
+L’Agenzia è Centro nazionale di coordinamento per l’Italia (NCC) ai sensi del D.L. 14 giugno 2021, n. 82 e del Regolamento (UE) 2021/887.
+Scopri NCC Italia
+Chi siamo
+Opportunità di finanziamento
+Community
+Notizie ed eventi
+Contatti
+Domande frequenti
+Certificazione
+Certificazione
+L’Agenzia valuta prodotti ICT (Information and Communication Technology) nell’ambito del perimetro nazionale di sicurezza cibernetica attraverso il CVCN. Inoltre, ai sensi del Cybersecurity Act (Regolamento (UE) 2019/881), rilascia certificati di cybersicurezza tramite l’OCSI, e vigila, in qualità di NCCA, i certificati di cybersicurezza e le dichiarazioni UE di conformità emessi sul territorio nazionale.
+Scopri Certificazione
+Centro di Valutazione e Certificazione Nazionale
+Certificazione e vigilanza
+NCCA
+OCSI
+Glossario
+E-Academy
+Lavora con noi
+Segnala un incidente informatico
+Seguici su Agenzia
+linkedin: apre una nuova finestra
+youtube: apre una nuova finestra
+Seguici su CSIRT Italia
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+Home
+Cloud
+Documentazione utile
+Documentazione utile
+Normativa nuovo Regolamento
+Il nuovo Regolamento unico per le infrastrutture e i servizi cloud per la PA, adottato da ACN con Decreto Direttoriale n. 21007/24 del 27 giugno 2024 e applicabile dal 1 agosto 2024, armonizza il quadro regolatorio vigente e definisce le misure tecnico-organizzative e le modalità di qualificazione e adeguamento di servizi e infrastrutture cloud, chiarendo in particolare:
+le modalità per la classificazione, per la migrazione e per la qualificazione dei servizi cloud, di cui la PA può approvvigionarsi ricorrendo al libero mercato;
+le misure e i requisiti per il raggiungimento dei livelli minimi di sicurezza, capacità elaborativa, risparmio energetico e affidabilità delle infrastrutture digitali per la PA;
+le caratteristiche di qualità, sicurezza, performance, scalabilità e portabilità dei servizi cloud per la PA.
+Il Regolamento norma anche l’utilizzo delle infrastrutture di housing e i servizi di prossimità.
+27 Giugno 2024
+Regolamento ACN n. 21007/24
+Regolamento per le infrastrutture digitali e per i servizi cloud per la pubblica amministrazione, ai sensi dell’articolo 33-septies, comma 4, del decreto-legge 18 ottobre 2012, n. 179, convertito, con modificazioni, dalla legge 17 dicembre 2012, n. 221
+Visualizza il documento
+Documentazione a supporto
+Misure applicabili per la qualifica e l'adeguamento
+Livelli minimi e caratteristiche delle infrastrutture e dei servizi cloud
+Scopri di più
+: Misure applicabili per la qualifica e l'adeguamento
+Questionari per le istanze di Qualificazione/Adeguamento
+Quesiti richiesti in fase di istanza di Qualifica e/o Adeguamento tramite il Portale Cloud
+Scopri di più
+: Questionari per le istanze di Qualificazione/Adeguamento
+Normativa precedente
+Storico degli interventi regolatori relativi al “periodo transitorio” (abrogati dal “Nuovo Regolamento
+Cloud
+per la PA”, Decreto Direttoriale ACN n. 21007/24 del 27 giugno 2024)
+Scarica l'evoluzione della normativa
+15 Dicembre 2021
+Determinazione AgID n. 628/2021
+Adozione del “Regolamento recante i livelli minimi di sicurezza, capacità elaborativa, risparmio energetico e affidabilità delle infrastrutture digitali per la PA e le caratteristiche di qualità, sicurezza, performance e scalabilità, portabilità dei servizi cloud per la pubblica amministrazione, le modalità di migrazione, nonché le modalità di qualificazione dei servizi cloud per la pubblica amministrazione”.
+Visualizza il documento
+18 Gennaio 2022
+Determinazione ACN n. 306
+Modello per la predisposizione dell'elenco e della classificazione dei dati e dei servizi della pubblica amministrazione.
+Scarica allegato
+Scarica il documento
+18 Gennaio 2022
+Determinazione ACN n. 307
+Aggiornamento degli ulteriori livelli minimi di sicurezza, capacità elaborativa e affidabilità delle infrastrutture digitali per la pubblica amministrazione e delle ulteriori caratteristiche di qualità, sicurezza, performance e scalabilità dei servizi cloud per la pubblica amministrazione, nonché requisiti di qualificazione die servizi cloud per la pubblica amministrazione.
+Scarica allegato
+Scarica il documento
+02 Gennaio 2023
+Decreto Direttoriale ACN n. 29
+Regolamentato il
+regime transitorio
+per la qualificazione dei fornitori, in modo da garantire la continuità dei servizi qualificati già in uso, gestendo, con gradualità, il passaggio di funzioni da AgID. In particolare, per le infrastrutture e i servizi cloud precedentemente qualificati da AgID, è stata rilasciata una nuova qualifica, valida fino al 18 gennaio 2024, di livello minimo, utile cioè per trattare esclusivamente dati e servizi classificati come ordinari. È stato quindi previsto che, nello stesso periodo, i fornitori potessero richiedere, attraverso modalità semplificate, il rinnovo, la promozione a un livello superiore per tali infrastrutture e servizi, o il rilascio di una qualifica per nuove infrastrutture e servizi cloud.
+Scarica il documento
+08 Febbraio 2023
+Decreto Direttoriale ACN n. 5489
+Ha specificato i
+termini
+per la comunicazione dell’avvenuto adeguamento delle infrastrutture digitali e dei servizi cloud per le PA che gestiscono “
+on premises
+” le proprie infrastrutture, che affidano dati e servizi a società in house, nonché per quelle che li affidano a società a controllo pubblico per espressa previsione normativa. È stato così chiarito che tali infrastrutture e servizi non sono soggetti al citato processo di qualificazione, ma devono comunque essere conformi, entro il 18 gennaio 2024, ai requisiti contenuti nella Determina ACN n. 307/2022, termine entro il quale è necessario dichiararne l’adeguamento, con l’invio all’Agenzia della relativa autodichiarazione.
+Scarica il documento
+28 Luglio 2023
+Decreto Direttoriale n. 20610
+Sono stati aggiornati al 31 gennaio 2024 i termini per il
+completamento del regime transitorio
+(precedentemente fissati al 31 luglio 2023). Ciò ha risposto all’esigenza di garantire la necessaria gradualità al passaggio al nuovo regime e per razionalizzare alcuni requisiti tecnici previsti per le infrastrutture e i servizi
+cloud
+per la PA. Sono stati, inoltre, rivisti i termini per l’adeguamento relativi a interventi di particolare complessità. In tali casi l’Amministrazione avrà, infatti, a disposizione (ove abbia già formalizzato il relativo iter amministrativo entro il 30 settembre 2023) una diluizione dei termini fino al 18 ottobre 2024.
+Scarica il documento
+30 Gennaio 2024
+Decreto Direttoriale n. 2927
+In aggiunta ad una puntuale modifica su un requisito tecnico connesso all’ottenimento di certificazioni di sicurezza, sono stati aggiornati al 30 giugno 2024 i termini per il
+completamento del regime transitorio
+(precedentemente fissati al 31 gennaio 2024), al fine di permettere l’espletamento delle procedure di informazione, alla Commissione europea e al Garante per la protezione dei dati personali, ai sensi della Direttiva UE n. 2015/1535 del 9 settembre 2015 e dell’articolo 57 del Regolamento UE n. 2016/679, necessarie all’adozione del nuovo Regolamento.
+Scarica il documento
+Informazioni su
+Agenzia per la
+cybersicurezza nazionale
+Contatti
+info@acn.gov.it
+Denunce, segnalazioni o esposti devono essere inviati alle competenti Forze di Polizia e/o Autorità amministrative e
+non all’indirizzo e-mail dell’Agenzia
+.
+Per interviste, inviti ad eventi o manifestazioni
+comunicazione@acn.gov.it
+Link utili
+Centro di Valutazione e Certificazione Nazionale
+: apre una nuova finestra
+Linee guida ACN
+Referente per la cybersicurezza
+Patrocinio
+Lavora con noi
+Domande frequenti
+Trasparenza
+Amministrazione trasparente
+Atti di notifica
+Piattaforma Whistleblowing
+: apre una nuova finestra
+Seguici su
+Agenzia
+linkedin: apre una nuova finestra
+youtube: apre una nuova finestra
+CSIRT Italia
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+RSS: apre una nuova finestra
+Altre informazioni
+Note legali
+Privacy policy
+Dichiarazione di accessibilità
+: apre una nuova finestra
+Social media policy
+Nascosta

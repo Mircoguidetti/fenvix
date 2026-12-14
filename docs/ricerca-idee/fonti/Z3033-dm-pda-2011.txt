@@ -1,0 +1,4 @@
+URL: https://servizipst.giustizia.it/PST/resources/cms/documents/DecretoPdA12Agosto2011.pdf
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

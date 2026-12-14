@@ -1,0 +1,483 @@
+URL: https://beebeeboard.com/beebeedoc/en/gestionale-online-per-poliambulatori
+Scaricata: 2026-12-14 14:34 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Practice management software for multi-specialty clinics
+Skip to content
+BeebeeDoc
+Features
+Patients
+Patient management
+Medical records
+Video call
+Appointments
+Appointment diary
+Automatic reminders
+Online bookings
+Accounting
+Practice accounting
+Submission to Sistema TS
+Electronic invoicing
+Studio Management
+FSE 2.0 accredited
+Reports and statistics
+Graphometric signature
+Solutions
+For freelancers
+For medical practices
+For outpatient clinics
+For your specialty
+Compare practice software
+Resources
+Training
+Help Center
+Articles
+Tools
+Onboarding support
+Signature tablet
+Apps and integrations
+Partners and agreements
+Partner Program
+Partner agreements
+Facebook user group
+Pricing
+Contact
+Sign in
+Free Trial
+BeebeeBoard
+For medical practices
+For ski schools
+For businesses
+BeebeeBoard
+For medical practices
+For ski schools
+For businesses
+Italian
+Features
+FSE 2.0
+New
+Patients
+Patient management
+Medical records
+Video call
+Appointments
+Appointment diary
+Automatic reminders
+Online bookings
+Accounting
+Practice accounting
+Submission to Sistema TS
+Electronic invoicing
+Studio Management
+FSE 2.0 accredited
+Reports and statistics
+Graphometric signature
+Solutions
+For freelancers
+For medical practices
+For outpatient clinics
+For your specialty
+Compare practice software
+Resources
+Onboarding support
+Training
+Help Center
+Articles
+Tools
+Onboarding support
+Signature tablet
+Apps and integrations
+Partners and agreements
+Partner Program
+Partner agreements
+Facebook user group
+Pricing
+Contact
+Sign in
+Free Trial
+Menu
+For outpatient clinics and multidisciplinary facilities
+The practice management software for multi-specialty clinics that coordinates specialists, rooms and calendars
+Several specialists, several rooms, one front desk. Calendars, records and invoices for the clinic live in the same program, and everyone sees what they need. We call you back to set it up.
+Work email
+Start your free trial
+A full 15 days
+No credit card
+No minimum term
+app.beebeedoc.it/calendario
+Outpatient clinic
+Demo
+Dashboard
+Calendar
+Contact
+Invoices
+Estimates
+Documents
+Reports
++ New
+Search contacts…
+Wednesday 28 October
+Rooms
+Day ▾
+09:00
+10:00
+11:00
+12:00
+13:00
+Room 1
+09:00 – 09:45
+Cardiology
+Dr. Galli · Romano C.
+11:00 – 12:00
+Dermatology
+Dr. Ferri · Costa A.
+Room 2
+09:30 – 10:30
+Dermatology
+Dr. Ferri · Mancini G.
+11:30 – 12:15
+Nutrition
+Dr.ssa Leone · Bianchi L.
+Room 3
+10:00 – 10:50
+Orthopaedics
+Dr. Bellini · Conti D.
+12:00 – 12:50
+Cardiology
+Dr. Galli · Bruno S.
+GL
+FG
+ML
+BM
+4 specialists
+today, in 3 rooms
+MG
+Mancini Giorgio
+Tomorrow, 09:30 · Room 2
+Reminder sent
+app.beebeedoc.it
+Wednesday 28 October
+09:00
+10:00
+11:00
+12:00
+Room 1
+09:00
+Cardiology
+11:00
+Dermatology
+Room 2
+09:30
+Dermatology
+11:30
+Nutrition
+4 specialists, 3 rooms
+no overlaps
+1
+A single platform for calendars, patients and documents
+Roles
+Permissions and visibility for management, secretarial staff, and specialists
+0
+Scattered papers, double entries and "word of mouth"“
+15
+Free trial days, no installation required
+For a multi-specialty clinic
+Outpatient clinic software that brings order to healthcare management, secretarial staff, and specialists
+Diaries by specialist and by room, records with role permissions, consent forms signed on a tablet and invoices sent to the Sistema TS. Front desk, specialists and management work on the same archive, each with their own access.
+Where to start
+Clinical records, scheduling and invoices with Sistema TS in one practice management software
+You start with these three features, the ones used every day. Graphometric signature, video calls, practice reports and insurance management come later, when you need them, without switching software.
+app.beebeedoc.it/contatti
+MG
+Mancini Giorgio
+Assessment · 04/11/2026
+Clinical
+Attachments
+History
+Presenting complaint
+Low back pain for three weeks
+Consent signed
+Medical records
+Medical history, reports, images and consent forms live in the patient record. You build assessment forms with the fields your specialty needs, and each colleague sees the history if you give them permission.
+How the patient record works
+app.beebeedoc.it
+Wednesday 28 October
+09:00
+10:00
+11:00
+12:00
+FG
+Ferri Giulia
+09:30
+Mancini Giorgio
+11:30
+Bianchi Luca
+BM
+Bellini Marco
+10:00
+Conti Davide
+12:00
+Bruno Stefano
+MG
+Mancini Giorgio
+Tomorrow, 09:30
+Reminder sent
+Appointment diary
+Clinicians and rooms in the same calendar. Reminders go out on WhatsApp, by SMS or email, and patients can book on their own from the practice website.
+How the calendar works
+app.beebeedoc.it/fatture
+New invoice
+Costa Alessia
+Osteopathic treatment
+140,00 €
+Postural exercises
+35,00 €
+Total due
+175,00 €
+Delivered by the SdI
+Expense sent to Sistema TS
+Invoices and Sistema TS
+The invoice starts from the patient record and goes to SdI as an electronic invoice. The data reaches Sistema TS (Italy’s Health Card System) without uploading files to the portal, and you can check the outcome document by document.
+How submitting to Sistema TS works
+Complete management, without complications
+Practice management software for multi-specialty clinics: calendars, records and permissions for each specialist
+A multidisciplinary practice requires clear rules and time-saving tools. With BeebeeDoc, you can manage appointments, medical records, invoices, and payments efficiently, maintaining a complete overview of the practice. Communicate with patients via SMS, email, and WhatsApp, reducing manual tasks that slow down the administrative staff.
+With the
+customizable access levels
+Assign roles and permissions to healthcare management, secretarial staff, and specialists. Each person sees and modifies only what they need, data remains protected, and collaboration becomes easier.
+Management of the health department
+The Medical Director always has a clear vision: records, certificates and consents always available
+Customize medical records, upload certificates with expiration dates, verify privacy consents and signatures. You can sign the record directly on your tablet and archive it digitally, so you can retrieve everything in seconds when needed.
+How the clinical record works
+app.beebeedoc.it/documenti
+Medical direction
+Fitness certificate
+Expires 15/01/2027
+Expiring
+Privacy consent
+Romano Chiara
+Signed
+Medical records
+Mancini Giorgio
+Signed
+Signed on the tablet
+archived digitally
+Workload by specialist
+November appointments
+GL
+Galli Laura
+46
+FG
+Ferri Giulia
+39
+BM
+Bellini Marco
+31
+Busiest slot
+Tuesday 17 – 19
+Cancellations
+7
+−3 vs October
+Report worked by specialists
+Quantify activity clearly, without manual calculations
+You always have a count of each specialist's work, with different views based on your rules: number of appointments, turnover, number of treatments or a personalized price list for each professional.
+Per-specialist reports
+Accounting control
+Accounting shouldn't slow down your office: make it faster and more manageable
+Conduct targeted checks on patients who still have to pay, issue invoices quickly, manage electronic payments, and make the accountant's work easier: when due, you can send invoices in XML with the First Note, reducing exchanges and manual tasks.
+Accounting for the clinic
+app.beebeedoc.it/prima-nota
+First Note
+November 2026
+Balance
++ 6.110,00 €
+Cash and bank
+Cash
+Bank
+02/11
+Costa Alessia
+Online · Invoice 112
++ 175,00 €
+03/11
+Practice rent
+Bank transfer
+− 650,00 €
+05/11
+Medical supplies
+Bank transfer · Purchase
+− 244,60 €
+06/11
+Bianchi Luca
+Cash
++ 90,00 €
+Summary up to date
+for the accountant
+Beebeesign
+AES
+Informed consent
+Medical Practice Demo
+Patient signature
+Romano Chiara · 04/11/2026
+AES signature
+same legal value as a handwritten signature
+Eliminate paper from the outpatient clinic
+Advanced electronic signature and digital archiving: less paper, more control
+Speed up consent collection and privacy with templates that automatically populate with patient data. With Advanced Electronic Signature, you can have patients, the Medical Director, and specialists sign on tablets and archive everything digitally, so you can find documents immediately when you need them.
+How signing on the spot works
+How to choose practice management software when there are many people involved
+In a clinic the software is not used by one person: it is used by the front desk, the specialists and the management, and each of them needs to see something different. Before looking at prices, four questions are worth answering.
+Who sees what?
+Whoever books appointments should not see clinical records, and whoever invoices should not be able to change them. In a clinic with several specialists, software that does not separate permissions becomes a privacy problem on day one, not on the day you grow.
+Do the calendars really stay separate?
+Specialists, rooms and equipment are three different resources and have to be booked together without clashing. Ask to see what the system does when two specialists want the same room at the same time: that is where the difference shows.
+Do the numbers add up per specialist, or only for the clinic?
+If you pay by percentage or by service, the per-specialist activity report is not an extra: it is the document the month closes on. Without it, the count gets redone by hand on a spreadsheet.
+Does the Electronic Health Record apply to you too?
+If reports are issued in the clinic, yes. FSE 2.0 accreditation is a check the Italian Ministry of Health runs on the software, not a marketing label: ask for the accreditation number, not for reassurance.
+If you are comparing several products, we have put in writing
+how we compare with other practice management software
+, including where we are not the best choice.
+When BeebeeDoc is not the right choice for you
+If you are a hospital with integrations into complex regional systems and departments with dedicated workflows, enterprise systems have modules we do not have.
+And if your practice is smaller than the one described here, there are two pages that fit better.
+Practice management software for a practice with a team
+Practice management software for working on your own
+Other features
+What else there is besides records, calendar and invoices
+Features you add when you need them, in the same software.
+01.
+Practice reports
+Income and expenses by period, new and returning patients, VAT report and each clinician’s workload.
+02.
+Messages to patients
+SMS, email and WhatsApp go out from the software, including automatic reminders with buttons to confirm or cancel.
+03.
+Role-based permissions
+Whoever books cannot open the records, whoever invoices cannot edit them.
+04.
+Advanced electronic signature
+On a tablet in the practice or remotely, with a one-time code by SMS.
+05.
+Video call
+Video calls with the patient, from the software.
+06.
+FSE 2.0
+Accredited software: clinical documents reach the FSE (Italy’s Electronic Health Record) from the program.
+Who uses it
+4.9 out of 5 on Capterra, from verified reviews
+Ease of use 4.9, customer support 4.9, value for money 4.8. Below are three reviews from practices that use BeebeeDoc every day. You can read the others
+on Capterra
+.
+★★★★★
+“I needed a simpler way to handle invoicing and Sistema TS submissions, and less than a week after purchase […] everything had already been set up and was being used effectively.”
+Verified review, nutritionist biologist
+★★★★★
+“We found [BeebeeDoc] really complete and affordable. […] But its real strength is support: timely and effective both in real time, via chat for small issues, and for deeper topics.”
+Marco B., physiotherapist
+★★★★★
+“Having a single system for both clinical work and invoicing, extremely intuitive and customisable. On top of that, the support team is exceptional.”
+Stefano B., physiotherapist and osteopath
+In use since 2017
+5.7 million
+appointments in the calendar
+1.6 million
+invoices sent to Sistema TS and SdI (Italy's e-invoicing system)
+99,98%
+of the time online, on a yearly basis
+Partnered with S.I.F. (Italian Physiotherapy Society), A.I.C. (Italian Chiropractors Association), Pavimento Pelvico Italia, the Order of Biologists of Piedmont, Liguria and Aosta Valley and G.P.L. (Young Psychologists of Lombardy). Integrated with Physitrack for home exercise programmes.
+See all partnerships
+What comes with the software
+The software comes with help setting it up, safekeeping of patient data and access from any device.
+We help you get started
+We call you back within 24/48 hours of activation to set up the practice and import your data. After that, every question is answered by people who speak Italian and know Sistema TS and the FSE.
+Your data is safe
+Certified European data centres, encrypted data, role-based permissions, access logs and backups. On a yearly basis the service stays online more than 99.98% of the time. Poppix Srl acts as data processor under Art. 28 GDPR, and your data can always be exported in an open format.
+Integrations
+Payments with PayPal, Stripe or your bank’s virtual POS, recorded automatically in the software. Home exercises with Physitrack. Submission to Sistema TS and to the FSE (Electronic Health Record) from the software.
+No installation
+It runs in the browser, on computer, tablet and phone. Front desk and clinicians see the same data at the same moment, and updates arrive on their own.
+How much do you really need?
+Clear pricing, proportional to use
+You pay based on the number of active accounts: this way you stay under control and you don't end up with unused features on your bill.
+Monthly
+Annual
+−17%
+How many accounts you need
+1
+2-3
+most chosen
+4-6
+7-10
+10+
+79 €
+/month
+for 2-3 accounts, VAT included
+VAT included. No minimum term: cancel with effect at the end of the billing period.
+Compare the plans in the full price list
+.
+Try BeebeeDoc for free for 15 days
+Your practice is created right away with your email. Within 24/48 hours we call you to set it up and import your data.
+Work email
+Start your free trial
+A full 15 days
+No credit card
+No minimum term
+app.beebeedoc.it
+Your trial
+Medical Practice Demo
+15
+days
+A full 15 days
+No credit card
+No minimum term
+Your practice is already set up
+Call within 24/48 hours
+app.beebeedoc.it
+Your trial
+Medical Practice Demo
+15
+days
+A full 15 days
+No credit card
+No minimum term
+Your practice is already set up
+Call within 24/48 hours
+Poppix Srl
+Registered office: Piazza Chanoux 28A
+11100 Aosta (AO)
+VAT number: 01213200072
+REA: AO-76789
+PEC: poppixsrl@pec.it
+ROC: 42044
+Resources
+Help Center
+Articles
+Partner Program
+System status
+Speed test
+API for developers
+Products
+BeebeeBoard
+For medical practices
+For ski schools
+For businesses
+BeebeeDoc
+For freelancers
+For medical practices
+For outpatient clinics
+For your specialty
+Compare with other software
+Legal
+Terms and conditions
+Privacy Policy
+Cookie Policy
+Code of Conduct
+AGCOM Resolution
+Security
+Get started
+Free trial
+Pricing
+Contact
+Social
+© 2026 Poppix Srl · VAT 01213200072 · Aosta ·
+System status

@@ -1,0 +1,170 @@
+URL: https://techcrunch.com/2026/05/07/gusto-hits-1b-revenue-a-figure-that-brings-it-closer-to-public-markets
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Gusto hits $1B revenue, a figure that brings it closer to public markets | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+Chloe Ellingson/Bloomberg / Getty Images
+Startups
+Gusto hits $1B revenue, a figure that brings it closer to public markets
+Marina Temkin
+1:41 PM PDT · May 7, 2026
+While AI disruption looms over many legacy SaaS companies, several HR tech startups seem to be thriving.
+One of these companies is small-business payroll provider Gusto. The 14-year-old company, last valued at over $9 billion, just announced that it surpassed $1 billion in revenue earlier this year. Unlike many startups that report annualized recurring revenue (ARR) — an estimate of the value of their contracts in the upcoming 12 months — Gusto’s figure represents actual revenue earned over the previous 12 months. What’s more, the startup has been
+cash flow positive
+for several years. Its revenue growth has also accelerated in each of the last five quarters, Gusto CEO and co-founder Josh Reeves told TechCrunch.
+Gusto was last valued
+at $9.3 billion
+, Fortune reported, when it launched a $200 million tender offer for its employees in June 2025. The deal valued the company about where it was valued in
+early 2022
+.
+That’s a bargain for Gusto investors compared to its decacorn competitors. For instance, Deel, which serves large international businesses, crossed
+$1 billion in ARR
+last year. The company was last valued at $17.3 billion when it raised a $300 million round co-led by Ribbit Capital and Andreessen Horowitz in October.
+Meanwhile, Deel’s primary rival, Rippling, which last month announced that it also hit $1 billion in ARR, was last valued at
+$16.8 billion
+after raising $450 million in May 2025.
+By crossing the $1 billion revenue threshold, Gusto is clearly showing its financial might against its peers.
+The company has been making other big moves, too. Last year, it completed the
+acquisition of Guideline
+, a startup offering retirement plans to small and medium businesses, for about
+$600 million, as we reported
+.
+Following the December board appointment of Anthropic CTO
+Rahul Patil
+, Gusto is already reporting massive efficiency gains. According to the company, AI now accounts for 50% of all new code generation and handles an equal share of customer support cases.
+Given its relatively modest valuation compared to its revenue, Gusto is well-positioned for another fundraise, or even an IPO, at a higher valuation. The company has another key factor in its favor. While rivals Deel and Rippling remain embroiled in a high-profile
+corporate espionage lawsuit
+, Gusto has stayed out of those kinds of headlines and focused on its business.
+Gusto has long been considered an
+IPO candidate
+. Even so, a public debut appears iffy in 2026 while the IPO market still remains so frosty.
+When TechCrunch interviewed Reeves in December, he insisted he doesn’t spend much time thinking about an IPO, preferring instead to focus on serving customers and scaling the business.
+As for if that’s changed given the revenue milestone, the company won’t say. A Gusto spokesperson tells us: “Nothing to share on the IPO timeline front.”
+Note: This story was updated to include more details on financial health from CEO Josh Reeves.
+Topics
+Gusto
+,
+HR tech
+,
+payroll
+,
+revenue
+,
+Startups
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Marina Temkin
+Former reporter, venture
+Marina Temkin was a venture capital and startups reporter at TechCrunch. Deeply sourced within Silicon Valley and known for her funding scoops, Temkin wrote about VC for PitchBook and Venture Capital Journal prior to joining TechCrunch. Earlier in her career, Marina was a financial analyst and earned a CFA charterholder designation.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses
+Jagmeet Singh
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

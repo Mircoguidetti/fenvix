@@ -1,0 +1,262 @@
+URL: https://sacra.com/c/eve
+Scaricata: 2026-12-14 14:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Eve valuation, funding & news | Sacra
+Features
+Customers
+Docs
+Pricing
+Unlock
+Full Access
+Sign In
+Your Feed
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+About
+Features
+Customers
+Docs
+Pricing
+Community
+New Chat
+Your Feed
+Briefings
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+Community
+Home
+>
+Companies
+>
+Eve
+Eve
+Follow
+Save
+AI assistant for plaintiffs' law firms to automate case intake, drafting, and discovery
+#legal
+#ai
+Valuation
+$1.00B
+2025
+Funding
+$150.00M
+2025
+View PDF
+Embed PDF
+Details
+Headquarters
+San Mateo, United States
+CEO
+Jay Madheswaran
+Website
+eve.legal
+Milestones
+FOUNDING YEAR
+2020
+Listed In
+#legal
+#ai
+Eve
+Overview
+Metrics
+News
+Highlight
+Unhighlight
+Valuation & Funding
+Eve
+achieved a $1 billion post-money valuation in September 2025 following a $103 million Series B round led by Spark Capital.
+The company previously raised a $47 million Series A in January 2025 led by Andreessen Horowitz, with participation from Lightspeed Venture Partners and Menlo Ventures. Prior to that,
+Eve
+secured a $14 million seed round in October 2023, also led by Lightspeed and Menlo Ventures.
+In total,
+Eve
+has raised $164 million across all funding rounds.
+Product
+Eve
+is a cloud-based AI assistant designed specifically for plaintiffs' law firms. The platform functions as a comprehensive workspace where attorneys can manage cases from initial intake through discovery.
+The intake system includes 24/7 AI voice agents that handle after-hours calls, transcribe conversations, and automatically score leads before pushing qualified matters into existing CRM systems like
+Clio
+or MyCase. Attorneys can upload case documents, emails, or audio files, and Eve extracts key information like parties involved, injuries, timelines, and potential causes of action.
+For medical records, Eve builds chronological narratives of treatment with a 15-minute service level agreement, highlighting problematic facts and staying synchronized as new records arrive. The drafting suite uses firm-specific templates and tone to generate demand letters, complaints, motions, and correspondence with unlimited regenerations.
+The discovery automation generates interrogatories, requests for admission, and requests for production with one click. It can also flip to response mode, where Eve proposes objections and suggests client follow-ups.
+The newest feature, Reasoning Mode, forces the underlying language model to use step-by-step reasoning for complex tasks like damages modeling, multi-claim analysis, and settlement range predictions. This capability targets senior associate-level work and can be embedded in custom workflows called Playbooks.
+Business Model
+Eve
+operates as a B2B SaaS platform targeting plaintiffs' law firms with a subscription model. The company charges approximately $500 per attorney per month, positioning itself as a premium AI solution for legal professionals.
+The platform integrates directly with existing practice management systems, allowing firms to adopt
+Eve
+without disrupting their current workflows.
+This integration strategy reduces switching costs and accelerates adoption among target customers.
+Eve
+'s value proposition centers on time savings, with the company promising attorneys can save more than 15 hours per week through automation. This translates to significant cost savings for firms, as the monthly subscription cost is typically lower than the billable hour equivalent of time saved.
+The business model benefits from strong expansion dynamics within existing customers.
+As firms see results from initial use cases like intake or medical chronologies, they tend to adopt additional modules and add more users to their subscriptions.
+Eve trains on firm-specific data to improve accuracy and relevance, creating switching costs as the platform becomes more valuable over time.
+The company maintains data security by keeping client information walled off from the open web and storing documents in secure, isolated workspaces.
+Competition
+Vertically integrated platforms
+Filevine has evolved from a practice management incumbent into an AI-focused platform, now earning more revenue from AI features than legacy software.
+The company launched conversational AI features and raised $400 million in March 2025 to accelerate AI development.
+Litify operates as a Salesforce-based practice management platform that's rolling out AI capabilities across document intake and case management. Rather than building everything in-house,
+Litify has taken a partner ecosystem approach, integrating with specialized tools like EvenUp for automated demand packages.
+These platforms compete by offering AI as part of a broader practice management suite, potentially reducing the need for standalone AI tools like Eve.
+Specialized plaintiffs tools
+EvenUp
+focuses specifically on claims intelligence and demand package generation, processing over 1,600 demand letters and medical chronologies per week. The company raised $235 million and achieved a $1 billion valuation in October 2024, positioning itself as the leader in pre-litigation settlement leverage.
+Supio offers fact-checked drafting for complaints, demands, and interrogatory responses built on its CaseAware AI platform. The company raised $60 million in April 2025 and emphasizes accuracy through its fact-checking capabilities.
+These point solutions compete directly with specific Eve modules but lack the end-to-end workflow coverage that Eve provides.
+Legal AI platforms
+Harvey
+operates across multiple legal practice areas with large language models, achieving a $3 billion valuation and targeting high-revenue legal research and document generation. While
+Harvey
+focuses more on corporate law, there's potential overlap in document drafting and analysis capabilities.
+Luminance
+specializes in AI-driven contract review and negotiation with $30 million in ARR, demonstrating the broader trend toward AI adoption in legal workflows. These platforms validate the market opportunity but typically serve different customer segments than Eve's plaintiffs-focused approach.
+TAM Expansion
+New products
+Eve
+'s AI Intake Specialist extends the platform upstream into marketing and lead capture with 24/7 voice agents, call transcription, automated lead scoring, and CRM integrations.
+This positions Eve to capture revenue from the entire client acquisition funnel rather than just post-intake case management.
+Reasoning Mode enables Eve to handle senior-level strategic analysis including damages calculations, settlement value ranges, and cross-document consistency checks.
+This opens opportunities in complex mass tort and employment class actions where higher-value analytical work commands premium pricing.
+Future product extensions could include deposition summarization and trial preparation bundles, medical bill auditing and liens negotiation, and litigation funding analytics that score cases for third-party funders.
+Customer base expansion
+The core US personal injury market includes approximately 48,000 personal injury attorney businesses, giving
+Eve
+less than 1% market penetration with its current 450+ customers. This represents significant room for growth within the existing target market.
+Adjacent practice areas that share contingency fee economics include workers' compensation, consumer protection, employment law, and Social Security disability.
+These segments roughly double the addressable firm count without requiring major product changes.
+Small firm technology budgets are increasing rapidly, with solo and small firms now spending $10,000 to $20,000 annually on software and mid-sized firms allocating $50 to $350 per lawyer per month for AI tools specifically.
+Geographic expansion
+Common law jurisdictions like Canada, the UK, and Australia share similar legal procedures and have substantial personal injury practices. These markets face fewer data residency challenges than continental European markets.
+New regulatory sandboxes in states like Utah, Arizona, and Washington are loosening restrictions on AI usage and non-law-firm ownership, creating opportunities for more direct market entry and joint ventures.
+International expansion could leverage
+Eve
+'s existing AI infrastructure while adapting to local legal procedures and languages.
+Risks
+Model commoditization
+: As large language models become more accessible and legal-specific training data becomes widely available,
+Eve
+'s core AI capabilities could become commoditized.
+Established practice management platforms with existing customer relationships might integrate similar AI features, reducing Eve's differentiation and pricing power.
+Regulatory constraints
+: The legal profession faces strict regulations around client confidentiality, unauthorized practice of law, and professional responsibility. Changes in bar association rules or court decisions regarding AI usage in legal practice could limit Eve's functionality or require costly compliance modifications that impact margins.
+Customer concentration
+: Plaintiffs' firms often operate with volatile cash flows tied to case outcomes and settlement timing. Economic downturns or changes in tort law that reduce settlement values could force customers to cut technology spending, while the specialized nature of
+Eve
+'s platform limits its ability to pivot to other customer segments quickly.
+DISCLAIMERS
+This report is for information purposes only and is not to be used or considered as an offer or the solicitation of an offer to sell or to buy or subscribe for securities or other financial instruments.  Nothing in this report constitutes investment, legal, accounting or tax advice or a representation that any investment or strategy is suitable or appropriate to your individual circumstances or otherwise constitutes a personal trade recommendation to you.
+This research report has been prepared solely by Sacra and should not be considered a product of any person or entity that makes such report available, if any.
+Information and opinions presented in the sections of the report were obtained or derived from sources Sacra believes are reliable, but Sacra makes no representation as to their accuracy or completeness.  Past performance should not be taken as an indication or guarantee of future performance, and no representation or warranty, express or implied, is made regarding future performance.  Information, opinions and estimates contained in this report reflect a determination at its original date of publication by Sacra and are subject to change without notice.
+Sacra accepts no liability for loss arising from the use of the material presented in this report, except that this exclusion of liability does not apply to the extent that liability arises under specific statutes or regulations applicable to Sacra.  Sacra may have issued, and may in the future issue, other reports that are inconsistent with, and reach different conclusions from, the information presented in this report.  Those reports reflect different assumptions, views and analytical methods of the analysts who prepared them and Sacra is under no obligation to ensure that such other reports are brought to the attention of any recipient of this report.
+All rights reserved.  All material presented in this report, unless specifically indicated otherwise is under copyright to Sacra.  Sacra reserves any and all intellectual property rights in the report.   All trademarks, service marks and logos used in this report are trademarks or service marks or registered trademarks or service marks of Sacra.  Any modification, copying, displaying, distributing, transmitting, publishing, licensing, creating derivative works from, or selling any report is strictly prohibited.  None of the material, nor its content, nor any copy of it, may be altered in any way, transmitted to, copied or distributed to any other party, without the prior express written permission of Sacra.  Any unauthorized duplication, redistribution or disclosure of this report will result in prosecution.
+Create a free account, or log in.
+Gain access to limited free reports, models, datasets, interviews and memos.
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Free article limit reached.
+Upgrade your account to get unlimited access to all reports, interviews, and community features.
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Upgrade your account to get unlimited access to all reports, interviews, and community features
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Sign up or log in to your Standard account to get unlimited access to all reports, interviews, and community features
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Drop files to attach
+Add files
+Skills
+›
+View PDF
+Embed PDF
+Details
+Headquarters
+San Mateo, United States
+CEO
+Jay Madheswaran
+Website
+eve.legal
+Milestones
+FOUNDING YEAR
+2020
+Listed In
+#legal
+#ai
+Outline
+Valuation & Funding
+Product
+Business Model
+Competition
+TAM Expansion
+Risks
+Embed Document PDF
+Embed code is missing!
+Embed options
+Height
+Width
+By embedding Sacra content on your site, you are agreeing to
+Sacra Terms of Service
+Copy
+The private markets research you need to be a better investor.
+Privacy Policy
+|
+Terms of Service
+Sacra 2025 © All Rights Reserved
+Home
+Features
+Customers
+Pricing
+About
+Sign Up
+Login
+Support
+Companies
+Categories
+Reports
+Q&A
+Search
+Docs
+Integrations
+Join the Sacra community and get private markets research and data straight to your inbox.
+Join

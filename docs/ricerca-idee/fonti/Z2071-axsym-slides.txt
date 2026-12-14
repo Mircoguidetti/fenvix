@@ -1,0 +1,603 @@
+URL: https://api.securitysummit.it/files/68f09e820833d70002b87aa5/12.20-13.00-2025_slide-securitysummit-Verona_Axsym_Final.pdf
+Scaricata: 2026-12-14 14:11 UTC
+HTTP: 200 application/pdf 
+---
+ANSIA DA NIS2: PROVIAMO AD AFFRONTARLA SEMPLIFICANDO…
+
+
+Alessio Pennasilico| CS Clusit
+Bruno Giacometti | CEO & Founder, Axsym
+Claudio Canepa | Information Security Advisor, Axsym
+Alessio Pennasilico
+
+Partner, Practice Leader Information & Cyber Security Advisory Team
+Security Evangelist & Ethical Hacker
+
+Membro del Comitato Scientifico
+
+Membro del Comitato Direttivo di Informatici Professionisti
+
+Vice Presidente del Comitato di Salvaguardia per l’Imparzialità
+
+Membro del Comitato di schema.
+
+Direttore Scientifico della testata
+
+Senior Advisor dell'Osservatorio Cyber Security & Data Protection del Politecnico di Milano
+
+
+
+
+                                                                  2
+Bruno Giacometti
+CEO & Founder, Axsym
+
+
+Bruno Giacometti è attivo nel settore della sicurezza informatica dal 1996.
+
+Dopo aver fondato e guidato IFInet, uno dei primi Managed Security Provider in Italia,
+nel 2017 ha creato Axsym, società specializzata in consulenza e formazione sulla
+governance e compliance della sicurezza IT.
+
+Oggi è CEO e responsabile dello sviluppo della piattaforma GRC ATENA Governance, tra
+le principali soluzioni italiane per la gestione di rischio, compliance e sicurezza.
+
+Con una lunga esperienza manageriale, affianca le aziende nella definizione e
+implementazione di strategie per il miglioramento continuo della loro postura di
+sicurezza, sia dal punto di vista tecnico sia organizzativo.
+
+
+
+                                                        3
+Claudio Canepa
+Senior IT & Information Security Advisor, ISO/IEC 27001 Auditor, Axsym
+
+
+Professionista certificato in ambito Information Security, Audit
+dei sistemi informativi e Governance IT. Le sue competenze in tali ambiti
+sono ampiamente dimostrate nella sua più che trentennale esperienza
+come Chief Information Officer in una realtà produttiva italiana leader mondiale nel
+proprio settore.
+Negli ultimi 8 anni ha ricoperto anche il ruolo di CISO, ottenendo la
+certificazione ISO27001 per una Business Unit rilevante dell'azienda.
+
+È Lead Auditor qualificato per la norma ISO/IEC 27001:2022.
+
+Dal 2023 è Senior Information Technology & Security Advisor presso Axsym, azienda
+specializzata in attività di consulenza e formazione in tema Information Security
+Governance e Compliance (Standard ISO es. 27001, 20000, 22301 e GDPR).
+
+
+                                                       4
+Evoluzione normativa
+Queste normative e standard presentano dei fattori comuni come la conduzione di valutazioni del rischio, la formazione interna in
+materia di cybersecurity,
+la gestione degli incidenti, la business continuity e la supervisione dei fornitori.
+                                 Process                                                                 Prodott
+                                     o                                                                      o
+                                         AI
+                   d.Lgs
+  PSNC            138/2024               Act
+                                                        ISO/IEC
+                                                         27001
+
+                                                                                                                     MDR/
+                                                                                                  EUCC               IVDR
+                                                                       ISO/IEC
+                                                                        62443
+
+
+
+
+                                       CER
+                                                         ISO/IEC
+ L. 90/2024       NIS2                                    22301
+                                                                                                  RED                   Reg.
+                                                                                                                      Machines
+
+
+
+
+                                                                       ISO/IEC
+ Cloud            Data                GDPR
+                                                                        63074
+
+
+  PA              Act
+                                                                                                  CRA                  Reg.
+                                                                                                                     Products
+
+
+
+
+                                                                        5
+Cosa chiede il mercato?
+
+
+
+
+                          6
+#iosonopreoccupato
+
+
+
+        7
+                                           D.Lgs. n.138 del 4 settembre 2024
+Direttiva (UE) 2022/2555 – NIS 2             (Recepimento Direttiva NIS2)
+                                    pubblicato in Gazzetta Ufficiale il 1 ottobre 2024
+
+Tempi di implementazione e adeguamento
+
+
+
+
+                               8
+Determina ACN n.333017 del 19.09.2025: istituisce la figura del «Referente CSIRT» (+ «n» sostituti) da designare a cura del Punto di
+Contatto nella Piattaforma ACN fra il 20 novembre e il 31 dicembre 2025. Il Referente CSIRT e i sostituti saranno gli interlocutori del
+CSIRT per la notifica degli incidenti e dovranno possedere almeno competenze di base in materia di sicurezza informatica e di
+gestione di incidenti informatici, nonché una conoscenza approfondita dei sistemi informativi e di rete del soggetto per conto del
+quale operano
+
+Obbligo di notifica degli incidenti
+Un nuovo adempimento essenziale previsto dalla Direttiva NIS2 è l'obbligo di notifica degli incidenti
+all'autorità competente interessata o al CSIRT (Computer Security Incident Response Team) secondo le
+seguentia
+           fasi e tempi di svolgimento.
+       1 fase:
+    Entro 24 ore        Allerta precoce (o "preallarme") entro 24 ore dalla conoscenza dell'incidente
+
+
+      2a fase:            Notifica ufficiale dell'incidente entro 72 ore dalla conoscenza dell'incidente,
+    Entro 72 ore          aggiornando le informazioni del preallarme. La segnalazione deve prevedere una
+                          valutazione dell'incidente, della gravità, dell'impatto e indicatori di compromissione
+                          Se richiesto dal CSIRT o dall'autorità competente interessata, sarà necessario fornire a
+       3a fase:
+     A richiesta
+                          richiesta e nei tempi indicati un rapporto sullo stato intermedio di gestione
+                          dell'incidente
+
+     4a fase:             Entro 1 mese dalla conoscenza dell'incidente sarà necessario trasmettere un rapporto
+   Entro 1 mese           finale completo del contenuto minimo indicato dal legislatore.
+                                                                   9
+Misure di sicurezza e requisiti definiti da ACN
+Nel dichiarare i requisiti minimi la direttiva NIS2 non dice alle aziende come implementarli ma sottolinea
+l'importanza di adottare le best practice e standard riconosciuti sviluppati proprio ai fini della sicurezza
+delle informazioni e cybersecurity.
+In Italia, ACN ha definito una serie di misure di sicurezza «di base» da adottare entro il 30.09.2026
+e collegate al Framework Nazionale per la Cybersecurity e Data Protection v2.1 (Edizione 2025)
+costituite da:
+
+116 requisiti per i soggetti Essenziali (87 per i soggetti Importanti)
+43 misure di sicurezza per i soggetti Essenziali (37 per i soggetti Importanti)
+
+Il Framework Nazionale (FNCDP v2.1) è una rielaborazione del NIST CSF v2.0
+costituito da 115 subcategorie (controlli)
+Le misure di sicurezza definite da ACN corrispondono ad altrettanti controlli del FNCDP
+(quindi fanno riferimento a circa 1/3 dei controlli previsti dal framework completo)
+
+In caso di verifiche, ACN fa riferimento allo schema FNCDP v2.1
+Nel 2026 è prevista la definizione di ulteriori misure di sicurezza / requisiti
+
+                                                            10
+Esempio di misura di sicurezza (= controllo FNCDP v2.1)
+e requisiti per soggetti Essenziali e Importanti)
+
+
+
+
+                                         Fonte:
+                                         ACN
+                                         Linee Guida NIS
+                                         Specifiche di base
+                                         Guida alla lettura
+                                         Settembre 2025
+
+
+
+
+                               11
+       Corrispondenza fra
+    misure di sicurezza ACN
+    (= Controlli FNCDP v2.1)
+                  e
+       misure di sicurezza
+ indicate dalla Direttiva NIS2           Fonte:
+
+(rif. art. 24 c.2 D.Lgs.138/2024)        ACN
+                                         Linee Guida NIS
+                                         Specifiche di base
+                                         Guida alla lettura
+                                         Settembre 2025
+
+
+
+
+                                    12
+Evidenze da fornire, secondo ACN
+I soggetti, ai fini dell’attuazione delle misure di sicurezza e dell’attestazione dell’effettiva
+implementazione delle stesse, devono essere in possesso o provvedere all’elaborazione di una serie di
+documenti.
+
+A seguire sono riportati i principali documenti richiesti (in corsivo quelli relativi ai soli soggetti
+essenziali) raggruppati per tipologie:
+
+• elenchi: personale dell’organizzazione di sicurezza informatica, configurazioni di riferimento, sistemi
+  ai quali è possibile accedere da remoto;
+• inventari: apparati fisici, servizi, sistemi e applicazioni software, flussi di rete, servizi erogati dai
+  fornitori, fornitori;
+• piani: gestione dei rischi, business continuity e disaster recovery, trattamento dei rischi, gestione
+  delle vulnerabilità, adeguamento, valutazione dell'efficacia delle misure di gestione del rischio,
+  formazione in materia di sicurezza informatica, risposta agli incidenti;
+• politiche di sicurezza informatica: per almeno i requisiti riportati nella tabella 1 in appendice
+  all’Allegato 1, per i soggetti importanti, e all’allegato 2, per i soggetti essenziali, della determina     Fonte: ACN
+  164179/2025;                                                                                                Linee Guida NIS
+                                                                                                              Specifiche di base
+• procedure: in relazione agli specifici requisiti per i quali sono richieste;                                Guida alla lettura
+• registri: esiti del riesame delle politiche, attività formazione dei dipendenti, manutenzioni effettuate.   Settembre 2025
+                                                            13
+Direttiva NIS2 e standard: ISO 27001 & FNCDP
+v2.1
+Nel dichiarare i requisiti minimi la direttiva NIS2 non dice alle aziende come implementarli ma sottolinea
+l'importanza di adottare le best practice e standard riconosciuti sviluppati proprio ai fini della sicurezza delle
+informazioni e cybersecurity.
+         Lo Standard che copre nel modo più completo i requisiti di sicurezza indicati dalla NIS2 è lo
+                                 Standard ISO/IEC 27001:2022
+Questo perché lo standard ISO 27001, in linea con quanto richiesto dalla NIS2 prevede:
+• Un approccio basato sul rischio
+• Lo sviluppo di un piano di continuità aziendale (Business Continuity)
+• E’ l’unico standard certificabile da una terza parte indipendente
+
+       Tuttavia, l’Agenzia per la CyberSicurezza Nazionale (ACN) utilizza e riconosce esclusivamente il
+    Framework Nazionale per la CyberSecurity e la Data Protection (FNCDP)
+                nella versione v2.1 rilasciata ad Aprile 2025
+Ne consegue, per le aziende certificate o che hanno comunque adottato il modello ISO27001, la necessità di
+rimappare i controlli ISO27001 con quelli previsti dal FNCDP v2.1.
+ L’adozione di uno standard garantisce un approccio14strutturato ed efficace alla compliance.
+Collegamento fra FNCDP v2.1 e ISO/IEC
+27001:2022
+Per facilitare l’abbinamento fra i controlli/requisiti dei due schemi, è stata pubblicata la
+Prassi di Riferimento UNI/PdR 174 del 30/04/2025
+
+       «Sistema di gestione per la cybersicurezza e la sicurezza delle informazioni armonizzato alla norma
+                            UNI CEI EN ISO/IEC 27001 e al Framework NIST CSF 2.0»
+
+approvato anche da ACN (NIST CSF 2.0 -> FNCDP v2.1)
+
+In pratica, le aziende già certificate ISO27001 (o che pensano di certificarsi o quantomeno di adottare tale
+modello per la gestione dell’Information Security) potranno implementare gli adempimenti NIS2 nei processi e
+documentazione già presenti nell’ambito dello schema ISO27001, pur con la necessità di abbinarli ai controlli
+previsti da FNCDP v2.1
+
+
+
+
+                                                           15
+Come gestire questo incrocio fra norme e controlli
+diversificati
+e in buona parte sovrapponibili ?
+Le grandi aziende sono probabilmente strutturate per gestire molteplici norme e le relative conformità.
+
+La maggior parte delle aziende, tuttavia sono PMI, con ridotte risorse e competenze interne,
+parzialmente compensate dal ricorso a risorse esterne.
+
+Per tali realtà soggette alla normativa NIS2, questo mix fra:
+- misure sicurezza NIS2
+- specifiche ACN
+- controlli FNCDP v2.1
+- requisiti e controlli ISO/IEC 27001:2022
+ed in generale il tema della compliance NIS2 si sta rivelando molto ostico e laborioso,
+spesso accompagnato più dalla preoccupazione di «essere a posto» con gli aspetti formali
+perdendo di vista l’effettiva implementazione di adeguate misure di sicurezza che rafforzino
+l’effettiva capacità di gestire i rischi derivanti dalla cybersecurity
+
+                                                       16
+I) Semplificando l’approccio alla NIS2 con la
+metodologia Axsym
+L’esperienza sul campo dei consulenti Axsym ha portato alla formulazione di un approccio strutturato alla NIS2
+che coniuga i framework standard ISO27001 e FNCDP con i requisiti e le evidenze richiesta da ACN.
+
+Tale metodologia è stata schematizzata in un «quadro sinottico» che offre una rappresentazione schematica
+e comprensibile agli adempimenti necessari per gestire la compliance alla normativa NIS2.
+
+Definizione:
+Un quadro sinottico (detto anche tavola sinottica o diagramma di classificazione) è una rappresentazione
+schematica e sintetica di un argomento complesso, organizzato in base a una gerarchia logica, che offre una visione
+d'insieme degli aspetti fondamentali e delle relazioni tra le varie parti. Si utilizza per rendere comprensibili
+argomenti difficili, per un confronto rapido e per la gestione efficiente di informazioni in diversi contesti.
+
+L’impianto metodologico è accompagnato dalla fornitura di templates per le varie tipologie di documenti
+richiesti,
+con fornitura di servizi consulenziali a vari livelli e personalizzati sulla base delle esigenze dei Clienti.
+                                                         17
+18
+19
+II) Semplificando l’approccio alla NIS2 con lo strumento:
+ATENA Governance
+La piattaforma GRC:
+
+
+1. Progettata e realizzata grazie alle elevate
+   competenze dei propri consulenti, per affiancare i
+   clienti nelle attività di implementazione e gestione
+   di sistemi di compliance e governance della
+   sicurezza IT
+2. Strutturata con una metodologia che consente di
+   superare il tradizionale approccio basato sull’utilizzo
+   di files Excel e documenti archiviati in modo non
+   strutturato
+3. Pensata come strumento semplice ed efficace per
+   supportare tutte le organizzazione nella gestione
+   della sicurezza delle informazioni
+
+
+                                                             20
+Cos’è Atena Governance
+ATENA Governance è la piattaforma GRC integrata che
+permette di gestire con un unico strumento i diversi ambiti
+di Governance e Compliance attraverso i seguenti moduli:
+
+
+•   GDPR
+•   NIS 2
+•   Business Impact Analysis
+•   Risk Assessment
+•   ISO 27001
+•   Cyber Security Framework FNCDP, NIST, CIS
+•   Incidenti di Sicurezza, Evidenze, KPI
+•   Audit e Action Plan
+
+
+
+
+     21
+Semplificare l’approccio alla NIS2: sinottico – vista globale
+
+
+
+
+                                 22
+Semplificare l’approccio
+alla NIS2: sinottico –
+dettaglio di un elemento
+
+
+
+
+                           23
+Semplificare l’approccio
+alla NIS2: sinottico –
+collegamento con altri
+moduli
+
+
+
+
+                           24
+Semplificare l’approccio alla NIS2: gli archivi di base
+Tabelle di base presenti nel modulo «Organizzazione» di Atena:
+• Dati societari per NIS2 (es. tipo soggetto, punto di contatto e sostituto)
+• Funzioni aziendali
+• Processi
+• Persone
+• Asset
+• Terze parti (es. fornitori)
+
+Sono a disposizione di tutti i moduli Atena e da essi possono essere estratti vari Inventari e Registri richiesti da ACN
+
+La documentazione di base (politiche, procedure, piani, istruzioni, etc.) può essere archiviata in modo strutturato
+nel Repository Documentale di Atena, e messa a disposizione di tutti i moduli della piattaforma
+
+I documenti, senza necessità di replicarli, possono essere collegati sia ai singoli controlli dei vari framework (ISO27001,
+FNCDP, etc.) ma anche direttamente ai singoli elementi del Sinottico per un approccio «fast start»
+
+                                                           25
+Conclusioni
+➢ La Direttiva NIS 2 sta dimostrando di avere un impatto rilevante e crescente su
+  molte aziende, in particolare sulle PMI, che spesso faticano a gestirne la complessità
+  operativa e normativa.
+
+➢ Un’implementazione basata esclusivamente su un approccio top-down dei controlli
+  previsti dal FNCDP risulta difficile da applicare e da mantenere nel tempo.
+
+➢ La nostra metodologia adotta invece un approccio pragmatico e bottom-up, che
+  parte dalle azioni concrete da intraprendere per poi collegarle ai relativi schemi di
+  riferimento. Questo consente di rendere la norma più comprensibile e attuabile, pur
+  nel pieno rispetto dei requisiti normativi.
+
+➢ Tale metodologia è supportata dalla funzionalità “Sinottico” integrata nel modulo
+  NIS2 della piattaforma GRC ATENA Governance, che consente di mappare,
+  monitorare e gestire in modo strutturato gli adempimenti previsti.
+                                              26
+Q&A
+
+
+
+ 27
+                            Contatti:
+                        Tel. 0455118570
+                        info@axsym.it
+                        www.axsym.it
+
+
+Per informazioni e demo gratuite del software ATENA Governance,
+                  vieni a trovarci al nostro desk!
+
+
+
+
+                              28
+Axsym al tuo servizio
+
+
+•   Siamo un’azienda di consulenza altamente
+    specializzata in Information Security
+    Governance, Compliance e Formazione in Cyber
+    Security;
+
+•   Proponiamo servizi progettati e implementati a
+    misura delle necessità del singolo cliente;
+
+•   Il nostro obiettivo primario è accompagnare le
+    organizzazioni nell’implementazione di una
+    gestione più efficiente, sicura e consapevole
+    delle informazioni e dei sistemi informatici e di
+    raggiungere una maggiore resilienza a fronte di
+    incidenti di sicurezza IT.
+
+
+                                                        29
+I nostri servizi su misura
+
+
+   CONSULENZA            FORMAZIONE IN    PIATTAFORMA GRC
+  SPECIALIZZATA          CYBERSECURITY   ATENA GOVERNANCE
+
+
+
+
+                               30
+Gli ambiti di consulenza Axsym
+
+
+•   Compliance GDPR e Whistleblowing
+•   Information Security Governance
+•   Compliance Direttiva NIS 2
+•   Compliance standard ISO 27001, 22301, 20000
+•   Framework di Cyber Security CIS, FNCDP, NIST
+•   Compliance al Cloud ISO 27017, 27018, CSA
+•   Business Impact Analysis
+•   Risk Assessment
+•   Continuità operativa ICT
+•   Compliance IA ISO 42001
+
+
+                                                   31
+Semplificare l’approccio alla NIS2: Evidenze preconfigurate
+Il modulo «Evidenze» fornisce adeguato supporto per documentare l’effettivo adempimento delle misure di
+sicurezza richieste, e può essere integrato a piacere.
+
+ ID elemento                                          Nome evidenza                                                                Descrizione                                                           Frequenza
+                                                                                                                                                                                                    Biennale
+  A010.30      Segregazione dei ruoli                                 Matrice RACI Ruoli e Responsabilità (SOD) [NIS2 A010.30]
+                                                                                                                                                                                                    Biennale
+  A010.50      Riesame Ruoli e Responsabilità                         Riesame periodico Ruoli e Responsabilità: Verbali CdA [NIS2 A010.50]
+                                                                                                                                                                                                    Annuale
+  A020.30      Elenco sistemi rilevantI NIS2                          Elenco sistemi informativi e di rete rilevanti [NIS2 A020.30]
+                                                                                                                                                                                                    Annuale
+  A110.30      Piano Formazione                                       Piano di Formazione (incluso CdA) [NIS2 A110.30]
+                                                                                                                                                                                                    Annuale
+  A130.40      Relazione valutazione KPI                              Relazione Periodica sul piano di valutazione KPI [NIS2 A130.40]
+                                                                                                                                                                                                    Trimestrale
+  A140.50      Report utenze inattive                                 Estrazione utenze inattive da oltre 90gg [NIS2 A140.50]
+                                                                                                                                                                                                    Semestrale
+  A140.60      Revisione periodica utenze                             Documentazione/email delle revisioni utenze effettuate [NIS2 A140.60]
+
+
+  A150.40      Verifica supporti rimovibili                           Verifica implementazione procedura di gestione dei supporti rimovibili (es. schermate di blocco porte USB, etc.) [NIS2 A150.40] Annuale
+
+
+                                                                                                                                                                                                    Annuale
+  A170.20      Piano di VA/PT                                         Piano di VA/PT [NIS2 A170.20]
+
+
+  A170.40      Relazione di VA/PT                                     Relazione finale Vulnerability Assessment / Penetration Test effettuati [NIS2 A170.40]                                        Annuale
+
+
+  A180.30      Elenco sistemi accessibili da remoto                   Elenco dei sistemi e reti con accesso da remoto [NIS2 A180.30]                                                                Annuale
+
+
+  A210.70      Riesame BCP/DRP/CMP                                    Verbali riesame dei piani di continuità, ripristino e gestione della crisi [NIS2 A210.70]                                     Annuale
+
+
+  A300.10      Riesame delle Politiche                                                                                                                                                              Annuale
+                                                                      Verbale riesame periodico delle Politiche [NIS2 A300-10]
+                                                                           32
+Semplificare l’approccio alla NIS2: ISO/IEC 27001:2022
+
+
+
+
+ Modulo
+ ISO27001:2022:
+ gestione
+ completa
+ dei requisiti
+ e controlli
+
+                               33
+Semplificare l’approccio alla NIS2: FNCDP v2.1
+
+
+
+
+                                                 Modulo FNCDP
+                                                 v2.1:
+                                                 gestione
+                                                 completa
+                                                 dei controlli
+                                                 con/senza filtro
+                                                 riferimento NIS2
+
+
+
+
+                               34
+Semplificare l’approccio alla NIS2: Business Impact Analysis (BIA)
+
+
+
+
+                                           Modulo BIA:
+                                           processi e criticità
+                                           degli asset su cui
+                                           poggiano
+
+
+
+
+                               35
+Semplificare l’approccio alla NIS2: Risk Assessment
+
+
+
+
+                                          Modulo Risk
+                                          Assessment:
+                                          minacce e valutazione
+                                          del rischio
+
+
+
+
+                               36
+Semplificare l’approccio alla NIS2: modulo Audit
+
+               Questionari configurabili per l’audit della supply chain
+
+
+
+
+                                           37
+Semplificare l’approccio alla NIS2: modulo Gestione Incidenti
+
+               Gestione incidenti con calcolo gravità parametrizzabile
+
+
+
+
+                                           38
+Semplificare l’approccio alla NIS2: modulo Action Plan
+
+              Action plan: pianificazione e gestione delle remediations
+
+
+
+
+                                           39
+Grazie per l’attenzione!
+
+
+
+           40
+41
+

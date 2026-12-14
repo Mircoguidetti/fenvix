@@ -1,0 +1,201 @@
+URL: https://www.acn.gov.it/portale/centro-di-valutazione-e-certificazione-nazionale
+Scaricata: 2026-12-14 14:11 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Centro di Valutazione e Certificazione Nazionale - ACN
+Centro di Valutazione e Certificazione Nazionale
+seguici_su
+Agenzia:
+Linkedin: apre una nuova finestra
+Youtube: apre una nuova finestra
+seguici_su
+CSIRT Italia:
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+RSS: apre una nuova finestra
+Lingue disponibili:
+ITA
+ITA
+: italiano
+ENG
+: english
+Apri menu principale
+Agenzia per la
+cybersicurezza nazionale
+Segnala un incidente informatico
+apri_ricerca
+Menu
+Agenzia
+Agenzia
+L'ACN è l'Autorità nazionale per la cybersicurezza istituita con il D.L. 14 giugno 2021, n. 82, a tutela degli interessi nazionali nel cyberspazio.
+Chi siamo
+Organizzazione
+Strategia
+Attività
+Relazione annuale
+Comunicazione
+Avvisi
+Coordinamento interministeriale
+Relazioni Internazionali e Affari Europei
+Eventi
+PNRR
+NIS
+NIS
+Dal 16 ottobre 2024 è in vigore la nuova normativa Network and Information Security (NIS). ACN è l’Autorità competente NIS e punto di contatto unico.
+Scopri NIS
+La normativa
+Ambito
+Registrazione
+Obblighi
+Modalità e specifiche di base
+Aggiornamento delle informazioni
+Categorizzazione
+Notizie ed eventi
+Domande frequenti
+Cloud
+Cloud
+L’Agenzia per la cybersicurezza nazionale regola le modalità e i termini di qualificazione delle infrastrutture e dei servizi cloud per la Pubblica Amministrazione.
+Scopri Cloud
+Regolamento Cloud per la PA
+Catalogo delle Infrastrutture digitali e dei Servizi cloud
+Qualificazione e adeguamento
+Documentazione utile
+Domande frequenti
+CSIRT Italia
+CSIRT Italia
+Il Team dell'Agenzia per la risposta agli incidenti cyber
+Scopri CSIRT Italia
+Chi siamo
+Alert e Bollettini
+Pubblicazioni
+La settimana cibernetica
+Operational Summary
+Divulgazione coordinata delle vulnerabilità
+Feed Pubblico MISP
+Domande frequenti
+Glossario
+NCC Italia
+NCC Italia
+L’Agenzia è Centro nazionale di coordinamento per l’Italia (NCC) ai sensi del D.L. 14 giugno 2021, n. 82 e del Regolamento (UE) 2021/887.
+Scopri NCC Italia
+Chi siamo
+Opportunità di finanziamento
+Community
+Notizie ed eventi
+Contatti
+Domande frequenti
+Certificazione
+Certificazione
+L’Agenzia valuta prodotti ICT (Information and Communication Technology) nell’ambito del perimetro nazionale di sicurezza cibernetica attraverso il CVCN. Inoltre, ai sensi del Cybersecurity Act (Regolamento (UE) 2019/881), rilascia certificati di cybersicurezza tramite l’OCSI, e vigila, in qualità di NCCA, i certificati di cybersicurezza e le dichiarazioni UE di conformità emessi sul territorio nazionale.
+Scopri Certificazione
+Centro di Valutazione e Certificazione Nazionale
+Certificazione e vigilanza
+NCCA
+OCSI
+Glossario
+E-Academy
+Lavora con noi
+Segnala un incidente informatico
+Seguici su Agenzia
+linkedin: apre una nuova finestra
+youtube: apre una nuova finestra
+Seguici su CSIRT Italia
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+Home
+Agenzia
+Organizzazione
+Centro di Valutazione e Certificazione Nazionale
+Centro di Valutazione e Certificazione Nazionale
+Il Centro di Valutazione e Certificazione Nazionale (CVCN) ha il compito di valutare la sicurezza di beni, sistemi e servizi ICT destinati a essere impiegati nel contesto del Perimetro e che rientrano nelle categorie previste dal
+DPCM 15 giugno 2021
+.
+Il CVCN ha adottato le metodologie che sono impiegate nel corso del processo di valutazione, come quella per la predisposizione dell’analisi del rischio, che i soggetti inclusi nel Perimetro adottano per redigere la documentazione da allegare alla comunicazione di affidamento.
+Le comunicazioni di affidamento ai sensi dell'articolo 1, comma 6, del DL 105/2019 possono essere inoltrate al CVCN tramite il portale appositamente predisposto.
+apre nuova scheda
+Accedi al Sistema di Interazione
+Ambiti di competenza
+Le funzioni del CVCN sono affidate al Servizio Certificazione e Vigilanza di ACN.
+Comunicazioni di affidamento
+Art. 1, comma 6, DL 105/2019
+La procedura di valutazione che scaturisce da tali comunicazioni è regolamentata dal
+DPR 54/2021
+e potrà prevedere l’esecuzione di test hardware e software sui componenti della fornitura.
+In questo processo, il CVCN si coordina con i Centri di Valutazione (CV) presso i Ministeri della Difesa e dell’Interno e può avvalersi del supporto di una rete di Laboratori Accreditati di Prova (LAP).
+Gruppo di coordinamento per l’esercizio dei poteri speciali
+Art. 1-bis, DL 21/2012
+L’Agenzia partecipa, per gli ambiti di propria competenza, al gruppo di coordinamento per l’esercizio dei poteri speciali, relativamente all’analisi degli aspetti tecnici di cybersicurezza nel contesto delle notifiche relative alla tecnologia 5G e, in previsione, degli ulteriori settori tecnologici che saranno inclusi nella disciplina Golden Power a seguito delle recenti modifiche normative.
+Nello stesso ambito, l’Agenzia partecipa al
+Comitato di monitoraggio
+per le attività tese alla verifica dell’osservanza delle prescrizioni e delle condizioni impartite con il provvedimento dei poteri speciali.
+Accreditamento LAP
+Art. 1, comma 7, DL 105/2019
+Il CVCN è l’ente di accreditamento dei Laboratori Accreditati di Prova (LAP) che potranno fornire supporto nella fase di esecuzione dei test.
+Le procedure di accreditamento sono definite nel
+DPCM 18 maggio 2022, n. 92
+previsto dall'art. 1, comma 7, lettera b) del DL 105/2019 e sono state adottate le
+determinazioni tecniche
+.
+Per richiedere l'accreditamento come LAP è necessario compilare gli appositi
+modelli
+, comprensivi di tutte le informazioni richieste dal DPCM, e trasmettere la documentazione tramite PEC all'indirizzo
+acn@pec.acn.gov.it
+.
+Risposte alle domande frequenti - FAQ (agg. 02/05/2024)
+Comunicazione 1/2023 - v. 2.0 (agg. 18/03/2024)
+Comunicazione 2/2023 - v 2.0 (agg. 18/03/2024)
+Comunicazione 1/2024
+Comunicazione 2/2024
+Comunicazione 3/2024
+Elenco dei LAP accreditati (agg. 24/11/2026)
+Lap accreditati
+Metodologie
+adottate ai sensi del DPR 54/2021
+Analisi del rischio
+Metodologia per la predisposizione del documento di analisi del rischio
+Ai sensi dell'articolo 3, comma 5, del DPR 54/2021, il CVCN ha adottato la metodologia per la predisposizione del documento di analisi del rischio, messa a disposizione dei soggetti Perimetro tramite il portale del CVCN, che la dovranno utilizzare per predisporre la comunicazione di affidamento.
+Livelli di severità
+Metodologia per il calcolo del livello di severità dei test
+Ai sensi dell'articolo 3, comma 5, del DPR 54/2021, il CVCN ha adottato la metodologia per il calcolo del livello di severità dei test che, a partire dagli esiti dell'analisi del rischio condotta dai soggetti Perimetro con l'apposita metodologia, determina le tipologie di test che il CVCN può imporre.
+Test di sicurezza
+Test corrispondenti ai livelli di severità
+Ai sensi dell'articolo 5, comma 4, del DPR 54/2021, il CVCN ha adottato la metodologia relativa ai test da eseguire in corrispondenza del livello di severità calcolato sulla base degli esiti dell'analisi del rischio presentata dal soggetto Perimetro.
+L'elenco dei test è accessibile, oltre che al CVCN e ai CV, agli aspiranti Laboratori Accreditati di Prova (LAP), sotto il vincolo di non divulgazione.
+Informazioni su
+Agenzia per la
+cybersicurezza nazionale
+Contatti
+info@acn.gov.it
+Denunce, segnalazioni o esposti devono essere inviati alle competenti Forze di Polizia e/o Autorità amministrative e
+non all’indirizzo e-mail dell’Agenzia
+.
+Per interviste, inviti ad eventi o manifestazioni
+comunicazione@acn.gov.it
+Link utili
+Centro di Valutazione e Certificazione Nazionale
+: apre una nuova finestra
+Linee guida ACN
+Referente per la cybersicurezza
+Patrocinio
+Lavora con noi
+Domande frequenti
+Trasparenza
+Amministrazione trasparente
+Atti di notifica
+Piattaforma Whistleblowing
+: apre una nuova finestra
+Seguici su
+Agenzia
+linkedin: apre una nuova finestra
+youtube: apre una nuova finestra
+CSIRT Italia
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+RSS: apre una nuova finestra
+Altre informazioni
+Note legali
+Privacy policy
+Dichiarazione di accessibilità
+: apre una nuova finestra
+Social media policy
+Nascosta

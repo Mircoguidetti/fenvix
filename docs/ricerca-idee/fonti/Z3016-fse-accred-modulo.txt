@@ -1,0 +1,102 @@
+URL: https://fascicolosanitario.regione.campania.it/sites/fascicolosanitario.regione.campania.it/files/allegati/user4/1_Processo%20di%20accreditamento_Compilazione%20modulo.pdf
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 application/pdf 
+---
+      FSE 2.0 – ACCREDITAMENTO AL GATEWAY
+Compilazione modulo richiesta di accreditamento
+                                      Settembre 2023
+Fasi del processo di accreditamento
+
+
+     Richiesta dei certificati
+
+        Compilazione modulo richiesta di accreditamento
+
+         Test case
+
+         Creazione directory di sottomissione
+
+        Pull request
+
+     Esiti test
+Compilazione modulo
+
+
+
+
+             Il secondo passo da seguire per portare avanti il processo di accreditamento è la
+             compilazione del modulo di richiesta di accreditamento, a carico del fornitore una
+             volta conclusi gli sviluppi e i test interni sul software.
+
+
+
+
+                                           Il processo complessivo di accreditamento al FSE 2.0 è consultabile alla pagina
+                                                                           linkata di seguito, Processo di accreditamento
+Compilazione modulo
+
+
+
+
+        La compilazione del modulo di accreditamento avviene online collegandosi al seguente link
+        https://ec.europa.eu/eusurvey/runner/FSE-raccolta-id-applicativo
+
+        Il form da compilare è composto da due sezioni:
+        • Dati identificativi
+        • Dati del software
+
+        I dati di entrambe le sezioni sono tutti obbligatori.
+Compilazione modulo
+Dati Identificativi
+
+
+
+
+              Nella sezione dedicata ai dati identificativi viene richiesto l’inserimento delle seguenti informazioni:
+
+                      • Nome del fornitore dell'applicativo
+                      • Nome referente del fornitore
+                      • Cognome referente del fornitore
+                      • Email referente del fornitore, al quale verrà inviato l'esito dei test
+                      • Account github, per il caricamento dell’esito dei test
+Compilazione modulo
+Dati Identificativi
+Compilazione modulo
+Dati del software
+
+
+
+
+            Nella sezione dedicata ai dati del software viene richiesto l’inserimento delle seguenti informazioni:
+
+
+                    • Common name del certificato di accesso, ovvero il common name del certificato utilizzato nello
+                      step di accreditamento precedente
+                    • subject_application_id, ovvero il nome dell’applicazione oggetto dell’accreditamento
+                    • subject_application_vendor, ovvero il fornitore dell’applicazione
+                    • subject_application_version, ovvero la versione dell’applicazione oggetto dell’accreditamento
+                    • Data di inizio del test di accreditamento
+                    • Data prevista di fine del test di accreditamento
+                    • Tipo di documento, ovvero indicare dalla lista dei tipi di documento quelli oggetto
+                      dell’accreditamento
+                    • Servizi oggetto dell'accreditamento
+Compilazione modulo
+Dati del software
+Compilazione modulo
+
+
+
+  Prima di procedere con l’invio, è possibile decidere di salvare un backup in locale, selezionando l’apposita
+  opzione riportata in alto a destra nella pagina.
+Compilazione modulo
+
+
+
+
+    Una volta compilati tutti i dati del form e presa visione dell’informativa sul trattamento dei dati
+    personali, è possibile procedere all’invio.
+
+    A seguito dell’invio verrà mostrato un messaggio in cui viene suggerito di salvare l’ID assegnato, in quanto
+    potrebbe ritornare utile successivamente.
+Grazie
+

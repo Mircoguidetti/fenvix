@@ -1,0 +1,440 @@
+URL: https://www.acn.gov.it/portale/cloud/faq
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Domande frequenti Cloud - ACN
+Domande frequenti Cloud
+seguici_su
+Agenzia:
+Linkedin: apre una nuova finestra
+Youtube: apre una nuova finestra
+seguici_su
+CSIRT Italia:
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+RSS: apre una nuova finestra
+Lingue disponibili:
+ITA
+ITA
+: italiano
+ENG
+: english
+Apri menu principale
+Agenzia per la
+cybersicurezza nazionale
+Segnala un incidente informatico
+apri_ricerca
+Menu
+Agenzia
+Agenzia
+L'ACN è l'Autorità nazionale per la cybersicurezza istituita con il D.L. 14 giugno 2021, n. 82, a tutela degli interessi nazionali nel cyberspazio.
+Chi siamo
+Organizzazione
+Strategia
+Attività
+Relazione annuale
+Comunicazione
+Avvisi
+Coordinamento interministeriale
+Relazioni Internazionali e Affari Europei
+Eventi
+PNRR
+NIS
+NIS
+Dal 16 ottobre 2024 è in vigore la nuova normativa Network and Information Security (NIS). ACN è l’Autorità competente NIS e punto di contatto unico.
+Scopri NIS
+La normativa
+Ambito
+Registrazione
+Obblighi
+Modalità e specifiche di base
+Aggiornamento delle informazioni
+Categorizzazione
+Notizie ed eventi
+Domande frequenti
+Cloud
+Cloud
+L’Agenzia per la cybersicurezza nazionale regola le modalità e i termini di qualificazione delle infrastrutture e dei servizi cloud per la Pubblica Amministrazione.
+Scopri Cloud
+Regolamento Cloud per la PA
+Catalogo delle Infrastrutture digitali e dei Servizi cloud
+Qualificazione e adeguamento
+Documentazione utile
+Domande frequenti
+CSIRT Italia
+CSIRT Italia
+Il Team dell'Agenzia per la risposta agli incidenti cyber
+Scopri CSIRT Italia
+Chi siamo
+Alert e Bollettini
+Pubblicazioni
+La settimana cibernetica
+Operational Summary
+Divulgazione coordinata delle vulnerabilità
+Feed Pubblico MISP
+Domande frequenti
+Glossario
+NCC Italia
+NCC Italia
+L’Agenzia è Centro nazionale di coordinamento per l’Italia (NCC) ai sensi del D.L. 14 giugno 2021, n. 82 e del Regolamento (UE) 2021/887.
+Scopri NCC Italia
+Chi siamo
+Opportunità di finanziamento
+Community
+Notizie ed eventi
+Contatti
+Domande frequenti
+Certificazione
+Certificazione
+L’Agenzia valuta prodotti ICT (Information and Communication Technology) nell’ambito del perimetro nazionale di sicurezza cibernetica attraverso il CVCN. Inoltre, ai sensi del Cybersecurity Act (Regolamento (UE) 2019/881), rilascia certificati di cybersicurezza tramite l’OCSI, e vigila, in qualità di NCCA, i certificati di cybersicurezza e le dichiarazioni UE di conformità emessi sul territorio nazionale.
+Scopri Certificazione
+Centro di Valutazione e Certificazione Nazionale
+Certificazione e vigilanza
+NCCA
+OCSI
+Glossario
+E-Academy
+Lavora con noi
+Segnala un incidente informatico
+Seguici su Agenzia
+linkedin: apre una nuova finestra
+youtube: apre una nuova finestra
+Seguici su CSIRT Italia
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+Home
+Domande frequenti
+Cloud
+Domande frequenti Cloud
+Ti trovi in
+Home
+Domande frequenti
+Domande frequenti Cloud
+Menu della sezione
+Domande frequenti
+Apri menu della sezione Domande frequenti
+PNRR
+Cloud
+NIS
+Profili generali
+Ambito
+Settori, sottosettori e tipologie di soggetto
+Registrazione
+Misure di sicurezza e notifica di incidenti
+Aggiornamento delle informazioni
+Categorizzazione
+Monitoraggio, vigilanza ed esecuzione
+Ruoli e procedure
+PSNC
+Concorsi
+CSIRT Italia
+NCC Italia
+Strategia Nazionale di Cybersicurezza
+Cloud
+Puoi utilizzare la ricerca nelle domande frequenti digitando la paroladi interesse così da poter più facilmente identificare quello che staicercando. I risultati saranno filtrati dal terzo carattere digitato.
+Nessun risultato trovato
+GEN - Generali
+GEN-1) Dove si trovano le informazioni sui processi di qualifica dei servizi cloud (adeguamento nel caso di Pubbliche Amministrazioni) e di adeguamento delle infrastrutture?
+Per le informazioni di dettaglio su come procedere alla qualifica dei Servizi Cloud e all’adeguamento delle Infrastrutture è possibile fare riferimento alla pagina
+qualificazione e adeguamento
+GEN-2) Dove si trova il Catalogo delle infrastrutture adeguate e dei servizi cloud qualificati?
+Il Catalogo delle Infrastrutture e dei Servizi Cloud qualificati si trova alla pagina
+catalogo delle infrastrutture e dei servizi cloud
+.
+Qualora sia decorso il periodo di validità della qualifica o dell’adeguamento, la relativa scheda del servizio non sarà più visibile sul Catalogo Pubblico. Fa eccezione il caso in cui il relativo fornitore abbia presentato istanza di rinnovo entro 90 giorni dalla scadenza.
+GEN-3) Perché nel Catalogo non trovo la scheda di una mia infrastruttura o di un mio servizio cloud?
+Il Catalogo disponibile alla pagina
+catalogo delle infrastrutture e dei servizi cloud
+contiene solo le infrastrutture adeguate e i servizi cloud con qualifica in corso di validità o per i quali è stato richiesto un rinnovo/aggiornamento entro i novanta giorni dalla scadenza.
+Si specifica che, a seguito dell’invio di un’istanza di qualifica per un servizio cloud all’Agenzia per la Cybersicurezza Nazionale, le verifiche di conformità connesse all’istruttoria possono richiedere ordinariamente fino a 60 giorni solari di lavorazione, mentre le verifiche formali per l’adeguamento di infrastruttura possono richiedere ordinariamente fino a 30 giorni di lavorazione, fatta salva la possibilità per ACN di chiedere integrazioni qualora siano riscontrate necessità di approfondimento, nonché fino a 2 proroghe per casi di maggiore complessità.
+Entro 15 giorni dal termine della verifica di conformità, l’Agenzia per la Cybersicurezza Nazionale ne comunica l’esito al soggetto richiedente e, contestualmente, nel caso di rilascio positivo della qualificazione, pubblica la scheda del servizio all’interno del catalogo. Al riguardo, la data di validità della qualifica decorre dalla comunicazione di rilascio da parte dell’Agenzia.
+Ove esplicitamente riportato nel relativo provvedimento amministrativo finale inviato all’istante, nelle more dell’aggiornamento del catalogo, è possibile mostrare lo stesso a terzi come evidenza di avvenuta qualifica del servizio.
+GEN-4) In che modo è possibile condividere della documentazione riservata ai fini dei procedimenti di Qualifica o Adeguamento?
+Nell’ambito della Qualifica o Adeguamento ai sensi del Regolamento Cloud ACN n. 21007/24 non sono generalmente richieste informazioni riservate ed è possibile, altresì, produrre stralci ovvero oscurare informazioni sensibili nei documenti da presentare in fase di integrazione. Qualora ciò non sia ritenuto sufficiente in relazione all’esigenza informativa espressa dall’Agenzia, è possibile trasmettere tale materiale sensibile all’indirizzo
+cloud@pec.acn.gov.it
+, cifrando i contributi attraverso la
+chiave pubblica PGP tematica
+.
+RAP - Registrazione e Associazione Portale Cloud ACN
+RAP-1) Come si effettua la registrazione di un utente sul Portale Cloud ACN per operare per conto di un fornitore di servizi cloud?
+Nel caso in cui un utente non sia già registrato sul Portale Cloud e associato ad un’organizzazione, può effettuare autonomamente la registrazione:
+accedendo all’area riservata del
+Portale Servizi di ACN
+Accedendo con SPID, CIE o eIDAS;
+Integrando ulteriori informazioni anagrafiche relative all’utente;
+Censendo talune informazioni in merito alla società per la quale l’utente lavora direttamente (vedasi RAP-2 in merito alle Organizzazioni Partner);
+Richiedendo l’associazione all’organizzazione che eroga servizi cloud o infrastrutture digitali per la quale si intende operare sul Portale Cloud;
+Ottenendo l’approvazione della richiesta di associazione mediante il link condiviso tramite PEC al domicilio digitale dell’organizzazione per la quale si intende operare sul Portale Cloud.
+Nota: per un periodo transitorio, (solo) le utenze già oggetto di registrazione prima di marzo 2026 potranno comunque accedere con le previgenti modalità, tramite il precedente link di accesso (
+https://catalogocloud.acn.gov.it
+).
+RAP-2) Sono un soggetto diverso dalla società fornitrice di servizi cloud, vorrei operare su sua delega sul portale cloud. Cosa è opportuno indicare nel campo “Organizzazione appartenenza”?
+Qualora l’effettiva Organizzazione erogatrice tecnica di servizi cloud o data center intenda avvalersi di una Società Partner per avanzare l’istanza di Qualifica o Adeguamento, l’utente della società Partner nella sezione dedicata alla Registrazione dell’utente dovrà inserire nel campo “Organizzazione di appartenenza” il Codice fiscale o codice IPA relativo all’Organizzazione Partner di cui è il Rappresentante legale o dipendente.
+Nella fase successiva di Richiesta Associazione Organizzazione, inserirà le anagrafiche relative all’effettiva Organizzazione erogatrice tecnica di servizi cloud o data center per la quale l’utente è delegato ad operare sul Portale Cloud.
+RAP-3) Non posso disporre di credenziali SPID, CIE o eIDAS; (ad esempio, non sono cittadino italiano o europeo) e non riesco ad accedere al Portale Servizi. Come posso procedere per registrarmi per poter operare sul Portale Cloud ACN?
+Qualora l’utente non possa disporre di credenziali SPID, CIE o eIDAS, deve essere fatta richiesta di credenziali per l’accesso al Portale Servizi di ACN.
+Per ottenere tali credenziali personali, è necessario collegarsi alla pagina di accesso al
+Portale Servizi
+, selezionare il link
+Richiedi credenziali
+e avviare la procedura di identificazione dell’utente.
+A tale fine, occorre inserire un indirizzo e-mail. Il sistema invia un messaggio di posta elettronica all’indirizzo e-mail inserito con le indicazioni necessarie per completare le fasi successive della procedura. L’e-mail contiene un collegamento alla pagina dedicata alla procedura di identificazione. Per motivi di sicurezza, il collegamento è valido per un periodo di tempo limitato; trascorso tale termine sarà necessario ripetere la procedura di richiesta tramite la funzionalità
+Richiedi credenziali
+.
+Selezionando il link contenuto nel messaggio di posta elettronica ricevuto, si avvia la procedura di identificazione dell’utente.  Per completarla correttamente è necessario
+disporre di un dispositivo mobile dotato di fotocamera
+e di un
+documento di identità
+in corso di validità.
+Una volta ottenute le credenziali, seguendo la procedura guidata tramite link contenuto in una mail con mittente no-reply@acn.gov.it e destinatario l’indirizzo mail censito nel modulo di richiesta, l’utente deve configurare la propria password e abilitare il 2FA.
+RAP-4) Ho ricevuto le credenziali per l’accesso al Portale Servizi di ACN. Quali passi devo seguire per effettuare il primo accesso al Portale Servizi?
+Qualora l’utente abbia ottenuto le credenziali per l’accesso al Portale Servizi di ACN (portale.acn.gov.it), l’utente deve:
+accedere alla pagina https://portale.acn.gov.it/login e cliccare su “Accedi con credenziali” nella sezione “Accesso con credenziali”;
+nella pagina di autenticazione cliccare su “Hai dimenticato la password”;
+inserire nel campo “Username” la mail comunicata ed il Codice di sicurezza mostrato nel controllo CAPTCHA;
+controllare l’indirizzo di posta elettronica e verificare di aver ricevuto la seguente e-mail per completare la procedura di reset password:
+cliccare sul link contenuto nella mail e procedere al cambio password inserendo la username, la nuova password e la conferma nuova password;
+installare su smartphone un’applicazione per la generazione di TOTP come Google Authenticator, Microsoft Authenticator o simili; cliccare sul seguente link
+indicato
+, nella guida
+ricevuta
+per visualizzare l’Area di configurazione del 2FA. Cliccare su “Aggiungi dispositivo” nella sezione OTP e configurare l’app mobile installata al punto precedente associando il dispositivo che si desidera;
+dopo aver configurato l’OTP, eseguire il log-out dalla pagina di Self Area, tornare nella pagina del Portale dal seguente
+link
+e cliccare nuovamente su “Accedi con credenziali”.
+Inserire la username, la password impostata e cliccare su “Accedi”. Inserire l’OTP, cliccare su “Accedi” e navigare il Portale.
+RAP-5) Nella sezione dedicata alla Richiesta di Associazione all’Organizzazione, la ricerca della società non ha prodotto risultati. Come procedere?
+Laddove l’organizzazione sia italiana e NON sia censita su Registro Imprese
+, l’utente deve trasmettere una PEC avente oggetto
+“Portale dei Servizi - Richiesta di censimento organizzazione – [Denominazione organizzazione]
+” all’indirizzo
+acn@pec.acn.gov.it
+dalla casella PEC ufficiale dell’organizzazione avente quale allegato il “
+Modulo Censimento Società
+”, sottoscritto nelle modalità previste dal rappresentante legale dell’Organizzazione.
+Qualora l’organizzazione per la quale si vuole operare NON sia italiana
+, l’utente deve trasmettere una mail dalla casella mail organizzativa di riferimento della società avente oggetto "
+Portale dei Servizi - Richiesta di censimento organizzazione – [Denominazione organizzazione]”
+all’indirizzo acn@pec.acn.gov.it avente quale allegato il “
+Modulo Censimento Società
+”, compilato e sottoscritto nelle modalità previste dal rappresentante legale dell’Organizzazione.
+RAP-6) Sono un collaboratore/una collaboratrice della società fornitrice di servizi cloud per cui intendo operare sul Portale Cloud ACN. Dove posso trovare un template utile alla formale delega?
+Di seguito si riporta un "
+Template per la delega Portale Cloud"
+.
+Una volta compilato il documento di delega, deve essere sottoscritto con firma elettronica ai sensi di legge o autografa e, in quest’ultimo caso, inviata unitamente a copia fotostatica integrale (entrambe le facciate) sottoscritta, non autenticata, di un documento di identità in corso di validità all’atto della registrazione sulla piattaforma ACN.
+Tale documento deve essere successivamente caricato sul Portale Servizi, seguendo la procedura di Richiesta Associazione organizzazione descritta nella FAQ RAP-1).
+QLF - Qualificazione delle infrastrutture e dei servizi cloud per la PA
+QLF-1) Quali sono i requisiti per richiedere la qualifica di un servizio cloud o dichiarare l’adeguamento di una infrastruttura per i Servizi Cloud?
+I Servizi Cloud o le Infrastrutture per i Servizi Cloud devono essere conformi, prima della sottomissione dell’istanza di qualifica o l’invio della dichiarazione di conformità per l’adeguamento, a quanto previsto dal Decreto Direttoriale n.
+21007/24
+del 27 Giugno 2024. In particolare:
+per i Servizi Cloud, devono essere state implementate
+tutte le misure
+relative alle “
+caratteristiche di qualità, di sicurezza, di performance e scalabilità, interoperabilità e portabilità
+” previste ai sensi dell’allegato 3 e 4 del Regolamento per le infrastrutture digitali e per i servizi cloud per la pubblica amministrazione Decreto Direttoriale ACN n. 21007/24 del 27 giugno 2024, per il livello di qualifica richiesto;
+per le Infrastrutture per i Servizi Cloud devono essere state implementate
+tutte le misure
+relative ai “
+livelli minimi di sicurezza, capacità elaborativa, risparmio energetico e affidabilità
+” previste ai sensi dell’allegato 2 e 4 del Regolamento per le infrastrutture digitali e per i servizi cloud per la pubblica amministrazione Decreto Direttoriale ACN n. 21007/24 del 27 giugno 2024, per il livello di adeguamento richiesto;
+Si evidenzia che è necessario verificare preventivamente anche:
+Il possesso delle certificazioni richieste ai sensi dell’allegato 4 del Regolamento Cloud per il livello richiesto
+;
+il rispetto della cosiddetta “
+catena di qualificazione per i servizi cloud
+” (v. QLF-2 “
+Che cosa è la catena di qualificazione?
+”).
+QLF-2) Che cosa è la catena di qualificazione?
+La catena di qualificazione dei servizi cloud è un requisito previsto per la qualificazione dei servizi cloud e l’adeguamento delle infrastrutture, così come descritto nell’Allegato 4 del Regolamento per le infrastrutture digitali e per i servizi cloud per la pubblica amministrazione Decreto Direttoriale ACN n.
+21007/24 del 27 giugno 2024
+. Prevede che un Servizio Cloud oggetto di qualifica sia erogato attraverso una piattaforma sottostante (ad esempio, per un Servizio Cloud di tipo SaaS sia erogato attraverso un altro Servizio Cloud di tipo PaaS o IaaS oppure un’infrastruttura) che sia stata preventivamente qualificata o adeguata con un livello pari o superiore a quello richiesto per la qualifica. Se il servizio è erogato tramite più tecnologie sottostanti, ad esempio nel caso di un SaaS che si poggia su un PaaS di tipo “Content Management System – CMS”, che a sua volta è erogato tramite macchine virtuali di tipo IaaS, ospitate in un data center (ossia una Infrastruttura dei Servizi Cloud), è necessario accertarsi della qualifica unicamente del servizio PaaS, in quanto elemento più vicino, nella catena di qualificazione, al servizio oggetto di qualifica.
+QLF-3) Qual è la procedura per richiedere la qualifica di un servizio cloud o dichiarare l’adeguamento di una infrastruttura per i Servizi Cloud?
+La procedura per la richiesta di qualifica o per la dichiarazione di adeguamento prevede:
+dopo essersi registrati presso il
+Portale dei Servizi ACN
+ed aver eseguito l’associazione con la società che eroga il servizio cloud, accedere al medesimo Portale Servizi e selezionare dal catalogo dei servizi ACN “Portale Cloud ACN”;
+dal menù in alto a sinistra, selezionare le voci “Richiedi qualifica servizi” o alternativamente “Dichiara Adeguamento infrastruttura”, avviando così la procedura guidata per la sottomissione dell’istanza;
+la procedura prevede l’inserimento di dati e l’attestazione della conformità ai requisiti previsti dal Regolamento Cloud (v. QLF-1 “Quali sono i requisiti per richiedere la qualifica di un servizio cloud o di una infrastruttura per i servizi cloud?”). Qualora non vengano compilati tutti i dati obbligatori richiesti, gli avanzamenti dell’istanza verranno salvati con lo stato di BOZZA o COMPLETATA. In entrambi i casi, sarà così possibile successivamente modificare la scheda per aggiungere o rimuovere informazioni prima del processo di sottomissione finale ad ACN;
+4. seguendo la procedura guidata, il sistema genererà un modello di autodichiarazione precompilato con i dati inseriti precedentemente. Una volta verificata la correttezza dei dati forniti, si può procedere alla conferma e invio dell’istanza, portandola allo stato SOTTOMESSA.
+All’esito, l’Agenzia per la Cybersicurezza Nazionale avvierà l’istruttoria di verifica, come descritto al quesito GEN-2 “
+Dove si trova il Catalogo delle infrastrutture adeguate e dei servizi cloud qualificati?
+”.
+QLF-4) È possibile modificare la scheda tecnica di un Servizio Cloud già qualificato o di una Infrastruttura per i Servizi Cloud già adeguata?
+Sì, qualora si vogliano modificare i contenuti della Scheda tecnica di un servizio/infrastruttura già qualificato, l’utente di un’organizzazione può operare nell’area riservata sul Portale Cloud utilizzando il tasto “Modifica”. Le modifiche richieste saranno soggette ad approvazione ACN (tale operazione può richiedere analisi con tempistiche paragonabili a quelle di qualifica). Si precisa che non è possibile richiedere modifiche alle schede in corso di valutazione da parte dell’Agenzia come, ad esempio, nel caso di rinnovo o aggiornamento scheda in corso.
+QLF-5) È prevista la possibilità di utilizzare il logo ACN in caso di qualifica e adeguamento?
+No, a meno di autorizzazione esplicita, normalmente prevista esclusivamente nell'ambito della concessione del gratuito patrocinio. Tale patrocinio non oneroso rappresenta una forma di adesione ideale, ovvero la massima manifestazione di apprezzamento ad iniziative di alto rilievo e di interesse rispetto alle finalità istituzionali dell’Agenzia. Si precisa che il rilascio di qualifica o adeguamento non abilita in alcun modo all’utilizzo del logo dell’Agenzia per la Cybersicurezza Nazionale per fini promozionali e/o commerciali, pur potendo la Società dichiarare liberamente, senza utilizzo del logo, lo stato di qualifica e la presenza su Catalogo Cloud ACN del servizio.
+QLF-6) Come sapere se un Servizio Cloud è qualificato o una Infrastruttura adeguata e come reperire l’ID-Scheda di un Servizio Cloud o di una Infrastruttura già oggetto di qualifica\adeguamento?
+Chiunque può verificare se un servizio Cloud sia qualificato o un’infrastruttura dei servizi cloud sia adeguata ricercando la relativa Scheda tecnica sul
+Catalogo Cloud ACN
+, consultando per ID Scheda, nome servizio o nome della società fornitrice.
+QLF-7) Come rinnovare un Servizio Cloud o una Infrastruttura in scadenza?
+La qualifica di un Servizio Cloud o l’adeguamento di un’Infrastruttura possono essere rinnovati, prima della naturale scadenza, quando la relativa Scheda risulta essere negli stati “QUALIFICATA/ADEGUATA” oppure “IN SCADENZA”, secondo i seguenti passi operativi:
+accedere al
+Portale dei Servizi dell’Agenzia
+;
+selezionare il Portale Cloud tra il catalogo dei servizi per i quali l’utente è già autorizzato ad operare per conto dell’Organizzazione;
+individuare la Scheda tecnica relativa al servizio/infrastruttura per la quale si desidera avviare il procedimento di rinnovo tra quelle presenti nella sezione “Le mie Schede”;
+aprire i dettagli la scheda in esame nel menù “Sintesi”;
+selezionare la voce “Rinnovo” o “Aggiornamento” e seguire la procedura guidata.
+Secondo quanto disciplinato dal Regolamento Cloud (art. 19 comma 9 del Regolamento per le infrastrutture digitali e per i servizi cloud per la PA n. 21007 del 27 giugno 2024), qualora venga sottoposta richiesta di rinnovo di una Scheda 90 giorni prima della scadenza, ACN potrà autorizzare il fornitore richiedente ad operare in continuità fino alla data di conclusione del procedimento di rinnovo e mantenere la Scheda tecnica relativa visibile sul Catalogo Cloud ACN.
+Se una richiesta di rinnovo o di aggiornamento è oggetto di provvedimento di accoglimento la scheda relativa sostituirà la precedente, aggiornandone i contenuti e la scadenza. In caso contrario, rimarrà esclusivamente la scheda originale, senza operare l’aggiornamento di stato della qualifica, con l’esito e la richiesta di rinnovo in ogni caso visibili nello storico presente nell’area autenticata cui accede il fornitore.
+Un servizio qualificato o un’infrastruttura adeguata che dovesse superare, senza essere rinnovato, i termini di scadenza, passa automaticamente nello stato “SCADUTA” e non può esser rinnovato secondo il processo descritto. È necessario in questo caso presentare una nuova istanza di qualifica o adeguamento per il medesimo servizio.
+Il termine “Rinnova” è impiegato per esplicitare il rinnovamento della validità della qualifica per un servizio Cloud, mentre “Aggiorna” indica il rinnovo della validità dell’adeguamento per un’infrastruttura seguendo il procedimento amministrativo in riferimento all’art. 14 del Regolamento Cloud.
+QLF-8) Come promuovere ad un livello di qualifica o adeguamento superiore un Servizio Cloud o di una Infrastruttura per i Servizi Cloud già oggetto di qualifica o adeguamento?
+La presentazione di un’istanza di promozione di qualificazione/adeguamento per una scheda in corso di validità (QUALIFICATA o IN SCADENZA) può essere effettuata svolgendo i seguenti passi:
+accedere al
+Portale dei Servizi dell’Agenzia
+;
+selezionare il Portale Cloud tra il catalogo dei servizi per i quali l’utente è già autorizzato ad operare per conto dell’Organizzazione:
+individuare la Scheda tecnica relativa al servizio/infrastruttura per la quale si desidera avviare il procedimento di rinnovo tra quelle presenti nella sezione “Le mie Schede”;
+aprire i dettagli la scheda in esame nel menù “Sintesi”;
+selezionare la voce “Promuovi” e seguire la procedura guidata, rispondendo ai requisiti tecnici opportuni legati al nuovo livello di Qualifica/Adeguamento richiesto.
+QLF-9) Quanto tempo richiede la pubblicazione di un Servizio Cloud o di una Infrastruttura dei Servizi Cloud sul Catalogo Cloud ACN?
+Nel caso di richiesta di qualifica di servizi cloud, entro 15 giorni dal termine della verifica di conformità dell’istanza, l’Agenzia per la Cybersicurezza Nazionale ne comunica l’esito al fornitore richiedente e, contestualmente, nel caso di rilascio della qualificazione, pubblica la scheda del servizio nel Catalogo cloud ACN, disponibile alla
+pagina
+. In ogni caso, ove esplicitamente riportato nel relativo provvedimento amministrativo finale inviato all’istante, è possibile mostrare lo stesso a terzi come evidenza di avvenuta qualifica del servizio, nelle more dell’effettiva pubblicazione. Nel caso, invece, di richiesta di adeguamento di infrastrutture dei servizi cloud, la pubblicazione avviene entro 30 giorni dalla ricezione della relativa relazione di conformità, fatte salve richieste integrative da parte dell’Agenzia.
+QLF-10) È possibile sottomettere una richiesta di qualifica o adeguamento via PEC?
+No, la presentazione di un’istanza di qualifica di un Servizio Cloud o di adeguamento di un’Infrastruttura Cloud possono solo essere presentate esclusivamente tramite il
+Portale Servizi ACN
+CAT - Utilizzo del portale Cloud ACN
+CAT-1) Rappresento una società privata fornitore di servizi cloud. Come faccio ad accedere all’area riservata del Portale Cloud ACN?
+Per accedere all’area riservata relativa al Servizio Cloud ACN, il fornitore deve
+registrare un utente di riferimento (Rappresentante o delegato) e associarlo all’organizzazione, secondo quanto indicato in RAP-1 – “Come si effettua la registrazione di un utente sul Portale Cloud ACN per operare per conto di un fornitore di servizi cloud?”);
+una volta registrato e ottenuta l’Associazione con l’Organizzazione, l’utente accede al
+Portale dei Servizi dell’Agenzia
+;
+seleziona il Portale Cloud tra il catalogo dei servizi per i quali l’utente è già autorizzato ad operare per conto dell’Organizzazione.
+CAT-2) Rappresento una Pubblica Amministrazione, una società in house o una società a controllo pubblico che eroga il servizio su espressa previsione normativa. Come faccio a dichiarare l’adeguamento di una infrastruttura digitale e\o dei servizi cloud eventualmente erogati a favore di PA terze?
+L’amministrazione deve presentare una relazione di conformità relativa all’adozione dei previsti requisiti, secondo modalità esclusivamente telematiche. Al fine di poter sottoporre tale relazione, l'Amministrazione deve:
+censire la propria amministrazione presso i sistemi dell'Agenzia, accedendo tramite un delegato, con la relativa utenza SPID, CIE o eIDAS, al Portale Servizi dell'Agenzia (
+https://portale.acn.gov.it/login
+) e compilando i moduli informativi richiesti dalla procedura guidata;
+durante il censimento, confermare di possedere la delega per operare nel "Portale Cloud ACN" per conto dell'organizzazione;
+all’esito della sopra richiamata richiesta di censimento del punto di contatto e contestuale associazione dell'organizzazione, quest'ultima riceverà dall’indirizzo no-reply@pec.acn.gov.it una PEC al domicilio digitale indicato per l'approvazione della richiesta;
+successivamente all'avvenuta approvazione, il punto di contatto si potrà ricollegare al Portale dei Servizi dell'Agenzia per procedere con l'invio della dichiarazione, selezionando, dalla home page del "Portale Servizi" dell'Agenzia, il servizio "Portale Cloud ACN", dove sarà guidato nel processo di invio dell’istanza di adeguamento della propria infrastruttura digitale e\o servizio cloud.
+Si evidenzia che la sopra richiamata registrazione è necessaria anche per ottemperare al requisito MON-01 del Regolamento, relativo all’obbligo di conferimento semestrale della lista delle altre Amministrazioni che fanno uso delle proprie piattaforme cloud.
+Qualora il medesimo ente sia già censito sul Portale Cloud ACN quale CSP, trasmettere una mail a
+cloud@pec.acn.gov.it
+al fine di ottenere dedicato supporto.
+CAT-3) Chi contattare in caso di malfunzionamenti tecnici del Portale Cloud ACN?
+Per supporto tecnico relativamente alla registrazione dell’utenza o all’associazione alla propria organizzazione nell’ambito del “Portale Servizi ACN”, è possibile utilizzare l’apposito “service desk” presente nell’applicazione ovvero, in caso di impossibilità, la casella di posta info@acn.gov.it.
+Qualora il problema sia invece relativo alla qualifica o all’adeguamento cloud, è possibile fare riferimento, nelle more dell’attivazione del relativo service desk, alla casella di posta
+cloud@pec.acn.gov.it
+.
+In entrambi i casi, si prega di fornire le seguenti informazioni:
+data e ora nel quale l’errore si è manifestato;
+descrizione del problema, specificando se si verifica in maniera sporadica o costante;
+conferma che si è provato da più dispositivi con il medesimo risultato, specificando il tipo di dispositivi;
+se la connessione proviene da uno stato estero;
+un contatto telefonico diretto per esser ricontattati.
+A breve sarà disponibile un servizio di informazioni e segnalazioni di malfunzionamenti accessibile direttamente dal Portale Servizi ACN, dall’area autenticata.
+RQT – Compilazione requisiti tecnici nel Portale Cloud di ACN
+RQT-1) Come è conveniente operare nella compilazione delle risposte ai Requisiti tecnici (il terzo Step di “Richiesta qualifica servizio” o “Dichiara adeguamento infrastruttura”)?
+I requisiti tecnici richiesti sono suddivisi per categorie omogenee, secondo quanto previsto nel Regolamento Cloud ACN. Si raccomanda di salvare e validare le risposte inserite per ciascuna categoria prima di procedere con la compilazione dei restanti quesiti premendo il bottone dedicato “Salva e valida i requisiti”. In questo modo, anche in caso di scadenza della sessione di autenticazione, i dati già inseriti saranno comunque recuperati e sarà possibile continuare in un secondo momento.
+RQT-2) Perché i contributi relativi ai requisiti tecnici sono stati considerati “validi per la sottomissione”, ma necessitano una valutazione lato ACN per decretarne la conformità?
+Per la qualifica di un Servizio cloud o per l’adeguamento di un’Infrastruttura è necessario specificare le modalità di implementazione dei requisiti di qualifica (stadio “Requisiti Tecnici”). Dopo aver salvato e validato tramite le funzionalità del portale tali contributi inseriti per ciascuna categoria, in corrispondenza di ciascun requisito viene associato uno dei 3 possibili esiti:
+RISPOSTE CONFORMI: la risposta indicata è preliminarmente conforme alle attese definite dal Regolamento Cloud per la PA e da ACN;
+RISPOSTE VALIDE per la SOTTOMISSIONE: l’istanza può essere inoltrata in quanto completa ma per taluni requisiti, in virtù dei contenuti specificati, sono necessari approfondimenti da parte di ACN in merito alla conformità;
+RISPOSTE ASSENTI E/O NON CONFORMI CHE PRECLUDONO LA SOTTOMISSIONE DELL’ISTANZA: nel caso di quesito obbligatorio, non è stata indicata alcuna risposta oppure la risposta indicata non è giudicata conforme al rispetto del Regolamento Cloud per la PA e, pertanto, il Portale non consente al fornitore di sottomettere la richiesta.
+RQT-3) Dove posso trovare la lista dei quesiti, a cui è necessario rispondere tramite il Portale Cloud, per avanzare una richiesta di qualifica o dichiarazione di adeguamento?
+Nella sezione “
+Documentazione utile
+” è possibile scaricare in formato Excel la lista dei quesiti, filtrabile per livello di qualificazione e tipologia di Servizio Cloud o di infrastruttura. Tali file riportati sono da intendersi quale contributo di cortesia, dovendo fare riferimento al Regolamento ACN n. 21007/2024 per il novero ufficiale dei requisiti per la qualifica e l’adeguamento.
+RQT-4) Perché per alcuni quesiti è possibile indicare una motivazione testuale in aggiunta alla propria risposta (es: “No”) e in altri non è possibile, precludendo, in caso di risposta “non conforme”, la sottomissione dell’istanza?
+I quesiti relativi al Regolamento ACN n. 21007/2024 sono stati configurati appositamente affinché, per talune casistiche selezionate, sia possibile fornire gli ulteriori elementi a supporto oggetto di valutazione da parte dell’Agenzia. Negli altri casi, il quesito è formulato in maniera tale da individuare anticipatamente le risposte non conformi, non permettendo al fornitore l’invio di istanze non conformi alla norma.
+RQT-5) Cosa si intende per il tipo di infrastruttura “Infrastruttura di housing”?
+Con la tipologia di “Infrastruttura di housing” si intendono le componenti di cui possono avvalersi anche le Infrastrutture Digitali per l’erogazione dei propri servizi. Nello specifico, un’Infrastruttura di housing può offrire servizi di co-location o assimilabili (ad esempio connettività, controllo accessi fisici, sicurezza del perimetro fisico del Data Center).
+A partire dal 1° febbraio 2025 è possibile utilizzare esclusivamente fornitori infrastrutture di housing
+(oppure di infrastrutture per i servizi cloud complete) oggetto di
+adeguamento in corso di validità
+. Per l’adeguamento di un’infrastruttura digitale, l’istante deve indicare l’ID Scheda della relativa infrastruttura di housing, come desumibile dal Catalogo Cloud oppure comunicato dal relativo fornitore, in fase di compilazione dell’istanza di adeguamento. Inoltre, potrà indicare i requisiti del Regolamento che, per suddivisione di competenze, demanda a tale fornitore (ad esempio i requisiti di sicurezza fisica S.DC e risparmio energetico RE.GE).
+RQT-6) Come deve essere indicata la Catena di Qualificazione nelle istanze di qualifica dei servizi Cloud tramite il Portale Cloud?
+Nello step “Informazioni iniziali” della procedura guidata del Portale Cloud ACN per la richiesta di qualifica dei servizi, nella sezione “Servizi Cloud e/o infrastrutture sottostanti”, è necessario indicare esclusivamente il servizio o l’infrastruttura sottostante più prossima per la messa in esercizio (deployment) del servizio per il quale si sta facendo richiesta di qualifica (piattaforma di esecuzione del payload applicativo). Ad esempio, nel caso in cui venga utilizzato, per l’esecuzione del payload applicativo del servizio cloud, una piattaforma sottostante di terze parti erogata in modalità IaaS, che a sua volta è erogata tramite un’infrastruttura dei servizi cloud, è necessario indicare esclusivamente l’ID scheda del citato servizio IaaS, non anche quella dei livelli sottostanti. Qualora vi sia più di una piattaforma “sottostante” impiegata congiuntamente (secondo il paradigma
+multi-cloud – quindi non quale alternativa
+), allora è consentito indicare più di una piattaforma, individuando una delle proprie schede servizio/infrastruttura in corso di validità (1° campo) oppure di altri fornitori (2° campo).
+RQT-7) Sono una Società che gestisce Infrastrutture di Housing alla Pubblica Amministrazione oppure tra i nostri clienti vi sono fornitori di Servizi Cloud o di infrastrutture per la Pubblicazione Amministrazione. Come posso adeguare la mia infrastruttura ai sensi della normativa vigente per consentire ai miei clienti di indicarla quale piattaforma sottostante nell’istanza di adeguamento della loro infrastruttura?
+Dal 1° febbraio 2025, secondo le disposizioni di cui al Regolamento ACN n. 21007/2024, Articolo 13 comma 6, una società che intende adeguare un proprio data center (infrastruttura dei servizi cloud) che fa uso di infrastrutture di terze parti (es. secondo modelli di co-location o housing) per l’erogazione, deve obbligatoriamente indicare l’ID Scheda di tale piattaforma sottostante. In tal senso, è quindi necessario che le società che offrono servizi di housing (ad esempio, connettività, controllo accessi fisici, sicurezza del perimetro fisico del Data Center) ad altre infrastrutture effettuino l’adeguamento della propria infrastruttura di Housing (oppure direttamente dell’intera piattaforma, quale “infrastruttura per i servizi cloud”).
+Di seguito i passi da seguire:
+registrare un proprio Rappresentante o delegato secondo quanto indicato in RAP-1;
+una volta registrato e ottenuta l’Associazione con l’Organizzazione, l’utente accede al
+Portale dei Servizi dell’Agenzia
+;
+seleziona il Portale Cloud tra il catalogo dei servizi per i quali l’utente è già autorizzato ad operare per conto dell’Organizzazione;
+cliccare dal menu in alto a sinistra la funzionalità “Dichiara adeguamento infrastruttura”;
+nel primo Step “Informazioni iniziali”, alla domanda “Seleziona il tipo di infrastruttura per il quale vuoi richiedere l'adeguamento” scegliere l’opzione “Infrastruttura di housing”;
+proseguire con i passi successivi, guidati dal Portale.
+Si coglie l’occasione per rappresentare la necessità di fornire risposte esclusivamente per quei requisiti normativi che sono ritenuti applicabili per l’erogazione dei servizi infrastrutturali offerti ai clienti. Per esempio, nel caso in cui l’organizzazione offra esclusivamente servizi di co-location fisica, senza fornire ai clienti accesso a sistemi logici di gestione o monitoraggio, o senza che l’organizzazione possa accedere direttamente all’infrastruttura logica dei clienti, è consigliato non rispondere ai requisiti relativi all’aggiornamento e alla manutenzione del software, al monitoraggio degli eventi di rete o alla segmentazione e segregazione tra domini di autenticazione, in quanto rientrerebbero nella responsabilità esclusiva del fornitore dell’infrastruttura logica.
+CUSI - Censimento utilizzo di servizi Cloud e infrastrutture
+CUSI-1) Come comunico ad ACN la lista delle amministrazioni che fanno uso dei miei servizi cloud e delle mie infrastrutture (conferimento clienti)?
+In virtù delle disposizioni di cui al Regolamento ACN n. 21007/2024, Allegato 4, requisito “MON-01”, a partire dal 1° febbraio 2025, è attiva la funzionalità del Portale Cloud che consente di ottemperare al previsto obbligo di comunicazione della lista delle amministrazioni che fanno uso delle proprie piattaforme. Tale funzionalità prevede che il fornitore indichi, per ciascun servizio o piattaforma qualificato\adeguata, la lista delle Pubbliche Amministrazioni (PA) clienti alla data dell’invio. Le PA devono essere selezionate tra quelle presenti nell’elenco fornito dall’Agenzia.
+In tal senso, vengono garantite finestre semestrali (febbraio-luglio, agosto-gennaio) per l'inserimento della prevista comunicazione, che deve avvenire esclusivamente con le previste modalità telematiche.
+Tale comunicazione deve essere aggiornata ogni sei mesi, sempre mediante medesima procedura guidata.
+CUSI-2) Entro quando è necessario comunicare la lista delle amministrazioni che fanno uso dei miei servizi cloud e\o mie infrastrutture (conferimento clienti)?
+Entro sei mesi dalla qualifica del servizio e, successivamente, ogni sei mesi. A tal fine, il Portale Cloud implementa una logica “a finestre” (febbraio-luglio, agosto-gennaio) al fine di guida l’inserimento nei tempi corretti.
+CUSI-3) Quali attività devo svolgere tramite il Portale Cloud per comunicare la lista delle amministrazioni che fanno uso dei miei servizi cloud e\o mie infrastrutture (conferimento clienti)?
+Di seguito si elencano i passi da condurre sul Portale Cloud per trasmettere la lista delle amministrazioni::
+Accedere al
+Portale dei Servizi dell’Agenzia
+e quindi al Servizio Qualificazione e Adeguamento Cloud;
+nella landing page, espandere il menù relativo all’utente, cliccando nell’area dove viene mostrato il nome utente, selezionare la voce "Dati fornitore" e, nella nuova pagina, premere sul pulsante "Comunicazione clienti associati";
+3) seguire la procedura guidata attraverso il Portale Cloud.
+Nota: per un periodo transitorio, (solo) le utenze già oggetto di registrazione prima di marzo 2026 potranno accedere con le previgenti modalità, tramite il precedente
+link di accesso
+.
+CUSI-4) Se non dispongo ancora di schede relative a servizi qualificati o infrastrutture adeguate, sono tenuto a operare il conferimento clienti, ai sensi del requisito MON-01?
+No, qualora la Società non disponga di servizi qualificati o infrastrutture adeguate non è tenuta a produrre alcuna comunicazione. In tal senso il fornitore non potrà, in ogni caso, accedere alla relativa funzionalità sul Portale Cloud.
+CUSI-5) Se dispongo di schede relative a servizi qualificati o infrastrutture adeguate ma per il momento non sono usati da Pubbliche Amministrazioni, sono tenuto a operare il conferimento clienti, ai sensi del requisito MON-01?
+Sì, deve essere trasmessa tramite il Portale Cloud un’autodichiarazione mediante la quale si DICHIARA che alla data di dichiarazione non vi sono Amministrazioni che fanno uso di propri servizi cloud o infrastrutture qualificate\adeguate.
+l’utente accede al
+Portale dei Servizi
+dell’Agenzia ;
+nella homepage, l’utente clicca il link nel riquadro intitolato “Comunicazione clienti associati” situato sotto il menu “Portale Fornitori”;
+alla domanda “Ci sono PA che fanno attualmente uso dei vostri servizi o infrastrutture qualificate\adeguate?”, selezionare l’opzione “No” e seguire la procedura guidata attraverso il Portale Cloud.
+Nota: per un periodo transitorio, (solo) le utenze già oggetto di registrazione prima di marzo 2026 potranno accedere con le previgenti modalità, tramite il precedente
+link di accesso
+.
+CUSI-6) Cosa succede se, nell’ambito della lista delle amministrazioni da compilare proposta dall’Agenzia, non è presente una PA cliente?
+Qualora il fornitore ritenga che una PA cliente non sia in lista, si precisa che è in ogni caso sufficiente, per il pieno adempimento al requisito MON-01, presentare la lista compilata così come fornita dall’Agenzia, indicando le PA clienti tra quelle presenti nella lista, senza necessità di ulteriori seguiti in merito.
+CUSI-7) Cosa succede se, nell’ambito della lista delle amministrazioni da compilare proposta dall’Agenzia, non trovo un mio servizio o piattaforma utilizzata da una PA cliente
+Si ricorda che il fornitore deve indicare la lista delle rispettive PA Clienti per ciascun servizio o infrastruttura che, al momento dell’invio, presenti qualifica\adeguamento in corso di validità (non saranno pertanto richiesti contributi in relazione ad eventuali servizi\infrastrutture la cui qualifica risultasse scaduta, anche se in fase di rinnovo\aggiornamento). Anche in questo caso si precisa che è sufficiente, per il pieno adempimento al requisito MON-01, presentare la lista compilata così come fornita dall’Agenzia, senza necessità di ulteriori seguiti in merito.
+Informazioni su
+Agenzia per la
+cybersicurezza nazionale
+Contatti
+info@acn.gov.it
+Denunce, segnalazioni o esposti devono essere inviati alle competenti Forze di Polizia e/o Autorità amministrative e
+non all’indirizzo e-mail dell’Agenzia
+.
+Per interviste, inviti ad eventi o manifestazioni
+comunicazione@acn.gov.it
+Link utili
+Centro di Valutazione e Certificazione Nazionale
+: apre una nuova finestra
+Linee guida ACN
+Referente per la cybersicurezza
+Patrocinio
+Lavora con noi
+Domande frequenti
+Trasparenza
+Amministrazione trasparente
+Atti di notifica
+Piattaforma Whistleblowing
+: apre una nuova finestra
+Seguici su
+Agenzia
+linkedin: apre una nuova finestra
+youtube: apre una nuova finestra
+CSIRT Italia
+Twitter: apre una nuova finestra
+Telegram: apre una nuova finestra
+RSS: apre una nuova finestra
+Altre informazioni
+Note legali
+Privacy policy
+Dichiarazione di accessibilità
+: apre una nuova finestra
+Social media policy
+Nascosta

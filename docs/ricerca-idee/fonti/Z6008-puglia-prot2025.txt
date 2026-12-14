@@ -1,0 +1,144 @@
+URL: https://sist.sanita.puglia.it/documents/76427961/380335981/Copia+con+segnatura+Prot.N.0440633-2025.pdf/791e3e4b-2323-4f1b-b22d-43fa3ab80558
+Scaricata: 2026-12-14 14:26 UTC
+HTTP: 200 application/pdf 
+---
+                                                                                                                                                                 DIPARTIMENTO PROMOZIONE DELLA SALUTE E DEL BENESSERE ANIMALE
+                                                                                                                                                                 SEZIONE RISORSE STRUMENTALI E TECNOLOGICHE SANITARIE
+                                                                                                                                                                 SERVIZIO SISTEMI INFORMATIVI E TECNOLOGIE
+
+                                                                                                                                                                                                    Direttore Generale
+                                                                                                                                                                                                    Direttore Sanitario delle ASL
+                                                                                                                                                                                                    e, per il Loro tramite
+                                                                                                                                                                                                      Direttore Generale delle strutture sanitarie private
+                                                                                                                                                                                                      Direttore Sanitario delle strutture sanitarie private
+
+                                                                                                                                                                                                    e, per il Loro tramite
+                                                                                                                                                                                                          Referenti dei Sistemi Informativi delle strutture
+                                                                                                                                                                                                          private in indirizzo
+                                                                                                                                                                                                          Referenti Aziendali Ufficio Convenzioni
+                                                                                                                                                                                                          Responsabile aziendale FSE
+                                                                                                                                                                                                          Responsabile Sistemi Informativi Aziendali
+                                                                                                                                                                                                          Referenti Aziendali Ufficio Convenzioni
+                                                                                                                                                                                                    e, p.c.
+                                                                                                                                                                                                    Dirigenti di Sezione e di Servizio della Sezione
+                                                                                                                                                                                                    Promozione della Salute e del Benessere (PSB)
+                                                               Firmatario: Paola Barracano, Concetta Ladalardo, Vito Montanaro
+U
+
+
+
+
+                                                                                                                                                                                                    RUP e DEC del Sistema Informativo di
+                       COPIA CONFORME ALL'ORIGINALE DIGITALE
+
+
+
+
+                                                                                                                                                                                                          Edotto
+                 Protocollo N.0440633/2025 del 04/08/2025
+
+
+
+
+                                                                                                                                                                                                          Cartella Clinica Elettronica
+                                                                                                                                                                                                          Emergenza-Urgenza 118
+                                                                                                                                                                                                          SirdImm
+                                                                                                                                                                                                          SIrAP
+                                                                                                                                                                                                    Direttore Divisione IT InnovaPuglia
+                                                                                                                                                                                                      e, per il Suo tramite
+                                                               AOO_RP - Class: 15.14
+
+
+
+
+                                                                                                                                                                                                      Responsabile Sezione Sanità Digitale
+REGIONE PUGLIA
+
+
+
+
+                                                                                                                                                                                                          Responsabili dei seguenti uffici:
+                                                                                                                                                                                                               Fascicolo Sanitario Elettronico
+                                                                                                                                                                                                               Diagnostica
+                                                                                                                                                                                                               Assistenza territoriale
+                                                                                                                                                                                                               Assistenza ospedaliera
+                                                                                                                                                                                                               Prevenzione
+
+                                                                                                                                                                                                    aiop_rp@pec.it
+                                                                                                                                                                                                    segreteria@pec.arsota.it
+                                                                                                                                                                                                    confindustriapuglia@confindustriapuglia.it
+                                                                                                                                                                                                    ARIS: protocollo.miulli@legalmail.it
+                                                                                                                                                                                                    anisappuglia@libero.it
+
+
+                                                                                                                                 Oggetto: PNRR M6 C2 Investimento 1.3.1. Rafforzamento della infrastruttura tecnologica del Fascicolo
+                                                                                                                                         Sanitario Elettronico e degli strumenti per la raccolta, l’elaborazione, l’analisi dei dati e la simulazione
+                                                                                                                                         – FSE 2.0 – Disponibilità del repository documentale clinico regionale ad uso delle strutture sanitarie
+                                                                                                                                         private
+
+                                                                                                                                 Ad integrazione delle precedenti comunicazioni dello scrivente Servizio, si comunica che la Regione Puglia, come
+                                                                                                                                 indicato al par. 2.1 “Modello regionale distribuito” dell’allegato C del DM FSE 2.0 del 07 settembre 2023,
+                                                                                                                                 fornisce per le strutture private un repository regionale per l’archiviazione dei documenti prodotti, al fine di
+                                                                                                                                 adempiere agli obblighi previsti dalla normativa vigente in materia di Fascicolo Sanitario Elettronico 2.0.
+
+
+                                                                                                                                 via Gentile, 52 70126 Bari - PEC: ufficiosifi.regione.puglia@pec.rupar.puglia.it
+                                                                                                                                 tel. 080.540 -3131 email: c.ladalardo@regione.puglia.it
+                                DIPARTIMENTO PROMOZIONE DELLA SALUTE E DEL BENESSERE ANIMALE
+                                SEZIONE RISORSE STRUMENTALI E TECNOLOGICHE SANITARIE
+                                SERVIZIO SISTEMI INFORMATIVI E TECNOLOGIE
+
+Si precisa che, nel caso in cui la struttura privata ricorra all’utilizzo del repository regionale, la Regione è titolare
+dei trattamenti relativi ai documenti sanitari conservati nel repository, ivi compresa l’adozione delle misure di
+sicurezza, fermo restando che alla stessa non è consentita la consultazione dei dati ivi contenuti, tranne che per
+le pertinenti finalità e nelle modalità previste dal suddetto decreto. In tal caso, l’integrazione per i servizi di
+pubblicazione verso il middleware regionale sarà assicurata dal repository regionale, senza ulteriori oneri in
+carico alle strutture private.
+
+I soggetti alimentanti che si avvalgono in sussidiarietà del repository di responsabilità regionale sono
+responsabili della mancata, intempestiva o inesatta alimentazione del repository e del registry, nonché di fornire
+riscontro agli interessati cui i documenti si riferiscono, nei termini di cui all’articolo 12 del Regolamento UE
+2016/679.
+
+Si precisa che, nel caso in cui una struttura privata decida di avvalersi dell’utilizzo del repository in sussidiarietà
+messo a disposizione della Regione Puglia e sotto la gestione di InnovaPuglia S.p.A., l’avvio dei conferimenti in
+produzione sarà subordinato alla sottoscrizione dell’atto di nomina da parte della singola struttura verso
+InnovaPuglia S.p.A. quale Responsabile al Trattamento ai sensi dell’art. 28 GDPR.
+
+Le modalità di integrazione al repository e le relative specifiche tecniche sono riportate nel documento
+“Modalità operative di integrazione con il FSE 2.0”, indirizzato alle software house degli applicativi in uso presso
+le strutture sanitarie private. (la documentazione è disponibile al link https://www.sanita.puglia.it/web/sistema-
+informativo-sanitario-territoriale/documenti-integrazione-sist-e-fse.)
+
+Si evidenzia che, nel caso in cui la struttura privata scelga di dotarsi di un repository documentale clinico di
+propria responsabilità, l’adozione delle misure di sicurezza previste Art. 25. e dall’Allegato B del DM del 07
+settembre 2023, sono in carico alla medesima struttura. In tal caso, la struttura sanitaria privata dovrà farsi
+carico delle ulteriori attività di integrazione verso il middleware regionale per i servizi di pubblicazione.
+
+Pertanto, ciascuna struttura privata dovrà comunicare entro il 15/09/2025 la propria scelta architetturale,
+compilando        il   modulo     in    allegato      alla    presente      ed    inviando      all’indirizzo    PEC:
+ufficiosifi.regione.puglia@pec.rupar.puglia.it ed in copia l’indirizzo mail fse@sanita.puglia.it. Si specifica che la
+compilazione di tale modulo è propedeutica all’avvio delle attività di integrazione in ambiente di produzione
+da parte del fornitore. Successivamente all’invio del suddetto modulo saranno fornite le indicazioni e la
+modulistica relative agli adempimenti in materia di privacy.
+
+In caso di necessità di chiarimenti tecnici relativi alle modalità di integrazione è possibile inviare opportuna
+richiesta di supporto tramite PEO a fse@sanita.puglia.it.
+
+La Responsabile EQ
+Paola Barracano
+
+
+La Dirigente della Sezione Risorse Strumentali e Tecnologiche Sanitarie
+Concetta Ladalardo
+
+Nota FSE 2.0 - Integrazione con repository regionale
+Il Direttore del Dipartimento Promozione della Salute e del Benessere Animale
+Vito Montanaro
+
+
+
+
+via Gentile, 52 70126 Bari - PEC: ufficiosifi.regione.puglia@pec.rupar.puglia.it
+tel. 080.540 -3131 email: c.ladalardo@regione.puglia.it
+

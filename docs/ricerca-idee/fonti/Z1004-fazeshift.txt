@@ -1,0 +1,356 @@
+URL: https://news.crunchbase.com/fintech/fazeshift-accounts-receivable-ai-finance-ops-startup-funding/
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Exclusive: Fazeshift Scores $17M As Investors Bet On AI-Powered Finance Ops, Starting With Accounts Receivable
+About Crunchbase
+Solutions
+Find Investors
+Find Investments
+Find Prospects
+Market Research
+Build Your Product
+Popular Links
+Featured Searches and Lists
+The Crunchbase Difference
+Knowledge Center
+Create a Crunchbase Profile
+Company
+Careers
+Partners
+Blog
+Contact Us
+Go To Crunchbase.com
+Try Pro Free
+Try Crunchbase API
+Unicorn Board
+Emerging Unicorn Board
+Tech Layoffs Tracker
+Megadeals Board
+Web3 Tracker
+Billion-Dollar Exits Tracker
+VC Funding Reports
+2026
+Q3 2026
+Q3 2026 Global
+Q3 2026 North America
+Q3 2026 Europe
+Q3 2026 Asia
+Q3 2026 Latin America
+Q2 2026
+Q2 2026 Global
+Q2 2026 North America
+Q2 2026 Europe
+Q2 2026 Asia
+Q2 2026 Latin America
+Q1 2026
+Q1 2026 Global
+Q1 2026 North America
+Q1 2026 Latin America
+Q1 2026 Asia
+Q1 2026 Europe
+2025
+Q4 2025
+Q4 2025 Global
+Q4 2025 North America
+Q4 2025 Latin America
+Q4 2025 Asia
+Q4 2025 Europe
+Q3 2025
+Q3 2025 Global
+Q3 2025 North America
+Q3 2025 Europe
+Q3 2025 Asia
+Q3 2025 Latin America
+Q1 2025
+Q1 2025 Global
+Q1 2025 North America
+Q1 2025 Asia
+Q1 2025 Latin America
+Q1 2025 Europe
+Q2 2025
+Q2 2025 Global
+Q2 2025 North America
+Q2 2025 Europe
+Q2 2025 Asia
+Q2 2025 Latin America
+2024
+Q4 2024
+Q4 2024 Global
+Q4 2024 North America
+Q4 2024 Asia
+Q4 2024 Latin America
+Q4 2024 Europe
+Q3 2024
+Q3 2024 Global
+Q3 2024 North America
+Q3 2024 Asia
+Q3 2024 Europe
+Q3 2024 Latin America
+Q2 2024
+Q2 2024 Global
+Q2 2024 North America
+Q2 2024 Europe
+Q2 2024 Asia
+Q2 2024 Latin America
+Q1 2024
+Q1 2024 Global
+Q1 2024 North America
+Q1 2024 Europe
+Q1 2024 Asia
+Q1 2024 Latin America
+2023
+Q4 2023
+Q4 2023 Global
+Q4 2023 North America
+Q4 2023 Europe
+Q4 2023 Asia
+Q4 2023 Latin America
+Q3 2023
+Q3 2023 Global
+Q3 2023 North America
+Q3 2023 Asia
+Q3 2023 Europe
+Q3 2023 Latin America
+Q2 2023
+Q2 2023 Global
+Q2 2023 North America
+Q2 2023 Asia
+Q2 2023 Latin America
+Q1 2023
+Q1 2023 Global
+Q1 2023 North America
+Q1 2023 Europe
+Q1 2023 Latin America
+Q1 2023 Asia
+2022
+2022 Global
+2022 North America
+2022 Europe
+2022 Latin America
+2022 Asia
+2021
+2021 Global
+2021 North America
+2021 Europe
+2021 Latin America
+2021 Asia
+2020
+2020 Global
+2020 North America
+2020 Europe
+2019
+2018
+2017
+SaaS
+Artificial intelligence
+Cybersecurity
+Cloud computing
+Fintech
+Clean tech
+Health Tech
+IPO news
+Diversity
+Seed funding
+Unicorn Board
+Tech Layoffs Tracker
+Billion-Dollar Exits
+Largest Funding Deals Tracker
+Web3 Tracker
+Venture funding reports
+Q1 2023
+Q1 2023 Global
+Q1 2023 North America
+Q1 2023 Europe
+Q1 2023 Latin America
+Q1 2023 Asia
+2022
+2022 Global
+2022 North America
+2022 Europe
+2022 Latin America
+2022 Asia
+Topics
+SaaS
+Artificial intelligence
+Cloud computing
+Seed funding
+Cybersecurity
+Funding reports
+Diversity
+Go To Crunchbase.com
+About Crunchbase News
+Sign up for the Crunchbase Daily
+Try Crunchbase Pro for free
+Artificial intelligence
+•
+Enterprise
+•
+Fintech
+•
+Fintech & e-commerce
+•
+SaaS
+•
+Startups
+Exclusive: Fazeshift Scores $17M As Investors Bet On AI-Powered Finance Ops, Starting With Accounts Receivable
+Mary Ann Azevedo
+May 7, 2026
+Mary Ann Azevedo
+4
+Shares
+Email
+Facebook
+X
+LinkedIn
+Fazeshift
+, a startup that uses AI agents to automate accounts receivable, has raised $17 million in a Series A round of funding, it tells Crunchbase News exclusively.
+F-Prime Capital
+led the financing, which included participation from
+Gradient Ventures
+(Google’s early-stage AI fund),
+Y Combinator
+,
+Wayfinder Ventures
+,
+Pioneer Fund
+,
+Ritual Capital
+and several angel investors. The raise brings Fazeshift’s total raised to $22 million since its 2023 inception.
+The San Francisco company was founded by a team with an unconventional pedigree:
+Caitlin Leksana
+(CEO), a former
+BCG
+consultant and mechanical engineer and
+Timmy Galvin
+(CTO), an
+MIT
+-trained nuclear submarine officer.
+Fazeshift founders Timmy Galvin (CTO), left, and Caitlin Leksana (CEO). [courtesy photo]
+The two met at
+Harvard Business School
+, but their lightbulb moment came while running a previous startup,
+Carma
+, where they found themselves color-coding spreadsheets to track payments for just 10 customers and realized that the tools they were using failed to solve the basic problem of ensuring money actually hits the bank.
+They realized that while there are more than a million accounts receivable (AR) clerks in the U.S. alone, many of them spend their time bouncing between systems such as
+NetSuite
+, CRMs like
+Salesforce
+, bank portals, and email threads because these systems do not natively talk to each other.
+Unlike accounts payable, which a company can standardize internally, Leksana contends, accounts receivable is a “snowflake” problem that remains one of the least automated functions in finance. Every customer has a unique set of requirements; for instance, a large retailer might demand that an invoice be submitted through a specific proprietary portal with Part A and Part B attached as PDFs.
+Fazeshift claims that it can automate more than 90% of manual AR tasks — from invoicing and collections to payment matching and reconciliation — by operating on top of existing systems and executing workflows across them. It essentially sits on top of a company’s current stack as a “brain.”
+Competitors, according to Leksana, are generally focused on automating tasks, while Fazeshift is working on building what she described as an “intelligent control layer” that helps companies “collect faster, more predictably and with less effort, and that is continuously improving through proprietary payer behavior data.”
+“What sets us apart is our ability to handle complex workflows that other tools fail to solve – especially in industries like wholesale, construction, staffing, and HVAC, where AR processes are highly fragmented and manual,” Leksana told Crunchbase News in an interview.
+An OS for the finance organization
+After launching at the start of the Summer 2024 Y Combinator cohort, Fazeshift has seen its revenue grow 12x in a single year, attracting dozens of enterprise customers, including eight unicorns and its first public company, according to Leksana.
+Customers include
+Sigma Computing
+,
+Snyk
+,
+Meter
+, and
+Clipboard Health
+, as well as one of the largest independent wholesale distributors in the Southeast, the world’s top e-commerce aggregator, and a leader in music publishing, per Leksana.
+Looking ahead, Leksana believes that Fazeshift has the potential to expand beyond accounts receivables. The goal is for Fazeshift to become the primary operating system for the entire finance organization.
+“Our long-term vision is to expand into a broader CFO suite,” she said, “building toward a future of autonomous finance where core operational work is executed by AI and human teams can focus on agent management, strategic work, and governance.”
+Broken workflows for ‘critical functions’
+Rocio Wu
+, partner at F-Prime Capital, said her firm was impressed by Fazeshift’s efforts to meet the needs of companies still running AR mostly on spreadsheets and email.
+“You’d be surprised how many Fortune 500 companies only started adopting software a few years ago and still have dozens, if not hundreds, of AR clerks on staff,” she wrote via email. “That gap between how critical the function is and how broken the workflows remain is exactly the kind of opportunity we look for.”
+Wu also believes the market is at an inflection point where AI is moving from co-pilot to co-worker, and human teams are shifting from doing the work to reviewing and managing AI agents.
+“Fazeshift is bringing us closer to an autonomous future for finance,” she said. The founders had “lived the pain of broken AR workflows firsthand at their last company and set out to build the platform they wished they’d had. When you meet founders like that, you move fast.”
+Fintech startups, particularly those that apply AI to traditionally manual or burdensome processes,
+have benefited from increased investment in recent quarters
+. Global funding to VC-backed financial technology startups totaled $53.8 billion in 2025, per Crunchbase
+data
+. That’s a more than 29% increase from 2024’s total of $41.6 billion raised.
+Related reading:
+Fintech Startups Globally Raise More Money In Far Fewer Deals In Q1 2026
+Related Crunchbase query:
+Global Financial Services Venture Funding In 2026
+Illustration:
+Dom Guzman
+Stay up to date with recent funding rounds, acquisitions, and more with the
+Crunchbase Daily.
+You may also like
+Artificial intelligence
+•
+Business
+•
+Defense tech
+•
+Economy
+•
+Enterprise
+•
+Robotics
+•
+SaaS
+•
+Startups
+•
+Venture
+Crunchbase Predicts: Frontier Labs And The Race For More Efficient AI Will Draw VC Dollars In 2027
+Gené Teare
+December 14, 2026
+0 Shares Email Facebook X LinkedIn Frontier AI labs and startups working on AI infrastructure and physical AI head into 2027 as strong candidates for...
+Featured
+Artificial intelligence
+•
+Crypto
+•
+M&A
+•
+Regional
+•
+Seed funding
+•
+Startups
+•
+Venture
+Q1 Global Startup Funding Posts Strongest Quarter Since Q2 2022 With A Third Going To Massive OpenAI Deal
+April 3, 2025
+7 Min Read
+67.1K
+Followers
+Follow us on Facebook
+33.4K
+Followers
+Follow us on Twitter
+29K
+Followers
+Follow us on LinkedIn
+4.7K
+Followers
+CTA
+Discover and act on private market opportunities with predictive company intelligence.
+GET STARTED
+Editorial Partners: Verizon Media Tech
+About Crunchbase News
+Crunchbase News Data Methodology
+Privacy Policy
+Terms of Service
+Cookie Settings
+Do Not Sell or Share My Personal Info
+CA Privacy Notice
+Company
+Careers
+Partners
+Blog
+Contact Us
+Crunchbase Pro
+Crunchbase Enterprise
+Crunchbase for Applications
+Customer Stories
+Pricing
+Featured Searches And Lists
+Knowledge Center
+Create A Profile
+Sales Intelligence
+Sales Prospecting Guide
+Sales Prospecting Tools
+© 2026 Crunchbase Inc. All Rights Reserved.
+Copy link
+Copy
+Copied
