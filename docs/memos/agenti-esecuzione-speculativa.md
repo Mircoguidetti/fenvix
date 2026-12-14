@@ -148,3 +148,36 @@ U034 agents-best-practices · U035 SpecPTC · U036 genpark · U037 SpeculativeEx
 U039 Auton (marginale) · U040 riassunto LLNL · U041 SpecBuild · U042 Morph · U043 Cursor (ByteByteGo) · U044 Lacuna ·
 U045-U046, U049 Google Patents (bloccato) · U055-U056 FreePatentsOnline (nessuna risposta) · U057-U059 Justia (bloccato; U058 era la domanda di brevetto 20240403603 sui modelli che prevedono le chiamate di dati, non letta) · U049 era US20230367602A1 (esecuzione speculativa di programmi dataflow, non letta) · U047 changelog Codex · U048 DualSpec (Microsoft Research, arXiv 2603.07416) · U050 changelog Claude Code ·
 U051-U052 confronti sandbox · U053 Factory (bloccato) · U054 DeltaBox · U060 pagina ICLR 2026 di Speculative Actions · U061 ToolVisor (Microsoft).
+
+## GSTACK REVIEW REPORT (review, full review con --all-specialists)
+
+Skill: gstack `review` in modalità completa con `--all-specialists` sui file prodotti (memo e fonti U001-U061),
+come chiede CLAUDE.md per le ricerche. Codex non è installato (`CODEX_MODE: not_installed`), quindi la parte "outside
+voice" della skill non è partita; al suo posto, come dice CLAUDE.md, il revisore esterno è un'altra istanza di Claude
+che riceve solo i file e la domanda.
+
+- **Specialisti (10):** security, data-migration, state-machines: nessun rilievo. design: gergo non spiegato (aggiunte
+  le "Parole usate"). performance: Speculate senza la frase "tempo di sessione invariato" (aggiunta). maintainability,
+  testing, api-contract: riga sbagliata per UCSB (44-66% univa due modelli), riga di SPAgent, righe mancanti per tre
+  numeri, brevetti non ricontrollabili dal repo (tutti corretti o scritti). simplification: nessun rilievo bloccante.
+  cross-cutting: mancava Chanl, azienda che vende uno strumento accanto all'idea (aggiunta).
+- **Audit dei casi limite (subagente):** 2 alti, 4 medi, 6 bassi. ALTO 1: il "dubbio grosso" nasceva da un
+  disaccordo che le fonti stesse spiegano (letture veloci = niente guadagno, test e build = guadagno; U026 r.279-280,
+  U029 r.20): corretto, la sezione 3 ora dice che le fonti concordano. ALTO 2: "libero come prodotto" nascondeva che
+  Microsoft, AWS, Salesforce e LinkedIn pubblicano su questo e che OpenAI fa avvio anticipato in Codex: corretto nel
+  verdetto. Medi e bassi (55% era "una di 3 ipotesi" in un gioco; tracce quasi tutte di addestramento; Cursor dedotto
+  dal silenzio di un blog; righe di spex e Inco; date di TomasuLLM; questa sezione mancante): tutti corretti.
+- **Revisore esterno giro 1** (istanza nuova, circa 40 numeri controllati): 0 critici, 0 alti, 1 medio, 4 bassi;
+  PULITO. MEDIO: mancava il 93,8% di PASTE (aggiunto con la sua definizione). BASSI: il crollo 20,9% → 1,2% è dei
+  metodi precedenti, non di AOSpec (corretto); "pre-warm" anche in Claude Code (aggiunto); in più ha segnalato
+  ToolVisor di Microsoft (scaricato come U061 e aggiunto). Non accettati, con il motivo: "Occupato" invece di
+  "parzialmente occupato" (resta: l'idea esatta è pubblicata, misurata sui coding agent e disponibile in codice
+  aperto; il memo dice chiaro che nessuno la vende); "Mirco" con la c è voluto (così firma nel progetto).
+- **Revisore esterno giro 2** (istanza nuova, circa 70 righe controllate, rilegge le correzioni del giro 1): 0
+  critici, 0 alti, 0 medi, 3 bassi; PULITO. BASSI non applicati, con il motivo: altri due progetti open source
+  (speculative-tool-executor, speculative-agent-tool-runtime) e il paper HybridSpec-CUA (arXiv 2612.00870) non sono
+  nel memo: rafforzano "occupato" e il memo dice "almeno"; Claude Code esegue ogni tool appena il modello ha finito
+  di scriverlo, che non è predizione; "46% contro 5%" confronta misure forse diverse (scritto qui come cautela).
+
+**Esito:** 2 giri di revisore esterno dopo la skill. Rilievi (critici/alti/medi/bassi): giro 1: 0/0/1/4; giro 2:
+0/0/0/3. Ultimo giro: PULITO. Questa sezione è un registro del processo e non è stata riletta da un revisore.
