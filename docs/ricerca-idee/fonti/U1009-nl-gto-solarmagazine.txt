@@ -1,0 +1,178 @@
+URL: https://solarmagazine.nl/nieuws-zonne-energie/i43328/groepstransportovereenkomst-geen-simpele-ontsnappingsroute-voor-bedrijven-op-de-wachtlijst
+Scaricata: 2026-12-14 01:52 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Groepstransportovereenkomst: ‘Geen simpele ontsnappingsroute voor bedrijven op de wachtlijst’ | Solar & Storage Magazine
+Nieuws
+Laatste nieuws
+Nieuws NL
+Nieuws BE
+Energieopslag
+Elektrisch rijden
+Productzoeker
+Installateurzoeker
+Bedrijvenregister
+Tijdschrift
+Contact
+Licht
+Donker
+© Liander
+28 maart 2026
+Groepstransportovereenkomst: ‘Geen simpele ontsnappingsroute voor bedrijven op de wachtlijst’
+Vanaf 2027 krijgen bedrijven de mogelijkheid om transportcapaciteit te delen via een groepstransportovereenkomst (GTO). Hoe complex is dit, wat gaat het effect zijn volgens Netbeheer Nederland?
+Maak ons je Google-favoriet
+Deel dit artikel:
+Hoe kijken jullie als netbeheerders aan tegen de verplichting om vanaf 2027 groepstransportovereenkomsten aan te bieden?
+Theo Scholte, woordvoerder van Netbeheer Nederland: ‘De GTO is een belangrijk instrument in het kader van netcongestie. Energiehubs krijgen hiermee de ruimte om het net collectief slimmer te gebruiken, en kunnen zo ook bijdragen aan de energietransitie en een duurzamer energiesysteem. Netbeheerders staan dus zeker achter het principe. Tegelijkertijd is het een complex product.’
+In welke zin?
+‘
+De verplichting om GTO’s vanaf 1 januari 2027 aan te bieden
+is een uitdaging, vooral wanneer je dit combineert met andere instrumenten zoals congestiemanagement en alternatieve transportrechten. Juist daarom hebben wij bij de ACM een gefaseerde invoering bepleit. In het codebesluit is nu een implementatietermijn van 1 jaar opgenomen voor alle varianten van de GTO, zowel voor de basisvariant als voor de combinaties met andere producten. Wij stellen voor om volgend jaar eerst de basis-GTO te implementeren en daarna pas de complexere varianten. Dat zou de uitvoerbaarheid aanzienlijk verbeteren.’
+Gaan groepstransportovereenkomsten netcongestie daadwerkelijk verlichten?
+‘GTO’s kunnen zeker bijdragen aan het verminderen van netcongestie, omdat ze het bestaande transportvermogen efficiënter benutten. In plaats van dat bedrijven ieder voor zich hun maximale transportcapaciteit reserveren, maken ze gezamenlijk afspraken over een gedeeld transportvermogen. Door die onderlinge afstemming ontstaat meer spreiding in afname en teruglevering. Daardoor worden pieken beperkt en kan de beschikbare netcapaciteit beter worden benut. Het systeem wordt dus efficiënter gebruikt, zonder dat er meteen nieuwe infrastructuur nodig is.’
+De eerste praktijkervaringen met GTO’s zijn opgedaan. Waar zit die complexiteit precies?
+‘Die zit op meerdere niveaus. Juridisch moet je voortdurend balanceren tussen standaardisatie en maatwerk. Veel situaties vragen om maatwerk, maar tegelijkertijd moeten we ook schaalbaar blijven en voldoen aan het non-discriminatiebeginsel. Organisatorisch vraagt het om nieuwe processen rond inbedrijfsname, beheer en monitoring. En technisch is het voorspellen en monitoren van groepsvermogen veel ingewikkelder dan bij individuele aansluitingen. Daarnaast spelen onderwerpen als aansprakelijkheid, schadeverdeling en back-upscenario’s. Dat vraagt om goede communicatie tussen netbeheerders en deelnemers om misverstanden te voorkomen.’
+Wat vraagt de invoering organisatorisch en technisch van netbeheerders?
+‘De GTO staat niet op zichzelf. We ontwikkelen en implementeren deze tegelijk met andere maatregelen zoals congestiemanagement, alternatieve transportrechten, digitalisering van klantprocessen en sectorstandaardisering. Het gaat dus niet om één maatregel, maar om een samenhangend pakket aan innovaties die gelijktijdig worden ingevoerd. Dat vraagt veel capaciteit, afstemming en nieuwe werkwijzen binnen onze organisaties.’
+De ACM biedt experimenteerruimte om verschillende typen bedrijven samen te laten werken. Welke kansen en risico’s zien jullie?
+‘Een belangrijke kans is dat er meer energiehubs kunnen ontstaan op bedrijventerreinen met verschillende soorten bedrijven. Door variatie in verbruiks- en opwekprofielen kun je de netcapaciteit nauwkeuriger en efficiënter inzetten. Maar het brengt ook risico’s met zich mee. De sturing en monitoring worden complexer en de kans op fouten in allocatie of deelcapaciteiten neemt toe. Daarnaast kan de risicoverdeling binnen een energiehub ongelijk uitpakken als daarover geen goede afspraken worden gemaakt.’
+Hoe bepalen jullie straks het beschikbare groepstransportvermogen?
+‘Daarvoor gebruiken we een landelijk afgestemde rekenmethodiek. Die kijkt onder andere naar historisch groepsverbruik, incidentele pieken, toekomstplannen van deelnemers en het verwachte profiel van de bedrijven in de groep. Ook houden we rekening met kritieke onderdelen van het net. Op basis daarvan stellen we het groepsvermogen vast, dat fungeert als gezamenlijk plafond.’
+Hoe voorkom je dat deelnemers elkaar binnen zo’n groep in de weg zitten?
+‘Als netbeheerder geven wij het kader en het maximale groepsvermogen af. Binnen dat kader is het aan de groep zelf om het energiegebruik te organiseren en te monitoren. Bedrijven mogen onderling capaciteit uitwisselen, zolang ze binnen het totaal blijven en de kritieke delen van het net niet overbelasten. Dat vraagt discipline, maar ook technologie, zoals een Community Energy Management System.’
+Welke rol zie je voor private dienstverleners en energiehubs?
+‘Die zijn eigenlijk onmisbaar. We zien 3 belangrijke rollen: procesbegeleiding, technologie en flexibiliteit. Dienstverleners helpen bedrijven om zich te organiseren, ontwikkelen systemen voor monitoring en aansturing en kunnen GTO’s koppelen aan flexibiliteitsmarkten of gezamenlijke investeringen in opslag en opwek. Tegelijkertijd is kennis een doorslaggevende factor. Onze eerste GTO met een energiehub kwam tot stand omdat één partij zowel de Netcode als de technische en organisatorische kant van energiehubs goed begreep.’
+Wat betekent dit allemaal voor bedrijven die op een wachtlijst staan voor een aansluiting of verzwaring?
+‘Een GTO is in de eerste plaats bedoeld om het net efficiënter te benutten. Het is dus geen simpele ontsnappingsroute voor bedrijven op de wachtlijst. In sommige gevallen kan het wel helpen om sneller vooruit te komen, maar dat hangt sterk af van de locatie, de samenstelling van de groep en de timing. Niet elk bedrijf heeft een energiehub nodig. Als uitbreiding binnen de bestaande transportcapaciteit past, is dat nog altijd de snelste route.’
+Wat moeten bedrijven zelf doen om succesvol deel te nemen?
+‘Bedrijven moeten vooral goed voorbereid zijn en samenwerken met andere partijen. Op energiehubs.nl staat een stappenplan dat uit 4 fasen bestaat: verkennen, plannen, realiseren en exploiteren. Het begint met inzicht in het eigen energiegebruik en het vormen van een groep bedrijven. Daarna volgen afspraken over samenwerking, investeringen en technologie. Uiteindelijk moet de hub ook actief worden beheerd en geoptimaliseerd.’
+Maak Solar & Storage Magazine jouw voorkeursbron in Google
+Met een nieuwe functie van Google bepaal je zelf welke bronnen je als eerste ziet wanneer je zoekt naar nieuws. Volg ons en mis nooit meer het laatste nieuws over zonne-energie en energieopslag.
+Voeg Solar & Storage Magazine toe aan Google
+Meer informatie
+Eerder
+6 januari 2026
+Bedrijven kunnen vanaf 2027 transportcapaciteit delen, waakhond verplicht groepstransportovereenkomst
+27 november 2025
+Enexis sluit eerste groepstransportcontract, primeur voor bedrijvenpark Nederweert
+4 augustus 2025
+Liander sluit groepstransportcontract voor energiehub Deventer
+Door:
+Marco de Jonge Baas
+Laatste Nieuws
+12 dec 2026
+Subsidiepot voor warmtepompen en isolatie dreigt deze maand leeg te raken na nieuwe stormloop
+12 dec 2026
+‘Nog steeds voordeel voor sociale huurder na afschaffing salderingsregeling’
+12 dec 2026
+‘Teruggave dubbele energiebelasting op thuisbatterij mag niet afhangen van je energieleverancier’
+12 dec 2026
+Dé-installateur in actie bij incidenten met zonnepanelen: ‘Er is een specialist nodig’
+12 dec 2026
+Project van de week | Ziekenhuis op Bonaire wekt stroom op met 2.191 zonnepanelen
+Bekijk al het nieuws
+Producten
+GoodWe slimme meter GM330
+SUN2000-40K-MC0
+BlueKernel 125kW
+Verto 25.0
+PowerHarbor 6 kWh
+Nieuw
+FLH48100UG1
+Nieuwsbrief
+Meld u aan voor de nieuwsbrief met het laatste nieuws!
+E-mailadres
+Verzenden
+Ja, ik wil de nieuwsbrief ontvangen en heb de
+privacy policy
+gelezen.
+Meest gelezen
+9 dec 2026
+Verzekeraars grijpen in bij stekkerbatterijen, zonder aparte groep geen dekking meer bij uitgangsvermogen boven 800 watt
+Verzekeraars stellen voor het eerst harde eisen aan stekkerbatterijen. Wie een losse thuisbatterij met meer dan 800 watt vermogen niet op een aparte groep aansluit, is bij FBTO en Interpolis niet langer verzekerd tegen schade.
+7 dec 2026
+Kabinet wil weten waar omvormers van batterijen en zonnepanelen vandaan komen en verkent herkomsteisen
+Minister Van Veldhoven verkent of Nederland herkomsteisen voor omvormers kan opnemen in het nationale beleid. Welke omvormers daaronder zouden kunnen vallen, bakende zij tijdens het Kamerdebat niet af.
+7 dec 2026
+Dubbele energiebelasting op thuisbatterij verdwijnt tegelijk met salderingsregeling, maar alleen als energieleverancier meewerkt
+Energieleveranciers mogen vanaf 1 januari 2027, dus zodra de salderingsregeling verdwijnt, stroom die klanten alleen tijdelijk in hun thuisbatterij opslaan buiten de energiebelasting houden. Dat meldt het kabinet, een wetswijziging voor het aanpakken van de dubbele energiebelasting blijkt niet nodig.
+8 dec 2026
+Consumenten laten einddatum energiecontract op grote schaal voorbijgaan en rollen ongemerkt het duurste tarief in
+Ruim een derde van de consumenten laat de einddatum van het energiecontract ongemoeid. Wie niets regelt, rolt het variabele tarief in en dat kost dit jaar volgens Overstappen.nl gemiddeld 820 euro per jaar meer dan een vast contract.
+Vacatures
+kWh People voor Holland Solar
+Communitymanager Solar & Storage
+Utrecht
+Fulltime (40 uur)
+kWh People voor Holland Solar
+Communicatieadviseur Beleid & Persvoorlichting
+Utrecht
+Fulltime (40 uur)
+Bekijk alle vacatures
+Nu in Het Tijdschrift
+Solar & Storage Magazine Marktgids 2027
+De Marktgids 2027 van Solar & Storage Magazine is verschenen. De jaarlijkse bijlage bij de december 2026-editie biedt een totaaloverzicht van de energieopslag- en zonne-energiemarkt. Het tijdschrift is kosteloos te downloaden.
+Bekijk alle magazines
+Dossiers
+De harde cijfers | Marktdata
+Dwangarbeid productie zonnepanelen
+Dynamische energiecontracten
+Importheffingendossier
+Salderingsregeling
+SDE++
+Terugdraaiende teller
+Verbod zonneparken
+Agenda
+16 dec
+2026
+Midea thuisbatterij installatie training
+17 dec
+2026
+Growatt-installatietraining
+25 dec
+2026
+Kennissessie: De Kracht van Slimme zakelijke Energieopslag
+27 - 28 jan 2027
+InterSolution 2027
+16 - 18 mar 2027
+Sustainable Solutions Amsterdam
+Bekijk de volledige agenda
+Nieuws
+Laatste nieuws
+Energieopslag
+Elektrisch rijden
+Tijdschrift
+Snel naar
+Privacy
+Disclaimer
+Nieuwsbrief
+Adverteren
+Abonneren
+Vacatures
+Bedrijvenregister
+Installateurzoeker
+Cookievoorkeuren wijzigen
+English
+Geef ons feedback
+Vertel ons wat je van onze website vindt.
+Tip de redactie
+Geef tips aan ons door.
+Adverteren
+Bekijk hier de mogelijkheden.
+© Dé Duurzame Uitgeverij
+Gelukt!
+Bericht sluiten
+Oeps, daar ging iets fout...
+Bericht sluiten
+Meld u aan voor onze nieuwsbrief
+Blijf op de hoogte van het laatste nieuws!
+E-mailadres
+Verzenden
+Ja, ik wil de nieuwsbrief ontvangen en heb kennis genomen van de
+privacy policy
+.
+Het lijkt erop dat u een adblocker gebruikt
+Beste bezoeker, wij zien dat u gebruikmaakt van software om advertenties te blokkeren. Door het gebruik van deze software kan het zijn dat sommige onderdelen van onze website niet optimaal functioneren.
+Bovendien willen wij u wijzen op het feit dat advertentieopbrengsten het voor de redactie mogelijk maken om u kosteloos dagelijks van het laatste zonne-energienieuws te voorzien.
+Wij willen u daarom vragen om de betreffende software uit te schakelen. Dit heeft geen gevolgen voor uw privacy, omdat de website van Solar & Storage Magazine geen gebruikmaakt van advertentietrackers.
+Ga door zonder adblocker

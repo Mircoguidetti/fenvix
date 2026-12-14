@@ -1,0 +1,188 @@
+URL: https://commercial.vistracorp.com/resources/pjms-2028-2029-capacity-auction-what-large-energy-users-should-know/
+Scaricata: 2026-12-14 01:52 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+PJM Auction Insights for Energy Management - Vistra Commercial Energy
+Main Navigation
+About Us
+Who We Are
+Trusted energy solutions designed for today's commercial and industrial challenges.
+Learn More About Us
+Energy Supply
+Sustainable Energy Supply
+Energy Solutions
+Industries
+Industries We Serve
+Energy solutions tailored to the needs of diverse commercial and industrial sectors.
+See Who We Serve
+Oil and Gas
+Data Centers
+Manufacturing
+Healthcare
+Hospitality
+Government
+Education
+Commercial Real Estate
+Resources
+Resources
+Energy solutions tailored to the needs of diverse commercial and industrial sectors.
+See All Resources
+Articles
+Press Releases
+Market Reports
+Client Stories
+Events
+Contact Us
+Search
+Search
+Back to Resources
+Article
+PJM’s 2028/2029 Capacity Auction: What Large Energy Users Should Know
+If your business operates in the PJM Interconnection footprint, the latest capacity auction has real budget implications for you. Rising industrial demand, infrastructure constraints, and extreme weather are putting more pressure on the grid, and those pressures are showing up in capacity costs.
+July 15, 2026
+Share
+Share on LinkedIn.
+Share on X.
+Email Article.
+PJM’s latest Base Residual Auction for the 2028/2029 delivery year
+sent a clear message: capacity remains a major planning consideration. The auction results point to a market balancing growing power needs with limited new generation. For large energy users, that means it is worth taking a closer look at how the PJM capacity auction works and what the latest clearing prices could mean for your future costs.
+With the right strategy, you may have opportunities to manage some of that exposure through peak load planning, demand response, and smarter procurement.
+Understanding the PJM Base Residual Auction
+PJM runs a forward-looking capacity market through its Reliability Pricing Model (RPM). Its job is simple: help make sure enough generation resources will be available in future planning years to meet expected demand across 13 states and the District of Columbia.
+The Base Residual Auction (BRA) is the main tool PJM uses to buy that future capacity. Through the auction, generation resources are paid for committing capacity to the grid for a specific delivery year. Load-serving entities and, ultimately, commercial and industrial customers pay for that capacity through supply costs.
+Put simply, the capacity market is designed to help ensure energy is available when the grid is under the most stress.
+Exploring the 2028/2029 PJM Capacity Auction Results
+PJM recently released the capacity auction results for the 2028/2029 planning year. The auction cleared at $325.00/MW-day across the Regional Transmission Organization (RTO), the Mid-Atlantic Area Council (MAAC) and the Eastern Mid-Atlantic Area Council (EMAAC). That price hit the ceiling for the auction collar for this planning year. It also continues a broader trend of elevated capacity prices across PJM.
+For context, historical clearing prices for the RTO zone include:
+Planning Year
+RTO Clearing Price
+2025/2026
+$270.35/MW-day
+2026/2027
+$329.43/MW-day
+2027/2028
+$333.44/MW-day
+2028/2029
+$325.00/MW-day
+While the 2028/2029 result came in slightly below the prior year, it is still well above many earlier planning years.
+PJM’s no-collar simulation offers
+another important signal.
+Without the price cap, the 2028/2029 clearing price would have reached $554.72/MW-day.
+That gap suggests the market is still signaling a shortage of generation relative to rising demand.
+Capacity is not just a wholesale market term. It can be a meaningful part of what your facility pays for energy.
+How Capacity Impacts Total Delivered Cost
+Forward energy prices matter, but they are only one piece of your total delivered cost. For many large commercial and industrial users, capacity can represent a sizable share of overall spend. In the example below, a heavy manufacturing facility operating at a 70% load factor had a cost stack where capacity represented 27% of total cost.
+Heavy Manufacturing Facility in Ohio:
+Cost Component
+Share of Cost
+Energy
+67%
+Capacity
+27%
+Ancillary Services
+2%
+Other
+4%
+When capacity takes up that much of the cost stack, it becomes something worth managing, not just absorbing.
+Managing Costs Through Peak Load Planning
+Capacity is a demand-based cost. For qualifying customers, PJM capacity charges are based on a facility’s Peak Load Contribution (PLC). That value is tied to your average usage during the five highest peak hours across the five highest peak days in summer. These are known as the 5 Coincident Peak (5CP) intervals.
+If your business can reduce demand during those hours, you may be able to lower your PLC and reduce capacity charges for the following 12-month market year.
+Forecasting support can make that process easier. Through our
+5CP Service
+, on non-holiday weekdays, customers can receive 9 a.m. Eastern Time emails that show the probability of a coincident peak event as High, Medium or Low, along with a weekly outlook and updates if a likely peak develops later in the day.
+Recent summer heat waves show why that kind of planning matters.
+During the June 30 to July 5 heat wave,
+PJM preliminarily set an unrestricted system peak load of 168,158 MW on July 2.
+That surpassed the previous record of 165,563 MW set on August 2, 2006. On that day, the Regional Transmission Organization average temperature reached 97°F and forced generation outages ranged from 18,100 MW to 19,400 MW. Conditions like these can put real strain on the grid, which is why peak notifications, operational readiness and load flexibility can make a difference for your budget.
+Creating Revenue Opportunities with Demand Response
+Higher capacity costs are challenging, but they can also create opportunities for businesses with flexibility. Demand response programs let you earn revenue by reducing or shifting energy use when the grid is under stress or when market prices spike.
+During the
+July 2 heat wave
+, demand response participants contributed an estimated 6,100 MW of load reduction. They followed that with an estimated 5,000 MW on July 3. For large users in PJM, the value can be meaningful. Through our partnership with Voltus,
+customers can earn up to $400K/MW-yr in PJM
+for being available to curtail load when dispatched.
+The PJM BRA 28/29 results are a good reason to revisit your capacity exposure and broader energy strategy. As capacity costs and transmission rates rise, it becomes even more important to look at total delivered cost, not just forward energy prices.
+Strategic Procurement Steps for Your Organization
+If you are reviewing your options, these are a few helpful questions to ask:
+What is our current Peak Load Contribution and how is it affecting our bills?
+Do we have interval meter data available to analyze usage during extreme summer conditions?
+Can our facility reduce load or shift processes during possible 5 Coincident Peak events?
+What would happen to our capacity spend if we miss one or two peak events?
+Would demand response be a fit for our operations and revenue goals?
+Are we reviewing both energy price trends and capacity exposure when we evaluate contract renewals?
+When you understand your load profile, monitor likely peak conditions and evaluate demand response options, you put your business in a better position to manage rising capacity costs.
+Optimize Your Energy Strategy
+If you would like to review your capacity exposure, explore peak management opportunities or receive a customized demand response earnings proposal, reach out to your sales executive or connect with us below.
+Contact Us
+About Vistra Commercial and Industrial Retail
+As a leading commercial and industrial energy supplier across ERCOT, PJM, and MISO markets, Vistra’s trusted retail brands – TXU Energy, Dynegy, and Homefield Energy – power America’s critical industries with tailored energy solutions, deep market expertise, and regional intelligence. Backed by Vistra’s diverse generation portfolio, we help businesses optimize performance, advance sustainability goals, and power what’s next.
+Recent Insights
+See All Resources
+Article
+What Is Coincident Peak? How Your Demand at the Grid's Peak Affects Your Energy Bill
+Your facility’s demand when the grid peaks can shape next year’s capacity or transmission costs. Learn how coincident peak works in MISO, ERCOT and PJM, and what to ask your energy representative.
+Market Report
+PJM & MISO – Weekly Market Update
+Market Report
+Day Ahead and Real Time Monthly Average LMPs for PJM and MISO RTO (DART)
+Article
+Top Strategies for Commercial HVAC Optimization and Vertical Air Mixing
+Keeping your business running and your people comfortable takes energy, especially in spaces with high ceilings. Start with your HVAC system. A few practical improvements can help you use less energy, lower operating costs, and keep your facility comfortable.
+See All Resources
+Let's Talk About Your Energy Needs
+Our experts are here to deliver the right solutions for your business.
+Contact Us
+Footer Navigation
+About Us
+Energy Supply
+Energy Solutions
+Sustainable Energy Supply
+Industries We Serve
+Oil and Gas
+Data Centers
+Manufacturing
+Healthcare
+Hospitality
+Government
+Education
+Commercial Real Estate
+Resources
+Articles
+Press Releases
+Market Reports
+Client Stories
+Events
+Copyright
+©
+2026                    Vistra Corp. All rights reserved.
+Privacy Policy
+Terms of Service
+Connect with a Commercial Energy Specialist
+Tell us about your organization's energy needs and we'll have the right specialist reach out to discuss solutions tailored to your market and industry.
+Thank You for Your Inquiry!
+We've received your information and a Vistra commercial energy specialist will be in touch soon.
+Explore Who We Are
+*Indicates required field
+First Name                            *
+Last Name                            *
+Email Address                            *
+Company Name                            *
+Phone Number
+State                            *
+Select
+IL (MISO)
+IL (PJM)
+OH (PJM)
+PA (PJM)
+TX (ERCOT)
+Preferred Method of Contact                            *
+Email
+Phone
+Additional Details
+Submit
+By submitting this form, you agree to be contacted by Vistra Corp or its affiliates regarding commercial energy solutions.
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.

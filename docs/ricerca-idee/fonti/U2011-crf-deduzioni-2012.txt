@@ -1,0 +1,835 @@
+URL: https://www.minneapolisfed.org/~/media/files/about/what%20we%20do/remittance%20coalition/2012-crf-deduction-code-study-vcf-fall-conference-butler.pdf?la=en
+Scaricata: 2026-12-14 01:52 UTC
+HTTP: 200 application/pdf 
+---
+          CRF Deduction Survey
+  Results of 2012 Customer Deduction Survey
+
+
+Jessica Butler
+Principal
+Attain Consulting Group
+jbutler@attainconsultinggroup.com
+ CRF 2012 Deduction Survey
+ Survey Overview
+
+
+• Survey conducted by the Credit Research Foundation April 2012
+
+• 493 companies responded to survey
+
+• Analyzed data along across 23 industry lines
+
+• Questions fell into 4 major categories:
+             – Deduction Process
+             – Deduction Metrics
+             – Deduction Practices
+             – Internal Challenges and Actions Taken
+
+
+
+ VCF Fall 2012 - CRF Deduction Survey      2
+CRF 2012 Deduction Survey
+Survey Overview
+
+
+                                   Nature of Business Reporting
+
+                                        7%
+                                   8%
+
+                   16%
+                                                                  Manufacturer
+                                                                  Distributor
+                                                                  Wholesaler
+                                                        70%       Service Provider
+
+
+
+
+VCF Fall 2012 - CRF Deduction Survey              3
+CRF 2012 Deduction Survey
+Survey Overview
+
+
+                                       Primary Distribution Channel
+
+
+                                        6%
+                           8%
+                                                                Retailers
+
+        20%                                               46%   Distributors / Wholesalers
+
+                                                                Manufacturers
+
+                                                                Contractors / Construction
+
+
+                             20%                                Service Providers
+
+
+
+
+VCF Fall 2012 - CRF Deduction Survey                  4
+CRF 2012 Deduction Survey
+Survey Overview
+
+
+                                       Top 10 Industries Reporting
+
+                             15        14
+                                                 54            Food, Beverage, Grocery
+                    17
+                                                               Apparel, Footwear
+            18
+                                                               Chemicals
+                                                               Construction & Building
+                                                               Steel, Coal & Oil
+        19
+                                                          54   Auto, Trucks & Transport
+                                                               Commercial Electrical
+          27
+                                                               Pharmaceuticals
+                                                               Toys, Games & Sporting
+                            36                   37            Consumer Electronics
+
+
+
+
+VCF Fall 2012 - CRF Deduction Survey                  5
+CRF 2012 Deduction Survey
+Survey Overview
+
+
+                                             Annual Sales
+      160
+      140
+      120
+      100
+         80
+         60
+         40
+         20
+            0       <Than $50 $51 - 100 $101 - 500 $501 - 1       $1 - 5    $5 - 10   $10 - 15   > Than
+                     Million   Million    Million   Billion       Billion   Billion    Billion $15 Billion
+
+VCF Fall 2012 - CRF Deduction Survey                          6
+ CRF 2012 Deduction Survey
+ Survey topics
+
+
+
+• Deduction Process
+     – Organizational responsibilities
+     – Deduction aging
+     – Time limit beyond which will not honor customer claims
+     – Internal time limit for open deductions
+     – Chargeback unresolved claims to business unit
+     – Attempt to collect unearned cash discounts
+     – Auto write-off practices
+     – Approval process for issuing credits
+
+
+ VCF Fall 2012 - CRF Deduction Survey    7
+    CRF 2012 Deduction Survey
+    Survey topics
+
+
+
+•       Deduction Metrics
+        –       Top deduction reasons
+        –       Deductions as % of sales
+        –       Deductions as % of AR, % > 90 days
+        –       % of deductions invalid / disallowed, % recovered
+        –       Reasons for not recovering invalid deductions
+        –       Change in volume of deductions / post audits in past 12 months?
+        –       Average time to research / resolve deduction
+
+
+
+    VCF Fall 2012 - CRF Deduction Survey       8
+    CRF 2012 Deduction Survey
+    Survey topics
+
+
+
+•       Deduction Practices
+        –       Who negotiates vendor agreements
+
+        –       ERP systems, 3rd party technologies used
+
+        –       Deduction reporting capabilities
+
+        –       Outsourcing
+
+        –       Cross-functional teams
+
+        –       Customer meetings
+
+
+
+
+    VCF Fall 2012 - CRF Deduction Survey           9
+    CRF 2012 Deduction Survey
+    Survey topics
+
+
+•       Internal Challenges and Actions Taken
+        –       Internal challenges in trying to control deductions
+
+        –       Actions taken to effectively prevent future deductions
+
+        –       Actions taken to effectively resolve existing deductions
+
+        –       Actions taken to effectively deal with post audit claims
+
+
+
+
+    VCF Fall 2012 - CRF Deduction Survey        10
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+                                  Organizational Responsibilities
+   Performs initial research                                             Validates sales related
+                                                                               deductions
+              5%        6%                          Credit / AR                 2% 5%
+       3%
+     2%                                             Compliance          43%
+                                                                                                      34%
+                                                    Sales
+                                                    Customer Service
+                                                    Other
+
+                                       82%        5%2% 5%                                        6%
+                                             2%
+
+
+                                                                               Collect invalid
+                                                                                deductions
+
+
+                                                            11
+                                                                  84%
+VCF Fall 2012 - CRF Deduction Survey
+ CRF 2012 Deduction Survey
+ Survey topics
+
+
+  Do you have a time limit                      What is your time limit as to
+  beyond which a claim is                       how long a chargeback can
+       not honored                                     remain open
+                                                           13%
+                                                                                    28%
+                                        40%
+
+
+60%                                           35%
+                                                                                          15%
+
+                                                                          10%
+
+                       Yes       No           90 days   120 days   6 months   12 months   2 years
+
+
+
+
+ VCF Fall 2012 - CRF Deduction Survey          12
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+           Do you charge back an unresolved claim to the
+             appropriate business unit or department?
+
+                                       31%
+                                                                            41%
+
+
+
+
+                                              27%
+
+
+                                        Yes   No    Depends on deduction type
+
+
+VCF Fall 2012 - CRF Deduction Survey                    13
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+       Do you attempt to collect unearned cash discounts
+                    back from customers?
+
+                 22%
+                                                                                   31%
+                                                                           Not Very
+                                                                          Successful
+                                                               Fairly
+                                                             Successful
+
+
+
+
+                                                             69%
+
+                                                  78%
+
+                                       Yes   No
+
+
+VCF Fall 2012 - CRF Deduction Survey                    14
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+       Allowance policies to eliminate individual claims?
+
+             60%
+
+             50%
+
+             40%
+
+             30%
+
+             20%
+
+             10%
+
+               0%
+                             Defective   Freight   Shortages   Unsaleables   Other
+                             Returns
+
+VCF Fall 2012 - CRF Deduction Survey                   15
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+ Do you automatically write off chargebacks below a
+         certain value without investigation
+                                       17%
+
+
+
+
+                         19%
+                                                                     65%
+
+
+
+                                        Yes   Depends on type   No
+
+
+VCF Fall 2012 - CRF Deduction Survey                 16
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+What is the stated amount of the automatic write off:
+                                                     Median
+                                                     Amount
+            TOTAL ALL INDUSTRIES                    < $25.00
+
+            Cosmetics, Health & Beauty Aids        $100 - $250
+
+            Pharmaceuticals                         $50 - $100
+
+            Food, Beverage & Grocery                 $25 - $50
+
+            Apparel, Footwear & Accessories          < $25.00
+
+            Consumer Electronics                     < $25.00
+
+
+
+ VCF Fall 2012 - CRF Deduction Survey         17
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+             What percent of total deduction dollars are
+                     automatically written off?
+
+                                       3% 3% 2% 2%
+
+                                                                Less than 1%
+                     19%                                        1-3%
+                                                                4-5%
+                                                                6-10%
+                                                                11-20%
+                                                                >20%
+                                                          71%
+
+
+
+
+VCF Fall 2012 - CRF Deduction Survey                 18
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+              Trend in deduction dollars in past 12 months?
+                                                                If increased, did
+                                                              resources increase?
+                                                                             18%
+                                                                         Yes
+                                             31%
+ 43%                                                                No
+
+                                                              82%
+                                                                If decreased, what
+                                                              attribute decrease to?
+                                       26%                      17%          10%
+                                                              Other                Sales Decline
+     Increased            Decreased    Stayed the Same
+                                                                      Improved
+                                                                      Processes
+
+
+VCF Fall 2012 - CRF Deduction Survey                     19                  73%
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+                                       Top 5 types of deductions ($)
+
+                   1. Pricing
+
+                   2. Advertising, Promo, Rebate
+
+                   3. Allowances, Discounts
+
+                   4. Shortages
+
+                   5. Damaged / Unsaleable
+
+
+
+VCF Fall 2012 - CRF Deduction Survey                  20
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+                               Top COMPLIANCE deductions ($)
+
+                   1. Concealed shortages
+                   2. Freight / routing (e.g., incorrect carrier / ship-to,
+                           multiple same day shipments)
+
+                   3. Early / late delivery
+                   4. EDI / ASN errors
+                   5. Full carton shortages
+
+
+
+VCF Fall 2012 - CRF Deduction Survey              21
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+Percent of Sales:
+•        Deductions represent 2% of sales for respondents whose
+         primary customer in a retailer (median)
+                                                                         % of
+•        Industry highlights:                                            Sales
+
+                                       Consumer Electronics              10%
+
+                                       Cosmetics, Health & Beauty        10%
+
+                                       Housewares & Accessories           5%
+
+                                       Food, Beverage & Grocery           3%
+
+                                       Apparel, Footwear & Accessories    2%
+
+                                       Pharmaceutical & Biotech           1%
+
+VCF Fall 2012 - CRF Deduction Survey                   22
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+
+Percent of deductions invalid or disallowed:
+• For all respondents, 3 – 5% of all deduction dollars are invalid or
+  disallowed and charged back to your customer (median).
+
+• 15% of respondents reported that over 30% of all deduction dollars are
+  invalid or disallowed
+                                                                         Median %
+                                                                          invalid
+• Industry highlights:
+                                       Paper & Allied Products           16-20%
+
+                                       Apparel, Footwear & Accessories   11-15%
+
+                                       Pharmaceutical & Biotech           6-10%
+
+                                       Food, Beverage & Grocery           3-5%
+
+
+VCF Fall 2012 - CRF Deduction Survey                 23
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+
+Percent of invalid deductions ultimately recovered:
+• For all respondents, 70% of all deduction dollars that are invalid or
+  disallowed are ultimately recovered from your customers (median)
+
+• 32% of respondents recover 90% or more, while 13% of respondents
+  recover 10% or less
+                                                                         Median %
+                                                                         recovered
+• Industry highlights:
+                                       Medical Instruments & Supplies      90%
+
+                                       Consumer Electronics                80%
+
+                                       Apparel, Footwear & Accessories     60%
+
+                                       Food, Beverage & Grocery            60%
+
+
+VCF Fall 2012 - CRF Deduction Survey                 24
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+Percent of outstanding AR:
+• Deductions represent 2% of open AR dollars (median of respondents
+    selling primarily to retailers)
+
+• When asked what percent are > 90 days outstanding
+                                       15%
+
+
+                      14%
+                                                        < 10%
+                                                        10-20%
+                                                  54%   30-40%
+                                                        50% or more
+                         17%
+
+
+VCF Fall 2012 - CRF Deduction Survey         25
+ CRF 2012 Deduction Survey
+ Survey Snapshots
+
+
+
+How would you rate your deduction reporting capabilities?
+
+                                               3%
+                                   16%
+                                                         27%
+
+                                                               Excellent
+
+                                                               Average
+
+                                                               Poor
+
+                                                               None
+
+
+                                         54%
+
+ VCF Fall 2012 - CRF Deduction Survey               26
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+                                       Use of 3rd Party Technologies
+
+                                                          • Collections
+                                               31%        • Deduction reporting
+                                                          • Deduction workflow
+                                                          • Overall deduction management
+                                                          • Cash application processing
+69%                                                       • OCR / scanning
+                                                          • POD / claims retrieval
+                                                            automation
+                   Use 3rd party technology
+                                                          • Claims reconciliation / validation
+                                                          • Trade promotion management
+VCF Fall 2012 - CRF Deduction Survey                 27
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+      Do you Outsource any Deduction Management Tasks
+
+                                       6%    • Collection / recovery of invalid claims
+                                             • Processing of post audit claims
+                                             • Entire process after cash app
+                                             • Claims analysis & identification
+                                             • Investigation for validity
+                   94%                       • Reconciliation of deduction balances
+
+                         Yes            No   • Deduction management reporting
+
+
+VCF Fall 2012 - CRF Deduction Survey           28
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+Has anyone in your company had face-to-face meetings
+ with key customers within past 12 months to discuss
+           deduction or compliance issues?
+
+                                       15%
+                           19%
+                                                        Yes
+
+                                                        No
+
+                                                        Not sure
+
+                                                  67%
+
+
+
+
+VCF Fall 2012 - CRF Deduction Survey         29
+ CRF 2012 Deduction Survey
+ Survey Snapshots
+
+
+Meeting attendees:
+100%
+                 89%
+90%
+                                                         78%                                         81%
+80%                                                                                                                                 77%
+                                                                                                                                          70%
+70%                                                                                              67%                          67%
+
+60%
+                 50%
+50%                       44%
+                                  40%
+40%
+                                                                                                                 30%
+30%                                                                                                        26%
+                                                                  21%
+20%
+                                                                           10%
+10%
+ 0%
+                     Finance                             Compliance                                  Operations                     Sales
+                                             Vendor should attend                     Vendor attends             Retailer Attends
+ Based on 2012 Retail Workshop survey, 2012 CRF survey & 2010 Joint VCF / Attain Consulting survey
+
+ VCF Fall 2012 - CRF Deduction Survey                                                   30
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+      Biggest internal challenge in controlling deductions
+                                       10%
+                      5%
+                                                              Cross-departmental
+                                                              cooperation
+     14%                                                41%   Inefficient processes
+
+                                                              Lack of resources
+
+                                                              Timely access to
+                                                              information
+         14%                                                  Senior management
+                                                              buy-in
+                                                              Other
+                                             16%
+
+
+
+VCF Fall 2012 - CRF Deduction Survey               31
+CRF 2012 Deduction Survey
+Survey Overview
+
+
+ Do you use cross-functional                         Have cross-functional teams
+teams to review deductions &                             helped reduce new
+   compliance violations?                                   deductions?
+
+                                                     37%
+46%
+
+
+                                              Yes
+
+                                              No
+
+                                        54%
+
+                                                                           63%
+
+
+
+ VCF Fall 2012 - CRF Deduction Survey           32
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+
+                          Actions taken to RESOLVE deductions
+• Focused on timely review and follow up
+
+• Made sales and/or other departments responsible &
+  accountable for deductions
+
+• Implemented and/or strengthened cross-functional teams
+
+• Improved / implemented deduction reporting
+
+• Better communicated our policies with customers (e.g., pricing
+    changes, terms)
+
+
+ VCF Fall 2012 - CRF Deduction Survey      33
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+                          Actions taken to PREVENT deductions
+• Focused on improving order accuracy (e.g., order entry, invoicing)
+
+• Performed ‘root cause’ analysis to understand underlying
+  reason for deductions
+
+• Made sales and/or other departments responsible &
+  accountable for deductions
+
+• Implemented and/or strengthened cross-functional teams
+
+• Better communicated our policies with customers (e.g., pricing
+    changes, terms)
+
+ VCF Fall 2012 - CRF Deduction Survey      34
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+         Actions taken to deal with POST AUDIT deductions
+                                                   •   Aggressively defend invalid claims
+                                       No change   •   Address post audit claims quickly – if
+                                       Decreased       possible, before the deduction is taken
+              9%                       Increased
+
+10%
+                                                   •   Improved sales agreement documentation
+                                                       to be more specific and reduce opportunity
+                                                       for misinterpretation
+
+                                                   •   Require supporting documentation from
+                                                       customer / audit firm and put burden of
+                                                       proof on customer
+                                        81%
+                                                   •   Improve documentation retention / storage
+                                                       so it is easier to find information to support
+                                                       our position
+VCF Fall 2012 - CRF Deduction Survey                     35
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+
+Quick benchmark exercise:
+• Deductions represent 2% of sales
+• 3–5% of all deduction dollars are invalid / disallowed
+• 70% of invalid / disallowed deductions are recovered
+
+      If your annual sales are …                 $100 million $500 million   $1 billion     Your
+                                                                                          Company
+Then based on CRF median benchmarks ...                                                     Data
+
+                 Total Deductions Received        $2,000,000   $10,000,000 $20,000,000
+                      Total Invalid Deductions      $100,000      $500,000   $1,000,000
+                       Reductions Recovered          $70,000      $350,000     $700,000
+
+
+
+VCF Fall 2012 - CRF Deduction Survey                     36
+CRF 2012 Deduction Survey
+Survey Snapshots
+
+
+
+Quick benchmark exercise:
+• Deductions represent 2% of sales
+• 3–5% of all deduction dollars are invalid / disallowed
+• 70% of invalid / disallowed deductions are recovered
+
+      If your annual sales are …                 $100 million $500 million   $1 billion     Your
+                                                                                          Company
+Then based on CRF median benchmarks ...                                                     Data
+
+                 Total Deductions Received        $2,000,000   $10,000,000 $20,000,000
+                      Total Invalid Deductions      $100,000      $500,000   $1,000,000
+                       Reductions Recovered          $70,000      $350,000     $700,000
+
+
+
+VCF Fall 2012 - CRF Deduction Survey                     37
+Deduction Management Maturity Model
+
+
+
+
+                  Evolution of Deduction Management Operations
+
+          •      Managing customer compliance requirements
+          •      Cross functional collaboration
+          •      Deduction management processes
+          •      Use of technology
+          •      Trading partner relationship (non sales-related)
+          •      Trade promotion management
+          •      Key performance indicators
+VCF Fall 2012 - CRF Deduction Survey      38
+Deduction Management Maturity Model
+Cross-functional collaboration
+
+
+
+
+VCF Fall 2012 - CRF Deduction Survey   39
+CRF 2012 Deduction Survey
+Company benchmark
+
+
+
+
+ VCF Fall 2012 - CRF Deduction Survey   40
+Deduction Management Maturity Model
+Automated assessment tool
+
+
+• Partnered with HighRadius to develop automated
+  assessment tool
+• Receive analysis of your relative position in the maturity
+  model based on your responses to several questions
+       – Profile of typical company in your level
+       – Recommendations to evolve to the next level
+       – Resources (coming soon)
+
+
+           Go to www.highradius.com/evaluate
+
+VCF Fall 2012 - CRF Deduction Survey   41
+Questions?
+
+
+
+
+Jessica Butler
+ (201) 280-4773
+jbutler@attainconsultinggroup.com
+

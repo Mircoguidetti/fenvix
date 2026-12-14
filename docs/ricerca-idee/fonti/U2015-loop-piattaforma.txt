@@ -1,0 +1,181 @@
+URL: https://www.freightwaves.com/news/loop-logistics-data-platform
+Scaricata: 2026-12-14 01:52 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Loop launches new platform as intelligence layer for entire supply chain - FreightWaves
+SONAR Demo
+|
+SONAR Login
+|
+Customer Support
+|
+SONAR Demo
+|
+Subscribe
+|
+Newsletters
+Contact Us
+Brands
+Search
+Close
+Search for:
+Search
+News
+Analysis & Insights
+Top Stories
+Technology & Startups
+Fuel & Energy
+Compliance & Regulation
+Freight Fraud
+Legal Issues
+Layoffs & Bankruptcies
+Cross-Border (Mexico/Canada)
+Equipment & OEM
+Drivers & Workforce
+Company Earnings
+Payments & Finance
+M&A
+Trade & Tariffs
+Trade Compliance
+Infrastructure & Reindustrialization
+Logistics & Brokerage
+Warehousing
+E-Commerce & Fulfillment
+Weather & Critical Events
+Modes
+Truckload
+LTL
+Maritime
+Intermodal
+Rail
+Air Cargo
+Parcel & Last Mile
+Markets & Data
+Inside SONAR
+SONAR Sitreps
+SONAR Chart of the Week
+Pricing Power Index
+Freightonomics
+SONAR
+Learn More
+Request a Demo
+SONAR Self-Serve Data
+SONAR API
+SONAR Knowledge Center
+Media
+FreightWaves Today
+What the Truck?!?
+Brake Check
+The Long Haul
+Events
+Cross Border Logistics Summit 2026
+FreightWaves Roadshow - Chicago
+3PL Summit
+Family Business Summit
+FreightWaves Capacity Summit - Spring
+Small Fleet & Owner Operator Summit
+Freight Fraud Symposium
+Domestic Supply Chain Summit
+Supply Chain AI Symposium
+Future of Last Mile Summit
+Enterprise Fleet Summit
+F3 Awards Dinner
+Supply Chain Day
+F3: Future of Freight Festival 2027
+Cross Border Summit
+Awards
+Fraud Fighters Awards
+AI Excellence in Supply Chain Awards
+FreightTech Awards
+Shipper of Choice Awards
+Resources
+Sponsored Insights
+Insurance & Risk Management
+Webinars
+White Papers
+FreightWaves Playbook
+FreightWaves Checkpoint
+FreightWaves Health
+CFCO (Compliance Certification)
+CFPA (Pricing Certification)
+Advertise With Us
+RSS
+Facebook
+Twitter
+LinkedIn
+YouTube
+Instagram
+●
+Watch
+Now
+Click here to open Menu
+Click to close the product launchpad
+Home
+/
+News
+/
+Analysis & Insights
+/
+Technology & Startups
+/
+Loop launches new platform as intelligence layer for entire supply chain
+Analysis & Insights
+News
+Technology & Startups
+Top Stories
+Loop launches new platform as intelligence layer for entire supply chain
+$95 million Series C funds expansion of vertical AI beyond freight audit into full logistics
+Thomas Wasson
+·
+Monday, May 04, 2026
+(Photo: Loop)
+On Monday, San Francisco-based AI company Loop unveiled an expansive suite of capabilities that form the foundation of its Logistics Data Platform (LDP). The launch is aimed at tackling systemic logistics data challenges plaguing the supply chain.
+The launch follows a recent $95 million Series C funding round led by Valor Equity Partners and the Valor Atreides AI Fund, with participation from 8VC, Founders Fund, Index Ventures, J.P. Morgan Growth Equity Partners, and Tao Capital Partners.
+“Automation and AI are only as powerful as the data foundation they operate on,” said Matt McKinney, CEO and co-founder of Loop. “With this launch, Loop fundamentally shifts from a platform that helps humans work faster to an autonomous system that executes complex logistics strategies on their behalf. We are delivering the pristine data foundation required to bring agentic AI to the supply chain.”
+The Bad Data Problem That Plagues Supply Chains
+For decades, logistics teams have grappled with fragmented, unstructured data trapped in emails, physical documents and disconnected systems. This caused a cascade of silo-related issues. Transportation struggles to optimize costs. Finance lacks visibility into true landed costs. Customer care operates reactively. Transformation teams watch AI pilots fail because the underlying data simply isn’t there.
+McKinney traces the problem back to his days at Uber Freight.
+“When we were on the freight product at Uber Freight, we found an industry-wide problem: invoice reconciliation,” McKinney said. “As we got into that and realized what was causing all the issues and exceptions, we discovered it was bad data.”
+The breakthrough came faster than anyone expected. Large language models (LLMs) that McKinney anticipated reaching maturity in 2030 delivered in 2025, making Loop’s mission possible: unlocking value trapped in operations to power the physical economy.
+DUX 2.0: The Data Engine Powering Agent-Ready Intelligence
+At the platform’s core sits DUX 2.0, Loop’s next-generation domain-specific language model designed to extract and normalize data from PDFs, emails, spreadsheets and enterprise resource planning (ERP) systems. The engine collects over 200 data points per shipment and expands into customs, tariff document review and purchase order matching.
+The key part is tailoring the solution to speak the specific language of the supply chain, something that a general LLM may find difficult to understand the nuances. The other issue is that it’s costly to make mistakes.
+“You can’t take an off-the-shelf general horizontal LLM and apply it to supply chain,” McKinney said. “Supply chain runs on its own language, and those things hallucinate. And guess what? If you lose trust with your vendor or your customer, you’re done.”
+The Exception Agent: From Weeks to Minutes
+Loop’s Exception Agent operates as an autonomous “AI teammate” that manages touchless exception handling — initiating disputes with carriers, resolving payment queries and ensuring accurate invoice payments.
+McKinney described how “swarm agents” work together, with process validation agents checking each other’s work to maintain accuracy.
+“The exception is the rule in supply chain,” McKinney said. “If you don’t have an exception agent that can autonomously resolve these exceptions and initiate disputes, you’re not gonna be able to unlock your team’s time.”
+The results speak for themselves. One large retailer had 200 customer packages inadvertently delivered to pickup locations instead of residences.
+“An agent detected this — literally the exception agent took this in hours and immediately notified the carrier that there was an issue and they should go pick up these packages,” McKinney said. “So the next day, the carrier was able to pick up those packages and get them to the customers’ homes on time.”
+Previously, resolution would have required customer complaints filtering through care teams, manual investigation and weeks of back-and-forth.
+Loop Intelligence and the Strategic Layer
+The platform’s Loop Intelligence feature transforms company data into strategic power through an AI Assistant that accepts natural-language prompts for network optimization and financial clarity.
+McKinney positioned the platform as a layer that orchestrates across existing execution systems.
+“Think of those as execution systems that are really databases, and they are a tool that humans use,” McKinney said. “Agents actually do all the work. So those are the system of records. Agents are the system of action.”
+Looking Ahead
+The $95 million investment arrives as supply chains face volatile operating conditions — rising energy costs, tariffs and nearshoring pressures reversing 50 years of globalization trends.
+“Supply chain is one of the largest contributors to GDP, and it’s one of the industries that hasn’t really been touched by technology in the same way because there just wasn’t the same level of investment other industries had,” McKinney said.
+Loop plans to use the capital to hire AI engineers, expand into trade compliance, warehouse, procurement, and inbound logistics data, and scale customer impact across enterprises including Outset Medical, Clemens Food Group, Olipop, Kendra Scott, and Dot Foods.
+“Loop went deep into one of the hardest parts of the supply chain and turned it into an advantage for their customers,” said Antonio Gracias, founder, CEO and chief investment officer of Valor. “That foundation extends into other operational and financial functions, which is why Loop is positioned to become the intelligence layer of the entire supply chain.”
+Thomas Wasson
+Based in Chattanooga, Tenn., Thomas is a writer and trucking analyst at FreightWaves. He reports on emerging truck technology trends and hosts the Truck Tech and Loaded and Rolling newsletters and podcasts. Previously, he worked at the digital trucking startup aifleet, Arrive Logistics and U.S. Xpress Enterprises. While at U.S. Xpress, he focused on fleet management, load planning, freight analysis and truckload network design.
+Twitter
+LinkedIn
+WATCH FWTV IN HD
+© Copyright 2026, All Rights Reserved, FreightWaves, Inc
+Home
+About
+Advertise
+FreightWaves Health
+Contact
+Terms
+Privacy
+Logout
+Do Not Sell
+RSS
+Facebook
+Twitter
+LinkedIn
+YouTube
+Instagram
+Close AI search

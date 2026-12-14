@@ -1,0 +1,251 @@
+URL: https://techcommunity.microsoft.com/blog/microsoft-security-blog/microsoft-sentinel-data-lake-is-now-generally-available/4456342
+Scaricata: 2026-12-14 01:51 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Microsoft Sentinel data lake is now generally available | Microsoft Community Hub
+Open Side Menu
+Skip to content
+Tech Community
+Community Hubs
+Products
+Topics
+Blogs
+Events
+Skills Hub
+Community
+Register
+Sign In
+Microsoft Community Hub
+Communities
+Products
+Microsoft Security
+Microsoft Security Community Blog
+Blog Post
+Microsoft Security Community Blog
+8 MIN READ
+Microsoft Sentinel data lake is now generally available
+vkokkengada
+Microsoft
+Sep 30, 2025
+A new era for cost-efficient defense empowering you to store and secure all your security data.
+Security is being reengineered for the AI era, shifting from static controls to fast, platform-driven defense. Traditional tools, scattered data, and outdated systems struggle against modern threats. An AI-ready, data-first foundation is needed to unify telemetry, standardize agent access, and enable autonomous responses while ensuring humans are in command of strategy and high-impact investigations.
+Security teams already anchor their operations around SIEMs for comprehensive visibility. We're building on that foundation by evolving
+Microsoft Sentinel into both the SIEM and the platform for agentic defense
+—connecting analytics and context across ecosystems. Today, we’re introducing new platform capabilities that build on Sentinel data lake:
+Sentinel graph
+for deeper insight and context; an
+MCP server
+and tools to make data agent ready;
+new developer capabilities
+; and a
+Security Store
+for effortless discovery and deployment—so protection accelerates to machine speed while analysts do their best work.
+Figure 1: AI-first, end-to-end security platform
+We’ve reached a major milestone in our journey to modernize security operations —
+Microsoft Sentinel
+data lake
+is now generally available. This fully managed, cloud-native data lake is redefining how security teams manage, analyze, and act on their data cost-effectively.
+Since its introduction, organizations across sectors are embracing Sentinel data lake for its transformative impact on security operations. Customers consistently highlight its ability to unify security data from diverse sources, enabling enhanced threat detection and investigation. Many cite cost efficiency as a key benefit, with tiered storage and flexible retention, helping reduce costs. With petabytes of data already ingested, users are gaining real-time and historical insights at scale.
+"With Microsoft Sentinel data lake integration, we now have a scalable and cost-efficient solution for retaining Microsoft Sentinel data for long-term retention. This empowers our security and compliance teams with seamless access to historical telemetry data right within the data lake explorer and Jupyter notebooks - enabling advanced threat hunting, forensic analysis, and AI-powered insights at scale"
+Farhan Nadeem,
+Senior Security Engineer
+Government of Nunavut
+Industry partners also commend its role in modernizing SOC workflows and accelerating AI-driven analytics.
+“
+Microsoft Sentinel data lake amplifies BlueVoyant’s ability to transform security operations into a mature, intelligence-driven discipline. It preserves institutional memory across years of telemetry, which empowers advanced threat hunting strategies that evolve with time. Security teams can validate which data sources yield actionable insights, uncover persistent attack patterns, and retain high-value indicators that support long-term strategic advantage.”
+Milan Patel, CRO
+BlueVoyant
+Microsoft Sentinel data lake use-cases
+There are many powerful ways customers are unlocking value with Sentinel data lake—here are just a few impactful examples.:
+Threat investigations over extended timelines
+: Security analysts query data older than 90 days to uncover slow-moving attacks—like brute-force and password spray campaigns—that span accounts and geographies.
+Behavioral baselining for deeper insights
+: SOC engineers build time-series models using months of sign-in logs to establish a standard of normal behavior and identify unusual patterns, such as credential abuse or lateral movement.
+Alert enrichment
+: SOC teams correlate alerts with Firewall and Netflow data, often stored only in the data lake, reducing false positives and increasing alert accuracy.
+Retrospective threat hunting with new indicators of compromise (IOCs):
+Threat intelligence teams react to emerging IOCs by running historical queries across the data lake, enabling rapid and informed response.
+ML-Powered insights:
+SOC engineers use Spark Notebooks to build and operationalize custom machine learning models for anomaly detection, alert enrichment, and predictive analytics.
+The Sentinel data lake is more than a storage solution—it’s the foundation for modern, AI-powered security operations. Whether you're scaling your SOC, building deeper analytics, or preparing for future threats, the Sentinel data lake is ready to support your journey.
+What’s new
+Regional expansion
+In light of strong customer demand in public preview, at GA we are expanding Sentinel data lake availability to additional regions.
+These new regions will roll out progressively over the coming weeks.
+For more information, see
+documentation
+.
+Flexible data ingestion and management
+With over 350 native connectors, SOC teams can seamlessly ingest both structured and semi-structured data at scale. Data is automatically mirrored from the analytics tier to the data lake tier, at no additional cost, ensuring a single, unified copy is available for diverse use cases across security operations. Since the public preview of Microsoft Sentinel data lake, we've launched 45 new connectors built on the scalable and performant
+Codeless Connector Framework
+(CCF), including connectors for:
+GCP
+: SQL, DNS, VPC Flow, Resource Manager, IAM, Apigee
+AWS
+: Security Hub findings, Route53 DNS
+Others
+: Alibaba Cloud, Oracle, Salesforce, Snowflake, Cisco
+Sentinel’s connector ecosystem is designed to help security teams seamlessly unify signals across hybrid environments, without the need for heavy engineering effort. Explore the full list of connectors in our documentation
+here
+.
+App Assure Microsoft Sentinel data lake promise
+As part of our commitment to customer success, we are expanding the
+App Assure Microsoft Sentinel promise to Sentinel data lake
+. This means customers can confidently onboard their data, knowing that App Assure stands ready to help resolve connector issues such as replacing deprecated APIs with updated ones, and accelerating new integrations. Whether you're working with existing Independent Software Vendor (ISV) solutions or building new ones, App Assure will collaborate directly with ISVs to ensure seamless data ingestion into the lake. This promise reinforces our dedication to delivering reliable, scalable, and secure security operations, backed by engineering support and a thriving partner ecosystem.
+Cost management and billing
+We are introducing new cost management features in public preview to help customers with cost predictability, billing transparency, and operational efficiency.
+Customers can set usage-based alerts on specific meters to monitor and control costs. For example, you can receive alerts when query or notebook usage passes set limits, helping avoid unexpected expenses and manage budgets.
+Figure 2: Usage-based alerts
+In-product reports provide customers with insights into usage trends over time, enabling them to identify cost drivers and optimize data retention and processing strategies.
+Figure 3: In-product reports
+To support the ingestion and standardization of diverse data sources, we are introducing a new
+Data Processing
+feature that applies a $0.10 per GB charge for all data as it is ingested into the data lake. This feature enables a broad array of transformations like redaction, splitting, filtering and normalizing data. This feature was not billed during public preview but will be chargeable at GA starting October 1,2025.
+Data lake ingestion charges of $0.05 per GB will apply to Entra asset data; starting October 1, 2025. This was previously not billed during public preview.
+Retaining security data to perform deep analytics and investigations is crucial for defending against threats. To help enable customers to retain all their security data for extended periods cost effectively, data lake storage
+, including asset data storage,
+is now billed with a simple and uniform data compression rate of 6:1 across all data sources.
+Please refer to
+Plan costs and understand Microsoft Sentinel pricing and billing
+article for more information.
+For detailed prerequisites and instructions on configuring and managing asset connectors, refer to the official documentation:
+Asset data in Microsoft Sentinel data lake.
+KQL and Notebook enhancements
+We are introducing several enhancements to our data lake analytics capabilities with an upgraded KQL and notebook experience.
+Security teams can now run multi-workspace KQL queries for broader threat correlation and schedule KQL jobs more frequently. Frequent KQL jobs enable SOC teams to automate historical threat intelligence matching, summarize alert trends, and aggregate signals across workspaces. For example, schedule recurring jobs to scan for matches against newly ingested IOCs, helping uncover threats that were previously undetected and strengthening threat hunting and investigation workflows.
+The enhanced
+Jobs
+page offers operational clarity for SOC teams with a comprehensive view into job health and activity. At the top, a summary dashboard provides instant visibility into key metrics, total jobs, completions, and failures, helping teams quickly assess job health. A filterable list view displays essential details such as job names, status, frequency, and last run information, enabling quick prioritization and triage. For more detailed diagnostics, users can view individual jobs to access job runs telemetry such as job run duration, row count, and additional historical execution trends, providing additional visibility.
+Figure 4: KQL job health and monitoring
+Notebooks are receiving a significant upgrade, offering streamlined user experience for querying the data lake. Users now benefit from IntelliSense support for syntax and table names, making query authoring faster and more intuitive. They can also configure custom compute session timeouts and warning windows to better manage resources. Scheduling notebooks as jobs is now simpler, and users can leverage GitHub Copilot for intelligent assistance throughout the process.
+Figure 5: Simplify scheduling notebooks as jobs with GitHub Copilot
+Together, these KQL and notebook improvements deliver deeper, more customizable analytics, helping customers unlock richer insights, accelerate threat response, and scale securely across diverse environments.
+Powering agentic defense
+Data centralization powers AI agents and automation to access comprehensive, historical, and real-time data for advanced analytics, anomaly detection, and autonomous threat response. Support for tools like KQL queries, Spark notebooks, and machine learning models in the data lake, allows agentic systems to continuously learn, adapt, and act on emerging threats. Integration with Security Copilot and MCP Server further enhances agentic defense, enabling smarter, faster, and context-rich security operations—all built on the foundation of Sentinel’s unified data lake.
+Microsoft Sentinel 50 GB commitment tier promotional pricing
+To make Microsoft Sentinel more accessible to small and mid-sized customers, we are introducing a new 50 GB commitment tier in public preview, with promotional pricing offered from October 1, 2025, to March 31, 2026. Customers who choose the 50 GB commitment tier during this period will maintain their promotional rate until March 31, 2027. This offer is available in all regions where Microsoft Sentinel is sold, with regional variations in promotional pricing. It is accessible through EA, CSP, and Direct channels. The new 50 GB commitment tier details will be available starting October 1, 2025, on the
+Microsoft Sentinel pricing page.
+Thank you to our customers and partners
+We’re incredibly grateful for the continued partnership and collaboration from our customers and partners throughout this journey. Your feedback and trust have been instrumental in shaping Microsoft Sentinel data lake into what it is today. Thank you for being a part of this critical milestone—we’re excited to keep building together.
+Get started today
+By centralizing data, optimizing costs, expanding coverage, and enabling deep analytics, Microsoft Sentinel empowers security teams to operate smarter, faster, and more effectively.
+Get started with Microsoft Sentinel data lake today in the Microsoft Defender experience
+.
+To learn more, see:
+Microsoft Sentinel—AI-Powered Cloud SIEM & Platform
+Pricing:
+Pricing page,
+Plan costs and understand Microsoft Sentinel pricing and billing
+Documentation:
+Connect Sentinel to Defender,
+Jupyter notebooks in Microsoft Sentinel data lake,
+KQL and the Microsoft Sentinel data lake,
+Permissions for Microsoft Sentinel data lake
+,
+Manage data tiers and retention in Microsoft Defender experience
+Blogs:
+Sentinel data lake FAQ blog
+,
+Empowering defenders in the era of AI,
+Microsoft Sentinel graph announcement,
+App Assure Microsoft Sentinel data lake promise
+Updated
+Sep 30, 2025
+Version 2.0
+enterprise security
+siem
+small and medium business (smb)
+supercharge your business
+threat protection
+Like
+Comment
+vkokkengada
+Microsoft
+Joined
+November 14, 2023
+Send Message
+View Profile
+Microsoft Security Community Blog
+Follow this blog board to get notified when there's new activity
+Sign in to reply
+Share this page
+LinkedIn
+Facebook
+X
+Reddit
+Bluesky
+RSS
+Email
+What's new
+Surface Laptop Ultra
+Surface Pro
+Surface Laptop
+Surface RTX Spark Dev Box
+Explore Copilot
+Explore Microsoft products
+Windows 11 apps
+Microsoft Store
+Account profile
+Download Center
+Microsoft Store support
+Returns
+Order tracking
+Certified Refurbished
+Flexible Payments
+Education
+Microsoft in education
+Devices for education
+Microsoft Teams for Education
+Microsoft 365 Education
+How to buy for your school
+Educator training and development
+Deals for students and parents
+AI for education
+Business
+Microsoft AI
+Microsoft Security
+Dynamics 365
+Microsoft 365
+Microsoft Power Platform
+Microsoft Teams
+Microsoft Copilot
+Small Business
+Developer & IT
+Azure
+Microsoft Developer
+Microsoft Learn
+Support for AI marketplace apps
+Microsoft Tech Community
+Microsoft Marketplace
+Software companies
+Visual Studio
+Company
+Careers
+About Microsoft
+Company news
+Privacy at Microsoft
+Investors
+Diversity and inclusion
+Accessibility
+Sustainability
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads
+©
+Microsoft
+Share this page
+Share on LinkedIn
+Share on Facebook
+Share on X
+Share on Reddit
+Share on Bluesky
+Subscribe via RSS
+Share via email

@@ -1,0 +1,320 @@
+URL: https://www.paddle.com/resources/how-are-teams-growing-faster-with-ios-external-payments
+Scaricata: 2026-12-14 01:52 UTC
+HTTP: 200 text/html 
+---
+iOS External Payments: How do mobile apps grow in the post-Epic vs Apple era? Paddle
+Launch
+Explore the Paddle AI Toolkit and go from prompt to global selling.
+Learn more
+Support
+Help center
+Payment support
+Billing FAQs
+Why has Paddle charged me?
+Cancel a subscription
+Request a refund
+Login
+Paddle Billing
+ProfitWell Metrics
+Product
+Billing
+The only complete Merchant of Record solution purpose-built for SaaS and apps
+Checkout
+High performance, localized checkout
+Subscriptions
+Flexible, multi-product subscriptions
+Payments
+All-in-one payment tools
+Reporting
+Real-time payment and revenue analytics
+Invoicing
+Recurring, automated B2B billing
+Fraud protection
+Reduce your risk with fraud prevention & protection
+Metrics
+Real-time subscription analytics, 100% free
+Retain customers
+Radically reduce churn, automatically
+Tax & compliance
+Eliminate sales tax headaches with full, automatic global tax compliance
+In-app purchase
+Take advantage of lower fees, more control, and faster growth
+Solutions
+By use case
+Paddle for SaaS
+Paddle for apps
+Paddle for app studios
+Paddle for digital products
+Paddle for software
+Paddle for games
+By stage
+Startups
+Enterprise
+Nexus Mods
+9x revenue uplift in China
+HubX
+$100,000+ recovered in 72 days
+All customer stories
+Partner with Paddle
+RevenueCat integration
+Pricing
+Customers
+Developers
+Dev docs
+Get started with Paddle Billing
+Changelog
+Stay updated on everything we ship
+Developer sandbox
+Start exploring
+API reference
+Setup and maintain your data
+Security portal
+Data privacy, transparency, and access
+Platform status
+See if everything is running as it should be
+Quick start guides
+Create your first product
+Issue an invoice
+Connect a checkout
+New
+Docs MCP
+Give your AI assistant up-to-date Paddle knowledge
+Billing quickstart guide
+Developer docs
+Billing sandbox
+Engineering blog
+Resources
+Blog
+The latest SaaS insights, opinions and news
+Webinars
+Live and on-demand
+Resource hub
+Access to guides, reports, and best practices
+Selling SaaS Globally Handbook
+A SaaS leader's practical guide to global expansion
+Mobile App Monetization Guide
+Use a web monetization strategy to unlock growth for your mobile app
+Careers at Paddle
+Get started
+Book a demo
+Product
+Billing
+Checkout
+Subscriptions
+Payments
+Tax & compliance
+Invoicing
+Fraud protection
+Metrics
+Retain customers
+In-app purchase
+Reporting
+By use case
+Paddle for SaaS
+Paddle for apps
+Paddle for app studios
+Paddle for digital products
+Paddle for software
+Paddle for games
+Sell SaaS globally
+Launch your SaaS
+By stage
+Startups
+Enterprise
+Pricing
+Customers
+Resources
+Careers
+Help center
+Payment support
+Billing FAQs
+Developer docs
+Why has Paddle charged me?
+Mobile App Monetization Strategies
+Get started
+Book a demo
+Login
+Paddle Billing
+ProfitWell Metrics
+How are mobile apps growing faster with iOS External Payments in the post-Epic vs Apple era?
+TL;DR: Since the Epic Games vs. Apple ruling, when executed properly, iOS External Payments are increasing net revenue with little conversion impact.
+Contents
+What’s changed, what’s stayed the same?
+The shift teams didn’t expect
+What does the data say?
+Web2App or External Payments?
+How do I get started today?
+The great misconception: “We need to rebuild payments”
+How teams get there faster with Paddle
+What the last 10 months have clarified
+Share
+Start selling with Paddle
+Merchant of Record billing built for SaaS and apps — payments, tax, and subscriptions in one platform.
+Get started
+Ten months after the Epic v. Apple ruling opened the door to External Payments in the US, most app teams already know the headline: Apps can now route third party payments away from the Apple ecosystem, and avoid Apple’s 15 - 30% commission.
+What that means in practice is less clear.
+Teams understand the opportunity in theory, but many haven’t moved. Not because they doubt the upside, but because they’re unsure about what actually changes, what risks they take on, and whether the trade-offs are worth it.
+In this blog, we’ll show you real world examples, industry data and expert takes - demystifying what has changed and where the real opportunities for app developers in 2026.
+Want to optimize your web monetization motion in 2026?
+Get the full playbook for 2026 here
+.
+What’s changed, what’s stayed the same?
+For many app-first teams, uncertainty about scope is the biggest blocker. The perceived impact feels larger than the reality.
+Here’s how the teams we speak to already using App2Web (External Payments) flows describe it.
+What changes
+Checkout moves to mobile web. Users are routed from an in-app paywall to a browser-based checkout.
+You control pricing and payment methods. Discounts, bundles, refunds, and trials are no longer constrained by App Store rules.
+You take on the responsibility Apple used to handle. Tax, compliance, fraud, billing support.
+You keep more of the revenue, avoiding the App Store’s 15-30% fee.
+What doesn’t
+Distribution and discovery. App Store presence, ASO, and Features remain unchanged.
+Core product experience. The app remains the primary place users engage and convert.
+Entitlement logic. Purchases still map cleanly back to in-app access.
+In-app purchases. Most teams continue to offer IAP alongside web checkout.
+The shift teams didn’t expect
+Some app leaders have hesitated adopting External Payments, concerned that it means fully abandoning Apple’s system. From what we’ve seen that’s rarely the case.
+In many cases, External Payments doesn’t necessarily replace the App Store, but complements it. Almost all successful implementations we’ve seen keep In-App purchases alongside External Payments.
+External payments for teams selling in the US often means more choice for the customer, not more restrictions with minimal conversion impact.
+What does the data say?
+After 10 months of real-world adoption, the data is clearer: minimal conversion impact, meaningful gains in net revenue, revenue per user, and LTV.
+Metric
+What good looks like
+What average looks like
+Net Proceeds
+24% +
+15% (small business program)
+Conversion Rate Change
+0-1% +
+5 - 12% -
+LTV impact
+17% +
+10 % +
+*Data is aggregated from Paddle customers & RevenueCat content.
+Even with a modest dip in conversion, most apps see higher net revenue through an increase of revenue per user or/and LTV.
+The common myth that this conversion can only be attributed to an external flow is disproven in the data we have.
+Providing mobile native payment options and a checkout that matches the UI of your app goes a long way in staving off conversion dips and some even see negligible dips in their conversion. Ensuring fast web page load times is absolutely critical here too.
+Web2App or External Payments?
+There’s still no right answer 10 months on from the ruling: apps should experiment with every stream they can and find out what works best for their users and their revenue.
+One benefit of External Payments emerging derives from ASO and External Payments.
+Driving users into the app from your ads first means:
+More installs
+More onboarding engagement
+Stronger ASO signals
+Crucially, you can prompt for ratings and reviews during onboarding or immediately after a user passes the paywall.
+That’s something you simply can’t do with Web2App. But Web2App also has clear benefits over App2Web. Web2App still brings unique benefits around audience expansion and attribution that are unmatched. Ultimately both motions can go hand-in-hand and it’s down to the developer to experiment and find that balance.
+How do I get started today?
+Start with a single External Payment route: one plan, one paywall, one checkout.
+Ship it behind a flag if you want. Keep IAP live. Then measure and iterate.
+1) Design the handoff first.
+Before Safari opens, tell users what’s happening, why it benefits them, and what to expect after purchase. Don’t oversell it. The goal is trust and clarity.
+2) Treat web speed as conversion infrastructure.
+Measure the time from paywall tap to web “Buy” click—not just checkout completion. If that interval is long, you have performance issues, confusion, or both.
+3) Keep the web experience familiar.
+Match plan naming, benefits language, and pricing. Avoid surprises between paywall and web. Familiarity beats novelty in payments.
+4) Keep Apple Pay on the web.
+A common misconception is that leaving the app means losing Apple Pay. It doesn’t. And for iOS audiences, Apple Pay can be the difference between “marginal” and “works.”
+5) Solve identity and return-to-app.
+Use a consistent checkout/session ID so you can track the full lifecycle.
+Where possible, bridge identity so users land on the web already recognized. Use universal links for return-to-app with a clear fallback for edge cases. Post-purchase confusion is a trust killer.
+This is enough to generate signals quickly without boiling the ocean.
+The great misconception: “We need to rebuild payments”
+A lot of teams assume External Payments means building a payments stack from scratch.
+In reality, the hard part often isn’t the checkout UI - it’s the operational surface area that comes with web monetization.
+When payments move to the web, you inherit what the App Store used to bundle into its commission: tax and invoicing, compliance updates, fraud and disputes, billing support, localization, and keeping payment performance strong across regions.
+For many teams, that operational work is the real blocker, not the web flow.
+This is also where partner choice starts to matter.
+How teams get there faster with Paddle
+Rather than redesigning App2Web flows, Paddle focuses on removing the operational and technical drag that makes them hard to execute well.
+Teams use Paddle to:
+Launch quickly with a production-ready, mobile-optimized hosted checkout
+Support Apple Pay and Google Pay on the web for familiarity and trust
+Offload tax, compliance, fraud, and billing as yourMerchant of Record
+Maintain full visibility across the payment lifecycle with a single checkout object.
+Related reading
+Stoikk
+What the last 10 months have clarified
+External Payments are not a guaranteed win. Poor execution can erase the upside.
+The teams seeing the best results treat External Payments as a product surface.
+They test carefully, keep in-app purchases live, and remove operational risk before optimizing for scale.
+Take the headache out of growing your software business
+We manage your payments, tax, subscriptions and more, so you can focus on growing your software and subscription business.
+Get started
+Book a demo
+Related reading
+Back to resources
+App
+3 November 2026
+Conversion at any cost? That playbook is running out of road
+Explore the five key tensions app businesses must navigate as the old playbook of conversion-at-all-costs gives way to sustainable growth built on trust and compliance.
+Andrew Davies
+App
+8 October 2026
+Apple changed the App2Web maths in Europe. Here's what matters.
+Apple's latest EU changes aren't really about fees - they're about who gets to control monetisation. Andrew Davies explains the opportunity.
+Andrew Davies
+App
+App2Web for iOS in the US: how to start today
+A guide to implementing your first App2Web flow.
+Why has Paddle charged me?
+Merchant of record explained
+Platform status
+Products
+Recurring billing software
+Online checkout
+Subscription management software
+Sales tax compliance software
+Payment fraud detection
+SaaS payment solutions
+Payment analytics
+In-app purchase
+Subscription analytics
+Dunning management software
+Solutions
+SaaS billing
+Sell digital products
+Sell software
+Online gaming payments
+Sell outside the App Store
+App studios
+Billing infrastructure for startups
+Enterprise payment solutions
+Resources
+Resource hub
+Blog
+Engineering blog
+Webinars
+Customer stories
+Revenue impact calculator
+A-Z of SaaS metrics
+Support
+Help center
+Developer docs
+Developer sandbox
+SOC 2 compliance
+GDPR compliance
+Company
+About us
+Careers
+We're hiring
+Press
+Partnerships
+Procurement
+Compare
+Stripe
+Lemon Squeezy
+FastSpring
+Chargebee
+Adyen
+Zuora
+Recurly
+Solidgate
+Razorpay
+Cleverbridge
+Gumroad
+PayPal
+Compare all
+Paddle.com Market Ltd. © 2012—2026
+Your Privacy Choices
+Terms of use
+Privacy
+Security

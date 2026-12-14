@@ -1,0 +1,166 @@
+URL: https://solarmagazine.nl/nieuws-zonne-energie/i45388/nieuwe-testomgeving-in-arnhem-moet-vertrouwen-in-energiemanagementsystemen-voor-bedrijven-flink-vergroten
+Scaricata: 2026-12-14 01:52 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Nieuwe testomgeving in Arnhem moet vertrouwen in energiemanagementsystemen voor bedrijven flink vergroten | Solar & Storage Magazine
+Nieuws
+Laatste nieuws
+Nieuws NL
+Nieuws BE
+Energieopslag
+Elektrisch rijden
+Productzoeker
+Installateurzoeker
+Bedrijvenregister
+Tijdschrift
+Contact
+Licht
+Donker
+© Elske Nissen
+20 november 2026
+Nieuwe testomgeving in Arnhem moet vertrouwen in energiemanagementsystemen voor bedrijven flink vergroten
+Op de Electricity Campus in Arnhem is een landelijke testomgeving van start gegaan waarin software voor collectief energiemanagement tussen bedrijven onafhankelijk wordt getest, gevalideerd en opgeschaald.
+Maak ons je Google-favoriet
+Deel dit artikel:
+Het project vindt plaats op het voormalige Kema-terrein in Arnhem. Initiatiefnemers zijn de Electricity Campus zelf, TNO, Universiteit Twente, Connectr en Oost NL, en bedrijven uit heel Nederland kunnen in de testomgeving terecht. Het project sluit aan op de ambitie van de rijksoverheid om het aantal actieve energiehubs te laten groeien van enkele tientallen nu
+naar 500 in 2030
+.
+Collectief sturen op energie
+Steeds meer bedrijven zetten een eigen energiemanagementsysteem in om hun stroomverbruik achter de meter te regelen. De volgende stap is dat de afzonderlijke systemen van bedrijven op hetzelfde bedrijventerrein met elkaar gaan samenwerken. Denk aan een bedrijventerrein waar het ene bedrijf zonnestroom overheeft, terwijl het andere zijn elektrische vrachtwagens wil laden.
+Een collectief energiemanagementsysteem (c-ems) stuurt in zo’n situatie de batterijen, zonnepanelen, laadpalen en bedrijfsprocessen van meerdere bedrijven tegelijk aan. Zo delen bedrijven energie, beperken ze gezamenlijke pieken en benutten ze de beschikbare ruimte op het net beter, wat ruimte geeft voor groei en verduurzaming ondanks netcongestie.
+Onafhankelijke toets
+De markt voor energiemanagementsystemen groeit snel, maar onafhankelijk inzicht in de werking van die systemen ontbreekt nog. Bedrijven, energiehubs, netbeheerders, financiers en verzekeraars willen weten of een systeem betrouwbaar en veilig is. In de nieuwe testomgeving kunnen ontwikkelaars hun systemen testen, valideren en verbeteren, bijvoorbeeld door te kijken hoe ze omgaan met storingen en of ze voldoen aan cybersecurity-eisen. Daarbij worden digitale simulaties gecombineerd met echte energie-installaties op de Electricity Campus. De resultaten moeten bijdragen aan open standaarden, zodat systemen van verschillende leveranciers beter samenwerken en bedrijven niet vastzitten aan één aanbieder.
+‘De sleutel tot grootschalige slimme energiesturing ligt in het goed samenwerken van systemen van verschillende leveranciers’, zegt Wouter Beelen, projectleider bij de Electricity Campus. ‘Op de Electricity Campus willen we in een realistische omgeving aantonen hoe dit met open standaarden mogelijk wordt. Zo creëren we vertrouwen en hoeven we niet voor iedere nieuwe energiehub opnieuw het wiel uit te vinden, en kunnen we slimme energieoplossingen sneller en eenvoudiger opschalen.’
+Arnhem als hotspot
+Arnhem ontwikkelt zich steeds verder als hotspot voor energie-innovatie. In de regio zijn onder de paraplu van Connectr de afgelopen jaren al verschillende test- en onderzoeksfaciliteiten ontstaan, zoals het Energy Demo Field op het Cleantech Park Arnhem en het Power Quality-lab van Hogeschool Arnhem-Nijmegen en ElaadNL. Ook het Nationaal Expertisecentrum Netcongestie opende een aantal jaar geleden zijn deuren in Arnhem, om bedrijven te helpen die met hetzelfde energieprobleem worstelen. Met de komst van de c-ems-testomgeving zet Arnhem nu een volgende stap richting de verregaande digitalisering van het energiesysteem.
+‘Netcongestie remt de groei van bedrijven en is slecht voor ons vestigingsklimaat’, vertelt Helga Witjes (VVD), gedeputeerde Economie van de provincie Gelderland. ‘Daarom moeten we slimmer omgaan met de beschikbare energiecapaciteit. Gelderland loopt met Connectr en het Expertisecentrum voorop in het ontwikkelen, bedenken en toepassen van slimme energieoplossingen. Met deze nieuwe testomgeving helpen we innovatieve bedrijven om hun oplossingen sneller in de praktijk te brengen. Daarmee versterken we niet alleen onze Gelderse economie, maar ook die van Nederland. Want slim energiemanagement gaat niet alleen over energie. Het gaat over investeringen, groei en banen.’
+Budget van 2,7 miljoen
+Voor het C-EMS-initiatief is een budget van circa 2,7 miljoen euro voorzien, waarvan 1,6 miljoen euro afkomstig is uit de Connectr Impulsgelden van de provincie Gelderland. Arnhems Buiten, de organisatie achter de Electricity Campus, is hoofdaanvrager en bouwt de fysieke testomgeving. TNO levert de kennis over open standaarden, de samenwerking tussen verschillende systemen en veilige gegevensuitwisseling. Universiteit Twente ontwikkelt de onafhankelijke test- en validatiemethodes waarmee de systemen objectief worden beoordeeld. Connectr brengt ems-ontwikkelaars en andere partijen uit de energieketen bij het project en koppelt het aan het
+Nationaal Samenwerkingsprogramma EMS
+.
+Het komende jaar gebruiken de partners om de faciliteiten op de campus in te richten en de testmethode te ontwikkelen. Ondertussen gaan ze in gesprek met de sector om wensen en randvoorwaarden in kaart te brengen en de definitieve testcriteria te formuleren.
+Maak Solar & Storage Magazine jouw voorkeursbron in Google
+Met een nieuwe functie van Google bepaal je zelf welke bronnen je als eerste ziet wanneer je zoekt naar nieuws. Volg ons en mis nooit meer het laatste nieuws over zonne-energie en energieopslag.
+Voeg Solar & Storage Magazine toe aan Google
+Meer informatie
+Eerder
+14 oktober 2025
+Arnhemse hackathon ontwikkelt innovatieve software voor energiedelen
+Door:
+Els Stultiens
+Laatste Nieuws
+12 dec 2026
+Subsidiepot voor warmtepompen en isolatie dreigt deze maand leeg te raken na nieuwe stormloop
+12 dec 2026
+‘Nog steeds voordeel voor sociale huurder na afschaffing salderingsregeling’
+12 dec 2026
+‘Teruggave dubbele energiebelasting op thuisbatterij mag niet afhangen van je energieleverancier’
+12 dec 2026
+Dé-installateur in actie bij incidenten met zonnepanelen: ‘Er is een specialist nodig’
+12 dec 2026
+Project van de week | Ziekenhuis op Bonaire wekt stroom op met 2.191 zonnepanelen
+Bekijk al het nieuws
+Producten
+F(G2) Series
+PowerHarbor 6 kWh
+SDT G3 Series 25-40K
+SUN2000-40K-MC0
+Verto 25.0
+EH PLUS+ Series
+Nieuwsbrief
+Meld u aan voor de nieuwsbrief met het laatste nieuws!
+E-mailadres
+Verzenden
+Ja, ik wil de nieuwsbrief ontvangen en heb de
+privacy policy
+gelezen.
+Meest gelezen
+9 dec 2026
+Verzekeraars grijpen in bij stekkerbatterijen, zonder aparte groep geen dekking meer bij uitgangsvermogen boven 800 watt
+Verzekeraars stellen voor het eerst harde eisen aan stekkerbatterijen. Wie een losse thuisbatterij met meer dan 800 watt vermogen niet op een aparte groep aansluit, is bij FBTO en Interpolis niet langer verzekerd tegen schade.
+7 dec 2026
+Kabinet wil weten waar omvormers van batterijen en zonnepanelen vandaan komen en verkent herkomsteisen
+Minister Van Veldhoven verkent of Nederland herkomsteisen voor omvormers kan opnemen in het nationale beleid. Welke omvormers daaronder zouden kunnen vallen, bakende zij tijdens het Kamerdebat niet af.
+7 dec 2026
+Dubbele energiebelasting op thuisbatterij verdwijnt tegelijk met salderingsregeling, maar alleen als energieleverancier meewerkt
+Energieleveranciers mogen vanaf 1 januari 2027, dus zodra de salderingsregeling verdwijnt, stroom die klanten alleen tijdelijk in hun thuisbatterij opslaan buiten de energiebelasting houden. Dat meldt het kabinet, een wetswijziging voor het aanpakken van de dubbele energiebelasting blijkt niet nodig.
+8 dec 2026
+Consumenten laten einddatum energiecontract op grote schaal voorbijgaan en rollen ongemerkt het duurste tarief in
+Ruim een derde van de consumenten laat de einddatum van het energiecontract ongemoeid. Wie niets regelt, rolt het variabele tarief in en dat kost dit jaar volgens Overstappen.nl gemiddeld 820 euro per jaar meer dan een vast contract.
+Vacatures
+Eigenenergie.net
+AC Monteur zonnepanelen
+Geldrop
+Fulltime (40 uur)
+Eigenenergie.net
+Junior Accountmanager
+Geldrop
+>32-40 uur
+Bekijk alle vacatures
+Nu in Het Tijdschrift
+Solar & Storage Magazine Marktgids 2027
+De Marktgids 2027 van Solar & Storage Magazine is verschenen. De jaarlijkse bijlage bij de december 2026-editie biedt een totaaloverzicht van de energieopslag- en zonne-energiemarkt. Het tijdschrift is kosteloos te downloaden.
+Bekijk alle magazines
+Dossiers
+De harde cijfers | Marktdata
+Dwangarbeid productie zonnepanelen
+Dynamische energiecontracten
+Importheffingendossier
+Salderingsregeling
+SDE++
+Terugdraaiende teller
+Verbod zonneparken
+Agenda
+16 dec
+2026
+Midea thuisbatterij installatie training
+17 dec
+2026
+Growatt-installatietraining
+25 dec
+2026
+Kennissessie: De Kracht van Slimme zakelijke Energieopslag
+27 - 28 jan 2027
+InterSolution 2027
+16 - 18 mar 2027
+Sustainable Solutions Amsterdam
+Bekijk de volledige agenda
+Nieuws
+Laatste nieuws
+Energieopslag
+Elektrisch rijden
+Tijdschrift
+Snel naar
+Privacy
+Disclaimer
+Nieuwsbrief
+Adverteren
+Abonneren
+Vacatures
+Bedrijvenregister
+Installateurzoeker
+Cookievoorkeuren wijzigen
+English
+Geef ons feedback
+Vertel ons wat je van onze website vindt.
+Tip de redactie
+Geef tips aan ons door.
+Adverteren
+Bekijk hier de mogelijkheden.
+© Dé Duurzame Uitgeverij
+Gelukt!
+Bericht sluiten
+Oeps, daar ging iets fout...
+Bericht sluiten
+Meld u aan voor onze nieuwsbrief
+Blijf op de hoogte van het laatste nieuws!
+E-mailadres
+Verzenden
+Ja, ik wil de nieuwsbrief ontvangen en heb kennis genomen van de
+privacy policy
+.
+Het lijkt erop dat u een adblocker gebruikt
+Beste bezoeker, wij zien dat u gebruikmaakt van software om advertenties te blokkeren. Door het gebruik van deze software kan het zijn dat sommige onderdelen van onze website niet optimaal functioneren.
+Bovendien willen wij u wijzen op het feit dat advertentieopbrengsten het voor de redactie mogelijk maken om u kosteloos dagelijks van het laatste zonne-energienieuws te voorzien.
+Wij willen u daarom vragen om de betreffende software uit te schakelen. Dit heeft geen gevolgen voor uw privacy, omdat de website van Solar & Storage Magazine geen gebruikmaakt van advertentietrackers.
+Ga door zonder adblocker

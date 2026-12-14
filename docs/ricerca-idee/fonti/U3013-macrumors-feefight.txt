@@ -1,0 +1,451 @@
+URL: https://www.macrumors.com/2026/08/12/app-store-fee-fight-24-hour-delay/
+Scaricata: 2026-12-14 01:52 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Supreme Court Lets Apple Delay App Store Fee Fight for 24 Hours - MacRumors
+Skip to Content
+Got a tip for us?
+Let us know
+a.
+Send us an email
+b.
+Anonymous form
+close
+Front Page
+Roundups
+Guides
+How Tos
+Deals
+Buyer's Guide
+Forums
+Forums
+Login
+Register
+New Posts
+Visit Forums
+New Posts
+Login
+Register
+Visit Forums
+Alerts
+Direct messages
+Watched
+New Posts
+Visit Forums
+Apple HomeView
+iPhone Duo
+iPhone 18 Pro
+Mac mini
+Mac Studio
+iOS 27
+iPadOS 27
+macOS Golden Gate
+MacBook Neo
+iPhone 17e
+AirTag
+iPhone 18
+iOS 26
+iPhone 17
+macOS Tahoe
+Apple Black Friday
+MacBook Pro
+iPadOS 26
+iMac
+HomePod
+Apple TV
+iPad Pro
+iPhone Air
+Apple Vision Pro
+iPhone 16
+AirPods 5
+Apple Watch Ultra 4
+HomePod mini 2
+MacBook Air
+iPad
+AirPods Max 2
+AirPods Pro 3
+Apple Deals
+Apple Watch 12
+Apple Watch SE 3
+Studio Display
+iPad Air
+iPad mini
+watchOS 27
+CarPlay
+Apple Pay
+watchOS 26
+All
+>
+Front Page
+Roundups
+Guides
+How Tos
+Deals
+Buyer's Guide
+Upcoming Products
+Forums
+Archives
+Tips / Contact Us
+Supreme Court Lets Apple Delay App Store Fee Fight for 24 Hours
+Wednesday August 12, 2026 4:21 pm PDT
+by
+Juli Clover
+U.S. Supreme Court Justice Elena Kagan today granted Apple a
+one-day stay
+in its legal fight with
+Epic Games
+, giving Apple more time to outline the fees it wants to charge developers for linking out to purchase options on the web.
+Just yesterday, the U.S. District Court for the Northern District of California
+denied Apple's request for a stay
+in the proceedings, giving Apple 24 hours to deliver its fee proposal. Apple then submitted an emergency filing to the Supreme Court, arguing that fee calculations should be paused until the justices hear the case and make a decision on the contempt ruling. If the contempt ruling is thrown out, fee proceedings won't be necessary.
+Bloomberg
+says the short stay is meant to give the high court more time to consider Apple's request. Without the pause, Apple would have needed to submit its proposed fees to the court by 5:00 p.m. Eastern Time on Wednesday. Apple now has until 5:00 p.m. on Thursday, unless the Supreme Court gives the company a longer reprieve. Kagan already denied a similar stay request earlier this year.
+The fight over fees is part of
+an ongoing dispute with Epic Games
+that started in 2020. Apple won the initial legal fight and wasn't declared a monopolist, but the company was ordered to change its anti-steering rules to let developers link to non-App Store purchase options. Apple did so, but charged fees that were almost identical to standard
+App Store
+fees.
+‌Epic Games‌ accused Apple of violating the injunction, and the court agreed. Apple was
+found in contempt of court
+for willfully violating the original ruling, and barred from collecting fees on links in the U.S. ‌App Store‌.
+An appeals court ruling upheld the contempt decision, but said Apple was due reasonable fees for its intellectual property. The case was sent back to district court to determine what a reasonable fee might be. Apple then appealed to the Supreme Court, and the justices agreed to hear it.
+Apple wants the Supreme Court to throw out the contempt ruling, negating the order barring it from collecting fees and the subsequent appeals court order mandating reasonable fee calculations. Apple has argued that regulators worldwide are watching to see what a U.S. court considers a reasonable rate, so fee proceedings set a reference point even if the contempt ruling is thrown out.
+Apple has not collected fees from link-outs in the U.S. since April 2025, and the company would rather continue to collect no money while it exhausts all appeals than have the court establish a rate.
+Tags:
+App Store
+,
+Epic Games
+,
+Epic Games vs. Apple  Guide
+,
+Apple Lawsuits
+[
+158 comments
+]
+Get weekly top MacRumors stories in your inbox.
+Leave this field empty
+See more MacRumors in Google Search:
+Popular Stories
+Siri AI Settlement: Here's How Much Apple Will Pay You
+Saturday November 21, 2026 9:08 am PST by
+Joe Rossignol
+In May, Apple agreed to pay $250 million to settle a U.S. class action lawsuit over Siri AI's delayed launch, and there is one month remaining to submit a claim through the settlement website. In a court document earlier this week, lawyers said that claimants will likely receive at least $61 per eligible iPhone, based on early participation data so far.
+The exact payment amount per eligible ...
+Read Full Article
+•
+55 comments
+Apple Celebrates Pokémon With iPhone Wallpapers and Special Gift Card
+Monday November 16, 2026 11:11 am PST by
+Joe Rossignol
+Apple has announced that it is celebrating the 30th anniversary of Pokémon in a variety of ways starting today — primarily in Japan.
+First, Apple is selling Pokémon Special Edition gift cards featuring Applin until November 30 at all Apple Store locations in Japan. The cards can be loaded with ¥1,000 to ¥250,000, and there is a limit of three per customer while supplies last.
+Second,...
+Read Full Article
+•
+23 comments
+Apple Has an iPhone Notifications Problem
+Wednesday November 25, 2026 8:14 am PST by
+Joe Rossignol
+Apple has rules in place that are supposed to protect iPhone users from unwanted advertising in push notifications and Live Activities, but some apps appear to be flouting these rules, and Apple does not appear to be consistently enforcing them.
+Apple's App Store guidelines do allow iPhone apps to send push notifications for promotions or direct marketing purposes, but only if users have...
+Read Full Article
+•
+110 comments
+Top Rated Comments
+HiVolt
+17 weeks ago
+I don't think Apple should have the right to charge a fee for purchasing a subscription outside of its store, if they won't allow alternative App Stores.
+People own their hardware, they should have an explicit choice. It's already a settled thing in the EU. The world hasn't collapsed as far as I know because its allowed there and millions of phones aren't being hacked.
+Score:
+18 Votes (
+Like
+|
+Disagree
+)
+0
+0572895
+17 weeks ago
+Apple shouldn’t implement anticompetitive practices but they should be allowed to charge the going rate for the last many years.
+Apple has been engaged in anticompetitive practices and willful non compliance for years.
+Score:
+13 Votes (
+Like
+|
+Disagree
+)
+Daniel Poulin
+17 weeks ago
+This is a ridiculous circus from top to bottom. It's a legal battle for the sake of a legal battle. Gross.
+I agree that it's a circus, but it's not just for the sake of a legal battle. The court has the opportunity to prevent anti-competitive practices. I get that Epic is simply acting in their self-interest here, but preventing apple from implementing anti-competitive practices is in consumers' interests, and that's why the court continues to weigh in on this.
+I care about Apple's products a lot more than I care about Epic's products, which is why I hope courts continue to prevent apple from engaging in anti-competitive practices. For me it's not about who "wins" and "loses" between corporations, it's about whether the consumer gains some reasonable protections.
+Score:
+12 Votes (
+Like
+|
+Disagree
+)
+CalMin
+17 weeks ago
+Apple sees these fees as its future.  They're never going to yield unless one of their executives is threatened with jail.
+Interestingly - as much as we complain about the 30% cut - on balance it is still a good deal for devs.  My wife has self-published her first book (physical copies - it's a kids book) and she's losing 50-60% of the revenue to 3rd-parties.  If someone offered her a 30% deal she'd jump at it!
+Score:
+11 Votes (
+Like
+|
+Disagree
+)
+A
+aidler
+17 weeks ago
+No matter how hard Apple fights, the days of them demanding their insane 30% commission and forcing everyone to use their App Store are coming to an end. It's just a matter of time. Change is coming. By all means, let them spend ungodly sums on legal fees for nothing in the end.
+Score:
+6 Votes (
+Like
+|
+Disagree
+)
+0
+0572895
+17 weeks ago
+Apple has been engaged in anticompetitive practices and willful non compliance for years.
+Actually Apple was found to be in malicious compliance by the U.S. District Judge. To those who downvoted my post these are facts.
+Score:
+6 Votes (
+Like
+|
+Disagree
+)
+Read All Comments
+Next Article
+November 20 Marked the End of an Era at Apple
+Videos
+Looking Back on 5 Years of The MacRumors Show | Episode 222
+Watch on
+YouTube
+Looking Back on 5 Years of The MacRumors Show | Episode 222
+Apple's Robot HomeView: Everything We Know So Far
+iPhone Duo: After the Hype, Is It STILL Worth It?
+The 20th Anniversary iPhone Won't Be What We Expected (NEW LEAKS)
+Apple's New (RED) Products and Siri AI Problems | Episode 221
+See more videos
+Guides
+iOS 27 Features
+Our comprehensive guide highlighting every major new addition in iOS 27, plus how-tos that walk you through using the new features.
+50 macOS Golden Gate Features
+New features and lesser-known changes to check out if you're upgrading.
+iOS 27.2 Features
+Siri AI improvements, Suggestions in Messages, Apple Music rebrand, and more.
+Just Got an iPhone Duo? Try These Features First
+Apple's iPhone Duo is in customers' hands, and our dedicated how-to series explains the new features worth trying first.
+•
+iPhone 18 Pro vs iPhone 16 Pro
+•
+iPhone 18 Pro: The New Features You Should Try First
+•
+iPhone Mirroring Not Working?
+•
+Apple Watch Series 12 vs Ultra 4
+•
+Apple Intelligence Guide
+•
+21 Time-Saving iPhone Tips
+•
+14 macOS Tips to Make Your Life Easier
+•
+One AirPod Not Working?
+See more guides
+Upcoming
+iPhone 18
+Early 2027
+Apple's cheapest flagship model could get an A20 chip, more RAM, and display improvements.
+iPhone 18e
+Early 2027
+A20 chip, 9GB RAM, and perhaps some display-related upgrades including a Dynamic Island.
+iPad 12
+Early 2027
+A19 chip, 8GB RAM for Apple Intelligence, N1 networking chip, and C1X modem for cellular models expected.
+MacBook Neo
+Early 2027
+A19 Pro chip, 12GB RAM, and maybe some new color options.
+•
+MacBook Air
+•
+iPhone Air 2
+•
+iPad Air
+•
+iPad Pro
+•
+Apple Smart Glasses
+•
+20th-Anniversary iPhone
+•
+iPhone Duo 2
+See full product calendar
+Other Stories
+November 20 Marked the End of an Era at Apple
+6 hours ago by Joe Rossignol
+Apple Releases Final New Products of 2026
+1 day ago by Joe Rossignol
+How to Put Your iPhone Duo in Recovery Mode
+1 day ago by Tim Hardwick
+Apple Offers Rare Look Inside iPhone Research Lab
+1 day ago by Hartley Charlton
+iPhone 19 Pro and iPhone 20 Pro Could Both Launch in 2027
+2 days ago by Tim Hardwick
+MacRumors attracts a broad audience of both consumers and professionals interested in the latest technologies and products. We also boast an active community focused on purchasing decisions and technical aspects of the iPhone, iPad, Mac, and other Apple platforms.
+About MacRumors.com
+Advertise on MacRumors
+Our Staff
+Arnold Kim
+Editorial Director
+Email
+•
+X.com
+Eric Slivka
+Editor in Chief
+Email
+•
+X.com
+Juli Clover
+Managing Editor
+Email
+•
+X.com
+Joe Rossignol
+Senior Reporter
+Email
+•
+X.com
+Mitchel Broussard
+Deals Editor
+Email
+•
+X.com
+Tim Hardwick
+Senior Editor
+Email
+•
+X.com
+Hartley Charlton
+Senior Editor
+Email
+•
+X.com
+Marianne Schultz
+Project Manager
+Email
+•
+X.com
+Dan Barbera
+Video Content Producer
+Email
+•
+X.com
+Ryan Barrieau
+Graphic Designer
+Email
+•
+X.com
+Steve Moser
+Contributing Writer
+Email
+•
+X.com
+Aaron Perris
+Contributor
+Email
+•
+X.com
+Related Links
+YouTube
+Apple's Robot HomeView: Everything We Know So Far
+iPhone Duo: After the Hype, Is It STILL Worth It?
+The 20th Anniversary iPhone Won't Be What We Expected (NEW LEAKS)
+AirPods Max 2 vs Beats 360: Which Should You Buy?
+iPhone 18, 18e and iPhone Air 2 LEAKS: Everything Coming This Spring
+The MacRumors Show
+Looking Back on 5 Years of The MacRumors Show | Episode 222
+Apple's New (RED) Products and Siri AI Problems | Episode 221
+Everything Coming With iPhone 18, 18e, and iPhone Air 2 | Episode 220
+What’s Next for iPhone Duo? | Episode 219
+HomeView and Apple TV 4K First Impressions | Episode 218
+Copyright © 2000-2026 MacRumors.com, LLC.
+Privacy / DMCA contact / Affiliate and FTC Disclosure
+Accessibility Statement
+[
+Featured On/Off
+] [
+Full Articles On/Off
+] [
+Fluid
+|
+Fluid HD
+] [
+Auto
+|
+Light
+|
+Dark
+]
+Latest Stories
+AirPods 5 With Wireless Charging Case Hits $104 Low Price on Amazon
+9 hours ago
+Apple Pay Now Lets You 'Pay Later' With PayPal
+9 hours ago
+Top Stories: iOS 27.3 Next Week, Apple's Early 2027 Release Plans, and More
+12 hours ago
+Modder Puts Working iOS 27 on GTA VI's In-Game Phone
+1 day ago
+Apple Pay Users Can Get 35% Off Domino's This Weekend
+1 day ago
+OpenAI Launches GPT-6.3 Astra as New ChatGPT Flagship
+1 day ago
+The MacRumors Show: Looking Back on 5 Years of the Podcast
+1 day ago
+AirPort Base Stations: Will Apple Ever Release Wi-Fi Routers Again?
+1 day ago
+Apple Watch Series 12 All-Time Low Prices Beginning to Slip, Get One at $99 Off for Christmas
+1 day ago
+iPhone Air 3 Reportedly Missing From Apple's 2028 Roadmap
+2 days ago
+Apple's (RED) AirPods Max 2 Hits New Low Price of $429
+2 days ago
+iPhone 21 Could Feature a 'Privacy Island' to Hide On-Screen Content
+2 days ago
+'TIMBERLAKE' Four-Part Documentary Now Streaming on Apple TV
+2 days ago
+20th Anniversary iPhone Among Four 2027 Pro Models, Says Leaker
+2 days ago
+AI Assistant Instinct to Expand Beyond iMessage With Own App
+2 days ago
+Apple Releases Safari Technology Preview 258 With Bug Fixes and Performance Improvements
+2 days ago
+Apple Commissions Miniature Winter Village Inspired by Apple TV Shows
+2 days ago
+Discord Rolling Out Rebuilt App With Faster Performance
+2 days ago
+iPhone Duo Hits 1 Million Folds and Still Works
+2 days ago
+HomeView 27.3 Adds AI Apps, Soundscapes, and Door Lock Fix
+2 days ago
+iPhone's New 'Restricted Mode' Can Block Apps If You Miss a Payment
+2 days ago
+Apple Releases 27.3 HomeView Software Update
+2 days ago
+Google Adds Chat-Based Skill Building to Gemini in Chrome
+2 days ago
+New iPhone Duo Ad Arrives as Orders Ship Before Christmas
+2 days ago
+Philips Hue Wired Cameras and Doorbell Now Work With Apple Home
+2 days ago
+Get $850 Off M5 Max 16-Inch MacBook Pro With Rare All-Time Low Price [Updated]
+2 days ago
+Amazon Takes $150 Off M4 iPad Air With Return of Record Low Prices
+2 days ago
+Sonos Adds iPhone Home Screen Widgets for Music Playback
+3 days ago
+Amazon Planning New Mobile Devices Powered by Alexa for 2027 and Beyond
+3 days ago
+iOS 27 Runs on Android Phones in New Open-Source Project
+3 days ago
