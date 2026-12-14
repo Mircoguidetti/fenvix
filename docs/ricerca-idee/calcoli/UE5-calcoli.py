@@ -1,10 +1,10 @@
-# Z5 - EvenUp -> Italia (danno alla persona). Cosa si conta:
-# A) spesa annua RC auto per danni alla persona (feriti + morti) [Z5018]
-# B) compensi di chi assiste i danneggiati se il 10-20% [Z5011] fosse applicato a una quota di pratiche assistite (ipotesi 30%/50%/70%, NON verificata)
-# C) EvenUp: ricavi a contratto per studio e per caso [Z5049 in Z3049; 20.000 casi/settimana]
-# D) prezzi annui di chi vende software simile in Italia [Z5020 Docsy, Z5033 Lexroom]
-# E) aggiornamenti tabellari verificati [Z5038, Z5006, Z5002]
-# F) Taddia: pratiche per sede [Z5029]; malasanita' [Z5055, Z5054]
+# UE5 - EvenUp -> Italia (danno alla persona). Cosa si conta:
+# A) spesa annua RC auto per danni alla persona (feriti + morti) [UE5018]
+# B) compensi di chi assiste i danneggiati se il 10-20% [UE5011] fosse applicato a una quota di pratiche assistite (ipotesi 30%/50%/70%, NON verificata)
+# C) EvenUp: ricavi a contratto per studio e per caso [UE5049 in UE3049; 20.000 casi/settimana]
+# D) prezzi annui di chi vende software simile in Italia [UE5020 Docsy, UE5033 Lexroom]
+# E) aggiornamenti tabellari verificati [UE5038, UE5006, UE5002]
+# F) Taddia: pratiche per sede [UE5029]; malasanita' [UE5055, UE5054]
 feriti_bn, morti_bn = 4.5, 2.5
 A = feriti_bn + morti_bn
 print(f"A spesa danni alla persona RC auto 2025: {A:.1f} mld EUR")

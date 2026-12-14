@@ -153,13 +153,13 @@ Schede in `temi/R1-*.md` ... `temi/R3-*.md`. Revisione: nel giro del memo aggior
 
 ## Giri 15-16 (14/12 pomeriggio): prodotti americani da milioni con un angolo italiano
 
-Istruzioni: `istruzioni-giro15.md`, `istruzioni-giro16.md`. Schede `temi/Z1-*`, `Z2-*`, `Z3-*` (38 coppie, filtro vecchio)
-e `temi/Z4-*` ... `Z7-*` (filtro nuovo di Mirco, 14:16). Memo con verdetto e rivalutazione di tutte le coppie:
+Istruzioni: `istruzioni-giro15.md`, `istruzioni-giro16.md`. Schede `temi/UE1-*`, `UE2-*`, `UE3-*` (38 coppie, filtro vecchio)
+e `temi/UE4-*` ... `UE7-*` (filtro nuovo di Mirco, 14:16). Memo con verdetto e rivalutazione di tutte le coppie:
 `docs/memos/prodotti-usa-angolo-italia-14-12.md` (plan-ceo-review + 4 giri di revisore esterno, ultimo pulito).
 | # | Candidato | Verdetto | Perché (in breve) |
 |---|---|---|---|
-| Z4 | Vanta → NIS2 italiano con prove automatiche sulle misure ACN | passa debole (1° in classifica) | mercato e manutenzione forti (5-6 cambi ACN in 18 mesi); rischio Formalize |
-| Z7 | MainStreet/Gusto → esoneri INPS non usati, per consulenti del lavoro | passa debole (2°) | 19 atti in 30 mesi; "frazione limitata" degli aventi diritto; TeamSystem solo per i suoi; prezzo a % naturale |
-| Z6 | Abridge/Redox → referti delle strutture private nel FSE 2.0 | passa debole (3°) | 33 versioni del Gateway; 43 connettori di 38 fornitori già dentro; in gran parte una tantum |
-| Z5 | EvenUp → danni alla persona | passa debole (4°) | 7,0 mld €/anno pagati; angolo probabile non provato; manutenzione debole |
+| UE4 | Vanta → NIS2 italiano con prove automatiche sulle misure ACN | passa debole (1° in classifica) | mercato e manutenzione forti (5-6 cambi ACN in 18 mesi); rischio Formalize |
+| UE7 | MainStreet/Gusto → esoneri INPS non usati, per consulenti del lavoro | passa debole (2°) | 19 atti in 30 mesi; "frazione limitata" degli aventi diritto; TeamSystem solo per i suoi; prezzo a % naturale |
+| UE6 | Abridge/Redox → referti delle strutture private nel FSE 2.0 | passa debole (3°) | 33 versioni del Gateway; 43 connettori di 38 fornitori già dentro; in gran parte una tantum |
+| UE5 | EvenUp → danni alla persona | passa debole (4°) | 7,0 mld €/anno pagati; angolo probabile non provato; manutenzione debole |
 

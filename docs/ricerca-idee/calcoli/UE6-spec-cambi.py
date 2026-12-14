@@ -1,5 +1,5 @@
 # Quante volte cambiano le regole tecniche del FSE 2.0 (prova che la manutenzione pesa)
-# Dati: fonti/Z6016 (registro modifiche specifiche REST Gateway) e fonti/Z6015 (changelog checklist accreditamento)
+# Dati: fonti/UE6016 (registro modifiche specifiche REST Gateway) e fonti/UE6015 (changelog checklist accreditamento)
 # Si conta: righe del registro con data, per anno; versioni della checklist; tipi di documento nuovi nella checklist.
 import re, sys, collections, datetime
 gtw, chk = sys.argv[1], sys.argv[2]

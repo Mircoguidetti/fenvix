@@ -11,7 +11,7 @@ Leggi prima, per intero, `istruzioni-ricercatori.md` (come si scaricano e si leg
 "Cosa consegnare", sostituita sotto). Controlla in `registro.md` cosa è già stato guardato (non rifarlo).
 
 **Ricerca:** solo WebSearch, al massimo 40 ricerche. Pagine scaricate intere con `strumenti/prendi.py`, ID con il tuo
-prefisso (Z1001, Z2001, Z3001...). Se finisce il tetto, NON usare altri motori: continua con indirizzi noti e link
+prefisso (UE1001, UE2001, UE3001...). Se finisce il tetto, NON usare altri motori: continua con indirizzi noti e link
 dentro le pagine. Nelle ricerche non mettere il nome del progetto né dati non pubblici. Niente contatti, niente
 registrazioni, niente spese, niente commit, niente scritture in `/mnt/project-files`.
 

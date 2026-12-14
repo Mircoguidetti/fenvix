@@ -19,15 +19,15 @@ capacità: per un memo di ricerca non c'è codice; dove non c'è niente da dire 
 
 - Metodo e strumenti dei giri 1-14 (`istruzioni-ricercatori.md`, `strumenti/prendi.py`): riusati.
 - Registro: le coppie già viste (Q1 recupero SdI, N3 NIS2 debole, I5/K5 CRA) non sono rifatte; NIS2 è ripresa con fatti
-  nuovi (Z2, Z4).
+  nuovi (UE2, UE4).
 
 | Righe di realtà | Esito |
 |---|---|
-| premise-table | finding corretto: Vanta 400 M$ era scritto "CEO"; la fonte Z4037 è Sacra che riporta il dato. Drata 160 M$ è stima Sacra. Corretto nel memo. `unverified=0` sulle cifre del memo: ognuna ha la riga nella scheda (controllate con grep: Z4 r.43-44, 87-92, 122; Z7 r.40-47, 118, 125, 144, 152, 161; Z6 r.65, 98, 108, 72, 132; Z5 r.45, 52, 72, 110, 160) |
+| premise-table | finding corretto: Vanta 400 M$ era scritto "CEO"; la fonte UE4037 è Sacra che riporta il dato. Drata 160 M$ è stima Sacra. Corretto nel memo. `unverified=0` sulle cifre del memo: ognuna ha la riga nella scheda (controllate con grep: UE4 r.43-44, 87-92, 122; UE7 r.40-47, 118, 125, 144, 152, 161; UE6 r.65, 98, 108, 72, 132; UE5 r.45, 52, 72, 110, 160) |
 | already-done | pass: nessun memo precedente su "prodotti USA + angolo italiano" (`grep` in `docs/memos/`, `registro.md`) |
 | surface-check | n/a: nessun comando o API nel memo |
 | binding-decisions | finding corretto: `CLAUDE.md` dice "Idea attiva: agenti AI"; il memo ora dice esplicitamente che non la cambia |
-| numbers | pass: i numeri nuovi vengono dai calcoli Z4-Z7/Z1-Z3 rifatti in awk; quelli dei venditori sono marcati |
+| numbers | pass: i numeri nuovi vengono dai calcoli UE4-UE7/UE1-UE3 rifatti in awk; quelli dei venditori sono marcati |
 | deferred-asks | pass: Mirco ha chiesto 1-3 coppie o nessuna; il memo dà 4 con classifica e raccomanda 2 |
 | pr-count | n/a: nessuna PR |
 
@@ -58,7 +58,7 @@ Il memo va nella direzione giusta. Nessuna scelta di approccio da fare (0D): "No
 | Errore possibile | Cosa lo scatena | Effetto sul verdetto | Come si scopre |
 |---|---|---|---|
 | Formalize raccoglie già le prove in automatico sulle misure ACN | sua documentazione o demo | coppia 1 scende a "non passa" sul punto 4 | leggere la doc delle integrazioni (prova scritta) |
-| TeamSystem fa il controllo a posteriori su tutti i dipendenti | brochure bloccata Z7029 | coppia 2 si restringe agli studi non TeamSystem | leggere la brochure o la doc tecnica |
+| TeamSystem fa il controllo a posteriori su tutti i dipendenti | brochure bloccata UE7029 | coppia 2 si restringe agli studi non TeamSystem | leggere la brochure o la doc tecnica |
 | Il non usato degli esoneri è quasi tutto non recuperabile | requisiti non provabili dopo | valore della coppia 2 crolla | prova su flussi veri |
 | Le strutture sanitarie scoperte sono poche | dati regionali | coppia 3 piccola | monitoraggi regionali |
 | Un cliente non paga una percentuale | nessun cliente sentito | tutte | pilot |
@@ -66,7 +66,7 @@ Il memo va nella direzione giusta. Nessuna scelta di approccio da fare (0D): "No
 3. **Sicurezza:** nessun dato non pubblico nelle ricerche; nessun contatto. Pass.
 4. **Casi limite:** le soglie KILL sono scelte da Claude e marcate "da rivedere". Pass.
 5. **Qualità:** n/a (nessun codice).
-6. **Test:** ogni numero ha un programma rifatto in awk (calcoli Z1-Z3, Z4-Z7). Pass.
+6. **Test:** ogni numero ha un programma rifatto in awk (calcoli UE1-UE3, UE4-UE7). Pass.
 7. **Prestazioni:** n/a.
 8. **Osservabilità:** fonti salvate intere con URL e data in testa. Pass.
 9. **Rilascio:** n/a.

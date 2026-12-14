@@ -1,5 +1,5 @@
-# Z2 - secondo modo indipendente (awk) per gli stessi numeri.
-# Uso: awk -F'\t' -f Z2_calcoli.awk Z2_dati/catalogo_acn_saas_csp.tsv
+# UE2 - secondo modo indipendente (awk) per gli stessi numeri.
+# Uso: awk -F'\t' -f UE2_calcoli.awk UE2_dati/catalogo_acn_saas_csp.tsv
 BEGIN {
   printf "1) ARR medio per cliente (USD/anno)\n"
   printf "   Vanta dic-2026 %10.0f\n", 400000000/20000

@@ -1,5 +1,5 @@
-# Z3 - stessi conti di Z3_fse_mercato.py, rifatti in awk partendo dai dati grezzi (secondo modo indipendente).
-# Uso: awk -f Z3_fse_mercato.awk
+# UE3 - stessi conti di UE3_fse_mercato.py, rifatti in awk partendo dai dati grezzi (secondo modo indipendente).
+# Uso: awk -f UE3_fse_mercato.awk
 BEGIN {
   # A) ambulatori e laboratori: totale e quota privati accreditati (OASI 2024 tab. 4.7)
   split("Italia Lazio Campania Puglia", r, " ")

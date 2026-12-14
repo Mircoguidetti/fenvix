@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Estrae le schede SaaS di fornitori privati (CSP) dal Catalogo cloud ACN scaricato a pagine.
-Uso: python3 -I Z2_estrai_catalogo.py <cartella_pagine_html> <uscita.tsv>
+Uso: python3 -I UE2_estrai_catalogo.py <cartella_pagine_html> <uscita.tsv>
 Conta: schede SaaS qualificate di CSP privati (filtro erogazione=CSP, categoria=SaaS), con livello,
 fornitore, data inizio e fine validita'. Nessuna stima: solo cio' che c'e' nel catalogo pubblico.
 """

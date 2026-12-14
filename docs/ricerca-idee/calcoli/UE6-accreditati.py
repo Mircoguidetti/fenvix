@@ -1,5 +1,5 @@
 # Conta la lista ufficiale dei software convalidati al Gateway FSE 2.0 (fase 1)
-# Dati: fonti/Z6011-accreditati-results.txt (README del repo ministero-salute/it-fse-accreditati, scaricato 14/12/2026)
+# Dati: fonti/UE6011-accreditati-results.txt (README del repo ministero-salute/it-fse-accreditati, scaricato 14/12/2026)
 # Cosa si conta: righe della tabella; fornitori (nome normalizzato); coppie fornitore+applicativo;
 # per tipo documento: quanti applicativi distinti lo coprono; righe per anno di validazione.
 import sys, re, collections
