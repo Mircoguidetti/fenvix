@@ -1,0 +1,167 @@
+URL: https://storagenewsletter.com/2021/10/05/scalemp-sold-to-sap-last-june
+Scaricata: 2026-12-13 23:53 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+ScaleMP Sold to SAP Last June - StorageNewsletter
+-- Categories --
+M&As
+Start-Ups
+Systems (RAID, NAS, SAN, Appliance)
+Financial Results, Investments and IPOs
+Market Reports/Research & Certifications
+Solid State (flash, SSD...), Memory...
+Hard Disk Drives
+Tapes
+Optical, DNA
+Software
+People
+Cloud, Online Backup, SSPs, MSPs
+Networking and Connectivity
+Security
+Partnership (OEM, Channel, Dist. & Alliance)
+Customer Wins, Awards
+Business & Corporate
+Exhibitions & Conferences
+History
+Miscellaneous
+-- More resources --
+Complete List of 235 SSD Makers
+All Financial Rounds of Funding of Storage Start-Ups Since 2000
+All M&As in 2023
+All Companies in All-Flash Subsystems
+Storage Dictionary (SNIA)
+History of Storage Industry
+Storage Abbreviations
+Top Fastest Growing Storage Companies in 2022
+Top Storage Companies in 2023
+Total Enterprise Storage Systems Installed Base Expected to Grow at 30.9% CAGR between 2020–2025
+What Do Represent All These Bytes?
+About Us
+Editorial Policy
+Submit News
+Advertise with Us
+Conf. Dir
+Awards
+Contact Us
+What are you looking for ?
+Search for:
+About Us
+Editorial Policy
+Submit News
+Advertise with Us
+Conf. Dir
+Awards
+Contact Us
+Search for:
+Categories
+-- Navigate --
+M&As
+Start-Ups
+Systems (RAID, NAS, SAN, Appliance)
+Financial Results, Investments and IPOs
+Market Reports/Research & Certifications
+Solid State (flash, SSD...), Memory...
+Hard Disk Drives
+Tapes
+Optical, DNA
+Software
+People
+Cloud, Online Backup, SSPs, MSPs
+Networking and Connectivity
+Security
+Partnership (OEM, Channel, Dist. & Alliance)
+Customer Wins, Awards
+Business & Corporate
+Exhibitions & Conferences
+History
+Miscellaneous
+More Resources
+Complete List of 235 SSD Makers
+All Financial Rounds of Funding of Storage Start-Ups Since 2000
+All M&As in 2023
+All Companies in All-Flash Subsystems
+Storage Dictionary (SNIA)
+History of Storage Industry
+Storage Abbreviations
+Top Fastest Growing Storage Companies in 2022
+Top Storage Companies in 2023
+Total Enterprise Storage Systems Installed Base Expected to Grow at 30.9% CAGR between 2020–2025
+What Do Represent All These Bytes?
+Home
+»
+Start-Ups
+»
+ScaleMP Sold to SAP Last June
+ScaleMP Sold to SAP Last June
+Old start-up in virtualization for high-end computing
+By Philippe Nicolas | October 5, 2021 at 2:03 pm
+Navigating the web recently, we discovered that
+ScaleMP, Inc.
+disappeared as its web site is not responding anymore (see image below).
+Founded in 2003, the old start-up, located in Fort Lee, NJ, and into virtualization for high-end computing, got a total of $18 million in financial founding, including $8 million in 2008 and $10 million in 2018.
+So we investigate and found that SAP acquired the company before the summer according to this
+article
+.
+Also one of its founder and long time CTO, Shai Fultheim, works now as CTO and chief expert, future computing platforms at Huawei, after around 18 years at ScaleMP.
+Read also :
+ScaleMP vSMP MemoryONE Software Enables Memory Expansion for AWS EC2 Instances
+With NVMe SSD
+September 30, 2020 | Press Release
+ScaleMP Expands vSMP MemoryONE Software to Support Range of NVMe SSDs
+From Intel, Western Digital, Micron and Samsung.
+September 2, 2020 | Press Release
+SC19: ScaleMP With Intel
+To support Optane for desktop environment
+November 25, 2019 | Press Release
+Liqid Partners With ScaleMP to Introduce Liqid Memory
+Software-defined memory critical for in-memory databases and analytics
+September 18, 2019 | Press Release
+Netlist Collaborates With ScaleMP for Develop Software-Defined Memory Solutions
+Using HybriDIMM
+July 18, 2018 | Press Release
+ScaleMP Completes $10 Million Funding Round
+Provider of virtualization solutions for high-end computing
+August 29, 2017 | Press Release
+ScaleMP: Software-Defined Memory for NVMe and Intel Optane SSDs
+For transparently replacing or expanding DRAM for memory-intensive applications
+August 24, 2016 | Press Release
+ScaleMP's vSMP Foundation Technology Chosen for Gordon
+The first flash-based HPC
+November 23, 2009 | Press Release
+Share this news :
+With all the daily news on the worldwide storage industry, StorageNewsletter is updated every day at 9AM in Chicago.
+Subscribe to our free daily newsletter
+CATEGORIES
+M&As
+Start-Ups
+Systems (RAID, NAS, SAN, Appliance)
+Financial Results, Investments and IPOs
+Market Reports/Research & Certifications
+Solid State (flash, SSD...), Memory...
+Hard Disk Drives
+Tapes
+Optical, DNA
+Software
+People
+Cloud, Online Backup, SSPs, MSPs
+Networking and Connectivity
+Security
+Partnership (OEM, Channel, Dist. & Alliance)
+Customer Wins, Awards
+Business & Corporate
+Exhibitions & Conferences
+History
+Miscellaneous
+MENU
+About Us
+Editorial Policy
+Submit News
+Advertise with Us
+Conference Directory
+Awards
+Contact Us
+Copyright © 2026 StorageNewsletter is published by Voxyter
+•
+Privacy Policy
+•
+RSS Feed

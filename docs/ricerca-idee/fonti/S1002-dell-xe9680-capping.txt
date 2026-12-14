@@ -1,0 +1,387 @@
+URL: https://infohub.delltechnologies.com/de-de/p/enabling-efficient-llm-inferencing-power-capping-strategies-for-poweredge-xe9680
+Scaricata: 2026-12-13 23:52 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+InfoHub | Dell USA
+Zu den Hauptinhalten
+Anmelden
+Willkommen
+Dell Technologies
+Premier-Anmeldung
+Partnerprogramm-Anmeldung
+Support
+Dell Technologies
+Premier-Anmeldung
+Partnerprogramm-Anmeldung
+Support
+Mein Konto
+Bestellstatus
+Profileinstellungen
+Meine Produkte
+Abmelden
+Willkommen bei Dell
+Mein Konto
+Bestellungen schnell und einfach aufgeben
+Bestellungen anzeigen und den Versandstatus verfolgen
+Profitieren Sie von exklusiven Prämien und Rabatten für Mitglieder
+Erstellen Sie eine Liste Ihrer Produkte und greifen Sie darauf zu
+Anmelden
+Jetzt erstellen!
+Premier-Anmeldung
+Partnerprogramm-Anmeldung
+Kontakt
+DE/DE
+Warenkorb
+Ihr Warenkorb bei Dell.com
+Künstliche Intelligenz
+IT-Infrastruktur
+Zurück
+IT-Infrastruktur
+Produkte
+Zurück
+Produkte
+Server
+Daten-Storage
+Cyber Resilience
+Private Cloud
+Disaggregierte Infrastruktur
+Netzwerke
+Infrastrukturzubehör
+Nachhaltiges Rechenzentrum
+AIOps und IT-Beobachtbarkeit
+Enterprise-Upgrades
+Workloads
+Zurück
+Workloads
+Alle Workloads anzeigen
+Datenmanagement
+Edge-Lösungen
+Endpunktmanagement
+Kubernetes und Container
+Multi-Cloud-Lösungen
+Sicherheitslösungen
+Virtuelle Desktopinfrastruktur
+Branche
+Zurück
+Branche
+Alle Branchen anzeigen
+Energie
+Finanzdienstleister
+Gesundheitswesen
+Hochschulwesen
+Grund- und Sekundarschulen
+Biowissenschaften
+Einzelhandel
+Schutz und Sicherheit
+Smart Citys
+Dell APEX-abonnementen
+Dell Automation Platform
+Zahlungslösungen
+EntwicklerInnen und DevOps
+Computer und Zubehör
+Zurück
+Computer und Zubehör
+Laptops
+Zurück
+Laptops
+Alle Laptops anzeigen
+Dell Laptops
+XPS-Laptops
+Dell Pro Laptops
+Dell Pro Essential Laptops
+Mobile Dell Pro Precision-Workstations
+Dell Pro Max-Laptops
+Alienware Laptops
+Latitude Laptops
+Inspiron-Laptops
+Dell Pro Rugged Laptops
+Dell Pro Education-Laptops
+4G-/5G-Laptops
+Copilot+ PCs
+TCO-zertifizierte Laptops
+Desktop-PCs
+Zurück
+Desktop-PCs
+Alle Desktop-PCs anzeigen
+Dell Desktop-PCs
+Dell Pro-Desktops und All-In-one-PCs
+Dell Pro Essential Desktop-PCs
+Stationäre Dell Pro Precision-Workstations
+Dell Pro Max Desktops
+Alienware Desktop-PCs
+TCO-zertifizierte Desktop-PCs
+Monitore
+Zurück
+Monitore
+Alle Monitore anzeigen
+Dell Monitore
+Dell Pro-Monitore
+Dell UltraSharp-Monitore
+Alienware Monitore
+Ultrabreite Monitore
+Monitore mit mindestens 4K-Auflösung
+Geschwungene Monitore
+Monitorzubehör
+Gaming
+Zurück
+Gaming
+Alienware
+Gaming Laptops
+Gaming Desktop-PCs
+Gaming-Monitore
+Gamingzubehör
+PC-Zubehör
+Zurück
+PC-Zubehör
+Alle PC-Zubehör anzeigen
+Dockingstationen
+Audio
+Tastaturen und Mäuse
+Netzteile
+Laptoptaschen und -hüllen
+Webcams
+Ersatzteile, Akkus und Upgrades
+Lösungen für Videokonferenzräume
+Thin Clients
+Workstations
+Zurück
+Workstations
+Mobile Dell Pro Precision-Workstations
+Stationäre Dell Pro Precision-Workstations
+Dell Pro Max-Laptops
+Dell Pro Max Desktops
+Services
+Zurück
+Services
+Alle Services anzeigen
+Business Services-Lösungen
+Zurück
+Business Services-Lösungen
+KI- und Datenervices
+Multi-Cloud- und Rechenzentrumsservices
+Modern Workplace Services
+Services für Sicherheit und Resilienz
+Services-Funktionen
+Zurück
+Services-Funktionen
+Beratungsservices
+Bereitstellungsservices
+Residency und Managed Services
+Support Services
+Recovery- und Recyclingservices
+Computerservice für Privatanwender
+Technologien und Tools
+Support
+Zurück
+Support
+Support-Startseite
+Supportbibliothek
+Supportvideos
+Support Services und Mangelhaftung
+Treiber und Downloads
+Handbücher und Dokumentation
+PC-Diagnose
+Selbstreparatur und Ersatzteile
+Service-Requests und Versandstatus
+Bestellsupport
+Wenden Sie sich an den technischen Support
+Community
+Angebote
+Zurück
+Angebote
+Alle Angebote anzeigen
+Top-Angebote
+Laptop-Angebote
+Desktop-PC-Angebote
+Gaming-Angebote
+Business-Angebote
+Monitor-Angebote
+PC-Zubehör Angebote
+Gründe für den Direktkauf bei Dell
+Dell Preis-Match und Preisgarantie
+Rabatt-programme für Mitglieder
+Zurück
+Rabatt-programme für Mitglieder
+Mitgliedschaftsprogramme
+Rabatte für Studenten und Angestellte
+Dell Advantage für Studenten
+Dell Advantage für Angestellte
+Dell Advantage für Lehrkräfte und Fakultätsmitarbeiter
+Dell Expert Network
+Dell Partnerprogramme für Unternehmen
+Dell Rewards
+Dell Premier für Unternehmen
+Kontakt
+DE/DE
+Zurück
+Dell Premier für Unternehmen
+InfoHub
+A centralized location for in-depth technical resources, documentation, and insights across a broad portfolio of Dell IT solutions.
+Explore Our Library
+Browse helpful resources to get the most out of Dell products and services.
+Search InfoHub
+Search InfoHub
+Servers
+Servers
+Unleash performance with PowerEdge servers and systems management engineered for every workload
+Open Category
+Servers
+Unleash performance with PowerEdge servers and systems management engineered for every workload
+Open Category
+Storage
+Storage
+Explore software-defined storage, unstructured data storage, and primary storage for a modern digital age
+Open Category
+Storage
+Explore software-defined storage, unstructured data storage, and primary storage for a modern digital age
+Open Category
+Networking
+Networking
+Connect edge to core to cloud with modern networking solutions
+Open Category
+Networking
+Connect edge to core to cloud with modern networking solutions
+Open Category
+Workload Solutions
+Workload Solutions
+Delve into data-centric workloads optimized for performance and efficiency
+Open Category
+Workload Solutions
+Delve into data-centric workloads optimized for performance and efficiency
+Open Category
+Cyber Resilience
+Cyber Resilience
+Protect your data center with Dell PowerProtect appliances, software, and as-a-service offerings
+Open Category
+Cyber Resilience
+Protect your data center with Dell PowerProtect appliances, software, and as-a-service offerings
+Open Category
+Communication Service Provider Solutions
+Communication Service Provider Solutions
+Peruse telecom solutions for converged core, open RAN, and next-generation operations
+Open Category
+Communication Service Provider Solutions
+Peruse telecom solutions for converged core, open RAN, and next-generation operations
+Open Category
+Dell APEX Solutions
+Dell APEX Solutions
+Delve into what Dell Technologies APEX Solutions can do for your portfolio
+Open Category
+Dell APEX Solutions
+Delve into what Dell Technologies APEX Solutions can do for your portfolio
+Open Category
+Integrated Products
+Integrated Products
+Explore converged and hyperconverged solutions and related systems to simplify your infrastructure
+Open Category
+Integrated Products
+Explore converged and hyperconverged solutions and related systems to simplify your infrastructure
+Open Category
+Industry Solutions
+Industry Solutions
+Plan, size, and optimize your infrastructure with powerful tools, industry verticals, and expert guidance
+Open Category
+Industry Solutions
+Plan, size, and optimize your infrastructure with powerful tools, industry verticals, and expert guidance
+Open Category
+DE/DE
+Sitemap
+Konto
+Konto
+Mein Konto
+Bestellstatus
+Profileinstellungen
+Meine Produkte
+Support
+Support
+Support-Startseite
+Wenden Sie sich an den technischen Support
+Vertrag widerrufen / Rücksendungen
+Ihre Verbindung zu uns
+Ihre Verbindung zu uns
+Community
+Kontakt
+Sitemap
+DE/DE
+Unsere Angebote
+Unsere Angebote
+Künstliche Intelligenz
+Produkte
+Lösungen
+Services
+Angebote
+Unser Unternehmen
+Unser Unternehmen
+Über uns
+Verhaltenskodex und Speak Up
+Karriere
+Dell Technologies Capital
+Investoren
+Newsroom
+Recycling
+Auswirkungen des Unternehmens
+Kundenberichte
+Unsere Partner
+Unsere Partner
+Partner finden
+Händler suchen
+OEM-Lösungen
+Partnerprogramm
+Ressourcen
+Ressourcen
+Blog
+Dell Rewards
+Veranstaltungen
+Newsletter-Anmeldung
+Privacy Center
+Sicherheit und Trust Center
+Downloads von Probesoftware
+Dell Technologies
+Dell Premier für Unternehmen
+Copyright © 2026 Dell Inc.
+Geschäftsbedingungen
+Datenschutz
+Meine Datenschutzeinstellungen
+Cookies, Werbung und Anzeigen
+Rechtliches und Compliance
+Zugriffsmöglichkeiten
+Impressum / Anbieterkennzeichnung § 5 DDG
+Aussagen/rechtliche Hinweise für Marketingkampagnen:
+Vor-Ort-Service nach Ferndiagnose und weiteren wichtigen Informationen:
+Der Vor-Ort-Service wird von den TechnikerInnen je nach Problemursache festgelegt. Dabei kann es erforderlich sein, dass der Kunde auf das Systeminnere zugreift, und es können mehrere oder längere Sitzungen nötig sein. Falls der Fehler durch den Service abgedeckt ist, aber nicht remote behoben werden kann, erfolgt in der Regel innerhalb von einem oder zwei Werktagen nach Abschluss der Remotediagnose die Entsendung von TechnikerInnen oder die Versendung von Ersatzteilen. Der Vor-Ort-Service wird von Dell Marketing L.P. bereitgestellt. Verfügbarkeit und Rahmenbedingungen variieren je nach Land und Produkt. Umfassende Informationen finden Sie unter
+Dell.com/servicecontracts
+.
+Die Verfügbarkeit vor Ort ist je nach Land und gekauftem Service unterschiedlich. Der Vor-Ort-Service ist nach Ferndiagnose für vor Ort wartbare Einheiten verfügbar.
+Dell Prämien:
+*Der Basisprämienwert beträgt 3 %. Zum Zeitpunkt der Bestellung müssen Sie bei Ihrem Dell-Konto angemeldet und für das Dell Rewards-Programm registriert sein. Weitere Informationen zu den Programmbedingungen und Vorteilen finden Sie auf der Website
+Dell Rewards | Dell Deutschland
+.
+Sparen Sie 20 % mit dem Coupon PROMO20
+Sparen Sie 20 % mit dem Coupon PROMO20 auf eine Auswahl an Monitoren und Zubehörartikeln. Der Rabatt gilt nur im Bundle (PC + Monitor und/oder Zubehör). Der Rabatt wird im Warenkorb abgezogen. Der Rabatt ist nicht anwendbar, wenn Monitor & Zubehör einzeln erworben werden. Maximal 5 Bundle pro Bestellung. Das Angebot endet am 31/01/2027
+Preise
+:
+Die auf dieser Website angegebenen Preise sind nur für Onlinekäufe geltende Preise von Dell. Für die Onlinepreise von Dell sind keine Rabatte gültig, abgesehen von den auf dieser Website ausdrücklich aufgeführten Angeboten. Alle auf dieser Website aufgeführten Angebote beziehen sich auf einen früheren Onlinepreis für dasselbe Produkt oder denselben Service, sofern nicht anders angegeben. Wenn sich Ihre Vertragsbedingungen mit Dell auf Listenpreise beziehen, wenden Sie sich an Ihre Dell VertriebsmitarbeiterInnen, um Informationen über die Listenpreise von Dell zu erhalten.
+Preise und technische Daten sind zum Zeitpunkt der Veröffentlichung korrekt. Lieferung je nach Verfügbarkeit. Unangekündigte Änderungen sind vorbehalten. Die Abbildungen dienen nur zur Illustration – die Produkte können von den Abbildungen abweichen. Dell haftet nicht für Druckfehler oder fehlerhafte Abbildungen. Angebote sind auf maximal 10 Systeme/Monitore und 10 Zubehöreinheiten pro Kunde und Aktionszeitraum beschränkt. Bei Käufen, die diese Mengen überschreiten, helfen Ihnen unsere TechnologieberaterInnen für kleine Unternehmen gerne weiter.
+Chatten
+Die online aufgeführten Preise und Angebote gelten nur für Onlinekäufe über den Webstore von Dell.
+Rabatte von bis zu 5 % zusätzlich mit Dell Premier und der beste Onlinepreis von Dell mit Dell Premier schließt Folgendes aus: Angebote mit begrenzter Menge, zeitlich begrenzte Angebote, Client-Peripheriegeräte, Dell, Dell Premium, XPS und Alienware.
+Lieferung:
+Kostenlose Lieferung am nächsten Werktag
+Für Bestellungen zwischen 8:00 und 13:00 Uhr von Montag bis Donnerstag für eine kostenlose Lieferung am nächsten Werktag beachten Sie bitte folgende
+Einschränkungen
+.
+Kein Versand an Feiertagen und Wochenenden; Zahlungsoptionen, die eine positive Zahlungsvalidierung oder Bonitätsprüfung benötigen, können den Versand verzögern. Zusätzliche Produkte, die nicht als „Lieferbar am nächsten Werktag“ gekennzeichnet sind, können zu einer verlängerten Versandzeit führen oder können - wenn ein separater Versand erfolgt - zeitlich nach Ihrem System verschickt werden.
+Marken:
+Dell Technologies, Dell und andere Marken sind Marken der Dell Inc. oder ihrer Tochtergesellschaften. Microsoft und Windows sind US-amerikanische Marken der Microsoft Corporation. Ultrabook, Celeron, Celeron Inside, Core Inside, Intel, Intel Logo, Intel Atom, Intel Atom Inside, Intel Core, Intel Inside, Intel Inside Logo, Intel vPro, Itanium, Itanium Inside, Intel Evo, Intel Optane, Iris, Itanium, MAX, Pentium, Pentium Inside, vPro Inside, Xeon, Xeon Phi und Xeon Inside sind Marken der Intel Corporation oder ihrer Tochtergesellschaften in den USA und/oder anderen Ländern. AMD und das AMD-Pfeil-Logo sowie Kombinationen davon sind Marken der Advanced Micro Devices, Inc.. Das NVIDIA-Logo, GeForce, GeForce RTX, GeForce RTX Super, GeForce GTX, GeForce GTX Super, GRID, SHIELD, Battery Boost, Reflex, DLSS, CUDA, FXAA, GameStream, G-SYNC, G-SYNC Ultimate, NVLINK, ShadowPlay, SLI, TXAA, PhysX, GeForce Experience, GeForce NOW, Maxwell, Pascal und Turing sind Marken und/oder eingetragene Marken der NVIDIA Corporation in den USA und anderen Ländern. Snapdragon ist eine Marke oder eingetragene Marke von Qualcomm Incorporated. Andere Marken können Marken ihrer jeweiligen Inhaber sein.
+Wichtige Informationen zum XBOX Game-Pass:
+Das Angebot gilt nur für ausgewählte Gaming-PCs. Es wird eine Kreditkarte benötigt. Wenn Sie nicht kündigen, wird nach Ablauf des Aktionszeitraums die zu diesem Zeitpunkt geltende Mitgliedsgebühr berechnet. Es gelten Bedingungen, Ausschlüsse und Streamingbegrenzungen. Xbox Cloud Gaming (Beta): Ausgewählte Geräte und Regionen. Nach der Laufzeit ist eine aktive Mitgliedschaft erforderlich, um Spiele und Multiplayer-Onlinespiele spielen zu können. Der Spielekatalog variiert im Laufe der Zeit nach Region und Gerät. Herunterladbare Inhalte (DLC) sind separat erhältlich. Falls ein Spiel aus dem Katalog entfernt wird oder Ihre Mitgliedschaft endet, müssen Sie zur Nutzung Ihrer DLC das Spiel separat kaufen. Falls Sie bereits Mitglied von Xbox Live Gold und/oder Game Pass für Konsolen/PCs sind, werden alle verbleibenden Tage Ihrer Mitgliedschaften mit einem Konversionsverhältnis auf Ultimate konvertiert. Zukünftige Codeeinlösungen unterliegen auch dem Konversionsverhältnis. Alle Konversionen auf Ultimate sind endgültig. Details und Systemanforderungen finden Sie unter
+https://www.xbox.com/gamepass
+. Das Angebot ist in allen Märkten des Xbox Game-Pass mit Ausnahme von Russland gültig. Digital Direct: Die digitalen Inhalte werden während der Einrichtung direkt an Ihr Gerät geliefert. Es sind keine Codes erforderlich.
+Verlängerte Preisgarantie:
+Für Käufe von PCs und PC-Zubehör vom 1. November 2026 bis zum 29. Dezember 2026 gilt eine verlängerte Preisgarantie bis zum 15. Januar 2027 oder bis 30 Tage nach dem Rechnungsdatum, je nachdem, welcher Zeitpunkt später liegt. Alle auf
+https://www.dell.com/de-de/shop/dell-experience/lp/price-match-guarantee
+aufgeführten regulären Bedingungen und Ausschlüsse der Preisgarantie gelten während dieses verlängerten Zeitraums weiterhin. Es gelten die Bedingungen und Bestimmungen.
+Verlängerte Rückgabefrist:
+PrivatkundInnen können Produkte, die sie vom 1. November 2026 bis zum 29. Dezember 2026 auf Dell.com gekauft haben, bis zum 15. Januar 2027 oder bis 30 Tage nach dem Lieferdatum zurückgeben, je nachdem, welcher Zeitpunkt später liegt. Sie können die Rückgabe Ihres Produkts und die Erstattung des Kaufpreises über den folgenden Link beantragen:
+https://www.dell.com/de-de/lp/return-policy
+. Es gelten die jeweiligen Bedingungen und Bestimmungen.

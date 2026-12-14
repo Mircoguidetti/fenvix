@@ -1,0 +1,233 @@
+URL: https://www.theregister.co.uk/2015/08/06/diablos_flash_substitute_for_dram/
+Scaricata: 2026-12-13 23:53 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+We can give servers more memory, claims Diablo. Well, sort of
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+Systems
+We can give servers more memory, claims Diablo. Well, sort of
+Flash substitute for DRAM yet to provoke an emotional response
+Chris Mellor
+Chris
+Mellor
+Published
+thu 6 Aug 2015 // 09:32 UTC
+Make us preferred on Google
+Diablo Technologies has launched its Memory1 flash substitute for DRAM, which, it claims, gives servers more "memory", enabling one server do the work of ten, saving on power, cooling and rack space, and threatening to slash server sales.
+Its Memory1 products are all-flash DDR4 DIMMs developed from its existing
+MCS (Memory Channel Storage)
+product which uses DDR3 DIMMs and is licensed to SanDisk for use in its ULLtraDIMM products. SanDisk supplies these to Lenovo, Huawei and Supermicro for use in their servers.
+DRAM is expensive, and Diablo is turning flash into slightly slower but cheaper page-accessed memory which it says can be used by system and app software with no change.
+REG AD
+Diablo is now mounting its NAND chips directly on DDR4 memory DIMM cards, enabling much larger server "memory", with 4TB 2-socket servers mentioned in its material.
+REG AD
+Oddly, it is abandoning the non-volatile characteristic of NAND, it said in its background information material. In the event of a crash or power loss, data will be gone.
+It said Memory1 uses the JEDEC NVDIMM-F hardware architecture to expose non-volatile memory (NVM) capacity as system memory.
+Diablo claims
+that "by combining the advantages of NVM and DRAM, Memory1 is able to provide DRAM-like application-level performance ... Intelligent algorithms manage communication between DRAM and NVM to optimise system and application performance".
+Each flash DIMM module holds up to 256GB of byte-addressable system (flash) memory, four times more than DRAM capacity-wise. Memory speeds of up to 2133MT/s (megatransfers per second) are supported. There is a software component as well as the Memory1 DIMMs. LRDIMMS and RDIMMS are supported as is DIMM interleaving.
+There are 64GB, 128GB and 256GB capacity points, with 128 and 256GB product being offered in single and dual rank topologies.
+Diablo said Memory1 use requires no changes to a server, apart from a possible UEFI mod, a CPU, the Linux server operating system or applications. It seems to be virtually plug-and-play.
+There is a distinct trend emerging of software and hardware storage technology used to move primary data, application working sets, closer to server processors for faster data access than is possible through SAS, SATA or network links like Fibre Channel.
+The storage media is solid state and not disk. It is being helped by standard NVMe software drivers for PCIe-connected flash memory cards. Pure Storage and EMC's DSSD are riding this wave with NAND media.
+Intel and Micron's
+3D XPoint memory
+is part of this trend, with XPoint memory being used instead of NAND. Diablo's Memory1 is another.
+REG AD
+Non-volatile media closer to DRAM
+A theme of all these initiatives is to somehow get non-volatile media access speeds closer to that of DRAM. This will benefit big data analytics, in-memory databases, and relational databases, as bigger working sets, four times bigger, in flash memory will speed application run-time, even though flash is being used instead of DRAM.
+Relational databases, typically with larger working sets than in-memory databases, will benefit, Diablo said, by having four times larger buffers and caches.
+Diablo numbers for Memory1 enabling 10:1 server reduction in search
+Diablo estimates the Memory1 opportunity is to invade the Memory DIMM market, worth $4.3bn in 2015, and growing to $18.7bn in 2019.
+It claims companies such as Supermicro, LiteOn, American Megatrends, Inspur and Wistron have certified its technology. Presumably Huawei, Lenovo and Supermicro will be getting calls from Diablo about Memory1.
+There is no partnership in place with SanDisk over Memory1 technology. Diablo thinks hyperscale data centres and service providers are the right target users and aims to sell to them through an ODM and OEM ecosystem, not necessarily through mainstream server suppliers such as Dell and HP.
+There is a hint Diablo could add Memory1 support to Windows Server and VMware ESXi in the future.
+If hyperscale and cloud service provider server users see that they can achieve a fantastic-seeming 10:1 Linux server reduction then Diablo has a winner on its hands, assuming Memory1 does what it says it does, and is priced right.
+REG AD
+Check out Memory1 at the
+Flash Memory Summit
+from 11-13 August in Santa Clara, California, booth #413. ®
+systems
+server
+on_prem
+flash
+dram
+Make us preferred on Google
+REG AD
+Voyager 1 resumes talking to engineers after a computer reset
+Have you tried turning it off and on again? Allow two days for a reply
+Rustifarians or cRustacean? Rust grows ever more important in Linux
+Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Cloudflare to ditch Belgian DNS service rather than play copyright cop
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+2 days ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+4 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+6 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+6 days ago
+Infosec
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+2 days ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+2 days ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+2 days ago
+ShinyHunters FBI data raid affected 100,000+ people, congressman reveals
+Jamie Raskin tears into director Kash Patel for litany of failures related to cybersecurity and broader conduct
+2 days ago
+VIP passports exposed by Swiss cheese border security
+Researcher accessed millions of records from 6 countries, including docs of world leaders, tech bosses, and royals
+2 days ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+5 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+5 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+5 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+5 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+9 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

@@ -1,0 +1,621 @@
+URL: https://arxiv.org/html/2412.08602v2
+Scaricata: 2026-12-13 23:53 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Empirical Measurements of AI Training Power Demand on a GPU-Accelerated Node
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+1.1
+Significant results
+2
+Background and Motivations
+3
+Methodology
+4
+Experimental Setup and Equipment
+4.1
+Computational Hardware
+4.1.1
+Cooling and Power Infrastructure
+4.1.2
+CPU and GPU Information
+4.2
+Training workload and Software Configuration
+4.2.1
+Image Classification
+4.2.2
+VQA
+4.2.3
+Implementation Details
+4.2.4
+GPU Burn
+4.3
+Power Measurement
+5
+Results
+6
+Discussion
+7
+Conclusion
+References
+License: CC BY 4.0
+arXiv:2412.08602v2 [cs.AR] 20 Dec 2024
+Empirical Measurements of AI Training Power Demand on a GPU-Accelerated Node
+Imran Latif
+Affiliation:
+Computing and Data Sciences Directorate, Brookhaven National Laboratory, Upton, NY, USA
+Alex C. Newkirk
+Affiliation:
+Building Technology and Urban Systems, Lawrence Berkeley National Laboratory, Berkeley, CA, USA
+Matthew R. Carbone
+Affiliation:
+Computing and Data Sciences Directorate, Brookhaven National Laboratory, Upton, NY, USA
+Arslan Munir
+Affiliation:
+Department of Electrical Engineering and Computer Science, Florida Atlantic University, Boca Raton, FL, USA
+Yuewei Lin
+Affiliation:
+Computing and Data Sciences Directorate, Brookhaven National Laboratory, Upton, NY, USA
+Jonathan Koomey
+Affiliation:
+Koomey Analytics, San Francisco, CA, USA
+Xi Yu
+Affiliation:
+Computing and Data Sciences Directorate, Brookhaven National Laboratory, Upton, NY, USA
+Zhihua Dong
+Affiliation:
+Computing and Data Sciences Directorate, Brookhaven National Laboratory, Upton, NY, USA
+Abstract
+The expansion of artificial intelligence (AI) applications has driven substantial investment in computational infrastructure, especially by cloud computing providers. Quantifying the energy footprint of this infrastructure requires models parameterized by the power demand of AI hardware during training. We empirically measured the instantaneous power draw of an 8-GPU NVIDIA H100 HGX node during the training of open-source image classifier (ResNet) and large-language models (Llama2-13b). The maximum observed power draw was approximately 8.4 kW, 18% lower than the manufacturer-rated 10.2 kW, even with GPUs near full utilization. Holding model architecture constant, increasing batch size from 512 to 4096 images for ResNet reduced total training energy consumption by a factor of 4. These findings can inform capacity planning for data center operators and energy use estimates by researchers. Future work will investigate the impact of cooling technology and carbon-aware scheduling on AI workload energy consumption.
+Keywords: AI training, Sustainable computing, GPU power measurements
+1
+Introduction
+The modern era of deep learning required both algorithmic innovation and dedicated hardware. As researchers identified scaling relationships in artificial intelligence (AI) applications between model scale, total training, and performance
+[
+1
+]
+, computational hardware optimized for these workloads enabled the training of enormous models with tens-to-hundreds of billions of parameters, using thousands of graphics processing units (GPUs). Beginning in late 2022, these steadily improving capabilities captured consumer interest. Cloud infrastructure providers responded with dramatic investment in hardware
+[
+2
+]
+, both to meet this demand and in anticipation of further growth.
+While specialized AI chips such as GPUs or tensor processing units are energy efficient on a per-operation basis, the expansion of computational infrastructure for AI applications necessarily carries a substantial energy and environmental footprint. While organizations training and deploying AI know their electricity consumption, any projections of future demand must model future load. Additionally, any actors without direct access to the relevant hardware, including electrical grid operators making capacity planning decision or researchers assessing sustainability, rely on these models. Energy-use models in turn rely on a parameterized assumption of the power demand of hardware during AI training. To support these efforts to model energy use, we have empirically measured the instantaneous power demand of current generation AI hardware across a variety of AI training workloads, and assessed the impact of model architecture and memory-batch size on energy performance.
+This work is structured as follows. In Sec.
+2
+, we begin with background on the growth of AI infrastructure and the need for accurate power measurements to inform energy use models. Sec.
+3
+details our empirical methodology, including the hardware configuration (Sec.
+4
+) tested, the AI training workloads used, and the power measurement approach. We then present and discuss the empirical power demand recorded across three training runs, varying in architecture and memory batching, in Sec.
+5
+and
+6
+. Finally, we conclude with a discussion of the limitations of this work, the implications of these findings for data center capacity planning and energy estimation, and directions for future research.
+1.1
+Significant results
+The most significant results of our work are summarized as follows:
+•
+The maximum observed power draw during a GPU/CPU burn control was 8.4 kW, well below the 10.2 kW manufacturer rated maximum;
+•
+Llama training GPU load was 93% on average, with a median power draw of 7.9 kW, indicating,
+also
+well below the rated maximum, which highlights the need for empirical data for data center energy use estimation;
+•
+Increasing ResNet training batch size from 512 to 4096 in image classifier training used 1 kW higher power on average but 4
+×
+\times
+less energy.
+2
+Background and Motivations
+The commercialization of AI and the substantial hardware investment it requires have drawn increased attention to the energy footprint of these workloads. Coinciding with heightened scrutiny from scholars and the public, companies have reduced the amount of data they release on hardware and metered energy
+[
+3
+]
+. This shift is partially due to the maturation of AI applications. As AI transitioned from an academic curiosity to a commercialized product, hardware operation details became a potential source of competitive advantage. Researchers internal to firms conducting training already have access to relevant aggregate data, e.g., their power bill. Several estimates of training energy intensity rely on this proprietary internal power draw data
+[
+4
+,
+5
+,
+6
+]
+. Academic researchers instead have to rely on what data they have available, with one common approach to multiply the manufacturer rated power of AI-optimized GPUs or servers
+[
+7
+]
+by the reported training time (typically in GPU-hours) of a given model
+[
+8
+,
+9
+,
+10
+]
+. While this provides valuable bounds, it does not enable granular estimates of node-level power draw, assuming either full utilization of all non-GPU components or neglecting them entirely.
+GPU component-level utilization is well specified, in part because most AI-optimized hardware reports it through data center infrastructure management (DCIM) software. In contrast, node-level energy use is often approximated
+[
+11
+]
+. There is research grounded in empirical metering of all components or entire nodes
+[
+12
+,
+13
+]
+, but these are not generally performed on current generation hardware. There is also some ongoing work characterizing the distinct load profiles of physical modeling and AI workloads
+[
+14
+,
+15
+,
+16
+]
+, though they typically focus on the chip/processor rather than node. Calibrating these estimates with node-level measured power serves to shed further light on the energy use of AI. While AI training and performance benchmarks have been proposed and implemented in the industry
+[
+17
+]
+, they have not kept pace with commercial system scale-up
+[
+3
+]
+. Robust empirical evidence should reflect recent hardware improvements and infrastructure investments. Additionally, there is an opportunity to compare traditional simulation workloads against AI training, as the two are performed on increasingly overlapping hardware configurations.
+3
+Methodology
+To address this need for empirical measurement of in-workload training power draw on contemporary ML specialized nodes hardware, we conducted a series of training runs on an 8-GPU Nvidia H100 HGX Node at the Brookhaven National Laboratory Scientific Data and Computing Center.
+We aimed to characterize the power profiles of a diverse set of AI workloads. To ensure replicability and relevance to real-world applications, we selected open-source models and datasets widely used in the ML community, such as by MLPerf. While proprietary models and datasets used in production settings may differ in specifics, open-source workloads that are commonly used for benchmarking, testing, and research provide the best available approximation. As the computational intensity differs between architecture, our chosen workloads included both an image network: ResNet, and a modern large language model: Llama2-13b.
+To further contextualize these results beyond our chosen ML training workloads, we also performed an hardware stress test used for benchmarking known as a “GPU burn”. We selected Llama2-13b to approximate a production workload which would fully utilize available computation. To ensure the validity of this approach, we also conducted a hardware stress test with GPU, CPU and memory utilization maximized. This stress test provides an upper bound on the power draw of the system under maximum load, serving as a control experiment for the ML workload measurements. By comparing the power demand from this stress test, we could evaluate the applicability of our production workloads to a theoretical upper bound case for single-node power demand.
+The following subsections detail our experimental setup, including the specific hardware configuration, software environment, model architectures, and datasets used, our methodology for data collection and analysis, and limitations of our approach.
+4
+Experimental Setup and Equipment
+4.1
+Computational Hardware
+4.1.1
+Cooling and Power Infrastructure
+The cooling of the HGX node in the standard 19” wide, 42U rack is done by Rear-Door Heat Exchangers (RDHx). The RDHx is supplied with 15.5 °C facility chilled water supply to maintain 23.8 °C ambient cooling temperature. The power to the HGX node is provided via rack mounted power distribution units (PDU’s) using six standard C13 outlets. The 208 V/3-phase, 50 A PDU’s are connected to overhead bus taps with twist lock mechanism. The power to the RDHx unit is also supplied by the Rack PDU’s, however this would be coming from the other PDU mounted in the same computer rack.
+4.1.2
+CPU and GPU Information
+CPU model: AMD EPYC 9354 32-Core Processor with 1.5 TB memory. GPU model: NVIDIA H100 with 80 GB memory. All the experiments are conducted with single node with 8 H100 GPUs.
+4.2
+Training workload and Software Configuration
+We conducted two types of experiments: image classification tasks and visual question answering (VQA) tasks, to measure the power consumption of the models during training.
+4.2.1
+Image Classification
+For the image classification experiments, we used the ResNet-152
+[
+18
+]
+architecture. The CIFAR-10
+[
+19
+]
+dataset was employed for these tasks. It consists of 60k
+32
+×
+32
+32\times 32
+color images spread across 10 categories (airplane, automobile, bird, cat, deer, dog, frog, horse, ship, and truck), with 50k images for training and 10k for testing.
+4.2.2
+VQA
+In the VQA experiments, we utilized a Multi-Modal Large Language Model LLaVA
+[
+20
+]
+that combines a visual encoder, CLIP-L-14
+[
+21
+]
+, with a language model decoder, Llama2-13b
+[
+22
+]
+. The visual encoder processes images, while the Llama2 model, with
+∼
+\sim
+13 billion parameters, focuses on understanding and generating answers based on text. The VQA tasks were trained using a combined dataset of 665k pairs, including image-caption and image-question-answer pairs. These pairs were sourced from COCO
+[
+23
+]
+, GQA
+[
+24
+]
+, OCR-VQA
+[
+25
+]
+, TextVQA
+[
+26
+]
+, and Visual Genome
+[
+27
+]
+, each providing rich visual-textual alignment. The COCO
+[
+23
+]
+dataset comprises approximately 118k training images, 5k validation images, and 40k test images, with resolutions ranging from
+480
+×
+640
+480\times 640
+to
+1024
+×
+768
+1024\times 768
+pixels, and is primarily used for object detection, segmentation, and image captioning tasks. GQA
+[
+24
+]
+includes around 72k images paired with 943k questions, focusing on visual question answering with image sizes typically around
+480
+×
+640
+480\times 640
+pixels. OCR-VQA
+[
+25
+]
+contains 50k images and questions, designed for text recognition within images. TextVQA
+[
+26
+]
+offers 28,408 images and 45,336 questions, requiring models to interpret text embedded in visual content. Visual Genome
+[
+27
+]
+provides 108k images, annotated with objects, attributes, and relationships, and is used for tasks like object detection, scene graph generation, and visual reasoning, with image sizes generally between
+480
+×
+640
+480\times 640
+and
+1024
+×
+768
+1024\times 768
+pixels.
+4.2.3
+Implementation Details
+All tasks are implemented using Distributed Data Parallel (DDP) in PyTorch 2.2. For the image classification task, we train the ResNet model from scratch with a batch size of 512 and 4096 for 200 epochs, optimizing the entire model using Stochastic Gradient Descent (SGD) with an initial learning rate of 0.1, a momentum of 0.9, and a weight decay of
+5
+×
+10
+−
+4
+5\times 10^{-4}
+. We employ a cosine annealing learning rate scheduler during training, which adjusts the learning rate based on a cosine function to enhance training performance and convergence. For the Visual Question Answering (VQA) task, we fine-tune the LLaVA
+[
+20
+]
+model on a combined dataset. The LLaVA
+[
+20
+]
+model comprises a visual encoder, a projector, and a large language model (LLM). Specifically, we use CLIP-L-14
+[
+21
+]
+as the visual encoder, a two-layer MLP with GeLU activation as the projector, and Llama2-13b
+[
+22
+]
+as the LLM. During training, we keep the visual encoder and projector fixed and train only the LLM. The batch size is set to 128 with learning rate of
+2
+×
+10
+−
+5
+2\times 10^{-5}
+and warm up ratio is 0.03 with cosine learning rate scheduler.
+4.2.4
+GPU Burn
+To evaluate the external validity and real-world applicability of our experimental results, we utilized the open-source GPU Burn tool
+[
+28
+]
+. A GPU burn is designed to stress test multi-GPU setups by maximizing GPU memory utilization and compute load while validating calculation correctness. The tool forks a process for each GPU, allocates a high percentage of available memory, and performs continuous matrix multiplications using the CUBLAS library. We obtained the gpu-burn source code from the official GitHub repository at
+github.com/wilicc/gpu-burn
+and compiled it on our target Linux system following the provided instructions.
+For our specific test scenario, we configured gpu-burn to utilize the default memory setting which is at 90% (72 GB) of available GPU memory (80 GB/GPU). Additionally, we enabled tensor core usage via the
+-tc
+flag to leverage the full computational capabilities of the GPUs and simulate peak compute demand. GPU Burn was executed in two configurations: first, as a standalone GPU stress test, and second, in parallel with the stress-ng CPU stress testing tool to assess performance under simultaneous CPU and GPU load. stress-ng, available at
+github.com/ColinIanKing/stress-ng
+, is a workload generation tool used for stress testing and benchmarking various components of a computer system, including CPUs, memory, disk I/O, and more. It provides a wide range of stress tests, allowing users to simulate different types of workloads to evaluate system performance and stability. The stress-ng code was ran with 256 tasks for 3D matrix operations. The run used 1.3 TB of 1.5 TB available host memory.
+The combination of maximizing memory utilization, enabling tensor cores, and introducing CPU stress alongside the GPU burn aims to characterize the system’s behavior under maximum-case computational demand.
+4.3
+Power Measurement
+The GPU power draw was measured using the Weights & Biases (wandb)
+[
+29
+]
+developer interface. The DCIM, provided by NLYTE software, is used to manage, monitor and optimize the data center’s power and cooling infrastructure. Power and current data from the rack mounted PDU is pulled into the DCIM system over the network using communication protocols like SNMP and Modbus. The DCIM collects and processes this data, allowing operators to monitor, analyze, and optimize power usage at the rack level. The DCIM reports real-time data, including metrics like power draw, and alerts for potential issues related to critical infrastructure in the data center.
+DCIM software collects the available telemetry on the PDU and can alarm on specified metrics or on SNMP traps. Telemetry is collected from items such as, but not limited to power, current, voltage (L2L and L2N), IT devices, servers, PDU’s, transfer switches, UPS’s, switch gear, transformers, branch circuit monitoring, and other end point devices.
+5
+Results
+This section reports the observed ranges of power draws, examines the impact of factors like model architecture and batch size on energy usage, and analyzes the relationship between GPU utilization and power demand. These results offer insights into the power requirements and energy footprint of AI training on contemporary hardware.
+Figure 1:
+Instantaneous pre-training power demand measured in kW. Data corresponds to training ResNet with a batch size of 512 and 4096 images. Total energy usage for these two cases were computed by integrating the curves and are 123 and 30 kWh, respectively.
+The training of the ResNet image classifier with a batch size of 512 images took over 26 hours. The median node power demand was 4.68 kW, with a maximum power demand measured during this training of 5.02 W. This was followed by the training of ResNet with a batch size of 4096 images, which completed in 5 hours. The node demanded a median power draw of 6.26 kW during this workload, with a maximum measured demand of 6.48 kW.The instantaneous power demand for these experiments is showcased in Fig.
+1
+.
+The instantaneous power demand results for training Llama2-13b are shown in Fig.
+2
+. Llama2-13b was trained with a batch size of 128 image question-answer pairs, completing in 8 hours. The median node power consumption was 7.92 kW, with a maximum measured power demand of 8.42 kW. GPU-level utilization during training (shown as the “GPU” label in Fig.
+2
+) was close to maximum for all 8 chips, suggesting near computational saturation. It is noteworthy that our empirically measured power draw never approached the manufacturer rated maximum of 10.2 kW (“Node Rated”).
+The dotted line in Fig.
+2
+(“Node Control”) shows the total node power consumption during the maximally intensive GPU/CPU Burn stress tests, which maximized available GPU memory and tensor core operations. For this workload, where the GPU and CPU stress tests ran concurrently, the median power demand was 8.43 kW (with a max of 8.48 kW), only
+∼
+\sim
+400 W greater than the median demand of the Llama workload. The minimal difference in power consumption between the GPU stress test and the real-world Llama training workload demonstrates that our empirical measurements offer a reliable characterization of the power requirements for computationally demanding workloads on this hardware.
+Figure 2:
+Instantaneous pre-training power demand measured in kW, and average total GPU load, for the Llama2-13b parameter model. The rated power of the system (10.2 kW) is shown as a horizontal dashed line. The median node power draw from the GPU
++
++
+CPU burn control experiment is shown as a horizontal dotted line (at 8.43 kW).
+Table 1:
+Power sampled at 1-minute intervals over training duration. Batch size in images/tokens for ResNet/Llama models.
+Training
+Model
+Median
+Batch
+Duration
+Total
+Avg. GPU
+Workload
+Task
+Power (kW)
+Size
+(min)
+Energy (kWh)
+Util. (%)
+Idle Node
+N/A
+1.86
+N/A
+N/A
+N/A
+N/A
+Resnet-512
+Image
+4.68
+512
+1,605
+123
+36
+Resnet-4096
+Image
+6.26
+4,096
+315
+30
+77
+Llama2-13b
+VQA
+7.92
+128
+480
+62
+93
+GPU Burn (no CPU)
+Stress
+7.97
+N/A
+60
+8
+100
+GPU Burn (+CPU)
+Stress
+8.43
+N/A
+77
+10.5
+100
+6
+Discussion
+The power demand measurements in this study are specific to the particular combination of IT and cooling hardware in the tested system configuration, which may limit the generalizability of the findings. GPUs are constant within a product specification, but the supporting memory, supervisory CPUs, interconnect, and fan components vary between vendors. Accordingly, these results may be confounded by specific configuration of this node. Additionally, while components generally operate withing their specified bounds, the material variability of manufacturing logic devices means the precise power performance varies slightly chip-to-chip. Future work should extend these empirical results to include a greater variety of server configurations.
+The total energy use and instantaneous power demand of a given training workload were sensitive to hyperparameter choice. The training task was held constant between ResNet-1 and ResNet-2, they only varied by batch size. The smaller batch size in ResNet-1 resulted in a 900 W decrease in node power demand, but increased total IT energy consumed by 90 kWh. When considering the total energy footprint of a given workload, IT power demand, runtime, and cooling efficiency all contribute.
+Owing to the asymmetric loss functions for over- vs. under-provision of power for computational hardware, manufacturer-rated power limits typically serves as a design guideline for infrastructure procurement. The rack-level power distribution at the Scientific Data and Computing Center supplies 70 kW of power to the racks which contain 5 Nvidia HGX nodes. These racks were designed according to the manufacturer rated maximum, with a margin of redundant power of approximately 27%. These results suggest that existing infrastructure could support an additional 8-GPU node while maintaining design-specified redundancy.
+All training runs were conducted on a single node system, there is an opportunity for future work to extend these analyses to multi-nodal training. Additionally, distributed training across multiple data centers should also be evaluated as this might expand opportunities for carbon-aware load shifting and scheduling, but could also potentially increase environmental footprint if data transmission or an increase in total training energy exceed associated carbon savings. Full visibility into the component-level share of node power draw is another opportunity for future research efforts. While technically challenging, detailed sub-metering of all active components in the node would identify the sensitivities of instantaneous power draw within different workloads, enabling hardware optimization.
+These power data were collected using a single configuration of IT and cooling hardware. The active components within AI training servers include GPU’s, supervisory CPU’s, memory, storage drives, interconnect, and fans. While holding the active components of a given server constant, there may be interaction effects between the IT and cooling systems which could affect workload power demand. More effective cooling technologies, such as direct-to-chip liquid cooling, could allow the same computational utilization with lower fan usage. This would in practice be a shift of a greater share of the cooling services onto the more efficient system, enabling the same computational intensity at a lower system energy use. Future work should evaluate impact of cooling technology on node-level power demand, as well as other configuration, hyper-parametric, and infrastructure determinants of workload energy use.
+7
+Conclusion
+The increase in AI related computational demand has been enabled by investment in hardware infrastructure. This expansion has also prompted greater scrutiny into the energy footprint of this hardware. Estimates of AI energy use depend on parameterized value for in-workload power draw. As hardware has evolved, empirical measurement of this power demand has not kept pace. To address this, we have measured the instantaneous power demand of a variety of AI and ML workloads on can 8 NVIDIA H100 HGX Node.
+We found across all workloads, a maximum power demand of 8.48 kW, as compared to a manufacturer rated maximum power of 10.2 kW. This result was consistent with GPU utilization time-series data, which showed all 8 GPU’s at or near maximum utilization during these time intervals. We also found that the total energy use of a given workload depends on memory batch size, holding hardware constant, with an adjustment in memory batch size for training an image classifier reduced average instantaneous power demand by 1 kW while increasing total pre-training energy use by a factor of 4. The findings from this research may assist data center owners and operators in optimizing infrastructure provisioning and enable them to deploy additional IT hardware using the same power distribution. Future work will investigate the impact of cooling technology on the energy use of a given workload, and evaluate the potential impact of carbon-aware scheduling on AI training workloads.
+References
+[1]
+J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, and D. Amodei, “Scaling Laws for Neural Language Models,” Jan. 2020, arXiv:2001.08361 [cs, stat]. [Online]. Available:
+http://arxiv.org/abs/2001.08361
+[2]
+N. Rattner and T. Dotan, “The AI Spending Boom in Charts,”
+WSJ
+, Sep. 2024, section: Tech. [Online]. Available:
+https://www.wsj.com/tech/ai/artificial-intelligence-investing-charts-7b8e1a97
+[3]
+J. Alben, “Computing in the Era of Generative AI,” in
+2024 IEEE International Solid-State Circuits Conference (ISSCC)
+, vol. 67, Feb. 2024, pp. 26–28, iSSN: 2376-8606. [Online]. Available:
+https://ieeexplore.ieee.org/abstract/document/10454562
+[4]
+P. Patel, E. Choukse, C. Zhang, I. n. Goiri, B. Warrier, N. Mahalingam, and R. Bianchini, “Characterizing Power Management Opportunities for LLMs in the Cloud,” in
+Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 3
+, ser. ASPLOS ’24, vol. 3. New York, NY, USA: Association for Computing Machinery, Apr. 2024, pp. 207–222. [Online]. Available:
+https://dl.acm.org/doi/10.1145/3620666.3651329
+[5]
+D. Patterson, J. Gonzalez, U. Hölzle, Q. Le, C. Liang, L.-M. Munguia, D. Rothchild, D. So, M. Texier, and J. Dean, “The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink,” Apr. 2022, arXiv:2204.05149 [cs]. [Online]. Available:
+http://arxiv.org/abs/2204.05149
+[6]
+C.-J. Wu, R. Raghavendra, U. Gupta, B. Acun, N. Ardalani, K. Maeng, G. Chang, F. Aga, J. Huang, and C. Bai, “Sustainable ai: Environmental implications, challenges and opportunities,” in
+Proceedings of Machine Learning and Systems
+, vol. 4, 2022, pp. 795–813.
+[7]
+A. S. Luccioni, S. Viguier, and A.-L. Ligozat, “Estimating the Carbon Footprint of BLOOM, a 176B Parameter Language Model,”
+Journal of Machine Learning Research
+, vol. 24, no. 253, pp. 1–15, 2023. [Online]. Available:
+http://jmlr.org/papers/v24/23-0069.html
+[8]
+A. de Vries, “The growing energy footprint of artificial intelligence,”
+Joule
+, Oct. 2023. [Online]. Available:
+https://www.sciencedirect.com/science/article/pii/S2542435123003653
+[9]
+A. Lacoste, A. Luccioni, V. Schmidt, and T. Dandres, “Quantifying the Carbon Emissions of Machine Learning,” Nov. 2019, arXiv:1910.09700 [cs]. [Online]. Available:
+http://arxiv.org/abs/1910.09700
+[10]
+A. Faiz, S. Kaneda, R. Wang, R. Osi, P. Sharma, F. Chen, and L. Jiang, “LLMCarbon: Modeling the end-to-end Carbon Footprint of Large Language Models,” Sep. 2023, arXiv:2309.14393 [cs]. [Online]. Available:
+http://arxiv.org/abs/2309.14393
+[11]
+L. Bouza, A. Bugeau, and L. Lannelongue, “How to estimate carbon footprint when training deep learning models? A guide and review,”
+Environmental Research Communications
+, vol. 5, no. 11, p. 115014, Nov. 2023, publisher: IOP Publishing. [Online]. Available:
+https://dx.doi.org/10.1088/2515-7620/acf81b
+[12]
+M. Hodak, M. Gorkovenko, and A. Dholakia, “Towards Power Efficiency in Deep Learning on Data Center Hardware,” in
+2019 IEEE International Conference on Big Data (Big Data)
+, Dec. 2019, pp. 1814–1820. [Online]. Available:
+https://ieeexplore.ieee.org/document/9005632
+[13]
+X. Wang, C. Na, E. Strubell, S. Friedler, and S. Luccioni, “Energy and Carbon Considerations of Fine-Tuning BERT,” Nov. 2023, arXiv:2311.10267 [cs]. [Online]. Available:
+http://arxiv.org/abs/2311.10267
+[14]
+A. Govind, S. Bhalachandra, Z. Zhao, E. Rrapaj, B. Austin, and H. A. Nam, “Comparing Power Signatures of HPC Workloads: Machine Learning vs Simulation,” in
+Proceedings of the SC ’23 Workshops of The International Conference on High Performance Computing, Network, Storage, and Analysis
+, ser. SC-W ’23. New York, NY, USA: Association for Computing Machinery, Nov. 2023, pp. 1890–1893. [Online]. Available:
+https://doi.org/10.1145/3624062.3624274
+[15]
+S. Shankar and A. Reuther, “Trends in Energy Estimates for Computing in AI/Machine Learning Accelerators, Supercomputers, and Compute-Intensive Applications,” in
+2022 IEEE High Performance Extreme Computing Conference (HPEC)
+, Sep. 2022, pp. 1–8, iSSN: 2643-1971.
+[16]
+Z. Zhao, E. Rrapaj, S. Bhalachandra, B. Austin, H. A. Nam, and N. Wright, “Power Analysis of NERSC Production Workloads,” in
+Proceedings of the SC ’23 Workshops of The International Conference on High Performance Computing, Network, Storage, and Analysis
+, ser. SC-W ’23. New York, NY, USA: Association for Computing Machinery, Nov. 2023, pp. 1279–1287. [Online]. Available:
+https://dl.acm.org/doi/10.1145/3624062.3624200
+[17]
+S. Farrell, M. Emani, J. Balma, L. Drescher, A. Drozd, A. Fink, G. Fox, D. Kanter, T. Kurth, P. Mattson, D. Mu, A. Ruhela, K. Sato, K. Shirahata, T. Tabaru, A. Tsaris, J. Balewski, B. Cumming, T. Danjo, J. Domke, T. Fukai, N. Fukumoto, T. Fukushi, B. Gerofi, T. Honda, T. Imamura, A. Kasagi, K. Kawakami, S. Kudo, A. Kuroda, M. Martinasso, S. Matsuoka, H. Mendonça, K. Minami, P. Ram, T. Sawada, M. Shankar, T. S. John, A. Tabuchi, V. Vishwanath, M. Wahib, M. Yamazaki, and J. Yin, “MLPerf™ HPC: A Holistic Benchmark Suite for Scientific Machine Learning on HPC Systems,” in
+2021 IEEE/ACM Workshop on Machine Learning in High Performance Computing Environments (MLHPC)
+, Nov. 2021, pp. 33–45, iSSN: 2768-4253. [Online]. Available:
+https://ieeexplore.ieee.org/abstract/document/9653178
+[18]
+K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image recognition,” in
+Proceedings of the IEEE conference on computer vision and pattern recognition
+, 2016, pp. 770–778.
+[19]
+A. Krizhevsky and G. Hinton, “Learning multiple layers of features from tiny images,” University of Toronto, Tech. Rep. TR-2009, 2009.
+[20]
+H. Liu, C. Li, Y. Li, and Y. J. Lee, “Improved baselines with visual instruction tuning,” in
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+, 2024, pp. 26 296–26 306.
+[21]
+A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal, G. Sastry, A. Askell, P. Mishkin, J. Clark
+et al.
+, “Learning transferable visual models from natural language supervision,” in
+International conference on machine learning
+. PMLR, 2021, pp. 8748–8763.
+[22]
+H. Touvron, L. Martin, K. Stone, P. Albert, A. Almahairi, M. C. Babouk, D. Bashlykov, S. Batra, A. Bhargava, S. Bhosale
+et al.
+, “Llama 2: Open foundation and fine-tuned chat models,”
+arXiv preprint arXiv:2307.09288
+, 2023.
+[23]
+T.-Y. Lin, M. Maire, S. Belongie, J. Hays, P. Perona, D. Ramanan, P. Dollár, and C. L. Zitnick, “Microsoft coco: Common objects in context,”
+arXiv preprint arXiv:1405.0312
+, 2014.
+[24]
+D. A. Hudson and C. D. Manning, “Gqa: A new dataset for real-world visual reasoning and compositional question answering,” in
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+, 2019, pp. 6700–6709.
+[25]
+A. Mishra, K. Alahari, and C. Jawahar, “Ocr-vqa: Visual question answering by reading text in images,” in
+Proceedings of the IEEE/CVF International Conference on Computer Vision Workshops
+, 2019, pp. 0–0.
+[26]
+A. Singh, V. Natarajan, Y. Jiang, X. Chen, M. Shah, M. Rohrbach, D. Batra, D. Parikh, S. Lee, Y. G. Jain
+et al.
+, “Towards vqa models that can read,” in
+Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+, 2019, pp. 8317–8326.
+[27]
+R. Krishna, Y. Zhu, O. Groth, J. Johnson, K. Hata, J. Kravitz, S. Chen, Y. Kalantidis, L.-J. Li, D. A. Shamma, M. S. Bernstein, and L. Fei-Fei, “Visual genome: Connecting language and vision using crowdsourced dense image annotations,” in
+International Journal of Computer Vision
+, 2017, pp. 32–73.
+[28]
+V. Timonen, “wilicc/gpu-burn,” Oct. 2024, original-date: 2017-11-25T07:45:02Z. [Online]. Available:
+https://github.com/wilicc/gpu-burn
+[29]
+L. Biewald, “Experiment tracking with weights and biases,” 2020, software available from wandb.com. [Online]. Available:
+https://www.wandb.com/
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

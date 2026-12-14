@@ -1,0 +1,695 @@
+URL: https://arxiv.org/html/2604.11391
+Scaricata: 2026-12-13 23:52 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Architectural Trade-offs in the Energy-Efficient Era: A Comparative Study of power-capping NVIDIA H100 and H200
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+2
+Related Work
+3
+Testbed and Benchmarks
+3.1
+System Characteristics of the Helma cluster
+3.2
+General Matrix Multiplication (GEMM)
+3.3
+TheBandwidthBenchmark (TBB)
+3.4
+Vision Transformer (ViT) model
+3.5
+Methodology
+4
+Power-capping analysis for different benchmarks
+4.1
+DGEMM
+4.2
+Schönauer Triad
+4.3
+ViT
+5
+Efficiency and Power Breakdown Comparison
+5.1
+DGEMM
+5.2
+Schönauer Triad
+5.3
+ViT
+6
+Conclusion
+Acknowledgements
+References
+License: arXiv.org perpetual non-exclusive license
+arXiv:2604.11391v2 [cs.PF] 15 Jul 2026
+Architectural Trade-offs in the Energy-Efficient Era: A Comparative Study of power-capping NVIDIA H100 and H200
+Aditya Ujeniya
+Affiliation:
+Erlangen National High Performance Computing Center (NHR@FAU)
+Jan Eitzinger
+Affiliation:
+Erlangen National High Performance Computing Center (NHR@FAU)
+Georg Hager
+Affiliation:
+Erlangen National High Performance Computing Center (NHR@FAU)
+Gerhard Wellein
+E-mail
+{aditya.ujeniya, jan.eitzinger, georg.hager, gerhard.wellein}@fau.de
+Affiliation:
+Friedrich-Alexander University of Erlangen–Nuremberg, 91058 Erlangen, Germany
+Affiliation:
+Erlangen National High Performance Computing Center (NHR@FAU)
+Abstract
+Modern NVIDIA GPUs like the H100 (HBM2e) and H200 (HBM3e) share similar compute characteristics but differ significantly in memory interface technology and bandwidth. By isolating memory bandwidth as a key variable, the power distribution between the memory and Streaming Multiprocessors (SM) changes notably between the two architectures. In the era of energy-efficient computing, analyzing how these hardware characteristics impact performance per watt is critical. This study investigates how the H100 and H200 manage memory power consumption at various power-cap levels. By a regression analysis, we study the memory power limit and uncover outliers consuming more memory power. To evaluate efficiency, we employ compute-bound (DGEMM) and memory-bound (TheBandwidthBenchmark) workloads, representing the two extremes of the Roofline model. Our observations indicate that across varying power caps, the H100 remains the slightly better choice for strictly compute-bound workloads, whereas the H200 demonstrates superior efficiency for memory-bound applications. We then perform similar experiments on an AI workload, a Vision Transformer model, and try to apply the insights from our micro-benchmark analysis.
+Keywords:
+Regression GEMM Triad Compute-Bound Memory-Bound Micro-benchmark Power-Cap Frequency Throttling Energy Efficiency AI benchmark Vision Transformer NVIDIA outlier
+1
+Introduction
+Power consumption in High-Performance Computing (HPC) and Artificial Intelligence (AI) has become a primary bottleneck for data centers. To manage these power demands, administrators frequently use deterministic hardware power-capping to limit GPU power draw. However, predicting performance under these power caps is difficult because modern GPUs employ complex Dynamic Voltage and Frequency Scaling (DVFS) algorithms to arbitrate power internally. Power consumption generally varies with arithmetic intensity. Synthetic benchmarks representing instruction throughput- and memory bandwidth-limited scenarios can systematically probe Roofline model corner cases under different power caps.
+This study investigates the performance and energy efficiency of the NVIDIA H100 and H200 GPUs under different power caps. Although both GPUs are built on the Hopper architecture and share similar compute capabilities, they differ significantly in memory bandwidth (HBM2e vs. HBM3e). By evaluating these GPUs using compute-bound (DGEMM) and memory-bound (TheBandwidthBenchmark) workloads, we isolate the impact of memory bandwidth on power distribution between the Streaming Multiprocessors (SM) and the memory subsystem. Our goal is to provide an empirical analysis of how varying power limits affect performance, frequency stability, and overall efficiency across these two architectures.
+We start by introducing the GPU configuration in Section
+3.1
+. We can see that the peak performance numbers of the NVIDIA H100 and H200 are identical. The only difference is the amount of memory and the memory bandwidth. Sections
+3.2
+and
+3.3
+also describe briefly the synthetic benchmarks used to perform the regression analysis. They reflect the two different corner cases in the Roofline model: DGEMM for the compute-bound regime and Schönauer Triad for the memory-bound regime. To apply our understandings from the micro-benchmark analysis, we perform similar power capping experiments on an AI workload, a Vision Transformer (ViT) model. Section
+3.4
+details the parameters used for the ViT benchmark. Section
+3.5
+covers the methodology for performing measurements, which is the basis for collecting different metrics and discussing valid assumptions for this study.
+Section
+4
+explores the GPU power and memory power draw, frequency throttling effects, and their impact on the benchmark score under different power-cap settings. The regression of the benchmarks also allows us to pinpoint outliers among specimens as well as understand the maximum memory power draw, which is not officially documented by NVIDIA. Section
+5
+presents an energy efficiency analysis in terms of performance per Watt, comparing the power breakdown side by side for both the GPUs.
+2
+Related Work
+Prior work on power-capping GPUs shows that enforcing power limits saves energy more reliably than reducing clock speeds, as demonstrated on NVIDIA Volta hardware
+[
+8
+]
+. With the rise of large-scale AI workloads, recent research has focused on energy efficiency under strict power budgets
+[
+10
+]
+, finding that maximum throughput does not always minimize energy consumption. In heterogeneous CPU-GPU systems, proper workload balance is critical, as CPU bottlenecks can undermine power-capping effectiveness
+[
+2
+,
+4
+]
+.
+GROMACS simulations on A100 and L4 GPUs show that performance is rather independent of power caps, degrading only under tight limits
+[
+3
+]
+. Together, these findings confirm that high-end GPUs can sustain near-peak application performance at substantially reduced power levels.
+While older GPU generations are well studied, the newer Hopper architecture remains underexplored. Recent work by Mayr et al.
+[
+5
+]
+compared H100 and H200 GPUs under strict power caps, but their evaluation focused exclusively on AI benchmarks. Consequently, it remains unclear how the differing memory technologies of these GPUs (HBM2e vs. HBM3e) affect energy efficiency across other types of workloads. Furthermore, previous work did not analyze internal hardware behaviors, such as memory power draw or SM frequency throttling, under power constraints. This study addresses these gaps by isolating memory bandwidth to assess its direct impact on performance-per-watt. We provide a detailed analysis of memory power consumption and throttling mechanics across a wide range of power cap settings.
+3
+Testbed and Benchmarks
+In this section, we outline the hardware characteristics of the NVIDIA GPUs and detail our benchmarking methodology. To ensure statistical reliability, we execute 50 complete benchmark runs for every power-cap setting on each individual GPU. Across our testing environment of four nodes (each equipped with four GPUs), this yields 800 discrete measured data points per benchmark for each specific power cap. The specific performance and hardware metrics captured during these iterations are detailed in Section
+3.5
+.
+3.1
+System Characteristics of the Helma cluster
+As shown in Table
+1
+, the two GPU variants are very similar except for the memory characteristics. The H200 has clearly better memory technology: HBM3e with more stacks and higher memory frequency. More information on the node configuration can be found in the vendor documentation for the compute node.
+1
+1
+1
+https://lenovopress.lenovo.com/lp1613-thinksystem-sd665-n-v3-server
+Table 1
+:
+Characteristics of the NVIDIA H100 and H200 used for benchmarks
+Metric
+H100
+H200
+Power Draw
+700 W
+700 W
+Memory Capacity
+94 GiB
+144 GiB
+Memory technology
+HBM2e
+HBM3e
+Base SM Frequency
+1665 MHz
+1665 MHz
+Boost SM Frequency
+1980 MHz
+1980 MHz
+Memory Frequency
+1593 MHz
+3201 MHz
+TF64 Peak
+67 TFlop/s
+67 TFlop/s
+Mem BW
+2.41 TB/s
+4.89 TB/s
+Nodes used
+4
+GPUs per node
+4
+Performance Mode
+P0
+Software Stack
+NVHPC SKD 24.11 and CUDA 12.9
+3.2
+General Matrix Multiplication (GEMM)
+The NVIDIA Hopper architecture (H100 and H200) uses fourth-generation Tensor Cores, which provide native FP64 support to drastically speed up double-precision math operations rather than relying purely on standard CUDA cores. We used the
+cuBLAS
+2
+2
+2
+https://developer.nvidia.com/cublas
+library to perform double-precision general matrix-matrix multiplications (DGEMM),
+C
+=
+α
+​
+A
+​
+B
++
+β
+​
+C
+C=\alpha AB+\beta C
+. We use DGEMM to mimic compute-bound codes. For the H100 and H200 DGEMM benchmarks, we used square matrices of size 32,768 (
+2
+15
+2^{15}
+, a multiple of 32). This problem size is large enough to not fit into the cache, leading to significant (but not saturated) memory bandwidth. Furthermore, while outside the strict scope of this study, it is worth highlighting that increasing the DGEMM problem size on the H100 makes the Tensor Cores increasingly memory-bound at different power cap levels. Consequently, we selected this specific matrix size to maximize workload size just before hitting that severe memory bottleneck. The optimal thread-block size is automatically determined by the cuBLAS library.
+3.3
+TheBandwidthBenchmark (TBB)
+TheBandwidthBenchmark
+3
+3
+3
+https://github.com/HPC-Dwarfs/TheBandwidthBenchmark
+is a flexible benchmarking suite designed to measure the sustained effective main memory bandwidth on both CPU and GPU architectures. It is inspired by the McCalpin STREAM benchmark but adds more kernels to evaluate memory performance across various data access patterns (note that
+s
+is a scalar value):
+Init
+:
+a[i] = s
+Daxpy
+:
+a[i] = a[i] + b[i] * s
+Copy
+:
+a[i] = b[i]
+STriad
+:
+a[i] = b[i] + c[i] * d[i]
+Update
+:
+a[i] = a[i] * s
+SDaxpy
+:
+a[i] = a[i] + b[i] * c[i]
+Triad
+:
+a[i] = b[i] + c[i] * s
+Figure
+1
+shows the effective bandwidths for different kernels on NVIDIA H100 and H200.
+Figure 1
+:
+Effective bandwidth for different kernels on NVIDIA H100 and H200
+For our purposes, we will focus on the double-precision Schönauer Triad (STriad) kernel performance.
+For all STriad benchmarks on H100 and H200, we use a total data set size of 80 GB. Although a problem size in excess of 4 GB would have sufficed to make it memory bound, we choose a problem size that takes the better part of the memory on each GPU. The optimal thread-block size is automatically determined by TBB.
+3.4
+Vision Transformer (ViT) model
+For our AI workload analysis, we evaluate the Vision Transformer (ViT-L/16)
+4
+4
+4
+https://github.com/RRZE-HPC/hpc-ai-perf-bench/tree/main/computer_vision
+architecture as a representative attention-heavy, transformer-based model. Following the standardized, power-aware benchmarking suite proposed by Mayr et al.
+[
+5
+]
+, the framework isolates steady-state hardware compute limits by measuring raw application-level throughput, specifically captured in images per second. To avoid skewing results with system overhead, the first epoch is discarded as a warm-up phase to eliminate initialization transients and Just-In-Time (JIT) compilation effects.
+To achieve exact reproducibility and ensure proper utilization of the underlying compute hardware, execution parameters must be precisely controlled. The benchmark uses a large, memory-saturating batch size of 256 designed to bypass caching and maximize utilization of the hardware’s Tensor Cores. We used a uniform software stack of CUDA 12.9 and PyTorch 2.x and the model runs under TF32 mixed-precision across the H100 and H200 platforms. The ViT benchmark is a multi-GPU benchmark which benefits from multi-GPU execution. To effectively compare against the micro-benchmarks, which are single GPU only, we perform the experiments for the ViT benchmark on single GPU only. The performance and the efficiency may look different if ViT was executed as a multi-GPU benchmark due to inter-GPU communication. The ViT benchmark is neither completely memory bound like the Schönauer Triad nor is it compute bound like DGEMM; it lies in between, with slightly more dependency on memory bandwidth.
+3.5
+Methodology
+We executed the micro-benchmarks independently across all GPUs on four nodes, i.e., identical binaries were submitted on 16 GPUs at once with different power caps. For the ViT benchmark, we perform regression on 1 GPU instead of 16 GPUs due to limited hardware availability. For each execution, we capture the benchmark throughput (in TFlop/s or TB/s or samples/sec), along with average metrics for total power draw (W), memory power draw (W), SM frequency (MHz), and memory frequency (MHz). According to the NVIDIA NVML documentation for
+nvmlDeviceGetPowerUsage
+[
+7
+]
+, the power draw reported is for the whole GPU including associated circuitry like memory, etc. Hence, we assume that the overall power consumption reported
+W
+Total
+W_{\mathrm{Total}}
+is additive:
+W
+Total
+=
+W
+GPU
++
+W
+Memory
+W_{\mathrm{Total}}=W_{\mathrm{GPU}}+W_{\mathrm{Memory}}
+(1)
+Since both of our micro-benchmarks run for at least 10 minutes at full Thermal Design Power (TDP) for a single run, both
+W
+Total
+W_{\mathrm{Total}}
+and
+W
+Memory
+W_{\mathrm{Memory}}
+are recorded using
+nvidia-smi -q
+with a 10-second polling interval. Similar metrics for the ViT benchmark are collected using a 100 ms polling interval since the workload is not constant over time.
+W
+GPU
+W_{\mathrm{GPU}}
+is the power draw combining the SM units, the L2 cache, and the memory controller. At the end of each benchmark run, the collected values are time-averaged to generate one consolidated data point per benchmark run. Because there is no inter-GPU communication during these runs, communication-related power draw is excluded from our analysis.
+We evaluated both the NVIDIA H100 and H200 across a power-capping range from 200 W to their maximum TDP of 700 W in increments of 100 W. Across all tested GPU power limits, the memory frequency remained strictly static: 1593 MHz for the H100 and 3201 MHz for the H200.
+All experiments use random data initialization to maximize power draw. Randomly initialized data causes more dynamic power due to more frequent transistor switching
+[
+1
+,
+6
+]
+; we experimented with different array initialization techniques like constant and random data and found up to 100 W difference in power draw. This is in line with similar studies on recent CPUs and GPUs
+[
+9
+,
+2
+]
+, but it is not within the scope of this study to go into detail of this behavior. More data on this topic is available online.
+5
+5
+5
+https://blogs.fau.de/adityauj/2025/11/15/power-frequency-characteristics/
+.
+4
+Power-capping analysis for different benchmarks
+For each benchmark, we show power vs. performance across different power-cap settings. Then we analyze the observed behavior with split violin plots for SM frequency and memory power draw. All charts include regression data (repeated end-to-end measurements and GPU specimens).
+There is interesting spatial (cross-specimens) behavior which is not covered since extensive regression analysis is not in the scope of this study. However it is worthwhile to point out that we aggregate metric results from multiple distinct GPUs, so the plots exhibit notable cross-specimen spatial variance at different power caps. The variance of the metrics within one GPU across different power caps and across time is smaller than 5%. We have excluded baseline power draw, such as CPU power or other components beyond the GPUs. Note that if we had enforced a power limit on the entire node instead of just the GPU, the results would look different.
+4.1
+DGEMM
+(a)
+NVIDIA H100
+(b)
+NVIDIA H200
+Figure 2
+:
+DGEMM: relationship between performance throughput and average power draw across different power-cap settings.
+Figure
+2
+reveals that, while the DGEMM benchmark consistently saturates the power cap (showing minimal variance on the power draw axis), its performance fluctuates significantly. The most stable performance zones occur at 400 W for the H100 and at 500 W for the H200. Scaling the total power cap from 200 W to 400 W yields substantial performance gains, whereas the 500 W to 700 W range exhibits diminishing returns, offering only a 10% performance increase at each power-cap step. Notably, the H100 slightly outperforms the H200 at identical power limits. This advantage for the H100 stems from the H200’s higher average memory power draw (see Figure
+3(b)
+), which reduces the available power budget for the SMs. Consequently, the H200 experiences more aggressive SM frequency throttling, which disproportionately degrades the performance of compute-bound workloads like DGEMM.
+(a)
+Average SM Frequency
+(b)
+Average Memory Power Draw
+Figure 3
+:
+DGEMM: split violin plots detailing average SM frequency and memory power draw.
+Figure
+3
+further illustrates this inverse relationship between memory power draw and SM frequency. This inverse relation is observed when GPUs are throttling. Because the H200 operates at a higher memory frequency, it inherently draws more memory power. Interestingly, while the H100’s average memory power draw plateaus between 100 W and 110 W, the H200’s memory power draw continues to scale concurrently with the total power cap. A notable exception occurs precisely at the 300 W power-cap setting, where both GPUs exhibit nearly identical memory power consumption and average SM frequencies.
+4.2
+Schönauer Triad
+(a)
+NVIDIA H100
+(b)
+NVIDIA H200
+Figure 4
+:
+Relationship between performance throughput and power draw across different power-cap settings for the Schönauer Triad benchmark.
+In contrast to compute-bound workloads, memory-bound loops such as STriad do not fully saturate the GPU’s TDP. To achieve peak effective memory bandwidth, the NVIDIA H100 requires only around 350 W. Conversely, the H200 demands a significantly higher average power draw of at least 550 W to sustain its larger memory bandwidth. Notably, the H100 maintains peak effective bandwidth even under a strict 200 W power cap, whereas the H200 exhibits bandwidth degradation at limits of 300 W and below.
+(a)
+Average SM Frequency
+(b)
+Average Memory Power Draw
+Figure 5
+:
+Schönauer Triad performance metrics comparing the NVIDIA H100 (left halves) and H200 (right halves) via split scattered and violin plots.
+Furthermore, Figure
+4(b)
+reveals anomalous behavior for the H200 at the 200 W setting: the actual average power draw hovers around 250 W. Unlike compute-bound scenarios (Figure
+2(b)
+), the H200 fails to strictly enforce the 200 W limit during memory-bound execution, a phenomenon further explored in Section
+5.2
+.
+Notably, SM frequency throttling reduces effective memory bandwidth as the GPU approaches its base clock limit. As shown in Figure
+5(a)
+, the H200 experiences severe throttling down to its 345 MHz base operating frequency, a state the H100 never reaches. This aggressive throttling in the H200 is driven by its higher memory power requirements. Figure
+5(b)
+illustrates that the H100’s average memory power draw saturates at approximately 125 W, while the H200 saturates much higher at roughly 220 W.
+Examining regressions also reveals hardware outliers within the power metrics. For example, Figure
+5(b)
+shows a distinct secondary distribution near 10% higher memory power for the H200 across all power caps, indicating a specific GPU unit consistently drawing more memory power than other GPUs. This hardware-level variance (second distribution created by one GPU consistently drawing more power) is also visible in the compute-bound results in Figure
+3(b)
+.
+4.3
+ViT
+(a)
+Performance throughput vs power draw
+(b)
+Average SM frequency vs different power-cap
+Figure 6
+:
+Relationship between different metrics for the ViT benchmark
+Figure
+6(a)
+illustrates trends for the ViT workload. On the H100, the ViT benchmark does not quite hit the TDP, whereas on the H200, it triggers SM frequency throttling upon reaching TDP. Furthermore, at lower power caps for the H200, ViT exhibits intensified SM frequency throttling, almost dropping down to the base operating SM frequency of 345 MHz and causing a sharp decline in performance at 200 W. We observed the same before for STriad frequency throttling behavior in Figure
+5(a)
+.
+Interestingly, the H100 performs better at lower power caps and H200 performs better at higher power caps, with almost the same performance for both GPUs at 400 W. This is because ViT benefits from the higher bandwidth of H200, while it suffers from higher SM frequency throttling at lower power caps.
+5
+Efficiency and Power Breakdown Comparison
+This section evaluates GPU performance in terms of energy efficiency (performance per Watt). To contextualize the efficiency trends, we provide a comparative power breakdown, analyzing the SM and memory power draw for both the H100 and H200.
+5.1
+DGEMM
+Figure
+7(a)
+shows that both GPUs generally achieve higher energy efficiency under stricter power caps.
+A notable exception occurs at the 200 W limit for the H200, where disproportionately high memory power draw forces aggressive SM frequency throttling, severely degrading performance.
+Additionally, both architectures exhibit a pronounced efficiency variance at power caps at or below 300 W, driven by memory power fluctuations that destabilize GPU power draw and amplify SM frequency variability, as evident from Figure
+3
+.
+(a)
+Efficiency Analysis
+(b)
+Power Breakdown
+Figure 7
+:
+DGEMM benchmark analysis: (a) Energy efficiency comparison between the NVIDIA H100 and H200, including min/max deviations, and (b) the corresponding power consumption breakdown between memory and GPU power.
+Figure
+7(b)
+shows that the H200’s memory power consumption continues to scale with the total power limit, correspondingly reducing the power budget available to the SMs.
+Notably, despite a substantial gap in GPU power draw between the two GPUs up to the 500 W cap, the resulting efficiency differences (Figure
+7(a)
+) remain marginal, suggesting that SMs can sustain near-optimal operating frequencies provided a sufficient baseline GPU power threshold is met.
+5.2
+Schönauer Triad
+Figure
+8(a)
+reveals a clear energy efficiency advantage for the H200 across all power caps for the memory-bound benchmark. Notably, the H200 at a 400 W limit outperforms the H100 at full TDP in overall efficiency. As observed previously, efficiency variance is pronounced at power caps at or below 300 W, reflecting the underlying performance instability.
+(a)
+Efficiency Analysis
+(b)
+Power Breakdown
+Figure 8
+:
+Schönauer Triad benchmark analysis: (a) Energy efficiency comparison between the NVIDIA H100 and H200, including min/max deviations, and (b) the corresponding power consumption breakdown.
+The comparative power breakdown in Figure
+8(b)
+reveals that the H200 draws significantly more power across both its memory and SMs.
+This increased SM power consumption is a direct consequence of the H200’s superior memory bandwidth: The faster data delivery sustains a higher sustained flop/s throughput, thereby demanding more compute power.
+Furthermore, the H200’s doubled memory frequency relative to the H100 results in proportionally doubled memory power draw, provided total consumption remains within the power cap.
+This power breakdown also explains the unusual 200 W case where the H200 fails to stay under the power limit, unlike the H100.
+Despite identical compute units, the H200’s higher memory power draw significantly reduces the power budget available for computation.
+The result can be seen in Figure
+5(a)
+: The H200’s SMs drop to their lowest supported SM frequency to stay within its power cap.
+Still, performing more flop/s (due to higher memory bandwidth) at lowest operating SM frequency draws more power; in combination with memory power, it breaches the 200 W power-cap setting.
+We saw earlier in Figure
+7(b)
+that the H200 can successfully stay under a 200 W cap during compute-heavy workloads like DGEMM.
+However, the massive memory power required by the memory-bound code makes it impossible for the H200 to obey the same 200 W limit in this case.
+5.3
+ViT
+The power-capping and power breakdown analysis for the Vision Transformer (ViT) benchmark shows a mix of trends compared to the micro-benchmark results. At higher power limits (400W or more), the ViT benchmark runs more efficiently on the H200 because it takes advantage of the H200’s higher memory bandwidth. At lower power limits, however, the H100 is slightly more efficient. As shown in Figure
+6(b)
+, the ViT benchmark causes more SM frequency throttling on the H200. Yet, Figure
+9(b)
+shows that both GPUs draw almost the exact same amount of memory and total GPU power.
+When the power cap is raised, there is plenty of headroom to maintain a high SM operating frequency while still getting the full performance boost from the higher memory bandwidth, as seen in Figure
+4(b)
+.
+(a)
+Efficiency Analysis
+(b)
+Power Breakdown
+Figure 9
+:
+ViT benchmark analysis: (a) Energy efficiency comparison between the NVIDIA H100 and H200, and (b) the corresponding power consumption breakdown between memory and GPU power.
+6
+Conclusion
+Our analysis shows that the NVIDIA H100 slightly outperforms the H200 in compute-bound tasks (DGEMM) at the same power limits.
+This is because the H200 requires more power for its memory, which then leaves less room for GPU power draw, resulting in lower operating SM frequency.
+We also see that the performance for both GPUs is directly proportional to the SM frequency. The performance will scale according to the SM frequency scaling.
+For both GPUs, increasing the power cap from 200 W to 400 W provides the best performance boost, while anything above 500 W offers diminishing returns.
+Conversely, the H200’s superior memory bandwidth more than compensates for its higher power draw on memory-bound tasks, yielding substantially better energy efficiency.
+Operating the H200 at a restricted 400 W limit surpasses the H100 at full TDP in efficiency, though reaching peak memory bandwidth still requires 550 W versus the H100’s 350 W.
+However, higher memory bandwidth does not automatically guarantee better energy efficiency. It significantly increases the power consumption of both the memory and the SMs.
+Most notably, the H200 fails to respect a strict 200 W cap under memory-intensive loads, drawing approximately 250 W instead: Its high baseline memory power consumption leaves insufficient headroom for the SMs, forcing them to their lowest supported SM frequency.
+Comparing micro-benchmark and AI workload results demonstrates that micro-benchmarks are highly effective for uncovering hardware extremes, providing insights that directly translate to real-world applications. Crucially, a workload’s efficiency at lower power caps depends on its arithmetic intensity within the Roofline model. The application’s arithmetic intensity determines its memory power draw, which consequently dictates performance by forcing the SM frequency to throttle based on the remaining power budget.
+Additionally, our regression testing successfully uncovered undocumented hardware properties (like memory power draw) and highlighted distinct hardware outliers, proving that individual GPUs of the exact same model can consistently draw measurably more memory power than other GPUs of the same type.
+We observe maximum memory power draw of 120 W for H100 and maximum memory power draw of 220 W for H200 (except the outliers at 240 W).
+Acknowledgements
+The authors gratefully acknowledge the scientific support and HPC resources provided by the Erlangen National High Performance Computing Center (NHR@FAU) of the Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU) under the BayernKI project v111dc. BayernKI funding is provided by Bavarian state authorities.
+The authors gratefully acknowledge the scientific support and HPC resources provided by NHR@FAU of the FAU under the NHR project b104dc. NHR funding is provided by federal and Bavarian state authorities. NHR@FAU hardware is partially funded by the German Research Foundation (DFG) – 440719683.
+References
+[1]
+C. Anantha, S. Samuel, and B. Robert
+(2003)
+A JSSC classic paper: Low-power CMOS digital design
+.
+IEEE Solid-State Circuits Society Newsletter
+8
+(
+2
+),
+pp. 6–6
+.
+External Links:
+Document
+Cited by:
+§3.5
+.
+[2]
+O. Antepara, Z. Zhao, B. Austin, N. Ding, L. Oliker, N. J. Wright, and S. Williams
+(2025)
+Benchmark-driven models for energy analysis and attribution of GPU-accelerated supercomputing
+.
+In
+Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis
+,
+SC ’25
+,
+New York, NY, USA
+,
+pp. 888–904
+.
+External Links:
+ISBN 9798400714665
+,
+Document
+Cited by:
+§2
+,
+§3.5
+.
+[3]
+A. Ayesha, K. Anna, H. Georg, and W. Gerhard
+(2025)
+GROMACS unplugged: how power capping and frequency shapes performance on GPUs
+.
+Distributed, Parallel, and Cluster Computing
+0
+,
+pp. 0
+.
+External Links:
+ISSN
+,
+Document
+Cited by:
+§2
+.
+[4]
+A. Krzywaniak, P. Czarnul, and J. Proficz
+(2023)
+Dynamic GPU power capping with online performance tracing for energy efficient GPU computing using DEPO tool
+.
+Future Generation Computer Systems
+145
+,
+pp. 396–414
+.
+External Links:
+ISSN 0167-739X
+,
+Document
+Cited by:
+§2
+.
+[5]
+M. Martin, W. Sebastian, S. Lukas, H. Georg, K. Harald, and W. Gerhard
+(2026)
+AI application benchmarking: power-aware performance analysis for vision and language models
+.
+External Links:
+Link
+Cited by:
+§2
+,
+§3.4
+.
+[6]
+F.N. Najm
+(1994)
+A survey of power estimation techniques in VLSI circuits
+.
+IEEE Transactions on Very Large Scale Integration (VLSI) Systems
+2
+(
+4
+),
+pp. 446–455
+.
+External Links:
+Document
+Cited by:
+§3.5
+.
+[7]
+NVIDIA Corporation
+(2024)
+NVIDIA management library (nvml) api reference
+.
+Note:
+Accessed: 2026-05-27
+External Links:
+Link
+Cited by:
+§3.5
+.
+[8]
+T. Patki, Z. Frye, H. Bhatia, F. Di Natale, J. Glosli, H. Ingolfsson, and B. Rountree
+(2019)
+Comparing GPU power and frequency capping: a case study with the MuMMI workflow
+.
+In
+2019 IEEE/ACM Workflows in Support of Large-Scale Science (WORKS)
+,
+Vol.
+,
+pp. 31–39
+.
+External Links:
+Document
+Cited by:
+§2
+.
+[9]
+R. Schöne, T. Ilsche, M. Bielert, A. Gocht, and D. Hackenberg
+(2019)
+Energy efficiency features of the Intel Skylake-SP processor and their impact on performance
+.
+In
+2019 International Conference on High Performance Computing & Simulation (HPCS)
+,
+Vol.
+,
+pp. 399–406
+.
+External Links:
+Document
+Cited by:
+§3.5
+.
+[10]
+M. Yuan, S. Srinivasan, and X. Wang
+(2025)
+Power capping of GPU servers for machine learning inference optimization
+.
+Association for Computing Machinery
+0
+,
+pp. 449–459
+.
+External Links:
+ISSN
+,
+Document
+Cited by:
+§2
+.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

@@ -1,0 +1,929 @@
+URL: https://arxiv.org/html/2605.21847
+Scaricata: 2026-12-13 23:52 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CompPow: A Case for Component-level GPU Power Management
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract
+1
+Introduction
+2
+Methodology
+3
+CompPow
+Benefits for Standalone Execution
+3.1
+Total Power & GPU Clock
+3.2
+Component-level Power Jostle
+3.3
+CompPow
+Benefits for All-gather
+3.4
+CompPow
+Benefit Potential for GEMM
+4
+CompPow
+Benefits for Concurrent Execution
+4.1
+Concurrency is Prevalent and Critical in ML
+4.2
+Component-level Power Jostle
+4.3
+CompPow
+Benefits for Concurrent Kernel Execution
+5
+Hardware-Software Co-design for
+CompPow
+6
+Related Work
+7
+Conclusion
+Acknowledgements
+References
+License: arXiv.org perpetual non-exclusive license
+arXiv:2605.21847v1 [cs.AR] 21 May 2026
+CompPow
+: A Case for Component-level
+GPU Power Management
+Shaizeen Aga
+Mohamed Assem Ibrahim
+Affiliation:
+Advanced Micro Devices, Inc.
+E-mail
+{shaizeen.aga, mohamed1.ibrahim}@amd.com
+Abstract
+The ever increasing demand for ML-driven intelligence in a wide spectrum of domains has led to ubiquity of GPUs. At the same time, GPUs are notorious for their power consumption needs and often dominate power allocation in a typical ML datacenter. While datacenter-level power optimizations which focus on collection of GPUs are promising, in this work, we take a different tack - namely, we take a closer look at power consumption inside a GPU. Specifically, as modern GPUs are comprised of integrated components, we make a case for component-awareness, termed
+CompPow
+in this work, for improved power management in modern GPUs. We demonstrate for a variety of ML operations and execution patterns,
+CompPow
+has the potential to deliver higher energy efficiency (10%) and even improved performance (5%). We conclude with recommendations on how component-aware software-hardware co-design can extract additional energy efficiency from modern GPUs.
+Keywords:
+GPUs ML Concurrency Fine-grain Power Analysis.
+1
+Introduction
+Figure 1:
+(a) Component-level view of MI300X GPU. (b) Example component-level signature for standalone kernel execution. (c) Example component-level signature for concurrent kernel execution.
+Increasing demand for ML-driven intelligence across a spectrum of domains (healthcare, finance, software development, etc.) is fueled by clusters of GPUs. Electricity demand for such ML-focused datacenters is projected to more than quadruple by 2030
+[
+10
+]
+, with more than half of power allocation therein being to GPUs. As such, there have been prior works
+[
+17
+,
+9
+]
+which have rightly focused on cluster-level power optimizations. While these solutions are valuable, in this work we take a separate tack: we focus on power allocation inside a single GPU and optimizations possible therein.
+Specifically, as we depict in Figure
+1
+a, a state-of-the-art GPU such as AMD Instinct
+™
+MI300X, is comprised of multiple components. That is, a chiplet-based design integrates accelerator complex dies (XCD) which are vertically stacked over I/O dies (IOD), which in turn are stacked over a passive silicon interposer.
+1
+1
+1
+Other GPUs
+[
+14
+]
+also manifest such integration.
+While the XCDs house the GPU compute cores (compute units or CUs) and L2 cache, the IOD houses the LLC (AMD Infinity Cache
+™
+) and memory interface to the on-package eight stacks of high-bandwidth memory (HBM).
+We show in this work how different operations stress these three key components (XCD, IOD, HBM) differently. As an example, a standalone execution of a general matrix multiplication/GEMM kernel could stress XCD fully as shown in Figure
+1
+b, but when run concurrently with a communication collective kernel, both XCD and IOD components could be stressed (Figure
+1
+c). Note that, Figure
+1
+only pictorially depicts possible (not actual measured) power profiles. That said, we evaluate and discuss measured standalone and concurrency power profiles in this work. We further show how studying component-level power consumption opens up an interesting space for both power sloshing and power optimization within a GPU.
+To this end, we make a case in this work for component-awareness for improved power management in modern GPUs. As modern GPUs are often composed of distinct components, a more fine-grain component-level power management design from software to hardware stands a better chance to both extract additional energy efficiency and potentially better performance control. We study key ML operators (general matrix multiplication/GEMM, communication collectives), under standalone and concurrent execution scenarios and show how component-awareness, which we term
+CompPow
+, stands to deliver up to 10% higher energy efficiency and up to 5% performance. Overall, we believe our work makes a strong case for component-awareness in power management and we conclude with software and hardware recommendations in this regard.
+This work makes the following key contributions:
+1.
+We make a case in this work for component-awareness at both software and hardware levels for improved power management in modern GPUs.
+2.
+We demonstrate how component-awareness can deliver higher energy efficiency for communication collectives in ML, a key bottleneck in large-scale ML training and inference.
+3.
+We also demonstrate that for matrix-matrix multiplications (GEMMs), a key work-horse for the pervasive ML workloads, different components in the GPU jostle for power allocation. We further show how component-level utilization metrics can help guide fine-grain power allocation.
+4.
+Finally, we demonstrate the necessity and utility of component-awareness for concurrent kernel executions in ML, a critical paradigm prevalent in ML.
+5.
+We conclude with recommendations on how component-aware software-hardware co-design can extract energy efficiency from modern GPUs.
+2
+Methodology
+Table 1:
+Evaluated ML GEMMs & communication collectives (all-gather).
+GEMM
+Source
+Comm.
+(16384,106496,8192)
+LLaMA-405B
+4 GB
+26.5 GB
+(18432,16384,16384)
+LLaMA-405B
+1.5 GB
+3.5 GB
+(8192,57344,8192)
+LLaMA-70B
+7 GB
+(8192,8192,10240)
+Synthetic
+160 MB
+Power Measurement Methodology:
+We use FinGraV
+[
+28
+]
+, a state-of-the-art fine-grain power measurement methodology to obtain the power profiles in this work. FinGraV is cognizant of underlying averaging behavior of power loggers, tackles CPU-GPU time synchronization, execution/power variation and more and consequently leads to high fidelity power/energy measurement
+[
+36
+]
+. FinGraV deploys the dual strategies of executing a given kernel repeatedly in a single run and stitches multiple such runs to realize its power profiles. This helps tackle execution/power variation, noise in power measurements and helps avoid steep errors (as high as 80%) in power measurements as faced by prior works. Additionally, FinGraV also provides a component-level view of power, that is, a breakdown of the GPU power into MI300X GPU components: XCD, IOD and HBM. Finally, we will focus on relative power data only (not absolute power numbers). As we make evident throughput the paper, using relative power data does not preclude extraction of interesting insights.
+Experimental Setup:
+We focus on the AMD Instinct MI300X Platform consisting of an 8
+×
+\times
+MI300X node with a fully-connected topology. Further, we make all our measurements with default/out-of-box power management infrastructure available on the GPU.
+Using this setup we study two primary bottlenecks in ML workloads, namely, general matrix multiplication/GEMM and multi-GPU communication collectives. These two operations together occupy a substantial portion of ML execution time
+[
+22
+]
+and as such analyzing/optimizing for them stands to deliver strong returns. That said, attention computations
+[
+31
+]
+are another important bottleneck for ML and we leave analyzing them for future work. Finally, with regards to multi-GPU ML communication collectives, we focus in this work on widely deployed all-gather collective but other collectives lead to similar profiles
+[
+28
+]
+.
+While these workloads involve multi-GPU communication, all reported measurements correspond to a single GPU within the node.
+ML Operators & Execution Patterns Under Study:
+We list the evaluated GEMMs and all-gather sizes in Table
+1
+along with the source ML models whose execution manifest these GEMM sizes. Further, we study these operators in standalone and concurrent execution scenarios. Both of these execution scenarios manifest in realistic ML inference and training deployments. For standalone, only a single kernel/operator is running on the entirety of the GPU. For concurrent execution, both GEMM and all-gather are executed concurrently sharing available resources. Note that as GPUs get more powerful (higher compute and memory throughput), increasingly, concurrency is often deployed to extract better utilization from the GPU. This is evident as many ML algorithmic choices such as FSDP
+[
+39
+]
+execute more than a single ML operator on the GPU concurrently.
+3
+CompPow
+Benefits for Standalone Execution
+Figure 2:
+Total power (top) and GPU clock frequency (bottom) for GEMMs.
+In this section, we focus on how component-awareness (
+CompPow
+) can help extract additional energy efficiency during standalone execution of ML operators on GPUs. As discussed in Section
+2
+, we focus on two key ML operators which are critical to performance for both ML training and inference - namely, general matrix multiplication (GEMM) and communication collective (all-gather). Note that, while prior work
+[
+28
+]
+studied GEMM and all-gather standalone power behavior, we instead focus on characteristics relevant to how component-awareness can optimize power and energy efficiency.
+3.1
+Total Power & GPU Clock
+We depict the total GPU power and GPU clock for GEMMs under study in Figure
+2
+. As depicted, GEMMs can be power constrained on GPUs and further the GPU clock is commensurately clamped to stay within the GPU TDP. In contrast, all-gather total power depicted in Figure
+3
+shows that communication is not power-constrained.
+Figure 3:
+Total power for all-gather.
+Figure 4:
+Component-level power breakdown for (a) GEMMs and (b) all-gather. In (a), values are normalized to the XCD power of an (8K × 8K × 10K) GEMM. In (b), values are normalized to the XCD power of a 160M all-gather.
+Figure 5:
+CompPow
+optimization for all-gather using general power capping and targeted frequency capping.
+Figure 6:
+CompPow
+optimization potential for GEMM.
+In (a) values are normalized to the TFLOP/s, XCD power, while in (b) they are normalizes to TB/s, and IOD power of an (8K × 8K × 10K) GEMM.
+3.2
+Component-level Power Jostle
+We show component-level breakdown (average power) for GEMMs and all-gather in Figure
+4
+. As depicted, for GEMMs, while XCD is the dominant component (houses matrix cores, L2 cache, etc.), as arithmetic intensity drops (left-to-right), data-movement increases and consequently, IOD component (houses LLC, interface to in-package HBM stacks) starts to increase. Given a fixed power budget for the GPU, this causes power manager to take power from the XCD component, thus leading to a negative correlation between XCD and IOD components. Note that, we use measured arithmetic intensity (measured operations and bytes transferred) which differs from theoretical arithmetic intensity which does not factor underlying GEMM implementations and resultant reuse.
+In contrast, for all-gather, as data-movement is dominant, its IOD (and then HBM) component dominates. That is, all-gather comprises of each GPU sending a buffer to its peers and primarily involves loads/stores. Consequently, XCD component is not stressed for all-gather. That said, as all-gather is not power-constrained, component-level power jostling is not present in all-gather and negative correlation between XCD and IOD as in GEMM is not observed.
+3.3
+CompPow
+Benefits for All-gather
+As we discussed above, different ML operators, pursuant to their algorithmic characteristics, stress different GPU components. As such, a targeted strategy cognizant of this can extract higher energy efficiency without commensurate performance loss. To show this, we evaluate two existing knobs available in modern GPUs to control power allocation, namely, component-agnostic GPU-level power capping and component-aware frequency capping. For the latter, MI300X GPU allows frequency capping of the XCD-level clock (termed GPU clock).
+We tried multiple power capping thresholds gated by the max power consumption we observed across different all-gather kernels and depict the maximum and average energy savings and performance loss in Figure
+5
+. Here we show that with component-agnostic power capping (Figure
+5
+a), an average energy savings of 3.47% is possible at about 0.06% performance loss. On the other hand, a more component-aware strategy, which exploits that fact that XCD is not the most stressed component for all-gather, and consequently caps the XCD frequency only, delivers on average 10.13% energy savings at 1.36% performance loss (Figure
+5
+b). This demonstrates that component-awareness can lead to higher returns in terms of energy efficiency. We also studied combining frequency capping and power capping and observe that while it can deliver additional energy savings, it also leads to steeper performance loss (up to 7%).
+3.4
+CompPow
+Benefit Potential for GEMM
+Unlike all-gather communication collective, which is not power-constrained and lends to coarser-grain component-level power control, GEMMs being power-constrained require a more nuanced approach to extracting higher energy efficiency. Further, commercial GPUs do not expose all the component-level knobs (e.g., frequency capping for every major component) that would allow a more careful study in this regard. Given these challenges we explore in this section the potential for
+CompPow
+to enable superior power allocation for GEMMs.
+To demonstrate this, we depict in Figure
+6
+a normalized compute utilization (tera floating point operations per second) and XCD power and in Figure
+6
+b we depict the normalized LLC bandwidth and IOD power for GEMMs under study. We observe a good (yet loose) correlation between key utilization metrics (compute utilization, bandwidth utilization) and observed power utilization at component-level. This, we believe, opens up the possibility of intelligent phase-level power allocation between components based on tracking of such utilization metrics at fine-granularity. That is, based on phase-level software hints, a component-aware power manager can provision better power jostling between components and more intelligently direct power within a single GPU.
+4
+CompPow
+Benefits for Concurrent Execution
+Figure 7:
+(a) Importance of concurrent execution in realistic training scenarios (datatype=BF16, B/batch-size, SL/sequence-length= 4K or 8K). (b) Exposed and overlapped execution accounting.
+Figure 8:
+Component-level power jostle for concurrent GEMM/all-gather execution.
+In this section, we focus on how component-awareness (
+CompPow
+) can extract additional energy efficiency during concurrent execution of multiple ML operators on GPUs. We focus on the most widely deployed concurrent execution scenario in ML: GEMM in concurrence with communication collective (all-gather).
+4.1
+Concurrency is Prevalent and Critical in ML
+We first depict the importance of concurrent kernel execution in ML in Figure
+7
+a. We depict here the execution time breakdown for training across different ML models (LLaMA, Mistral) and across different configurations exercised (varying sequence-length and batch-size). We breakdown the execution time into GEMM-only (standalone), communication-only (standalone), other operators (standalone) and finally overlap (concurrent kernels). The methodology we used to calculate overlap execution is depicted in Figure
+7
+b. We observe here that up to 47% of overall execution is spent on concurrent kernel execution. That is, more than one kernel is active on the GPU at the same time. Further, most of this overlapped execution time is expended in GEMM/communication concurrency, which is what we focus on in this work.
+4.2
+Component-level Power Jostle
+We depict total power, IOD/HBM/XCD power in Figure
+8
+, side-by-side for all-gather (standalone), GEMM (standalone), all-gather/GEMM (concurrent) for two scenarios under study. We depict two all-gather/GEMM concurrent execution scenarios for space reasons but the observations we discuss next hold for other concurrent scenarios we studied (listed in Table
+1
+).
+We make several observations here. First total power is stressed more in concurrent execution in comparison to standalone GEMM or all-gather (we highlight portion of execution where two kernels were active in the figure), which is expected. Next, we observe that the IOD component for concurrent execution is higher than either standalone GEMM or all-gather, as data-movement in both GEMM and all-gather, in concurrence, stresses IOD. We observe this behavior for HBM component as well (to a lesser degree). Finally, given a fixed power budget for the GPU, as was observed for standalone GEMM (Section
+3.2
+), XCD component compensates for higher power draw in IOD. Overall, even for concurrent execution, we observe component-level power jostling within the GPU.
+4.3
+CompPow
+Benefits for Concurrent Kernel Execution
+Figure 9:
+Emulation of IOD-to-XCD power reallocation for concurrent execution.
+Concurrent executions, due to their power-constrained nature, face similar challenges to realizing component-level power awareness as GEMMs (Section
+3.4
+) given the lack of component-level knobs (e.g., frequency capping for every major component) in GPUs. So, to demonstrate the benefits of
+CompPow
+, we emulate different component-level power (re-)allocation by harnessing a feature in MI300X GPU that allows specifying the number of GPU cores to be allocated to each kernel during concurrent execution.
+Specifically, as IOD is stressed during concurrent execution causing XCD power to drop, we aim to allocate more power to XCD and assess the effect on overall performance. To attain this, we emulate additional power allocation from IOD-to-XCD by constraining the GPU CUs allocated to all-gather kernel (which stresses the IOD component the most). Since such power re-allocation will be beneficial where GEMM is the bottleneck, we pick a scenario with GEMM as the bottleneck and depict the resulting performance in Figure
+9
+. We show that such power reallocation leads to a 4% improvement in GEMM performance and 5% improvement in concurrent execution by trading off all-gather performance (not on critical path). As such, based on software hints on criticality of an operation during concurrent execution, a component-aware power manager can reallocate power within a single GPU to benefit the operation on the critical path.
+5
+Hardware-Software Co-design for
+CompPow
+We discuss in this section some possible hardware-software co-design options that can realize
+CompPow
+power management.
+Component-affinity:
+In order to aid power manager in making component-aware decisions, software can provide component affinity hints. Using such hints, power manager can deploy targeted power optimizations. An example of this is targeted frequency capping that is useful for communication collectives kernels (Section
+3.3
+). In some cases, runtime can infer component affinity hints. For example, in case of GEMMs, arithmetic intensity can aid in inferring component affinity; low arithmetic intensity GEMMs can stress data-movement more in comparison to high arithmetic intensity GEMMs (Section
+3.2
+). Similarly, for ML training, operations are repeated over multiple queries or epochs. In such cases, component affinities for operations can be learned online in some iterations. Similarly, profiling can be employed to learn component affinities offline and provided to the power manager. In some additional cases, such as GEMMs, kernel-level affinity hints may not be coarse (Section
+3.4
+). In such cases, fine-grain hints demarcating phases in kernel (intra-kernel) can potentially aid in providing component affinities.
+Operation criticality:
+While component-level affinities can aid in targeted power management decisions, concurrent execution can require appropriate combination of such affinities for multiple kernels. In such cases, software hints on operation criticality can aid in prioritizing component affinity for the operation most critical for forward progress (Section
+4.3
+). In absence of such criticality hints, simple combination (e.g., addition) of component-level affinities can aid the power manager in sloshing power to the appropriate component.
+6
+Related Work
+Power Measurement:
+Prior work relies on vendor telemetry interfaces
+[
+4
+,
+19
+]
+and abstractions that standardize power measurement, such as Variorum
+[
+30
+,
+11
+]
+, while other approaches use external power meters for higher sampling rates and direct system-level measurement
+[
+27
+]
+. Additional efforts employ models and simulators for fine-grained estimation
+[
+16
+,
+5
+,
+2
+,
+1
+,
+34
+]
+. In this work, we use FinGraV
+[
+28
+]
+to obtain high-fidelity, fine-grained power profiles directly from native telemetry.
+Standalone Execution:
+Optimizations for standalone execution have evolved from coarse-grained frequency, voltage, and power/frequency capping analysis
+[
+26
+,
+24
+]
+to fine-grained, framework-specific tuning
+[
+33
+,
+37
+]
+.
+Recent approaches replace reactive heuristics with predictive learning
+[
+18
+,
+32
+]
+, while LLM-specific methods exploit distinct iteration-level behaviors
+[
+15
+]
+or data composition
+[
+12
+]
+to optimize power.
+Concurrent Execution:
+Concurrent execution improves resource utilization but complicates power management. Early schedulers indirectly optimized energy via QoS and reduced starvation
+[
+7
+,
+35
+]
+, while later works targeted context-switching overheads
+[
+6
+]
+. Recent works demonstrate energy savings from spatial partitioning
+[
+38
+]
+, develop models for partition-level power attribution
+[
+29
+]
+, and leverage DMA engines to minimize contention and additionally also deliver improved energy efficiency
+[
+3
+,
+23
+]
+.
+Cluster-level Execution:
+Optimization at the cluster-level shifts to holistic scheduling, treating power as a scarce resource for job packing
+[
+13
+]
+or incorporating carbon intensity when scheduling
+[
+25
+]
+. To address distributed training inefficiencies, recent works leverage pipeline parallelism bubbles
+[
+8
+,
+9
+]
+. For LLMs, specialized strategies emerged to disaggregate prefill-decode phases
+[
+21
+]
+, or safe power oversubscription
+[
+20
+]
+.
+Integrating Component
+-
+Level Power Controls:
+Component-aware power management in
+CompPow
+unifies these perspectives by providing finer
+-
+grained controls that benefit standalone, concurrent, and cluster-level strategies we discussed above. At the device level,
+CompPow
+enables more efficient use of the local power budget. Under concurrency,
+CompPow
+allows power to be reclaimed or sloshed when concurrent workloads compete for power. At the cluster level, exposing these controls to the scheduler provides new opportunities for power-aware job placement and more efficient global power coordination.
+7
+Conclusion
+We observe in this work that as modern GPUs are comprised of integrated components, component-awareness when it comes to power management, termed
+CompPow
+, can extract additional energy efficiency from GPUs. We demonstrate the efficacy of
+CompPow
+for different operators that manifest as bottlenecks in ML (GEMM, communication collectives), under various execution scenarios (standalone, concurrent) and show that
+CompPow
+can deliver higher energy efficiency (10%) and improved performance (5%). As ML-driven intelligence, fueled by GPUs gets ever more pervasive, intra-GPU power allocation mechanisms like
+CompPow
+stand to play an important role in optimizing GPU-level power which we believe can improve efficacy of cluster-level power allocation/optimizations.
+Acknowledgements
+The authors thank Nuwan Jayasena and the anonymous EESP reviewers for helping improve the paper. AMD, the AMD Arrow logo, AMD Instinct, AMD Infinity Cache, and combinations thereof are trademarks of Advanced Micro Devices, Inc. Other product names used in this publication are for identification purposes only and may be trademarks of their respective companies.
+References
+[1]
+Y. Abe, H. Sasaki, S. Kato, K. Inoue, M. Edahiro, and M. Peres
+(2014)
+Power and Performance Characterization and Modeling of GPU-Accelerated Systems
+.
+In
+Proceedings of the IEEE 28th International Parallel and Distributed Processing Symposium (IPDPS)
+,
+Cited by:
+§6
+.
+[2]
+V. Adhinarayanan, I. Paul, J. L. Greathouse, W. Huang, A. Pattnaik, and W. Feng
+(2016)
+Measuring and modeling on-chip interconnect power on real hardware
+.
+In
+Proceedings of the IEEE International Symposium on Workload Characterization (IISWC)
+,
+Cited by:
+§6
+.
+[3]
+A. Agrawal, S. Aga, S. Pati, and M. Islam
+(2025)
+ConCCL: Optimizing ML Concurrent Computation and Communication with GPU DMA Engines
+.
+In
+Proceedings of the IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)
+,
+Cited by:
+§6
+.
+[4]
+AMD
+(2024)
+AMD SMI documentation
+.
+Note:
+https://rocm.docs.amd.com/projects/amdsmi /en/latest/
+Cited by:
+§6
+.
+[5]
+A. Arunkumar, E. Bolotin, D. Nellans, and C. Wu
+(2019)
+Understanding the Future of Energy Efficiency in Multi-Module GPUs
+.
+In
+Proceedings of the International Symposium on High Performance Computer Architecture (HPCA)
+,
+Cited by:
+§6
+.
+[6]
+Z. Bai, Z. Zhang, Y. Zhu, and X. Jin
+(2020)
+PipeSwitch: Fast Pipelined Context Switching for Deep Learning Applications
+.
+In
+Proceedings of the USENIX Symposium on Operating Systems Design and Implementation (OSDI)
+,
+Cited by:
+§6
+.
+[7]
+Q. Chen, H. Yang, M. Guo, R. S. Kannan, J. Mars, and L. Tang
+(2017)
+Prophet: Precise QoS Prediction on Non-Preemptive Accelerators to Improve Utilization in Warehouse-Scale Computers
+.
+In
+Proceedings of the International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)
+,
+Cited by:
+§6
+.
+[8]
+S. Choi, I. Koo, J. Ahn, M. Jeon, and Y. Kwon
+(2023)
+EnvPipe: performance-preserving DNN training framework for saving energy
+.
+In
+Proceedings of the USENIX Annual Technical Conference (USENIX ATC)
+,
+Cited by:
+§6
+.
+[9]
+J. Chung, Y. Gu, I. Jang, L. Meng, N. Bansal, and M. Chowdhury
+(2024)
+Reducing Energy Bloat in Large Model Training
+.
+In
+Proceedings of the ACM SIGOPS Symposium on Operating Systems Principles (SOSP)
+,
+Cited by:
+§1
+,
+§6
+.
+[10]
+(2025)
+Energy and AI
+.
+Note:
+https://www.iea.org/reports/energy-and-ai
+Cited by:
+§1
+.
+[11]
+R. E. Grant, M. Levenhagen, S. L. Olivier, D. DeBonis, K. T. Pedretti, and J. H. Laros III
+(2016)
+Standardizing Power Monitoring and Control at Exascale
+.
+Computer
+.
+Cited by:
+§6
+.
+[12]
+T. Gregersen, P. Patel, and E. Choukse
+(2024)
+Input-Dependent Power Usage in GPUs
+.
+External Links:
+Link
+Cited by:
+§6
+.
+[13]
+D. Gu, X. Xie, G. Huang, X. Jin, and X. Liu
+(2023)
+Energy-Efficient GPU Clusters Scheduling for Deep Learning
+.
+External Links:
+2304.06381
+,
+Link
+Cited by:
+§6
+.
+[14]
+(2025)
+Inside NVIDIA Blackwell Ultra: The Chip Powering the AI Factory Era
+.
+Note:
+https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/
+Cited by:
+footnote 1
+.
+[15]
+A. K. Kakolyris, D. Masouros, P. Vavaroutsos, S. Xydis, and D. Soudris
+(2025)
+throttLL’eM: Predictive GPU Throttling for Energy Efficient LLM Inference Serving
+.
+In
+Proceedings of IEEE International Symposium on High Performance Computer Architecture (HPCA)
+,
+Cited by:
+§6
+.
+[16]
+V. Kandiah, S. Peverelle, M. Khairy, J. Pan, A. Manjunath, T. G. Rogers, T. M. Aamodt, and N. Hardavellas
+(2021)
+AccelWattch: A Power Modeling Framework for Modern GPUs
+.
+In
+Proceedings of the IEEE/ACM International Symposium on Microarchitecture (MICRO)
+,
+Cited by:
+§6
+.
+[17]
+M. Kurzynski, S. Aga, and D. Wu
+(2025)
+Lit Silicon: A Case Where Thermal Imbalance Couples Concurrent Execution in Multiple GPUs
+.
+External Links:
+2511.09861
+,
+Link
+Cited by:
+§1
+.
+[18]
+A. Majumdar, L. Piga, I. Paul, J. L. Greathouse, W. Huang, and D. H. Albonesi
+(2017)
+Dynamic GPGPU Power Management Using Adaptive Model Predictive Control
+.
+In
+Proceedings of the IEEE International Symposium on High Performance Computer Architecture (HPCA)
+,
+Cited by:
+§6
+.
+[19]
+NVIDIA
+(2024)
+System Management Interface SMIn
+.
+Note:
+https://developer.nvidia.com/system-management-interface
+Cited by:
+§6
+.
+[20]
+P. Patel, E. Choukse, C. Zhang, Í. Goiri, B. Warrier, N. Mahalingam, and R. Bianchini
+(2023)
+POLCA: Power Oversubscription in LLM Cloud Providers
+.
+External Links:
+Link
+Cited by:
+§6
+.
+[21]
+P. Patel, E. Choukse, C. Zhang, A. Shah, Í. Goiri, S. Maleki, and R. Bianchini
+(2024)
+Splitwise: Efficient generative LLM inference using phase splitting
+.
+External Links:
+Link
+Cited by:
+§6
+.
+[22]
+S. Pati, S. Aga, M. Islam, N. Jayasena, and M. D. Sinclair
+(2023)
+Tale of Two Cs: Computation vs. Communication Scaling for Future Transformers on Future Hardware
+.
+In
+2023 IEEE International Symposium on Workload Characterization (IISWC)
+,
+External Links:
+Document
+Cited by:
+§2
+.
+[23]
+S. Pati, S. Aga, M. Islam, R. Quach, S. Kudchadker, and M. A. Ibrahim
+(2026)
+DMA-latte: expanding the reach of dma offloads to latency-bound ml communication
+.
+External Links:
+2511.06605
+,
+Link
+Cited by:
+§6
+.
+[24]
+T. Patki, Z. Frye, H. Bhatia, F. Di Natale, J. Glosli, H. Ingolfsson, and B. Rountree
+(2019)
+Comparing GPU Power and Frequency Capping: A Case Study with the MuMMI Workflow
+.
+In
+Proceedings of the IEEE/ACM Workflows in Support of Large-Scale Science (WORKS)
+,
+Cited by:
+§6
+.
+[25]
+D. Patterson, J. Gonzalez, Q. Le, C. Liang, L. Munguia, D. Rothchild, D. So, M. Texier, and J. Dean
+(2021)
+Carbon Emissions and Large Neural Network Training
+.
+External Links:
+Link
+Cited by:
+§6
+.
+[26]
+D. C. Price, M. A. Clark, B. R. Barsdell, R. Babich, and L. J. Greenhill
+(2015)
+Optimizing performance-per-watt on GPUs in high performance computing: Temperature, frequency and voltage effects
+.
+Computer Science - Research and Development
+.
+Cited by:
+§6
+.
+[27]
+J. W. Romein and B. Veenboer
+(2018)
+PowerSensor 2: A Fast Power Measurement Tool
+.
+In
+Proceedings of the IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)
+,
+Cited by:
+§6
+.
+[28]
+V. Singhania, S. Aga, and M. A. Ibrahim
+(2025)
+FinGraV: Methodology for Fine-Grain GPU Power Visibility and Insights
+.
+In
+Proceedings of the IEEE International Symposium on Performance Analysis of Systems and Software (ISPASS)
+,
+Cited by:
+§2
+,
+§2
+,
+§3
+,
+§6
+.
+[29]
+T. Vamja, K. Ray, F. George, and U. Devi
+(2025)
+Data-Driven Partitioning of Aggregate GPU Power Among GPU (MIG) Partitions
+.
+In
+Proceedings of the International Conference on AI-ML-Systems (AIMLSystems)
+,
+Cited by:
+§6
+.
+[30]
+Variorum
+(2023)
+Variorum
+.
+Note:
+https://variorum.readthedocs.io/en/latest/index.h tml
+Cited by:
+§6
+.
+[31]
+A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, and I. Polosukhin
+(2023)
+Attention Is All You Need
+.
+External Links:
+1706.03762
+,
+Link
+Cited by:
+§2
+.
+[32]
+Y. Wang, M. Hao, H. He, W. Zhang, Q. Tang, X. Sun, and Z. Wang
+(2024)
+DRLCAP: Runtime GPU Frequency Capping With Deep Reinforcement Learning
+.
+Proceedings of the IEEE Transactions on Sustainable Computing
+.
+Cited by:
+§6
+.
+[33]
+Y. Wang, Q. Wang, S. Shi, X. He, Z. Tang, K. Zhao, and X. Chu
+(2020)
+Benchmarking the Performance and Energy Efficiency of AI Accelerators for AI Training
+.
+In
+Proceedings of the IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGRID)
+,
+Cited by:
+§6
+.
+[34]
+G. Wu, J. L. Greathouse, A. Lyashevsky, N. Jayasena, and D. Chiou
+(2015)
+GPGPU performance and power estimation using machine learning
+.
+In
+Proceedings of the IEEE 21st International Symposium on High Performance Computer Architecture (HPCA)
+,
+Cited by:
+§6
+.
+[35]
+W. Xiao, S. Ren, Y. Li, Y. Zhang, P. Hou, Z. Li, Y. Feng, W. Lin, and Y. Jia
+(2020)
+AntMan: Dynamic Scaling on GPU Clusters for Deep Learning
+.
+In
+Proceedings of USENIX Symposium on Operating Systems Design and Implementation (OSDI)
+,
+Cited by:
+§6
+.
+[36]
+Z. Yang, K. Adamek, and W. Armour
+(2024)
+Accurate and Convenient Energy Measurements for GPUs: A Detailed Study of NVIDIA GPU’s Built-In Power Sensor
+.
+In
+Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis (SC)
+,
+Cited by:
+§2
+.
+[37]
+J. You, J. Chung, and M. Chowdhury
+(2023)
+Zeus: Understanding and Optimizing GPU Energy Consumption of DNN Training
+.
+In
+Proceedings of the USENIX Symposium on Networked Systems Design and Implementation (NSDI)
+,
+Cited by:
+§6
+.
+[38]
+H. Zhang, Y. Li, W. Xiao, Y. Huang, X. Di, J. Yin, S. See, Y. Luo, C. T. Lau, and Y. You
+(2023)
+MIGPerf: A Comprehensive Benchmark for Deep Learning Training and Inference Workloads on Multi-Instance GPUs
+.
+External Links:
+2301.00407
+,
+Link
+Cited by:
+§6
+.
+[39]
+Y. Zhao, A. Gu, R. Varma, L. Luo, C. Huang, M. Xu, L. Wright, H. Shojanazeri, M. Ott, S. Shleifer, A. Desmaison, C. Balioglu, P. Damania, B. Nguyen, G. Chauhan, Y. Hao, A. Mathews, and S. Li
+(2023)
+PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel
+.
+External Links:
+2304.11277
+,
+Link
+Cited by:
+§2
+.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)
