@@ -210,13 +210,13 @@ File nuovi o cambiati:
 | B1 | accettato | T1003 riga 432: solo "vLLM uses 62.5-KB page in Llama-3.1-8B-Instruct" | "16 token e un layer" segnato [deduzione] |
 | B2 | accettato | T1003 righe 1318-1325: "prefill delay on B200 machines" | aggiunto "su B200" |
 | B3 | accettato | T1030 riga 165: "tens of thousands" | tolto 23.000 |
-| B4 | accettato | T1019 righe 242, 262: `--max-running-requests 40`, `--num-prompts 1000` | tolto "8 richieste" |
-| B5 | accettato | T2022 riga 119: "8x H200 cost $0.72" | scritto contro chi |
+| B4 | accettato | T1019 righe 242, 254: `--max-running-requests 40`, `--num-prompts 1000` | tolto "8 richieste" |
+| B5 | accettato | T2022 riga 119: "8x H200 cost $0.72"; riga 175: 8× H100 a 0,76 $ | scritto contro chi (H200, e H100 a 0,76) |
 | B6 | accettato | T2013 riga 157: "is moving toward" | "si sta orientando a" (+ titolo FERC, T2012:247) |
 | B7 | accettato | T1 e T3 al 25% | T2 portato al 25% (Python e awk rilanciati) |
 | B8 | accettato | T3036 riga 129: "flat $0.75/hr" | "ipotesi del blogger" |
 | B9 | accettato | T3033 riga 283: "$6.23 billion" | 6,23 |
-| B10 | accettato | T3024 righe 46-50: "shift some data pre-processing tasks" | Okta descritto come pipeline, non dashboard |
+| B10 | accettato | T3024 riga 49: "shift some data pre-processing tasks upstream of the warehouse" | Okta descritto come pipeline, non dashboard |
 | B11 | accettato | T3020 riga 168: "(without compute)"; Tigris e "spostare nel tempo" scartati per sola deduzione | "senza il costo delle query"; Tigris e "spostare nel tempo" → "non verificato, da approfondire" |
 
 Bassi senza riga:

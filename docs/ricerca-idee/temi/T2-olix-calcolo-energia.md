@@ -249,7 +249,7 @@ Nvidia: circa 100.000 siti di rete con "enough spare power to offer more than 10
 Cloud [fonte: T2023]; scettici: "the graveyard of edge computing narratives" [fonte: T2025]; l'articolo sulle torri
 (70% del calcolo fermo, 35-70 mld $ per i telco nel 2030) è un'opinione con numeri non verificati [fonte: T2026]. E le
 RTX PRO 6000 senza NVLink perdono molto sui modelli grandi (8 RTX PRO 6000 a 1,72 $/Mtok contro 8 **H200** a
-0,72 $/Mtok) [fonte: T2022]. Pochi
+0,72 $/Mtok e 8 H100 a 0,76 $/Mtok) [fonte: T2022, righe 119 e 175]. Pochi
 compratori enormi (telco), piano di riferimento Nvidia già pronto: **debole**.
 
 ### Prova che decide
