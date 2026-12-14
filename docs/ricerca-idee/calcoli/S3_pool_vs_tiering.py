@@ -17,9 +17,10 @@ Modello a due classi di server (metodo 1: formula sul totale del cluster).
   Pool: l'offerta e' la RAM bloccata s0*N*C, meno la quota b che il ribilanciamento gratuito (migrazioni) recupera gia'.
      - pool SENZA livelli locali: la RAM prestata ospita le pagine fredde dei server limitati dalla RAM
        -> GB in piu' = min(offerta, domanda fredda p*N*C*e*u).
-     - pool CON livelli locali, rete TCP: le pagine fredde sono gia' su NVMe locale; la RAM remota via TCP
-       (RTT 155 us misurato su 10 GbE [S3016]; ~500 us ordine di grandezza [S3016]) non e' piu' veloce dell'NVMe
-       (10-40 us [S3003], ~100 us [S3016]) -> non puo' ospitare pagine piu' calde -> GB in piu' = 0 [deduzione].
+     - pool CON livelli locali, rete TCP LENTA: qui e' fissato a 0 A MANO (IPOTESI, non risultato): vale solo se
+       il tempo di rete per 4 KiB e' >= alla lettura NVMe (circa 25 us). Rilievo S3-2 della revisione: le fonti
+       danno da ~11 us (TCP in user space, DPDK [S4017]) a ~500 us [S3016]. Il caso generale, con la latenza
+       fatta variare da 4 a 500 us, e' in S3_latenza_tcp.py / S3_latenza_tcp.awk (giro 2).
      - pool CON livelli locali, rete RDMA (2-4 us [S3003], 3,55 us via ToR [S3012]): la RAM remota puo' ospitare
        pagine "tiepide" che l'NVMe non regge: quota w in piu' della RAM dei server limitati dalla RAM (IPOTESI,
        nessuna misura trovata) -> GB in piu' = min(offerta, p*N*C*w*u).
@@ -75,7 +76,7 @@ if __name__ == "__main__":
                         liv, off, solo, tcp, rdma = calcola(p, s0, k, u, b, w)
                         print(f"  k={k:.0%} u={u:.1f} b={b:.1f} w={w:.0%}: livelli {liv:7,.0f} GB "
                               f"({eur(liv):9,.0f} EUR) | pool da solo {solo:6,.0f} GB | "
-                              f"livelli+pool TCP +{tcp:4,.0f} GB | livelli+pool RDMA +{rdma:6,.0f} GB "
+                              f"livelli+pool TCP lenta (ipotesi) +{tcp:4,.0f} GB | livelli+pool RDMA +{rdma:6,.0f} GB "
                               f"(+{rdma/liv:5.1%}, {eur(rdma):8,.0f} EUR, a noi {eur(rdma)*QUOTA_NOSTRA:7,.0f})")
         print()
     # riga di sintesi per il caso centrale
@@ -83,12 +84,12 @@ if __name__ == "__main__":
     print("SINTESI caso centrale VPS medio (k=30%, u=1, b=0, w=10%):")
     print(f"  livelli locali: +{liv:,.0f} GB = {eur(liv):,.0f} EUR/anno tetto, a noi {eur(liv)*QUOTA_NOSTRA:,.0f}")
     print(f"  RAM bloccata nel cluster: {0.016*N*C:,.0f} GB; pool da solo: +{solo:,.0f} GB")
-    print(f"  livelli + pool TCP: +{tcp:,.0f} GB; livelli + pool RDMA: +{rdma:,.0f} GB = {eur(rdma):,.0f} EUR/anno, "
+    print(f"  livelli + pool TCP lenta (ipotesi, X>=25 us): +{tcp:,.0f} GB; livelli + pool RDMA: +{rdma:,.0f} GB = {eur(rdma):,.0f} EUR/anno, "
           f"a noi {eur(rdma)*QUOTA_NOSTRA:,.0f}")
     liv, off, solo, tcp, rdma = calcola(0.49, 0.08, 0.30, 1.0, 0.0, 0.10)
     print("SINTESI caso Azure CPU condivisa (k=30%, u=1, b=0, w=10%):")
     print(f"  livelli locali: +{liv:,.0f} GB = {eur(liv):,.0f} EUR/anno; RAM bloccata {0.08*N*C:,.0f} GB; "
-          f"pool da solo +{solo:,.0f} GB; livelli+pool TCP +{tcp:,.0f}; livelli+pool RDMA +{rdma:,.0f} GB "
+          f"pool da solo +{solo:,.0f} GB; livelli+pool TCP lenta (ipotesi) +{tcp:,.0f}; livelli+pool RDMA +{rdma:,.0f} GB "
           f"= {eur(rdma):,.0f} EUR/anno, a noi {eur(rdma)*QUOTA_NOSTRA:,.0f}")
 
 # Controllo a parte: quando la CPU blocca la RAM su un host VPS (deduzione, NON misura).

@@ -6,7 +6,8 @@
 #   - livelli locali: ogni server limitato dalla RAM vende in piu' C*(k/(1-k))*u GB;
 #   - pool: la RAM bloccata (meno la quota b recuperata con migrazioni gratuite) viene prestata server per server,
 #     a ciascun server limitato dalla RAM fino alla sua domanda: senza livelli la domanda e' la sua parte fredda
-#     C*e*u; con livelli e rete TCP la domanda e' 0 (la RAM remota TCP non batte l'NVMe locale); con livelli e
+#     C*e*u; con livelli e rete TCP LENTA la domanda e' 0 (IPOTESI fissata a mano: vale solo se la rete per 4 KiB
+#     e' >= alla lettura NVMe, ~25 us; caso generale in S3_latenza_tcp.awk, giro 2); con livelli e
 #     RDMA la domanda e' C*w*u (pagine "tiepide", ipotesi).
 # Uso: awk -f S3_pool_vs_tiering.awk
 function giro(p, s0, k, u, b, w, modo,    i, nm, x, offerta, dom, presi, e, tot_liv, d) {
@@ -38,18 +39,18 @@ BEGIN {
       for (u = 1.0; u >= 0.49; u -= 0.5)
         for (b = 0.0; b <= 0.51; b += 0.5)
           for (w = 0.05; w <= 0.101; w += 0.05)
-            printf "  k=%.2f u=%.1f b=%.1f w=%.2f: livelli %.0f GB | pool da solo %.0f | +TCP %.0f | +RDMA %.0f GB (%.0f EUR)\n", \
+            printf "  k=%.2f u=%.1f b=%.1f w=%.2f: livelli %.0f GB | pool da solo %.0f | +TCP lenta(ipotesi) %.0f | +RDMA %.0f GB (%.0f EUR)\n", \
               k, u, b, w, giro(P[j], S[j], k, u, b, w, "livelli"), giro(P[j], S[j], k, u, b, w, "solo"), \
               giro(P[j], S[j], k, u, b, w, "tcp"), giro(P[j], S[j], k, u, b, w, "rdma"), \
               giro(P[j], S[j], k, u, b, w, "rdma") * prezzo
   }
   print "SINTESI VPS medio k=0.30 u=1 b=0 w=0.10:"
-  printf "  livelli %.0f GB (%.0f EUR), pool da solo %.0f, +TCP %.0f, +RDMA %.0f GB (%.0f EUR)\n", \
+  printf "  livelli %.0f GB (%.0f EUR), pool da solo %.0f, +TCP lenta(ipotesi) %.0f, +RDMA %.0f GB (%.0f EUR)\n", \
     giro(0.90, 0.016, 0.30, 1, 0, 0.10, "livelli"), giro(0.90, 0.016, 0.30, 1, 0, 0.10, "livelli") * prezzo, \
     giro(0.90, 0.016, 0.30, 1, 0, 0.10, "solo"), giro(0.90, 0.016, 0.30, 1, 0, 0.10, "tcp"), \
     giro(0.90, 0.016, 0.30, 1, 0, 0.10, "rdma"), giro(0.90, 0.016, 0.30, 1, 0, 0.10, "rdma") * prezzo
   print "SINTESI Azure CPU condivisa k=0.30 u=1 b=0 w=0.10:"
-  printf "  livelli %.0f GB (%.0f EUR), pool da solo %.0f, +TCP %.0f, +RDMA %.0f GB (%.0f EUR)\n", \
+  printf "  livelli %.0f GB (%.0f EUR), pool da solo %.0f, +TCP lenta(ipotesi) %.0f, +RDMA %.0f GB (%.0f EUR)\n", \
     giro(0.49, 0.08, 0.30, 1, 0, 0.10, "livelli"), giro(0.49, 0.08, 0.30, 1, 0, 0.10, "livelli") * prezzo, \
     giro(0.49, 0.08, 0.30, 1, 0, 0.10, "solo"), giro(0.49, 0.08, 0.30, 1, 0, 0.10, "tcp"), \
     giro(0.49, 0.08, 0.30, 1, 0, 0.10, "rdma"), giro(0.49, 0.08, 0.30, 1, 0, 0.10, "rdma") * prezzo
