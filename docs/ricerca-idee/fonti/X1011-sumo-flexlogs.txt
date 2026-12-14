@@ -1,0 +1,427 @@
+URL: https://www.sumologic.com/blog/should-know-about-datadog-flex-logs
+Scaricata: 2026-12-14 07:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+What you should know about DataDog flex logs
+Skip to content
+Products
+Sumo Logic
+Data pipelines, log analytics, SIEM, and agents on one platform.
+Three pillars, one data foundation
+DATA PIPELINES
+Data Pipelines
+Collect, enrich, reduce, and route your telemetry
+CORE PLATFORM
+Log Analytics
+Search, troubleshoot, and investigate across your telemetry
+SIEM
+Detect and investigate threats faster
+Agents
+DojoAI
+Agent teammates for security and observability
+Take a product tour
+See what’s new
+Book a demo
+Start free trial
+Solutions
+Security
+Find real threats and contain them faster
+Security log management
+Security data cost control
+Threat detection
+Cloud security monitoring
+Security automation and response
+Compliance and audit readiness
+Observability
+Resolve issues before your users feel them
+Log management
+AWS monitoring
+Kubernetes monitoring
+Application observability
+Infrastructure monitoring
+Multi-cloud monitoring
+LLM observability
+By industry
+Education
+Finance
+Gaming
+Manufacturing
+Public sector
+Retail
+Tech / SaaS
+By vendor
+vs Splunk
+vs Google SecOps
+vs Datadog
+vs Elastic
+vs Microsoft Sentinel
+vs Qradar
+Take a product tour
+Book a demo
+Start free trial
+Pricing
+Docs
+API
+Community
+Documentation
+Getting started
+GitHub
+Integrations
+Release notes
+Security response
+Learn
+Gartner Critical Capabilities report
+Download report
+Building an AI-first SOC
+Read article
+Top five Sumo Logic shortcuts
+Read article
+How log management protects your security stack
+Read article
+LEARN
+Blog
+Briefs
+Competitors
+Customer stories
+Glossary
+Guides
+ENGAGE
+Interactive Demos
+Events
+Partners
+Videos
+Webinars
+Podcast
+TRAIN
+Support
+Services
+Training
+Certifications
+COMMUNITY
+Docs
+Integrations
+GitHub
+Open Source
+OpenTelemetry Collector
+About
+About us
+Careers
+Leadership
+Newsroom
+Partners
+Contact us
+Support
+Deutsch
+日本語
+한국어
+Login
+Get started
+TRY IT YOURSELF
+Recorded demo
+Interactive product tours
+Free trial
+Recommended for Desktop
+TALK TO US
+Book a live demo
+Contact sales
+Chat with us now
+All blogs
+Application Observability
+,
+DevOps & IT Operations
+What you should know about Datadog Flex Logs
+Manny Lopez
+August 22, 2024
+3 min read
+Application Observability
+,
+DevOps & IT Operations
+Table of contents
+Late last year, Datadog
+announced something called Flex Logs
+, a “more affordable” warm storage tier for
+log data
+.  Designed for high-volume datasets that are infrequently queried and don’t require real-time analysis, the Flex Tier offers Datadog Log Management customers a third option for data storage.
+It was basically Datadog’s way of saying, “Hey, we know storing all your log data with us costs an arm and a leg, so here’s a cheaper option.” It’s a warm storage tier designed for all those logs you collect but never really look at—kind of like that stack of New Yorker magazines you swear you’ll read someday. The Flex Tier offers Datadog Log Management customers a third option for data storage, Standard, Flex and Archive tiers.
+Pricing
+Description
+Standard Tier
+$0.10 per GB ingested + $2.55 per million log events per month
+Hot storage is designed to support real-time use cases such as dashboarding, alerting, and troubleshooting.
+Flex Tier
+$0.10 per GB ingested + $0.05 per million log events per month + compute tier cost (see below)
+Warm storage is designed for supporting historical data and less urgent investigations.
+Archive Tier*
+$0.10 per GB ingested
+Warm storage is designed for supporting historical data and less urgent investigations.
+*To analyze data stored in the Archive Tier, you need to “rehydrate” it into the Standard Tier and pay the applicable fees.
+The trade-off: cost vs. performance
+Datadog can apply a $0.05-per-million-event charge to Flex Logs because it separates compute and storage retention costs. Compute refers to the querying capacity needed to run queries for Flex Logs. This is used when querying logs in the Flex Logs tier. The available compute tiers, based on log volume and price, are listed below:
+Size
+Volume (events stored)
+Month to month
+Annual
+On-demand
+Extra Small (XS)
+20 – 50 billion
+$12,000
+$10,000
+$14,000
+Small (S)
+50 – 200 billion
+$42,000
+$35,000
+$50,400
+Medium (M)
+200 – 500 billion
+$90,000
+$75,000
+$10,800
+Large (L)
+500 billion – 1 trillion
+$180,000
+$150,000
+$216,00
+Flex Logs Storage
+Prices per 1M stored
+$0.06
+$0.05
+$0.08
+Choosing Datadog’s Flex Tier for storage comes with a trade-off: you save on storage costs at the expense of search performance. While it’s cheaper to store data in the Flex Tier, running queries and retrieving results will take longer compared to the standard index. Essentially, if you want faster performance, you’ll need to sacrifice some of those cost savings.
+Making this decision isn’t as straightforward as it seems. It requires a deep understanding of how your organization will use the data once it’s ingested—a question that’s often easier asked than answered.
+Which storage tier should you use?
+To truly appreciate the value of Datadog’s Flex Logs, it’s crucial to categorize your logs into the appropriate storage tiers: Standard (hot), Flex (warm), and Archive (cold). But doing this effectively means you need to have a thorough grasp of the data you’re feeding into Datadog’s
+log management solution
+. Consider these key questions:
+What’s your daily data ingestion volume, and what types of log files are you ingesting?
+How valuable is the data? Is it redundant and noisy, or is it critical to your observability strategy?
+How does your team use this data? Is it for troubleshooting or compliance purposes?
+How often are these logs queried, and how urgently do users need results – yesterday, or whenever?
+Unfortunately, Datadog doesn’t provide clear guidance on answering these questions. The responsibility of determining which logs to route to which tier falls squarely on the customer. And getting this wrong can be costly.
+Picture this: It’s the middle of an outage, and the logs you desperately need are stored in the Flex Tier. Now your team has to play a game of “Wait for the Data” while they all hit the system at once and
+max out compute resources
+, potentially even dropping queries, all before they can even start fixing the problem. Fun, right?
+The impracticality of storage tiers
+In theory, storage tiers sound great as a way to save money and keep focused on the logs you need. But in practice, they’re not always as useful, with outsized drawbacks.
+This is one reason why Sumo Logic has moved away from storage tiers in favor of a
+usage-based pricing model called Flex Pricing
+.
+This model lets you ingest as much data as you need
+without worrying about performance trade-offs or deciding which tier to use. It provides a scalable and efficient
+log analytics
+architecture that adapts to the demands of enterprise-wide and cloud-scale log ingestion, without forcing you to compromise on cost or performance. It’s like having your cake, eating it, and then getting another cake because you really can ingest everything.
+Learn more about Sumo Logic pricing
+or
+sign up for your free trial
+.
+Article Tags
+Application Observability
+DevOps & IT Operations
+Manny Lopez
+Director, Competitive Intelligence
+With over 20 years of experience in market research and competitive analysis, Manny brings a deep understanding of market dynamics, technology trends, and strategic positioning. Most recently, he spent more than five years at Druva, where he led competitive intelligence initiatives supporting go-to-market strategy and product positioning. His career also includes over eight years as an analyst at IDC, where he was based in Hong Kong and Beijing, providing insights into the Asia-Pacific technology landscape. Manny’s diverse background spans vendor-side and analyst roles, giving him a well-rounded perspective on competitive strategy.
+Previous blog
+How DPM monitoring helps you manage your metrics volume
+Next blog
+Cloudy with a chance of breach:  advanced threat hunting strategies for a hyperconnected and SaaSy world
+People who read this also enjoyed
+Observability is security (We just pretended it wasn’t)
+April 28, 2026
+Get more out of Sumo Logic: five log search hacks you’ll actually use
+June 18, 2025
+How to create and monitor an AWS Lambda function in Java 11
+April 15, 2025
+Elastic vs Sumo Logic: Build vs buy the right logging platform
+December 10, 2024
+Company
+About us
+Careers
+We’re hiring
+Leadership
+Newsroom
+Partners
+Contact Us
+RESOURCES
+Blog
+Customer Stories
+Demos
+Webinars
+Events
+Glossary
+Log file
+Log levels
+Otel
+Telemetry
+See all
+Guides
+AI for Log Analytics
+SIEM
+OpenTelemetry
+Log Analytics
+See all
+PRODUCTS
+Overview
+Data Pipelines
+New
+Log Analytics
+SIEM
+DojoAI
+New features
+Compare
+Sumo Logic vs. Splunk
+Sumo Logic vs Google SecOps
+Sumo Logic vs. Datadog
+Sumo Logic vs. Elastic Cloud
+Sumo Logic vs. Coralogix
+Sumo Logic vs. QRadar
+SUPPORT & LEARN
+Documentation
+Community
+Support
+Training
+Platform status
+Security Trust Center
+INTEGRATIONS
+AWS CloudTrail
+Amazon S3 Audit
+Apache
+Kubernetes
+Linux
+NGINX
+PCI Compliance
+View all
+INITIATIVE
+Modernizing SecOps
+Cloud migration
+Application modernization
+Digital customer experience
+Tool consolidation
+©2026 Sumo Logic
+—
+Legal
+Privacy statement
+Terms of use
+AI services terms and conditions
+CA privacy notice
+AI instructions
+English
+Deutsch
+日本語
+한국어
+BROWSE
+Products
+Solutions
+Docs
+Learn
+About
+Get Started
+GO TO
+Pricing
+Support
+Login
+Products
+Three pillars, one data foundation
+Sumo Logic
+Data pipelines, log analytics, SIEM, and agents on one platform.
+DATA PIPELINES
+Data Pipelines
+Collect, enrich, reduce, and route your telemetry
+CORE PLATFORM
+Log Analytics
+Search, troubleshoot, and investigate across your telemetry
+SIEM
+Detect and investigate threats faster
+Agents
+DojoAI
+Agent teammates for security and observability
+Start free trial
+Book a demo
+Take a product tour
+See what's new
+Solutions
+Security
+Find real threats and contain them faster
+Security log management
+Security data cost control
+Threat detection
+Cloud security monitoring
+Security automation and response
+Compliance and audit readiness
+Observability
+Resolve issues before your users feel them
+Log management
+AWS monitoring
+Kubernetes monitoring
+Application observability
+Infrastructure monitoring
+Multi-cloud monitoring
+LLM observability
+By industry
+Education
+Finance
+Gaming
+Manufacturing
+Public sector
+Retail
+Tech / SaaS
+By vendor
+vs Splunk
+vs Google SecOps
+vs Datadog
+vs Elastic
+vs Microsoft Sentinel
+vs Qradar
+Start free trial
+Book a demo
+Take a product tour
+Docs
+Help is on the way
+API
+Community
+Documentation
+Getting started
+GitHub
+Integrations
+Release notes
+Security response
+Learn
+Resources by type
+Blog
+Briefs
+Competitors
+Customer stories
+Glossary
+Guides
+ENGAGE
+Interactive Demos
+Events
+Partners
+Videos
+Webinars
+Podcast
+TRAIN
+Support
+Services
+Training
+Certifications
+COMMUNITY
+Docs
+Integrations
+GitHub
+Open Source
+OpenTelemetry Collector
+About
+TALK TO US
+About Sumo Logic
+Careers
+Leadership
+Newsroom
+Partners
+Contact us
+Get Started
+Recorded demo
+Interactive product tours
+Free trial
+Book a live demo
+Contact sales
+Chat with us now

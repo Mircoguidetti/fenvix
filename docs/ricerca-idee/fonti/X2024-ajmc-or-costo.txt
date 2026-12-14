@@ -1,0 +1,248 @@
+URL: https://www.ajmc.com/view/what-are-the-implications-of-the-costs-of-operating-room-time
+Scaricata: 2026-12-14 07:11 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+What Are the Implications of the Costs of Operating Room Time? | AJMC
+News
+All News
+Dosing & Delivery Innovations
+Press Releases
+Product Approvals and Launches
+Watch
+Expert Conversations
+News & Analysis
+Shows & Podcasts
+Journals
+All Journals
+The American Journal of Managed Care
+Population Health, Equity & Outcomes
+Evidence-Based Oncology
+About Supplements and Featured Publications
+Supplements and Featured Publications Issues
+Submit a Manuscript
+Conferences
+Conference Coverage
+Conference Listing
+Post Conference Perspectives
+More
+Events
+AJMC Events
+Events Calendar
+Institute for Value-Based Medicine
+Patient-Centered Oncology Care
+Population Health Roundtables
+Webinars
+Resources
+Interactive Tools
+Formulary Central
+Clinical Spotlight
+Microsites
+Sponsored Content
+CE
+About AJMC
+AJMC Staff
+Anniversary
+Seema Sonnad Award
+Strategic Alliance Partners
+Subscribe
+My Account
+News
+Watch
+Journals
+Conferences
+Events
+Resources
+CE
+About AJMC
+Subscribe
+Biosimilars
+Cardiorenalmetabolic
+Cardiomyopathy
+Cardiovascular
+Chronic Kidney Disease
+Diabetes
+Heart Failure
+Type 1 Diabetes
+Dermatology
+Alopecia
+Atopic Dermatitis
+Chronic Hand Eczema
+Psoriasis
+Gastroenterology
+Hematology
+ALL/AML
+CLL/SLL
+GVHD
+Hemophilia
+Mantle Cell Lymphoma
+Multiple Myeloma
+Myelodysplastic Syndromes
+Myeloproliferative Neoplasms
+Non-Hodgkin Lymphoma
+Rare Blood
+Hepatology
+Hepatitis
+Liver
+MASH
+Immunology
+Allergy
+Autoimmune
+Inflammation
+Lupus
+Myasthenia Gravis
+Rheumatoid Arthritis
+Infectious Disease
+COVID-19
+HIV
+RSV
+Vaccines
+Mental Health
+Major Depressive Disorder
+Sleep
+Neurology
+Duchenne Muscular Dystrophy
+Epilepsy
+Multiple Sclerosis
+Parkinson Disease
+Obesity
+Oncology
+Breast Cancer
+Cholangiocarcinoma
+Colorectal Cancer
+Immuno-Oncology
+Liver Cancer
+Non–Small Cell Lung Cancer
+Ovarian Cancer
+Prostate Cancer
+Skin Cancer
+Small Cell Lung Cancer
+Soft Tissue Sarcoma
+Ophthalmology
+Pulmonology
+COPD
+Pulmonary Arterial Hypertension
+Rare Disease
+Spinal Muscular Atrophy
+Respiratory
+Asthma
+Bronchiectasis
+Pulmonary Fibrosis
+Rheumatology
+Sjögren Disease
+Urology
+Overactive Bladder
+Women's Health
+Endometriosis
+Reproductive Health
+Biosimilars
+Bispecifics Network
+Center on Health Equity & Access
+Digital Health
+Dosing & Delivery Innovations
+Formulary
+Gene Therapy
+Guidelines
+Health Care Administration
+Employers
+Medicare
+Reimbursement
+Health Care Cost
+Health Care Delivery
+Insurance
+Policy
+Population Health
+Product Approvals and Launches
+Technology
+Value-Based Care
+Choose Specialty
+Topics
+Spotlight -
+Free In-Person Regional Events Focused on Oncology and Population Health
+Advertisement
+|
+Articles
+|
+March 1, 2018
+What Are the Implications of the Costs of Operating Room Time?
+Author(s)
+Kaitlynn Ely
+In California, 1 minute of operating room (OR) time costs an average $36 to $37 per minute, according to a study published in JAMA Surgery. Hospital costs are important to understanding value-based care, and are even more critical when analyzing cost-saving interventions during surgery, the study said.
+Advertisement
+In California, 1 minute of operating room (OR) time costs an average $36 to $37 per minute, according to a study published in
+JAMA Surgery
+.
+Hospital costs are important to understanding value-based care, and are even more critical when analyzing cost-saving interventions during surgery. Past reports have found that 1 minute in the OR ranges in cost from $7 to over $100 per minute, depending on the location and surgeon. Services performed in the OR account for almost one-third of healthcare spending.
+The Office of Statewide Health Planning and Development (OSHPD) in California state requires that all hospitals report their financial metrics on an annual basis. This study used reports from hospitals to evaluate the average cost of 1 minute in the OR, assess variation between hospitals, understand what contributes to cost, and calculate how cost has changed over time when adjusted for inflation. Researchers used a “top-down” strategy in which total expenses were divided into smaller units.
+Documents reporting costs were collected from 302 facilities from 2005 to 2014 and included surgery and recovery, and ambulatory surgery procedures. The hospitals included in the study were either for profit, not for profit, or government owned, making up 25.8%, 57.9%, and 16.2% of the hospital population, respectively.
+From 2004 to 2015, the data show that OR expenses increased more rapidly than the consumer price index and medical consumer price index. In addition, nonteaching hospitals had a higher increase in economic growth compared to teaching hospitals, which spent about $8 less.
+In the inpatient setting, direct costs accounted for 54.6% of total expenses compared to 59.1% in the ambulatory setting. The mean cost of OR time was between $36 to $37 per minute, with $20 to $21 being direct costs. Wages and benefits made up $13 to $14 of the total costs.
+A small portion ($2.50 to $3.50) of the total costs account for unbilled supplies, including gloves, packs, and sutures. Researchers believe that this cost can be reduced and result in a decrease of OR costs.
+While 1 minute of OR time seems expensive, researchers believe that reducing time spent in surgery will have little effect on the overall price of the operation due to indirect prices.
+“These statewide numbers can serve as a benchmark when evaluating intraoperative cost-savings efforts,” the authors concluded. “Finally, understanding the composition of costs will allow those interested in value improvement to identify high-value targets.”
+Reference
+Childers CP, Maggard-Gibbons M.  Understanding costs of care in the operating room. [published online February 28, 2018]
+AMA Surg.
+doi:10.1001/jamasurg.2017.6233
+Advertisement
+Related to this article
+View more
+December 12th, 2026
+At ASH, Myeloma Trials Test if MRD Gains Translate to Lasting Benefit
+Investigators' longtime effort to find a surrogate end point to speed progress is paying off.
+Read more
+December 12th, 2026
+Early MAJIC Data: Venetoclax Combos Drive Similar Responses in Untreated CLL
+The study offers the first phase 3 head-to-head comparison of a pair of popular  time-limited regimens for previously untreated chronic lymphocytic leukemia.
+Read more
+December 11th, 2026
+Health Equity & Access Weekly Roundup: December 11, 2026
+Stopgap funding bill; peripartum cardiomyopathy outcomes; dental visits and CRC screening; PSA screening review; CAR T access barriers in myeloma.
+Read more
+December 11th, 2026
+FDA Expands Orforglipron Approval to Adults With Type 2 Diabetes
+The once-daily oral GLP-1 receptor agonist, previously approved for chronic weight management, can now be used to treat adults with type 2 diabetes.
+Read more
+December 11th, 2026
+Sacituzumab Tirumotecan Extends PFS Over Chemo in First-Line TNBC
+First-line sacituzumab tirumotecan doubled median PFS vs chemotherapy in advanced TNBC, per the phase 3 OptiTROP-Breast03 trial.
+Read more
+December 11th, 2026
+Losing About 8% of Body Weight May Ease Overactive Bladder in Women
+Losing at least 7.75% of body weight predicted meaningful overactive bladder relief in women with excess weight.
+Read more
+December 11th, 2026
+Flu Hospitalizations Hit Highest Week 47 Rate Since 2010-2011
+Flu activity is rising early, with H1N1 dominating and cumulative hospitalizations at their highest week 47 rate since 2010-2011, CDC data show.
+Read more
+December 11th, 2026
+FDA Approves Talquetamab Combos for Early-Line R/R Multiple Myeloma
+Talquetamab plus daratumumab, with or without pomalidomide, is the first GPRC5D-targeted bispecific combination approved for early-line RRMM.
+Read more
+Previous slide
+Next slide
+Advertisement
+Advertisement
+Trending on AJMC
+1
+At ASH, Myeloma Trials Test if MRD Gains Translate to Lasting Benefit
+2
+FDA Expands Orforglipron Approval to Adults With Type 2 Diabetes
+3
+Chemo-Free Epcoritamab-Lenalidomide Cuts PFS Risk 60% vs R-GemOx in R/R DLBCL
+4
+Atrial Fibrillation Reports Lower With Newer BTK Inhibitors
+5
+Worst of Times: Collins, ASH Leaders Say Grant Cuts, Politics Threaten Science
+About
+Contact
+Editorial Boards
+Advertise
+Do Not Sell My Information
+Terms & Conditions
+Privacy Policy
+Your Privacy Choices
+259 Prospect Plains Rd, Bldg H
+Cranbury, NJ 08512
+© 2026 MJH Life Sciences
+®
+All rights reserved.

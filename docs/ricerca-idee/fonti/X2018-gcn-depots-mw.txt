@@ -1,0 +1,101 @@
+URL: https://gcn.com/electric-truck-depots-across-approaching-megawatts/21256/
+Scaricata: 2026-12-14 07:10 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Electric truck depots across the US are approaching 15 megawatts of local grid demand, and utilities have opened industrial-scale interconnection studies once reserved for steel mills and factories
+Skip to content
+GCN
+Menu
+Menu
+News
+Technology
+Automotive
+Energy
+Cloud & Infrastructure
+Cybersecurity
+Public Safety
+Society
+Finance
+Electric truck depots across the US are approaching 15 megawatts of local grid demand, and utilities have opened industrial-scale interconnection studies once reserved for steel mills and factories
+Energy
+August 31, 2026 · 9:30 AM
+5 min read
+August 31, 2026 · 9:30 AM
+by
+Hugo Rojas
+Picture a truck yard at midnight, every bay full.
+Forty electric semi-trucks sit plugged in, each drawing power through a cable as thick as a human forearm.
+The substation outside the fence is doing work it was never sized to handle.
+That scene is now playing out at depots from California to New Jersey, and the utilities serving those yards are suddenly running paperwork they normally reserve for
+steel mills and factories
+.
+So what exactly happens to a local grid when a fleet of
+heavy-duty electric trucks
+all plug in at once?
+Why a single truck depot can hit the grid as hard as a small factory
+A single heavy electric truck carries a battery of 300 to 800 or more kilowatt-hours. The CARB-certified Tesla Semi Standard Range carries 548 kWh of usable capacity, while the Long Range version reaches 822 kWh, far more than any passenger vehicle and roughly comparable to the daily draw of an entire big-box retail store during charging. Scale that to 10 or 50 machines charging simultaneously and you need megawatts of capacity, more than most commercial sites have available without major grid upgrades.
+Depots running the largest electric semi-trucks are pushing
+peak demand toward 15 megawatts
+, forcing utility-scale interconnection studies previously reserved for industrial manufacturing facilities. One
+California depot operator
+secured about 6 megawatts of grid power from PG&E, far less than the 25 megawatts it had initially sought, because the utility simply could not supply it. A neighborhood substation built to serve a strip mall and a few hundred houses was simply never engineered for that kind of sustained draw.
+Without smart scheduling, every machine charges the moment it plugs in. That creates a demand spike triggering
+utility demand charges
+that run $10, $20 or more per kilowatt and, without active management, can become the largest line item on a fleet’s electricity bill, and that bill shock is now reorganizing how depot operators think about infrastructure before
+the first truck
+ever rolls in.
+Related articles
+A rearview camera is sold as the car’s extra set of eyes in reverse, but 41,792 Lincoln Corsairs show one bare wire can corrode the image dark within a few years
+Search engines show a rare news habit that barely splits by age
+What a 20-truck fleet depot actually costs to wire up
+For a 20-vehicle Level 2 depot deployment, the most common starting configuration, the realistic all-in gross cost runs from $125,000 to $445,000 before incentives. The number sounds large until you see where it goes.
+Hardware is the smallest line on the bill. The real capital sits in electrical service, trenching, panel upgrades, and the utility interconnect. One fleet director running 68 Class 6 and 7 electric trucks reported that
+demand charges were the dominant shock
+on the first electricity bill after energizing the depot, and that adding load-management software cut that exposure materially inside a single quarter.
+A federal push put significant funding toward solving exactly this infrastructure gap, but that effort is now running into the same
+funding headwinds
+that have slowed highway charging broadly. The depot build-out is consequently shifting toward private utility agreements,
+battery buffers and solar
+paired directly to the yard. One operator used a state grant to help finance 5 megawatts of solar and 3 megawatt-hours of batteries to supplement grid power at its charging depot.
+Where the numbers come from and how fast the load is growing
+Electric trucks and buses crossed the half-million-unit mark globally in 2025, with sales nearly doubling for the second consecutive year. Global electric medium and heavy freight truck sales exceeded 440,000 units in 2025, representing approximately 9 percent of total truck sales. That expansion is translating directly into interconnection queue pressure at utilities across the country.
+In Los Angeles, one barrier to medium- and heavy-duty truck electrification is charging infrastructure: the city’s growing number of electric trucks will need many more chargers, and by 2030 those vehicles will require as much as 22 megawatts in some local areas , according to RMI analysis.
+The EIA’s Annual Energy Outlook 2026 projects that data center load is emerging as the dominant driver of long-term US electricity growth; after a decade-plus plateau, national electricity demand has risen 2.1% annually over the past five years and is projected to grow at an average annual rate of 0.9%, 1.6% per year through 2050. Fleet charging adds to that structural load, and ICCT projections show high-energy industrial counties facing peak loads of up to 132 MW from medium- and heavy-duty vehicle charging alone by 2030, with national MHDV electrification projected to increase US daily electric energy consumption by 140,000 megawatt-hours per day by 2030.
+Related articles
+A green checkmark cleared 633 malicious npm uploads in a single morning last spring, and the badge kept marking every one of those files verified
+ES Foundry ships first solar cells made with US polysilicon
+Where the model breaks down and who is paying for it
+Grid upgrade lead times mean fleet operators should contact their utility ideally 18, 24 months before their target go-live date for fleets of 20 or more trucks; transformer upgrades, new feeders, and substation work alone take 6, 18 months from approval. A fleet operator who wins a contract today and needs trucks running by next spring faces a structural mismatch between
+vehicle delivery and grid readiness
+.
+Managed charging software is the interim fix, but it only defers, not eliminates, the need for a heavier service connection. States that have moved to tiered commercial tariffs, as seen in
+Oregon’s large-load pricing
+, are beginning to give depot operators a clearer price signal for when to charge, but the distribution hardware still has to be built.
+Unmanaged depot charging spikes concurrent load sharply when every truck plugs in at once.
+Managed charging combined
+with flexible service connections can shift load away from peak hours, allowing the majority of feeders to support significantly more heavy-duty trucks than is possible under business-as-usual load planning, a difference large enough to keep a depot below the threshold that triggers a full interconnection study and the months-long wait that comes with it.
+What the grid gets right and what still has to change
+Fleets, utilities, and charging-as-a-service providers all recognize that preparing the grid for increased power demand will require upgrades and new chargers that take years to deploy. As fleets wait,
+managed charging software
+offers a controlled strategy that benefits both the customer and the electric grid.
+New power-electronics materials and pack architectures are enabling
+higher-voltage charging systems
+that are faster and more efficient. Both Semi variants can accept a maximum charging power of 1.2 megawatts through an MCS charge port , and depot operators are already standing up MCS infrastructure across California. Faster charging means shorter windows of peak draw, which directly reduces the demand-charge exposure that is eating fleet budgets today.
+The utilities that move first to create
+dedicated depot tariff structures
+, clear overnight windows, transparent demand-charge caps and predictable interconnection timelines, stand to win the most fleet contracts over the next several years. For depot operators still running diesel, the grid upgrade bill is large but the math still closes: the fuel and maintenance gap between electric and diesel trucks is wide enough that even a $400,000 infrastructure build-out pays back inside a decade.
+The distribution grid, not the truck itself, is now the critical path.
+Categories
+Energy
+Meta expected to reveal its first smartwatch at Connect 2026 on September 23
+EVgo and GM open 350 kW flagship charging station in metro Detroit with pull-through trailer access
+Hugo Rojas
+Editor
+Hugo Rojas is the editor of GCN. With a Master of Science in Engineering, he specializes in technology, data, and science, and brings a human-centered perspective informed by psychology.
+About GCN
+Editorial
+Legal notice
+Privacy
+© 2026 GCN
+• Built with
+GeneratePress
