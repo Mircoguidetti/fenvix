@@ -1,5 +1,10 @@
 # Passaggio di consegne: simulatore di chip "spaziale" su FPGA (14/12/2026)
 
+> **Regola di Mirko sulle spese, sopra a tutto (14/12/2026):** tutto quello che si può fare gratis non si fa su AWS.
+> AWS o qualsiasi spesa solo quando un passo è dimostrato impossibile gratis, e ogni richiesta dice perché (cosa è
+> stato provato e cosa non ha funzionato). **Primo passo del progetto nuovo, prima di ogni spesa:** verificare i
+> crediti gratuiti (per esempio AWS Activate per startup) e altre offerte gratuite di FPGA.
+
 Per chi riprende il lavoro in un progetto nuovo, da zero. Leggi tutto questo file, poi `CLAUDE.md` alla radice del
 repo (regole del fondatore, valgono sempre), poi `docs/rtl-fpga/PIANO.md`.
 
@@ -44,14 +49,14 @@ Ricerca di riferimento: Manticore (EPFL, 225 core su FPGA), Parendi (EPFL, 5.888
 
 | Fase | Cosa | Durata | Costo AWS |
 |---|---|---|---|
-| 1 | Banco di prova: 3 SoC pubblici, Verilator, base del compilatore (Parendi o CIRCT) | 2 settimane | parte di 127 $ |
-| 2 | Compilatore + modello software del motore: **primo numero** | 4-6 settimane | parte di 127 $ |
+| 1 | Banco di prova su questa macchina: chip RISC-V piccoli e medi, Verilator, base del compilatore (Parendi o CIRCT) | 2 settimane | 0 € |
+| 2 | Compilatore + modello software del motore: **primo numero** | 4-6 settimane | 0 € |
 | 3 | Core in RTL su 1 FPGA | 5-7 settimane | 264 $ |
 | 4 | 8 FPGA, SoC grande: **numero vero** | 4-6 settimane | 604 $ |
 | 5 | Testbench veri | 3-4 settimane | 158 $ |
 | 6 | Prodotto da mostrare ai clienti | 3 settimane | 158 $ |
 
-Totale circa 5-6 mesi e circa 1.312 $. Soglie di stop in fase 1, 2, 3 e 4 (in `PIANO.md`).
+Totale circa 5-6 mesi e circa 1.185 $, solo nelle fasi 3-6, meno i crediti gratuiti. Soglie di stop in fase 1, 2, 3 e 4 (in `PIANO.md`).
 
 ## 5. Stato e prossimo passo
 
@@ -59,9 +64,9 @@ Totale circa 5-6 mesi e circa 1.312 $. Soglie di stop in fase 1, 2, 3 e 4 (in `P
   `docs/rtl-fpga/PIANO-revisione.md`).
 - **Aperto:** le correzioni dell'ultimo giro (memo giro 5, piano giro 1) non sono state rilette da un secondo
   revisore, per decisione di Mirko sulla velocità.
-- **Prossimo passo:** fase 1. Chiede il sì di Mirko per: (a) l'istanza AWS r7i.8xlarge (2,1168 $/h, circa 60 h in
-  fasi 1-2, 127 $); (b) installare sull'istanza g++-10, Verilator, sbt/Chipyard e, se serve, l'SDK Poplar. Le parti
-  sui design piccoli si possono fare su questa macchina senza spesa.
+- **Prossimo passo:** (1) verificare i crediti gratuiti (AWS Activate e simili); (2) fase 1 a 0 € su questa macchina,
+  con i chip RISC-V piccoli e medi, strumenti compilati da sorgente in una cartella del progetto. Un pacchetto di
+  sistema o qualsiasi spesa chiede il sì di Mirko, con il motivo per cui non si può fare gratis.
 
 ## 6. Come lavorare con Mirko
 

@@ -12,6 +12,13 @@
   delle fasi (stime mie, sezione 5); il clock e le risorse che la shell AWS lascia al nostro circuito; se Vivado sull'AMI ha licenza per la VU47P senza costi (l'AMI è gratuita, la
   licenza non è scritta).
 
+## 0. Regola di Mirko sulle spese (14/12/2026, sopra a tutto il resto)
+
+Tutto quello che si può fare gratis non si fa su AWS. AWS (o qualsiasi spesa) si usa solo quando un passo è
+dimostrato impossibile gratis, e ogni richiesta di spesa dice perché non si può fare gratis (cosa è stato provato e
+cosa non ha funzionato). Prima di ogni spesa si controllano i crediti gratuiti (per esempio AWS Activate per
+startup) e si chiede il sì di Mirko.
+
 ## 1. Cosa vendiamo e a chi
 
 Un servizio a ore che fa girare la simulazione RTL di un chip (Verilog/SystemVerilog) molto più veloce di Verilator,
@@ -76,15 +83,16 @@ processori, in C++), che dà i primi numeri gratis e controlla che il risultato 
 |---|---|---|---|---|---|
 | 0 | Piano e passaggio (questo file) | piano approvato | - | 1 giorno | 0 |
 | 1 | Banco di prova: 3 design pubblici (PicoRV32, Rocket piccolo, Rocket grande come sr15) generati con Chipyard e simulati con Verilator; Parendi compilato e capace di dividere i 3 design (base A), altrimenti circt-verilog (base B). I design piccoli qui; il SoC grande su un'istanza AWS con 256 GiB (Parendi tab. 2: fino a 55 GiB per Parendi e 1.043 GiB per Verilator sul più grande; questa macchina ha 15 GB). Se Verilator non ci sta in 256 GiB, il SoC di riferimento scende a uno medio (sr9-sr12) | i 3 design divisi in pezzi da almeno una base, con lo stesso risultato di Verilator | se nessuna base legge il SoC grande: decisione di Mirko | 2 settimane | parte dei 127 $ delle fasi 1-2 (da approvare); installare g++-10, Verilator, sbt sull'istanza chiede il sì |
-| 2 | Compilatore + modello software del motore | stesso risultato di Verilator ciclo per ciclo sui 3 design; **primo numero**: cicli-motore per ciclo RTL e velocità stimata a 250-475 MHz | se sul SoC grande la stima su 8 FPGA sta sotto 3× il miglior Verilator multithread: stop e decisione di Mirko | 4-6 settimane | parte dei 127 $ delle fasi 1-2 |
+| 2 | Compilatore + modello software del motore, **a 0 €** su questa macchina | stesso risultato di Verilator ciclo per ciclo; **primo numero** sui SoC piccoli e medi: cicli-motore per ciclo RTL e velocità stimata a 250-475 MHz; per il SoC grande si usano i numeri di Verilator già pubblicati da Parendi | se la stima su 8 FPGA sta sotto 3× il miglior Verilator multithread: stop e decisione di Mirko | 4-6 settimane | 0 €. Un SoC grande (fino a 1.043 GiB per Verilator) solo se la stima sui medi non basta: allora si chiede, con il motivo |
 | 3 | Core del motore in RTL, sintesi per VU47P, prova su 1 FPGA | motore su f2.6xlarge, PicoRV32 e Rocket piccolo con lo stesso risultato di Verilator, frequenza misurata | core × MHz per FPGA sotto il valore che serve per il 3×, ricavato dall'efficienza misurata in fase 2: core × MHz ≥ 3 × (miglior Verilator MT in kHz) × (istruzioni per ciclo RTL in milioni) / 8. Esempio lr10 con l'efficienza media: ≥ 112.000 (per esempio 300 core a 373 MHz). Sotto: rivedere il core prima di spendere per la fase 4 | 5-7 settimane | 264 $ (da approvare) |
 | 4 | 8 FPGA e SoC grande | SoC grande su f2.48xlarge, misura della comunicazione tra FPGA, **numero vero** contro Verilator | sotto 3× il miglior Verilator multithread: stop e decisione di Mirko | 4-6 settimane | 604 $ (da approvare) |
 | 5 | Test veri: supporto ai testbench (driver in Verilog, $display, $finish, memorie da file, un primo sottoinsieme di DPI) | riscv-tests e un benchmark che girano sul SoC grande da riga di comando | - | 3-4 settimane | 158 $ |
 | 6 | Prodotto da mostrare: servizio con riga di comando, azione CI, pagina con i numeri | un estraneo carica un design pubblico e ottiene il risultato e il tempo | - | 3 settimane | 158 $ + dominio |
 
 **Totale: circa 5-6 mesi** dal sì sul piano al prodotto da mostrare ai clienti (fasi 1-6: 21-28 settimane).
-**Primo numero (fase 2): circa 6-8 settimane**, con circa 127 $ di istanza grande per i SoC grandi.
-**Spesa AWS totale stimata: circa 1.312 $** (1.000-1.800 $), ogni spesa con il sì di Mirko (sezione 6).
+**Primo numero (fase 2): circa 6-8 settimane, a 0 €.**
+**Spesa AWS stimata: circa 1.185 $** (900-1.600 $), solo nelle fasi 3-6 e solo per i passi che non si possono fare
+gratis; prima si cercano i crediti gratuiti (sezione 0 e 6).
 
 ## 5. Perché queste durate (responsabilità della stima)
 
@@ -106,12 +114,17 @@ f2.6xlarge 1,98 $/h; f2.48xlarge 15,84 $/h. Le ore sono stime mie. `lab/rtl-fpga
 
 | Fase | Uso stimato | Costo |
 |---|---|---|
-| 1-2 | 60 h di r7i.8xlarge (256 GiB, 32 vCPU, 2,1168 $/h) per i SoC grandi e il Verilator multithread di riferimento | 127,01 $ |
+| 1-2 | niente: tutto su questa macchina. Solo se un SoC grande si dimostra indispensabile: r7i.8xlarge (256 GiB, 2,1168 $/h), 60 h = 127,01 $, da chiedere con il motivo | 0 $ |
 | 3 | 30 sintesi da 6 h + 60 h di f2.6xlarge | 263,95 $ |
 | 4 | 20 sintesi da 8 h + 30 h di f2.48xlarge | 604,22 $ |
 | 5 | 40 h di f2.6xlarge + 5 h di f2.48xlarge | 158,40 $ |
 | 6 | 10 h di f2.48xlarge per demo e prove | 158,40 $ |
-| **Totale** | | **1.311,98 $** (diciamo 1.000-1.800 $ con l'incertezza sulle ore) |
+| **Totale** | | **1.184,98 $** fasi 3-6 (diciamo 900-1.600 $), meno i crediti gratuiti che si ottengono |
+
+Perché le fasi 3-6 non si possono fare gratis: servono una FPGA VU47P vera (solo su F2, nessuna offerta gratuita
+trovata finora) e la sintesi Vivado per quella FPGA. Prima di spendere, in fase 3: (1) il core si prova gratis in
+simulazione con Verilator su questa macchina; (2) si controlla se la sintesi gira su una macchina gratuita; (3) si
+chiedono i crediti gratuiti. AWS solo per quello che resta.
 
 Lo storage del progetto Claude è pieno: immagini FPGA e risultati grossi vanno su S3 (costo a parte, piccolo) o
 fuori dal repo; nel repo solo file piccoli.
