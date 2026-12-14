@@ -1,0 +1,25 @@
+sito;sessioni;caricatori;kWh;P_kW;A_non_gestito_kW;B_gestito_su_kW;B_gestito_giu_kW;riduzione_%;C_tetto_16_21_kW
+LCC Knowsthorpe HQ;2129;11;24177;7.4;92.2;31.4;19.8;66;18.9
+LCC Knowsthorpe HQ;2129;11;24177;22.0;224.1;19.8;19.8;91;9.5
+LCC Farnley Hall;544;5;6597;7.4;34.2;20.8;16.5;39;14.7
+LCC Farnley Hall;544;5;6597;22.0;80.1;16.5;16.5;79;6.5
+LCC Highways Henshaw Depot;367;4;3803;7.4;29.6;11.8;11.8;60;8.8
+LCC Highways Henshaw Depot;367;4;3803;22.0;66.0;11.8;11.8;82;8.8
+LCC Mail Room Services;364;2;5187;7.4;29.6;15.1;11.2;49;12.8
+LCC Mail Room Services;364;2;5187;22.0;66.0;11.2;11.2;83;7.0
+LCC Fleet Services;195;9;2859;7.4;24.7;17.8;12.9;28;6.8
+LCC Fleet Services;195;9;2859;22.0;66.0;12.9;12.9;80;6.8
+LCC Knowsthorpe Waste Management Depot;167;4;1618;7.4;15.3;12.4;11.6;19;8.4
+LCC Knowsthorpe Waste Management Depot;167;4;1618;22.0;44.0;11.6;11.6;74;8.4
+LCC Temple Farm;119;3;992;7.4;22.2;7.0;7.0;68;7.0
+LCC Temple Farm;119;3;992;22.0;66.0;7.0;7.0;89;7.0
+LCC Buildings Services Print Unit;114;2;1979;7.4;16.8;9.4;9.4;44;9.4
+LCC Buildings Services Print Unit;114;2;1979;22.0;44.0;9.4;9.4;79;9.4
+Leeds Museum Discovery Centre;57;1;562;7.4;7.4;6.6;6.6;10;0.0
+Leeds Museum Discovery Centre;57;1;562;22.0;22.0;6.6;6.6;70;0.0
+Cross Flatts Park Depot;42;1;312;7.4;9.4;7.9;7.9;16;0.0
+Cross Flatts Park Depot;42;1;312;22.0;24.0;7.9;7.9;67;0.0
+John Jamison School;35;1;661;7.4;10.3;10.3;10.3;0;6.8
+John Jamison School;35;1;661;22.0;22.0;10.3;10.3;53;6.8
+Lotherton Hall;31;1;508;7.4;14.8;10.5;10.5;29;0.0
+Lotherton Hall;31;1;508;22.0;22.0;10.5;10.5;52;0.0
