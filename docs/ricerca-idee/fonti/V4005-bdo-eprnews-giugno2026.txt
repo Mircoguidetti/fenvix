@@ -1,0 +1,479 @@
+URL: https://www.bdo.it/getattachment/b2f2d6c0-4510-4292-b8e7-e31e2e8db78f/EPRnews_giugno_2026.pdf
+Scaricata: 2026-12-14 02:25 UTC
+HTTP: 200 application/pdf 
+---
+                                                                                                          giugno 2026
+
+                EPR news                                              Responsabilità Estesa del Produttore
+                                                                    nelle filiere del packaging e del tessile
+                                                       le ultime novità in tema di normative e giurisprudenza
+
+
+IMBALLAGGI
+• ITALIA | Contributo Ambientale CONAI (CAC) e prossime variazioni
+  ITALY | CONAI contribution values and upcoming changes
+• ITALIA | CONAI classifica le borse «cabas» come articoli NON da imballaggio
+  ITALY | CONAI classifies “cabas” bags as NON packaging
+• ITALIA | Schema di decreto EPR per i prodotti in plastica non da imballaggio
+  ITALY | Draft regulation for the EPR scheme of plastic non packaging products
+• AUSTRIA | Ritirata la proposta di una Plastic Tax per i prodotti in plastica monouso
+  AUSTRIA | Rejected proposal for a Plastic Tax on single-use plastic products
+• FRANCIA | Ultime novità
+  FRANCE | Latest Updates
+
+
+TESSILE
+• Stato di avanzamento del settore EPR tessile in Europa e in California
+• Progress status of the EPR textile sector in Europe and California
+
+PPWR – Work in progress
+
+ITALIA | Contributo Ambientale CONAI                               ITALY | CONAI contribution values and
+(CAC) e prossime variazioni                                        upcoming changes
+A partire dal 1° luglio 2026 la plastica biodegradabile             Starting from July 1, 2026, biodegradable plastic will be
+registrerà un aumento di contributo da 130€/ton a                   subject to an increase in the contribution fee from
+246€/ton. Nell’ambito delle dichiarazione semplificate              €130/ton to €246/ton. Within the simplified declaration
+(mod. 6.2), la forfettaria «per tara» aumenterà da                  scheme (mod. 6.2), the values for imports flat rate by
+109€/ton a 110€/ton. Qui sotto si riportano i valori                tare will increase from €109/ton to €110/ton. Below
+contributivi attuali e quelli in vigore a partire dal 1°luglio      shows the current contribution values and those that will
+2026. Inoltre Il Consiglio di amministrazione CONAI lo              apply starting from July 1, 2026. In addition, on May 25
+scorso 25 maggio, ha definito i nuovi valori del                    the CONAI Board of Directors approved the new
+Contributo ambientale per gli imballaggi in plastica che            environmental contribution values for plastic packaging,
+entreranno in vigore il 1° ottobre 2026. Di seguito tutti i         which will come into force on October 1, 2026. Full
+dettagli:                                                           details are provided below:
+
+ Materiale                        Attuale      Dal 1/7/2026          Material                       Now      From 1/7/2026
+
+ Vetro                           40 €/ton         40 €/ton           Glass                        40 €/ton       40 €/ton
+
+ Legno                           9 €/ton          9 €/ton            Wood                         9 €/ton        9 €/ton
+
+ Acciao                          5 €/ton          5 €/ton            Steel                        5 €/ton        5 €/ton
+
+ Alluminio                       12 €/ton         12 €/ton           Alluminium                   12 €/ton       12 €/ton
+
+ Plastica biodegradabile        130 €/ton        246 €/ton           Biodegradable Plastic       130 €/ton      246 €/ton
+
+
+1 | BDO EPRnews – giugno 2026
+  Materiale - CARTA                   Attuale        Dal        Material - PAPER                      Now         From
+                                                  1/7/2026                                                      1/7/2026
+  Fascia 1 – Monomateriale           45 €/ton     45 €/ton      Level 1 – Monomaterial              45 €/ton    45 €/ton
+  Fascia 2 – Compositi tipo A        45 €/ton     45 €/ton      Level 2 – Composite A               45 €/ton    45 €/ton
+  Fascia 3.1 – Compositi tipo        55 €/ton     55 €/ton
+                                                                Level 3.1 – Composite B1*           55 €/ton    55 €/ton
+  B1*
+  Fascia 3.2 – Compositi tipo B2     70 €/ton     70 €/ton      Level 3.2 – Composite B2            70 €/ton    70 €/ton
+
+  Fascia 4 – CPL                     115 €/ton   115 €/ton      Level 4 – CPL                      115 €/ton    115 €/ton
+
+  Fascia 5.1 – Compositi tipo        110 €/ton   110 €/ton      Level 5.1 – Composite C1*          110 €/ton    110 €/ton
+  C1*
+
+  Fascia 5.2 – Compositi tipo C2     155 €/ton   155 €/ton      Level 5.2 – Composite C2           155 €/ton    155 €/ton
+
+  Fascia 6 – Compositi tipo D        285 €/ton   285 €/ton      Level 6 – Composite D              285 €/ton    285 €/ton
+
+*Certificazione Aticelca501                                   *Aticelca501 Certification
+
+
+
+  Materiale -             Attuale       Dal         Dal         Material -                 Now       From        From
+                                     1/7/2026    1/10/2026                                         1/7/2026    1/10/2026
+  PLASTICA                                                      PLASTIC
+
+  Fascia A1.1            40 €/ton    40 €/ton    51 €/ton       Level A1.1                                     51 €/ton
+                                                                                      40 €/ton     40 €/ton
+
+  Fascia A1.2            87€/ton     87 €/ton    92 €/ton       Level A1.2            87€/ton       87€/ton    92 €/ton
+
+
+  Fascia A2             258 €/ton   258 €/ton    264 €/ton      Level A2             258 €/ton     258 €/ton   264 €/ton
+
+
+  Fascia B1.1           219 €/ton   219 €/ton    260 €/ton      Level B1.1           219 €/ton     219 €/ton   260 €/ton
+
+
+  Fascia B1.2           228 €/ton   228 €/ton    304 €/ton      Level B1.2           228 €/ton     228 €/ton   304 €/ton
+
+
+  Fascia B2.1           611 €/ton   611 €/ton    639 €/ton      Level B2.1           611 €/ton     611 €/ton   639 €/ton
+
+
+  Fascia B2.2           724 €/ton   724 €/ton    856 €/ton      Level B2.2           724 €/ton     724 €/ton   856 €/ton
+
+
+  Fascia B2.3           785 €/ton   785 €/ton    917 €/ton      Level B2.3           785 €/ton     785 €/ton   917 €/ton
+
+                                                 922 €/ton      Level C                                        922 €/ton
+  Fascia C              790 €/ton   790 €/ton                                        790 €/ton     790 €/ton
+
+
+
+ Dichiarazioni
+  Dichiarazioni
+                semplificate
+           Attuale    Attuale          Dal          Dal Dal     Simplified                 Now        From       From
+ (mod.6.2)                                        1/7/2026
+                                                 1/10/2026      procedures                          1/7/2026
+  semplificate                      1/7/2026                                                                   1/10/2026
+  (mod.6.2)                                                     (mod.6.2)
+
+  Forfettaria «per         110      110 €/ton    131 €/ton      Imports flat-rate     110€/ton     110 €/ton   131 €/ton
+  tara»                   €/ton                                 by tare                                              ro 1/7/2026
+
+  Semplificata “a                                               Imports
+  valore”                 0,19%       0,19%        0,25%        simplified by              0,19%     0,19%       0,25%
+  (prodotti                                                     value
+  alimentari)                                                   (foodstuffs)
+
+  Semplificata “a         0,10%       0,10%        0,11%        Imports                    0,10%     0,10%       0,11%
+  valore”                                                       simplified by
+  (prodotti NON                                                 value (NON
+  alimentari)                                                   foodstuffs)
+
+
+
+2 | BDO EPRnews – giugno 2026
+ITALIA | CONAI classifica le borse «cabas»                           ITALY | CONAI classifies “cabas” bags as
+come articoli NON da imballaggio                                     NON packaging
+A seguito di un aggiornamento deliberato dal Consiglio di            Following a regulatory update issued by the CONAI
+Amministrazione CONAI in data 25 marzo 2026 e                        Administration Council on May 25, 2026, reusable plastic
+successiva circolare pubblicata in data 9 aprile 2026, le            bags commonly referred to as “cabas” are now classified
+borse riutilizzabili in plastica cosiddette “cabas” sono ora         as NON-packaging. Starting from April 9, 2026 — the date
+considerate articoli NON da imballaggio se rispettano                on which the CONAI directive was published — “cabas”
+congiuntamente i seguenti requisiti tecnici e commerciali:           are considered NON-packaging when they:
+
+•   realizzate polipropilene (PP) intrecciato o tessuto/non          •   are typically made of woven or non-woven
+    tessuto (TNT), con maniglie esterne di spessore di                   polypropylene (PP), with external handles each thicker
+    ciascuna parete maggiore di 200 micron;                              than 200 microns;
+•   progettate e ideate per essere vendute direttamente al           •   are designed and intended to be sold directly to
+    consumatore, non contenente merce seppur esposto “a                  consumers, without containing any product, including
+    scaffale”;                                                           when displayed “on shelves”;
+•   strutturato e con resistenza tale da garantirne                  •   are structured and manufactured to ensure durability
+    un’ampia durabilità.                                                 and long-term use.
+
+Il tutto si allinea con una prassi consolidata a livello             This aligned with a praxis consolidated on a European
+europeo, secondo la quale la maggior parte degli Stati               scale, according to which the majority of Member States
+Membri non considera le «cabas» come imballaggio.                    don’t consider “cabas” as packaging.
+
+
+
+ITALIA | Schema di decreto EPR per i                                 ITALY | Draft regulation for the EPR scheme
+prodotti in plastica non da imballaggio                              of plastic non packaging products
+Per responsabilizzare i produttori sulla gestione del fine vita      To hold producers accountable for the end-of-life
+dei prodotti introdotti sul mercato, il Ministero                    management of products placed on the market, the Italian
+dell’Ambiente e della Sicurezza Energetica (MASE) ha                 Ministry of the Environment and Energy Security (MASE)
+avviato, lo scorso marzo, la consultazione pubblica sullo            has launched a public consultation on the draft decree
+schema di decreto istituente il sistema di responsabilità            establishing the Extended Producer Responsibility (EPR)
+estesa del produttore (EPR) per la filiera dei prodotti              system for the non-packaging plastic products sector.
+plastici non da imballaggio. L’implementazione in questo             The implementation of this system in the sector aims to
+settore ha l’obiettivo di ridurre l’impatto ambientale,              reduce the environmental impact while encouraging reuse,
+promuovendo il riuso, il riciclo e il corretto fine vita dei         recycling, and the proper disposal of non-packaging plastic
+rifiuti provenienti dai prodotti plastici non da imballaggio.        products.
+
+Il nuovo potenziale regime EPR prevede adempimenti a carico          The new potential EPR scheme establishes obligations for
+dei produttori che immettono articoli plastici non da                producers that place non-packaging plastic articles on the
+imballaggio sul mercato similmente a quanto avviene già oggi         market, similarly to what happens today for packaging or
+per gli imballaggi o altre tipologie di prodotti. Le consultazioni   other kinds of products. Public consultations were closed
+pubbliche si sono concluse l’11 maggio e si attendono ulteriori      on March 11, and further developments are expected
+sviluppi sullo schema di decreto nei prossimi mesi.                  during the upcoming months.
+
+
+
+
+AUSTRIA | Ritirata la proposta di una Plastic                        AUSTRIA | Rejected proposal for a Plastic
+Tax per i prodotti in plastica monouso                               Tax on single-use plastic products
+L’agenzia ICE (Italian Trade Agency) riporta la decisione del        The Italian Trade Agency (ICE) reported the Austrian
+governo austriaco di interrompere il progetto di istituire           government’s decision to discontinue the planned levy on
+una tassa sugli imballaggi monouso in plastica, di cui era           single-use plastic packaging, which had been scheduled to
+pianificata l’applicazione a partire da ottobre 2027. Tale           come into force in October 2027. The decision aims to
+risoluzione è finalizzata a non incrementare ulteriormente           avoid placing additional burdens on companies across the
+gli oneri che ricadono sulle imprese della filiera. Si stima         supply chain. The tax is expected to grant the Austrian
+che questa tassa avrebbe garantito un incasso allo Stato di          state an additional estimate of €400 million. Austrian
+circa 400 milioni di euro. Organismi austriaci di settore            agricultural and commercial associations opposed the
+agricolo e commerciale hanno contestato il provvedimento             measure, arguing that, since the cost would ultimately be
+che, ricadendo in definitiva sul consumatore finale, avrebbe         passed on to end consumers, it would have led to higher
+provocato un aggravamento dell’inflazione.                           inflation.
+
+
+
+
+3 | BDO EPRnews – giugno 2026
+FRANCIA | Ultime novità                                         FRANCE | Latest updates
+Caso Triman                                                     Triman Case
+L’11 maggio 2026 è stato pubblicato sulla Gazzetta              On 11 May 2026, the European commission’s appeal
+Ufficiale dell’Unione Europea il ricorso della Commissione      concerning the Triman logo and national labeling
+europea in merito al logo Triman e ai requisiti nazionali di    requirements in France was published in the Official
+etichettatura. Il ricorso, depositato il 26 marzo 2026,         Journal of the European Union. The appeal, filed on 26
+contesta l’obbligatorietà per gli imballaggi domestici          March 2026, challenges the near-total mandatory
+circolanti in Francia dell’apposizione del logo Triman e        application of Triman and the related French disposal
+delle relative istruzioni di smaltimento. Sotto il profilo      instructions for domestic packaging. From a procedural
+formale, viene contestato il mancato rispetto degli             standpoint, the appeal alleges non-compliance with the
+obblighi previsti dalla Direttiva (UE) 2015/1535, che           obligations set out in Directive (EU) 2015/1535, which
+impone agli Stati membri di notificare preventivamente          requires Member States to notify the European
+alla Commissione europea i progetti di regolamentazione         Commission in advance of any draft technical regulation
+tecnica prima della loro introduzione, attraverso il            before its adoption through the TRIS system (Technical
+sistema TRIS (Technical Regulation Information System).         Regulation Information System).
+
+Il ricorso evidenzia possibili restrizioni alla libera          The appeal highlights potential restrictions on the free
+circolazione delle merci tra gli Stati membri e, di             circulation of goods between Member States and,
+conseguenza, una potenziale violazione dell’articolo 34         consequently, a possible infringement of Article 34 of the
+del Trattato sul Funzionamento dell’Unione Europea              Treaty on the Functioning of the European Union (TFEU).
+(TFUE). La Commissione chiede l’annullamento della              The European commission seeks the annulment of the
+normativa, che impone alle imprese estere l’adeguamento         legislation, considered capable of forcing foreign
+dei propri imballaggi domestici alle specificità del            companies to adapt their products to requirements
+mercato francese. Il procedimento risulta ora                   specific to the French market. The proceedings have now
+ufficialmente avviato dinanzi alla Corte di Giustizia           been officially initiated before the Court of Justice of the
+dell’Unione Europea e sarà oggetto di ulteriore discussione     European Union and will be subject to further discussion
+prima dell’emissione della sentenza definitiva.                 before the final judgment is delivered.
+
+Citeo PRO e imballaggi professionali                            Citeo PRO and professional packaging
+
+Si ricorda che dal 1°luglio 2026 entrerà in vigore il sistema   Note that starting from July 1, 2026, the management
+di gestione per gli imballaggi professionali; Citeo PRO è       system for professional packaging will come into force;
+stato approvato, lo scorso 5 giugno, dalle autorità             Citeo PRO was approved on June 5 by the French public
+pubbliche francesi come EPR scheme di riferimento per la        authorities as the reference EPR scheme for managing this
+gestione di questi imballaggi e le aziende possono già          packaging, and companies can already sign a contract
+sottoscrivere un contratto tramite il portale Citeo PRO.        through the Citeo PRO portal.
+Inoltre, la filiera del food service packaging ricadrà nel      Furthermore, the food service packaging sector will fall
+perimetro degli imballaggi professionali dal 30 giugno 2026     within the scope of professional packaging from June 30,
+e il periodo per inviare la dichiarazione del primo             2026, and the period for submitting the first-half
+semestre va dal 1°luglio al 15 settembre.                       declaration is from July 1 to September 15.
+
+
+
+
+ FOCUS – TESSILE                                                FOCUS - TEXTILE
+ Stato di avanzamento del settore EPR                           Progress status of the EPR textile sector
+ tessile in Europa e in California                              in Europe and California
+ La Direttiva UE 2025/1892, pubblicata in GU europea a          Directive EU 2025/1892, published in the Official Journal
+ settembre 2025, che modifica la Direttiva quadro sui           of the European Union in September 2025 and amending
+ rifiuti 2008/98/CE, ha previsto l’obbligo per ogni Stato       Directive 2008/98/EC on waste, introduced an obligation
+ membro di istituire un sistema di gestione EPR per i           for each Member State to establish an EPR management
+ rifiuti tessili entro aprile 2028 introducendo                 system for textile waste by April 2028. This has the
+ potenzialmente un elevato rischio di frammentazione            potential to create a high risk of normative fragmentation
+ normativa del mercato europeo.                                 across the European market.
+
+ A tale scopo - come riportato durante il Global Fashion        To address this issue – as mentioned during the Global
+ Forum del 5, 6 e 7 Maggio 2026, a Copenaghen - è nata          Fashion Forum held in Copenhagen - Textile PRO Forum, a
+ all’interno del Textile PRO Forum, un’iniziativa volontaria    voluntary initiative supported by 33 organizations active in
+ sostenuta da 33 organizzazioni europee attive nel settore      the EPR sector, has proposed creating a European digital
+ dell’EPR.                                                      one-stop-shop.
+
+4 | BDO EPRnews – giugno 2026
+La proposta avanzata consiste quindi nella creazione di       This system is designed to simplify registration
+uno sportello unico digitale a livello europeo, finalizzato   procedures, notifications, and the payment of EPR
+a semplificare le procedure di registrazione, notifica e      contributions within the EU, while also supporting the
+pagamento dei contributi EPR all’interno dell’UE,             implementation of the OSS system for VAT purposes.
+analogamente al sistema OSS per l’IVA.
+                                                              The introduction of a centralized one-stop shop would not
+L’introduzione di uno sportello centralizzato oltre a         only speed up processes but also reduce administrative
+velocizzare i processi ridurrebbe oneri amministrativi per    burdens for companies, and this initiative, together with
+le aziende e, congiuntamente con l’implementarsi di           the implementation of eco-design strategies, would also
+strategie di eco-design, garantirebbe anche una riduzione     help lower costs by leveraging eco-modulation
+dei costi sfruttando la leva dei meccanismi di eco-           mechanisms.
+modulazione.
+Nel frattempo in Europa alcuni Stati Membri stanno            At the same time, some EU Member states have started
+implementando o hanno già implementato schemi EPR             implementing – or have already implemented – EPR textile
+per il settore tessile. Di seguito una sintesi della          schemes. A list of the situation at present follows:
+situazione ad oggi:
+
+  Stato Membro         Stato EPR tessile      Da quando        Member             Textile EPR Status           ETA
+                                                               State
+  Austria              Previsto               2027/2028        Austria            Expected                     2027/2028
+  Belgio               Previsto               2028             Belgium            Expected                     2028
+  Bulgaria             Previsto               2027/2028        Bulgaria           Expected                     2027/2028
+  Danimarca            Previsto               2027             Denmark            Expected                     2027
+  Francia              Attivo                 2009             France             Active                       2009
+  Germania             Previsto               2027/2028        Germany            Expected                     2027/2028
+  Grecia               Previsto               2027/2028        Greece             Expected                     2027/2028
+  Irlanda              Previsto               2027/2028        Ireland            Expected                     2027/2028
+  Italia               Previsto/Avanzato      2026             Italy              Expected/Being finalized     2026
+  Lettonia             Attivo                 2024             Latvia             Active                       2024
+  Lussemburgo          Previsto               2027/2028        Luxembourg         Expected                     2027/2028
+  Malta                Previsto               2027/2028        Malta              Expected                     2027/2028
+  Norvegia             Previsto               2027/2028        Norway             Expected                     2027/2028
+  Paesi Bassi          Attivo                 2023             Netherlands        Active                       2023
+  Polonia              Previsto               2027             Poland             Expected                     2027
+  Repubblica           Previsto               2027/2028        Czech              Expected                     2027/2028
+  Ceca                                                         Republic
+  Romania              Previsto               2027/2028        Romania            Expected                     2027/2028
+  Spagna               Previsto/Avanzato      2026/2027        Spain              Expected/Being finalized     2026/2027
+  Ungheria             Attivo                 2023             Hungary            Active                       2023
+
+
+Infine, anche oltreoceano, per la precisione in California,   Lastly, overseas — specifically in California — Senate Bill
+Il decreto SB 707 costituirà il primo programma di EPR        SB 707 will establish the first mandatory textile EPR
+tessile obbligatorio negli USA. Landbell USA è stato          program in the United States. Landbell Group USA has
+nominato come sistema EPR coordinante. Il decreto             been appointed as the supervising EPR system, and the
+richiede la registrazione al sistema entro luglio 2026, con   legislation requires registration with the system by July
+un onere finanziario alle imprese previsto di 1.000 $         2026, with a financial obligation for companies set at
+annuali per produttore durante il periodo 2026-2027.          $1,000 annually per producer during 2026–2027.
+
+
+4 | BDO EPRnews – giugno 2026
+FOCUS – PPWR                                                   FOCUS – PPWR
+Nonostante le numerose richieste di proroga per                Despite the numerous request to delay the
+l'implementazione del Packaging and Packaging Waste            implementation of the Packaging and Packaging Waste
+Regulation (PPWR), alcuni Stati membri e i loro relativi       Regulation (PPWR), some Member States and their
+sistemi EPR — tra cui Landbell Group (DE), Interzero (DE),     respecive EPR schemes — including Landbell Group,
+CITEO (FR), Ecoembes (ES), Fost Plus e Valipac (BE) —          Interzero, CITEO, Ecoembes, Fost Plus and Valipac — are
+stanno già adeguando i propri framework nazionali alle         already adapting their national frameworks to the new
+nuove definizioni previste dal Regolamento europeo. Nel        EU definitions. Meanwhile, the European Commission
+frattempo, la Commissione Europea continua il processo di      continues to move forward with a clear harmonization
+armonizzazione, come confermato dalla recente                  strategy, as confirmed by the recent publication of the
+pubblicazione delle linee guida ufficiali e delle FAQ sul      official PPWR guidelines and FAQs. Among the key
+PPWR. Tra i temi centrali emergono il Design for Recycling     priorities are Design for Recycling (DfR), harmonized
+(DfR), le classi armonizzate di riciclabilità e il             recyclability classes, and stronger connections between
+collegamento sempre più stretto tra progettazione              backaging design and EPR fees.
+dell’imballaggio ed eco-modulazione EPR.
+                                                               Below, two topics relevant to the PPWR are presented and
+Di seguito vengono presentati e sintetizzati due temi          summarized, requiring clarification in view of the
+rilevanti ai fini del PPWR, per i quali si richiedono          imminent entry into force of certain obligations scheduled
+adempimenti ed obblighi in vigore già a partire dal 12         for August 2026: PPWR Art. 5, subjects and
+agosto 2026: Articolo 5 del PPWR e i soggetti                  responsibility.
+responsabili.
+
+Art 5 PPWR - PFAS E METALLI PESANTI                            Art 5 PPWR - PFAS AND HEAVY METALS
+
+Per gli imballaggi a contatto con alimenti, entreranno in      For food-contact packaging, strict limits for per- and
+vigore limiti rigorosi per le sostanze perfluoroalchiliche     polyfluoroalkyl substances (PFAS) will enter into force:
+(PFAS):                                                        • 25 ppb for any single PFAS;
+• 25 ppb per ogni singola PFAS;                                • 250 ppb for the sum of measured PFAS;
+• 250 ppb per la somma delle PFAS misurate;                    • 50 ppm for total fluorine.
+• 50 ppm per il fluoro totale.
+                                                               Several protocols and methodologies to test the presence
+Esistono diversi protocolli e metodologie per rilevare la      of PFAS in different matrices exist, but there is no
+presenza di PFAS ma non esiste una metodologia                 harmonised methodology for PFAS in food contact
+armonizzata a livello UE per i PFAS nel packaging a            packaging at EU level. The Commission has recommended
+contatto con gli alimenti. La Commissione ha dunque            a 'stepwise' analytical approach for compliance
+raccomandato un approccio analitico "stepwise" per la          verification: the first step involves quantifying Total
+verifica della conformità: il primo passaggio prevede la       Fluorine (TF); if this value is below 50 mg/kg (ppm), the
+quantificazione del Fluoro Totale (TF); se questo risulta      sample could be considered compliant.
+inferiore a 50 mg/kg (ppm), il campione può essere
+considerato conforme.                                          A critical point for companies concerns stock
+Un punto critico per le aziende riguarda la gestione delle     management, more specifically for PFAS in food-contact
+scorte, in quanto il PPWR non prevede un periodo di            packaging, as the PPWR does not foresee a transitional
+transizione per l'esaurimento dei prodotti dopo il 12          period for the exhaustion of stocks after 12 August 2026.
+agosto 2026. Gli imballaggi alimentari immessi sul             Food packaging placed on the market after this date
+mercato dopo tale data devono tassativamente                   must strictly comply with the limits, while those already
+rispettare i limiti, mentre quelli già legalmente immessi      legally placed on the market previously may remain in
+in precedenza potranno continuare a essere distribuiti.        circulation. At the same time, for all types of packaging,
+Parallelamente, per tutti i tipi di imballaggi, resta          the limit of 100 mg/kg for the sum of lead, cadmium,
+vincolante il limite di 100 mg/kg per la somma di              mercury, and hexavalent chromium (heavy metals)
+piombo, cadmio, mercurio e cromo esavalente (metalli           remains binding and is applicable to individual
+pesanti), applicabile anche ai singoli componenti. Poiché      components as well. Since the manufacturer is the sole
+il fabbricante è l'unico responsabile legale della             economic operator bearing legal responsibility for
+conformità, è essenziale che gli operatori ottengano           compliance, it is essential for operators to promptly
+tempestivamente dai propri fornitori la documentazione         obtain from their suppliers the technical documentation
+tecnica e i test report necessari per redigere la              and test reports necessary to draft the EU Declaration
+Dichiarazione di Conformità UE.                                of Conformity.
+
+SOGGETTI E RESPONSABILITA’ NEL PPWR                            SUBJECTS AND RESPONSIBILITY IN THE PPWR
+
+Il Regolamento definisce ruoli e responsabilità per            The Regulation sets out general rules, defining the roles
+garantire la conformità tecnica dell’imballaggio e la          and responsibilities to ensure the technical compliance of
+responsabilità finanziaria per la gestione dei suoi rifiuti.   packaging and the financial responsibility for managing
+I due ruoli chiave sono:                                       its waste. The two key roles are:
+
+6 | BDO EPRnews – giugno 2026
+1.   Fabbricante (Manufacturer). È il principale              1.   Manufacturer. The pivotal subject who is responsible
+     responsabile della conformità dell’imballaggio nel            for the compliance of packaging throughout the
+     mercato comunitario. È la persona fisica o giuridica          European Union. It is the natural or legal person that
+     che fabbrica imballaggi o prodotti imballati, oppure          manufactures packaging (or packaged products), or has
+     fa progettare o fabbricare un prodotto imballato con          a packaged product designed or manufactured under its
+     il proprio nome o marchio commerciale. OBBLIGHI               own name or trademark. MAIN OBLIGATIONS: The
+     PRINCIPALI: Deve garantire che l’imballaggio rispetti         manufacturer must ensure packaging compliance with
+     requisiti di sostenibilità (es. riciclabilità,                sustainability requirements (ex. recyclability,
+     minimizzazione, assenza PFAS) e di etichettatura ed è         minimization, absence of PFAS) and labeling
+     il soggetto incaricato di redigere la Dichiarazione di        requirements and is responsible for drafting the EU
+     Conformità UE.                                                Declaration of Conformity.
+2.   Produttore (Producer). È il soggetto responsabile        2.   Producer. The entity responsible for the financial and
+     degli oneri finanziari e organizzativi della                  organizational obligations arising from Extended
+     Responsabilità Estesa del Produttore (EPR) in uno             Producer Responsibility (EPR) within a specific Member
+     specifico Stato membro. È qualsiasi fabbricante,              State. It is any manufacturer, importer, or distributor
+     importatore o distributore che mette a disposizione           that makes packaging (or packaged products) available
+     per la prima volta un imballaggio o prodotto                  for the first time on the territory of a Member State
+     imballato, sul territorio di uno Stato membro.                MAIN OBLIGATIONS: The producer must finance the
+     OBBLIGHI PRINCIPALI: Deve finanziare i costi di               costs of collection, sorting, and recycling of packaging
+     raccolta, cernita e riciclaggio dei rifiuti di                waste and is required to register with the national
+     imballaggio e ha l’obbligo di iscriversi al Registro          producers’ register and declare the quantities placed
+     nazionale dei produttori e dichiarare i quantitativi          on the market. Registration and reporting may be
+     immessi. Iscrizione e dichiarazione potranno avvenire         carried out either independently or by delegating a
+     o autonomamente o delegando un sistema di gestione            nationally recognized EPR management system (PRO).
+     EPR (PRO) riconosciuto a livello nazionale.
+                                                              For further information, please refer to the interpretative
+Per maggiori approfondimenti si rimanda ai documenti          documents published by the European Commission
+interpretativi pubblicati dalla Commissione Europea           (Guidance and FAQ).
+(Linee guida e FAQ).
+
+
+
+
+  BDO | Servizi di EPR Compliance
+  Il team di fiscalità ambientale è a vostra disposizione per chiarimenti e offre servizi di assistenza per
+  le seguenti tematiche:
+  • Risk Assessment riguardante il Packaging and Packaging Waste Regulation (PPWR);
+  • gestione adempimenti imballaggi in Italia (CONAI);
+  • rimborso CONAI;
+  • adempimenti EPR per imballaggi e prodotti tessili in Europa;
+  • Plastic Tax.
+
+
+
+
+  BDO | Servizi per il tessile
+  Il team di fiscalità ambientale è a vostra disposizione per chiarimenti e offre i seguenti servizi di
+  assistenza:
+  • monitoraggio dell’evoluzione normativa EPR;
+  • analisi dei sistemi EPR attualmente operativi a livello europeo;
+  • etichettatura ambientale del prodotto;
+  • individuazione items e analisi per la gestione dei dati da dichiarare.
+
+
+7 | BDO EPRnews – giugno 2026
+CONTATTI
+
+BDO Tax S.r.l. Stp                       BDO è tra le principali organizzazioni internazionali
+Viale Abruzzi,94                         di servizi professionali alle imprese.
+20131 Milano
+Tel. 02 58 20 10                          Audit | Advisory | Digital | Tax | Law
+tax.ambientale@bdo.it                    L’EPR News viene pubblicata con l’intento di tenere aggiornati i
+                                         clienti sugli sviluppi in merito alla Responsabilità Estesa del
+                                         Produttore. Nonostante l’attenzione con cui è stata preparata, la
+                                         presente pubblicazione deve essere considerata soltanto come
+                                         un’indicazione di massima e non può, in nessuna circostanza,
+                                         essere associata, in parte o in toto, ad un’opinione espressa da
+                                         BDO. Non si deve fare affidamento sulla pubblicazione per trattare
+                                         situazioni specifiche e non si deve agire, o astenersi dall’agire,
+                                         sulla base delle informazioni ivi contenute senza un parere
+                                         professionale specifico. Si prega di rivolgersi alla società membro
+                                         di BDO della propria area geografica per discutere di queste questioni
+                                         tenendo conto delle proprie particolari circostanze. La redazione di
+                                         Questo numero è stata completata il giorno 8 aprile 2026.
+
+                                         BDO Tax S.r.l. Stp, società tra professionisti, è membro di BDO
+                                         International Limited, società di diritto inglese (company limited by
+                                         guarantee), e fa parte della rete internazionale BDO, network di
+                                         società indipendenti. BDO è il marchio utilizzato dal network BDO e
+                                         dalle singole società indipendenti che ne fanno parte.
+
+                                         BDO Tax S.r.l. Stp si riserva ogni diritto di utilizzo e riproduzione di tutti
+                                         i contenuti qui riportati. Precisando che è fatto anche divieto di utilizzo degli
+                                         stessi per addestrare sistemi di intelligenza artificiale.
+
+
+                                         © 2026 BDO Tax S.r.l. Stp – EPR News - Tutti i diritti riservati.
+
+
+                                          www.bdo.it
+
+
+
+
+         Vuoi ricevere la TaxNews
+         e altre notizie da BDO
+         direttamente via email?
+         Iscriviti alle nostre mailing list.
+
