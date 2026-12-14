@@ -1,0 +1,4 @@
+URL: http://gwa.ewi.tudelft.nl/datasets/gwa-t-12-bitbrains
+Scaricata: 2026-12-14 07:23 UTC
+HTTP: 000 curl: (6) Could not resolve host: gwa.ewi.tudelft.nl
+---
