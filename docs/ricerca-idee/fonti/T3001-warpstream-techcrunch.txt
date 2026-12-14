@@ -1,0 +1,158 @@
+URL: https://techcrunch.com/2024/09/09/confluent-acquires-streaming-data-startup-warpstream/
+Scaricata: 2026-12-14 01:35 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Confluent acquires streaming data startup WarpStream | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+Confluent
+Enterprise
+Confluent acquires streaming data startup WarpStream
+Frederic Lardinois
+1:05 PM PDT · September 9, 2024
+Streaming data and Kafka specialist
+Confluent
+on Monday announced that it has acquired
+WarpStream
+, a Kafka-compatible streaming data solution. Confluent plans to use WarpStream’s cloud-native solution to fill out its portfolio by offering a new service (Confluent WarpStream) that can sit in between its fully managed Confluent Cloud and self-managed Confluent Platform.
+As Confluent co-founder and CEO Jay Kreps told me, he thinks that what sits in between those two existing models is what he calls the “bring your own cloud” (BYOC) model.
+“There’s definitely a set of people who want some self-managed piece of software. They’re going to go around themselves,” he explained. “And there’s a set of people who want a fully managed cloud. But in some of these organizations, there’s a set of use cases that either have requirements around the data in their environment not being able to leave or just need a fair amount of customization that leaves them doing everything themselves, which is not ideal. So this kind of ‘bring your own cloud’ is like a nice middle position where you can have something that’s like a cloud offering, but it could be in your environment with a fair amount of control.”
+Image Credits:
+Confluent
+WarpStream, Kreps said, built the right product for this market, and while Confluent could’ve tried to adapt one of its products for these users, he didn’t think that this approach would work well. “We feel this kind of completes the set of offerings. And this has been one of our beliefs for streaming: Since customers need it across such a broad set of use cases, you have to have the full portfolio of offerings if you really want to get all the streams of data and actually make it useful for customers,” he said.
+He also noted that nobody wants to adopt a new protocol for different data streaming use cases. The market, for the most part, has standardized on Kafka, even if the underlying technology continues to evolve. That’s true for WarpStream as well, which Kreps noted has done a good job establishing itself with users in the observability, logging and IoT spaces.
+Image Credits:
+Confluent
+Confluent also hopes that WarpStream will offer some of the customers who are using and managing their own open source Kafka systems an easy on-ramp onto its platforms.
+“We’re excited that the leader in the data streaming space has acquired WarpStream to offer next-gen BYOC to customers,” said Richard Artoul, co-founder and CEO, WarpStream. “Together with Confluent, we will continue to ensure that Kafka-compatible data streaming is accessible to every organization.”
+WarpStream launched just over a year ago and had a team of 13 at the time of the acquisition. In Monday’s announcement, Artoul describes how Kreps reached out to him shortly after the company launched. “Over the next few months we met with more people at Confluent to determine if there was a path forward for WarpStream to exist under the Confluent umbrella, and today we’re happy to announce that we’ve found one,” he writes.
+Clearly, there was a path forward, and while the two companies did not disclose the price of the acquisition, it’s worth noting that WarpStream announced a $20 million funding round led by Greylock and Amplify Partners
+earlier this year
+. “It was a good deal for all involved,” Kreps said.
+Image Credits:
+Confluent/WarpStream
+Topics
+Cloud Computing
+,
+Confluent
+,
+Enterprise
+,
+Kafka
+,
+WarpStream
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Frederic Lardinois
+Editor
+Frederic was with TechCrunch from 2012 through 2025.  He also founded SiliconFilter and wrote for ReadWriteWeb (now ReadWrite). Frederic covers enterprise, cloud, developer tools, Google, Microsoft, gadgets, transportation and anything else he finds interesting.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up
+Tim Fernholz
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

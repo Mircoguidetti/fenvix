@@ -1,0 +1,288 @@
+URL: https://toolradar.com/tools/keebo/pricing
+Scaricata: 2026-12-14 01:37 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Keebo Pricing 2026: Plans, Hidden Costs & Alternatives
+Skip to content
+Toolradar
+Software
+All software
+Search the software catalog
+Categories
+Find tools for a specific job
+Compare software
+See products side by side
+Alternatives
+Find a replacement for your tools
+What's new
+Deals
+Resources
+Buyer's guides
+Choose software with context
+Research & reports
+Data on software and pricing
+Articles
+Practical software advice
+In the news
+Software coverage from the press
+For AI agents
+Toolradar MCP and API
+Advertise
+Reach tech and finance buyers
+Search tools...
+⌘
+K
+List Your Product
+Home
+Tools
+Keebo
+Pricing
+Keebo
+Pricing
+2026
+Data compiled by
+Toolradar
+·
+How we rate
+Plans, hidden costs, and alternatives compared
+Save
+Email me if the price changes
+Get an email when the price changes
+Prices verified
+Sep 27, 2026
+on
+keebo.ai
+.
+Same data as
+Markdown
+or
+JSON
+.
+Reviews on
+G2
+6
+plans tracked
+Cite this data: Toolradar,
+Keebo
+pricing
+, Sep 27, 2026
+, toolradar.com/tools/
+keebo
+/pricing
+Keebo starts at $1,000/mo on the Gold (Snowflake) plan.
+From the official
+pricing page
+.
+Is
+Keebo
+worth the price?
+Good value
+Keebo's pricing model is generally fair, offering free tiers for both Snowflake and Databricks users to experience savings.
+The Silver Snowflake tier at $0/month plus pay-per-credit saved is generous for small teams, while the Gold tier at $1000/month adds significant features for growing businesses. This pricing is best for organizations heavily invested in Snowflake or Databricks looking to optimize cloud spend.
+Pricing Plans
+Free Trial
+Silver (Snowflake)
+$0
+/
+month + Pay per Snowflake Credit saved
+2 Snowflake accounts
+15 Warehouse limit
+Private links: $500/mo
+3 Seats
+Email Support
+Realtime warehouse optimization: Memory optimization, Automated downsizing, Proactive suspension, Time-based rules
+Gold (Snowflake)
+$1000
+/
+month + Pay per Snowflake Credit saved
+Everything in Silver, plus:
+7 additional Snowflake accounts (total 10)
+15 additional warehouses (total 30)
+7 additional seats (total 10)
+Predefined user roles
+SSO integration
+Email + Slack support (business hours)
+Workload Intelligence: Spend Analytics, Warehouse, Query, Data, and Storage Health, Optimization recommendations, Predefined alerts
+Platinum (Snowflake)
+Custom quote
+Everything in Gold, plus:
+Unlimited Snowflake accounts
+Unlimited warehouses
+Unlimited seats
+Private links
+Custom roles
+Automated warehouse upsizing
+API access
+Workload Intelligence custom alerts
+Email + Slack support w/SLAs
+Show all 10 features
+Diamond (Snowflake)
+Custom quote
+Everything in Platinum, plus:
+Smart Query Routing
+Email Support
+Slack Support w/SLAs
+Dedicated CSM Support
+Silver (Databricks)
+$0
+/
+month + Pay per DBU saved
+Real-time resource adjustment
+Independent savings verification
+Standard support (email)
+Platinum (Databricks)
+Custom quote
+Everything in Pay-as-you-save, plus:
+Unlimited savings
+Dedicated priority support (email + slack)
+Calculate your cost
+View full pricing
+Hidden Costs & Gotchas
+Private links for Silver Snowflake cost $500/month.
+How
+Keebo
+compares
+Starting price from each tool's published plans.
+Starting price and free plan: Keebo and its direct competitors
+Tool
+Starting price
+Free plan
+Keebo
+$1,000/mo, billing unit not specified
+Yes
+SpendMyMACC
+No public price
+No
+Suger
+Contact sales
+No
+Keebo
+Pricing FAQ
+How much does Keebo cost?
+Keebo starts at $1,000/mo on the Gold (Snowflake) plan. A free plan is also available.
+Does Keebo have a free plan?
+Yes. Keebo offers a free plan called "Silver (Snowflake)". It includes: 2 Snowflake accounts, 15 Warehouse limit, Private links: $500/mo.
+Does Keebo offer a free trial?
+Yes. Keebo offers a free trial lasting 14 days.
+What are alternatives to Keebo?
+Alternatives to Keebo include SpendMyMACC, Suger.
+Does Keebo have a promo code or discount code?
+As of September 27, 2026, Toolradar has no Keebo promo code, coupon or discount code on file. Keebo's own pricing page (https://keebo.ai/pricing, read September 27, 2026) does list a 14-day free trial and a free plan, so you can start without a code. Offers change, so confirm the terms at checkout.
+Keebo
+alternatives
+Direct competitors. Starting prices match the table above.
+SpendMyMACC
+No public price
+Suger
+Contact sales
+Run the
+Keebo
+cost calculator
+Sources
+Official
+Keebo
+pricing:
+keebo.ai/pricing
+(verified Sep 2026)
+Cite this data: Toolradar,
+Keebo
+pricing
+verified Sep 2026
+, toolradar.com/tools/
+keebo
+/pricing
+$
+99
+Free with your review
+Review Keebo, get a free AI guide
+Share your experience and we will send you
+Improve Your Thinking Patterns Using ChatGPT
+, free.
+Write a review
+← Back to
+Keebo
+full review
+Categories
+Project Management
+Developer Tools
+Marketing
+Design
+Communication
+Analytics
+All categories →
+Best Software
+Best Project Management
+Best Marketing Tools
+Best Design Software
+Best Developer Tools
+Best AI Tools
+All best lists →
+Tools For
+Tools for Startups
+Tools for Enterprises
+Tools for Freelancers
+Tools for Teams
+Tools for Students
+Tools for Remote Work
+Compare
+Slack vs Teams
+Claude Code vs Cursor
+Figma vs Adobe XD
+Ahrefs vs Semrush
+Airtable vs Notion
+HubSpot vs Salesforce
+All comparisons →
+Pricing
+What's new
+Deals & free trials
+Free Tools
+Freemium Tools
+Paid Software
+Discover
+Featured in Techpresso
+Buyer's Guides
+Funding Radar
+Media Coverage
+Blog
+Research
+Statistics
+Write a Review
+Submit Your Tool
+MCP for AI Agents
+Browse all tools →
+Toolradar
+The software research platform. Compare software with prices, limits and facts checked against each company's own pages.
+Browse
+All Tools
+Categories
+AI tools directory
+Tools A to Z
+Compare
+Alternatives
+What's new
+Deals & free trials
+In the News
+Stack Cost Calculator
+Logo Library
+MCP Server
+API Docs
+For Companies
+Growth Services
+List Your Product
+Advertise
+Claim Your Profile
+Company
+About Us
+How We Rate
+Toolradar Score
+Report an inaccuracy
+Editorial Policy
+How We Make Money
+Work with us
+Privacy Policy
+Terms of Service
+©
+2026
+Toolradar. All rights reserved.
+Privacy
+Terms

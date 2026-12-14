@@ -1,0 +1,237 @@
+URL: https://arxiv.org/abs/2511.02230
+Scaricata: 2026-12-14 01:37 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+[2511.02230] Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Search arXiv
+Press Enter to search ·
+Advanced search
+Computer Science > Operating Systems
+arXiv:2511.02230
+(cs)
+[Submitted on 4 Nov 2025 (
+v1
+), last revised 8 Sep 2026 (this version, v7)]
+Title:
+Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live
+Authors:
+Hanchen Li
+,
+Runyuan He
+,
+Qiuyang Mang
+,
+Qizheng Zhang
+,
+Huanzhi Mao
+,
+Xiaokun Chen
+,
+Hangrui Zhou
+,
+Huanchen Zhang
+,
+Alvin Cheung
+,
+Joseph Gonzalez
+,
+Ion Stoica
+View a PDF of the paper titled Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live, by Hanchen Li and 10 other authors
+View PDF
+HTML (experimental)
+Abstract:
+KV cache management is essential for efficient LLM inference. To maximize utilization, existing inference engines evict finished requests' KV cache if new requests are waiting. This policy breaks for agentic workloads, which interleave LLM calls with tools, introducing pauses that prevent effective KV reuse across turns. Since many tool calls have much shorter durations than human response multi-turn chatbot, it would be promising to retain the KV cache in during these tools. However, many challenges remain. First, we need to consider both the potential cost of recomputation or reloading (if offloading enabled) as well as the increasing queueing delays after eviction from GPU. Second, due to the internal variance of tool call durations, the method needs to remain robust under limited predictability of tool call durations.
+We present Continnum, a serving system to optimize job completion time for multi-turn agent workloads by introducing time-to-live mechanism for KV cache retention. For requests that generate tool calls, Continnum selectively pins the KV cache in GPU memory with a time-to-live value determined by the reload cost and potential queueing delay induced by eviction. When the TTL expires, the KV cache can be automatically evicted to free up GPU memory, providing robust performance under edge cases. When combined with program-level first-come-first-serve, Continnum preserves multi-turn continuity, and reduces delay for agentic workflows. Evaluations on real-world agents (SWE-Bench, BFCL, OpenHand) with Llama-3.1 8B/70B, Gemma-3 12B, and GLM-4.5 355B shows that Continnum improves the average job completion times by over 8x while improving throughput.
+Subjects:
+Operating Systems (cs.OS)
+; Artificial Intelligence (cs.AI); Networking and Internet Architecture (cs.NI)
+Cite as:
+arXiv:2511.02230
+[cs.OS]
+(or
+arXiv:2511.02230v7
+[cs.OS]
+for this version)
+https://doi.org/10.48550/arXiv.2511.02230
+Focus to learn more
+arXiv-issued DOI via DataCite
+Submission history
+From: Hanchen Li [
+view email
+]
+[v1]
+Tue, 4 Nov 2025 03:43:05 UTC (437 KB)
+[v2]
+Sat, 20 Dec 2025 01:17:03 UTC (327 KB)
+[v3]
+Fri, 30 Jan 2026 04:28:47 UTC (310 KB)
+[v4]
+Mon, 4 May 2026 23:49:24 UTC (348 KB)
+[v5]
+Mon, 11 May 2026 02:12:30 UTC (353 KB)
+[v6]
+Mon, 25 May 2026 23:34:23 UTC (348 KB)
+[v7]
+Tue, 8 Sep 2026 19:42:41 UTC (415 KB)
+Full-text links:
+Access Paper:
+View a PDF of the paper titled Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live, by Hanchen Li and 10 other authors
+View PDF
+HTML (experimental)
+TeX Source
+view license
+Current browse context:
+cs.OS
+< prev
+|
+next >
+new
+|
+recent
+|
+2025-11
+Change to browse by:
+cs
+cs.AI
+cs.NI
+References & Citations
+NASA ADS
+Google Scholar
+Semantic Scholar
+export BibTeX citation
+Loading...
+BibTeX formatted citation
+×
+loading...
+Data provided by:
+Bookmark
+Bibliographic Tools
+Bibliographic and Citation Tools
+Bibliographic Explorer Toggle
+Bibliographic Explorer
+(
+What is the Explorer?
+)
+Connected Papers Toggle
+Connected Papers
+(
+What is Connected Papers?
+)
+Litmaps Toggle
+Litmaps
+(
+What is Litmaps?
+)
+scite.ai Toggle
+scite Smart Citations
+(
+What are Smart Citations?
+)
+Code, Data, Media
+Code, Data and Media Associated with this Article
+alphaXiv Toggle
+alphaXiv
+(
+What is alphaXiv?
+)
+Links to Code Toggle
+CatalyzeX Code Finder for Papers
+(
+What is CatalyzeX?
+)
+DagsHub Toggle
+DagsHub
+(
+What is DagsHub?
+)
+GotitPub Toggle
+Gotit.pub
+(
+What is GotitPub?
+)
+Huggingface Toggle
+Hugging Face
+(
+What is Huggingface?
+)
+ScienceCast Toggle
+ScienceCast
+(
+What is ScienceCast?
+)
+Demos
+Demos
+Replicate Toggle
+Replicate
+(
+What is Replicate?
+)
+Spaces Toggle
+Hugging Face Spaces
+(
+What is Spaces?
+)
+Spaces Toggle
+TXYZ.AI
+(
+What is TXYZ.AI?
+)
+Related Papers
+Recommenders and Search Tools
+Link to Influence Flower
+Influence Flower
+(
+What are Influence Flowers?
+)
+Core recommender toggle
+CORE Recommender
+(
+What is CORE?
+)
+Author
+Venue
+Institution
+Topic
+About arXivLabs
+arXivLabs: experimental projects with community collaborators
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+Have an idea for a project that will add value for arXiv's community?
+Learn more about arXivLabs
+.
+Which authors of this paper are endorsers?
+|
+Disable MathJax
+(
+What is MathJax?
+)
+We gratefully acknowledge support from
+our
+major funders
+,
+member institutions
+,
+,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)
+Major funding support from

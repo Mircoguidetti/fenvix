@@ -1,0 +1,194 @@
+URL: https://kove.com/
+Scaricata: 2026-12-14 01:36 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Kove® Software-Defined Memory: Unlock Transformative Growth
+Kove
+Products
+Kove:SDM
+®
+Software
+Kove:SDM
+®
+Memory Tower
+Solutions
+About
+News & Ideas
+FAQ
+Get Started
+Client Log In
+Open Menu
+Achieve More
+®
+Kove
+®
+Software-Defined Memory (Kove:SDM
+®
+) enables enterprises and their
+leaders to do things they
+could not have done before – including finally maximizing the performance of their people and
+infrastructure.
+Our Software
+Unlock transformative growth with maximum performance.
+Kove:SDM® is a breakthrough technology that empowers individual servers to draw from a common memory
+pool
+– including amounts far larger than could be contained within a physical server so each job receives
+exactly the memory it needs.
+View Software
+01
+125x Faster Processing Than Swap
+Kove:SDM® can provide the flexibility of swap while achieving the performance of memory. Never use
+swap
+again.
+02
+25-50% Less Energy Consumption
+Kove:SDM® reduces your power, heat, and cooling needs - and your footprint - so you can better
+meet your organization’s environmental goals.
+03
+100x More Containers
+Scale out: A single cluster running OpenShift and Kove:SDM® can increase container density by
+100x.
+04
+Unlimited Flexibility
+Scale up: Turn a small cluster into a bigger one on demand, even beyond the physical memory. For
+instance, you can go from a 128 GiB server to 5 TiB. Want a 128 TiB? No problem with Kove:SDM®.
+Our Solutions
+Liberate your enterprise.
+Unleash the power, flexibility and ease of Kove:SDM® to enable your teams to achieve more by going
+beyond the traditional limitations of memory.
+View Solutions
+“We have been working with Kove for more than a decade and have seen how it meets our needs
+and how Kove:SDM® allows you to move arbitrarily large memory pools between systems to
+maximize its utilization.”
+William (Bill) E. Allcock
+Director of Operations, Argonne National
+Laboratory
+“Our partnership integrates advanced technologies and supercomputing to build powerful,
+feature-rich foundational systems with innovative capabilities for the AI platform of the future at
+SWIFT.”
+Kelly Switt
+Sr. Director,
+Global Head of Intelligent Edge Business Development, Red Hat
+“I could not be more impressed by the results of our testing. The results show the performance
+possibilities beyond the traditional limitations of hardware and compute made possible by Kove:SDM®.
+Together with Lenovo hardware, it will enable our customers to do things they could not have done
+before.”
+Vaughn Miller
+CTO, Global Energy Industry, Lenovo
+Case Study
+Learn how leading organizations are achieving more with Kove:SDM®.
+Situation
+SWIFT, the world’s leading provider of secure financial messaging services, connects more than
+11,000 banking and securities organizations and corporate customers in over 200 countries and territories.
+They process more than 42 million transactions worth over $5 trillion a day. Their mission: To ensure that
+each transaction is frictionless, secure, and instant.
+Key Challenge
+To create a platform that enables the next generation of transaction services, preserving the security and
+privacy of an on-premise solution with the capabilities of a state-of-the art, enterprise-wide,
+hybrid/cloud-based AI platform.
+SWIFT Development Partners
+Three advanced technology partners:
+Kove for high-performance, provisionable, scalable software-defined memory.
+Red Hat for enterprise containers and hybrid cloud infrastructure capabilities.
+C3 AI for AI expertise.
+Kove’s Role
+To unlock the full potential of AI/ML and enable SWIFT to do what it could not have done before by
+providing the limitless memory size and breakthrough performance they need when and where they need it.
+Solution
+A high-performing, agile, and scalable AI platform that can instantaneously analyze transactions using
+enormous datasets, all in memory and without any hardware limitations – a cost-effective solution
+that could only be achieved with Kove:SDM®.
+Outcome
+The SWIFT Federated AI Platform will transform the way machine learning is done, enabling SWIFT community
+members to boost operational efficiencies; launch new AI-native services for additional revenue
+opportunities; and heighten security and regulatory compliance, all while lowering transaction costs. With
+its maiden use case in anomaly detection and future applications that enhance IT operations and the
+customer experience, the new SWIFT Federated AI Platform offers their member community performance that no
+one else can match.
+Outcome
+“A unique product from Kove that provides software-defined memory [means] that we're going to be
+able
+to train the models, and monitor the network, really, without any computer or hardware limitations.”
+Tom Zschach
+Chief Innovation Officer, SWIFT
+Our Partners
+Powered by premier partners.
+Join the technology leaders accomplishing transformative growth with Kove.
+Featured News
+Get the latest Kove news & insights.
+Kove in the News
+Virtualized Memory Could Be the Key to Better AI Performance
+Read the News at
+Fierce Network
+Kove Ideas
+SDM Unlocks Scalable KV Capabilities for Next-Generation AI Inference
+Read Article
+Kove Ideas
+Kove:SDM
+®
+at FMS 2025 — Breaking the Memory Wall for AI, HPC, and Data Centers
+Read Article
+Read All News
+Get in Touch
+Find out how Kove:SDM
+®
+can help you achieve your potential.
+We can’t wait to talk to you about how Kove:SDM® can help your teams – and your organization – reach their full potential.
+First name
+Last name
+Work email
+Company name
+Job title
+Work phone number
+Does your company use InfiniBand?
+Yes
+No, but open to using for virtualized memory
+No, not open to InfiniBand
+Don't know
+I agree to the
+Terms of Use
+.
+I acknowledge that all information is subject to Kove’s
+Privacy Policy
+.
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+Submit
+All trademarks are the property of their respective owners.
+Achieve
+More
+®
+Legal
+Privacy Policy
+Cookie Policy
+Terms of Use
+Contact Us
+Sitemap
+Copyright © 2004-2026 Kove. All rights reserved.
+Get In Touch
+Let's talk.
+First name
+Last name
+Work email
+Company name
+Job title
+Work phone number
+Does your company use InfiniBand?
+Yes
+No, but open to using for virtualized memory
+No, not open to InfiniBand
+Don't know
+By submitting your information, you agree to our
+Privacy Policy
+and
+Terms of Use
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+Submit
+01 / 06

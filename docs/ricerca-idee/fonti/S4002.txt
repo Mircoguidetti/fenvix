@@ -1,0 +1,171 @@
+URL: https://kove.com/products/kovesdm-software/
+Scaricata: 2026-12-14 01:37 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Enable Shared Memory Pools in Cloud, Edge and On-Premise | Kove®
+Kove
+Products
+Kove:SDM
+®
+Software
+Kove:SDM
+®
+Memory Tower
+Solutions
+About
+News & Ideas
+FAQ
+Get Started
+Client Log In
+Open Menu
+Kove:SDM® Software
+Home
+Products
+Kove:SDM® Software
+Liberate your potential
+Kove:SDM® liberates enterprises, giving them smarter artificial intelligence and machine learning, faster rendering and number crunching, more powerful analytics, and the ability to put data center performance where it was never thought possible.
+KOVE:SDM® Benefits
+Imagine what you can do with unlimited memory.
+Deploy Kove:SDM® in cloud, edge and on-premise environments to enhance AI/ML, high-performance
+computing, animation, and other high-demand applications.
+Improve Overall Performance
+Kove:SDM® statistically provides local memory performance to CPUs even when memory resides across
+the datacenter. This enables high CPU utilization rates and even CPU saturation, when using remote
+memory. As a result of the unlimited dynamic memory sizing, any size computation can run completely in
+memory.
+Maximize Hardware Utilization
+Get the most out of your existing hardware. While memory and CPU costs are typically 65-85% of IT
+investment, most servers only achieve 20-40% utilization. But Kove:SDM®’s provisionable
+memory unlocks CPU potential, so your technology infrastructure – and software engineers – can reach
+their full potential.
+Increase Return on Data Scientists
+Enable data scientists to spend more time analyzing data rather than subdividing datasets to fit
+hardware constraints. With Kove:SDM®, data scientists can run whatever size datasets they want,
+sizing memory to data on-the-fly. As a result, data scientists iterate faster, improving
+time-to-solution.
+Achieve Sustainability Goals
+With increased utilization of each server, you require fewer servers, which reduces your energy needs.
+Imagine less cooling, a smaller footprint, and more processing power for your teams.
+Reduce Your TCO
+Decouple memory from individual servers to achieve superior results while needing fewer servers,
+reducing all associated operating costs, including power and personnel. Most customers achieve
+an ROI in the 50-80% range for their Kove:SDM® investment – and it can be as high as 200%.
+System Requirements
+Off-the-shelf hardware.
+Off-the-charts results.
+01
+Memory Pool
+Working with any servers with at least one PCIe slot, you just need an RDMA compatible technology
+supporting byte-level DMA access.
+02
+Management Console
+Command and control runs on popular virtualization platforms including Red Hat and VMware.
+03
+Host Systems
+Any server with at least one open PCIe slot.
+04
+Connectivity
+Kove:SDM® is completely transparent to programs. The control plane runs over Ethernet and the
+data
+plane over InfiniBand.
+System Integration
+Easy to install.
+Add memory targets to the memory pool in minutes. Kove:SDM® is integrated with all things Red Hat:
+virtualization, containers, bare metal, storage – anything you need. Kove:SDM® works with data
+centers, on the edge and more.
+01
+Install Kove:SDM® Software
+No code changes required.
+02
+Add Memory Targets
+You can do it in minutes.
+03
+Connect using InfiniBand
+Just plug it in.
+04
+Provision memory for applications
+You can do it or just let the system do it.
+Kove:SDM® Applications
+Empowering to use.
+Kove:SDM® right-sizes memory, enabling better models, faster time to solution, and substantial energy
+reductions. Kove Elastic Memory® allows servers to access memory that exists in a common memory pool,
+meaning you can meet the needs of any job with zero memory constraints.
+View Solutions
+AI/ML
+See how much faster you can iterate and train your AI/ML models, with any size model, any size dataset.
+Learn More
+Edge
+Great computing power with great power savings of 20% to 50%.
+Learn More
+In-Memory Databases
+Expand your computational abilities, no longer constrained by limitations on your dataset size.
+Learn More
+Containers
+Create containers with any size memory, improving density and utilization.
+Learn More
+High-Performance Computing
+Create any-sized memory server, going beyond the physical restrictions of your server.
+Learn More
+Enterprise & Cloud Providers
+Grow capacity to meet any size demand, while moving data closer to your CPUs and GPUs.
+Learn More
+Pricing Models
+Two ways to liberate your teams.
+We offer both licensing and subscription models with options to fit all budgets and needs. Contact us to determine what model and structure is right for your enterprise.
+First name
+Last name
+Work email
+Company name
+Job title
+Work phone number
+Does your company use InfiniBand?
+Yes
+No, but open to using for virtualized memory
+No, not open to InfiniBand
+Don't know
+I agree to the
+Terms of Use
+.
+I acknowledge that all information is subject to Kove’s
+Privacy Policy
+.
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+Submit
+Achieve
+More
+®
+Legal
+Privacy Policy
+Cookie Policy
+Terms of Use
+Contact Us
+Sitemap
+Copyright © 2004-2026 Kove. All rights reserved.
+Get In Touch
+Let's talk.
+First name
+Last name
+Work email
+Company name
+Job title
+Work phone number
+Does your company use InfiniBand?
+Yes
+No, but open to using for virtualized memory
+No, not open to InfiniBand
+Don't know
+By submitting your information, you agree to our
+Privacy Policy
+and
+Terms of Use
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+Submit
+01 / 06

@@ -1,0 +1,10 @@
+URL: https://venturebeat.com/ai/espresso-ai-emerges-from-stealth-with-11m-to-tackle-the-cloud-cost-crisis
+Scaricata: 2026-12-14 01:35 UTC
+HTTP: 429 text/html; charset=utf-8 
+---
+Vercel Security Checkpoint
+We're verifying your browser
+Website owner? Click here to fix
+Vercel Security Checkpoint
+|
+iad1::1797212117-SRE5iX3xSYuPEGnfig9Gm6e7h7qflMqt-e39a3386989f

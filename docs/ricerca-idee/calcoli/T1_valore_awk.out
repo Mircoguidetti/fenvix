@@ -1,0 +1,29 @@
+== A (awk) ==
+  8000 token -> 1.0 GB
+  32000 token -> 4.0 GB
+  128000 token -> 16.0 GB
+  p=3.00 s=0.10: 2628 $/anno, a noi 657
+  p=3.00 s=0.25: 6570 $/anno, a noi 1642
+  p=3.00 s=0.50: 13140 $/anno, a noi 3285
+  p=3.38 s=0.10: 2961 $/anno, a noi 740
+  p=3.38 s=0.25: 7402 $/anno, a noi 1851
+  p=3.38 s=0.50: 14804 $/anno, a noi 3701
+  p=3.90 s=0.10: 3416 $/anno, a noi 854
+  p=3.90 s=0.25: 8541 $/anno, a noi 2135
+  p=3.90 s=0.50: 17082 $/anno, a noi 4270
+== B (awk) ==
+  u=0.05 p=3.00: servono 1 GPU, valore 236520 $/anno, a noi 59130
+  u=0.05 p=3.90: servono 1 GPU, valore 307476 $/anno, a noi 76869
+  u=0.20 p=3.00: servono 4 GPU, valore 157680 $/anno, a noi 39420
+  u=0.20 p=3.90: servono 4 GPU, valore 204984 $/anno, a noi 51246
+  u=0.50 p=3.00: servono 9 GPU, valore 26280 $/anno, a noi 6570
+  u=0.50 p=3.90: servono 9 GPU, valore 34164 $/anno, a noi 8541
+== C (awk) ==
+  2000 GB, tolto 0.10: 200 GB, 50000 EUR/anno, a noi 12500
+  2000 GB, tolto 0.25: 500 GB, 125000 EUR/anno, a noi 31250
+  2000 GB, tolto 0.30: 600 GB, 150000 EUR/anno, a noi 37500
+  5000 GB, tolto 0.10: 500 GB, 125000 EUR/anno, a noi 31250
+  5000 GB, tolto 0.25: 1250 GB, 312500 EUR/anno, a noi 78125
+  5000 GB, tolto 0.30: 1500 GB, 375000 EUR/anno, a noi 93750
+  licenza 1500 GB: 1000 $/GB, supporto 220 $/GB/anno
+  licenza 1600 GB: 938 $/GB, supporto 206 $/GB/anno

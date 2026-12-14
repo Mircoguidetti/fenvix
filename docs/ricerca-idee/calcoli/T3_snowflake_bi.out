@@ -1,0 +1,59 @@
+METODO A (dall'alto), $/anno per cliente
+   spesa    BI  instr  risp  risparmio  a noi 25%
+   50000  0.30   0.54  0.80       6480       1620
+   50000  0.30   0.54  0.95       7695       1924
+   50000  0.30   0.85  0.80      10200       2550
+   50000  0.30   0.85  0.95      12112       3028
+   50000  0.50   0.54  0.80      10800       2700
+   50000  0.50   0.54  0.95      12825       3206
+   50000  0.50   0.85  0.80      17000       4250
+   50000  0.50   0.85  0.95      20188       5047
+  100000  0.30   0.54  0.80      12960       3240
+  100000  0.30   0.54  0.95      15390       3848
+  100000  0.30   0.85  0.80      20400       5100
+  100000  0.30   0.85  0.95      24225       6056
+  100000  0.50   0.54  0.80      21600       5400
+  100000  0.50   0.54  0.95      25650       6412
+  100000  0.50   0.85  0.80      34000       8500
+  100000  0.50   0.85  0.95      40375      10094
+  300000  0.30   0.54  0.80      38880       9720
+  300000  0.30   0.54  0.95      46170      11542
+  300000  0.30   0.85  0.80      61200      15300
+  300000  0.30   0.85  0.95      72675      18169
+  300000  0.50   0.54  0.80      64800      16200
+  300000  0.50   0.54  0.95      76950      19238
+  300000  0.50   0.85  0.80     102000      25500
+  300000  0.50   0.85  0.95     121125      30281
+  spesa 50000: a noi da 1620 a 5047 $/anno
+  spesa 100000: a noi da 3240 a 10094 $/anno
+  spesa 300000: a noi da 9720 a 30281 $/anno
+
+METODO B (dal basso), $/anno per cliente
+ wh  ore  $/cr Snowflake/anno  risparmio  a noi 25%
+  1  176   2.0           4224          0          0
+  1  176   3.0           6336          0          0
+  1  720   2.0          17280      10800       2700
+  1  720   3.0          25920      19440       4860
+  2  176   2.0           8448       1968        492
+  2  176   3.0          12672       6192       1548
+  2  720   2.0          34560      28080       7020
+  2  720   3.0          51840      45360      11340
+  4  176   2.0          16896      10416       2604
+  4  176   3.0          25344      18864       4716
+  4  720   2.0          69120      62640      15660
+  4  720   3.0         103680      97200      24300
+  a noi da 0 a 24300 $/anno
+
+CONFRONTO a noi per cliente: A (spesa 100k) 3240-10094 $; B 0-24300 $
+
+MERCATO TEORICO (tetto, tutti i clienti Snowflake del mondo)
+  BI 0.30 instr 0.54 risp 0.80: risparmio 0.81 mld $, a chi lo fa al 25% 0.20 mld $
+  BI 0.30 instr 0.54 risp 0.95: risparmio 0.96 mld $, a chi lo fa al 25% 0.24 mld $
+  BI 0.30 instr 0.85 risp 0.80: risparmio 1.27 mld $, a chi lo fa al 25% 0.32 mld $
+  BI 0.30 instr 0.85 risp 0.95: risparmio 1.51 mld $, a chi lo fa al 25% 0.38 mld $
+  BI 0.50 instr 0.54 risp 0.80: risparmio 1.35 mld $, a chi lo fa al 25% 0.34 mld $
+  BI 0.50 instr 0.54 risp 0.95: risparmio 1.60 mld $, a chi lo fa al 25% 0.40 mld $
+  BI 0.50 instr 0.85 risp 0.80: risparmio 2.12 mld $, a chi lo fa al 25% 0.53 mld $
+  BI 0.50 instr 0.85 risp 0.95: risparmio 2.52 mld $, a chi lo fa al 25% 0.63 mld $
+  clienti x spesa 50000: risparmio 98-305 M$, al 25% 25-76 M$
+  clienti x spesa 100000: risparmio 196-611 M$, al 25% 49-153 M$

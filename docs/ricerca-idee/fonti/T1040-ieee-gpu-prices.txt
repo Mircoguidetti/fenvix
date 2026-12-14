@@ -1,0 +1,281 @@
+URL: https://spectrum.ieee.org/gpu-prices
+Scaricata: 2026-12-14 01:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Silicon Data Launches First GPU Price Index - IEEE Spectrum
+IEEE.org
+IEEE Xplore
+IEEE Standards
+IEEE Job Site
+More Sites
+Sign In
+Join IEEE
+Price Index Could Clarify Opaque GPU Costs for AI
+Share
+FOR THE TECHNOLOGY INSIDER
+Search:
+Explore by topic
+Aerospace
+AI
+Biomedical
+Climate Tech
+Computing
+Consumer Electronics
+Energy
+History of Technology
+Robotics
+Semiconductors
+Telecommunications
+Transportation
+IEEE Spectrum
+FOR THE TECHNOLOGY INSIDER
+Topics
+Aerospace
+AI
+Biomedical
+Climate Tech
+Computing
+Consumer Electronics
+Energy
+History of Technology
+Robotics
+Semiconductors
+Telecommunications
+Transportation
+Sections
+Features
+News
+Opinion
+Careers
+DIY
+Engineering Resources
+More
+Newsletters
+Special Reports
+Collections
+Explainers
+Top Programming Languages
+Robots Guide ↗
+IEEE Job Site ↗
+For IEEE Members
+Current Issue
+Magazine Archive
+The Institute
+The Institute Archive
+For IEEE Members
+Current Issue
+Magazine Archive
+The Institute
+The Institute Archive
+IEEE Spectrum
+About Us
+Contact Us
+Reprints & Permissions ↗
+Advertising ↗
+Follow IEEE Spectrum
+Support IEEE Spectrum
+IEEE Spectrum
+is the flagship publication of the IEEE — the world’s largest professional organization devoted to engineering and applied sciences. Our articles, videos, and infographics inform our readers about developments in technology, engineering, and science.
+Subscribe
+About IEEE
+Contact & Support
+Accessibility
+Nondiscrimination Policy
+Terms
+IEEE Privacy Policy
+Cookie Preferences
+Ad Privacy Options
+© Copyright 2026 IEEE — All rights reserved. A public charity, IEEE is the world's largest technical professional organization dedicated to advancing technology for the benefit of humanity.
+Enjoy more free content and benefits by creating an account
+Saving articles to read later requires an IEEE Spectrum account
+The Institute content is only available for members
+Downloading full PDF issues is exclusive for IEEE Members
+Downloading this e-book is exclusive for IEEE Members
+Access to
+Spectrum
+'s Digital Edition is exclusive for IEEE Members
+Following topics is a feature exclusive for IEEE Members
+Adding your response to an article requires an IEEE Spectrum account
+Create an account to access more content and features on
+IEEE Spectrum
+, including the ability to save articles to read later, download Spectrum Collections, and participate in
+conversations with readers and editors. For more exclusive content and features, consider
+Joining IEEE
+.
+Join the world’s largest professional organization devoted to engineering and applied sciences and get access to
+all of Spectrum’s articles, archives, PDF downloads, and other benefits.
+Learn more about IEEE →
+Join the world’s largest professional organization devoted to engineering and applied sciences and get access to
+this e-book plus all of
+IEEE Spectrum’s
+articles, archives, PDF downloads, and other benefits.
+Learn more about IEEE →
+CREATE AN ACCOUNT
+SIGN IN
+JOIN IEEE
+SIGN IN
+Close
+Access Thousands of Articles — Completely Free
+Create an account and get exclusive content and features:
+Save articles, download collections,
+and
+post comments
+— all free! For full access and benefits,
+subscribe
+to
+Spectrum
+.
+CREATE AN ACCOUNT
+SIGN IN
+AI
+Magazine
+Computing
+Semiconductors
+News
+July 2025
+Price Index Could Clarify Opaque GPU Costs for AI
+Silicon Data’s new index shines a light on a big problem holding AI back
+Samuel K. Moore
+28 May 2025
+5 min read
+Samuel K. Moore is IEEE Spectrum’s semiconductor editor.
+Average hourly rental prices for an Nvidia H100 GPU were US $2.37 on 27 May 2025.
+Silicon Data
+Ask what—if anything—is holding back the AI industry, and the answer you get depends a lot on who you’re talking to. I asked one of
+Bloomberg’s
+former chief data wranglers
+Carmen Li
+, and her answer was “price transparency.”
+According to Li, the inability of most of the smaller AI companies to predict how much they will need to spend for the privilege of renting time on a GPU to train their models makes their businesses unpredictable and has made financing AI companies unnecessarily expensive. She founded the startup
+Silicon Data
+to create a solution: the first worldwide rental price index for a GPU.
+That rental price index, called the
+SDH100RT
+, launched today. Every day, it will crunch 3.5 million data points from more than 30 sources around the world to deliver an average spot rental price for using an
+Nvidia H100
+GPU for an hour. (“Spot price” is what a commodity to be delivered immediately sells for right now.)
+“I really believe compute will be the biggest resource for humanity in the next few years,” says Li. “If my thesis is right, then it will need more sophisticated risk management.”
+According to Li, such an index will lead to cheaper AI tools and more opportunities for a wider set of players to get involved in the AI industry. How do you get from an index to all that? Silicon Data’s origin story helps explain it.
+US $1.04
+Rental price advantage for Nvidia H100 GPUs on the East Coast of the United States versus those on the West Coast.
+Until early last year, Li was in charge of global data integration at
+Bloomberg
+. In that position she met with several small companies that were trying to deliver AI-fueled data products, and many of them were struggling with the same problem. They could only offer their product at a fixed rate, but the cost of the GPU time they needed was unpredictable. Therefore, so were their profit margins.
+With typical commodities like energy, companies can plan for these swings by knowing historical trends and hedging with financial products like futures contracts. But that didn’t exist for AI’s main commodity: time on a GPU. So Li set out to create the foundation for those products, and the result is the SDH100RT price index.
+She chose to index the
+Nvidia
+H100, because it’s the most widely deployed GPU, and it’s used to train new
+AI models
+. However, a price index for Nvidia A100s, which tackle a lot of inference tasks, is in the works as well. And she’s developed a method that will determine when it makes sense to index prices for other
+AI chips
+, such as those from
+AMD
+and
+Nvidia’s Blackwell
+series.
+Carmen Li founded Silicon Data after a stint at
+Bloomberg
+.
+Silicon Data
+Armed with the data, startups and others building new AI products will be able to understand their potential costs better, so they can set their services at a profitable price. And those building new AI infrastructure will be able to set a benchmark for their own revenue. But just as important, in Li’s opinion, is that new sources of capital can get involved in the AI space.
+Banks, for example, are a relatively inexpensive supplier of capital, notes Li. But because they have strict risk controls and there hasn’t been enough GPU price data, they haven’t been in a position to fund AI projects. Li hopes that the SDH100RT will let banks lend to a wider set of players in the AI industry and allow them to come up with financial products that reduce the risk for those already in it.
+Insights and Oddities from the Data
+Although it launched today, Silicon Data has been tracking GPU rental prices for months. As you might expect, having a window into the price of AI training has unveiled some interesting insights. What follows are a few things Li has discovered. (She’s been publishing
+these analyses
+on the regular since last September.)
+East Coast rules! West Coast drools:
+H100 rental pricing is very stable in the
+United States
+, but there’s a
+persistent East Coast advantage
+. In March you could get an hour of work from an H100 on the East Coast for US $5.76. But that same hour would cost you $6.80 on the West Coast.
+Hyperscaler chips help:
+Amazon
+Web Services’ foray into
+designing its own chips
+and
+servers
+has
+lowered prices
+for the cloud giant’s customers. According to Silicon Data, at about $4.80 per hour, the average unit price per GPU for AWS’s Trainium2 is less than half the price for using an Nvidia H100. Its first-generation chips Inferentia and Trainium both come in at less than $1.50 per hour, which is less than half the price of today’s inference workhorse, the Nvidia A100. However, H100s are thought to be the only option for cutting-edge model training, so their performance might justify the extra scratch.
+DeepSeek’s modest effect:
+January’s DeepSeek shock
+did little
+to the spot rental price. You may recall that the performance and
+reported low-cost training
+of Hangzhou-based DeepSeek’s LLMs took many by surprise and sent AI-related stocks into a patch of pearl clutching. “When DeepSeek came out, the [stock] market went nuts,” says Li. “But the spot price didn’t change much.” On DeepSeek’s debut, the H100 price went up mildly to $2.50 per hour, but that was still in the $2.40 per hour to $2.60 per hour range from the months before. It then slid to $2.30 per hour for much of February before it started climbing again.
+Intel
+is more posh than
+AMD
+:
+GPUs
+are always under the control of CPUs, usually in a 4:1 ratio. And the market for that CPU spot is contested between Intel and AMD. (Nvidia also makes its own CPU, called
+Grace
+.) But it seems customers are willing to pay a bit of a premium for Intel-powered systems. For Nvidia A100 systems, those with Intel CPUs fetched about a 40 percent higher price than those with AMD
+processors
+. For the H100, the effect depended on the interconnect technology involved. If a computer used SXM or PCIe as its links, Intel fetched a higher price. But for those using Nvidia’s NVLink interconnect scheme, AMD got the premium.
+The Commoditization of AI
+Can you really boil the price of AI down to a single number? After all, there are so many factors involved in a computer’s performance and its utility to a particular customer. For example, a customer might be training with data that cannot, for legal reasons, cross international borders. So why should they care about the price in another country? And, as anyone who has examined machine learning’s leading benchmark results,
+MLPerf,
+can see, the performance of the same Nvidia GPU can vary widely depending on the system it’s in and the software it’s running.
+According to Li, the commodity view can work. Silicon Data’s index normalizes all these differences and gives different weights to things like how much a data center participates in the rental market, its location, its data sources, and many, many other things.
+Perhaps the biggest endorsement of the idea of AI as a commodity is from
+Nvidia CEO Jensen Huang
+himself. At the company’s big developer event,
+GTC
+, he pushed for thinking of
+data centers
+as “AI factories” whose output would be measured in how many tokens, the smallest unit of information an LLM uses, they can produce per second.
+This article appears in the July 2025 print issue as “How Much Does Renting a GPU for AI Actually Cost?”
+From Your Site Articles
+Nvidia’s CTO on the Future of High-Performance Computing ›
+Newest Google and Nvidia Chips Speed AI Training ›
+Experts Weigh in on $500B Stargate Project for AI ›
+Related Articles Around the Web
+GPUs: Graphics Cards & External GPUs - Best Buy ›
+gpus
+nvidia
+prices
+finance
+{"imageShortcodeIds":[]}
+Samuel K. Moore
+Samuel K. Moore
+is the senior editor at
+IEEE Spectrum
+in charge of semiconductors coverage. An IEEE member, he has a bachelor's degree in biomedical engineering from Brown University and a master's degree in journalism from New York University.
+The Conversation (0)
+Computing
+AI
+News
+Forensic Analysis Reveals Chip Origins of Open-Weight AI Models
+13h
+3 min read
+AI
+Robotics
+Sponsored Article
+28 Zero-Day Findings in Under Two Days. Is Robotics Security Keeping Pace?
+16 Nov 2026
+4 min read
+AI
+Opinion
+Humans Have Rights. Machines Do Not
+11 Dec 2026
+4 min read
+Related Stories
+Computing
+Magazine
+July 2026
+Semiconductors
+News
+Bolt Challenges Nvidia With a Focus on Cutting-Edge Graphics
+AI
+Magazine
+May 2026
+Article
+Computing
+Semiconductors
+GPU Renters Are Playing a Silicon Lottery
+Consumer Electronics
+News
+Computing
+Framework’s New Upgradable GPU for Laptops

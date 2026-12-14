@@ -1,0 +1,734 @@
+URL: https://docs.snowflake.com/en/release-notes/2026/other/2026-02-06-tables-iceberg-query-using-external-query-engine-snowflake-horizon-ga
+Scaricata: 2026-12-14 01:36 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Feb 06, 2026: External query engine support for Apache Iceberg™ tables with Snowflake Horizon Catalog (*General availability*) | Snowflake Documentation
+DOCUMENTATION
+/
+EN
+Language
+English
+Français
+Deutsch
+日本語
+한국어
+Português
+Get started
+Guides
+Developer
+Reference
+Release notes
+Tutorials
+Status
+For AI agents: documentation index at /llms.txt — fetch to discover all Snowflake documentation pages. Markdown version of this page: /en/release-notes/2026/other/2026-02-06-tables-iceberg-query-using-external-query-engine-snowflake-horizon-ga.md
+Overview
+Release notes
+All release notes
+Snowflake server release notes and feature updates
+Upcoming (or in progress) server release notes
+Preview - 10.44
+Recent server release notes
+Dec 01-04, 2026 - 10.43
+Nov 16-18, 2026 - 10.42 (no announcements)
+Nov 08-12, 2026 - 10.41
+Recent feature updates
+Dec 14, 2026 - Significant improvements to the data quality dashboard public preview
+Dec 14, 2026 - Embedding Streamlit in Snowflake apps over private connectivity (General availability)
+Dec 11, 2026 - Hybrid tables in China (General availability)
+Dec 11, 2026 - Caller's-rights semantic views (Preview)
+Dec 11, 2026 - Composable semantic views (Preview)
+Dec 10, 2026 - AI_EXTRACT updates (General availability)
+Dec 10, 2026 - Inverse functions for UDFs and external functions (General availability)
+Dec 10, 2026 - Claude Haiku 5.5, Grok 4.7, Gemini 4 Carbon and Hydrogen, and GPT-6.1 models (General availability)
+Dec 10, 2026 - Snowflake Data Clean Rooms updates
+Dec 10, 2026 - Google Gemini 4 Neon model (General availability)
+Dec 10, 2026 - OpenAI GPT-6.2 Sol and Astra models (General availability)
+Dec 10, 2026 - Tag-based data protection policies (General availability)
+Dec 10, 2026 - Tokenization policies (General availability)
+Node.js Driver (v3.5.0)
+ODBC Driver (v4.5.0)
+Dec 9, 2026 - CoCo Desktop v2.1.6
+Dec 9, 2026 - Cortex Sense (Preview)
+Dec 09, 2026 - Stable egress IP addresses for Horizon Catalog connectors (Preview)
+Dec 9, 2026 - Join policies (General availability)
+Dec 9, 2026 - INTEGRATIONS view in ORGANIZATION_USAGE (Preview)
+Dec 9, 2026 - Snowflake App Runtime restrict users to apps only (Preview)
+Dec 9, 2026 - Horizontal scaling for Snowflake App Runtime serverless apps (Preview)
+.NET Driver (v6.6.0)
+Dec 8, 2026 - Cortex Agents for Slack (Preview)
+Dec 8, 2026 - Tools for Cortex AI Gateway (General availability)
+Dec 8, 2026 - HTTP rules for external access integrations (Preview)
+December 8, 2026 - Long-running agent tool calls in the Snowflake-managed MCP server are automatically backgrounded
+Dec 8, 2026 - ALTER APPLICATION PACKAGE ... DROP PATCH for Snowflake Native Apps (Preview)
+December 8, 2026 - New Snowpark Container Services GPU_R4K instance family (General availability)
+Dec 7, 2026 - Caller grants for shared database roles and SNOWFLAKE application roles
+Dec 7, 2026 - AI mode for sensitive data classification (General availability)
+Python Connector (v5.3.0)
+Snowflake ML Python (v2.12.0)
+Snowpipe Streaming SDK (v1.10.0)
+Dec 4, 2026 - Faster SCD Type 2 pipelines with Dynamic Tables
+Dec 4, 2026 - Hybrid table support for Google Cloud (General availability)
+Dec 4, 2026 - Optima Clustering automatic clustering key selection (General availability)
+Dec 4, 2026 - Snowflake Postgres read replicas follow authentication changes on the leader
+Dec 4, 2026 - Snowflake App Runtime in Snowflake Native Apps (Preview)
+Dec 03, 2026 - CREATE OR ALTER and DCM Projects DEFINE for AI functions (General availability)
+Dec 3, 2026 - Snowflake Data Clean Rooms updates
+Dec 03, 2026 - Moonshot AI Kimi K3.1 Pro model (Preview)
+Dec 3, 2026 - Semantic View Autopilot import of Looker explores from Horizon Catalog connectors (Preview)
+Dec 3, 2026 - Data Movement Policy Events scanner in the Trust Center (General availability)
+PHP PDO Driver (v4.4.0)
+Dec 2, 2026 - CoCo Desktop v2.1.2
+Dec 2, 2026 - Data registration billing for Parquet Direct tables
+Dec 1, 2026 - Migrate Tableau and Power BI dashboards from Horizon Catalog connectors on Azure (Preview)
+Dec 1, 2026 - Violation actions for data quality checks (Preview)
+Dec 01, 2026 - CREATE OR ALTER and DCM Projects DEFINE for API, external access, and storage integrations (Preview)
+Dec 1, 2026 - Z.ai GLM 5.4 model (Preview)
+Dec 1, 2026 - Semantic View Autopilot import from Horizon Catalog connectors on Azure (Preview)
+Dec 1, 2026 - Temporary role grants to users (General availability)
+JDBC Driver (v5.0.0)
+Snowpark Python (v1.59.0)
+Nov 30, 2026 - Orphan file deletion for Snowflake-managed Apache Iceberg™ tables (Preview)
+November 26, 2026 - Map charts in Workspaces (Preview)
+Nov 25, 2026 - Snowflake Native Apps support for FedRAMP on Azure for apps with containers (General availability)
+Nov 24, 2026 - CoCo Desktop v2.1.1
+Nov 24, 2026 - Migrate Tableau and Power BI dashboards from Horizon Catalog connectors (Preview)
+Nov 24, 2026 - Inline DCM (Preview)
+Nov 23, 2026 - CoCo Desktop v2.1.0
+Nov 23, 2026 - Support for multiple tag-based row access policies (Preview)
+Nov 20, 2026 - AI_COMPLETE adds support for Snowflake Decision (Preview)
+Nov 20, 2026 - AI_EXTRACT accuracy improvements (Preview)
+Nov 20, 2026 - AUTO refresh mode for dynamic tables resolves to ADAPTIVE
+Nov 20, 2026 - Simplify selective data replacement with DELETING WHERE in SQL and Dynamic Tables with custom incrementalization
+Nov 20, 2026 - Postgres access roles for token authentication (General availability)
+Nov 20, 2026 - Semantic View Autopilot import from Horizon Catalog connectors (Preview)
+Nov 20, 2026 - Failover group refreshes continue when a stream has an unsupported source object
+Nov 20, 2026 - Container runtime for Streamlit apps in Snowflake Native Apps (General availability)
+Nov 19, 2026 - AI Governance (Preview)
+Nov 19, 2026 - Code Bundles (General availability)
+Nov 19, 2026 - Error logging and CHECK constraint enforcement for COPY INTO and Snowpipe (General availability)
+Nov 19, 2026 - Snowflake Data Clean Rooms updates
+Nov 19, 2026 - Snowflake App Runtime serverless compute and Workspaces development (Preview)
+Nov 18, 2026 - AI_EXTRACT citations (Preview)
+Nov 18, 2026 - Cortex Agent SDK (General availability)
+Nov 18, 2026 - Prompt caching for Cortex AI Functions
+Nov 18, 2026 - Retrieve Cortex Search (General availability)
+Nov 18, 2026 - Writes to the AWS Glue Data Catalog with a native catalog integration (General availability)
+Nov 18, 2026 - Log mode for prompt injection guardrails
+Nov 18, 2026 - Spark Monitoring UI (General availability)
+Nov 18, 2026 - Schema detection and evolution for structured types (General availability)
+Nov 17, 2026 - Auto mode in Snowflake CoCo (Preview)
+Nov 17, 2026 - CoCo Desktop v2.0.0
+Nov 17, 2026 - Cross-Cloud Auto-Fulfillment for Native Apps that share Iceberg tables
+Nov 16, 2026 - AI_COMPLETE adds support for Twelve Labs Pegasus 1.5 (General availability)
+Nov 16, 2026 - Cortex AI Function Optimization for more efficient AI implementations (General availability)
+Nov 16, 2026 - Create, evaluate, and optimize Cortex AI Functions with Cortex AI Function Studio (General availability)
+Nov 16, 2026 - Iceberg table properties in SQL (General availability)
+Nov 16, 2026 - Openflow Snowflake Deployments in Azure government regions (General availability)
+Nov 16, 2026 - SHOW GRANTS TO ... INCLUDE HIERARCHY (General availability)
+Snowflake CLI (v3.34.0)
+Earlier server release notes and feature updates
+Earlier 2026 server release notes and feature updates
+Server release notes
+Feature updates
+Nov 13, 2026 - AI_TRANSCRIBE delivers improved transcription accuracy
+Nov 13, 2026 - Many-to-many relationships in semantic views (Preview)
+Nov 12, 2026 - DCM Projects PLAN privilege (Preview)
+Nov 12, 2026 - Snowflake Data Clean Rooms updates
+Nov 12, 2026 - Google Gemini 4 Carbon and Hydrogen models (Preview)
+Nov 12, 2026 - Convert Tableau workbooks to Streamlit in Snowflake apps with CoCo (Preview)
+Nov 11, 2026 - Openflow Snowflake Deployments in AWS government regions (General availability)
+Nov 11, 2026 - Override per-user quota limits for specific users (General availability)
+Nov 11, 2026 - Select per-user quota users by role (General availability)
+Nov 11, 2026 - Semantic view materializations (General availability)
+Nov 11, 2026 - Programmatic notifications for Trust Center findings (General availability)
+Nov 10, 2026 - INTEGRATIONS view in ACCOUNT_USAGE (Preview)
+Nov 10, 2026 - CoCo Desktop v1.25.4
+November 10, 2026 - Geospatial maps in Snowflake CoWork (Preview)
+Nov 10, 2026 - AI_EXTRACT and AI_PARSE_DOCUMENT now support page filtering with FL_FILTER_PAGES
+Nov 10, 2026 - Temporary role grants to users (Preview)
+Nov 09, 2026 - Skill recommendations and suggestions to create and share skills in CoCo
+Nov 06, 2026 - Anthropic Claude 5.5 and OpenAI GPT-6 models (General availability)
+Nov 5, 2026 - CoCo Desktop v1.25.0
+Nov 5, 2026 - Snowflake Data Clean Rooms updates
+Nov 05, 2026 - Organization users and user groups in Organization Command Center (Preview)
+Nov 4, 2026 - HTML reports (Preview)
+Nov 4, 2026 - Backups for Snowflake Storage for Apache Iceberg™ tables (General availability)
+November 4, 2026 - Background runs and additional supplementary tools for agents in the Snowflake-managed MCP server
+Nov 3, 2026 - On-demand table creation for catalog-linked databases (General availability)
+Nov 3, 2026 - CoCo Desktop v1.24.0
+Nov 03, 2026 - Snowflake CoCo for Microsoft Excel and Snowflake CoCo for Google Sheets (Preview)
+Nov 3, 2026 - Cortex AI Gateway inference, observability, and cost management (General availability)
+Nov 3, 2026 - Delta Direct: Structured type evolution (General availability)
+Nov 03, 2026 - Google Gemini 4 Argon model (General availability)
+Nov 3, 2026 - Access roles for Snowflake Postgres token authentication (Preview)
+Nov 3, 2026 - Streamlit in Snowflake container runtime in AWS government regions (General availability)
+Nov 02, 2026 - AI_EXTRACT updates
+Nov 2, 2026 - CoCo automations (General availability)
+Nov 02, 2026 - Open Data Sharing (General availability)
+Nov 2, 2026 - Request access workflow in the Internal Marketplace (General availability)
+Nov 2, 2026 - SECRET object tagging
+Nov 02, 2026 - Level of detail (LOD) expressions in semantic views (Preview)
+Nov 1, 2026 - Apache Iceberg™ tables: Read and write across Snowflake accounts with Snowflake Horizon Catalog, now without managing secrets (General availability)
+Oct 30, 2026 - Cortex Training (Preview)
+Oct 30, 2026 - CREATE OR ALTER SECRET, DCM Projects DEFINE SECRET, and environment variables (Preview)
+Oct 30, 2026 - Hybrid table support for Google Cloud (Preview)
+October 30, 2026 - Tri-Secret Secure for Snowflake storage for Apache Iceberg™ tables (General availability)
+October 30, 2026 - Deep Research in Snowflake CoWork can research the web
+Oct 30, 2026 - External OAuth for Snowflake Postgres (General availability)
+Oct 30, 2026 - UUID data type in hybrid tables (General availability)
+Oct 29, 2026 - CoCo Desktop v1.23.1
+Oct 29, 2026 - Snowflake Data Clean Rooms updates
+Oct 29, 2026 - Access externally managed Apache Iceberg™ tables through Snowflake Horizon Catalog (General availability)
+Oct 29, 2026 - Horizon Iceberg REST Catalog telemetry (General availability)
+Oct 28, 2026 - AI_PARSE_DOCUMENT introduces AGENTIC mode for intelligent document processing (Public Preview)
+October 28, 2026 - Cortex Agents Coding Agent thinking effort, system instructions, and stage mounts
+Oct 28, 2026 - Workspace sharing in Declarative Shares (General availability)
+Oct 28, 2026 - Time Travel for Apache Iceberg™ tables (Preview)
+Oct 28, 2026 - Snowflake Marketplace checkout improvements (General availability)
+Oct 28, 2026 - Installment payment schedules in Consumer Hub (General availability)
+Oct 28, 2026 - Check the quotas that apply to you with MY_BUDGET_SUMMARY (General availability)
+Oct 28, 2026 - Cortex AI usage in Native App usage history
+Oct 28, 2026 - OpenAI GPT-5.6 Luna, GPT-5.6 Terra, and GPT-6 Luna in AI Functions (Preview)
+Oct 28, 2026 - Openflow legacy runtime metrics deprecated
+Oct 28, 2026 - Request Access in Workspaces (General availability)
+Oct 28, 2026 - Streamlit in Snowflake container runtime in China (General availability)
+Oct 27, 2026 - Carry over comments, tags, and privileges with COPY = ( ... )
+Oct 27, 2026 - DCM Projects DEFINE TASK GRAPH (Preview)
+Oct 27, 2026 - Continuous and bulk file loading with CoCo (General availability)
+October 27, 2026 - Cortex Code skills for interactive analytics
+Oct 27, 2026 - OpenAI GPT-6.1 Terra (Preview)
+Oct 26, 2026 - CoCo Desktop v1.23.0
+Oct 26, 2026 - Custom error messages for feature policy rules
+Oct 26, 2026 - Cloning databases that contain hybrid tables (General availability)
+Oct 26, 2026 - Secondary indexes (General availability)
+Oct 26, 2026 - Autopilot for sensitive data classification (Public Preview)
+Oct 26, 2026 - Trust Center, Data Security scanner package (General availability)
+Oct 23, 2026 - CoCo Desktop v1.22.1
+Oct 23, 2026 - Responses API for the Cortex REST API (Preview)
+Oct 23, 2026 - Retrieve Cortex Search (Public Preview)
+October 23, 2026 - Coding agent MCP tool
+October 23, 2026 - Snowpark Container Services GEN_ARM_G1 and GEN_X64_G1 instances on Google Cloud (General availability)
+Oct 23, 2026 - Atomic deployments, centralized configuration, and advanced branching for task graphs (Preview)
+October 22, 2026 - Custom runtime images for ML Jobs (General availability)
+Oct 22, 2026 - Snowflake Data Clean Rooms updates
+Oct 22, 2026 - Ingress policies (Preview)
+Oct 22, 2026 - Pipeline Builder (Preview)
+Oct 22, 2026 - Quiesce a primary failover group (General availability)
+Oct 22, 2026 - Skill and plugin sharing in CoCo (General availability)
+October 21, 2026 - Declarative Feature Store (General availability)
+Oct 21, 2026 - Expanded insights for Snowflake Postgres
+Oct 20, 2026 - Cortex Fine-tuning: New model training no longer available in AWS US East 1
+Oct 20, 2026 - dbt Projects on Snowflake updates
+October 20, 2026 - Recompact Iceberg table data after target file size increases
+October 20, 2026 - Online Feature Store (General availability)
+Oct 20, 2026 - Sensitive Data Entitlement and Access reports (General availability)
+Oct 20, 2026 - Snowflake-provided tags (General availability)
+Oct 19, 2026 - Tools for Cortex AI Gateway (Preview)
+Oct 19, 2026 - Schema variables (General availability)
+Oct 16, 2026 - Cortex AI Gateway on Azure, Google Cloud, and AWS New Zealand
+Oct 16, 2026 - Grok 4.7 and GLM 5.3 models (Preview)
+October 16, 2026 - Apache Iceberg™ v3 table upgrades and expression defaults (General availability)
+Oct 16, 2026 - Openflow Endpoints (General availability)
+Oct 16, 2026 - Parquet Direct (Preview)
+Oct 15, 2026 - Snowflake Data Clean Rooms updates
+Oct 15, 2026 - Data mirroring for Snowflake Postgres (General availability)
+Oct 14, 2026 - Document generation in Snowflake CoWork (General availability)
+Oct 13, 2026 - CoCo Desktop v1.21.7
+Oct 13, 2026 - Cortex Agent SDK (Public Preview)
+Oct 13, 2026 - Gemini 4 Argon model in AI Functions (Preview)
+Oct 13, 2026 - Sensitive data classification error and retry updates
+Oct 12, 2026 - Horizon Context (Preview)
+Oct 12, 2026 - LISTING_ACCESS_HISTORY improvements (General availability)
+Oct 12, 2026 - Named workload identity management for users
+Oct 12, 2026 - Share Streamlit in Snowflake apps with individual users (General availability)
+Oct 9, 2026 - Agentic Marketplace Discovery (Public preview)
+Oct 9, 2026 - Snowsight interface for tags and data protection policies (General availability)
+Oct 8, 2026 - Snowflake Data Clean Rooms updates
+Oct 8, 2026 - Organization Trust Center Configuration in Command Center (Preview)
+Oct 8, 2026 - Stable egress IP addresses on Azure (General availability)
+Oct 7, 2026 - Snowflake Decision with AI_COMPLETE (Private Preview)
+Oct 07, 2026 - Claude Haiku 5.5 model in the Cortex REST API (Preview)
+Oct 7, 2026 - Zero-copy integration for Workday Data Cloud (General availability)
+Oct 06, 2026 - Kimi K3 model (Preview)
+Oct 6, 2026 - Data lineage for storage integrations, external tables, model monitors, and Cortex Search services
+Oct 5, 2026 - Change the type of an organization user
+Oct 05, 2026 - Enforce CoCo policy with MDM (Preview)
+October 5, 2026 - Cortex Agent code execution tool (General availability)
+Oct 05, 2026 - OpenAI GPT-6.1 Sol model (Preview)
+Oct 5, 2026 - WITH GRANT OPTION for role grants
+Oct 2, 2026 - Snowflake Native Apps: Observability for Cortex Agents
+Oct 1, 2026 - Snowflake Data Clean Rooms updates
+Oct 1, 2026 - Migration of gen 1 Openflow deployments and runtimes to gen 2 (General availability)
+Oct 1, 2026 - Remote app operations for Snowflake Native Apps (General availability)
+Sep 30, 2026 - DCM Projects ATTACH MASKING POLICY (Preview)
+Sep 30, 2026 - DCM Projects DEFINE SEMANTIC VIEW (General availability)
+Sep 30, 2026 - Dynamic tables continue incrementally refreshing after failover (General availability)
+Sep 30, 2026 - Optimized Refresh and RPO Assurance for failover groups (General availability)
+Sep 30, 2026 - Organization Features in Organization Command Center (General availability)
+Sep 30, 2026 - Organization Command Center 3rd party access configuration (General availability)
+Sep 30, 2026 - Semantic Studio (General availability)
+Sep 30, 2026 - Spark Monitoring UI (Preview)
+Sep 29, 2026 - Response caching for Cortex AI Functions
+Sep 28, 2026 - Anthropic Claude Sonnet 5.5 model (Preview)
+Sep 28, 2026 - CoCo Desktop v1.21.6
+Sep 28, 2026 - Inline Stored Procedures for hybrid tables (General availability)
+Sep 25, 2026 - OpenAI GPT-5.6 and GPT-6 Astra models (General availability)
+Sep 24, 2026 - Code Bundles (Preview)
+Sep 24, 2026 - DCM Projects capability updates
+Sep 24, 2026 - Snowflake Data Clean Rooms updates
+Sep 24, 2026 - CHECK constraints on hybrid tables (General availability)
+Sep 24, 2026 - Snowpipe Streaming: Event table monitoring
+Sep 24, 2026 - Snowpipe Streaming: Partitioned Apache Iceberg™ tables (General availability)
+Sep 24, 2026 - Programmatic notifications for Trust Center findings (Preview)
+Sep 24, 2026 - VALUES clause is supported with dynamic table incremental refresh (General availability)
+Sep 23, 2026 - Non-deterministic aggregate functions are supported with dynamic table incremental refresh (General availability)
+September 23, 2026 - Container runtime for Streamlit apps in Snowflake Native Apps (Preview)
+Sep 23, 2026 - Account posture reporting in the Trust Center (Preview)
+Sep 22, 2026 - Improved data freshness for selected ORGANIZATION_USAGE history views
+September 21, 2026 - Cortex AI Function Evaluation for measuring quality (Public Preview)
+September 21, 2026 - Cortex AI Function Optimization for more efficient AI implementations (Public Preview)
+Sep 21, 2026 - Cortex Agents Compact API (Preview)
+Sep 21, 2026 - Lineage preservation through temporary tables and views (General availability)
+Sep 18, 2026 - Database roles in backups
+Sep 18, 2026 - Directed joins: Set the scan order with FIRST or LAST (General availability)
+Sep 18, 2026 - Apache Iceberg™ tables: Partition evolution (General availability)
+Sep 17, 2026 - HTML generation in Snowflake CoWork (Preview)
+Sep 17, 2026 - Snowpark Container Services backup instance types (General availability)
+Sep 16, 2026 - CoCo Desktop v1.21.5
+Sep 16, 2026 - Cortex Agents object enhancements (General availability)
+Sep 16, 2026 - Include and exclude per-user quota users by name (General availability)
+Sep 16, 2026 - Weekly per-user quota limits (General availability)
+Sep 15, 2026 - Cortex AI Gateway (Preview)
+Sep 15, 2026 - Predict dynamic table refresh behavior with EXPLAIN CHANGES (General availability)
+Sep 15, 2026 - Horizon Catalog Explorer UI (Preview)
+Sep 15, 2026 - Embedding Streamlit in Snowflake apps in external pages (General availability)
+Sep 15, 2026 - Elastic Channels for Snowpipe Streaming (General availability)
+September 14, 2026 - Multimodal AI_SUMMARIZE for automatic theme summarization (Public Preview)
+Sep 14, 2026 - Catalog-linked databases: Write support for nested namespaces
+Sep 14, 2026 - Zero-copy support for all table formats in interactive warehouses (General availability)
+Sep 14, 2026 - User-managed Restricted Session Scope in CoCo (General availability)
+Sep 11, 2026 - CoCo Desktop v1.21.4
+Sep 11, 2026 - Automations in Snowflake CoWork (General availability)
+Sep 11, 2026 - Second generation Openflow deployments and runtimes now available on GCP
+Sep 10, 2026 - Using dbt artifacts for Slim CI and defer to production in dbt Projects on Snowflake (General availability)
+Sep 10, 2026 - Snowflake Data Clean Rooms updates
+Sep 10, 2026 - External secret providers (Preview)
+Sep 10, 2026 - Iceberg Scan Plan API in Horizon Catalog (Public Preview)
+Sep 10, 2026 - Inherited grants and container-level MANAGE GRANTS (General availability)
+Sep 09, 2026 - Openflow gen 1 deployment creation retired
+Sep 8, 2026 - CoCo Desktop v1.21.3
+Sep 08, 2026 - Add and drop hybrid table constraints online (General availability)
+Sep 08, 2026 - Second generation Openflow deployments and runtimes (General availability)
+Sep 08, 2026 - New ORGANIZATION_USAGE premium views
+Sep 8, 2026 - Shadow traffic for gateways (Preview)
+Sep 08, 2026 - Trust Center, secure by default approach for scanner package enablement
+Sep 04, 2026 - Prompt injection guardrails now available in AWS_EU, AWS_JP, and AWS_APJ
+Sep 4, 2026 - SAS to Snowflake migration (Preview)
+Sep 3, 2026 - Snowflake Data Clean Rooms updates
+Sep 03, 2026 - External lineage (General availability)
+Sep 3, 2026 - Restricted Session Scope for agents (General availability)
+Sep 02, 2026 - Data lineage for Cortex Agents
+Sep 02, 2026 - Data lineage for streams
+Sep 02, 2026 - Openflow Connector for Jira Cloud: Core flow (General availability)
+Sep 1, 2026 - Snowflake Native Apps: Code execution tools for Cortex Agents
+Sep 01, 2026 - Snowflake App Runtime (General availability)
+August 31, 2026 - app.yml for Snowflake App Runtime (Preview)
+Aug 31, 2026 - CoCo Desktop v1.21.2
+August 31, 2026 - Second generation Openflow (Preview)
+Aug 31, 2026 - Snowflake-provided tags (Public Preview)
+Aug 30, 2026 - Cortex Agents asynchronous API (General availability)
+Aug 28, 2026 - Snowflake recommends transitioning from Cortex Analyst to Cortex Agents
+Aug 27, 2026 - CoCo in the Snowflake Extension for Visual Studio Code (General availability)
+Aug 27, 2026 - Increased file limit for deployed dbt project objects
+Aug 27, 2026 - Snowflake Data Clean Rooms updates
+Aug 26, 2026 - Cortex Extension references in agent skills (General availability)
+Aug 26, 2026 - Cortex Agents Coding Agent (General availability)
+Aug 26, 2026 - Organization user types (General availability)
+Aug 26, 2026 - Semantic Studio (Preview)
+Aug 25, 2026 - Multi-value tags (General availability)
+August 25, 2026 - Remote app operations for Snowflake Native Apps (Preview)
+Aug 25, 2026 - Remote Development with the Snowflake Extension for Visual Studio Code (Preview)
+August 25, 2026 - Stable egress IP addresses on Azure (Preview)
+Aug 24, 2026 - CoCo Desktop v1.21.1
+Aug 24, 2026 - Improved data freshness for ORGANIZATION_USAGE premium views
+Aug 21, 2026 - Version targeting for Cortex Agent and Cortex Analyst evaluations (General availability)
+Aug 21, 2026 - CoCo automations in CLI and Snowsight (Preview)
+Aug 20, 2026 - AI_EXTRACT and AI_PARSE_DOCUMENT support for client-side encrypted stages and network-restricted accounts (General availability)
+August 20, 2026 - Cortex Agent code execution tool (Preview)
+Aug 20, 2026 - Snowflake Data Clean Rooms updates
+August 19, 2026 - Data movement policies (General availability)
+Aug 19, 2026 - Organization Features in Organization Command Center (Preview)
+Aug 19, 2026 - Organization Command Center 3rd party access configuration (Preview)
+August 18, 2026 - Access externally managed Apache Iceberg™ tables through Snowflake Horizon Catalog (Preview)
+Aug 18, 2026 - Power BI ingestion for Semantic View Autopilot (General availability)
+August 18, 2026 - User skills in Snowflake CoWork (Preview)
+August 17, 2026 - AI mode for sensitive data classification (Public Preview)
+Aug 17, 2026 - New SNOWFLAKE_COCO_USAGE_HISTORY view in Account Usage and Organization Usage (General availability)
+Aug 16, 2026 - Feature policy rules (General availability)
+Aug 14, 2026 - CoCo Desktop v1.21.0
+Aug 14, 2026 - Trust Center violation findings remediation (General availability)
+Aug 13, 2026 - CREATE OR ALTER support for dynamic Apache Iceberg™ tables
+Aug 13, 2026 - Snowflake Data Clean Rooms updates
+Aug 12, 2026 - New POSTGRES_COMPUTE_USAGE_HISTORY view
+Aug 10, 2026 - AI_MULTI_EMBED support for large video files in semantic video search (General availability)
+Aug 10, 2026 - Amazon S3 Tables Iceberg REST catalog integration (General availability)
+Aug 10, 2026 - Request Access in Workspaces (Preview)
+August 7, 2026 - DCM Projects (General availability)
+Aug 7, 2026 - Snowflake Native Apps: Cortex Agents and MCP servers (General availability)
+Aug 6, 2026 - Automations in Snowflake CoWork (Public Preview)
+Aug 5, 2026 - Openflow Connector for SQL Server (CDC) (General availability)
+August 4, 2026 - Workspace sharing in Declarative Shares (Public Preview)
+Aug 4, 2026 - Gateway Monitoring & A/B Testing (General availability)
+Aug 4, 2026 - Multi-party Approval (General availability)
+Aug 3, 2026 - ACCESS_HISTORY view: New agents_info column
+Aug 03, 2026 - Notebook Project Objects are now Code Bundles
+Aug 3, 2026 - Inline Stored Procedures for hybrid tables (Public preview)
+Aug 3, 2026 - Organization Hub (General availability)
+Aug 03, 2026 - AI Agents Inventory in the Trust Center AI Security tab (Preview)
+Aug 03, 2026 - Trust Center AI Security scanner package and tab (General availability)
+Jul 31, 2026 - AI_TRANSCRIBE now supports M4A and MOV files
+Jul 31, 2026 - Compute monitoring and run observability for Notebooks in Workspaces
+Jul 30, 2026 - Snowflake Data Clean Rooms updates
+Jul 30, 2026 - Adaptive refresh mode for dynamic tables (General availability)
+Jul 29, 2026 - Data quality monitoring dashboard (Public preview)
+Jul 29, 2026 - Multiple host names for private connectivity endpoints on Microsoft Azure
+Jul 28, 2026 - CoCo Desktop v1.20.2
+Jul 28, 2026 - AI code suggestions in Workspaces (General availability)
+Jul 28, 2026 - Snowflake Native Apps support for Virtual Private Snowflake on AWS for apps with containers (General availability)
+Jul 27, 2026 - AI_EXTRACT and AI_PARSE_DOCUMENT support for client-side encrypted stages and network-restricted accounts (Preview)
+Jul 27, 2026 - AI_EXTRACT and AI_PARSE_DOCUMENT now available in GCP Middle East Central2 (Dammam)
+July 27, 2026 - Custom incremental dynamic tables (General availability)
+Jul 27, 2026 - New agent_type column in QUERY_HISTORY views
+July 24, 2026 - Skill and plugin sharing in CoCo (Public Preview)
+July 23, 2026 - SQL environment variable and private Git package support for dbt Projects on Snowflake
+Jul 23, 2026 - Snowflake Data Clean Rooms updates
+Jul 23, 2026 - SERVICE_AGENT user type (General availability)
+July 23, 2026 - SHOW CORTEX BASE MODELS command (General availability)
+Jul 22, 2026 - CoCo Desktop v1.20.0
+Jul 22, 2026 - External OAuth and configurable scopes for MCP servers (General availability)
+Jul 22, 2026 - Refresh multiple dynamic tables in one ALTER statement
+Jul 21, 2026 - CoCo Desktop - General availability
+Jul 21, 2026 - Consuming Delta Shares in Horizon Catalog (General availability)
+July 21, 2026 - Improved Google Cloud Storage query performance for credential-vended Iceberg tables
+July 21, 2026 - Tag-based data protection policies (Public Preview)
+July 20, 2026 - OIDC federated authentication (Public Preview)
+July 20, 2026 - Built-in network rules for additional Microsoft applications
+July 20, 2026 - DML into frozen regions of dynamic tables (General availability)
+July 20, 2026 - Pass-through policies for dynamic tables with incremental refresh (General availability)
+Jul 17, 2026 - CoCo Desktop: New capabilities
+Jul 16, 2026 - DCM Projects: New capabilities (Preview)
+Jul 16, 2026 - Snowflake Data Clean Rooms updates
+July 16, 2026 - VOLATILE scalar UDFs are supported with dynamic table incremental refresh (General availability)
+Jul 15, 2026 - AI_TRANSCRIBE now supports AAC audio files
+Jul 15, 2026 - Integrated SaaS listings on Snowflake Marketplace (General availability)
+Jul 15, 2026 - Named key pair management for users
+Jul 15, 2026 - Consumer-controlled maintenance policies — General Availability
+Jul 14, 2026 - CREATE OR ALTER is generally available for 24 object types
+Jul 14, 2026 - Catalog integration for Snowflake Postgres (General availability)
+Jul 13, 2026 - Clone dynamic Iceberg tables (General availability)
+July 13, 2026 - Snowflake CoWork mobile app for iOS (General availability)
+Jul 13, 2026 - Snowpark Container Services backup instance types (Public preview)
+July 10, 2026 - Online Feature Store (Public Preview)
+Jul 9, 2026 - Snowflake Data Clean Rooms updates
+July 7, 2026 - Deep Research in Snowflake CoWork (General availability)
+Jul 06, 2026 - AI_TRANSLATE now supports long-document translation
+Jul 5, 2026 - Domain verification (General availability)
+Jul 03, 2026 - Resource budgets for Cortex Search
+Jul 2, 2026 - Snowflake Container Runtime version 2.7
+Jul 2, 2026 - Snowflake Data Clean Rooms updates
+Jul 2, 2026 - VARIANT data type on Delta Direct tables (General availability)
+July 2, 2026 - Metadata-based sensitive data classification recommendations (Public Preview)
+Jul 1, 2026 - Workload identity federation for Snowflake workloads that access external services (General availability)
+Jun 30, 2026 - Analytical search (Public Preview)
+Jun 29, 2026 - Dynamic Iceberg table replication (General availability)
+June 26, 2026 - SQL queries as logical tables in semantic views (General availability)
+June 26, 2026 - Support for variables in semantic views (General availability)
+Jun 25, 2026 - Snowflake Data Clean Rooms updates
+June 25, 2026 - Support for sample values and enum indicators in semantic view DDL
+Jun 23, 2026 - Centralized event sharing for Snowflake Native Apps (General availability)
+Jun 18, 2026 - Snowflake Data Clean Rooms updates
+Jun 18, 2026 - Python files in Workspaces (General availability)
+June 17, 2026 - Artifacts in Snowflake CoWork (General availability)
+Jun 16, 2026 - Adaptive Compute (General availability)
+Jun 16, 2026 - Account Usage New CORTEX_AI_GUARDRAILS_USAGE_HISTORY view
+Jun 12, 2026 - Apache Iceberg™ tables: Azure Data Lake Storage Gen2 support (General availability)
+Jun 11, 2026 - Cortex Agent tool evaluation metrics (Preview)
+June 11, 2026 - Snowflake Data Clean Rooms updates
+June 8, 2026 - Apache Iceberg™ tables: Partitioned writes with a hierarchical path layout (General availability)
+June 5, 2026 - Default metadata write format for Apache Iceberg™ tables (General availability)
+June 2, 2026 - Google Cloud BigLake Metastore catalog integration (General availability)
+June 2, 2026 - Private connectivity for catalog-vended credentials (General availability)
+Jun 1, 2026 - Snowflake storage for Apache Iceberg™ tables (General availability)
+Jun 1, 2026 - Optimized refresh for failover groups (Public Preview)
+Jun 1, 2026 - Organization Hub (Public Preview)
+Jun 1, 2026 - Streamlit in Snowflake in Workspaces (General availability)
+Jun 1, 2026 - Restricted caller's rights in Streamlit in Snowflake (General availability)
+May 28, 2026 - Planned price reduction for Cortex AI_TRANSCRIBE
+May 28, 2026 - Dynamic tables immutability constraints renamed to frozen regions
+May 28, 2026 - Gemini 3.5 Flash available in Cortex AI Functions for multimodal video and audio analysis
+May 28, 2026 - Sensitive Data Access report (Public Preview)
+May 27, 2026 - Data protection policies in Snowsight (Public Preview)
+May 26, 2026 - Snowflake Data Clean Rooms updates
+May 26, 2026 - Adaptive refresh mode for dynamic tables (Public Preview)
+May 26, 2026 - Custom incremental dynamic tables (Public Preview)
+May 26, 2026 - Apache Iceberg™ tables: Write support by using an external query engine (General availability)
+May 25, 2026 - Openflow Connector for Oracle: Multi-PDB replication from a CDB
+May 22, 2026 - AI_EXTRACT extraction scores (General availability)
+May 21, 2026 - Snowflake Data Clean Rooms updates
+May 21, 2026 - Dynamic tables documentation rewritten
+May 21, 2026 - Storage lifecycle policies for dynamic tables (General availability)
+May 20, 2026 - Create, evaluate, and optimize Cortex AI Functions with Cortex AI Function Studio (Public Preview)
+May 19, 2026 - Custom runtime images for Notebooks and ML Jobs (Preview)
+May 19, 2026 - dbt Projects on Snowflake updates
+May 18, 2026 - Batch Cortex Search (General availability)
+May 15, 2026 - Snowpark Container Services ARM instances (General availability)
+May 14, 2026 - Cortex AI Guardrails support for Snowflake CoWork and Cortex Agents (General availability)
+May 14, 2026 - Snowflake Data Clean Rooms updates
+May 13, 2026 - AI_CLASSIFY now supports document classification (Public Preview)
+May 13, 2026 - Sensitive Data Entitlement report (Public Preview)
+May 13, 2026 - Per-function privileges for Cortex AI Functions — General Availability
+May 12, 2026 - New ORGANIZATION_USAGE premium views
+May 12, 2026 - JWT-based authentication for AWS Workload Identity Federation (General availability)
+May 11, 2026 - Auto-suspend and resume for Cortex Search Services (Public Preview)
+May 8, 2026 - Tuple format support for ingress private endpoint identifiers in network rules
+May 7, 2026 - Snowflake Data Clean Rooms updates
+May 7, 2026 - Support for Apache Iceberg™ version 3 (General availability)
+May 7, 2026 - Listing share restrictions (General availability)
+May 6, 2026 - Change an account Snowflake edition with ALTER ACCOUNT (General availability)
+May 05, 2026 - New ORGANIZATION_USAGE premium views
+May 05, 2026 - Support for entity-level filters in semantic views (General availability)
+May 05, 2026 - Support for object tagging in semantic views
+May 5, 2026 - Four new Snowpark Container Services instance families (General availability)
+May 4, 2026 - SAP® BDC Zerocopy Connector (General availability)
+May 04, 2026 - Multimodal video and audio analysis for marketing and brand insights (Public Preview)
+May 04, 2026 - AI_PARSE_DOCUMENT OCR quality improvements
+May 04, 2026 - CREATE OR ALTER SEMANTIC VIEW support (Preview)
+May 4, 2026 - Snowpark Container Services autoscaling policies (General availability)
+May 1, 2026 - New OUTBOUND_PRIVATELINK_ENDPOINTS ORGANIZATION_USAGE view
+May 01, 2026 - New authentication methods for SCIM requests (General availability)
+Apr 30, 2026 - AI_PARSE_DOCUMENT increased page limit to 2,000 pages
+Apr 30, 2026 - AI_PARSE_DOCUMENT image extraction (General availability)
+Apr 30, 2026 - Catalog-linked databases: Double-quoted identifiers no longer required for DDL commands
+Apr 30, 2026 - Snowflake Data Clean Rooms updates
+Apr 30, 2026 - Create tags and expanded Tags & policies coverage in Snowsight (Public Preview)
+Apr 29, 2026 - Trust Center detections (General availability)
+Apr 28, 2026 - Snowflake Native Apps: Configuration (General availability)
+Apr 28, 2026 - Snowflake Native Apps: Inter-app communication (General availability)
+Apr 24, 2026 - Data Security in the Trust Center (General availability)
+Apr 24, 2026 - Storage lifecycle policies: Google Cloud support
+Apr 23, 2026 - Snowflake Data Clean Rooms updates
+Apr 23, 2026 - Snowpipe Streaming high-performance architecture in China (General availability)
+Apr 21, 2026 - View authorized private connectivity sources for internal stages (General availability)
+Apr 20, 2026 - Cortex AI Guardrails (General availability)
+Apr 20, 2026 - Fine-tuning arctic-extract models (General availability)
+Apr 20, 2026 - Apache Iceberg™ tables: Table and column description propagation from external catalogs (General availability)
+Apr 20, 2026 - Snowflake Connector for Kafka version 4.0 (General availability)
+Apr 17, 2026 - Performance Explorer tabs, filter presets, CSV export, and side-panel search
+Apr 16, 2026 - Snowflake Data Clean Rooms updates
+Apr 16, 2026 - Primary key support in dynamic tables (General availability)
+Apr 16, 2026 - Consumer-controlled maintenance policies: Provider support (Preview)
+Apr 15, 2026 - Snowflake documentation for AI agents and LLMs
+Apr 15, 2026 - Openflow Connector for HubSpot (Preview)
+Apr 14, 2026 - Monitor Cortex Search requests (Preview)
+Apr 14, 2026 - Cortex Search Service replication (General availability)
+Apr 14, 2026 - Snowflake storage for Apache Iceberg™ tables (Preview)
+Apr 13, 2026 - Improved SQL generation in Cortex Agents
+April 13, 2026 - Dynamic Apache Iceberg™ tables now support PARTITION BY, TARGET_FILE_SIZE, and PATH_LAYOUT (General availability)
+Apr 10, 2026 - Budgets for AI features (General availability)
+Apr 9, 2026 - Snowflake Data Clean Rooms updates
+Apr 8, 2026 - Error logging for Snowpipe Streaming (General availability)
+Apr 7, 2026 - Workspaces replication (General availability)
+Apr 6, 2026 - AI_SERVICES billing breakout for implemented AI Credits services
+Apr 6, 2026 - Apache Iceberg™ tables: Table and column description propagation from external catalogs (General availability)
+Apr 6, 2026 - Apache Iceberg™ tables: Write support for Databricks Unity Catalog on Azure (General availability)
+Apr 05, 2026 - Support for verified queries in semantic views
+Apr 3, 2026 - Medical and health data classifiers in sensitive data classification (General availability)
+Apr 02, 2026 - AI_COMPLETE document intelligence (General availability)
+Apr 02, 2026 - AI_FUNCTIONS_USER database role (General availability)
+Apr 02, 2026 - AI_PARSE_DOCUMENT now available in AWS Europe West 2 (London)
+Apr 2, 2026 - Copy tags when running a CREATE OR REPLACE TABLE command (General availability)
+Apr 2, 2026 - Snowflake Data Clean Rooms updates
+Apr 2, 2026 - Performance Explorer granular access aligned with your privileges
+Mar 31, 2026 - CTAS support for Databricks Unity Catalog with external volumes (General availability)
+Mar 31, 2026 - Use Snowsight to manage external volumes (General availability)
+Mar 27, 2026 - Trust Center Overview tab (General availability)
+Mar 26, 2026 - Snowflake Data Clean Rooms updates
+Mar 26, 2026 - New SCHEDULER attribute for dynamic tables — General availability
+Mar 24, 2026 - ARRAY_REPEAT function
+Mar 24, 2026 - MAP_ENTRIES function
+Mar 20, 2026 - Block public access to internal stages with IP allowlist exceptions (General availability)
+Mar 20, 2026 - DCM Projects (Preview)
+Mar 20, 2026 - Apache Iceberg™ tables: Support for the Azure Data Lake Storage Gen2 with external volumes (Preview)
+Mar 20, 2026 - Trust Center Extensions (General availability)
+March 19, 2026 - MIN_BY and MAX_BY functions are supported with dynamic table incremental refresh (General availability)
+Mar 19, 2026 - Artifacts in Snowflake CoWork (Preview)
+Mar 17, 2026 - Openflow Connector for Google BigQuery (Preview)
+Mar 16, 2026 - Metering disabled for hybrid table requests
+Mar 16, 2026 - Snowflake Notebooks renamed to Legacy Snowflake Notebooks
+Mar 16, 2026 - Apache Iceberg™ tables: Write support by using an external query engine (Preview)
+Mar 13, 2026 - Cortex Agent evaluations (General availability)
+Mar 13, 2026 - Time distribution information added to STATISTICS column in dynamic table refresh history
+Mar 13, 2026 - Network Policy Advisor — General availability
+Mar 13, 2026 - Support for specifying relationship paths in semantic views (Preview)
+Mar 13, 2026 - New OVERLAP_POLICY parameter for task graphs
+Mar 12, 2026 - AI_EXTRACT scale factor parameter (General availability)
+Mar 12, 2026 - AI code suggestions in Workspaces (Preview)
+Mar 12, 2026 - Investigate cost anomalies using hourly consumption by service type
+Mar 12, 2026 - Snowflake Data Clean Rooms updates
+Mar 12, 2026 - Multi-Location Resilience for Data Pipelines (General availability)
+Mar 12, 2026 - Recent Cortex Search updates (Generally Available)
+Mar 11, 2026 - Resource budgets for Cortex Agents
+Mar 11, 2026 - Resource budgets for Snowflake CoWork
+Mar 9, 2026 - Cortex Code in Snowsight - General availability
+Mar 09, 2026 - Streamlit in Snowflake container runtime and secrets support (General availability)
+Mar 06, 2026 - SYSTEM$GET_CATALOG_LINKED_DATABASE_CONFIG function (General availability)
+Mar 05, 2026 - AI_COMPLETE document intelligence (Preview)
+Mar 05, 2026 - Snowflake Data Clean Rooms updates
+Mar 05, 2026 - Excluding dimensions from aggregations of semantic view metrics
+Mar 05, 2026 - Exporting a semantic view to a Tableau Data Source (TDS) file (Preview)
+Mar 04, 2026 - Support for Apache Iceberg™ version 3 (Preview)
+Mar 2, 2026 - Monitor and control Cortex AI Functions spending (General availability)
+Mar 02, 2026 - No limit on the number of backup sets per object
+Mar 02, 2026 - Support for new dbt Core versions for dbt Projects on Snowflake
+Mar 02, 2026 - Simplified pricing for hybrid tables
+Mar 02, 2026 - Query Delta-based Apache Iceberg™ tables with deletion vectors
+Mar 02, 2026 - Using standard SQL clauses to query semantic views (General availability)
+Feb 27, 2026 - Openflow Connector for Oracle (General availability)
+Feb 27, 2026 - Restricted caller's rights in Streamlit in Snowflake (Preview)
+Feb 26, 2026 - Snowflake Data Clean Rooms updates
+Feb 25, 2026 - Account Usage CORTEX_AGENT_USAGE_HISTORY view (General availability)
+Feb 25, 2026 - Joining logical tables that contain ranges of values in a semantic view (Preview)
+Feb 25, 2026 - Account Usage SNOWFLAKE_INTELLIGENCE_USAGE_HISTORY view (General availability)
+Feb 24, 2026 - View invoices in Snowsight
+Feb 24, 2026 - User-defined actions for budgets
+Feb 24, 2026 - Enforcement of privatelink-only access (General availability)
+Feb 24, 2026 - Snowflake Postgres (General availability)
+Feb 23, 2026 - Simplified setup for Data Quality Monitoring
+Feb 23, 2026 - Grouped Query History in Snowsight (General availability)
+Feb 20, 2026 - Snowflake Native Apps: Configuration (Preview)
+Feb 20, 2026 - USE AI FUNCTIONS account privilege for Cortex AI Functions
+Feb 19, 2026 - Snowflake Data Clean Rooms updates
+Feb 19, 2026 - Machine learning experiments (General availability)
+Feb 18, 2026 - Snowflake Container Runtime versioning for ML Jobs (Preview)
+Feb 18, 2026 - Account Usage New CORTEX_AGENT_USAGE_HISTORY view (Preview)
+Feb 18, 2026 - Support for changing refresh user and secondary roles
+Feb 18, 2026 - Row timestamps for pipeline latency and event tracking (General availability)
+Feb 18, 2026 - Account Usage New SNOWFLAKE_INTELLIGENCE_USAGE_HISTORY view (Preview)
+Feb 17, 2026 - Access history improvements
+Feb 16, 2026 - Sharing Streamlit in Snowflake apps (Preview)
+Feb 13, 2026 - Run Security Essentials scanners on demand
+Feb 13, 2026 - Snowflake Native Apps: Inter-App Communication (Preview)
+Feb 12, 2026 - Snowflake Data Clean Rooms updates
+Feb 12, 2026 - New checkout experience for private offers with flat-fee pricing (General availability)
+Feb 12, 2026 - Strong Authentication Hub (Preview)
+Feb 10, 2026 - Snowflake Native Apps: Shareback (General Availability)
+Feb 09, 2026 - Performance Explorer enhancements (Preview)
+Feb 06, 2026 - Cortex Code data science and machine learning skill (Preview)
+Feb 06, 2026 - External query engine support for Apache Iceberg™ tables with Snowflake Horizon Catalog (General availability)
+Feb 06, 2026 - Trust Center Overview tab (Preview)
+Feb 05, 2026 - Snowflake Data Clean Rooms updates
+Feb 05, 2026 - Notebooks in Workspaces (General Availability)
+Feb 05, 2026 - Sensitive data classification: Support for semi-structured data (General availability)
+Feb 04, 2026 - Cortex Search Component Scores (General availability)
+Feb 4, 2026 - Object tagging support for interactive tables
+Feb 04, 2026 - Sensitive data classification: Classify a subset of native semantic categories (Preview)
+Feb 02, 2026 - Cortex Code CLI (General availability)
+Feb 02, 2026 - Cortex Code in Snowsight (Preview)
+Feb 02, 2026 - Support for listing and share observability (General availability)
+Feb 02, 2026 - Use Snowsight to manage external volumes (Preview)
+Feb 02, 2026 - Share Connected Apps in Snowflake Marketplace listings (General availability)
+Feb 01, 2026 - New ORGANIZATION_USAGE premium views
+Jan 30, 2026 - Support for bi-directional data access with Microsoft Fabric (General availability)
+Jan 30, 2026 - New regions
+Jan 29, 2026 - Apache DataSketches functions (General availability)
+Jan 29, 2026 - Snowflake Data Clean Rooms updates
+Jan 28, 2026 - Fine-tuning arctic-extract models (Preview)
+Jan 28, 2026 - Private connectivity for TSS on Google Cloud (General availability)
+Jan 27, 2026 - Estimate token usage with AI_COUNT_TOKENS (General availability)
+Jan 27, 2026 - Enforce data protection policies when querying Apache Iceberg™ tables from Apache Spark™
+Jan 26, 2026 - Extract images from documents using AI_PARSE_DOCUMENT (Preview)
+Jan 26, 2026 - Specify a dynamic task configuration with EXECUTE TASK
+Jan 23, 2026 - Malicious IP Protection updates
+Jan 23, 2026 - Consumer-controlled maintenance policies for Snowflake Native Apps (Preview)
+Jan 23, 2026 - Network policies for External OAuth
+Jan 23, 2026 - Organization users (General availability)
+Jan 23, 2026 - Storage lifecycle policies: Expanded support
+Jan 22, 2026 - AI_AGG and AI_SUMMARIZE_AGG (General availability)
+Jan 22, 2026 - AI_FILTER for filtering with natural language predicates (General availability)
+Jan 22, 2026 - Document Processing Playground (General availability)
+Jan 22, 2026 - European Union categories for sensitive data classification
+Jan 21, 2026 - Snowflake OAuth for local applications
+Jan 20, 2026 - Shared Workspaces (General availability)
+Jan 16, 2026 - External lineage (Preview)
+Jan 16, 2026 - Sensitive data classification in the Trust Center (Preview)
+Jan 15, 2026 - Snowflake Data Clean Rooms updates
+Jan 14, 2026 - Workspaces replication (Preview)
+Jan 12, 2026 - Specifying custom instructions in semantic views
+Jan 08, 2026 - Tri-Secret Secure in China (General availability)
+Jan 07, 2026 - Reorganized UI for listings (General availability)
+2025 server release notes and feature updates
+2024 server release notes and feature updates
+2023 server release notes and feature updates
+Release notes from 2015 - 2022
+Client, driver, and library release notes
+Monthly release notes
+Client versions & support policy
+Snowflake Connector release notes
+Snowflake Connector for Google Analytics Raw Data
+Snowflake Connector for Google Analytics Aggregate Data
+Snowflake Connector for ServiceNow V2
+Snowflake Connector for MySQL
+Snowflake Connector for PostgreSQL
+Snowflake Connector for Sharepoint
+Native SDK for Connectors
+Native SDK for Connectors Java library
+Native SDK for Connectors Java Test library
+Native SDK for Connectors Java Template
+Native SDK Example Java GitHub Connector
+AIM-Virtualization release notes
+3.180 (Nov 4, 2026)
+3.176 (Aug 21, 2026)
+3.175 (Jul 31, 2026)
+3.174 (Jul 19, 2026)
+Behavior changes
+Behavior change announcements
+Recent improvements
+Performance improvements
+SQL improvements
+Feature information
+Preview features
+Release notes
+Snowflake server release notes and feature updates
+Earlier 2026 server release notes and feature updates
+Feature updates
+Feb 06, 2026 - External query engine support for Apache Iceberg™ tables with Snowflake Horizon Catalog (General availability)
+Feb 06, 2026: External query engine support for Apache Iceberg™ tables with Snowflake Horizon Catalog (
+General availability
+)
+¶
+Support for querying Snowflake-managed Apache Iceberg™ tables by using any external query engine that supports the open Iceberg REST protocol,
+such as Apache Spark™, is now generally available. To ensure this interoperability with external engines,
+Apache Polaris™ (incubating)
+is integrated into Horizon Catalog. You can query these tables in a
+Snowflake account by using a single Horizon Catalog endpoint and you can use your existing users, roles, policies, and authentication
+in Snowflake.
+For more information, see
+Access Apache Iceberg™ tables with an external engine through Snowflake Horizon Catalog
+.
+Was this page helpful?
+Yes
+No
+Visit Snowflake
+Join the conversation
+Develop with Snowflake
+Share your feedback
+Read the latest on our blog
+Get your own certification
+Privacy Notice
+Site Terms
+Cookies Settings
+©
+2026
+Snowflake, Inc.
+All Rights Reserved
+.

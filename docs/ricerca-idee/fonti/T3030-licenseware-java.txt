@@ -1,0 +1,525 @@
+URL: https://licenseware.io/?p=92005
+Scaricata: 2026-12-14 01:37 UTC
+HTTP: 200 text/html 
+---
+LICENSEWARE: Modular Software Asset Management Platform
+Skip to content
+Language:
+English
+English
+Deutsch
+Français
+Español
+Português
+Apps
+New in SIM
+AI spend, down to the token
+OpenAI, Anthropic, Gemini and Copilot usage per user, so the seat nobody uses shows.
+See AI cost management
+All apps
+NEO
+LICENSEWARE Collector
+Software Inventory Manager
+License and Contracts Manager
+Infrastructure Mapper
+Self Assessment Service
+Adobe Deployment Manager
+Microsoft Deployment Manager
+Oracle Database Manager
+Oracle Middleware Manager
+Oracle Java Deployment Manager
+Red Hat Deployment Manager
+Data Sources
+Releases
+Documentation
+Solutions
+Software asset management
+Insights in minutes, not a six-month rollout
+Connect the inventory you already run and see overspend, unused licenses and audit gaps.
+See how it works
+Software Asset Management
+Overspend, unused licenses, audit gaps
+Cost Optimization
+Stop paying for software nobody uses
+Audit Defense
+Know your position before the notice
+Software Rationalization
+One standard tool per capability
+Renewal Optimization
+Walk into every renewal with leverage
+Software Reclamation
+Take back the software nobody opens
+Plans
+Free plan
+Start free. No card, no time limit.
+Inventory your whole estate with the Collector and ask NEO any licensing question.
+See what's included
+Plans & Pricing
+Priced by estate size, not by suite
+Free Plan
+Whole-estate inventory, no time limit
+PAYG Plan
+One-off analysis, no subscription
+Core Plan
+The SAM foundation, from 500 devices
+Advanced Plan
+Oracle, Microsoft, Red Hat and Adobe depth
+Partners
+Partners
+Built for the people who deliver SAM
+An isolated workspace per client, white-label delivery and channel pricing.
+Explore partner programs
+Partner Programs
+Channel pricing, white label, co-sell
+End User Partners
+Audit-ready SAM behind your own brand
+Software Resellers
+Priced for healthy channel margin
+Managed Service Providers
+A project per customer, one platform
+Company
+Trust
+SOC 2 Type 2 audited
+Runs as SaaS in the region you choose: EU, US or APAC.
+Visit the Trust page
+About
+Making SAM tooling a commodity since 2020
+Careers
+Remote-first, hired on output
+Legal
+EULA, DPA, subprocessors and policies
+Trust
+SOC 2 Type 2 audited, three regions
+Invest
+Backing the company rebuilding SAM
+Media Room
+Logos, brand colors and press contact
+Contact sales
+A person replies within one business day
+Resources
+What's new
+What shipped this month
+Every release in plain English, newest first. No jargon.
+Read the releases
+Blog
+Licensing analysis, not a news dump
+LICENSEWARE Wiki
+A free, community licensing reference
+FAQ
+Pricing, security, data sources and NEO
+Compare
+LICENSEWARE beside Flexera, Snow, ServiceNow, USU and Xensam
+EN
+Language:
+English
+English
+Deutsch
+Français
+Español
+Português
+Search
+Search licenseware.io
+Sign in
+New to LICENSEWARE
+Start with a free account
+No card, no time limit. Inventory your estate with the Collector.
+Create your account
+EU instance
+Sign in to the EU West region
+US instance
+Sign in to the US East region
+AU instance
+Sign in to the Australia APAC region
+SAVE MILLIONS ON SOFTWARE
+Software Asset Management, built as a modular platform
+The AI-native SAM platform that provides continuous license optimization, contract intelligence, and audit defense, on the data you already have.
+Start free
+Book a demo
+Start where it hurts
+What are you trying to fix?
+Cut SaaS, AI and Microsoft 365 spend
+Seats nobody uses, priced per user.
+Get ready for a renewal
+Every contract read, every notice date known.
+Reclaim unused software
+Installed, paid for, not opened in 90 days.
+Rationalize the software estate
+Overlapping tools and end of life, ranked.
+Try it live
+Cost optimization
+Find the licenses nobody signs in to
+SaaS, AI and Microsoft 365 seats matched to real sign-ins, with the saving priced per user and per license type.
+Inactive and ghost accounts
+E5 to E3 right-sizing
+AI tools billed for idle seats
+Start free
+See cost optimization
+6 of 6
+agreements analyzed
+5
+high-risk clauses
+3
+items to negotiate first
+Try it live
+Renewal optimization
+Go into the renewal with the contract already read
+NEO reads every agreement, flags the clauses that work against you, and lists what to negotiate before the notice date.
+Risk scored by clause area
+Negotiation items, ranked
+Renewal and notice dates on one timeline
+Start free
+See renewal optimization
+Software Usage
+Not used in 90+ days · 129 devices
+Product
+Vendor
+≤30 d
+31–60 d
+61–90 d
+90+ d
+Usage
+Visio Professional 2021
+Microsoft
+12
+4
+3
+41
+Not used
+Acrobat Pro
+Adobe
+88
+9
+6
+37
+Rarely used
+Project Professional 2021
+Microsoft
+3
+1
+2
+26
+Not used
+AutoCAD LT
+Autodesk
+2
+0
+1
+14
+Not used
+Tableau Desktop
+Salesforce
+5
+2
+0
+11
+Rarely used
+Try it live
+Software reclamation
+Find the software nobody opens, and take the license back
+The Collector meters when each product is actually run. LICENSEWARE sorts every product by last use, so you can reclaim the license or uninstall it before the renewal.
+Last use per device: 30, 60 and 90+ days
+Not used and rarely used, flagged
+Reclaim or uninstall before you renew
+Start free
+See software reclamation
+Try it live
+Software rationalization
+See which tools do the same job
+SIM recognizes every title in the estate, and NEO ranks overlap and end-of-life software by what it costs you.
+Overlapping SaaS and AI tools
+End-of-life versions, by risk
+Spend per tool and per user
+Start free
+See rationalization
+Free plan, no time limit
+Start free
+How it works
+You connect. We do the analysis. You act.
+LICENSEWARE is a modular
+software asset management
+platform: connect the inventory tools you already run, and each app turns that data into a license position, a cost saving or an audit defense for one vendor. No suite to buy, no data migration, no separate SAM tool for every renewal.
++80 more
+You · minutes
+Connect the tools you already run
+Microsoft Graph, Okta, Jamf, Lansweeper and 80+ more by API or file. The Collector covers servers no tool sees.
+LICENSEWARE · automatic
+Get your license position, worked out
+Every title recognized, every metric applied, contracts read. Licenses required and what they cost, per product.
+You · with NEO
+Act on findings, not spreadsheets
+NEO ranks what to reclaim, renegotiate or fix first, with the evidence behind each item.
+See it for yourself
+Click through a real report
+Two minutes, no sign-up. The Software Risk and Hygiene report from a sample estate.
+Watch interactive demo
+Customer story
+“LICENSEWARE made our Microsoft Enterprise Agreement renewal simple. All of the complex manual work was removed entirely, allowing us to focus on the important assessment of the Microsoft 365 E5 technology stack and the complex commercial discussions, which resulted in a very smooth process and a quality outcome.”
+GH
+Gareth Hawkins
+Head of IT, Wessex Water
+Microsoft Enterprise Agreement renewal
+Microsoft 365 E5 assessment
+Reviews
+Reviewed on G2
+“The normalization and baselining features are powerful and the justification for license allocations built into the tool is welcome, particularly when considering the financial risk involved with incorrect license allocation decisions being made.”
+AW
+AJ Witt
+ITAM Review
+“A great team and an effective and essential solution to help ensure control in the management of software assets and avoid unnecessary risks. With LICENSEWARE, we have achieved savings up to 50% on our operational cost.”
+PC
+Pedro Cuadros Fernández
+License Compliance Experts · G2
+“Excellent experience with the LICENSEWARE team. The members, the know-how, the platform, and the technology behind it, all combined brings good value to our customers and internally.”
+AG
+Andre Guerreiro
+Accenture
+Read all reviews on G2
+Recognized in the SAM market
+The ITAM Review
+2023
+Innovation of the Year
+ITAM Technology, Excellence Awards.
+The ITAM Review
+2023–2024
+Two certifications
+Oracle Database and Microsoft licensing.
+G2
+Summer 2024
+High Performer
+Software Asset Management category.
+Gartner®
+2025–2026
+Representative Vendor
+Market Guide for Software Asset Management Tools
+1
+Security
+since 2023
+SOC 2 Type 2 audited
+Hosted in the EU, US and APAC.
+1
+Gartner, Market Guide for Software Asset Management Tools, 25 November 2024 and 15 January 2026.
+Sources and disclaimer
+Gartner, Market Guide for Software Asset Management Tools, Jaswant Kalay, Ciaran Hudson, Yolanda Harris, Charity Hooper, 25 November 2024. Gartner, Market Guide for Software Asset Management Tools, Yolanda Harris, Angelica Wekwete, Jaswant Kalay, 15 January 2026. GARTNER is a registered trademark and service mark of Gartner, Inc. and/or its affiliates in the U.S. and internationally and is used herein with permission. All rights reserved. Gartner does not endorse any company, vendor, product or service depicted in its publications, and does not advise technology users to select only those vendors with the highest ratings or other designation. Gartner publications consist of the opinions of Gartner’s business and technology insights organization and should not be construed as statements of fact. Gartner disclaims all warranties, expressed or implied, with respect to this publication, including any warranties of merchantability or fitness for a particular purpose.
+Modular apps
+Pick what you need. Add depth when a vendor matters.
+Every project runs on the core: NEO, inventory, contracts and data collection. Vendor apps add deep licensing analysis for Microsoft, Oracle, Adobe and Red Hat on the same data.
+Core
+NEO
+Reads your data and contracts, and writes the findings as reports.
+NEO insight report
+2 of 3
+Insight · Rationalization
+Functional overlap detected
+3 project management tools running in parallel. Standardize on Jira to reclaim ~$186K a year.
+Insight · Risk & hygiene
+End-of-life infrastructure flagged
+4 unsupported RHEL servers, no security patches. A risk-ranked remediation list is ready.
+Core
+License and Contracts Manager
+Contracts, licenses and every renewal date.
+Core
+Software Inventory Manager
+Every title recognized, SaaS and AI spend per user.
+Core
+Collector
+Agent-based gathering where no tool reaches.
+Core
+Infrastructure Mapper
+Hosts, platforms and virtualization.
+Core
+Self Assessment Service
+ISO-aligned maturity assessment.
+ITAM training plan in place?
+Yes
+Partly
+No
+2/5
+Advanced
+Deep analysis for complex vendors
+Vendor apps apply the licensing rules each publisher writes its own way.
+Microsoft
+SQL Server, Windows Server, M365
+Adobe
+Creative Cloud against real use
+Oracle
+Database, Java, Middleware
+Red Hat
+RHEL subscriptions
+See all apps
+Compare plans
+Plans
+Pricing that scales with your estate
+Start on the free plan. Move to pay-as-you-go or Core when the estate grows.
+Pay as you go
+$1
+/ device, per analysis
+One-time snapshot
+Pay once per device for one analysis
+Analyze the same devices again and you pay again
+For continuous monitoring, choose a subscription
+Get started
+Recommended
+Core
+$5.30
+/ device, per year
+Minimum 500 devices
+LCM: contract and license management
+SIM: software inventory, SaaS and AI cost management
+NEO: instant answers to licensing questions
+Collector: API connectors for any data source
+Get a quote
+Advanced
+Custom
+via partner or direct
+For large, multi-vendor estates
+Everything from the Core plan
+Advanced analysis for complex vendors
+Extended support
+Talk to sales
+Every plan includes the
+LICENSEWARE Wiki
+, a free community resource.
+Volume discounts and multi-year terms available.
+Tell us about your estate
+.
+FAQ
+What buyers ask before they start
+Everything else is in the
+full FAQ
+.
+Where is our data hosted?
+LICENSEWARE is SaaS only, hosted on Google Cloud Platform and Microsoft Azure, behind Cloudflare, in three separate production regions: European Union (West), United States (East) and Australia (APAC). Each region is its own environment, and your data stays in the region you choose. LICENSEWARE is SOC 2 Type 2 audited, and the details are on the
+trust page
+.
+What data does LICENSEWARE access?
+Only the data you upload or connect: inventory and usage exports from the tools you run, read-only API integrations such as Microsoft Graph, and the Collector's scans of your devices. Data from connected services is used only to provide the services you contracted for. It is not sold, not used for advertising and not used to train generalized AI models. Subscribers can anonymize confidential fields such as device names with the LICENSEWARE Encryptor before uploading.
+How long until the first report?
+As soon as your data is processed. Upload files or connect a source such as Lansweeper or Microsoft Graph, and when an upload reads Approved, press Process files and the app's reports fill. NEO writes its cost, risk and audit insight reports in minutes. To see the reports before you upload anything, register with sample data.
+Can we move from Flexera or Snow?
+Yes. LICENSEWARE reads the exports your current tool already produces: Flexera FlexNet Manager Suite exports feed the Oracle Database, Microsoft, Red Hat and infrastructure analysis, and Snow License Manager exports feed the Microsoft and infrastructure analysis. API connectors for Flexera One and Snow Atlas are coming soon. Start with the Core apps and add vendor apps as renewals and audits come up. The
+migration guide
+walks through it step by step, and the
+data sources page
+lists every format.
+Can I try it before paying?
+Yes. Sign up for free and use the platform with no time limit. The free plan includes unlimited data uploads through the LICENSEWARE Collector, software license, hardware and ITAM maturity analysis, and reports limited to 10 rows per table. NEO is fully free with no feature restrictions, and the
+LICENSEWARE Wiki
+is included as a free community resource. Upgrade to a paid plan to unlock unrestricted reports.
+Get started
+Start with the data you already have
+Find the spend nobody uses
+Go into your next renewal prepared
+Take back the licenses nobody uses
+See which tools do the same job
+Connect Microsoft Graph, Lansweeper or any of the 80+ data sources and the first reports open in minutes.
+Start free
+Book a demo
+SOC 2 Type 2 audited ·
+How we handle your data
+Blogs
+Zylo and Torii Alternatives for Small IT Teams (2026)
+By
+Alex Cojocaru
+|
+December 10, 2026
+Is SQL Server Management Studio Free? What SSMS and SQL Server Really Cost
+By
+Alex Cojocaru
+|
+December 9, 2026
+Windows Server 2025 CALs: User vs Device, RDS CALs and Prices
+By
+Alex Cojocaru
+|
+December 8, 2026
+SAM and ITAM Job Market Report 2026: Pay, Roles and Who Is Hiring
+By
+Alex Cojocaru
+|
+December 7, 2026
+Your Microsoft 365 Renewal Is the Price Increase: What to Check Before You Renew
+By
+Alex Cojocaru
+|
+December 7, 2026
+How to Find the SaaS Apps Employees Pay For (Shadow IT Discovery Tools Compared)
+By
+Alex Cojocaru
+|
+December 5, 2026
+The open, modular Software Asset Management platform. Turn complex IT data into clear, actionable insight.
+Start free
+Book a demo
+SOC 2 Type 2 audited
+Data stays in the region you choose
+Trust and security
+LICENSEWARE footer
+Apps
+NEO
+LICENSEWARE Collector
+Software Inventory Manager
+License and Contracts Manager
+Infrastructure Mapper
+Self Assessment Service
+Microsoft Deployment Manager
+Adobe Deployment Manager
+Red Hat Deployment Manager
+Oracle Database Manager
+Oracle Java Deployment Manager
+Oracle Middleware Manager
+Integrations
+Microsoft
+ServiceNow
+Lansweeper
+ManageEngine
+NinjaOne
+Proactivanet
+Solutions
+Cost Optimization
+Audit Defense
+Software Rationalization
+Renewal Optimization
+Software Reclamation
+Plans
+Free
+PAYG
+Core
+Advanced
+Partners
+End User Partners
+Software Resellers
+Managed Service Providers
+Company
+About
+Careers
+Legal
+Invest
+Media Room
+Resources
+Data Sources
+Releases
+Documentation
+Blog
+LICENSEWARE Wiki
+FAQ
+Compare
+Get in touch
+Builders House, AFI Park 1, Bucharest, Romania
++1 (914) 600-3362
++44 788 329 9357
+contact@licenseware.io
+sales@licenseware.io
+© 2026 Licenseware Technology Services S.R.L. · Reg. J21/238/2021 · VAT RO42866470 · DUNS 663009787 · Registered office: Independenței 1, Slobozia, Romania. LICENSEWARE® is a registered trademark in the EU and UK.
+Legal
+Privacy
+Terms
+DPA
+Trust
+Cookie settings
+This demo is hosted by Arcade, which sets its own cookies.
+This video is hosted by YouTube, which sets its own cookies.
+Load demo
+Play video
+Cookie settings
+Our cookie banner could not load. A browser setting, extension, VPN or network filter is blocking it. While it is blocked we set no analytics or marketing cookies.
+Close

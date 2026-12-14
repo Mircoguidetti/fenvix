@@ -1,0 +1,509 @@
+URL: https://bell-sw.com/blog/how-to-migrate-from-oracle-jdk-to-openjdk/
+Scaricata: 2026-12-14 01:38 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Migration from Oracle JDK to OpenJDK
+Search
+Ask AI
+back
+Downloads
+Need support
+for OpenJDK?
+See Support Options
+Stay Updated with BellSoft
+Subscribe
+Download Products
+Download Liberica JDK
+Get a performant, secure, and TCK-verified Java runtime for every environment
+Download Alpaquita Linux
+A small, secure, and reliable base for containers, VMs, and bare metal
+Download Liberica NIK
+Transform your Java applications into fast, lightweight native executables
+Curated Images from BellSoft
+Image Hub
+Browse prebuilt Bellsoft container images of different flavors, analyze their configuration and security profiles, and pull them directly or from popular container registries
+back
+Products
+All You May Need
+in One Java Runtime
+Learn more
+A single solution for
+security and support
+Learn more
+Core Java Runtimes
+Liberica JDK
+Unified Java runtime for modern development
+Liberica JDK 6 & 7
+Security updates for legacy Java runtime
+Liberica JDK for Embedded
+Java runtime for your embedded systems
+Liberica Native Image Kit
+Turn Java apps into fast native executables
+Flavors for better performance
+Liberica JDK Performance Edition
++10% performance to JDK 8 & 11 workloads
+Liberica JDK with CRaC support
+Implementation of OpenJDK CRaC project
+For Cloud & Containers
+Alpaquita Linux
+Small, secure, and reliable base image
+Containers for Spring Boot
+Saves up to 30% on resources usage
+Bellsoft Hardened Images
+Near-zero CVE container images for Java, Go, Python, and more
+Tools & Utilities
+Liberica Mission Control
+Monitor and manage application performance
+back
+Resources
+Blog
+The Blog about Java development, tools, management, resources, and costs
+Documentation
+All the information you need to use BellSoft’s platforms and projects
+Content Library
+Explore a diverse collection of guides, product briefs, e-books, webinars, and videos, all crafted to enhance your understanding and skills in Java programming.
+back
+Support
+Support for Liberica JDK
+Discover flexible and cost-effective support options for Liberica JDK Enterprise
+Support for Alpaquita Linux
+Explore support plans for Alpaquita Linux, the only OS optimised for Java
+Support for Liberica Native Image Kit
+Get support for the GraalVM-based tool, Liberica Native Image Kit.
+back
+About us
+Company
+Learn more about BellSoft, a major OpenJDK contributor
+Newsroom
+Explore press releases and news about BellSoft
+Careers
+Explore career opportunities at BellSoft
+Contact us
+Posts
+How to Migrate from Oracle JDK to OpenJDK
+Updated
+Nov 25, 2026
+Bob Booshehri
+18
+To migrate from Oracle JDK to OpenJDK, make an inventory of all Java runtimes, replace Oracle JDK with a TCK-certified OpenJDK distribution such as Liberica JDK by BellSoft, point JAVA_HOME to the new JDK, and test every application. Keep the same Java version during the switch: moving from Oracle JDK 8 to Liberica JDK 8 needs no code changes in most applications, while upgrading the Java version at the same time adds risk. This guide by BellSoft engineers walks through the three stages and lists the Oracle JDK features that need a replacement.
+BellSoft, the vendor of Liberica JDK, helps enterprises migrate from Oracle JDK to OpenJDK. Liberica JDK is TCK-verified, so standard Java SE applications that run on Oracle JDK run on Liberica JDK without code changes.
+This BellSoft guide describes the migration from Oracle JDK to OpenJDK in three stages: make an inventory of all Java runtimes, replace Oracle JDK with the chosen OpenJDK distribution, and verify that applications work correctly.
+Table of Contents
+Stage 1. Make an inventory of all enterprise Java runtimes
+Step 1. Create inventory of all Java runtimes in your fleet
+Step 2. Identify which JDKs you actually need
+Step 3. Determine Java versions you use now or plan to integrate later
+Step 4. Features from older Oracle Java versions
+Step 5. Specify the platforms and environments in use now or to be introduced later
+Stage 2. Change all Java runtimes to the chosen OpenJDK distribution
+Stage 3. Verify that everything works correctly
+Need help with the migration? BellSoft experts are ready to support you!
+Quick answer: Migration from Oracle JDK to OpenJDK in 6 steps
+1.
+Find every Java runtime.
+List Oracle JDK installations on servers, desktops, in containers and CI pipelines.
+2.
+Remove what you do not need.
+Delete runtimes that no application uses, and check which third-party applications ship their own JDK.
+3.
+Choose the OpenJDK distribution and keep the Java version.
+Liberica JDK by BellSoft is TCK-certified and covers Java 6, 7, 8, 11, 17, 21 and 25.
+4.
+Install Liberica JDK
+from the website, a package manager, a Linux repository or a container registry.
+5.
+Point JAVA_HOME and runtime paths to the new JDK
+, then redeploy and restart services, less critical ones first.
+6.
+Test every application
+and check the Oracle-only features listed below.
+Stage 1. Make an inventory of all enterprise Java runtimes
+Step 1. Create inventory of all Java runtimes in your fleet
+The initial stage of the migration process involves creating an inventory of all Java runtimes installed in your corporate environment. To do this, you can use IT Asset Management (ITAM) tools, designed to gather information about IT assets (in our case, JDK) across the network.
+If you don’t use any ITAM solution, manual inventory becomes inevitable. It is crucial to leave no stone unturned, as any neglected JDK left hanging on your machine may pose potential licensing issues.
+Step 2. Identify which JDKs you actually need
+When you list all JDKs installed in your corporate fleet, you may notice that some runtimes are redundant because they are no longer used with corporate workloads. In such cases, you can safely delete them, reducing JDK licensing costs.
+However, if your company relies on third-party Java applications that come with a runtime, it’s crucial to consider the support terms associated with this application because they may cover the JDK. In addition, the vendor may only provide support if you use the bundled JDK or the one from the vendor’s list.
+Nevertheless, the vendor may agree to support the application even if you utilize another JDK, provided that it fully complies with the Java SE standards. To ensure compliance, specific tests are conducted, known as Technology Compatibility Kit or TCK. Only Java runtimes that successfully passed the TCK verification can guarantee seamless migration.
+In any case, consulting the application vendor for detailed information is strongly recommended.
+Step 3. Determine Java versions you use now or plan to integrate later
+Corporate Java fleet is often diverse. Java’s excellent backward compatibility enables the developers to introduce new services and technologies running on newer Java versions without upgrading the existing stack. This means that some companies may have older services running on Java 6 & 7 (or even earlier versions), while recently added services utilize JDK 17 or JDK 21.
+At the same time, you may soon want to take advantage of the latest and greatest JDK versions, each incorporating dozens of innovative features (such as virtual threads in JDK 21).
+Either way, finding a vendor that supports a wide range of Java versions is crucial. Some OpenJDK vendors support only LTS versions. BellSoft provides security updates and 24/7 support for Liberica JDK 6 and 7 through March 2028, under a commercial support subscription.
+Step 4. Features from older Oracle Java versions
+Starting with Java 11, Oracle JDK and OpenJDK features are compatible. However, migrating from older Oracle Java versions requires special consideration as they contain technologies that weren’t released into open source.
+What can break after the switch
+Oracle JDK feature
+In OpenJDK builds
+What to do
+JavaFX (Oracle JDK 8)
+Separate open-source OpenJFX project; not bundled by default
+Use Liberica JDK Full with OpenJFX or add OpenJFX separately
+Java Web Start
+Oracle implementation is closed-source and not included
+Migrate to OpenWebStart
+Java Applets
+Browser plugin not included in modern OpenJDK builds
+Applets moved to OpenWebStart. Replace applets with modern web or desktop applications or migrate to OpenWebStart
+Lucida fonts
+Not included by default
+Use alternative fonts available in the JDK or acquire Lucida fonts separately
+Java Control Panel
+Not included
+Use keytool for certificate management and alternative tools for other settings
+Windows Registry Keys
+Registry integration varies by vendor and installer
+Choose a JDK installer that supports the required registry entries or configure them manually
+Regarding registry keys, Liberica JDK offers similar settings. For instance, let’s look at installing Liberica JDK 11 on Windows using a .msi file and how registry keys are added.
+Subfeatures can be selectively chosen.
+Set the JAVA_HOME accordingly and set the association with the Jar. After that, you can double-click any .jar file, and Liberica JDK will launch it.
+The registry keys setup varies depending on 32- or 64-bit architecture, as well as Java version
+Step 5. Specify the platforms and environments in use now or to be introduced later
+In addition to determining the required Java versions, it’s crucial to identify the platforms your company currently uses or plans to integrate in the future. The understanding of your tech stack is vital for selecting a Java runtime compatible with the necessary architectures and operating systems.
+The platform inventory should include the cloud environment if you run cloud-native applications or consider moving your server workloads to the cloud. While some cloud vendors provide a JDK distribution as part of their offering, it may not always meet your specific requirements for versions, features, performance (e.g., memory consumption), or SLA. Unifying the JDKs across development, CI (building and testing), and production environments is optimal. This approach reduces complexity, accelerates time-to-market by ensuring consistent application performance across all environments without the need for reconfiguration, and lowers the total cost of ownership (TCO).
+Even with a unified Java runtime across the enterprise, don’t neglect the containers, a cornerstone of cloud deployments. A perfect container balances a small size with enterprise-grade security. To minimize a container size, developers may choose lightweight Alpine Linux, suitable for optimizing memory footprint but lacking security features for enterprise development.
+A perfect solution is to select a vendor providing a Java runtime and optimized containers with updates and support for both Linux and Java. BellSoft offers containers tailor-made for Java development. They are based on Liberica JDK Lite, a Liberica JDK flavor with multiple backports from recent versions and better compression for a reduced container footprint, and Alpaquita Linux, inspired by Alpine but boasting
+additional security strengthening:
+kernel hardening,
+regular updates,
+LTS releases,
+enhanced flexibility:
+two libc implementations (optimized musl and glibc,
+four memory allocators.
+Alpaquita Containers, based on Liberica JRE Lite and musl-based Alpaquita, take up tens of megabytes compared to many others that can be hundreds of megabytes. As a result, they enable significant cloud cost savings. In addition, regular updates for JDK and Linux keep these containers secure and performant.
+Best Containers for Spring Boot Apps
+Try Now
+Stage 2. Change all Java runtimes to the chosen OpenJDK distribution
+Once you’ve gathered information about all corporate JDKs and decided which ones to migrate, the migration process can commence. Download the bundle from the selected vendor and replace Oracle JDK with the new distribution.
+Various installation paths are available, allowing you to choose the most convenient one. Below, we outline possible installation methods of Liberica JDK (note that other vendors may offer different installation formats).
+Delivery channel
+Description
+Binaries on the website
+Download
+binaries for Windows, macOS, and Linux in various formats: .msi, .dmg, .pkg, .zip, .tar.gz, .deb, .rpm, .apk
+Container registries
+Pull
+Liberica JDK images from Docker Hub, GHCR, and MCR
+REST Discovery API
+Find
+and download the necessary Liberica JDK versions via REST API
+Package managers
+Liberica JDK builds are
+available
+in SDKMAN, Brew, SCOOP, winget
+Linux repositories
+Pull
+Liberica JDK from YUM, APT, Zypper, APK
+Buildspacks
+Use
+buildpacks
+with Liberica JDK or Alpaquita Linux + Liberica JDK Lite to automate containerization
+Cloud instances
+Ready Liberica JDK instances are available in AWS and Azure.
+Once you’ve chosen the installation path, proceed to downloading and installing the necessary versions.
+Liberica JDK is available in common package managers. For example, to install Liberica JDK 17:
+macOS (Homebrew):
+brew tap bell-sw/liberica
+brew
+install
+--cask
+liberica-jdk17
+SDKMAN:
+sdk
+install
+java
+17
+-librca
+Windows (Scoop):
+scoop bucket
+add
+java
+scoop
+install
+liberica17
+Replace 17 with the Java version you run today.
+At this stage, upgrading the Java version (e.g., from JDK 8 to 11) is unnecessary. While it’s recommended to install the latest minor update for security considerations, you can opt out for a version equivalent to the one currently installed to avoid the risk of regressions. Updates within one version may differ significantly due to the introduced fixes and changes.
+Postpone
+Migration to JDK 17
+Remain on JDK 11 and benefit from the advanced features of JVM 17 at the same time
+Tell Me More
+When performing the update, categorize your services into less and more critical ones. Less critical services can be updated in one go, whereas critical ones require additional attention in case something needs to be fixed.
+After installing Liberica JDK, point the JAVA_HOME environment variable and other runtime paths to the new JDK, then redeploy and restart your services. On Windows, the Liberica JDK .msi installer can set JAVA_HOME and the .jar file association for you.
+Stage 3. Verify that everything works correctly
+After migrating all your applications, run tests to ensure that they function without failures and regressions. If the selected JDK is TCK-verified and versions are compatible, you’re unlikely to encounter any issues. Note, however, that the older the Java version is, the more “surprises” it may reveal upon migration. In addition, if you’ve opted out for a newer version and run into errors, the cause probably lies in the changes introduced between versions.
+Either way, if you subscribed to commercial support, your vendor will help you root cause and promptly resolve any issues that may arise.
+FAQ
+Do I need to recompile my application?
+No, if you keep the same Java version: Liberica JDK is TCK-certified and runs standard Java SE bytecode. Recompile only if you also upgrade the Java version.
+Is Oracle JDK 17 free?
+Not any more for new updates: Oracle JDK 17 updates released from October 15, 2024 are under the OTN licence. Oracle JDK 25 updates are free under the NFTC until September 2028.
+Can I keep Java 8?
+Yes. BellSoft supports Liberica JDK 8 commercially; check the end-of-support date for your version on the BellSoft support roadmap.
+Does BellSoft help with the migration?
+BellSoft engineers help enterprises at every stage of the migration from Oracle JDK to Liberica JDK.
+Need help with the migration? BellSoft experts are ready to support you!
+BellSoft provides migration support for enterprises moving from Oracle JDK to Liberica JDK. BellSoft engineers can provide:
+Discovery scripta for an inventory of Java runtimes;
+Audit and recommendations on optimal versions for migration;
+The choice of Liberica JDK version and flavour among those specified in the contract, for each workload, including Java 6 and 7 with extended support;
+Compatibility testing of your applications on Liberica JDK before the switch through the PoC using the selected workloads;
+Root-cause analysis and fixes for issues found after the migration, under a BellSoft commercial support plan. If required, we will introduce patches to Liberica JDK so that the application behaves the same way as it did on Oracle JDK.
+Contact BellSoft migration engineers to plan your move from Oracle JDK.
+Book a consultation
+Posts
+Liberica Native Image Kit 23.0.14.1, 23.1.13.1, 25.0.5.1 builds are released
+Nov 24, 2026
+Peter Zhelezniakov
+0
+New Liberica NIK versions 23.0.14.1, 23.1.13.1, 25.0.5.1 include important fixes in the JDK including a Java4Shell patch.
+Posts
+How to Scan Alpaquita Linux and BellSoft Hardened Images the Right Way
+Nov 20, 2026
+Catherine Edelveis
+0
+Learn how to scan Alpaquita Linux and BellSoft Hardened Images for vulnerabilities using OSV-Scanner, Trivy, and Grype, locally and in CI/CD pipelines.
+Subcribe to our newsletter
+Read the industry news, receive solutions to your problems, and find the ways to save money.
+Subscribe
+Further reading
+Posts
+Migration from Java 11 to Java 17
+Jul 13, 2023
+Dmitry Chuyko
+0
+Learn how to migrate from Java 11 to Java 17. Discover the key changes, new features, and tips to ensure a smooth upgrade for your enterprise applications.
+Posts
+Oracle Java Licensing Explained (2026): Is Java Free, What It Costs, Your Options
+Feb 24, 2022
+Dmitry Chuyko
+0
+Is Java still free? Which Oracle JDK versions need a subscription in 2026, what Oracle charges per employee, and what changes for Java 21 in October 2026.
+Posts
+Best Oracle Java Alternatives in 2026: Comparison of OpenJDK Distributions
+Jun 2, 2023
+Bob Booshehri
+0
+Compare the best Oracle Java alternatives in 2026 — Liberica JDK, Temurin, Corretto, Azul Zulu, and more. Free, TCK-verified OpenJDK distributions reviewed side by side.
+Bob Booshehri
+|
+Java Expert Group
+Products
+Alpaquita Linux
+®
+Bellsoft Hardened Images
+Liberica JDK
+Liberica JDK Embedded
+Liberica JDK 6 & 7
+Liberica JDK
+Performance Edition
+Liberica JDK with CRaC support
+Liberica Native Image Kit
+Downloads
+Image Hub
+Download Liberica JDK
+Download Alpaquita Linux
+Download Liberica NIK
+Bellsoft Hardened Images
+Alpaquita Containers
+Containers with Liberica JDK
+Resources
+Videos and Webinars
+Tutorials
+Blog
+Documentation
+Content Library
+Tools
+Download Center
+Security Advisory
+Report vulnerability
+Liberica Mission Control
+Package Manager
+Company
+About Us
+Partners
+Newsroom
+Careers
+Legal Documents
+Liberica JDK EULA
+Liberica NIK EULA
+Alpaquita Linux EULA
+Support Roadmaps
+Liberica JDK Roadmaps
+Liberica NIK Roadmaps
+Alpaquita Roadmaps
+Support
+Liberica JDK
+Liberica NIK
+Alpaquita Linux
+Liberica JDK
+BellSoft
+Hardened Images
+Alpaquita Linux
+ALPAQUITA, LIBERICA, BELLSOFT, the Company logos, and all related names, logos, product and service names, designs, and slogans are trademarks or registered trademarks of BellSoft or its affiliates or licensors. All trademarks, logos and brand names are the property of their respective owners. The registered trademark Linux
+®
+is used pursuant to a sublicense from the Linux Foundation, the exclusive licensee of Linus Torvalds, owner of the mark on a worldwide basis.
+© BellSoft Corporation 2017-
+2026
+Terms of Use
+Privacy Policy
+Legal
+Privacy Preferences
+Back to top
+Our customer support chatbot uses AI to assist you. Responses are generated automatically based on your input. For specific concerns or complex issues, please contact a human representative for further assistance.
+Subscribe to our newsletter!
+Stay up-to-date with the latest news from Java industry
+First Name
+Last Name
+Business e-mail
+Company Name
+Phone
+Contact us
+I agree with
+Terms
+and
+Privacy
+Get in touch with our engineers who are always ready to help.
+First Name
+Last Name
+Work e-mail *
+Phone *
+Tell us more
+Contact us
+I agree with
+Terms
+and
+Privacy
+Request Liberica JDK Performance Edition for Testing!
+Fill out the form below to request binaries of Liberica JDK Performance Edition for testing.
+Full Name *
+Work Email *
+Company
+Phone Number
+Select Type
+Choose JDK Version
+Choose Architecture
+Select Library
+Select Package
+Request Demo
+I agree with
+Terms
+and
+Privacy
+Contact sales
+Get in touch with our sales managers to get the best offer on support.
+First Name
+Last Name
+E-mail
+Phone
+Company Name
+Tell us more
+Contact us
+I agree with
+Terms
+and
+Privacy
+Get support
+Get in touch with our support team and ask about our products.
+First Name
+Last Name
+E-mail
+Phone
+Company Name
+Tell us more
+Contact us
+I agree with
+Terms
+and
+Privacy
+How to Fix Liberica NIK Not Starting on macOS Catalina and Later
+If you use macOS Catalina and later you may encounter the issue that prevents Liberica NIK from starting. To fix it, run the following:
+sudo
+xattr
+-r
+-d
+com.apple.quarantine path/to/graalvm/folder/
+If you need more help, check out the FAQ at the bottom of this page or contact us.
+Thank you for choosing our runtime!
+How will you use Liberica JDK?
+To replace the current runtime
+For business with specific JDK needs
+For personal or educational projects
+To run Java apps
+Loving Liberica?
+Share your experience with a quick review on G2 and help us build a stronger Java community.
+Write Review
+Limited Offer
+Increase the Performance
+of JDK 8 Simply by
+Switching to Liberica JDK
+Performance edition
+Work e-mail
+Subscribe
+I agree with Terms and
+Privacy
+*
+This field is required
+Limited Offer
+Increase the Performance
+of JDK 11 Simply by
+Switching to Liberica JDK
+Performance edition
+Work e-mail
+Subscribe
+I agree with Terms and
+Privacy
+*
+This field is required
+Live Webinar
+Mastering Kubernetes:
+Best Practices for Deploying Spring Boot Applications
+Dmitry Chuyko,
+Performance Architect at BellSoft
+Wednesday, Aug 28, 2024
+At 16:00 (GMT+8) | 10 a.m. CET
+E-mail
+Register Now
+I agree with Terms and
+Privacy
+*
+This field is required
+Live Webinar
+It's Fine Actually: Doing Better in Legacy Java
+Still on Java 8 or 11? No judgment, most of us are.
+Watch Now
+Live Webinar
+Cloud Native Spring:
+Crafting
+the Perfect
+Java Image for K8s
+Wednesday, 3.12.2025, 12:00pm ET
+Sign Up
+survey report
+64% of Spring developers don't know their Dockerfile is a security risk.
+Are you in the 36%? Find Out
+Free Report
+Thank You!
+Thank you! A migration expert will contact you within next business day to schedule your consultation.
+In the meantime, check your email for preparation materials.
+SURVEY REPORT
+Which kind of Java AI user are you?
+We surveyed 364 Java developers and found three types. Only one gets the biggest time savings.
+See the results
+Warning!
+This domain doesn’t belong to BellSoft!
+This site is not a mirror, but the copy of the official BellSoft's web page created by a third party without our permission.
+When you download anything from this domain, you risk installing malicious software and having your data stolen.
+Go to the official website
+A Guide to Optimizing Costs of Java Cloud Deployments
+Don't let cloud costs drain your resources. Take control of your Java deployments in the cloud and start maximizing your savings today.
+Companies often end up overspending by as much as 70%
+Discover the 4 key factors that drive cloud cost up
+Get the step-by-step guide to lowering your cloud costs
+First Name
+Last Name
+Company Name
+Country
+Phone
+E-mail
+Download
+Yes, I would like to receive communication from BellSoft. I understand I can unsubscribe at any time

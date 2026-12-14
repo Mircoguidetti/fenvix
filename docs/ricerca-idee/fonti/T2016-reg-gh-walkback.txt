@@ -1,0 +1,243 @@
+URL: https://www.theregister.com/2025/12/17/github_charge_dev_own_hardware/
+Scaricata: 2026-12-14 01:36 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+GitHub walks back plan to charge for self-hosted runners
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+Devops
+GitHub walks back plan to charge for self-hosted runners
+Engineers cried foul over plan to charge $0.002/min.
+Brandon Vigliarolo
+Brandon
+Vigliarolo
+Published
+wed 17 Dec 2025 // 17:26 UTC
+Make us preferred on Google
+UPDATED
+Following publication of our original article, GitHub reversed its decision. The Microsoft-owned developer site has taken to X to admit it might have made a mistake by unilaterally announcing plans to charge people for using their own hardware to host runners.
+“We’ve read your posts and heard your feedback,” GitHub
+said
+. “We’re postponing the announced billing change for self-hosted GitHub Actions to take time to re-evaluate our approach.”
+The company said that it still intends to do something to help offset the “real costs” in running GitHub Actions via self-hosted runners, but “we missed the mark with this change by not including more of you in our planning.”
+REG AD
+GitHub said that it’s open to user feedback on whatever changes may come next, and opened a community discussion
+thread
+for users who want to weigh in. We note that GitHub didn’t say it won’t ever go forward with charging for self-hosted runners, only that it’s postponing the change. As one commenter on the community thread pointed out, that means charging for self-hosted runners may be a foregone conclusion.
+REG AD
+The original article is below:
+GitHub customers, take notice: Come March, the Microsoft-owned repository host will begin charging for some uses of self-hosted Actions runners.
+The change comes in the form of a
+$0.002 per minute charge
+for self-hosted runners executing jobs on private GitHub repositories. At the same time, GitHub noted in a Tuesday
+blog post
+that it's lowering the prices of GitHub-hosted runners beginning January 1, under a scheme it calls "simpler pricing and a better experience for GitHub Actions." Self-hosted runner usage on public repositories will remain free, we note.
+Regardless of the public repo distinction, enterprise-scale developers who rely on self-hosted runners were predictably not pleased about the announcement.
+"Github have just sent out an email announcing a $0.002/minute fee for self-hosted runners," Reddit user markmcw
+posted
+on the DevOps subreddit. "Just ran the numbers, and for us, that's close to $3.5k a month extra on our GitHub bill."
+The powers-that-be at GitHub owner Microsoft seem to understand that the change to self-hosted runner billing would piss off a number of customers, as the very first question in the FAQ attached to Tuesday's blog post is "why am I being charged to use my own hardware?"
+To be fair to GitHub, it’s not exactly free for the company to run the GitHub Actions infrastructure and services that self-hosted runners rely on, and that’s the company’s justification for the change.
+"Historically, self-hosted runner customers were able to leverage much of GitHub Actions' infrastructure and services at no cost," the repo host said in its blog FAQ. "This meant that the cost of maintaining and evolving these essential services was largely being subsidized by the prices set for GitHub-hosted runners."
+REG AD
+The move, GitHub said, will align costs more closely with usage. Like many similar changes to pricing models pushed by tech firms, GitHub says "the vast majority of users … will see no price increase."
+GitHub claims that 96 percent of its customers will see no change to their bill, and that 85 percent of the 4 percent affected by the pricing update will actually see their Actions costs decrease. The company says the remaining 15 percent of impacted users will face a median increase of about $13 a month.
+For those using self-hosted runners and worried about increased costs, GitHub has updated its
+pricing calculator
+to include the cost of self-hosted runners.
+MORE CONTEXT
+GitHub head ankles as Microsoft takes biz by the hand
+Let us git rid of it, angry GitHub users say of forced Copilot features
+Zig quits GitHub, says Microsoft's AI obsession has ruined the service
+New GitHub Copilot limits push AI users to pricier tiers
+As the company noted, it's also decreasing the costs of many GitHub-hosted runners, and while some will be up to 39 percent less, self-hosted runners can still work out cheaper for teams with their own hardware. The cheapest standard GitHub hosted runners using a 1-core Linux system come in at the same price as $0.002 per minute for a self-hosted runner, and haven't been adjusted under the new pricing scheme.
+Many
+commenters
+concerned over the self-hosted runner price change also expressed worry that their runners would eat into free quota minutes associated with their GitHub plan, and that appears to be a valid concern.
+"Billable self-hosted runner usage will be able to consume minutes from the free quota associated with your plan," GitHub said. In other words, the time spent using runners on your own hardware will eat into your free time and further increase your GitHub costs.
+"We believe this is a sustainable option that will not deeply impact our lightly- nor heavily-active customers, while still delivering fast, flexible workloads for the best end user experience," GitHub said. ®
+datacenter
+microsoft
+hosting
+github
+devops
+software
+Make us preferred on Google
+REG AD
+Microsoft has broken its own cloud again – this time Azure storage, and a dozen downstream services
+Looks like a bad update is the cause rather than an AI-powered cyberattack
+Voyager 1 resumes talking to engineers after a computer reset
+Have you tried turning it off and on again? Allow two days for a reply
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Rustifarians or cRustacean? Rust grows ever more important in Linux
+Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Cloudflare to ditch Belgian DNS service rather than play copyright cop
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+2 days ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+4 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+6 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+6 days ago
+Infosec
+Asia in brief
+Australian supermarket Woolworths using ‘manual procedures’ to get food into stores after cyberattacks
+PLUS: MH 370 search resumes; Chinese and Korean AI chips challenge; and more
+now
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+2 days ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+2 days ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+2 days ago
+ShinyHunters FBI data raid affected 100,000+ people, congressman reveals
+Jamie Raskin tears into director Kash Patel for litany of failures related to cybersecurity and broader conduct
+2 days ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+5 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+5 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+5 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+5 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+9 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

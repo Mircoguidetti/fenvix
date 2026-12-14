@@ -1,0 +1,765 @@
+URL: https://pve.proxmox.com/wiki/Migrate_to_Proxmox_VE
+Scaricata: 2026-12-14 01:37 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Migrate to Proxmox VE - Proxmox VE
+Migrate to Proxmox VE
+From Proxmox VE
+Jump to navigation
+Jump to search
+This article aims to assist users in transitioning to Proxmox Virtual Environment.
+The first part explains the core concepts of Proxmox VE, while the second part outlines several methods for migrating VMs to Proxmox VE. Although it was written with VMware as the source in mind, most sections should apply to other source hypervisors as well.
+Contents
+1
+Concepts
+1.1
+Architecture
+1.2
+License
+1.3
+Subscriptions
+1.4
+Cluster
+1.5
+Network
+1.6
+Storage
+1.6.1
+File or block level storage
+1.6.2
+Local storage
+1.6.3
+Shared storage
+1.6.3.1
+Storage boxes (SAN/NAS)
+1.6.3.2
+Alternatives to Snapshots
+1.6.3.3
+Unsupported File Systems
+1.7
+High Availability
+1.7.1
+HA Overview
+1.7.2
+Configuration
+1.8
+Backup
+2
+Migration
+2.1
+Target VM configuration
+2.1.1
+Best practices
+2.1.2
+VirtIO Guest Drivers
+2.1.3
+BIOS / UEFI
+2.2
+Preparation
+2.3
+Automatic Import of Full VM
+2.3.1
+Supported Import Sources
+2.3.2
+Automatic ESXi Import: Step by Step
+2.3.3
+Live-Import
+2.3.4
+Considerations for Mass Import
+2.4
+Manual Migration
+2.4.1
+Restore from backup
+2.4.2
+Clone directly
+2.4.3
+Import OVF
+2.4.4
+Import Disk
+2.4.5
+Attach Disk & Move Disk (minimal downtime)
+2.5
+Post Migration
+3
+Getting Help
+4
+See Also
+Concepts
+Architecture
+Proxmox VE is based on
+Debian
+GNU/Linux and uses a customized Linux kernel based on Ubuntu kernels. The Proxmox VE specific software packages are provided by Proxmox Server Solutions.
+Standard configuration files and mechanisms are used whenever possible, such as the network configuration located at
+/etc/network/interfaces
+.
+Proxmox VE provides multiple options for managing a node. The central web-based graphical user interface (GUI), command-line interface (CLI) tools, and REST API allow configuring node resources, virtual machines, containers, storage access, disk management, Software Defined Networking (SDN), firewalls, and more.
+Proxmox VE specific configuration files (storage, guest config, cluster, …) are located in the
+/etc/pve
+directory. It is backed by the
+Proxmox Cluster File System (pmxcfs)
+which synchronizes the contents across all nodes in a cluster.
+Virtual guests, such as virtual machines (VMs) or LXC containers, are identified by a unique numerical ID called the
+VMID
+. This ID is used in many places, such as the name of the configuration file or disk image name. Lower and upper limits for VMIDs can be defined in a Proxmox VE cluster under
+Datacenter -> Options -> Next free VMID range
+. VMIDs can also be manually assigned outside these limits when a new VM is created.
+License
+The Proxmox VE source code is freely available, released under the
+GNU Affero General Public License, v3 (GNU AGPLv3)
+.
+Other license types for Proxmox VE are not available; for example, OEM licensing is not an option. However, you can bundle Proxmox VE with other software packages as long as the terms of AGPLv3 are closely followed.
+Subscriptions
+Proxmox Server Solutions, the company behind the Proxmox VE project, offers additional services that are available with a subscription. While the Proxmox VE solution is entirely free/libre open-source software (FLOSS) and all its features are accessible at no cost, the subscription provides access to enterprise-class services:
+A subscription gives access to the
+Enterprise repository
+, which is the default, stable, and recommended repository for Proxmox VE. This special repository includes only updates which are extensively tested and thus considered stable, ensuring optimal system performance and reliability. It is recommended for production environments.
+The subscription levels Basic, Standard or Premium include enterprise-grade technical support. Technical support is available via the
+Proxmox Customer Portal
+, where you get a direct channel to the engineers developing Proxmox VE.
+In a Proxmox VE cluster, each node requires its own subscription, and all nodes need to have the same subscription level.
+For more details, see the
+Proxmox Server Solutions website
+.
+Cluster
+Proxmox VE clusters
+are multi-master clusters that operate via a quorum (majority of votes). Each node contributes one vote to the cluster. At least 3 votes are needed for a stable cluster, meaning that a Proxmox VE cluster should preferably consist of at least 3 nodes. For two-node clusters, the
+QDevice mechanism
+can be used to provide an additional vote.
+The management of the cluster can be performed by connecting to any of the cluster nodes, as each node provides the web GUI and CLI tools.
+The Proxmox VE cluster communication uses the Corosync protocol, which can support up to 8 networks and automatically switches between them if one becomes unusable.
+Note:
+For the Proxmox VE cluster network (Corosync), it is critical to have a reliable and stable connection with low latency. To avoid congestion from other services, it is considered best practice to set up a
+dedicated physical network for Corosync
+.
+Additional redundant Corosync networks
+should be configured to ensure connectivity in case the dedicated network experiences issues.
+Network
+Proxmox VE utilizes the Linux network stack. The
+vmbr{X}
+interfaces are the node's virtual switches. These interfaces are technically Linux bridges and can handle VLANs.
+Note:
+When using
+Software Defined Networking (SDN)
+, the names for the virtual switches can be defined very freely.
+Link aggregation (LAGs) are called network bonds.
+The different network layers can be stacked. For instance, two physical interfaces can be combined into a bond, which can then be used as bridge-port for a vmbr.
+VLANs can be configured in multiple ways:
+per guest NIC
+in any layer of the network stack, using the dot notation. For example, a
+bridge-port
+for a
+vmbr
+can be
+bond0.20
+to use VLAN 20 on
+bond0
+dedicated VLAN interface (that could be used as the
+bridge-port
+for a
+vmbr
+interface)
+cluster-wide, using
+SDN VLAN zones
+For more complex network setups, please refer to the
+Software Defined Networking (SDN)
+.
+Note:
+Although
+Open vSwitch
+(OVS) can be used, it is rarely necessary. Historically, the Linux bridge lacked some features, but it has caught up with OVS in most areas, making it hardly necessary to use OVS.
+Storage
+Proxmox VE utilizes storage plugins. The storage plugins interact on a higher level with Proxmox VE (for example: create & delete disk images, take snapshot, …) and handle the low-level implementation for the individual storage types.
+Proxmox VE comes with a number of
+native storage plugins
+. Additionally, it is possible for third parties to provide their plugins to integrate with Proxmox VE.
+Storages are defined at the cluster level. Content types define what a storage can be used for. The
+documentation
+has more details.
+File or block level storage
+Storage falls into roughly two categories:
+file level storage and block level storage
+.
+On a file level storage, Proxmox VE expects a specific directory structure and will create it if it is not present. Disk images are stored in files, and various file formats can be selected for VM disks, although
+qcow2
+is preferred for full functionality. A file level storage can also store additional content types, such as ISO images, container templates or backups. Examples: Local directory, NFS, CIFS, …
+On block level storage, the underlying storage layer provides block devices (similar to actual disks) which are used for disk images. Functionality like snapshots are provided by the storage layer itself. Examples: ZFS, Ceph RBD, thin LVM, …
+Local storage
+A local storage is considered to be available on all nodes but physically different on each node. This means that a local storage can have different content on each node. In case some nodes do not have the local storage present, use the list of nodes in the storage configuration to restrict the storage to the nodes on which it is present.
+Examples of local storage types are: ZFS, Directory*, LVM*, BTRFS.
+Note:
+*Directory and LVM (non-thin) are usually local, but can be shared in some circumstances.
+Shared storage
+A shared storage is considered to be available with the same contents on all nodes. Some storage types are shared by default, for example any network share or Ceph RBD.
+Some storage types are local by default, but can be marked as
+shared
+. The
+shared
+flag tells the Proxmox VE cluster that an external mechanism ensures that all nodes access the same data.
+Storage boxes (SAN/NAS)
+We generally recommend Ceph for shared storage. However, there may be scenarios where you want to use storage provided by a pre-existing NAS/SAN for shared storage in your cluster. Logical disks (LUNs) on a SAN are usually accessed by all nodes in the cluster via Fibre Channel (FC), iSCSI, or direct-attached SAS.
+As of Proxmox VE 9.2 (May 2026), there are at least the following options:
+Your storage vendor may provide a custom Proxmox VE storage plugin. Such plugins could potentially provide snapshot capability.
+One big iSCSI/FC LUN with shared LVM-thick in the default configuration.
+LVM is used to allocate space for VM disks on the LUN, see
+the admin guide
+.
+Advantages:
+Low maintenance burden, as new guest disks can be created on the Proxmox VE side.
+Disadvantages:
+Snapshots are not possible by default, but "Allow Snapshots as Volume-Chain" adds support for snapshots (see next point). For other alternatives, see
+Alternatives to Snapshots
+.
+One big iSCSI/FC LUN with shared LVM-thick and "Allow Snapshots as Volume-Chain" enabled (technology preview).
+LVM is used to allocate space for VM disks on the LUN, see
+the admin guide
+.
+"Snapshots as Volume-Chain" was introduced as a technology preview in Proxmox VE 9.0 and can be enabled on thick-provisioned LVM storages.
+Advantages:
+Low maintenance burden, as new guest disks can be created on the Proxmox VE side.
+Snapshot functionality is available for VM disks in qcow2 format.
+Disadvantages:
+For VMs with TPM state, the top-most snapshot cannot be removed while the VM is running.
+Snapshot volumes are currently thick-provisioned LVM logical volumes, but the underlying block storage may provide thin provisioning.
+Network filesystems (e.g. NFS, SMB/CIFS).
+Advantages:
+Snapshots possible with the
+qcow2 format
+. By default, internal qcow2 snapshots are used. "Snapshots as Volume-Chain" (technology preview) can be optionally enabled.
+Disadvantages:
+Snapshots of containers are not possible (as containers cannot use qcow2).
+When using "Snapshots as Volume-Chain" (technology preview) with VMs with TPM state, the top-most snapshot cannot be removed while the VM is running.
+One iSCSI/FC LUN per guest disk (not recommended!).
+Advantages:
+Snapshots often possible on the SAN side.
+Disadvantages:
+High maintenance burden, as you have to manually create one LUN on the SAN side per guest disk.
+ZFS over iSCSI
+. Requires a storage box with ZFS and SSH support and supported iSCSI management tooling.
+Manually set up a shared-disk clustered file system, mount it and create a shared directory storage (see also
+Unsupported File Fystems
+).
+Disadvantages:
+Not a supported setup.
+Snapshots of containers are not possible (as containers cannot use qcow2).
+When using "Snapshots as Volume-Chain" (technology preview) with VMs with TPM state, the top-most snapshot cannot be removed while the VM is running.
+When using iSCSI/FC/SAS, there are often multiple redundant connections to the SAN. In this case, multipath should be configured as well. See
+Multipath
+for a generic tutorial. Consult the documentation of the storage box vendor for any specifics in the multipath configuration.
+Alternatives to Snapshots
+If an existing iSCSI/FC/SAS storage needs to be repurposed for a Proxmox VE cluster and using a network share like NFS/CIFS is not an option, it may be possible to rethink the overall strategy; if you plan to use a
+Proxmox Backup Server
+, then you could use backups and live restore of VMs instead of snapshots.
+Backups of running VMs will be quick thanks to dirty bitmap (aka changed block tracking) and the downtime of a VM on restore can also be minimized if the
+live-restore
+option is used, where the VM is powered on while the backup is restored.
+Unsupported File Systems
+In case you want to use a network share or clustered file system that is not supported by the native storage plugins, you can install the necessary packages manually (Proxmox VE is based on Debian) and make the file system available at some mount path. Then, you can add a directory storage for the mount path in Proxmox VE and mark it as
+shared
+.
+Note:
+Add the
+is_mountpoint
+flag to such a directory storage so that Proxmox VE only uses it once it detects a file system mounted at the specified path:
+pvesm set {storage} --is_mountpoint 1
+. Without the flag, Proxmox VE may write to the file system of the host OS if the mount is not available.
+Please note that unsupported file systems are out of scope of the technical enterprise support.
+High Availability
+HA Overview
+Here is how
+high availability (HA) works in a Proxmox VE cluster
+:
+Every node running HA guests reports its presence to the cluster every 10 seconds.
+If a node fails or loses network connectivity, the rest of the cluster waits for some time (~2 minutes) in case the node comes back (for example if the network problems are quickly resolved).
+If the node does not come back, the HA guests that were running on the failed node are recovered (started) in the remaining cluster. This requires that all resources for the guest are available. This primarily means disk images must be available on a shared storage. Passed-through devices must also be considered for the recovery to work.
+Once HA guests are running on a node (Datacenter -> HA shows the node as "active"), a stable Corosync connection is important! Therefore, it is best practice to have at least one dedicated network just for Corosync. Nodes use the Corosync network to communicate with the Proxmox VE cluster and report their presence. You can configure additional Corosync links during cluster creation or
+afterwards
+. Corosync can switch between multiple networks and will do so if one of the networks becomes unusable.
+If a node is running but loses the Corosync connection to the quorate (majority) part of the cluster, it will wait for about a minute to see if it can reconnect. If it can, everything is fine. If not, the node will fence itself. This is basically the same as hitting the reset button on the machine. This is necessary to ensure that the HA guests on that node are definitely powered off and there is no risk of data corruption when the (hopefully) remaining rest of the cluster recovers them.
+Corosync will consider a network unusable if it is completely down or if the latency is too high. Latency can become too high due to other services congesting the physical link. For example, anything related to storage or backup has a good chance of saturating a network link. These two factors can even be combined, for example if the same physical link is used to access the disk images and write the data to the backup target.
+If all or most nodes in the cluster experience the same Corosync connection problems and fence themselves, it will look like the cluster has rebooted out of the blue.
+There is currently (as of 2025) no fault tolerance available where two VMs on different nodes run in lockstep. The feature is called COLO in QEMU/KVM and currently under development in QEMU/KVM.
+Configuration
+To use HA, the guest disk images need to be available on the nodes. Usually, this means that they should be stored on a shared storage. In smaller clusters, ZFS and
+Replication
+may be an alternative, but it has the caveat that it is asynchronous and could therefore result in some data loss, depending on when the last successful replication took place.
+For passed-through devices in an HA environment,
+resource mappings
+can be used to simplify the allocation.
+HA groups
+are not always necessary, but can help to control the behavior of the HA functionality. This can be useful if certain guests can be recovered only on a subset of nodes, for example if a certain storage or passed-through device is not available on all nodes. If HA is handled on the application layer (in-guest), the HA groups can be utilized to make sure that VMs will never run on the same node.
+Backup
+Proxmox VE has backup integration using either the archive-based
+Proxmox vzdump
+tool or the
+Proxmox Backup Server
+. Both solutions create full backups.
+Proxmox Backup Server provides deduplication independent of the file system. In addition, only incremental changes since the last backup are sent when backing up running VMs.
+This results in fast backups of VMs and minimal storage usage on the Proxmox Backup Server. Additionally, Proxmox Backup Server supports live-restore of VMs, which means the VM can be started right away while the restore is still ongoing.
+There might be other third-party backup software that integrates with Proxmox VE.
+Migration
+There are two methods for migrating Virtual Machines: manual or automatic import of the full VM. It is highly recommended to test the migration with one or more test VMs and become familiar with the processes before moving the production environment.
+Target VM configuration
+Best practices
+The configuration of the target VM on Proxmox VE should follow best practices. They are:
+CPU: the cpu type should match the underlying hardware closely while still allowing live-migration.
+if all nodes in the cluster have the exact same CPU model you can use the
+host
+CPU type.
+if some nodes in the cluster have different CPU models, or you plan to extend the cluster using different CPUs in the future, we recommend using one of the generic
+x86-64-v<X>
+models.
+The
+Virtual Machine CPU type documentation
+has more details.
+Network: VirtIO has the least overhead and is preferable. Other NIC models can be chosen for older operating systems that do not have drivers for the paravirtualized VirtIO NIC. See the
+VM Network documentation
+for details.
+Memory: Enable the "Ballooning Device". Even if you do not need memory ballooning, it is used to gather detailed memory usage information from the guest OS. See the
+VM Memory documentation
+for details.
+Disks:
+Bus type:
+SCSI
+with the SCSI controller set to
+VirtIO SCSI single
+to use the efficient VirtIO-SCSI driver that also allows IO threads. For this to work, the guest needs to support VirtIO (see below).
+Discard
+enabled to pass through trim/discard commands to the storage layer (useful when thin provisioned).
+IO thread
+enabled to delegate disk IO to a separate thread.
+See the
+VM Disk documentation
+for details.
+Qemu: Installing the QEMU guest agent in VMs is recommended to improve communication between the host and guest and facilitate command execution in the guest. Additional information can be found
+here
+.
+VirtIO Guest Drivers
+It is best to ensure that the Virtio drivers are installed in the guest and loaded in the initramfs before migrating the guest.
+If the VM has already been migrated and no longer boots because no hard disk driver for virtio scsi is installed, you can boot into recue mode, as the initramfs in the rescue boot entry normally contains more drivers.
+However, if there is no rescue boot entry, you can boot the VM with
+IDE
+or
+SATA
+for the hard disk bus type, as these drivers should normally always be installed.
+Windows VMs require
+additional neccesarry steps
+to switch the (boot) disk to VirtIO SCSI drivers.
+For Linux VMs it might be necessary to
+include the drivers in the initramfs
+.
+When creating new Windows VMs, you can directly install the VirtIO drivers in the Windows installation setup wizard by adding an extra CDROM drive with an ISO containing the
+Windows VirtIO drivers
+.
+BIOS / UEFI
+The BIOS setting depends on the source VM. If it boots in legacy BIOS mode, it needs to be set to
+SeaBIOS
+. If it boots in UEFI mode, set it to
+OVMF (UEFI)
+.
+Some operating systems will not set up the default boot path in UEFI mode (
+/EFI/BOOT/BOOTX64.EFI
+) but only their own custom one. In such a situation, the VM will not boot even when the BIOS is set correctly. You will have to enter the UEFI BIOS and
+add the custom boot entry
+. An EFI Disk needs to be configured in the Hardware panel of the VM to persist these settings.
+Preparation
+Before the migration, remove any guest tools specific to the old hypervisor, as it might be difficult to remove them after.
+Note down the guest network configuration, so you can manually restore it.
+On Windows, consider removing the static network configuration, if there is any. After the migration, the network adapter will change and Windows will show a warning if you configure the same IP address on another network adapter, even if the previous one is not present anymore.
+In case of DHCP reservations, either adapt the reservation to the new MAC address of the target VM NIC, or set the MAC address on the target VM NIC manually.
+If full-disk encryption is used in the VM and the keys are stored in a virtual TPM device, consider disabling it. It is currently not possible to migrate the vTPM state to Proxmox VE from VMware. Make sure to have the manual keys to decrypt the VM available, just in case.
+Power down the source VM.
+Automatic Import of Full VM
+Proxmox VE provides an integrated VM importer using the storage plugin system for native integration into the API and web-based user interface.
+You can use this to import the VM as a whole, with most of its config mapped to Proxmox VE's config model and reduced downtime.
+Supported Import Sources
+At time of writing (November 2024), VMware ESXi and OVAs/OVFs are supported as import source, however, further sources may be added as well using this modern mechanism in the future.
+Import was tested from ESXi version 6.5 up to version 8.0.
+Importing a VM with disks backed by a VMware vSAN storage does not work. A workaround may be to move the hard disks of the VM to another storage first.
+Importing from a datastore with special characters like '+' might not work. A workaround may be to rename the datastore.
+Importing a VM from VMware ESXi can be significantly slower if the VM has snapshots.
+Encrypted VM disks, for example via a Storage Policy, cannot be imported. Remove the encryption policy to remove the encryption first.
+Automatic ESXi Import: Step by Step
+To import VMs from an ESXi instance, you can follow these steps:
+Make sure that your Proxmox VE is on version 8 (or above) and has the latest available system updates applied.
+Add an "ESXi" import-source storage, through the
+Datacenter -> Storage -> Add
+menu.
+Enter the domain or IP-address and the credentials of an admin account here.
+If your ESXi instance has a self-signed certificate you need to add the CA to your system trust store or check the
+Skip Certificate Verification
+checkbox.
+Note: While one can also import through a vCenter instance, doing so will dramatically reduce performance.
+Select the storage in the resource tree, which is located on the left.
+Check the content of the import panel to verify that you can see all available VMs.
+Select a VM you want to import and click on the
+Import
+button at the top.
+Select at least the target storage for the VMs disks and network bridge that the VMs network device should connect to.
+Use the
+Advanced
+tab for more fine-grained selection, for example:
+choose a new ISO image for CD-ROM drives
+select different storage targets to use for each disk if there are multiple ones
+configure different network hardware models or bridges for multiple network devices
+disable importing some disks, CD-ROM drives or network devices
+Please note that you can edit and extend even more options and details of the VM hardware after creation.
+Optionally check the
+Resulting Config
+tab for the full list of key value pairs that will be used to create the VM.
+Make sure you have completed the
+preparations for the VM
+, then power down the VM on the source side to ensure a consistent state.
+Start the actual import on the Proxmox VE side.
+Boot the VM and then check if any
+post-migration changes
+are required.
+Live-Import
+Proxmox VE also supports live import, which means the VM is started during the import process. This is achieved by importing the hard disk data required by the running guest operating system at an early stage and importing the remaining data asynchronously in the background.
+This option reduces downtime. Please note that the VM on the ESXi is still switched off, so there will be some downtime.
+The IO performance will get slightly reduced initially.
+How big the impact is depends on many variables, like source and target storage performance, network bandwidth, but also the guest OS and workload running in the VM on start-up.
+Most often using live-import can reduce the total downtime of a service by a significant amount of time.
+Note:
+should the import fail, all data written since the start of the import will be lost.
+That's why we recommend testing this mechanism on a test VM, and to avoid using it in networks with low bandwidth and/or high error rates.
+Considerations for Mass Import
+When importing many virtual machines, one might be tempted to start as many imports in parallel as possible.
+However, while the FUSE filesystem that provides the interface between Proxmox VE and VMware ESXi can handle multiple imports, it's still recommended to serialize import tasks as much as possible.
+The main limiting factors are:
+The connection limit of the ESXi API. The ESXi API has a relatively low limit on the number of available connections. Once the limit is reached, clients are blocked for roughly 30 seconds.
+Starting multiple imports at the same time means that the ESXi API is more likely to be overloaded. In that case, it will start blocking all requests, including all other running imports, which can result in hanging IO for guests that get live-imported.
+To reduce the possibility of an overloaded ESXi, the Proxmox `esxi-folder-fuse` service limits parallel connections to four and serializes retries of requests after getting rate-limited.
+If you still see rate-limiting or
+503 Service Unavailable
+errors
+you can try to adapt the session limit options
+, either increase it significantly or set it to
+0
+, to disable it completely. Depending on your ESXi version, you can change this by:
+ESXi 7.0: Adapting the
+Config.HostAgent.vmacore.soap.maxSessionCount
+option, located on the web UI under Host -> Manage -> System -> Advanced Settings
+ESXi 6.5/6.7: Set the
+<sessionTimeout>
+and
+<maxSessionCount>
+values to
+0
+in the
+/etc/vmware/hostd/config.xml
+configuration and either restart
+hostd
+(
+/etc/init.d/hostd restart
+) or reboot your ESXi.
+If you cannot find those options you can add them by inserting
+<soap><sessionTimeout>0</sessionTimeout><maxSessionCount>0</maxSessionCount></soap>
+inside the
+<config>
+section (restart
+hostd
+afterwards).
+The memory usage of the read-ahead cache, used to cope with small read operations. Each disk has a cache consisting of 8 blocks of 128 MiB each.
+Running many import tasks at the same time could lead to out-of-memory situations on your Proxmox VE host.
+In general, it is advised to limit imports such that no more than four VM disks are imported at the same time.
+This could mean four VMs with one disk each, or one VM with four disks. Depending on your specific setup, it might be only possible to run just one import at a time, but it might be also feasible to run several parallel imports simultaneously.
+Manual Migration
+Several methods are possible to migrate the disks of the powered-down source VM to the new target VM. They will have different downtimes. For large VM disks, it may be worth the effort to choose a more involved method, as the VM downtime can be reduced considerably.
+Restore from backup
+If you already have backups of the VMs, check if the backup solution provides an integration with Proxmox VE. Alternatively, it might be possible to boot the VM from a live medium and do an in-place restore from a backup, similar as if you would restore to bare-metal.
+Clone directly
+By using tools like
+Clonezilla
+, it is possible to clone the source VM disks directly to the newly created target VM. This usually means booting the source and target VM with the live medium. Then it is typically possible to either clone the disk directly to the target VM or store it into an image on a network share and clone it from there to the target VM.
+Import OVF
+If the VM was exported as OVF, you can import it either with the
+import function in the GUI
+or with the command
+qm importovf
+.
+One way to export a VM from VMware, even directly to the Proxmox VE host, is via the
+ovftool
+which can be
+downloaded
+from VMware. Make sure the version is new enough to support your used version of ESXi.
+Download the Linux 64-bit version. To unzip the ZIP archive on a Proxmox VE host, the
+unzip
+utility needs to be installed with
+apt install unzip
+first.
+To run the
+ovftool
+, navigate to the location it was extracted to and run it with the following parameters when connecting to an ESXi host.
+./ovftool vi://root@{IP or FQDN of ESXi host}/{VM name} /path/to/export/location
+When connecting to a vCenter instance, the command will look like this:
+./ovftool vi://{user}:{password}@{IP or FQDN of vCenter}/{Datacenter}/vm/{VM name} /path/to/export/location
+If you are unsure about the location of the source VM, you can run the
+ovftool
+without any additional source location and without a path to export to. It will then list the possible next steps. For example:
+./ovftool vi://{user}:{password}@{IP or FQDN of vCenter}/{Datacenter}/
+Once exported, navigate to the export directory that contains the
+{VM name}.ovf
+and matching
+vmdk
+file.
+The command to import is:
+qm importovf {vmid} {VM name}.ovf {target storage}
+For example:
+qm importovf 100 Server.ovf local-zfs
+Since the VM will be created by this command, choose an free
+VMID
+or press Tab for auto-completion of the next free VMID. The target storage can be any storage on the node for which the content type "Disk Image" is enabled.
+Note:
+If the target storage stores the disk images as files, the
+--format
+parameter can be used to define the file format. Available are the following options:
+raw
+,
+vmdk
+,
+qcow2
+. The native format for QEMU/KVM is
+qcow2
+.
+When the import is finished, the VM configuration needs to be finalized:
+Add a network card
+Adjust settings to follow
+best practices
+. For example, you can use the CLI to set the CPU type and SCSI controller:
+qm set {vmid} --cpu x86-64-v2-AES --scsihw virtio-scsi-single
+When the guest OS is Windows, the disk bus type needs to be switched from the default
+SCSI
+to
+IDE
+or
+SATA
+.
+Detach the disk. It will show up as "Unused" disk.
+Attach the disk by double-clicking the "Unused" disk, or selecting it and clicking "Edit". Then set the bus type to either
+IDE
+or
+SATA
+.
+Additional steps
+are necessary to switch to
+VirtIO
+.
+Import Disk
+Here, the idea is to import the disk images directly with the
+qm disk import
+command. Proxmox VE needs to be able to access the
+*.vmdk
+and
+*-flat.vmdk
+files:
+The easiest way to set this up is a network share which can be accessed by both the source VMware cluster and the target Proxmox VE cluster. If the network share type is supported by Proxmox VE, you can directly
+add it as a storage
+.
+Alternatively, you can copy the files to a location accessible for Proxmox VE.
+The
+qm disk import
+command will convert the disk image to the correct target format on the fly. We assume that the source VM is called "Server".
+Run through the
+preparation steps
+of the source VM.
+Create a new VM on the Proxmox VE host with the configuration needed.
+In the "Disk" tab, remove the default disk.
+On the Proxmox VE host, open a shell, either via the web GUI or SSH.
+Go to the directory where the
+vmdk
+files are located. For example, if you configured a storage for the network share:
+cd /mnt/pve/{storage name}/{VM name}
+. Use the
+ls
+command to list the directory contents to verify that the needed files are present.
+The parameters for the command are:
+qm disk import {target VMID} {vmdk file} {target storage}
+. For example:
+qm disk import 104 Server.vmdk local-zfs
+Note:
+If the target storage stores the disk images as files, the
+--format
+parameter can be used to define the file format. Available are the following options:
+raw
+,
+vmdk
+,
+qcow2
+. The native format for QEMU/KVM is
+qcow2
+Once the import is done, the disk will show up as
+unusedX
+disk in the hardware panel of the VM.
+Attach the disk image to a bus. For this, double click or select it and hit the
+Edit
+button.
+Keep in mind that for a Windows VM, only
+IDE
+or
+SATA
+will work out of the box. After the migration,
+additional steps
+are necessary to switch to
+VirtIO
+.
+If the disk image is the boot disk, enable it and choose the correct boot order in the Options -> Boot Order panel of the VM.
+Attach Disk & Move Disk (minimal downtime)
+If the source VM is accessible by both the VMware and Proxmox VE clusters (ideally via a network share), Proxmox VE can use the
+*.vmdk
+disk image to start the VM right away. Then, the disk image can be moved to the final target storage in the Proxmox VE cluster while the VM is running. The resulting downtime will be minimal. This method is more involved than the other methods, but the very short downtime can be worth it.
+We assume that the source VM is called "Server".
+Starting situation
+On the Proxmox VE cluster, create a new storage pointing to the network share. The content type "Disk Image" needs to be enabled. Proxmox VE will mount the share under
+/mnt/pve/{storage name}
+. Check that the
+*.vmdk
+and
+*-flat.vmdk
+files from VMware are available under that path.
+Create a target VM that matches the source VM as closely as possible.
+EFI disks (visible in the UI when selecting Microsoft Windows as OS or OVMF/UEFI as BIOS) and TPM devices should be stored in the final target storage.
+For the OS disk, select the network share as storage and as format
+vmdk
+. With this setting, Proxmox VE will create a new
+*.vmdk
+file under
+/mnt/pve/{storage name}/images/{vmid}/
+.
+Keep in mind that for a Windows VM, only
+IDE
+or
+SATA
+will work out of the box. After the migration,
+additional steps
+are necessary to switch to
+VirtIO
+.
+Create target VM with virtual disk on share
+Copy the source
+*.vmdk
+file and overwrite the one that was created by Proxmox VE. Leave the source
+*-flat.vmdk
+as it is. Verify the name of the disk image in the hardware panel of the VM. For example, for a VM with the VMID 103, navigate to
+/mnt/pve/{storage name}
+and  run:
+cp Server/Server.vmdk images/103/vm-103-disk-0.vmdk
+Copy the .vmdk file to the Proxmox VE location
+Edit the copied file, for example:
+nano images/103/vm-103-disk-0.vmdk
+. It will look similar to the following:
+# Disk DescriptorFile
+version=1
+encoding="UTF-8"
+CID=0ae39a16
+parentCID=ffffffff
+createType="vmfs"
+# Extent description
+RW 104857600 VMFS "Server-flat.vmdk"
+# The Disk Data Base
+#DDB
+ddb.adapterType = "lsilogic"
+ddb.geometry.cylinders = "6527"
+ddb.geometry.heads = "255"
+ddb.geometry.sectors = "63"
+ddb.longContentID = "b53ce19184ef44b66d5350320ae39a16"
+ddb.thinProvisioned = "1"
+ddb.toolsInstallType = "-1"
+ddb.toolsVersion = "0"
+ddb.uuid = "60 00 C2 9e 0b 21 85 f5-bc f9 da cc 5d 21 a4 dc"
+ddb.virtualHWVersion = "14"
+Edit the section below
+# Extent description
+to point to the location of the source
+*-flat.vmdk
+. Most likely the section will look similar to this:
+RW 104857600 VMFS "Server-flat.vmdk"
+Change the path to a relative path pointing to the source
+*-flat.vmdk
+. As the
+*.vmdk
+is located in
+images/{vmid}/
+, the path needs to go two levels up, and then into the directory of the source VM:
+RW 104857600 VMFS "../../Server/Server-flat.vmdk"
+Edit the copied .vmdk to point to the -flat.vmdk in the other directory.
+Power of the VM in your VMware infrastructure.
+Once the source VM is off, you can power on the VM in Proxmox VE. The VM should boot normally.
+Warning
+: Make sure that the VM is only powered on in either Proxmox VE or VMware, but
+never
+at the same time in both to avoid disk corruption!
+While the VM is running, move the disk to the target storage. For this, select it in the hardware panel of the VM and then use the "Disk Action -> Move Storage" menu. The "Delete source" option can be enabled. It will only remove the edited vmdk file.
+Post Migration
+Update network settings. The name of the network adapter will most likely have changed.
+Install missing drivers. This is mostly relevant for Windows VMs;
+download and attach the VirtIO ISO
+. How to switch the boot disk to VirtIO after the driver is installed
+is explained here
+.
+Getting Help
+If you require technical assistance and have an active subscription (at Basic, Standard or Premium level), please contact our support engineers through our
+Customer portal
+.
+Subscriptions can be purchased at the Proxmox
+online shop
+. For any purchase-related inquiries, register in the shop and open a ticket so that our customer service team can assist you.
+If you are seeking local support, training, and consulting services in your region or language, please refer to our
+partner ecosystem
+.
+Our
+community forum
+and user
+mailing list
+are excellent resources for connecting with the worldwide Proxmox community, and can be used to ask for help if you do not have any subscription eligible for enterprise support.
+For general inquiries you can contact us at
+office@proxmox.com
+.
+See Also
+Advanced Migration Techniques to Proxmox VE
+Retrieved from "
+https://pve.proxmox.com/mediawiki/index.php?title=Migrate_to_Proxmox_VE&oldid=12598
+"
+Category
+:
+HOWTO
+Cookies help us deliver our services. By using our services, you agree to our use of cookies.
+More information
+OK
+Navigation menu
+Personal tools
+Log in
+Namespaces
+Page
+Discussion
+English
+Views
+Read
+View source
+View history
+More
+Search
+Navigation
+Proxmox VE
+Documentation (current)
+Documentation (8.x)
+Downloads
+Installation
+Get support
+Sites
+proxmox.com
+Support forum
+Bugtracker
+Source code
+FAQ
+Tools
+What links here
+Related changes
+Special pages
+Printable version
+Permanent link
+Page information
+Cite this page
+This page was last edited on 27 May 2026, at 10:31.
+Privacy policy
+About Proxmox VE
+Disclaimers

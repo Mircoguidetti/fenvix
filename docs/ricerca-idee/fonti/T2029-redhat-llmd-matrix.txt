@@ -1,0 +1,611 @@
+URL: https://access.redhat.com/articles/7136620
+Scaricata: 2026-12-14 01:38 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Distributed Inference with llm-d: Release Components Version
+Skip to navigation
+Skip to main content
+Utilities
+Subscriptions
+Downloads
+Red Hat Console
+Get Support
+Subscriptions
+Downloads
+Red Hat Console
+Get Support
+Products
+Top Products
+Red Hat Enterprise Linux
+Red Hat OpenShift
+Red Hat Ansible Automation Platform
+All Products
+Downloads and Containers
+Downloads
+Packages
+Containers
+Top Resources
+Documentation
+Product Life Cycles
+Product Compliance
+Errata
+Knowledge
+Red Hat Knowledge Center
+Knowledgebase Solutions
+Knowledgebase Articles
+Customer Portal Labs
+Errata
+Top Product Docs
+Red Hat Enterprise Linux
+Red Hat OpenShift
+Red Hat Ansible Automation Platform
+All Product Docs
+Training and Certification
+About
+Course Index
+Certification Index
+Skill Assessment
+Security
+Red Hat Product Security Center
+Security Updates
+Security Advisories
+Red Hat CVE Database
+Errata
+References
+Security Bulletins
+Severity Ratings
+Security Data
+Top Resources
+Security Labs
+Backporting Policies
+Security Blog
+Support
+Red Hat Support
+Support Cases
+Troubleshoot
+Get Support
+Contact Red Hat Support
+Red Hat Community Support
+Customer Portal Community
+Community Discussions
+Red Hat Accelerator Program
+Top Resources
+Product Life Cycles
+Customer Portal Labs
+Red Hat JBoss Supported Configurations
+Red Hat Lightspeed
+Or
+troubleshoot an issue
+.
+English
+Select Your Language
+English
+Français
+한국어
+日本語
+中文 (中国)
+Infrastructure and Management
+Red Hat Enterprise Linux
+Red Hat Satellite
+Red Hat Subscription Management
+Red Hat Lightspeed
+Red Hat Ansible Automation Platform
+Cloud Computing
+Red Hat OpenShift
+Red Hat OpenStack Platform
+Red Hat OpenShift
+Red Hat OpenShift AI
+Red Hat OpenShift Dedicated
+Red Hat Advanced Cluster Security for Kubernetes
+Red Hat Advanced Cluster Management for Kubernetes
+Red Hat Quay
+Red Hat OpenShift Dev Spaces
+Red Hat OpenShift Service on AWS
+Storage
+Red Hat Gluster Storage
+Red Hat Hyperconverged Infrastructure
+Red Hat Ceph Storage
+Red Hat OpenShift Data Foundation
+Runtimes
+Red Hat Runtimes
+Red Hat JBoss Enterprise Application Platform
+Red Hat Data Grid
+Red Hat JBoss Web Server
+Red Hat build of Keycloak
+Red Hat support for Spring Boot
+Red Hat build of Node.js
+Red Hat build of Quarkus
+Integration and Automation
+Red Hat Application Foundations
+Red Hat Fuse
+Red Hat AMQ
+Red Hat 3scale API Management
+All Products
+Knowledgebase
+Distributed Inference with llm-d: Release Components Version
+Distributed Inference with llm-d: Release Components Version
+Updated on
+December 3, 2026 at 3:39 AM
+Request a new translation or translation update
+A translation for your language preference does not exist. Click below to request a translation for your selected language.
+Submit request
+Table of Contents
+Released Components Version
+Components level checklist
+API Compatibility
+GA RHOAI 3.5
+Supported Well-Lit Paths
+GA RHOAI 3.4
+GA RHOAI 3.3
+Tech Preview - RHOAI 2.25
+Released Components Version
+RHOAI Version
+RHAII version
+llm-d upstream version
+vLLM
+Dates
+General Availability (GA)
+RHOAI 3.5
+RHAII 3.5
+0.9
+v0.24
+August 27, 2026
+General Availability (GA)
+RHOAI 3.4
+RHAII 3.4
+0.6
+v0.13.0
+May 14, 2026
+General Availability (GA)
+RHOAI 3.3
+RHAII 3.3
+0.4
+v0.13.0
+March 5, 2026
+Technology Preview (TP)
+RHOAI 2.25
+RHAII 3.2.2
+0.2
+v0.10.1
+October 23, 2025
+Upstream Releases
+Components level checklist
+Component
+Version
+OpenShift
+4.20+
+API Compatibility
+API format
+Endpoint
+Status
+OpenAI-compatible Chat Completions
+/v1/chat/completions
+Supported
+OpenAI-compatible Completions
+/v1/completions
+Supported
+Anthropic-compatible Messages API
+/v1/messages
+Supported
+OpenAI-compatible Responses API
+/v1/responses
+Not supported
+Provider-specific APIs
+-
+Not supported
+Note:
+Per-request token usage (
+prompt_tokens
+,
+completion_tokens
+) is returned in the
+usage
+field for text inputs.
+GA RHOAI 3.5
+Supported configuration(s):
+OpenShift:
+4.20+
+Supported Well-Lit Paths
+A well-lit path is a documented, tested, and benchmarked deployment pattern that reduces adoption risk and maintenance cost.
+Well-lit path
+RHOAI 3.5 maturity
+Support Boundary
+Intelligent Inference Scheduling
+Generally Available
+Supported for Valid Configurations
+P/D Disaggregation
+Technology Preview
+Technology Preview - Could be Supported through Support Exception
+Wide Expert Parallelism
+Developer Preview
+Developer Preview; not recommended for production workloads
+KV-cache Offload to CPU
+Generally Available
+Supported
+KV-cache Offload to a POSIX Filesystem
+Developer Preview
+Developer Preview; not recommended for production workloads
+NVIDIA: Hardware & Accelerator Matrix
+Well-Lit Path
+Primary Goal
+Recommended NVIDIA Hardware
+Networking/Interconnect Requirement
+Storage
+Intelligent Inference Scheduling
+Route requests to the most appropriate GPU.
+Any supported vLLM accelerator
+Standard DC Ethernet (25/100 GbE)
+Not Applicable
+P/D Disaggregation
+Separate prefill and decode compute stages.
+B200, B300, RTX PRO 6000, H100, H200
+HPC Fabric with RDMA
+• InfiniBand
+• RoCE
+Not Applicable
+KV-cache Management (Local CPU Offload)
+Increase throughput by offloading KV cache to CPU RAM.
+Any supported vLLM accelerator
+PCIe 5+
+Not Applicable
+KV-cache Offload to a POSIX Filesystem
+Extend KV-cache capacity beyond GPU and CPU memory.
+B200, B300, RTX PRO 6000, H100, H200
+Storage-network dependent
+ReadWriteMany volume providing standard POSIX file access
+Wide Expert Parallelism
+Distribute mixture-of-experts models across multiple GPUs.
+B200, B300, H100, H200
+HPC Fabric with RDMA
+• InfiniBand
+• RoCE
+High-speed NVMe SSDs
+AMD: Hardware & Accelerator Matrix
+Well-Lit Path
+Primary Goal
+Recommended AMD Hardware
+Networking/Interconnect Requirement
+Storage
+Intelligent Inference Scheduling
+Route requests to the most appropriate GPU.
+MI300X
+Standard DC Ethernet (25/100 GbE)
+Not Applicable
+KV-cache Management (Local CPU Offload)
+Increase throughput by offloading KV cache to CPU RAM.
+MI300X
+PCIe 5+
+Not Applicable
+KV-cache Offload to a POSIX Filesystem
+Extend KV-cache capacity beyond GPU and CPU memory.
+MI300X
+Storage-network dependent
+ReadWriteMany volume providing standard POSIX file access
+Mixed Accelerator Architectures
+Mixed accelerator architecture combines different hardware generations from the same vendor within one inference cluster, for example NVIDIA H200 and B200.
+Inference architecture
+Mixed Accelerator Support
+Intelligent Inference Scheduling
+Supported
+P/D Disaggregation
+Not supported
+Wide Expert Parallelism
+Not supported
+Approximate and Precise Cache Scoring
+Selection criterion
+Approximate scoring (default)
+Precise scoring (experimental)
+How it works
+Predicts cache locality from request traffic patterns
+Uses real-time cache state across the cluster
+External dependencies
+None
+Requires access to model tokenizer artifacts
+Disconnected support
+Yes
+No, unless required tokenizer artifacts are mirrored internally and the configuration is validated
+Status
+GA and recommended for most deployments
+Experimental
+Best suited for
+Standard workloads and benchmarks
+Workloads with highly variable prefix patterns
+Approximate scoring delivers strong cache-hit rates across standard benchmarks and production workloads without additional configuration.
+GA RHOAI 3.4
+Supported configuration(s):
+Note:
+- P/D Disaggregation : Technology Preview
+- Wide Expert-Parallelism multi-node: Developer Preview
+- Wide Expert-Parallelism on Blackwell B200: Not available but can be provided as a Developer Preview
+- Multi node on GB200 is not supported
+Hardware and Accelerator support per "Well-Lit" paths for distributed inference with llm-d
+A well-lit path is a documented, tested, and benchmarked deployment pattern that reduces adoption risk and maintenance cost.
+NVIDIA: Hardware & Accelerator Matrix
+Well-Lit Path
+Primary Goal
+Recommended NVIDIA Hardware
+Networking/Interconnect Requirement
+Storage
+Intelligent Inference Scheduling
+Route requests to the most optimal GPU.
+H100, H200, B200, A100
+Standard DC Ethernet (25/100 GbE)
+Local SSD (NVMe Recommended)
+P/D Disaggregation
+Separate prefill and decode compute stages.
+H100, H200, B200
+HPC Fabric with RDMA
+• InfiniBand
+• RoCE
+Local SSD (NVMe Recommended)
+KV Cache Management (Local CPU Offload)
+Increase throughput by offloading KV cache to CPU RAM.
+H100, H200, B200, A100
+PCIe 5+
+Not Applicable
+Wide Expert Parallelism (WEP)
+Distribute MoE models across many GPUs.
+H100, H200, B200
+HPC Fabric with RDMA
+• InfiniBand
+• RoCE
+High-speed NVMe SSDs.
+AMD: Hardware & Accelerator Matrix
+Well-Lit Path
+Primary Goal
+Recommended AMD Hardware
+Networking/Interconnect Requirement
+Storage
+Intelligent Inference Scheduling
+Route requests to the most optimal GPU.
+MI300X
+Standard DC Ethernet (25/100 GbE)
+Local SSD (NVMe Recommended)
+KV Cache Management (Local CPU Offload)
+Increase throughput by offloading KV cache to CPU RAM.
+MI300X
+PCIe 5+
+Not Applicable
+Mixed Accelerator Architectures
+Mixed accelerator refers to combining different hardware generations from the same vendor (e.g., NVIDIA H200 and B200) within the same inference cluster.
+Feature
+Mixed Accelerator Support
+Intelligent Inference Scheduling
+Supported
+P/D Disaggregation
+Not supported
+Wide Expert Parallelism
+Not supported
+Intelligent Inference Scheduling
+The inference scheduler balances requests across load and prefix cache locality to optimize throughput and latency. Two cache scoring methods are available:
+Approximate (default)
+Precise (experimental)
+How it works
+Predicts cache locality from request traffic patterns
+Uses real-time cache state across the cluster
+External dependencies
+None
+Requires HuggingFace connectivity to download the model tokenizer
+Air-gapped support
+Yes
+No
+Status
+GA, recommended for most deployments
+Experimental, GA expected in a future release
+Best for
+Standard workloads and benchmarks
+Workloads with highly variable prefix patterns
+The approximate scorer delivers strong cache hit rates across standard benchmarks and production workloads with no additional configuration.
+GA RHOAI 3.3
+Supported configuration(s):
+Note:
+- P/D Disaggregation : Technology Preview
+- Wide Expert-Parallelism multi-node: Developer Preview
+- Wide Expert-Parallelism on Blackwell B200: Not available but can be provided as a Developer Preview
+- Multi node on GB200 is not supported
+Hardware and Accelerator support per "Well-Lit" paths for distributed inference with llm-d
+A well-lit path is a documented, tested, and benchmarked deployment pattern that reduces adoption risk and maintenance cost.
+NVIDIA: Hardware & Accelerator Matrix
+Well-Lit Path
+Primary Goal
+Recommended NVIDIA Hardware
+Networking/Interconnect Requirement
+Storage
+Intelligent Inference Scheduling
+Route requests to the most optimal GPU.
+H100, H200, B200, A100
+Standard DC Ethernet (25/100 GbE)
+Local SSD (NVMe Recommended)
+P/D Disaggregation
+Separate prefill and decode compute stages.
+H100, H200, B200
+HPC Fabric with RDMA
+• InfiniBand
+• RoCE
+Local SSD (NVMe Recommended)
+KV Cache Management (Local CPU Offload)
+Increase throughput by offloading KV cache to CPU RAM.
+H100, H200, B200, A100
+PCIe 5+
+Not Applicable
+Wide Expert Parallelism (WEP)
+Distribute MoE models across many GPUs.
+H100, H200, B200
+HPC Fabric with RDMA
+• InfiniBand
+• RoCE
+High-speed NVMe SSDs.
+AMD: Hardware & Accelerator Matrix
+Well-Lit Path
+Primary Goal
+Recommended AMD Hardware
+Networking/Interconnect Requirement
+Storage
+Intelligent Inference Scheduling
+Route requests to the most optimal GPU.
+MI300X
+Standard DC Ethernet (25/100 GbE)
+Local SSD (NVMe Recommended)
+KV Cache Management (Local CPU Offload)
+Increase throughput by offloading KV cache to CPU RAM.
+MI300X
+PCIe 5+
+Not Applicable
+Mixed Accelerator Architectures
+Mixed accelerator refers to combining different hardware generations from the same vendor (e.g., NVIDIA H200 and B200) within the same inference cluster.
+Feature
+Mixed Accelerator Support
+Intelligent Inference Scheduling
+Supported
+P/D Disaggregation
+Not supported
+Wide Expert Parallelism
+Not supported
+Intelligent Inference Scheduling
+The inference scheduler balances requests across load and prefix cache locality to optimize throughput and latency. Two cache scoring methods are available:
+Approximate (default)
+Precise (experimental)
+How it works
+Predicts cache locality from request traffic patterns
+Uses real-time cache state across the cluster
+External dependencies
+None
+Requires HuggingFace connectivity to download the model tokenizer
+Air-gapped support
+Yes
+No
+Status
+GA, recommended for most deployments
+Experimental, GA expected in a future release
+Best for
+Standard workloads and benchmarks
+Workloads with highly variable prefix patterns
+The approximate scorer delivers strong cache hit rates across standard benchmarks and production workloads with no additional configuration.
+Tech Preview - RHOAI 2.25
+Supported configuration:
+Note: WIDE EP multi-node support
+is included in this Tech Preview, but it may not function as expected and is not yet stable.
+Hardware and Accelerator support per "Well-Lit" paths for distributed inference with llm-d
+A well-lit path is a documented, tested, and benchmarked deployment pattern that reduces adoption risk and maintenance cost.
+NVIDIA: Hardware & Accelerator Matrix
+Well-Lit Path
+Primary Goal
+Recommended NVIDIA Hardware
+Networking/Interconnect Requirement
+Storage
+Intelligent Inference Scheduling
+Route requests to the most optimal GPU.
+H100, H200, B200, A100
+Standard DC Ethernet (25/100 GbE)
+Local SSD (NVMe Recommended)
+P/D Disaggregation
+Separate prefill and decode compute stages.
+H100, H200, B200
+HPC Fabric with RDMA
+• InfiniBand
+• RoCE
+Local SSD (NVMe Recommended)
+KV Cache Management (Local CPU Offload)
+Increase throughput by offloading KV cache to CPU RAM.
+H100, H200, B200, A100
+PCIe 5+
+Not Applicable
+Wide Expert Parallelism (WEP)
+Distribute MoE models across many GPUs.
+H100, H200, B200, ~~GB200~~ NVL72
+HPC Fabric with RDMA
+• InfiniBand
+• RoCE
+High-speed NVMe SSDs.
+AMD: Hardware & Accelerator Matrix
+Well-Lit Path
+Primary Goal
+Recommended AMD Hardware
+Networking/Interconnect Requirement
+Storage
+Intelligent Inference Scheduling
+Route requests to the most optimal GPU.
+MI300X
+Standard DC Ethernet (25/100 GbE)
+Local SSD (NVMe Recommended)
+KV Cache Management (Local CPU Offload)
+Increase throughput by offloading KV cache to CPU RAM.
+MI300X
+PCIe 5+
+Not Applicable
+Mixed Accelerator Architectures
+Mixed accelerator refers to combining different hardware generations from the same vendor (e.g., NVIDIA H200 and B200) within the same inference cluster.
+Feature
+Mixed Accelerator Support
+Intelligent Inference Scheduling
+Supported
+P/D Disaggregation
+Not supported
+Wide Expert Parallelism
+Not supported
+Intelligent Inference Scheduling
+The inference scheduler balances requests across load and prefix cache locality to optimize throughput and latency. Two cache scoring methods are available:
+Approximate (default)
+Precise (experimental)
+How it works
+Predicts cache locality from request traffic patterns
+Uses real-time cache state across the cluster
+External dependencies
+None
+Requires HuggingFace connectivity to download the model tokenizer
+Air-gapped support
+Yes
+No
+Status
+GA, recommended for most deployments
+Experimental, GA expected in a future release
+Best for
+Standard workloads and benchmarks
+Workloads with highly variable prefix patterns
+The approximate scorer delivers strong cache hit rates across standard benchmarks and production workloads with no additional configuration.
+Product(s)
+Red Hat OpenShift AI
+This solution is part of Red Hat's fast-track publication program, providing a huge library of solutions that Red Hat engineers have created while supporting our customers. To give you the knowledge you need the instant it becomes available, these articles may be presented in a raw and unedited form.
+LinkedIn
+YouTube
+Facebook
+X, formerly Twitter
+Quick Links
+Downloads
+Subscriptions
+Support Cases
+Customer Service
+Product Documentation
+Help
+Contact Us
+Customer Portal FAQ
+Log-in Assistance
+Site Info
+Trust Red Hat
+Browser Support Policy
+Accessibility
+Awards and Recognition
+Colophon
+Related Sites
+redhat.com
+developers.redhat.com
+connect.redhat.com
+cloud.redhat.com
+Red Hat legal and privacy
+links
+About Red Hat
+Jobs
+Events
+Locations
+Contact Red Hat
+Red Hat Blog
+Inclusion at Red Hat
+Cool Stuff Store
+Red Hat Summit
+© 2026 Red Hat
+Red Hat legal and
+privacy links
+Privacy statement
+Terms of use
+All policies and guidelines
+Digital accessibility

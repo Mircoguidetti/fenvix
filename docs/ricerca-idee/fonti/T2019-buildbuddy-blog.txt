@@ -1,0 +1,236 @@
+URL: https://buildbuddy.io/blog/
+Scaricata: 2026-12-14 01:36 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Blog | BuildBuddy
+Skip to main content
+Features
+Build & Test UI
+Remote Execution
+Remote Cache
+Workflows
+BuildBuddy CLI
+Resources
+Changelog
+GitHub
+Community
+Security
+Plugins
+Team
+Docs
+Blog
+Pricing
+Login
+Sign up
+Taking humans out of the build loop
+Maggie Lou
+,
+Engineer @ BuildBuddy
+October 14, 2026
+·
+7 min read
+At BuildBuddy, we've been thinking a lot about what it means to build developer infrastructure not just for humans, but for agents. This post, which was adapted from my BazelCon talk, walks through the tools we've built to make building with agents easier and faster.
+Remote Cache CDC: Reusing Bytes
+Tyler French
+,
+Engineer @ BuildBuddy
+May 1, 2026
+·
+15 min read
+The goal: move the changed bytes, not the whole output.
+BuildBuddy's Remote Cache uses Content-Defined Chunking (CDC) to make large build outputs behave more incrementally. When a binary, bundle, package, or archive is mostly unchanged, BuildBuddy can reuse chunks it has already seen instead of re-uploading or re-downloading the entire file.
+In
+our Bazel chunking implementation PR
+, we observed 40% less data uploaded and a 40% smaller disk cache when benchmarked on BuildBuddy's own repo. To enable client-side CDC with BuildBuddy, use Bazel 8.7 or 9.1+ and pass
+--experimental_remote_cache_chunking
+.
+Welcoming Keith Smiley
+Siggi Simonarson
+,
+Co-founder @ BuildBuddy
+March 3, 2026
+·
+1 min read
+We're excited to share that
+Keith Smiley
+is joining BuildBuddy's engineering team. Keith brings an incredible depth of experience in build systems and developer tooling that will directly benefit our users and the broader Bazel ecosystem.
+Keith is a maintainer of Bazel's
+rules_apple
+and
+rules_swift
+, contributing over 1,500 pull requests to the Bazel ecosystem. Beyond Bazel, Keith is a contributor to both LLVM and Swift. In 2021, he launched the
+Mobile Native Foundation
+with the Linux Foundation, and in 2023 he received Google's Open Source Peer Bonus award for his contributions.
+Keith joins us from Modular, where he was a Senior Staff Engineer focused on developer experience. Prior to Modular, Keith was a Principal Engineer at Lyft, where he founded and led their mobile developer experience team, and migrated their multi-million line iOS codebase to Bazel.
+We look forward to working alongside Keith to build the future of developer tools.
+Welcome to BuildBuddy, Keith!
+Configuring Remote Bazel with agents
+Maggie Lou
+,
+Engineer @ BuildBuddy
+March 2, 2026
+·
+3 min read
+Configuring AI coding agents to use Remote Bazel can unlock significant performance improvements for builds and tests. With more compute, a warm analysis cache, and fast network access
+to co-located remote caches, our remote runners are optimized to ensure agents' time is well spent on logic and reasoning, instead of waiting for builds to complete.
+For more details on what Remote Bazel is and some sample use cases, see our
+blog post on Remote Bazel
+. For more details on the technical setup
+of our remote runners, see this
+blog post
+.
+Remote Bazel: The missing piece for AI coding agents
+Maggie Lou
+,
+Engineer @ BuildBuddy
+March 2, 2026
+·
+9 min read
+AI coding agents like Claude, Cursor, and Codex are transforming how developers write software. For many developers coding with agents, the bottleneck has shifted from writing code to validating code written by agents - with builds and tests.
+Remote Bazel ensures these builds and tests run quickly by running them on powerful remote runners. These runners are colocated with cache and RBE servers, reducing network latency. They can be cloned and reused for future builds, ensuring a warm analysis cache. All the local machine needs to do is stream back the logs.
+It's like giving your AI a build farm.
+Snapshot, Chunk, Clone: Fast Runners at Scale
+Maggie Lou
+,
+Engineer @ BuildBuddy
+January 26, 2026
+·
+16 min read
+At BuildBuddy, our core mission is to make builds faster. We use Firecracker snapshots to keep warmed-up workers available on demand.
+With as little as a curl request, you can run any bash command in a warm worker.
+Remote Builds on linux/arm64 with BuildBuddy
+Zoey Greer
+,
+Engineer @ BuildBuddy
+January 15, 2026
+·
+2 min read
+We're excited to announce that BuildBuddy's remote execution platform now supports the ARM64 (AArch64) architecture. This means you can run your builds and tests natively on ARM64 executors, unlocking faster builds for ARM64 targets and enabling teams to test on the same architecture they deploy to.
+Autoscaled Cloud ARM Support
+​
+For several years now, we’ve supported native ARM64 builds using Bring Your Own Runners (BYOR) or using our cloud mac build machines. As more customers transition to the ARM architecture for cost or performance reasons, we want to make it even easier for your builds to run natively on Linux + ARM64 as well. So we’re closing the loop and adding support for autoscaled cloud Linux ARM64 runners. This means that no matter how big your build, we’re able to handle it, and you’ll only pay for the resources you actually use.
+We’ve made it easy to get started with ARM builds by adding support to the
+buildbuddy-toolchain
+to automatically detect your architecture and set the platform appropriately. This makes maintaining a project that builds on both ARM64 and x86-64 ergonomic and easy, and removes the need for slow cross-compilation.
+Getting Started
+​
+Configuring your Bazel build to use BuildBuddy's arm64 executors is straightforward. Add the BuildBuddy toolchain to your
+MODULE.bazel
+file:
+bazel_dep
+(
+name
+=
+"toolchains_buildbuddy"
+,
+version
+=
+"0.0.4"
+)
+# Use the extension to create toolchain and platform targets
+buildbuddy
+=
+use_extension
+(
+"@toolchains_buildbuddy//:extensions.bzl"
+,
+"buildbuddy"
+)
+Then build your project with remote execution enabled, and your build will run on the new ARM64 executors.
+Example ARM build
+of
+Abseil
+As always, please report any problems you find to us either on our
+GitHub repo
+or come chat with us on
+Slack
+!
+Action Merging
+Iain Macdonald
+,
+Engineer @ BuildBuddy
+January 5, 2026
+·
+7 min read
+BuildBuddy's remote execution engine merges in-flight executions of identical actions to save our users time and resources. In this blog post, we'll explain why action merging is important, how it works, and some fun stuff we've learned over the years running our implementation in production.
+Welcoming Tyler French
+Siggi Simonarson
+,
+Co-founder @ BuildBuddy
+November 19, 2025
+·
+1 min read
+At BuildBuddy, our mission is to bring the world's best developer tools to every company. In order to achieve this mission, we need to build a team that has experience using Bazel at scale. That's why we're so excited to share that
+Tyler French
+is joining BuildBuddy's engineering team.
+Tyler joins us from Uber. He's a maintainer of Bazel's rules_go and gazelle repos and has given Bazelcon talks on
+Optimizing Gazelle Performance in Uber's Monorepo
+and
+How Uber Manages Go Dependencies with Bzlmod
+.
+We look forward to working alongside Tyler to build the future of developer tools.
+Welcome to BuildBuddy, Tyler!
+Welcoming Dan Stowell
+Siggi Simonarson
+,
+Co-founder @ BuildBuddy
+March 18, 2025
+·
+1 min read
+At BuildBuddy, our mission is to bring the world's best developer tools to every company. In order to achieve this mission, we need to build a team that has experience leading and scaling the fastest growing developer tools companies in the world. That's why we're so excited to share that
+Dan Stowell
+is joining BuildBuddy's engineering team.
+Dan joins us from Vercel, where he was a Director of Engineering. Prior to Vercel, Dan was the Head of Engineering at Replit and a Principal Engineer at Spotify.
+We look forward to working alongside Dan to build the future of developer tools.
+Welcome to BuildBuddy, Dan!
+Unusual Builds with Bytes
+Son Luong Ngoc
+,
+Solution Engineer @ BuildBuddy
+March 10, 2025
+·
+11 min read
+We discovered a bug in Bazel that was causing builds with
+--remote_download_minimal
+to download all output artifacts.
+A fix has been submitted upstream to the Bazel repository and will be included in the Bazel 9.x release. It will also be cherry-picked back to versions 8.2.0 and 7.6.0.
+Users on older versions of Bazel can work around this issue by setting
+--experimental_remote_cache_ttl
+to a large value, such as
+10000d
+, with some caveats.
+Troubleshooting Bazel with Git Bisect
+Son Luong Ngoc
+,
+Solution Engineer @ BuildBuddy
+February 18, 2025
+·
+14 min read
+Upgrading Bazel and the related dependencies can sometimes lead to unexpected issues.
+These issues can range from build failures to runtime errors, and generally, they can be hard to troubleshoot.
+So today, we will discuss how to narrow down the root cause of build failures after a dependency upgrade using
+git bisect
+.
+Older entries
+Platform
+Build & Test UI
+Remote Execution
+Remote Cache
+Workflows
+CLI
+Resources
+Documentation
+API Reference
+Changelog
+Pricing
+Security
+Status
+Report an Issue
+Company
+Team
+Blog
+Careers
+Contact Us
+© 2026 Iteration, Inc.
+Privacy
+Terms

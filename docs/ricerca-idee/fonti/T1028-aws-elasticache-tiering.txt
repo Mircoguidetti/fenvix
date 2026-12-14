@@ -1,0 +1,303 @@
+URL: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html
+Scaricata: 2026-12-14 01:36 UTC
+HTTP: 200 text/html 
+---
+Data tiering in ElastiCache - Amazon ElastiCache
+View a markdown version of this page
+Data tiering in ElastiCache - Amazon ElastiCache
+Documentation
+Amazon ElastiCache
+User Guide
+Best practices
+Limitations
+Pricing
+Monitoring
+Using data tiering
+Restoring data from backup into clusters with data tiering enabled
+Data tiering in ElastiCache
+ElastiCache for Valkey or Redis OSS clusters that comprise a replication group and use a node type from the r6gd, r7gd, or r8gd families have their data tiered between memory and local SSD (solid state drives) storage. Data tiering provides a new price-performance option for Valkey or Redis OSS workloads by utilizing lower-cost solid state drives (SSDs) in each cluster node in addition to storing data in memory. It is ideal for workloads that access up to 20 percent of their overall dataset regularly, and for applications that can tolerate additional latency when accessing data on SSD.
+On ElastiCache clusters with data tiering, ElastiCache monitors the last access time of every item it stores. When available dynamic random-access memory (DRAM) is fully consumed, ElastiCache
+uses a least-recently used (LRU) algorithm to automatically move infrequently accessed items from memory to SSD.
+When data on SSD is subsequently accessed, ElastiCache automatically and asynchronously moves it back to memory before processing the request.
+If you have a workload that accesses only a subset of its data regularly, data tiering is an optimal way to scale your capacity cost-effectively.
+Note that when using data tiering, keys themselves always remain in memory, while the LRU governs the placement of values on memory vs. disk. In general,
+we recommend that your key sizes are smaller than your value sizes when using data tiering.
+Data tiering is designed to have minimal performance impact to application workloads. For example, assuming 500-byte String values, you can expect an additional 300 microseconds of latency on average for requests to data stored on SSD compared to requests to data in memory.
+With the largest data tiering node size (cache.r6gd.16xlarge), you can store up to 1 petabyte in a single 500-node cluster (500 TB when using 1 read replica). Data tiering is compatible with all Valkey or Redis OSS commands and data structures supported in ElastiCache. You don't need any client-side changes
+to use this feature.
+Note
+The
+cache.i8ge.48xlarge
+node type isn't a data tiering node type. Its Non-Volatile Memory Express (NVMe) storage holds large objects for distributed KV caching. For more information, see
+Distributed KV caching
+.
+Topics
+Best practices
+Limitations
+Pricing
+Monitoring
+Using data tiering
+Restoring data from backup into clusters with data tiering enabled
+Best practices
+We recommend the following best practices:
+Data tiering is ideal for workloads that access up to 20 percent of their overall dataset regularly, and for applications that can tolerate additional latency when accessing data on SSD.
+When using SSD capacity available on data-tiered nodes, we recommend that value size be larger than the key size. When items are moved between DRAM and SSD, keys will always remain in memory and only the values are moved to the SSD tier.
+Limitations
+Data tiering has the following limitations:
+You can only use data tiering on clusters that are part of a replication group.
+The node type you use must be from the r6gd, r7gd, or r8gd families.
+For the r7gd and r8gd families, you must use Valkey 7.2 or later. For the r6gd family, you must use Valkey 7.2 or later, or Redis OSS 6.2 or later.
+You can't restore a backup from a data tiering cluster into a cluster that doesn't use data tiering.
+You cannot export a backup to Amazon S3 for data-tiering clusters.
+Online migration is not supported for data tiering node types.
+Scaling between clusters with data tiering enabled and data tiering disabled is not supported. To migrate data from an ElastiCache cluster with data tiering disabled to a cluster with data tiering enabled, you can restore a backup to a new cluster with data tiering enabled. For more information, see
+Scaling ElastiCache
+.
+Auto scaling is supported on clusters using data tiering for Valkey version 7.2 and later, and Redis OSS version 7.0.7 and later. For more information, see
+Auto Scaling Valkey and Redis OSS clusters
+Data tiering only supports
+volatile-lru
+,
+allkeys-lru
+,
+volatile-lfu
+,
+allkeys-lfu
+and
+noeviction
+maxmemory policies.
+Forkless save is supported for Valkey version 7.2 and later, and Redis OSS version 7.0.7 and later.
+Items larger than 128 MiB are not moved to SSD.
+For Valkey 8.1 and later, items with a combined key and value size of less than 40 bytes are not moved to SSD.
+For Valkey 9.0 and later, hash items with field-level time to live (TTL) values are not moved to SSD.
+Data tiering is not supported with durability-enabled clusters.
+Pricing
+Data tiering offers a lower-cost way to scale your cache capacity by using local SSD storage in each node in addition to memory.
+R6gd nodes have 4.8x more total capacity (memory + SSD) and can help you achieve over 60 percent savings when running at maximum utilization compared to R6g nodes (memory only).
+For more information, see
+ElastiCache pricing
+.
+Monitoring
+ElastiCache offers metrics designed specifically to monitor the performance clusters that use data tiering.
+To monitor the ratio of items in DRAM compared to SSD, you can use the
+CurrItems
+metric at
+Metrics for Valkey and Redis OSS
+.
+You can calculate the percentage as:
+(CurrItems with Dimension: Tier = Memory * 100) / (CurrItems with no dimension filter)
+.
+After a node reaches
+maxmemory
+, ElastiCache keeps at least 5 percent of items that can move to SSD with their values in memory (DRAM).
+This threshold counts items, not bytes.
+It leaves room to write new data and to move values back from SSD without first removing data.
+If fewer than 5 percent of items have values in DRAM, ElastiCache evicts items when the configured eviction policy allows it.
+If the policy can't evict, ElastiCache rejects writes with an out of memory (OOM) error, even when SSD space is available.
+This includes
+noeviction
+, and
+volatile-lru
+or
+volatile-lfu
+when few or no keys have a TTL.
+Because the threshold counts items, large values can fill DRAM even though only a small share of items keep their values there.
+Aim for 10 to 20 percent of items with values in DRAM, and keep at least 5 percent.
+If the share approaches 5 percent, consider scaling out for
+Cluster Mode Enabled clusters or scaling up for Cluster Mode Disabled clusters.
+For more information on scaling see
+Scaling Valkey or Redis OSS (Cluster Mode Enabled) clusters
+.
+For more information on metrics for Valkey or Redis OSS clusters that use data tiering see
+Metrics for Valkey and Redis OSS
+.
+Using data tiering
+When creating a cluster as part of a replication group, you use data tiering by selecting a node type from the r6gd, r7gd, or r8gd families, such as
+cache.r6gd.xlarge
+. Selecting that
+node type automatically enables data tiering.
+For more information on creating a cluster, see
+Creating a cluster for Valkey or Redis OSS
+.
+When creating a replication group using the AWS CLI, you use data tiering by selecting a node type from the r6gd, r7gd, or r8gd families, such as
+cache.r6gd.xlarge
+and setting the
+--data-tiering-enabled
+parameter.
+Data tiering node types always use data tiering. If you set the
+--no-data-tiering-enabled
+parameter, the operation fails.
+For Linux, macOS, or Unix:
+aws elasticache create-replication-group \
+--replication-group-id redis-dt-cluster \
+--replication-group-description "Redis OSS cluster with data tiering" \
+--num-node-groups 1 \
+--replicas-per-node-group 1 \
+--cache-node-type cache.r6gd.xlarge \
+--engine redis \
+--cache-subnet-group-name default \
+--automatic-failover-enabled \
+--data-tiering-enabled
+For Windows:
+aws elasticache create-replication-group ^
+--replication-group-id redis-dt-cluster ^
+--replication-group-description "Redis OSS cluster with data tiering" ^
+--num-node-groups 1 ^
+--replicas-per-node-group 1 ^
+--cache-node-type cache.r6gd.xlarge ^
+--engine redis ^
+--cache-subnet-group-name default ^
+--automatic-failover-enabled ^
+--data-tiering-enabled
+After running this operation, you will see a response similar to the following:
+{
+"ReplicationGroup":
+{
+"ReplicationGroupId": "redis-dt-cluster",
+"Description": "Redis OSS cluster with data tiering",
+"Status": "creating",
+"PendingModifiedValues":
+{
+},
+"MemberClusters": [
+"redis-dt-cluster"
+],
+"AutomaticFailover": "enabled",
+"DataTiering": "enabled",
+"SnapshotRetentionLimit": 0,
+"SnapshotWindow": "06:00-07:00",
+"ClusterEnabled": false,
+"CacheNodeType": "cache.r6gd.xlarge",
+"TransitEncryptionEnabled": false,
+"AtRestEncryptionEnabled": false
+}
+}
+Restoring data from backup into clusters with data tiering enabled
+You can restore a backup to a new cluster with data tiering enabled using the (Console), (AWS CLI) or (ElastiCache API). When you create a cluster using a node type from the r6gd, r7gd, or r8gd families,
+data tiering is enabled.
+To restore a backup to a new cluster with data tiering enabled (console)
+Sign in to the AWS Management Console and open the ElastiCache console at
+https://console.aws.amazon.com/elasticache/
+.
+From the navigation pane, choose
+Backups
+.
+In the list of backups, choose the box to the left of the backup name you want to restore from.
+Choose
+Restore
+.
+Complete the
+Restore Cluster
+dialog box.
+Be sure to complete all the
+Required
+fields and any of the others you want to change
+from the defaults.
+Cluster ID
+–
+Required.
+The name of the new cluster.
+Cluster mode enabled (scale out)
+–
+Choose this for a Valkey or Redis OSS (cluster mode enabled) cluster.
+Node Type
+–
+Specify
+cache.r6gd.xlarge
+or any other node type from the r6gd, r7gd, or r8gd families.
+Number of Shards
+– Choose the
+number of shards you want in the new cluster (API/CLI: node groups).
+Replicas per Shard
+–
+Choose the number of read replica nodes you want in each shard.
+Slots and keyspaces
+–
+Choose how you want keys distributed among the shards.
+If you choose to specify the key distributions complete the table specifying the key
+ranges for each shard.
+Availability zone(s)
+–
+Specify how you want the cluster's Availability Zones selected.
+Port
+–
+Change this only if you want the new cluster to use a different port.
+Choose a VPC
+–
+Choose the VPC in which to create this cluster.
+Parameter Group
+–
+Choose a parameter group that reserves sufficient memory for Valkey or Redis OSS overhead for the
+node type you selected.
+When the settings are as you want them, choose
+Create
+.
+For more information on creating a cluster, see
+Creating a cluster for Valkey or Redis OSS
+.
+When creating a replication group using the AWS CLI, data tiering is by default used by selecting a node type from the r6gd, r7gd, or r8gd families, such as
+cache.r6gd.xlarge
+and setting the
+--data-tiering-enabled
+parameter.
+Data tiering node types always use data tiering. If you set the
+--no-data-tiering-enabled
+parameter, the operation fails.
+For Linux, macOS, or Unix:
+aws elasticache create-replication-group \
+--replication-group-id redis-dt-cluster \
+--replication-group-description "Redis OSS cluster with data tiering" \
+--num-node-groups 1 \
+--replicas-per-node-group 1 \
+--cache-node-type cache.r6gd.xlarge \
+--engine redis \
+--cache-subnet-group-name default \
+--automatic-failover-enabled \
+--data-tiering-enabled \
+--snapshot-name
+my-snapshot
+For Linux, macOS, or Unix:
+aws elasticache create-replication-group ^
+--replication-group-id redis-dt-cluster ^
+--replication-group-description "Redis OSS cluster with data tiering" ^
+--num-node-groups 1 ^
+--replicas-per-node-group 1 ^
+--cache-node-type cache.r6gd.xlarge ^
+--engine redis ^
+--cache-subnet-group-name default ^
+--automatic-failover-enabled ^
+--data-tiering-enabled ^
+--snapshot-name
+my-snapshot
+After running this operation, you will see a response similar to the following:
+{
+"ReplicationGroup":
+{
+"ReplicationGroupId": "redis-dt-cluster",
+"Description": "Redis OSS cluster with data tiering",
+"Status": "creating",
+"PendingModifiedValues":
+{
+},
+"MemberClusters": [
+"redis-dt-cluster"
+],
+"AutomaticFailover": "enabled",
+"DataTiering": "enabled",
+"SnapshotRetentionLimit": 0,
+"SnapshotWindow": "06:00-07:00",
+"ClusterEnabled": false,
+"CacheNodeType": "cache.r6gd.xlarge",
+"TransitEncryptionEnabled": false,
+"AtRestEncryptionEnabled": false
+}
+}
+Document Conventions
+DNS names and underlying IP
+Preparing a cluster in ElastiCache
+Did this page help you? - Yes
+Thanks for letting us know we're doing a good job!
+If you've got a moment, please tell us what we did right so we can do more of it.
+Did this page help you? - No
+Thanks for letting us know this page needs work. We're sorry we let you down.
+If you've got a moment, please tell us how we can make the documentation better.

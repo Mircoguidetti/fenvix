@@ -1,0 +1,637 @@
+URL: https://snpgroup.com/en/platform/software-and-components/snp-outboard-erp-archiving
+Scaricata: 2026-12-14 01:36 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+SNP Group | Kyano® Outboard | Automated SAP data archiving
+Knowledge Center
+Login Kyano CrystalBridge
+Contact
+Feedback
+English
+Deutsch
+español (Latinoamérica)
+Platform
+Use cases
+Industries
+Resources
+Career
+About SNP
+Kyano Platform
+Learn more about Kyano, our unified platform for data management and migration.
+Kyano Lorna
+Kyano Marketplace
+View all use cases and products
+Kyano Foundation
+Stay agile with an up-to-date overview of your enterprise and data landscape
+Kyano Move
+Migrate, integrate, modernize and optimize your enterprise data
+Use cases
+S/4HANA Migration
+RISE faster
+Mergers & Acquisitions
+Cloud Move
+Cloud Data Integration
+Platform-Agnostic Modernization
+Products
+Kyano CrystalBridge
+Kyano Crossway
+Kyano Glue
+Kyano Manage
+Monitor, validate, test, archive and decommission your enterprise data
+Use cases
+Application Retirement
+Data Verification
+Application Lifecycle Management
+Test Management
+SAP Active Archiving
+Products
+Kyano Datafridge
+Kyano Validate
+Kyano ALM Integrator
+Kyano Test Data Organizer
+Kyano Outboard
+Kyano Oros
+Find your solution
+Discover our use cases designed to help your organization manage, transform, and optimize your enterprise data landscape.
+Kyano Foundation
+Stay agile with an up-to-date overview of your enterprise and data landscape
+Kyano Move
+Migrate, integrate, modernize and optimize your enterprise data
+S/4HANA Migration
+RISE faster
+Mergers & Acquisitions
+Cloud Move
+Cloud Data Integration
+Platform Agnostic Modernization
+Kyano Manage
+Monitor, validate, test, archive and decommission your enterprise data
+Application Retirement
+Data Verification
+Application Lifecycle Management
+Test Management
+SAP Active Archiving
+Industries
+Tailored digital solutions for every industry. Discover how we empower your sector.
+View all industries
+Automotive
+Utilities
+Manufacturing
+Mining
+Retail and wholesale
+Blog
+All blogs
+Three customer stories that show why every SAP transformation needs a tailored approach
+11/30/2026
+|
+3 min
+Carve-outs & divestitures
+Data migration
++3
+How to manage an SAP data carve-out when the buyer doesn’t run SAP
+11/2/2026
+|
+5 mins
+Non-SAP to SAP migration
+Carve-outs & divestitures
+From legacy ERP to SAP: Why your next migration shouldn’t start from scratch
+9/29/2026
+|
+4 min
+Data migration
+Mergers & acquisitions
++1
+Events & webinars
+All events
+jan
+26
+SNP Executive Exchange, Saudi Arabia
+1/26/2027, 09:00 AM - 02:30 PM CEST
+SNP Event
+MEA
++1
+may
+24
+SAP Sapphire & ASUG Annual Conference Orlando
+5/24/2027, 09:00 PM - 5/26/2027, 01:30 PM CEST
+External Event
+North America
+jun
+23
+Transformation World 2027
+6/23/2027, 09:00 AM - 6/24/2027, 04:00 PM CEST
+SNP Event
+Customer stories
+All stories
+Al-Futtaim Group
+Al-Futtaim Automotive moves to SAP S/4HANA with RISE in record time
+11/18/2026
+MEA
+EMEA
++6
+Grupo El Rosado
+Less data, more efficiency: Data archiving with Kyano Outboard ERP Archiving at Grupo El Rosado
+11/11/2026
+Latin America
+Archiving & Decommissioning
++1
+Lulu Group successfully completes strategic SAP carve-out ahead of IPO
+11/9/2026
+MEA
+Carve outs & divestitures
++1
+White papers
+All papers
+Don’t wait: Run data management & RISE migration side-by-side for maximum impact
+12/16/2025
+Active archiving
+Application retirement and decommissioning
+Data can shape the deal
+7/29/2025
+Mergers & acquisitions
+Carve-outs & divestitures
+Rapid ERP migration and data management for resilient organizations
+6/13/2025
+SAP S/4HANA
+Work at SNP
+Find your next career opportunity. At SNP, it’s more than a career — it’s your growth journey.
+Find your job
+North America
+UKI, Nordics & MEA
+Central Europe
+Slovakia
+Asia Pacific
+News & Media
+Media Coverage
+Partner
+Our Partners
+SNP Partner Program
+SNP Partner Portal Login
+Partnership with SAP
+Company
+About
+Group
+Corporate culture
+Sponsoring
+Management
+Locations
+Investor Relations
+Stock information
+Publications
+Investor News
+Governance
+Annual General Meeting
+Contact & Service
+Overview
+Platform
+Use cases
+Industries
+Resources
+Career
+About SNP
+Back
+Kyano Platform
+Learn more about Kyano, our unified platform for data management and migration.
+Kyano Lorna
+Kyano Marketplace
+View all use cases and products
+Kyano Foundation
+Stay agile with an up-to-date overview of your enterprise and data landscape
+Kyano Move
+Migrate, integrate, modernize and optimize your enterprise data
+Use cases
+S/4HANA Migration
+RISE faster
+Mergers & Acquisitions
+Cloud Move
+Cloud Data Integration
+Platform-Agnostic Modernization
+Products
+Kyano CrystalBridge
+Kyano Crossway
+Kyano Glue
+Kyano Manage
+Monitor, validate, test, archive and decommission your enterprise data
+Use cases
+Application Retirement
+Data Verification
+Application Lifecycle Management
+Test Management
+SAP Active Archiving
+Products
+Kyano Datafridge
+Kyano Validate
+Kyano ALM Integrator
+Kyano Test Data Organizer
+Kyano Outboard
+Kyano Oros
+Overview
+Find your solution
+Discover our use cases designed to help your organization manage, transform, and optimize your enterprise data landscape.
+Kyano Foundation
+Kyano Move
+Kyano Manage
+Overview
+Industries
+Tailored digital solutions for every industry. Discover how we empower your sector.
+View all industries
+Automotive
+Utilities
+Manufacturing
+Mining
+Retail and wholesale
+Blog
+Events & webinars
+Customer Stories
+White papers and more
+Work at SNP
+Find your next career opportunity. At SNP, it’s more than a career — it’s your growth journey.
+Find your job
+North America
+UKI, Nordics & MEA
+Central Europe
+Slovakia
+Asia Pacific
+News & Media
+Partner
+Company
+Investor Relations
+Back
+Overview
+Overview
+S/4HANA Migration
+RISE faster
+Mergers & Acquisitions
+Cloud Move
+Cloud Data Integration
+Platform Agnostic Modernization
+Overview
+Application Retirement
+Data Verification
+Application Lifecycle Management
+Test Management
+SAP Active Archiving
+Overview
+Overview
+Overview
+Overview
+Overview
+Overview
+Overview
+Overview
+Overview
+Overview
+Overview
+Overview
+Overview
+Media Coverage
+Our Partners
+SNP Partner Program
+SNP Partner Portal Login
+Partnership with SAP
+About
+Group
+Corporate culture
+Sponsoring
+Management
+Locations
+Overview
+Stock information
+Publications
+Investor News
+Governance
+Annual General Meeting
+Contact & Service
+Knowledge Center
+Login Kyano CrystalBridge
+Contact
+Feedback
+English
+Deutsch
+español (Latinoamérica)
+Kyano® Outboard
+​
+Turn SAP data growth from a risk into a competitive advantage
+Kyano Outboard automates
+SAP
+ERP and BW
+data archiving, offers compliant and flexible storage, and ensures long-term data management to keep your SAP systems lean, fast, and
+low-risk
+.
+Request your demo now
+​
+​
+Key benefits and features
+Access frequency and usage analysis
+Analyze the data access frequency and classify hot, warm, and cold data to support informed archiving decisions.
+Free choice of archive storage
+Connect SAP to any archive storage using standard interfaces.
+Automated analysis
+Identify
+archivable data based on its structure, usage, and business relevance.
+Data access and display
+Display archived data via standard SAP transactions.
+Automated mass archiving
+Achieve high-performance archiving through automated variant creation and parallel processing, even for
+very large
+data volumes.
+Retention and legal hold management
+Manage retention periods efficiently, including legal hold requirements.
+What risks does uncontrolled data growth within your SAP landscape pose to your organization?
+Learn more about the challenges and opportunities around Active Archiving.
+Your browser does not support the video tag.
+Reduce data storage and licensing TCO by 25% over five years*
+* Example: 5TB system
+Kyano Outboard enables compliant data archives in high-performance
+SAP systems
+Reduce your active database volume for faster system performance
+and lower TCO
+Analyze and classify your legacy SAP data at scale
+Move your cold and unstructured data to compliant archive storage
+Enable secure, SAP-integrated access to your archived data
+How does it work?
+From automated cold data identification to the SAP archive of your choice:
+Analyze SAP data automatically
+Identify cold or rarely used data and determine its archiving potential.
+Select archive storage
+Choose any compliant SAP-approved storage system while keeping data accessible.
+Automate archiving
+Execute the archiving process with minimal manual effort, securely moving data to your storage of choice.
+Optimize system performance
+Reduce the database size, speed up SAP operations, and ensure long-term compliance.
+Kyano Outboard – How is it different?
+Automated analysis
+Automated, repeatable archiving insights embedded into an ongoing platform – not a one-time consulting exercise.
+Mass archiving
+Proven capability to execute high-volume archiving safely at enterprise scale, accelerating clean-core initiatives.
+Free choice of storage
+Designed for complex SAP environments, Kyano Outboard works with multiple storage types without functional limitations.
+Kyano® Outboard is ideal for organizations that need to
+Implement SAP archiving
+Manage high volumes of data
+Control future data growth
+Kyano
+Outboard:
+T
+he
+solution
+behind
+Active
+Archiving
+​
+What
+is Active Archiving and
+​
+why
+is it important for your company?
+​
+Find out more about the importance of keeping your system lean and clean and reducing your
+data footprint with Active Archiving.
+Learn
+more
+about
+Active
+Archiving
+​
+Safe and secure
+Kyano Outboard is certified by
+SAP
+and offers
+users a compliant solution.
+Related customer success story
+Customer story
+Customer story
+3/10/2026
+Delivery Hero leverages efficient data management to enhance security, increase compliance and cut costs
+Delivery Hero SE is a world-leading provider of online order and delivery services that supplies meals, food, and other everyday items. The company was founded in 2011 and has its headquarters in Berlin. Today, it operates as a menu-based delivery service in around 70 countries in Asia, Europe, Latin America, and the Middle East. Delivery Hero generates nearly five million sales documents every single day, producing significant amounts of data that needs to be archived in an audit-proof manner and kept available in the long term.
+DACH
+Archiving & Decommissioning
++2
+Smart data archiving
+E-commerce
+Read more
+Customer story
+Customer story
+3/28/2023
+Archiving SAP ERP data before moving to the cloud
+Due to performance issues related to capacity limitations of its existing on-premise SAP ERP system, the company opted to move to the cloud. UFA came to SNP to minimize the database footprint to right-size the cloud database investment. UFA sought to focus on the largest and most business-relevant tables. This meant identifying these tables upfront and ensuring that all transactions were business-complete so that they could be archived. Additionally, many of the largest tables in UFA’s SAP environment were custom Z tables associated with UFA’s Cardlock network. Any archiving solution would have to be able to work against both standard archive-enabled business functions and custom tables.
+Smart data archiving
+North America
++1
+Agriculture
+Read more
+Frequently asked questions
+How does Kyano Outboard work?
+Kyano Outboard supports you in reducing your SAP database size.
+The solution accommodates standard SAP data archiving features, resolving bottlenecks and enabling you to archive more intensively, more regularly, and more effectively. It automates core SAP data archiving processes, making them easier to use and reducing the risk of formerly manual, cumbersome tasks.
+What are the advantages of Kyano Outboard?
+Easily analyze the archiving potential,
+identify
+archiving stragglers
+,
+and
+reduce costs
+. Automate cumbersome manual tasks
+to
+simplify the archiving process and increase archiving success. Reduce risk by
+introducing
+easy
+-
+to
+-
+use, effective retention management and a lean interface for compliant storage.
+How can I access Kyano Outboard?
+The solution
+is d
+esigned as an ABAP add-on
+and
+based on
+SAP GUI
+features.
+Your browser does not support the video tag.
+Built on the Kyano® platform
+Kyano Outboard is part of SNP’s Kyano platform for data management and migration, empowering organizations to
+automate SAP data archiving to balance data growth, boost
+performance,
+and lower costs.
+​
+Read more about Kyano
+See how much you can save
+Contact us now to talk to a product expert and see Kyano Outboard in action.
+Book your demo now
+Related posts
+Blog
+Blog
+1/24/2025  | 5 min
+The Data Washing Machine: How data quality standards ensure smooth and predictable S/4HANA transformations
+How can organizations ensure high-quality data for smooth and predictable S/4HANA migrations? Siemens Energy, in collaboration with Accenture and SNP, tackled this challenge by implementing the “Data Washing Machine”— Accenture’s innovative solution designed to improve data quality and streamline migration processes.
+SNP Partners
+Data quality & validation
++4
+Data migration
+SAP S/4HANA
+Mergers & acquisitions
+Active archiving
+Read more
+Blog
+Blog
+12/16/2024  | 4 min
+How to manage your data footprint for a seamless SAP S/4HANA migration
+There’s a lot to consider during an SAP S/4HANA migration, and managing your data footprint can set your business up for success. In this blog, you’ll explore how data archiving and system decommissioning can streamline your migration to set up your business for long-term success.
+Active archiving
+SAP S/4HANA
++2
+Data migration
+Application retirement and decommissioning
+Read more
+Blog
+Blog
+11/4/2024  | 5 min
+Effortless and secure SAP document and data archiving to the cloud with SNP Outboard
+Let’s explore how to efficiently move SAP data archives and documents — such as purchase orders, invoices, payment receipts, pay slips, PDF files, and more — from on-premise storage to leading cloud hyperscalers, seamlessly connected to SAP ECC or SAP S/4HANA through SNP Outboard ERP Archiving.
+Active archiving
+SAP S/4HANA
++3
+Data migration
+Data integration
+Cloud migration
+Read more
+Blog
+Blog
+10/1/2024  | 2 min
+Accessing legacy data with SNP Datafridge: A simple video guide for SAP users
+As companies transition to new platforms like SAP S/4HANA, decommissioning older SAP environments becomes a practical step to reduce costs and streamline operations. However, historical data retention remains a priority. This is where SNP Datafridge comes in, offering a secure, intuitive way to access legacy data without having to maintain the entire SAP infrastructure.
+Active archiving
+SAP S/4HANA
++1
+Application retirement and decommissioning
+Read more
+Blog
+Blog
+2/26/2024  | 5 min
+How to automate SAP archiving
+In this blog post, we explain how to automate archiving in SAP systems. While archiving is often perceived as a low priority task which demands a lot of effort, it needs to be performed on a regular basis to keep the systems running at an optimal level. With that in mind, we introduce SNP Outboard ERP Archiving – software designed to automate archiving. It helps identify and resolve archive stragglers, creates archiving variants, and features a scheduling calendar.
+Active archiving
+Read more
+Blog
+Blog
+7/3/2023  | 4 min
+Insurance industry SAP transformation: Get the foundation right
+The insurance industry faces many new challenges: from new market players to AI and IoT. How to satisfy customers’ demands, lower costs, and accelerate growth in this fast-paced reality? First, let’s consider what success looks like for a digitalized company and how to achieve it. In this blog post, we explain how to overcome digital transformation hurdles and foster innovation.
+Active archiving
+Data analytics
++2
+SAP S/4HANA
+Data integration
+Read more
+Previous
+Next
+Blog
+Blog
+1/24/2025  | 5 min
+The Data Washing Machine: How data quality standards ensure smooth and predictable S/4HANA transformations
+How can organizations ensure high-quality data for smooth and predictable S/4HANA migrations? Siemens Energy, in collaboration with Accenture and SNP, tackled this challenge by implementing the “Data Washing Machine”— Accenture’s innovative solution designed to improve data quality and streamline migration processes.
+SNP Partners
+Data quality & validation
++4
+Data migration
+SAP S/4HANA
+Mergers & acquisitions
+Active archiving
+Read more
+Blog
+Blog
+12/16/2024  | 4 min
+How to manage your data footprint for a seamless SAP S/4HANA migration
+There’s a lot to consider during an SAP S/4HANA migration, and managing your data footprint can set your business up for success. In this blog, you’ll explore how data archiving and system decommissioning can streamline your migration to set up your business for long-term success.
+Active archiving
+SAP S/4HANA
++2
+Data migration
+Application retirement and decommissioning
+Read more
+Blog
+Blog
+11/4/2024  | 5 min
+Effortless and secure SAP document and data archiving to the cloud with SNP Outboard
+Let’s explore how to efficiently move SAP data archives and documents — such as purchase orders, invoices, payment receipts, pay slips, PDF files, and more — from on-premise storage to leading cloud hyperscalers, seamlessly connected to SAP ECC or SAP S/4HANA through SNP Outboard ERP Archiving.
+Active archiving
+SAP S/4HANA
++3
+Data migration
+Data integration
+Cloud migration
+Read more
+Blog
+Blog
+10/1/2024  | 2 min
+Accessing legacy data with SNP Datafridge: A simple video guide for SAP users
+As companies transition to new platforms like SAP S/4HANA, decommissioning older SAP environments becomes a practical step to reduce costs and streamline operations. However, historical data retention remains a priority. This is where SNP Datafridge comes in, offering a secure, intuitive way to access legacy data without having to maintain the entire SAP infrastructure.
+Active archiving
+SAP S/4HANA
++1
+Application retirement and decommissioning
+Read more
+Blog
+Blog
+2/26/2024  | 5 min
+How to automate SAP archiving
+In this blog post, we explain how to automate archiving in SAP systems. While archiving is often perceived as a low priority task which demands a lot of effort, it needs to be performed on a regular basis to keep the systems running at an optimal level. With that in mind, we introduce SNP Outboard ERP Archiving – software designed to automate archiving. It helps identify and resolve archive stragglers, creates archiving variants, and features a scheduling calendar.
+Active archiving
+Read more
+Blog
+Blog
+7/3/2023  | 4 min
+Insurance industry SAP transformation: Get the foundation right
+The insurance industry faces many new challenges: from new market players to AI and IoT. How to satisfy customers’ demands, lower costs, and accelerate growth in this fast-paced reality? First, let’s consider what success looks like for a digitalized company and how to achieve it. In this blog post, we explain how to overcome digital transformation hurdles and foster innovation.
+Active archiving
+Data analytics
++2
+SAP S/4HANA
+Data integration
+Read more
+Previous
+Next
+Help us shape the future of SNP products
+Have you had a brilliant idea for a feature or a UI change to one of our products? We want to hear your ideas and feedback. Whether it's an idea for a new product or feedback on one of our existing products, get involved by connecting with us on our feedback portal.
+Share your ideas with us today
+Legal Information
+Imprint
+Privacy Policy
+Information Obligation
+Code of Conduct
+Contact
+Central Europe
+Tel. +49 180-7674636
+North America
+Tel. +1 972-915-2800
+Asia-Pacific
+Tel. +65 6755 5979
+Middle East
+Tel. +971 50 552 1380
+United Kingdom
+Tel. +44 20 3793 5663
+Latin America
+Tel. +56 2 2366 1980
+Legal Information
+Imprint
+Privacy Policy
+Information Obligation
+Code of Conduct
+Contact
+Central Europe
+Tel. +49 180-7674636
+North America
+Tel. +1 972-915-2800
+Asia-Pacific
+Tel. +65 6755 5979
+Middle East
+Tel. +971 50 552 1380
+United Kingdom
+Tel. +44 20 3793 5663
+Latin America
+Tel. +56 2 2366 1980
+© 2026 SNP SE. All rights reserved
+|
+Memoriam Andreas Schneider-Neureither
+|
+Cookie Consent Settings

@@ -1,0 +1,263 @@
+URL: https://siliconangle.com/2025/09/24/modular-raises-250m-simplify-ai-deployment-across-hardware/
+Scaricata: 2026-12-14 01:39 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Modular raises $250M to simplify AI deployment across hardware - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 15:45 EDT / SEPTEMBER 24 2025
+AI
+Modular raises $250M to simplify AI deployment across hardware
+by
+Kyt Dotson
+Artificial intelligence startup Modular Inc.
+said today
+it has raised $250 million in its third financing round, valuing the company at $1.6 billion.
+The round was led by Thomas Tull’s US Innovative Technology fund, with DFJ Growth joining. All existing investors participated, including Google Ventures, General Catalyst and Greylock Ventures. The funding brings the total raised by the company to $380 million.
+Founded in 2022, Modular provides a platform that allows developers to run AI applications across different computer chips — including central processing units, graphics processing units, application-specific integrated circuits and custom silicon — without the need to rewrite or migrate code.
+Over the past three years, the company has built a software infrastructure layer and a specialized programming language designed to let enterprises deploy AI models across a mix of chips and servers.
+Modular’s long-term goal is to provide AI deployment for enterprise users, addressing the current fragmented ecosystem that necessitates writing specialized code for each specific architecture. The company’s platform is an enterprise-grade AI inference stack that abstracts away hardware.
+“When we founded Modular, we believed that the world needed a unified platform for AI, and today, that vision is more important than ever,” Chief Executive Chris Lattner said in a statement.
+Nvidia Corp. currently dominates the AI accelerator market. Its Hopper and newer Blackwell architectures are estimated to power
+between 70% and 95%
+of AI data-center GPUs. That dominance is reinforced by CUDA, Nvidia’s proprietary programming framework, which has become the de facto standard for AI development thanks to its powerful parallel computing capabilities.
+Challengers exist, most notably Advanced Micro Devices Inc., which produces
+Instinct AI accelerators
+and maintains the open-source ROCm software stack. But because so many developer tools and inference platforms are written for CUDA, migrating to ROCm is often difficult, leaving AMD at a disadvantage.
+That’s where Modular sees its opportunity to loosen this vendor lock-in by giving enterprises more freedom to choose their hardware. Its platform already supports architectures from Nvidia, AMD and Apple’s custom silicon. The company says its latest release delivers
+performance gains
+of 20% to 50% compared with leading frameworks such as vLLM and SGLang on next-generation accelerators, including Nvidia’s B200 and AMD’s MI355.
+This vision appears to be resonating: AMD, Nvidia and Amazon.com Inc. have all joined as ecosystem partners. Modular has also teamed up with AI application developers such as
+Inworld AI
+to accelerate speech synthesis and
+San Francisco Compute Co.
+, which operates a GPU cluster marketplace.
+The company has grown to more than 130 employees, with headquarters in the San Francisco Bay Area. With the new funding, Modular plans to expand hiring across North America and Europe, scale up its cloud platform, extend support for cloud and edge hardware, and broaden its focus from inference into AI training.
+Image: SiliconANGLE/Microsoft Designer
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+SECURITY
+- BY
+DUNCAN RILEY
+.
+2 HOURS AGO
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+1 DAY AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+2 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+URL
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

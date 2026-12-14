@@ -1,0 +1,10 @@
+URL: https://venturebeat.com/infrastructure/ai-bubble-update-79-of-companies-say-their-gpus-sit-idle-at-least-half-the-time-yet-most-plan-new-ai-platforms
+Scaricata: 2026-12-14 01:36 UTC
+HTTP: 429 text/html; charset=utf-8 
+---
+Vercel Security Checkpoint
+We're verifying your browser
+Website owner? Click here to fix
+Vercel Security Checkpoint
+|
+iad1::1797212216-N7Ynn3wzOqT6iuQDmVchKnOWfNBzAIN9-4dc986e761c7

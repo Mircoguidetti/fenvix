@@ -1,0 +1,412 @@
+URL: https://www.fool.com/investing/2026/06/25/ai-data-centers-will-consume-70-of-all-memory-chip/
+Scaricata: 2026-12-14 01:35 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+AI Data Centers Will Consume 70% of All Memory Chips in 2026. Here Are the Only 2 Stocks That Matter. | The Motley Fool
+Accessibility
+Help
+▲ S&P 500
++
+---%
+|
+▲ Stock Advisor
++
+---%
+Join The Motley Fool
+Search for a company
+Search for a company
+Member Login
+Top 10 Stocks to Buy Now ›
+Top 10 Stocks to Buy Now ›
+Our Services
+Stock Market News
+How to Invest
+Retirement
+Personal Finance
+About Us
+More
+Accessibility
+Help
+Our Services
+All Services
+Stock Advisor
+Epic
+Epic Plus
+Fool Portfolios
+Fool One
+Compare
+All Podcasts
+Hidden Gems Investing Podcast
+Rule Breaker Investing Podcast
+Fool Community Foundation
+Stock Market News
+Trending News
+Stock Market News
+Market Movers
+Tech Stock News
+Market Trends
+Crypto News
+Stock Market Indexes Today
+Most Active Stocks Today
+Today's Biggest Stock Gainers
+Today's Biggest Stock Losers
+Stock Quotes by Exchange
+Market Research
+📨 Breakfast News
+Top Stocks to Buy Now
+Best ETFs to Buy
+Best AI Stocks
+Best Growth Stocks
+Dividend Kings
+Best Index Funds
+Next Cryptos to Explode
+Technology
+Energy
+Real Estate
+Healthcare
+Consumer Goods
+Materials
+Industrials
+How to Invest
+How to Invest Money
+What to Invest In
+How to Invest in Stocks
+How to Invest in ETFs
+How to Invest in Index Funds
+How to Invest in Bonds
+Financial Dictionary
+Stock Market 101
+Types of Stocks
+Stock Market Sectors
+Stock Market Indexes
+What Are Stock Splits?
+What Is Compound Interest?
+After Hours Trading
+How to Buy Stock
+Best Brokers for Beginners
+Best Brokerage Accounts
+Good Time to Buy Stocks
+How Many Shares to Buy?
+Portfolio Diversification
+How to Invest $100
+Magnificent Seven Companies
+Warren Buffett Investments
+Investing in ChatGPT
+Investing in SpaceX
+Investing in OpenAI
+Investing in Nvidia
+Investing in Databricks
+Retirement
+Retirement News
+Retirement 101
+Types of Retirement Accounts
+How to Contribute to 401k/IRA?
+Strategies to Save for Retirement
+Asset Allocation for My Age
+Best IRA Brokerage Accounts
+Social Security 101
+How to Maximize Social Security?
+Full Retirement Age
+COLAs
+Calculate Your SS Benefits
+Collecting Spousal Benefits
+Maximize Social Security Benefit
+How Much Do I Need to Retire?
+When To Retire
+401(k) Plans
+403(b) Plans
+Roth IRA Plans
+IRA Plans
+HSA Plans
+Complete Retirement Guide
+Best & Worst States to Retire
+Average Retirement Savings
+Moving for Retirement
+Healthcare in Retirement
+Understanding Taxes in Retirement
+401(k) Minimum Distributions
+Personal Finance
+Best Credit Cards
+Best Balance Transfer Cards
+Best Business Credit Cards
+Credit Card Reviews
+More Credit Card Resources
+Best High-Yield Savings Accounts
+Best CD Rates
+Best Checking Accounts
+Bank Reviews
+More Banking Resources
+Best Online Stock Brokers
+Best Brokerages for Beginners
+Best IRA Accounts
+More Brokerage Resources
+Best Mortgage Lenders
+Best Refinance Lenders
+More Mortgage Resources
+Best Personal Loans
+About Us
+About Us
+Investing Philosophy
+Contact Us
+Motley Fool Money
+Reviews
+Newsroom
+Our Authors
+YouTube
+LinkedIn
+X
+Facebook
+Instagram
+Discussion Boards
+CAPS - Stock Picking Community
+Advertise With Us
+Become an Affiliate Partner
+Publishing Standards
+S&P 500
+7,066.17
++0.3%
++19.60
+DJI
+48,993.88
+-0.3%
+-154.71
+NASDAQ
+23,587.96
++1.1%
++253.62
+Bitcoin
+$47,604.00
+-0.4%
+-$181.07
+ANT
+$121.64
++4.7%
++$5.44
+SPCX
+$144.76
++4.0%
++$5.54
+AAPL
+$338.65
+-0.8%
+-$2.78
+AMZN
+$252.39
++1.0%
++$2.50
+GOOG
+$264.80
+-1.3%
+-$3.54
+META
+$687.34
++5.9%
++$38.00
+MSFT
+$439.91
+-0.4%
+-$1.69
+NVDA
+$127.53
++1.6%
++$1.96
+TSLA
+$349.17
++0.4%
++$1.30
+Free Article
+Explore Premium Services
+AI Data Centers Will Consume 70% of All Memory Chips in 2026. Here Are the Only 2 Stocks That Matter.
+As massive data center demand reshapes the digital memory industry, Micron and SK Hynix stand at the center of a powerful long-term growth trend.
+By
+Micah Zimmerman
+–
+Jun 25, 2026 at 2:50PM EST
+Share
+Summarize with AI
+Key Points
+Most of the memory now being produced is going into AI data centers, leading to tight supplies for other uses.
+Micron's HBM production for this year is sold out, and a large share of its future sales is locked in by multiyear contracts.
+SK Hynix dominates the HBM4 market and is partnering with Nvidia to develop next-generation memory products.
+10 stocks we like better than Micron Technology ›
+Seventy percent. That's the share of global memory chip production that artificial intelligence (AI) data centers are expected to absorb in 2026. Set aside what that means for the companies supplying it for a moment and consider what it means for everything else in the tech realm. Smartphones, laptops, cars, medical devices, and televisions are all competing for the remaining 30% of a supply base that used to be far closer to balanced with demand. Market research firm IDC  is forecasting that smartphone unit sales will fall by as much as 5% and that PC unit sales will shrink by up to 9%, specifically because of this reallocation. This is a transfer of component manufacturing capacity that is reshaping an entire industry in real time.
+Three companies manufacture most of the world's high-bandwidth memory. One of them, South Korean giant Samsung, is not traded on U.S. exchanges. For most domestic investors seeking direct exposure to the most constrained slice of the technology supply chain, that leaves two stocks: Idaho-based
+Micron Technology
+(
+MU
++6.62%
+)
+and South Korea's
+SK Hynix
+(KOSE: A000660)
+, which is preparing to list in the U.S. via a secondary offering on the Nasdaq next month.
+MU
+-
+Micron Technology
+$756.75
++$46.98 (+6.62%)
+NASDAQ · As of 4:00 PM ET 12/11/26
+Premium
+Feature
+Moneyball Superscore
+94
+/100
+Key data points
+Market cap
+Market cap calculated using publicly traded shares outstanding only. Does not include unlisted, private, or dual-class non-traded shares. Implied market cap may vary.
+$969.34B
+Day's range
+$719.56 - $764.42
+52wk range
+$221.69 - $1,255.00
+Volume
+43.6M
+Avg volume
+31.4M
+Gross margin
+80.71%
+Dividend yield
+0.07%
+High-bandwidth memory, or HBM, is not standard random access memory. It stacks dynamic random access memory (DRAM) dies vertically and connects them via microscopic silicon channels called through-silicon vias, delivering data bandwidth that flat memory architectures cannot physically match. Every
+Nvidia
+Blackwell graphics processing unit requires HBM. Every hyperscaler building the next generation of
+AI
+training infrastructure requires it -- and building 1 gigabyte of HBM consumes 4 times the wafer capacity of standard DRAM. When memory manufacturers shift capacity toward HBM, they disproportionately tighten supply for every other memory product on the market.
+That dynamic is already visible in pricing. In Micron's fiscal second quarter alone, average DRAM selling prices rose by a percentage in the mid-60s sequentially. NAND prices jumped by 70% in the same period.  Memory, historically the most volatile commodity in the semiconductor sector, has transformed into a contracted infrastructure product -- Micron signed its first five-year customer supply agreement in early 2026. Contracts with terms that long have almost no precedent in this industry.
+Image source: Getty Images.
+Micron Technology
+Micron Technology's entire 2026 HBM4 production capacity is already sold out under binding multiyear contracts.
+Speaking at COMPUTEX 2026, a major information technology trade show in Taipei, Micron Chief Business Officer Sumit Sadana explained the demand math: AI context lengths are growing by a factor of 30 every year, and memory content per server has doubled in the past three years. Those two numbers increase in tandem. Larger models need more context. Longer context requires more memory per inference, and that requires more HBM per server rack. And rising inference workloads demand more of those servers.
+Micron is shipping HBM4 chips that can move data at bandwidths greater than 2.8 terabytes per second -- roughly 2.3 times the bandwidth of its previous generation HBM3E chips -- with 20% better power efficiency. Those are the specs that determine which chips get designed into the next generation of AI systems.
+Micron is also in the midst of a $200 billion expansion of its U.S. manufacturing capacity, a number that signals where it believes demand is headed through the end of the decade.
+With sales of much of its memory supply locked in under multiyear contracts,
+AI data center
+demand still growing, and HBM supply structurally constrained, Micron stock looks less like the cyclical semiconductor bet that it used to be, and more like a long-term AI infrastructure asset. That makes it a compelling candidate for investors to steadily dollar-cost average into over time.
+SK Hynix
+SK Hynix holds an estimated 60% to 70% of HBM4 volume allocated to
+Nvidia's Vera Rubin platform
+. On June 6, Nvidia and SK Hynix formalized a multiyear co-development agreement covering not just the supply but also the actual design of next-generation AI memory.  That's a distinction worth understanding: SK Hynix is not simply a vendor filling purchase orders. It is collaborating with the designer of the world's most advanced AI systems to engineer the memory architecture that those processors will run on for the next several years.
+SK Hynix's leading share of the HBM market -- which estimates place between 57% and 62% -- reflects the technological lead it has held since the debut of HBM3E chips, and that it is now extending with the current top-of-the-line HBM4 standard.
+Bank of America
+named SK Hynix as its global memory "top pick" and estimated that in 2026, the HBM market would grow by 58% to $54.6 billion.  The bank also described the current environment as a "supercycle similar to the 1990s semiconductor boom." SK Hynix also projects that the HBM market will grow at a 30% annualized rate through 2030.
+SK Hynix trades on the Korea Stock Exchange, but it's about to become more accessible to U.S. investors. Its upcoming offering of American depositary receipts (ADRs) on the Nasdaq appears to make the stock a compelling candidate for a dollar-cost averaging strategy, given the company's leadership in HBM memory, its deepening partnership with Nvidia, and the central role it's playing in the AI semiconductor supercycle.
+Where to invest $1,000 right now
+When our analyst team has a stock tip, it can pay to listen. After all, Stock Advisor's total average return is
+756
+%* — a market-crushing outperformance compared to
+196
+% for the S&P 500.
+They just revealed what they believe are the 10 best stocks for investors to buy right now, available when you join Stock Advisor.
+See the stocks ›
+*Stock Advisor returns as of
+December 13, 2026
+.
+Read Next
+Dec 13, 2026
+•
+By
+Keithen Drury
+The 5 Best Stocks to Buy for 2027
+Dec 13, 2026
+•
+By
+Adam Levy
+Micron Could Buy Back $150 Billion of Its Own Stock by the End of 2027. Should You Buy the Stock Before It Does?
+Dec 12, 2026
+•
+By
+Daniel Sparks
+Will Micron Be the Next Memory Stock to Split Its Shares?
+Dec 12, 2026
+•
+By
+Keithen Drury
+Micron Just Unleashed Up to $35 Billion in Share Buybacks. Is the Stock a Buy Before Its Dec. 17 Report?
+Dec 12, 2026
+•
+By
+Jeremy Bowman
+Micron Just Grabbed the Lead in Automotive Memory. Are the Cyclical Fears Overdone?
+Dec 11, 2026
+•
+By
+Keithen Drury
+Micron Is Down 36% From Its High. History Suggests a $5,000 Investment Now Will Be Worth This Much by the End of 2027.
+Bank of America is an advertising partner of Motley Fool Money.
+Micah Zimmerman
+has no position in any of the stocks mentioned. The Motley Fool has positions in and recommends Micron Technology and Nvidia. The Motley Fool has a
+disclosure policy
+.
+Stocks Mentioned
+Micron Technology
+NASDAQ
+:
+MU
+$756.75
+(
++6.62%
+)
++$46.98
+Motley Fool Stock Advisor
+’
+s Latest Pick
+Get Access
+---%
+Avg Return
+*Average returns of all recommendations since inception. Cost basis and return based on previous market day close.
+Premium Investing Services
+Invest better with The Motley Fool. Get stock recommendations, portfolio guidance, and more from The Motley Fool's premium services.
+View Premium Services
+Making the world smarter, happier, and richer.
+Facebook
+Twitter
+LinkedIn
+Pinterest
+YouTube
+Instagram
+TikTok
+©
+1995
+-
+2026
+The Motley Fool
+. All rights reserved.
+Market data powered by
+Xignite
+.
+About The Motley Fool
+About Us
+Careers
+Market Research
+Newsroom
+Contact
+Advertise
+Our Services
+All Services
+Stock Advisor
+Epic
+Epic Plus
+Fool Portfolios
+Fool One
+Motley Fool Money
+Around the Globe
+The Motley Fool Australia
+The Motley Fool Canada
+Free Tools
+CAPS Stock Ratings
+Discussion Boards
+Calculators
+Financial Dictionary
+Affiliates & Friends
+Motley Fool Asset Management
+Motley Fool Ventures
+Fool Community Foundation
+Become an Affiliate Partner
+Become an Advertising Partner
+Terms of Use
+Privacy Policy
+Disclosure Policy
+Accessibility Policy
+Copyright, Trademark and Patent Information
+Terms and Conditions
+Your Privacy Choices

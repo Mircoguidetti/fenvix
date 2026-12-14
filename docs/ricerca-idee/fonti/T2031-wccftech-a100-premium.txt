@@ -1,0 +1,161 @@
+URL: https://wccftech.com/nvidia-gpus-appreciating-assets-a100-rental-premium/
+Scaricata: 2026-12-14 01:39 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+NVIDIA GPUs Are Becoming Appreciating Assets In The Rental Space, With Models As Old As The A100 Reaching Up To A 143% Price Premium Due To AI Token Consumption
+Menu
+Home
+News
+Hardware
+All Hardware
+Intel
+AMD
+NVIDIA
+TSMC
+Gaming
+All Gaming
+Sony
+Microsoft
+Electronic Arts
+Epic Games
+PS
+Xbox
+Xbox Game Pass
+AI
+Roundups
+Interviews
+Reviews
+How To
+Discussions
+Deals
+News
+Hardware
+Gaming
+AI
+Roundups
+Interviews
+Reviews
+How To
+Discussions
+7
+Deals
+Hardware
+NVIDIA GPUs Are Becoming Appreciating Assets In The Rental Space, With Models As Old As The A100 Reaching Up To A 143% Price Premium Due To AI Token Consumption
+Omar Sohail
+•
+Oct 24, 2026 at 08:05am EDT
+Comments
+Add to favorites
+Thought that older NVIDIA GPUs have become obsolete? Think again / Image credits - NVIDIA
+The Tesla V100 has found itself a new purpose during the AI boom, meaning that NVIDIA's older GPUs are also being treated with the same value as token consumption from running LLMs continues to rise. According to the latest data, four graphics processors, the A100, H100, H200, and the RTX PRO 6000, have seen a rise in rental prices by up to 143 percent compared to the start of 2026.
+Despite GPU rental prices increasing, not all NVIDIA's graphics chip premiums were the same; only the H200 witnessed the biggest disparity
+The statistics monitored by Ornn Data were reported by a16z, and as of January 1, 2026, the
+H200
+that launched in 2024 witnessed the biggest rental increase, witnessing a 143 percent increase. As for the
+B200
+, it gained a 111 percent rental rate, with the
+RTX 6000 PRO
+reaching 73 percent and
+H100
+topping 54 percent, with the
+A100
+sporting the smallest increase at a measly 9 percent.
+Related Story
+Developer Boots Alibaba’s Qwen AI Straight From A 16 GB USB Stick On An RTX 3090 At 105 Tokens Per Second, No Windows, Linux, Or CUDA Required
+Timing is also an important metric here because the majority of GPUs bottomed in the first quarter, with the H100 and B200 falling roughly 23 percent below their January level, then rebounded in April and May. The H100 was also flat until early May before making a solid jump within weeks. The H200 spiked late May, gave back about a quarter within weeks, then resumed climbing into October.
+Image credits - a16z
+Given that AI token consumption rose sharply in spring, the charts clearly show the upward trend. However, even with the numbers displayed, there are a few caveats, starting with what exactly is behind the demand surge. Sure, the data mentions AI token consumption, but doesn't state the source, like agentic workloads or enterprise adoption.
+The charts also don't mention anything about supply, data center capacity, and power constraints influencing these rental values. However, what we will agree on is how even older GPUs are finding their place in the market as they are strong contenders for running medium-sized LLMs, despite nearing their 10-year anniversary. Take the Tesla V100, for example.
+Image credits - a16z
+With an NVLink board, four of these can hammer chips like the M5 Ultra and DGX Spark by
+up to a whopping 230 percent
+, which is why their popularity surge also means that higher VRAM variants are starting to be
+sold at a $200 premium
+. However, the Tesla V100's value proposition is why it's being preferred by consumers rather than enterprises, so while we'd appreciate a detailed breakdown as to what's causing rental price spikes, various forms of AI demand are ensuring that these GPUs are becoming appreciating assets.
+News Source:
+a16z
+About the
+author
+:
+Omar Sohail is a reporter and analyst for Wccftech's
+mobile
+section, specializing in the technology and business of the mobile industry. His expertise lies in the intricate hardware supply chain, covering developments in semiconductor manufacturing, chip lithography, and camera sensor technology.
+See more of Wccftech on Google
+Add to favorites
+Further Reading
+Google’s Antigravity AI Coding Tool Is Reportedly Wearing Down SSDs, With One User Recording A Staggering 210TB Of Writes
+Sebastian Castellanos
+Huawei VP Zhang Xiwei Foresees China’s Grand AI Scale Without NVIDIA GPUs; Domestic LLMs To Jump From 1T To 10T Parameters Using Ascend Chips In 2027
+Omar Sohail
+Modder Combines NVIDIA Reflex 2 Frame Warp With 6X Frame Generation In Cyberpunk 2077, Pushing The Game To 360 FPS
+Sarfraz Khan
+A Routine Baidu Bug Report Just Exposed Its Hidden Stash Of 6,144 NVIDIA B300 GPUs, Scrubbed Within 3 Minutes But Still Caught
+Rohail Saleem
+Read all comments on NVIDIA GPUs Are Becoming Appreciating Assets In The Rental Space, With Models As Old As The A100 Reaching Up To A 143% Price Premium Due To AI Token Consumption
+Trending Stories
+Google’s Antigravity AI Coding Tool Is Reportedly Wearing Down SSDs, With One User Recording A Staggering 210TB Of Writes
+143
+Active Readers
+An Amazon Pricing Glitch Drops ASUS’ RTX 5070-Powered ROG NUC Mini PCs With 32GB RAM To Just $155 From $2,000+; Buyer Grabs Three Units Totaling $470 Only
+100
+Active Readers
+Intel Arrow Lake CPU Sales Surge By 579% In November, According To Amazon US Data, Marking One Of The Biggest Jumps In Intel Processor Sales
+48
+Active Readers
+Despite DDR5 Spot Prices Dropping By 10%, Retail RAM Prices Continue To Soar With 64 GB Kit Jumping By $124 In Japan
+45
+Active Readers
+A 12-Year-Old HTC One M8 Stuck In An Android 5 Bootloop Was Revived By Qwen4-35B-A3B; Local LLM Bypassed Firmware Guardrails To Restore Wi-Fi Connectivity
+35
+Active Readers
+Popular Discussions
+Core Ultra 9 4970K BFC Leaks On Geekbench, Obtains Up To 58% Higher Multi-Core Performance Against Top-End Intel & AMD x86 Counterparts, Losing Only Ryzen 9 9950X3D & M5 Max
+1473
+Comments
+AMD Takes Over NVIDIA In Revenue Even With Lower Sales, While The RX 9070 XT Remains The Most Popular Card On Amazon US
+725
+Comments
+AMD’s RDNA 5 GPUs Drop The MALL Cache In Latest Mesa 27.0 Patches, But Double Compute SGPRs To 32
+672
+Comments
+Intel Raptor Lake Next “Core 2000” Desktop & Mobile CPU Family Leaks Out: Similar Specs, Same Architecture, Strengthened Against Instability
+563
+Comments
+Intel Core Ultra 9 4950K With 28 Cores Spotted At Geekbench Paired With An MSI Z990 Motherboard
+440
+Comments
+Subscribe to get an everyday digest of the latest technology news in your inbox
+Follow us on
+Twitter
+Facebook
+Instagram
+Threads
+Youtube
+Topics
+Hardware
+Gaming
+Mobile
+Software
+Security
+Web
+Sections
+Deals
+Reviews
+Videos
+How To's
+Analysis
+Exclusives
+Interviews
+Company
+About
+Advertise with Us
+Contact
+Tip Us
+Careers
+Terms of Use
+Privacy & Cookies Policy
+Editorial Ethics and Guidelines
+How We Test Hardware
+How We Test Video Games
+Appeal Moderation
+© 2026 WCCF TECH INC. 700 - 401 West Georgia Street, Vancouver, BC, Canada

@@ -1,0 +1,153 @@
+URL: https://kove.com/about/
+Scaricata: 2026-12-14 01:37 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+About Us - Our Story | Kove®
+Kove
+Products
+Kove:SDM
+®
+Software
+Kove:SDM
+®
+Memory Tower
+Solutions
+About
+News & Ideas
+FAQ
+Get Started
+Client Log In
+Open Menu
+About
+Delivering Performance
+We are passionate software engineers and technologists committed to delivering the products and personalized service that enable every enterprise to reach their full potential.
+Our Culture
+Unlocking the potential of people and technology.
+Just as Kove:SDM® enables technology leaders and their organizations to do things they were never able
+to do before, Kove has never accepted the status quo. We were founded to help companies and individuals
+overcome technical limitations.
+01
+We are creative.
+Kove’s innovative problem-solving approach is driven by a unique multidisciplinary background
+that draws from semiotics, mathematics, linguistics, philosophy, anthropology, and computer science.
+Read More
+02
+We are unrelenting.
+While others tried and failed, and many even said that it simply could not be done, we persevered to
+solve modern computing’s most vexing problem – the limitations of memory – and we’ll
+continue to press on to solve other complex technological problems.
+Read More
+03
+We are accomplished.
+We not only cracked the code on software-defined memory, we also invented cloud storage scaling and
+pioneered durable, easy-to-use, high-performance storage — which continually set world records for
+sustained storage speed and other metrics.
+Read More
+04
+We are liberators.
+We believe everyone deserves to reach their full potential.
+Read More
+05
+We are orange.
+In contrast to the monolithic sea of tech company blue, Kove orange signals our creativity,
+determination, energy, and commitment to looking beyond the prevailing paradigms for transformative
+solutions.
+Read More
+06
+We set the standard.
+The Kove logo, known as the Kove “K Standard,” is a symbol of our leading role in
+taking on technological limitations. It’s the banner we raise in the fight against memory
+constraints.
+Read More
+Our Partners
+Powered by premier partners.
+Selected Achievements
+Our history of solving the seemingly unsolvable.
+2003
+Company founded as Econnectix Corporation.
+Started fundamental scientific research in memory, evaluating theories and existing technologies at a foundational level.
+2007
+Pioneered innovative solutions for customers of Claris (now part of Apple Corporation) creating high-speed back-ups every second of large databases. Our product developed a loyal client base across the globe, including many Fortune 500 customers.
+2010
+Set new world record for sustained storage speed.
+2010
+Developed world’s 1st one terabyte capacity memory disk.
+2011
+Changed corporate name to Kove as the company set its focus on solving modern computing’s most vexing problem – the limitations of memory.
+Set four world records for storage: 1) lowest latency; 2) highest IOPS; 3) highest bandwidth; and 4) first 2 terabyte memory disk in a 4U chassis.
+Formed partnership with Argonne Leadership Computing Facility (ALCF) of Argonne National Laboratory to speed up scientific discovery.
+Started an exclusive focus on developing a software-defined memory solution.
+2012
+Set 5 microsecond storage latency world record.
+2013
+Set new world record for sustained and deterministic storage latency.
+2019
+Premiered the world’s first patented and mature software-defined memory solution (Kove:SDM®) after years of testing and validation.
+2020
+Started delivering Kove:SDM® to customers.
+2021
+Formed partnership with SWIFT, the global provider of secure financial messaging services.
+2024
+Kove wins $525 million patent verdict against Amazon Web Services, Inc. (AWS) for infringement of Kove’s scaling technology that enabled the creation of cloud storage.
+Get in Touch
+Find out how Kove:SDM
+®
+can help you achieve your potential.
+We can’t wait to talk to you about how Kove:SDM® can help your teams – and your organization – reach their full potential.
+First name
+Last name
+Work email
+Company name
+Job title
+Work phone number
+Does your company use InfiniBand?
+Yes
+No, but open to using for virtualized memory
+No, not open to InfiniBand
+Don't know
+I agree to the
+Terms of Use
+.
+I acknowledge that all information is subject to Kove’s
+Privacy Policy
+.
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+Submit
+Achieve
+More
+®
+Legal
+Privacy Policy
+Cookie Policy
+Terms of Use
+Contact Us
+Sitemap
+Copyright © 2004-2026 Kove. All rights reserved.
+Get In Touch
+Let's talk.
+First name
+Last name
+Work email
+Company name
+Job title
+Work phone number
+Does your company use InfiniBand?
+Yes
+No, but open to using for virtualized memory
+No, not open to InfiniBand
+Don't know
+By submitting your information, you agree to our
+Privacy Policy
+and
+Terms of Use
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+Submit
+01 / 06

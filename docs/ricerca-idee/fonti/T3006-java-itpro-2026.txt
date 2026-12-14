@@ -1,0 +1,199 @@
+URL: https://www.itpro.com/software/development/oracle-java-pricing-concerns-state-of-java-2026
+Scaricata: 2026-12-14 01:35 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+81% of developers plan to migrate to OpenJDK as Oracle Java pricing concerns reach boiling point | IT Pro
+IT Pro
+US Edition
+US
+Australia
+UK
+×
+Search
+NEWSLETTER
+Business
+Cloud
+Hardware
+Infrastructure
+Security
+Content hubs
+Advertise
+More
+More
+About
+About
+View all More
+About us
+Advertise with us
+Contact us
+Newsletters
+Policies
+Policies
+View all More
+Terms of Service
+Privacy policy
+Cookie policy
+Copyright Preferences
+Additional Resources
+Additional Resources
+View all More
+AI
+Zero Trust
+Software
+Technology
+Resources
+Webinars
+Brand Highlights
+Product Offerings
+Case Studies
+Get the ITPro daily newsletter
+Sign up today and you will receive a free copy of our Future Focus 2026 report - the leading resource for IT decision-maker insight on priorities and investment areas in AI, security and more.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+An account already exists for this email address, please log in.
+Trending
+Subscribe to the ITPro newsletter
+AI in business
+Reviews and how tos
+The ITPro Podcast
+Laying the foundations for tomorrow's AI today
+Home
+Software Engineering
+81% of developers plan to migrate to OpenJDK as Oracle Java pricing concerns reach boiling point
+Oracle Java pricing has developers scrambling for alternatives, and one open source option stands out
+By
+Nicole Kobie
+Published
+13 February 2026
+In
+News
+When you purchase through links on our site, we may earn an affiliate commission.
+Here’s how it works
+.
+(Image credit: Getty Images)
+Share
+Copy link
+Facebook
+X
+Linkedin
+Bluesky
+Newsletter
+Share this article
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Developers are growing increasingly frustrated with Oracle Java pricing changes, new research suggests, with a significant number now considering migrating to reduce costs.
+Findings from Azul’s 2026
+State of Java
+survey show nine-in-ten Java developers are concerned about pricing, while roughly eight-in-ten plan to migrate to platforms such as OpenJDK due to rising costs.
+Oracle
+bought Sun Microsystems in 2009
+, gaining control of Java and keeping access free for commercial users until a paid version was introduced several years later.
+That was slowly cut back until 2023, when Oracle
+introduced employee-based pricing
+, charging on headcount rather than users.
+Latest Videos From
+IT Pro
+Watch full video here:
+The
+cloud computing
+giant formally ended free commercial support for Java in 2024, introducing audits and requiring users to upgrade and pay or shift to an alternative.
+Azul’s findings mark the latest in a string of studies
+pointing toward a developer exodus
+, and the company said the situation has intensified over the last year.
+All told, 81% of those polled said they had migrated, are in the process or plan to shift at least part of their Oracle Java work to a non-Oracle distribution. Nearly two-thirds said they plan to migrate their entire Java estate.
+Get the ITPro daily newsletter
+Sign up today and you will receive a free copy of our Future Focus 2026 report - the leading resource for IT decision-maker insight on priorities and investment areas in AI, security and more.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+The main driver is cost (37%), followed by a preference for open source (31%), uncertainty caused by ongoing changes (29%), and the risk of an Oracle Java audit (26%).
+Indeed, a fifth said they have already been subjected to an Oracle Java audit.
+Azul said in a statement that enterprises are "prioritizing cost predictability, vendor independence, and long-term stability — driving widespread adoption of supported OpenJDK alternatives."
+Just 7% said they weren't concerned about Oracle pricing, half the level recorded last year.
+ITPro
+approached Oracle for comment on the Azul research, but did not receive a response by time of publication.
+Beyond Oracle, enterprises are focused on using Java to cut cloud costs, with 97% of respondents saying they'd worked to cut public cloud costs, and 41% saying use of a high-performance Java platform is among their top strategies.
+Java in the age of AI
+The report also found the use of Java in AI was rising, with 62% of respondents revealing they use Java to code AI functionality, an increase from 50% of those polled last year.
+Azul said that shows a shift toward integrating AI models with existing Java applications. Java is now "indispensable" for scaling AI workloads, the study noted.
+And it goes both ways. Three-in-ten respondents say half of their Java applications now contain AI functionality, helped by Java-friendly AI libraries.
+To help that continue, Java requires support for modern versions, built-in security, observability insights, support for large data access, and better integration with large language models, according to respondents.
+Scott Sellers, co-founder and CEO at Azul, said the report shows Java “continues to prove its durability and strategic importance”.
+“From powering the next generation of AI-driven applications to helping organizations regain control of cloud spend and modernize their estates, Java remains at the center of innovation and operational excellence.”
+FOLLOW US ON SOCIAL MEDIA
+Make sure to follow
+ITPro on Google News
+to keep tabs on all our latest news, analysis, and reviews.
+You can also
+follow ITPro on LinkedIn
+,
+X
+,
+Facebook
+, and
+BlueSky
+.
+CATEGORIES
+Vendor Management
+IT Leadership
+Nicole Kobie
+Freelance journalist Nicole Kobie first started writing for ITPro in 2007, with bylines in New Scientist, Wired, PC Pro and many more.
+Nicole the author of a book about the history of technology, The Long History of the Future.
+Latest
+‘You can be sure that criminals and hostile states are looking for the exact same gaps’: Cyber experts sound alarm after immigration system flaws expose passport info on royals, ex-PMs
+News
+Researcher reveals immigration system flaws at a recent security conference
+Self-driving, self-healing, self-protecting: This is HPE’s vision for the future of networks
+Insight
+Networking EVP Rami Malik tells ITPro what an agent-powered network looks like, how it can benefit networking professionals, and why interoperability is still part of his game plan
+You might also like
+‘The challenge now is making sure the next generation develops those same foundations before relying too heavily on AI’: Devs are swerving fundamental skills like Git and Agile because of AI – but there’s a good reason
+News
+O'Reilly has recorded a massive fall in programming fundamentals courses, but that’s not to suggest devs aren’t learning key skills
+Software licensing is becoming a minefield for IT leaders – and it’s driving them into the arms of the open source community
+News
+Oracle Java is causing particular headaches, with many saying they plan to migrate to open source alternatives
+Java celebrates its 30th birthday and more Microsoft developer layoffs
+ITPro Podcast
+Is AI coming for everyone's job now? Plus Dragonforce emerges as the tool behind UK retail attacks
+‘It’s far from showing its age’: Java might’ve just turned 30, but it’s still going strong and here to stay
+News
+With Java celebrating its 30th anniversary, we look at the rise of the programming language and what the future holds.
+Java developers are facing serious productivity issues: Staff turnover, lengthy redeploy times, and a lack of resources are hampering efficiency – but firms are banking on AI tools to plug the gaps
+News
+Java developers are encountering significant productivity barriers, according to new research, prompting businesses to take drastic measures to boost efficiency.
+View More ▸
+IT Pro is part of Future US Inc, an international media group and leading digital publisher.
+Visit our corporate site
+.
+Add as a preferred source on Google
+Connect With Us
+RSS
+Contact Future's experts
+About us
+Contact us
+Terms and conditions
+Privacy policy
+Web notifications
+Cookies policy
+Newsletters
+Careers
+Contact Future's B2B experts
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036.

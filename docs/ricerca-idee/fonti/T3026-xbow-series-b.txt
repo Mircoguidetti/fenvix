@@ -1,0 +1,103 @@
+URL: https://xbow.com/blog/series-b
+Scaricata: 2026-12-14 01:37 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+XBOW Raises Series B to Advance Autonomous Penetration Testing | XBOW
+Skip to main content
+Platform
+Solutions
+Why XBOW
+Resources
+Company
+Labs
+Get a Demo
+Get a Demo
+Blog
+Company News
+Taking the Top Autonomous Hacker in the US to New Heights: XBOW Raises $75M Series B
+Company News
+March 20, 2026
+Taking the Top Autonomous Hacker in the US to New Heights: XBOW Raises $75M Series B
+XBOW has reached a critical milestone: our AI now rivals and surpasses top-tier human hackers.
+XBOW has reached a critical milestone: our AI now rivals and surpasses top-tier human hackers. In June 2025, XBOW became the first autonomous system to reach #1 on HackerOne's US leaderboard, outperforming every human participant. It’s the first time an autonomous system has done so.
+For our team, this achievement is personal. Many of us have worked at the highest levels of offensive security, and we’ve long known that scaling our craft requires more than human effort. As attackers adopt AI to automate and accelerate exploitation, defenders must meet them with even more capable systems.
+Leading security teams now rely on XBOW to continuously test their entire application portfolio. Instead of one-off pentests targeting a few critical systems, XBOW automatically runs expert-level attacks across all environments, in sync with development.
+We are deeply grateful to our early design partners, at major financial institutions and at cutting-edge technology firms, for working with us to perfect the technology.
+To support this momentum, we’re pleased to announce that
+XBOW has raised a $75M Series B
+, led by Apoorv Agrawal of Altimeter. Our previous investors, Sequoia Capital (lead on Seed and co-lead Series A) and Nat Friedman (co-lead on Series A), are joining again with full participation. This brings our total amount of funding to $117M.
+The new funding will accelerate our go-to-market efforts and deepen our engineering capabilities. The mission is clear: to secure the world’s software in an era of AI-powered offense.
+XBOW is now generally available.
+Contact us to
+book a demo
+,
+and see for yourself the superpowers it gives to your security team.
+Tags
+Company News
+Product Updates
+AI Security
+Enterprise Security
+Authors
+Oege de Moor
+Founder and CEO @ XBOW
+LinkedIn
+GitHub
+Related Posts
+Company News
+August 14, 2026
+Blackhat 2026: Hacking the Past. Hacking the Future.
+Federico Kirschbaum
+Federico Kirschbaum
+Company News
+April 23, 2026
+GPT-5.5: Democratizing Cyber Capabilities
+Oege de Moor
+,
+Nico Waisman
+Oege de Moor
+,
+Nico Waisman
+Company News
+February 5, 2026
+XBOW Is Now Available on AWS Marketplace
+Chris Nicosia
+Chris Nicosia
+© 2026 XBOW USA Inc.
+Platform
+How XBOW Works
+Autonomous Exposure Management
+Guardrails and Governance
+API
+Docs
+Trust
+Why XBOW
+Compare XBOW
+Customer Stories
+Advisories
+Research
+Pricing
+AWS Marketplace
+Resources
+Blog
+AI Pentesting Hub
+Resource Center
+Events
+Glossary
+Company
+About
+Leadership
+Careers
+Partners
+Newsroom
+Brand
+Quick Links
+Get A Demo
+Log In
+Contact Us
+Legal
+Privacy Policy
+Terms of use
+Terms and Conditions
+Cookies Policy
+Vulnerability Disclosure Policy
+Cookie Preferences

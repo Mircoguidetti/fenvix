@@ -1,0 +1,30 @@
+== A) KV cache: dimensione e valore per 1 GPU ==
+  contesto    8000 token -> KV    1.0 GB (H100 = 80 GB HBM [T1039])
+  contesto   32000 token -> KV    4.0 GB (H100 = 80 GB HBM [T1039])
+  contesto  128000 token -> KV   16.0 GB (H100 = 80 GB HBM [T1039])
+  prezzo 3.00 $/h, quota tolta 10%: valore     2628 $/GPU/anno, a noi     657
+  prezzo 3.00 $/h, quota tolta 25%: valore     6570 $/GPU/anno, a noi    1642
+  prezzo 3.00 $/h, quota tolta 50%: valore    13140 $/GPU/anno, a noi    3285
+  prezzo 3.38 $/h, quota tolta 10%: valore     2961 $/GPU/anno, a noi     740
+  prezzo 3.38 $/h, quota tolta 25%: valore     7402 $/GPU/anno, a noi    1851
+  prezzo 3.38 $/h, quota tolta 50%: valore    14804 $/GPU/anno, a noi    3701
+  prezzo 3.90 $/h, quota tolta 10%: valore     3416 $/GPU/anno, a noi     854
+  prezzo 3.90 $/h, quota tolta 25%: valore     8541 $/GPU/anno, a noi    2135
+  prezzo 3.90 $/h, quota tolta 50%: valore    17082 $/GPU/anno, a noi    4270
+== B) GPU come cache dei modelli: N modelli, uso medio u, obiettivo di uso 60% ==
+  u=5% p=3.00: GPU 10->1, liberate 9, valore    236520 $/anno, a noi    59130
+  u=5% p=3.90: GPU 10->1, liberate 9, valore    307476 $/anno, a noi    76869
+  u=20% p=3.00: GPU 10->4, liberate 6, valore    157680 $/anno, a noi    39420
+  u=20% p=3.90: GPU 10->4, liberate 6, valore    204984 $/anno, a noi    51246
+  u=50% p=3.00: GPU 10->9, liberate 1, valore     26280 $/anno, a noi     6570
+  u=50% p=3.90: GPU 10->9, liberate 1, valore     34164 $/anno, a noi     8541
+  RAM per parcheggiare 10 modelli 8B BF16 (sleep livello 1): 160 GB
+== C) SAP HANA: memoria tolta ==
+  2 TB, tolto 10%: valore     50000 EUR/anno (TCO SNP), a noi    12500
+  2 TB, tolto 25%: valore    125000 EUR/anno (TCO SNP), a noi    31250
+  2 TB, tolto 30%: valore    150000 EUR/anno (TCO SNP), a noi    37500
+  5 TB, tolto 10%: valore    125000 EUR/anno (TCO SNP), a noi    31250
+  5 TB, tolto 25%: valore    312500 EUR/anno (TCO SNP), a noi    78125
+  5 TB, tolto 30%: valore    375000 EUR/anno (TCO SNP), a noi    93750
+  licenza Enterprise:   1000 $/GB una tantum, supporto   220 $/GB/anno
+  licenza Enterprise:    938 $/GB una tantum, supporto   206 $/GB/anno

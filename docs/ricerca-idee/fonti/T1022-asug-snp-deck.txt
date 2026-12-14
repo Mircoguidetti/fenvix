@@ -1,0 +1,296 @@
+URL: https://blog.asug.com/hubfs/Chapter%20Events/SNP.pdf
+Scaricata: 2026-12-14 01:36 UTC
+HTTP: 200 application/pdf 
+---
+CONSOLIDATE
+YOUR SAP
+SYSTEMS NOW TO
+REDUCE TCO
+Data Management
+Meet Your Presenter
+
+
+
+
+                                          Joe Bartoletti
+                                                                              Request a 1:1 demo
+                                          Senior Account Executive
+
+                                                                              1 972-915-2800
+
+                                                Joe.Bartoletti@snpgroup.com   americasmarketing@snpgroup.com
+
+                                                                              www.snpgroup.com
+
+
+
+
+© 2021 SNP – The Data Transformation Company – www.snpgroup.com
+Enterprise Landscape
+                                                                                     Analyze                                                      Innovate
+                                  Descriptive                           Diagnostic                                                                           Predictive        Prescriptive
+
+
+
+
+                What happened?                                   Why it happened                                                                      What will happen?   What action to take
+
+
+
+
+                                      Native (ABAP) Integration
+
+
+                                                                                                                    Modern Data
+                SAP-Systems                                                          •
+                                                                                     •
+                                                                                         Data transformation
+                                                                                         real-time replication
+                                                                                                                    Warehouse
+                                                                                     •   Reverse ETL              Catalog | Security | Semantic
+                                                              Glue™                  •   Workflow integration
+ SAP ERP & BW
+
+
+
+
+                                              Custom ABAP
+                  SAP S/4 & B/4
+
+
+
+
+                                                                                     •   Event streaming
+                                              Application
+                                    SAP CRM
+
+
+
+
+ SAP Netweaver (ABAP)
+                                                            OutBoard™            •       Archiving,
+                                                                                 •       Document storage
+                 SAP Database
+                                                                                 •       System decommissioning
+                anyDB | HANA
+
+
+
+
+© 2022 SNP I The Data Transformation Company – www.snpgroup.com                                                                                                                                 3
+SNP Glue
+A unique, cost effective solution specialized to integrate your SAP data with the cloud and big data platforms
+for your data driven strategy
+
+EXTRACT – TRANSFORM –                        UNLOCK SAP                      RAPID DEPLOYMENT                       NATIVE INTEGRATION
+LOAD
+                                             ▪ Broad support of SAP native   ▪ Access to SAP Data                   ▪ Leveraging SAP authorizations
+▪ Easily replicates SAP data from              objects (tables, views,         Dictionary for fast & agile            to restrict sensitive data sources
+  any SAP Netweaver application                extractors, BW objects and      development                            in SAP
+  like ECC or BW                               ABAP sources)
+                                                                             ▪ High transfer speed,                 ▪ SAP Transports & Software
+▪ Existing ABAP logic &                      ▪ Leveraging SAP Java             performance, and                       Logistics (TMS) for lifecycle
+  infrastructure available for                 connector to enable SAP to      parallelization utilizing existing     management
+  transformations                              connect directly to Cloud       SAP application server
+                                               endpoints (SDK, JDBC)           deployment                           ▪ Integrated into existing SAP
+▪ SAP plug-in installation – no                                                                                       workflow for jobs execution &
+  additional hardware or DB access ▪ Virtualization of remote data           ▪ Familiar SAPgui environment            monitoring
+  required                           sources within SAP
+                                     environment
+▪ Full governance over data
+  extraction process with a “push”
+  approach
+
+
+© 2021 SNP I The Data Transformation Company – www.snpgroup.com                                                                                       4
+SAP Data Integration with SNP Glue
+
+            Data Sources                                                 Data Processing                         Data Targets
+
+ SAP ERP, SAP CRM, SAP BW                                     Transformation                            Cloud & Big Data
+                                                              (e.g. Field mapping & lookups)
+ ▪ ERP Tables                                                                                           ▪ AWS (S/3 , Redshift)
+ ▪ Custom ABAP extractors (Business                           ▪ Business Process Library (Friendly      ▪ Snowflake
+   Logic ABAP API, Function Module                              Fields, Currency normalization, Glue    ▪ Other Hyperscale cloud vendors
+   etc.)                                                        Business Functions, Enrichment)
+ ▪ Views (HANA calculation and CDS                            ▪ Automatic Extraction Templates          RDBMS (MSS, Oracle, DB2, …)
+   Views)                                                       from SAP Data Dictionary
+ ▪ BW Extractors (SAPI/ODP)                                   ▪ Rich filtering – utilize standard SAP   Cloud APIs ( Kafka)
+ ▪ Info Providers (DSOs, ADSOs,                                 select options
+   Cubes)                                                     ▪ Generic + Trigger based Delta
+ ▪ BEx queries                                                  modes
+ ▪ Raw data                                                   ▪ BW dataflow integration with
+                                                                support of (a)DSOs, Cubes, BEx
+ RDBMS (MSS, Oracle, DB2, SAP                                   queries
+                                                              ▪ Bi-directional extraction &
+ HANA …)
+                                                                Virtualization
+                                                              ▪ Mass execution + parallelization
+
+
+© 2021 SNP I The Data Transformation Company – www.snpgroup.com                                                                            5
+Whatever your road to S/4HANA is, one
+PROBLEM remains consistent…
+
+What do you do with the DATA you
+DON’T want in your new system?
+              Up to                  Average
+
+            48%                    30%                   6/10
+      of your SAP data isn’t   growth in system data   of ERP’s biggest
+         used frequently             per year           tables have no
+                                                        business value
+Why Archiving matters?
+
+
+                                                      ASSUMPTIONS
+                                                 per YR                 per TB per YR                         1st YR                        per YR
+
+                     2 TB              30%                        €250k                            30%                             10%
+                                                                                                 Initial archiving
+                Initial data in HANA   data growth             HANA System TCO                                                 Archiving potential
+                                                                                                     potential
+
+
+
+
+                                                                                                                        Estimated 800k €
+                                                                                                                        savings in 2026
+                                                                                                                        through archiving
+
+                                                                                                                        Estimated 230k €
+                                                                                                                        savings in 2023
+                                                                                                                        through archiving
+
+
+
+
+      TCO Prediction w/o archiving       TCO Prediction with Outboard                   Total savings through archiving (Accumulated)
+What we are hearing
+Common requests from customers
+     Reduce size of SAP systems and SAP HANA – one solution capable of handling all types of data (attachments, housekeeping,
+     archiving, complete system decommissioning) and SAP systems (ECC, S/4HANA, BW, BW/4HANA)
+
+
+     Use the storage fitting YOUR strategy – moving to Cloud - Datavard Storage Management allows you to use the storage
+     option from price vs. benefit perspective. Should your strategy change, changing the storage is very simple
+
+
+
+     Keep the data accessible – the data is still accessible for your SAP users as well as for the solutions in the cloud
+
+
+
+     Manage conflicting requirements - the unique mix of integration and size reduction allows you balance the conflicting
+     requirements (full access vs. compliance, cost vs. access speed, full history vs. no history)
+
+
+
+     Costs – Provide a leaner archiving and system decommissioning solution up to 50% cheaper compared to similar products in
+     the market
+TYPICAL USE CASE FOR DATA MANAGEMENT
+
+From typical challenges running complex SAP landscapes to benefits of data management and opening
+new analytical use cases of a modern data warehouse with SAP and non-SAP data.
+
+
+
+          Goal                          Background                             Solution
+                                                                               Solution                              Benefits
+                                                                                                                     Benefits
+
+−   Reduce the SAP data       −   Current SAP system or                −   Implement offloading    −   Significantly reduce current storage costs or
+    footprint by offloading       predicted HANA sizing may be             using Cloud-based           costs associated with migration to HANA ,
+    aged SAP data.                reaching to its physical limits          data lake and SNP           S/4HANA, BW on HANA or BW/4HANA in
+−   Leverage modern data          or cost efficiency. It is required       OUTBOARD Suite              the future
+    warehouse to house            to take some of the not so           −   Analysis may uncover    −   Enable further growth for new data by
+    growing data size of          frequently used (cold) data out          a potential for quick       removing the storage capacity constraint in
+    SAP (SAP ERP,                 of SAP into affordable storage.          wins that should be         current system
+    S/4HANA, BW/4HANA                                                      implemented first.      −   Quick implementation vs other alternative
+    or SAP BW)                                                                                         solutions and cost efficiency
+                                                                                                   −   Supports further use cases of Modern Data
+                                                                                                       Warehouse and SAP
+SNP Outboard Suite – ERP SAP Archiving and BW Data Tiering
+The Outboard Suite is a collection of solutions that help you identify the right data to offload to any
+platform you choose, automates the process, and enables analytics on offloaded data.
+
+
+
+    Flexible (ECC and BW)                     Storage Independence                 Enhanced Analytical
+                                                                                       Potential                                  Trusted
+      + Automated (BW)
+
+−    Leverages different SAP and SNP      −    Leverage current modern data    −   Enables modern analytics on hot,   −   Certified by SAP
+     Technologies for flexible data            warehouse investments               warm and cold SAP data             −   Audit certified by KPMG
+     management                           −    Allows you to use the best          combined with non-SAP data
+−    Automation is an integral part of         storage in terms of costs and   −   Archive from any Netweaver
+     the software design to ensure the         performance,                        System (ECC, Suite on HANA,
+     costs of running SAP are as low as   −    Partnerships with all 3 major       S/4HANA, SAP BW, BW on HANA,
+     possible.                                 Cloud vendors                       BW on non-HANA, BW/4HAHA)
+−    For BW - Usage analysis and AI
+     provides detailed
+     recommendation for data
+     management
+SAP System Decommissioning
+
+     SNP DataFridge™
+     A simple solution to decommission legacy SAP systems leftover after your move to
+     S/4HANA. Reduce your TCO but maintain controlled, easy access over the data you need!
+
+                                             ENSURE COMPLIANCE
+
+                                          • KPMG certified solution
+                                          • Includes retention
+                                            management, data                   COST REDUCTION
+     FULL ACCESS & CONTROL                  purging and legal hold
+
+   • Access data for reporting or                                     • Eliminate costs such as
+     auditing purpose                                                   hardware, software and
+                                                                        support
+   • Familiar SAP frontend for your SAP
+     users – including standard                                       • No need to ‘archive first’
+     transactions and reports                                         • 30+ cheaper target storages
+   • User friendly web browser for the                                  supported (On Prem + Cloud)
+     occasional user, and easy exports                                • No additional hardware
+     for auditing purposes                                              required
+                           SNP Transformations, Inc
+                           4829 West Royal Lane | Suite 202
+                           Irving, TX 75063
+                           USA
+
+
+                                 +1 972-915-2800
+
+                                 americasmarketing@snpgroup.com
+Thank you for your time!
+                                 www.snpgroup.com
+
+                                 @SNP_Americas
+
+                                 snp-americas
+
+                                 @SNP_Americas
+Disclaimer
+
+© 2021 SNP Schneider-Neureither & Partner SE or an SNP            provided without a warranty of any kind, either express or
+affiliate company. All rights reserved. No part of this           implied, including but not limited to the implied warranties of
+publication may be reproduced or transmitted in any form or       merchantability, fitness for a particular purpose, or non-
+for any purpose without the express permission of SNP SE          infringement.
+or an SNP affiliate company. The information contained            SNP shall have no liability for damages of any kind including
+herein may be changed at any time without notice. Some            without limitation direct, special, indirect, or consequential
+software products marketed by SNP SE and its distributors         damages that may result from the use of these materials.
+contain proprietary software components of other software         This limitation shall not apply in cases of intent or gross
+vendors.                                                          negligence.
+This document is a preliminary version and not subject to         SAP and other SAP products and services mentioned herein
+your license agreement or any other agreement with SNP.           as well as their respective logos are trademarks or
+This document contains only intended strategies,                  registered trademarks of SAP SE (or an SAP affiliate
+developments, and functionalities of the SNP product and is       company) in Germany and in several other countries.
+not intended to be binding upon SNP to any particular             All other product and service names mentioned are the
+course of business, product strategy, and/or development.         trademarks of their respective companies.
+SNP assumes no responsibility for errors or omissions in
+this document. SNP does not warrant the accuracy or               Heidelberg, Germany 2021
+completeness of the information, text, graphics, links, or
+other items contained within this material. This document is
+
+© 2021 SNP I The Data Transformation Company – www.snpgroup.com                                                                13
+

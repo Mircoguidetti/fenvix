@@ -1,0 +1,313 @@
+URL: https://redis.io/docs/latest/operate/rs/flex/
+Scaricata: 2026-12-14 01:35 UTC
+HTTP: 200 text/html 
+---
+Flex databases | Docs
+{"categories":["docs","operate","rs","rc"],"description":"Extend Redis databases with flash storage for large-scale, cost-efficient deployments.","duplicateOf":"head:data-ai-metadata","location":"body","title":"Flex databases","tableOfContents":{"sections":[]},"codeExamples":[]}
+Redis Iris
+Redis install
+Data types
+Tools
+Community
+Docs
+Search
+Login
+Sign up
+Open search
+Open main menu
+Redis Iris
+Redis install
+Data types
+Tools
+Community
+Docs
+Sign up
+Login
+Develop with Redis
+Libraries and tools
+Redis products
+Redis Software
+latest
+▼
+▲
+latest
+v8.0
+v7.22
+v7.8
+v7.4
+Install and upgrade
+Clusters
+Databases
+Flex databases
+Plan deployment
+Get started
+Scale
+Index and search
+Networking
+Security
+Monitoring
+Troubleshooting
+Reference
+Release notes
+Archive
+Redis Cloud
+Redis Ultra
+Redis for Kubernetes
+latest
+▼
+▲
+latest
+v8.2.0
+v8.0.18
+v8.0
+v7.22
+v7.8.6
+v7.8.4
+v7.4.6
+Redis Open Source
+Redis Iris
+Redis Radar
+Redis Feature Form
+Redis Insight
+Redis Data Integration (RDI)
+Commands
+Download documentation
+Download documentation
+Choose the products and versions you want. Everything arrives as one
+.tar.gz
+, with a directory per product.
+Format
+Markdown — one .md file per page
+Markdown, single file — every page in one .md file
+HTML — browse offline
+JSON — one .json file per page
+This page
+Download
+Products
+Version
+Develop with Redis
+Clients, data types, programmability, and Redis for AI. RedisVL is listed separately.
+Libraries and tools
+Client libraries, observability, and cloud integrations. Redis Data Integration is listed separately.
+RedisVL
+latest
+v0.33.0
+v0.32.1
+v0.32.0
+v0.31.0
+v0.30.0
+v0.29.0
+v0.28.0
+v0.27.2
+v0.27.1
+v0.27.0
+v0.26.0
+v0.25.1
+v0.25.0
+v0.24.0
+v0.23.0
+v0.22.0
+v0.20.1
+v0.20.0
+v0.19.0
+v0.18.2
+v0.18.1
+v0.18.0
+v0.17.1
+v0.17.0
+v0.16.0
+v0.15.0
+v0.14.0
+v0.13.2
+v0.13.0
+v0.12.1
+v0.12.0
+v0.11.1
+v0.11.0
+v0.10.0
+v0.9.1
+v0.9.0
+v0.8.2
+v0.8.1
+v0.8.0
+v0.7.0
+v0.6.0
+Redis Software
+latest
+v8.0
+v7.22
+v7.8
+v7.4
+Redis Cloud
+Redis for Kubernetes
+latest
+v8.2.0
+v8.0.18
+v8.0
+v7.22
+v7.8.6
+v7.8.4
+v7.4.6
+Redis Open Source
+Redis Iris context engine
+Redis Feature Form
+Redis Insight
+Redis Data Integration
+latest
+v2.2.2
+v2.0.0
+v1.19.1
+Glossary
+Command reference
+Cancel
+Download
+Docs
+Docs
+→
+Redis products
+→
+Redis Software
+→
+Flex databases
+Flex databases
+Extend Redis databases with flash storage for large-scale, cost-efficient deployments.
+Redis Software
+Redis Cloud
+Flex extends your database capacity by combining RAM and flash (SSD) storage. This tiered architecture keeps frequently accessed (hot) data in RAM for sub-millisecond latency while storing less active (warm) data on flash to reduce costs and increase capacity. Flex frees RAM for hot data, leads to a higher RAM hit rate, and allows bigger datasets per node.
+Flex databases work with your existing Redis applications and the Redis API without modification.
+How Flex works
+Automatic data tiering
+Flex moves data between RAM and flash based on access patterns:
+Frequently accessed data stays in high-speed RAM.
+Less active data moves to cost-efficient flash storage.
+Data accessed from flash promotes back to RAM automatically.
+Redis uses an
+LRU (least recently used)
+eviction policy to manage data placement. When memory pressure increases, Flex identifies cold objects, transfers them to flash, and frees RAM for new or frequently accessed keys.
+This process requires no application changes. Your existing Redis commands work across both storage tiers.
+Storage engine
+Flex uses
+Speedb
+, a high-performance key-value storage engine optimized for flash drives:
+Redis handles all data operations in memory.
+Speedb manages the flash storage layer.
+This design delivers predictable latency and throughput as datasets grow beyond RAM limits.
+Compatibility
+Flex is compatible with the Redis API and supports all
+Redis data types
+, including JSON and probabilistic data structures (Bloom filters, Count-Min Sketch, Top-K).
+Redis Search
+on Flex databases is in preview. See
+Index and search data in Flex databases
+.
+The following features are not yet supported with Flex:
+Time series
+Active-Active
+When to use Flex
+Use Flex when you need to:
+Run Redis at terabyte scale while maintaining high throughput and sub-10 ms latency
+Power real-time feature stores for machine learning applications
+Operate large distributed caches with elastic scaling and consistent performance under heavy load
+Reduce infrastructure costs by combining high-speed RAM with cost-efficient flash storage
+Note:
+Flex does not replace long-term data persistence. For workloads that require durability and recovery across restarts or failures, use Redis persistence features like
+AOF (Append-Only File)
+,
+RDB snapshots
+, or both. For more information, see
+Database persistence
+.
+Flex and Auto Tiering
+Flex replaces
+Auto Tiering
+(formerly known as Redis on Flash). Redis Software selects the implementation based on your Redis version:
+Redis database version
+Flex
+Auto Tiering
+8.0 and later
+✅
+❌
+7.4
+✅
+✅
+7.2 and earlier
+❌
+✅
+For Redis Software version 7.22.2-22 or earlier, see
+Auto Tiering
+.
+Differences between Flex and Auto Tiering
+Key and value offloading
+Auto Tiering offloads only values to flash while keys remain in RAM.
+Flex offloads both keys and values, which increases dataset density per node and reduces RAM consumption. This change frees RAM for hot data, leads to a higher RAM hit rate, and allows bigger datasets per node.
+RAM population strategy
+Auto Tiering fills all available RAM before offloading data to flash. This maximizes hot-data performance but can cause non-linear performance changes at high utilization.
+Flex uses utilization-aware RAM population. When database utilization is below 50%, Flex uses up to 50% of configured RAM for hot data. Above 50% utilization, Flex uses both RAM and flash proportionally, following the configured RAM-to-flash ratio. This provides a stable performance curve, consistent RAM hit-rate, and predictable throughput and latency.
+Storage engine
+Auto Tiering uses either RocksDB or Speedb as the storage engine.
+Flex uses Speedb only.
+Next steps
+Plan your deployment
+: Review hardware requirements, sizing guidelines, and limitations.
+Get started
+: Configure Flex on your cluster.
+Scale your deployment
+: Learn scaling strategies and best practices.
+Index and search data
+: Store Redis Search indexes on flash.
+RATE THIS PAGE
+★
+★
+★
+★
+★
+Back to top ↑
+Submit
+Edit this page
+Create an issue
+Download documentation
+Ask AI to explain this page
+On this page
+How Flex works
+Automatic data tiering
+Storage engine
+Compatibility
+When to use Flex
+Flex and Auto Tiering
+Differences between Flex and Auto Tiering
+Next steps
+Trust
+Privacy
+Terms of use
+Legal notices
+Compare
+Redis vs Elasticache
+Redis vs Memcached
+Redis vs Memory Store
+Redis vs. Open Source
+Company
+Mission & values
+Leadership
+Careers
+Partners
+Amazon Web Services
+Google Cloud
+Microsoft Azure
+All partners
+Support
+Professional
+services
+Support
+Trust
+Privacy
+Terms of use
+Legal notices
+All products
+Redis Software
+Redis Cloud
+Redis Open Source
+Redis Insight
+Redis Enterprise for K8s
+Redis Data Integration
+Client Libraries
+ESC

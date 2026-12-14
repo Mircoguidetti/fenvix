@@ -1,0 +1,419 @@
+URL: https://eta-publications.lbl.gov/sites/default/files/2026-07/integrading_ai_data_centers_with_the_power_grid.pdf
+Scaricata: 2026-12-14 01:36 UTC
+HTTP: 200 application/pdf 
+---
+                         Buildings & Industrial Energy Systems
+                         Energy Technologies Area
+                         Lawrence Berkeley National Laboratory
+
+
+
+Integrating AI Data Centers with the Power Grid
+Jessica Granderson, Ian Hoffman, Billie Holecek, Eliot Crowe, Sarah Smith,
+Natalie Mims Frick
+
+Lawrence Berkeley National Laboratory
+
+Energy Technologies Area
+May 2026
+
+Granderson, J, Hoffman, I, Holecek, B, Crowe, E, Smith, S, Mims Frick, N. 2026. Integrating AI data
+centers with the power grid. National Academies of Engineering, The Bridge 56 (1), 2026 Spring Bridge
+on AI-Driven Data Centers.
+
+doi:10.20357/B7X61S
+
+
+
+
+           This work was supported by the Assistant Secretary Office of Critical Minerals and Energy
+                             Innovation (CMEI) of the US Department of Energy
+                                 under Contract No. DE-AC02-05CH11231.
+Disclaimer:
+
+
+This document was prepared as an account of work sponsored by the United States Government.
+While this document is believed to contain correct information, neither the United States Government
+nor any agency thereof, nor the Regents of the University of California, nor any of their employees,
+makes any warranty, express or implied, or assumes any legal responsibility for the accuracy,
+completeness, or usefulness of any information, apparatus, product, or process disclosed, or
+represents that its use would not infringe privately owned rights. Reference herein to any specific
+commercial product, process, or service by its trade name, trademark, manufacturer, or otherwise,
+does not necessarily constitute or imply its endorsement, recommendation, or favoring by the United
+States Government or any agency thereof, or the Regents of the University of California. The views
+and opinions of authors expressed herein do not necessarily state or reflect those of the United States
+Government or any agency thereof or the Regents of the University of California.
+                     Integrating AI Data Centers with the Power Grid
+   Jessica Granderson, Ian Hoffman, Billie Holecek, Eliot Crowe, Sarah Smith, Natalie
+                                     Mims Frick
+                                   Lawrence Berkeley National Laboratory
+
+
+
+An Era of Unprecedented Power Demand
+The race to power AI is on, with AI companies and developers competing fiercely for
+physical sites and grid connections.
+
+Nearly 9,000 U.S. power projects are vying for approval to serve surging power
+demands (Rand et al. 2025). More than 700 new gas-fired power plants totaling 260
+gigawatts (GW) of capacity are lined up, a 270% increase since the advent of large AI
+models in 2022 (Interconnection.fyi 2026). Tens of gigawatts more are in development
+for onsite, “behind-the-meter” generation (GEM, 2026). Ultimately, the 550 GW U.S. gas
+power fleet could grow by more than 50%, with a build-out cost exceeding $400 billion
+(GEM 2026; GridLab et al. 2025).
+
+These plants alone would meet the projected growth in U.S. electricity demand
+(GridStrategies 2025), driven largely by data centers whose energy use is projected to
+double or even triple from 2023 levels by 2028 (Shehabi et al. 2024). However, it’s
+highly uncertain which plants will ultimately go online and when, due to rapidly
+escalating costs, supply-chain backlogs and other factors. Recently, fewer than one in
+five proposed power projects has become operational (Rand et al. 2025).
+
+
+
+
+Figure 1: Total US data center electricity use from 2014 through 2028 (Shehabi et al. 2024)
+Uncertainty in meeting demand poses risks. With narrowing reliability margins across
+the North American grid, higher outage risks are projected in nearly every region
+(NERC, 2024). Wholesale power and energy prices are soaring in certain markets,
+putting upward pressure on energy costs and fueling public opposition. These
+uncertainties affect global competition over AI—and by extension, automation, robotics,
+medicine, and military might.
+
+Scrambling for solutions, utilities, grid operators, developers, and AI builders are
+increasingly looking to demand flexibility to bridge the supply-demand gap. Demand
+flexibility pays consumers to reduce or shift power use away from times when energy
+prices are highest, power supplies are most stressed, and reliability is most at risk. It
+also uses on-site energy resources to reduce facility power needs and fluctuations.
+
+Few industries are better suited to demand flexibility than data centers: Electricity is the
+only fuel. Redundancy, performance margins, and energy storage are all built in. Power
+demand is easily and routinely managed with caps on processor power and speed. AI
+training can be stretched over time. AI inference is highly portable across networks and
+can be served outside of grid-strained areas. Demand-flexible data centers thus offer a
+promising lever to balance numerous pressures facing the industry. Whether it will
+embrace them remains to be seen.
+
+Mechanisms for Flexible Operations
+
+Although they’re often characterized as inflexible, data centers have substantial
+flexibility potential to ease their integration with the grid (Norris et al. 2025). Four
+strategies enable flexible data center operations: computational load flexibility, core
+facility infrastructure flexibility, energy storage, and on-site electricity generation. As
+shown in Figure 2, these strategies present a spectrum of benefits and tradeoffs that
+allow data centers to align electricity demand with grid conditions, and to maximize
+existing power infrastructure to meet that demand.
+Figure 2: Data center flexibility mechanisms and tradeoffs.
+
+Computational load flexibility involves adjusting when, where, and how jobs are
+processed. The three primary mechanisms are temporal load shifting (job scheduling),
+spatial load shifting (inter-facility migration), and intensity flexibility (throttling). Each
+helps align power demand with grid conditions, transforming data centers from grid
+stressors into stabilizing resources.
+Temporal load shifting refers to rescheduling or stretching delay-tolerant computing
+tasks, such as AI model training, to periods of lower grid stress. With spatial load
+shifting, jobs are distributed geographically so that workloads shift to data centers in
+regions with less congested grids. Intensity flexibility reduces power or processor
+speeds for eligible workloads; data centers do this routinely to manage thermal stress.
+
+Data center infrastructure, specifically cooling and power distribution systems, also
+provide operational flexibility. Cooling temperatures and humidity can be temporarily
+modified to reduce facility power needs using industry thermal guidelines that have
+been in place for more than 20 years (ASHRAE 2024). They include more relaxed
+“allowable” temperatures for the short term that do not bring meaningful risk to
+equipment operation or longevity. Liquid cooling guidelines are less mature, but some
+manufacturers are allowing temperature ranges for AI-critical GPUs that are significantly
+higher than those commonly used.
+
+Uninterruptible power supplies (UPSs) provide immediate, short-term backup power that
+bridges the gap between an outage and when backup generators can pick up the load
+(Govindan et al. 2011). Modern UPSs can also charge or discharge their batteries in
+coordination with the grid to provide rapid grid stabilization support while still supporting
+critical data center load (Paananen and Nasr, 2021).
+
+Core facility infrastructure can be co-optimized with microgrid assets - energy storage
+and on-site generation - to reshape the facility loads seen by the grid without materially
+altering data center operations. By charging batteries (or storing thermal energy) during
+off-peak periods and then discharging during peaks, facilities can reduce demand at
+critical times with limited changes in overall computational load or operations. Pairing
+storage with on-site generation further extends load management capabilities: many
+existing on-site generators, installed for emergency backup power, can offset grid
+consumption during periods of peak demand in compliance with applicable regulations.
+Since these strategies occur behind the meter and do not alter workloads or operating
+conditions, they generally pose lower operational risks than other mechanisms.
+However, they can require significant upfront capital investment, adequate space, and
+interconnection planning.
+Combined, these flexibility mechanisms can help data centers maintain smooth
+operations while alleviating grid constraints and supporting system reliability. And due to
+the range of available mechanisms, nearly all data centers have some degree of
+operational or technical flexibility they can leverage.
+
+Incentives for Flexibility
+
+Well-designed tariffs and programs for large-load customers, such as data centers, can
+promote demand flexibility while limiting risks of rapid electricity grid expansion. In 2025,
+at least one large-load tariff was approved or proposed every month (Frick and Lam
+2025). Emerging approaches generally fall into three categories: voluntary incentives,
+required flexible capabilities, and streamlined interconnection.
+
+Numerous utilities offer tariffs to promote load flexibility through optional riders or
+interruptible service provisions. For example, Alliant Energy offers certain customers the
+ability to participate in an interruptible service rider option (Alliant Energy 2023, 2024).
+Similarly, Evergy Kansas allows certain customers (Evergy Kansas Central 2025a) the
+option to participate in its interruptible service rider (Evergy Kansas Central 2025b).
+While participation is voluntary, enrolled customers must reduce load during curtailment
+events or pay a penalty. In exchange, customers receive a credit ($/kW) based on the
+amount of interruptible demand they enrolled.
+
+Some utilities now require flexibility from large-load customers. Idaho Power requires
+some customers to allow remote disconnection from the grid for up to ten hours per
+interruption event, and up to 225 hours per year (Idaho Power Company 2024).
+Similarly, certain large-power customers of Black Hills Energy must use their own
+backup generation during peak periods in exchange for lower electricity rates (Black
+Hills Energy 2020). Embedding flexibility into tariffs can enable utilities to maintain
+affordability and reliability while serving data centers and other large loads.
+
+Industrial demand response programs have featured interruptible service and back-up
+generation for decades, offering data centers a proven model from utilities. Newer
+approaches incentivize flexibility by offering rapid interconnection, as opposed to a
+focus on financial $/kW. Pacific Gas and Electric and Portland General Electric have
+introduced programs to allow customers to connect to the grid before full-service
+capacity upgrades are completed, using flexibility to bridge the gap (PG&E 2026;
+Ciampoli 2025). These programs have started with MW-scale loads. On the customer
+side, “bring your own” models help streamline grid connection by enabling customers to
+provide their own capacity, including generation, storage, and demand-side flexibility –
+and capacity obtained from other utility customers. For example, one company is
+seeking to aggregate flexible demand across many customers into a “virtual power
+plant” as capacity for hyperscalers (Voltus 2025).
+Industry Motivations
+
+Ultimately, the extent to which data centers incorporate flexibility into their design and
+operations will depend on its value to their business model. Often this value is
+measured in a reduction of regulatory barriers, community resistance, and time to
+market and revenue generation.
+
+The large, highly capitalized firms that own and/or operate AI factories rely on getting
+facilities built, energized, and profitable as soon as possible. With IT equipment typically
+accounting for upwards of three-quarters of data center costs, AI hyperscalers seek to
+expedite a return on that investment. Protecting capital assets and guarding against lost
+production are key motivators for integrating greater cooling capacity, fast switches, and
+distributed storage—features that enable demand flexibility. By comparison, traditional
+incentives from the power sector such as demand flexibility credits or reduced electricity
+charges, are less compelling.
+
+In addition to expediting interconnection processes to get AI facilities online faster, two
+other factors may induce the industry to consider demand flexibility. First, utility
+requirements and statutory and regulatory mandates (such as SB6 in Texas) are
+emerging that require facilities to curb demand upon request and/or use their own
+generation during grid emergencies. Second, public acceptance has emerged as a key
+criterion in getting data centers sited and approved. By one count, public opposition has
+blocked or delayed more than $100 billion in data center projects since 2023 (Data
+Center Watch 2025). Consequently, the industry routinely seeks to build community
+goodwill and soften opposition, investing in economic development initiatives and other
+emoluments for host communities. Touting demand flexibility capabilities could enhance
+these efforts, as they can improve grid reliability, ease pressure on wholesale prices,
+and reduce costs for utility customers.
+
+Accelerating AI Data Center Flexibility
+Industry and researchers alike have mobilized to tackle the technical, market, and
+business challenges facing data center grid integration, and nascent strategies address
+the fundamental needs of data center demand flexibility. These include interconnection
+contractual models to assure grid reliability; education to inform public discourse;
+optimized utility tariff designs and programs; guidance for flexing data center compute
+and cooling loads, alongside development of controls, communications, and simulation
+tools; and clarifying the value proposition for data centers to provide load flexibility.
+Cutting across all of these needs are general enablers for the AI industry, such as
+national goal-setting and technical assessments of demand flexibility potential to inform
+broader investment, education, and workforce development efforts.
+Much current work is being driven by the data center industry. For example, recent
+publications describe Google’s exploration of computational flexibility with utilities in
+Tennessee, Indiana, Michigan, and Nebraska (Terrell 2025; Mehra and Hasegawa
+2023) and EmeraldAI’s demonstration in APS territory (Colangelo et al. 2025). Verrus is
+developing facilities for hyperscalers with flexibility built-in as a central capability, and
+has published how it approaches operational ‘energy productivity’ (Verrus 2025).
+
+Examples of efforts from the research community include:
+   DC Flex, a collaborative field-deployment program demonstrating data center load
+   flexibility, including compute shifting, HVAC optimization, and backup power
+   strategies across nine demonstration sites (EPRI 2026).
+
+   REFLEX, a program focused on setting national load flexibility targets, developing
+   control/communication technology packages, value proposition research, and
+   technology demonstrations; it covers all industrial sectors, including data centers
+   (LBNL 2026).
+
+   The Project on Grid Integration, a collaborative to develop technical, policy, and
+   operational tools to modernize the U.S. electric grid while managing the demand
+   surge from hyperscale data centers (Harvard Kennedy School 2026).
+
+
+   A project at the Duke University Nicholas Institute explores practical pathways to
+   align reliability and affordability by assessing system-wide impacts of large load
+   additions and identifying policy and market reforms (Duke University 2026).
+Additionally, several broader industry organizations—such as the Peak Load
+Management Alliance (PLMA 2026), Consortium for Energy Efficiency (CEE 2026), and
+Smart Electric Power Alliance (SEPA 2026)—have added data center flexibility as a
+focus area among their ongoing working groups and initiatives.
+Historically, innovation in demand-side energy and utility programs has been realized
+over much longer time horizons than is seen in the fast-moving data centers industry.
+Given the urgency that the industry faces, agile partnerships that can pivot with shifting
+market dynamics will be essential for success.
+
+Conclusion
+
+Rapid AI data center deployments at scale can impact grid reliability and energy costs—
+and, in parallel, pose important questions around public acceptance and technological
+competitiveness. But just as importantly, AI data centers and AI itself present significant
+opportunities to bolster and even transform grid operations. In many ways, large data
+centers are ideal customers to help utilities maximize power availability for themselves
+and other customers, as new infrastructure is put into place. Their digital workloads and
+onsite energy assets and networked infrastructure, if orchestrated with care, can open
+up a variety of flexibility strategies to reduce both grid strain and energy costs. These
+opportunities involve compromises, however. Demand flexibility requires technological
+and operational change, at a moment when time is of the essence.
+No single solution, including demand flexibility, offers a panacea for the steepest
+demand growth the U.S. electricity industry has seen for many decades. Nor is demand
+flexibility a credible substitute when bulk power is clearly needed for the long term, and
+is sparking a search for all-of-the above solutions inclusive of self-generation and novel
+nuclear power systems. But flexible operations can absolutely bridge uncertainties
+around supply, timing, and markets, and can meaningfully contribute to a more robust
+and resilient U.S. power system.
+Acknowlegement
+
+This manuscript has been authored by an author at Lawrence Berkeley National
+Laboratory under Contract No. DE-AC02-05CH11231 with the U.S. Department of
+Energy. The U.S. Government retains, and the publisher, by accepting the article for
+publication, acknowledges, that the U.S. Government retains a non-exclusive, paid-up,
+irrevocable, world-wide license to publish or reproduce the published form of this
+manuscript, or allow others to do so, for U.S. Government purposes.
+
+References
+
+Alliant Energy. 2023. Rider INTSERV – interruptible service option. Electric tariff,
+Original tariff no. 1. Filed with the I.U.C.; effective June 17, 2025.
+
+Alliant Energy. 2024. Electric large general service – high load factor / large volume
+(Rate code 760). Electric tariff, Original tariff no. 1. Filed with the I.U.C.; effective
+October 1, 2024.
+
+ASHRAE. 2024. 2021 Equipment Thermal Guidelines for Data Processing
+Environments: ASHRAE TC 9.9 Reference Card. Online at
+https://www.ashrae.org/file%20library/technical%20resources/bookstore/supplemental%
+20files/therm-gdlns-5th-r-e-refcard.pdf
+
+Black Hills Energy. 2020. Energy Solutions for Data Centers . Online at
+https://datacenters.blackhillsenergy.com/resources/energy-solutions-data-centers.
+
+Ciampoli P. 2025. Oregon Utility, GridCARE Complete Project to Accelerate Large Load
+Interconnections Using Flexibility for Data Centers. Online at
+https://www.publicpower.org/periodical/article/oregon-utility-gridcare-complete-project-
+accelerate-large-load-interconnections-using-flexibility
+Colangelo P, Coskun K, Megrue, J, Roberts, C. 2025. Turning ai data centers into grid-
+interactive assets: Results from a field demonstration in Phoenix, Arizona. arXiv preprint
+arXiv:2507.00909
+
+Consortium for Energy Efficiency (CEE). 2026. Online at cee1.org
+
+Data Center Watch. 2025. Q2 2025 Update. Online at
+https://www.datacenterwatch.org/q22025
+
+Duke University, Nicholas Institute for Energy, Environment, and Sustainability.
+Electricity Demand Growth. Online at
+https://nicholasinstitute.duke.edu/issues/electricity-demand-growth
+
+Electric Power Research Institute (EPRI). 2026. DCFlex Initiative. Online at
+https://dcflex.epri.com/
+
+Evergy. 2025a. Large load power service (Schedule LLPS). Electric tariff. Effective
+November 6, 2025.
+
+Evergy. 2025b. Demand response & local generation rider (Schedule DRLR). Electric
+tariff. Effective November 6, 2025.
+
+Frick N, Lam L. 2025. Large Loads: Interconnection, Tariff Designs, and State Actions.
+American Public Power Association Business and Finance Conference. Online at:
+https://www.brattle.com/wp-content/uploads/2025/09/Large-Loads-Interconnection-
+Tariff-Designs-and-State-Actions.pdf
+
+Global Energy Monitor (GEM). 2026. Betting big on data centers, U.S. now leads world
+for new gas power development. Online at
+https://globalenergymonitor.org/report/betting-big-on-data-centers-u-s-now-leads-world-
+for-new-gas-power-development/.
+
+Benefits and limitations of tapping into stored energy for datacenters. ACM SIGARCH
+Computer Architecture News. 39(3):341–352.
+doi:https://doi.org/10.1145/2024723.2000105.
+
+GridLab, Energy Futures Group, Halcyon. 2025. The New Reality of Power Generation.
+Online at https://gridlab.org/wp-content/uploads/2025/09/GridLab_Gas-Turbine-Costs-
+Report-1.pdf.
+
+GridStrategies. 2025. National Load Growth Report. Online at
+https://gridstrategiesllc.com/wp-content/uploads/Grid-Strategies-National-Load-Growth-
+Report-2025.pdf
+
+Harvard Kennedy School, Belfer Center for Science and International Affairs. 2026.
+Project on Grid Integration. Online at https://www.belfercenter.org/collection/project-
+grid-integration
+Idaho Power Company. 2024. Schedule 20 – speculative high-density load. Electric
+tariff. Effective January 1, 2024.
+
+Interconnection.fyi. 2026. Tracking U.S. ISO & utility interconnection queues. Online at
+https://www.interconnection.fyi/ Accessed on 3/13/2026.
+
+Lawrence Berkeley National Laboratory (LBNL). 2026. Improving U.S. Industrial
+Competitiveness and Productivity. Online at
+https://newscenter.lbl.gov/2026/03/12/improving-u-s-industrial-competitiveness-and-
+productivity/
+
+Mehra V, Hasegawa R. 2023. Supporting power grids with demand response at Google
+data centers. Online at https://cloud.google.com/blog/products/infrastructure/using-
+demand-response-to-reduce-data-center-power-consumption
+
+Norris T, Profeta T, Patino-Echeverri D, Cowie-Haskell A. 2025. Rethinking Load
+Growth: Assessing the Potential for Integration of Large Flexible Loads in US Power
+Systems. Nicholas Institute for Energy, Environment & Sustainability, Duke University.
+https://nicholasinstitute.duke.edu/sites/default/files/publications/rethinking-load-
+growth.pdf.
+
+North American Electric Reliability Corp. (NERC). 2025. 2024 Long-Term Reliability
+Assessment. First published December 2024, corrected July 11, 2025. Online at
+https://www.nerc.com/globalassets/our-work/assessments/2024-
+ltra_corrected_july_2025.pdf
+
+Paananen J, Nasr E. 2021. Grid-interactive data centers: enabling decarbonization and
+system stability [white paper]. Eaton. Online at
+https://www.eaton.com/content/dam/eaton/markets/data-center/eaton-microsoft-grid-
+interactive-whitepaper-wp153031en.pdf
+
+Peak Load Management Alliance (PLMA). 2026. Online at https://flexload.org/
+
+PG&E. 2026. PG&E Flex Connect Pilot. Online at
+https://www.pge.com/assets/pge/docs/clean-energy/electric-vehicles/flexible-service-
+connection-pilot-overview.pdf
+
+Rand J, Manderlink N, Zhang S, Talley C, Gorman W, Wiser R, Seel J, Kemp J, Jeong
+S, Kahrl F. 2025. Queued Up: 2025 Edition – Characteristics of Power Plants Seeking
+Transmission Interconnection As of the End of 2024 [Slides].
+doi:https://doi.org/10.2172/3008763.
+
+Shehabi A, Smith S, Hubbard A, Newkirk A, Lei N, Siddik A, Holecek B, Koomey J,
+Masanet E, Sartor D. 2024. 2024 United States Data Center Energy Usage Report.
+Lawrence Berkeley National Laboratory.
+
+Smart Electric Power Association (SEPA). 2026. Online at https://sepapower.org/
+Terrell M. 2025. How we’re making data centers more flexible to benefit power grids.
+Online at https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-
+network/how-were-making-data-centers-more-flexible-to-benefit-power-grids/
+
+Verrus, 2025. Beyond PUE: Rethinking efficient data center design in an era of power
+scarcity. Online at https://hs-
+44918542.f.hubspotstarter.net/hubfs/44918542/Verrus_BeyondPUE.pdf?utm_medium=
+email&_hsenc=p2ANqtz-_3NPS_1Jpw1Eqe9wEGbrLnd-
+043yJpOawkb7sU0sXO7a6VkPZqyXDzTgnlAVH_TkfSIdUQhBXGpzH_e4t0B9tWk0VsC
+A&_hsmi=398743550&utm_content=398743550&utm_source=hs_automation
+
+Voltus. 2025. Voltus Launches “Bring Your Own Capacity” Product to Support Data
+Center Growth and Grid Resiliency. Online at https://www.voltus.co/press/bring-your-
+own-capacity-data-centers
+

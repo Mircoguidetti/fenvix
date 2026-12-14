@@ -1,0 +1,670 @@
+URL: https://www.spheron.network/blog/h100-price-per-hour-2026/
+Scaricata: 2026-12-14 01:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+NVIDIA H100 GPU Price & Rental from $1.30/hr: Specs | Spheron
+Reserve
+Looking to reserve GPUs long-term?
+Talk to our sales team and lock in competitive rates.
+Reserve GPUs
+→
+GPUs
+Features
+Resources
+Customers
+Pricing
+Contact Sales
+Go to platform
+GPUs
+Vera Rubin
+Pre-Order
+Rubin · 288 GB HBM4 · 22 TB/s
+GB300
+New
+Blackwell Ultra · 288 GB HBM3e · 8 TB/s
+B300 SXM6
+32 vCPUs | 184 GB RAM | 288 GB VRAM
+B200 SXM6
+30 vCPUs | 184 GB RAM | 192 GB VRAM
+H100 SXM5
+26 vCPUs | 116 GB RAM | 80 GB VRAM
+H200 SXM5
+44 CPUs | 182 GB RAM | 141 GB VRAM
+RTX PRO 6000
+8 vCPUs | 24 GB RAM | 96 GB VRAM
+A100 SXM4
+14 vCPUs | 100 GB RAM | 80 GB VRAM
+MI300X
+8 vCPUs | 241 GB RAM | 192 GB VRAM
+Other GPUs
+L40S, GH200, RTX 5090 & more
+Features
+GPU compute
+On-Demand Instances
+Per-minute billing, instant deploy
+GPU Containers
+Any Docker image on a GPU
+Spot Instances
+Up to 50% off, same hardware
+Reserved Commitments
+Volume pricing, guaranteed capacity
+Models and agents
+Model Store
+New
+Any model as your own OpenAI API
+Managed Inference
+LLM token plans with an SLA
+Agent GPU Sandbox
+Your AI agent's GPU workstation
+Resources
+Tools
+GPU Recommender
+New
+Find the cheapest GPU to run any Hugging Face model.
+LLM Benchmarks
+New
+Measured tok/s and cost for each model on each GPU.
+Training Cost Calculator
+New
+Estimate GPU cost and time to train any model.
+Resources
+Research
+Use Cases
+Blog
+Docs
+API Reference
+Supply GPU
+Affiliates
+Changelog
+Customers
+Pricing
+Go to platform
+Contact Sales
+Home
+/
+GPU Rental
+/
+H100
+Updated
+Dec 12, 2026
+Spheron
+GPU Catalog
+NVIDIA H100 GPU: 80GB HBM3 Specs, Pricing & Rental. Rent H100 GPU
+from
+$1.30/hr
+80GB HBM3, 3.35 TB/s bandwidth, FP8 Transformer Engine, 400 Gb/s InfiniBand. Per-minute billing on H100 GPU rentals, live in under 2 minutes.
+Deploy Now
+Contact Sales
+No long contracts · Per-minute billing · Deploy in ~2 minutes
+GPU Architecture
+NVIDIA Hopper
+VRAM
+80 GB HBM3
+Memory Bandwidth
+3.35 TB/s
+Tensor Cores
+4th Generation
+At a glance
+/
+H100 Snapshot
+92 Live Offers
+Renting an NVIDIA H100 on Spheron starts at $1.30/hr per GPU on spot capacity, which can be reclaimed at any time. Dedicated capacity is $3.38/hr per GPU, bookable right now rather than listed and unavailable. Billing is per minute after a 20-minute minimum runtime, and an instance is usually live in under 2 minutes. The H100 has 80GB of HBM3 and 3.35 TB/s of memory bandwidth, which is enough headroom to fine-tune Llama 3 70B in 4-bit on a single card or serve a 70B model at production latency. For multi-node training, every H100 node ships with 400 Gb/s InfiniBand and GPUDirect RDMA. On-demand H100 pricing on AWS, GCP, and Azure currently sits between about $3 and $7 per GPU per hour.
+Dedicated
+On-Demand
+$3.38
+/hr
+Spot
+Reclaimable
+$1.30
+/hr
+reclaimable anytime
+Live offers
+92
+Configs
+1x, 2x, 4x, 8x
+NVIDIA
+H100 pricing
+Provider
+Price/hr
+vs
+Spheron
+Availability
+Spheron
+Your price
+$3.38/hr
+DEDICATED
+$1.30/hr
+Spot
+-
+Bookable now
+Google Cloud
+$3.00/hr
+2.3x more than spot
+Listed rate
+Runpod
+$3.29/hr
+2.5x more than spot
+Low capacity
+Latitude.sh
+$3.37/hr
+2.6x more than spot
+Listed rate
+AWS
+$3.90/hr
+1.2x more expensive
+Listed rate
+Lambda Labs
+$4.29/hr
+1.3x more expensive
+Bookable
+CoreWeave
+$6.16/hr
+1.8x more expensive
+Reserved only
+Azure
+$6.98/hr
+2.1x more expensive
+Listed rate
+Spheron
+rates are live marketplace prices and move with partner supply, so what is shown is what you can book right now. Competitor figures are published on-demand rates taken from each provider's own pricing page. Each is measured against whichever of our own rates it actually sits against: our on-demand rate when it lands at or above it, and our spot rate when it falls below, because spot is preemptible and not the same product. A listed rate is not the same thing as available capacity: check before you plan a run.
+Where a competitor row carries a capacity note, that is what that provider's own console reported
+on 24 Aug 2026
+. It is a dated observation, not a live feed, and their supply may have changed since.
+Any row marked reserved only is the exception to that on-demand comparison: that provider sells no on-demand tier for this GPU, so its figure is a committed or reservation rate, which is normally the cheaper of the two ways to buy the same card.
+NVIDIA
+H100 specifications
+GPU Architecture
+01
+NVIDIA Hopper
+VRAM
+02
+80 GB HBM3
+Memory Bandwidth
+03
+3.35 TB/s
+Tensor Cores
+04
+4th Generation
+CUDA Cores
+05
+16,896
+FP64 Performance
+06
+34 TFLOPS
+FP32 Performance
+07
+67 TFLOPS
+TF32 Performance
+08
+989 TFLOPS
+FP16 Performance
+09
+1,979 TFLOPS
+INT8 Performance
+10
+3,958 TOPS
+System RAM
+11
+116 GB DDR4
+vCPUs
+12
+26 vCPUs
+Storage
+13
+2.4 TB NVMe SSD
+Network
+14
+400 Gb/s InfiniBand
+TDP
+15
+700W
+//
+Reserved
+Need More H100 Than
+What's Listed?
+We'll Source It.
+On-demand by default, reserved pricing when you commit. Tell us the cluster size, hardware and term, and we match you with the right data center partner.
+Request a Quote
+R/01
+Reserved Capacity
+Commit to a duration, lock in availability and better rates
+R/02
+Custom Clusters
+8 to 512+ GPUs, specific hardware, InfiniBand configs on request
+R/03
+Supplier Matchmaking
+Spheron sources from its certified data center network, negotiates pricing, handles setup
+How It Works
+01
+Submit your requirements
+Tell us your GPU needs, timeline, and scale
+02
+Spheron sources from certified data centers
+We match, negotiate pricing, and handle setup
+03
+Reserved capacity confirmed
+Guaranteed availability, ready to deploy
+Typical turnaround: 24–48 hours for custom sourcing
+When to pick
+the H100
+Scenario 01
+Pick the H100 if
+You are training or fine-tuning a 30B+ parameter model, serving a 70B model in production, or running multi-node distributed training that depends on InfiniBand and GPUDirect RDMA. The H100 is also the right call for FP8 inference workloads where the Transformer Engine pays back the price difference vs older silicon.
+Scenario 02
+Pick the A100 instead if
+Your model fits in 80GB and you do not need FP8. The A100 runs roughly half the price of the H100 and handles BERT-class training, sub-30B fine-tunes, and most production inference without breaking a sweat. Spend the savings on more GPUs.
+Scenario 03
+Pick the H200 instead if
+You are bottlenecked by memory, not compute. The H200 keeps the H100 architecture but doubles to 141GB of HBM3e at 4.8 TB/s. Long-context inference, KV-cache-heavy serving, and fitting 70B models without sharding are where the H200 wins.
+Scenario 04
+Pick the B200 instead if
+You are training trillion-parameter models or pushing the absolute frontier of throughput per node. The B200 has roughly 2.3x the FP8 dense TFLOPS of H100, 192GB HBM3e at 8 TB/s, and FP4 support. Real-world inference speedups vary by model and stack. The catch is availability and price. Most teams do not need it yet.
+NVIDIA H100
+use cases
+Use case 01
+LLM training and fine-tuning
+Train transformer architectures from scratch or fine-tune frontier-class models with FP8 mixed precision. The H100's Transformer Engine cuts memory and time per step versus FP16.
+Pre-training 7B to 70B parameter models
+Full fine-tunes of Llama 3, Qwen, Mistral, and DeepSeek
+LoRA / QLoRA at scale across multiple adapters
+Multi-modal models combining text, vision, and audio
+Use case 02
+Production LLM inference
+Serve large models at low latency with vLLM, TensorRT-LLM, or SGLang. The H100 handles 70B class models at production traffic without sharding overhead.
+Llama 3 70B serving at sub-second TTFT
+DeepSeek V3 and R1 deployments
+Real-time chat and agent backends
+Speculative decoding with paired draft models
+Use case 03
+Diffusion and video generation
+Run image and video diffusion pipelines that need high VRAM and bandwidth. The H100 chews through batch sizes that the RTX 4090 can not touch.
+Stable Diffusion XL and Flux at high batch
+Wan 2.1 and other video diffusion models
+ControlNet and IP-Adapter pipelines at scale
+Voice cloning and TTS production workloads
+Use case 04
+HPC and scientific computing
+FP64 throughput on the H100 is 34 TFLOPS, three times the A100. That matters for simulation work where double precision is non-negotiable.
+Molecular dynamics and protein folding
+Computational fluid dynamics
+Climate and weather modeling
+Quantum chemistry and DFT codes
+NVIDIA
+H100 benchmarks
+Llama 3.1 8B inference (vLLM, BF16)
+METRIC 01
+~12,500 tok/s
+single H100 SXM
+Llama 3.1 70B inference (FP8, BS=64)
+METRIC 02
+~460 tok/s
+single H100 SXM
+GPT-3 175B training (MLPerf v3.0)
+METRIC 03
+up to 3.1x faster
+vs A100 80GB
+LLM training (NVIDIA headline)
+METRIC 04
+up to 4x faster
+vs A100 80GB
+Mixed-precision training throughput
+METRIC 05
+~2.4x faster
+vs A100 80GB
+FP8 vs FP16 throughput (TE)
+METRIC 06
+up to 1.6x faster
+Transformer Engine on
+Host an LLM on the H100:
+your own endpoint
+Pick a model in the
+Model Store
+and an
+H100
+, and
+Spheron
+installs vLLM or SGLang, downloads the weights and gives you an OpenAI-compatible HTTPS address with its own API keys. Here is what
+Spheron
+measured on
+1x H100 SXM5
+.
+Model
+Output tok/s
+First token
+Weights
+Engine
+Qwen3.6 35B A3B
+5,433
+88
+ms
+FP8
+SGLang
+Llama 3.1 8B Instruct
+4,547
+48
+ms
+BF16
+SGLang
+Gemma 4 26B A4B
+3,953
+588
+ms
+BF16
+SGLang
+Qwen3.5 9B
+3,872
+75
+ms
+BF16
+SGLang
+Qwen3.8 27B
+1,831
+268
+ms
+FP8
+vLLM
+Measured by Spheron on
+21 Nov 2026
+on one GPU,
+32
+requests at once,
+220
+tokens in and
+256
+out. First token is the median. Your own prompts and settings will move these numbers.
+All
+H100
+benchmarks
+Deploy a model on the
+H100
+Launch vLLM on an H100 in under
+2 minutes
+Spin up a Spheron H100 instance, install vLLM, and serve Llama 3 70B with an OpenAI-compatible API. Drop the same client into your existing OpenAI SDK call and point the base URL at the new endpoint.
+bash
+Spheron
+01
+# 1. Deploy an H100 from the Spheron dashboard (app.spheron.ai), SSH in and install vLLM
+02
+pip install vllm
+03
+04
+# 2. Inside the instance, serve Llama 3 70B with FP8
+05
+python -m vllm.entrypoints.openai.api_server \
+06
+--model meta-llama/Meta-Llama-3-70B-Instruct \
+07
+--quantization fp8 \
+08
+--max-model-len 8192 \
+09
+--gpu-memory-utilization 0.92 \
+10
+--port 8000
+11
+12
+# 3. Hit the endpoint from any OpenAI-compatible client
+13
+curl http://<instance-ip>:8000/v1/chat/completions \
+14
+-H "Content-Type: application/json" \
+15
+-d '{
+16
+"model": "meta-llama/Meta-Llama-3-70B-Instruct",
+17
+"messages": [{"role": "user", "content": "Explain FP8 quantization."}]
+18
+}'
+Need multi-GPU or multi-node? Add --tensor-parallel-size 2 for 2x H100, or contact us for InfiniBand-connected clusters.
+Interconnect fabric
+InfiniBand for multi-node
+H100 training
+Every H100 node on Spheron ships with 400 Gb/s InfiniBand. Multi-node training jobs synchronize gradients over RDMA at sub-microsecond latency, so distributed training scales close to linear with node count instead of stalling on the network.
+01
+400 Gb/s InfiniBand connectivity per GPU
+02
+NVIDIA ConnectX-7 network adapters
+03
+GPUDirect RDMA for zero-copy GPU-to-GPU transfers
+04
+Optimized for NCCL collective operations
+05
+Sub-microsecond GPU-to-GPU latency
+06
+Bare-metal clusters up to 80x H100 (10 nodes)
+07
+Tested with PyTorch DDP, DeepSpeed ZeRO, and Megatron-LM
+08
+NVLink and NVSwitch within each node
+Scale
+Need a custom multi-node cluster or reserved capacity?
+Talk to us about topology, regions, and committed pricing.
+Contact Sales
+H100
+vs alternatives
+H100
+vs
+H200
+Same compute, 1.76x more memory and 1.4x more bandwidth on H200. If you keep hitting OOM on long context or large KV caches, the H200 fixes that.
+H100
+vs
+B200
+B200 is the next generation: ~2.3x H100's FP8 dense TFLOPS, 192GB HBM3e at 8 TB/s, and FP4 support. Real-world inference speedups depend on model and stack maturity. Worth the jump if you can secure capacity.
+H100
+vs
+RTX 4090
+The 4090 has 24GB and no NVLink. Fine for sub-13B inference and hobbyist training, not for serving 70B models or any serious distributed work.
+// Guides
+H100 Guides & Benchmarks
+More
+GPU Deep Dives
+guides
+→
+NVIDIA H100 Specs (2026)
+01
+Full H100 datasheet: 3.35 TB/s HBM3, 3,958 FP8 TFLOPS, SXM5 vs NVL vs PCIe compared.
+Read
+NVIDIA A100 vs H100
+02
+Specs, FP8/BF16 throughput, and training benchmarks to decide which GPU your workload needs.
+Read
+H100 vs H200
+03
+The H200 delivers up to 45% faster LLM inference than the H100. Full benchmark comparison.
+Read
+01
+Technical Brief
+NVIDIA H100 Release Date and
+Cloud Availability
+The NVIDIA H100 Tensor Core GPU was announced at GTC March 2022 and started shipping in Q3 2022 inside the NVIDIA DGX H100 systems. Broad cloud availability followed: AWS launched the p5 instance family (H100 SXM5) in July 2023, Google Cloud A3 went GA in September 2023, and Microsoft Azure ND H100 v5 reached general availability in October 2023. CoreWeave, Lambda, and other GPU-focused clouds had H100 capacity by mid-2023.
+On Spheron the H100 is available in both SXM5 and PCIe form factors with per-minute billing and no contract. Capacity is sourced from data center partners across North America, Europe, and Asia. Spot pricing is meaningfully below the dedicated rate for fault-tolerant workloads. Live availability and pricing is on the
+pricing page
+. The H100 successor, the H200 (same Hopper architecture with 141GB HBM3e), launched in 2024 and is also available on Spheron; the next-generation Blackwell B200 ships native FP4 support and 192GB HBM3e.
+02
+Technical Brief
+H100 VRAM and Memory Bandwidth:
+80GB HBM3 at 3.35 TB/s
+The H100 ships with 80GB of HBM3 memory at 3.35 TB/s of bandwidth. That is roughly 1.6x the bandwidth of the A100 80GB (2.0 TB/s HBM2e) and the single biggest reason H100 delivers a step-change in inference throughput on memory-bandwidth-bound workloads. For autoregressive LLM decode at batch size 1, the H100's bandwidth ceiling for a 70B FP16 model is about 24 tokens per second versus 14 tokens per second on the A100.
+Where the 80GB VRAM matters: a 70B model in FP8 quantization fits with roughly 10GB of KV cache headroom, enough for moderate-batch production serving. A 30B-class model fits in BF16. For 70B in FP16 or 100B+ models you need the H200 (141GB HBM3e at 4.8 TB/s) or B200 (192GB HBM3e at 8 TB/s). The H100's Transformer Engine adds native FP8 support that the A100 does not have, roughly doubling tensor-core throughput on Transformer attention and feed-forward layers.
+FAQ / 16
+NVIDIA
+H100 FAQ
+Specs, pricing and availability questions teams ask before renting the NVIDIA H100.
+01
+How much does it cost to rent an H100 GPU?
+On Spheron the H100 starts at $1.30/hr per GPU on spot capacity, which can be reclaimed at any time. Dedicated capacity is $3.38/hr per GPU, bookable right now rather than listed and unavailable. Billing is per minute after a 20-minute minimum runtime, so a one-hour test costs you one hour. For comparison, AWS p5 H100 instances run around $3.90/hr per GPU on demand after the mid-2025 price cut, Google Cloud A3-high is about $3.00/hr, and Azure ND H100 v5 sits near $7/hr.
+02
+What is the cheapest way to rent an H100?
+Spot instances on Spheron are the cheapest path, often 50 to 70 percent below the dedicated rate. Both are on-demand tiers with per-minute billing. The trade-off is that spot instances can be reclaimed when demand spikes, so checkpoint your training state every 15 to 30 minutes and treat spot as a fit for fault-tolerant workloads. For long uninterrupted runs, stay on dedicated (non-interruptible, provider uptime SLA).
+03
+Can I rent an H100 by the hour?
+Yes. Spheron bills per minute after a 20-minute minimum runtime. You can rent an H100 for a single hour to benchmark a workload, or keep it running for months. There are no contracts, reserved-instance lock-ins, or commit fees on dedicated or spot.
+04
+How fast can I deploy an H100 instance?
+Most H100 instances are live in under 2 minutes. The hardware is pre-warmed, so provisioning is closer to a container start than a hyperscaler VM boot. If you have a Docker image ready, you can be running training inside two minutes of clicking deploy.
+05
+Is the H100 worth it over the A100?
+If you are doing FP8 inference, training models above 30B parameters, or running anything that benefits from the Transformer Engine, the H100 is the right choice. It is roughly 3 to 4x faster on those workloads. For sub-30B training and most inference at scale, the A100 80GB delivers better dollars per token.
+06
+Do you support multi-node H100 clusters with InfiniBand?
+Yes. Spheron supports up to 8x H100 per node with NVLink, and bare-metal clusters up to 80x H100 across 10 nodes connected by 400 Gb/s InfiniBand. Every cluster is tested with PyTorch DDP, DeepSpeed ZeRO-3, and Megatron-LM. For larger configurations, contact us.
+07
+What deep learning frameworks come pre-installed?
+PyTorch, TensorFlow, JAX, and the major serving stacks (vLLM, TensorRT-LLM, SGLang, Triton). Containers ship with CUDA 12.4+, cuDNN, NCCL, and the standard NVIDIA AI Enterprise libraries. You can also bring your own Docker image.
+Run your own image as a GPU container
+→
+08
+What regions are H100s available in?
+H100 capacity is online across North America, Europe, and Asia, sourced from data center partners. Specific availability shifts with demand. The dashboard shows current capacity per region in real time.
+09
+What is the difference between H100 SXM and H100 PCIe?
+SXM5 is the higher-power variant (700W) with NVLink connectivity between GPUs in a node, which matters for multi-GPU training. PCIe is air-cooled, lower power (350W), and easier to mix with existing servers. Spheron offers both. Pick SXM for distributed training, PCIe for single-GPU inference.
+10
+How long does it take to fine-tune Llama 3 70B on an H100?
+A QLoRA fine-tune of Llama 3 70B on a 50k-sample dataset takes roughly 8 to 12 hours on a single H100. Full-parameter fine-tunes need 4 to 8 H100s and run in the 24 to 48 hour range depending on dataset size and sequence length. We have a fine-tuning case study with the exact numbers.
+11
+Can I run H100 on spot instances safely?
+Yes, with checkpointing. Spot instances on Spheron are reclaimed when demand rises, so unsaved state is at risk. The safe pattern is: checkpoint every 15 to 30 minutes to a persistent volume, restart from the latest checkpoint on preemption, and reserve spot for training, batch jobs, and fault-tolerant inference. Use dedicated instances (non-interruptible) for production serving.
+12
+Does the H100 support FP8 training and inference?
+Yes. The Transformer Engine on Hopper supports FP8 mixed precision out of the box. In practice this is a roughly 1.7x speedup over FP16 with no measurable accuracy loss for most LLM workloads, plus halved memory pressure on activations. vLLM, TensorRT-LLM, and PyTorch all support FP8 paths.
+13
+Do you offer enterprise SLAs and dedicated support for H100 deployments?
+For 100+ GPU deployments and production-critical workloads, Spheron offers live chat support in the app, sourcing assistance for capacity, and SLA-backed instances. Smaller deployments are self-serve through the dashboard.
+Talk to our team
+→
+14
+How does pricing on Spheron compare to AWS, GCP, and Azure?
+For the same H100 hardware, Spheron is meaningfully cheaper than AWS p5, Azure ND H100, and GCP A3 on-demand. As of April 2026 hyperscaler on-demand H100 pricing runs roughly $3.00 per GPU per hour on GCP A3-high, ~$3.90/hr on AWS p5, and ~$7/hr on Azure ND H100 v5. Spheron starts at $3.38/hr. Same chip, different pricing model.
+15
+Is it better to rent or buy an NVIDIA H100?
+For most teams, renting wins. An H100 costs roughly $25,000 to $40,000 to buy, plus a host server, power, and cooling, and it depreciates as newer GPUs ship. Renting on Spheron starts at $3.38/hr per GPU with per-minute billing and no commitment, so you only pay while a job runs and you can move to H200 or B200 the day they help. Buy only if you keep an H100 near 24/7 utilization for more than a year and already have the data-center overhead to support it.
+16
+How does H100 pricing on Spheron compare to other GPU clouds?
+On Spheron the NVIDIA H100 is $3.38/hr on-demand and $1.30/hr on spot, per GPU, billed per minute after a 20-minute minimum runtime, with no contract. Compared against published rates elsewhere, all per GPU: Google Cloud lists $3.00/hr (2.3x more than spot); Runpod lists $3.29/hr (low capacity, 2.5x more than spot); Latitude.sh lists $3.37/hr (2.6x more than spot); AWS lists $3.90/hr (1.2x more expensive); Lambda Labs lists $4.29/hr (bookable, 1.3x more expensive); CoreWeave lists $6.16/hr (reserved only, no on-demand tier, 1.8x more expensive); and Azure lists $6.98/hr (2.1x more expensive). Each comparison above is against whichever of our rates the competitor actually sits against: our on-demand rate when it lands at or above it, and our spot rate when it falls below, because spot is preemptible and not the same product. Competitor rates are published on-demand figures from each provider's own pricing page, and the capacity notes are what their own consoles reported on 24 Aug 2026. A listed rate is not the same thing as available capacity.
+NVIDIA H100 alternatives and
+related GPUs
+141GB
+H200
+Same H100 architecture with 141GB HBM3e
+From $5.22/hr
+192GB
+B200
+Next-gen Blackwell with FP4 and 192GB HBM3e
+From $9.59/hr
+80GB
+A100
+Cost-effective workhorse for sub-30B workloads
+From $1.48/hr
+More
+Browse all GPUs
+View pricing comparison
+GLOBAL COMPUTE, BROUGHT TO YOU BY
+Bare-metal GPU infrastructure for AI teams that need scale, speed, and simplicity.
+Deploy Now
+Contact Sales
+Product
+App
+Pricing
+Customers
+GPU Catalog
+Supply GPU
+Affiliates
+Features
+On-Demand Instances
+GPU Containers
+Spot Instances
+Reserved Commitments
+Model Store
+Managed Inference
+Agent GPU Sandbox
+Tools
+GPU Price Index
+GPU Recommender
+LLM Benchmarks
+Training Cost Calculator
+Community
+X (Twitter)
+LinkedIn
+YouTube
+Resources
+Documentation
+API Reference
+Blog
+Research
+Use Cases
+GitHub
+Changelog
+GPUs
+NVIDIA Vera Rubin
+NVIDIA GB300
+NVIDIA GB200
+NVIDIA B300
+NVIDIA H100
+NVIDIA B200
+NVIDIA H200
+NVIDIA A100
+NVIDIA GH200
+NVIDIA L40S
+AMD MI300X
+RTX 4090
+RTX 5090
+RTX PRO 6000
+Product
+App
+Pricing
+Customers
+GPU Catalog
+Supply GPU
+Affiliates
+Resources
+Documentation
+API Reference
+Blog
+Research
+Use Cases
+GitHub
+Changelog
+Tools
+GPU Price Index
+GPU Recommender
+LLM Benchmarks
+Training Cost Calculator
+Features
+On-Demand Instances
+GPU Containers
+Spot Instances
+Reserved Commitments
+Model Store
+Managed Inference
+Agent GPU Sandbox
+Community
+X (Twitter)
+LinkedIn
+YouTube
+GPUs
+NVIDIA Vera Rubin
+NVIDIA GB300
+NVIDIA GB200
+NVIDIA B300
+NVIDIA H100
+NVIDIA B200
+NVIDIA H200
+NVIDIA A100
+NVIDIA GH200
+NVIDIA L40S
+AMD MI300X
+RTX 4090
+RTX 5090
+RTX PRO 6000
+©
+2026
+SPHERON
+. ALL RIGHTS RESERVED.
+About
+Privacy Policy
+Terms & Conditions
+Data Processing Agreement
+Cookie Settings
+Contact Us

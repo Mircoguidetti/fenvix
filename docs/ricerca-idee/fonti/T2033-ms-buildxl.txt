@@ -1,0 +1,446 @@
+URL: https://devblogs.microsoft.com/engineering-at-microsoft/large-scale-distributed-builds-with-microsoft-build-accelerator/
+Scaricata: 2026-12-14 01:39 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Large-scale distributed builds with Microsoft Build Accelerator - Engineering@Microsoft
+Skip to main content
+Dev Blogs
+AI
+All .NET posts
+.NET MAUI
+ASP.NET Core
+Blazor
+Entity Framework
+C++
+C#
+F#
+TypeScript
+NuGet
+Servicing
+.NET Blog in Chinese
+Microsoft for Developers
+Agent Framework
+Develop from the cloud
+Xcode
+Frontier Engineering
+TypeScript
+PowerShell
+Python
+Java
+Java Blog in Chinese
+Go
+Microsoft Edge Dev
+Microsoft 365 Developer
+Microsoft Entra Identity Developer
+Microsoft Entra PowerShell
+Visual Studio
+Visual Studio Code
+Aspire
+All things Azure
+Azure SDK
+Azure VM Runtime Team
+Microsoft Azure
+Azure Cosmos DB
+Azure DocumentDB
+Azure Data Studio
+Azure SQL
+DevOps
+DirectX
+Microsoft Foundry
+Power Platform
+OData
+Unified Data Model (IDEAs)
+Windows Command Line
+#ifdef Windows
+Inside MSIX
+MIDI and music
+React Native
+The Old New Thing
+Foundry on Windows
+Windows Developer
+Dev Blogs
+Engineering@Microsoft
+Large-scale distributed builds with Microsoft Build Accelerator
+August 18th, 2021
+0 reactions
+Large-scale distributed builds with Microsoft Build Accelerator
+Michael Pysson
+Principal Software Engineering Manager
+Show more
+Microsoft has many products and a vast amount of source code to compile and build. For some of the larger products, performing clean single-computer builds has grown to be impractical for the pace of change we want to allow for our developers. In the early 2010’s we started applying distributed computing to builds. This effort started with various medium-sized codebases of Microsoft’s online services with
+CloudBuild
+.
+Background
+CloudBuild focused not only on distributing builds, but also on adding reliability and trustworthy incrementality via caching. Incrementality refers to allowing builds to reuse the results of previous builds for parts of a codebase that had not changed. Incrementality was nothing revolutionary at the time, but it was often untrusted prior to CloudBuild due to discrepancies with build systems’ understanding of which parts of the codebase mapped to potentially reusable outputs of previous builds. The result would be that parts of a codebase wouldn’t get rebuilt even though they should have based on code changes. This led to the behavior of not trusting incremental builds to the point that all official builds were clean. CloudBuild’s implementation of incrementality was trustworthy because it utilized runtime file access monitoring to make sure that no files other than those that were predicted for cache lookup were consumed. If an extra file were read, runtime enforcement would fail the build. It also allowed other protections, like breaking the build if different versions of a file were written to the same path in an uncoordinated way. These protections ensured that the result of the build was deterministic and caching was trustworthy, even when distributed across machines which changed timing. In fact, even single machine builds were more reliable when using the new build toolchain because implicit dependencies which usually worked due to lucky timing became build breaks until explicit dependencies were added.
+BuildXL and an evolution of our caching algorithm
+Microsoft Build Accelerator, or BuildXL
+, is an evolution of distributed builds for Microsoft’s largest codebases. It runs on the CloudBuild infrastructure as well as on single machine builds. It builds on the same principles of reliable distribution and caching verified by runtime file access observation. It increases scalability for larger and more detailed build graphs on the order of millions of process invocations. This allows for smaller units of execution and thus more granular incrementality. BuildXL has been an integral piece in allowing CloudBuild to now scale to Microsoft’s largest codebases. BuildXL introduced an evolution of the caching algorithm. In the original version of the acceleration engine used in CloudBuild, a set of input files was predicted based on statically analyzing the codebase. Any inputs that could not be predicted needed to be manually added by the developer as annotations to build specifications. The cache lookup algorithm would then hash those files, create a fingerprint, and the retrieve the result from the cache. This approach worked well in many cases but faced challenges in others, such as header directories in large C++ codebases. There, the compiler was presented with an include directory containing hundreds or more header files. The compiler then read a subset of those files based on what was referenced in the code it compiles. The original cache lookup algorithm required either maintaining precise specification of those header inputs as code changed or overapproximating the inputs specifying all headers in the include directory. Over approximation would have resulted in overly sensitive caching and thus a low cache hit rate. Maintaining precise annotations to describe the dependencies would have been burdensome on developers. A natural solution for that would be to write tooling to determine which headers are consumed based on source code. But that turns out to be a challenging problem because this pattern doesn’t only exist with the C++ compiler. Many other tools being executed in builds have similar challenges for predicting precise dependencies. BuildXL took the novel approach of encoding this input uncertainty into the cache algorithm itself with
+a “two-phase” cache lookup
+. Instead of requiring the precise list of all files that would be consumed as inputs up front, the algorithm allows for both a static set of inputs processed in the first phase of the lookup and a dynamic set of inputs automatically discovered at build time in the second phase. This ensures that all consumed inputs are included in the cache fingerprint even if they could not be statically predicted, thus maintaining the correctness of reusing cached results. It also prevents the need for burdensome specification of a precise set of inputs. We’ll do a future blog post to describe this algorithm and its intricacies in more detail.
+Summary
+BuildXL and CloudBuild have allowed us to build codebases in minutes that previously took over 24 hours. They have significantly improved the reliability of those builds. Build time file access monitoring has given us the confidence to ship products from incremental builds. We continue to invest in this and other build tooling to make our engineering more productive and efficient. You can check out
+BuildXL on GitHub
+.
+0
+0
+0
+Share on Facebook
+Share on X
+Share on Linkedin
+Category
+Engineering@Microsoft
+Share
+Author
+Michael Pysson
+Principal Software Engineering Manager
+Michael is a principal software engineering manager on Microsoft’s 1ES Team.  Previously, he held software design engineer roles both in 1ES and on the Bing team. He holds a patent for his work relating to caching build graphs.
+0
+comments
+Discussion is closed.
+Code of Conduct
+Read next
+September 27, 2021
+Caesar, standards, and SAST: The road to SARIF
+Michael C. Fanning
+October 13, 2021
+Generating Software Bills of Materials (SBOMs) with SPDX at Microsoft
+Adrian Diglio
+Stay informed
+Get notified when new posts are published.
+Email
+*
+Country/Region
+*
+Select...
+United States
+Afghanistan
+Åland Islands
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bonaire
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+British Virgin Islands
+Brunei
+Bulgaria
+Burkina Faso
+Burundi
+Cabo Verde
+Cambodia
+Cameroon
+Canada
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Congo
+Congo (DRC)
+Cook Islands
+Costa Rica
+Côte dIvoire
+Croatia
+Curaçao
+Cyprus
+Czechia
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Eswatini
+Ethiopia
+Falkland Islands
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard Island and McDonald Islands
+Honduras
+Hong Kong SAR
+Hungary
+Iceland
+India
+Indonesia
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Jan Mayen
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Korea
+Kosovo
+Kuwait
+Kyrgyzstan
+Laos
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macau SAR
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia
+Moldova
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+North Macedonia
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palau
+Palestinian Authority
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn Islands
+Poland
+Portugal
+Puerto Rico
+Qatar
+Réunion
+Romania
+Rwanda
+Saba
+Saint Barthélemy
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Sint Eustatius
+Sint Maarten
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia and South Sandwich Islands
+South Sudan
+Spain
+Sri Lanka
+St Helena
+Ascension
+Tristan da Cunha
+Suriname
+Svalbard
+Sweden
+Switzerland
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+U.S. Outlying Islands
+U.S. Virgin Islands
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+Uruguay
+Uzbekistan
+Vanuatu
+Vatican City
+Venezuela
+Vietnam
+Wallis and Futuna
+Yemen
+Zambia
+Zimbabwe
+I would like to receive the Engineering@Microsoft Newsletter.
+Privacy Statement.
+Subscribe
+Follow this blog
+Are you sure you wish to delete this
+comment?
+OK
+Cancel
+Sign in
+Theme
+Insert/edit link
+Close
+Enter the destination URL
+URL
+Link Text
+Open link in a new tab
+Or link to existing content
+Search
+No search term specified. Showing recent items.
+Search or use up and down arrow keys to select an item.
+Cancel
+Code Block
+×
+Paste your code snippet
+Ok
+Cancel
+Surface Laptop Ultra
+Surface Pro
+Surface Laptop
+Surface RTX Spark Dev Box
+Explore Copilot
+Explore Microsoft products
+Windows 11 apps
+Account profile
+Download Center
+Microsoft Store support
+Returns
+Order tracking
+Certified Refurbished
+Why buy from Microsoft Store
+Flexible Payments
+Microsoft in education
+Devices for education
+Microsoft Teams for Education
+Microsoft 365 Education
+How to buy for your school
+Educator training and development
+Deals for students and parents
+AI for education
+Microsoft AI
+Microsoft Security
+Dynamics 365
+Microsoft 365
+Microsoft Power Platform
+Microsoft Teams
+Microsoft Copilot
+Small Business
+Azure
+Microsoft Developer
+Microsoft Learn
+Support for AI marketplace apps
+Microsoft Tech Community
+Microsoft Marketplace
+Software companies
+Visual Studio
+Careers
+About Microsoft
+Company news
+Privacy at Microsoft
+Investors
+Diversity and inclusion
+Accessibility
+Sustainability
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads

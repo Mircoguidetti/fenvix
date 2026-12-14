@@ -1,0 +1,193 @@
+URL: https://kove.com/products/kovesdm-memory-tower/
+Scaricata: 2026-12-14 01:37 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Kove:SDM® Memory Tower | A Hardware-Software Memory Solution
+Kove
+Products
+Kove:SDM
+®
+Software
+Kove:SDM
+®
+Memory Tower
+Solutions
+About
+News & Ideas
+FAQ
+Get Started
+Client Log In
+Open Menu
+A hardware-software memory solution with unlimited scaling across the data center.
+Home
+Products
+Kove:SDM® Memory Tower | A Hardware-Software Memory Solution
+Introducing the Kove:SDM® Memory Tower
+Just imagine what you could accomplish rolling in 39+ TiB of real memory whenever you need it — immediately usable and shareable
+across your data center. Imagine improving time to solution while reducing cost at the same time.
+The last horizon of virtualization, memory, is available globally now.
+The state-of-the-art solution gives enterprises, data center providers, and hyperscalers the ability to
+achieve 60x customer-validated performance improvements vs. leading virtual machines.
+With a fully integrated rack of memory servers, each equipped with Kove:SDM®, jobs that used to take
+an hour are done in a minute. A year’s worth of processing can happen in less than a week.
+Get Started
+A Powerful Partnership
+The groundbreaking Kove:SDM® Memory Tower 39i (39 TiB with InfiniBand interconnect) was created in
+collaboration with Viking Enterprise Solutions (a product division of Sanmina), Red Hat, and Computacenter.
+Creators of Kove:SDM®, the world’s first fully mature, fully patented, commercially available software-defined memory solution, which eliminates traditional memory constraints.
+Enabling the most demanding data center requirements with advanced product solutions and applications knowledge.
+Red Hat Enterprise Linux brings flexibility and reliability to new frontiers, while deploying and running applications from anywhere.
+Global delivery and engineering leader, delivering enterprise-level prowess and support capabilities to organizations worldwide.
+Key Benefits
+An immediate solution for your memory limitations.
+Add the Kove:SDM® Memory Tower to a data center quickly and easily, then immediately start managing
+data center memory, local or remote to the server, with precision, speed, flexibility, and security. Pool
+memory, scale capacity, and supercharge performance — all with no qualifications or physical limits.
+Add a small amount of memory to lots of servers, lots of memory to a few servers, or anything in between.
+Create agility you never imagined possible across your computational estate, for any workload. Provision the
+exact right amount of memory to where, when, and however needed. Create 128 terabyte memory servers in a few
+seconds for a specialized time and need. Or add 3 GiB of memory to 1,000s of servers whenever needed. Your
+choice when and where. Stop thinking about the limitations of hardware and start imagining the
+possibilities.
+Your only limitation is your creativity.
+01
+Unlimited server memory
+Organizations can effortlessly and limitlessly adapt and expand their memory — optimizing performance for any workload, hardware configuration, or need.
+Read More
+02
+Eliminate latency
+Kove:SDM® solves the latency problem across the data center, delivering local performance from 150
+meters or farther away.
+Read More
+03
+Improved memory recovery time
+Achieve instantaneous memory recovery after DIMM failure through new Kove:SDM® memory allocations.
+Read More
+04
+Any sized compute
+Let your workload needs compose the hardware configuration you need, not the other way around.
+Read More
+Unprecedented performance. Unheard of results.
+60x
+Customer-validated performance improvements vs. leading virtual machines.
+125x
+Faster processing than swap.
+54%
+Reduce your power consumption needs by up to 54%.
+200%
+or greater ROI.
+136x
+Run Redis databases 136x larger than local memory.
+8x
+Improve CPU utilization by 8x.
+Unparalleled flexibility no matter your industry or use case.
+AI/ML
+Containers
+Animation
+Edge
+Analytics
+Hyperscalers
+HPC
+Supercomputing
+Data Centers
+Trading
+Databases
+Cloud
+Graphs
+Virtualization
+Web Services
+Life Sciences
+Telecommunications
+Financial Services
+Visualization
+Genomics
+Explore
+Solutions
+Tech Specs
+Kove:SDM
+®
+Memory Tower By the Numbers
+Add towers to create limitless memory.
+3x
+3x Kove:SDM®
+Memory Tower 39i
+—
+117 TiB Memory Pool
+5x
+5x Kove:SDM®
+Memory Tower 39i
+—
+195 TiB Memory Pool
+10x
+10x Kove:SDM®
+Memory Tower 39i
+—
+390 TiB Memory Pool
+100x
+100x Kove:SDM®
+Memory Tower 39i
+—
+3.8 PiB Memory Pool
+PREORDER
+Transform your business.
+Preorder the Kove:SDM
+®
+Memory Tower today.
+We can’t wait to talk to you about how the Kove:SDM® Memory Tower can help your teams — and your organization — reach their full potential.
+First name
+Last name
+Work email
+Company name
+Job title
+Work phone number
+Does your company use InfiniBand?
+Yes
+No, but open to using for virtualized memory
+No, not open to InfiniBand
+Don't know
+I agree to the
+Terms of Use
+.
+I acknowledge that all information is subject to Kove’s
+Privacy Policy
+.
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+Submit
+Achieve
+More
+®
+Legal
+Privacy Policy
+Cookie Policy
+Terms of Use
+Contact Us
+Sitemap
+Copyright © 2004-2026 Kove. All rights reserved.
+Get In Touch
+Let's talk.
+First name
+Last name
+Work email
+Company name
+Job title
+Work phone number
+Does your company use InfiniBand?
+Yes
+No, but open to using for virtualized memory
+No, not open to InfiniBand
+Don't know
+By submitting your information, you agree to our
+Privacy Policy
+and
+Terms of Use
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+Submit
+01 / 06

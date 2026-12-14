@@ -1,0 +1,46 @@
+URL: https://research.ibm.com/publications/where-the-blocks-live-tier-aware-kv-cache-routing-for-vllm-at-scale
+Scaricata: 2026-12-14 01:35 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Where the Blocks Live: Tier-Aware KV-Cache Routing for vLLM at Scale for PyTorch Conference 2026 - IBM Research
+PyTorch Conference 2026
+Poster
+20 Oct 2026
+Where the Blocks Live: Tier-Aware KV-Cache Routing for vLLM at Scale
+Abstract
+Prefix-cache reuse is what makes long-context and multi-turn LLM serving economical: keeping KV blocks alive across requests turns prefills into HBM reads. Once GPU pressure forces eviction, the cache moves to CPU or storage — and if the scheduler cannot see which tier holds which block on which engine, offloaded blocks become invisible to routing, requests land on cold engines, and tail TTFT erupts.
+llm-d, a CNCF open-source cloud-native distributed inference framework, closes the loop: emit KVEvents as blocks to move between tiers, and keep a near-real-time map of which engine holds each block on which tier — GPU, CPU, or shared storage. The router's scorer ranks engines by longest prefix match weighted by tier, so a CPU hit beats a cold engine, and a storage backend with GPU-direct DMA lets new engines read cache on first request.
+This session walks through the design end-to-end: the OffloadingConnector, the KVEvents protocol, the tier-weighted scorer, and a benchmark showing low TTFT  after tier-aware routing. We close honestly: CPU offloading is the simpler default; storage offloading is the choice when prefix state needs to be shared across pods or outlive a single pod.
+Related
+Talk
+Contributing to Inference OSS That Won't Stand Still: A BoF on vLLM, llm-d, and the Moving Target
+Maroon Ayoub, Nili Guy
+PyTorch Conference 2026
+Demo paper
+LogAn: An LLM-Based Log Analytics Tool with Causal Inferencing
+Pranjal Gupta, Karan Bhukar, et al.
+ICPE 2025
+Conference paper
+Page Migration for Hardware Memory Disaggregation Across a Network
+Archit Patke, Christian Pinto, et al.
+ICS 2025
+Talk
+Flock: A Framework for Deploying On-Demand Distributed Trust
+Darya Kaviani, Sijun Tan, et al.
+RWC 2025
+View all publications
+Home
+↳
+Publications
+Date
+20 Oct 2026
+Publication
+PyTorch Conference 2026
+Authors
+Mengmei Ye
+Bongwoo Bak
+IBM-affiliated at time of publication
+Topics
+Hybrid Cloud Platform
+AI
+Share

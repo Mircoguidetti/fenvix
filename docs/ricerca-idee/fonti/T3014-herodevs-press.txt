@@ -1,0 +1,422 @@
+URL: https://www.herodevs.com/press-releases/herodevs-announces-125-million-strategic-growth-investment-from-psg
+Scaricata: 2026-12-14 01:35 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+HeroDevs Announces $125 Million Strategic Growth Investment from PSG  | HeroDevs Press Release
+Products
+Start with one framework
+Never-Ending Support
+Secure support for specific end-of-life frameworks, for as long as you depend on it.
+See Supported Frameworks
+Featured
+JavaScript
+Java
+.NET
+Python
+Database
+Other
+Thank you! Your submission has been received!
+Oops! Something went wrong while submitting the form.
+Thank you! Your submission has been received!
+Oops! Something went wrong while submitting the form.
+Featured Frameworks
+Angular
+JavaScript
+Featured
+AngularJS
+JavaScript
+Featured
+Apache ActiveMQ
+Java
+Apache ActiveMQ Artemis
+Java
+Apache Commons
+Java
+Apache CXF
+Java
+Apache Derby
+Java
+Apache Grails
+Java
+Apache HttpComponents
+Java
+Apache Kafka
+Java
+Apache Log4j
+Java
+Apache Shiro
+Java
+Apache Solr & Lucene
+Java
+Apache Struts
+Java
+Featured
+Apache Tapestry
+Java
+Apache Tomcat
+Java
+Axios
+JavaScript
+Bootstrap
+JavaScript
+Featured
+CometD
+Java
+cross-spawn
+JavaScript
+Django
+Python
+Dojo
+JavaScript
+Dom4j
+Java
+Drupal 7
+Other
+Elliptic
+JavaScript
+Ember.js
+JavaScript
+ESLint
+JavaScript
+Express
+JavaScript
+Fastify
+JavaScript
+Google Guava
+Java
+GraphQL Java
+Java
+Grunt
+JavaScript
+H2
+Java
+Hazelcast
+Java
+Hibernate
+Java
+HSQLDB
+Java
+Ingress NGINX
+Other
+IOMAD
+PHP
+Jackson
+Java
+Jetty
+Java
+jQuery
+JavaScript
+JSON-java
+Java
+JsonPath
+Java
+Knockout.js
+JavaScript
+Lodash
+JavaScript
+Logback
+Java
+Loopback
+JavaScript
+MariaDB Connector/J
+Java
+MariaDB Connector/R2DBC
+Java
+Material Components for the Web
+JavaScript
+Micrometer
+Java
+Microsoft JDBC Driver for SQL Server
+Java
+minimatch
+JavaScript
+Moment.js
+JavaScript
+Moodle
+PHP
+MySQL Connector/J
+Java
+NestJS
+JavaScript
+.NET
+.NET
+Featured
+Next.js
+JavaScript
+NGINX
+Other
+Node.js
+JavaScript
+NPM Modernizr
+JavaScript
+NumPy
+Python
+Nuxt
+JavaScript
+Passport
+JavaScript
+PostgreSQL
+Database
+Featured
+PostgreSQL JDBC Driver
+Database
+Project Reactor
+Java
+Protocol Buffers
+Java
+Protractor
+JavaScript
+Quarkus
+Java
+Querydsl
+Java
+RabbitMQ Java Client
+Java
+React
+JavaScript
+RequireJS
+JavaScript
+Rails
+Other
+SnakeYAML
+Java
+Spring
+Java
+Featured
+SQLite JDBC
+Java
+Thymeleaf
+Java
+TinyMCE
+JavaScript
+Underscore
+JavaScript
+Vue 2
+JavaScript
+Featured
+Vuetify
+JavaScript
+Web Essentials
+JavaScript
+Webpack
+JavaScript
+YUI
+JavaScript
+PHP
+Other
+Featured
+No results found
+The product you entered has not been fixed by HeroDevs yet.
+View All Products
+Request Early Support
+First Name
+*
+Last Name
+*
+Email Address
+*
+Company Name
+Tell us about the product
+By submitting the form I acknowledge receipt of our
+Privacy Policy.
+Thank you! Your submission has been received!
+Oops! Something went wrong while submitting the form.
+Cover the whole application
+Evergreen Platform
+Keep your entire application clear of end-of-life risk, every framework it depends on.
+Learn More
+Never miss an end-of-life dependency
+Eliminate vulnerability remediation work
+Receive secure updates automatically
+See your dependency risk at a glance
+Stay audit-ready with built-in evidence
+Solutions
+By Use Case
+There's a CVE and no patch
+CVEs keep creating unplanned work
+The audit flagged EOL software
+Inherited someone else's codebase
+Security review is holding up the deal
+Support without slowing the roadmap
+By Industry
+Healthcare
+Financial Services
+Government
+Technology
+By Role
+IT Security Managers
+Software Development Managers
+Engineering Leaders
+Compliance-Focused Decision-Makers
+Pricing
+Developers
+Integrate Seamlessly
+With Your Current Build Process
+Switching to NES takes minutes
+Policies
+Terms of Service
+Service Level Agreements
+Vulnerability Directory
+NES Documentation
+Explore install and release notes for all NES products
+NES Documentation
+GUIDES
+Download Methods
+Consuming Never-Ending Support Packages
+Nexus Repository Manager Instructions
+Artifactory Repository Manager Instructions
+TOOLS
+HeroDevs CLI
+Spring Boot 4 Migration Calculator
+EU Cyber Resilience Act Readiness Checker
+Vulnerability Directory
+Report Vulnerability
+Open Source Sustainability Fund
+GUIDES
+The .NET Cliff: What Happens When .NET 8 and .NET 9 Stop Getting Patched
+A straight-talk guide to the deadline, the rules that get harder to meet, and the two ways to stay ahead of it.
+Partners
+Partner with HeroDevs
+The HeroDevs APEX Partner Program is your path to the top. APEX rewards every step of the climb with escalating margins and support as your practice grows.
+Become a Partner
+Our Partners
+From global platforms to trusted consultants, our partner network spans resale, integration, and advisory.
+Meet our Partners
+Resources
+Vulnerability Directory
+If you’re currently using these frameworks in your application’s tech stack, your application could be vulnerable.
+View Vulnerabilities
+Spring End-of-Life Resource Hub
+End of life doesn’t have to mean end of support. Find strategies, resources, and solutions for keeping your Spring applications stable, secure, and compliant.
+Learn More
+Resources
+Company
+About Us
+Careers
+Open Source Sustainability Fund
+Customers
+Resources
+Blog
+Compliance Hub
+Shows
+Case Studies
+White Papers
+eBooks
+Webinars
+EOL Dataset
+NES Documentation
+Newsroom
+Contact Us
+View all Press Releases
+Announcements
+July 24, 2025
+HeroDevs Announces $125 Million Strategic Growth Investment from PSG
+The investment, one of the largest in Utah this year, will help further HeroDevs’ commitment to securing legacy software applications, ensuring enterprise technology infrastructure remains compliant and protected
+Give me the TL;DR
+SALT LAKE CITY, July 24, 2025
+--
+HeroDevs
+, a leading provider of security and compliance solutions for deprecated open source software (OSS), today announced it has secured a $125 million strategic growth investment from
+PSG
+, a leading growth equity firm that specializes in partnering with software and technology-enabled services companies to capitalize on transformational growth. Existing investor Album also participated in the growth investment round.
+Rapid AI adoption is accelerating the proliferation of OSS in enterprise security stacks — the average commercial codebase includes 911 open source components – and with this proliferation, 86% of those codebases contained OSS with known vulnerabilities, according to Black Duck. A separate report from Qualys found 48% of vulnerabilities stem from known vulnerabilities in OSS that are no longer supported or maintained.
+This investment will help HeroDevs secure enterprise security stacks against these threats by strengthening its
+Never-Ending Support solutions
+, which help provide seamless and secure replacements for vulnerable unsupported or outdated OSS versions. By enabling enterprises to protect their infrastructure without overhauling entire applications, HeroDevs helps protect against vulnerabilities that often lead to data breaches and cyberattacks, while giving teams the flexibility to plan secure software transitions on their own timeline.
+“In our view, open source software runs the world. Through this investment, we’re doubling down on our mission of ensuring everyone—from developers to startups to enterprises and governments—has the tools and support to stay safe and compliant, even when they find themselves stuck running end-of-life open source software,” said Aaron Frost, Founder and CEO of HeroDevs. “We believe that the lifeline we provide to our customers saves them thousands of hours and hundreds of millions of dollars, not to mention the loss in trust that comes from security breaches. Our team is proud to use this investment to solve two of the biggest challenges we face in the open source software community: funding the next generation of open source development and improving visibility around end-of-life security risks.”
+“The acceleration of the adoption of open source software across enterprises highlights the growing demand for solutions that not only help companies meet strict security and compliance standards but also aim to preserve and strengthen the value of the broader open source ecosystem,” commented Marco Ferrari, Managing Director and Co-Head of North America, and Paul Russ, Principal, at PSG. “We believe the platform Aaron and the HeroDevs team have built empowers enterprises to secure vulnerable areas of software applications’ code without disrupting operations, while also fostering continued innovation across the open source community.”
+HeroDevs will also dedicate $20 million of capital towards its Open Source Sustainability Fund to support open source creators, maintainers, and projects that follow end-of-life best practices. The Open Source Sustainability Fund is officially open and accepting applications. Developers and projects can now apply for the donations, ranging from $2,500 to $250,000. To be accepted, applicants must demonstrate strong community adoption, commit to following security best practices when announcing and conducting end-of-life motions for versions of their software, and agree to the program’s requirements. To apply for funding and learn more about the program, visit
+herodevs.com/sustainability-fund
+.
+The Sustainability Fund builds on HeroDevs’ legacy of providing new funding models for the open source community. The company donates a portion of its revenue to open source creators and projects, including $4 million to date, and $2 million in 2024.
+D.A. Davidson and Ampleo served as financial advisors to HeroDevs, and Foley & Lardner LLP served as legal advisor to HeroDevs. Weil, Gotshal & Manges LLP served as legal advisor to PSG.
+About HeroDevs
+HeroDevs
+is a trusted leader in providing secure, never-ending support for deprecated open-source software. The company's mission is to keep these critical technologies running smoothly, securely, and in compliance long after their official end-of-life. From AngularJS to .NET and Spring, HeroDevs Never-Ending Support (NES) solutions give businesses the freedom to plan migrations on their terms while staying protected against vulnerabilities and compliance risks.
+‍
+Serving industries where security and uptime are non-negotiable, including finance, healthcare, and government, HeroDevs has earned the trust of over 800 companies, including nearly a third of the Fortune 100. With a team of open-source experts, proactive vulnerability remediation, and enterprise-grade support, HeroDevs empowers organizations to keep moving forward without disruption.
+‍
+About PSG
+PSG is a growth equity firm that partners with software and technology-enabled services companies to help them navigate transformational growth, capitalize on strategic opportunities, and build strong teams. Having backed more than 150 companies and facilitated over 520 add-on acquisitions, PSG brings extensive investment experience, deep expertise in software and technology, and a firm commitment to collaborating with management teams. Founded in 2014, PSG operates out of offices in Boston, Kansas City, London, Madrid, Paris, and Tel-Aviv. To learn more about PSG, visit
+www.psgequity.com
+.
+‍
+Media Contacts
+HeroDevs:
+herodevs@methodcommunications.com
+PSG:
+Jackie Ryan
+pro-psg@prosek.com
+Share via:
+facebook
+LinkedIn
+X (twitter)
+Open Source Insights Delivered Monthly
+Subscribe via RSS
+or
+First Name
+*
+Last Name
+*
+Work Email
+*
+By submitting the form I acknowledge receipt of our
+Privacy Policy.
+Thanks for signing up for our Newsletter! We look forward to connecting with you.
+Oops! Something went wrong while submitting the form.
+Press Releases
+December 10, 2026
+Nearly 3 in 4 CVEs in eight widely used open source frameworks also land on unsupported versions, finds first HeroDevs report
+The report's new DRIFT Index™ finds 2026 brought more CVEs, more severe CVEs and less warning before each one went public
+Read more
+December 3, 2026
+HeroDevs Relaunches $20 Million Open Source Sustainability Fund to Help Maintainers Remediate AI-Found Vulnerabilities
+Under a new charter, the Open Source Sustainability Fund (OSSF) puts money and engineers directly behind open source maintainers, working with them under each project's disclosure policy to fix vulnerabilities and return those fixes to the community.
+Read more
+November 20, 2026
+HeroDevs Becomes Gold Sponsor of The PHP Foundation Through Its Open Source Sustainability Fund
+Sponsorship directs funding to the core developers who maintain and advance the PHP language.
+Read more
+Products
+Never-Ending Support
+Secure, drop-in replacements for end-of-life open-source frameworks — patched, compliant and compatible.
+Evergreen
+Automated, repository-level protection that keeps every dependency in your codebase supported.
+Solutions
+There's a CVE and no patch
+The audit flagged EOL software
+Security review is holding up the deal
+CVEs keep creating unplanned work
+Inherited someone else's codebase
+Support without slowing the roadmap
+Resources
+Vulnerability Directory
+Compliance Hub
+EOL Dataset
+Blog
+Newsroom
+OSS Sustainability Fund
+Shows
+Case Studies
+Webinars
+White Papers
+eBooks
+NES Documentation
+What is EOL Security?
+Company
+About Us
+Customers
+We are Hiring!
+HeroDevs Partner Program
+Media Kit
+Contact
+HeroDevs gives engineering companies and security teams the only platform built to manage the risk from using unsupported, end-of-life open source.
+Is your framework covered?
+View supported technologies
+Get a Custom Quote
+©
+2026
+herodevs.com | All Rights Reserved
+Legal
+Privacy Policy
+Cookie Policy
