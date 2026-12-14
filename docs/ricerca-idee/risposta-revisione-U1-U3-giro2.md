@@ -7,6 +7,7 @@ Non ho toccato la scheda U2 né `lab/gto-picco/`. Nessun commit.
 **Calcoli nuovi** (rilanciati con `python3 -I`, secondo modo in awk con aritmetica diversa, uscite uguali):
 `calcoli/U1_gto_fee_giro2.{py,out}` + `.awk`, `_awk.out`; `calcoli/U3_corbado_giro2.{py,out}` + `.awk`, `_awk.out`;
 `calcoli/U1_ram_nvme_rapporto.{py,out}` (aggiunto caso 12×/7×) + `.awk`, `_awk.out` (nuovo).
+Nota: un altro agente ha già messo in commit alcuni di questi file ("Lavori in corso degli agenti"); io non ho fatto commit.
 Rilanciati identici: `U1_gto_fee_sim.py` (out e csv), `U1_gto_fee_formula.py`, `REV_U1_U3_giro2.py` (cambiate solo
 le docstring di formula e sim).
 **Fonti nuove** (`strumenti/prendi.py`, prefisso RI): RI001 Fluvius/Sweco complementarità (2026), RI002 NVDE/EqoLibrium,
@@ -34,7 +35,7 @@ core, RI010 StarWind VMware. Ricerche web: 7.
 | G2-13 | **Respinto** | La classe tariffaria del gruppo è quella del **netvlak più alto delle singole connessioni** (art. 3.7.2a Tarievencode) [R5001 r.478-481, r.1910-1912, r.2111-2114], non la somma dei kW. Allacci MS da 136-2.000 kW → tariffa MS 2,29 + 3,57 [U1022 r.124]. Resta corretto il calcolo della scheda. |
 | G2-14 | **Accettato** | "10-47 volte" (10,8/1,06 = 10,2; 28/0,60 = 46,7, `U1_gto_fee_giro2.out` p.4); "20 aziende (+29 come sensibilità)"; "calcolo dell'idea B, PJM". |
 | G2-15 | **Accettato** | NVMe: secondo modo in un altro programma (`U1_ram_nvme_rapporto.awk`); aggiunto 12×/7× = 1,71; caso 0,86× escluso dalla fonte (U1023 r.216 "hard drives 3.5x" contro indice 148 a r.211). U3: il nuovo calcolo Corbado ha un awk con strada diversa (per login spostato); `U3_sms_passkey_v2.awk` resta la stessa formula, ora dichiarato qui. |
-| G2-16 | **Accettato, da fare da altri** | Non toccato `lab/gto-picco/` (c'è un test in corso). **Da correggere nel README del lab:** r.5-6 "(sotto l'82,6% se c'è il fattore 1,21)" e il punto "In breve" su 1,21 ("8,6% con 1,21", "pagherebbe di più", "non verificato"): il fattore **non è** nel codice finale [R5001 r.592, r.2020-2021, r.5670-5677], quindi quei casi sono storici; scrivere che 0,826 viene da dati giudicati non rappresentativi. `README-coordinamento.md` non esiste. |
+| G2-16 | **Accettato, da fare da altri** | Non toccato `lab/gto-picco/` (c'è un test in corso). **Da correggere nel README del lab:** r.5-6 "(sotto l'82,6% se c'è il fattore 1,21)" e il punto "In breve" su 1,21 ("8,6% con 1,21", "pagherebbe di più", "non verificato"): il fattore **non è** nel codice finale [R5001 r.592, r.2020-2021, r.5670-5677], quindi quei casi sono storici; scrivere che 0,826 viene da dati giudicati non rappresentativi. `README-coordinamento.md`: al momento della revisione non esisteva; ora c'è (scritto da un altro agente), non l'ho letto né toccato. |
 | G2-U3-2 | **Accettato** | U3015 r.489: sovrapprezzi a budget a parte → A = 0,0627 $, A/B 4,9. B (che dipende da noi) non cambia. |
 | G2-U3-3 | **Accettato** | B ora si chiama "stima": prezzo SMS Twilio usato anche per altri fornitori, media dei sovrapprezzi non pesata. |
 | G2-U3-4 | **In parte** | Seconda fonte trovata: The Register conferma 72 core per riga d'ordine dal 10 aprile (mail Arrow) [RI009 r.104-109]; StarWind (vende alternative) dice che VMware è tornata a 16 core nel 2025 [RI010 r.290-291], senza fonte Broadcom. Lo scarto regge in entrambi i casi. |
