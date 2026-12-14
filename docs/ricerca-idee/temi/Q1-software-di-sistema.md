@@ -8,7 +8,7 @@ diversamente); uscite in `calcoli/Q1_calcoli.out` e `calcoli/Q1_calcoli_awk.out`
 ## Pagine
 
 **Lette per intero (28):** Q1001, Q1003, Q1005, Q1006, Q1007, Q1008, Q1009, Q1010, Q1011, Q1012, Q1013, Q1014,
-Q1015, Q1016 (sentenza intera, 1.747 righe), Q1017, Q1018, Q1019, Q1022, Q1023, Q1024, Q1025, Q1026, Q1027, Q1028,
+Q1015, Q1016 (sentenza intera, 1.750 righe), Q1017, Q1018, Q1019, Q1022, Q1023, Q1024, Q1025, Q1026, Q1027, Q1028,
 Q1029, Q1031, Q1037, Q1038.
 Nota onesta: per le pagine dei grandi siti (AWS, Google, Databricks, SAS) le parti di menu ripetute in testa e in coda
 le ho scorse riunendo le righe; il testo dell'articolo l'ho letto tutto. In Q1025 (prezzi Google) e Q1007 (Corios)
@@ -176,8 +176,10 @@ comportamento SAS (valori mancanti, ciclo implicito del DATA step, RETAIN, BY co
 delle PROC) verificato caso per caso. **Rischio legale chiarito dalle fonti:** il linguaggio SAS e le sue funzionalità
 non sono protetti dal diritto d'autore (Corte d'appello federale USA 2023, e prima la Corte di giustizia UE: "neither
 the functionality of a computer program nor the format of data files is copyright protectable") [fonte: Q1016]. Ma
-World Programming ha pagato danni per 79.129.905 $ (dopo la triplicazione) per aver violato la licenza della Learning
-Edition di SAS [fonte: Q1016]: **non si usa mai SAS con licenze che vietano lo studio del prodotto**; il riferimento
+nella causa in North Carolina una giuria ha trovato World Programming responsabile di "fraudulent inducement" e di
+pratiche sleali (UDTPA), con danni per 79.129.905 $ dopo la triplicazione; SAS aveva anche fatto causa per violazione
+della licenza [fonte: Q1016]. Quale licenza SAS fosse in gioco la sentenza letta non lo dice (non l'ho verificato).
+Quindi: **non si usa mai una licenza SAS che vieta lo studio del prodotto**; il riferimento
 viene dalla documentazione pubblica e dal SAS del cliente durante il pilot [deduzione; condizioni di licenza dei
 clienti non verificate].
 
