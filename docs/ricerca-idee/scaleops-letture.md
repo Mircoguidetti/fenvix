@@ -332,3 +332,67 @@ G4018 = G1003; G1054 = G1013; G4028 = G1012; D002 = B024; G1063 = B012; G1046 = 
 - 82 file nel repo che nominano ScaleOps (ramo origin/claude/agenti, cartella fonti) = 68 testi diversi + 14 copie
   identiche (G2039, G3044, G4006, I1018 = G1001; G2035, G4017 = G1004; G1016 = G1011; G1017 = G1015; G4018 = G1003;
   G1054 = G1013; G4028 = G1012; D002 = B024; G1063 = B012; G1046 = B011). Letti tutti e 68.
+
+## Memo del repo su ScaleOps: cosa le fonti correggono
+
+### docs/memos/scaleops-agenti.md e scaleops-cosa-fa-in-piu.md (ramo claude/agenti, 13/12)
+Letti tutti e due. Tre punti superati dalle fonti lette oggi:
+1. "la pagina non nomina gVisor, Kata o microVM" / "MicroVM: non si sa": G1020 dice "Sandboxes Optimization — Yes.
+   Rightsizes Micro VMs & gVisor" (dichiarato da ScaleOps, non provato).
+2. "il totale raccolto non l'ho trovato": G1045 (comunicato ufficiale) dice oltre $210M.
+3. "AI SRE Agent e ScaleOps MCP: nessuna descrizione": G1060 e G1053 li descrivono (strumenti per chi gestisce il
+   cluster: domande in linguaggio naturale, azioni da approvare; non ottimizzano gli agenti).
+Resta vero: nessun cliente nominato per la funzione agenti; swap degli agenti solo su EKS con Karpenter; prezzo della
+funzione agenti non pubblico.
+
+### docs/ricerca-idee/temi/G1-scaleops-a-fondo.md (ramo claude/agenti)
+Letto tutto. Concorda con le mie note. Fatti in più che vengono da fonti senza la parola "ScaleOps" (documentazione
+Kubernetes, Google, Microsoft, AWS: G1037-G1044, G1065), che leggo ora sotto:
+- Perché lo swap degli agenti parte solo su EKS con Karpenter: con Karpenter i nodi con swap si creano con oggetti
+  Kubernetes; su EKS Auto Mode, GKE e AKS no (deduzione del file, basata sulla documentazione).
+- ScaleOps NON usa la percentuale del risparmio: contratto + unità + eccedenze (nessuna delle 48 pagine).
+- Su EKS Auto Mode ScaleOps scrive che AWS fa pagare circa il 12% sul prezzo on-demand di ogni nodo (G1020).
+
+## Fonti tecniche usate per i limiti di ScaleOps (senza la parola "ScaleOps")
+
+- G1039 Kubernetes, gestione dello swap (agg. 27/09/2026): predefinito NoSwap; con LimitedSwap usano lo swap solo i pod
+  Burstable (non Guaranteed, non BestEffort, non ad alta priorità); quota di swap = richiesta di memoria / RAM del nodo
+  × swap per i pod; lo scheduler (1.37) non conta lo swap; consiglia swap cifrato, disco dedicato, taint sui nodi.
+- G1044 Kubernetes, ridimensionamento in place: "Pods utilizing swap memory cannot resize memory requests unless the
+  resizePolicy for memory is RestartContainer".
+- G1041 blog Kubernetes (05/10/2026, autori Google): swap su SSD locali GKE. gVisor Python da 80 a 240 pod (3x);
+  Chrome gVisor da 80 a 160; Chrome Kata da 40 a 50 (limite CPU); runc da 512 a 768; build del kernel con limite da
+  600 a 300 MB senza rallentare, a 200 MB +40% di tempo. Dice che il ritardo al massimo della densità viene dalla CPU,
+  non dallo swap. Numeri di Google, carichi diversi dai nostri. È l'alternativa GRATUITA che ScaleOps attacca.
+- G1037 Google GKE, swap dei nodi: GKE 1.34.1-gke.1341000 o più; solo pod Burstable; per cambiare la memoria serve
+  RestartContainer; swap cifrato di default; su disco di boot massimo 50%; "safety net ... not a replacement".
+- G1040 post di un dipendente AWS: EC2NodeClass Karpenter con file di swap da 10 GB (NVMe o EBS), kubelet
+  failSwapOn=false e LimitedSwap, NodePool con taint swap=true. Prova: pod Guaranteed 512Mi con 1,8 GB -> OOMKilled;
+  Burstable 512Mi/2,5Gi -> completato.
+- G1042 Karpenter: ogni campo della KubeletConfiguration si può impostare (solo con AL2023).
+- G1065 EKS Auto Mode: kubelet solo con un elenco chiuso (maxPods, podPidsLimit, idsPerPod, singleProcessOOMKill,
+  eviction, ...): niente swap; sysctl solo quelli in elenco (vm.swappiness sì); niente SSH.
+- G1038, G1043 Azure AKS: si può creare un file di swap (swapFileSizeMB) e failSwapOn=false; nell'elenco dei parametri
+  kubelet non c'è swapBehavior.
+- G1052 The New Stack: 403, nessun testo. G1064 YouTube intervista re:Invent: 429, nessun testo.
+- Ho letto le parti sullo swap e sul kubelet di queste pagine (sono pagine di documentazione con lunghi menu); i
+  passaggi citati in G1-scaleops-a-fondo.md li ho ritrovati tutti nel testo.
+
+### lab/exp3-contro-scaleops/RISULTATI.md (prova 1)
+- Nostra imitazione di ScaleOps (swap a fermo), non il prodotto. App Vite, attesa 12 s, Docker cgroup v1.
+- RAM liberata: S zram 49-50%, S disco 77-84%, nostro R (spegnere il dev server) 93%; ma R torna pronto in 0,90 s
+  (max 1,29) contro 0,09-0,13 s di S. Verdetto con regole fissate prima: R non vince.
+
+### docs/ricerca-idee/temi/J5-fenvix-contro-scaleops.md
+- Verdetto del file: "regge con condizioni (debole)". Unico numero pubblico su "segnali contro comportamento":
+  articolo Ambar (+5,5%/+3,3% di tempo contro +16%/+13%). Nessuna misura nostra contro un "tipo ScaleOps".
+- Dove ScaleOps non arriva per struttura: piattaforme fuori da Kubernetes (Modal, Daytona), che però costruiscono in
+  casa; AWS Nitro Sandboxes, dove la memoria è fissata all'avvio e nessuno può recuperarla.
+
+## CORREZIONE di una cosa che ho detto io a Mirko (14/12)
+- Avevo detto che il numero "E2B circa $120M di ricavi" non era in nessuna fonte e l'avevo scartato. SBAGLIATO.
+- Fonte nel repo: G2005, Dealroom News, "E2B passes 3B agent sandboxes on $120M revenue run rate": "The company
+  separately disclosed roughly $120 million in annualised recurring revenue in October, up 15x from $8 million a year
+  earlier". Stessa pagina: Modal chiama Sandboxes "$300M run rate product just on its own".
+- Limite: Dealroom è un aggregatore che riporta una dichiarazione dell'azienda; il comunicato originale di E2B non
+  l'ho letto. È comunque una fonte, quindi il numero va rimesso, con questa etichetta.
