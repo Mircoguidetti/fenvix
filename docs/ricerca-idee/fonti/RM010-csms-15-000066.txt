@@ -1,0 +1,31 @@
+URL: https://content.govdelivery.com/accounts/USDHSCBP/bulletins/ecbfbe
+Scaricata: 2026-12-14 02:49 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CSMS# 15-000066 - ABI SOFTWARE VENDORS LIST Update
+CSMS# 15-000066 - ABI SOFTWARE VENDORS LIST Update
+U.S. Customs and Border Protection sent this bulletin at 01/27/2015 06:07 PM EST
+You are subscribed to ACE Reports for U.S. Customs and Border Protection. This information has recently been updated, and is now available.
+CSMS# 15-000066 - ABI SOFTWARE VENDORS LIST Update
+01/27/2015 05:57 PM EST
+ACE Reports
+The updated ABI SOFTWARE VENDORS LIST has been posted to CBP.gov.
+This document provides a list of Software Vendors who are certified to submit transactions to CBP via the Automated Broker Interface (ABI). This document further specifies the CBP systems to which the vendor is certified to file ABI transactions (such as ACE, etc.).
+http://www.cbp.gov/document/guidance/abi-software-vendors-list
+please contact your assigned CBP client representative if you have any questions.
+Update your subscriptions, modify your password or e-mail address, or stop subscriptions at any time on your
+Subscriber Preferences Page
+. You will need to use your e-mail address to log in. If you have questions or problems with the subscription service, please contact
+subscriberhelp.govdelivery.com
+.
+This service is provided to you at no charge by
+U.S. Customs and Border Protection
+.
+Privacy Policy
+| GovDelivery is providing this information on behalf of U.S. Department of Homeland Security, and may not use the information for any other purposes.
+Powered by
+Privacy Policy
+|
+Cookie Statement
+|
+Help

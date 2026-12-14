@@ -1,0 +1,7 @@
+1bis via EHUB 50%, scan->studio 50%: 62 studi e 124 scan per giro; scan 0.62-1.05 M EUR; parte tecnica (studi x 10.000) 0.62 M; sussidio usato 1.6-3.7 M su 9,6
+1bis via EHUB 50%, scan->studio 100%: 62 studi e 62 scan per giro; scan 0.31-0.53 M EUR; parte tecnica (studi x 10.000) 0.62 M; sussidio usato 1.6-3.1 M su 9,6
+1bis via EHUB 100%, scan->studio 50%: 123 studi e 246 scan per giro; scan 1.23-2.09 M EUR; parte tecnica (studi x 10.000) 1.23 M; sussidio usato 3.1-7.3 M su 9,6
+1bis via EHUB 100%, scan->studio 100%: 123 studi e 123 scan per giro; scan 0.61-1.05 M EUR; parte tecnica (studi x 10.000) 1.23 M; sussidio usato 3.1-6.2 M su 9,6
+2bis kW per richiesta in coda (V2008): 650 kW; hub medio 7.9 aziende = 5147 kW
+2bis taglio 10%, solo kWcontract: 1787 EUR/anno per azienda (Bergeijk nel .py: 550)
+2bis taglio 40%, solo kWcontract: 7147 EUR/anno per azienda (Bergeijk nel .py: 2198)

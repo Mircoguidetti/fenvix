@@ -1,12 +1,12 @@
 # V2 giro 2 - secondo modo (awk). Uso: awk -f V2_giro2.awk
 # DIVERSO da V2_giro2.py nel procedimento e in parte nei dati:
-#  (1) mercato scan/studi contato dal NUMERO di hub che devono nascere (obiettivo 500 hub nel 2030, RE001 r.343-348;
+#  (1) mercato scan/studi contato dal NUMERO di hub che devono nascere (obiettivo 500 hub nel 2030, RE001 r.345-349;
 #      8 GTO firmati, V2042 r.79; "de meeste" hub useranno l'EHUB, RE001 r.387-389), non dalla quota del fondo;
 #  (2) valore del GTO per azienda con i kW per azienda presi da una fonte DIVERSA da Bergeijk: la coda nazionale
 #      (9.131 MW su 14.044 richieste di prelievo, V2008 r.56-63), invece dei 2,8 MW / 14 allacci di R5011.
 # Dati in comune col .py: importi del sussidio (RE001), 10.000 EUR di parte tecnica (V4004, unica fonte), tariffa Liander.
 BEGIN {
-  mancano = 500 - 8; giri = 4                  # IPOTESI: 4 aperture annuali fino al 2030 (RE001 r.842-843: "meerdere jaren")
+  mancano = 500 - 8; giri = 4                  # IPOTESI: 4 aperture annuali fino al 2030 (RE001 r.842-843: "over meerdere jaren opengesteld")
   split("0.5 1.0", viaEhub, " "); split("0.5 1.0", conv, " ")   # IPOTESI: quota hub via EHUB; quota scan che diventa studio
   for (i = 1; i <= 2; i++) {
     studi = int(mancano / giri * viaEhub[i] + 0.5)
