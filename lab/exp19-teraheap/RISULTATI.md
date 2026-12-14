@@ -12,6 +12,10 @@
   - il rumore della macchina è grande quanto la soglia: 5 giri di A vanno da 27,2 a 31,2 s (max/min 1,149);
   - G1 a 3,375 GiB fa 1,104 × (3 giri): un soffio sopra la soglia. Se si contasse dentro, il risparmio di TeraHeap
     sarebbe 11% invece di 33%. Fra 3,0 e 3,375 GiB e fra 2,7 e 3,0 GiB non ho provato livelli;
+  - G1 a 3,75 GiB ha **un solo giro** (1,139): il piano chiedeva 3 giri ai livelli intorno al confine. Con il rumore di
+    A un giro solo non basta a dire che 3,75 è fuori; se fosse dentro, il risparmio sarebbe **20%**, proprio sulla soglia;
+  - il piano chiedeva 5 ripetizioni se il rumore di A superava 1,05 (è 1,149): ne ho fatte 5 solo per A, 3 per B e C ai
+    livelli che decidono. Meno di quanto chiedeva il piano;
   - dati piccoli (heap vivo ~1,2 GB), una macchina sola da 4 CPU, disco virtuale e non NVMe;
   - JVM di TeraHeap compilata con gcc 13 (gli autori chiedono ≤ 8.5) e allocatore con `MAX_PARTITIONS = 32` invece
     di 256 (necessario per un H2 da 16 GiB);
@@ -75,7 +79,7 @@ Tabella completa: `risultati/analisi_py.out` (Python) e `risultati/analisi_awk.o
 | 4,5 GiB | heap 2,58 GB: **1,041** (3/3) | H1 2,23 GB: 1,030 (1/1) |
 | 3,75 GiB | heap 1,97 GB: 1,139 (1/1); heap 2,63 GB: non finisce | — |
 | 3,375 GiB | heap 1,67 GB: 1,104 (3/3) | — |
-| **3,0 GiB (metà)** | heap 1,37 GB: **1,128** (3/3); heap 1,82 GB: 2 giri su 3 uccisi | H1 1,19 GB: **1,030** (3/3) |
+| **3,0 GiB (metà)** | heap 1,37 GB: **1,128** (3/3); heap 1,82 GB: 3 giri su 4 uccisi (uno con heap 1,83 GB) | H1 1,19 GB: **1,030** (3/3) |
 | 2,7 GiB | heap 1,13 GB: 1,221 (1/1) | H1 0,75 GB: 1,181 (1/1) |
 | 2,4 GiB | heap 1,18 GB: 1,357 (1/1) | H1 0,77 GB: 1,230 (1/1) |
 
@@ -85,11 +89,24 @@ Tabella completa: `risultati/analisi_py.out` (Python) e `risultati/analisi_awk.o
 - Giri falliti (tutti contati come "non finisce" per quella variante): G1 heap 1,82 GB a 3,0 GiB (3 su 4 uccisi, 7-8
   uccisioni per giro); G1 heap 2,63 GB a 3,75 GiB (1/1). Un giro C a 3,0 GiB della campagna 1 non partiva per un errore
   dello script (`-Xms` più grande di `-Xmx` arrotondato in MB), corretto: escluso come "nonpartito".
+- I calcoli contano "ok" un giro che finisce anche se un executor è stato ucciso e rifatto (il piano li chiamava
+  falliti): succede solo a G1 4,5 GiB con heap 3,44 GB, che resta comunque fuori (1,74 ×). Tutte le varianti entro
+  +10% hanno zero uccisioni.
+- Non ho classificato i giri G1 falliti per pagine sporche alte o basse come chiedeva il piano: non cambia il
+  risultato, perché a ogni tetto dove una variante G1 fallisce un'altra finisce.
 - Con heap troppo grandi rispetto al tetto G1 viene ucciso (G1 4,5 GiB con heap 3,44 GB: un executor ucciso in 2 giri su 3, 1,74 ×).
 
 ## Esito con la regola fissata prima del numero (coordinatore, 14/12, vista da Mirco)
 "Java vive se TeraHeap, con metà della RAM, resta entro il 10% del tempo del Java normale": **sì, 1,03 × (3 giri su
 3)**. Risparmio di RAM rispetto al Java normale entro +10%: **33%** sui livelli provati (G1 4,5 GiB, TeraHeap 3,0 GiB),
-sopra la soglia del 20%. Il punto debole: G1 a 3,375 GiB è a 1,104 ×, al limite; con quel livello il risparmio
-scenderebbe all'11%. Con il rumore di questa macchina (max/min di A 1,149) il numero va confermato su dati più grandi
+sopra la soglia del 20%. Il punto debole: G1 a 3,75 GiB (1 giro, 1,139 ×) e a 3,375 GiB (3 giri, 1,104 ×) è vicino
+al limite; se uno dei due fosse dentro, il risparmio sarebbe 20% o 11%. Con il rumore di questa macchina (max/min di A 1,149) il numero va confermato su dati più grandi
 e su una macchina più stabile prima di usarlo con un cliente.
+
+## Revisione
+Mirco (14/12, 17:17) ha deciso un solo giro di revisore esterno sul risultato finale. Revisore esterno (un'altra
+istanza di Claude, solo file e domanda): ha rieseguito i due calcoli (uscita identica), controllato i 51 giri finiti,
+i flag della JVM nei giri C e il GC usato in ogni giro. Nessun numero contraddice i dati. Rilievi: 0 critici, 0 alti,
+2 medi (G1 a 3,75 GiB con un giro solo; 3 ripetizioni invece di 5), 3 bassi (giri "ok" con uccisioni, giri falliti non
+classificati, conteggio incoerente a 3,0 GiB). **Verdetto: pulito.** I 5 rilievi sono scritti sopra; le correzioni sono
+solo di testo e, per la decisione di Mirco, non ripassano dal revisore.
