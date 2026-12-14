@@ -1,10 +1,9 @@
-# Secondo modo, con numeratore e denominatore da UNA sola fonte con la stessa unita' (domini contati da 6sense), diversa
-# dal numero dichiarato da Databricks usato nel modo 1.
-# Databricks 30.374 domini; Azure Databricks 29.711 (K13, 6sense, si sovrappongono in parte: limite basso solo
-# Databricks, limite alto la somma). Fuori: EMR 9.713-9.813, Dataproc 2.648, Cloudera 8.677 (6sense, Q5-spark-spesa.md r.101-105).
+# Secondo modo, indipendente dal primo: nessun ingresso in comune. Una sola fonte e una sola categoria: la classifica
+# "Big Data Analytics" di 6sense (K13): Databricks 30.374 domini, Azure Databricks 29.711, Apache Hadoop 12.174,
+# Apache Spark SQL 6.155. Si confronta Databricks con chi usa Spark/Hadoop "da solo" nella stessa categoria.
+# Limiti: domini, non RAM; i domini si sovrappongono (limite basso: solo Databricks; limite alto: Databricks + Azure).
 BEGIN {
-  dmin = 30374; dmax = 30374 + 29711
-  fmin = 9713 + 2648 + 8677; fmax = 9813 + 2648 + 8677
-  printf "Quota Databricks (6sense): %.0f%% - %.0f%%\n", 100*dmin/(dmin+fmax), 100*dmax/(dmax+fmin)
-  printf "Domini fuori da Databricks (6sense, con doppioni): %d - %d\n", fmin, fmax
+  d1 = 30374; d2 = 30374 + 29711; fuori = 12174 + 6155
+  printf "Quota Databricks (6sense, stessa categoria): %.0f%% - %.0f%%\n", 100*d1/(d1+fuori), 100*d2/(d2+fuori)
+  printf "Domini Hadoop + Spark SQL fuori da Databricks: %d\n", fuori
 }

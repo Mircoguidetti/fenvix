@@ -13,10 +13,12 @@ Fonti `Q5…` e `W…`: ramo `claude/festive-planck-nqs3n9`, `docs/ricerca-idee/
 - **Verificato:** che prodotti per tenere dati Java fuori dal GC si vendono da anni (Terracotta BigMemory dal 2010,
   Hitachi, Azul per le pause); che Azul non pubblica i ricavi ma è stata valutata in due operazioni (2020 e 2025); che su
   EMR su EC2 la JVM si cambia con `JAVA_HOME`; che su Databricks il cliente può mettere la JDK nella sua immagine
-  (container personalizzati); che Azul vende già "meno memoria" e "−20% di costo cloud" su Java; un ordine di grandezza
+  (container personalizzati) ma non su serverless, sul runtime ML e su Graviton; che su EMR Serverless si può usare una
+  JDK propria in un'immagine personalizzata, con vincoli; che Azul vende già "meno memoria" e "−20% di costo cloud" su Java; un ordine di grandezza
   di quante aziende usano Spark su Databricks e fuori.
 - **NON verificato:** i ricavi veri di Azul; se una JVM modificata funzioni davvero dentro un container di Databricks o
-  un'immagine di EMR Serverless; con quale meccanismo Azul riduce la memoria; perché i
+  un'immagine di EMR Serverless; se Azul riduca la memoria anche con meccanismi non documentati (verificati: codice più
+  veloce [K02 r.56] e heap elastico [memo olix]); la quota di Databricks su serverless, ML o Graviton; perché i
   ricercatori di TeraHeap non hanno fondato un'azienda (nessuna fonte lo dice: leggo solo i fatti intorno); la quota di
   RAM di Spark (non di aziende) fuori da Databricks.
 
@@ -43,10 +45,13 @@ non si contano.
 - **Il rischio vero che il red flag segnala:** Azul è un concorrente **diretto** nella testa del cliente ("ho già una
   JVM che riduce memoria e costi"). Dobbiamo battere Azul sui GB, non solo il GC normale. NON VERIFICATO: quanto riduce
   Azul sui carichi con molti oggetti freddi.
-- **Le piattaforme gestite non chiudono la porta:** su EMR su EC2 la JVM si cambia con `JAVA_HOME` [fonte: K06]; su
-  Databricks il cliente mette la JDK nella sua immagine con i container personalizzati [fonte: K12 r.72, 83]; su EMR
-  Serverless `JAVA_HOME` punta alla JDK già nell'immagine di AWS [fonte: K07] (un'immagine personalizzata: NON
-  VERIFICATO). NON VERIFICATO in pratica che una JVM modificata funzioni lì dentro.
+- **Le piattaforme gestite chiudono la porta solo in parte:** su EMR su EC2 la JVM si cambia con `JAVA_HOME` [fonte: K06]; su
+  Databricks il cliente mette la JDK nella sua immagine con i container personalizzati [fonte: K12 r.72, 83]; ma **non** su
+  Databricks serverless [fonte: K15 r.106-107], sul runtime ML e sulle istanze Graviton [fonte: K12 r.30, 36], e solo su
+  calcolo dedicato con il servizio abilitato dall'amministratore [fonte: K12 r.2-25]; su EMR Serverless AWS permette
+  "le tue versioni di JDK" in un'immagine personalizzata, ma vieta di cambiare `JAVA_HOME` e avverte che toccare i
+  binari dell'immagine può far fallire i job [fonte: K16 r.26, 347-357]. NON VERIFICATO in pratica che una JVM
+  modificata funzioni lì dentro.
 
 **Cosa cambia:** Azul entra come concorrente diretto da battere sui numeri; la prova TeraHeap deve confrontarsi anche
 con Azul Prime (le versioni Stream sono gratuite per la valutazione [fonte: memo `idee-stile-olix.md`, "Fonti"]). La
@@ -70,11 +75,15 @@ nostro metodo (oggetti freddi fuori dalla RAM).
 Nessuna fonte lo dice in modo diretto. I fatti che lo spiegano, verificati:
 1. **Serviva cambiare Spark**, non solo la JVM: TeraHeap chiede suggerimenti dal framework e senza va peggio [fonte:
    W1030, W1-shock-ram.md].
-2. **Solo Parallel GC e JDK 8/17**, mentre i clienti usano G1 (default) [fonte: W1, lettura del repository].
+2. **Solo Parallel GC e JDK 8/17** [fonte: W1, lettura del repository]. Per Spark batch questo **non** blocca (cambiare GC
+   è un flag e a pari DRAM TeraHeap batte G1 del 21-48% [fonte: W1 r.253-255, W4002]); blocca solo i servizi a bassa
+   latenza.
 3. **Codice GPLv2**: la JVM va data con i sorgenti; il codice non si vende da solo [fonte: W1].
-4. **La RAM costava poco fino al 2025**; lo shock è del 2026 [fonte: U1002, U1001, W1019].
-5. **Le piattaforme gestite** rendono più difficile, non impossibile, cambiare la JVM: Databricks la fa mettere
-   nell'immagine del container personalizzato [fonte: K12]; su EMR su EC2 si cambia con `JAVA_HOME` [fonte: K06].
+4. **La RAM costava poco fino all'estate 2025**: la carenza di DDR5 parte da settembre 2025 [fonte: W4008 r.1352] e i
+   rincari forti sono del 2026 [fonte: U1002, U1001, W1019].
+5. **Le piattaforme gestite** rendono più difficile, e a volte impossibile, cambiare la JVM: Databricks la fa mettere nell'immagine del container
+   personalizzato, ma non su serverless, ML e Graviton [fonte: K12, K15]; su EMR su EC2 si cambia con `JAVA_HOME`
+   [fonte: K06].
 6. **Fiducia:** cambiare la JVM in produzione chiede fiducia. Ma Azul dimostra che si fa e si paga [fonte: J01, K02].
 
 NON VERIFICATO: che i ricercatori non stiano già lavorando a un'azienda (il CV pubblico del primo autore si ferma al 2021
@@ -82,18 +91,20 @@ NON VERIFICATO: che i ricercatori non stiano già lavorando a un'azienda (il CV 
 
 ## (c) Che quota di Spark gira dove la JVM non si cambia
 
-- **Databricks:** la JDK sta nell'immagine; con i container personalizzati la mette il cliente [fonte: K12 r.72, 83].
-  Nelle immagini standard si sceglie tra JDK 17 e 21 [fonte: K11 r.54-74]. NON VERIFICATO: che una JVM modificata
-  funzioni lì e che Databricks la supporti.
-- **EMR su EC2:** si cambia con `JAVA_HOME` [fonte: K06]. **EMR Serverless:** `JAVA_HOME` punta alla JDK dell'immagine
-  di AWS [fonte: K07]; con un'immagine personalizzata: NON VERIFICATO. **Dataproc, Kubernetes, server propri:** NON
+- **Databricks:** con i container personalizzati la JDK la mette il cliente [fonte: K12 r.72, 83], ma solo su calcolo
+  dedicato e con il servizio abilitato [fonte: K12 r.2-25]. **Non si cambia** su serverless [fonte: K15 r.106-107], sul
+  runtime ML e su Graviton [fonte: K12 r.30, 36]: lì si sceglie solo tra le JDK di Databricks (17 o 21) [fonte: K11].
+  NON VERIFICATO: che una JVM modificata funzioni nei container e quanta parte di Databricks sia serverless, ML o
+  Graviton.
+- **EMR su EC2:** si cambia con `JAVA_HOME` [fonte: K06]. **EMR Serverless:** JDK propria ammessa in un'immagine
+  personalizzata, senza cambiare `JAVA_HOME` e con il rischio dichiarato se si toccano i binari [fonte: K16]. **Dataproc, Kubernetes, server propri:** NON
   VERIFICATO nei documenti, ma lì il cliente controlla l'immagine.
 - **Quota di Databricks** [calcolo, `J_spark_gestito.py` e `.awk`]: modo 1 (numero dichiarato da Databricks + liste di
-  EMR, Dataproc, Cloudera) 49-62%; modo 2 (solo domini contati da 6sense, numeratore e denominatore della stessa fonte)
-  59-74%. Fuori da Databricks: 12-21 mila organizzazioni. Limiti: aziende, non RAM; doppioni.
-- **Quindi:** dal 50% al 75% delle aziende Spark è su Databricks, dove entrare è **più difficile** (container
-  personalizzati) ma non escluso. La risposta alla domanda "quanta parte di Spark gira dove la JVM non si cambia" è: in
-  senso stretto **nessuna di quelle viste**; in pratica la parte difficile è il 50-75%.
+  EMR, Dataproc, Cloudera) 49-62%; modo 2 (nessun ingresso in comune: solo la classifica "Big Data Analytics" di 6sense, Databricks contro Hadoop e
+  Spark SQL) 62-77%. Fuori da Databricks: 12-21 mila organizzazioni (modo 1) o ~18 mila domini (modo 2). Limiti: aziende, non RAM; doppioni.
+- **Quindi:** la JVM non si cambia su Databricks serverless, ML e Graviton (quota non nota); è difficile sul resto di
+  Databricks (container su calcolo dedicato). Databricks pesa il 49-77% delle aziende Spark contate. Il cliente facile è
+  fuori da Databricks: 12-21 mila organizzazioni su EMR, Dataproc, Cloudera, Kubernetes e server propri.
 - **Un numero affidabile sulla quota di RAM o di spesa non esiste** in pubblico (cercato nel giro Q5: niente) [fonte:
   Q5-spark-spesa.md r.94-95].
 
@@ -104,14 +115,16 @@ NON VERIFICATO: che i ricercatori non stiano già lavorando a un'azienda (il CV 
   concorrente diretto sul **bisogno** (fatto nuovo: K02 r.49, J01 r.68). Aggiungo Terracotta BigMemory (K04, K05).
 - L'handoff Java dice che a Mirko "un campo vuoto insospettisce": è lo stesso istinto di oggi. I dati dicono che il campo
   non è vuoto (si paga per aggirare il GC), è vuoto solo il motivo RAM, e da pochi mesi.
-- Il cliente non si restringe: anche Databricks resta possibile, ma più difficile (fatto nuovo: K12).
+- Il cliente facile si restringe a chi sta fuori da Databricks; dentro Databricks solo i container su calcolo dedicato
+  (fatti nuovi: K12, K15, K16).
 
 ## Fonti lette
 
 Per intero: K01 Wikipedia Azul; K02 profilo Azul (AI & Software Report); K03 Azul, chiusura Thoma Bravo; K04 The Register
 su Software AG e Terracotta; K05 InfoQ su BigMemory; K06 AWS EMR, JVM; K07 EMR Serverless, Java 17; K10 CV del primo
 autore di TeraHeap (PDF); K12 Databricks, container personalizzati (trovata dal revisore); K13, K14 6sense, Databricks e
-Azure Databricks. In parte: K11 note di rilascio Databricks Runtime 18.0 (sezione JDK). Bloccate: forum
+Azure Databricks; K15 Databricks, limiti del serverless; K16 AWS, immagini personalizzate di EMR Serverless (K15 e K16
+trovate dal revisore del giro 2). In parte: K11 note di rilascio Databricks Runtime 18.0 (sezione JDK). Bloccate: forum
 Databricks (pagina vuota), LinkedIn. Dai giri precedenti: J01, J08, J13, J22; Q5-spark-spesa.md; W1-shock-ram.md.
 
 ## Revisione esterna (seconda opinione di gstack office-hours: istanza di Claude, solo file e domanda)
@@ -125,3 +138,13 @@ Databricks (pagina vuota), LinkedIn. Dai giri precedenti: J01, J08, J13, J22; Q5
   Azul diventa un concorrente diretto.
 - MEDIO, secondo modo con lo stesso numeratore: **accettato**; il modo 2 ora usa solo domini contati da 6sense (K13).
 - BASSO, aumenti DRAM scritti come avvenuti: ora scritti come previsioni TrendForce.
+
+**Giro 2 — NON PULITO: 0 critici, 1 alto, 3 medi, 3 bassi.** Calcoli rilanciati: identici.
+- ALTO, "in senso stretto nessuna" smentito dai limiti dei container (ML, Graviton, solo calcolo dedicato) e dal
+  serverless: **accettato** dopo aver scaricato K15 (r.106-107) e riletto K12 (r.30, 36). Sezione (c) riscritta. Il
+  verdetto non cambia.
+- MEDIO, EMR Serverless "NON VERIFICATO" ma verificabile: **accettato**, letto K16 (JDK propria ammessa, con vincoli).
+- MEDIO, (b)2 contro la conclusione di W1: **accettato** (W1 r.253-255); ridimensionato ai servizi a bassa latenza.
+- MEDIO, secondo modo con tre ingressi in comune: **accettato**; il modo 2 ora non ha ingressi in comune (classifica
+  6sense "Big Data Analytics", K13): 62-77%.
+- BASSI (commento del .py, meccanismo di Azul, data dello shock: settembre 2025 [W4008 r.1352]): corretti.
