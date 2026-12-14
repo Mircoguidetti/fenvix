@@ -110,7 +110,7 @@ chi assembla moduli o dispositivi con quei chip, per carichi che tollerano error
     (SpecTek per gli RDIMM vende chip pienamente testati, non i PG [A01 r.253-256]).
 - **Prova più piccola:** comprare 4-8 moduli DDR4 usati segnalati come difettosi, mapparli con MemTest86 su un PC con
   DDR4, ripetere la mappa ogni giorno per 2-4 settimane e contare quante celle nuove compaiono. Numero vero: quota di
-  errori fuori dalla mappa nel tempo. Costo: non lo so (eBay ha bloccato le pagine, 403); i moduli usati funzionanti da
+  errori fuori dalla mappa nel tempo. Costo: non lo so (eBay ha bloccato le pagine, 403); i moduli da
   32 GB usati (la fonte non dice se funzionanti) stanno a 122,90-375 $ [`cxl-ddr4-14-12/ebay_ddr4_rdimm.txt`], quelli difettosi dovrebbero costare meno [stima].
   In più serve un PC con DDR4 e 2-4 settimane. Serve il sì.
 
@@ -238,3 +238,5 @@ passo preciso.
   (medio) il 69% di Azure era il caso senza CPU condivisa: con la CPU condivisa il limite è la memoria nel 49% [M1042
   r.598-600], quindi il rischio CPU per (b) è minore; (basso) moduli da 32 GB usati 122,90-375 $, non 140-375 $;
   (basso) 172-3.773 € è la nostra quota, non il valore netto.
+- **Revisore esterno, giro 4 (revisore nuovo):** CLEAN; 0 critici, 0 alti, 0 medi, 1 basso (la parola "funzionanti"
+  rimasta nella frase sui moduli da 32 GB): corretto.
