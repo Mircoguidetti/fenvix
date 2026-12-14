@@ -1,0 +1,11 @@
+# fonte: AWS Price List Bulk API, AmazonEC2, versione 20261211174825 pubblicata 2026-12-11T17:48:25Z
+US East (N. Virginia) | g5.xlarge | 1.0060000000 | 4 | 16 GiB | 79BRGEEZC6TARVWJ
+US East (N. Virginia) | f2.48xlarge | 15.8400000000 | 192 | 2048 GiB | 97D3UZQ6SD63QY3P
+US East (N. Virginia) | m7i.8xlarge | 1.6128000000 | 32 | 128 GiB | DFY9W427PBEXH8VY
+US East (N. Virginia) | g6e.xlarge | 1.8610000000 | 4 | 32 GiB | HEU7PA78QPB8SDYY
+US East (N. Virginia) | m7i.4xlarge | 0.8064000000 | 16 | 64 GiB | NQPHP68K4VGS8SQ7
+US East (N. Virginia) | r7i.4xlarge | 1.0584000000 | 16 | 128 GiB | QN6NV26MDYTYVNSE
+US East (N. Virginia) | f2.12xlarge | 3.9600000000 | 48 | 512 GiB | RQG2QA9MRR5A3CTM
+US East (N. Virginia) | g6.xlarge | 0.8048000000 | 4 | 16 GiB | TPKUC6XYSUQ3VFK2
+US East (N. Virginia) | r7i.8xlarge | 2.1168000000 | 32 | 256 GiB | XAY5RXUNCVEGFN3E
+US East (N. Virginia) | f2.6xlarge | 1.9800000000 | 24 | 256 GiB | ZJC54BAH695JYVJN

@@ -13,11 +13,12 @@
   scambio passa dalla memoria della CPU; la licenza Vivado dell'AMI è gratuita per lo sviluppo F1/F2 su EC2 (risposta
   AWS su re:Post; la VU47P non è nominata); nel listino EC2 non c'è nessuna voce di prezzo per creare un'AFI; AWS
   Budgets aggiorna i dati di spesa almeno una volta al giorno (guida AWS).
-- **NON verificato:** latenza di uno scambio FPGA -> memoria della CPU -> FPGA su F2 (da misurare all'inizio della
-  fase 3, passo 3a); prezzi degli emulatori e quanto pagherebbe un cliente (non pubblici); le durate delle fasi e le
-  ore di macchina (stime mie: per questo la spesa ha un **tetto** per fase, sezione 6); il clock e le risorse che la
-  shell AWS lascia al nostro circuito; quanto dura una sintesi del nostro circuito (AWS: gli esempi del kit 30-90
-  minuti).
+- **Cercato, senza un numero pubblico, e come lo misuriamo:** latenza di uno scambio FPGA -> memoria della CPU -> FPGA
+  su F2 (cercato su documentazione AWS, GitHub aws-fpga, re:Post, articoli: c'è solo 0,5-1,2 µs per una lettura DMA
+  su server Xeon; si misura nel passo 3a); quanto dura una sintesi del nostro circuito (AWS dichiara 30-90 minuti per
+  gli esempi del kit; si misura con la prima sintesi del passo 3a); prezzi degli emulatori e quanto pagherebbe un
+  cliente (non pubblici: si saprà parlando con i clienti, fase 6). Le durate delle fasi e le ore di macchina sono
+  stime: per questo la spesa ha un **tetto** per fase (sezione 6).
 
 ## 0. Regola di Mirko sulle spese (14/12/2026, sopra a tutto il resto)
 
@@ -44,7 +45,7 @@ d'accordo **a metà**, e il piano usa due misure:
    CPU (il cliente paga un po' di più perché i risultati arrivano prima); il pareggio del memo (1 volta) è il caso
    migliore, non la soglia.
 Il prezzo contro un emulatore commerciale è il tetto di prezzo che il cliente accetta, ma i prezzi degli emulatori
-non sono pubblici: **NON VERIFICATO**, si usa solo come argomento di vendita, non come soglia.
+non sono pubblici (cercati: nessun listino pubblico dei tre grandi), si usa solo come argomento di vendita, non come soglia.
 
 Obiettivo del prodotto da mostrare: sul SoC grande di riferimento, **almeno 3× il miglior Verilator multithread** nel
 test lungo (Parendi su IPU fa 4,13× il miglior multithread su lr10: 38,24 contro 9,27 kHz) e costo per test non oltre
@@ -89,32 +90,76 @@ processori, in C++), che dà i primi numeri gratis e controlla che il risultato 
 | Fase | Cosa | Traguardo misurabile | Soglia di stop | Durata stimata | Costo |
 |---|---|---|---|---|---|
 | 0 | Piano e passaggio (questo file) | piano approvato | - | 1 giorno | 0 |
-| 1 | Banco di prova **a 0 €, su questa macchina** (4 core, 15 GB): chip RISC-V piccoli e medi (PicoRV32, Rocket piccolo, il SoC Rocket più grande che ci sta), simulati con Verilator; Parendi capace di dividerli (base A; l'SDK Poplar 3.3 vuole Ubuntu 20.04: serve un container, ma Docker qui è installato e spento, e avviarlo chiede il sì di Mirko), altrimenti circt-verilog (base B). Strumenti compilati da sorgente in una cartella del progetto, senza pacchetti di sistema; se serve un pacchetto di sistema, si chiede il sì. Il SoC grande (fino a 55 GiB per Parendi e 1.043 GiB per Verilator, Parendi tab. 2) non è in fase 1 | i design piccoli e medi divisi in pezzi da almeno una base, con lo stesso risultato di Verilator | se nessuna base legge nemmeno i SoC medi: decisione di Mirko | 2 settimane | 0 € |
-| 2 | Compilatore + modello software del motore, **a 0 €** su questa macchina | stesso risultato di Verilator ciclo per ciclo; **primo numero** sui SoC piccoli e medi: cicli-motore per ciclo RTL e velocità stimata a 250-475 MHz; per il SoC grande si usano i numeri di Verilator già pubblicati da Parendi | se la stima su 8 FPGA sta sotto 3× il miglior Verilator multithread: stop e decisione di Mirko | 4-6 settimane | 0 €. Un SoC grande (fino a 1.043 GiB per Verilator) solo se la stima sui medi non basta: allora si chiede, con il motivo |
-| 3a | **Primo passo della fase 3, prima di tutto il resto:** misura dello scambio tra FPGA passando dalla memoria della CPU, su f2.48xlarge, con un esempio del kit AWS (niente nostro core) | latenza di uno scambio tra due FPGA dello stesso socket e di socket diversi, misurata | scambio più lento di 14,68 µs: con l'efficienza media il 3× su lr10 è impossibile su 8 FPGA (`lab/rtl-fpga/script/budget_comunicazione.py`): stop prima di spendere il resto, decisione di Mirko | 1 settimana (dentro la fase 3) | tetto 70 $ circa (4 h di f2.48xlarge + 2 sintesi di esempi) |
-| 3 | Core del motore in RTL, sintesi per VU47P, prova su 1 FPGA | motore su f2.6xlarge, PicoRV32 e Rocket piccolo con lo stesso risultato di Verilator, frequenza misurata | core × MHz per FPGA sotto il valore che serve per il 3×, ricavato dall'efficienza misurata in fase 2: core × MHz ≥ 3 × (miglior Verilator MT in kHz) × (istruzioni per ciclo RTL in milioni) / 8. Esempio lr10 con l'efficienza media: ≥ 112.000 (per esempio 300 core a 375 MHz). Sotto: rivedere il core prima di spendere per la fase 4 | 5-7 settimane | base 303,59 $, **tetto 546,79 $** (3a compreso) |
-| 4 | 8 FPGA e SoC grande | SoC grande su f2.48xlarge, misura della comunicazione tra FPGA, **numero vero** contro Verilator | sotto 3× il miglior Verilator multithread: stop e decisione di Mirko | 4-6 settimane | base 610,47 $, **tetto 982,85 $** |
-| 5 | Test veri: supporto ai testbench (driver in Verilog, $display, $finish, memorie da file, un primo sottoinsieme di DPI) | riscv-tests e un benchmark che girano sul SoC grande da riga di comando | non girano entro il tetto di ore o entro 6 settimane: stop e decisione di Mirko (sezione 4b) | 3-4 settimane | base 159,88 $, **tetto 247,76 $** |
-| 6 | Prodotto da mostrare: servizio con riga di comando, azione CI, pagina con i numeri | un estraneo carica un design pubblico e ottiene il risultato e il tempo | non ci riesce entro il tetto o entro 5 settimane: stop e decisione di Mirko (sezione 4b) | 3 settimane | base 178,73 $, **tetto 258,09 $** (dominio compreso) |
+| 1 | Banco di prova **a 0 €, su questa macchina** (4 core, 15 GB): chip RISC-V piccoli e medi (PicoRV32, Rocket piccolo, il SoC Rocket più grande che ci sta), simulati con Verilator; Parendi capace di dividerli (base A; l'SDK Poplar 3.3 vuole Ubuntu 20.04: serve un container, ma Docker qui è installato e spento, e avviarlo chiede il sì di Mirko), altrimenti circt-verilog (base B). Strumenti compilati da sorgente in una cartella del progetto, senza pacchetti di sistema; se serve un pacchetto di sistema, si chiede il sì. Il SoC grande (fino a 55 GiB per Parendi e 1.043 GiB per Verilator, Parendi tab. 2) non è in fase 1 | i design piccoli e medi divisi in pezzi da almeno una base, con lo stesso risultato di Verilator | se nessuna base legge nemmeno i SoC medi: piano B (sezione 4b) | 2 settimane | 0 € |
+| 2 | Compilatore + modello software del motore, **a 0 €** su questa macchina | stesso risultato di Verilator ciclo per ciclo; **primo numero** sui SoC piccoli e medi: cicli-motore per ciclo RTL e velocità stimata a 250-475 MHz; per il SoC grande si usano i numeri di Verilator già pubblicati da Parendi | se la stima su 8 FPGA sta sotto 3× il miglior Verilator multithread: piano B (sezione 4b) | 4-6 settimane | 0 €. Un SoC grande (fino a 1.043 GiB per Verilator) solo se la stima sui medi non basta: allora si chiede, con il motivo |
+| 3a | **Primo passo della fase 3, prima di tutto il resto:** misura dello scambio tra FPGA passando dalla memoria della CPU, su f2.48xlarge, con un esempio del kit AWS (niente nostro core) | latenza di uno scambio tra due FPGA dello stesso socket e di socket diversi, misurata | scambio più lento di 14,68 µs: con l'efficienza media il 3× su lr10 è impossibile su 8 FPGA (`lab/rtl-fpga/script/budget_comunicazione.py`): piano B (sezione 4b) prima di spendere il resto | 1 settimana (dentro la fase 3) | tetto 66,01 $ (4 h di f2.48xlarge = 63,36 $, 2 sintesi di esempi da 1,5 h = 2,42 $, disco 0,23 $), dentro il tetto della fase 3 |
+| 3 | Core del motore in RTL, sintesi per VU47P, prova su 1 FPGA | motore su f2.6xlarge, PicoRV32 e Rocket piccolo con lo stesso risultato di Verilator, frequenza misurata | core × MHz per FPGA sotto il valore che serve per il 3×, ricavato dall'efficienza misurata in fase 2: core × MHz ≥ 3 × (miglior Verilator MT in kHz) × (istruzioni per ciclo RTL in milioni) / 8. Esempio lr10 con l'efficienza media: ≥ 112.000 (per esempio 300 core a 375 MHz). Sotto: piano B (sezione 4b) prima di spendere per la fase 4 | 5-7 settimane | base 303,59 $, **tetto 546,79 $** (3a compreso) |
+| 4 | 8 FPGA e SoC grande | SoC grande su f2.48xlarge, misura della comunicazione tra FPGA, **numero vero** contro Verilator | sotto 3× il miglior Verilator multithread: piano B (sezione 4b) | 4-6 settimane | base 610,47 $, **tetto 982,85 $** |
+| 5 | Test veri: supporto ai testbench (driver in Verilog, $display, $finish, memorie da file, un primo sottoinsieme di DPI) | riscv-tests e un benchmark che girano sul SoC grande da riga di comando | non girano entro il tetto di ore o entro 6 settimane: piano B (sezione 4b) | 3-4 settimane | base 159,88 $, **tetto 247,76 $** |
+| 6 | Prodotto da mostrare: servizio con riga di comando, azione CI, pagina con i numeri | un estraneo carica un design pubblico e ottiene il risultato e il tempo | non ci riesce entro il tetto o entro 5 settimane: piano B (sezione 4b) | 3 settimane | base 178,73 $, **tetto 258,09 $** (dominio compreso) |
 
 **Totale: circa 5-6 mesi** dal sì sul piano al prodotto da mostrare ai clienti (fasi 1-6: 21-28 settimane).
 **Primo numero (fase 2): circa 6-8 settimane, a 0 €.**
 **Spesa AWS: base 1.260,72 $, TETTO 2.043,54 $** (fasi 3-6, disco e S3 compresi). Il tetto è il massimo: ogni fase si
 ferma quando arriva al suo tetto (sezione 6). Prima si cercano i crediti gratuiti (sezione 0).
 
-## 4b. Se una fase non passa: motivo, stop, spesa persa, alternative
+## 4b. Se una fase non passa: il piano B
 
-In ogni caso: ci si ferma, non si spende altro, Mirko decide. La spesa persa è il massimo (tetti cumulati).
+Un test che non passa non ferma il prodotto: si passa al piano B della fase, che aggira il problema. Ogni piano B ha
+una fonte, un costo in tempo e in soldi, e chiede il sì di Mirko se spende. "Fermarsi" è solo l'ultima voce, dopo i
+piani B. Spesa massima fino a quel punto = tetti cumulati (sezione 6).
 
-| Fase | Perché può non passare | Spesa persa al massimo | Alternative da proporre a Mirko |
-|---|---|---|---|
-| 1 | Parendi non si compila senza l'SDK Graphcore e circt-verilog non legge il Verilog generato da Chisel | 0 $ | (a) prendere il chip da Chisel direttamente come IR di CIRCT con `firtool`, senza passare dal Verilog (Rocket è scritto in Chisel); (b) dividere una netlist fatta con Yosys; (c) fermarsi |
-| 2 | Il modello dice che con 8 FPGA non si arriva al 3× (compilatore poco efficiente, troppe istruzioni per ciclo) | 0 $ | (a) puntare ai SoC medi su 1 FPGA e alla regressione (costo per test); (b) motore su GPU partendo da GEM (ripiego scritto nella revisione CEO); (c) fermarsi |
-| 3a | Lo scambio tra FPGA via memoria della CPU è più lento di 14,68 µs | 70 $ circa | (a) motore su 1 FPGA per SoC medi; (b) meno scambi per ciclo (compilatore che raggruppa); (c) fermarsi prima della fase 4 |
-| 3 | Il core è troppo lento o troppo grande: core × MHz sotto 112.000 (lr10, efficienza media) | 546,79 $ | (a) rifare il core più piccolo per metterne di più; (b) puntare ai SoC medi; (c) fermarsi |
-| 4 | Il numero vero sta sotto 3× il miglior Verilator multithread | 1.529,64 $ | (a) vendere per SoC medi e regressione con quello che c'è; (b) GPU; (c) fermarsi |
-| 5 | I testbench usano costrutti (DPI, C++) che il motore non sa eseguire | 1.777,39 $ | (a) prodotto limitato ai test sintetizzabili, come Parendi; (b) far girare il testbench sulla CPU e il chip sulle FPGA |
-| 6 | Il servizio non regge un design sconosciuto | 2.043,54 $ | (a) demo solo con design preparati, presentata da Mirko; (b) una settimana in più, con il sì di Mirko |
+**Fase 1, nessuna base legge i chip** (spesa fino a lì: 0 $)
+- B1: prendere il chip da Chisel direttamente come IR di CIRCT con `firtool`, senza passare dal Verilog. Rocket e BOOM
+  sono scritti in Chisel; Arcilator (CIRCT) li simula già così, almeno 2× più veloce di Verilator (DICHIARATO, talk
+  Arcilator, LLVM Dev Meeting 2023, Rocket 1-2 core e BOOM). Costo: +1-2 settimane, 0 $.
+- B2: dividere la netlist che produce Yosys (aperto, gratis). Costo: +2 settimane, 0 $.
+- Ultima voce: decisione di Mirko.
+
+**Fase 2, il modello dice meno di 3× su 8 FPGA** (spesa: 0 $)
+- B1: dividere il chip in modo che ci sia **un solo scambio per ciclo**, copiando un po' di logica nei pezzi che ne
+  hanno bisogno (metodo RepCut, Wang e Beamer, ASPLOS 2023: copia solo il 3,81% della logica su un SoC grande a 24
+  pezzi, meno del 25% su tutti i design provati, DICHIARATO). Costo: +2-3 settimane nel compilatore, 0 $.
+- B2: obiettivo sui SoC medi su 1 FPGA e sul costo per test nella regressione (il caso che il modello già regge).
+  Costo: 0 settimane in più, si cambia l'obiettivo di vendita (decisione di Mirko).
+- B3: motore su GPU partendo da GEM (NVIDIA, codice pubblico): fino a 64× sul miglior simulatore CPU (DICHIARATO,
+  pagina NVIDIA Research). Una prova costa una macchina g6.xlarge a 0,8048 $/h (listino ufficiale AWS): circa
+  20 h = 16,10 $, con il sì di Mirko.
+- Ultima voce: decisione di Mirko.
+
+**Passo 3a, lo scambio tra FPGA via memoria della CPU è più lento di 14,68 µs** (spesa: al massimo 66,01 $)
+- B1: meno scambi per ciclo con il metodo RepCut (sopra), e scambi raggruppati in un solo trasferimento DMA per
+  ciclo. Costo: +2 settimane nel compilatore, 0 $.
+- B2: meno FPGA. f2.12xlarge ha 2 FPGA a 3,96 $/h (listino ufficiale): meno scambi tra socket, ma tetto di calcolo
+  più basso; vale per i SoC che stanno in 2 FPGA. Costo: si rifà la stima della fase 2 a 0 $.
+- B3: un'altra piattaforma con FPGA collegate in rete. L'Open Cloud Testbed (NSF) ha FPGA collegate direttamente a uno
+  switch con due link da 100 Gbit/s, aperte ai ricercatori (pagina NSF PAR); per un uso commerciale va chiesto.
+  Costo: il porting del core, 3-4 settimane.
+- Ultima voce: motore su 1 FPGA per SoC medi (fase 2 B2) o decisione di Mirko.
+
+**Fase 3, il core è troppo lento o troppo grande** (spesa fino a lì al massimo: 546,79 $)
+- B1: frequenza più bassa e più core. La shell AWS dà 250 MHz; il core Manticore usa 545 LUT (DICHIARATO, app. A.7):
+  la soglia core × MHz ≥ 112.000 si raggiunge con 448 core a 250 MHz. Costo: +1-2 settimane, dentro il tetto.
+- B2: tenere una parte delle istruzioni nella HBM (460 GB/s per FPGA, AMD) invece che nella memoria interna.
+  Costo: +2 settimane, dentro il tetto.
+- Ultima voce: decisione di Mirko prima di spendere per la fase 4.
+
+**Fase 4, il numero vero sta sotto 3×** (spesa al massimo: 1.529,64 $)
+- B1: se il numero è vicino (per esempio 2-3×), è già un risultato buono: si vende come 2× nel test lungo, e si
+  lavora sul compilatore (RepCut, raggruppare gli scambi) per arrivare a 3×, senza nuove spese di hardware.
+- B2: vendere per SoC medi su 1 FPGA e regressione (costo per test).
+- B3: GPU (fase 2 B3).
+- Ultima voce: decisione di Mirko.
+
+**Fase 5, i testbench usano DPI o C++ che il motore non esegue** (spesa al massimo: 1.777,39 $)
+- B1: far girare la parte C++/DPI sulla CPU della macchina e il chip sulle FPGA, scambiando dati a ogni ciclo con
+  DMA, come i "bridge" di FireSim (documentazione FireSim: modello sulla CPU collegato alla FPGA con MMIO e DMA).
+  Costo: +2-3 settimane, dentro il tetto della fase.
+- B2: prima versione del prodotto solo per test sintetizzabili, come Parendi.
+
+**Fase 6, il servizio non regge un design sconosciuto** (spesa al massimo: 2.043,54 $)
+- B1: demo con design pubblici preparati prima (PicoRV32, Rocket, BOOM), presentata da Mirko.
+- B2: 1-2 settimane in più per i casi che falliscono, con il sì di Mirko.
 
 ## 5. Perché queste durate (responsabilità della stima)
 

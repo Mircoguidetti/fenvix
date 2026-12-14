@@ -2,7 +2,7 @@
 Conta: prezzo orario Linux, tenancy Shared, senza software preinstallato, capacita' "Used", per le
 istanze del piano FPGA. Uso: curl -s <url index.csv> | python3 -I prezzi_aws_ufficiali.py"""
 import csv, sys
-VOLUTE = {"f2.6xlarge", "f2.12xlarge", "f2.48xlarge", "m7i.4xlarge", "r7i.8xlarge", "m7i.8xlarge", "r7i.4xlarge"}
+VOLUTE = {"g6.xlarge", "g5.xlarge", "g6e.xlarge", "f2.6xlarge", "f2.12xlarge", "f2.48xlarge", "m7i.4xlarge", "r7i.8xlarge", "m7i.8xlarge", "r7i.4xlarge"}
 r = csv.reader(sys.stdin)
 meta = {}
 for row in r:

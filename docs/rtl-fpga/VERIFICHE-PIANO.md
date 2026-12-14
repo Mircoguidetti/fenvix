@@ -4,8 +4,8 @@
 
 - **Verificato:** prezzi on-demand dal listino ufficiale AWS (Price List Bulk API); risposte AWS sul
   collegamento tra FPGA di F2; cosa possono fare le azioni dei budget AWS.
-- **NON verificato (ancora):** latenza e banda di uno scambio FPGA -> memoria della CPU -> FPGA su F2;
-  ritardo con cui AWS Budgets vede la spesa. Ancora non rivisto da gstack né dal revisore esterno.
+- **Cercato, senza numero pubblico su F2, e come si misura:** latenza di uno scambio FPGA -> memoria della CPU -> FPGA
+  su F2 (sezione 4): si misura nel passo 3a del piano.
 
 ## 1. Prezzi ufficiali AWS
 
@@ -42,3 +42,29 @@ piano. Quanto costa in tempo per ciclo RTL va misurato o ricavato da fonti (pros
 Fonte: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html
 Un'azione del budget può applicare una policy IAM o SCP, oppure agire su istanze EC2 o RDS indicate, in automatico o
 dopo approvazione. La pagina non dice ogni quanto il budget viene ricalcolato: da verificare.
+
+AWS Budgets: "AWS billing data, which Budgets uses to monitor resources, is updated at least once per day"
+(https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html). Per questo il piano usa
+anche lo spegnimento automatico dall'interno della macchina, con "InstanceInitiatedShutdownBehavior = terminate"
+(https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_ChangingInstanceInitiatedShutdownBehavior.html).
+
+## 4. Latenza di uno scambio passando dalla memoria della CPU
+
+Cercato: documentazione F2, GitHub aws-fpga, re:Post, articoli. Nessuna misura pubblica su F2. Numero più vicino:
+lettura DMA da 64 byte dalla memoria della CPU, mediana 547 ns (Xeon E5) e 1.213 ns (Xeon E3), Neugebauer et al.,
+"Understanding PCIe performance for end host networking", SIGCOMM 2018
+(https://www.cl.cam.ac.uk/teaching/1011/R02/papers/p327-neugebauer.pdf). Tempo disponibile per ciclo RTL:
+14,68 µs (lr10, efficienza media), `lab/rtl-fpga/script/budget_comunicazione.py`, rifatto in awk.
+
+## 5. Altre verifiche
+
+- Licenza Vivado: AWS su re:Post dice che l'AMI per sviluppatori FPGA ha "a free license specifically for use on EC2
+  instances" per lo sviluppo F1/F2 (https://repost.aws/questions/QUmRryRnaFTr2t7j-BTmsbpQ/vivado-license-issue-on-fpga-developer-ami).
+  L'AMI su Marketplace: "This product is available free of charge" (Vivado/Vitis 2024.1).
+- Creazione delle AFI: nel listino EC2 ufficiale di us-east-1 nessuna riga contiene "FpgaImage", "fpga image" o "AFI"
+  (ricerca nel CSV del 14/12/2026): nessun prezzo a parte. Durata: "can take hours depending on the size of the design"
+  (guida AFI di AWS F2).
+- Durata delle sintesi: "The examples in the development kit take between 30 to 90 minutes to build" (README HDK F2).
+- Disco e S3 (listino ufficiale): EBS gp3 0,08 $/GB-mese; S3 Standard 0,023 $/GB-mese
+  (`lab/rtl-fpga/dati/prezzi_aws_storage_14-12.txt`).
+- GPU per il piano B (listino ufficiale, us-east-1): g6.xlarge 0,8048 $/h, g5.xlarge 1,006 $/h, g6e.xlarge 1,861 $/h.
