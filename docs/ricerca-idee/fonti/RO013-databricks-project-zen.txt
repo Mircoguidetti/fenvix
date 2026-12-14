@@ -1,0 +1,477 @@
+URL: https://www.databricks.com/blog/2020/09/04/an-update-on-project-zen-improving-apache-spark-for-python-users.html
+Scaricata: 2026-12-14 07:13 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Improving Apache Spark for Python Users | Databricks Blog
+Skip to main content
+Login
+Why Databricks
+Discover
+For App Developers
+For Executives
+For Startups
+Lakehouse Architecture
+Databricks AI Research
+Customers
+Customer Stories
+Partners
+Partner Overview
+Explore the Databricks partner ecosystem
+Partner Spotlight
+Featured partner announcements
+Partner Program
+Explore benefits, tiers and how to become a partner
+Cloud Providers
+Databricks on AWS, Azure and GCP
+Find a Partner
+Discover Databricks partners for your needs
+Partner Solutions
+Find custom industry and migration solutions
+Product
+Databricks Data + AI Platform
+Platform Overview
+A unified platform for data, analytics and AI
+Data Engineering
+ETL and orchestration for batch and streaming data
+AI Assistant
+Agentic coworker for business users
+Data Warehousing
+Serverless data warehouse for SQL analytics
+Application Development
+Quickly build secure data and AI apps
+Database
+Postgres for data apps and AI agents
+Artificial Intelligence
+Build and deploy ML and GenAI applications
+Governance
+Unified governance for all data, analytics and AI assets
+Business Intelligence
+Intelligent analytics for real-world data
+Security
+Open agentic SIEM built for the AI era
+Customer Data Platform
+Agentic CDP embedded in Databricks
+Sharing
+Open data sharing for data, analytics and AI
+Integrations and Data
+Marketplace
+Open marketplace for data, analytics and AI
+IDE Integrations
+Build on the Lakehouse in your favorite IDE
+Partner Connect
+Discover and integrate with the Databricks ecosystem
+Pricing
+Databricks Pricing
+Explore product pricing, DBUs and more
+Cost Calculator
+Estimate your compute costs on any cloud
+Open Source
+Open Source Technologies
+Learn more about the innovations behind the platform
+Solutions
+Databricks for Industries
+Telecommunications
+Media and Entertainment
+Financial Services
+Public Sector
+Healthcare & Life Sciences
+Retail
+Manufacturing
+See All Industries
+Cross Industry Solutions
+AI Agents
+AI Governance
+Cybersecurity
+Marketing
+Migration & Deployment
+Data Migration
+Forward Deployed Engineering
+Solution Accelerators
+Explore Accelerators
+Move faster toward outcomes that matter
+Resources
+Learning
+Training
+Discover curriculum tailored to your needs
+Databricks Academy
+Sign in to the Databricks learning platform
+Certification
+Gain recognition and differentiation
+Free Edition
+Learn professional Data and AI tools for free
+University Alliance
+Want to teach Databricks? See how.
+Events
+Data + AI Summit
+Data + AI World Tour
+AI Days
+Event Calendar
+Blog and Podcasts
+Databricks Blog
+Explore news, product announcements, and more
+AI Blog
+Explore our AI research and engineering work
+Data Brew Podcast
+Let’s talk data!
+Get Help
+Customer Support
+Documentation
+Community
+Dive Deep
+Resource Center
+Demo Center
+Architecture Center
+About
+Company
+Who We Are
+Our Team
+Databricks Ventures
+Contact Us
+Careers
+Working at Databricks
+Open Jobs
+Press
+Awards and Recognition
+Newsroom
+Security and Trust
+Security and Trust
+Ready to get started?
+Get a Demo
+Login
+Contact Us
+Try Databricks
+All blogs
+/
+Engineering
+Table of contents
+Redesigning PySpark documentation
+PySpark type hints
+Visualization
+Standardized warnings and exceptions
+JDK, Hive and Hadoop distribution option for PyPI users
+What’s next?
+Table of contents
+Table of contents
+Redesigning PySpark documentation
+PySpark type hints
+Visualization
+Standardized warnings and exceptions
+JDK, Hive and Hadoop distribution option for PyPI users
+What’s next?
+Engineering
+September 4, 2020
+An Update on Project Zen: Improving Apache Spark for Python Users
+by
+Hyukjin Kwon
+and
+Matei Zaharia
+Apache Spark™ has reached its 10th anniversary with
+Apache Spark 3.0
+which has many significant improvements and new features including but not limited to
+type hint support in pandas UDF
+, better error handling in UDFs, and Spark SQL
+adaptive query execution
+. It has grown to be one of the most successful open-source projects as the de facto unified engine for data science.  In fact, Apache Spark has now reached the plateau phase of the
+Gartner Hype cycle
+in data science and machine learning pointing to its enduring strength.
+As Apache Spark grows, the number of PySpark users has grown rapidly.
+68% of notebook commands on Databricks are in Python
+. The number of PySpark users has almost
+jumped up three times for the last year
+. The Python programming language itself became one of the most commonly used languages in data science.
+With this momentum, the Spark community started to focus more on Python and PySpark, and in an initiative
+we named
+Project Zen
+, named after
+The Zen of Python
+that defines the principles of Python itself.
+This blog post introduces Project Zen and our future plans for PySpark development focusing on the following upcoming features:
+Redesigning PySpark documentation
+PySpark type hints
+Visualization
+Standardized warnings and exceptions
+JDK, Hive and Hadoop distribution option for PyPI users
+Redesigning PySpark documentation
+The structure and layout of the PySpark documentation have not been updated for more than five years, since the days when RDD was the only user-facing API It had focused more on being a development reference rather than readability. For example, it listed all classes and methods in a single page. It does not have a user guide or quickstart, and it is difficult to navigate.
+As part of Project Zen, redesigning PySpark documentation is now under heavy development to provide users not only structured API references as well as meaningful examples, scenarios, and quickstart guides - but also dedicated migration guides and advanced use cases.The demonstration of the new PySpark documentation was
+introduced in the SAIS 2020 keynote
+.
+Demonstration of new PySpark documentation
+In addition, the docstrings will follow
+numpydoc
+style (ref:
+SPARK-32085
+) as the current PySpark docstrings and the generated HTML pages are less readable.
+Switching it to
+numpydoc
+enables us to have a better docstring; for example, this hint:
+"""Specifies some hint on the current :class:`DataFrame`.
+:param name: A name of the hint.
+:param parameters: Optional parameters.
+:return: :class:`DataFrame`
+becomes a more readable docstring in the
+numpydoc
+style as below:
+"""Specifies some hint on the current :class:`DataFrame`.
+Parameters
+----------
+name : str
+A name of the hint.
+parameters : dict, optional
+Optional parameters
+Returns
+-------
+DataFrame
+Moreover, it generates more readable and structured API references in HTML as noted in
+this example
+.
+PySpark type hints
+An important roadmap item is
+Python type hint support in PySpark APIs
+. Python type hints were officially introduced in
+PEP 484
+with Python 3.5 to statically indicate the type of a value in Python, and leveraging it has multiple benefits such as auto-completion, IDE support, automated documentation, etc.
+This type hint support in PySpark APIs was
+implemented as a third party
+, and we’re currently working to officially port it into PySpark to improve usability in PySpark. This is now in the roadmap for the upcoming Apache Spark 3.1.
+With the type hint support users will be able to do static error detection and autocompletion as shown below:
+Static error detection
+Improved autocompletion
+Visualization
+Visualizing data is a critical component of data science as it helps people understand trends at a glance and make informed decisions quickly. Currently, there is no native visualization support in PySpark, so developers generally just call
+DataFrame.summary()
+to get a table of numbers and downsampling a subset of their data to visualize it with libraries such as
+matplotlib
+and
+Koalas
+, or rely on other third-party business intelligence and big data analytics tools.
+Visualization support is in the roadmap of Project Zen for PySpark to directly support APIs to plot users’ DataFrames.
+Koalas already implements
+plotting from a Spark DataFrame (see example below), and this can be easily leveraged to bring the visualization support into PySpark.
+Plotting Spark DataFrame by using Koalas
+Standardized warnings and exceptions
+PySpark error and warning types are obscure and vaguely classified. When users face an exception or a warning, often it is a plain Exception or UserWarning. For example,
+>>> spark.range(10).explain(1, 2)
+Traceback (most recent call last):
+...
+Exception: extended and mode should not be set together.
+This makes it difficult for users to programmatically take an action on the exception, for example by try-except syntax.
+It is now in the roadmap to define the classification of exceptions and fined-grained warnings so that users can expect which exceptions and warnings are issued for which case, and take the corresponding action appropriately.
+JDK, Hive and Hadoop distribution option for PyPI users
+pip
+is a very easy way to install PySpark with
+more than 5 million downloads every month from PyPI
+. Users just type
+pip install pyspark
+, and run PySpark shells or submit an application to the cluster. At the same time, Apache Spark introduced many profiles to consider when distributing, for example, JDK 11, Hadoop 3, and Hive 2.3 support.
+Unfortunately, PySpark only supports one combination by default when it is downloaded from PyPI: JDK 8, Hive 1.2, and Hadoop 2.7 as of Apache Spark 3.0.
+As part of Project Zen, the distribution option will be provided to users so users can select the profiles they want. Users will be able to simply install from PyPI and use any existing Spark cluster. This is being tracked at
+SPARK-32017
+.
+What’s next?
+Project Zen is in progress thanks to the tremendous efforts from the community. PySpark documentation, PySpark type hints, and optional profiles in the PyPI distribution are targeted to be introduced for the upcoming Apache Spark 3.1. Other items that are under heavy development will be introduced in a later Spark release.
+Apache Spark places more importance on PySpark and Python than ever and will keep improving its usability as well as its performance to help Python developers and data scientists become even more successful when working with Spark.
+Related tags:
+Solutions
+and
+Open Source
+Get the latest posts in your inbox
+Subscribe to our blog and get the latest posts delivered to your inbox.
+Sign up
+View all blogs
+Why Databricks
+Discover
+For App Developers
+For Executives
+For Startups
+Lakehouse Architecture
+Customers
+Customer Stories
+Partners
+Partner Overview
+Partner Program
+Find a Partner
+Partner Spotlight
+Cloud Providers
+Partner Solutions
+Why Databricks
+Discover
+For App Developers
+For Executives
+For Startups
+Lakehouse Architecture
+Customers
+Customer Stories
+Partners
+Partner Overview
+Partner Program
+Find a Partner
+Partner Spotlight
+Cloud Providers
+Partner Solutions
+Product
+Databricks Data + AI Platform
+Platform Overview
+AI Assistant
+Application Development
+Artificial Intelligence
+Business Intelligence
+Customer Data Platform
+Data Engineering
+Data Warehousing
+Database
+Governance
+Neon
+Security
+Sharing
+Pricing
+Pricing Overview
+Pricing Calculator
+Open Source
+Integrations and Data
+Marketplace
+IDE Integrations
+Partner Connect
+Product
+Databricks Data + AI Platform
+Platform Overview
+AI Assistant
+Application Development
+Artificial Intelligence
+Business Intelligence
+Customer Data Platform
+Data Engineering
+Data Warehousing
+Database
+Governance
+Neon
+Security
+Sharing
+Pricing
+Pricing Overview
+Pricing Calculator
+Open Source
+Integrations and Data
+Marketplace
+IDE Integrations
+Partner Connect
+Solutions
+Databricks For Industries
+Communications
+Financial Services
+Healthcare and Life Sciences
+Manufacturing
+Media and Entertainment
+Public Sector
+Retail
+View All
+Cross Industry Solutions
+AI Agents
+AI Governance
+Cybersecurity
+Marketing
+Data Migration
+Forward Deployed Engineering
+Solution Accelerators
+Solutions
+Databricks For Industries
+Communications
+Financial Services
+Healthcare and Life Sciences
+Manufacturing
+Media and Entertainment
+Public Sector
+Retail
+View All
+Cross Industry Solutions
+AI Agents
+AI Governance
+Cybersecurity
+Marketing
+Data Migration
+Forward Deployed Engineering
+Solution Accelerators
+Resources
+Documentation
+Customer Support
+Community
+Learning
+Training
+Certification
+Free Edition
+University Alliance
+Databricks Academy Login
+Events
+Data + AI Summit
+Data + AI World Tour
+AI Days
+Event Calendar
+Blog and Podcasts
+Databricks Blog
+AI Blog
+Data Brew Podcast
+Resources
+Documentation
+Customer Support
+Community
+Learning
+Training
+Certification
+Free Edition
+University Alliance
+Databricks Academy Login
+Events
+Data + AI Summit
+Data + AI World Tour
+AI Days
+Event Calendar
+Blog and Podcasts
+Databricks Blog
+AI Blog
+Data Brew Podcast
+About
+Company
+Who We Are
+Our Team
+Databricks Ventures
+Contact Us
+Careers
+Open Jobs
+Working at Databricks
+Press
+Awards and Recognition
+Newsroom
+Security and Trust
+About
+Company
+Who We Are
+Our Team
+Databricks Ventures
+Contact Us
+Careers
+Open Jobs
+Working at Databricks
+Press
+Awards and Recognition
+Newsroom
+Security and Trust
+Databricks Inc.
+1 Sansome St., Suite 2900
+San Francisco, CA 94104
+1-866-330-0121
+See Careers
+at Databricks
+© Databricks
+2026
+. All rights reserved. Apache, Apache Spark, Spark, the Spark Logo, Apache Iceberg, Iceberg, and the Apache Iceberg logo are trademarks of the
+Apache Software Foundation
+.
+Privacy Notice
+|
+Terms of Use
+|
+Modern Slavery Statement
+|
+California Privacy
+|
+Your Privacy Choices

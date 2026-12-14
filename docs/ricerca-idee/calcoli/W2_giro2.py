@@ -19,7 +19,7 @@ COSA SI CONTA:
  (d) MDR: finestra di 12 mesi DOPO tutte e due le scadenze del Reg. 2023/607 (domanda 26/5/2024, accordo
      26/9/2024): S#12 (31/10/2024) -> S#18 (31/10/2025). Tre serie W2005: domande, accordi scritti,
      certificati nuovi (QMS + prodotto). Spesa al listino 7.140-45.600 EUR (W2031, W2032).
- (e) MDR: prezzo ridotto TEF 2.300 EUR (W3032 r.119) sulla finestra (d).
+ (e) MDR: prezzo ridotto TEF 2.300 EUR (W3032 r.119), pieno 23.000, esperimento Johner 4.900 (W2016) sulla finestra (d).
  (f) Condono 1985 Bologna: 56.000 domande, 90% chiuse entro il 1998 (W3013 r.85). Domande fino al 31/3/1986
      senza maggiorazione e fino al 30/6/1987 con maggiorazione (DL 264/1987 art.1, RP024 r.20-25):
      anni da 11,5 (30/6/1987 -> 31/12/1998) a 13 (1/1/1986 -> 31/12/1998).
@@ -60,7 +60,8 @@ print(f"(d) intervallo delle tre serie: {nmin:,}-{nmax:,} valutazioni/anno -> {n
       f"rapporto max/min = {nmax/nmin:.2f}")
 # (e)
 print(f"(e) TEF a prezzo ridotto 2.300 EUR: {nmin*2300/1e6:.1f}-{nmax*2300/1e6:.1f} M EUR/anno; "
-      f"a prezzo pieno 23.000 EUR: {nmin*23000/1e6:.1f}-{nmax*23000/1e6:.1f} M EUR/anno")
+      f"a prezzo pieno 23.000 EUR: {nmin*23000/1e6:.1f}-{nmax*23000/1e6:.1f} M EUR/anno; "
+      f"esperimento Johner 4.900 EUR: {nmin*4900/1e6:.1f}-{nmax*4900/1e6:.1f} M EUR/anno")
 # (f)
 for anni in (11.5, 12.75, 13):
     v = 56000*0.9/anni

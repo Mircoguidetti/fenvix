@@ -1,0 +1,8 @@
+Controllo Google: 0,20 x 0,32 x 0,67 = 4.29% di DRAM TCO (la fonte dice 4-5%)
+  Google, coverage 15% x fredda 32%    K =   4.8%  (A) =   2,323 GB  a noi  10,438 euro/anno
+  Google, coverage 20% x fredda 32%    K =   6.4%  (A) =   3,151 GB  a noi  14,155 euro/anno
+  Meta, applicazioni, minimo           K =   7.0%  (A) =   3,468 GB  a noi  15,582 euro/anno
+  Meta, applicazioni, massimo          K =  19.0%  (A) =  10,809 GB  a noi  48,559 euro/anno
+  Meta, totale con tax, minimo         K =  20.0%  (A) =  11,520 GB  a noi  51,754 euro/anno
+  Meta, totale con tax, massimo        K =  32.0%  (A) =  21,685 GB  a noi  97,419 euro/anno
+  S3 caso 1 (quota fredda del memo)    K =  30.0%  (A) =  19,749 GB  a noi  88,720 euro/anno

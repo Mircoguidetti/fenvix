@@ -1,9 +1,11 @@
-# W2 - Esperti scarsi che bloccano un settore (giro "OLIX da zero", 14/12/2026) - versione 2
+# W2 - Esperti scarsi che bloccano un settore (giro "OLIX da zero", 14/12/2026) - versione 3
 
 Ricercatore: Claude (sotto-agente). Metodo: `istruzioni-giro-olix-da-zero.md` + `istruzioni-ricercatori.md`.
 Non ho letto memo, registro o altre schede. Non ho fatto commit, non ho contattato nessuno, non ho speso.
 **Versione 2 (14/12/2026):** corretta dopo `revisione-W2-giro1.md`. Le risposte ai rilievi, una per una, sono in
 `risposta-revisione-W2-giro1.md`. La versione 1 è nella storia di git (questo file prima delle modifiche).
+**Versione 3 (14/12/2026):** corretta dopo `revisione-W2-giro2.md` (6 medi, 8 bassi). Risposte una per una in
+`risposta-revisione-W2-giro2.md`. Calcoli nuovi: `calcoli/W2_giro2.py` / `.awk` (uscite `.out`, `_awk.out`).
 
 ## Fonti
 
@@ -24,6 +26,19 @@ W3027 (Ordine architetti Bologna - verbale con la Soprintendenza), W3032 (TEF-He
 119-bis, r.320-420), W3006 (Ediltecnico, r.337-501), W3018 (EconomyUp su Normo.ai), W3019 e W3020 (determine di
 Battifollo e Longi: premesse e importi), W3023 (CRIF RES, r.20-160), W3026 (OMI Rapporto residenziale 2026, 9.708
 righe: lette r.174-360, r.4480-4720, r.4790-4910). In parte anche W3031 (Charité, solo tariffe orarie).
+**Giro 3 (risposta alla revisione giro 2) - fonti RP, lette nelle parti indicate:** RP001 (ItaliaOggi, indagine
+"Valore Geometra 2026" della Cassa geometri), RP003 (Rete Professioni Tecniche Piemonte, vademecum RRE 2025,
+r.10-110, r.636-646, r.890-995), RP004 (stesso vademecum, edizione 2024, non letto oltre il titolo), RP006 (Carlino,
+notaio, 2023), RP007 (studio Pagliai, costi RTI), RP011 (Ingenio, AGCM-notai: non riguarda la RTI), RP012 (protocollo
+notai-geometri di Palermo, 22/12/2018), RP013 (Stanford CodeX: Cementum.AI), RP015 (edilizia.com, RTI: FAQ), RP016
+(Sole 24 Ore: protocollo nazionale Notariato-Geometri), RP019 e RP020 (architetto di Como, prezzi), RP021
+(edilizia.com, accesso agli atti), RP022 (Brescia, DD 1683/2026), RP023 (Ordine architetti Milano), RP024 (DL 264/1987,
+termini del condono 1985), RP026 (BusinessOnline, fascicolo digitale nel DDL edilizia). Fonti del revisore usate: RJ001,
+RJ002, RJ003, RJ004, RJ010, RJ011, RJ012, RJ014. **Bloccate o non utili:** RP002 (rassegna CNI: proposte al MIT, non
+sul tema), RP005 (000), RP008 (libro CNG, non letto), RP009 (Regulor, ancora 000: proxy 502), RP010 (Camera 403),
+RP014 (idealista 403), RP017 (perizia di tribunale, non utile), RP018 (rivista Ingegneri Bologna, non sul tema),
+RP025 (000).
+
 **Bloccate o senza il dato (10):** W3002 (Edilportale 403), W3007 (ItaliaOggi: solo titolo e sommario, paywall),
 W3014 (Firenze 2020, HTTP 000), W3021 (Corsico, HTTP 000), W3024 (Telecertificati: prezzi non nel testo), W3025
 (Casaverificata: nessun prezzo nel testo), W3028 (statistica MiC, HTTP 000), W3029 (memoria Camera, 403), W3030
@@ -80,7 +95,8 @@ fabbricanti PMI europei. Il fabbricante firma il fascicolo, l'NB decide.
    requisito collegato alla prova esatta (BSI chiede riferimenti "precisi" [fonte: W2009]). Non è nuova (sotto).
 3. **Vantaggio strutturale - in parte.** Toglie lavoro ai consulenti regolatori senior, non toglie l'NB.
 4. **Mercato grande - sì.** Spesa dei fabbricanti per la sola valutazione del fascicolo nuovo:
-   **circa 32-221 milioni €/anno (2025)**, contato in due modi che coincidono entro il 7% (sotto). Concorrenti con
+   **circa 24-193 milioni €/anno** nei 12 mesi dopo le scadenze del Reg. 2023/607 (ottobre 2024 - ottobre 2025),
+   contato con tre serie della stessa indagine che stanno entro il 26% (sotto). Concorrenti con
    soldi veri: Flinn, 20 milioni di dollari di "ulteriore finanziamento" (febbraio 2026) [fonte: W2017 r.90].
 5. **Nuova economia - in parte.** I giri extra dell'NB si pagano a ore (Eurofins "+ resubmissions" a 255-285 €/ora
    [fonte: W2031]): il valore di un giro evitato si legge sulla fattura dell'NB.
@@ -96,7 +112,8 @@ buoni prompt; Johner consegna i prompt al cliente [fonte: W2016]. La parte "prom
   (W2010, W3030: HTTP 404): prezzi non verificati.
 - TEF-Health (Karolinska, servizio pubblico UE): analisi dei requisiti MDR, revisione della documentazione per la
   marcatura CE; esempio di progetto da 200 ore a **23.000 € prezzo pieno indicativo**, scontabile fino al 100%
-  [fonte: W3032 r.64-79, r.118-119]. È un servizio completo, non solo la pre-verifica.
+  (nell'esempio: 2.300 €, sconto 90%) [fonte: W3032 r.64-79, r.118-119]. È un servizio completo, non solo la
+  pre-verifica, ed è pubblico e sovvenzionato: per una PMI è anche un **concorrente quasi gratuito**.
 - Flinn (Vienna): 20 milioni di dollari, HV Capital, BHI, Cherry, Speedinvest [fonte: W2017]. Clienti e prezzi non letti.
 - Gli NB stessi: BSI pubblica la guida di 50 pagine con la checklist di completezza [fonte: W2009].
 
@@ -111,12 +128,20 @@ fabbricanti per la sola valutazione del fascicolo (listini 7.140-45.600 €, W20
   Spesa: 60-386 M€ (2024), **35-221 M€ (2025)**.
 - **Metodo 2 (awk), serie dei certificati rilasciati per la prima volta** (QMS + prodotto, W2005 r.474-511): 2.618
   nel 2024; 4.520 nel 2025 (annualizzato). Spesa: 19-119 M€ (2024), **32-206 M€ (2025)**.
-- Confronto: nel 2025 i due modi coincidono (rapporto 1,07). Nel 2024 il metodo 1 è 3,2 volte il metodo 2: le
-  domande comprendono modifiche e pratiche ancora aperte. Dato più solido: **circa 4.500-4.800 valutazioni nuove
-  all'anno, 32-221 M€ di spesa per la valutazione del fascicolo**.
-- Mercato della pre-verifica: 22-24 M€/anno **al prezzo dell'esperimento Johner** (non prezzo di mercato);
-  104-111 M€/anno al prezzo di un servizio completo da 23.000 € (TEF, indicativo). Prezzo di un prodotto di sola
-  pre-verifica: **non verificato**.
+- Confronto: nel 2025 i due modi coincidono (rapporto 1,07), nel 2024 no (3,2). **Correzione (revisione giro 2,
+  R5):** 2024 e 2025 non sono anni normali. Il Reg. UE 2023/607 dava i tempi lunghi solo a chi depositava la domanda
+  MDR entro il 26/5/2024 e firmava l'accordo scritto con l'NB entro il 26/9/2024 (RJ014 r.410; la data del 26/5
+  solo dal motore di ricerca). I dati lo mostrano: domande +5.793 da febbraio a giugno 2024 in 4 mesi
+  (`W2_giro2_awk.out`). Per questo il 2024 (60-386 M€) è gonfiato e va tolto.
+- **Finestra pulita (calcolo `W2_giro2.py` / `.awk`; l'awk legge i numeri direttamente dal file W2005):** i 12 mesi
+  da S#12 (31/10/2024) a S#18 (31/10/2025), tutti dopo le due scadenze. Domande 3.351, accordi scritti 3.697,
+  certificati nuovi 4.230 (QMS 3.054 + prodotto 1.176): **tre serie entro il 26%**. Spesa al listino:
+  **24-193 M€/anno**. Limiti: le domande comprendono le modifiche e c'è un cambio di conteggio in S#13 (le
+  abbassa); i certificati comprendono l'uscita dell'arretrato delle domande del 2024 (la transizione finisce nel
+  2027/2028, RJ014 r.404). Spesa a regime dopo il 2028: **non stimata**.
+- Mercato della pre-verifica (finestra pulita): 16-21 M€/anno **al prezzo dell'esperimento Johner** (non prezzo di
+  mercato); 77-97 M€/anno al prezzo pieno TEF (23.000 €), **8-10 M€/anno al prezzo ridotto TEF** dell'esempio
+  (2.300 €). Prezzo di un prodotto di sola pre-verifica: **non verificato**.
 - Un giro di domande NB evitato vale 2.550-16.250 € per fascicolo (10-40 ore: **ipotesi**).
 - Il "metodo 2" del giro 1 (4.897 FTE × 40% × tariffa = 0,8-1,3 miliardi) **non è una misura del mercato**: il 40% è
   un'ipotesi senza fonte e implica 648 ore NB per domanda contro 18-179 del listino. Resta solo come tetto teorico.
@@ -139,7 +164,7 @@ Se le revisioni periodiche sostituiscono i rinnovi, meno valutazioni ripetute [d
 **prima** delle risposte; si conta quante domande dell'NB avrebbe trovato. Soglia utile [deduzione]: almeno metà.
 Costo: token. Macchina Linux 4 CPU/16 GB. Senza un fabbricante non si fa: i fascicoli non sono pubblici.
 
-### Esito: **candidato debole** - mercato vero (32-221 M€/anno di valutazioni nuove, contato in due modi) e valore
+### Esito: **candidato debole** - mercato vero (24-193 M€/anno di valutazioni nuove, contato con tre serie) e valore
 misurabile sulla fattura NB, ma vantaggio poco difendibile, concorrenti in campo, prezzo di prodotto non verificato.
 
 ---
@@ -378,7 +403,8 @@ per un fondatore solo [deduzione]; dimensione per le aziende medie non misurata.
 ## Classifica finale (versione 2)
 1. **B-progettisti - stato legittimo e pre-controllo pratica: debole, il più promettente** (unica spesa italiana
    provata: 54-78 M€/anno in due regioni; manca la prova sul software).
-2. **A - fascicolo MDR: debole** (32-221 M€/anno di valutazioni nuove, contati in due modi).
+2. **A - fascicolo MDR: debole** (24-193 M€/anno di valutazioni nuove nei 12 mesi dopo le scadenze del Reg.
+   2023/607, tre serie entro il 26%; spesa a regime dopo il 2028 non stimata).
 3. **B-comuni - triage condoni: debole, condizionato** alla legge di bilancio (non approvata al 14/12/2026).
 4. **D - farmacovigilanza: debole.**
 5. **C - studi di rete: debole, quasi scartato.**

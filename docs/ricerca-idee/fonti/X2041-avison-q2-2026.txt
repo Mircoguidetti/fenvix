@@ -1,0 +1,711 @@
+URL: https://www.avisonyoung.us/documents/d/us/q2-2026-us-data-center-report
+Scaricata: 2026-12-14 07:13 UTC
+HTTP: 200 application/pdf 
+---
+                                             U.S. data
+                                             center report
+                                             Q2 2026
+
+
+
+
+Page 1   U.S. data center update | Q2 2026
+U.S. data center market trends
+
+
+
+         +11%                                            3.7 GW                                                                    0.9%
+          Inventory growth                                          Absorption                                                        Vacancy rate
+  The U.S. data center inventory continued to      Insatiable demand from both AI and traditional                      Given that nearly all product is pre-leased or built
+  grow at a rapid pace in Q2 2026, adding 11%    workloads drove 3.7 gigawatts (GW) of absorption,                        to suit, the U.S. vacancy rate continues to fall
+    over the previous quarter and nearly 80%      the third-highest quarter on record. The pace of                     despite rapid supply growth. Nationwide vacancy
+   compared with Q2 2025. While established       absorption continues to accelerate, with year-to-                        dropped below 1.0% for the first time, and
+ primary markets remain attractive targets for    date (YTD) occupancy growth 85% faster than in                       constraints on procuring power capacity act as a
+  new product, the development challenges in     2025, and nearly 20 times the pace recorded just                        natural supply governor that will keep market
+   these markets combined with the rise of AI                      five years ago.                                       fundamentals landlord-favorable for the near
+ training campuses pushed West Texas to into                                                                                                   future.
+   the number one spot for inventory growth.
+
+
+
+
+Page 2    U.S. data center update | Q2 2026                 Source: Avison Young Market Intelligence, DatacenterHawk
+Inventory
+
+U.S. inventory by quarter (GW)
+
+
+40 GW                                                                                                                                                                                                                                                                                     38.1 GW                    U.S. inventory reached 38.1 GW
+                                                                                                                                                                                                                                                                                                                     in Q2 2026, an 11% increase
+35 GW
+                                                                                                                                                                                                                                                                                                                     from 34.3 GW in Q1 2026 and a
+30 GW
+                                                                                                                                                                                                                                                                                                                     79% year-over-year (YoY)
+                                                                                                                                                                                                                                                                                                                     increase from 21.3 GW in Q2
+25 GW                                                                                                                                                                                                                                                                                                                2025.
+20 GW
+                                                                                                                                                                                                                                                                                                                     Inventory grew slowly from
+15 GW                                                                                                                                                                                                                                                                                                                2019 to 2022, adding roughly
+                                                                                                                                                                                                                                                                                                                     4.5 GW over four years. Growth
+10 GW                                                                                                                                                                                                                                                                                                                inflected in 2023 and has
+                                                                                                                                                                                                                                                                                                                     accelerated in each subsequent
+ 5 GW
+                                                                                                                                                                                                                                                                                                                     quarter, with the past four
+ 0 GW                                                                                                                                                                                                                                                                                                                quarters alone adding more
+                                                                                                                                                                                                                                                                                                                     capacity than the prior seven
+         Q1 2019
+                   Q2 2019
+                             Q3 2019
+                                       Q4 2019
+                                                 Q1 2020
+                                                           Q2 2020
+                                                                     Q3 2020
+                                                                               Q4 2020
+                                                                                         Q1 2021
+                                                                                                   Q2 2021
+                                                                                                             Q3 2021
+                                                                                                                       Q4 2021
+                                                                                                                                 Q1 2022
+                                                                                                                                           Q2 2022
+
+
+                                                                                                                                                               Q4 2022
+                                                                                                                                                                         Q1 2023
+                                                                                                                                                                                   Q2 2023
+                                                                                                                                                                                             Q3 2023
+                                                                                                                                                                                                       Q4 2023
+                                                                                                                                                                                                                 Q1 2024
+                                                                                                                                                                                                                           Q2 2024
+                                                                                                                                                                                                                                     Q3 2024
+                                                                                                                                                                                                                                               Q4 2024
+                                                                                                                                                                                                                                                         Q1 2025
+                                                                                                                                                                                                                                                                   Q2 2025
+                                                                                                                                                                                                                                                                             Q3 2025
+                                                                                                                                                                                                                                                                                       Q4 2025
+                                                                                                                                                                                                                                                                                                 Q1 2026
+                                                                                                                                                     Q3 2022
+
+
+
+
+                                                                                                                                                                                                                                                                                                           Q2 2026
+                                                                                                                                                                                                                                                                                                                     years combined.
+                                                                                                                                                                                                             Source: DatacenterHawk.
+                                                                                                                                                Includes third-party-built facilities that have delivered or have a committed tenant.
+                                                                                                                                              Note: Market coverage expanded this quarter to include markets not tracked in prior
+Page 3         U.S. data center update | Q2 2026                                                                                                  reports. Historical inventory figures for existing markets have also been restated.
+Inventory
+Primary markets in major cities, driven by connectivity-oriented demand, have historically dominated the list of largest data center
+markets and remain highly strategic. However, with AI-driven demand seeking sites that prioritize power procurement over
+connectivity, energy-abundant markets like West Texas are attracting gigawatt-scale projects and are rapidly climbing the ranks.
+
+
+
+Largest U.S. markets by inventory                                                  Markets with largest quarterly inventory increases
+
+  Northern Virginia                                                6,748 MW                 West Texas                                                                                      760 MW
+         West Texas                                              6,357 MW                        Austin                                                                               698 MW
+ Dallas-Fort Worth                                    4,346 MW                        Dallas-Fort Worth                                                                         642 MW
+            Atlanta                               3,706 MW                                      Atlanta                                                      449 MW
+             Austin                             3,256 MW                              Northern Virginia                                         327 MW
+           Phoenix                                                                                 Reno
+           Chicago                                                                             Phoenix
+         Columbus                                                                               Denver
+              Reno                                                                             Chicago
+Northern California                                                                           Houston
+          Richmond                                                                 Northern New Jersey
+           Portland                                                                              Miami
+
+                      0   1,000 2,000 3,000 4,000 5,000 6,000 7,000 8,000                                    0       100       200       300       400        500       600       700       800
+
+
+
+
+                                                                                             Source: DatacenterHawk. Includes third-party-built facilities that have delivered or have a committed tenant.
+Page 4      U.S. data center update | Q2 2026
+Development pipeline
+Given high rates of pre-leasing and build-to-suit activity, very little product under construction remains available. Based on the
+pipeline of proposed projects that have yet to break ground, Texas markets including Dallas-Fort Worth, West Texas, and
+Austin are likely to see the largest additions to supply in the medium term.
+
+
+
+Available under-construction capacity by market                                     Proposed new capacity by market
+                                                                                     Dallas-Fort Worth                                                                                                   16.8 GW
+             Phoenix                                              246 MW
+                                                                                              West Texas                                                                          11.9 GW
+          West Texas                                     200 MW
+                                                                                                     Austin                                                                10.7 GW
+    Dallas-Fort Worth                         109 MW
+                                                                                                   Chicago                                                     8.4 GW
+    Northern Virginia                     101 MW
+                                                                                     Northern Virginia                                                  7.0 GW
+           Columbus                     89 MW
+                                                                                                Columbus
+             Chicago
+            Portland                                                                               Phoenix
+
+                Reno                                                                            Richmond
+
+ Northern New Jersey                                                                                   Reno
+
+         Los Angeles                                                                                Atlanta
+
+  Northern California                                                                          Pittsburgh
+            Houston                                                                          San Antonio
+
+                        0     50       100       150   200    250      300                                       0         2          4         6          8        10        12         14        16         18
+
+
+
+
+                                                                                                                                                                                         Source: DatacenterHawk.
+                                                                                      Note: Proposed capacity reflects announced projects that have not yet broken ground and should not be read as near-term
+                                                                                     supply. Under-construction capacity reflects projects actively being built. The two are shown separately and are not additive.
+Page 5    U.S. data center update | Q2 2026
+Absorption
+Q2 2026 net absorption totaled 3,658 MW across tracked U.S. data center markets, the third-highest quarterly total on record.
+West Texas accounted for the largest share of activity at 760 MW, followed by Austin at 698 MW and Dallas-Fort Worth at 644 MW.
+Atlanta and Northern Virginia also remained highly active, absorbing 462 MW and 344 MW respectively, with Northern Virginia
+continuing to post meaningful occupancy growth despite very little available supply and limited land for new development.
+
+
+Net absorption                                                                        Highest net absorption markets
+
+7,000                                                                                         West Texas                                                                                        760 MW
+
+                                                                     5,968 MW                       Austin                                                                                     698 MW
+6,000
+                                                                                        Dallas-Fort Worth                                                                                644 MW
+                                                                                                   Atlanta                                                           462 MW
+5,000
+                                                                           3,658 MW
+                                                                                         Northern Virginia                                              344 MW
+4,000                                                                                                 Reno
+                                                                                                   Denver
+3,000
+                                                                                                  Chicago
+
+2,000                                                                                             Phoenix
+                                                                                                 Houston
+1,000
+                                                                                      Northern New Jersey
+
+    0                                                                                               Miami
+        2017    2018   2019   2020   2021    2022   2023   2024   2025   2026
+                                                                                                               0         100       200        300        400        500        600        700        800
+
+
+
+
+                                                                                                Source: DatacenterHawk. Includes third-party-built facilities that have delivered or have a committed tenant.
+Page 6         U.S. data center update | Q2 2026
+Vacancy
+U.S. data center vacancy compressed further in Q2 2026, declining to 0.9% and continuing the downward trend seen over the past several
+years. Several secondary markets recorded vacancy rates below 1.0%, as all newly delivered supply was pre-leased. Northern Virginia also
+remained highly constrained, posting a 0.32% vacancy rate despite maintaining the largest inventory base in the country. With available
+capacity limited across both core and emerging markets, tenants continue to face a highly competitive environment, further reinforcing
+the need to secure power and capacity well in advance of future requirements.
+
+
+Vacancy rate by quarter                                                             Lowest vacancy markets
+
+12%                                                                                       West Texas         0.00%
+
+                                                                                               Austin              0.10%
+
+10%                                                                                     Salt Lake City                  0.18%
+
+                                                                                                Reno                        0.24%
+             8.4%
+ 8%                                                                                         Portland                         0.25%
+
+                                                                                    Northern Virginia                             0.32%
+ 6%                                                                                        Las Vegas                                0.35%
+
+                                                                                              Atlanta                                    0.43%
+ 4%
+                                                                                    Dallas-Fort Worth                                         0.51%
+
+                                                                                           Columbus                                            0.52%
+                                                                             0.9%
+ 2%
+                                                                                           Richmond                                               0.57%
+
+                                                                                             Chicago                                                                                     1.15%
+ 0%
+      2017    2018    2019    2020    2021       2022   2023   2024   2025   2026                     0.00%         0.20%        0.40%        0.60%         0.80%        1.00%        1.20%         1.40%
+
+
+
+
+                                                                                              Source: DatacenterHawk. Includes third-party-built facilities that have delivered or have a committed tenant.
+Page 7       U.S. data center update | Q2 2026
+Rental rates
+Wholesale pricing has climbed steadily since bottoming in 2021, reaching $150 to $210 per kilowatt (kW) per month as of Q2 2026. Rates
+now sit well above where they stood in 2015, reversing the gradual decline that ran through the back half of the last decade. Hyperscale
+pricing has followed the same trajectory over the shorter period tracked, rising from roughly $107 to $162 per kW in 2024 to roughly $134
+to $188 as of Q2 2026. Larger requirements continue to price at a discount to wholesale, though the narrowing gap indicates that capacity
+constraints are pushing rates higher across both segments. Continued upward movement reflects sustained demand for available
+capacity, limited vacancy, and ongoing pressure on power-constrained markets.
+
+Average wholesale range ($/kW)                                                   Average hyperscale range ($/kW)
+Leases between 250kW–4 MW                                                        Leases 4MW+
+
+
+$250                                                                             $200
+
+                                                                                 $180
+
+$200                                                                             $160
+
+                                                                                 $140
+
+$150                                                                             $120
+
+                                                                                 $100
+
+$100                                                                              $80
+
+                                                                                  $60
+
+ $50                                                                              $40
+
+                                                                                  $20
+
+  $0                                                                               $0
+         2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026                            2024                  2025                   2026
+
+
+
+Page 8     U.S. data center update | Q2 2026                                                                                                Source: DatacenterHawk
+State highlight: Texas
+Texas colocation inventory reaches 14.7 GW
+Texas is capturing an outsized share of large-scale data center development thanks to abundant
+power generation, available land, and a development environment favorable to large-scale
+requirements. The state's scale reflects breadth rather than a single dominant market, with West
+Texas (6,357 MW), Dallas-Fort Worth (4,346 MW), and Austin (3,256 MW) all ranking among the largest
+markets in the country. Texas markets also drove the three largest quarterly inventory increases in
+Q2 2026, adding a combined 2,100 MW.
+
+Existing inventory by state
+
+     Texas                                                                                                                    14.7 GW
+   Virginia                                                   7.6 GW
+   Georgia                                 3.7 GW
+   Arizona                          2.8 GW
+    Illinois                      2.4 GW
+   Nevada
+         Ohio
+ California
+   Oregon
+         Utah
+Washington
+New Jersey
+
+            0 GW           2 GW        4 GW         6 GW    8 GW             10 GW             12 GW             14 GW             16 GW
+
+                                                                                                                        Source: DatacenterHawk.
+Page 9          U.S. data center update | Q2 2026          Includes third-party-built facilities that have delivered or have a committed tenant.
+                                              Capital
+                                              market
+                                              trends
+
+
+Page 10   U.S. data center update | Q2 2026
+Capital markets trends
+
+
+                         Data and power converge                           Lease structure → liquidity
+           The growing demand for near-term power has caused           Data center asset value and liquidity can be
+            investment in data centers and energy to converge,       dramatically impacted by various nuances inside
+           with energy companies and investors entering the data      and outside of tenant leases. Every lease term
+                 center market in droves and capital projects       should be strategically negotiated to maximize the
+                increasingly incorporating large-scale energy-                   asset’s long-term value.
+                          generation components.
+
+
+
+
+                           ABS/CMBS originations                             New stabilized take-outs
+                 Origination volumes of Asset-Backed Securities     As the data center financing market matures, new
+               (ABS) and Commercial Mortgage-Backed Securities     entrants such as insurance capital and pension funds
+                    (CMBS) have grown rapidly, though newly          are expected to emerge with a focus on financing
+               delivered data center supply continues to outpace   and acquiring the wave of stabilized product coming
+                                  this growth.                            out of the current development boom.
+
+
+
+
+Page 11   U.S. data center update | Q2 2026
+Construction financing
+
+U.S. data center new deliveries(1)
+12 GW
+
+
+
+ 8 GW
+                                                                                                          As of Q2 2026, the rate of new
+                                                                                                          construction deliveries is over 13
+ 4 GW                                                                                                     times higher than five years ago.
+                                                                                                          Issuance of ABS and CMBS for
+ 0 GW                                                                                                     stabilized facilities has grown
+             2021              2022           2023          2024   2025                 2026 YTD          quickly, but not at the same rate
+                                                                                                          as development activity.
+Annual data center ABS/CMBS issuance(2)
+                                                                                                          As the data center financing
+$50B                                           ABS   CMBS
+                                                                                                          market matures, new investors
+$40B
+                                                                                                          and investment vehicles are
+$30B
+                                                                                                          expected to emerge with a focus
+$20B
+                                                                                                          on newly delivered, stabilized
+$10B
+                                                                                                          assets with investment-grade
+ $0B
+                                                                                                          tenancy.
+            2021              2022            2023          2024   2025              2026 forecast
+
+
+                                                                              1 Source: DatacenterHawk
+
+Page 12   U.S. data center update | Q2 2026                        2 Source: JPMorgan, CREFC, Bloomberg
+Lease structure and the capital markets
+
+Investment-sales success begins with strategic lease structuring, as
+numerous terms inside and outside a lease can have dramatic effects
+on value, liquidity, and financing prospects.
+
+
+
+– Lease/facility type                           – Renewal options
+  Powered shell, turn-key, hybrid                 Timing and terms (especially renewal
+                                                  rent language)
+– Economics
+  Base rent, escalations, etc.                  – Termination options
+                                                  Termination rights, timing, and penalties
+– Credit
+  Credit rating, lease entity, parent           – Service-level agreement
+  guaranty, credit wrapper, assignment            Landlord responsibilities, inside or
+                                                  outside of lease
+– Power agreements
+  What party is on ESA? Who has rights
+  to power upon tenant expiration/
+  move out?
+
+
+
+
+Page 13   U.S. data center update | Q2 2026
+Cap rates
+
+Typical data center cap rates
+
+                                              Powered shell             Turnkey
+9%
+
+
+
+8%                                                                                                                                               Cap rates showed renewed
+      7.4%
+              7.2%
+                                                                                                                                                 upward movement from 2025
+                        7.0%                                                                 7.0%                                                into 2026, with powered shell
+7%                               6.7%
+                                          6.5%       6.4%
+                                                                                                          6.6%          6.5%                     assets rising more noticeably
+                                                                                                                                      6.3%
+      6.0%                                                                                                                                       after holding flat the prior year.
+6%            5.8%      5.7%                                     5.8%          5.7%
+                                 5.4%                                                        5.3%                              5.3%              By Q2 2026, the average
+                                          5.0%                                                            5.0%          5.0%
+5%                                                   4.8%                                                                                        powered shell cap rate had
+                                                                               4.5%                                                              reached 5.3%, driven by the
+                                                                 4.2%
+                                                                                                                                                 growth of Neocloud tenants
+4%                                                                                                                                               with weaker credit profiles and
+                                                                                                                                                 upward pressure from elevated
+3%                                                                                                                                               10-year treasury yields.
+      2015    2016     2017     2018     2019        2020        2021          2022          2023         2024          2025          2026
+
+
+                                                              Note: Typical cap rates are not necessarily averages of all market transactions.
+                                                               To handle small sample sizes, we have made adjustments to remove outliers
+                                                                                  and/or correct for deal nuances that may impact cap rates.
+Page 14   U.S. data center update | Q2 2026                                                         Source: Avison Young Market Intelligence
+                                              Looking
+                                              ahead and
+                                              additional
+                                              trends
+
+Page 15   U.S. data center update | Q2 2026
+Looking ahead
+
+
+
+ Data and energy sectors converge                      Shortage in skilled labor                             Utility struggles
+  The ever-evolving challenges in securing         A spike in demand for the skilled labor        To manage interconnection queue backlogs,
+  large-scale power will drive investors to         needed to build data centers has led              utility companies will likely continue
+ make complementary investments in real             project managers to bring in workers           imposing stringent requirements on load
+ estate and energy, integrating vertically in    from other markets to meet development            applicants (deposits, credit requirements,
+    a way that streamlines energization.                         timelines.                          etc.), influencing where and by whom
+                                                                                                      powered land development occurs.
+
+
+
+
+     Energization drives location                            Politics in focus                                  New capital
+   Speed to power is still top priority, and     As political opposition continues to mount,          As the data center capital markets
+  site selection will be driven by the latest   community and government support will play           ecosystem continues to mature, new
+  shifts in energy strategies. Regions with        a larger role in site-selection decisions.      capital sources will enter the sector with
+  available grid power, abundant natural         Developers are increasingly prioritizing fully      a focus on providing offtakes for the
+      gas, nuclear potential, and other            entitled sites and avoiding contentious            massive wave of stabilized product
+       relevant energy advantages are             jurisdictions to mitigate entitlement risk.              currently being delivered.
+             expected to benefit.
+
+
+Page 16   U.S. data center update | Q2 2026
+Political landscape
+
+Despite continued tailwinds in market fundamentals, the data center sector
+faces its own set of unique challenges rooted in political opposition and
+regulatory hurdles.
+
+– State-level momentum slows                  – Citizens unite                             State incentive bill changes, past 12 months
+  Although 38 out of 50 states offer            Community groups opposing data
+  some form of state-level incentive to         centers have popped up across the
+  attract data center business, recent          country, demonstrating their ability to
+  legislative activity has skewed toward        thwart or materially delay new
+  limiting incentives instead ofadding          developments.
+  or expanding them.
+                                                Ideal development execution will
+– Local-level pushback is most acute            entail careful research of local
+  Data centers face a greater level of          communities, thoughtful site or facility
+  opposition at the local level, where          design that minimizes impacts, and
+  municipal governments must                    transparent, collaborative early
+  contend with the direct impacts of            engagement with locals.
+  data centers on their residents.
+
+  Rezoning land for data center use is
+                                                                                                                                                                        Powered by Bing
+  becoming progressively harder,                                                                                                                          © GeoNames, Microsoft, TomTom
+
+  creating delays and uncertainty that
+  have led developers to prioritize by-
+                                                                                                 Passed new incentive                   Limited/restricted incentive
+  right sites with minimized
+  entitlement risk.                                                                              Expanded incentive                    Paused incentive
+
+                                                                                                 No change                             Repealed incentive
+                                                                                                             Source: State legislative and regulatory agencies, National Conference of
+Page 17   U.S. data center update | Q2 2026                                                                                                 State Legislatures (NCSL), Associated Press
+            Securing nuclear power
+
+            Nuclear commitments (GW)
+
+            6 GW
+Thousands
+
+
+
+
+                        5.20 GW
+                                                                                                                                            As power availability —
+            5 GW
+                                                                                                                                            particularly from carbon-free
+                                                                                                                                            sources — grows increasingly
+            4 GW                                                                                                                            constrained, the industry is
+                                                                                                                                            turning to nuclear generation.
+            3 GW                                                                                                                            Meta has made the largest
+                                             2.27 GW
+                                                                                                                                            commitments to date, securing
+                                                                                                                                            5.2 GW of future nuclear power.
+            2 GW
+
+                                                                                                                                            Multiple nuclear strategies are
+            1 GW
+                                                          0.96 GW
+                                                                                     0.84 GW                                                in play, including offtakes from
+                                                                                                                    0.50 GW                 existing large-scale facilities and
+                                                                                                                                            investments in small modular
+            0 GW
+                         Meta              Remaining      Amazon                    Microsoft                        Google
+                                                                                                                                            reactors that will not reach the
+                                           operators*                                                                                       grid until the 2030s.
+
+
+                                                                                Source: Avison Young Market Intelligence, SMRintel.com
+                                                            *Remaining operators groups all remaining named operators with announced
+            Page 18   U.S. data center update | Q2 2026                                      nuclear procurement. Not an exhaustive list.
+Expanding U.S. natural gas capacity and                                                                                 FTAI Power converting
+                                                                                                                        CFM56 turbines
+emerging turbine solutions
+                                                                                                                        FTAI Aviation recently announced FTAI
+                                                                                                                        Power, a dedicated platform that converts
+Multiple states have announced plans to expand natural gas capacity as demand reaches                                   retired CFM56 jet engines into power-
+record levels. Texas leads in both active and planned development of new gas capacity, with                             generating turbines. The jet engine is
+57.9 GW slated to enter the market over the next few years.                                                             widely used across the global aviation
+Gas-powered turbines have emerged as a solution to fill these gaps in grid capacity, especially                         sector and known for its reliability,
+for existing data centers that require additional power capacity in the near term.                                      compatibility, and efficiency.
+                                                                                                                        Target users are large-scale AI and cloud
+                                                                                                                        data center facilities, typically operating at
+                                                                                                                        tier 3 and 4 uptime levels. The retrofitted
+Planned future gas-powered capacity (as of H2 2025)*                                                                    engines — powered by natural gas — can
+                                                                                                                        produce 25 MW per unit, giving users the
+                                                                                                                        ability to scale up or down as power
+       Texas                                                              57.9 GW                                       requirements change.
+
+
+   Louisiana                 12.2 GW
+
+
+Pennsylvania             8.8 GW
+
+
+West Virginia           7.9 GW
+
+
+   Wyoming             7.3 GW
+
+
+            0 GW                  20 GW          40 GW                 60 GW                           80 GW
+
+
+                                                                 *Announced, pre-construction, and under construction
+Page 19    U.S. data center update | Q2 2026                                           Source: Global Energy Monitor                      Source: FTAI Aviation, Constructconnect.com
+Neoclouds                                                                                                        Neocloud deployments
+
+Neoclouds, also known as Graphics Processing Unit (GPU) clouds, have emerged in response to                      CoreWeave has neoclouds deployed
+rapidly growing demand for GPU-intensive workflows such as AI training and inference. Typically                  across multiple markets, including New
+marketed as GPU as a Service (GPUaaS), these platforms can consist of thousands of GPUs                          Jersey and Texas. These dense clusters
+bundled together, with the ability to scale capacity in real time as needed. More cost effective                 mainly consist of liquid cooled H100/H200
+than generalized hyperscale solutions, GPU clouds provide a similar compute performance as on-
+premise units. Designed to support rapid provisioning, they offer bare-metal or near-bare-metal                  NVIDIA GPUs, with the ability to upgrade to
+performance, high-throughput networking, and simpler, more transparent pricing.                                  NVIDIA next-gen GPUs as they are
+                                                                                                                 released.
+Neoclouds have become an important development trend in the data center sector, serving as AI-
+optimized capacity buyers/developers. They are driving demand for high-power-density facilities,                 Lambda has deployed GPU clusters in
+robust interconnect fabrics, and scalable powered sites with shorter delivery timelines, often                   Nevada and Texas, utilizing a broad range
+using modular or prefabricated builds and colocation or wholesale deployment strategies.                         of NVIDIA chips, including A100, H100,
+                                                                                                                 H200, A6000, GH200, and GB200/300.
+                                                                                                                 Crusoe Cloud has neoclouds deployed
+Neocloud GPUaaS revenue by workload: 2025 to 2030                                                                near renewable energy hubs, utilizing
+                                                                                                                 energy-optimized scaling with NVIDIA
+Revenue ($USD)
+                                                                         Training            Inference           H100/H200 chips.
+$200B
+$175B
+$150B
+$125B
+$100B
+ $75B
+ $50B
+ $25B
+  $0B
+            2025              2026            2027      2028          2029                  2030                 NVIDIA GB300 nvl72, rack-scale and liquid cooled
+
+Page 20   U.S. data center update | Q2 2026                                  Source: ABI Research (MD-NEO0101)
+AI training → AI inference                                                                             Gruve raises $50 million to help
+                                                                                                       close the gap in power as AI shifts
+Many industry experts expect AI to account for a significant share of data center workloads, and       from training to inference
+in some cases, the majority. As more AI models transition from training to inference, the demand
+for low-latency edge deployments has shone a light on how data centers are truly being utilized.       Gruve, an AI infrastructure and services
+While traditional workloads still account for most AI data center capacity, AI inference is on track   startup, recently raised $50 million to
+to overtake training as the primary workload, representing over 50% of total AI compute and 30–        combat the growing power constraints
+40% of overall data center demand.
+                                                                                                       facing AI inference workloads. The
+This next evolution in data center workloads is forecasted to drive supply and power capacity          company partners with colocation
+from 30 GW in 2025 to more than 90 GW by 2030, reflecting a 22% compound annual growth rate            operators, such as Lineage and Open Colo,
+(CAGR). Power demand isn’t expected to slow in the short term, as more large language models           to create what it calls an Inference
+(LLMs) continue to evolve from training to inference workloads.                                        Infrastructure Fabric.
+
+                                                                                                       By combining existing power capacity
+                                                                                                       across major metro markets with software
+Finding the balance between power                    AI inference as a percentage of total             that routes AI inference requests to the
+intensive and low-latency workloads                  AI compute capacity
+                                                                                                       most suitable available site, the platform
+                                                                                                       optimizes latency, cost, and power
+
+
+
+                                                     50%+
+As developers plan for future demand,
+understanding how AI workloads will evolve                                                             availability.
+— and how the power required to support
+them may change — will become an
+increasingly important consideration. AI
+training benefits from the massive amount
+of power hyperscale data centers can                 AI inference is on track to overtake
+provide at a moment’s notice, with less              training as the primary workload
+emphasis on latency and user interaction. AI         within AI data centers, representing
+inference, by contrast, requires low latency         over 50% of total AI compute and 30–
+to successfully deploy workloads.                    40% of overall data center demand.
+
+
+                                                                                                                  Sources: McKinsey & Company: The next big shift in AI
+                                                                                                                                     workloads and hyperscaler strategies
+                                                                                                                  Business Insider: Gruve raises $50 million to solve what
+Page 21   U.S. data center update | Q2 2026                                                                                      its CEO calls AI's biggest problem: power
+Digitalization of demand drivers
+
+Data created and replicated worldwide (zettabytes)
+
+450
+
+                                                                                                                         394
+400
+
+
+350
+                                                                                                                 316
+
+300                                                                                                                              The global datasphere — the
+                                                                                                         254                     volume of data created and
+250
+                                                                                                                                 replicated worldwide — is
+200
+                                                                                                 204
+                                                                                                                                 growing rapidly and is projected
+                                                                                         164                                     to double from 2025 to 2028.
+150                                                                              132                                             Massive volumes of new data
+                                                                           101                                                   requiring storage and
+100                                                                   84                                                         processing will drive continued
+                                                                 64
+                                                            41
+                                                                                                                                 demand acceleration across all
+ 50                                                    33
+                           9    13    16   18
+                                                  26                                                                             market segments, including
+          2     5    7
+  0                                                                                                                              cloud, colocation, AI/HPC, and
+      2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027 2028                             edge.
+
+
+Page 22       U.S. data center update | Q2 2026                              Source: IDC Global DataSphere Forecast, 2024-2028
+For more market insights and information visit avisonyoung.com
+
+
+
+
+                             For more market insights and
+                             information visit avisonyoung.com
+
+                            Zachary Cutler                                                                                John Andril
+                            U.S. Data Center Lead, Market Intelligence                                                    Manager, Critical Infrastructure Market Intelligence
+                            +1 610 557 0515                                                                               +1 202 425 2845
+                            zachary.cutler@avisonyoung.com                                                                john.andril@avisonyoung.com
+
+
+
+
+                                         © 2026. Avison Young. Information contained in this report was obtained from sources deemed reliable and, while
+                                         thought to be correct, have not been verified. Avison Young does not guarantee the accuracy or completeness of
+                                         the information presented, nor assumes any responsibility or liability for any errors or omissions therein. All
+                                         opinions expressed and data provided herein are subject to change without notice. This report cannot be
+                                         reproduced, in part or in full, in any format, without the prior written consent of Avison Young.
+
+                           Page 23                               U.S. data center update | Q2 2026
+
