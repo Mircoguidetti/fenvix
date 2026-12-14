@@ -1,0 +1,209 @@
+URL: https://ubicloud.com/blog/ubicloud-price-adjustment-2026
+Scaricata: 2026-12-14 15:00 UTC
+HTTP: 200 text/html; charset=utf-8
+---
+Ubicloud Price Adjustment
+Ubicloud Postgres is now available on Google Cloud! Click here to sign up
+Docs Pricing Support Blog About us Use cases
+Github Actions Ubicloud Compute Ubicloud Postgres Ubicloud Kubernetes Postgres and K8s on Hetzner Deploy Web Apps Link 2
+Log in
+Sign up
+Star us
+Log in
+Sign up
+Loading...
+All Blog Posts
+Fixing Tool-Call Accuracy in vLLM
+Announcing Ubicloud Machine Images
+AI Safety Study for DeepSeek V4, Kimi K2.6, and Nemotron 3 Ultra
+PostgreSQL and the OOM Killer: Why We Use Strict Memory Overcommit
+Ubicloud Price Adjustment
+ClickHouse PostgreSQL powered by Ubicloud: Fast transactions and analytics
+Virtualizing NVidia HGX B200 GPUs with Open Source
+Keeping Documentation Up-To-Date via Automated Screenshot Generation
+End-to-End OCR with Vision Language Models
+Hardening SSH with Touch-Verified Hardware Keys
+AI Coding: A Sober Review
+Does MHz still matter?
+Life of an inference request (vLLM V1): How LLMs are served efficiently at scale
+Ubicloud Premium Runners: 40% Faster Builds, 10x Larger Cache
+PostgreSQL Performance: Local vs. Network-Attached Storage
+Ubicloud PostgreSQL: New Features, Higher Performance
+Building Burstables: cpu slicing with cgroups
+Ubicloud's Thin CLIent approach to command line interfaces
+Dewey.py: Rebuilding Deep Research with Open Models
+Ubicloud Burstable VMs starting at $0.01 per hour
+Debugging Hetzner: Uncovering failures with powerstat, sensors, and dmidecode
+Cloud virtualization: Red Hat, AWS Firecracker, and Ubicloud internals
+OpenAI o1 vs. QwQ-32B: Advanced Reasoning Models
+Making GitHub Actions and Docker Layer Caching 4x Faster
+EuroGPT: Open source and privacy conscious alternative to ChatGPT Enterprise
+Private Network Peering under 200 Lines
+Lantern on Ubicloud: Build AI applications with PostgreSQL
+Elastic-Quality Full Text Search on Postgres: Fully managed ParadeDB on Ubicloud
+Ubicloud Load Balancer: Simple and Cost-Effective
+Building Infrastructure Control Planes in Ruby
+Difference between running Postgres for yourself and for others
+Ubicloud Block Storage: Encryption
+Announcing New Ubicloud Compute Features
+How we enabled ARM64 VMs
+Ubicloud Firewalls: How Linux Nftables Enables Flexible Rules
+Improving Network Performance with Linux Flowtables
+EU's new cloud portability requirements
+Ubicloud hosted Arm runners, 100x better price/performance
+Building block storage for the cloud with SPDK (non-replicated)
+Open and portable Postgres-as-a-service. Also available on Hetzner
+Learnings from Building a Simple Authorization System (ABAC)
+vCPU, thread, core, node, socket. What do CPU terms mean these days?
+Introducing Ubicloud
+All Blog Posts
+Fixing Tool-Call Accuracy in vLLM
+Announcing Ubicloud Machine Images
+AI Safety Study for DeepSeek V4, Kimi K2.6, and Nemotron 3 Ultra
+PostgreSQL and the OOM Killer: Why We Use Strict Memory Overcommit
+Ubicloud Price Adjustment
+ClickHouse PostgreSQL powered by Ubicloud: Fast transactions and analytics
+Virtualizing NVIDIA HGX B200 GPUs with Open Source
+Keeping Documentation Up-To-Date via Automated Screenshot Generation
+End-to-End OCR with Vision Language Models
+Hardware Touch, Stronger SSH
+AI Coding: A Sober Review
+Does MHz still matter?
+Life of an inference request (vLLM V1): How LLMs are served efficiently at scale
+Ubicloud Premium Runners: 2x Faster Builds, 10x Larger Cache
+PostgreSQL Performance: Local vs. Network-Attached Storage
+Ubicloud PostgreSQL: New Features, Higher Performance
+Building Burstables: cpu slicing with cgroups
+Worry-free Kubernetes, with price-performance of bare metal
+Ubicloud's Thin CLIent approach to command line interfaces
+Dewey.py: Rebuilding Deep Research with Open Models
+Ubicloud Burstable VMs starting at $0.01 per hour
+Debugging Hetzner: Uncovering failures with powerstat, sensors, and dmidecode
+Cloud virtualization: Red Hat, AWS Firecracker, and Ubicloud internals
+OpenAI o1 vs. QwQ-32B: An Analysis
+Making GitHub Actions and Docker Layer Caching 4x Faster
+EuroGPT: Open source and privacy conscious alternative to ChatGPT Enterprise
+Private Network Peering under 200 Lines
+Lantern on Ubicloud: Build AI applications with PostgreSQL
+Elastic-Quality Full Text Search on Postgres: Fully managed ParadeDB on Ubicloud
+Ubicloud Load Balancer: Simple and Cost-Effective
+13 Years of Building Infrastructure Control Planes in Ruby
+Difference between running Postgres for yourself and for others
+Ubicloud Block Storage: Encryption
+Announcing New Ubicloud Compute Features
+How we enabled ARM64 VMs
+Ubicloud Firewalls: How Linux Nftables Enables Flexible Rules
+Improving Network Performance with Linux Flowtables
+EU's new cloud portability requirements - What do they mean?
+Ubicloud hosted Arm runners, 100x better price/performance
+Building block storage for the cloud with SPDK (non-replicated)
+Open and portable Postgres-as-a-service
+Learnings from Building a Simple Authorization System (ABAC)
+vCPU, thread, core, node, socket. What do CPU terms mean these days?
+Introducing Ubicloud
+Ubicloud Price Adjustment
+April 27, 2026 · 2 min read
+Ozgun Erdogan
+Co-founder / Co-CEO
+Ubicloud is an open source alternative to AWS. We offer managed cloud services that build on top of PostgreSQL, Kubernetes, vLLM, and others.
+We haven’t increased prices since setting them in 2024. Since then, our infrastructure costs have risen by more than 30%. As a result, we’re increasing prices for most cloud services by 26%. New deployments will see this price increase on May 1, 2026. Existing resources will be charged at the new rate starting June 1, 2026.
+If you’re using our GitHub Actions product, premium runner prices will remain unchanged.
+Why prices are changing
+Ubicloud uses infrastructure providers such as Hetzner, Leaseweb, and AWS for its non-AI services. Over the past two and a half years, we saw our costs increase by 35.3% due to a combination of factors.
+Increase in RAM add-on prices by 5x
+Increase in server setup costs by up to 7x
+Increase in server lease prices by 12-17%
+US dollar depreciating against the Euro. We pay part of our infrastructure bill in Euros while charging customers in USD
+We initially absorbed much of this increase, but recent RAM pricing changes made a price adjustment necessary. To continue investing in the Ubicloud platform, we decided to apply a 26% increase to virtual machines (VMs), PostgreSQL databases, Kubernetes clusters, and GitHub Actions standard runners. GitHub Actions premium runner prices remain unchanged.
+New deployments will be charged at the new rate starting May 1, 2026. Existing resources will move to the new rate on June 1, 2026.
+This price change affects our Germany, Finland, and Virginia regions. AWS-powered regions are unchanged. We’re also aligning Finland pricing with Germany. Below, you can find examples of price updates. We calculate resource consumption at per-minute granularity and invoice monthly.
+New prices
+Virtual Machines
+‍
+Family
+Location
+Old Price
+New Price
+burstable-1
+Germany
+$6.65/mo
+$8.38/mo
+standard-2
+Germany
+$26.60/mo
+$33.52/mo
+standard-2
+Finland
+$25.40/mo
+$33.52/mo
+standard-2
+Virginia
+$33.40/mo
+$42.08/mo
+Drag table left or right to see remaining content
+Managed PostgreSQL
+‍
+Family
+Location
+Old Price
+New Price
+hobby-1
+Germany
+$12.41/mo
+$15.63/mo
+standard-2
+Germany
+$49.62/mo
+$62.52/mo
+standard-2
+Virginia
+$59.76/mo
+$75.30/mo
+standard-2
+AWS
+No change
+No change
+Drag table left or right to see remaining content
+Managed Kubernetes
+‍
+Family
+Location
+Old Price
+New Price
+Single node ‍ (non-HA)
+Germany
+$45.60/mo
+$57.46/mo
+3 nodes (HA)
+Germany
+$136.80/mo
+$172.37/mo
+Single node ‍ (non-HA)
+Virginia
+$51.52/mo
+$64.92/mo
+3 nodes (HA)
+Virginia
+$154.56/mo
+$194.75/mo
+Drag table left or right to see remaining content
+GitHub Action Runners
+‍
+Family
+Old Price
+New Price
+standard runner
+$0.0008/min
+$0.0010/min
+premium-2 runner
+No change
+No change
+Drag table left or right to see remaining content
+Standard x64 runners are no longer available for new customers. New customers can use premium runners, which offer better performance, and whose prices remain unchanged.
+If you have any questions, visit our support page .
+Next up
+Quick Start - Build your own cloud
+Copyright © 2023 Ubicloud.
+All rights reserved.
+About Us Status Support Trust Center Term of Service Contact Us Privacy Policy
+Copyright © 2026 Ubicloud. All rights reserved.

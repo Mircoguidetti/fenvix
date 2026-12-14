@@ -1,0 +1,1217 @@
+URL: https://blog.jetbrains.com/teamcity/2026/03/best-ci-tools/
+Scaricata: 2026-12-14 15:00 UTC
+HTTP: 200 text/html; charset=UTF-8
+---
+Best CI/CD Tools in 2026: Survey Data, Features, And Pricing - The JetBrains Blog
+Skip to content
+Topics
+Search
+Burger menu icon
+IDEs
+CLion
+DataGrip
+GoLand
+IntelliJ IDEA
+PhpStorm
+PyCharm
+RustRover
+Rider
+RubyMine
+WebStorm
+Plugins & Services
+JetBrains Platform
+Scala
+Toolbox App
+JetBrains AI
+Junie
+JetBrains for Data
+Air
+Team Tools
+Datalore
+TeamCity
+YouTrack
+Qodana
+Databao
+.NET & Visual Studio
+.NET Tools
+ReSharper C++
+Languages & Frameworks
+Kotlin
+Ktor
+MPS
+Amper
+Education & Research
+JetBrains Academy
+Research
+Company
+Company Blog
+Security
+Community Programs
+Life at JetBrains
+JetBrains for Startups
+TeamCity
+Powerful CI/CD for DevOps-centric teams
+Follow
+Follow:
+X
+Youtube
+RSS
+Subscribe
+Get TeamCity
+All
+News
+Releases
+Features
+Livestreams
+How-To's
+Guest posts
+Best Practices
+Tools
+Best CI/CD Tools in 2026: Survey Data, Features, And Pricing
+Olga Bedrina
+Updated December 2026 with data from the State of Developer Ecosystem 2026, the CI/CD Tools Adoption Survey 2026, and the AI Pulse Survey.
+The short answer: If your code is on GitHub, start with GitHub Actions. If you’re on GitLab, start with GitLab CI/CD. If you need self-hosted or hybrid infrastructure, complex build pipelines, or central governance across many teams, look at Jenkins, TeamCity, GitLab self-managed, Azure Pipelines, or Buildkite.
+If you’re committed to one cloud or vendor stack, its native tool (AWS CodeBuild, Azure Pipelines, Bitbucket Pipelines) is usually the easiest place to start.
+No single CI/CD tool is best for everyone. GitHub Actions is the most used CI/CD tool in organizations in 2026. Among developers at work, though, Jenkins is just as common, and it leads in companies with more than 1,000 employees. Most teams run CI/CD on infrastructure they control, and many run more than one tool.
+Below, we compare the trade-offs and show what other teams chose, based on our 2026 surveys.
+Full disclosure: we make TeamCity. To keep this comparison fair, we don’t score or rank the tools. Every tool gets the same set of fields, and all usage figures come from our surveys, with sources and bases stated. The Methodology section explains how we chose the tools and checked product facts.
+In this article
+Quick comparison: The best CI/CD tools at a glance
+Best CI/CD tool by use case
+What is CI/CD?
+What changed in 2026
+How to choose a CI/CD tool
+CI/CD tool profiles
+Capabilities comparison
+CI/CD tool pricing comparison
+AI in CI/CD: What it means for tool selection
+Should you switch CI/CD tools?
+FAQ
+Conclusion
+Methodology
+Quick comparison: The best CI/CD tools at a glance
+Comparison
+Quick comparison of CI/CD tools
+Tool
+Best for
+Hosting
+Licensing
+Configuration
+Starting price
+Main trade-off
+GitHub Actions
+Teams whose code is on GitHub
+Cloud, self-hosted runners
+Commercial (SaaS)
+YAML
+Free plan with 2,000 minutes/month; Team $4/user/month
+Tied to GitHub
+GitLab CI/CD
+Teams that want one DevSecOps platform
+Cloud, self-managed, dedicated
+Open core
+YAML
+Free (400 compute minutes); Premium $29/user/month
+Works best if GitLab is your code platform
+Jenkins
+Maximum control and custom workflows
+Self-hosted
+Open source (MIT)
+Jenkinsfile (Groovy), UI
+Free; you pay for infrastructure and upkeep
+Plugin and upgrade maintenance
+Azure Pipelines
+Microsoft and Azure-centric organizations
+Cloud (Azure DevOps Services), self-hosted (Azure DevOps Server)
+Commercial
+YAML, classic UI
+1 free hosted job (1,800 min/month); extra jobs $40/month
+Strongest inside the Microsoft ecosystem
+TeamCity
+Complex build chains and hybrid setups
+Cloud, self-hosted
+Commercial with free tier
+Kotlin DSL, YAML, UI
+Free on-premises (3 agents); Cloud from €15/committer/month
+Learning curve for advanced features
+CircleCI
+Cloud-native teams that want managed parallel builds
+Cloud, self-hosted runners, server
+Commercial
+YAML
+Free (30,000 credits/month); Performance from $15/month
+Credit model needs monitoring
+Buildkite
+Large builds on your own compute with a hosted control plane
+Hybrid (hosted control plane, self-hosted or hosted agents)
+Commercial (open-source agent)
+YAML
+Free (up to 5 users); Pro $30/active user/month
+You run and scale the agents
+Bitbucket Pipelines
+Teams on Bitbucket Cloud and Jira
+Cloud, self-hosted runners
+Commercial (SaaS)
+YAML
+Free (50 min/month); Standard $3.65/user/month
+Tied to Bitbucket Cloud
+Harness CI
+Organizations that want CI, CD, and governance from one vendor
+Cloud, self-managed
+Commercial (open-source edition available)
+YAML, visual editor
+Free (1,000 units/month); Enterprise by quote
+Most value when you adopt several modules
+AWS CodeBuild and CodePipeline
+Teams that build and deploy only on AWS
+Fully managed (AWS)
+Commercial (cloud service)
+buildspec YAML, JSON
+From $0.005 per build minute; 100 free minutes/month
+Limited outside AWS
+Read the full tool profiles below, or jump to the capabilities and pricing tables.
+Best CI/CD tool by use case
+Most tools can handle several of these use cases. This table shows where each one is most often a natural fit, so use it as a starting point for your shortlist.
+Comparison
+Best CI/CD tool by use case
+Use case
+Tools to start with
+Why
+Startups and small teams
+GitHub Actions, GitLab CI/CD, Bitbucket Pipelines
+Free tiers, no servers to run, and CI next to the code. GitHub Actions leads clearly in companies with up to 50 employees
+Enterprise and large engineering teams
+Jenkins, TeamCity, GitLab self-managed, Azure Pipelines, Buildkite, Harness
+Self-hosted or hybrid options, RBAC and SSO, and scale across many teams. Jenkins leads in companies with more than 1,000 employees
+Kubernetes and microservices
+Any CI tool plus Argo CD or Flux; Tekton for Kubernetes-native pipelines
+CI builds and tests the images, GitOps tools deploy them to clusters
+Azure and the Microsoft stack
+Azure Pipelines, GitHub Actions
+Native integration with Azure, Microsoft Entra ID, and Azure Repos or GitHub
+DevSecOps and compliance
+GitLab Ultimate, GitHub Enterprise with Advanced Security, Harness, or a self-hosted tool such as TeamCity or Jenkins
+Built-in security scanning, audit logs, approvals, and the option to keep builds on your own network (see the DevSecOps FAQ )
+Mobile apps
+Bitrise , Codemagic , or a general tool with macOS runners (GitHub Actions, CircleCI, Azure Pipelines, TeamCity)
+iOS builds need macOS machines; mobile-focused services add code signing and app store publishing
+Game development
+GitHub Actions, GitLab CI/CD, Jenkins, Unity Build Automation, Epic Horde, TeamCity
+Large binary assets, Perforce support, and build farms matter more than in other domains (see game development )
+What is CI/CD?
+Continuous integration (CI) means every code change is automatically built and tested as soon as it’s pushed, so problems surface in minutes rather than weeks.
+Continuous delivery (CD) extends this by keeping every passing change ready to release, with deployment to production triggered by a person.
+Continuous deployment goes one step further and releases every passing change automatically.
+A CI/CD tool runs these steps as a pipeline: it watches your repository, starts builds on agents or runners, runs tests, reports results, and can deploy the output. Most tools in this guide work as both continuous integration tools and continuous delivery tools.
+Dedicated continuous delivery tools such as Argo CD and Flux (GitOps tools for Kubernetes) cover only the deployment side and are used together with a CI tool.
+What changed in 2026
+GitHub Actions leads in organizations. In the organization-level CI/CD Tools Adoption Survey 2026, 47% of respondents say their organization uses GitHub Actions, followed by GitLab CI (32%) and Jenkins (28%).
+Among developers at work, GitHub Actions and Jenkins are about even. In the State of Developer Ecosystem 2026, 38% of developers who use CI tools at work use GitHub Actions and 37% use Jenkins. A year earlier, Jenkins was ahead (42% vs. 40%).
+Company size decides the leader. GitHub Actions leads clearly in companies with up to 50 employees, and Jenkins leads in companies with more than 1,000. In between, the two are close.
+Most CI/CD still runs on infrastructure teams control. 72.8% of developers run their primary CI/CD tool on their own premises (30.5%) or on cloud instances they manage (42.3%). 24.4% use a fully managed service.
+Running several tools is common. 42% of organizations use two or more CI/CD tools, and 17% use three or more.
+About half of organizations use AI in CI/CD. 48.8% use AI for at least one CI/CD task, 43% don’t, and 8% aren’t sure. Code review is the most common use.
+Key numbers
+CI/CD tools in 2026, by the numbers
+47% of organizations use GitHub Actions, ahead of GitLab CI (32%) and Jenkins (28%) [CI/CD survey]
+38% vs. 37% of developers at work use GitHub Actions vs. Jenkins: about even [DevEco]
+56% of developers use GitHub Actions for personal projects, up from 48% [DevEco]
+72.8% of developers run their primary CI/CD tool on premises or on self-managed cloud [DevEco]
+42% of organizations use two or more CI/CD tools [CI/CD survey]
+48.8% of organizations use AI for at least one CI/CD task; 8% aren't sure [CI/CD survey]
+[DevEco] = State of Developer Ecosystem 2026, individual developers, weighted. [CI/CD survey] = CI/CD Tools Adoption Survey 2026 (TeamCity and JetBrains Research), one response per organization, weighted. Figures from the two surveys are not directly comparable.
+The two surveys answer different questions:
+The CI/CD Tools Adoption Survey asks which tools an organization uses, so each response describes a company.
+The Developer Ecosystem Survey asks individual developers which CI systems they use at work, so large companies are represented by many developers. That’s why the shares differ, and why we never combine the two surveys in one chart.
+CI/CD tools in organizations
+Organizations · 2026
+GitHub Actions is used in nearly half of organizations
+Which CI/CD tools does your organization use? (Multiple answers allowed)
+GitHub Actions
+47%
+GitLab CI
+32%
+Jenkins
+28%
+Azure DevOps Server
+15%
+TeamCity
+10%
+AWS CodePipeline / CodeBuild
+7%
+Bitbucket Pipelines
+6%
+Custom tool
+5%
+Google Cloud Build
+4%
+CircleCI
+3%
+Bamboo
+3%
+Buildkite
+1%
+Harness CI/CD
+1%
+Travis CI
+1%
+Other
+6%
+Our organization does not use any CI/CD tools
+3%
+CI/CD tools used in organizations, 2026 Tool
+2026
+2025
+GitHub Actions
+47%
+41%
+GitLab CI
+32%
+34%
+Jenkins
+28%
+31%
+Azure DevOps Server
+15%
+14%
+TeamCity
+10%
+7%
+AWS CodePipeline / CodeBuild
+7%
+not asked
+Bitbucket Pipelines
+6%
+7%
+Custom tool
+5%
+5%
+Google Cloud Build
+4%
+4%
+CircleCI
+3%
+3%
+Bamboo
+3%
+2%
+Buildkite
+1%
+not asked
+Harness CI/CD
+1%
+not asked
+Travis CI
+1%
+not asked
+Other
+6%
+8%
+Our organization does not use any CI/CD tools
+3%
+2%
+CI/CD Tools Adoption Survey 2026 (TeamCity and JetBrains Research). One response per organization; 598 completed responses. Weighted. Multi-select, so shares add up to more than 100%. 2025 values (in tooltips and table) are shown as “not asked” where the option wasn’t offered in 2025.
+GitHub Actions grew the most, from 41% of organizations in 2025 to 47% in 2026. GitLab CI and Jenkins each lost two to three points. The full year-over-year breakdown is in The State of CI/CD in 2026 .
+CI systems developers use at work
+Individual developers who use CI tools at work · 2025 vs. 2026
+Among developers at work, GitHub Actions and Jenkins are now neck and neck
+Which continuous integration (CI) system do you regularly use in your company or organization? (Multiple answers allowed)
+2025
+2026
+GitHub Actions
+40% (2025)
+38% (2026)
+Jenkins
+42% (2025)
+37% (2026)
+GitLab CI
+24% (2025)
+23% (2026)
+Azure DevOps
+11% (2025)
+12% (2026)
+Custom tool
+5% (2025)
+6% (2026)
+AWS CodePipeline
+7% (2025)
+5% (2026)
+Bitbucket Pipelines
+5% (2025)
+4% (2026)
+CircleCI
+4% (2025)
+4% (2026)
+TeamCity
+5% (2025)
+4% (2026)
+Google Cloud Build
+4% (2025)
+3% (2026)
+Bamboo
+3% (2025)
+2% (2026)
+Travis CI
+2% (2025)
+2% (2026)
+Among developers at work, GitHub Actions and Jenkins are now neck and neck Tool
+2025
+2026
+GitHub Actions
+39.6%
+38.1%
+Jenkins
+41.6%
+37.0%
+GitLab CI
+23.6%
+22.8%
+Azure DevOps
+11.3%
+11.7%
+Custom tool
+4.6%
+6.1%
+AWS CodePipeline
+7.0%
+4.6%
+Bitbucket Pipelines
+4.9%
+4.2%
+CircleCI
+3.7%
+3.9%
+TeamCity
+5.2%
+3.9%
+Google Cloud Build
+3.5%
+3.3%
+Bamboo
+3.3%
+1.9%
+Travis CI
+2.2%
+1.6%
+State of Developer Ecosystem 2026 (n=2,343) and 2025 (n=1,728), respondents who regularly use CI/CD tools. Weighted. Each respondent is an individual developer, so large companies are represented by many developers. The one-point GitHub Actions–Jenkins difference in 2026 is not a meaningful lead. AWS CodePipeline includes AWS CodeStar.
+Among developers who use CI tools at work, GitHub Actions (38%) and Jenkins (37%) are about even, well ahead of GitLab CI (23%) and Azure DevOps (12%). The trend tells you more than the ranking: Jenkins lost about 5 percentage points since 2025, while GitHub Actions stayed roughly flat.
+CI in personal projects
+In personal and side projects, GitHub Actions is far ahead and still growing: 56% of developers use it, up from 48% a year earlier. Jenkins (16%) and GitLab CI (15%) follow, and 20% of developers don’t use any CI for personal projects.
+Personal and side projects · 2025 vs. 2026
+GitHub Actions pulls further ahead in personal projects
+Which CI system(s) do you regularly use for your personal or side projects? (Multiple answers allowed)
+2025
+2026
+GitHub Actions
+48% (2025)
+56% (2026)
+Jenkins
+19% (2025)
+16% (2026)
+GitLab CI
+13% (2025)
+15% (2026)
+Azure DevOps
+5% (2025)
+4% (2026)
+AWS CodePipeline
+2% (2025)
+3% (2026)
+Custom tool
+2% (2025)
+3% (2026)
+Google Cloud Build
+2% (2025)
+3% (2026)
+Bitbucket Pipelines
+3% (2025)
+2% (2026)
+CircleCI
+3% (2025)
+2% (2026)
+TeamCity
+2% (2025)
+1% (2026)
+No CI for personal projects
+25% (2025)
+20% (2026)
+GitHub Actions pulls further ahead in personal projects Tool
+2025
+2026
+GitHub Actions
+47.7%
+55.8%
+Jenkins
+18.6%
+15.6%
+GitLab CI
+12.6%
+15.0%
+Azure DevOps
+5.4%
+4.1%
+AWS CodePipeline
+2.4%
+3.3%
+Custom tool
+2.1%
+3.2%
+Google Cloud Build
+1.8%
+2.7%
+Bitbucket Pipelines
+3.2%
+2.4%
+CircleCI
+2.6%
+1.7%
+TeamCity
+1.7%
+1.1%
+No CI for personal projects
+24.6%
+20.0%
+State of Developer Ecosystem 2026 (n=1,759) and 2025 (n=1,720), respondents who regularly use CI/CD tools. Weighted.
+Why such a gap between personal and work use? A side project starts from scratch, while a company setup comes with years of pipelines, integrations, and switching costs.
+Company size changes the ranking
+In companies with 2–10 people, 55% of developers use GitHub Actions and 22% use Jenkins. With 11–50 employees, it’s 45% vs. 24%.
+From 51 to 1,000 employees, the two are close. Jenkins is slightly ahead in companies with 51–500 employees (42% vs. 38%), and GitHub Actions in those with 501–1,000 (39% vs. 35%). GitLab CI grows with company size, from 12% in the smallest companies to 29% at 501–1,000 employees.
+Above 1,000 employees, Jenkins leads: 48% vs. 32% in companies with 1,001–5,000 employees, and 41% vs. 30% in companies with more than 5,000.
+Developers who use CI tools at work · by company size · 2026
+Small companies pick GitHub Actions, large ones keep Jenkins
+Which continuous integration (CI) system do you regularly use in your company or organization?
+GitHub Actions
+Jenkins
+GitLab CI
+2–10 employees
+55% GitHub Actions
+22% Jenkins
+12% GitLab CI
+11–50 employees
+44% GitHub Actions
+24% Jenkins
+20% GitLab CI
+51–500 employees
+38% GitHub Actions
+42% Jenkins
+23% GitLab CI
+501–1,000 employees
+39% GitHub Actions
+35% Jenkins
+28% GitLab CI
+1,001–5,000 employees
+32% GitHub Actions
+48% Jenkins
+26% GitLab CI
+5,000+ employees
+30% GitHub Actions
+41% Jenkins
+25% GitLab CI
+Top CI tools by company size Company size
+GitHub Actions
+Jenkins
+GitLab CI
+n
+2–10
+54.9%
+21.5%
+12.3%
+208
+11–50
+44.5%
+24.3%
+20.1%
+377
+51–500
+38.1%
+42.1%
+23.3%
+634
+501–1,000
+39.1%
+35.0%
+28.5%
+213
+1,001–5,000
+32.0%
+48.1%
+26.1%
+329
+5,000+
+29.7%
+40.9%
+25.1%
+518
+State of Developer Ecosystem 2026, respondents who regularly use CI/CD tools, by number of employees (n=2,279). Weighted. Smaller segments have wider margins of error (n shown in tooltips).
+TeamCity’s share is highest in companies with 1,001–5,000 employees (7%), and custom-built CI tools reach 13% in companies with more than 5,000 employees.
+Most organizations run more than one tool
+Organizations · 2026
+42% of organizations run more than one CI/CD tool
+Which CI/CD tools are currently used in your organization? (Count of tools selected)
+58%
+25%
+17%
+One tool: 58%
+Two tools: 25%
+Three or more: 17%
+Number of CI/CD tools per organization Tools in use
+Share of organizations
+One tool
+58.0%
+Two tools
+25.4%
+Three or more
+16.6%
+CI/CD Tools Adoption Survey 2026 (TeamCity and JetBrains Research), respondents whose organization uses at least one CI/CD tool (n=827). Includes partial responses. Weighted. Respondents were recruited among CI/CD users.
+Compared to 2025, two-tool setups shrank (33% → 25%) and setups with three or more tools grew (12% → 17%). Two tools often mean a migration in progress. Three or more usually reflect different departments, clients, or acquired teams.
+“We manage things via GitHub Actions, but need Jenkins for dedicated machines and specialized hardware. As well as cost reductions.”
+– Respondent, CI/CD Tools Adoption Survey 2026
+Where CI/CD runs
+Primary CI/CD tool · 2026
+72.8% of developers run CI/CD on infrastructure they control
+Which type of installation does your primary CI/CD tool have?
+On own premises
+Self-managed cloud instances
+Fully managed cloud service
+Other
+All developers
+30%
+42%
+24%
+2–10 employees
+35%
+32%
+28%
+11–50 employees
+30%
+39%
+28%
+51–500 employees
+32%
+42%
+24%
+501–1,000 employees
+30%
+45%
+23%
+1,001–5,000 employees
+30%
+47%
+22%
+5,000+ employees
+23%
+52%
+23%
+Installation type of primary CI/CD tool Group
+On own premises
+Self-managed cloud
+Fully managed
+Other
+All developers
+30.5%
+42.3%
+24.4%
+2.8%
+2–10
+35.3%
+32.4%
+27.8%
+4.5%
+11–50
+29.8%
+38.8%
+28.5%
+2.9%
+51–500
+32.4%
+41.9%
+23.5%
+2.2%
+501–1,000
+30.0%
+45.0%
+22.6%
+2.3%
+1,001–5,000
+29.5%
+46.6%
+22.0%
+1.9%
+5,000+
+22.7%
+52.0%
+22.8%
+2.5%
+State of Developer Ecosystem 2026, n=4,445 (all), segments by number of employees. Weighted. Single answer, so each row adds up to 100%.
+Self-managed setups grow with company size. In companies with more than 5,000 employees, 75% of developers use a primary CI/CD tool that runs on premises or on self-managed cloud instances. If your organization has similar requirements, cloud-only products are off the table before you even compare features.
+How to choose a CI/CD tool
+Most CI/CD tools cover the same core jobs: run builds and tests on every change, and deploy the result. The differences are in how pipelines are configured, where builds run, how the tool scales, and how much control it gives you over security and infrastructure.
+What to evaluate
+Comparison
+What to evaluate in a CI/CD tool
+Criterion
+Why it matters
+What to look for
+Hosting and data location
+Data residency, compliance, and network access to internal systems
+Cloud, self-hosted, or hybrid options; self-hosted runners or agents
+Pipeline configuration
+How easily you describe and maintain build, test, and deploy logic
+Config as code (YAML, DSL), reusable templates, version control
+Scale and parallelism
+How quickly pipelines run under load and in large repositories
+Distributed agents, build dependencies, caching, concurrency controls
+Integrations
+CI/CD sits between your VCS, cloud, and collaboration tools
+Native VCS support, API, plugin or extension ecosystem
+Security and compliance
+Protects code and secrets, supports audits
+RBAC, SSO/SAML, secrets management, audit logs, approval gates
+Developer and agent experience
+Developers and, increasingly, AI agents use CI/CD directly
+Clear UI, IDE plugins, CLI, complete API, MCP server or agent skills
+Observability
+Debugging failed and flaky builds, tracking pipeline health
+Build history, test analytics, flaky test detection, metrics export
+Total cost of ownership
+License or usage fees are only part of the cost
+Pricing model, infrastructure, maintenance hours, AI usage costs
+Most teams monitor pipelines with what their CI/CD tool already provides: 76% of developers use its built-in dashboards, and 29% add metrics tools such as Prometheus and Grafana. Read more about CI/CD pipeline observability .
+Licensing and hosting are separate decisions
+“Open source vs. commercial” is often framed as one choice, but licensing and hosting are two different questions:
+Licensing: open source (Jenkins, GoCD, Tekton, Argo CD, Flux), open core (GitLab), commercial with a free tier (TeamCity, CircleCI, GitHub Actions, Azure Pipelines), or usage-priced cloud services (AWS CodeBuild, Google Cloud Build).
+Hosting: fully managed SaaS, a hosted control plane with your own build machines (GitHub Actions, CircleCI, Buildkite, and others with self-hosted runners), or fully self-hosted (Jenkins, TeamCity On-Premises, GitLab self-managed, Azure DevOps Server).
+A free license doesn’t mean a free tool. With self-hosted open-source tools, you pay in infrastructure, upgrades, plugin maintenance, and the time of the people who keep it running. With SaaS tools, you pay in usage fees that grow with build volume. Compare both on the same terms.
+“Due to historical circumstances, a single project has inherited assets from several legacy projects. As a result, management requires the use of multiple tools. Although an integration plan has been formulated, a lack of personnel has left it unimplemented over time.”
+– Respondent, CI/CD Tools Adoption Survey 2026
+Requirements for larger organizations
+As organizations grow, governance starts to matter as much as features: SSO/SAML and fine-grained RBAC, audit logs (including for changes made by AI agents), approval gates for sensitive environments, policy as code, backup and disaster recovery, and the ability to run alongside existing tools during a gradual migration.
+Step-by-step selection guide
+Comparison
+Step-by-step selection guide
+Step
+Question
+If yes
+If no
+1
+Do you need full control over infrastructure, or have strict on-premises or data residency rules?
+Shortlist self-hosted or hybrid tools: Jenkins, TeamCity, GitLab self-managed, Azure DevOps Server, Buildkite.
+Go to step 2.
+2
+Is most of your code on GitHub?
+Start with GitHub Actions.
+Go to step 3.
+3
+Is GitLab your code and issue platform?
+Start with GitLab CI/CD.
+Go to step 4.
+4
+Are you committed to one cloud provider or vendor stack?
+Evaluate its native tool: AWS CodeBuild and CodePipeline, Azure Pipelines, Google Cloud Build, or Bitbucket Pipelines.
+Go to step 5.
+5
+Do you have large monorepos, long build chains, or strict performance requirements?
+Compare build dependencies, caching, and agent scaling in TeamCity, Buildkite, GitLab, CircleCI, and Jenkins.
+Go to step 6.
+6
+Are RBAC, SSO, audit logs, and approvals hard requirements?
+Check these features on your shortlist and the plan tier they require.
+Go to step 7.
+7
+Will developers or AI agents drive CI/CD from the IDE, CLI, or an agent?
+Check each tool’s CLI, API, IDE plugins, and MCP or agent integrations.
+Go to step 8.
+8
+Is minimal maintenance your top priority?
+Prefer managed options: GitHub Actions, CircleCI, TeamCity Cloud, Bitbucket Pipelines, Harness, or a cloud-native service.
+Choose based on ecosystem fit and total cost.
+👉 Read also: How To Choose a CI/CD Tool: A Framework
+CI/CD tool profiles
+We chose these ten tools as a representative shortlist: the most used tools in our 2026 surveys, plus tools that cover different hosting models and appear regularly in buyer evaluations. They’re listed in order of organizational usage in the CI/CD Tools Adoption Survey 2026, not by quality.
+Usage figures come from two surveys: “organizations” refers to the CI/CD Tools Adoption Survey 2026, and “developers at work” refers to the State of Developer Ecosystem 2026.
+GitHub Actions
+Hosting: Cloud with GitHub-hosted runners; self-hosted runners; GitHub Enterprise Server for self-managed GitHub
+Licensing: Commercial (SaaS); the runner is open source
+Configuration: YAML workflow files in the repository
+Usage in 2026: 47% of organizations; 38% of developers at work; 56% of developers in personal projects
+GitHub Actions is built into GitHub, so workflows trigger on pull requests, pushes, and releases without external webhooks. It’s also the tool organizations consider most often when they evaluate a switch: 27% of those considering a new CI/CD tool have GitHub Actions on their shortlist.
+Best for: Teams whose code is on GitHub and who want CI/CD with minimal setup.
+Strengths: Native pull request checks, a large marketplace of reusable actions, matrix builds, and a quick start for new projects.
+Trade-offs: Tightly coupled to GitHub. If you use several VCS providers, or don’t want one vendor for both code and CI, plan for that. Hosted-runner costs grow with build volume.
+Links: Documentation · Pricing
+“In case of test environment, we use GitHub Actions as it provides us free tier pipelines and even the junior developers can deploy and test their work like the live environment.”
+– Respondent, CI/CD Tools Adoption Survey 2026
+👉 Read also: Best GitHub Actions Alternatives in 2026
+GitLab CI/CD
+Hosting: GitLab.com (SaaS), GitLab Dedicated, and self-managed
+Licensing: Open core (free Community Edition, paid tiers)
+Configuration: YAML .gitlab-ci.yml files
+Usage in 2026: 32% of organizations; 23% of developers at work; 15% in personal projects
+GitLab CI/CD is part of a platform that combines source control, issue tracking, CI/CD, and security testing. Many teams choose it because the CI is next to the code: “We’re using GitLab for versioning” and “because our repository is GitLab” are among the most common reasons respondents give.
+Best for: Teams that want code, CI/CD, and security checks in one platform.
+Strengths: Security scanning in merge requests (in paid tiers), multi-project pipelines, and the same product in SaaS and self-managed form.
+Trade-offs: Works best if GitLab is also your code platform. Other VCS providers are supported with fewer native features.
+Links: Documentation · Pricing
+Jenkins
+Hosting: Self-hosted
+Licensing: Open source (MIT)
+Configuration: Jenkinsfile (Groovy, declarative or scripted) and web UI
+Usage in 2026: 28% of organizations; 37% of developers at work; 16% in personal projects
+Jenkins is one of the most widely used CI tools for professional work and still leads among developers in companies with more than 1,000 employees. Its plugin ecosystem covers almost any integration, which is why many organizations rely on it for complex or long-running setups.
+It also has the largest installed base to move away from. Among organizations that changed their primary CI/CD tool, Jenkins was the most common previous tool (19%). That says as much about how widely Jenkins is deployed as about the tool itself.
+Respondents value its flexibility: “Some stuff works really well in Jenkins, specifically Windows-related things.” Others note the cost of that flexibility: “Jenkins requires more specialized knowledge, and the configuration is accessible to fewer people.”
+Best for: Organizations with established self-hosted infrastructure and in-house CI/CD expertise.
+Strengths: Runs anywhere, no license fee, and a plugin for almost every tool and workflow.
+Trade-offs: You own upgrades, plugin compatibility, security patching, and scaling. None of this shows up on an invoice, but all of it takes engineering time.
+Links: Documentation · Plugins
+👉 Read also: CloudBees vs. TeamCity: Enterprise CI/CD Beyond Jenkins
+Azure Pipelines
+Hosting: Cloud (Azure DevOps Services) and self-hosted (Azure DevOps Server); Microsoft-hosted and self-hosted agents
+Licensing: Commercial with a free tier
+Configuration: YAML pipelines and classic UI pipelines
+Usage in 2026: 15% of organizations; 12% of developers at work
+Azure Pipelines is the CI/CD service in Azure DevOps, available in the cloud as Azure DevOps Services or self-hosted as Azure DevOps Server. It’s a common choice in organizations invested in Microsoft tools, and it’s often used alongside Azure Boards, Repos, and Artifacts.
+Best for: Microsoft-centric organizations and teams deploying to Azure.
+Strengths: Integration with Azure and Microsoft Entra ID, support for Windows, Linux, and macOS builds, and both cloud and self-hosted options.
+Trade-offs: The most value comes when you also use other Microsoft services. Teams standardizing on GitHub may prefer GitHub Actions, which Microsoft also owns.
+Links: Documentation · Pricing
+TeamCity
+Hosting: Self-hosted (TeamCity On-Premises) and cloud (TeamCity Cloud); self-hosted and cloud build agents
+Licensing: Commercial with a free on-premises tier
+Configuration: Kotlin DSL, YAML, and web UI
+Usage in 2026: 10% of organizations; 4% of developers at work, 7% in companies with 1,001–5,000 employees
+TeamCity is a CI/CD server for teams that build many projects across languages and platforms. It supports a wide range of VCS providers and build tools, and offers build chains with snapshot dependencies, test history, and flaky test detection.
+The two usage figures differ because one survey counts organizations and the other counts individual developers. Both are reported in The State of CI/CD in 2026 .
+Best for: Organizations with complex pipelines, hybrid cloud and on-premises infrastructure, or central governance across many teams.
+Strengths: Build chains, test history and flaky test detection, hybrid build agents, and integration with JetBrains IDEs.
+Trade-offs: The breadth of features means a learning curve. Self-hosted installations need a server and agents you maintain.
+Links: Documentation · Pricing
+CircleCI
+Hosting: Cloud; self-hosted runners; CircleCI server for self-hosted installations
+Licensing: Commercial with a free plan
+Configuration: YAML in the repository
+Usage in 2026: 3% of organizations; 4% of developers at work
+CircleCI is a cloud CI/CD service built around container-based builds, parallelism, and reusable configuration packages (orbs).
+Best for: Cloud-native teams that want managed builds with fine-grained control over compute.
+Strengths: Resource classes, test splitting across parallel containers, Docker and Kubernetes support, and build insights.
+Trade-offs: Credit-based pricing takes monitoring to predict, especially as build volume grows.
+Links: Documentation · Pricing
+Buildkite
+Hosting: Hosted control plane with self-hosted agents, or Buildkite-hosted agents
+Licensing: Commercial; the agent is open source
+Configuration: YAML, including pipelines generated at runtime
+Usage in 2026: 1% of organizations
+Buildkite separates orchestration from execution: the control plane runs as a service, and builds run on agents in your own infrastructure or on Buildkite-hosted agents.
+Best for: Teams with large builds that want to keep compute in their own cloud or data center without running a CI server.
+Strengths: Hybrid execution, dynamic pipelines, and control over build hardware.
+Trade-offs: With self-hosted agents, you’re responsible for provisioning and scaling them.
+Links: Documentation · Pricing
+Bitbucket Pipelines
+Hosting: Cloud; self-hosted runners
+Licensing: Commercial (SaaS), included in Bitbucket Cloud plans
+Configuration: YAML bitbucket-pipelines.yml
+Usage in 2026: 6% of organizations; 4% of developers at work
+Bitbucket Pipelines is built into Bitbucket Cloud, much like GitHub Actions is built into GitHub. Its adoption follows the Atlassian stack.
+Best for: Teams on Bitbucket Cloud that use Jira and Confluence.
+Strengths: Native integration with Bitbucket repositories and Jira, and a simple setup.
+Trade-offs: Only works with Bitbucket Cloud repositories.
+Links: Documentation · Pricing
+Harness CI
+Hosting: Cloud (including Harness-hosted builds) and self-managed
+Licensing: Commercial; an open-source edition is available
+Configuration: YAML and visual pipeline editor
+Usage in 2026: 1% of organizations; about 1% of developers at work
+Harness offers CI as part of a broader software delivery platform that also covers CD, feature flags, cloud cost management, and security testing.
+Best for: Organizations that want CI, CD, and governance features from one vendor.
+Strengths: Policy as code, deployment strategies such as canary and blue-green in Harness CD, and test intelligence for selective test runs.
+Trade-offs: The most value comes when you adopt several Harness modules.
+Links: Documentation · Pricing
+AWS CodeBuild and AWS CodePipeline
+Hosting: Fully managed AWS services
+Licensing: Commercial cloud service, pay as you go
+Configuration: buildspec YAML (CodeBuild); JSON, console, or infrastructure as code (CodePipeline)
+Usage in 2026: 7% of organizations; 5% of developers at work
+CodeBuild runs builds and tests, and CodePipeline orchestrates release stages. Teams use them when they want pipelines to live entirely inside their AWS accounts.
+Best for: Teams that build and deploy only on AWS.
+Strengths: IAM-based access control, integration with other AWS services, and no servers to manage.
+Trade-offs: Pipelines span several AWS services, and the tools are of limited use outside AWS.
+Links: CodeBuild documentation · CodePipeline documentation · CodeBuild pricing
+Continuous delivery tools: Argo CD and Flux
+Argo CD and Flux are open-source continuous delivery tools for Kubernetes that follow the GitOps model. They do a different job from the CI tools above: they continuously sync what’s running in a cluster with the desired state stored in Git. They don’t build or test code. Teams typically combine them with a CI tool, which builds and tests the change and updates the Git repository that Argo CD or Flux deploys from.
+If you’re comparing continuous delivery and continuous deployment tools beyond Kubernetes, dedicated deployment tools such as Octopus Deploy , Spinnaker , and Harness CD handle release orchestration, environments, and rollbacks, and also sit next to a CI tool.
+Specialized and established alternatives
+These tools have a smaller share in our surveys or serve narrower use cases, but you’ll meet them in practice, often as part of legacy or ecosystem-specific setups.
+Comparison
+Specialized and established alternatives
+Tool
+Hosting and licensing
+Typical use
+Notes
+Google Cloud Build
+Fully managed (Google Cloud)
+GCP-native and container builds
+4% of organizations
+Bamboo
+Self-hosted (Atlassian Data Center)
+Atlassian Data Center environments
+Continues beyond 2029 (see below); 3% of organizations
+Travis CI
+Cloud, enterprise self-hosted
+Established, often open-source, projects
+1% of organizations
+Semaphore
+Cloud, self-hosted; open-source edition
+Fast CI for GitHub, GitLab, and Bitbucket
+GoCD
+Self-hosted, open source
+Modeling complex deployment pipelines and promotions
+Tekton
+Self-hosted on Kubernetes, open source
+Building blocks for Kubernetes-native CI/CD
+Drone CI
+Self-hosted, open source
+Lightweight container-based pipelines
+AppVeyor
+Cloud, self-hosted
+Windows and .NET builds
+Epic Horde
+Self-hosted
+Unreal Engine and game development build farms
+Custom-built tools
+Self-hosted
+Highly specific infrastructure or performance needs
+6% of developers at work, 13% in companies with 5,000+ employees
+Bamboo: Atlassian ended support for Bamboo Server in February 2024. Bamboo Data Center is different. Atlassian has announced end of life for most Data Center products in 2029, but Bamboo and Bitbucket Data Center are exceptions : they continue beyond 2029, and existing customers can move to a Bitbucket Hybrid License covering Bitbucket Data Center, Bamboo Data Center, and Bitbucket Cloud.
+Teams still on Bamboo don’t face a forced deadline, but it’s a good moment to review their CI/CD setup.
+👉 Read more: Bamboo End of Life: How to Prepare and Choose the Right CI/CD Replacement
+Game development is a CI/CD market of its own. In the Developer Ecosystem 2026 data, 37% of game developers don’t use any CI/CD for their game projects. Among the rest, GitHub Actions (33%) leads, followed by GitLab CI (15%), Jenkins (14%), Unity Build Automation (8%), Epic Horde (5%), and TeamCity (5%).
+Capabilities comparison
+Here’s how the ten profiled tools compare at a high level. Feature availability can depend on plan tier, so check vendor documentation for your edition.
+Comparison
+CI/CD tools compared: capabilities
+Tool
+Hosting
+Config
+Scale and parallelism
+VCS integration
+Secrets and access control
+Observability
+GitHub Actions
+Cloud, self-hosted runners
+YAML
+Matrix builds, larger hosted runners, self-hosted runners
+GitHub
+Encrypted secrets, environments, GitHub roles
+Workflow logs, run history
+GitLab CI/CD
+SaaS, self-managed
+YAML
+Parallel jobs, autoscaling runners
+GitLab (others via mirroring or external CI)
+RBAC, SSO/SAML, protected variables
+Pipeline graphs, CI/CD analytics
+Jenkins
+Self-hosted
+Groovy, UI
+Distributed agents
+Any, via plugins
+RBAC and secrets via plugins
+Via plugins
+Azure Pipelines
+Cloud, self-hosted
+YAML, UI
+Parallel jobs, Microsoft-hosted and self-hosted agents
+Azure Repos, GitHub, Bitbucket, others
+RBAC, Microsoft Entra ID, variable groups, Key Vault
+Pipeline analytics, dashboards
+TeamCity
+Self-hosted, cloud
+Kotlin DSL, YAML, UI
+Distributed agents, build chains, cloud agents
+Git, Perforce, Mercurial, Subversion, others
+RBAC, SSO, secure parameters
+Build history, test analytics, flaky test detection
+CircleCI
+Cloud, server, self-hosted runners
+YAML
+Parallel containers, test splitting, resource classes
+GitHub, GitLab, Bitbucket
+Contexts, restricted variables
+Insights dashboard
+Buildkite
+Hybrid
+YAML
+Scales with your agents, dynamic pipelines
+GitHub, GitLab, Bitbucket, others
+Teams, SSO, agent-level secrets
+Build and test analytics
+Bitbucket Pipelines
+Cloud, self-hosted runners
+YAML
+Parallel steps, runner sizes
+Bitbucket Cloud
+Repository and deployment variables, permissions
+Pipeline logs and history
+Harness CI
+Cloud, self-managed
+YAML, UI
+Hosted and self-managed build infrastructure
+GitHub, GitLab, Bitbucket, others
+RBAC, policy as code, audit trails
+Pipeline and test insights
+AWS CodeBuild / CodePipeline
+Fully managed
+YAML, JSON
+Managed build capacity
+GitHub, GitLab, Bitbucket (via connections)
+IAM, Secrets Manager
+CloudWatch logs and metrics
+CI/CD tool pricing comparison
+Prices below are list prices in USD from each vendor’s pricing page, checked on November 26, 2026. Usage units differ between vendors (minutes, credits, units, parallel jobs), so compare them on your own workload.
+Comparison
+CI/CD tools compared: pricing and TCO
+Tool
+Free option
+Paid plans
+Extra usage
+Pricing page
+GitHub Actions
+2,000 minutes/month on private repos (Free plan); standard runners free for public repos
+Team $4/user/month (3,000 minutes); Enterprise $21/user/month (50,000 minutes)
+$0.006/minute for a standard Linux 2-core runner; self-hosted runners don’t use the quota
+GitHub pricing
+GitLab CI/CD
+Free: 400 compute minutes/month, up to 5 users in private groups on GitLab.com
+Premium $29/user/month billed annually (10,000 minutes); Ultimate by quote (50,000 minutes)
+$10 per 1,000 compute minutes
+GitLab pricing
+Jenkins
+Free and open source
+–
+Your servers, agents, and maintenance time
+–
+Azure Pipelines
+1 Microsoft-hosted parallel job with 1,800 minutes/month, 1 self-hosted job with unlimited minutes; first 5 users free
+Basic plan $6/user/month after 5 users
+$40/month per extra Microsoft-hosted parallel job, $15/month per extra self-hosted job
+Azure DevOps pricing
+TeamCity
+On-Premises Professional: free, 3 build agents, 100 build configurations
+On-Premises Enterprise €2,399/year (3 agents); Cloud from €15/committer/month (minimum 3, 24,000 build credits/month)
+Additional agents €359/agent/year (On-Premises)
+TeamCity pricing
+CircleCI
+Free: 30,000 credits/month (up to 6,000 build minutes), up to 5 active users
+Performance from $15/month (5 users, then $15/user); Scale by quote
+$15 per 25,000 credits
+CircleCI pricing
+Buildkite
+Free: up to 5 users, 10 concurrent jobs, 2,000 hosted Linux vCPU minutes/month
+Pro $30/active user/month (10 self-hosted agents, 4,000 vCPU minutes); Enterprise by quote
+$3.50/month per extra self-hosted agent; hosted Linux from $0.004 per vCPU minute
+Buildkite pricing
+Bitbucket Pipelines
+Free: up to 5 users, 50 build minutes/month
+Standard $3.65/user/month (2,500 minutes); Premium $8/user/month (3,500 minutes)
+$10 per 1,000 build minutes
+Bitbucket pricing
+Harness CI
+Free: up to 25 users, 1,000 units/month
+Enterprise by quote
+Usage billed in units (per repository built and per build minute)
+Harness pricing
+AWS CodeBuild / CodePipeline
+CodeBuild: 100 build minutes/month on general1.small; CodePipeline: 100 action minutes/month (V2)
+Pay as you go
+CodeBuild from $0.005/minute (general1.small); CodePipeline V2 $0.002 per action minute, V1 $1 per active pipeline/month
+CodeBuild pricing , CodePipeline pricing
+Prices checked November 26, 2026. TeamCity prices are shown in EUR as listed on the JetBrains website; taxes may apply.
+When you compare costs, include the hours your team spends on setup, upgrades, incident response, and compliance work, not just license or usage fees. When teams consider switching, the most common reasons are scaling costs (24%), maintenance effort (23%), toolchain consolidation (22%), and complex configuration (21%).
+None of these is a missing feature. AI adds a new cost too: 29% of organizations that use AI in CI/CD say its cost in their pipelines is high or unpredictable.
+AI in CI/CD: What it means for tool selection
+48.8% of organizations use AI for at least one CI/CD task. 43% don’t use it, and 8% aren’t sure. Most of that use is advisory: AI reviews code, diagnoses failures, or suggests fixes, and a person decides what happens next.
+Organizations · 2026
+About half of organizations use AI in CI/CD, mostly for code review
+Which of the following does your company or organization use AI for in its CI/CD? (Multiple answers allowed)
+Reviewing code changes before merge
+34%
+Diagnosing build or test failures
+24%
+Writing or fixing tests that run in the pipeline
+23%
+Creating or maintaining pipeline configurations
+18%
+AI quality or security checks that can block a build
+15%
+Deployments, releases, or incident response
+13%
+AI-powered steps inside a build or test
+8%
+Doesn't use AI in CI/CD
+43%
+I'm not sure
+8%
+About half of organizations use AI in CI/CD, mostly for code review Answer
+Share
+Reviewing code changes before merge
+33.9%
+Diagnosing build or test failures
+23.8%
+Writing or fixing tests that run in the pipeline
+23.0%
+Creating or maintaining pipeline configurations
+17.8%
+AI quality or security checks that can block a build
+14.6%
+Deployments, releases, or incident response
+13.4%
+AI-powered steps inside a build or test
+8.1%
+Doesn't use AI in CI/CD
+43.0%
+I'm not sure
+8.0%
+CI/CD Tools Adoption Survey 2026 (TeamCity and JetBrains Research), n=596. Weighted. 48.8% selected at least one AI use. Not shown: Other (2%).
+Three findings matter when you choose a tool:
+Agents are becoming CI/CD users. 64% of organizations interact with their CI/CD tool through the web UI and 37% through its CLI. But 18% use an MCP server provided by the CI/CD tool and 18% use agent skills; combined, 28% reach CI/CD through MCP or agent skills, compared with 10% who use an AI assistant built into the CI/CD product. A complete API, a good CLI, and agent integrations now matter alongside the UI.
+Developers expect agents to do more. In the AI Pulse Survey (January 2026), developers who use AI to create deployment and release pipelines most often described its current role as an assistant working on one defined task (30%). Asked about the future, 17% wanted a supervised agent that asks for approval at critical points and 13% expected fully autonomous agents, while 13% want no AI involved in pipeline creation at all.
+Reviewing AI output is the bottleneck. Among organizations that use AI in CI/CD, the top problems are finding enough people to review AI-generated changes and knowing whether to trust them.
+Organizations using AI in CI/CD · 2026
+The new bottleneck: trusting and reviewing AI changes
+Which issues has your company or organization faced when using AI in its CI/CD workflows, if any? (Multiple answers allowed)
+Volume of AI changes causes review bottlenecks
+36%
+Hard to assess reliability of AI changes
+35%
+AI cost in pipelines is high or unpredictable
+29%
+Hard to track which changes AI made
+21%
+AI code fails during build or test
+20%
+Hard to debug issues introduced by AI
+20%
+Validating AI changes increases CI time or cost
+17%
+AI code introduces security or compliance issues
+16%
+AI changes break pipelines or infrastructure
+15%
+No issues so far
+12%
+The new bottleneck: trusting and reviewing AI changes Answer
+Share
+Volume of AI changes causes review bottlenecks
+36.1%
+Hard to assess reliability of AI changes
+35.1%
+AI cost in pipelines is high or unpredictable
+28.8%
+Hard to track which changes AI made
+21.1%
+AI code fails during build or test
+19.7%
+Hard to debug issues introduced by AI
+19.7%
+Validating AI changes increases CI time or cost
+16.7%
+AI code introduces security or compliance issues
+15.7%
+AI changes break pipelines or infrastructure
+15.4%
+No issues so far
+11.7%
+CI/CD Tools Adoption Survey 2026 (TeamCity and JetBrains Research), organizations that use AI in CI/CD (n=299). Not shown: deployment issues (13%), I’m not sure (10%), Other (5%).
+As AI produces more changes, pipeline speed, reliable tests, and clear audit trails matter more. Look for parallel execution, flaky test detection, and a way to see which changes came from an agent. The full analysis is in The State of CI/CD in 2026 .
+Should you switch CI/CD tools?
+Most teams don’t plan to. In the CI/CD Tools Adoption Survey 2026, 62% of respondents have no plans to adopt or change CI/CD tools. In the Developer Ecosystem 2026 data, 19% of developers say their team adopted or migrated to a new CI/CD tool in the past 12 months.
+When organizations do look around, GitHub Actions is on the shortlist most often (27%), followed by GitLab CI (15%), Azure DevOps (14%), Jenkins (14%), and TeamCity (8%).
+When teams do switch, it’s usually because of what their current setup costs to run: scaling costs, maintenance effort, too many tools, or configuration that only a few people understand. If you switch, plan to run both tools side by side for a while.
+FAQ
+What is the most popular CI/CD tool in 2026?
+GitHub Actions. In the CI/CD Tools Adoption Survey 2026, 47% of respondents say their organization uses it, ahead of GitLab CI (32%) and Jenkins (28%). Among individual developers who use CI at work (State of Developer Ecosystem 2026), GitHub Actions (38%) and Jenkins (37%) are about even. In personal projects, GitHub Actions is far ahead at 56%.
+Is Jenkins still used in 2026?
+Yes, widely. 37% of developers who use CI at work use Jenkins, and it leads among developers in companies with more than 1,000 employees (41–48%). Its share among developers at work fell about 5 percentage points between 2025 and 2026.
+GitHub Actions or Jenkins: which is better?
+It depends on where your code lives and who runs your infrastructure. GitHub Actions is the faster start for teams on GitHub: there’s no server to maintain, and workflows live next to the code. Jenkins suits teams that need to run everything on their own infrastructure, connect to unusual tools through plugins, or keep long-lived pipelines that would be expensive to rewrite. Plenty of organizations run both. Among developers at work, the two are used about equally (38% and 37%).
+How many organizations use more than one CI/CD tool?
+42% of organizations use two or more CI/CD tools, and 17% use three or more (CI/CD Tools Adoption Survey 2026). Common reasons include legacy systems, migrations in progress, client requirements, and different teams with different needs.
+What are the best GitLab CI alternatives?
+It depends on whether you’re keeping GitLab for your code. If you are, Jenkins, TeamCity, Buildkite, CircleCI, and Harness can all build GitLab repositories while your code and merge requests stay in GitLab. If you’re moving your code too, GitHub Actions is the most common destination: 27% of organizations looking at new CI/CD tools have it on their shortlist.
+What are the best open-source CI/CD tools?
+Jenkins is the most widely used open-source CI/CD tool: 37% of developers who use CI at work use it. Other open-source options include GitLab CI/CD (the open-source core of GitLab), Tekton for Kubernetes-native pipelines, GoCD for modeling deployment pipelines, Woodpecker CI and Drone for lightweight container-based pipelines, and Argo CD and Flux for GitOps deployments to Kubernetes. There are no license fees, but you’re responsible for hosting, maintenance, security patches, and scaling. Many commercial tools also have free tiers, listed in the pricing table .
+Which CI/CD tools are best for DevSecOps?
+Check two things: what security testing the tool offers, and how well it protects the pipeline itself. Built-in scanning is strongest in GitLab Ultimate (SAST, DAST, dependency and container scanning), GitHub Advanced Security (code scanning, secret scanning, Dependabot), and Harness (security testing orchestration and policy as code). Jenkins, TeamCity, Buildkite, and CircleCI integrate with external scanners such as SonarQube, Snyk, or Trivy. For the pipeline itself, check for short-lived credentials through OIDC, secret masking, isolated or self-hosted runners, audit logs, deployment approvals, and support for signed artifacts and SBOMs.
+Is Argo CD a CI/CD tool?
+Argo CD is a CD tool, not a CI tool. It deploys applications to Kubernetes by continuously syncing the cluster with the state described in a Git repository (GitOps). It doesn’t build or test code, so teams pair it with a CI tool such as GitHub Actions, GitLab CI/CD, Jenkins, or TeamCity. Flux works the same way.
+How much does a CI/CD tool cost for a team of 10?
+At list prices checked on November 26, 2026, ten users cost about $40/month on GitHub Team (3,000 minutes included), $36.50/month on Bitbucket Standard (2,500 minutes), $90/month on CircleCI Performance before extra credits, $290/month on GitLab Premium billed annually (10,000 minutes), and $300/month on Buildkite Pro. TeamCity On-Premises is free for up to 3 build agents, and TeamCity Cloud starts at €15 per committer per month. Jenkins has no license fee. These figures aren’t directly comparable: GitHub, GitLab, and Bitbucket plans also include code hosting, and build-heavy teams pay mostly for compute, not seats. See the pricing table for details.
+Should I use hosted or self-hosted runners?
+Hosted runners (also called agents) are machines the vendor provides and maintains: you pay per minute or per credit and don’t manage anything. Self-hosted runners are machines you provide: you pay for the infrastructure and maintenance, but you control hardware, network access, and where your code is built. Most teams start with hosted runners and add self-hosted ones for special hardware (GPUs, macOS, large machines), access to internal systems, data residency rules, or cost at high build volumes. Most tools in this guide support both.
+Which CI/CD tools are best for enterprise or compliance-driven teams?
+Look for RBAC, SSO/SAML, audit logs, deployment approvals, and self-hosted or hybrid options. Tools commonly evaluated for these requirements include GitLab self-managed, GitHub Enterprise, Azure Pipelines, TeamCity, Jenkins (with plugins), Buildkite, and Harness. In companies with more than 5,000 employees, 75% of developers use a self-hosted or self-managed primary CI/CD tool.
+Which CI/CD tools handle large projects and monorepos?
+Look for distributed agents, build dependencies, caching, and test splitting. TeamCity, Buildkite, GitLab, CircleCI, and Jenkins are commonly used for large builds. Jenkins can scale well when configured carefully, though maintenance effort grows with it.
+How are teams using AI in CI/CD in 2026?
+Mostly to review and diagnose. 48.8% of organizations use AI for at least one CI/CD task, most often to review code changes before merge (34%), diagnose build or test failures (24%), and write or fix tests (23%). Only 8% run AI-powered steps inside a build or test. The biggest problems are review bottlenecks from the volume of AI-generated changes (36%) and difficulty assessing their reliability (35%).
+How widely are CI/CD tools adopted in 2026?
+In the State of Developer Ecosystem 2026, 47% of all respondents say they regularly use CI/CD tools themselves. Among respondents who answered a separate question about DevOps practices, 83% say their team runs CI/CD pipelines. The first figure is lower because it covers all developers, including people whose roles don’t involve CI/CD.
+Conclusion
+The CI/CD market is changing, but slowly. GitHub Actions leads in organizations. Among developers at work, Jenkins is still just as common, and it leads in large companies. Nearly three in four developers run CI/CD on infrastructure they control, and 42% of organizations use more than one tool.
+The right tool for your team depends on where your code lives, where builds need to run, your compliance requirements, how much maintenance you can take on, and how much pipeline work you expect AI agents to do. Use the quick comparison to build a shortlist, then test the top two or three on a real project.
+TeamCity
+Try TeamCity on a real project
+See how TeamCity fits into your stack, next to the tools you already run.
+Build chains, test history, and flaky test detection out of the box
+Runs on your own infrastructure, in the cloud, or both
+Free on-premises for up to 3 build agents, or 14 days free in TeamCity Cloud
+Get TeamCity Or download TeamCity On-Premises →
+Methodology
+How we chose the tools. The ten profiled tools are a representative shortlist: the most used CI/CD tools in our 2026 surveys, plus tools that cover different hosting models (SaaS, hybrid, self-hosted, cloud-native) and appear regularly in buyer evaluations. Tools with smaller shares or narrower use cases are in the alternatives table. Argo CD and Flux are covered separately because they’re CD tools, not CI platforms. We don’t rank tools against each other.
+How we checked product facts. Hosting, licensing, and configuration are based on each vendor’s official product and documentation pages, linked in the article. Prices come from each vendor’s public pricing page, checked on November 26, 2026. Usage figures come only from the surveys below.
+Surveys:
+State of Developer Ecosystem 2026 by JetBrains. 22,082 respondents, fielded May–July 2026. Data is weighted. Figures on CI systems at work are based on 2,343 developers who regularly use CI/CD tools and answered the question; personal-project figures on 1,759 respondents; hosting figures on 4,445 respondents. The 2025 comparison uses the same base from the State of Developer Ecosystem 2025.
+CI/CD Tools Adoption Survey 2026 by TeamCity and JetBrains Research. 598 completed responses, fielded July 22–August 3, 2026. Each question’s base includes everyone who answered it, including partial responses, so some bases are larger than 598 (for example, the number of tools per organization, n=827). Respondents were recruited among people who work with CI/CD tools, so results describe CI/CD users rather than all developers. Questions about AI issues and barriers were shown only to relevant respondents (n=299 and n=256). Data is weighted.
+AI Pulse Survey, January 2026 wave by JetBrains. 8,751 completed responses. The question about the current role of AI in creating deployment and release pipelines was answered by 1,913 respondents who use AI for this activity; the question about its expected future role by 8,771 respondents.
+Multi-select questions don’t add up to 100%. Shares are rounded to whole numbers in the text. Differences of one or two percentage points, such as GitHub Actions vs. Jenkins among developers at work, shouldn’t be read as a clear lead.
+CICD
+teamcity
+Share
+Facebook
+Twitter
+Linkedin
+Prev post $ teamcity From the Command Line TeamCity 2025.11.4 Is Out Next post
+Subscribe to TeamCity Blog updates
+Subscribe form
+By submitting this form, I agree to the JetBrains Privacy Policy Notification icon
+By submitting this form, I agree that JetBrains s.r.o. ("JetBrains") may use my name, email address, and location data to send me newsletters, including commercial communications, and to process my personal data for this purpose. I agree that JetBrains may process said data using third-party services for this purpose in accordance with the JetBrains Privacy Policy . I understand that I can revoke this consent at any time in my profile . In addition, an unsubscribe link is included in each email.
+Submit
+Thanks, we've got you!
+Discover more
+CI/CD Pipeline Observability Tools: How to Choose the Right Setup
+This article explains what CI/CD pipeline observability means, which metrics are worth tracking, and how the most common observability tools compare.
+Olga Bedrina
+Bamboo End of Life: How to Prepare and Choose the Right CI/CD Replacement
+In this guide, we'll look at what Bamboo's end of life means in practice, how to prepare for the transition, and what to consider when evaluating replacement options.
+Olga Bedrina
+Say Goodbye to “It Works on My Machine”: A Look at TeamCity’s Pretested Commits
+In this article, you'll learn how TeamCity's pretested commits feature stops broken code from reaching your repository.
+Dmitrii Korovin
+Vendor Lock-In vs. Strategic Partnership for Your CI/CD
+This article was brought to you by Jakkie Koekemoer & Shweta, draft.dev.
+Traditional wisdom in the dev world is that once you opt for proprietary APIs or vendor-specific tooling, migrating to alternative platforms is costly or impractical to adopt in the future.
+That's why engineering team…
+Dmitrii Korovin
+Privacy & Security
+Terms of Use
+Legal
+Genuine tools
+Twitter
+Facebook
+Linkedin
+Instagram
+Youtube
+RSS
+Tiktok
+Merchandise store icon Merchandise store
+Copyright © 2000 JetBrains s.r.o.

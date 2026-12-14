@@ -1,0 +1,675 @@
+URL: https://cirunners.org/
+Scaricata: 2026-12-14 15:00 UTC
+HTTP: 200 text/html; charset=utf-8
+---
+CI Runners Compared (2026): GitHub Actions and More
+Skip to content
+CI Runners cirunners.org
+Directory Compare Use cases Guides Glossary Find a runner
+Independent guide · 40 runners · 5 kinds
+Find the right runner for your CI pipeline
+Answer a few questions and the finder narrows 40 CI runners for GitHub Actions, GitLab CI and more to the ones whose documentation fits your pipeline, with the reason for every match. No rankings, no sponsors.
+By the CI Runners editors · Updated November 22, 2026 · How it decides
+1 Which CI system runs your pipelines? A runner only helps if it speaks your CI system’s protocol.
+GitHub Actions github.com or GitHub Enterprise GitLab CI GitLab.com or self-managed Buildkite Buildkite Pipelines Azure Pipelines Azure DevOps
+2 What do your jobs run on? Pick the platform that carries most of your minutes.
+Linux x64 The default for most pipelines Linux arm64 Graviton, Ampere and multi-arch images macOS iOS and Mac apps Windows .NET, MSVC and desktop apps
+3 Where must the runners run? Data residency, network access and procurement usually decide this first.
+Hosted by a vendor Nothing to operate In my cloud account AWS, Azure or Google Cloud On my own hardware Bare metal, on-premises or your Kubernetes
+4 How isolated must each job be? Pull requests from forks and shared runners raise the bar.
+A fresh VM for every job Public repos, untrusted code, compliance A clean environment per job Private repos, internal contributors No preference Trusted code only
+5 Must have Tick to rule out runners that do not document it.
+Open source Docker layer caching GPU runners Static IPs SSH into jobs SOC 2 or ISO 27001 Free tier
+Already on Any AWS Azure Google Cloud Hetzner Kubernetes
+Clear answers Leave a question blank if it does not matter to you.
+Loading the 40 runners…
+On this page Start with your use case
+The 5 kinds of CI runner
+How the finder decides
+Compare every runner
+What is a CI runner?
+How this guide works
+FAQ
+Start with your use case
+Each goal stresses different things. Pick the closest one to see what matters and which runners document support for it.
+Faster builds CPU speed, colocated caches, more cores, higher concurrency 11 runners fit →
+Lower CI cost Per-minute rates, fewer minutes, spot instances, free tiers 16 runners fit →
+Docker builds Layer caching, persistent build state, native multi-arch 11 runners fit →
+ARM64 builds Native arm64 hardware, sizes, multi-arch images 23 runners fit →
+macOS and iOS builds Apple silicon, Xcode versions, per-minute vs dedicated Macs 18 runners fit →
+Windows builds Windows Server images, MSVC toolchains, price per minute 13 runners fit →
+GPU jobs GPU model and memory, price per minute, drivers, availability 10 runners fit →
+Your own cloud Data stays in your account, private networking, spot pricing 25 runners fit →
+Open source and self-hosted No licence fee, full control, you operate it 14 runners fit →
+GitLab CI runners Compute minutes, GitLab Runner executors, autoscaling 12 runners fit →
+Security and compliance Ephemeral VMs, isolation boundary, egress control, SOC 2 15 runners fit →
+The 5 kinds of CI runner
+Runners differ less in what they do (every one runs your jobs) than in who operates the machines and where those machines sit. Knowing which kind you need cuts the list quickly.
+Managed runners for GitHub Actions
+Vendors that host runners on their own hardware and register them with your GitHub organisation through a GitHub App. You keep your workflows and change one line, runs-on . They compete with GitHub-hosted runners on price per minute, CPU speed and caching: most add a faster cache backend, Docker layer caching and build analytics.
+Choose this kind when
+Your workflows already run on GitHub Actions and you want faster or cheaper minutes without running infrastructure.
+Docker builds or dependency installs dominate your pipeline and a cache close to the runner would help.
+You want larger machines, arm64 or more concurrency than your GitHub plan gives you.
+Trade-offs
+Your source code and secrets run on a third party’s machines, so check its isolation model and compliance reports.
+A second vendor sits in your delivery path: an outage there stops your builds even when GitHub is up.
+macOS, Windows and GPU coverage varies a lot between vendors.
+GitHub Actions · $0.004/min Avrea Managed GitHub Actions runners for Linux, macOS and Windows on dedicated hardware, with colocated caches and SSH into running jobs.
+GitHub Actions · $0.004/min Blacksmith Managed GitHub Actions runners in Firecracker microVMs on the vendor’s own bare-metal fleet, with caches kept next to the runners.
+GitHub Actions, CircleCI · $0.004/min BuildPulse Runners Managed Linux runners for GitHub Actions, CircleCI and Semaphore with included cache storage and flaky-test detection on every run.
+GitHub Actions · €0.004/min CRACI Managed Linux runners for GitHub Actions on European bare metal that record a build-time SBOM and apply an egress policy to each job.
+GitHub Actions · $0.006/min Depot GitHub Actions Runners Managed GitHub Actions runners on single-tenant AWS EC2 instances, connected to Depot’s cache and container build service.
+GitHub Actions · $0.004/min Luxor Runners GitHub Actions runners on bare-metal Linux x64 and Apple Silicon macOS, one single-use VM per job; called Tenki until November 2026.
+GitHub Actions · $0.00297/min on-demand machine.dev GPU, x64 and arm64 runners for GitHub Actions on dedicated AWS instances, with spot or on-demand tenancy chosen in the runs-on label.
+GitHub Actions, Buildkite · $0.002/min prepaid, $0.003/min overage (2 vCPU / 4 GB) Namespace Managed runners for GitHub Actions and Buildkite on the vendor’s own hardware, configured through profiles with persistent cache volumes.
+GitHub Actions, GitLab CI · €0.00002 per vCPU-second used RunJob EU-based managed runners for GitHub Actions and GitLab CI that run each job in a fresh KVM virtual machine and bill only CPU and memory used.
+GitHub Actions · $0.00125/min Ubicloud Runners Managed Linux runners for GitHub Actions from an open-source cloud platform that runs on leased bare metal.
+GitHub Actions · $0.004/min WarpBuild Managed GitHub Actions runners in ephemeral VMs, also offered as a deployment in your own AWS, Google Cloud or Azure account.
+Runners from your CI platform or cloud
+The default choice: runners operated by the CI platform itself, or a managed runner service from the cloud provider you already use. Nothing extra to install or procure, billing goes through an account you already have, and images are maintained for you. They are the baseline every other option on this site is compared against.
+Choose this kind when
+You want the fewest vendors and no extra procurement or security review.
+Your usage fits inside the free allowance of your plan, or your repositories are public.
+You need the widest OS coverage (Linux, Windows and macOS) from one supplier.
+Trade-offs
+List prices per minute are usually higher than third-party runners for the same core count.
+Hardware choices, cache sizes and concurrency are set by the platform’s plan limits.
+Cloud-provider services tie your runners to that cloud’s IAM, networking and billing.
+GitHub Actions, GitLab CI · $0.005/min AWS CodeBuild-hosted runners AWS CodeBuild projects that start a single-use runner in your AWS account for each GitHub Actions, GitLab or Buildkite job.
+Buildkite · $0.008/min Buildkite hosted agents Buildkite’s managed agents: a single-use virtualized environment per job on Linux, macOS and Windows, billed per vCPU minute.
+GitHub Actions · $0.006/min GitHub-hosted runners GitHub’s own Actions runners: a new VM per job on Linux, Windows and macOS, with larger, arm64 and GPU sizes billed per minute.
+GitLab CI · $10 per 1,000 compute minutes GitLab-hosted runners GitLab.com’s built-in runners: each job gets a single-use VM, metered in compute minutes with a cost factor per machine size.
+Azure Pipelines · $15/month per parallel job + Azure VM cost Managed DevOps Pools Azure service that runs autoscaled Azure Pipelines agents on VM sizes and images you choose, billed at standard Azure rates.
+Azure Pipelines · $40/month per parallel job Microsoft-hosted agents Azure Pipelines’ built-in agents: a fresh 2-core VM per job on Windows, Linux or macOS, sold per parallel job rather than per minute.
+Runners in your own cloud or on your hardware
+Products that keep the convenience of managed runners but run the machines in infrastructure you control. A control plane (hosted by the vendor or deployed into your account) listens for queued jobs and starts an ephemeral VM in your cloud account or on your servers for each one. You pay the cloud bill directly, often with spot instances, plus a licence or a small per-minute fee.
+Choose this kind when
+Code, secrets and build artefacts must stay inside your own cloud account or network.
+Jobs need private access to databases, registries or internal services in your VPC.
+You have cloud credits or committed spend, or want spot pricing on large machines.
+Trade-offs
+You own the cloud account: quotas, networking, images and cost controls are your job.
+Start-up time depends on how quickly your cloud can boot an instance, unless you pay for warm pools.
+Most are built for one cloud, usually AWS.
+GitHub Actions, GitLab CI · $150/mo per server + your servers Actuated Managed control plane that runs each CI job in a Firecracker microVM on servers you provide, for GitHub Actions and GitLab CI.
+GitHub Actions, Buildkite · Annual platform fee (quote) + cloud cost Aspect Workflows Bazel-focused platform whose auto-scaling CI runners register with your existing CI and can run in your own AWS account or GCP project.
+GitHub Actions · $29/mo (3 private repos) + cloud cost Cirun Hosted control plane that launches on-demand GitHub Actions runners in your own cloud accounts or on-prem hardware from a .cirun.yml file.
+GitHub Actions · $0.002/min fee + AWS cost HyperEnv for GitHub Actions Runner AWS Marketplace product that runs each GitHub Actions job on an ephemeral EC2 instance, deployed entirely inside your own AWS account.
+GitHub Actions · €300/yr licence + AWS cost RunsOn Self-hosted GitHub Actions runner control plane installed in your own AWS account, launching one fresh EC2 instance per job.
+GitHub Actions · $0.01/job + AWS cost Sprinters GitHub App that launches one ephemeral EC2 instance per GitHub Actions job in your own AWS account, charged per job rather than per minute.
+Open-source autoscalers for self-hosted runners
+Open-source controllers that register runners with your CI system and scale them with the job queue: on Kubernetes, on cloud instances or on Firecracker microVMs on your own servers. There is no licence fee and no vendor in the path, but you operate everything: the controller, the runner images, the caches and the upgrades.
+Choose this kind when
+You have a platform team and want full control with no per-minute or licence fee.
+You already run Kubernetes or a cloud landing zone and want runners to live there.
+You need to customise images, networking or hardware beyond what a vendor offers.
+Trade-offs
+Engineering time replaces the vendor bill: upgrades, image builds and on-call are yours.
+Security depends on your configuration, especially whether every job gets a fresh machine.
+Caching, Docker builds and observability have to be assembled from separate parts.
+GitHub Actions Actions Runner Controller (ARC) Kubernetes operator that scales self-hosted GitHub Actions runners as ephemeral pods through runner scale sets.
+GitHub Actions ec2-github-runner GitHub Action that starts an EC2 instance as a self-hosted runner at the start of a workflow and terminates it at the end.
+Buildkite Elastic CI Stack for AWS CloudFormation template (with a Terraform option) that runs an autoscaling group of Buildkite agents on EC2 in your own AWS account.
+GitHub Actions Fireactions Orchestrator that runs self-hosted GitHub Actions runners in ephemeral Firecracker microVMs on your own Linux hosts.
+GitHub Actions, Gitea Actions GARM (GitHub Actions Runner Manager) Self-hosted runner manager for GitHub and Gitea Actions that creates ephemeral runners across clouds through provider plugins.
+GitLab CI GitLab Runner The open-source agent that runs GitLab CI/CD jobs, with executors for Docker, Kubernetes, shell and autoscaled cloud instances.
+GitHub Actions myshoes Daemon that provisions self-hosted GitHub Actions runners on demand through pluggable providers such as LXD, OpenStack and AWS.
+GitHub Actions terraform-aws-github-runner Terraform module that runs GitHub Actions runners on EC2 spot or on-demand instances, scaled by Lambda functions.
+GitLab CI terraform-aws-gitlab-runner Terraform module that deploys GitLab Runner on AWS and autoscales its job workers on EC2 spot instances.
+GitHub Actions TestFlows GitHub Hetzner Runners Self-contained Python service that creates a Hetzner Cloud server for each queued GitHub Actions job, with no webhooks or GitHub App.
+macOS runners for iOS and Mac builds
+Building for Apple platforms needs macOS, which legally runs only on Apple hardware, so macOS runners are a market of their own. The options are hosted Mac runners billed per minute, dedicated Mac hosts rented by the month, and virtualization tools that turn Macs you own or rent into clean, single-use build machines.
+Choose this kind when
+You build, test or sign iOS, macOS, watchOS or visionOS apps in CI.
+macOS minutes are the largest line on your CI bill.
+You need a specific Xcode or macOS version, or newer Apple silicon than your CI platform offers.
+Trade-offs
+macOS minutes cost several times more than Linux minutes everywhere.
+Apple’s licence limits macOS virtualization to two virtual machines per Mac, which caps density.
+Capacity is physical hardware: large bursts of concurrency can take time to arrange.
+GitHub Actions, GitLab CI Anka Build Cloud Commercial macOS virtualization for CI: a controller and registry manage on-demand Anka VMs on your own Macs, hosted Macs or AWS EC2 Mac.
+GitHub Actions · $0.00625/min Bitrise Build Hub Bitrise-managed macOS and Linux runners for GitHub Actions on Bitrise-owned Apple silicon and AMD EPYC machines, sold as monthly compute budgets.
+GitHub Actions, GitLab CI Cilicon Open-source macOS app that runs ephemeral CI virtual machines on a single Apple silicon Mac using Apple’s Virtualization framework.
+GitHub Actions, GitLab CI · $0.012/min (macOS M4, Developer plan) GetMac Managed macOS runners on vendor-owned Apple silicon M4 hardware in Lithuania, sold as monthly plans of included compute minutes.
+GitHub Actions, GitLab CI · From $109/mo per hosted Mac mini (Orka by quote) Orka Kubernetes-based orchestration of macOS VMs on Apple silicon, run in MacStadium data centers, on AWS EC2 Mac or on your own Macs.
+GitLab CI, Buildkite Tart Virtualization toolset for macOS and Linux VMs on Apple silicon, with OCI-registry images and the Orchard orchestrator for clusters of Macs.
+GitHub Actions Tartelet Open-source macOS app that runs up to two GitHub Actions runners in ephemeral Tart virtual machines on a single Mac.
+How the finder decides
+Behind the finder is a matrix: each answer scores every runner from its own documentation, and a runner that cannot meet an answer is ruled out. The four questions below do most of the narrowing. Each lists the runners whose documentation supports that answer.
+Which CI system runs your pipelines?
+A runner has to speak your CI system’s protocol, so this removes most of the field at once. Most third-party runners are built for GitHub Actions.
+If your answer is…
+Look at
+GitHub Actions The largest market: managed drop-in runners, bring-your-own-cloud products and open-source autoscalers.
+Actions Runner Controller (ARC) , Actuated , Anka Build Cloud , Aspect Workflows , Avrea , AWS CodeBuild-hosted runners , Bitrise Build Hub , Blacksmith , BuildPulse Runners , Cilicon , Cirun , CRACI , Depot GitHub Actions Runners , ec2-github-runner , Fireactions , GARM (GitHub Actions Runner Manager) , GetMac , GitHub-hosted runners , HyperEnv for GitHub Actions Runner , Luxor Runners , machine.dev , myshoes , Namespace , Orka , RunJob , RunsOn , Sprinters , Tartelet , terraform-aws-github-runner , TestFlows GitHub Hetzner Runners , Ubicloud Runners , WarpBuild
+GitLab CI GitLab-hosted runners, the open-source GitLab Runner on your own machines, and a few third-party options.
+Actuated , Anka Build Cloud , Aspect Workflows , AWS CodeBuild-hosted runners , Cilicon , GetMac , GitLab Runner , GitLab-hosted runners , Orka , RunJob , Tart , terraform-aws-gitlab-runner
+Buildkite Buildkite’s hosted agents or agents on your own infrastructure.
+Anka Build Cloud , Aspect Workflows , AWS CodeBuild-hosted runners , Buildkite hosted agents , Cilicon , Elastic CI Stack for AWS , GetMac , Namespace , Orka , Tart
+Azure Pipelines Microsoft-hosted agents or managed pools in your Azure subscription.
+Anka Build Cloud , Managed DevOps Pools , Microsoft-hosted agents , Orka
+Where must the runners run?
+Data residency, private network access and procurement often decide this before price does. See runners in your own cloud .
+If your answer is…
+Look at
+On a vendor’s infrastructure Least operational work. Check isolation, regions and compliance reports.
+Avrea , Bitrise Build Hub , Blacksmith , Buildkite hosted agents , BuildPulse Runners , CRACI , Depot GitHub Actions Runners , GetMac , GitHub-hosted runners , GitLab-hosted runners , Luxor Runners , machine.dev , Managed DevOps Pools , Microsoft-hosted agents , Namespace , RunJob , Ubicloud Runners , WarpBuild
+In your own cloud account Code and secrets stay inside your boundary and you pay the cloud bill directly.
+Actions Runner Controller (ARC) , Actuated , Anka Build Cloud , Aspect Workflows , AWS CodeBuild-hosted runners , Cilicon , Cirun , CRACI , Depot GitHub Actions Runners , ec2-github-runner , Elastic CI Stack for AWS , Fireactions , GARM (GitHub Actions Runner Manager) , GitLab Runner , HyperEnv for GitHub Actions Runner , myshoes , Orka , RunsOn , Sprinters , Tart , Tartelet , terraform-aws-github-runner , terraform-aws-gitlab-runner , TestFlows GitHub Hetzner Runners , WarpBuild
+On your own hardware or Kubernetes Open-source or self-hostable software; you take on operations.
+Actions Runner Controller (ARC) , Actuated , Anka Build Cloud , Cilicon , Cirun , Fireactions , GARM (GitHub Actions Runner Manager) , GitLab Runner , myshoes , Orka , Tart , Tartelet , Ubicloud Runners
+What do your jobs run on?
+Linux x64 is offered by nearly everything. Other platforms narrow the list quickly.
+If your answer is…
+Look at
+Linux arm64 Native builds for Graviton, Ampere and multi-architecture images. See ARM64 builds .
+Actuated , Aspect Workflows , Avrea , AWS CodeBuild-hosted runners , Bitrise Build Hub , Blacksmith , Buildkite hosted agents , BuildPulse Runners , Cirun , CRACI , Depot GitHub Actions Runners , ec2-github-runner , Elastic CI Stack for AWS , Fireactions , GARM (GitHub Actions Runner Manager) , GitHub-hosted runners , GitLab Runner , GitLab-hosted runners , machine.dev , Namespace , RunsOn , Sprinters , Tart , terraform-aws-github-runner , TestFlows GitHub Hetzner Runners , Ubicloud Runners , WarpBuild
+macOS iOS and Mac apps need Apple hardware. See macOS and iOS builds .
+Anka Build Cloud , Avrea , Bitrise Build Hub , Blacksmith , Buildkite hosted agents , Cilicon , Cirun , Depot GitHub Actions Runners , GetMac , GitHub-hosted runners , GitLab Runner , GitLab-hosted runners , Luxor Runners , Microsoft-hosted agents , myshoes , Namespace , Orka , Tart , Tartelet , terraform-aws-github-runner , WarpBuild
+Windows .NET Framework, MSVC and desktop apps. See Windows builds .
+Actions Runner Controller (ARC) , Avrea , AWS CodeBuild-hosted runners , Blacksmith , Buildkite hosted agents , Cirun , Depot GitHub Actions Runners , Elastic CI Stack for AWS , GARM (GitHub Actions Runner Manager) , GitHub-hosted runners , GitLab Runner , GitLab-hosted runners , Managed DevOps Pools , Microsoft-hosted agents , Namespace , RunsOn , terraform-aws-github-runner , WarpBuild
+A GPU Model tests and CUDA builds. See GPU jobs .
+Actuated , Anka Build Cloud , Aspect Workflows , AWS CodeBuild-hosted runners , Cirun , Depot GitHub Actions Runners , GitHub-hosted runners , GitLab Runner , GitLab-hosted runners , HyperEnv for GitHub Actions Runner , machine.dev , Orka , RunJob , RunsOn , terraform-aws-github-runner
+How isolated must each job be?
+A runner executes your code with your secrets. Pull requests from forks and shared infrastructure raise the bar. See the runner security guide .
+If your answer is…
+Look at
+A fresh VM or microVM for every job A hardware-virtualised boundary that is destroyed after the job. The model to prefer for public repositories and untrusted code.
+Actuated , Anka Build Cloud , Avrea , Bitrise Build Hub , Blacksmith , Buildkite hosted agents , Cilicon , Cirun , Depot GitHub Actions Runners , Fireactions , GetMac , GitHub-hosted runners , GitLab-hosted runners , HyperEnv for GitHub Actions Runner , Luxor Runners , machine.dev , Microsoft-hosted agents , Namespace , RunJob , RunsOn , Sprinters , Tart , Tartelet , TestFlows GitHub Hetzner Runners , Ubicloud Runners , WarpBuild
+A clean environment per job, any boundary Single-use runners in containers, pods or dedicated machines.
+Actions Runner Controller (ARC) , AWS CodeBuild-hosted runners , BuildPulse Runners , GARM (GitHub Actions Runner Manager) , myshoes
+Depends on how you configure it Self-hosted software and some services leave single-use runners to your configuration, or do not document the boundary.
+Aspect Workflows , CRACI , ec2-github-runner , Elastic CI Stack for AWS , GitLab Runner , Managed DevOps Pools , Orka , terraform-aws-github-runner , terraform-aws-gitlab-runner
+Compare every runner
+All 40 runners, alphabetically. Filter by name, CI system or operating system, or tick a box to narrow the list.
+GitHub Actions
+arm64
+macOS
+Docker layer cache
+Your cloud
+Open source
+Runner
+CI systems
+Runs on
+Deployment
+Isolation
+Price
+Largest runner
+Docker layer cache
+GPU
+Open source
+Company HQ
+Actions Runner Controller (ARC)
+GitHub Actions
+Linux, Windows
+Self-hosted
+Kubernetes pod
+Free software + your infrastructure
+Set by your infrastructure
+Not documented
+Not documented
+Yes
+United States
+Actuated
+GitHub Actions, GitLab CI
+Linux, x64, arm64
+Your cloud or hardware
+Firecracker microVM
+$150/mo per server + your servers
+Set by your infrastructure
+Yes
+Yes
+No
+United Kingdom
+Anka Build Cloud
+GitHub Actions, GitLab CI, Buildkite, Jenkins, Azure Pipelines, TeamCity
+macOS, arm64, x64
+Your cloud or hardware
+macOS VM
+Not documented
+Set by your infrastructure
+Not documented
+Yes
+No
+United States
+Aspect Workflows
+GitHub Actions, Buildkite, GitLab CI, CircleCI
+Linux, x64, arm64
+Your cloud or hardware
+Persistent VM
+Annual platform fee (quote) + cloud cost
+Set by your infrastructure
+Not documented
+Yes
+No
+Not documented
+Avrea
+GitHub Actions
+Linux, macOS, Windows, x64, arm64
+Vendor-hosted
+Per-job VM
+$0.004/min
+32 vCPU / 128 GB
+Yes
+Not documented
+No
+Finland
+AWS CodeBuild-hosted runners
+GitHub Actions, GitLab CI, Buildkite
+Linux, Windows, x64, arm64
+Your cloud account
+Fresh build environment
+$0.005/min
+72 vCPU / 144 GB on-demand
+Yes
+Yes
+No
+United States
+Bitrise Build Hub
+GitHub Actions
+macOS, Linux, arm64, x64
+Vendor-hosted
+Virtual machine
+$0.00625/min
+192 vCPU (Enterprise)
+Not documented
+Not documented
+No
+Not documented
+Blacksmith
+GitHub Actions
+Linux, macOS, Windows, x64, arm64
+Vendor-hosted
+Firecracker microVM
+$0.004/min
+32 vCPU / 128 GB
+Yes
+Not documented
+No
+United States
+Buildkite hosted agents
+Buildkite
+Linux, macOS, Windows, x64, arm64
+Platform-hosted
+Ephemeral virtualized environment
+$0.008/min
+64 vCPU / 256 GB
+Yes
+Not documented
+No
+Australia
+BuildPulse Runners
+GitHub Actions, CircleCI, Semaphore
+Linux, x64, arm64
+Vendor-hosted
+Fresh per-job runner
+$0.004/min
+64 vCPU / 256 GB
+Yes
+Not documented
+No
+Not documented
+Cilicon
+GitHub Actions, GitLab CI, Buildkite
+macOS, arm64
+Self-hosted
+macOS VM
+Free software + your infrastructure
+Set by your infrastructure
+Not documented
+Not documented
+Yes
+Not documented
+Cirun
+GitHub Actions
+Linux, macOS, Windows, x64, arm64
+Your cloud or hardware
+Cloud VM
+$29/mo (3 private repos) + cloud cost
+Set by your infrastructure
+Yes
+Yes
+No
+United Kingdom
+CRACI
+GitHub Actions
+Linux, x64, arm64
+Vendor-hosted
+Per-job VM
+€0.004/min
+32 vCPU / 96 GB
+Not documented
+Not documented
+No
+Finland
+Depot GitHub Actions Runners
+GitHub Actions
+Linux, macOS, Windows, x64, arm64
+Vendor-hosted
+Single-tenant EC2 instance
+$0.006/min
+64 vCPU / 256 GB
+Yes
+Yes
+No
+Not documented
+ec2-github-runner
+GitHub Actions
+Linux, x64, arm64
+Self-hosted
+EC2 instance
+Free software + your infrastructure
+Set by your infrastructure
+Not documented
+Not documented
+Yes
+Not documented
+Elastic CI Stack for AWS
+Buildkite
+Linux, Windows, x64, arm64
+Self-hosted
+EC2 instance
+Free software + your infrastructure
+Set by your infrastructure
+Yes
+Not documented
+Yes
+Australia
+Fireactions
+GitHub Actions
+Linux, x64, arm64
+Self-hosted
+Firecracker microVM
+Free software + your infrastructure
+Set by your infrastructure
+Not documented
+No
+Yes
+Lithuania
+GARM (GitHub Actions Runner Manager)
+GitHub Actions, Gitea Actions
+Linux, Windows, x64, arm64
+Self-hosted
+Depends on provider
+Free software + your infrastructure
+Set by your infrastructure
+Not documented
+Not documented
+Yes
+Romania
+GetMac
+GitHub Actions, GitLab CI, Buildkite
+macOS, arm64
+Vendor-hosted
+macOS VM
+$0.012/min (macOS M4, Developer plan)
+Not documented
+Not documented
+Not documented
+No
+Lithuania
+GitHub-hosted runners
+GitHub Actions
+Linux, macOS, Windows, x64, arm64
+Platform-hosted
+Fresh VM
+$0.006/min
+96 vCPU / 384 GB
+Not documented
+Yes
+No
+United States
+GitLab Runner
+GitLab CI
+Linux, macOS, Windows, x64, arm64
+Self-hosted
+Depends on executor
+Free software + your infrastructure
+Set by your infrastructure
+Not documented
+Yes
+Yes
+Not documented
+GitLab-hosted runners
+GitLab CI
+Linux, macOS, Windows, x64, arm64
+Platform-hosted
+Ephemeral VM
+$10 per 1,000 compute minutes
+32 vCPU / 128 GB
+Not documented
+Yes
+No
+Not documented
+HyperEnv for GitHub Actions Runner
+GitHub Actions
+Linux, x64
+Your cloud or hardware
+EC2 instance
+$0.002/min fee + AWS cost
+192 vCPU / 768 GB
+Not documented
+Yes
+No
+Germany
+Luxor Runners
+GitHub Actions
+Linux, macOS, x64
+Vendor-hosted
+Single-use VM
+$0.004/min
+16 vCPU / 32 GB
+Not documented
+Not documented
+No
+United States
+machine.dev
+GitHub Actions
+Linux, x64, arm64
+Vendor-hosted
+Dedicated AWS instance
+$0.00297/min on-demand
+64 vCPU / 128 GB
+Not documented
+Yes
+No
+Not documented
+Managed DevOps Pools
+Azure Pipelines
+Linux, Windows, x64
+Platform-hosted
+Azure VM
+$15/month per parallel job + Azure VM cost
+Not documented
+Not documented
+Not documented
+No
+United States
+Microsoft-hosted agents
+Azure Pipelines
+Linux, macOS, Windows, x64
+Platform-hosted
+Fresh VM
+$40/month per parallel job
+2 vCPU / 7 GB
+Not documented
+Not documented
+No
+United States
+myshoes
+GitHub Actions
+Linux, macOS, x64
+Self-hosted
+Depends on provider
+Free software + your infrastructure
+Set by your infrastructure
+Not documented
+Not documented
+Yes
+Not documented
+Namespace
+GitHub Actions, Buildkite
+Linux, macOS, Windows, x64, arm64
+Vendor-hosted
+Virtual machine
+$0.002/min prepaid, $0.003/min overage (2 vCPU / 4 GB)
+64 vCPU / 512 GB
+Yes
+Not documented
+No
+Not documented
+Orka
+GitHub Actions, GitLab CI, Buildkite, Jenkins, Azure Pipelines, TeamCity
+macOS, arm64
+Your cloud or hardware
+macOS VM
+From $109/mo per hosted Mac mini (Orka by quote)
+Set by your infrastructure
+Not documented
+Yes
+No
+United States
+RunJob
+GitHub Actions, GitLab CI
+Linux, x64
+Vendor-hosted
+KVM virtual machine
+€0.00002 per vCPU-second used
+48 vCPU / 96 GB
+No
+Yes
+No
+Estonia
+RunsOn
+GitHub Actions
+Linux, Windows, x64, arm64
+Your cloud or hardware
+EC2 instance
+€300/yr licence + AWS cost
+896 vCPU
+Yes
+Yes
+No
+France
+Sprinters
+GitHub Actions
+Linux, x64, arm64
+Your cloud or hardware
+EC2 instance
+$0.01/job + AWS cost
+384 vCPU / 3072 GB
+Not documented
+Not documented
+No
+Germany
+Tart
+GitLab CI, Buildkite
+macOS, Linux, arm64
+Your cloud or hardware
+Apple Virtualization VM
+Not documented
+Set by your infrastructure
+Not documented
+Not documented
+No
+United States
+Tartelet
+GitHub Actions
+macOS, arm64
+Self-hosted
+Tart VM
+Free software + your infrastructure
+Set by your infrastructure
+Not documented
+Not documented
+Yes
+Not documented
+terraform-aws-github-runner
+GitHub Actions
+Linux, Windows, macOS, x64, arm64
+Self-hosted
+EC2 instance
+Free software + your infrastructure
+Set by your infrastructure
+Not documented
+Yes
+Yes
+Not documented
+terraform-aws-gitlab-runner
+GitLab CI
+Linux
+Self-hosted
+EC2 instance
+Free software + your infrastructure
+Set by your infrastructure
+Not documented
+Not documented
+Yes
+Not documented
+TestFlows GitHub Hetzner Runners
+GitHub Actions
+Linux, x64, arm64
+Self-hosted
+Hetzner Cloud VM
+Free software + your infrastructure
+Set by your infrastructure
+Yes
+Not documented
+Yes
+Not documented
+Ubicloud Runners
+GitHub Actions
+Linux, x64, arm64
+Vendor-hosted
+KVM VM
+$0.00125/min
+30 vCPU / 120 GB
+Yes
+Not documented
+Yes
+United States
+WarpBuild
+GitHub Actions
+Linux, macOS, Windows, x64, arm64
+Vendor-hosted
+Ephemeral VM
+$0.004/min
+32 vCPU / 128 GB
+Yes
+Not documented
+No
+Not documented
+Open the full comparison and head-to-head pages →
+What is a CI runner?
+A CI runner is the machine that executes the jobs in a continuous-integration pipeline: it checks out your code, runs the build and test steps and reports the result to the CI system. GitHub Actions and GitLab CI call it a runner; Buildkite and Azure Pipelines call it an agent. Every CI platform offers hosted runners of its own, and lets you attach others: from a third-party vendor, in your own cloud account or on your own hardware. Read the full explainer: What is a CI runner?
+How this guide works
+Every fact on this site comes from providers’ own documentation and is dated. Speed and savings figures are vendor claims, not our measurements. We do not rank providers against each other: runners are grouped by kind and use case and listed alphabetically, and each entry explains what it fits. No provider pays for inclusion or placement. Read the methodology .
+Frequently asked questions
+What is the best CI runner? There is no single best one; it depends on your pipeline. Four questions narrow the field quickly: which CI system you use, which operating systems and architectures you build for, where the runners have to run (a vendor’s cloud, your cloud account or your own hardware), and whether every job needs a fresh VM. Start from the finder , your use case or the kinds of runner .
+What is a CI runner? A CI runner is the machine that executes the jobs in a continuous-integration pipeline: it checks out your code, runs the build and test steps and reports the result. GitHub Actions and GitLab call it a runner; Buildkite and Azure Pipelines call it an agent. See What is a CI runner?
+How do third-party GitHub Actions runners work? You install the vendor’s GitHub App on your organisation and change the runs-on label in a workflow. When a job is queued, the vendor starts a machine, registers it with GitHub as a self-hosted runner for that one job and destroys it afterwards. Your workflows, actions and secrets stay in GitHub. See how drop-in runners work .
+Which CI runners are open source? 13 of the 40 runners tracked here are open source, including Actions Runner Controller (ARC), Cilicon, ec2-github-runner, Elastic CI Stack for AWS, Fireactions, GARM (GitHub Actions Runner Manager), GitLab Runner, myshoes and 5 more. 19 can be self-hosted. See open-source and self-hosted runners .
+Which runners can run in my own cloud account? 25 of the 40 runners tracked here document running in the customer’s own cloud account or on the customer’s hardware, including Actions Runner Controller (ARC), Actuated, Anka Build Cloud, Aspect Workflows, AWS CodeBuild-hosted runners, Cilicon, Cirun, CRACI and 17 more. See runners in your own cloud .
+Which CI runners support macOS? 21 of the 40 runners tracked here document macOS runners: Anka Build Cloud, Avrea, Bitrise Build Hub, Blacksmith, Buildkite hosted agents, Cilicon, Cirun, Depot GitHub Actions Runners, GetMac, GitHub-hosted runners and 11 more. See macOS and iOS builds .
+How much do CI runners cost? Hosted runners bill per minute, with the rate scaling with cores and costing more for Windows and macOS than for Linux. Third-party managed runners publish lower Linux rates than the CI platforms, and runners in your own cloud account cost the instance price plus a licence or fee. See CI runner pricing for published rates side by side.
+Is FlyCI macOS Runners still available? FlyCI announced on August 14, 2024 that it would discontinue FlyCI macOS runners effective September 30, 2024, after which they would no longer be available or supported, and that it would focus on FlyCI Wingman. FlyCI’s website, flyci.net, no longer resolved when checked on November 22, 2026. See the FlyCI macOS Runners profile .
+Is BuildJet for GitHub Actions still available? BuildJet announced on 6 February 2026 that BuildJet for GitHub Actions was shutting down: new signups stopped that day, and the announcement says that as of 31 March 2026 its runners would no longer be available. Its website now carries a notice that BuildJet for GitHub Actions has been shut down. See the BuildJet for GitHub Actions profile .
+Is Cirrus Runners still available? On April 7, 2026 Cirrus Labs announced it had entered into an agreement to join OpenAI as part of the Agent Infrastructure team. The announcement says Cirrus Labs is no longer accepting new customers for Cirrus Runners but will continue supporting the service for existing customers through their existing contract periods. See the Cirrus Runners profile .
+How many CI runners does this site track? 40 active runner products and projects with full profiles in the directory , each with sourced facts and a verification date, plus others listed as “also tracked”.
+Check before you rely on it. Products change quickly, and this page reflects public documentation as of November 22, 2026. Confirm anything that matters in the provider’s own documentation.
+Cite this page
+CI Runners. (2026). Find the right runner for your CI pipeline . cirunners.org. Last reviewed November 22, 2026. https://cirunners.org/
+Keep reading
+How to choose a CI runner
+How drop-in runners work
+Pricing explained
+Runner security guide
+CI Runners
+The independent reference for CI runners. Editorially independent: no provider pays for inclusion or placement. Facts are attributed to provider documentation and dated.
+About Methodology FAQ Sources Terms Privacy llms.txt Sitemap Cookie settings
+© 2026 cirunners.org. Last reviewed November 22, 2026 . Provider names and trademarks belong to their owners.
+Sister reference from the same editors: agentsandboxes.org , which compares sandboxes for AI agents.
+General information only, provided as is and without warranty. Not professional advice. Confirm details with each provider before relying on them. See the terms of use .
+We would like to use Google Analytics cookies to count visits and see which pages are useful. Nothing is sent to Google unless you accept. Privacy policy
+Reject Accept

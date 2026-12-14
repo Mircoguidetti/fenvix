@@ -1,0 +1,219 @@
+URL: https://www.atlassian.com/blog/bitbucket/everything-you-need-to-know-about-build-minutes-in-bitbucket-pipelines
+Scaricata: 2026-12-14 15:00 UTC
+HTTP: 200 text/html; charset=UTF-8
+---
+Everything you need to know about build minutes in Bitbucket Pipelines - Inside Atlassian
+Skip to content
+AI that knows your business
+Connect people, knowledge, and work to move faster together
+Learn more
+Dismiss
+Everything you need to know about build minutes in Bitbucket Pipelines
+Sign up now
+Dismiss
+Subscribe to our newsletter
+Research and insights on how teams can deliver results with AI.
+Email Address
+Sign up
+Thank you!
+Your time is valuable. We promise to send only what’s actually worth reading.
+Share on Facebook (Opens in new window) Facebook
+Share on X (Opens in new window) X
+Share on LinkedIn (Opens in new window) LinkedIn
+Share on Mail (Opens in new window) Mail
+Inside Atlassian
+Topics
+Back
+Topics
+Leadership
+Develop AI-empowered teams that deliver results
+Teamwork
+Proven methods and insights to help teams collaborate
+Innovation
+Put the future of work into practice
+Development
+Better ways to build and ship software
+How we build
+A look inside Atlassian’s approach to building apps and teams
+Context
+Get more value from AI with connected context
+Browse all
+Explore posts for all topics
+AI at Work
+AI Research
+Apps
+Back
+Apps
+Rovo
+AI-powered apps – driven by your team’s knowledge
+Jira
+Flexible project management
+Confluence
+Knowledge, all in one place
+Loom
+Quick, async video updates
+Trello
+Organized & visualized work
+Bitbucket
+Source code and CI/CD
+Jira Service Management
+Deliver service at high velocity
+Browse all apps
+Explore posts for all Atlassian apps
+News
+Search
+Sign up now
+Dismiss
+Subscribe to our newsletter
+Research and insights on how teams can deliver results with AI.
+Email Address
+Sign up
+Thank you for subscribing.
+Your time is valuable. We promise to send only what’s actually worth reading.
+Topics
+Back
+Topics
+Leadership
+Develop AI-empowered teams that deliver results
+Teamwork
+Proven methods and insights to help teams collaborate
+Innovation
+Put the future of work into practice
+Development
+Better ways to build and ship software
+How we build
+A look inside Atlassian’s approach to building apps and teams
+Context
+Get more value from AI with connected context
+Browse all
+Explore posts for all topics
+AI at Work
+AI Research
+Apps
+Back
+Apps
+Rovo
+AI-powered apps – driven by your team’s knowledge
+Jira
+Flexible project management
+Confluence
+Knowledge, all in one place
+Loom
+Quick, async video updates
+Trello
+Organized & visualized work
+Bitbucket
+Source code and CI/CD
+Jira Service Management
+Deliver service at high velocity
+Browse all apps
+Explore posts for all Atlassian apps
+News
+Subscribe
+Dismiss
+Subscribe to our newsletter
+Research and insights on how teams can deliver results with AI.
+Email Address
+Sign up
+Thank you for subscribing.
+Your time is valuable. We promise to send only what’s actually worth reading.
+Search
+Everything you need to know about build minutes in Bitbucket Pipelines
+September 10, 2019
+Bitbucket
+Compared to on-premise alternatives, cloud-based CI/CD tools eliminate the cost of acquiring, maintaining, and updating infrastructure and the dedicated teams needed to look after them. There are different ways cloud vendors charge for usage of their CI/CD tool, and it’s wise to understand what costs might look like for your team.
+Pipelines pricing is based off a simple, consumption-based model of build minutes used, and every Bitbucket plan includes build minutes. Unlike other cloud vendors we don’t charge for concurrency, meaning you don’t pay extra to follow CI/CD best practices and run your pipelines steps as fast as you can.
+What are build minutes and how do they work?
+Build minutes are minutes executing a pipeline on a runner, excluding time acquiring a runner. They’re the minutes when your pipeline status is “In progress”.
+Each Bitbucket plan comes with a set number of monthly build minutes:
+Plan type
+Build minutes per month
+Free
+50 minutes
+Standard
+2500 minutes
+Premium
+3500 minutes
+Tips for managing build minutes usage
+Here are a few best practices that can help keep your build minutes usage in check:
+You can check your team or account’s monthly minutes usage at any time by going to Avatar > Bitbucket settings > Plan details .
+Accidentally triggering build pipelines can quickly use up your build minutes. To prevent this, we don’t run any pipelines for pushes that involve more than five tags, bookmarks, or branches.
+Adding minutes for more flexible usage
+On average, we see small teams with fast builds using about 200 to 600 minutes a month on Pipelines.
+If your team is growing in its usage or has surpassed your monthly limits, there are two ways to increase your minutes:
+Upgrade to Standard for 2500 build minutes a month, or Premium for 3,500 build minutes a month.
+You can buy build packs which add an additional 1,000 build minutes in $10 increments.
+Once you store your credit card on file, whenever you run over your plan’s included build minutes and file storage, we will automatically charge you $10 for every 1,000 build minutes.*
+*If you’re on the Free plan, we’ll only add additional minutes or storage if you’ve specified that you want to pay for additions.
+POWER UP YOUR TEAM
+Interested in upgrading to Standard or Premium for more advanced admin settings, security permissions, and greater flexibility?
+Upgrade now
+About This Article
+Denise Chan
+Share on Facebook (Opens in new window) Facebook
+Share on X (Opens in new window) X
+Share on LinkedIn (Opens in new window) LinkedIn
+Share on Mail (Opens in new window) Mail
+Subscribe for more
+Inside Atlassian
+Get insights like this in your inbox
+Sign up now
+Dismiss
+Subscribe to our newsletter
+Research and insights on how teams can deliver results with AI.
+Email Address
+Sign up
+Thank you!
+Your time is valuable. We promise to send only what’s actually worth reading.
+Related content
+Article
+in Bitbucket
+An introduction to Bitbucket Pipelines
+CI/CD tools are an integral part of a software team’s development cycle. Whether you’re using it to automate tests, a release process, or deployments to customers, all teams can benefit by incorporating CI/CD into their workflow. Bitbucket Pipelines is CI/CD for Bitbucket Cloud that’s integrated in the UI and sits alongside your repositories, making it […]
+Article
+in Bitbucket
+Confidence to release early and often: Introducing Bitbucket Deployments
+Teams are deploying code faster than ever, thanks to continuous delivery practices and tools like Bitbucket Pipelines. But this has caused a huge problem: it’s hard keeping up with all the deployments and knowing where things are at. That’s why we’ve built Bitbucket Deployments to sit next to your source code and to be configurable with […]
+Article
+in Bitbucket
+Automate manual tasks with Bitbucket Pipelines
+Each time you make changes to your code, you have to go through many manual steps like testing, building artifacts, deploying to several environments and more…
+About the blog
+Company
+Careers
+Events
+Investor relations
+Atlassian Foundation
+Press kit
+Contact us
+Products
+Rovo
+Jira
+Jira Align
+Jira Service Management
+Confluence
+Loom
+Trello
+Bitbucket
+See all products
+Resources
+Technical support
+Purchasing & licensing
+Atlassian Community
+Team Playbook
+Knowledge base
+Marketplace
+My account
+Create support ticket
+Learn
+Partners
+Training & certification
+Documentation
+Developer resources
+Enterprise services
+See all resources
+Copyright 2026 Atlassian
+Privacy policy
+Terms
+Impressum
+English

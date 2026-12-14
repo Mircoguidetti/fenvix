@@ -1,0 +1,278 @@
+URL: https://devblogs.microsoft.com/devops/azure-devops-and-github-journeying-into-the-ai-era/
+Scaricata: 2026-12-14 15:00 UTC
+HTTP: 200 text/html; charset=UTF-8
+---
+Azure DevOps and GitHub: Journeying into the AI Era - Azure DevOps Blog
+Skip to main content
+Dev Blogs
+AI
+All .NET posts
+.NET MAUI
+ASP.NET Core
+Blazor
+Entity Framework
+C++
+C#
+F#
+TypeScript
+NuGet
+Servicing
+.NET Blog in Chinese
+Microsoft for Developers
+Agent Framework
+Develop from the cloud
+Xcode
+Frontier Engineering
+TypeScript
+PowerShell
+Python
+Java
+Java Blog in Chinese
+Go
+Microsoft Edge Dev
+Microsoft 365 Developer
+Microsoft Entra Identity Developer
+Microsoft Entra PowerShell
+Visual Studio
+Visual Studio Code
+Aspire
+All things Azure
+Azure SDK
+Azure VM Runtime Team
+Microsoft Azure
+Azure Cosmos DB
+Azure DocumentDB
+Azure Data Studio
+Azure SQL
+DevOps
+DirectX
+Microsoft Foundry
+Power Platform
+OData
+Unified Data Model (IDEAs)
+Windows Command Line
+#ifdef Windows
+Inside MSIX
+MIDI and music
+React Native
+The Old New Thing
+Foundry on Windows Windows Developer
+Dev Blogs
+Azure DevOps Blog
+Azure DevOps and GitHub: Journeying into the AI Era
+June 2nd, 2026
+6 reactions
+Azure DevOps and GitHub: Journeying into the AI Era
+Rajesh Ramamurthy
+Principal Director of Product
+Show more
+AI is changing how software gets planned, built, and reviewed. As teams adopt agentic development, the platform underneath those workflows matters more. They need tools that bring planning, coding, security, and collaboration together—and can keep pace with how development is evolving.
+That’s why we’re delivering the newest agentic capabilities on GitHub across planning, coding, code review, and security. For teams driving active development, that often means moving repositories to GitHub to unlock the latest AI-powered workflows, while continuing to use Azure Boards and Pipelines. For teams that need more time migrating repos to GitHub, we’re continuing to invest in Azure DevOps with improvements focused on security and code quality in the workflows they rely on today.
+Unlocking agentic development on GitHub
+Organizations that move repositories to GitHub unlock the full agentic development experience, including a broad choice of models from Anthropic, OpenAI, Google, and others in Copilot, along with agentic workflows across GitHub, VS Code, mobile, CLI, and integrations like Teams, Slack, and Azure Boards. Enterprise governance is built in through an agent control plane that provides visibility, audit, and policy management.
+Teams can continue using Azure DevOps capabilities such as Azure Boards, Pipelines, and Test Plans alongside their GitHub repos. Azure DevOps basic usage rights are included with GitHub Enterprise, making it easier to adopt a hybrid model without additional overhead. Enterprise Live Migrations and deeper GitHub–Azure DevOps integration make it practical to transition at enterprise scale, as reflected in Microsoft’s own migration journey.
+Enterprise Live Migrations — Preview
+Large repos and complex organizations need migration options that respect how their teams operate. Enterprise Live Migrations (ELM), now available in preview, enables organizations to migrate multiple repositories together with minimal cutover downtime. ELM supports starting migration without locking the Azure DevOps repository, allowing developers to continue working while teams transition at a pace that fits their portfolio and operational needs. Repository history, branches, and metadata are preserved throughout the migration process. For organizations choosing GitHub for source control while continuing to use Azure DevOps for planning, CI/CD and testing, ELM is designed to make that transition significantly easier and less disruptive. A script-based migration experience is available today in preview, with a more streamlined end-to-end experience coming soon. Join the waitlist for early access to Enterprise Live Migration.
+Customer zero: How Microsoft is moving to GitHub internally
+Microsoft is using this model internally too. In the Copilot, Agents, and Platform team, a small migration team has moved 1,575 repositories from Azure Repos to GitHub Enterprise, helping drive a company-wide shift at scale. Today, more than 3,000 developers are on GitHub, and 45% of pull requests now happen there.
+AI is the forcing function. GitHub is where Copilot, agents, and new AI workflows ship first and run at scale, so moving source control there gives teams faster access to the latest capabilities. At the same time, teams can continue to use Azure Pipelines and Azure Boards in Azure DevOps while they move their code to GitHub, without waiting for a full platform transformation.
+For a deeper look at how the team approached the migration, including practical best practices and lessons learned, see the related blog post .
+Connecting agents to your DevOps context
+As teams adopt hybrid workflows across GitHub and Azure DevOps, agents need context from the systems where work gets planned, built, reviewed, and shipped. GitHub already provides a remote MCP server for repository and workflow context. The new Azure DevOps remote MCP server in preview extends that model to Azure DevOps, bringing work items, builds, pull requests, test plans, and other project context directly into agentic workflows.
+The service is fully hosted by Microsoft, geo-routed, and stateless, with no Azure DevOps customer data persisted within the MCP service itself. It’s also available in Azure AI Foundry for building custom agents, and we’re working to make it available in Copilot Studio and Microsoft 365 Copilot so teams can connect Azure DevOps to their agents without managing additional infrastructure.
+Security and quality improvements for Azure DevOps repositories
+For teams continuing to run repos on Azure DevOps, we’re bringing AI-powered capabilities directly into the workflows they already use. The updates below focus on two areas that matter most: improving code quality in pull requests and helping developers remediate security issues faster.
+Copilot Code Review for Azure DevOps — Preview
+With Copilot Code Review , now in preview, developers can request an automated review on any pull request and receive inline comments and suggestions directly in the Azure DevOps pull request experience. Organization administrators maintain full control over adoption and enablement through settings at the org, project, or repository level. Usage is billed using GitHub AI Credits through the same Azure subscription your organization already uses for Azure DevOps, with no separate license management required. Copilot Code Review is designed to complement, not replace, human reviewers. It doesn’t block merges or count toward required reviewers. Instead, it acts as an additional layer of review that helps surface issues earlier, allowing engineers to focus their attention on the changes that matter most. Join the waitlist for early access to Copilot Code Review for Azure DevOps.
+Autofix for CodeQL in Azure DevOps — Preview
+Security issues are only valuable to surface if teams can fix them efficiently. Autofix for CodeQL alerts, now in preview for Azure Repos as part of GitHub Advanced Security for Azure DevOps, brings AI-powered remediation directly into the code security workflow. With Autofix, developers can request a suggested fix for an open CodeQL alert, and Copilot automatically creates a pull request with the proposed remediation ready for review. It’s the same Autofix experience GitHub customers have used to significantly reduce time-to-remediation for security issues. Preview today covers a subset of CodeQL alerts and will expand over time toward broader coverage across code scanning alerts as we move toward general availability. Join the waitlist for early access to autofix for CodeQL in Azure DevOps.
+Apple Silicon Macs for Azure Pipelines, with pay-per-minute billing
+Apple Silicon Macs — a capability many customers have been waiting for — are now available as Microsoft-hosted agents in Azure Pipelines with pay-per-minute billing. Teams can now run faster Apple-native builds for iOS and macOS without managing their own Mac infrastructure or planning capacity for parallel jobs, while paying through a flexible usage-based model that scales with pipeline demand.
+Moving forward
+GitHub is where the newest AI-powered development workflows are taking shape, and for many teams that will increasingly mean moving source control there over time. We’re investing to make that transition practical, whether you’re migrating repositories now, adopting a hybrid Azure DevOps + GitHub model, or moving repositories in phases based on complexity and business priorities.
+Across each of those paths, the goal is the same: help teams move forward with stronger security, better code quality, and access to the latest agentic capabilities.
+6
+8
+10
+Share on Facebook
+Share on X
+Share on Linkedin
+Copy Link
+-->
+Category
+Azure & Cloud
+DevOps
+Git & Version Control
+Share
+Author
+Rajesh Ramamurthy
+Principal Director of Product
+Rajesh has been with Microsoft since 2004, beginning his career as a developer before moving into product management. Since 2015, he has been part of the Azure DevOps team and now leads its product team.
+8 comments
+Discussion is closed. Login to edit/delete existing comments.
+Code of Conduct
+Sort by :
+Newest
+Newest
+Popular
+Oldest
+Bailey, Jonathan -->
+Bailey, Jonathan
+-->
+June 10, 2026
+0
+Copy link to comment by Bailey, Jonathan
+-->
+Collapse comment by Bailey, Jonathan
+-->
+Will Apple Silicon still be coming to Azure Devops concurrency-based pools?
+Rudi Larno -->
+Rudi Larno
+-->
+June 5, 2026
+0
+Copy link to comment by Rudi Larno
+-->
+Collapse comment by Rudi Larno
+-->
+@rajesh-ramamurthy Why is Enterprise Live Migrations only available for GHE with data residency ? And not also for regular GHE? I know customers moved to regular GHE because of the limitations (market place) and lack of full data residency guarantees (Copilot) and are still in the process of migrating from Azure DevOps to GHE, they could use this tooling too.
+Soo Stahl -->
+Soo Stahl
+-->
+June 10, 2026
+1
+Copy link to comment by Soo Stahl
+-->
+Collapse comment by Soo Stahl
+-->
+Great question Rudi. Right now, ELM is focused on migrations to GitHub Enterprise Cloud with data residency as our first step. We’re starting there intentionally, and we do plan to expand to support additional migration paths over time as the experience matures.
+Rudi Larno -->
+Rudi Larno
+-->
+June 10, 2026
+0
+Copy link to comment by Rudi Larno
+-->
+Collapse comment by Rudi Larno
+-->
+Ok, I hope these efforts are also aligned with the GitHub Enterprise Importer and the roadmap of moving Azure DevOps features to GitHub is also accelerating beyond ‘add AI everywhere’. More and more customers are moving to Jira+GitHub, yet developers are complaining about decreased Developer Experience.
+Tim Chermin -->
+Tim Chermin
+-->
+June 4, 2026
+1
+Copy link to comment by Tim Chermin
+-->
+Collapse comment by Tim Chermin
+-->
+Every time I read one of these posts, I get disappointed. Great features are being added….just not for Azure Devops Repositories. We’re all thinking the same thing, except for Microsoft. All you have to do is read the comments. I still fail to understand the decisions that are being made here. It will start with repositories, what do we have to move next?
+Grant Trimble -->
+Grant Trimble
+-->
+June 3, 2026
+· Edited
+1
+Copy link to comment by Grant Trimble
+-->
+Collapse comment by Grant Trimble
+-->
+We can’t wait. But we need more of Microsoft’s proper engineering approach to sort out the current GitHub design, security, availability, stability issues first please.
+Load more comments
+Read next
+June 3, 2026
+How Microsoft is migrating repositories to GitHub
+Poonam Gupta
+June 8, 2026
+Enterprise Live Migrations: Moving from Azure DevOps Repo to GitHub with minimal disruption
+Soo,
+Bhuvan
+Stay informed
+Get notified when new posts are published.
+Email *
+Country/Region *
+Select... United States Afghanistan Åland Islands Albania Algeria American Samoa Andorra Angola Anguilla Antarctica Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bermuda Bhutan Bolivia Bonaire Bosnia and Herzegovina Botswana Bouvet Island Brazil British Indian Ocean Territory British Virgin Islands Brunei Bulgaria Burkina Faso Burundi Cabo Verde Cambodia Cameroon Canada Cayman Islands Central African Republic Chad Chile China Christmas Island Cocos (Keeling) Islands Colombia Comoros Congo Congo (DRC) Cook Islands Costa Rica Côte dIvoire Croatia Curaçao Cyprus Czechia Denmark Djibouti Dominica Dominican Republic Ecuador Egypt El Salvador Equatorial Guinea Eritrea Estonia Eswatini Ethiopia Falkland Islands Faroe Islands Fiji Finland France French Guiana French Polynesia French Southern Territories Gabon Gambia Georgia Germany Ghana Gibraltar Greece Greenland Grenada Guadeloupe Guam Guatemala Guernsey Guinea Guinea-Bissau Guyana Haiti Heard Island and McDonald Islands Honduras Hong Kong SAR Hungary Iceland India Indonesia Iraq Ireland Isle of Man Israel Italy Jamaica Jan Mayen Japan Jersey Jordan Kazakhstan Kenya Kiribati Korea Kosovo Kuwait Kyrgyzstan Laos Latvia Lebanon Lesotho Liberia Libya Liechtenstein Lithuania Luxembourg Macau SAR Madagascar Malawi Malaysia Maldives Mali Malta Marshall Islands Martinique Mauritania Mauritius Mayotte Mexico Micronesia Moldova Monaco Mongolia Montenegro Montserrat Morocco Mozambique Myanmar Namibia Nauru Nepal Netherlands New Caledonia New Zealand Nicaragua Niger Nigeria Niue Norfolk Island North Macedonia Northern Mariana Islands Norway Oman Pakistan Palau Palestinian Authority Panama Papua New Guinea Paraguay Peru Philippines Pitcairn Islands Poland Portugal Puerto Rico Qatar Réunion Romania Rwanda Saba Saint Barthélemy Saint Kitts and Nevis Saint Lucia Saint Martin Saint Pierre and Miquelon Saint Vincent and the Grenadines Samoa San Marino São Tomé and Príncipe Saudi Arabia Senegal Serbia Seychelles Sierra Leone Singapore Sint Eustatius Sint Maarten Slovakia Slovenia Solomon Islands Somalia South Africa South Georgia and South Sandwich Islands South Sudan Spain Sri Lanka St Helena Ascension Tristan da Cunha Suriname Svalbard Sweden Switzerland Taiwan Tajikistan Tanzania Thailand Timor-Leste Togo Tokelau Tonga Trinidad and Tobago Tunisia Turkey Turkmenistan Turks and Caicos Islands Tuvalu U.S. Outlying Islands U.S. Virgin Islands Uganda Ukraine United Arab Emirates United Kingdom Uruguay Uzbekistan Vanuatu Vatican City Venezuela Vietnam Wallis and Futuna Yemen Zambia Zimbabwe
+I would like to receive the Azure DevOps Blog Newsletter. Privacy Statement.
+Subscribe
+Follow this blog
+Are you sure you wish to delete this
+comment?
+× -->
+OK
+Cancel
+Sign in
+Theme
+Insert/edit link
+Close
+Enter the destination URL
+URL
+Link Text
+Open link in a new tab
+Or link to existing content
+Search
+No search term specified. Showing recent items.
+Search or use up and down arrow keys to select an item.
+Cancel
+Code Block
+×
+Paste your code snippet
+Ok
+Cancel
+Surface Laptop Ultra
+Surface Pro
+Surface Laptop
+Surface RTX Spark Dev Box
+Explore Copilot
+Explore Microsoft products
+Windows 11 apps
+Account profile
+Download Center
+Microsoft Store support
+Returns
+Order tracking
+Certified Refurbished
+Why buy from Microsoft Store
+Flexible Payments
+Microsoft in education
+Devices for education
+Microsoft Teams for Education
+Microsoft 365 Education
+How to buy for your school
+Educator training and development
+Deals for students and parents
+AI for education
+Microsoft AI
+Microsoft Security
+Dynamics 365
+Microsoft 365
+Microsoft Power Platform
+Microsoft Teams
+Microsoft Copilot
+Small Business
+Azure
+Microsoft Developer
+Microsoft Learn
+Support for AI marketplace apps
+Microsoft Tech Community
+Microsoft Marketplace
+Software companies
+Visual Studio
+Careers
+About Microsoft
+Company news
+Privacy at Microsoft
+Investors
+Diversity and inclusion
+Accessibility
+Sustainability
+Your Privacy Choices Opt-Out Icon
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads
