@@ -176,8 +176,17 @@ incassato.
 - Valore per cliente [deduzione]: una PMI con 1.000-5.000 euro di IVA estera all'anno, al 20%, porta 200-1.000 euro
   all'anno. È poco per cliente. Il costo per acquisire un cliente può uccidere l'idea, se non si passa da canali come
   commercialisti, carte carburante o app note spese.
-- Tetto teorico [deduzione]: il 20% di 3,3 miliardi è circa 650 milioni di euro l'anno, se tutte le domande passassero
-  da agenti. La parte "coda" sotto i 1.000 euro vale circa il 10% del valore [fonte: V1006, solo l'esempio Slovenia].
+- Tetto teorico [deduzione]: il 20% di 4,2-4,5 miliardi (2016) è 0,84-0,90 miliardi di euro l'anno, se **tutte** le
+  domande passassero da agenti al 20%. Non è un mercato raggiungibile: le domande grandi le fanno già agenzie e
+  imprese.
+- **La "coda" sotto i 1.000 euro (corretto):** stimata dal numero di domande (50-67% delle 670.157) × un valore medio
+  ipotizzato di 300-500 € vale **101-225 milioni di euro, cioè il 3-7% di 3,28 mld o il 2-5% di 4,49 mld**; il tetto
+  (tutte a 1.000 €) è 449 M = 10% del trattato [calcolo V1_correzioni B]. Secondo modo: col rapporto misurato in
+  Slovenia (9% del valore / 57% del numero) viene 8-11%, ma è una stima **alta** perché la Slovenia è il caso meno
+  concentrato; con fasce da 50 a 1.000 € (ipotesi) viene 2-3% [calcolo V1_correzioni.awk B1, B2]. Il mio vecchio
+  "circa 10%" era il tetto, non il caso centrale.
+- Al 20%, la coda vale **20-45 milioni di euro l'anno di commissioni in tutta l'EU-26**, se le prendessimo tutte. E
+  sono domande **già presentate**: non soldi lasciati sul tavolo.
 - **Non verificato:** quanta IVA estera non viene mai chiesta. Non ho trovato un dato ufficiale. Lo studio UE misura
   solo le domande presentate.
 
@@ -203,8 +212,11 @@ incassato.
   - da incaricati Entratel (commercialisti, CAF);
   - da "soggetti delegati in possesso di adeguata capacità tecnica, economica, finanziaria e organizzativa"
     [fonte: V1012].
-  Questa è la descrizione di una fonte secondaria del 2018. Non ho letto il provvedimento originale del 1/4/2010
-  (prot. 53471): **non verificato** sul testo.
+  Questa è la descrizione di una fonte secondaria del 2018. Una seconda fonte secondaria (fiscoetasse, 8/9/2010)
+  dice la stessa cosa, ma per i "soggetti **non residenti**, delegati da contribuenti italiani" [fonte: V4002
+  r.179]. Non ho letto il provvedimento originale del 1/4/2010 (prot. 53471; cercato di nuovo il 14/12/2026, non
+  trovato): **non verificato** sul testo. Se il requisito vale anche per noi, è una barriera per un fondatore solo.
+  Via d'uscita da verificare: la PMI (o il suo commercialista Entratel) invia, noi prepariamo la domanda.
 - Non serve un professionista abilitato per la domanda. Serve per il ricorso in giudizio sopra i 3.000 euro, nel
   processo tributario italiano [fonte: V1029].
 
@@ -218,13 +230,19 @@ incassato.
 - Serve però avere fatture vere: senza clienti pilota si può fare solo su fatture di prova, e non dice nulla sul
   valore.
 
-### Esito: candidato debole, ma il più vicino all'obiettivo
+### Esito: candidato debole (resta il più vicino all'obiettivo dentro il tema V1)
 
-- È buono perché i soldi sono ufficiali (3,3 miliardi di euro l'anno di domande), la soglia è scritta nei contratti
-  (200 sterline più il 50%), la legge non chiede un professionista per la domanda e la percentuale è già normale.
-- Per arrivare a "forte" servono due numeri:
-  - quanta IVA estera ha davvero una PMI tipo (prova sopra);
-  - un canale che porti molti clienti piccoli a costo basso.
+- Cosa regge, con fonte: il mercato delle domande esiste ed è misurato (circa 4,2 miliardi di euro approvati nel
+  2016, EU-26 senza Germania, V1006 r.6494-6496); una soglia fissa esiste in almeno un contratto (200 sterline di
+  minimo VAT IT, V1022 r.56); la legge non chiede un professionista per la domanda; il pagamento a percentuale è
+  normale.
+- Cosa è stato corretto dopo la revisione: il "costo fisso che blocca" ha solo una prova debole (8% di 26 risposte);
+  la coda sotto 1.000 € vale il 2-7% e oggi è già presentata, in buona parte proprio tramite agenzie; contro
+  un'agenzia al 5-10% senza minimo non diamo un vantaggio al cliente.
+- Per arrivare a "forte" servono tre numeri, tutti misurabili:
+  - quanta IVA estera **non chiesta** ha una PMI tipo (prova sopra: è il dato che decide);
+  - quante PMI oggi usano un'agenzia con minimo fisso o vengono rifiutate sotto soglia;
+  - un canale che porti molti clienti piccoli a costo basso (commercialisti, carte carburante, note spese).
 - Rischio vero: AppZen e VAT IT mettono agenti dentro i sistemi di note spese.
 
 ---
