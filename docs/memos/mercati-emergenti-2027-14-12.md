@@ -18,7 +18,7 @@
 **NON verificato:**
 - Quanto pagano oggi le case di cura per codificare (licenze, consulenti, persone): nessun listino trovato.
 - Se un assistente di codifica SDO è un dispositivo medico (MDR) in Italia.
-- Che l'Emilia-Romagna rappresenti l'Italia; che i ricoveri privati stiano nella stessa quota dei posti letto.
+- Che l'Emilia-Romagna rappresenti l'Italia; la quota dei ricoveri privati (28%) è del 2022.
 - I ricavi dei prodotti nati nel 2023-2026 sono quasi tutti dichiarati dalle aziende o stimati (Sacra), non bilanci.
 - Nessun cliente contattato (escluso). Nessuna prova pratica.
 
@@ -30,7 +30,7 @@ licenze, accreditamenti, contratti con le società elettriche o con gli editori)
 solo codice e si copia in settimane.
 
 **La più vicina, una sola: codifica automatica dei ricoveri (modello: Solventum, AKASA) → SDO in ICD-10-IM e CIPI per
-le 567 case di cura private accreditate italiane.** È buona su tre punti e debole su due:
+le 567 case di cura private accreditate italiane.** È buona su tre punti e debole su tre:
 
 - **Cambiamento nuovo, con data certa:** dal 1° gennaio 2027 tutte le SDO passano da ICD-9-CM a ICD-10-IM e CIPI
   [X4041 art. 1]. CIPI esiste solo in Italia: i prodotti USA (AKASA, Arintra) non la coprono [X4038, X4057].
@@ -38,20 +38,34 @@ le 567 case di cura private accreditate italiane.** È buona su tre punti e debo
   codifiche riducono gli altri controlli per mancanza di tempo [X4044, X4052, X4053].
 - **Soldi del prodotto da copiare:** Solventum, segmento Health Information Systems, 1.360 M$ di ricavi nel 2025
   [X4056 r.367]. Ma Solventum (ex 3M) non è nata nel 2023-2026, e AKASA non dichiara ricavi.
+- **Debole 0, nessuna prova che paghino:** Domus Nova, casa di cura privata tra le sperimentatrici in
+  Emilia-Romagna, codifica con le tabelle ministeriali e "Codfinder pro di Solventum": due impiegate dell'ufficio
+  ricoveri "nei ritagli di tempo", circa 10 minuti per i casi più semplici, e per le procedure CIPI "sarà necessario
+  chiedere consulto ai medici" [X5001]. Ma CodeFinder glielo dà la Regione ("La Regione ha reso disponibile
+  l'applicativo CodeFinder® della Solventum" [X4043 r.23]), come agli ospedali pubblici [X4044, X4053]. Quindi questa
+  è una prova del dolore e di un concorrente gratuito, **non** della disponibilità a pagare. Il prezzo di CodeFinder
+  non l'ho trovato (2 ricerche su delibere e gare, nessun risultato utile).
 - **Debole 1, la difesa:** le tabelle sono pubbliche, quindi il codice si rifà in settimane [stima]. La difesa sono i
   dati "cartella → codici corretti" che si accumulano con ogni cliente (è quello che fa AKASA [X4057]), più le regole
   dei controlli di ogni regione. Il primo giorno non c'è: si costruisce con i primi clienti.
 - **Debole 2, i soldi per cliente:** i soldi che una casa di cura perde davvero sono gli abbattimenti dei controlli
-  esterni: circa 21.000 € l'anno per casa di cura media, 12 M€ per tutte le 567 [calcolo `X0_sdo_perdita.out`; ipotesi
-  dichiarate sopra]. Contando anche le riqualificazioni interne si arriva a circa 67.000 € [X4_codifica_sdo.out], ma
-  quelle spostano soldi nei due sensi. A questo si aggiungono le ore di codifica (375-3.373 ore l'anno per casa di
-  cura). Il prezzo che pagano oggi non l'ho trovato.
+  esterni: circa 19.000 € l'anno per casa di cura media, 11 M€ per tutte le 567 [calcolo `X0_sdo_perdita.out`; ipotesi:
+  Emilia-Romagna rappresentativa, privati al 28% dei ricoveri come nel 2022 [X4048 r.890]]. Contando anche le
+  riqualificazioni interne si arriva a circa 59.000 € [stesso calcolo], ma quelle spostano soldi nei due sensi. A questo si aggiungono le ore di codifica (331-2.980 ore l'anno per casa di cura a 5-45 minuti per SDO, con
+  le dimissioni del calcolo X0). Il prezzo che pagano oggi non l'ho trovato.
 - **Cosa la chiude:** il fornitore del gestionale ospedaliero lo dà incluso; AUSL Bologna con Engineering ha già un
   progetto di AI per la codifica SDO [X4051]; la Regione Emilia-Romagna dà CodeFinder di Solventum a tutti [X4043].
 
+**Con il filtro 1 preso alla lettera, oggi non passa:** il primo giorno è codice su tabelle pubbliche; la difesa (i
+dati) arriva solo con i clienti. La tengo come "la più vicina" e non come "passa".
+
+Il cambiamento non è una scadenza che passa: dal 2027 ogni SDO, ogni anno, si codifica nel sistema nuovo [X4041 art. 1].
+
 Quindi è un risultato vicino, non un fallimento: c'è un cambiamento con data, una scarsità di persone misurata, un
-prodotto da copiare con ricavi grandi e un angolo che i prodotti USA non coprono. Mancano due cose per farla passare
-pulita: (a) il prezzo pagato oggi dalle case di cura per la codifica; (b) una difesa che esista prima dei dati, per
+prodotto da copiare con ricavi grandi e un angolo che i prodotti USA non coprono. Ma i passi 1 (difesa) e 4
+(disponibilità a pagare) oggi non sono provati. Mancano due cose per farla passare
+pulita: (a) una prova che le case di cura paghino per la codifica (oggi la Regione Emilia-Romagna dà lo strumento
+gratis; vanno guardate le altre regioni e le gare per consulenti di codifica); (b) una difesa che esista prima dei dati, per
 esempio un accordo con chi vende il gestionale alle case di cura. Tutte e due si cercano con fonti pubbliche (gare,
 listini, elenchi dei fornitori dei gestionali); è lavoro nuovo, quindi serve il sì di Mirco.
 
@@ -65,7 +79,7 @@ listini, elenchi dei fornitori dei gestionali); è lavoro nuovo, quindi serve il
 | X1 | UIG (microreti per data center, comprata da Vertiv per 1,45 mld $) | impianti e ingegneria [X1058] | indiretti (circa 111,5 M$ di EBITDA 2027 atteso) | hardware |
 | X2 | Scimplify: materiali chimici da fonti non cinesi | oltre 500 fabbriche partner, laboratori [X2061] | circa 200 M$ di run rate, dichiarato [X2061 r.89] | fabbriche e capitale |
 | X2 | Runpod: GPU in cloud senza data center propri | capacità a contratto, 1,2 M di sviluppatori [X2069] | 325 M$ di ARR, dichiarato [X2069, X2070]; nata a fine 2021 | servono GPU e anticipi fino al 100% [X2050] |
-| X3 | Knox Systems: autorizzazione FedRAMP condivisa per software AI | 18 autorizzazioni federali; farlo da soli costa 2-5 M$ [X3005, X3006, X3023] | non dichiarati (calcolo 10-19 M$, deduzione) | in Italia la qualificazione ACN è comune: 596 servizi già nel 2020 [X3029] |
+| X3 | Knox Systems: autorizzazione FedRAMP condivisa per software AI | 18 autorizzazioni federali; farlo da soli costa 2-5 M$ [X3005, X3006, X3023] | non dichiarati (calcolo 10-19 M$, deduzione) | in Italia la qualificazione dei servizi cloud per la PA è comune: 596 servizi qualificati da AgID già nel 2020 (oggi la fa ACN) [X3029] |
 | X3 | Componenti contro i deepfake per chi identifica a distanza (eIDAS) | test di laboratori accreditati [X3030] | iProov 28,3 M£ nel 2024 [X3033]; nata nel 2011 | biometria e laboratorio |
 | X4 | OpenEvidence: medici italiani dopo l'uscita dall'UE (aprile 2026) | licenze degli editori; in UE MDR e AI Act [X4036, X4058, X4060] | circa 300 M$, stima Sacra [X4036] | senza certificazione è codice; con certificazione fuori budget |
 | X4 | Reserv: sinistri assicurativi | periti abilitati, contratti con circa 200 assicuratori [X4019] | 100 M$ di ARR [X4019] | persone abilitate e capitale |
@@ -91,4 +105,13 @@ struttura, e (b) almeno un canale verso le case di cura che non sia il fornitore
 
 ## Revisione
 
-(compilata dopo i giri di gstack `plan-ceo-review` e del revisore esterno)
+- Metodo: gstack `office-hours` (registro in `docs/ricerca-idee/istruzioni-giroX.md`).
+- Memo: gstack `plan-ceo-review`, modo HOLD SCOPE, profondità solo strategia (lavoro autonomo, deciso da Claude, da
+  rivedere). Rilievi propri: 2 medi (il memo non diceva che col filtro 1 alla lettera la coppia SDO oggi non passa;
+  mancava come lavora oggi una casa di cura privata; aggiunta la fonte X5001, poi letta male: vedi giro 1), 1 basso (il cambiamento è
+  permanente, non una scadenza). Corretti in sezione 1, con una fonte nuova [X5001].
+- Revisore esterno (istanza nuova di Claude, solo file e domanda; Codex non è installato):
+  - giro 1: 0 critici, 1 alto, 0 medi, 2 bassi; **non pulito**. Alto: Domus Nova usa CodeFinder dato gratis dalla
+    Regione [X4043 r.23], quindi non prova la disponibilità a pagare (accettato con la fonte in mano: corretto, ora è
+    "Debole 0"). Bassi: i 596 servizi del 2020 sono di AgID, non di ACN (corretto); la quota dei ricoveri privati è
+    28%, non 31,7% (corretto: calcolo X0 rifatto, 19.000 € e 59.000 € per casa di cura).
