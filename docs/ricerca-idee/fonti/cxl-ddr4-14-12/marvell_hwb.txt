@@ -1,0 +1,90 @@
+
+	Marvell's Structera X Puts Six Memory Channels and 9TB of Recycled DDR4 Behind One CXL 3.2 Controller - Hardware Busters
+        Skip to content
+					Search for:
+Hardware Busters
+More than a YouTube Channel!
+Audio
+CPU
+Cooling
+Chassis
+Free Style
+Gadgets
+Gaming
+GPU
+Mainboards
+Monitors
+Networking
+Systems
+Peripherals
+PSUs
+Storage
+Software
+Quick Tips
+News
+Best Picks
+Home
+News
+Marvell’s Structera X Puts Six Memory Channels and 9TB of Recycled DDR4 Behind One CXL 3.2 Controller                
+News 
+Marvell’s Structera X Puts Six Memory Channels and 9TB of Recycled DDR4 Behind One CXL 3.2 Controller                                    
+                        October 12, 2026October 12, 2026 crmaris                    
+The second-generation 3406 and 3506 double host bandwidth, speed up compression fivefold, and lean hard on the DRAM shortage
+Marvell used the opening day of the 2026 OCP Global Summit in San Jose to announce its second-generation Structera X memory expanders, the 3406 and 3506. They are CXL 3.2 controllers that talk PCIe 6.0 to the host, and the number that matters is the channel count: six DDR channels per chip, up from four on last year’s 2404 and 2504. Samples are due in the first quarter of 2027.
+The model numbers decode neatly once you know the scheme, as ServeTheHome lays out. The first digit is the CXL generation, the second is the DDR generation, and the last two are the channel count. So the 3406 is DDR4, and the 3506 is DDR5.
+Where 9TB comes from
+The DDR4 chip is the more interesting of the pair. It runs its six channels at three DIMMs each, so a single controller can host 18 RDIMMs and up to 9TB. The DDR5 3506 tops out at 12 RDIMMs and 6TB. Both use a 5nm process.
+Why design a brand-new chip around DDR4 in 2026? Because hyperscalers are sitting on mountains of it. Every server refresh pulls perfectly good DDR4 RDIMMs out of retired machines, and with DRAM prices where they are, throwing them away looks increasingly hard to justify. Hang that memory off a CXL expander in a modern DDR5 server and scrap becomes capacity. Jim Handy of Objective Analysis put it plainly in Marvell’s announcement: the shortage is “driving IT managers to use CXL to re-deploy used DDR4 DIMMs.”
+Bandwidth, sharing and compression
+The host link is PCIe 6.0 x16, good for up to 256GB/s, which is double the first generation. CXL 3.2 also lets up to four hosts share the pooled memory. Crucially, that bandwidth stacks on top of whatever the CPU’s own memory channels deliver, so the pitch is not only capacity. On many-core server chips that are short of memory bandwidth per core, an expander adds lanes as well as gigabytes.
+Then there is the inline LZ4 engine, which Marvell rates at up to 250GB/s for compression and decompression, five times the previous part. The company says that keeps pace with the interface, so compression no longer throttles the link, and it claims two to three times more effective capacity depending on the workload. StructGuard RAS, AES-256 memory encryption, CXL IDE and Caliptra 2.0 round out the spec sheet, according to the press release.
+The AI angle is KV cache. Marvell claims up to 40 to 50 percent faster time to first token at the same context length, or up to twice the context window at the same latency, against its own previous generation. For recommendation models, it quotes up to double the queries per second.
+The caveats
+These are vendor numbers, and the compression figures in particular live or die on how compressible the data is. Encrypted or already-compressed pages will not shrink. Marvell has not published pricing, power, or thermals, and with sampling a quarter away, production servers are further out still. CXL memory also sits a NUMA hop from the CPU, so it is slower than local DRAM and the software has to tier it sensibly.
+None of this is headed for desktops, since consumer platforms have no CXL. It still matters to PC buyers indirectly. Every terabyte of old DDR4 a hyperscaler can redeploy is a terabyte of new DRAM it does not have to buy, at a time when AI demand is the main reason your next RAM kit costs what it does. Whether that is enough to move retail prices is another question entirely.
+Advertisements
+Related Posts
+News                                     
+                                            Formula 1 Opens CFD to GPUs in 2028, and Trades Core-Hour Limits for a 125 kW Power Budget                                        
+                                        December 14, 2026 crmaris                                    
+News                                     
+                                            ESGAMING ENKIDO NEO ATX Case Opens Up the PSU Shroud With 360° Mesh                                        
+                                        December 14, 2026 crmaris                                    
+Post navigation
+Previous: Local AI vs the Frontier: Testing Six Models on Two NVIDIA GB10 Systems
+Next: AI Videos – English YouTube Channel
+Leave a Reply Cancel reply
+Your email address will not be published. Required fields are marked *
+Comment * 
+Name * 
+Email * 
+ Save my name, email, and website in this browser for the next time I comment.
+Advertisements
+Links
+About Us
+Aerobatics Atlas – Figures in 3D
+Support us on Patreon
+Join Our Discord
+Privacy Policy
+Formula 1 Opens CFD to GPUs in 2028, and Trades Core-Hour Limits for a 125 kW Power Budget
+ESGAMING ENKIDO NEO ATX Case Opens Up the PSU Shroud With 360° Mesh
+US Computer Prices Climb 10.5% in a Year, the Steepest Rise on Record, as AI Soaks Up Memory
+FastFileSync vs FreeFileSync — Why I Built My Own Sync Tool
+SMIC Co-Founder Puts China Five to Six Years Behind TSMC, and Says the Gap Is Still Growing
+YouTube
+Patreon
+Facebook
+Twitter
+                All Rights Reserved 2022.            
+                The Hardware Busters Team            
+    Ask Buster›
+Buster×
+Buster can explain published HWBusters content and public Cybenetics test data, or chat about timeless general topics.
+Ask Buster about a review, a test result, or anything timelessAsk
+Buster is an AI assistant. Published-site answers cite their sources; timeless general chat may not. No price, stock, or purchase advice.
+			Please consider turning off your adblocker to support our work! We work night and day to offer quality content, and ads help us continue our work!
+Thank you!
+The Hardware Busters Team						
+					Dismiss				
+			As an Amazon Associate I earn from qualifying purchases.
+

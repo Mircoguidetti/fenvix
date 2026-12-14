@@ -1,0 +1,328 @@
+Hyperscalers have a secret weapon against DDR5 shortages using old DDR4
+Skip to main content
+Home
+Mail
+NewsHas submenu. Press right arrow to enter the submenu, up and down to navigate between items, left arrow or escape to close it.
+News
+US
+Politics
+World
+Tech
+Science
+Originals
+2026 Elections
+Newsletters
+FinanceHas submenu. Press right arrow to enter the submenu, up and down to navigate between items, left arrow or escape to close it.
+Finance
+My portfolio
+News
+Markets
+Research
+Community
+Personal finance
+Videos
+SportsHas submenu. Press right arrow to enter the submenu, up and down to navigate between items, left arrow or escape to close it.
+Sports
+Fantasy Football 2026
+NFL
+College football
+NBA
+MLB
+NHL
+College basketball
+Soccer
+Fantasy
+Sports Betting
+NFL Odds
+Yahoo Sports AM
+ShoppingHas submenu. Press right arrow to enter the submenu, up and down to navigate between items, left arrow or escape to close it.
+Shopping
+Style
+Beauty
+Health
+Home and garden
+Tech
+Gift ideas
+Stores
+Shopping guides
+Deals
+Toys and games
+General
+Pets
+GamesHas submenu. Press right arrow to enter the submenu, up and down to navigate between items, left arrow or escape to close it.
+Games
+Mini crossword
+Solitaire roadtrip
+Ribbit
+Word games
+Card games
+Puzzle games
+Weather
+Ask AI
+Search Query for Search the web
+Search the web
+Mail
+Search the web
+Search with Yahoo Scout
+AI
+AI
+AI
+Explore AI
+Apple Intelligence
+ChatGPT
+Claude
+Microsoft Copilot
+Gemini
+Meta
+Perplexity
+Audio
+Audio
+Audio
+Explore Audio
+Audio deals
+Best AirPods
+Best budget headphones
+Best soundbar of 2026
+Best noise cancelling earbuds
+Best noise cancelling headphones
+Best headphones
+Best cheap wireless earbuds
+Best open ear headphones
+Best outdoor speakers
+Best wireless tv headphones
+Best portable bluetooth speakers
+Best wireless earbuds
+Computing
+Computing
+Computing
+Explore Computing
+Best iPad
+Best tablets of 2026
+Best portable monitor
+Best laptop for 2026
+Best tablet for kids
+Best microSD cards
+Gaming
+Gaming
+Gaming
+Explore Gaming
+Gaming deals
+Nintendo
+PC
+PlayStation
+Xbox
+Guides
+Guides
+Guides
+Explore Guides
+One Small Fix
+Scroll Time-Out
+Home entertainment
+Home entertainment
+Home entertainment
+Explore Home entertainment
+TVs
+Best frame TV
+Best OLED TV
+Best budget TV
+Best digital TV antenna
+Phones
+Science
+Science
+Science
+Explore Science
+Space
+Streaming
+Streaming
+Streaming
+Explore Streaming
+Streaming reviews
+Streaming deals
+Best streaming services
+Best live TV streaming services
+Best free streaming services
+Best streaming device of 2026
+Tech news
+VPN
+VPN
+VPN
+Explore VPN
+Best VPNs
+VPN deals
+Most secure VPN for 2026
+Best VPN for streaming
+Fastest VPNs for 2026
+Best VPN for Mac
+Best VPNs with free trials
+Best cheap VPN for 2026
+Best free VPN for 2026
+Deals
+General
+Apps
+AR and VR
+Business
+Cameras
+Cameras
+Cameras
+Explore Cameras
+Cybersecurity
+Cybersecurity
+Cybersecurity
+Explore Cybersecurity
+Deals
+Entertainment
+Entertainment
+Entertainment
+Explore Entertainment
+Reviews and guides
+Reviews and guides
+Reviews and guides
+Explore Reviews and guides
+Audio
+Computing
+General
+Home
+Home entertainment
+Phones
+Streaming
+Vpn
+Smart home
+Smart home
+Smart home
+Explore Smart home
+Deals
+Social media
+Social media
+Social media
+Explore Social media
+Transportation
+Transportation
+Transportation
+Explore Transportation
+Evs
+Wearables
+Wearables
+Wearables
+Explore Wearables
+Deals
+Puzzle hints
+Puzzle hints
+Puzzle hints
+Explore Puzzle hints
+Connections
+Quordle
+Strands
+Wordle
+More
+More
+More
+AI
+Audio
+Computing
+Gaming
+Guides
+Home entertainment
+Phones
+Science
+Streaming
+Tech news
+VPN
+Deals
+General
+Apps
+AR and VR
+Business
+Cameras
+Cybersecurity
+Entertainment
+Reviews and guides
+Smart home
+Social media
+Transportation
+Wearables
+Puzzle hints
+Advertisement
+Advertisement
+Advertisement
+Tech
+Computing
+Hyperscalers have a secret weapon against DDR5 shortages using old DDR4
+TechRadar
+FollowEfosa Udinmwen
+Add to Preferred Sources
+Wed, December 10, 2025 at 4:33 PM UTC
+When you buy through links on our articles, Future and its syndication partners may earn a commission.
+Credit: STH
+Marvell Structera X 2404 allows the reuse of DDR4 without buying new DRAM
+Twelve DIMMs per controller deliver 1.5TB physical memory capacity
+Memory compression effectively doubles usable capacity using LZ4 at line rate
+Hyper-scalers under pressure from rising memory prices could turn to decommissioned DDR4 modules as a practical resource.
+Advertisement
+Advertisement
+The Marvell Structera X 2404 is a CXL-based memory expander designed to make the reuse of DDR4 modules viable at large scale.
+When operators install 128GB units pulled from retired systems, the controller delivers up to 1.5TB of physical capacity without the need for new DRAM.
+Deployment layout of Structera X 2404
+The Structera X 2404 fits into standard data center server racks as a PCIe-attached device rather than a traditional DIMM, so it operates as an external memory resource.
+It supports four DDR4 channels and allows three DIMMs per channel, which creates a total of twelve modules attached to a single controller.
+This approach appeals to hyperscalers because of the vast quantities of older modules stored from previous upgrade cycles.
+Advertisement
+Advertisement
+It also reduces manufacturing needs because only the controller, board, and cable require production, not the DRAM itself.
+The DDR4 model focuses on cost, but some operators need more performance than older modules can deliver.
+The Structera X 2504 serves those environments and uses DDR5 RAM across four channels.
+It connects through CXL 2.0 over PCIe Gen5 and delivers more bandwidth because it bypasses the CPU's memory channels.
+This design appeals to deployments that require faster throughput while still seeking expansion beyond the limits of the processor's DDR5 DIMM slots.
+The standout capability in both devices is memory compression, which changes how capacity is delivered and priced.
+Advertisement
+Advertisement
+Marvell uses LZ4 at line rate, and it reports ratios between 1.8x and 2x during normal operation. This means a 1.5TB capacity can scale to as much as 3TB.
+This approach allows hyperscalers to treat reused DDR4 as a larger and cheaper pool than its physical size suggests.
+It also reduces pressure on DDR5 supply chains because systems can rely on compressed expansion rather than purchasing additional modules.
+That said, latency remains the main concern because independent testing under real workloads has not yet occurred.
+CXL already introduces extra delay, and compression adds more uncertainty when memory access becomes unpredictable.
+Advertisement
+Advertisement
+Without third-party testing of random read latency, it remains unclear whether these devices perform well under scattered access patterns.
+Random reads affect many production systems, and slow responses can wipe out the advantages of added capacity.
+This uncertainty represents the largest technical risk because latency determines whether the expansion behaves like real memory or a slower tier.
+Via ServeTheHome
+Follow TechRadar on Google News and add us as a preferred source to get our expert news, reviews, and opinion in your feeds. Make sure to click the Follow button!
+And of course you can also follow TechRadar on TikTok for news, reviews, unboxings in video form, and get regular updates from us on WhatsApp too.
+Advertisement
+About our ads
+View comments
+About our ads
+Advertisement
+Advertisement
+AI
+Audio
+Computing
+Gaming
+Home Entertainment
+Phones
+Puzzle hints
+Science
+Streaming
+VPN
+Wearables
+Deals
+Advertise (opens in new tab)
+About our ads (opens in new tab)
+Licensing (opens in new tab)
+Careers (opens in new tab)
+Help (opens in new tab)
+Feedback (opens in new tab)
+Sitemap (opens in new tab)
+Follow us on
+© 2026 Yahoo. All rights reserved.
+Trending
+Congress grills Jensen Huang
+Tech layoffs 2026 tracker
+I built 2 AI 'symbients'
+NYT Connections hints and answers
+Douthat grills Anthropic CEO on AI
+FAA drone noise complaints soar
+Why bismuth sulfide could boost solar
+Connections #1282 hints and answers
+China 5-6 years behind TSMC
+NYT Connections hints and answers
