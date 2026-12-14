@@ -3,12 +3,3 @@
   gruppo 3 (N=5): awk 0.8813 0.9098 0.8979 | python 0.8813 0.9098 0.8979
 KIT2016: 40 gruppi ricalcolati, differenza massima awk-python = 4.97e-07
 KIT2016: tutte le 20 aziende insieme: anno 0.7979 mese 0.8505 bolletta 0.8288
-  gruppo 1 (N=5): awk 0.8261 0.8675 0.8503 | python 0.8261 0.8675 0.8503
-  gruppo 2 (N=5): awk 0.8284 0.8475 0.8392 | python 0.8284 0.8475 0.8392
-  gruppo 3 (N=5): awk 0.8443 0.8697 0.8593 | python 0.8443 0.8697 0.8593
-KIT2017: 80 gruppi ricalcolati, differenza massima awk-python = 4.98e-07
-KIT2017: tutte le 29 aziende insieme: anno 0.6921 mese 0.7820 bolletta 0.7436
-  gruppo 1 (N=5): awk 0.8312 0.9079 0.8721 | python 0.8312 0.9079 0.8721
-  gruppo 2 (N=5): awk 0.8309 0.9473 0.8952 | python 0.8309 0.9473 0.8952
-  gruppo 3 (N=5): awk 0.8945 0.9245 0.9123 | python 0.8945 0.9245 0.9123
-BDG2_: 320 gruppi ricalcolati, differenza massima awk-python = 3.06e-06

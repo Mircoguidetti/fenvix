@@ -54,3 +54,12 @@ for nome, S in HUBS:
             print(f"    delta {d:5.1%}: {kw:5.0f} kW | (1) tariffa {tar:7,.0f} -> fee {FEE*tar:6,.0f}/hub,"
                   f" x{HUB} = {FEE*tar*HUB:10,.0f} | (2) crescita {g_lo:7,.0f}-{g_hi:8,.0f} -> fee x{HUB} ="
                   f" {FEE*g_lo*HUB:10,.0f}-{FEE*g_hi*HUB:11,.0f}")
+
+# Confronto di prezzo (non e' valore): quanto costa un EMS di hub secondo la stima CE Delft per RVO.
+# CE Delft: hub + groeps-TO 10-20 EUR/MWh; + energiesturing 20-60 EUR/MWh [U5006 r.2024-2025];
+# hub di riferimento con 3000 ore a pieno carico [U5006 r.1898-1904]. Stima di costo, NON listino.
+print("\n== Costo stimato da CE Delft (non e' un prezzo di listino), 3000 ore a pieno carico")
+for nome, S in HUBS:
+    mwh = S * 3000 / 1000
+    print(f"  {nome}: {mwh:,.0f} MWh/anno; hub+GTO {10*mwh:,.0f}-{20*mwh:,.0f}; con sturing "
+          f"{20*mwh:,.0f}-{60*mwh:,.0f}; solo la parte sturing {10*mwh:,.0f}-{40*mwh:,.0f} EUR/anno")

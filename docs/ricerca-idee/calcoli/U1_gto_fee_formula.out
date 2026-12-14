@@ -30,3 +30,8 @@ costo kW per kW/anno = 70.32 EUR
     delta  5.2%:   395 kW | (1) tariffa  27,790 -> fee  6,948/hub, x500 =  3,473,808 | (2) crescita  23,712- 197,600 -> fee x500 =  2,964,000- 24,700,000
     delta  7.1%:   540 kW | (1) tariffa  37,945 -> fee  9,486/hub, x500 =  4,743,084 | (2) crescita  32,376- 269,800 -> fee x500 =  4,047,000- 33,725,000
     delta 15.3%:  1163 kW | (1) tariffa  81,768 -> fee 20,442/hub, x500 = 10,221,012 | (2) crescita  69,768- 581,400 -> fee x500 =  8,721,000- 72,675,000
+
+== Costo stimato da CE Delft (non e' un prezzo di listino), 3000 ore a pieno carico
+  7,9 x 200 kW (medio fonti): 4,740 MWh/anno; hub+GTO 47,400-94,800; con sturing 94,800-284,400; solo la parte sturing 47,400-189,600 EUR/anno
+  7,9 x 400 kW: 9,480 MWh/anno; hub+GTO 94,800-189,600; con sturing 189,600-568,800; solo la parte sturing 94,800-379,200 EUR/anno
+  20 x 400 kW (alto): 24,000 MWh/anno; hub+GTO 240,000-480,000; con sturing 480,000-1,440,000; solo la parte sturing 240,000-960,000 EUR/anno

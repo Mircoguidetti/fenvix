@@ -1,0 +1,642 @@
+URL: https://www.ingenio-web.it/articoli/un-colloquio-con-i-large-language-model-llm-sulle-prospettive-del-digital-building-permit/
+Scaricata: 2026-12-14 02:21 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Digital Building Permit e Intelligenza Artificiale: gli agenti digitali entreranno nelle pratiche edilizie? | Ingenio
+Passa al menu
+Passa al contenuto
+Legge di Bilancio 2026
+Condoni e Sanatorie
+Terzo Condono Edilizio
+Ecobonus
+Piano Casa 2026
+T.U. Edilizia
+Tutti
+i topic
+Home
+Menu
+Cerca su Ingenio
+Iscriviti
+Accedi
+Menu
+Home
+Che cosa è INGENIO
+La presentazione di INGENIO
+La piattaforma editoriale di INGENIO
+Gli ambiti di approfondimento
+FAQ su INGENIO
+REGOLAMENTO per l'uso l'AI su INGENIO
+Le AREE TEMATICHE di INGENIO
+HOMEPAGE INGENIO
+Newsletter di INGENIO
+I DOSSIER di INGENIO
+La Gazzetta di Ingenio
+3 cose sul COMFORT
+3 cose sul CALCESTRUZZO
+I Comitati di INGENIO
+Le Collaborazioni di INGENIO
+Le Media Partnership di INGENIO
+Fare pubblicità con INGENIO
+Il mediakit di Ingenio
+Il Club Ingenio
+L'opzione Exclusive per il CLUB INGENIO
+Supporto Editoriale
+Le campagne DISPLAY
+Sponsorizzare i TOPICS di Ingenio
+Soluzioni per piccole aziende
+Contatti
+Iscriviti
+Accedi
+Normativa e Professione
+Architettura e Design
+Comfort, Finiture e Interni
+Digitale
+Infrastrutture e Mobilità
+Ingegneria Strutturale
+Nuove Costruzioni
+Restauro e Conservazione
+Ristrutturare
+Sicurezza
+Vivere Sostenibile
+Calcestruzzo
+Tempo di lettura stimato:
+15 min
+AI - Intelligenza Artificiale
+|
+Costruzioni
+|
+BIM
+|
+Digitalizzazione
+|
+T.U. Edilizia
+|
+Titoli Abilitativi
+Data Pubblicazione:
+02.06.2026
+Permessi edilizi digitali e IA: verso l’istruttoria automatizzata nei Comuni?
+Il Digital Building Permit trasforma il permesso edilizio da pratica documentale a processo computabile basato su BIM, GIS e regole verificabili. La sfida non è solo automatizzare i controlli, ma ripensare istruttoria, responsabilità pubblica e governo digitale del territorio.
+Autore:
+Angelo Luigi Camillo Ciribini
+Sommario
+Permesso di Costruire Digitale: come BIM, GIS e Intelligenza Artificiale cambieranno le pratiche edilizie nei Comuni
+Sai che cosa sia il Digital Building Permit?
+Il DBP è citato nel Disegno di Legge sulla Edilizia Privata (TUE)?
+Sai se la Commissione Europea abbia in corso ulteriori indagini sul tema?
+Opportunità per le piattaforme documentali
+FAQ
+Aggiungi Ingenio alle tue fonti preferite
+Direttamente su Google, senza notifiche o iscrizioni
+Aggiungi Ingenio su Google
+L’articolo
+Il
+Digital Building Permit
+è l’evoluzione digitale dei procedimenti edilizi: non si limita a dematerializzare PDF, relazioni e moduli, ma introduce modelli BIM, dati GIS, standard interoperabili e rule checking per verificare automaticamente parti oggettive della conformità edilizia. Il tema riguarda SUE, SUAP, Comuni, progettisti e piattaforme documentali, con impatti su tempi istruttori, tracciabilità, qualità del dato e responsabilità amministrativa. INGENIO lo inquadra come passaggio strategico verso territorio computabile, fascicolo digitale, digital twin urbano e IA agentica a supporto — non in sostituzione — del funzionario pubblico.
+Permesso di Costruire Digitale: come BIM, GIS e Intelligenza Artificiale cambieranno le pratiche edilizie nei Comuni
+Un colloquio con i Large Language Model (LLM) sulle prospettive del Digital Building Permit
+Premessa dell’interlocutore umano
+Il colloquio con
+Modello Linguistico di Grandi Dimensioni (LLM)
+mette in evidenza come il tema del Permesso di Costruire Digitale stia divenendo, a livello europeo, un elemento significativo all’interno delle politiche comunitarie.
+Su di esso, da un lato, si sono concentrati recentemente molti sforzi, che hanno dato vita non solo a sperimentazioni, ma pure ad implementazioni effettive in diversi Paesi Europei e in vari Stati Membri dell’Unione Europea.
+La tesi che emerge, tuttavia, da questa conversazione è che il tema è destinato ad assumere una portata ben più ampia di quella attuale, sia perché investe una concezione inedita della gestione del territorio, attraverso ciò che è definito come territorio computabile, sia in quanto le implicazioni sociali e amministrative alla fine prevalgono sistematicamente.
+Le considerazioni qui proposte devono, infine, essere vagliate alla luce delle evoluzioni, difficilmente prevedibili, delle diverse forme di
+Intelligenza Artificiale
+.
+La conclusione che è possibile trarre è che a breve occorra traslare il piano argomentativo tattico dello sviluppo tecnologico della permessualistica a quello strategico delle politiche sulla trasformazione territoriale e del ruolo dei soggetti finanziari nella rigenerazione urbana.
+La finanziarizzazione della conformità appare come una temi di maggiore prospettiva.
+Con ciò l’argomento entra nella sfera politica caratteristica della nuova dimensione computazionale della città e del territorio, con le incognite che ciò cela, a partire dal significato recondito di Gemello Digitale per il Governo della Città e del Territorio.
+Occorre evitare, dunque, una lettura semplicistica dell’
+Automated Code Checking
+, tutta interna a una cultura del settore.
+POTREBBE INTERESSARE ANCHE:
+Gestione informativa digitale nei Contratti pubblici: 4 intelligenze artificiali a confronto sulla rivoluzione del dato
+Sai che cosa sia il Digital Building Permit?
+Il
+Digital Building Permit (DBP)
+è l'evoluzione digitale del tradizionale procedimento di rilascio dei titoli edilizi (permesso di costruire, SCIA, CILA, autorizzazioni urbanistiche, ecc.).
+L'obiettivo è trasformare un processo oggi spesso basato su documenti PDF, verifiche manuali e scambi di e-mail in un
+flusso digitale, interoperabile e in parte automatizzato
+.
+In pratica, invece di presentare soltanto elaborati grafici e relazioni, il progettista può trasmettere un modello BIM strutturato, che viene controllato automaticamente o semi-automaticamente rispetto alle norme urbanistiche ed edilizie.
+Componenti chiave
+BIM (Building      Information Modeling)
+come contenitore digitale delle informazioni      dell'edificio.
+GIS e modelli      territoriali 3D per verificare vincoli, distanze, altezze, ombreggiamenti      e relazioni con il contesto urbano.
+Rule Checking      automatico, cioè la traduzione delle norme in regole leggibili da      software.
+Standard aperti (IFC,      IDS, CityGML, ecc.) per garantire interoperabilità tra software e      pubbliche amministrazioni.
+Benefici attesi
+Riduzione dei tempi      istruttori.
+Maggiore trasparenza      del procedimento.
+Minore numero di      errori e integrazioni documentali.
+Tracciabilità delle      verifiche.
+Possibilità di      controlli automatici sulle norme oggettive (superfici, altezze, distacchi,      indici urbanistici, ecc.).
+Situazione in Europa
+L'Unione Europea considera il DBP un elemento strategico per la trasformazione digitale del settore delle costruzioni.
+Negli ultimi anni sono stati finanziati diversi progetti Horizon Europe, tra cui CHEK, ACCORD e DigiChecks, per sviluppare strumenti, standard e casi pilota reali presso comuni europei.
+In Italia
+Il tema è particolarmente rilevante perché si collega alla digitalizzazione di:
+Permessi di Costruire      (PdC)
+SCIA
+CILA
+processi SUAP e SUE
+Tuttavia, siamo ancora in una fase di sperimentazione e maturazione normativa e tecnologica; non esiste ancora un modello DBP pienamente operativo e uniforme su tutto il territorio nazionale.
+Il DBP è citato nel Disegno di Legge sulla Edilizia Privata (TUE)?
+A oggi, il termine “
+Digital Building Permit
+” non sembra essere citato esplicitamente nel Disegno di Legge delega per il nuovo Codice dell’Edilizia e delle Costruzioni (
+riforma del TUE
+), almeno nelle bozze e nei documenti pubblicamente circolati.
+Tuttavia, è interessante osservare che molti degli elementi che costituiscono il DBP europeo compaiono indirettamente.
+Tra i principi della delega troviamo infatti riferimenti a:
+digitalizzazione dei      procedimenti edilizi;
+interoperabilità      delle banche dati pubbliche;
+unico punto di      accesso per il privato;
+fascicolo digitale      delle costruzioni;
+anagrafe digitale      del patrimonio edilizio;
+semplificazione e      tracciabilità dei procedimenti;
+coordinamento tra      amministrazioni;
+riduzione dei tempi      autorizzativi.
+In particolare, il riferimento all’“unico punto di accesso” e alle “vicende amministrative riguardanti il titolo abilitativo e l’intervento edilizio” è molto vicino alla logica infrastrutturale del DBP, anche se espresso nel linguaggio tradizionale del diritto amministrativo italiano.
+Perché il DBP non compare esplicitamente?
+Secondo me per tre ragioni.
+1. Il legislatore italiano ragiona ancora per categorie amministrative
+Nel dibattito europeo si parla di:
+Digital Building      Permit;
+GeoBIM;
+rule checking;
+digital twin.
+Nel DDL italiano il lessico è diverso:
+procedimento;
+titolo edilizio;
+fascicolo digitale;
+interoperabilità;
+LEP;
+semplificazione.
+L'approccio è più giuridico-amministrativo che tecnologico.
+2. Il DBP europeo è ancora percepito come paradigma emergente
+Anche se nei progetti Horizon è centrale, il DBP non è ancora una categoria normativa consolidata nell'ordinamento italiano.
+Per questo il legislatore tende a recepirne i componenti senza adottarne necessariamente il nome.
+3. Il DDL sembra puntare a qualcosa di più ampio
+Paradossalmente, leggendo le relazioni e le bozze, emerge una visione che va oltre il permitting.
+Si parla infatti di:
+fascicolo digitale;
+interoperabilità      nazionale;
+stato legittimo;
+tracciabilità delle      vicende dell'immobile;
+coordinamento tra      enti;
+anagrafe delle      costruzioni.
+Questi temi sono molto vicini alla traiettoria europea:
+DBP
+↓
+Building Logbook
+↓
+Digital Twin
+↓
+Lifecycle Information
+La questione più interessante
+Se dovessi leggere il DDL con la lente del DBP europeo, direi che:
+il legislatore italiano sta probabilmente recependo alcune precondizioni del Digital Building Permit senza ancora adottare formalmente il paradigma DBP.
+In altre parole:
+oggi:
+digitalizzazione dei procedimenti
+domani:
+Digital Building Permit
+oppure, in una prospettiva più ambiziosa:
+procedimento digitale
+↓
+fascicolo digitale
+↓
+regole computabili
+↓
+DBP
+↓
+ecosistema territoriale digitale
+Per questo, la mia impressione è che il
+nuovo Codice dell’Edilizia e delle Costruzioni
+non sia ancora un testo “DBP-native”, ma possa rappresentare il primo contenitore normativo italiano dentro cui, nei decreti attuativi e negli sviluppi successivi, potrebbero entrare progressivamente molti dei concetti oggi sviluppati da CHEK, ACCORD, EUnet4DBP, CEN/TC 442 e dalla comunità europea del Digital Building Permit.
+Quali sono i principali programmi di ricerca sul tema
+Oggi il panorama della ricerca sul
+Digital Building Permit (DBP)
+è fortemente guidato dall’Unione Europea, soprattutto attraverso i programmi
+Horizon Europe
+.
+I tre progetti che vengono generalmente considerati i riferimenti principali sono:
+1. CHEK (Change Toolkit for Digital Building Permit)
+È probabilmente il progetto più noto e più focalizzato sul concetto di DBP. L’obiettivo è costruire un toolkit completo per digitalizzare il rilascio dei permessi edilizi e automatizzare i controlli normativi. Integra:
+BIM (IFC)
+GIS e modelli urbani      3D
+rule checking      automatico
+interoperabilità      tramite standard aperti
+processi      amministrativi digitali
+Uno degli aspetti distintivi è la sperimentazione in comuni reali europei (tra cui
+Ascoli Piceno
+, Lisbona, Praga e Vila Nova de Gaia).
+Coinvolge università, enti pubblici, software house e organismi di standardizzazione come buildingSMART e OGC.
+2. ACCORD (Automating Building Permitting and Compliance)
+ACCORD si concentra soprattutto sulla formalizzazione semantica delle norme e sulla creazione di un framework distribuito di servizi digitali.
+Le linee di ricerca principali sono:
+rappresentazione      machine-readable delle norme edilizie;
+rule formalisation      tools;
+database semantici di      regole;
+microservizi      interoperabili per compliance checking;
+API aperte per      integrare software di progettazione e piattaforme pubbliche.
+L'idea è trasformare il procedimento autorizzativo in una catena di servizi interoperabili anziché in un unico sistema monolitico.
+I casi pilota si trovano in Finlandia, Estonia, Germania, Regno Unito e Spagna.
+3. DigiChecks
+È il progetto più orientato alla costruzione di un'infrastruttura digitale generale per la gestione dei permessi.
+Lavora su:
+ontologie dei permessi      edilizi;
+modellazione dei      processi autorizzativi;
+motori di regole      configurabili dalle amministrazioni;
+servizi API aperti;
+interoperabilità tra      differenti paesi e amministrazioni.
+Una caratteristica importante è l'attenzione alla
+permit ontology
+, cioè alla creazione di un linguaggio condiviso per rappresentare digitalmente pratiche, documenti, vincoli e verifiche.
+Ecosistema collegato
+Attorno a questi tre progetti si è formata una vera comunità europea sul DBP.
+Tra le iniziative collegate troviamo:
+buildingSMART      Regulatory Room
+gruppo internazionale       che lavora alla codifica digitale delle normative edilizie e       urbanistiche;
+Open Geospatial      Consortium (OGC)
+sviluppo       dell'integrazione BIM-GIS e dei modelli territoriali 3D;
+BRIESE
+iniziativa collegata       sulla digitalizzazione regolatoria e interoperabilità;
+attività ISO, CEN e      buildingSMART sugli standard IFC, IDS, bSDD e CityGML.
+Dal punto di vista scientifico
+La letteratura recente considera proprio
+CHEK, ACCORD e DigiChecks
+come le tre principali Innovation Actions finanziate da Horizon Europe per il DBP. Diversi articoli di review li analizzano come il nucleo della strategia europea sulla digitalizzazione dei permessi edilizi.
+Tema
+CHEK
+ACCORD
+DigiChecks
+BIM/IFC
+molto forte
+forte
+medio
+GIS / CityGML
+molto forte
+medio
+medio
+Ontologie semantiche
+medio
+molto forte
+molto forte
+Rule checking automatico
+molto forte
+molto forte
+forte
+Workflow amministrativi
+forte
+medio
+molto forte
+API e servizi interoperabili
+forte
+forte
+molto forte
+Pilot municipali reali
+molto forte
+forte
+forte
+Questa tabella rende abbastanza evidente come i tre progetti siano in realtà complementari e stiano convergendo verso un futuro ecosistema europeo di
+Digital Building Permit interoperabile basato su BIM + GIS + regole computabili
+.
+Sai se la Commissione Europea abbia in corso ulteriori indagini sul tema?
+Sì, e anzi il punto interessante è che la Commissione sembra essere passata dalla fase dei singoli progetti di ricerca (CHEK, ACCORD, DigiChecks) a una fase più ampia di
+policy making, raccolta dati e definizione di roadmap europee
+.
+Al momento si vedono almeno quattro filoni paralleli.
+1. Studio europeo sui Digital Building Permits
+La Commissione ha recentemente pubblicato uno studio dedicato alle
+best practices sui DBP nei Paesi membri
+, con analisi comparative di diversi sistemi nazionali e locali. Lo studio valuta:
+livelli di maturità      digitale dei procedimenti;
+benefici economici;
+riduzione dei tempi      autorizzativi;
+ostacoli normativi e      organizzativi;
+possibili modelli      europei di riferimento.
+Questo è un forte indicatore che Bruxelles sta cercando di costruire una base empirica per future iniziative normative o di standardizzazione.
+2. Indagine sulla maturità digitale dei sistemi di permitting
+La Commissione ha finanziato una serie di survey e toolkit destinati ai comuni europei per misurare:
+quanto i procedimenti      siano ancora cartacei;
+l'adozione di BIM;
+l'integrazione con GIS;
+il livello di      automazione dei controlli.
+Da queste analisi è emersa una classificazione in quattro livelli di maturità:
+Paper-based
+Digital paper (PDF e      documenti digitali)
+BIM-based permitting
+BIM + GIS integrated      permitting
+La Commissione continua a raccogliere dati su questi livelli di maturità nei diversi Stati membri.
+3. Digital Building Logbook + Building Permit
+Un tema molto attuale è lo studio delle
+sinergie tra Digital Building Logbooks (DBL) e Digital Building Permits
+.
+L'idea è che il permesso edilizio non sia più un procedimento isolato, ma diventi il primo tassello del ciclo di vita digitale dell'edificio:
+progettazione;
+autorizzazione;
+costruzione;
+gestione;
+riqualificazione energetica;
+demolizione.
+La Commissione ha pubblicato nel 2026 una specifica research note su questo tema.
+Questa linea è particolarmente importante perché collega DBP:
+EPBD recast,
+Digital Product      Passport,
+Building Logbook,
+Digital Twin degli      edifici.
+4. Transition Pathway for Construction
+Probabilmente è il contenitore strategico più rilevante.
+Nel
+Construction Transition Pathway
+, coordinato da DG GROW e High Level Construction Forum, la digitalizzazione dei permessi edilizi viene identificata come uno degli abilitatori chiave della trasformazione digitale del settore delle costruzioni.
+Qui la Commissione sta lavorando con:
+Stati membri;
+municipalità;
+università;
+buildingSMART;
+OGC;
+industria software;
+operatori delle      costruzioni.
+Non è più ricerca pura: è una fase di costruzione di una strategia europea coordinata.
+Cosa probabilmente sta arrivando
+Guardando i documenti recenti e i lavori dei progetti Horizon, emergono alcuni temi che sembrano candidati a future iniziative europee:
+standard europei per      la codifica delle norme edilizie;
+interoperabilità      BIM-GIS obbligatoria nei processi pubblici;
+integrazione DBP ↔ Digital Building      Logbook;
+utilizzo di      ontologie europee comuni per i procedimenti autorizzativi;
+collegamento con      l'European Digital Identity Wallet per professionisti e imprese;
+digital twin urbani      utilizzati come base per le verifiche autorizzative.
+Dal punto di vista politico, la sensazione è che la Commissione non stia più chiedendosi
+se
+il Digital Building Permit debba esistere, ma
+come armonizzarlo a livello europeo
+. I progetti Horizon stanno producendo i prototipi; le attività della DG GROW e del Construction Transition Pathway stanno cercando di trasformarli in un ecosistema operativo e standardizzato.
+Commissione Europea / DG GROW
+Best Practices on Digital Building Permits in the      EU
+Studio europeo sui DBP
+Analisi comparativa di diversi Stati membri, benefici, criticità e roadmap.
+Toolkit on Digital Building Permits for      Municipalities (BUILD UP / Commissione Europea)
+Toolkit per i Comuni
+Documento molto utile: livelli di maturità, BIM-GIS, casi studio, percorso      di adozione.
+Documento completo del toolkit (PDF)
+PDF ufficiale del Toolkit DBP
+Progetto Horizon Europe CHEK
+Sito      ufficiale CHEK
+CHEK – Change Toolkit for      Digital Building Permit
+Scheda progetto Horizon / CORDIS
+CHEK su CORDIS (Commissione Europea)
+Descrizione tecnica del progetto
+CHEK      Project Overview
+Obiettivi del progetto
+CHEK Objectives
+Risultati e deliverable pubblici
+CHEK      Outcomes & Deliverables
+Booklet      finale sul Digital Building Permit
+Informative      Booklet about DBP
+ACCORD
+Report      europeo sulle pratiche avanzate di permitting digitale
+ACCORD –      Best Practices of Modern Digital Building Permitting Processes in Europe
+Standardizzazione e interoperabilità
+Open      Geospatial Consortium (OGC) – CHEK Initiative
+OGC CHEK      Initiative
+Formazione e materiali tecnici
+CHEK      eLearning Platform
+CHEK      eLearning Portal
+Come pensi che il DBP possa inserirsi nelle piattaforme di dematerializzazione?
+Il
+Digital Building Permit
+e le piattaforme di
+dematerializzazione documentale
+sono complementari, ma appartengono a due livelli diversi di maturità digitale.
+Una piattaforma di dematerializzazione tradizionale (protocollo, gestione documentale, fascicolo elettronico, workflow autorizzativo) digitalizza principalmente i
+documenti
+e il
+processo amministrativo
+. Il DBP, invece, digitalizza anche l'
+oggetto tecnico
+della pratica edilizia, cioè il progetto.
+In altre parole:
+Dematerializzazione
+→ "gestisco digitalmente i documenti".
+DBP
+→      "gestisco digitalmente il modello dell'edificio e ne verifico      automaticamente la conformità".
+Scenario evolutivo più probabile
+Non credo che il DBP sostituirà le piattaforme di dematerializzazione esistenti.
+Più probabilmente si inserirà come un
+servizio specialistico
+all'interno dell'ecosistema documentale già presente nelle PA.
+Portale SUE / SUAP
+│
+▼
+Piattaforma documentale
+(protocollo, fascicolo, workflow)
+│
+├── gestione PDF
+├── firme digitali
+├── notifiche
+├── conservazione
+│
+▼
+Motore DBP
+│
+├── validazione IFC
+├── verifica IDS
+├── BIM-GIS check
+├── rule checking
+│
+▼
+Esiti istruttori
+La piattaforma documentale rimane il "sistema di record"; il DBP diventa un motore di verifica e analisi.
+Dove si crea il vero valore
+Oggi gran parte delle piattaforme di dematerializzazione trattano:
+PDF
+DWG allegati
+relazioni tecniche
+moduli compilati
+Il DBP potrebbe introdurre un nuovo tipo documentale:
+modello IFC
+dataset GIS
+package IDS
+report di compliance      machine-readable
+La pratica edilizia non sarebbe più composta soltanto da documenti, ma da
+asset digitali strutturati
+.
+Opportunità per le piattaforme documentali
+Le piattaforme di dematerializzazione potrebbero diventare il punto di orchestrazione di:
+1. Validazione automatica
+Al deposito:
+verifica firma
+verifica completezza
+verifica formato IFC
+verifica IDS
+senza intervento umano.
+2. Rule checking
+La piattaforma invia il modello a un motore esterno:
+IFC → Rule Engine → Esito
+e archivia il risultato nel fascicolo.
+3. Fascicolo digitale dell'edificio
+Il DBP potrebbe essere il primo elemento di un fascicolo che accompagna l'edificio per decenni:
+Permesso
+↓
+Costruzione
+↓
+Collaudo
+↓
+Gestione
+↓
+Ristrutturazione
+Tema molto vicino ai Digital Building Logbook promossi dalla Commissione.
+4. Interoperabilità
+Le piattaforme documentali potrebbero diventare il punto di raccordo tra:
+SUE
+catasto
+SIT comunale
+BIM repository
+conservazione      digitale
+digital twin urbano
+Criticità
+Molte piattaforme di dematerializzazione pubbliche sono nate per gestire:
+documenti
+metadati
+workflow
+non modelli informativi complessi.
+Un file IFC da 500 MB con migliaia di entità è molto diverso da un PDF protocollato.
+Serviranno:
+repository BIM      dedicati;
+visualizzatori 3D      integrati;
+API per rule      checking;
+servizi GIS;
+motori semantici.
+Per questo motivo immagino un'architettura a microservizi, dove la piattaforma documentale coordina ma non esegue direttamente le verifiche.
+CONTINUA LA LETTURA IN PDF IN ALLEGATO.
+FAQ TECNICHE: Digital Building Permit e IA per l’edilizia digitale
+Che cos’è il Digital Building Permit?
+Il D
+igital Building Permit
+è un procedimento digitale per la gestione dei titoli edilizi basato su dati strutturati, modelli BIM, dati GIS e controlli automatici o semi-automatici.
+A differenza della semplice dematerializzazione, non digitalizza solo documenti, ma anche l’oggetto tecnico della pratica edilizia. Nel testo è collegato a permesso di costruire, SCIA, CILA, SUE e SUAP.
+In quali contesti si applica il DBP?
+Il DBP si applica ai procedimenti edilizi e urbanistici in cui sia possibile verificare digitalmente dati oggettivi: superfici, altezze, distanze, destinazioni d’uso, vincoli e indici urbanistici.
+È particolarmente rilevante per Comuni, sportelli edilizi, progettisti BIM, software house e gestori di piattaforme documentali. L’integrazione più matura è BIM + GIS + workflow amministrativo.
+Quali norme tecniche sono più rilevanti per il DBP?
+Le norme più correlate riguardano gestione informativa BIM, formato IFC e strutturazione dei dati digitali.
+Sono centrali la serie EN ISO 19650, ISO 16739-1 per IFC e le norme EN ISO 23386/23387 sui data template.
+Quali vantaggi offre rispetto alla dematerializzazione tradizionale?
+La dematerializzazione gestisce documenti, protocolli, firme, fascicoli e workflow; il DBP aggiunge controllo tecnico sui dati del progetto.
+I vantaggi attesi sono riduzione dei tempi istruttori, minori integrazioni documentali, tracciabilità degli esiti e maggiore traspare
+nza.
+La Commissione europea ha pubblicato toolkit e studi sui Digital Building Permits per supportare la maturità digitale dei Comuni.
+Come si inserisce il DBP nelle piattaforme SUE/SUAP?
+Il modello più credibile è un’architettura a servizi: la piattaforma documentale resta sistema di record, mentre il motore DBP valida IFC, IDS, dati GIS e controlli di conformità.
+Il fascicolo edilizio conserva documenti ed esiti istruttori, mentre repository BIM, viewer 3D e API specialistiche gestiscono i dati tecnici.
+Il testo propone questo passaggio come evoluzione naturale delle piattaforme di dematerializzazione.
+L’IA può rilasciare automaticamente un permesso edilizio?
+No:
+lo scenario tecnicamente e giuridicamente più credibile è un’IA di supporto, non sostitutiva. Rule engine e knowledge graph possono verificare regole oggettive; LLM e agenti possono sintetizzare pratiche, leggere documenti e predisporre bozze di richieste di integrazione.
+La decisione finale deve restare al responsabile del procedimento, con log, fonti, versionamento delle regole e human-in-the-loop.
+L'articolo è stato elaborato con l'aiuto di strumenti IA.
+Immagini
+Ciribini
+Piattaforme documentali, interoperabilità.
+Ciribini
+Piattaforma per presentazione titoli abilitativi.
+Ciribini
+Sportello digitale.
+Articolo integrale in PDF
+Per scaricare l’articolo devi essere iscritto e accedere al portale tramite login.
+Iscriviti
+Accedi
+Angelo Luigi Camillo Ciribini
+Professore - DICATAM, Università degli Studi di Brescia
+Contatti:
+LinkedIn
+X
+Biografia
+Condividi articolo su:
+Facebook
+LinkedIn
+X
+WhatsApp
+Topic
+AI - Intelligenza Artificiale
+Tutto sull’intelligenza artificiale nel settore AEC: progettazione, BIM, cantiere, manutenzione e gestione tecnica. Scopri come l’AI sta cambiando il lavoro dei professionisti delle costruzioni.
+Scopri di più
+BIM
+Il BIM è il metodo digitale che sta rivoluzionando il mondo delle costruzioni. Su INGENIO trovi articoli e guide su normativa, ruoli, interoperabilità e innovazioni per la progettazione e la gestione dell’opera.
+Scopri di più
+Costruzioni
+Costruzioni: su INGENIO articoli tecnici, normative e innovazioni per progettare, realizzare e gestire opere edilizie e infrastrutture.
+Scopri di più
+Digitalizzazione
+Scopri la digitalizzazione in edilizia: BIM, digital twin, cantiere digitale, piattaforme collaborative e normative. Su INGENIO articoli tecnici e casi reali per innovare il mondo delle costruzioni.
+Scopri di più
+T.U. Edilizia
+Il D.P.R. 380/2001 (Testo unico dell'edilizia) definisce le regole fondamentali da seguire in ambito edilizio, disciplinando l’intero ciclo del processo edilizio: i titoli abilitativi (CILA, SCIA, permesso di costruire), i procedimenti amministrativi, i regimi sanzionatori, gli adempimenti tecnico-progettuali, gli standard di sicurezza e agibilità degli edifici.
+Scopri di più
+Titoli Abilitativi
+Permesso di costruire, SCIA, CILA, edilizia libera: cosa sono, quando servono e cosa comportano. INGENIO ti guida nella scelta del corretto titolo edilizio, con articoli tecnici, esempi e normativa aggiornata.
+Scopri di più
+Leggi anche
+AI - Intelligenza Artificiale
+Offerta Economicamente Più Vantaggiosa e intelligenza artificiale: come cambia la gara negli appalti pubblici
+Leggi
+Digitalizzazione
+Piano di Gestione Informativa e Relazione Specialistica nella realizzazione del lavoro: stazione appaltante e affidatari
+Leggi
+Digitalizzazione
+I Paradossi della Digitalizzazione
+Leggi
+AI - Intelligenza Artificiale
+I profili BIM nell’era dell’Intelligenza Artificiale: come cambiano ruoli, competenze e responsabilità
+Leggi
+Opinioni
+Vedi tutte
+AI - Intelligenza Artificiale | Paolo Benanti
+La persona media non esiste. Eppure arreda ogni città
+Gli algoritmi imparano dai nostri gusti. Paolo Benanti si chiede quanto contribuiscano a renderli simili.
+Leggi
+Restauro e Conservazione | Marcello Balzani
+Com’era dov’era e il conflitto apparente: restauro come tradizione, traduzione e tradimento
+Generare, espandere o risolvere un conflitto: il rapporto con la preesistenza definisce un grado di progettazione. Quanto contano gli antenati prossimi o remoti, direbbe Tomás Maldonado (vedi Reale e virtuale,1992), in un processo di trasformazione e di invenzione progettuale? Ci si potrebbe anche chiedere se il progetto nel contesto storico indirizzi l’innovazione verso il passato, cioè nella logica di un’azione protettiva e autoreferenziale, o verso il futuro dove l’invenzione è per lo più partogenetica (Maldonado) o senza linguaggio di riferimento.
+Leggi
+News
+Vedi tutte
+Condoni e Sanatorie
+Ultim'ora: Condono edilizio, intesa in Manovra, 12 mesi per le Soprintendenze
+Sul condono edilizio la maggioranza ha raggiunto un’intesa che assegna alle Soprintendenze 12 mesi effettivi per il parere, dall’invio della richiesta comunale. La bozza della Manovra 2027 riguarda le domande ancora pendenti dei condoni del 1985, 1994 e 2003 ed è attesa alla Camera.
+Leggi
+Architettura
+Costruire spazi, fondare comunità: torna a Roma la Festa dell’Architetto 2026
+Il 16 dicembre 2026 Palazzo Lateranense a Roma ospita la 14ª Festa dell’Architetto promossa dal CNAPPC. Al centro dell’evento, cui prenderà parte anche il ministro Matteo Salvini, il tema "Costruire spazi_Fondare comunità" e l’assegnazione dei premi Architetto Italiano e Giovane Talento 2026.
+Leggi
+Energia Nucleare
+Fusione nucleare: la strategia UE per aprire la strada alle prime centrali
+La fusione nucleare entra in una nuova fase del percorso europeo: la Commissione punta a sviluppare entro il 2034 infrastrutture, tecnologie e regole necessarie alle future centrali. Due nuove piattaforme di prova e investimenti pubblico-privati sosterranno il passaggio dalla ricerca alla validazione industriale.
+Leggi
+Infrastrutture
+Sotto il Colosseo c'è la stazione più bella del mondo, la Metro C vince il Prix Versailles 2026
+A oltre 30 metri di profondità tra i Fori Imperiali, cambiare metro significa attraversare duemila anni di storia. L'archeostazione della Linea C vince il Prix Versailles 2026 come miglior stazione passeggeri al mondo, coniugando alta ingegneria, tutela dei reperti e design museale.
+Leggi
+ingenio-web.it
+Il Portale di Informazione Tecnico Progettuale al servizio degli Architetti, Geometri, Geologi, Ingegneri, Periti, professione tecnica, Albo Professionale, Tariffe Professionali, Norme Tecniche, Inarcassa, Progetto Strutturale, Miglioramento Sismico, Progetto Architettonico, Urbanistica, Efficienza Energetica, Energie rinnovabili, Recupero, Riuso, Ristrutturazioni, Edilizia Libera, Codice Appalti, Progetto Impianti termotecnici, Modellazione Digitale e BIM, Software Tecnico, IOT, ICT, Illuminotecnica, Sicurezza del lavoro, Sicurezza Antincendio, Tecnologie Costruttive, Ingegneria Forense, CTU e Perizie, Valutazioni Immobiliari, Certificazioni.
+INGENIO-WEB.IT
+è una testata periodica di IMREADY Srl registrata presso la Segreteria di Stato per gli Affari Interni di San Marino con protocollo n. 638/75/2012 del 27/4/2012. Direttore Responsabile: Andrea Dari.
+IMREADY Srl
+, Strada Cardio, 4 - 47891 Galazzano (RSM)
+Tel.
+0549 909090 -
+Mail
+info@ingenio-web.it
+Copyright © 2026 www.ingenio-web.it · SM 21162 · ISSN 2307-8928
+Sito web by Kuma
+·
+Software by Librasoft
+·
+Crediti
+·
+Termini di Servizio
+·
+Privacy/Cookie
