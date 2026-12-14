@@ -33,27 +33,27 @@ def num(x):
 
 righeC = []
 print()
-print("== B: per passo. quota = 1 - memoria del cgroup / memoria a riposo (passi 1-2); rall = 1 - ops/ops a riposo")
-print("prova,passo,livello_pct,min_age_s,quota_spostata_pct,swap_GB,zswap_GB,ops_s,rall_pct,p50_ms,p99_ms,p99_rel,fault_magg_s")
-for f in sorted(glob.glob("risultati/B_*/livelli.csv")):
-    prova = f.split("/")[1]
+print("== B: per passo. quota = 1 - (anon+zswap) del cgroup / (anon+zswap) a riposo (righe base); rall = 1 - ops/ops a riposo")
+print("prova,passo,livello_pct,parametro,quota_spostata_pct,swap_GB,zswap_GB,ops_s,rall_pct,p50_ms,p99_ms,p99_rel,fault_magg_s")
+for f in sorted(glob.glob("risultati/giro2/B_*/livelli.csv")):
+    prova = f.split("/")[2]
     rows = [r for r in csv.DictReader(open(f)) if num(r["ops"]) is not None and num(r["ops"]) > 0]
-    base = [r for r in rows if r["passo"] in ("1", "2")]
+    base = [r for r in rows if r["parametro"] == "base"]
     if len(base) == 0:
         continue
     ob = sum(num(r["ops"]) for r in base) / len(base)
-    mb = sum(num(r["mem_current"]) for r in base) / len(base)
+    mb = sum(num(r["anon"]) + num(r["zswap_current"]) for r in base) / len(base)
     pb = sum(num(r["p99_ms"]) for r in base) / len(base)
-    rumore = abs(num(base[0]["ops"]) - num(base[-1]["ops"])) / ob * 100
+    rumore = (max(num(r["ops"]) for r in base) - min(num(r["ops"]) for r in base)) / ob * 100
     seq = []
     for r in rows:
-        q = (1 - num(r["mem_current"]) / mb) * 100
+        q = (1 - (num(r["anon"]) + num(r["zswap_current"])) / mb) * 100
         rall = (1 - num(r["ops"]) / ob) * 100
         p99r = num(r["p99_ms"]) / pb
-        print("%s,%s,%s,%s,%.1f,%.2f,%.2f,%.0f,%.1f,%.3f,%.3f,%.2f,%.0f" % (prova, r["passo"], r["livello_pct"], r["min_age_s"], q,
+        print("%s,%s,%s,%s,%.1f,%.2f,%.2f,%.0f,%.1f,%.3f,%.3f,%.2f,%.0f" % (prova, r["passo"], r["livello_pct"], r["parametro"], q,
               num(r["swap_current"]) / 1e9, num(r["zswap_current"]) / 1e9, num(r["ops"]), rall,
               num(r["p50_ms"]), num(r["p99_ms"]), p99r, num(r["majflt"]) / 30.0))
-        if r["passo"] not in ("1", "2"):
+        if r["parametro"] != "base":
             seq.append((q, rall, (p99r - 1) * 100))
     righeC.append((prova, rumore, mb, seq))
 
