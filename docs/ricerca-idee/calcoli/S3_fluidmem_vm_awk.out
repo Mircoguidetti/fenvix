@@ -1,0 +1,12 @@
+METODO 2 (simulazione + scansione). L_rem in us
+configurazione                  f=0.25,L= 0.0  f=0.25,L=10.0  f=0.30,L= 0.0  f=0.30,L=10.0
+FluidMem_DRAM                             33.5            30.0            35.8            31.4
+FluidMem_RAMCloud_IB                      33.5            30.0            35.8            31.4
+FluidMem_Memcached_TCPkernel              88.7            85.2            94.8            90.4
+Swap_DRAM                                 35.5            32.0            38.0            33.6
+Swap_NVMeoF_RDMA                          56.2            52.8            60.1            55.7
+Swap_SSD                                 143.6           140.2           153.6           149.1
+(quota locale simulata: 0.2581 / 0.2581 / 0.3060 / 0.3060)
+Differenze nello stesso banco (colonna f=0,25 L=0 e f=0,30 L=0):
+  f=0.25: X_tcp_kernel= 55.2  X_ib= 0.0  X_nvmeof= 20.7  D_ssd= 108.1
+  f=0.30: X_tcp_kernel= 59.0  X_ib= 0.0  X_nvmeof= 22.2  D_ssd= 115.6

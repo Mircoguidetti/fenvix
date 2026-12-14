@@ -1,4 +1,7 @@
-# T1 - SECONDO METODO INDIPENDENTE (awk, simulazione). Uso: awk -f T1_indipendente.awk
+# T1 - SECONDO METODO (awk, simulazione). Uso: awk -f T1_indipendente.awk
+# (giro 2 della revisione, rilievo M4) Parte B: indipendente. Parte A: NON e' una stima indipendente ma un TETTO,
+# perche' la KV tenuta in HBM durante la pausa non costa nulla qui. Il secondo modo indipendente per A e'
+# T1_ritenzione.awk.
 # Non riscrive le formule di T1_valore.py: ricava le grandezze chiave simulando.
 # A) KV cache e agenti: invece di SUPPORRE la quota s di lavoro GPU tolta (10-50% in T1_valore.py),
 #    la ricava simulando sessioni di agenti turno per turno.

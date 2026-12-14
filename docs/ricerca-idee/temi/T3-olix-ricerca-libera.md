@@ -5,6 +5,9 @@ Ricercatore del tema T3. Metodo: `istruzioni-giro-olix.md` e `istruzioni-ricerca
 
 **Aggiornata il 14/12/2026 dopo la revisione esterna** (`revisione-T-giro1.md`; risposta punto per punto in
 `risposta-revisione-T-giro1.md`). Le parti cambiate sono segnate "(dopo revisione)".
+**Corretta ancora dopo il giro 2** (`revisione-T-giro2.md`; risposta in `risposta-revisione-T-giro2.md`): parti segnate
+"(giro 2)". Calcoli nuovi o rifatti: `calcoli/T3_snowflake_configurato.py` e `.awk` (motore al secondo, result cache
+non garantito), `calcoli/T3_pentest.py` e `.awk` (idea 5).
 
 ## Pagine
 
@@ -109,10 +112,13 @@ severa con le leve di configurazione di Snowflake, e il calcolo su un cliente gi
   2. **Configurazione base** (AUTO_SUSPEND 60 s, taglia giusta): "can often reduce spend by 20-40%" (venditore
      MotherDuck) [fonte: T3025 riga 45]. Questa parte del risparmio non è nostra per la regola severa.
   3. **Interactive warehouse** (disponibili dall'11/12/2025 [fonte: R2004]): fatti per "real-time dashboards,
-     data-powered APIs", alta concorrenza e "low cost per query", leggono anche le tabelle normali senza copiarle
-     [fonte: R2005]. Limiti letti: minimo fatturato **1 ora** a ogni ripresa, AUTO_SUSPEND minimo 1 ora, query oltre
-     5 secondi rimandate a un warehouse normale, fino a 100 tabelle tenute in cache [fonte: R2005]. Prezzo **non
-     verificato** (R2006 bloccata). Con il minimo di 1 ora sono peggio per le dashboard usate poco; per le dashboard
+     data-powered APIs" e alta concorrenza [fonte: R2005 righe 81-88]; (giro 2) "low cost per query" la pagina lo scrive
+     per un altro caso d'uso, "Alerting and selective agentic AI workloads" [fonte: R2005 righe 89-90], non per le
+     dashboard. Leggono anche le tabelle normali senza copiarle [fonte: R2005 riga 725]. Limiti letti: minimo fatturato
+     **1 ora** a ogni ripresa, AUTO_SUSPEND minimo 1 ora, query oltre 5 secondi rimandate a un warehouse normale
+     [fonte: R2005 righe 237, 385, 745]. (giro 2) Tolto il "limite di 100 tabelle": vale solo per il riscaldamento della
+     cache, "You can query any table without attaching it" [fonte: R2005 riga 499]. Prezzo **non verificato** (R2006
+     bloccata). Con il minimo di 1 ora sono peggio per le dashboard usate poco; per le dashboard
      date ai clienti 24/7, cioè proprio il caso dove resta un risparmio (calcolo sotto), sono la risposta di Snowflake
      stessa. Rischio alto, non misurato.
   Conclusione: la regola severa passa **solo** per le query non ripetute (filtri diversi per utente), su dati che
@@ -152,16 +158,32 @@ uscita `T3_snowflake_configurato_awk.out`). Il confronto tra i due ha trovato un
 caricati 1 volta al giorno: 0,2 invece di 0,6 crediti al mese), corretto.
 
 **Cliente già configurato** (AUTO_SUSPEND 60 s, X-Small, result cache acceso; sincronizzazione verso DuckDB non
-contata, quindi i numeri sono un **tetto**):
-- Dashboard interna come nell'esempio di MotherDuck (10 query da 4 s ogni 5 minuti, 8 ore × 22 giorni [T3025]):
-  dati nuovi ogni 5 minuti → Snowflake 117-176 $/mese contro 132 $/mese di una macchina DuckDB: **a noi 0-132 $
-  l'anno**. Dati caricati ogni ora o una volta al giorno → il result cache serve quasi tutto: **risparmio 0**.
-- Dashboard date ai clienti 24/7 con filtri diversi (niente result cache), arrivi casuali: 0,2 query/min → 0;
-  1 query/min → a noi 1.213-2.630 $ l'anno; 5 → 2.679-4.829 $; 20 → 4.140-7.020 $ (per dashboard; la simulazione
-  awk dà gli stessi numeri entro l'1%). È qui che gli interactive warehouse possono togliere anche questo (prezzo non
-  verificato).
+contata, quindi i numeri sono un **tetto**). (giro 2) L'esito dipende da **due ipotesi**, che ora stampo tutte e due:
+(1) come si paga il motore DuckDB: macchina sempre accesa a 0,75 $/h (ipotesi di un blogger [T3036]) oppure **al
+secondo**, 0,25 $/CU-ora con 1-4 CU, come nell'esempio della fonte stessa [T3025 righe 113-119, venditore MotherDuck];
+(2) quanto il result cache serve davvero i refresh su dati invariati (rho): Snowflake scrive che le condizioni "does not
+guarantee" il riuso [T4002]; prima supponevo rho = 100%, ipotesi **favorevole a Snowflake**.
+
+| Scenario (a noi 25%, $ l'anno) | Macchina sempre accesa, rho 100% | Motore al secondo, rho 100% | Motore al secondo, rho 50% | Motore al secondo, rho 0% |
+|---|---|---|---|---|
+| Interna, dati ogni 5 min (esempio T3025) | 0-132 | **282-510** | = | = |
+| Interna, dati ogni ora | 0 | 0-26 | 120-268 | 282-510 |
+| Interna, dati 1 volta al giorno | 0 | 0 | 107-249 | 282-510 |
+| Esterna 24/7, 0,2 query/min | 0 | **801-1.238** | - | - |
+| Esterna 24/7, 1 query/min | 1.213-2.630 | 2.689-4.214 | - | - |
+| Esterna 24/7, 5 query/min | 2.679-4.829 | 3.579-6.269 | - | - |
+| Esterna 24/7, 20 query/min | 4.140-7.020 | 2.880-7.920 | - | - |
+
+(per dashboard; la simulazione awk dà gli stessi numeri entro l'1-2%). Quindi "risparmio zero sulle dashboard interne"
+**non era un risultato, era l'effetto dell'ipotesi della macchina sempre accesa**: con il motore al secondo è 282-510 $
+a noi l'anno per dashboard. Restano numeri piccoli. Sulle dashboard esterne gli interactive warehouse possono togliere
+anche questo (prezzo non verificato).
 - Metodo A' (dall'alto, togliendo prima il 20-40% della configurazione): cliente da 100 k$ **1.944-8.075 $ l'anno**
-  (prima 3.240-10.094); da 300 k$ 5.832-24.225 $. Servono **124-514 clienti da 100 k$** per 1 M$ l'anno (prima 100-300).
+  (prima 3.240-10.094); da 300 k$ 5.832-24.225 $. Il "risparmio per query 80-95%" è già netto del motore solo se il
+  motore si paga al secondo (T3025 riga 119: "over 95%"); (giro 2) con la macchina sempre accesa (6.480 $ l'anno) va
+  tolta: cliente da 100 k$ 324-6.455 $ a noi. Servono **almeno 124-514 clienti da 100 k$** per 1 M$ l'anno (ipotesi:
+  motore al secondo, sincronizzazione non contata); con la macchina sempre accesa 155-3.086. È un **minimo**, non una
+  stima.
 
 Conti di prima (cliente non configurato), solo per confronto:
 - **Metodo A (dall'alto):** spesa × quota BI (30-50%, mia ipotesi) × quota instradabile (54% misurato su un account
@@ -171,7 +193,7 @@ Conti di prima (cliente non configurato), solo per confronto:
   credito, meno una macchina DuckDB sempre accesa (6.480 $/anno): **a noi 0-24.300 $/anno**. Se il warehouse è
   acceso solo in orario d'ufficio e ce n'è uno solo, il risparmio è zero: la macchina DuckDB costa di più.
 - I due metodi si sovrappongono (3-10 k$ dentro 0-24 k$). Servirebbero circa 100-300 clienti da 100 k$ per fare
-  1 M$ l'anno; con il cliente già configurato 124-514 (sopra).
+  1 M$ l'anno; con il cliente già configurato almeno 124-514 (sopra, minimo sotto ipotesi).
 - Tetto mondiale (tutti i clienti Snowflake): 0,20-0,63 mld $ l'anno per chi incassa il 25%; con il secondo modo
   (clienti × spesa tipica) 25-153 M$. Non è il nostro mercato, è il tetto.
 - Il costo della sincronizzazione dei dati (copiare le tabelle fuori da Snowflake consuma crediti) **non è nel
@@ -204,8 +226,11 @@ Non ho trovato quante sono. In alternativa la stessa idea su BigQuery o Databric
 contatore del cliente, pagamento a risparmio già accettato dal mercato (Keebo, letto da un aggregatore, T3029, non
 dal sito). Contro: almeno quattro concorrenti, pezzi open source, i clienti bravi lo fanno da sé; per un cliente già
 configurato il risparmio è **zero** sulle dashboard interne e resta solo sulle dashboard date ai clienti con carico
-continuo, che è proprio il caso per cui Snowflake vende gli interactive warehouse (prezzo non verificato); servono
-124-514 clienti da 100 k$ per 1 M$/anno; costo di sincronizzazione non misurato. "Il migliore del tema": lo tolgo come
+continuo, che è proprio il caso per cui Snowflake vende gli interactive warehouse (prezzo non verificato).
+(giro 2) "Risparmio zero sulle dashboard interne" era l'effetto dell'ipotesi della macchina sempre accesa: con il motore
+al secondo [T3025] è 282-510 $ a noi l'anno per dashboard, e di più se il result cache non riusa (non è garantito,
+T4002); servono **almeno** 124-514 clienti da 100 k$ per 1 M$/anno (minimo sotto ipotesi); costo di sincronizzazione
+non misurato. "Il migliore del tema": lo tolgo come
 giudizio; dopo il ricalcolo non è chiaramente sopra le idee 4 e 5 (vedi sintesi).
 
 ---
@@ -279,7 +304,8 @@ che vendono già Azul, Flexera, Snow [fonte: T3034] e Licenseware con piano grat
 (1) Chi lo vende: Azul, BellSoft (aiutano a migrare se compri il loro supporto) [fonte: T3034, T3035], Licenseware
 [fonte: T3030], consulenti come Redress [solo ricerca]. (2) In casa: sì, è il caso facile. (3) Chi paga e quanto:
 calcolo in `calcoli/T3_oracle_java.py` e controllo awk (`T3_oracle_java.out`, `T3_oracle_java_awk.out`). (dopo
-revisione) Lo script awk mancava: ora c'è (`calcoli/T3_oracle_java.awk`), rilanciato, uscita identica a quella salvata.
+revisione) Lo script awk mancava: (giro 2) l'ho **ricostruito** dopo (`calcoli/T3_oracle_java.awk`, scritto alle 02:02, mentre
+`T3_oracle_java_awk.out` è delle 01:40): rilanciato, l'uscita coincide con quella salvata.
 È un controllo dell'aritmetica e della lettura del listino, più l'esempio stampato da Oracle (28.000 → 2.268.000 $):
 per Oracle Java l'unico ingresso pubblico letto è il listino stesso, quindi un metodo con ingressi diversi non c'è. Cosa conto:
 canone annuo da listino per numero di dipendenti e 25% del primo anno evitato. 3.000 dipendenti: 378.000 $/anno
@@ -359,7 +385,15 @@ Vicina a un'idea già studiata? Poco: K3 era "provare le patch su una copia del 
 Non è una configurazione: passa.
 
 (1) Chi lo vende: Horizon3, XBOW, e altri. (2) In casa: non ho cercato prove. (3) Chi paga: il responsabile della
-sicurezza; calcolo non fatto perché le tariffe vengono solo dalla ricerca (pagina bloccata). (4) Difendibile: no per
+sicurezza. (giro 2) **Calcolo fatto** con l'unico ingresso pubblico letto (`calcoli/T3_pentest.py`, controllo
+aritmetico in `T3_pentest.awk`, non indipendente: un solo ingresso). Si conta: quanto paga in media un cliente per il
+sostituto automatico. Horizon3 "approached $100 million in annual recurring revenue last year" [fonte: T3022 riga 85]
+con "roughly 7,200 to 7,300 customers" [fonte: T3022 riga 95] (numeri del venditore): **13.699-13.889 $ per cliente
+l'anno**, fino a circa 30.556 $ se l'ARR di quest'anno è cresciuto ancora del 120% (ipotesi). Limiti: ARR dell'anno
+prima contro clienti di oggi; media tirata in alto dai clienti grandi (da piccole imprese tramite fornitori gestiti a
+Fortune 10). Per noi: se facciamo pagare come Horizon3, servono **33-73 clienti** per 1 M$ l'anno; se prendiamo il 25%
+di una spesa evitata pari a quel prezzo (ipotesi), 3.425-7.639 $ per cliente e **131-292 clienti**. Le tariffe dei
+pentest umani in Europa restano non lette (T3023 bloccata). (4) Difendibile: no per
 noi. Il "mercato più piccolo" è già preso: Horizon3 vende anche a fornitori di servizi gestiti per piccole imprese e
 ha aperto ad Amsterdam a giugno 2026 [fonte: T3022].
 
@@ -415,3 +449,7 @@ non è adatto ai nostri vincoli.
 - Tariffe dei pentest in Europa (pagina bloccata); data esatta della Serie C di XBOW (la pagina del blog XBOW porta
   la data 20/3/2026 per un round che le altre fonti danno a giugno 2025).
 - Lo stato dei sotto-progetti KIP-1163 e KIP-1164 di Kafka dopo agosto 2026.
+- (giro 2) Quanto spesso Snowflake riusa davvero il result cache sulle dashboard (rho): nessuna fonte, solo "does not
+  guarantee" [T4002]. Il prezzo al secondo del motore DuckDB è quello di MotherDuck (venditore e concorrente) [T3025].
+- (giro 2) Ricavi medi per cliente di Horizon3: ARR e numero di clienti sono del venditore e di anni diversi [T3022];
+  la mediana non è nota.

@@ -154,7 +154,8 @@ un metodo indipendente**: stesso modello, controlla solo l'integrazione nel temp
 cresce vale la capacità **nuova** evitata, al prezzo di quella che si comprerebbe davvero. Chi cresce compra B200 (lo
 dice questa scheda), che per token costa 4,2-6,3 volte meno dell'H100 [T4007]. Ricalcolo (`T2_calcoli.py`, `.awk`):
 - g = 20%, k ≥ 20%: **33-50 k$ l'anno, a noi 8-12,5 k$** (prima 105-210 k$ e 26-52 k$); k = 10%: 17-25 k$;
-- g = 50%, k = 64%: 83-125 k$, a noi 21-31 k$; la simulazione mese per mese dà 15-127 k$ (a noi 4-32 k$).
+- g = 50%, k = 64%: 83-125 k$, a noi 21-31 k$. Il controllo mese per mese (awk), su tutti i casi con g > 0, dà
+  15-127 k$ (a noi 4-32 k$).
 Il valore sul parco già pagato scende di 4-6 volte. Il rapporto 4,2-6,3 è misurato su un solo modello grande.
 Il "conto con i token" ($/Mtok di Spheron 0,89 → 0,54 [fonte: T2004]) dà 915 k$ a 128 GPU, ma usa lo stesso 39%:
 non è una conferma. La ricerca HMA-Serve dà di più (4,8×) ma su modelli 4-32B [fonte: T2005].
@@ -383,6 +384,9 @@ cliente è piccolo": al prezzo della macchina può arrivare a decine di migliaia
   clienti grandi.
 - **Nessuna idea del tema batte il candidato memoria a livelli KVM** del registro come rapporto tra spazio libero e
   fattibilità per un fondatore solo [deduzione].
+- (giro 2) Nessun verdetto cambia di categoria. A più debole nei numeri (parco già pagato: 33-50 k$ invece di
+  105-210 k$ con +20% di domanda); B: ricavi rinviati, non persi, e il titolo FERC indebolisce la prova PJM; C: zero
+  per i runner propri sempre accesi.
 - (dopo revisione) Nessun verdetto cambia di categoria: A, B, B2 deboli; C scartata come OLIX. A e B più deboli nei
   motivi (numeri Spheron illustrativi, obiezione sul supporto, valore zero senza crescita; anticipo con batteria);
   C ha un valore per cliente più alto di quanto scritto. "Spostare il calcolo nel tempo" passa a "da approfondire".
