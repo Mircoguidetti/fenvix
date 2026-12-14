@@ -1,0 +1,27 @@
+data: Mon Dec 14 01:54:28 UTC 2026
+runner: GitHub Actions 1000016531 ubuntu26 20261129.15.1
+--- /dev/kvm
+crw-rw---- 1 root kvm 10, 232 Dec 14 01:52 /dev/kvm
+--- vmx/svm nei flag CPU: 4
+--- CPU
+2
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+--- RAM
+               total        used        free      shared  buff/cache   available
+Mem:            7930         812        6544          42         866        7117
+Swap:           3071           0        3071
+--- dischi
+NAME SIZE ROTA TRAN MODEL
+sda   75G    1      Virtual Disk
+--- swap
+NAME      TYPE SIZE USED PRIO
+/swapfile file   3G   0B   -1
+--- df
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        72G   58G   15G  81% /
+/dev/root        72G   58G   15G  81% /
+--- prova QEMU con -enable-kvm (deve dire KVM attivo)
+uscita qemu: 1
+nessuna riga kvm nel log
+--- fio lettura casuale 4k sul disco (20 s)
+IOPS=5592 clat_media_us=170.275716
