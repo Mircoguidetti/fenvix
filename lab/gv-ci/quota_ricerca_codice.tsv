@@ -1,0 +1,16 @@
+query	total_count	data_utc
+runs-on	10469376	2026-12-14T15:53:03Z
+runs-on services:	277248	2026-12-14T15:53:12Z
+runs-on container:	216320	2026-12-14T15:53:20Z
+runs-on "docker build"	608256	2026-12-14T15:53:30Z
+runs-on docker/build-push-action	462848	2026-12-14T15:53:40Z
+runs-on "docker compose"	194304	2026-12-14T15:53:48Z
+runs-on "docker-compose"	149248	2026-12-14T15:53:56Z
+runs-on "docker run"	228864	2026-12-14T15:54:04Z
+runs-on docker/setup-buildx-action	417792	2026-12-14T15:54:12Z
+runs-on testcontainers	15712	2026-12-14T15:54:20Z
+runs-on --privileged	{"message":"ERROR_TYPE_QUERY_PARSING_FATAL unable to parse query!","documentation_url":"https://docs.github.com/rest/search/search#search-code","status":"422"}gh: ERROR_TYPE_QUERY_PARSING_FATAL unable to parse query! (HTTP 422)	2026-12-14T15:54:28Z
+runs-on kind	162304	2026-12-14T15:54:36Z
+runs-on helm/kind-action	8848	2026-12-14T15:54:44Z
+runs-on privileged	49664	2026-12-14T15:55:14Z
+runs-on docker	1316864	2026-12-14T15:55:14Z

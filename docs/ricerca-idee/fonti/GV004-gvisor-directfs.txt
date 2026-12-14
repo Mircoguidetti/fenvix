@@ -1,0 +1,198 @@
+URL: https://gvisor.dev/blog/2023/06/27/directfs/
+Scaricata: 2026-12-14 15:50 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Faster filesystem access with Directfs - gVisor
+gVisor
+Documentation
+Blog
+Users
+Compatibility
+Security
+Community
+Faster filesystem access with Directfs
+By
+Ayush Ranjan
+on
+27 June 2023
+Directfs is now the default in runsc. This feature gives gVisor’s application
+kernel (the Sentry) secure direct access to the container filesystem, avoiding
+expensive round trips to the filesystem gofer. Learn more about this feature in
+the following blog that was
+originally posted
+on
+Google Open Source Blog
+.
+Origins of the Gofer
+gVisor is used internally at Google to run a variety of services and workloads.
+One of the challenges we faced while building gVisor was providing remote
+filesystem access securely to the sandbox. gVisor’s strict
+security model
+and
+defense in depth approach assumes that the sandbox may get compromised because
+it shares the same execution context as the untrusted application. Hence the
+sandbox cannot be given sensitive keys and credentials to access Google-internal
+remote filesystems.
+To address this challenge, we added a trusted filesystem proxy called a “gofer”.
+The gofer runs outside the sandbox, and provides a secure interface for
+untrusted containers to access such remote filesystems. For architectural
+simplicity, gofers were also used to serve local filesystems as well as remote.
+Isolating the Container Filesystem in runsc
+When gVisor was
+open sourced
+as
+runsc
+, the same gofer model was copied over to
+maintain the same security guarantees. runsc was configured to start one gofer
+process per container which serves the container filesystem to the sandbox over
+a predetermined protocol (now
+LISAFS
+). However, a gofer
+adds a layer of indirection with significant overhead.
+This gofer model (built for remote filesystems) brings very few advantages for
+the runsc use-case, where all the filesystems served by the gofer (like rootfs
+and
+bind mounts
+) are mounted
+locally on the host. The gofer directly accesses them using filesystem syscalls.
+Linux provides some security primitives to effectively isolate local
+filesystems. These include,
+mount namespaces
+,
+pivot_root
+and
+detached bind mounts
+1
+.
+Directfs
+is a new filesystem access mode that uses
+these primitives to expose the container filesystem to the sandbox in a secure
+manner. The sandbox’s view of the filesystem tree is limited to just the
+container filesystem. The sandbox process is not given access to anything
+mounted on the broader host filesystem. Even if the sandbox gets compromised,
+these mechanisms provide additional barriers to prevent broader system
+compromise.
+Directfs
+In directfs mode, the gofer still exists as a cooperative process outside the
+sandbox. As usual, the gofer enters a new mount namespace, sets up appropriate
+bind mounts to create the container filesystem in a new directory and then
+pivot_root(2)
+s into
+that directory. Similarly, the sandbox process enters new user and mount
+namespaces and then
+pivot_root(2)
+s into
+an empty directory to ensure it cannot access anything via path traversal. But
+instead of making RPCs to the gofer to access the container filesystem, the
+sandbox requests the gofer to provide file descriptors to all the mount points
+via
+SCM_RIGHTS
+messages
+.
+The sandbox then directly makes file-descriptor-relative syscalls (e.g.
+fstatat(2)
+,
+openat(2)
+,
+mkdirat(2)
+, etc) to perform filesystem
+operations.
+Earlier when the gofer performed all filesystem operations, we could deny all
+these syscalls in the sandbox process using seccomp. But with directfs enabled,
+the sandbox process’s seccomp filters need to allow the usage of these syscalls.
+Most notably, the sandbox can now make
+openat(2)
+syscalls (which allow path
+traversal), but with certain restrictions:
+O_NOFOLLOW
+is required
+,
+no access to procfs
+and
+no directory FDs from the host
+.
+We also had to give the sandbox the same privileges as the gofer (for example
+CAP_DAC_OVERRIDE
+and
+CAP_DAC_READ_SEARCH
+), so it can perform the same
+filesystem operations.
+It is noteworthy that only the trusted gofer provides FDs (of the container
+filesystem) to the sandbox. The sandbox cannot walk backwards (using ‘..’) or
+follow a malicious symlink to escape out of the container filesystem. In effect,
+we’ve decreased our dependence on the syscall filters to catch bad behavior, but
+correspondingly increased our dependence on Linux’s filesystem isolation
+protections.
+Performance
+Making RPCs to the gofer for every filesystem operation adds a lot of overhead
+to runsc. Hence, avoiding gofer round trips significantly improves performance.
+Let’s find out what this means for some of our benchmarks. We will run the
+benchmarks using our newly released
+systrap platform
+on bind
+mounts (as opposed to rootfs). This would simulate more realistic use cases
+because bind mounts are extensively used while configuring filesystems in
+containers. Bind mounts also do not have an overlay
+(
+like the rootfs mount
+),
+so all operations go through goferfs / directfs mount.
+Let’s first look at our
+stat micro-benchmark
+,
+which repeatedly calls
+stat(2)
+on a file.
+The
+stat(2)
+syscall is more than 2x faster! However, since this is not
+representative of real-world applications, we should not extrapolate these
+results. So let’s look at some
+real-world benchmarks
+.
+We see a 12% reduction in the absolute time to run these workloads and 17%
+reduction in Ruby load time!
+Conclusion
+The gofer model in runsc was overly restrictive for accessing host files. We
+were able to leverage existing filesystem isolation mechanisms in Linux to
+bypass the gofer without compromising security. Directfs significantly improves
+performance for certain workloads. This is part of our ongoing efforts to
+improve gVisor performance. You can learn more about gVisor at
+gvisor.dev
+. You can also use gVisor in
+GKE
+with
+GKE Sandbox
+.
+Happy sandboxing!
+Detached bind mounts can be created by first creating a bind mount using
+mount(MS_BIND) and then detaching it from the filesystem tree using
+umount(MNT_DETACH).
+↩
+About
+Roadmap
+Contributing
+Security
+Security Track Record
+Governance
+Privacy Policy
+Support
+Issues
+Documentation
+Application Compatibility
+FAQ
+Connect
+GitHub
+Slack (#gvisor)
+Slack (#gvisor-dev)
+User Mailing List
+Developer Mailing List
+Blog
+gVisor was originally created by Google.
+gVisor is a
+Cloud Native Computing Foundation
+sandbox project.
+Copyright gVisor Series of LF Projects, LLC
+For website terms of use, trademark policy and other project policies please see
+lfprojects.org/policies/
+.

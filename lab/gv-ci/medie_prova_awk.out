@@ -1,0 +1,5 @@
+go_std    nativo  17.94s  gvisor  36.81s  rapporto  2.05x
+py        nativo   5.87s  gvisor  11.09s  rapporto  1.89x
+git       nativo   4.32s  gvisor   5.03s  rapporto  1.16x
+forkexec  nativo   3.04s  gvisor  19.92s  rapporto  6.54x
+cpu       nativo   1.91s  gvisor   2.02s  rapporto  1.06x
