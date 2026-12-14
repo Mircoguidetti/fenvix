@@ -240,3 +240,6 @@ passo preciso.
   (basso) 172-3.773 € è la nostra quota, non il valore netto.
 - **Revisore esterno, giro 4 (revisore nuovo):** CLEAN; 0 critici, 0 alti, 0 medi, 1 basso (la parola "funzionanti"
   rimasta nella frase sui moduli da 32 GB): corretto.
+- **Revisore esterno, giro 5 (revisore nuovo, solo sulla correzione del giro 4 e sul registro):** CLEAN; 0 rilievi.
+- **Esito:** 5 giri; ultimo giro pulito. Rilievi per giro (critici/alti/medi/bassi): 0/0/2/3, 0/0/2/1, 0/0/1/2,
+  0/0/0/1, 0/0/0/0.
