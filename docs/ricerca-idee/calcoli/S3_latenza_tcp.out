@@ -1,0 +1,113 @@
+Provider 100 x 512 GB. k=30%, u=1.0, b=0.0. Prezzo tetto 17.97 euro/GB/anno.
+Lettura NVMe D = 25.0 us: il pool batte l'NVMe solo se la rete X < D.
+
+Punto di pareggio X* (sopra X* il pool non aggiunge nulla) per diverse letture NVMe D:
+  D = 10 us -> X* = 10 us
+  D = 20 us -> X* = 20 us
+  D = 25 us -> X* = 25 us
+  D = 40 us -> X* = 40 us
+
+== VPS medio, dopo = prima (ipotesi): livelli (A) +19,749 GB; dopo i livelli p=0.9, RAM bloccata 1.6% = 819 GB
+  X (us)  a=0.8 Lnvme=43.2  a=0.8 Lnvme=63.2  a=1.0 Lnvme=43.2  a=1.0 Lnvme=63.2  a=1.2 Lnvme=43.2  a=1.2 Lnvme=63.2
+     4.3               390               266               390               266               389               266
+     5.0               377               257               377               257               376               257
+    10.9               266               181               265               181               265               181
+    15.0               188               129               188               128               187               128
+    20.0                94                64                94                64                94                64
+    24.0                19                13                19                13                19                13
+    25.0                 0                 0                 0                 0                 0                 0
+    30.0                 0                 0                 0                 0                 0                 0
+    51.0                 0                 0                 0                 0                 0                 0
+   100.0                 0                 0                 0                 0                 0                 0
+   155.0                 0                 0                 0                 0                 0                 0
+   300.0                 0                 0                 0                 0                 0                 0
+   500.0                 0                 0                 0                 0                 0                 0
+  caso centrale a=1, Lnvme=43,2: X=10,9 us (TCP DPDK) +265 GB = 4,764 EUR/anno (a noi 1,191), 1.3% di (A); X=4,3 us (RDMA) +390 GB (2.0% di (A))
+
+== VPS medio, dopo: s0 x3, p /2 (ipotesi): livelli (A) +19,749 GB; dopo i livelli p=0.45, RAM bloccata 4.8% = 2,458 GB
+  X (us)  a=0.8 Lnvme=43.2  a=0.8 Lnvme=63.2  a=1.0 Lnvme=43.2  a=1.0 Lnvme=63.2  a=1.2 Lnvme=43.2  a=1.2 Lnvme=63.2
+     4.3             1,140               773             1,131               765             1,122               757
+     5.0             1,101               746             1,092               739             1,082               731
+    10.9               770               524               762               518               755               512
+    15.0               543               370               537               366               531               361
+    20.0               270               184               267               182               263               179
+    24.0                54                37                53                36                52                36
+    25.0                 0                 0                 0                 0                 0                 0
+    30.0                 0                 0                 0                 0                 0                 0
+    51.0                 0                 0                 0                 0                 0                 0
+   100.0                 0                 0                 0                 0                 0                 0
+   155.0                 0                 0                 0                 0                 0                 0
+   300.0                 0                 0                 0                 0                 0                 0
+   500.0                 0                 0                 0                 0                 0                 0
+  caso centrale a=1, Lnvme=43,2: X=10,9 us (TCP DPDK) +762 GB = 13,700 EUR/anno (a noi 3,425), 3.9% di (A); X=4,3 us (RDMA) +1,131 GB (5.7% di (A))
+
+== Azure CPU condivisa, s0 fisso 8%: livelli (A) +10,752 GB; dopo i livelli p=0.49, RAM bloccata 8.0% = 4,096 GB
+  X (us)  a=0.8 Lnvme=43.2  a=0.8 Lnvme=63.2  a=1.0 Lnvme=43.2  a=1.0 Lnvme=63.2  a=1.2 Lnvme=43.2  a=1.2 Lnvme=63.2
+     4.3             1,868             1,261             1,845             1,242             1,821             1,223
+     5.0             1,802             1,218             1,779             1,199             1,756             1,180
+    10.9             1,257               852             1,237               838             1,218               823
+    15.0               885               602               870               591               855               580
+    20.0               439               299               430               293               422               288
+    24.0                87                60                85                58                84                57
+    25.0                 0                 0                 0                 0                 0                 0
+    30.0                 0                 0                 0                 0                 0                 0
+    51.0                 0                 0                 0                 0                 0                 0
+   100.0                 0                 0                 0                 0                 0                 0
+   155.0                 0                 0                 0                 0                 0                 0
+   300.0                 0                 0                 0                 0                 0                 0
+   500.0                 0                 0                 0                 0                 0                 0
+  caso centrale a=1, Lnvme=43,2: X=10,9 us (TCP DPDK) +1,237 GB = 22,238 EUR/anno (a noi 5,559), 11.5% di (A); X=4,3 us (RDMA) +1,845 GB (17.2% di (A))
+
+== Azure CPU condivisa, dopo = Coach CPU+Mem: livelli (A) +10,752 GB; dopo i livelli p=0.23, RAM bloccata 24.0% = 12,288 GB
+  X (us)  a=0.8 Lnvme=43.2  a=0.8 Lnvme=63.2  a=1.0 Lnvme=43.2  a=1.0 Lnvme=63.2  a=1.2 Lnvme=43.2  a=1.2 Lnvme=63.2
+     4.3             2,447             1,381             2,306             1,315             2,180             1,253
+     5.0             2,313             1,318             2,182             1,255             2,065             1,197
+    10.9             1,375               839             1,308               803             1,247               769
+    15.0               878               557               840               535               804               513
+    20.0               391               259               376               249               362               240
+    24.0                72                49                69                47                67                45
+    25.0                 0                 0                 0                 0                 0                 0
+    30.0                 0                 0                 0                 0                 0                 0
+    51.0                 0                 0                 0                 0                 0                 0
+   100.0                 0                 0                 0                 0                 0                 0
+   155.0                 0                 0                 0                 0                 0                 0
+   300.0                 0                 0                 0                 0                 0                 0
+   500.0                 0                 0                 0                 0                 0                 0
+  caso centrale a=1, Lnvme=43,2: X=10,9 us (TCP DPDK) +1,308 GB = 23,510 EUR/anno (a noi 5,878), 12.2% di (A); X=4,3 us (RDMA) +2,306 GB (21.4% di (A))
+
+== Azure core dedicati, s0 fisso 18%: livelli (A) +6,363 GB; dopo i livelli p=0.29, RAM bloccata 18.0% = 9,216 GB
+  X (us)  a=0.8 Lnvme=43.2  a=0.8 Lnvme=63.2  a=1.0 Lnvme=43.2  a=1.0 Lnvme=63.2  a=1.2 Lnvme=43.2  a=1.2 Lnvme=63.2
+     4.3             3,086             1,742             2,907             1,657             2,748             1,580
+     5.0             2,916             1,661             2,751             1,582             2,603             1,509
+    10.9             1,733             1,058             1,650             1,012             1,573               969
+    15.0             1,107               702             1,059               674             1,014               647
+    20.0               493               326               474               314               456               302
+    24.0                91                62                87                59                84                57
+    25.0                 0                 0                 0                 0                 0                 0
+    30.0                 0                 0                 0                 0                 0                 0
+    51.0                 0                 0                 0                 0                 0                 0
+   100.0                 0                 0                 0                 0                 0                 0
+   155.0                 0                 0                 0                 0                 0                 0
+   300.0                 0                 0                 0                 0                 0                 0
+   500.0                 0                 0                 0                 0                 0                 0
+  caso centrale a=1, Lnvme=43,2: X=10,9 us (TCP DPDK) +1,650 GB = 29,643 EUR/anno (a noi 7,411), 25.9% di (A); X=4,3 us (RDMA) +2,907 GB (45.7% di (A))
+
+Controllo: GB in piu' come quota della RAM (w) con pool SENZA limite di capacita':
+  a=0.8 Lnvme=43.2 X=  4.3: w = 20.8%
+  a=0.8 Lnvme=43.2 X= 10.9: w = 11.7%
+  a=0.8 Lnvme=43.2 X= 20.0: w = 3.3%
+  a=0.8 Lnvme=63.2 X=  4.3: w = 11.7%
+  a=0.8 Lnvme=63.2 X= 10.9: w = 7.1%
+  a=0.8 Lnvme=63.2 X= 20.0: w = 2.2%
+  a=1.0 Lnvme=43.2 X=  4.3: w = 19.6%
+  a=1.0 Lnvme=43.2 X= 10.9: w = 11.1%
+  a=1.0 Lnvme=43.2 X= 20.0: w = 3.2%
+  a=1.0 Lnvme=63.2 X=  4.3: w = 11.2%
+  a=1.0 Lnvme=63.2 X= 10.9: w = 6.8%
+  a=1.0 Lnvme=63.2 X= 20.0: w = 2.1%
+  a=1.2 Lnvme=43.2 X=  4.3: w = 18.5%
+  a=1.2 Lnvme=43.2 X= 10.9: w = 10.6%
+  a=1.2 Lnvme=43.2 X= 20.0: w = 3.1%
+  a=1.2 Lnvme=63.2 X=  4.3: w = 10.6%
+  a=1.2 Lnvme=63.2 X= 10.9: w = 6.5%
+  a=1.2 Lnvme=63.2 X= 20.0: w = 2.0%

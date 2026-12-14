@@ -1,0 +1,348 @@
+# T3: ricerca libera "stile OLIX" fuori da memoria e calcolo/energia (14/12/2026)
+
+Ricercatore del tema T3. Metodo: `istruzioni-giro-olix.md` e `istruzioni-ricercatori.md` (WebSearch per trovare,
+`prendi.py` per scaricare, lettura con `sed -n`). Nessun commit, nessun contatto, nessuna spesa.
+
+## Pagine
+
+**Lette per intero (27):** T3001, T3004, T3005, T3006, T3007, T3008, T3010, T3011, T3012, T3014, T3015, T3017,
+T3018, T3019, T3020, T3022, T3024, T3025, T3026, T3027, T3029, T3030, T3031, T3033, T3034, T3035, T3036.
+
+**Bloccate (9):** T3002 Greybeam su ghost.org (403), T3003 VentureBeat su Espresso AI (429), T3009 prezzi Keebo
+(403), T3013 Greybeam su f4.fund (403), T3016 blog Oracle prezzi PMI di Java (403), T3021 comunicato XBOW 120 M$
+(403), T3023 prezzi dei pentest UE/UK (403), T3028 prezzi Keebo su G2 (403), T3032 risultati Snowflake su ppc.land
+(403).
+
+**Note di onestà sul metodo:**
+- Per le pagine lunghe (T3017, T3018, T3030, T3031, T3034, T3035) ho letto tutto il testo ma con un filtro che
+  nasconde le righe molto corte (menu, pulsanti, date dell'indice). Una frase importante di poche parole potrebbe
+  essermi sfuggita.
+- T3030 doveva essere un articolo di Licenseware su Oracle Java; il sito ha restituito la home page. Ho letto
+  quella e la uso solo per cosa vende Licenseware.
+- Alcuni fatti vengono solo dal riassunto di WebSearch e non da una pagina letta: li segno **[solo ricerca, pagina
+  non letta]**. Non valgono come prova piena.
+
+## Metodo al contrario: startup 2024-2026 con soldi veri e architettura alternativa
+
+| Startup | Soldi | Cosa toglie | Fonte |
+|---|---|---|---|
+| WarpStream (Kafka senza dischi) | 20 M$, comprata da Confluent a settembre 2024 | dischi locali e traffico tra zone del cloud: S3 fa da disco e da rete | T3001 |
+| Vega (sicurezza) | 65 M$, valutata 400 M$ (settembre 2025) | il magazzino centrale del SIEM: analizza i log dove stanno | T3005 |
+| HeroDevs (software a fine vita) | 125 M$ da PSG (luglio 2025), oltre 800 aziende clienti | l'obbligo di migrare: tiene in vita versioni vecchie con patch | T3004, T3014 |
+| Moderne (migrazioni del codice) | 30 M$ Serie B (febbraio 2025), circa 50 M$ in tutto | il lavoro manuale delle migrazioni, fatto da consulenti | T3011 |
+| Greybeam (Snowflake) | seed nel 2025, cifra non trovata | il warehouse Snowflake per le query di lettura: le esegue su DuckDB | T3012 |
+| Espresso AI (Snowflake) | 11 M$ seed (maggio 2024) | spreco di calcolo Snowflake (prima SQL, poi instradamento) | [solo ricerca, pagina non letta: T3003 bloccata] |
+| Tigris (archiviazione) | 25 M$ Serie A (ottobre 2025) | i costi di uscita dei dati (egress) dei grandi cloud | T3019 |
+| Horizon3 (test di intrusione) | 100 M$ (2025), poi 250 M$ a 2 mld $ di valutazione (agosto 2026) | il pentester umano una volta l'anno | T3022 |
+| XBOW (test di intrusione) | 75 M$ Serie B, 117 M$ in tutto; poi 120 M$ Serie C nel 2026 | il pentester umano | T3026; Serie C [solo ricerca, T3021 bloccata] |
+| Realm, DataBahn, Axoflow (dati di sicurezza) | 15, 17, 7 M$ (2025) | volume di dati mandato al SIEM (filtro prima) | [solo ricerca, pagine non lette] |
+
+Per ognuna ho cercato un mercato più piccolo e vicino, fattibile in solo software da un fondatore solo. Le schede
+sotto sono le cinque idee che ne escono. Le altre sono nella tabella "Guardate e scartate subito".
+
+---
+
+## Idea 1: spostare le query delle dashboard da Snowflake a DuckDB
+
+**Cosa vendiamo e a chi:** un instradatore che manda le query di sola lettura (dashboard, analisi interne,
+dashboard date ai clienti) da Snowflake a DuckDB, ad aziende che spendono 50-300 k$ l'anno di Snowflake; pilot a
+prezzo fisso, poi il 25% dei crediti Snowflake risparmiati, misurati dal contatore di Snowflake stesso.
+
+Vicina a un'idea già studiata? In parte alla "bolletta Datadog" (I4): anche lì si taglia la bolletta di un servizio
+dati a percentuale. Diverso: qui non si riduce il volume, si sposta il lavoro su un altro motore (cambio di
+architettura).
+
+### Le 5 caratteristiche OLIX
+
+1. **Grande collo di bottiglia: sì.** Snowflake fa pagare almeno 60 secondi ogni volta che un warehouse riparte,
+   anche per una query di 50 millisecondi [fonte: T3027]. Le dashboard fanno molte query piccole e costringono a
+   tenere il warehouse acceso: un X-Small sempre acceso costa 720 crediti al mese, 2.160 $ a 3 $ per credito
+   [fonte: T3025, venditore MotherDuck]. Il fondatore di Greybeam dice che Snowflake è la prima o seconda voce di
+   spesa di quasi tutti quelli con cui ha parlato [fonte: T3012, venditore].
+2. **Architettura alternativa: sì.** Gli strumenti concorrenti spengono il warehouse quando non serve, cioè
+   ottimizzano dentro Snowflake; Greybeam invece scarica i dati come Parquet nel bucket del cliente ed esegue le
+   query su DuckDB [fonte: T3012]. Il tetto del risparmio diventa il 100% di quelle query, non il "pavimento" di
+   Snowflake [fonte: T3012].
+3. **Vantaggio strutturale: sì.** Toglie la dipendenza dal warehouse per tutta una classe di query. Una macchina
+   DuckDB da 8 vCPU costa circa 0,75 $/ora [fonte: T3036].
+4. **Mercato grande: sì.** Snowflake ha 15.129 clienti e prevede 6,232 mld $ di ricavi prodotto nell'anno fiscale
+   2027 [fonte: T3033]. Concorrenti che vendono già: Greybeam, Keebo (si fa pagare per credito risparmiato, e nel
+   piano più alto ha lo "Smart Query Routing") [fonte: T3029], MotherDuck [fonte: T3025], Espresso AI [solo
+   ricerca]. Un progetto open source fa la stessa cosa in piccolo (UniverSQL) [fonte: T3008].
+5. **Nuova economia: in parte.** Per chi vende dati come prodotto (dashboard ai propri clienti) Snowflake è costo
+   del venduto: è il cliente migliore secondo Greybeam [fonte: T3012]. Con DuckDB servire migliaia di utenti di
+   dashboard costa molto meno. Non ho una prova che renda possibile un'economia prima impossibile; rende più
+   economica una esistente.
+
+### Regola severa: perché una configurazione non basta
+
+- Il minimo di 60 secondi a ogni ripresa è nel modo di fatturare di Snowflake, non si cambia da configurazione
+  [fonte: T3027]. Mettere AUTO_SUSPEND sotto 60 secondi peggiora, perché il minimo riparte [fonte: T3025].
+- Le tabelle native Snowflake non si leggono da fuori Snowflake: bisogna copiarle (Iceberg o Parquet) [fonte:
+  T3008]. Snowflake permette a motori esterni di leggere solo le tabelle Iceberg, dal 6/2/2026 [fonte: T3017].
+- **Contro (avvocato del diavolo):** la configurazione da sola non basta, ma un cliente bravo può farlo da sé: tabelle
+  Iceberg + catalogo Horizon + DuckDB [fonte: T3017]. Okta l'ha fatto in casa con DuckDB su AWS Lambda [fonte:
+  T3024]. MotherDuck cita un team che ha tagliato del 79% la spesa BI con uno strato DuckDB fatto in casa [fonte:
+  T3025, che rimanda a un post Reddit non letto].
+
+### (1) Chi lo vende già
+
+- **Greybeam:** due fondatori, prodotto attuale da febbraio 2025 dopo 6-7 cambi di rotta; solo query di lettura;
+  basta cambiare la stringa di connessione in Looker/Tableau/Metabase; risparmio medio dichiarato 86%, 71-95%
+  [fonte: T3012, venditore]. Un primo cliente nominato per settore (analisi dati sulla cannabis). Prezzo non trovato.
+- **Keebo:** piano Silver a 0 $/mese più pagamento per credito risparmiato; Gold 1.000 $/mese più pagamento per
+  credito risparmiato; instradamento delle query solo nel piano Diamond [fonte: T3029]. "1 $ a Keebo ogni 3-4 $
+  risparmiati" [solo ricerca, T3009 bloccata].
+- **Espresso AI:** 11 M$ nel 2024, poi uno "scheduler" che instrada le query tra warehouse [solo ricerca].
+- **MotherDuck:** propone di spostare le dashboard su MotherDuck (servizio a pagamento per secondo) [fonte: T3025].
+- **UniverSQL:** proxy open source che esegue su DuckDB le query sulle tabelle Iceberg; non legge le tabelle native
+  [fonte: T3008]. Un ingegnere ha scritto in open source lo stimatore (quante query si possono spostare) [fonte:
+  T3036].
+
+### (2) I clienti se lo fanno in casa?
+
+Sì, quelli grandi e bravi: Okta [fonte: T3024]; il caso Reddit citato da MotherDuck [fonte: T3025]. Il pezzo
+difficile non è l'instradamento ma tenere aggiornata la copia dei dati fuori da Snowflake ("lo strato di
+sincronizzazione è dove sta il vero lavoro") [fonte: T3036].
+
+### (3) Chi paga e quanto
+
+Chi firma: il CTO se l'azienda vende dati come prodotto; il responsabile dei dati se le dashboard sono interne
+[fonte: T3012]. Spesa tipica: 50-100 k$/anno; aziende mature circa 300 k$; grandi 1-25 M$ [fonte: T3012,
+dichiarazione del venditore].
+
+Calcolo in `calcoli/T3_snowflake_bi.py` (uscita `T3_snowflake_bi.out`), rifatto in awk
+(`T3_snowflake_bi.awk`, uscita `T3_snowflake_bi_awk.out`). Cosa conto: risparmio annuo di un cliente e nostra
+quota al 25%, in due modi indipendenti.
+- **Metodo A (dall'alto):** spesa × quota BI (30-50%, mia ipotesi) × quota instradabile (54% misurato su un account
+  di prova, 80-90% dichiarato da Greybeam [fonte: T3036]) × risparmio per query (80-95%). Cliente da 100 k$:
+  **a noi 3.240-10.094 $/anno**. Cliente da 300 k$: 9.720-30.281 $/anno.
+- **Metodo B (dal basso):** 1-4 warehouse X-Small tenuti accesi per le dashboard 176 o 720 ore al mese, a 2-3 $ per
+  credito, meno una macchina DuckDB sempre accesa (6.480 $/anno): **a noi 0-24.300 $/anno**. Se il warehouse è
+  acceso solo in orario d'ufficio e ce n'è uno solo, il risparmio è zero: la macchina DuckDB costa di più.
+- I due metodi si sovrappongono (3-10 k$ dentro 0-24 k$). Servono **circa 100-300 clienti da 100 k$** per fare
+  1 M$ l'anno.
+- Tetto mondiale (tutti i clienti Snowflake): 0,20-0,63 mld $ l'anno per chi incassa il 25%; con il secondo modo
+  (clienti × spesa tipica) 25-153 M$. Non è il nostro mercato, è il tetto.
+- Il costo della sincronizzazione dei dati (copiare le tabelle fuori da Snowflake consuma crediti) **non è nel
+  calcolo**: abbassa il risparmio. Non l'ho misurato.
+
+### (4) Difendibile contro "lo rifaccio con Claude e open source"?
+
+Poco. DuckDB, sqlglot e UniverSQL sono gratis [fonte: T3008, T3036]. Cosa non si copia in un giorno: la garanzia che
+la query su DuckDB dia esattamente lo stesso risultato di Snowflake (dialetti SQL diversi), la sincronizzazione
+affidabile, la misura del risparmio accettata dal cliente. I controlli di accesso di Snowflake (mascheramento,
+righe nascoste) non valgono per DuckDB [solo ricerca, pagina non letta]: per banche e sanità è un blocco.
+
+### Il mercato più piccolo e vicino (per un fondatore solo)
+
+Aziende SaaS europee che danno dashboard ai propri clienti con dati su Snowflake (Snowflake = costo del venduto).
+Non ho trovato quante sono. In alternativa la stessa idea su BigQuery o Databricks: non studiata.
+
+### Prova che decide
+
+1. **Gratis, sulla macchina Linux da 4 CPU e 16 GB:** generare TPC-H con DuckDB, prendere un insieme di query in
+   dialetto Snowflake in stile dashboard, tradurle con sqlglot e misurare (a) quante si traducono, (b) quante danno
+   lo stesso risultato della versione scritta a mano per DuckDB, (c) i tempi. Obiettivo: oltre l'80% tradotte e
+   identiche. Costo zero, nessuna registrazione.
+2. **Serve il sì di Mirko e un account Snowflake di prova (registrazione):** misurare crediti prima e dopo su una
+   dashboard vera, includendo il costo della copia dei dati. È la misura che decide se il 25% regge.
+
+**Esito: candidato debole, il migliore del mio tema.** Architettura alternativa vera, risparmio misurabile dal
+contatore del cliente, pagamento a risparmio già accettato dal mercato (Keebo). Contro: almeno quattro
+concorrenti, pezzi open source, i clienti bravi lo fanno da sé, ricavo piccolo per cliente (servono 100-300
+clienti per 1 M$/anno), costo di sincronizzazione non misurato.
+
+---
+
+## Idea 2: log di sicurezza fuori dal SIEM caro, interrogati dove stanno
+
+**Cosa vendiamo e a chi:** spostare i log di sicurezza voluminosi (firewall, proxy, flussi di rete) fuori dal SIEM
+in uno spazio economico e interrogarli lì, per aziende medie europee con Microsoft Sentinel; pilot fisso, poi
+percentuale della bolletta SIEM evitata.
+
+### Le 5 caratteristiche OLIX
+
+1. **Collo di bottiglia: sì.** Il SIEM obbliga a convogliare tutto in un deposito centrale, costoso e lento con i
+   volumi di oggi [fonte: T3005, tesi di Vega].
+2. **Architettura alternativa: sì** per Vega: analisi "federata" dove stanno i dati, senza deposito centrale
+   [fonte: T3005].
+3. **Vantaggio strutturale: sì** in teoria (niente ingestione).
+4. **Mercato grande: sì.** Vega 65 M$ a 400 M$ di valutazione, clienti Fortune 500 e banche non nominati [fonte:
+   T3005]; filtri prima del SIEM: Realm, DataBahn, Axoflow [solo ricerca].
+5. **Nuova economia: in parte** (tenere anni di log a basso costo).
+
+### Regola severa: qui la configurazione basta (per Sentinel)
+
+Microsoft vende già lo stesso cambio come impostazione di Sentinel: il "data lake tier" (generalmente disponibile)
+riceve i log voluminosi a prezzo basso, la conservazione arriva a 12 anni, e dal 1/4/2026 si possono interrogare
+dati che restano in Fabric, ADLS e Databricks ("federation") [fonte: T3018]. Esempio di un dipendente Microsoft:
+10 GB al giorno costano 1.520,40 $/mese nel livello analisi e 202,20 $/mese nel lake [fonte: T3020]. Il cliente lo
+fa cambiando il livello della tabella: è configurazione. Per Splunk non ho verificato se esiste lo stesso.
+
+(1) Chi lo vende: Vega, Microsoft stesso, i filtri citati. (2) In casa: sì, con le impostazioni di Microsoft
+[fonte: T3018]. (3) Chi paga: il responsabile sicurezza; risparmio dell'ordine di 1.300 $/mese ogni 10 GB/giorno
+spostati [fonte: T3020], ma lo regala Microsoft. Calcolo non fatto: non serve, la regola severa la fa cadere.
+(4) Difendibile: no.
+
+**Prova che decide:** per Splunk, leggere la documentazione di "Federated Search for Amazon S3" e i prezzi (gratis).
+
+**Esito: scartato per i clienti Sentinel** (regola severa: è un'impostazione di Microsoft, con prova). Splunk non
+verificato: resta aperto ma non è un'idea OLIX per noi (Vega ha 65 M$ e 60 persone [fonte: T3005]).
+
+---
+
+## Idea 3: uscire da Oracle Java (licenza per dipendente)
+
+**Cosa vendiamo e a chi:** trovare e sostituire ogni Java di Oracle con OpenJDK gratuito, con prova per l'audit, ad
+aziende da 1.000 a 50.000 dipendenti; pilot fisso, poi percentuale del canone Oracle evitato.
+
+Vicina a un'idea già studiata? È Java, ma diversa dalla JVM con oggetti caldi/freddi: qui il costo è la licenza,
+non la RAM.
+
+### Le 5 caratteristiche OLIX
+
+1. **Collo di bottiglia: in parte.** È un costo, non una risorsa scarsa. Dal 2023 Oracle fa pagare tutti i
+   dipendenti e i collaboratori, non chi usa Java: 28.000 dipendenti × 6,75 $ × 12 = 2.268.000 $/anno, esempio
+   stampato sul listino [fonte: T3015]. Il 90% degli sviluppatori Java è preoccupato del prezzo; un quinto ha già
+   avuto un audit (sondaggio di Azul, venditore) [fonte: T3006].
+2. **Architettura alternativa: no.** È lo stesso Java di un altro fornitore.
+3. **Vantaggio strutturale: sì.** Toglie tutta la dipendenza da Oracle.
+4. **Mercato grande: sì.** L'81% ha migrato, sta migrando o pensa di migrare almeno in parte [fonte: T3006].
+5. **Nuova economia: no.**
+
+### Regola severa: qui la configurazione basta
+
+Per le applicazioni server la migrazione è "installa il nuovo OpenJDK, aggiorna JAVA_HOME, riavvia"; il 99% funziona
+al primo tentativo; i casi difficili sono solo vecchie tecnologie desktop (applet, Web Start, JavaFX su JDK 8 o
+prima) [fonte: T3034, venditore Azul; uguale in T3035, venditore BellSoft]. Il pezzo vero di lavoro è l'inventario,
+che vendono già Azul, Flexera, Snow [fonte: T3034] e Licenseware con piano gratuito [fonte: T3030].
+
+(1) Chi lo vende: Azul, BellSoft (aiutano a migrare se compri il loro supporto) [fonte: T3034, T3035], Licenseware
+[fonte: T3030], consulenti come Redress [solo ricerca]. (2) In casa: sì, è il caso facile. (3) Chi paga e quanto:
+calcolo in `calcoli/T3_oracle_java.py` e controllo awk (`T3_oracle_java.out`, `T3_oracle_java_awk.out`). Cosa conto:
+canone annuo da listino per numero di dipendenti e 25% del primo anno evitato. 3.000 dipendenti: 378.000 $/anno
+(a noi 94.500 $); 10.000: 990.000 $ (247.500 $); 28.000: 2.268.000 $ (567.000 $). Sotto 3.000 dipendenti esiste un
+listino per le PMI più basso che non ho potuto leggere (T3016 bloccata), quindi quei casi sono gonfiati.
+(4) Difendibile: no; Azul e BellSoft lo fanno con 20 anni di esperienza e Licenseware ha il piano gratuito.
+
+**Prova che decide:** nessuna tecnica; servirebbe sapere quante aziende hanno ancora Oracle Java dopo tre anni di
+fuga (non trovato).
+
+**Esito: scartato come idea OLIX** (non è un'architettura alternativa e la sostituzione è configurazione, con
+prova). I soldi sono veri ma il lavoro è un servizio di inventario già venduto da molti.
+
+---
+
+## Idea 4: migrare con agenti invece di pagare il supporto a vita del software a fine vita
+
+**Cosa vendiamo e a chi:** migrare con agenti le applicazioni ferme su framework a fine vita (AngularJS, Vue 2,
+versioni vecchie di Spring) ad aziende che oggi pagano patch di sicurezza a vita (HeroDevs); pilot fisso su una
+applicazione, poi percentuale del canone di supporto evitato.
+
+Vicina a un'idea già studiata? Sì, al backport del kernel per il CRA: HeroDevs fa per i framework web quello che CIP
+fa per i kernel (tiene in vita il vecchio). Diverso: noi proporremmo di togliere il vecchio, non di mantenerlo.
+
+### Le 5 caratteristiche OLIX
+
+1. **Collo di bottiglia: in parte.** Le migrazioni restano ferme perché costano tempo di ingegneri [fonte: T3004];
+   HeroDevs ha oltre 800 aziende clienti, "quasi un terzo delle Fortune 100" [fonte: T3014, venditore].
+2. **Architettura alternativa: in parte.** HeroDevs vende la toppa permanente; l'alternativa è eliminare la
+   dipendenza con una migrazione fatta da agenti. Ma "migrare" non è un'architettura nuova.
+3. **Vantaggio strutturale: sì** (dopo la migrazione il canone sparisce).
+4. **Mercato grande: sì.** HeroDevs 125 M$ [fonte: T3004]; Moderne 30 M$, il cliente più piccolo ha 6 sviluppatori
+   [fonte: T3011].
+5. **Nuova economia: in parte.**
+
+### Regola severa
+
+Una migrazione di framework non è una configurazione: passa.
+
+(1) Chi lo vende: Moderne (OpenRewrite, open source, più piattaforma a pagamento) [fonte: T3011]; GitHub Copilot
+upgrade assistant e AWS Q Code Transformation usano OpenRewrite [fonte: T3011]; HeroDevs (l'opposto: restare)
+[fonte: T3014]. (2) In casa: sì, con OpenRewrite gratis e con gli strumenti di GitHub e AWS [fonte: T3011]; con
+Claude Code un team lo fa da sé. (3) Chi paga e quanto: i prezzi di HeroDevs non sono pubblici ("Get a Custom
+Quote") [fonte: T3014], quindi **non ho potuto calcolare il risparmio**: calcolo non fatto, lo dichiaro.
+(4) Difendibile: poco; concorrono gratis GitHub e AWS.
+
+**Prova che decide:** prendere un'applicazione AngularJS open source, migrarla con Claude e misurare ore e test
+che passano (gratis sulla macchina Linux). Poi trovare almeno un prezzo pubblico del supporto a vita.
+
+**Esito: candidato debole.** Domanda vera, ma concorrenti gratuiti dei grandi e nessun prezzo per misurare il
+risparmio.
+
+---
+
+## Idea 5: test di intrusione continui fatti da agenti, per aziende medie europee
+
+**Cosa vendiamo e a chi:** test di intrusione (pentest) continui fatti da agenti, al posto dei giorni-uomo di un
+pentester una volta l'anno, per aziende medie europee che lo devono fare per NIS2 o DORA; pilot fisso, poi
+percentuale della spesa di pentest evitata.
+
+Vicina a un'idea già studiata? Poco: K3 era "provare le patch su una copia del server", non attaccare.
+
+### Le 5 caratteristiche OLIX
+
+1. **Collo di bottiglia: sì, in parte provato.** Il pentest umano campiona circa il 5% dell'infrastruttura una volta
+   l'anno [fonte: T3022, dichiarazione di Horizon3]. Tariffe UE di 1.000-2.000 € al giorno per consulente [solo
+   ricerca, T3023 bloccata].
+2. **Architettura alternativa: sì.** "Il vero concorrente non sono altri software, è il modello esistente" [fonte:
+   T3022]; XBOW è stato il primo sistema autonomo al primo posto della classifica USA di HackerOne [fonte: T3026].
+3. **Vantaggio strutturale: sì** (toglie la dipendenza da persone scarse).
+4. **Mercato grande: sì.** Horizon3 vicino a 100 M$ di ricavi ricorrenti, circa 7.200-7.300 clienti, 250 M$ a 2 mld $
+   di valutazione [fonte: T3022]; XBOW 117 M$ raccolti fino alla Serie B [fonte: T3026].
+5. **Nuova economia: sì.** Prova continua di tutto invece del campione annuale [fonte: T3022].
+
+### Regola severa
+
+Non è una configurazione: passa.
+
+(1) Chi lo vende: Horizon3, XBOW, e altri. (2) In casa: non ho cercato prove. (3) Chi paga: il responsabile della
+sicurezza; calcolo non fatto perché le tariffe vengono solo dalla ricerca (pagina bloccata). (4) Difendibile: no per
+noi. Il "mercato più piccolo" è già preso: Horizon3 vende anche a fornitori di servizi gestiti per piccole imprese e
+ha aperto ad Amsterdam a giugno 2026 [fonte: T3022].
+
+**Avvocato del diavolo (decisivo):** un fondatore solo, senza esperti, che lancia attacchi sui sistemi dei clienti
+si prende un rischio legale e di danno che non posso verificare io con un test. Horizon3 dice di aver speso circa
+100 M$ in ricerca per rendere gli attacchi prevedibili e controllabili [fonte: T3022].
+
+**Esito: candidato debole per noi.** Idea OLIX vera e soldi veri, ma il segmento piccolo è già servito e il rischio
+non è adatto ai nostri vincoli.
+
+---
+
+## Guardate e scartate subito
+
+| Idea vicina | Perché cade (prova) |
+|---|---|
+| Kafka senza dischi per chi non usa WarpStream | Il 2/3/2026 la comunità Apache Kafka ha approvato KIP-1150 (argomenti "diskless"): diventerà una funzione di Kafka, cioè configurazione; Aiven non voleva fare "il settimo progetto compatibile con Kafka", quindi ce ne sono già almeno sei [fonte: T3010]; WarpStream comprata [fonte: T3001] |
+| Togliere i costi di uscita dei dati (egress) | Tigris lo fa con data center propri (Virginia, Chicago, San Jose) [fonte: T3019]: serve hardware, fuori vincoli |
+| Strumento per uscire da VMware | Il 90% dei clienti VMware valuta alternative, ma il sondaggio è pagato da Rimini Street [fonte: T3007]; Proxmox ha già un importatore integrato da ESXi, con importazione "live" [fonte: T3031]: è funzione del software che il cliente usa |
+| Filtri prima del SIEM (Realm, DataBahn, Axoflow) | Ottimizzazione sopra l'architettura esistente, non OLIX; vicina alla bolletta Datadog (I4) già studiata [solo ricerca] |
+
+## Avvocato del diavolo, poi difensore (sintesi)
+
+- **Contro tutto il tema:** nel software "puro" le startup OLIX ben finanziate (WarpStream, Vega, Horizon3, XBOW)
+  hanno squadre da 13 a 60 persone e decine di milioni; i pezzi che un fondatore solo può fare da sé (DuckDB,
+  OpenRewrite, OpenJDK) sono gratis anche per i clienti.
+- **A difesa dell'idea 1:** è l'unica in cui (a) l'architettura cambia davvero, (b) la configurazione di Snowflake
+  non basta per un motivo scritto nella documentazione (60 secondi minimi), (c) il risparmio si misura con il
+  contatore del cliente, (d) il pagamento a risparmio è già accettato (Keebo). Un concorrente prova la domanda, non
+  è motivo di scarto.
+
+## Cosa non ho potuto verificare
+
+- Prezzi di Greybeam, Espresso AI, HeroDevs, Horizon3, XBOW, Vega: non pubblici o pagine bloccate.
+- Il rapporto "1 $ a Keebo ogni 3-4 $ risparmiati": solo dal riassunto della ricerca (pagina Keebo bloccata).
+- La quota della spesa Snowflake che va in query di dashboard (ho usato 30-50% come ipotesi) e il costo di
+  sincronizzare i dati fuori da Snowflake: nessuna fonte.
+- Quante aziende europee usano Snowflake per dashboard date ai clienti: non trovato.
+- Se Snowflake vieta o scoraggia questi instradatori nei contratti, o sta per cambiare il minimo di 60 secondi: non
+  verificato.
+- Che i controlli di accesso di Snowflake non valgano in DuckDB: solo dal riassunto della ricerca.
+- Il listino Oracle Java per le PMI sotto 3.000 dipendenti (pagina bloccata) e quante aziende hanno ancora Oracle
+  Java nel 2026.
+- Se Splunk offre già come impostazione l'interrogazione dei log fuori dal SIEM.
+- Tariffe dei pentest in Europa (pagina bloccata); data esatta della Serie C di XBOW (la pagina del blog XBOW porta
+  la data 20/3/2026 per un round che le altre fonti danno a giugno 2025).
+- Lo stato dei sotto-progetti KIP-1163 e KIP-1164 di Kafka dopo agosto 2026.
