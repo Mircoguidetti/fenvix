@@ -13,7 +13,9 @@
   r.157-170]; controlli Emilia-Romagna 2024 [X4049 r.10-30]; 567 strutture private accreditate [X4048 r.2014];
   Solventum HIS 1.360 M$ nel 2025 [X4056 r.367]; progetto AUSL Bologna "AI for SDO coding" [X4051 r.27-42].
 - Calcoli: `docs/ricerca-idee/calcoli/X1_calcoli.*`, `X2_calcoli.*`, `X3_calcoli.*`, `X4_codifica_sdo.*`,
-  `X0_sdo_perdita.*`, ognuno in Python e rifatto in awk, uscite uguali.
+  `X0_sdo_perdita.*`, ognuno in Python e rifatto in awk, uscite uguali. Per la SDO valgono i numeri di `X0` (privati
+  al 28% dei ricoveri); `X4_codifica_sdo.*` e la scheda X4 usano ancora il 31,7% dei posti letto (67.284 € per casa di
+  cura) e restano come registro.
 
 **NON verificato:**
 - Quanto pagano oggi le case di cura per codificare (licenze, consulenti, persone): nessun listino trovato.
@@ -62,9 +64,10 @@ dati) arriva solo con i clienti. La tengo come "la più vicina" e non come "pass
 Il cambiamento non è una scadenza che passa: dal 2027 ogni SDO, ogni anno, si codifica nel sistema nuovo [X4041 art. 1].
 
 Quindi è un risultato vicino, non un fallimento: c'è un cambiamento con data, una scarsità di persone misurata, un
-prodotto da copiare con ricavi grandi e un angolo che i prodotti USA non coprono. Ma i passi 1 (difesa) e 4
-(disponibilità a pagare) oggi non sono provati. Mancano due cose per farla passare
-pulita: (a) una prova che le case di cura paghino per la codifica (oggi la Regione Emilia-Romagna dà lo strumento
+prodotto da copiare con ricavi grandi e un angolo che i prodotti USA non coprono. Ma tre passi su cinque oggi non sono
+provati: 1 (difesa), 2 (ricavi di un prodotto **nato nel 2023-2026**: Solventum è vecchia, AKASA, Arintra e XpertDox
+non dichiarano ricavi) e 4 (disponibilità a pagare). Il passo 2 non dipende da noi: si accetta come modello un prodotto
+più vecchio (Solventum) o la coppia resta fuori dal mandato; lo decide Mirko. Gli altri due si possono cercare: (a) una prova che le case di cura paghino per la codifica (oggi la Regione Emilia-Romagna dà lo strumento
 gratis; vanno guardate le altre regioni e le gare per consulenti di codifica); (b) una difesa che esista prima dei dati, per
 esempio un accordo con chi vende il gestionale alle case di cura. Tutte e due si cercano con fonti pubbliche (gare,
 listini, elenchi dei fornitori dei gestionali); è lavoro nuovo, quindi serve il sì di Mirco.
@@ -75,14 +78,14 @@ listini, elenchi dei fornitori dei gestionali); è lavoro nuovo, quindi serve il
 
 | Tema | Prodotto e angolo | Difesa non-codice (fonte) | Ricavi | Perché non per noi |
 |---|---|---|---|---|
-| X1 | Nira Energy: studi di connessione che rifanno quelli degli operatori di rete | modelli della rete protetti (CEII), dati solo a chi chiede la connessione [X1009 r.234, X1014 r.342] | "profitable", nessun numero [X1011 r.467] | in Italia il portale di Terna oggi non è aperto ai richiedenti; lo sarà "secondo le modalità stabilite da ARERA", senza data [X1040 r.3454-3457] |
+| X1 | Nira Energy: studi di connessione che rifanno quelli degli operatori di rete | modelli della rete protetti (CEII), dati solo a chi chiede la connessione [X1009 r.234, X1014 r.342] | "profitable", nessun numero [X1011 r.467]; nata nel 2021 | in Italia il portale di Terna oggi non è aperto ai richiedenti; lo sarà "secondo le modalità stabilite da ARERA", senza data [X1040 r.3454-3457] |
 | X1 | UIG (microreti per data center, comprata da Vertiv per 1,45 mld $) | impianti e ingegneria [X1058] | indiretti (circa 111,5 M$ di EBITDA 2027 atteso) | hardware |
 | X2 | Scimplify: materiali chimici da fonti non cinesi | oltre 500 fabbriche partner, laboratori [X2061] | circa 200 M$ di run rate, dichiarato [X2061 r.89] | fabbriche e capitale |
 | X2 | Runpod: GPU in cloud senza data center propri | capacità a contratto, 1,2 M di sviluppatori [X2069] | 325 M$ di ARR, dichiarato [X2069, X2070]; nata a fine 2021 | servono GPU e anticipi fino al 100% [X2050] |
 | X3 | Knox Systems: autorizzazione FedRAMP condivisa per software AI | 18 autorizzazioni federali; farlo da soli costa 2-5 M$ [X3005, X3006, X3023] | non dichiarati (calcolo 10-19 M$, deduzione) | in Italia la qualificazione dei servizi cloud per la PA è comune: 596 servizi qualificati da AgID già nel 2020 (oggi la fa ACN) [X3029] |
 | X3 | Componenti contro i deepfake per chi identifica a distanza (eIDAS) | test di laboratori accreditati [X3030] | iProov 28,3 M£ nel 2024 [X3033]; nata nel 2011 | biometria e laboratorio |
 | X4 | OpenEvidence: medici italiani dopo l'uscita dall'UE (aprile 2026) | licenze degli editori; in UE MDR e AI Act [X4036, X4058, X4060] | circa 300 M$, stima Sacra [X4036] | senza certificazione è codice; con certificazione fuori budget |
-| X4 | Reserv: sinistri assicurativi | periti abilitati, contratti con circa 200 assicuratori [X4019] | 100 M$ di ARR [X4019] | persone abilitate e capitale |
+| X4 | Reserv: sinistri assicurativi | periti abilitati, contratti con circa 200 assicuratori [X4019] | 100 M$ di ARR [X4019]; nata nel 2022 [X4019 r.77] | persone abilitate e capitale |
 
 **Scartati al filtro 1 (solo codice o dati pubblici):** Paces, Grid Status, Interconnection.fyi (X1); software per
 l'origine dei magneti, Zenode, Amplio, indice europeo dei prezzi GPU (X2); Vanta, Drata, Delve, Credo AI, Holistic AI,
@@ -101,7 +104,9 @@ sono i dati che si raccolgono servendo i clienti: oggi, nei temi guardati, è so
 
 Per la coppia SDO: si continua se entro il 31/1/2027 si trovano con fonti pubbliche (a) un prezzo pagato oggi dalle
 case di cura per la codifica o i controlli (gare, listini, contratti di consulenza) di almeno 10.000 € l'anno per
-struttura, e (b) almeno un canale verso le case di cura che non sia il fornitore del gestionale. Altrimenti si ferma.
+struttura, e (b) una difesa che esista prima dei dati, provata con fonti (per esempio un programma pubblico di partner
+di un fornitore di gestionali per case di cura). Prima di tutto serve la decisione di Mirko sul passo 2 (accettare
+come modello un prodotto nato prima del 2023). Altrimenti si ferma.
 
 ## Revisione
 
@@ -115,3 +120,7 @@ struttura, e (b) almeno un canale verso le case di cura che non sia il fornitore
     Regione [X4043 r.23], quindi non prova la disponibilità a pagare (accettato con la fonte in mano: corretto, ora è
     "Debole 0"). Bassi: i 596 servizi del 2020 sono di AgID, non di ACN (corretto); la quota dei ricoveri privati è
     28%, non 31,7% (corretto: calcolo X0 rifatto, 19.000 € e 59.000 € per casa di cura).
+  - giro 2: 0 critici, 0 alti, 1 medio, 2 bassi; **pulito**. Medio: la sintesi taceva che anche il passo 2 (ricavi di
+    un prodotto nato nel 2023-2026) manca per la SDO (corretto). Bassi: Nira (2021) e Reserv (2022) fuori dalla
+    finestra senza dirlo (corretto); scheda X4 e calcolo X4 ancora al 31,7% (scritto in testa al memo). Correzioni
+    del giro 2: giro 3.
