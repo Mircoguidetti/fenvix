@@ -27,4 +27,4 @@ D domanda   250 EUR, al cliente: 238 | 225 | 188 | 20 | 20 | 200
 D domanda   500 EUR, al cliente: 475 | 450 | 375 | 270 | 250 | 400
 D domanda  1000 EUR, al cliente: 950 | 900 | 750 | 650 | 500 | 800
 D domanda  2400 EUR, al cliente: 2280 | 2160 | 1800 | 1560 | 1200 | 1920
-D colonne: agenzia 5% senza minimo (V1006 r.5118) | agenzia 10% senza minimo | agenzia 25% senza minimo (V1006 r.5124) | VAT IT 35% 'normal rate' (V4001 r.159) + min 200 GBP (V1022 r.56) | VAT IT 50% 'standaardtarief' (V1014 r.157) + min 200 GBP | noi 20% senza minimo (IPOTESI)
+D colonne: agenzia 5% senza minimo (V1006 r.5122) | agenzia 10% senza minimo | agenzia 25% senza minimo (V1006 r.5126) | VAT IT 35% 'normal rate' (V4001 r.160) + min 200 GBP (V1022 r.56) | VAT IT 50% 'standaardtarief' (V1014 r.162) + min 200 GBP | noi 20% senza minimo (IPOTESI)

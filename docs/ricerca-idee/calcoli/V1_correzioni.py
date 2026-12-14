@@ -13,10 +13,10 @@ IPOTESI marcate IPOTESI.
 n_ricevute = 670_157      # V1006 r.4041-4042 (EU-26, 2016)
 media_20 = 4_900          # V1006 r.4083 (media di 20 amministrazioni)
 media_eu24 = 5_900        # V1006 r.3941-3942
-approvato = 4_200e6       # V1006 r.6495-6497 ("over EUR 4,200 million")
-quota_appr_valore = 0.936 # V1006 r.6497-6498 ("93.6% of the total value of all claims processed")
+approvato = 4_200e6       # V1006 r.6494-6495 ("over EUR 4,200 million")
+quota_appr_valore = 0.936 # V1006 r.6495-6496 ("93.6% of the total value of all claims processed")
 n_approvate, n_trattate = 629_000, 669_000   # V1006 r.6416-6417
-media_approvata_eu25 = 7_000                  # V1006 r.6536-6537 ("just over EUR 7,000")
+media_approvata_eu25 = 7_000                  # V1006 r.6535-6536 ("just over EUR 7,000")
 sintesi_n, sintesi_val = 695_000, 109.4e6     # V1006 r.758-759 (sintesi)
 
 a1 = n_ricevute * media_20
@@ -51,10 +51,10 @@ for quota_rfi, chi in ((0.09, "fisco: 9% domande interrogate, r.818-819"), (0.70
 
 # ---------- D) confronto con agenzie ----------
 GBP_EUR = 1.15                            # IPOTESI cambio
-offerte = {"agenzia 5% senza minimo (V1006 r.5118)": (0.05, 0), "agenzia 10% senza minimo": (0.10, 0),
-           "agenzia 25% senza minimo (V1006 r.5124)": (0.25, 0),
-           "VAT IT 35% 'normal rate' (V4001 r.159) + min 200 GBP (V1022 r.56)": (0.35, 200 * GBP_EUR),
-           "VAT IT 50% 'standaardtarief' (V1014 r.157) + min 200 GBP": (0.50, 200 * GBP_EUR),
+offerte = {"agenzia 5% senza minimo (V1006 r.5122)": (0.05, 0), "agenzia 10% senza minimo": (0.10, 0),
+           "agenzia 25% senza minimo (V1006 r.5126)": (0.25, 0),
+           "VAT IT 35% 'normal rate' (V4001 r.160) + min 200 GBP (V1022 r.56)": (0.35, 200 * GBP_EUR),
+           "VAT IT 50% 'standaardtarief' (V1014 r.162) + min 200 GBP": (0.50, 200 * GBP_EUR),
            "noi 20% senza minimo (IPOTESI)": (0.20, 0)}
 for iva in (100, 250, 500, 1000, 2400):
     riga = []

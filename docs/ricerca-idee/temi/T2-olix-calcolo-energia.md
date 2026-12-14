@@ -3,6 +3,8 @@
 Ricercatore: prefisso T2. Istruzioni seguite: `istruzioni-giro-olix.md` e `istruzioni-ricercatori.md`.
 Stato: **passato dal revisore esterno** (`revisione-T-giro1.md`) e corretto il 14/12/2026; risposta punto per punto
 in `risposta-revisione-T-giro1.md`. Le parti cambiate sono segnate "(dopo revisione)". Non ancora passato da gstack.
+**Corretto ancora dopo il giro 2** (`revisione-T-giro2.md`; risposta in `risposta-revisione-T-giro2.md`): parti segnate
+"(giro 2)".
 Niente commit, nessun contatto, nessuna spesa.
 
 ## Pagine
@@ -14,7 +16,9 @@ Niente commit, nessun contatto, nessuna spesa.
   - **Lette con filtro sulle righe corte, poi rilette per intero dopo la revisione** (righe corte riunite alle frasi,
     perché reggono un verdetto) **(4):** T2010, T2012, T2013, T2033.
   - **Lette solo con filtro sulle righe corte (8):** T2002, T2003, T2016, T2018, T2023, T2025, T2032, T2035. I fatti
-    presi da queste sono stati ricontrollati dal revisore nel contesto (controlli 50-85 della revisione, tutti "OK").
+    presi da queste sono stati ricontrollati dal revisore nel contesto (controlli 50-85 del giro 1; (giro 2) non "tutti
+    OK": i controlli 59, 69, 79 del giro 1 avevano trovato errori, poi corretti; T2016 righe 105 e 137, usate dopo il
+    giro 1, le ha controllate il revisore del giro 2: OK).
 - **Letta in parte (1):** T2008 (SemiAnalysis su AMD, circa 12.000 parole: lette introduzione, raccomandazioni e la
   parte software, righe 1-70 e 255-345; saltata la parte sull'hardware del rack Helios).
 - **Scaricata e non letta (1):** T2009 (SemiAnalysis 2025 su AMD): non usata.
@@ -23,10 +27,12 @@ Niente commit, nessun contatto, nessuna spesa.
   MSBuildCache, 403), T2037 (Duke, protezione anti-robot).
 - **Totale scaricate:** 37. **Ricerche WebSearch:** 16.
 - **Calcoli:** `calcoli/T2_calcoli.py` (uscita `T2_calcoli.py.out`) e `calcoli/T2_calcoli.awk` (uscita
-  `T2_calcoli.awk.out`). (dopo revisione) Nostra quota portata al **25%** come in T1 e T3. Cosa è davvero
-  indipendente: idea A "parco già pagato" (Python formula, awk simulazione mese per mese), idea B (Occam in Python,
-  Accenture in awk). Non indipendenti, dichiarato: idea A "spesa × quota" (solo controllo aritmetico) e idea C (stessa
-  formula, cambia solo l'ingresso). Il "conto per token" di idea A **non è una conferma**: usa lo stesso 39% di Spheron.
+  `T2_calcoli.awk.out`). (dopo revisione) Nostra quota portata al **25%** come in T1 e T3. (giro 2) Cosa è davvero
+  indipendente: **solo idea B** (Occam in Python, Accenture in awk: fonti diverse). **Non indipendenti, dichiarato:**
+  idea A "spesa × quota" (controllo aritmetico); idea A "parco già pagato" (l'awk mese per mese usa lo **stesso
+  modello** della formula: è un controllo dell'integrazione nel tempo, non un secondo modo; un metodo indipendente
+  richiederebbe una misura del guadagno del mix k che nelle fonti non c'è, e con g ≤ k il valore non dipende da k);
+  idea C (stessa formula). Il "conto per token" di idea A **non è una conferma**: usa lo stesso 39% di Spheron.
 
 ## Prima di cercare: cosa c'era già (non riproposto)
 
@@ -39,7 +45,9 @@ smentita). Ogni idea qui sotto dice cosa ha di diverso da queste.
 token l'hardware **nuovo** vince di molto. (dopo revisione: prima citavo B200 contro RTX PRO 6000, che è HBM contro
 GDDR della stessa generazione, non nuovo contro vecchio) **Nuovo contro vecchio, stessa traccia agentica fp8, stessa
 pagina:** su Qwen 3.5 397B la B200 costa 0,013 $ per milione di token contro 0,054 dell'H100 a 71 token/s per utente,
-0,014 contro 0,091 a 123, 0,022 contro 0,13 a 176: l'H100 costa **4,2-6,5 volte** di più per token [fonte: T4007].
+0,014 contro 0,091 a 123, 0,022 contro 0,13 a 176: l'H100 costa **4,2-6,3 volte** di più per token, come scrive la
+pagina ("4.2×", "6.3×", "83% lower") [fonte: T4007 righe 51-53]; (giro 2) prima scrivevo 6,5, che viene solo dai prezzi
+arrotondati. Vale per **un modello grande** (Qwen 3.5 397B MoE): per i modelli piccoli non verificato.
 **HBM contro GDDR, stessa generazione:** B200 0,049 $ contro RTX PRO 6000 0,35 $, "B200 86% cheaper", traccia 8k/1k
 [fonte: T2020]. Costo orario di possesso B200 1,73 $, H100 1,17 $, RTX PRO 6000 0,68 $ [fonte: T2020, T2021]. a16z: "We are running out of watts" [fonte: T2003]. Quindi "usare hardware
 vecchio o diverso al posto delle GPU scarse" non regge come idea generale: regge solo dove l'hardware è **già pagato e
@@ -79,7 +87,7 @@ di OLIX (OLIX evita l'HBM; qui si evita di usare HBM dove non serve).
    grande cloud e un laboratorio tra i primi tre, "billions of dollars' worth of customer orders" (numero del
    venditore) [fonte: T2001]; ricavi "eight figures" a marzo 2026 [fonte: T2002].
 5. **Nuova economia: in parte.** Allunga la vita economica del parco già pagato. Ma per chi deve crescere il nuovo
-   vince: l'H100 costa 4,2-6,5 volte la B200 per token sulla stessa traccia [fonte: T4007] (e la B200 è l'86% più
+   vince: l'H100 costa 4,2-6,3 volte la B200 per token sulla stessa traccia, su un modello grande [fonte: T4007] (e la B200 è l'86% più
 economica della RTX PRO 6000 GDDR [fonte: T2020]); Nvidia dichiara per Rubin un costo per token
    10 volte più basso di Blackwell (numero del venditore) [fonte: T2030].
 
@@ -139,9 +147,15 @@ chiama "representative. Actual results vary" [fonte: T2004 riga 300], e il caric
 Questa tabella conta "spesa × %": vale per chi **compra o affitta ore** in più. **Sul parco già pagato** (dopo
 revisione) il risparmio vero è solo l'acquisto o l'affitto di H100 **in più** che il mix evita, e solo se la domanda
 cresce. Formula (Python, 128 H100, guadagno di capacità k = 10-64%, crescita della domanda g, ipotesi): con g = 0 il
-valore è **0**; con g = 20% 105-210 k$ l'anno a TCO (a noi 26-52 k$), 257-513 k$ in affitto; con g = 50% fino a
-525 k$ a TCO. Simulazione mese per mese per 3 anni (awk, metodo diverso): g = 0 → 0; g = 20% → 97-356 k$ l'anno a TCO
-(a noi 24-89 k$); g = 50% → 103-534 k$. Stesso ordine di grandezza; **zero se la domanda non cresce**.
+valore è **0**; con g = 20% 105-210 k$ l'anno al prezzo H100 di possesso, 257-513 k$ in affitto; con g = 50% fino a
+525 k$. Simulazione mese per mese per 3 anni (awk): g = 20% → 97-356 k$; g = 50% → 103-534 k$. (giro 2) L'awk **non è
+un metodo indipendente**: stesso modello, controlla solo l'integrazione nel tempo.
+(giro 2) **Regola unica per le GPU proprie** (la stessa di T1-A e T1-B): a domanda ferma il valore è 0; se la domanda
+cresce vale la capacità **nuova** evitata, al prezzo di quella che si comprerebbe davvero. Chi cresce compra B200 (lo
+dice questa scheda), che per token costa 4,2-6,3 volte meno dell'H100 [T4007]. Ricalcolo (`T2_calcoli.py`, `.awk`):
+- g = 20%, k ≥ 20%: **33-50 k$ l'anno, a noi 8-12,5 k$** (prima 105-210 k$ e 26-52 k$); k = 10%: 17-25 k$;
+- g = 50%, k = 64%: 83-125 k$, a noi 21-31 k$; la simulazione mese per mese dà 15-127 k$ (a noi 4-32 k$).
+Il valore sul parco già pagato scende di 4-6 volte. Il rapporto 4,2-6,3 è misurato su un solo modello grande.
 Il "conto con i token" ($/Mtok di Spheron 0,89 → 0,54 [fonte: T2004]) dà 915 k$ a 128 GPU, ma usa lo stesso 39%:
 non è una conferma. La ricerca HMA-Serve dà di più (4,8×) ma su modelli 4-32B [fonte: T2005].
 
@@ -161,7 +175,8 @@ versione successiva [deduzione].
 
 **Esito: candidato debole (più debole dopo revisione).** Mercato vero e grande, ma (a) dove è configurazione non è
 OLIX; (b) dove non è configurazione c'è Gimlet con 392 M$; (c) il nuovo hardware vince per token di 4-6 volte
-[T4007], quindi il valore è solo sul parco già pagato, e lì è zero se la domanda non cresce; (d) i numeri di
+[T4007], quindi il valore è solo sul parco già pagato, e lì è zero se la domanda non cresce e (giro 2) 33-50 k$
+l'anno per 128 H100 se cresce del 20% (capacità nuova al costo per token B200), a noi 8-12,5 k$; (d) i numeri di
 risparmio sono illustrativi (Spheron); (e) il segmento "aziende su prodotti supportati" [T2029] compra proprio il
 supporto che un fondatore solo non dà. Non lo chiudo: nessuna prova che il segmento non esista.
 
@@ -183,8 +198,10 @@ chiedono il controllo fisico) e R3-B (kW interrompibili dentro un colocation). *
 1. **Collo di bottiglia: sì, il più forte del tema.** "Unlike chips or servers, electricity cannot be expedited by
    spending more" [fonte: T2035]; quasi metà dei data center USA previsti nel 2026 in ritardo o cancellati [fonte:
    T2036]; PJM "is moving toward" (si sta orientando a) collegare solo data center nuovi che accettano di essere
-   interrotti [fonte: T2013] (un titolo nella stessa pagina T2012, non letto come articolo, dice che il 12/10/2026 la
-   FERC ha respinto gran parte del piano di PJM); in Texas ogni carico da 75 MW deve avere
+   interrotti [fonte: T2013] (un titolo nella stessa pagina T2012, riga 257, non letto come articolo, dice che il
+   12/10/2026 la FERC ha respinto gran parte del piano di PJM; (giro 2) la riga 258 aggiunge che il piano "appears to be
+   discriminatory": questo **indebolisce** la prova "PJM collegherà solo carichi interrompibili"); in Texas ogni carico
+   da 75 MW deve avere
    uno "kill switch" [fonte: T2010].
 2. **Architettura alternativa: sì.** "AI inference is highly portable across networks and can be served outside of
    grid-strained areas" [fonte: T2014]: un sito non ha più bisogno di potenza garantita 100% delle ore se il suo
@@ -197,7 +214,9 @@ chiedono il controllo fisico) e R3-B (kW interrompibili dentro un colocation). *
    Verrus, Voltus (VPP per hyperscaler) [fonte: T2014].
 5. **Nuova economia: sì in teoria.** Ricavi di mercato 10-12 mld $ per GW-anno, cioè 0,7-0,9 mld $ per GW-mese con
    utilizzo 80-90% [fonte: T2036]; oltre 1 mld $ di ricavi rinviati per un anno di ritardo su 100 MW [fonte: T2035].
-   Sono ricavi lordi, non margine.
+   Sono ricavi lordi, non margine, e (giro 2) **rinviati, non persi** ("defers" [T2036 riga 21]): il valore vero
+   dell'anticipo è il valore nel tempo di quei ricavi, molto più piccolo (non calcolato: margine e costo del denaro
+   dello sviluppatore non trovati).
 
 ### Regola severa
 
@@ -222,7 +241,8 @@ critica la tolleranza è bassa [fonte: T2013].
 ### (3) Chi paga e quanto
 
 Paga lo sviluppatore o il neocloud che vuole accendere prima; firma il capo dello sviluppo. Calcolo (cosa si conta:
-**ricavi lordi** che si incassano prima accendendo un sito N mesi prima, non margine; due fonti indipendenti, Occam
+**ricavi lordi** che si incassano prima accendendo un sito N mesi prima, non margine, e (giro 2) rinviati, non persi:
+la tabella è un tetto molto alto del valore dell'anticipo; due fonti indipendenti, Occam
 [T2036] in Python, Accenture [T2035] in awk). (dopo revisione) Applicato l'utilizzo 80-90% di Occam (0,7-0,9 mld $
 per GW-mese): i ricavi di mercato scendono del 10-20%.
 
@@ -309,10 +329,12 @@ Prove di aziende non-Bazel che rifanno da sé la cache verificata: non cercate.
 
 ### (3) Chi paga e quanto
 
-(dopo revisione) Calcolo rifatto: prima valutavo ogni minuto alla **tassa** di 0,002 $/min, che GitHub ha ritirato.
+(dopo revisione) Calcolo rifatto: prima valutavo ogni minuto alla **tassa** di 0,002 $/min, che GitHub ha (giro 2)
+**rinviato** ("We're postponing" [T2016 riga 105]; "only that it's postponing" [riga 110]).
 Cosa si conta ora: minuti evitati × prezzo di un minuto di **macchina**. Prezzo: listino GitHub dei runner ospitati
 Linux: 1 core 0,002, 2 core 0,006, 4 core 0,012, 8 core 0,022 $/min [fonte: T4005]; per un runner proprio è un **tetto**
-(la propria macchina costa meno: quanto, non verificato). Minuti: 1,75 M al mese (utente che stimava 3.500 $/mese alla
+(la propria macchina costa meno: quanto, non verificato), e (giro 2) **vale zero se le macchine proprie restano accese
+comunque**: stessa regola delle GPU proprie (T1-A, T1-B, T2-A). Minuti: 1,75 M al mese (utente che stimava 3.500 $/mese alla
 tassa [fonte: T2016]); evitabili 20-50% IPOTESI. Risultato: da 8.400 $ (1 core, 20%) a 231.000 $ l'anno (8 core, 50%),
 a noi (25%) **2.100-57.750 $ l'anno**. Il secondo modo in awk usa la stessa formula (dichiarato: non indipendente).
 Il tempo degli sviluppatori e degli agenti che aspettano non è contato.
@@ -330,7 +352,7 @@ cade anche come prodotto normale.
 
 **Esito: scartato come idea OLIX** (manca la risorsa scarsa: questo regge). (dopo revisione) Tolto "il valore per
 cliente è piccolo": al prezzo della macchina può arrivare a decine di migliaia di dollari a noi per un cliente grande
-(tetto, non misurato). Resta un prodotto normale debole, come H1-B.
+(tetto, non misurato; zero per runner propri sempre accesi). Resta un prodotto normale debole, come H1-B.
 
 ---
 
