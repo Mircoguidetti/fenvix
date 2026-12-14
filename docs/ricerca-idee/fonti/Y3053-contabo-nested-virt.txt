@@ -1,0 +1,77 @@
+URL: https://help.contabo.com/support/solutions/articles/103000271595-can-i-setup-nested-virtualization-on-my-server-
+Scaricata: 2026-12-14 07:30 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Can I Setup Nested Virtualization On My Server? : Contabo
+Skip to main content
+HELP DESK
+API
+Server Status
+Order Status
+English
+English
+German
+Spanish
+Login
+All
+Articles
+Recent Searches
+Clear all
+No recent searches
+Popular Articles
+Articles
+View all
+Topics
+View all
+Tickets
+View all
+Sorry! nothing found for
+Home
+Products & Services
+Managing a Server
+Can I Setup Nested Virtualization On My Server?
+Can I Setup Nested Virtualization On My Server?
+Can I setup nested virtualization with my server?
+You can only setup nested virtualization with Contabo Dedicated Servers and Virtual Dedicated Servers (VDS).
+You cannot set up nested virtualization with Contabo Virtual Private Servers (VPS).
+Specialized operating systems are available with Proxmox VE and XenServer. All Windows Server editions also come with Hyper-V support.  The only exception is if you choose a Virtual Dedicated Server and Windows Server, Hyper-V will not work.
+Why can't I setup nest virtualization on my VPS?
+Hardware features required to run virtual machines efficiently are not present in Contabos VPS offerings. Therefore, it is not recommended to run virtual machines on a VPS as it will run poorly.
+Was this article helpful?
+No
+Yes
+That’s Great!
+Thank you for your feedback
+Sorry! We couldn't be helpful
+Thank you for your feedback
+Your e-mail address
+*
+Let us know how can we improve this article!
+*
+Need more information
+Difficult to understand
+Inaccurate/irrelevant content
+Missing/broken link
+Select at least one of the reasons
+Please give your comments
+CAPTCHA verification is required.
+Cancel
+Send
+Feedback sent
+We appreciate your effort and will try to fix the article
+Articles in this folder -
+How can I reboot my server?
+Can I use my own Windows license on my Contabo server?
+Can I Setup Nested Virtualization On My Server?
+Can I setup mining on my server?
+X
+0 of 0
+You may like to read -
+How can I configure additional IP addresses on my Contabo server?
+Can I add more remote desktop connections to my server?
+How can I reboot my server?
+Can I setup mining on my server?
+Can't find what you're looking for?
+Explore More Articles
+© Contabo 2003-2026
+Privacy Policy

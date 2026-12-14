@@ -1,0 +1,473 @@
+URL: https://rampricesusa.com/products/B0C87BP98B
+Scaricata: 2026-12-14 07:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+NEMIX RAM 64GB (1x64) 4800 DDR5 RAM (Red) - $2488.00
+Skip to main content
+RAM
+Prices
+Prices
+Deals
+Trends & Data
+Compare
+Guides
+Tools
+Brands
+Search kits…
+/
+Deals
+Best Deals
+Server RAM
+NEMIX RAM 64GB (1x64) 4800MHz DDR5
+NEMIX RAM
+NEMIX RAM 64GB (1X64GB) DDR5 4800MHZ PC5-38400 2Rx4 1.1V CL40 288-PIN ECC RDIMM Registered Server Memory Compatible with Dell PowerEdge R760xd2 Rack Server (Red)
+This NEMIX RAM 64GB (1x64) 4800MHz DDR5 ECC desktop kit is $2488.00 ($38.88/GB). In stock on Amazon. Fits AMD Threadripper 7000 (TRX50) and AMD Threadripper PRO 7000 (sWRX9). Red variant.
+Disclosure:
+As an Amazon Associate I earn from qualifying purchases. Rankings use price and spec data only — not paid placement.
+How we rank products
+In Stock
+DDR5
+64GB (1x64)
+4800MHz
+CL40
+RDIMM
+ECC
+$38.88/GB
+Track vs similar 64GB (1x64) DDR5 kits
+Variations
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Red (CL40)
+$2488.00
+Current Amazon price
+$2488.00
+Unit cost
+$38.88/GB
+In stock on Amazon
+Check price on Amazon
+Compare with other kits
+As of
+14 Dec 2026, 06:32 UTC
+·
+Verify on Amazon
+· Price & availability subject to change.
+At a Glance
+Strengths
++
+Compatible with AMD Threadripper 7000 (TRX50) and AMD Threadripper PRO 7000 (sWRX9)
+Limitations
+−
+No customer reviews available yet on Amazon
+−
+Price near its tracked high of $2,550.99
+−
+Requires ECC-compatible CPU and motherboard — not supported on most consumer platforms
+All points are derived from price data, customer ratings, and product specifications — not editorial opinion. Updated daily.
+Cheaper Alternatives
+Same
+64
+GB
+DDR5
+— verified in-stock with lower $/GB than this product
+Browse all →
+NEMIX RAM
+NEMIX RAM 64GB (2X32GB) DDR5 4800MHZ PC5-38400 2Rx8 1.1V CL40 262-PIN ECC Unbuffered SODIMM Memory KIT Compatible with Dell Precision 3460 Small Form Factor
+4800MHz
+CL40
+$29.05/GB
+$1858.99
+25
+% cheaper/GB
+Details
+Buy
+NEMIX RAM
+NEMIX RAM 64GB (2X32GB) DDR5 5600MHz PC5-44800 2Rx8 1.1V CL46 262-PIN ECC Unbuffered SODIMM Memory KIT
+5600MHz
+CL46
+$29.36/GB
+$1878.99
+24
+% cheaper/GB
+Details
+Buy
+A-Tech
+A-Tech 64GB Kit (2x32GB) DDR5 4800MHz PC5-38400 ECC-UDIMM 2Rx8 (EC4 9x4) Dual Rank 1.1V ECC Unbuffered DIMM 288-Pin Server, Workstation RAM Memory Upgrade Modules
+4800MHz
+★
+4.7
+$31.39/GB
+$2009.26
+19
+% cheaper/GB
+Details
+Buy
+Ranked by lowest $/GB. Same
+64
+GB
+DDR5
+DIMM
+only. Prices updated daily.
+Specifications
+Catalog data as of
+14 Dec 2026, 06:32 UTC
+Memory Type
+DDR generation (DDR4 vs DDR5)
+·
+guide
+DDR5
+Capacity
+Total kit memory size
+·
+guide
+64GB (1x64)
+Kit Config
+Single stick — runs in single-channel mode. Buy 2× for dual-channel performance.
+Speed
+Frequency in MT/s or MHz
+·
+guide
+4800MHz
+CAS Latency
+Clock cycles response delay
+·
+guide
+CL40
+True Latency
+Absolute nanosecond latency
+16.67
+ns
+(
+High latency
+)
+= (
+40
+× 2000) ÷
+4800
+Form Factor
+DIMM (Desktop) vs SO-DIMM (Laptop)
+RDIMM
+ECC
+Error-correcting capability
+·
+guide
+Yes
+ASIN
+B0C87BP98B
+Spotted a wrong price or spec?
+Report a data correction
+·
+Corrections log
+·
+How we verify data
+Specs & prices refreshed
+14 Dec 2026, 06:32 UTC
+. Verify on Amazon at checkout.
+Price History
+Updated daily — track price trends over time
+vs this kit's history
+Current price is
+0.6
+σ
+above
+the tracked average of
+$2,187.42
+- within a normal band for this ASIN.
+Frequently Asked Questions
+Is the NEMIX RAM 64GB (1x64) 4800MHz DDR5 compatible with my motherboard?
+This module is compatible with AMD Threadripper 7000 (TRX50), AMD Threadripper PRO 7000 (sWRX9). Always verify with your motherboard's QVL (Qualified Vendor List) before purchasing, as compatibility can vary by board revision.
+Is this DDR5 module a good deal right now?
+Price is near its tracked high of $2,550.99 — in the top 25% of its recorded range. Prices may fall. At $2,488.00 ($38.88/GB), consider waiting for a dip or compare cheaper alternatives below. Prices are updated daily from Amazon.
+What is 4800MHz RAM used for?
+This is an ECC (Error-Correcting Code) RAM module designed for servers, workstations, and NAS systems where data integrity is critical. ECC RAM detects and corrects single-bit memory errors automatically. It requires a compatible CPU and motherboard — most consumer platforms do not support ECC. See our ECC RAM guide for platform compatibility details.
+How does NEMIX RAM RAM compare to other brands?
+NEMIX RAM has 272 modules tracked with an average customer rating of 4.5★. Browse all NEMIX RAM modules or use the comparison tool to see how it stacks up against Corsair, G.Skill, Kingston, and Crucial.
+What is the difference between a single 64GB stick and a matched multi-stick kit?
+A single 64GB stick runs in single-channel mode. A matched 2×32GB kit of the same total capacity enables dual-channel mode, doubling memory bandwidth and typically improving real-world performance by 10–30%. For best results, buy RAM in matched kits.
+Similar
+DDR5
+RAM
+NEMIX RAM
+In stock
+NEMIX RAM 64GB (1X64GB) DDR5 5600MHZ PC5-44800 2Rx4 1.1V CL46 288-PIN ECC RDIMM Compatible with Micron MTC40F2046S1RC56BD1 MTC40F2046S1RC56BG1 Registered Server Memory
+DDR5
+64GB (1x64)
+5600MHz
+$2799.99
+$43.75/GB
+Details
+Buy
+Crucial
+In stock
+Crucial 64GB DDR5 RAM, 5600MHz (or 5200MHz or 4800MHz) Desktop Memory Kit, UDIMM 288-Pin, Compatible with 13th Gen Intel Core and AMD Ryzen 7000 - CT2K32G56C46U5
+DDR5
+64GB
+5600MHz
+$1245.00
+$19.45/GB
+Details
+Buy
+Crucial
+In stock
+Crucial 16GB DDR5 RAM, 5600MHz (or 5200MHz or 4800MHz) Desktop Memory, UDIMM 288-Pin, Compatible with Intel Core and AMD Ryzen - CT16G56C46U5
+DDR5
+16GB
+5600MHz
+$329.99
+$20.62/GB
+Details
+Buy
+Crucial
+In stock
+Crucial 16GB DDR5 RAM Kit (2x8GB) 5600MHz Desktop Memory, UDIMM 288-Pin, Black, CT2K8G56C46U5
+DDR5
+16GB (2x8)
+5600MHz
+$449.00
+$28.06/GB
+Details
+Buy
+Compatibility & buying details
+Use cases, platforms, motherboard notes, upgrade math, and analyst notes
+Is This RAM Right for You?
+Based on
+64GB (1x64)
+DDR5
+ECC
+DIMM
+specifications.
+Gaming
+✕ Not suited
+ECC RAM is not supported on gaming platforms (consumer CPUs/boards)
+Office / School
+✕ Not suited
+ECC RAM requires server-grade hardware — not compatible with standard office PCs
+Content Creation
+✓ Ideal
+ECC RAM protects long renders from silent data corruption — ideal for professional workstations
+Server / NAS
+✓ Ideal
+ECC RAM detects and corrects memory errors — required for data-critical servers and ZFS storage
+Laptop Upgrade
+✕ Not suited
+This is a desktop DIMM — laptop upgrades require SO-DIMM modules. See Laptop RAM Prices for compatible options.
+Verdicts based on capacity, form factor, and ECC specifications — not editorial opinion. Capacity recommendations reflect 2026 software requirements.
+A
+Automated Spec & Tier Verdict
+Enterprise ECC Stability
+Computed from normalized kit specifications ·
+Scoring methodology
+maintained by
+C.R. Vinoth Kumar
+This is an Error Correcting Code (ECC) server module designed to prevent silent data corruption in 24/7 server environments (like TrueNAS/ZFS or enterprise workloads). Ensure your motherboard and CPU officially support ECC before purchasing.
+See cheaper matching variant →
+Price Range
+Tracked low
+$870.00
+Current
+$2488.00
+Tracked high
+$2550.99
+Near tracked high
+Speed Ranking
+Entry tier
+4800MHz is the entry-level speed tier tracked for DDR5 (1,659 modules).
+Slowest
+Fastest
+About
+NEMIX RAM
+4.5
+★
+avg rating
+272
+products tracked
+Compatible Platforms
+AMD Threadripper 7000 (TRX50)
+AMD Threadripper PRO 7000 (sWRX9)
+Always verify with your motherboard's QVL before purchasing.
+DDR5
+Price by Capacity
+Median $/GB across tracked
+DDR5
+modules in the database
+Capacity
+Median $/GB
+8GB
+$18.62/GB
+16GB
+$19.25/GB
+32GB
+$19.34/GB
+64GB
+This product
+$21.70/GB
+128GB
+$38.81/GB
+Also available from
+NEMIX RAM
+Same brand, different configurations
+NEMIX RAM
+In stock
+NEMIX RAM 32GB (2X16GB) DDR5 5600MHz PC5-44800 1Rx8 1.1V CL40 288-PIN ECC Unbuffered UDIMM Memory KIT
+DDR5
+32GB (2x16)
+5600MHz
+$1218.99
+$38.09/GB
+Details
+Buy
+NEMIX RAM
+In stock
+NEMIX RAM 256GB (8X32GB) DDR5 5600MHz PC5-44800 2Rx8 1.1V CL46 288-PIN ECC Unbuffered UDIMM Memory KIT
+DDR5
+256GB (8x32)
+5600MHz
+$8439.99
+$32.97/GB
+Details
+Buy
+NEMIX RAM
+In stock
+NEMIX RAM 64GB (4X16GB) DDR5 5600MHz PC5-44800 1Rx8 1.1V CL46 288-PIN ECC Unbuffered UDIMM Memory KIT
+DDR5
+64GB (4x16)
+5600MHz
+$2436.99
+$38.08/GB
+Details
+Buy
+NEMIX RAM
+In stock
+NEMIX RAM 64GB (2X32GB) DDR5 4800MHZ PC5-38400 2Rx8 1.1V CL40 288-PIN ECC Unbuffered UDIMM KIT Compatible with ASUS ProArt X670E-CREATOR WiFi Motherboard
+DDR5
+64GB (2x32)
+4800MHz
+$2098.99
+$32.80/GB
+Details
+Buy
+Related pages
+All
+Server RAM
+DDR4 vs DDR5
+AM5 sweet spot kits
+Best RAM for Ryzen 7 9800X3D
+Best RAM for Blender 3D
+Best RAM for Unreal Engine 5
+ECC RAM Guide
+Price Per GB Calculator
+Check upgrade value
+Plan slot placement
+RAM Comparison Tool
+Data & scoring maintained by C.R. Vinoth Kumar
+Founder & Editor
+C.R. Vinoth Kumar is the founder and editor of RAM Prices USA, an independent tech publisher with 12+ years in IT and technical writing since 2017. He writes and reviews the site's buying guides and oversees the daily U.S. memory price tracker, specification checks, and AMD/Intel compatibility data.
+About the Founder
+·
+How We Track Prices
+·
+LinkedIn
+$2488.00
+$38.88/GB
+Prices as of 14 Dec 2026, 06:32 UTC.
+Verify on Amazon.com before purchasing — checkout price applies.
+Check Amazon
+RAM
+Prices
+Updated
+14 Dec 2026, 06:32 UTC
+Compare
+4,400+
+RAM modules from Amazon — DDR4, DDR5, laptop, desktop, and server memory. Prices updated daily.
+As an Amazon Associate I earn from qualifying purchases. RAM Prices USA is a participant in the Amazon Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.
+About
+Methodology
+Corrections
+Contact
+Privacy Policy
+Terms of Use
+RSS Feed
+Prices
+DDR5 RAM Prices
+DDR4 RAM Prices
+DDR3 RAM Prices
+Desktop RAM Prices
+Laptop RAM Prices
+Gaming RAM Prices
+Server RAM Prices
+32GB RAM Prices
+Deals & Value
+Best RAM Deals
+Deal of the Day
+Best 32GB DDR5 RAM
+RAM Under $150
+DDR5-6000 CL30
+Cheapest DDR5 RAM
+AMD AM5 Hub
+All RAM Brands
+Insights & Data
+Price Trends
+Why Are Prices High?
+Monthly Reports
+Daily Price Index
+All Comparisons
+DDR4 vs DDR5
+Capacity Compare
+Press Kit
+Guides & Tools
+All RAM Guides
+RAM Buying Guide
+Best RAM for Gaming
+Best RAM for 9800X3D
+RAM Finder Tool
+Compatibility Checker
+Motherboard QVL
+AI & LLM RAM Sizer
+Privacy Controls
+Do Not Sell Or Share My Personal Information
+Limit Use of Sensitive Personal Information
+Cookie Settings
+Certain content that appears on this site comes from Amazon. This content is provided “as is” and is subject to change or removal at any time. Product prices and availability are accurate as of
+14 Dec 2026, 06:32 UTC
+and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.
+©
+2026
+RAM Prices USA. All rights reserved.
+Prices from Amazon, updated daily. For comparison only. Not financial advice.

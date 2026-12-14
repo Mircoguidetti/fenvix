@@ -1,0 +1,265 @@
+URL: https://www.theregister.com/systems/2026/05/10/memory-godboxes-could-offer-relief-from-the-rampocalypse/5237463
+Scaricata: 2026-12-14 07:26 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Memory godboxes could offer relief from the RAMpocalypse
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+Systems
+Memory godboxes could offer relief from the RAMpocalypse
+Amid the AI-fueled memory crunch, will Compute Express Link finally have its moment to shine?
+Tobias Mann
+Tobias
+Mann
+Systems editor
+Published
+sun 10 May 2026 // 15:00 UTC
+Make us preferred on Google
+In modern datacenters, storage can live anywhere — local to the machine, remotely accessed over the network, and/or shared between systems.
+The next generation of servers will treat system memory in much the same way. Systems will still have some local DDR5, but the bulk of it will be remotely accessed from what some have taken to calling the
+memory godbox
+.
+The ongoing DRAM shortage has created a perfect storm for the proliferation of the appliances, which not only allow for memory to be pooled, but also data stored in that memory to be shared by multiple machines simultaneously. In effect, memory becomes a fungible resource.
+REG AD
+More importantly, your next round of servers will probably support the tech, if they don't already.
+REG AD
+CXL finally has its moment to shine
+The technology at the heart of these memory godboxes isn’t new. Compute Express Link (CXL) has been slowly gaining traction since its
+introduction
+seven years ago.
+As a quick refresher, CXL defines a common, cache-coherent interface for connecting CPUs, memory, accelerators, and other peripherals.
+The technology comes in a couple of different flavors: CXL.mem, CXL.cache, and CXL.io, which, as a whole, have implications for disaggregated compute. Imagine a rack with a CPU node, GPU node, memory node, and storage node, which can talk to one another completely independently. That's the core idea behind CXL.
+CXL piggybacks off the PCIe standard, which means in theory it should be broadly compatible, but, up to this point, it's primarily been used with memory devices.
+The 1.0 spec opened the door to memory
+expansion modules
+, which allow you to add more memory by slotting them into a CXL-compatible PCIe slot. To the operating system — assuming you’re running Linux that is — the extra memory is largely transparent, showing up as if it were attached to another CPU socket, just one without any additional compute.
+The 2.0 spec, which showed up in 2020, added basic support for switching, which meant memory could be pooled and then allocated to any number of connected systems.
+AMD and Intel’s current crop of Epycs and Xeons already support these appliances. But while the memory can be partitioned and reallocated to different machines as needed, two machines can’t work on the same data simultaneously.
+REG AD
+Unless you were memory-constrained, the added complexity of CXL 2.0 didn’t offer much benefit over simply using higher capacity DIMMs in the first place.
+At least, not until memory prices went through the roof.
+Where things really get interesting is when the
+3.0 spec
+arrives in AMD and Intel’s next-generation of Epycs and Xeons. In fact, from what we understand, Amazon’s
+Graviton5 CPUs
+we looked at in December already support the spec.
+CXL 3.0 introduces two key capabilities that make it particularly interesting for memory appliances. The first is support for larger topologies: Multiple CXL switches can be stitched together into a fabric. The second is support for memory sharing: Rather than partitioning memory into slices only accessible to one machine at a time, memory can be shared between machines.
+In theory this could allow two machines running the same set of workloads to use the memory closer to that of one. It’s a bit like deduplication for memory. In fact, we already do this in virtualized environments like KVM, but it now works across machines.
+There are security and performance implications to all of this. Thankfully in CXL 3.1 and later, the consortium introduced confidential computing capabilities into the spec, allowing for isolation where necessary.
+MORE CONTEXT
+AMD puts out new slottable GPU for AI-curious enterprises
+Astera speaks softly and carries a big switch
+Inference is giving AI chip startups a second chance to make their mark
+Bandwidth hogs rejoice, Celestica's latest switch is bristling with 64 ports of 1.6 Tbps Ethernet
+On the performance end of things, CXL 3.0 moves to PCIe 6.0 as a baseline, which provides 16 GB/s of bidirectional bandwidth per lane. Assuming 64 lanes of CXL per CPU, that works out to an additional 512 GB/s of bandwidth. So memory bandwidth shouldn’t be too much of an issue for most applications. Latency, on the other hand, is a different story.
+CXL-attached memory is going to add some latency. However, as we’ve previously discussed, the latency isn’t as bad as you’re probably thinking — on the order of a NUMA hop, or about 170 to 250 nanoseconds of round trip latency. Obviously, the farther the memory appliance is from the host CPU, the worse the latency is going to be.
+REG AD
+Late last year, the CXL consortium ratified the 4.0 spec, which among other things
+doubles the bandwidth
+from 16 GB/s per lane to 32 GB/s by re-basing on PCIe 7.0. However, it'll be a while before we see appliances based on the spec.
+Where’s my memory godbox?
+There are several companies developing hardware for these kinds of networked memory appliances.
+Panmnesia’s CXL 3.2-compatible
+PanSwitch
+is one of the most sophisticated examples. The switch features 256 lanes of connectivity for CXL memory modules, devices, or CPUs to connect, pool, or share resources.
+If you’re okay with memory pooling and don’t need the niceties of CXL 3.0, then there are already several memory appliances available that are compatible with the latest generation of Xeon 6 and Epyc Turin processors.
+Liqid’s
+composable memory platform
+, for example, can provide a pool of up to 100 TB of DDR5 to as many as 32 hosts. Meanwhile,
+UnifabriX Max
+systems provide CXL 1.1 or 2.0 connectivity to 16 or more systems with support for CXL 3.2 already in the works.
+We suspect that as more CXL 3.0 compatible CPUs and GPUs hit the market, more of these memory godboxes will appear.
+AI eats everything
+Don’t get too excited. While network attached memory has the potential to reduce an enterprise's infrastructure spend, those same qualities make it attractive for the very thing driving the memory shortage in the first place.
+AI adoption has driven demand for DRAM off the charts. In addition to the HBM used by GPUs, DDR5 is being used for key value cache offload during inference.
+These KV caches store model state and can chew significant amounts of memory — often more than the model itself — in multi-tenant serving scenarios.
+Rather than discard these caches and recompile them when the model state is restored, it’s more efficient to offload them to system memory and eventually flash storage.
+The problem with using flash storage is that it has a finite write endurance. After a while it wears out. Instead, CXL memory vendors are positioning the tech as a more resilient alternative.
+That’s bad news for enterprises looking to these memory godboxes for salvation from the RAMpocalypse. ®
+memory
+datacenter
+cxl
+computex 2026
+ai
+systems
+Make us preferred on Google
+REG AD
+Cisco says Belgian copyright law is offside, will pull OpenDNS on Dec 17
+ICANN officer points out that European courts are weakening DNS resilience
+Asia in brief
+Australian supermarket Woolworths using ‘manual procedures’ to get food into stores after cyberattacks
+PLUS: MH 370 search resumes; Chinese and Korean AI chips challenge; and more
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Microsoft has broken its own cloud again – this time Azure storage, and a dozen downstream services
+Bad update, not a cyberattack, was the cause of 11-hour SNAFU
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+Voyager 1 resumes talking to engineers after a computer reset
+Have you tried turning it off and on again? Allow two days for a reply
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Cloudflare to ditch Belgian DNS service rather than play copyright cop
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+2 days ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+5 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+6 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+6 days ago
+Infosec
+Who me?
+Consultant replaced flying toasters screensaver with flying password humiliation
+Microsoft's shabby security and a manager’s outsized ego added up to an irresistible opportunity
+now
+Asia in brief
+Australian supermarket Woolworths using ‘manual procedures’ to get food into stores after cyberattacks
+PLUS: MH 370 search resumes; Chinese and Korean AI chips challenge; and more
+5 hours ago
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+2 days ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+2 days ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+2 days ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+5 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+5 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+5 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+5 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+9 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

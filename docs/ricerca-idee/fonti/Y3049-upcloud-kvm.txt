@@ -1,0 +1,621 @@
+URL: https://upcloud.com/docs/products/cloud-servers/
+Scaricata: 2026-12-14 07:29 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cloud Servers – Documentation
+Skip to content
+UpCloud
+Docs
+Effortless global cloud infrastructure for SMBs
+Products
+Compute
+Cloud Servers
+Deploy high-performance Linux or Windows servers with full
+control and flexibility.
+GPU Servers
+High-performance servers optimized for AI and ML.
+Private Cloud
+Isolated cloud infrastructure for security, control, and
+compliance.
+Private Cloud GPUs
+Dedicated GPU enabled infrastructure in secure Private
+Cloud
+Managed Kubernetes
+Fully managed Kubernetes clusters for streamlined container
+orchestration.
+Storage
+Block Storage
+High-speed, persistent storage volumes for cloud server
+workloads.
+File Storage
+Centralize your application’s data and share it across multiple
+servers over NFS.
+Object Storage
+Durable, scalable storage for unstructured data.
+Simple Backup
+Automated server backups with easy restore and scheduling
+options.
+Managed Databases
+Automated database hosting with backups, scaling, and
+monitoring.
+Container Registry
+Store and manage container images, Helm charts, and other OCI
+artifacts in one secure registry.
+Networking
+Content Delivery Network
+Reduce latency and accelerate load times across the
+globe.
+Software Defined Networking
+Programmable network architecture for flexible traffic
+management.
+Load Balancer
+Distribute traffic across servers for performance and
+availability.
+NAT Gateway
+Provides outbound internet access to servers without public
+network connectivity.
+Network Peering
+Secure, high-speed network peering across private global
+backbone.
+VPN Gateway
+Secure, encrypted site-to-cloud or user-to-cloud
+connectivity.
+Zero-cost Egress
+Free outbound data transfers to reduce total cloud costs.
+Introducing
+UpCloud Demo
+Experience high-performance cloud in action, get instant
+access to our live demo. No signup. No commitment.
+Explore now
+GPU Servers
+Experience exceptional performance across a range of demanding
+applications, from generative AI, LLM inference, to 3D
+rendering and video processing.
+Learn more
+Pricing
+Solutions
+Solutions
+EU Sovereign Cloud
+Data sovereignty and compliance with EU-based cloud
+infrastructure.
+Public Sector
+Secure, sovereign cloud for public sector workloads.
+Defense and Security
+Secure sovereign cloud infrastructure built for defense and
+security workloads
+Dedicated GPU Clusters
+High-performance GPU clusters for AI and ML workloads
+UpCloud Essentials
+Foundational features without added costs.
+AI/ML GPU Servers
+Cloud GPUs engineered for the demands of modern AI/ML
+tasks
+Audio / Video GPU Servers
+Easy to use Cloud GPU Servers for video, audio, and 3D
+rendering projects.
+Starter Plans
+Flexible, cost-effective tools tailored for developers and
+startups.
+Cost Optimization
+Strategies and tools to reduce cloud infrastructure
+spending.
+Digital Agencies
+Scalable hosting and tools tailored for creative digital
+teams.
+eCommerce
+Reliable infrastructure optimized for online stores and
+growth.
+Hosting Providers
+Robust services for resellers and hosting businesses.
+Static Web Hosting
+Serve and manage your content in just a few clicks.
+Software and Platforms
+Cloud solutions for SaaS, PaaS, and custom-built
+applications.
+Global Backbone Network
+In-house built private, high-performance connectivity between
+UpCloud data centers
+Get in contact
+If you’re interested in what we have to offer,
+contact sales
+or fill out a
+contact form
+.
+Our support live chat is available for our customers 24/7. You
+can also
+email our support team
+.
+Send us an email
+to give feedback or to say hello.
+Resources
+Resources
+Blog
+Insights, updates, and news from our team and industry.
+Case Studies
+Real-world examples of how customers use our services.
+Documentation
+Comprehensive guides and references for using our
+services.
+Cloudscapes
+Listen to the insights from industry leaders in our
+podcast.
+Events
+See upcoming events, webinars, and community meetups.
+Tooling
+Helpful tools to manage, monitor, and optimize your cloud
+infrastructure.
+Tutorials
+Step-by-step walkthroughs to build and deploy with ease.
+Pricing Calculator
+Estimate service costs with a flexible, transparent
+calculator.
+API
+Powerful, RESTful API to automate and integrate
+infrastructure.
+System Status
+Real-time updates on service uptime, incidents, and
+maintenance.
+FAQ
+Answers to common questions about features, billing, and
+more.
+Get in contact
+If you’re interested in what we have to offer,
+contact sales
+or fill out a
+contact form
+.
+Our support live chat is available for our customers 24/7. You
+can also
+email our support team
+.
+Send us an email
+to give feedback or to say hello.
+Partners
+Partners
+Partner Program
+Learn about the program benefits and partnership opportunities
+we offer.
+Become a Partner
+Start your journey with us and unlock exclusive partner
+benefits.
+Find a Partner
+Find the help you need with our trusted Partners to grow your
+business.
+Affiliate Program
+Earn rewards by recommending cloud infrastructure developers
+trust.
+Startup Program
+Free cloud credits and support for startups to build and
+scale.
+White Label Cloud Services
+White Label Cloud Services is a plug-and-play cloud control
+panel without technical hurdles.
+Web Hosting Survey Report 2025
+Ready to lead with insight? Download the report today!
+Start a new journey
+Why Partner with UpCloud?
+I’ve been passionate about the hosting industry since 2001.
+Before founding UpCloud, my first company grew to become one of
+Finland’s largest shared web hosting providers, serving over
+30,000 customers. Along the way, I faced the same challenges
+many of you know well—24/7 on-call responsibilities, solving
+technical issues, and managing customer inquiries.
+At UpCloud, we’ve designed a platform that solves these
+challenges, offering reliability, scalability, and unparalleled
+support. We understand the pressures you face because we’ve been
+there too. Partner with us, and let’s help you focus on growing
+your business while we handle the rest.
+Sincerely,
+Joel Pihlajamaa
+Founder & CEO
+Get in contact
+If you’re interested in what we have to offer,
+contact sales
+or fill out a
+contact form
+.
+Our support live chat is available for our customers 24/7. You
+can also
+email our support team
+.
+Send us an email
+to give feedback or to say hello.
+Company
+Company
+About Us
+Learn who we are, what we do, and why it matters.
+Careers
+Join our team and help build the future of cloud.
+Contact Us
+Reach out to our team for inquiries, feedback, or help.
+Compliance and Security
+Details on certifications, data handling and security
+practises.
+Customer Support
+Overview of what’s included in each support level.
+Data Centers
+Explore our secure, sustainable, and strategically located
+facilities.
+Media Center
+Logos, press releases, and resources for media
+professionals.
+Get in contact
+If you’re interested in what we have to offer,
+contact sales
+or fill out a
+contact form
+.
+Our support live chat is available for our customers 24/7. You
+can also
+email our support team
+.
+Send us an email
+to give feedback or to say hello.
+Search
+CTRL K
+Login
+Try for free
+Docs menu
+Getting started
+Accounts
+Requirements
+Balance
+Security
+Audit logs
+Subaccounts
+Removal
+Workspaces
+Get started
+Roles and access
+Manage workspaces
+Workspace members
+Organization
+Single sign-on
+API tokens
+Billing
+Bonus credits
+Taxes
+Payment methods
+Free trial
+UpCloud Essentials
+Support
+Locations
+Units
+Shared responsibility
+Encryption
+Glossary
+FAQ
+Products
+Cloud Servers
+System architecture
+Configurations
+Available plans
+Resizing
+Attaching storage
+Live migration
+Anti-affinity
+Metadata service
+Firewall
+Windows licensing
+Troubleshooting
+Availability
+FAQ
+GPU Servers
+Managing
+Configurations
+Spot instances
+Software
+Storage
+Availability
+FAQ
+File Storage
+Concepts
+Access control
+Encryption
+Availability
+Block Storage
+Storage system
+Storage tiers
+Backups
+Public templates
+Custom images
+Storage import
+Encryption at rest
+Billing
+Availability
+FAQ
+Networking
+Public network
+Network Transfer
+SDN Private Networks
+Network Peering
+Utility network
+Firewall
+Floating IP
+DNS
+Billing
+FAQ
+NAT Gateway
+Security
+Routing
+High availability
+Scaling
+Examples
+Configurations
+Availability
+VPN Gateway
+Security
+Static routing
+High availability
+Compatibility
+Logging
+Limitations
+Examples
+Configurations
+Availability
+Private Cloud
+Dedicated resources
+Hybrid cloud
+Capacity management
+Tooling
+Relocate Server
+Windows Servers
+Availability
+Kubernetes
+Control Plane
+Cluster Authentication
+Encrypted Clusters
+Data Plane
+Private Cloud
+UKS Shared Responsibility
+Autoscaling
+Container Storage Interface
+GPU Nodes
+Supported K8s versions
+Billing
+Availability
+FAQ
+Container Registry
+Availability
+Plans
+Billing
+Access control
+Networking
+Repositories and tags
+Webhooks
+Limitations
+FAQ
+Load Balancer
+Configurations
+Balancing Algorithms
+Hostnames and IP addresses
+SSL Certificates
+Maintenance
+Availability
+Object Storage
+S3 compatibility
+Connecting
+Users and access control
+Custom domains and static websites
+Encryption
+Object locking
+Monitoring
+Billing
+Availability
+CDN
+Availability
+Configurations
+Billing
+Origins and caching
+Hostnames and SSL
+Edge rules
+Security
+MySQL
+Configurations
+High availability
+Scaling
+Connecting
+Encryption
+Customisable properties
+Maximum connections
+Data metering
+Monitoring
+IP access control
+Users and permissions
+Maintenance
+Backups
+Availability
+FAQ
+PostgreSQL
+Configurations
+High availability
+Scaling
+Connecting
+Encryption
+Customisable properties
+Supported extensions
+Maximum connections
+Connection pooling
+Data metering
+Monitoring
+IP access control
+Users and permissions
+Maintenance
+Backups
+Availability
+FAQ
+Valkey
+Configurations
+High availability
+Scaling
+Connecting
+Encryption
+Customisable properties
+Data metering
+Monitoring
+IP access control
+Users and access control
+Maintenance
+Backups
+Availability
+FAQ
+OpenSearch
+Configurations
+High availability
+Scaling
+Connecting
+Encryption
+Customisable properties
+Data metering
+Monitoring
+IP access control
+Users and permissions
+Maintenance
+Backups
+Availability
+FAQ
+Guides
+Cloud Servers
+GPU Servers
+Block Storage
+Databases
+Container Registry
+File Storage
+Kubernetes
+Load Balancer
+Object Storage
+CDN
+Networking
+Tooling
+Reference architectures
+Tooling
+Stacks
+API
+CLI
+SDK
+FAQ
+Crossplane with UpCloud
+Packer with UpCloud
+Terraform with UpCloud
+WHMCS with UpCloud
+Ansible with UpCloud
+API reference
+Changelog
+Roadmap
+Products
+Cloud Servers
+Cloud Servers
+Cloud Servers offer on-demand availability of computer system resources, including data storage and computational capacity without the need to directly manage the server hardware. UpCloud users are able to deploy Cloud Servers by selecting from the predefined configuration options; Starter, Premium or Cloud Native plans.
+Latest changelog entries
+UpCloud opens a new location in Piteå, Sweden
+Starter & Premium servers available
+UpCloud opens a new location in Stavanger, Norway
+New Datacenter Location: Copenhagen is now live
+Zero-downtime storage management
+New hardware expands to Frankfurt & Warsaw
+Guides
+How to deploy a new Cloud Server
+Read more
+How to manage Cloud Servers
+Read more
+How to connect to your Cloud Server
+Read more
+How to clone your Cloud Server
+Read more
+How to reset the root password on a Linux Cloud Server
+Read more
+How to add and remove storage devices
+Read more
+All Cloud Server guides
+Can't find what you're looking for?
+For more help you can contact our awesome 24/7 support team
+Contact Support
+Leave feedback
+Products
+Cloud Servers
+Content Delivery Network
+GPU Servers
+Private Cloud
+Private Cloud GPUs
+Managed Databases
+Managed Kubernetes
+Block Storage
+File Storage
+Object Storage
+Simple Backup
+Container Registry
+Software Defined Networking
+Load Balancer
+NAT Gateway
+Network Peering
+VPN Gateway
+Zero-cost Egress
+Solutions
+UpCloud Essentials
+EU Sovereign Cloud
+Defense and Security
+Dedicated GPU Clusters
+Public Sector
+Static Web Hosting
+AI/ML GPU Servers
+Audio / Video GPU Servers
+Starter Plans
+Cost Optimization
+Digital Agencies
+eCommerce
+Hosting Providers
+Software and Platforms
+Global Backbone Network
+Resources
+Blog
+Case Studies
+Cloudscapes
+Documentation
+Events
+Pricing
+Pricing Calculator
+Tools
+Tutorials
+API
+System Status
+FAQ
+Company
+About Us
+Careers
+Contact Us
+Customer Support
+Compliance and Security
+Data Centers
+ESG
+Media Center
+Partner Program
+Find a Partner
+Affiliate Program
+Reviews
+Startup Program
+White Label Cloud Services
+Comparisons
+AWS
+Azure
+DigitalOcean
+Akamai Linode
+VMware
+Scaleway
+Hetzner
+UpCloud Ltd 2026. All rights reserved.
+Terms of Service
+Privacy Notice
+Cookie Policy
+GitHub
+LinkedIn
+Youtube
+X
+Instagram
+Facebook
+Spotify
+Apple podcasts
+Search documentation
+to select
+to navigate
+ESC
+to close

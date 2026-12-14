@@ -1,0 +1,27 @@
+URL: https://simms.co.uk/PDFS/Products/SSD/micron-7500-nvme-ssd-product-brief.pdf
+Scaricata: 2026-12-14 07:29 UTC
+HTTP: 200 application/pdf 
+---
+                                       3
+
+
+
+
+Micron 7500 NVMe SSD (U.3/U.2), 15mm
+Whether you are designing and building systems for AI, databases, content delivery / streaming delivery, real-time
+analytics, social media applications, cloud computing, virtualization, and more – the Micron 7500 SSD delivers superior
+performance.
+                                            7500 PRO: U.3/U.2                                   7500 MAX: U.3/U.2
+                                    Read-Intensive, 1 Drive Write per Day                 Mixed-Use, 3 Drive Writes per Day
+
+
+
+
+ Micron 7500 SSD: Common Features
+
+
+
+
+Micron 7500 SSD part number information is provided below for configuration-dependent values (shown in bold). Other part number
+values in the example part number are fixed. See the parts catalog at micron.com/7500 for more information.
+

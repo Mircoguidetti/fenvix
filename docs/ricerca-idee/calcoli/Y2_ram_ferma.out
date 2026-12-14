@@ -1,0 +1,11 @@
+GOOGLE 2011 (contenitori Borg, non VM). Finestra: 2.83 ore; task con uso: 197032; con request: 197029
+  per task, non usata (canonical)        : n = 197029  media  64.0%  mediana  71.3%  p10  18.3%  p25  44.2%  p75  92.2%  p90  96.5%
+  per task, non usata (senza cache non mappata): n = 197029  media  69.0%  mediana  74.0%  p10  29.2%  p25  49.6%  p75  94.2%  p90 100.0%
+  parco (pesato con request x tempo): non usata  49.3%  (senza cache non mappata  55.0%)
+  per server, memoria libera (uso/capacita'): n = 12481  media  52.7%  mediana  51.3%  p10  30.4%  p25  39.2%  p75  65.5%  p90  77.2%
+  parco server: memoria non usata  53.8% della capacita'
+
+ALIBABA 2018 (contenitori di servizi online, non VM). Contenitori nella parte scaricata: 67436
+  per contenitore, non usata: n = 67436  media  19.7%  mediana   8.1%  p10   0.9%  p25   1.9%  p75  31.0%  p90  57.9%
+  parco (pesato con mem_size): non usata  22.9%
+  per server (contenitori + batch), memoria libera: n = 4023  media  11.9%  mediana   9.3%  p10   8.2%  p25   8.6%  p75  10.4%  p90  12.5%

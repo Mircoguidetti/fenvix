@@ -1,0 +1,140 @@
+URL: https://iconnect007.com/article/150723/server-dram-contract-prices-to-rise-1318-qoq-in-3q26-amid-longterm-price-caps/150720/design
+Scaricata: 2026-12-14 07:28 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Server DRAM Contract Prices to Rise 13-18% QoQ in 3Q26 Amid Long-Term Price Caps :: I-Connect007
+Toggle navigation
+PCB007
+SMT007
+Design007
+EIN007
+FLEX007
+MilAero007
+AEP007
+PREVIOUS PAGE
+Premium Content
+Profile
+Subscriptions
+Alerts Settings
+Login
+my I-Connect007
+News
+News Highlights
+Pan-European Electronics Design Conference 2027 Focuses on AI and System Performance
+Cadstrom Releases Underline in Public Beta to Catch Schematic Errors in Real Time
+Fidus Systems Acquires Freedom CAD
+More News
+Books
+Featured Books
+Download
+Download
+Download
+I-Connect007 Magazine
+Latest Issues
+Current Issue
+November 2026
+But Will It Fly?
+Will your next design fly? Explore advanced PCB technologies, fabrication processes, and materials decisions. Plus, four industry veterans share their biggest career “turkeys” and the lessons they learned.
+Flip Book
+PDF Download
+October 2026
+Inside Atotech and Challenges Ahead
+Go inside MKS Inc., explore Thailand’s growing PCB industry, and find practical guidance on design and manufacturing challenges, from signal integrity and ceramic substrates to putting AI into factory operations.
+Flip Book
+PDF Download
+September 2026
+The Human Side of Automation
+The September issue examines why human experience remains essential as PCB manufacturers adopt AI and automation, then looks at how Europe’s design communities use regional perspectives on today’s global industry challenges.
+Flip Book
+PDF Download
+Articles
+Article Highlights
+I-Connect007 Editor’s Choice: Five Must-Reads for the Week
+What Standard Power Supply Design Reviews Miss Before PCB Layout Sign-off
+I-Connect007 Releases New Meet the Author Podcast Featuring Industry Veteran Anaya Vardya
+More Articles
+Columns
+Latest Columns
+Target Condition: My PCI Edge Card Connector Design ‘Turkey’
+Beyond Design: The Next Evolution of Power Delivery for AI Data Center PCBs
+Built for What's Next: The Hidden Cost of ‘Good Enough’ PCBs
+See all of our columnists
+Links
+Media kit
+Media Kit -
+Choose Your Primary Marketing Focus:
+||| MENU
+Server DRAM Contract Prices to Rise 13-18% QoQ in 3Q26 Amid Long-Term Price Caps
+July 9, 2026
+|
+TrendForce
+Estimated reading time: 2 minutes
+TrendForce’s latest memory pricing survey indicates that multiple memory suppliers have already factored in expected price hikes into their prices for the second quarter of 2026. Additionally, several U.S.-based CSPs have entered into multi-year long-term agreements (LTAs), which restrict suppliers from raising prices for these clients.
+Consequently, TrendForce predicts that server DRAM contract prices will rise by 13–18% quarter-over-quarter in 3Q26. However, as the market remains undersupplied, memory suppliers may continue revising quotations upward throughout the remainder of this quarter.
+TrendForce notes server CPU shortages have slowed system assembly, leading to a gradual buildup of DRAM inventories at U.S. CSPs during the second quarter. CPU supply is expected to improve progressively from the second half of 2026 through 2027, allowing server production to ramp up. Meanwhile, a server DRAM shortage is already anticipated for 2027. Against this backdrop, CSPs continue to increase procurement to prepare for future demand.
+During the latter part of the second quarter, major memory suppliers began providing customers with preliminary supply guidance for 2027. TrendForce’s initial estimates predict that total RDIMM bit supply will grow by only 15–20% YoY, significantly lagging the projected growth in server CPU shipments.
+As a result, even buyers that have already secured sufficient supply for the second half of 2026 still have a strong incentive to build inventory in anticipation of the tight supply conditions expected in 2027.
+Given that some CSPs have already entered into long-term supply agreements, TrendForce expects that beginning in the third quarter of 2026, the primary source of server DRAM price increases will shift toward customers without LTAs, as well as incremental supply sold outside LTAs to existing LTA customers.
+Overall, server DRAM contract prices are expected to continue rising quarterly from the second half of 2026 through the second half of 2027, although the pace of price increases is likely to moderate.
+The changing mix of server memory module capacities also reflects customers’ efforts to control procurement costs while aligning purchases with CPU availability. Since the first half of 2026, CSPs and OEMs have gradually adjusted their RDIMM configurations, with some systems shifting from 96 GB and 128 GB modules to 32 GB and 64 GB modules.
+TrendForce expects this transition to become increasingly evident in suppliers’ shipment mix starting in the third quarter. This will result in quarter-over-quarter growth in shipments of lower-capacity modules while slowing the previous decline in their share of total bit shipments.
+Share on:
+Testimonial
+"The I-Connect007 team is outstanding—kind, responsive, and a true marketing partner. Their design team created fresh, eye-catching ads, and their editorial support polished our content to let our brand shine. Thank you all!
+"
+Sweeney Ng
+- CEE PCB
+Suggested Items
+US Chip Export Controls and Election Uncertainty Weigh on AI Supply Chain Growth
+12/04/2026                                            | TrendForce
+According to the latest AI server industry research by global market intelligence firm TrendForce, the AI supply chain’s procurement pace is being affected by tightened US export controls on high-end chips, midterm election results that could impact future data center construction, and shifting investment momentum among CSPs.
+DRAM Contract Prices Face 2028 Decline Risks Amid Supply Chain Caution
+11/30/2026                                            | TrendForce
+TrendForce’s latest memory industry findings indicate that supply chain participants have been reassessing their production and sales plans for 2027 and 2028 since early 4Q26, resulting in a slight slowdown in overall DRAM procurement momentum.
+LITEON Reports 32% Year-on-Year October Sales Growth
+11/19/2026                                            | LITEON Technology
+LITEON Technology reported its October consolidated revenue of NT$20.1 billion, up 6% M-o-M and 32% Y-o-Y.
+Compal to Spin Off Infrastructure Solutions Business Group to Fusionite
+11/18/2026                                            | Compal Electronics Inc.
+Compal Electronics announced that its Board of Directors has approved a plan to spin off and transfer the research and development (R&D) and sales operations of its server-related Infrastructure Solutions Business Group (ISBG) to Fusionite Corporation (Fusionite), a wholly owned subsidiary of Compal.
+Scale-out: From Individual Servers To Interconnected Compute Systems
+11/12/2026                                            | Chetan Arvind Patil, Marvell Technology
+The semiconductor industry is moving beyond traditional chip-level scaling toward interconnected computing architectures. Growing demand for AI, high-performance computing (HPC), and data-intensive applications requires greater computing capacity, memory bandwidth, and communication efficiency. As we know, advanced packaging plays an important role in supporting the semiconductor technologies that enable these systems. While scale-up increases the capability of tightly coupled computing systems, scale-out enables those resources to work together at a larger infrastructure level.
+Subscribe
+|
+Magazines
+|
+RealTime with
+|
+JobConnect007
+|
+Education
+|
+Media Kit
+FREE NEWSLETTERS & MAGAZINES
+The Daily News
+SMT007 Week
+Design007 Week
+MilAero007 Week
+Advanced Electronics Packaging Digest
+I-Connect007 Magazine
+SMT007 Magazine
+PCB007 Magazine
+Design007 Magazine
+About Us
+|
+Your Privacy
+|
+AI Guidance
+|
+Site Map
+|
+RSS
+|
+Contact Us
+Copyright ©   I-Connect007 | IPC Publishing Group Inc. All rights reserved.
+Log in
+X
+Stay signed in for two weeks
+Lost your password?
+Not a member? Register

@@ -1,0 +1,174 @@
+URL: https://www.openstack.org/marketplace/public-clouds/Infomaniak/infomaniak-public-cloud
+Scaricata: 2026-12-14 07:30 UTC
+HTTP: 200 text/html 
+---
+Infomaniak Public Cloud — Public Clouds | OpenStack Marketplace
+Skip to content
+An OpenInfra Foundation Project
+Learn more about the latest OpenStack release, 2026.2 Hibiscus!
+Learn More
+Search
+Toggle navigation
+Software
+Overview
+OpenStack Components
+SDKs
+Deployment Tools
+OpenStack Map
+Sample Configs
+Security
+Use Cases
+VMware Migration to OpenStack
+OpenStack for AI
+Users in Production
+Ironic Bare Metal
+Edge Computing
+Telecom & NFV
+Science and HPC
+Containers
+Enterprise
+User Survey
+Events
+OpenInfra Summit
+Project Teams Gathering
+OpenDev
+Community Events
+OpenStack & OpenInfra Days
+Summit Videos
+Community
+Welcome! Start Here
+OpenStack Technical Committee
+OpenStack Wiki
+Get Certified (COA)
+Jobs
+Marketing Resources
+Community News
+Superuser Magazine
+OpenInfra Foundation Members
+OpenInfra Foundation
+Marketplace
+Training
+Distros & Appliances
+Public Clouds
+Hosted Private Clouds
+Remotely Managed Private Clouds
+Consulting & Integrators
+Blog
+Docs
+Search
+Join
+Join the community
+Join the Foundation
+Log in · pending
+Checking account…
+Log in
+My account
+Your account could not be loaded. Please retry or sign in again.
+My profile
+Retry
+Sign in again
+Log out
+The OpenStack Marketplace
+Training
+Distros & Appliances
+Public Clouds
+Hosted Private Clouds
+Remotely Managed Private Clouds
+Infra Solutions & Consulting
+Private Cloud as a Service
+About Infomaniak
+Infomaniak is a key cloud player in Europe and the foremost developer of web hosting technologies in Switzerland. The company employs 185 people in Switzerland, only uses renewable electricity and offsets all of its CO2 emissions by 200%. As an ICANN-accredited registrar, Infomaniak’s solutions are trusted by millions of users. With its expertise and technological autonomy, it seeks to be an independent European alternative to the web giants.
+OpenStack commitment
+Infomaniak supports recognised events (DebConf, WordCamp, JoomlaDay, Drupalcamp, etc.) and contributes directly to the development and testing of OpenSource solutions like OpenStack.
+← All Public Clouds
+Infomaniak Public Cloud
+Visit provider website ↗
+Infomaniak Public Cloud is a High Performance OpenStack IaaS solution in Switzerland, at the right price.
+OpenStack Powered
+This product is OpenStack Powered. It contains OpenStack software and has been approved by the OpenInfra Foundation.
+Learn more about becoming an OpenStack Powered product here
+.
+OpenStack services
+Alarming Service
+Billing and chargebacks
+Block Storage
+Command-line interface for all OpenStack services
+Compute Service
+Dashboard
+Identity service
+Image service
+Key management
+Load balancer
+Metering & Data Collection Service
+Networking
+Object store
+Official Python SDK for OpenStack APIs
+Orchestration
+Placement service
+Puppet modules to deploy OpenStack
+Python Software Development Kit
+The OpenStack Integration Test Suite
+Supported regions
+South America
+Central America
+North America
+Europe
+Middle East
+Asia Pacific
+Pricing options
+Hourly
+Supported hypervisors
+KVM
+Supported guest operating systems
+Windows
+Linux
+Resources
+Website
+Press release
+Customer case studies
+Axium IT creating a new IaaS offering to migrate c
+Octree is accelerating the adoption of digital par
+Deeplink is migrating its AI platform from AWS to
+Provider locations and endpoints
+Geneva · CH · dc3-a ·
+API endpoint
+Subscribe to News About OpenStack
+Stay up to date on OpenStack and the Open Infrastructure community.
+Subscribe
+→
+OpenStack
+Projects
+Security
+Software
+Blog
+News
+Community
+User Groups
+Events
+Jobs
+Members
+Contribute
+Documentation
+OpenStack Manuals
+Getting Started
+API Documentation
+Wiki
+Branding & Legal
+Legal Docs
+Logos & Guidelines
+Trademark Policy
+DCO
+Stay In Touch
+X
+facebook
+linkedin
+youtube
+wechat
+Close ×
+bsky
+Mastodon
+The OpenStack project is provided under the Apache 2.0 license. The project is supported by the
+OpenInfra Foundation
+. openstack.org is powered by
+VEXXHOST
+.

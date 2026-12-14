@@ -1,0 +1,273 @@
+URL: https://www.pcgameshardware.de/RAM-Hardware-154108/Specials/DDR5-prices-December-2026-RAM-barometer-1562045/
+Scaricata: 2026-12-14 07:28 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+DDR5 prices in December 2026: How much 16 to 64 GiB costs
+Zum Inhalt springen
+PC Games Hardware
+Login
+Registrieren
+Artikel
+Tests
+Kaufberatung
+News
+PCGH English
+Bestenliste
+Alle PLUS-Artikel
+Abo & PLUS
+PCGH Pur/Plus
+Aktuelles Heft
+Abo/Einzelhefte
+Spiele-Codes einlösen
+Bei Amazon shoppen
+PCGames.de
+Angebote [Anzeige]
+PCGH-PCs
+Schnäppchen-Deals
+Merch-Shop
+Datenbank
+PCGH-Datenbank
+GPU-Datenbank
+GPU-Rangliste Raster
+GPU-Rangliste Raytracing
+CPU-Datenbank
+CPU-Rangliste
+Golem-Angebote
+Jobs für Gamer
+Karrierecoaching
+GameDev & IT-Kurse
+Auto Dark/Light Mode
+Add to favorites on Google
+Forum
+Kaufberatung
+Preisvergleich
+PLUS
+Ticker
+Merch-Shop
+PCGH-PC
+Bestenliste
+Tests
+Videos
+Neue Foren-Posts
+Newsletter
+Spiele-Tests
+Grafikkarten-Tests
+CPU-Tests
+DE
+Deutsch
+EN
+Memory crisis with no end:
+DDR5 kit prices hit an all-time high in December 2026
+Special
+Dec 7, 2026 08:30 PM
+Sven Bauduin
+Add to favorites on Google
+Image Source:
+Corsair
+To keep track of price trends for the most popular DDR5 memory kits for gamers during the memory crisis, the PCGH editorial team regularly reviews the current market situation in its RAM barometer.
+On this page
+1
+The most popular DDR5 memory kits for gamers
+1.1
+16 GiB DDR5 memory kits for gamers
+1.2
+32 GiB DDR5 memory kits for gamers
+1.3
+48 GiB DDR5 memory kits for gamers
+1.4
+64 GiB DDR5 memory kits for gamers
+2
+Current lowest prices (as of December 7, 2026)
+2.1
+What’s next for RAM prices?
+A quick look at our
+PCGH price comparison powered by Geizhals
+shows that the memory chips (“ICs”) from Samsung, Micron and SK Hynix needed to manufacture DDR5 memory kits are becoming increasingly expensive.
+To keep track of price trends for the most popular DDR5 memory modules and kits for gamers during this historic
+memory crisis
+, which continues to be driven by extraordinarily high demand from the AI sector, the PCGH editorial team regularly reviews the current market situation in its RAM barometer.
+We focus in particular on DDR5 memory kits with capacities of 16, 32, 48 and 64 GiB. These are by far the most relevant capacities for gamers today and are used in PCs and workstations.
+If you want to build a gaming PC before Christmas based on AMD’s Ryzen CPUs for socket AM5 (“LGA-1718”) or Intel’s Core Ultra 200S (“Arrow Lake”) for the current LGA-1851 socket, or upgrade from 16 to 32, 48 or 64 GiB, you will find the latest information on 16, 32, 48 and 64 GiB kits here.
+None of the capacity tiers tracked has become cheaper since December 2025. The larger 48 and 64 GiB kits have seen the steepest increases, while for 32 GiB kits, brand now matters more than latency when it comes to pricing.
+The most popular DDR5 memory kits for gamers
+Below, our RAM barometer lists all price trends for the most popular DDR5 memory kits for gamers with capacities of 16, 24, 32, 48 and 64 GiB. DDR5 memory kits such as the
+Crucial Pro
+with 32 GiB of DDR5-6000 and a slow CAS latency of a comparatively high 48 clock cycles (“CL48”) are not included. Instead, the focus is on pairs of memory modules offering at least 6,000 MT/s and a comparatively low latency of 30 to 38 clock cycles (“CL30 to CL38”).
+16 GiB DDR5 memory kits for gamers
+Here, gamers will find the most popular 16 GiB DDR5 memory kits, which have become somewhat more attractive again given current price trends, particularly for bargain hunters and less demanding users. However, with prices
+starting at 279.90 euros
+, there are no real bargains here anymore.
+Kingston Fury Beast with 16 GiB DDR5-6000 CL36
+Trend
+Median
+Most of the most popular 16 GiB DDR5-6000 memory kits, such as the
+Corsair Vengeance RGB
+and the
+G.Skill Flare X5
+, now retail for well over 300 euros.
+32 GiB DDR5 memory kits for gamers
+Here, gamers will find the most popular 32 GiB DDR5 memory kits, which remain the standard recommendation for a modern gaming PC. However, their prices have more than doubled in a year and are now up to six times their all-time lows before the memory crisis.
+Corsair Vengeance RGB with 32 GiB DDR5-6000 CL36
+Trend
+Median
+Anyone considering buying 32 GiB of DDR5-6000 should budget
+at least 499.90 euros
+for a popular memory kit, with Corsair, G.Skill & Co. now generally asking well over 500 euros for such a pair of modules. Below is a selection of the most popular 32 GiB DDR5-6000 memory kits:
+Patriot Viper Venom with 32 GiB DDR5-6000 CL36
+from 470 euros
+Patriot Viper Venom with 32 GiB DDR5-6000 CL30
+from 485 euros
+G.Skill Trident Z5 Neo with 32 GiB DDR5-6000 CL30
+from 680 euros
+V-Color Manta XSky RGB with 32 GiB DDR5-6000 CL30
+from 500 euros
+Corsair Vengeance RGB with 32 GiB DDR5-6000 CL30
+from 610 euros
+Kingston Fury Beast with 32 GiB DDR5-6000 CL30
+from 675 euros
+The most popular 32 GiB DDR5-6000 memory kits from Corsair, G.Skill, Kingston and Patriot currently range in price from 470 to 680 euros.
+48 GiB DDR5 memory kits for gamers
+Here, gamers will find the most popular 48 GiB DDR5 memory kits, which before the memory crisis were considered a perfectly plausible luxury upgrade over the standard recommendation of 32 GiB. Prices are now so high that very few 48 GiB DDR5 memory kits are still in demand or on offer. The prices of 48 GiB memory kits are also particularly unattractive
+Patriot Viper Venom with 48 GiB DDR5-6000 CL30
+Trend
+Median
+The few available 48 GiB DDR5 memory kits with a speed of 6,000 MT/s retail for between 860 and 1,380 euros.
+64 GiB DDR5 memory kits for gamers
+Here, gamers will find the most popular 64 GiB DDR5 memory kits, which before the memory crisis were often considered an entirely logical option for high-end systems and serious gaming enthusiasts. Prices are now so high that gamers are likely to opt for such a large DDR5 memory configuration only in exceptional cases.
+G.Skill Aegis 5 with 64 GiB DDR5-6000 CL36
+Trend
+Median
+Anyone building a new gaming PC should currently plan for no more than 32 GiB of DDR5 memory. Those who already have 32 GiB or more are best advised to wait out the memory crisis.
+Current lowest prices (as of December 7, 2026)
+Capacity
+Memory kit
+Part number
+Configuration
+Specification
+Lowest price
+16 GiB
+G.Skill Flare X5
+F5-6000J3038F8GH2-FX5
+2 × 8 GiB
+DDR5-6000 CL30
+305.46 euros
+24 GiB
+no dual-channel kit from the four manufacturers listed
+n/a
+2 × 12 GiB
+n/a
+n/a
+32 GiB
+Patriot Viper Venom
+PVV532G600C36K
+2 × 16 GiB
+DDR5-6000 CL36
+494.46 euros
+32 GiB
+Patriot Viper Venom RGB
+PVVR532G600C30K
+2 × 16 GiB
+DDR5-6000 CL30
+519.03 euros
+32 GiB
+G.Skill Flare X5
+F5-6000J3038F16GH2-FX5
+2 × 16 GiB
+DDR5-6000 CL30
+578.51 euros
+32 GiB
+Corsair Vengeance RGB
+CMH32GX5M2B6400C32
+2 × 16 GiB
+DDR5-6400 CL32
+599.00 euros
+32 GiB
+Corsair Vengeance
+CMK32GX5M2B6000Z30
+2 × 16 GiB
+DDR5-6000 CL30
+656.75 euros
+32 GiB
+G.Skill Flare X5
+F5-6000J3038F16GX2-FX5
+2 × 16 GiB
+DDR5-6000 CL30
+660.00 euros
+32 GiB
+ADATA XPG Lancer Blade
+AX5U6000C3016G-DTLABBK
+2 × 16 GiB
+DDR5-6000 CL30
+674.98 euros
+32 GiB
+Corsair Vengeance RGB
+CMH32GX5M2B6000Z30K
+2 × 16 GiB
+DDR5-6000 CL30
+689.00 euros
+48 GiB
+cheapest kit (any manufacturer, 3DCenter)
+n/a
+2 × 24 GiB
+DDR5-6000
+737 euros
+64 GiB
+cheapest kit (any manufacturer, 3DCenter)
+n/a
+2 × 32 GiB
+DDR5-6000
+1,080 euros
+64 GiB
+G.Skill Flare X5
+F5-6000J3040G32GX2-FX5
+2 × 32 GiB
+DDR5-6000 CL30
+1,157.39 euros
+64 GiB
+Corsair Vengeance RGB
+CMH64GX5M2B6000Z30
+2 × 32 GiB
+DDR5-6000 CL30
+1,247.62 euros
+64 GiB
+Patriot Viper Venom RGB
+PVVR564G600C30K
+2 × 32 GiB
+DDR5-6000 CL30
+1,838.78 euros
+What’s next for RAM prices?
+According to the latest research by market research firms such as Bernstein and TrendForce, as well as numerous industry sources, the memory crisis is not expected to peak until late 2027, meaning substantial price cuts are not expected before 2028.
+Key points at a glance
+For a new gaming PC, 16 GiB of DDR5-6000 costs at least 280 euros, while the recommended 32 GiB starts at 470 euros.
+For 32 GiB kits, comparing brands is worthwhile: even at the same speed and latency (DDR5-6000 CL30), the listed kits differ in price by up to 195 euros.
+Anyone looking to upgrade to 48 GiB of DDR5-6000 will pay at least 860 euros for a kit and, according to market forecasts, should not expect substantial price cuts until 2028 at the earliest.
+Advertisement
+-4%
+AMD Ryzen 7 9800X3D with 3D V-Cache
+statt 384,90 €
+369,99 €
+VIEW OFFER
+This article was translated into English using AI.
+Share article
+Upgrading your gaming PC: What DDR5 costs now and when prices will fall
+To keep track of price trends for the most popular DDR5 memory kits for gamers during the memory crisis, the PCGH editorial team regularly reviews the current market situation in its RAM barometer.
+Send via email
+More articles
+Tackling VRAM hunger: Intel opens up AI texture compression for Geforce, Radeon and Arc
+Bioshock Remake: Developer Explains What Was Still Technically Impossible in 2007
+Final Fantasy 7 Revelation: Windows 11 and 250 GiB required, RTX 2060 is enough
+Top
+Print / Abo
+Die Redaktion
+Datenschutz
+Artikel-Archiv
+Datenschutz-Optionen
+Mediadaten
+Impressum
+Utiq verwalten
+Abo kündigen
+Vertrag widerrufen
+AGB
+Inhalt melden
+Newsletter
+✕

@@ -1,0 +1,346 @@
+URL: https://proxmox.com/en/about/about-us/stories/story/edgeuno-achieving-scalability-and-reliability-across-25-locations
+Scaricata: 2026-12-14 07:29 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+EdgeUno achieving scalability and reliability across 25 locations
+Search
+Select your language
+English
+German
+Home
+Products
+Proxmox Virtual Environment
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Proxmox Backup Server
+Overview
+Features
+Get Started
+Requirements
+Pricing
+Proxmox Mail Gateway
+Overview
+Features
+Get Started
+Requirements
+Virtual Appliance
+Pricing
+Proxmox Datacenter Manager
+Overview
+Benefits
+Features
+Downloads
+Proxmox Virtual Environment
+ISO
+Documentation
+Agreements
+Proxmox Backup Server
+ISO
+Documentation
+Agreements
+Proxmox Mail Gateway
+ISO
+Documentation
+Agreements
+Proxmox Datacenter Manager
+ISO
+Documentation
+Services
+Support & Services
+Enterprise Support Services
+Online Support Services
+Customer Portal
+Community Forum
+Training
+Training
+Course Catalog
+Videos
+FAQ
+Partners
+Find a Partner
+Explore
+Reseller Partner
+Success Stories
+All Partners
+Not yet a Partner?
+Become a partner
+About
+About us
+Company
+Careers
+Events
+Success Stories
+Open Source
+Community
+Developers
+Bug and feature requests
+Source Code (Git)
+Company Details
+Press Releases
+Media Kit
+In the News
+Newsletter
+Contact us →
+Get Help
+Customer Portal
+Community Forum
+Support
+Contact Us
+Buy now
+Search
+Select your language
+English
+German
+Home
+Products
+Proxmox Virtual Environment
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Proxmox Backup Server
+Overview
+Features
+Get Started
+Requirements
+Pricing
+Proxmox Mail Gateway
+Overview
+Features
+Get Started
+Requirements
+Virtual Appliance
+Pricing
+Proxmox Datacenter Manager
+Overview
+Benefits
+Features
+Downloads
+Proxmox Virtual Environment
+ISO
+Documentation
+Agreements
+Proxmox Backup Server
+ISO
+Documentation
+Agreements
+Proxmox Mail Gateway
+ISO
+Documentation
+Agreements
+Proxmox Datacenter Manager
+ISO
+Documentation
+Services
+Support & Services
+Enterprise Support Services
+Online Support Services
+Customer Portal
+Community Forum
+Training
+Training
+Course Catalog
+Videos
+FAQ
+Partners
+Find a Partner
+Explore
+Reseller Partner
+Success Stories
+All Partners
+Not yet a Partner?
+Become a partner
+About
+About us
+Company
+Careers
+Events
+Success Stories
+Open Source
+Community
+Developers
+Bug and feature requests
+Source Code (Git)
+Company Details
+Press Releases
+Media Kit
+In the News
+Newsletter
+Contact us →
+Filter - Success Stories
+Type
+Education
+Enterprise
+Health
+NGO
+Government
+Product
+Proxmox Virtual Environment
+Proxmox Backup Server
+Proxmox Mail Gateway
+Regions
+Africa
+Ethiopia
+Asia
+China
+India
+Indonesia
+Philippines
+Singapore
+South Korea
+Taiwan
+Thailand
+United Arab Emirates
+Bangladesh
+Europe
+Austria
+Belgium
+Czech Republic
+Croatia
+Denmark
+France
+Germany
+Greece
+Italy
+Latvia
+Netherlands
+Norway
+Poland
+Portugal
+Switzerland
+Spain
+United Kingdom
+Slovakia
+North America
+Canada
+USA
+Mexico
+South America
+Argentina
+Bolivia
+Brazil
+Colombia
+Antarctica
+Filter - Success Stories
+Type
+Education
+Enterprise
+Health
+NGO
+Government
+Product
+Proxmox Virtual Environment
+Proxmox Backup Server
+Proxmox Mail Gateway
+Regions
+Africa
+Ethiopia
+Asia
+China
+India
+Indonesia
+Philippines
+Singapore
+South Korea
+Taiwan
+Thailand
+United Arab Emirates
+Bangladesh
+Europe
+Austria
+Belgium
+Czech Republic
+Croatia
+Denmark
+France
+Germany
+Greece
+Italy
+Latvia
+Netherlands
+Norway
+Poland
+Portugal
+Switzerland
+Spain
+United Kingdom
+Slovakia
+North America
+Canada
+USA
+Mexico
+South America
+Argentina
+Bolivia
+Brazil
+Colombia
+Antarctica
+South America
+Colombia
+Success Stories
+Enterprise
+Proxmox Virtual Environment
+April 12, 2024
+Download:
+English
+German
+EdgeUno achieving scalability and reliability across 25 locations
+EdgeUno provides connectivity, cloud, and edge services in Latin America and in some regions in EMEA. As EdgeUno expands, a robust and scalable virtualization solution is imperative. With Proxmox VE, EdgeUno could achieve scalability and reliability across 25 global locations.
+Since 2019, EdgeUno has embarked on a transformative journey with Proxmox VE, leveraging its powerful virtualization capabilities to scale its operations.
+“Today, our large-scale deployment spans 25 global locations, utilizing both Proxmox VE version 7 and 8,” tells Fernando Castro, Director of Cloud and Platforms at EdgeUno. “Our dedication to providing top-notch services is underlined by our commitment to staying updated with the latest software offerings.”
+“We were looking for a platform that could support our ambitious project, edgeuno.cloud, as well as our internal systems, without compromising performance or reliability.”
+The Proxmox solution
+“Proxmox VE proved to be the ideal solution, providing a perfect balance of flexibility, scalability, and ease of use," says Fernando.
+Its implementation enabled EdgeUno to:
+Efficiently manage and provision over 2000 VPS worldwide.
+Utilizing both internal Ceph storage solutions, provided by Proxmox VE, and external Ceph with other open-source technologies.
+Seamlessly integrate with our internal systems through the robust Proxmox API.
+Impact and Results
+"The deployment of Proxmox VE has been a game-changer here at EdgeUno. Our key outcomes are:
+Enhanced Scalability: Proxmox VE helped us grow, enabling us to efficiently and rapidly expand our infrastructure across multiple locations.
+Reliable Performance: Our infrastructure, powered by Proxmox VE, reliably supports edgeuno.cloud and our internal systems, ensuring high availability and performance.
+Custom Integration: The ability to develop internal integrations using the Proxmox API has significantly enhanced our operational efficiency.
+Global Reach: With Proxmox VE, we globally manage a vast network of VPS to consistently and reliably deliver services to our customers."
+Conclusion
+“Proxmox VE has been instrumental in EdgeUno’s growth and success. Its scalability, reliability, and flexibility have enabled us to exceed our infrastructure goals. We wholeheartedly trust Proxmox VE and highly recommend it for VPS services, public, and private cloud environments. Our experience is a testament to the capability of Proxmox VE to empower modern businesses.”
+Fernando Castro
+Director of Cloud and Platforms
+Contact
+Country:
+Colombia
+Website:
+https://edgeuno.com
+Products
+Proxmox Virtual Environment
+Proxmox Datacenter Manager
+Proxmox Backup Server
+Proxmox Mail Gateway
+Downloads
+Support
+Resources
+Community
+Developers
+Success Stories
+Press Room
+Videos
+Training
+Newsletter
+Email
+*
+I agree with the
+privacy policy
+*
+Subscribe
+About Proxmox
+Careers
+Contact Us
+Legal
+Sitemap
+Privacy Policy
+Copyright © 2004 - 2026 Proxmox Server Solutions GmbH. All rights reserved.

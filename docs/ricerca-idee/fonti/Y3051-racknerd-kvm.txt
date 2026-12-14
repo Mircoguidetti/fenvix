@@ -1,0 +1,198 @@
+URL: https://www.racknerd.com/kvm-vps
+Scaricata: 2026-12-14 07:29 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+KVM VPS Los Angeles - Asia Optimized Network - RackNerd - Introducing Infrastructure Stability
+CURRENT PROMOTIONS: Deals that everyone is opting for. WHILE AVAILABLE. GET YOURS.
+REVEAL DEALS >
+DISCOUNT
+Save 15% off for life on all dedicated servers using promo code:
+15OFFDEDI
+[email protected]
+MY ACCOUNT
+Home
+Hosting
+Shared Hosting
+Reseller Hosting
+VPS
+KVM VPS
+AI VPS
+AMD Ryzen VPS
+Windows VPS
+Dedicated Servers
+Hybrid Servers
+Bare Metal Servers
+AMD Ryzen Dedicated Servers
+10Gbps Unmetered Servers
+20Gbps Unmetered Servers
+40Gbps Unmetered Servers
+SEO Dedicated Servers
+Colocation
+Partners
+Affiliates
+Become a Reseller
+Datacenters
+Los Angeles Datacenter
+San Jose Datacenter
+Utah Datacenter
+Chicago Datacenter
+Dallas Datacenter
+New York Datacenter
+Atlanta Datacenter
+Ashburn Datacenter
+Toronto Datacenter
+--> View More Datacenters <--
+About Us
+About RackNerd
+ctrl Control Panel
+Blog
+Contact Us
+KVM VPS Deployed in Los Angeles
+(and more locations)
+With RAID-10 protected Pure SSD storage, you can't go wrong with RackNerd's KVM VPS solutions! KVM VPS in Los Angeles, San Jose, Seattle, Dallas, Atlanta, Chicago, New York, Ashburn, Amsterdam, France, Dublin, and Toronto Instantly Provisioned.
+KVM Virtual Private Server Plans
+All plans include instant setup and an intuitive control panel with KVM virtualization
+Plan
+CPU
+SSD Storage
+Bandwidth
+IPv4
+Pricing
+Order
+512
+MB RAM
+1 vCore
+30 GB
+RAID-10 SSD
+500 GB @ 1Gbps
+1 Free IP
+$26.99 /year
+ORDER NOW
+1
+GB RAM
+2 vCore
+50 GB
+RAID-10 SSD
+1 TB @ 1Gbps
+1 Free IP
+$17.99 /month
+ORDER NOW
+2
+GB RAM
+3 vCore
+75 GB
+RAID-10 SSD
+2 TB @ 1Gbps
+1 Free IP
+$20.59 /month
+ORDER NOW
+4
+GB RAM
+4 vCore
+130 GB
+RAID-10 SSD
+3 TB @ 1Gbps
+1 Free IP
+$24.59 /month
+ORDER NOW
+6
+GB RAM
+5 vCore
+170 GB
+RAID-10 SSD
+4 TB @ 1Gbps
+1 Free IP
+$27.59 /month
+ORDER NOW
+8
+GB RAM
+6 vCore
+220 GB
+RAID-10 SSD
+5 TB @ 1Gbps
+1 Free IP
+$36.59 /month
+ORDER NOW
+12
+GB RAM
+7 vCore
+300 GB
+RAID-10 SSD
+6 TB @ 1Gbps
+1 Free IP
+$55.99 /month
+ORDER NOW
+Intuitive Control Panel, with KVM Virtualization
+Start, Stop, Re-Install, Console, Reset Your Server at any time via our VPS control panel.
+1Gbps network speeds are included with every virtual private server with RackNerd. Don't settle for less!
+Powerful Intel Processors
+Our servers are powered by latest and cutting edge Intel Xeon processors.
+Rocket-Fast Speeds
+Our network is equipped to provide you with rocket fast speeds, optimized by Noction IRP!
+SSD Storage
+All of our VPS's are powered by PURE SSD's in RAID-10, delivering fast performance with redundancy!
+24x7 Support
+Need support by server experts? RackNerd is available 24x7 to help.
+Frequently Asked Questions
+Learn more about our services or
+contact us
+for other questions!
+Can I change my server's operating system later?
+Yes! Via our intuitive VPS control panel, you may re-install your VPS's operating system at any time, and switch distributions if desired.
+Can I upgrade my VPS plan later?
+Yes, you can upgrade your VPS to the next plan up at a later time. The transition is seamless and would only require a minute of downtime for a reboot, in order for the upgrade to take into effect.
+How long do I have to wait for my VPS service to be activated?
+RackNerd's KVM VPS packages are instantly activated after you complete your order. You will be able to begin using it right away.
+Can I get IPv6 addresses with my KVM VPS?
+Yes, RackNerd provides up to 100 free IPv6 addresses upon request in our Los Angeles and France locations (more locations will support IPv6 soon). Please open a support ticket after your order to request this.
+RackNerd was founded by industry experts
+with a passion for datacenter environments and server builds.
+Here at RackNerd, we're on a mission to introduce infrastructure stability on a global scale - one server at a time. Learn more about our story and why you should choose RackNerd for your infrastructure as a service (IaaS) needs!
+If you have any questions, our experts are here to help. Just contact us at
+[email protected]
+.
+READ MORE ABOUT US
+CONTACT US
+HOSTING SERVICES
+Shared Hosting
+Reseller Hosting
+KVM VPS
+AI VPS
+AMD Ryzen VPS
+Windows VPS
+Hybrid Dedicated Servers
+Dedicated Servers
+AMD Ryzen Dedicated Servers
+10Gbps Unmetered Servers
+20Gbps Unmetered Servers
+40Gbps Unmetered Servers
+SEO Dedicated Servers
+Colocation
+COMPANY
+Blog
+About Us
+ctrl Control Panel
+Datacenters
+Contact Us
+Affiliate Program
+Reseller Program
+LEGAL
+Terms of Service
+Affiliates Terms of Service
+Acceptable Use Policy
+Privacy Policy
+Service Level Agreement
+CLIENTS
+Client Login
+Submit Support Ticket
+View Announcements
+Network Status
+twitter
+facebook
+linkedin
+instagram
+TikTok
+#> connect --social
+[email protected]
++1 (888) 881-NERD
+© 2026 RackNerd, All Rights Reserved.

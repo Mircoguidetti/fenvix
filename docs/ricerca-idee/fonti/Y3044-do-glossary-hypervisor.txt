@@ -1,0 +1,106 @@
+URL: https://docs.digitalocean.com/glossary/hypervisor
+Scaricata: 2026-12-14 07:29 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+DigitalOcean Glossary | DigitalOcean Documentation
+Docs
+Platform
+Products
+Reference
+Support
+Sign Up
+Glossary
+Give Feedback
+For AI agents:
+The documentation index is at
+https://docs.digitalocean.com/llms.txt
+. Markdown versions of pages use the same URL with
+index.html.md
+in place of the HTML page (for example, append
+index.html.md
+to the directory path instead of opening the HTML document).
+DigitalOcean Glossary
+Last verified 6 Nov 2026
+Copy page as Markdown
+View page as Markdown
+App Platform
+App Spec
+A YAML manifest that defines an app in App Platform.
+Job
+An unroutable container component in App Platform that runs a process to completion at a scheduled time.
+Service
+A routable container component in App Platform that runs server-side code.
+Static Site
+An App Platform component that consists only of a build process that produces static assets.
+Worker
+An unroutable container component in App Platform that runs server-side code.
+Droplets
+Anchor IP
+An IP address on a Droplet that reserved IPs can bind to.
+Functions
+Project
+A structured collection of files used to create DigitalOcean Functions.
+Namespace
+A collection of functions hosted on DigitalOcean Functions.
+Package
+A collection of DigitalOcean Functions within a project.
+Machines
+Machine Type
+The hardware resources available for a Paperspace Machine.
+Templates
+Base images used to create Paperspace Machines.
+Marketplace
+1-Click App
+A preconfigured image for Droplets or DigitalOcean Kubernetes clusters.
+Add-On
+A SaaS product provided by a third-party vendor through the DigitalOcean Marketplace.
+Platform
+doctl
+The official command-line interface for the DigitalOcean API.
+Resource
+An instance of a DigitalOcean product.
+Tag
+A custom keyword you can associate with DigitalOcean resources.
+Reserved IPs
+Anchor IP
+An IP address on a Droplet that reserved IPs can bind to.
+Teams
+Permission
+The ability to perform an action on the DigitalOcean platform.
+Role
+A set of permissions granted to users on a team.
+Scope
+A permission that a user can grant to their API tokens.
+Glossary
+App Platform
+Droplets
+Functions
+Machines
+Marketplace
+Platform
+Reserved IPs
+Teams
+Company
+About
+Careers
+Blog
+Docs
+Docs Home
+API Reference
+CLI Reference
+Release Notes
+llms.txt
+Trust Platform
+Community
+Tutorials
+Q&A
+Write for DOnations
+Currents Research
+Legal
+Code of Conduct
+Support
+Support Center
+Report Abuse
+© 2026 DigitalOcean, LLC. All rights reserved
+We can't find any results for your search.
+Try using different keywords or simplifying your search terms.

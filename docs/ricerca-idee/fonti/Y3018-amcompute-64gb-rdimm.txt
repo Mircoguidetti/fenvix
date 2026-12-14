@@ -1,0 +1,178 @@
+URL: https://www.amcompute.com/appraisals/ddr5-64gb-rdimm
+Scaricata: 2026-12-14 07:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+DDR5 64GB RDIMM server memory Appraisal and Resale Value
+Solutions
+Appraisals and Tech DD
+Residual insurance
+Backup operator
+Compute default protection
+Deal flow
+Managed GPUs
+Standard insurance
+Get GPU financing
+A-
+Rated capacity
+Read the announcement
+→
+Customers
+Resources
+GPU Resale Index
+Neocloud Directory
+Structures Deck
+Residual Value Report
+Neolab Directory
+Loan Default Playbook
+Blog
+Rack Report
+GPU Resale Index
+Read the latest issue
+→
+Our firm
+Contact us
+DDR5 64GB RDIMM server memory Appraisal
+What a used DDR5 64GB RDIMM server memory is worth.
+Contact us
+What it's worth
+Used DDR5 64GB RDIMM server memory units sold for about $890-1,200 over the last 12 months, up about 310% from the year before.
+Server memory prices follow the DRAM cycle more than age. DDR4 and DDR5 modules more than doubled in price over the past year as AI servers absorbed supply.
+At a glance
+Category
+Memory
+Generation
+DDR5
+Capacity
+64GB
+Type
+RDIMM
+Value, used
+$890-1,200
+Over the year
+up about 310%
+Data through
+August 2026
+Similar server memory
+Model
+Value, used
+Over the year
+DDR5 96GB RDIMM server memory
+$1,400-1,900
+up about 255%
+DDR4 128GB LRDIMM server memory
+$480-590
+up about 125%
+DDR5 128GB RDIMM server memory
+$1,900-2,700
+up about 225%
+DDR5 32GB RDIMM server memory
+$350-550
+up about 315%
+DDR4 128GB RDIMM server memory
+$260-370
+up about 70%
+DDR4 64GB RDIMM server memory
+$250-370
+up about 285%
+DDR5 16GB RDIMM server memory
+$210-320
+up about 315%
+DDR4 64GB LRDIMM server memory
+$100-170
+up about 115%
+All
+server memory
+Where GPU Deals Break
+The 52-slide deck: where GPU loans and leases break, from the order to the site to the lease, one diagram per risk.
+Email me the deck
+Contact us
+Send us the equipment list and the loan or lease you have in mind. We will come back with a proposed scope and the questions we would need answered.
+San Francisco
+1160 Battery Street East
+Suite 100
+San Francisco, CA 94111
+New York
+430 Park Avenue
+New York, NY 10022
+Company website
+Name
+Business Email
+Business Name
+Company type
+Select one
+Equipment finance
+Private credit
+Equity investor
+Neocloud / GPU operator
+Compute buyer (AI lab or enterprise)
+Colocation
+Equipment vendor
+Consultant & advisory
+Student
+Media
+Other
+Do you have a specific transaction in mind?
+Select one
+Yes, I have an active transaction
+Not yet, but exploring one
+No, just researching
+Request
+Submit
+Prefer email?
+hello@amcompute.com
+Rack Report
+Monthly GPU resale prices by email.
+Work email
+Agree to emails. Unsubscribe anytime.
+Raising financing?
+Get seen by 50+ lenders
+Want your own GPUs?
+We’ll deploy and run them
+San Francisco
+1160 Battery Street East
+Suite 100
+San Francisco, CA 94111
+New York
+430 Park Avenue
+New York, NY 10022
+Proud to be
+Solutions
+Appraisals and Tech DD
+Residual insurance
+Backup operator
+Compute default protection
+Deal flow
+Managed GPUs
+Standard insurance
+Operators
+Get GPU financing
+GPU loans
+GPU loan calculator
+GPU lenders directory
+GPU financing rates
+GPU Financing 101
+Resources
+GPU Resale Index (Rack Report)
+Neocloud Directory
+How GPU Financing Is Structured (Deck)
+2026 GPU Residual Value Report
+Neolab Directory
+GPU Loan Default Playbook
+GPU Residual Insurance Primer
+Residual value protection compared
+Blog
+All research
+Company
+Customers
+Our firm
+Contact us
+LinkedIn
+Twitter
+Privacy
+Terms
+© 2026 American Compute, Inc.
+Insurance solutions are placed by Matcha Specialty Insurance Services (Matcha Specialty LLC), a licensed surplus lines broker, CA License No. 6018236, which operates the American Compute program. Matcha Specialty LLC is an Accelerant Member and accesses insurance capacity through the Accelerant Risk Exchange, including capacity from Incline P&C Group, which does not write every policy placed under the program. American Compute, Inc. is not an insurer, a licensed insurance producer, or a lender. Coverage is bound only when confirmed in writing, may be placed with nonadmitted insurers, and is subject to the policy's terms, limits, and exclusions.
+Licensing and disclosures
+Modified NVIDIA SimReady DSX (
+CC BY 4.0
+).

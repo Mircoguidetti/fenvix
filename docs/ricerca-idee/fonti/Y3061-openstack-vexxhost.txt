@@ -1,0 +1,172 @@
+URL: https://www.openstack.org/marketplace/public-clouds/vexxhost/vexxhost-public-cloud
+Scaricata: 2026-12-14 07:30 UTC
+HTTP: 200 text/html 
+---
+VEXXHOST Public Cloud — Public Clouds | OpenStack Marketplace
+Skip to content
+An OpenInfra Foundation Project
+Learn more about the latest OpenStack release, 2026.2 Hibiscus!
+Learn More
+Search
+Toggle navigation
+Software
+Overview
+OpenStack Components
+SDKs
+Deployment Tools
+OpenStack Map
+Sample Configs
+Security
+Use Cases
+VMware Migration to OpenStack
+OpenStack for AI
+Users in Production
+Ironic Bare Metal
+Edge Computing
+Telecom & NFV
+Science and HPC
+Containers
+Enterprise
+User Survey
+Events
+OpenInfra Summit
+Project Teams Gathering
+OpenDev
+Community Events
+OpenStack & OpenInfra Days
+Summit Videos
+Community
+Welcome! Start Here
+OpenStack Technical Committee
+OpenStack Wiki
+Get Certified (COA)
+Jobs
+Marketing Resources
+Community News
+Superuser Magazine
+OpenInfra Foundation Members
+OpenInfra Foundation
+Marketplace
+Training
+Distros & Appliances
+Public Clouds
+Hosted Private Clouds
+Remotely Managed Private Clouds
+Consulting & Integrators
+Blog
+Docs
+Search
+Join
+Join the community
+Join the Foundation
+Log in · pending
+Checking account…
+Log in
+My account
+Your account could not be loaded. Please retry or sign in again.
+My profile
+Retry
+Sign in again
+Log out
+The OpenStack Marketplace
+Training
+Distros & Appliances
+Public Clouds
+Hosted Private Clouds
+Remotely Managed Private Clouds
+Infra Solutions & Consulting
+Private Cloud as a Service
+About VEXXHOST, Inc.
+VEXXHOST is an established hosting company specialized in providing public cloud computing services that are delivered using the OpenStack projects.  All the services are designed with performance, reliability and security as the core features.
+OpenStack commitment
+Our commitment to supporting the OpenStack ecosystem is by frequently contributing code to the compute project, Nova.  In addition, we are also committed to increase awareness around the OpenStack projects through educational material and talks.
+← All Public Clouds
+VEXXHOST Public Cloud
+Visit provider website ↗
+VEXXHOST is an established hosting company specialized in providing public cloud computing services that are delivered using the OpenStack projects.  All the services are designed with performance, reliability and security as the core features.
+OpenStack Powered
+This product is OpenStack Powered. It contains OpenStack software and has been approved by the OpenInfra Foundation.
+Learn more about becoming an OpenStack Powered product here
+.
+Uses Ironic bare metal
+This product uses
+OpenStack's Ironic Bare Metal
+service. Ironic allows users to manage bare metal infrastructure like they would virtual machines and provides ideal infrastructure to run container orchestration frameworks like Kubernetes to optimize performance.
+Supports federated identity
+This product supports OpenStack Federated Identity, allowing it to connect to other OpenStack clouds for Authentication and Authorization.
+OpenStack services
+Big Data Processing Framework Provisioning
+Block Storage
+Compute Service
+Container Orchestration Engine Provisioning
+DNS service
+Identity service
+Image service
+Key management
+Load balancer
+Networking
+Object store
+Orchestration
+Shared filesystems
+Supported regions
+South America
+Central America
+North America
+Europe
+Middle East
+Asia Pacific
+Pricing options
+Hourly
+Monthly
+Supported hypervisors
+KVM
+Supported guest operating systems
+Windows
+Linux
+Provider locations and endpoints
+Montreal · CA · Montreal ·
+API endpoint
+Santa Clara · US · Santa Clara ·
+API endpoint
+Amsterdam · NL · Amsterdam ·
+API endpoint
+Subscribe to News About OpenStack
+Stay up to date on OpenStack and the Open Infrastructure community.
+Subscribe
+→
+OpenStack
+Projects
+Security
+Software
+Blog
+News
+Community
+User Groups
+Events
+Jobs
+Members
+Contribute
+Documentation
+OpenStack Manuals
+Getting Started
+API Documentation
+Wiki
+Branding & Legal
+Legal Docs
+Logos & Guidelines
+Trademark Policy
+DCO
+Stay In Touch
+X
+facebook
+linkedin
+youtube
+wechat
+Close ×
+bsky
+Mastodon
+The OpenStack project is provided under the Apache 2.0 license. The project is supported by the
+OpenInfra Foundation
+. openstack.org is powered by
+VEXXHOST
+.

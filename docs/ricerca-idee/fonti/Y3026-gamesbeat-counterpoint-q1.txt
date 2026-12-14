@@ -1,0 +1,194 @@
+URL: https://gamesbeat.com/memory-chip-prices-soar-up-to-90-in-q1-2026-counterpoint/
+Scaricata: 2026-12-14 07:28 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Memory chip prices soar up to 90% in Q1 2026 | Counterpoint - GamesBeat
+Menu
+Search
+Menu
+GamesBeat
+Newsroom
+Gaming Biz
+Entertainment
+Technology
+Culture
+Development
+Gameplay
+GamesBeat Event Coverage
+Industry Event Coverage
+Special Features – BOSS Mode
+Events
+Upcoming Events
+GamesBeat NEXT
+GamesBeat Summit
+GamesBeat Event Coverage
+Video
+Partnerships
+The BIG Show
+GB MAX
+Search
+Become a Member
+Sign in
+close
+Search for:
+Search
+GamesBeat
+close
+Newsroom
+Gaming Biz
+Entertainment
+Technology
+Culture
+Development
+Gameplay
+GamesBeat Event Coverage
+Industry Event Coverage
+Special Features – BOSS Mode
+Events
+Upcoming Events
+GamesBeat NEXT
+GamesBeat Summit
+GamesBeat Event Coverage
+Video
+Partnerships
+The BIG Show
+GB MAX
+Become a Member
+Sign in
+Follow us
+Follow us on social media
+Share
+this article
+twitter
+facebook
+linkedin
+bluesky
+Memory chip prices are up 90% from Q4 to Q1. Source: Counterpoint
+Categories
+Posted in
+in
+Business
+Technology
+Memory chip prices soar up to 90% in Q1 2026 | Counterpoint
+Posted by
+by
+Dean Takahashi
+February 5, 2026
+2 min
+Share
+this article
+twitter
+facebook
+linkedin
+bluesky
+Hollywood & Games returns to Los Angeles on December 10.
+Following GTA’s billion-dollar release, 200 executives will gather at the GRAMMY Museum to explore business opportunities, build partnerships and shape 2027 strategy across Hollywood and gaming.
+Limited passes remain.
+Secure your seat today before we sell out.
+Memory chip prices have soared 80%-90% in the first quarter of 2026 so far compared to Q4 2025, according to
+Counterpoint Research
+.
+Chips that are used in a wide range of products — dynamic random access memory (DRAM), flash memory (NAND) and high-bandwidth memory (HBM) are all hitting record-breaking highs. The rise of AI chip demand has fueled similar demand for memory chips, and the chip industry isn’t ready with enough $20 billion chip factories to meet that surge in demand. Shortages have ensued and prices have gone up. And stock prices are falling for companies that are vulnerable to the shortage.
+The side effects are many, and they include higher prices for gaming PCs and higher costs for making game consoles.
+To mitigate cost pressures, electronics manufacturers are reducing memory content per device or prioritizing premium lineups equipped with LPDDR5, where price pressure is relatively manageable.
+Conventional DRAM margins surpassed HBM in Q4 2025, while manufacturer operating margins are expected to hit historic peaks with record-breaking earnings in Q1 2026.
+Memory prices have risen by 80%-90% QoQ in Q1 2026 so far, according to the February issue of Counterpoint’s Memory Price Tracker, marking an unprecedented and record-breaking surge.
+The primary driver of this rise is the sharp price increase in general-purpose server DRAM. Furthermore, NAND, which was relatively quiet in Q4, is also seeing a parallel jump of 80%-90% in the first quarter. Combined with the rising prices of some HBM3e products, the market is witnessing a full-throttle upward trend across all segments.
+In server-grade memory, for instance, the price of 64GB RDIMM has surged from a fixed contract price of $450 in the fourth quarter to over $900 in the first quarter, and it appears likely to surpass the $1,000 mark in the second quarter.
+Senior Analyst Jeongku Choi of Counterpoint said in a statement, “For device manufacturers, this is a double whammy – rising component costs and weakened consumer purchasing power will likely slow the demand as the quarter progresses. This calls for OEMs to change procurement patterns or focus on premium models to justify the higher price by delivering more value to consumers.”
+Smartphone manufacturers are reducing the DRAM content or substituting TLC SSDs with more cost-effective QLC alternatives. Simultaneously, there is a clear trend of declining orders for LPDDR4, which is currently in short supply, and increasing orders for LPDDR5, supported by the rollout of new entry-level chipsets that are compatible with the latest DRAM standard.
+Choi said, “The memory profitability is expected to reach unprecedented levels. DRAM operating margins have already reached the 60% range in Q4 2025, marking the first time margins for general-purpose DRAM have surpassed those of HBM. The first quarter of 2026 is set to be the period where DRAM margins exceed their historical peaks for the first time. Having said that, this will either set a new normal or a very high bar which looks solid now but could make the next down cycle (if there is one) look uglier.”
+Share
+this article
+twitter
+facebook
+linkedin
+bluesky
+Latest News
+Posted in
+in
+Business
+CD Projekt Red on The Witcher IV: ‘Everyone wants to up their game’ | interview
+Posted
+by
+Dean Takahashi
+December 12, 2026
+Posted in
+in
+Business
+ProbablyMonsters unveils Dawnfire and promos Nekome: Nazi Hunter at The Game Awards
+Posted
+by
+Dean Takahashi
+December 11, 2026
+Posted in
+in
+Business
+007: First Light crosses 5M copies sold
+Posted
+by
+Dean Takahashi
+December 11, 2026
+Trending
+Posted in
+in
+Development
+Big Walk developer says Free Palestine at The Game Awards and calls for Xbox boycott
+Posted
+by
+Dean Takahashi
+December 11, 2026
+Posted in
+in
+Development
+Armored Core: Prisoner’s Vigil announced for 2027 with co-op multiplayer
+Posted
+by
+Sam Smith
+December 11, 2026
+Posted in
+in
+Entertainment
+How SypherPK is turning his gaming audience into a television audience | GamesBeat Hollywood & Games
+Posted
+by
+Alexander Lee
+December 11, 2026
+Subscribe to our newsletter
+Join GB MAX and get access to GamesBeat newsletters for all the latest updates
+Join Now
+Gameplay
+Armored Core: Prisoner’s Vigil announced for 2027 with co-op multiplayer
+Posted
+by
+Sam Smith
+Kingdom Hearts IV trailer reveals Haunted Mansion world and Vincent Valentine
+Posted
+by
+Sam Smith
+Entertainment
+007: First Light crosses 5M copies sold
+Posted
+by
+Dean Takahashi
+GamesBeat Hollywood & Games opening speech on GTA’s impact | The DeanBeat
+Posted
+by
+Dean Takahashi
+Development
+CD Projekt Red on The Witcher IV: ‘Everyone wants to up their game’ | interview
+Posted
+by
+Dean Takahashi
+ProbablyMonsters unveils Dawnfire and promos Nekome: Nazi Hunter at The Game Awards
+Posted
+by
+Dean Takahashi
+Become a Member
+Sign in
+Contact Us
+About Us
+Terms of Service
+Privacy Policy
+Do Not Sell My Information
+Copyright © 2026 GamesBeat. All Rights Reserved.

@@ -1,0 +1,112 @@
+URL: https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/6dec46b66edf445e948cec9f78645711/micron-7500-max-ssd-1-6tb-datablad-1
+Scaricata: 2026-12-14 07:29 UTC
+HTTP: 200 application/pdf 
+---
+Micron 7500
+NVMe SSD
+
+
+Low latency excellence
+The Micron 7500 SSD — Accelerating
+                   ®
+
+                                                                            Key features
+mainstream workloads
+                                                                            • Power loss protection
+The Micron 7500 NVMeTM SSD is the world’s most advanced mainstream
+PCIe Gen4 data center SSD and the first with 200+ layer NAND. It is built   • Enterprise data path protection
+with leading-edge technology to deliver low and consistent QoS latency,     • Redundant array of
+superior performance across a wide range of workloads, and offers broad       independent NAND (RAIN)
+support for Open Compute Project (OCP) features in standard firmware.
+The 7500 SSD is a versatile solution that delivers the performance          • 132 NVMe namespaces
+required by complex and critical business workloads.                        • NVMe-MI 2.0b support
+                                                                            • Open Compute Project (OCP)
+World’s most advanced mainstream data                                         2.0 support
+center SSD                                                                  • Firmware activated
+Micron’s industry-leading 232-layer NAND enables increased performance
+                                         1                                    without reset
+and power efficiency while supporting the latest in security, TCG-Opal      • Secure erase/secure boot
+2.01, and industry standards – Open Compute Project (OCP) 2.0 and
+                                                                            • Hardware root of trust,
+NVMe 2.0b.
+                                                                              secure signed firmware
+                                                                            • Active garbage collection
+Best for                                                                    • TRIM support
+                                                                            • Self-monitoring and reporting
+                                                                              technology (SMART)
+                                                                            • Full-drive encryption capable
+                                                                              – TCG OPAL 2.01
+ Cloud                 Hyperconverged
+ infratructure         infrastructure                                       • 5-year limited warranty7
+Creating a new class of sub-1ms latency drives
+Low and consistent latency enables rapid, reliable responsiveness for demand data center workloads, such as real-
+time analytics, content distribution and financial trading. The Micron 7500 SSD leads the way with sub-1ms latency2 for
+6x9’s quality-of-service (QoS) that is up to 83% lower than the competition3.
+
+
+Accelerate your workloads with class-leading Gen4 speed
+With PCIe Gen4 dominating the data center, the superior performance of the Micron 7500 SSD will accelerate data
+center workloads, such as AI, databases and cloud computing. Demanding write-centric applications will see up to
+242% better random write performance when compared to the competition4.
+
+
+
+
+Micron 7500 PRO SSD
+     Product specifications
+    Capacity5                                                                                                     960GB, 1.92TB, 3.84TB, 7.68TB, 15.36TB
+    Interface                                                                                                     NVMe™ PCIe® Gen4 x4
+    Form factor                                                                                                   U.3 (15mm)
+    Sequential reads (MB/s, 128KB, QD 128)
+                                   6
+                                                                                                                  Up to 7,000MB/s
+    Sequential writes (MB/s, 128KB, QD 128)
+                                   6
+                                                                                                                  Up to 5,900MB/s
+    4KB Random reads (MB/s, QD 128)    6
+                                                                                                                  Up to 1.1M
+    4KB Random writes6 (MB/s, QD 128)                                                                             Up to 250K @ 20W
+    Endurance (DWPD)                                                                                              1.0
+    MTTF (million hours)                                                                                          2
+    Warranty (years) 7
+                                                                                                                  5
+
+
+
+Micron 7500 MAX SSD
+    Product specifications
+    Capacity5                                                                                                    800GB, 1.6TB, 3.2TB, 6.4TB, 12.8TB
+    Interface                                                                                                    NVMe™ PCIe® Gen4 x4
+    Form factor                                                                                                  U.3 (15mm)
+    Sequential reads (MB/s, 128KB, QD 128)
+                                   6
+                                                                                                                 Up to 7,000MB/s
+    Sequential writes (MB/s, 128KB, QD 128)
+                                   6
+                                                                                                                 Up to 5,900MB/s
+    4KB Random reads6 (MB/s, QD 128)                                                                             Up to 1.1M
+    4KB Random writes6 (MB/s, QD 128)                                                                            Up to 410K @ 20W
+    Endurance (DWPD)                                                                                             1.0
+    MTTF (million hours)                                                                                         2
+    Warranty (years) 7
+                                                                                                                 5
+
+
+©2023 Micron Technology, Inc. All rights reserved. Information, products, and/or specifications are subject to change without notice. Micron Technology, Inc. is not
+responsible for omissions or errors in typography or photography. Micron and the Micron logos are trademarks or registered trademarks of Micron Technology, Inc. All other
+trademarks are the property of their respective owners.
+
+1. Additional information available here: www.micron.com/232.
+2. Micron testing shows that the Micron 7500 SSD offers sub-1ms latency in 6x9s QoS with 4K 100% random read up to and including QD128.
+3. Based on Micron internal testing using Flexible IO Tester (FIO) using a 4KB IO size and QD=128, see https://fio.readthedocs.io/en/latest/fio_doc.html for additional information on FIO.
+   RocksDB statements based on Micron internal testing using RocksDB version 8.1.1 comparing 4KB random read and 4KB random read while writing workloads. See https://fio.readthedocs.
+   io/en/latest/fio_doc.html for additional information on RocksDB.
+4. Based on public information available at the time of this document’s publication. RocksDB statements based on Micron internal testing using RocksDB version 8.1.1 comparing 4KB
+   random read and 4KB random read while writing workloads. See https://fio.readthedocs.io/en/latest/fio_doc.html for additional information on RocksDB.
+5. User capacity: 1GB = 1 billion bytes; formatted capacity is less.
+6. Performance measured under the following conditions: Steady state as defined by SNIA Solid State Storage Performance Test Specification Enterprise v1.1; Drive write cache enabled;
+   NVMe power state 0; sequential workloads measured using FIO with a queue depth of 32; random read workloads measured using FIO with a queue depth of 256 (1,000,000 IOPS
+   statement based on 4K sector size; random write workloads measured using FIO with a queue depth of 128).
+7. Warranty valid for 5 years from the original date of purchase or before writing the maximum total bytes written (TBW) as published in the product datasheet and as measured in the
+   product’s SMART data, whichever comes first.
+

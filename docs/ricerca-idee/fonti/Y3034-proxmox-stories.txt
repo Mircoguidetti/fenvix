@@ -1,0 +1,517 @@
+URL: https://www.proxmox.com/en/about/about-us/stories
+Scaricata: 2026-12-14 07:29 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Success Stories from Proxmox customers & users
+Search
+Select your language
+English
+German
+Home
+Products
+Proxmox Virtual Environment
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Proxmox Backup Server
+Overview
+Features
+Get Started
+Requirements
+Pricing
+Proxmox Mail Gateway
+Overview
+Features
+Get Started
+Requirements
+Virtual Appliance
+Pricing
+Proxmox Datacenter Manager
+Overview
+Benefits
+Features
+Downloads
+Proxmox Virtual Environment
+ISO
+Documentation
+Agreements
+Proxmox Backup Server
+ISO
+Documentation
+Agreements
+Proxmox Mail Gateway
+ISO
+Documentation
+Agreements
+Proxmox Datacenter Manager
+ISO
+Documentation
+Services
+Support & Services
+Enterprise Support Services
+Online Support Services
+Customer Portal
+Community Forum
+Training
+Training
+Course Catalog
+Videos
+FAQ
+Partners
+Find a Partner
+Explore
+Reseller Partner
+Success Stories
+All Partners
+Not yet a Partner?
+Become a partner
+About
+About us
+Company
+Careers
+Events
+Success Stories
+Open Source
+Community
+Developers
+Bug and feature requests
+Source Code (Git)
+Company Details
+Press Releases
+Media Kit
+In the News
+Newsletter
+Contact us →
+Get Help
+Customer Portal
+Community Forum
+Support
+Contact Us
+Buy now
+Search
+Select your language
+English
+German
+Home
+Products
+Proxmox Virtual Environment
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Proxmox Backup Server
+Overview
+Features
+Get Started
+Requirements
+Pricing
+Proxmox Mail Gateway
+Overview
+Features
+Get Started
+Requirements
+Virtual Appliance
+Pricing
+Proxmox Datacenter Manager
+Overview
+Benefits
+Features
+Downloads
+Proxmox Virtual Environment
+ISO
+Documentation
+Agreements
+Proxmox Backup Server
+ISO
+Documentation
+Agreements
+Proxmox Mail Gateway
+ISO
+Documentation
+Agreements
+Proxmox Datacenter Manager
+ISO
+Documentation
+Services
+Support & Services
+Enterprise Support Services
+Online Support Services
+Customer Portal
+Community Forum
+Training
+Training
+Course Catalog
+Videos
+FAQ
+Partners
+Find a Partner
+Explore
+Reseller Partner
+Success Stories
+All Partners
+Not yet a Partner?
+Become a partner
+About
+About us
+Company
+Careers
+Events
+Success Stories
+Open Source
+Community
+Developers
+Bug and feature requests
+Source Code (Git)
+Company Details
+Press Releases
+Media Kit
+In the News
+Newsletter
+Contact us →
+Filter - Success Stories
+Type
+Education
+Enterprise
+Health
+NGO
+Government
+Product
+Proxmox Virtual Environment
+Proxmox Backup Server
+Proxmox Mail Gateway
+Regions
+Africa
+Ethiopia
+Côte d'Ivoire
+Asia
+China
+Hong Kong
+India
+Indonesia
+Japan
+Malaysia
+Philippines
+Singapore
+South Korea
+Taiwan
+Thailand
+United Arab Emirates
+Vietnam
+Bangladesh
+Europe
+Austria
+Belgium
+Czech Republic
+Croatia
+Denmark
+Finland
+France
+Germany
+Greece
+Ireland
+Italy
+Latvia
+Luxembourg
+Netherlands
+Norway
+Poland
+Portugal
+Sweden
+Switzerland
+Spain
+Turkey
+Ukraine
+United Kingdom
+Slovakia
+North America
+Canada
+USA
+Mexico
+Panama
+South America
+Argentina
+Bolivia
+Brazil
+Chile
+Colombia
+Ecuador
+Paraguay
+Oceania - Australia
+Australia
+Antarctica
+Filter - Success Stories
+Type
+Education
+Enterprise
+Health
+NGO
+Government
+Product
+Proxmox Virtual Environment
+Proxmox Backup Server
+Proxmox Mail Gateway
+Regions
+Africa
+Ethiopia
+Côte d'Ivoire
+Asia
+China
+Hong Kong
+India
+Indonesia
+Japan
+Malaysia
+Philippines
+Singapore
+South Korea
+Taiwan
+Thailand
+United Arab Emirates
+Vietnam
+Bangladesh
+Europe
+Austria
+Belgium
+Czech Republic
+Croatia
+Denmark
+Finland
+France
+Germany
+Greece
+Ireland
+Italy
+Latvia
+Luxembourg
+Netherlands
+Norway
+Poland
+Portugal
+Sweden
+Switzerland
+Spain
+Turkey
+Ukraine
+United Kingdom
+Slovakia
+North America
+Canada
+USA
+Mexico
+Panama
+South America
+Argentina
+Bolivia
+Brazil
+Chile
+Colombia
+Ecuador
+Paraguay
+Oceania - Australia
+Australia
+Antarctica
+En Chu Kong Hospital gains greater flexibility with Proxmox VE
+En Chu Kong Hospital uses Proxmox VE to gain greater freedom in its virtualization strategy, make better use of existing hardware, and keep infrastructure costs under control.
+Two sites, one ecosystem: Chitale Group builds on Proxmox
+After 20 years with VMware, Chitale Group moved its production and disaster recovery infrastructure to Proxmox VE. Both 4-node clusters now combine different server and storage architectures while giving the internal team more control over virtualization, backup, and Kubernetes.
+Fast access to critical weather data with Proxmox VE
+MeteoSwiss uses Proxmox VE to run NinJo, a central application for weather analysis and warnings. The infrastructure provides the performance, flexibility, and stability required for demanding meteorological workloads.
+AMANN migrates 650 VMs across 10 countries
+To reduce licensing costs and strengthen infrastructure independence, AMANN Group is migrating around 650 virtual machines across 10 countries to Proxmox VE, all while production and business operations keep running.
+UC Acupuncture Centers: Scalable IT infrastructure for a distributed healthcare network
+The organization migrated 75 production VMs to Proxmox Virtual Environment in just 2 days with minimal downtime, reducing software and support costs by up to 70% while gaining a more predictable, vendor-independent infrastructure model.
+KATECH builds resilient infrastructure for automotive R&D
+KATECH uses Proxmox Virtual Environment and Ceph for automotive and SDV research. The projected platform costs were around 53% lower than for competing solutions.
+Decoupling storage from virtualization: How Loughborough University migrated 500 VMs
+To maintain high availability across its campus, Loughborough University transitioned 500 VMs to Proxmox Virtual Environment. The multi-site architecture spans 3 data centers, retaining the university's existing Cisco UCS hardware and stretched NetApp storage.
+VMware out, infrastructure stays: KSM Castings migrates 200+ VMs to Proxmox VE
+KSM Castings replaces VMware in a production-critical multi-site environment – with more than 200 VMs, no impact on running operations, and no write-off of existing storage and backup investments.
+More than 10 years of scalable public infrastructure with Proxmox VE
+Marche Region operates a long-term virtualization platform with Proxmox VE, supporting public administration and healthcare workloads across more than 60 physical nodes, 5 clusters, and over 1,300 active virtual systems.
+How Hirschvogel built a highly available Proxmox VE and Ceph cluster across 3 buildings
+Instead of rebuilding a existing split-site infrastructure, the family-run Mercedes-Benz dealership group stretched a hyper-converged Proxmox VE and Ceph cluster across 3 buildings, connected by a 100 GbE direct mesh network.
+PGEC cuts costs 20% and builds real disaster recovery with Proxmox VE
+Prince George Electric Cooperative migrated 33 VMs from VMware in 2 weeks and replaced a single-host disaster recovery site with a clustered Proxmox infrastructure, cutting licensing and operational costs by around 20% while building disaster recovery designed to run production workloads.
+Kelkoo scales its infrastructure with Proxmox VE
+After becoming independent from Yahoo, Kelkoo rebuilt its IT infrastructure with Proxmox VE, migrating around 500 physical servers and 100 VMs to create an automated and scalable virtualization platform.
+From SAN bottlenecks to scalable SaaS infrastructure with Proxmox VE and Ceph
+UpperBee migrated from an aging VMware and SAN-based setup to Proxmox Virtual Environment with Ceph, gaining more control, better cost predictability, and a scalable foundation for its SaaS business.
+Resilient virtualization for healthcare, bioinformatics, and AI
+Proacta S.A. replaced VMware with Proxmox Virtual Environment and Proxmox Backup Server, creating a resilient virtualization platform across 2 data-center locations.
+Rakuten builds automated e-commerce infrastructure with Proxmox VE
+Rakuten France replaced a cloud-based QA and development environment with an automated Proxmox VE platform, reducing infrastructure costs and paving the way for a larger production cluster.
+Webglobe standardizes multi-country hosting and cloud infrastructure with Proxmox VE
+Webglobe migrated its multi-country virtualization infrastructure to Proxmox VE, operating several dozen clusters across multiple data centers while improving cost predictability and reducing vendor dependency.
+Pertamina Geothermal Energy builds a resilient digital foundation with Proxmox VE
+The Indonesian geothermal energy provider replaced a fragmented Hyper-V cloud environment with a standardized infrastructure across 7 sites, supporting critical operations and future growth.
+Sangfah cuts IT Infrastructure costs by 60–70%
+As one of Thailand's leading agro-industrial exporter, Sangfah modernizes its virtualization platform with a multi-node hyper-converged infrastructure, reducing operational and financial complexity while strengthening resilience and disaster recovery capabilities.
+How the Municipality of Padua met national regulatory standards
+The Municipality of Padua modernized its legacy 2-site environment with a hyper-converged platform based on Proxmox VE, Ceph, and Proxmox Backup Server, to improve resilience, compliance, and long-term scalability for critical public services.
+Linkser migrates critical payment processing infrastructure to Proxmox VE
+Linkser modernized its mission-critical payment infrastructure with Proxmox VE, reducing licensing costs by more than 60% while gaining greater flexibility, scalability, and control over its virtualization platform.
+AXS modernizes payment infrastructure with Proxmox VE
+AXS built an agile, resilient payment infrastructure with Proxmox VE - cutting provisioning to minutes, optimizing resource utilization, and enabling native high availability with CIS Benchmark–aligned hardening to strengthen security.
+Open Source in Hospital Operations: University Hospital Essen relies on Proxmox VE
+University Hospital Essen modernized its virtualization with Proxmox VE and Proxmox Backup Server, creating a flexible, future-proof infrastructure as the foundation for its “Smart Hospital” system.
+Artec migrates from VMware to Proxmox VE, boosting performance by 40%
+A hyper-converged Proxmox VE platform replaced legacy complexity at Artec, unlocking faster operations, simpler management, and room to grow.
+GPU power on demand: CampusCloud optimized with Proxmox VE
+The Department of Computer Science and Security at University of Applied Sciences St. Pölten optimizes hardware utilization and access to its GPUs through the use of Proxmox VE. This ensures that available resources remain well-utilized while staying flexibly accessible.
+Capgemini builds scalable virtual-infrastructure for European space data processing
+Capgemini helped ESA modernize Copernicus Sentinel-2B processing with a dedicated bare-metal cluster based on Proxmox VE and Ceph, delivering predictable performance, high availability, and lower total cost of ownership.
+University of Dhaka chooses Proxmox to keep 45,000 students online
+University of Dhaka switched to Proxmox VE to achieve 99.99% uptime, faster performance, and stronger disaster recovery with Proxmox Backup Server and remote site replication.
+From steel to stability: Forging industrial strength with Proxmox VE
+By migrating multiple clusters from VMware to Proxmox VE, U.S. steel producer Big River Steel gained stability, predictability, and performance while reducing risk and dependency on proprietary vendors.
+NeoTel’s clear choice: Proxmox VE delivers what Nutanix couldn’t
+Following an in-depth evaluation of Nutanix and Proxmox VE, NeoTel chooses Proxmox VE for its open architecture, scalability, and ease of management.
+Ikoula migrates VPS infrastructure from Hyper-V to Proxmox VE
+French hosting provider Ikoula migrated its VPS infrastructure from Hyper-V to Proxmox VE, cutting costs and gaining reliability. With Proxmox VE, Ikoula has a scalable foundation for future growth.
+IQS boosts performance with Proxmox VE HCI
+IQS, a distinguished educational institution in Barcelona, Spain, revolutionized its IT infrastructure by migrating to Proxmox VE, unlocking a 60% reduction in costs and a 30% boost in VM provisioning speed.
+Estracom gains 25% efficiency with Proxmox VE
+Facing 50-70% licensing cost hikes, Estracom had to act fast. In just 6 weeks they switched their entire virtualized infrastructure to Proxmox VE, boosting hardware utilization by 25%. This migration generated 32,000 € in annual savings with a 4-month ROI.
+X2com gains agility and reliability with Proxmox VE
+By migrating 300 virtual machines from VMware to Proxmox VE, Dutch service provider X2com improved performance, scalability, and reliability while reducing complexity and costs.
+HorizonIQ migrates to Proxmox VE to escape VMware costs and complexity
+HorizonIQ turned to Proxmox VE after facing skyrocketing VMware licensing fees and uncertain terms. The result is a high-performance, cost-efficient private cloud that promotes growth instead of draining budgets.
+Bin Drai Enterprises secures mail flow with Proxmox Mail Gateway
+Faced with an increasing number of threats from spam, phishing and ransomware attacks, Bin Drai Enterprises required a robust yet flexible solution to safeguard its mail servers. Proxmox Mail Gateway offered the company the perfect balance of robust security, high reliability and cost efficiency.
+Proxmox VE as the basis for locally hosted AI services
+The combination of Proxmox VE and powerful hardware offers otris software AG a reliable, cost-efficient, and future-proof platform for AI-supported processes.
+Farmácia Nova da Maia achieves High Availability with Proxmox VE and ZFS
+Portuguese online pharmacy Farmácia Nova da Maia uses Proxmox VE with ZFS for high availability (HA).
+Squark migrates IaaS solutions to Proxmox VE
+French IaaS provider Squark migrates thousands of VMs from VMware to Proxmox VE to reduce costs and increase flexibility.
+MSI Surfaces diversifies HA infrastructure
+MSI Surfaces successfully migrates from VMware to Proxmox VE and Proxmox Backup Server to enhance its HA infrastructure’s efficiency, flexibility, and scalability.
+Emmecubo successfully migrates from VMware to Proxmox VE
+Italian web agency emmecubo successfully migrates from VMware to Proxmox VE in less than a month with the help of Proxmox Gold Partner Seeweb.
+French Health Insurance
+The French Health Insurance was looking for a new mail gateway solution to efficiently send up to 130.000 emails per hour to the Internet. Proxmox Mail Gateway meets the institution's needs for performance, customization, and competitive pricing.
+Modernized central server and storage systems with Dell and Proxmox
+The modernization of the IT infrastructure with Dell and Proxmox VE was crucial for the Sigmund Freud University in order to meet the increasing demands of research, teaching, and administration.
+EdgeUno achieving scalability and reliability across 25 locations
+EdgeUno provides connectivity, cloud, and edge services in Latin America and in some regions in EMEA. With Proxmox VE the company could achieve scalability and reliability across 25 global locations.
+Textkernel uses Proxmox VE
+Textkernel is a leading AI-powered technology provider in the staffing, corporate HR, and HR Technology industry. By using Proxmox VE, its high-availability features, and dedicated Ceph servers for storage, the company could expand their infrastructure across multiple racks in various datacenter locations.
+PhillyIX uses Proxmox solutions to optimize regional Internet traffic
+Proxmox VE empowers PhillyIX to deliver amazing connectivity between their members and helps them realize their mission of keeping traffic local, and improving the quality and availability of the internet in the City of Philadelphia.
+Robotics club robo4you virtualizes with Proxmox VE
+robo4you offers workshops in the field of robotics. The organization uses Proxmox Virtual Environment in a 10-node cluster and can therefore easily provide services for teaching.
+HTL Leonding
+The Austrian college HTL Leonding uses Proxmox Virtual Environment to teach computer networking. About 450 students in 18 classes use the Proxmox VE cluster for their network technology exercises.
+Odéon-Théâtre de l'Europe
+The french Odéon-Théâtre wanted to simplify its server infrastructure and improve efficiency and scalability, while saving time on data center management.
+Data Space
+"The Proxmox software allowed our datacenter for fast and stable development."
+Cyber-Complex Foundation
+“Prior to switching to Proxmox VE, we were using VMware ESXi hypervisor to some extent. However, we opted for Proxmox VE because among other things, we support open-source initiatives. Proxmox VE works phenomenally and can handle even our most demanding requirements.”
+University of Macau scans emails with Proxmox Mail Gateway
+At University of Macau around 50k emails are scanned per day on average with Proxmox Mail Gateway. It is used internally for scanning outbound emails: All outgoing emails are first routed to Proxmox Mail Gateway, where they are checked and either relayed or blocked.
+IGNUM s.r.o.
+"IGNUM is one of the most respected Czech domain registrars and server hosting providers."
+ESTECO
+“We could significantly reduce our working hours. Proxmox VE virtualization provides high flexibility to all of our developers and engineers during development and testing. We currently instantiate many VMs to run a lot of tests to check new software functionalities, to support our customers, or to give access to a sandbox VM to test a new product...”
+Egmont Højskolen
+Egmont Højskolen is an inclusive folk high school in Denmark with about 120 employees and 220 students. To manage multiple servers and to provide service for IT equipment like PCs, laptops, tablets, and mobile phones to its staff and students, the school moved from XenServer to Proxmox VE to simplify the IT infrastructure.
+Kimenz
+"By using Proxmox VE we are able to provide an enterprise-grade high availability database to all public health facilities in Brazil."
+logi.cals
+"A mixture of hypervisors (Citrix XEN, KVM), bare-metal servers, and distributed storage was in use. A major goal was to replace the existing server landscape with modern, centralized, and flexible server and storage systems."
+StorageBase
+"As a professional web service provider, StorageBase offers its customers powerful KVM vServers based on Proxmox VE in conjunction with the First Colo data center..."
+nic.at
+"Our two redundant storage sites in Salzburg and Vienna are 300 km (186 miles) apart and we needed a solution for VM migration and to manage the hardware in a single cluster. With the ZFS-based Proxmox VE storage replication framework we can now manage our hardware at both sites in a single cluster..."
+Eomnia
+“On our antarctic research station the  virtualization of several scientific instruments & station control systems increased redundancy and fail-over, and resulted in significant power reductions. The key to success was the integration of Proxmox VE & Ceph storage on a single physical server chassis...”
+MassiveGRID
+"Through Proxmox VE, hardware maintenance and upgrade is easy and straightforward with effortless migration, avoiding down-time on any of our customers services.”
+Crate.io
+“Proxmox VE gives us the tools to manage our dynamic infrastructure easily. We can handle multi tenancy PoC infrastructures..."
+Native Instruments
+"We use a Proxmox VE cluster for our business-critical systems running at our six global locations. It helps us to gain efficient resource utilization combined with high availability and security for our diverse system and service landscape. With the professional Proxmox support service we even have more security for our production systems..."
+Exa Networks
+"Exa Networks uses Proxmox VE to manage its KVM and Ceph infrastructure which is used to power some of our customer facing services, ..."
+Dalibo
+"Proxmox VE has made it very easy for us to manage our production environments (consistent backups, migration, disaster recovery, firewalling) all with reduced investments in infrastructure."
+Smiles On Demand
+"A Ceph-backed highly available Proxmox VE cluster allows us to scale storage without any downtime..."
+NocRoom
+"Using the Proxmox technology we could design an offering for IP-based network helping our customers to process over 5000+ calls, 7000 emails and file sharing 1TB of data..."
+Open Source Osijek
+"We see a lot of potential with Proxmox VE even for big companies here in our region. Our goal is to make enterprises aware that they can use a whole Proxmox VE cluster with up to 16 nodes in version 3.4 and up to 32 nodes in version 4.x."
+Ethiopian Civil Service University
+"With Proxmox VE we can now provide e-learning services easily to our students. We could improve the stability of our system and our data security."
+Institut Supérieur d'ingénierie Informatique
+"We needed a solution to allow more than 40 students to simultaneously access their VM pool and connect to a dedicated physical network."
+Municipality of Trento
+"We needed a secure, flexible and sustainable infrastructure that could fulfill actual and future IT requirements we had in Public Administration...."
+Grupo Inversor Veracruzano S.A.P.I. de C.V. (GRIVER)
+“We have found in Proxmox VE a robust and reliable platform that allows us to reuse our current infrastructure with minor investments in hardware and software licensing. We only had to increase the RAM memory and add a few more NIC cards to connect three clustered Proxmox servers to the iSCSI SAN."
+Dynacom Tankers Management Ltd.
+"The training Proxmox VE Advanced was a pleasant and productive experience, offering exactly what we were looking for, helping us to gain both theoretical and practical experience to get off the ground in designing our new data center based on Proxmox VE."
+Municipal Emergency Hospital in Córdoba, Argentina
+"The Municipal Emergency Hospital of Cordoba implemented Proxmox VE to digitalize pre-medical imaging studies, and achieve independence of hardware..."
+Compination GmbH
+"We run now a fully virtualized stack including firewalls, Routers, VPN-Gateways, and much more. Proxmox VE works and scales outstandingly well."
+Free Software Foundation Europe
+"Proxmox VE turned out to provide exactly what we needed: High availability features, ease of use and proper integration of Ceph."
+Digital Media Distribution AG
+"One of the crucial parts of our multimedia services is high availability and this is exactly where Proxmox VE supports us."
+inDenova
+"Proxmox VE made it possible to simplify the management and deployment of server platforms and services for our IT infrastructure."
+SwitchMIA
+"Hello, I'd like to say your system is the best we have seen and easiest to use. We now config 49 servers to Proxmox VE clustered and from what we have seen the performance is better than dedicated itself."
+Valmiera City Council
+"At the moment we have 12 physical servers running Proxmox VE with approximately 120 virtual servers. Proxmox provides an astonishing snapshot backup solution."
+Alpha IT AS
+"Currently we have over 50 virtual servers and about 600 virtual user PCs running, and Proxmox, simply put, enables me to handle my workload while easily keeping up with how our systems are doing."
+IT-Services - Hamburg e.K.
+"Last year we began to set up Proxmox VE for our customers. Since, we have been able to accomplish several successful migration tasks from VMware to Proxmox."
+Laut und Schoen
+"By implementing Proxmox VE our customer is now able to run old applications and operating systems on modern hardware."
+Serwise AG
+"We use Proxmox VE in a BladeCenter/SAN environment (IBM/EMC) and it reveals real sensational performance and comfort values. On our IBM Flex System, Proxmox VE runs more stable than the virtualization solution offered by IBM."
+KMI Learning
+"Starting in 2010 with only two nodes and a handful of virtual machines, we have since grown to 26 nodes and over 150 virtual machines."
+Results
+1
+-
+83
+of
+83
+Products
+Proxmox Virtual Environment
+Proxmox Datacenter Manager
+Proxmox Backup Server
+Proxmox Mail Gateway
+Downloads
+Support
+Resources
+Community
+Developers
+Success Stories
+Press Room
+Videos
+Training
+Newsletter
+Email
+*
+I agree with the
+privacy policy
+*
+Subscribe
+About Proxmox
+Careers
+Contact Us
+Legal
+Sitemap
+Privacy Policy
+Copyright © 2004 - 2026 Proxmox Server Solutions GmbH. All rights reserved.

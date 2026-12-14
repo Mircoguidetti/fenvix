@@ -1,0 +1,403 @@
+URL: https://www.seeweb.it/en/products/virtual-private-cloud
+Scaricata: 2026-12-14 07:30 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Virtual Private Cloud | Seeweb
+Language:
+Choose a language:
+Italiano
+English
+customer area
+technical support
+Seeweb
+Menu
+Choose a language:
+Italiano
+English
+customer area
+technical support
+Products
+Compute
+Cloud Server
+Cloud Server Shared CPU
+Cloud Server High Memory
+Cloud Server GPU
+Serverless GPU
+Cloud Server NPU
+Cloud Hosting
+Shared Hosting
+Services
+Cloud Mail
+Cloud DB
+Cloud Streaming
+Proxmox Infrastructure
+Plesk & cPanel
+Technical Support
+Storage
+Cloud Object Storage
+Cloud ScaleOut Filer
+Kubernetes
+Kubernetes Service
+Kubernetes Storage
+Dedicated Infrastructures
+Virtual Private Cloud
+Foundation Server
+Housing & Colocation
+Cloud Appliance
+Security
+SSL certificates
+Server Antivirus
+Cloud Backup
+Cloud Data Protection
+Solutions
+Disaster Recovery
+Quick Security Assessment
+Backup Recovery Test
+Ransomware Scanner
+NIS2
+Data Center
+Our Data Centers
+Data Center SLA
+Direct traceroute
+Bandwidth usage
+Community
+FAQ
+Success Cases
+White Paper
+Partner Program
+Work with us
+Developer Area
+Company
+About Us
+The DHH Group
+Our contacts
+Corporate Social Responsibility
+European Cloud
+Certifications
+Blog
+Contact Us
++39 0775 880041
+Home
+Products
+Virtual Private Cloud
+Virtual Private Cloud
+Private Cloud allows you create your ideal cloud environment with the level of autonomy you wish. With Virtual Private Cloud you get a
+virtual data center
+environment and install as many virtual machines as you like with the support of
+Proxmox VE Standard
+.
+Close
+Uses Cases
+Quickly start your virtual private cloud environment using
+Proxmox VE
+,
+an open-source platform
+that integrates KVM virtualization and containers. Starting from a minimal setup of 2 high-performance hosts, you can quickly obtain an isolated, flexible, and scalable environment. It will then be possible to set up a highly available Proxmox VPC infrastructure by configuring the dedicated server 'HA Proxmox Appliance'.
+Simplify your experience with Proxmox Virtual Private Cloud by choosing MultiPortal. An ideal platform for
+multi-tenant environments
+, Proxmox VPC + MultiPortal allows you to define isolated environments for multiple users and teams, assigning them resource pools and governing the use and costs of the infrastructure.
+With MultiPortal, you have a dashboard from which you can
+manage the assignment of VPC resources
+to client companies. Simple and intuitive to use, and available for VPC Proxmox partners, MultiPortal allows you to simplify your reseller activity by streamlining management and investments.
+Specifications
+Virtual Private Cloud allows you to create a customized cloud environment from which you can manage your virtual machines and build highly reliable infrastructures. Seeweb Virtual Private Cloud offers:
+Definition of the resources that compose your infrastructure
+Dual HyperThread processor
+Fully redundant SAN (Storage Area Network)
+All-Flash Storage with sub-microsecond latency
+Proxmox VE Standard hypervisor
+Multitenancy management with the MultiPortal license (Proxmox + MultiPortal)
+Centralized multi-cluster management with Proxmox Datacenter Manager
+Different levels of infrastructure management available
+8 public IPs included
+10 Gbps available bandwidth with a guaranteed 1Gbps
+24x7x365 Service Desk with three support levels
+Suggested links
+Proxmox
+Cloud Data Protection
+technical support
+I nostri Data Center
+Certificazioni
+Download Flyer
+Show details
+Virtual Private Cloud
+Main features
+Euro
+Virtualization platform
+?
+Hypervisor Proxmox VE Standard cost for the infrastructur
+Proxmox VE Standard
+Proxmox VE Standard + MultiPortal
+186.00
+€
+Cloud Server for MultiPortal
+170.00 €
+Network and security
+OPNsense
+Fortinet FortiGate 1 (1 CPU, 1GB RAM)
+Fortinet FortiGate 2 (2 CPU, 2GB RAM)
+Fortinet FortiGate 4 (4 CPU, 4GB RAM)
+45.50
+€
+Host
+SPU
+Number of Hosts
+N.
+-
+Datastore Storage
+GB
+1160
+RAM
+128 GB
+256 GB
+512 GB
+1 TB
+1160
+CPU
+2 CPU Intel Xeon Gold
+3800
+Infrastructure
+?
+High availability and high performance infrastructure thanks to the redundant SAN storage (< ms) ideal for mission-critical workloads.
+Next generation hardware platform.
+High Performance Infrastructure
+2000
+Base SPU Total
+2
+x 2980 SPU
+5960
+Extra SPU Total
+?
+The minimum bundle of additional SPU affordable is 100 and they are counted on a daily base.
+2
+x
+2000
+SPU + DB Storage
+1000
+SPU
+2000
+Hosts Total
+7960
+Options
+Euro
+HA Proxmox Appliance
+?
+HA Proxmox Appliance is a Cloud Server that allows to tolerate eventual downs to the primary node in case of infrastructures composed by 2 hosts
+32.00 €
+Support
+Basic Support
+Global Support
+Proactive Support
+0.00
+€
+VAT excluded prices
+?
+The cost actually billed will depend on the days of use of the VPC during the month (pay-per-use billing)
+Monthly Cost
+0.00
+€
+Order now
+Monthly Cost
+0.00
+€
+Order now
+Ideal for sectors and businesses requiring high levels of security and
+resource isolation
+, without sacrificing the flexibility of cloud computing.
+A VPC is a type of "infrastructure as a service" or IaaS hosted on multi-tenant architectures but with logical separation of customer data and workloads.
+Create your virtual environment and scale resources dynamically: with VPC, you optimize the costs associated with an on-premise infrastructure, ensuring maximum availability and performance for your workloads.
+Show options and licenses
+Options of configuration and protection of the VMs executed in the virtual private cloud
+?
+Licenses that can be purchased per every server or group of servers of the VPC infrastructure
+Monthly cost
+Windows Server Standard license
+?
+In case of more than 8 licenses, we suggest the Windows Server Datacenter edition
+58.50 €
+Windows Server Datacenter license
+?
+License cost for single host
+401.00 €
+SQL Server Standard license
+443.00 €
+CloudLinux license
+15.00 €
+RedHat Enterprise Linux license
+35.00 €
+Antivirus
+23.00 €
+WAF
+45.50 €
+VM Data Backup on VPC Proxmox VE Standard (Cloud Backup)
+?
+Every additional 100 GB. Basic price of  23.00 €
+23.00 € every 100 GB
+Proxmox Datacenter Manager Appliance
+?
+Cloud Appliance for enabling Proxmox Datacenter Manager
+78.00 €
+What are the features of Seeweb's VPC?
+Our virtual private cloud computing solution is based on
+fully dedicated hardware
+for the customer. Compliant with key standards such as ISO27001 certification, it ensures full adherence to
+GDPR-compliant
+codes of conduct, such as CISPE.
+Ideal for managing
+workloads
+in enterprise environments and as an extension of your
+on-premise
+data center. It allows you to create virtual machines without limitations, managing virtualization through
+Proxmox VE Standard
+.
+Any plan can be activated quickly and combined with different levels of support (Basic, Global, Proactive).
+Centralized Multi-Cluster Management with Proxmox Datacenter Manager
+Proxmox Datacenter Manager
+enables the administration of multiple Proxmox VE clusters and standalone nodes from a single interface, even when they are distributed across different data centers or locations. The platform provides a centralized view of the infrastructure, resource monitoring, virtual machine and container lifecycle management, as well as the ability to perform live migrations between different clusters.
+Proxmox Datacenter Manager does not require any additional licenses or subscriptions. However, the solution must be installed on a dedicated virtual machine, with a recommended sizing of 2 CPU cores, 4 GB of RAM, and 40–60 GB of storage.
+This configuration is generally suitable for managing between 1 and 4 Proxmox VE clusters. As the number of clusters or managed resources increases, the resources allocated to the virtual machine should be scaled accordingly.
+How can I configure my private cloud with Seeweb?
+Seeweb's Virtual Private Cloud allows you to deploy your cloud resources within an
+isolated virtual network
+and build your environment using the available Proxmox virtualization platform.
+By choosing a
+VPN appliance
+service of type OPNsense or Fortinet FortiGate, configurable with various processor and RAM options, you provide your infrastructure with the highest levels of security and protection.
+Which hypervisor does the Virtual Private Cloud use?
+The Seeweb Virtual Private Cloud uses Proxmox VE, an open-source virtualization platform that enables companies to create and manage flexible private cloud infrastructures, optimizing costs while maintaining control over their resources.
+The solution also allows for the management of multi-tenant environments and multi-cluster infrastructures through its available management tools.
+Proxmox VE Standard + MultiPortal
+Proxmox VE Standard + MultiPortal is the license designed for businesses and partners who want to resell VPC services. This solution allows you to:
+Monitor and manage resources:
+track and allocate resources through a centralized dashboard
+Customize the brand:
+personalize the dashboard with your branding, enhancing the client experience
+Flexibly distribute resources,
+assigning them based on company needs, ensuring scalability and satisfaction.
+What is Proxmox Datacenter Manager and what advantages does it offer?
+Proxmox Datacenter Manager is an open-source centralized solution for managing Proxmox infrastructures distributed across multiple clusters or data centers.
+It allows you to:
+have a complete view of the infrastructure from a single dashboard
+monitor resource usage and performance
+manage VMs and containers at scale
+perform live migrations between clusters without downtime.
+It is particularly suitable for enterprise and multi-site environments, where reducing operational complexity and improving efficiency are essential.
+How can I increase resources on VPC?
+Our infrastructure is designed to scale, ensuring your VPC grows with your business.
+Choose the amount of RAM and storage based on your needs, in the data center of your choice. To scale horizontally, you can add
+additional hosts
+at any time or upgrade your resources on a single host.
+What support levels are possible on VPC?
+Our assistance levels are multiple and depend on the customer's management needs. From basic system support to proactive and predictive control of your architecture, VPC allows you to select, with the support of our presales consultancy, your infrastructure support contract. Additionally, support can be extended to the
+virtual machines
+in your private cloud.
+How can I enable a geographic redundancy system on VPC?
+Virtual Private Cloud is a high-availability, high-performance resilient infrastructure that allows you to achieve isolation and flexibility at the same time. Based on the best available hardware, redundant SAN, and always equipped with the latest-generation processors, your architecture can be integrated with additional levels of reliability.
+With the HA Proxmox Appliance option, for example, you achieve high tolerance for potential failures of the primary node. But you can also design redundant infrastructures across multiple data centers, relying on our
+presales technical consultancy
+.
+Contact us
+via live chat or call our toll-free number
++39 0775 880041
+.
+You could be interested to
+Cloud Server Shared CPU
+Cloud Server Shared CPU is the cloud on demand service for the applications that don’t request Mission Critical infrastructures and for testing, development, staging and pre production.
+Discover more
+Foundation Server
+Ideal for your business critical projects and virtualized infrastructures, Foundation Server is the dedicated server with the best storage available on the market.
+Discover more
+Cloud Server
+Cloud Server is a real virtual HA server with guaranteed parameters. It is realized on multiprocessor, multicores machines with an N+1 redundancy and high availability SAN. Horizontal and vertical scalability.
+Discover more
+Seeweb
+Email
+info@seeweb.it
+Contact Us
++39 0775 880041
+Sedi
+Milano
+Via Caldera 21
+Blue Building, ala 1
+20153 - Italia
+(+39) 02 87365100
+Frosinone
+Via A. Vona 66
+03100 Italia
+(+39) 0775 880 041
+Lugano
+Via Vergiò - Breganzona
+6932 Svizzera
+Zurigo
+Hofwisenstrasse 56 - Rümlang
+8153 Svizzera
+Sofia
+16V Barzaritsa Str.
+Ovcha Kupel District
+1618 Bulgaria
+Products
+Compute
+Cloud Server
+Cloud Server Shared CPU
+Cloud Server High Memory
+Cloud Server GPU
+Serverless GPU
+Cloud Server NPU
+Cloud Hosting
+Shared Hosting
+Services
+Cloud Mail
+Cloud DB
+Cloud Streaming
+Proxmox Infrastructure
+Plesk & cPanel
+Technical Support
+Storage
+Cloud Object Storage
+Cloud ScaleOut Filer
+Kubernetes
+Kubernetes Service
+Kubernetes Storage
+Dedicated Infrastructures
+Virtual Private Cloud
+Foundation Server
+Housing & Colocation
+Cloud Appliance
+Security
+SSL certificates
+Server Antivirus
+Cloud Backup
+Cloud Data Protection
+Solutions
+Disaster Recovery
+Quick Security Assessment
+Backup Recovery Test
+Ransomware Scanner
+NIS2
+Data Center
+Our Data Centers
+Data Center SLA
+Direct traceroute
+Bandwidth usage
+Community
+FAQ
+Success Cases
+White Paper
+Partner Program
+Work with us
+Developer Area
+Company
+About Us
+The DHH Group
+Our contacts
+Corporate Social Responsibility
+European Cloud
+Certifications
+Blog
+Seeweb
+© srl 1998-2026 – c.s. 103.000 EURO - CCIAA 17793/98 - REA 126233 - p.iva e c/f 02043220603
+ACCESSIBILITY
+GENERAL CONDITIONS
+PRIVACY POLICY
+COOKIE CONSENT
+SITEMAP

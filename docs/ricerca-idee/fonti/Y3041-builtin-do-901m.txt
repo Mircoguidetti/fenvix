@@ -1,0 +1,91 @@
+URL: https://builtin.com/articles/digitalocean-reports-901m-2025-revenue-raises-growth-outlook
+Scaricata: 2026-12-14 07:29 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+DigitalOcean Reports $901M in 2025 Revenue, Raises Growth Outlook | Built In
+Companies
+Jobs
+Articles
+View All Jobs
+Join
+Log In
+For Employers
+DigitalOcean Reports $901M in 2025 Revenue, Raises Growth Outlook
+The company closed out 2025 with a net income of $259 million following its launch of new core cloud and AI-native capabilities.
+Written by
+Built In Staff, With AI
+Published on Feb. 25, 2026
+Photo: Shutterstock
+REVIEWED BY
+Rose Velazquez
+| Feb 25, 2026
+AI cloud infrastructure company
+DigitalOcean
+reported fourth quarter revenue of $242 million for 2025, which is up 18 percent over the previous year. With total revenue for the year reaching $901 million, DigitalOcean saw its net income hit $259 million, marking a 207 percent year-over-year increase. The company raised its growth outlook, projecting 21 percent growth for 2026.
+Growth among artificial intelligence customers contributed to these outcomes, with the annual run-rate revenue for DigitalOcean’s AI customers reaching $120 million. More than 70 percent of that revenue derived from inference services and core cloud products. Revenue from the largest customers, those spending upwards of $1 million, saw 123 percent year-over-year growth.
+Operational developments last year included the launch of new core cloud and AI-native capabilities alongside the public preview of DigitalOcean’s Agent Development Kit. For the first quarter of 2026, the company anticipates revenue between $249 million and $250 million. It expects its 2026 full-year revenue to fall around $1.1 billion.
+“AI is reshaping entire industries, and we are built for this shift. DigitalOcean’s Agentic Inference Cloud is gaining further traction with large cloud and AI-native customers that are driving the shift, which is evident in our strong Q4 performance and our increased outlook for 2026 and 2027,” Paddy Srinivasan, CEO of DigitalOcean, said in a
+statement
+.
+Related Resources
+Tech & Startup Jobs in Colorado
+DigitalOcean is Hiring
+|
+View All Jobs
+This article was drafted by a generative AI tool, using information from press releases and company blogs provided by our staff. All content was reviewed by a Built In editor and went through a fact-checking process to ensure accuracy. Errors can be reported to our team at
+[email protected]
+.
+Recent  Articles
+What to Know About OpenAI’s GPT-5: Key Features and Updates
+With Grok 4, Elon Musk Promises a Smarter, More Capable AI. Does it Deliver?
+OpenAI Finally Released Its Free gpt-oss Models. Here’s What They Can Do.
+Explore Job Matches
+.
+Job Title or Keyword
+Clear search
+Location
+Job Type
+Clear
+Apply
+See Jobs
+Companies
+Jobs
+Tracker
+Articles
+More
+Join
+Log In
+Tech Jobs
+Companies
+Articles
+Remote
+Salaries
+Best Places To Work
+Tech Hubs
+Post Job
+© 2026 Built In. All rights reserved.
+About
+Our Story
+Careers
+Our Staff Writers
+Content Descriptions
+Get Involved
+Recruit With Built In
+Become an Expert Contributor
+Resources
+Customer Support
+Share Feedback
+Report a Bug
+Job Tools + Career Resources
+Browse Jobs
+A-Z
+Hubs
+Our Sites
+© 2026 Built In. All rights reserved.
+Learning Lab User Agreement
+Accessibility Statement
+Copyright Policy
+Privacy Policy
+Terms of Use
+Your Privacy Choices/Cookie Settings
+CA Notice of Collection

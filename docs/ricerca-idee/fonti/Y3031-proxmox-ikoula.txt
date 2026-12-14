@@ -1,0 +1,348 @@
+URL: https://proxmox.com/en/about/about-us/stories/story/ikoula
+Scaricata: 2026-12-14 07:29 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Ikoula migrates VPS infrastructure from Hyper-V to Proxmox VE
+Search
+Select your language
+English
+German
+Home
+Products
+Proxmox Virtual Environment
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Proxmox Backup Server
+Overview
+Features
+Get Started
+Requirements
+Pricing
+Proxmox Mail Gateway
+Overview
+Features
+Get Started
+Requirements
+Virtual Appliance
+Pricing
+Proxmox Datacenter Manager
+Overview
+Benefits
+Features
+Downloads
+Proxmox Virtual Environment
+ISO
+Documentation
+Agreements
+Proxmox Backup Server
+ISO
+Documentation
+Agreements
+Proxmox Mail Gateway
+ISO
+Documentation
+Agreements
+Proxmox Datacenter Manager
+ISO
+Documentation
+Services
+Support & Services
+Enterprise Support Services
+Online Support Services
+Customer Portal
+Community Forum
+Training
+Training
+Course Catalog
+Videos
+FAQ
+Partners
+Find a Partner
+Explore
+Reseller Partner
+Success Stories
+All Partners
+Not yet a Partner?
+Become a partner
+About
+About us
+Company
+Careers
+Events
+Success Stories
+Open Source
+Community
+Developers
+Bug and feature requests
+Source Code (Git)
+Company Details
+Press Releases
+Media Kit
+In the News
+Newsletter
+Contact us →
+Get Help
+Customer Portal
+Community Forum
+Support
+Contact Us
+Buy now
+Search
+Select your language
+English
+German
+Home
+Products
+Proxmox Virtual Environment
+Overview
+Features
+Get Started
+Requirements
+Comparison
+Pricing
+Proxmox Backup Server
+Overview
+Features
+Get Started
+Requirements
+Pricing
+Proxmox Mail Gateway
+Overview
+Features
+Get Started
+Requirements
+Virtual Appliance
+Pricing
+Proxmox Datacenter Manager
+Overview
+Benefits
+Features
+Downloads
+Proxmox Virtual Environment
+ISO
+Documentation
+Agreements
+Proxmox Backup Server
+ISO
+Documentation
+Agreements
+Proxmox Mail Gateway
+ISO
+Documentation
+Agreements
+Proxmox Datacenter Manager
+ISO
+Documentation
+Services
+Support & Services
+Enterprise Support Services
+Online Support Services
+Customer Portal
+Community Forum
+Training
+Training
+Course Catalog
+Videos
+FAQ
+Partners
+Find a Partner
+Explore
+Reseller Partner
+Success Stories
+All Partners
+Not yet a Partner?
+Become a partner
+About
+About us
+Company
+Careers
+Events
+Success Stories
+Open Source
+Community
+Developers
+Bug and feature requests
+Source Code (Git)
+Company Details
+Press Releases
+Media Kit
+In the News
+Newsletter
+Contact us →
+Filter - Success Stories
+Type
+Education
+Enterprise
+Health
+NGO
+Government
+Product
+Proxmox Virtual Environment
+Proxmox Backup Server
+Proxmox Mail Gateway
+Regions
+Africa
+Ethiopia
+Asia
+China
+India
+Indonesia
+Philippines
+Singapore
+South Korea
+Taiwan
+Thailand
+United Arab Emirates
+Bangladesh
+Europe
+Austria
+Belgium
+Czech Republic
+Croatia
+Denmark
+France
+Germany
+Greece
+Italy
+Latvia
+Netherlands
+Norway
+Poland
+Portugal
+Switzerland
+Spain
+United Kingdom
+Slovakia
+North America
+Canada
+USA
+Mexico
+South America
+Argentina
+Bolivia
+Brazil
+Colombia
+Antarctica
+Filter - Success Stories
+Type
+Education
+Enterprise
+Health
+NGO
+Government
+Product
+Proxmox Virtual Environment
+Proxmox Backup Server
+Proxmox Mail Gateway
+Regions
+Africa
+Ethiopia
+Asia
+China
+India
+Indonesia
+Philippines
+Singapore
+South Korea
+Taiwan
+Thailand
+United Arab Emirates
+Bangladesh
+Europe
+Austria
+Belgium
+Czech Republic
+Croatia
+Denmark
+France
+Germany
+Greece
+Italy
+Latvia
+Netherlands
+Norway
+Poland
+Portugal
+Switzerland
+Spain
+United Kingdom
+Slovakia
+North America
+Canada
+USA
+Mexico
+South America
+Argentina
+Bolivia
+Brazil
+Colombia
+Antarctica
+Europe
+France
+Success Stories
+Enterprise
+Proxmox Virtual Environment
+November 24, 2025
+Download:
+English
+German
+Ikoula migrates VPS infrastructure from Hyper-V to Proxmox VE
+Five years ago, French web hosting provider Ikoula has taken a bold step forward: migrating their VPS services from Microsoft Hyper-V to Proxmox VE. The result? Lower costs, greater reliability, and a rock-solid foundation for future growth.
+Ikoula runs its own data centers in France and has been delivering hosting, cloud, and managed IT services for decades. But as customer demand grew, so did the need for a virtualization platform that was cost-efficient, flexible, and future-proof. Proxmox VE quickly emerged as the perfect fit.
+"The Proxmox VE technology stack is extremely robust, fully open-source, and built on some of the best tools for the hosting industry," says Joaquim Dos Santos, R&D Director at Ikoula. "The subscription model is crystal clear, budget-friendly, and the strong community support combined with detailed documentation made it an easy choice."
+From dedicated servers to VPS at scale
+Ikoula first introduced Proxmox VE as an option for customers renting dedicated servers. With just a few clicks, customers could run their own Proxmox VE instance and take advantage of enterprise-class features like high availability (HA), software-defined networking (SDN), and Ceph-based storage. All from a single intuitive interface. Implementation was quick:
+"Rolling out Proxmox VE took just about a month," explains Dos Santos. "We tested across different generations of hardware, and it worked seamlessly. Proxmox VE supports an incredible range of configurations."
+Encouraged by this success, Ikoula went a step further: migrating its entire VPS infrastructure.
+Smooth migration, smarter economics
+The transition wasn’t just about technology – it was about rethinking the economics of hosting. "With Proxmox VE, there are no more licensing fees. That alone allowed us to redefine our business model," says Dos Santos.
+With Proxmox VE, there are no more licensing fees. We now have a cost structure that is transparent and easy to manage.
+Joaquim Dos Santos, R&D Director
+"Add to that the predictable subscription pricing and we now have a cost structure that is transparent and easy to manage."
+The migration process included re-architecting network configurations, scripting Hyper-V VM migrations, and building out new backup strategies. All supported by Proxmox VE’s rich API, documentation, and community expertise.
+What’s next?
+Ikoula isn’t stopping here. With Proxmox VE now powering most of their VPS business, they’re already planning to expand the range of operating systems available and explore the data-center-oriented features of the new Proxmox Datacenter Manager.
+"We’re excited to push further with Proxmox products," Dos Santos concludes. "Please keep up the great work!"
+Joaquim Dos Santos
+R&D Director
+About Ikoula
+Ikoula is located in France and offers expertise in web hosting, cloud computing, and managed services. A pioneer in shared web hosting and IT infrastructure management, Ikoula has built up comprehensive expertise based on strong technological foundations. The company operates two dedicated data centers in France and their team of experts is passionate about serving their customers' infrastructures. Established in 1998, Ikoula today has a staff of 52 employees.
+Contact
+City:
+Paris
+Country:
+France
+Website:
+https://www.ikoula.com
+Products
+Proxmox Virtual Environment
+Proxmox Datacenter Manager
+Proxmox Backup Server
+Proxmox Mail Gateway
+Downloads
+Support
+Resources
+Community
+Developers
+Success Stories
+Press Room
+Videos
+Training
+Newsletter
+Email
+*
+I agree with the
+privacy policy
+*
+Subscribe
+About Proxmox
+Careers
+Contact Us
+Legal
+Sitemap
+Privacy Policy
+Copyright © 2004 - 2026 Proxmox Server Solutions GmbH. All rights reserved.

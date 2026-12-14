@@ -1,0 +1,471 @@
+URL: https://www.hostinger.com/support/6988144-what-is-kvm-virtualization-at-hostinger/
+Scaricata: 2026-12-14 07:30 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+What is KVM Virtualization at Hostinger?
+Skip to content
+Pricing
+Products
+Solutions
+Developers
+Resources
+AI and automation
+Hosting
+Domains
+Websites and apps
+Ecommerce
+Email and marketing
+Hostinger Agent
+New
+AI personal assistant for your daily business tasks
+OpenClaw
+Personal, always-on AI assistant for everyday automation.
+Hermes Agent
+New
+Persistent, context-aware AI agent for continuous automations.
+Self-hosted n8n
+Custom, node-based AI workflows with full control.
+AI automation apps
+One plan, any AI automation app. Switch anytime.
+Agentic Mail
+Email built for AI agents and workflows.
+Create and grow
+AI Builder
+Popular
+Describe what you need and AI will build it. No tech skills needed.
+Email marketing
+Create and send AI powered email campaigns.
+Web hosting
+Fast, reliable shared hosting.
+Managed hosting for WordPress
+Managed WordPress with AI tools and auto updates.
+WooCommerce hosting
+Optimized for online stores with pre-installed checkout.
+Cloud hosting
+Dedicated resources for high-traffic sites.
+Agency hosting
+Manage 300 client sites, white-label dashboards.
+VPS and apps
+VPS hosting
+AMD EPYC CPUs, NVMe SSDs, Docker, and full root access.
+AI-managed VPS
+Run a VPS in plain language, no tech skills required.
+GPU hosting
+Rent high-performance cloud GPUs by the hour.
+Web apps hosting
+Deploy apps from your AI coding assistant or GitHub.
+1-click applications
+Deploy open-source apps instantly on your own virtual server.
+Search domains
+Find and check domain name availability.
+Buy a domain
+Register a domain name for your website.
+Transfer domain
+Move your existing domain to Hostinger.
+Full TLD list
+Compare prices across 500+ extensions.
+Free domain
+Get a free domain with selected hosting plans.
+.web domain
+Get notified when .web domains open.
+Domain name generator
+Get creative domain ideas instantly.
+AI Builder
+Popular
+Describe what you need and AI will build it. No tech skills needed.
+Managed hosting for WordPress
+Create WordPress sites faster with AI tools.
+Explore templates
+Ready to use templates for websites, apps and newsletters.
+Hire an expert
+Connect with certified Hostinger agencies.
+Ecommerce
+New
+Everything you need to launch, run and scale your ecommerce business.
+Managed WooCommerce
+Optimized for online stores with pre-installed checkout.
+Explore ecommerce templates
+Use a customizable template to kick-start your online store.
+Business email
+Create a professional business email address.
+Email marketing
+Create and send AI powered email campaigns.
+Google Workspace
+Get Gmail and Google collaboration tools for teams.
+Hostinger Agent
+New
+AI personal assistant for your daily business tasks
+OpenClaw
+Personal, always-on AI assistant for everyday automation.
+Hermes Agent
+New
+Persistent, context-aware AI agent for continuous automations.
+Self-hosted n8n
+Custom, node-based AI workflows with full control.
+AI automation apps
+One plan, any AI automation app. Switch anytime.
+Agentic Mail
+Email built for AI agents and workflows.
+Create and grow
+AI Builder
+Popular
+Describe what you need and AI will build it. No tech skills needed.
+Email marketing
+Create and send AI powered email campaigns.
+Agentic AI hub
+Use agents. Build agents. Host agents.
+Hostinger's agentic AI ecosystem is built for all three.
+Explore agentic AI
+Launch and build
+Sell and grow
+Automate
+For agencies
+Launch your business online
+Build a website with AI and let it bring in customers.
+Create websites with AI
+Turn your idea into a website in minutes.
+AI app builder
+Build and launch web apps without coding.
+Rebuild your site with AI
+Recreate and improve your existing website.
+Create games with AI
+Build and publish games without coding.
+Start from a template
+Start with an existing project and make it your own.
+Take bookings online
+Let customers book and pay online.
+Sell online
+Create an online store and start selling.
+Start a newsletter
+Create campaigns and grow your subscriber list.
+Generate leads
+Turn website visitors into leads and customers.
+Automate your business
+Save time by automating everyday tasks with AI.
+Launch an AI automation app
+Pick a ready-made AI agent and switch anytime. No setup.
+Agency hosting
+Host and manage all your client websites.
+Referral program
+Earn rewards by referring new customers.
+Partner Program
+Grow your agency with exclusive partner benefits.
+Agency directory
+Get discovered by businesses looking for experts.
+Launch your business online
+Build a website with AI and let it bring in customers.
+Create websites with AI
+Turn your idea into a website in minutes.
+AI app builder
+Build and launch web apps without coding.
+Rebuild your site with AI
+Recreate and improve your existing website.
+Create games with AI
+Build and publish games without coding.
+Start from a template
+Start with an existing project and make it your own.
+Take bookings online
+Let customers book and pay online.
+Developers tools
+Hosting
+Documentation and APIs
+Community
+AI coding templates
+Build with your AI coding assistant using starter templates.
+Hostinger Connector
+Build sites and manage hosting with your AI coding assistant.
+Hostinger Headless
+New
+Backend and hosting for your AI-built projects.
+Hostinger CLI
+Control Hostinger from your terminal, scripts, and agents.
+Hostinger Preview
+New
+Share your localhost app with anyone using one command.
+Hostinger Mail API & CLI
+Send and manage email from your terminal, scripts, and automated workflows.
+Hostinger SDK
+Official Hostinger libraries for your language.
+Open-source partners
+New
+Earn on referrals while your users save on hosting.
+VPS hosting
+AMD EPYC CPUs, NVMe SSDs, Docker, and full root access.
+Node.js hosting
+Deploy Node.js apps in 1-click, fully managed.
+GPU hosting
+Rent high-performance cloud GPUs by the hour.
+Web hosting
+Fast, reliable shared hosting.
+AI router
+One API for every LLM.
+Agentic Mail
+Email built for AI agents and workflows.
+Hostinger API
+API reference for every product.
+Documentation
+Guides and examples for every tool.
+System status
+Live uptime and incident updates.
+AI coding templates
+Build with your AI coding assistant using starter templates.
+Hostinger Connector
+Build sites and manage hosting with your AI coding assistant.
+Hostinger Headless
+New
+Backend and hosting for your AI-built projects.
+Hostinger CLI
+Control Hostinger from your terminal, scripts, and agents.
+Hostinger Preview
+New
+Share your localhost app with anyone using one command.
+Hostinger Mail API & CLI
+Send and manage email from your terminal, scripts, and automated workflows.
+Hostinger SDK
+Official Hostinger libraries for your language.
+Open-source partners
+New
+Earn on referrals while your users save on hosting.
+Open-source partners
+New
+Earn 20% commission
+Add a Deploy on Hostinger button to your project and earn from every referral.
+Become a partner
+Blog
+Expert tips, product updates, and customer stories.
+Changelog
+Latest releases and new features.
+Roadmap
+What we’re building next.
+About
+Meet the people and platform behind your success.
+Careers
+Explore open roles at Hostinger.
+Contact
+How to reach us.
+Knowledge Base
+Help articles and guides for every Hostinger service.
+Tutorials
+Articles to help you achieve your online success story.
+Hostinger Academy
+Practical video guides to help you build and grow online.
+Learning lab
+Guided paths to build, launch, and grow online.
+Newsroom
+Official Hostinger news and press releases.
+AI Visibility Checker
+Free tool to check if AI can access and read your website.
+Learning lab
+Find the right learning path for you
+Choose your goal, learn your way, and keep building with confidence.
+Go to Learning lab
+Ask AI
+Ask AI
+Search
+Category
+Search in all categories
+About Hostinger
+Affiliates and Referrals
+Agency Hosting Plans
+AI Automation Apps
+API
+Billing
+Blog
+Codex
+cPanel
+Design
+DNS
+Domains
+Email
+Features
+Files Management
+General
+Getting Started
+Google Ads
+Hostinger Agent
+Hostinger AI Builder
+Hostinger AI Router
+Hostinger dashboard
+Hostinger Ecommerce
+Hostinger Reach
+Integrations
+Managed apps
+MySQL Databases
+Online Store
+Pages and Navigation
+Partner Program
+PHP
+Profile Management
+SEO
+SSL Certificates
+VPS
+Website
+Website Elements
+Website Sections
+Home
+»
+Support
+»
+VPS
+»
+Getting Started
+»
+What is KVM Virtualization at Hostinger?
+What is KVM Virtualization at Hostinger?
+Find out more about KVM on VPS plans at Hostinger
+Updated 2 months ago
+Kernel-based Virtual Machine (KVM) virtualization at Hostinger runs each VPS as a fully independent server with its own kernel and separate resources, instead of sharing the host’s kernel like container-based VPS plans. This gives you stronger isolation, more stable performance, and support for tools such as Docker, Kubernetes, and VPN software.
+What is Virtualization?
+Virtualization
+is the process of managing a system’s singular resource, such as
+RAM
+,
+CPU
+, or
+disk space
+, as
+multiple resources
+. This allows one physical system to operate as if it were several independent systems.
+There are
+two main types
+of virtualization technology —
+containers
+and
+virtual machines (VM)
+.
+The
+key difference
+between containers and virtual machines is that while containers share the host resources, virtual machines virtualize an entire machine, including its own kernel, network card, disk space, and graphics adapter.
+What is KVM?
+Kernel-based Virtual Machine (KVM)
+is a full virtualization solution that allows a VPS to function as a completely independent server. This approach provides
+greater resource allocation
+,
+stronger isolation
+, and
+enhanced customizability
+compared to container-based solutions.
+What makes KVM VPS different?
+As container-type VPS shares the underlying physical hardware with other VPS, some configurations are still limited. Performance can also vary depending on the total workload of all the VPS hosted on the physical server.
+KVM technology ensures each VPS gets entirely separate resources, even if they share the host server, providing better performance and stability.
+Using a KVM allows for more functionality on your VPS, such as:
+Using the latest Linux kernels
+Using application containers, such as Docker and Kubernetes
+Installing a VPN, like PPTP or OpenVPN
+Changing network interface parameters (IPv4/IPv6)
+See
+Is nested virtualization supported in Hostinger?
+for other details about virtualization on Hostinger VPS.
+Can an existing VPS be migrated to KVM?
+VPS purchased before
+April 18th, 2023
+, use
+OpenVZ
+, a type of container-based virtualization. Because of the differing virtualization technologies, an automatic switch from OpenVZ to KVM is not possible.
+If you’re interested in KVM, you can
+get a new KVM VPS plan
+and
+manually migrate your content
+instead.
+×
+Related Articles
+Is Nested Virtualization supported in Hostinger?
+How to migrate your VPS from OpenVZ to KVM at Hostinger
+What is Hostinger VPS hosting?
+How to upgrade a VPS server at Hostinger
+Did this article answer your question?
+Yes
+No
+Glad it did! Check out more guides
+here
+.
+Let's find what's missing.
+What information were you looking for that this article didn't cover?
+Continue to support
+Got it, thanks. We're connecting you to Hostinger Agent now — we've already shared what you told us, so you won't need to repeat it.
+Table of contents
+What is Virtualization?
+What is KVM?
+What makes KVM VPS different?
+Can an existing VPS be migrated to KVM?
+Hosting
+Web hosting
+Shared hosting
+Hosting for WordPress
+VPS hosting
+Self-hosted n8n
+Business email
+Cloud hosting
+Hosting for WooCommerce
+Hosting for agencies
+Minecraft hosting
+Hermes Agent VPS
+OpenClaw
+Paperclip VPS
+Google Workspace
+Domain
+Domain name search
+Buy a domain
+Cheap domain names
+Free domain
+WHOIS Lookup
+DNS Propagation Checker
+Free SSL certificate
+Domain transfer
+Domain extensions
+Personal domain name
+Premium domains
+Tools
+AI Builder
+Drag-and-drop website builder
+Ecommerce Website Builder
+Templates
+Domain Name Generator
+Print on Demand
+Link in Bio
+Business Name Generator
+AI Newsletter Generator
+AI Logo Generator
+Migrate to Hostinger
+AI visibility checker
+Hostinger API
+Hostinger Agent
+Information
+Pricing
+Reviews
+Affiliate program
+Educational partnership
+Referral program
+Agency directory
+Black Friday deals
+Roadmap
+Changelog
+System status
+Trust center
+Sitemap
+EntityMap
+Company
+About Hostinger
+Our technology
+Newsroom
+Careers
+Blog
+Student discount
+Sustainability
+Awards
+Principles
+Hostinger Restore
+Support
+Tutorials
+Knowledge Base
+Hostinger Academy
+Contact us
+Report abuse
+Hire an expert
+NPRD request policy
+Privacy policy
+Refund policy
+Terms of service
+and more
+© 2004-2026 Hostinger - Premium Web Hosting, Cloud, VPS, AI Website Builder & Domain Registration Services.
+Prices are listed without VAT

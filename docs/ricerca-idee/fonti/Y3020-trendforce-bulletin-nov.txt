@@ -1,0 +1,264 @@
+URL: https://www.trendforce.com/research/download/RP261104XL
+Scaricata: 2026-12-14 07:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+DRAM Market Bulletin - Nov. 4, 2026 | TrendForce
+Research Report
+Back
+Research Report
+AI & Smart Terminals
+AI Server / Data Center
+Consumer Electronics
+Robot
+Semiconductors
+Memory & Storage
+Wafer Fabrication / Foundry
+Semiconductor Device
+IC Design
+IC Testing & Packaging
+Optoelectronics & Displays
+Display Panel
+Display Applications
+Specialty LED
+LED Lighting
+LED Display
+Emerging Technologies & Applications
+Green Energy & Storage
+Automotive / EV
+Selected Topics
+Semiconductors
+Telecommunications
+Computer System
+Consumer Electronics
+Automotive / EV
+Green Energy & Storage
+Display Panel & LED
+Economics
+Data Center Tracker
+Membership
+Back
+Semiconductor
+Display
+N
+Optoelectronics
+N
+Green Energy
+ICT Applications Research
+Selected Topics
+Price Trends
+Back
+DRAM
+DRAM Spot Price
+DRAM Contract Price
+Module Spot Price
+GDDR Spot Price
+LPDDR Spot Price
+Mobile DRAM Contract Price
+NAND Flash
+NAND Flash Spot Price
+NAND Flash Contract Price
+Wafer Spot Price
+Memory Card Spot Price
+PC-Client OEM SSD Contract Price
+SSD Street Price
+NAND Flash Wafer Contract Price
+eMMC Spot Price
+eMMC/UFS Contract Price
+TFT-LCD
+Large Size Panel Price
+LCD Smartphone Panel Price
+Street Price
+Large Size Panel Shipment
+PV
+Polysilicon
+Wafer
+Cell
+Module
+PV Glass
+Li-Ion Battery
+Battery Cell & Pack
+Precursor & Cathode Material
+Anode Material
+Separator
+Electrolyte
+Li & Co & Ni
+Other
+Insights
+Back
+Industry Insights
+News
+Press Center
+Roadshow
+Discover
+Back
+DataTrack
+AI Agent
+Careers
+Sign In
+Get Support
+Popular Keywords
+#DRAM
+#Foundry
+#AI Server
+#HBM
+#FOPLP
+#CoWoS
+#NAND Flash
+#Automotive
+#MLCC
+#Server
+#Micro LED
+#IC Design
+Shopping List
+0 items
+Your cart is empty
+Total
+USD 0
+View Cart
+Sign In
+Research Reports
+Home
+Research Reports
+USD
+18,000
+Download Report
+Contact Us
+DRAM Market Bulletin - Nov. 4, 2026
+Last Modified
+2026-11-04
+Update Frequency
+Weekly
+Format
+PDF
+Trial Report Download
+Contact Us
+Server DRAM contract prices are rising, with gains varying by RDIMM capacity, while overall spot momentum remains limited. SK hynix and Samsung reported higher DRAM shipments and prices, along with growing profits. HBM4 is ramping, and next year’s supply is sold out. As the LTA share rises, DRAM pricing and supply are shifting toward long-term contracts.
+Key Highlights
+Contract market: Server DRAM contract prices are rising, with gains varying by RDIMM capacity.
+Spot market: DDR5 buyers have limited room to chase prices. DDR4 buyers are holding back, and volumes are thinning.
+Earnings: SK hynix and Samsung both grew DRAM shipments and prices. Their ASP gains outpaced the industry, and margins rose further.
+HBM: SK hynix’s HBM4 will overtake HBM3e, and its volumes and prices for next year are already agreed. Samsung’s supply for next year is sold out, and HBM4e mass production starts next year.
+LTA trend: Suppliers are raising their LTA share and use floor prices, volume commitments and prepayments to lock in demand and funding. DRAM pricing is shifting toward long-term contracts.
+Table of Contents
+Market Update
+TrendForce’s View
+Samsung’s and SK hynix’s Respective DRAM Operating Profit Margins
+<Total Pages: 2>
+Sector:
+Memory & Storage
+Tag:
+DRAM
+Contract Price
+Market Bulletin
+Production Capacity
+Revenue
+Spot Price
+Supply & Demand
+Spotlight Report
+DRAM Monthly Datasheet Nov. 2026
+2026/11/16
+Semiconductors
+EXCEL
+NAND Flash Monthly Datasheet Nov. 2026
+2026/11/13
+Semiconductors
+EXCEL
+4Q26 Memory Price Forecast
+2026/09/24
+Semiconductors
+PDF
+Memory Market Outlook: 2026-2027 DRAM & NAND Revenue and Capex Analysis
+2026/10/01
+Semiconductors
+PDF
+DRAM Contract Price Sep. 2026
+2026/09/30
+Semiconductors
+PDF
+DRAM Contract Price Oct. 2026
+2026/10/30
+Semiconductors
+PDF
+DRAM Market Bulletin
+Related Reports
+DRAM Market Bulletin - Dec. 9, 2026
+2026/12/09
+DRAM
+PDF
+DRAM Market Bulletin - Dec. 2, 2026
+2026/12/02
+DRAM
+PDF
+DRAM Market Bulletin - Nov. 25, 2026
+2026/11/25
+DRAM
+PDF
+DRAM Market Bulletin - Nov. 18, 2026
+2026/11/18
+DRAM
+PDF
+DRAM Market Bulletin - Oct. 28, 2026
+2026/10/28
+DRAM
+PDF
+DRAM Market Bulletin - Oct. 21, 2026
+2026/10/21
+DRAM
+PDF
+Download Report
+Sign in and Download Report
+USD
+18,000
+Buy Now
+Membership
+DRAM Market Bulletin
+Spotlight Report
+DRAM Monthly Datasheet Nov. 2026
+2026/11/16
+Semiconductors
+EXCEL
+NAND Flash Monthly Datasheet Nov. 2026
+2026/11/13
+Semiconductors
+EXCEL
+4Q26 Memory Price Forecast
+2026/09/24
+Semiconductors
+PDF
+Memory Market Outlook: 2026-2027 DRAM & NAND Revenue and Capex Analysis
+2026/10/01
+Semiconductors
+PDF
+DRAM Contract Price Sep. 2026
+2026/09/30
+Semiconductors
+PDF
+DRAM Contract Price Oct. 2026
+2026/10/30
+Semiconductors
+PDF
+About Us
+Research Report
+Tags
+Industry Insights
+Terms of Use
+Privacy Policy
+Membership Terms & Conditions
+Careers
+Contact Us
+Subscribe to Industry Insights
+Subscribe
+English
+繁體中文
+简体中文
+© 2026 TrendForce Corp. All rights reserved
+Get in touch with us
+Your Email
+Message
+Send
+Cancel
+Get in touch with us
+Your Email
+Message
+Send
+Cancel

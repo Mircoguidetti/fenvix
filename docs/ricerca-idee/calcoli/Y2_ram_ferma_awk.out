@@ -1,0 +1,6 @@
+GOOGLE 2011, metodo awk (request = prima valida)
+  per task, non usata: n = 197029  media  -0.7%  mediana  72.1%  p10   8.7%  p90  96.7%
+  parco (pesato request x tempo): non usata  44.0%
+GOOGLE 2011 server, metodo awk
+  per server, memoria libera: n = 12481  media  52.7%  mediana  51.3%  p10  30.4%  p90  77.2%
+  parco server: non usata  53.8% della capacita'

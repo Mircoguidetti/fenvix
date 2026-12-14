@@ -1,0 +1,1075 @@
+URL: https://www.pdl.cmu.edu/ftp/CloudComputing/googletrace-socc2012.pdf
+Scaricata: 2026-12-14 07:26 UTC
+HTTP: 200 application/pdf 
+---
+             Heterogeneity and Dynamicity of Clouds at Scale:
+                          Google Trace Analysis
+
+                                                Charles Reiss                             Alexey Tumanov
+                                           University of California,                 Carnegie Mellon University
+                                                     atumanov@cmu.edu
+                                                  Berkeley
+                           charles@eecs.berkeley.edu
+                  Gregory R. Ganger         Randy H. Katz       Michael A. Kozuch
+               Carnegie Mellon University                           University of California,                        Intel Labs
+               ganger@ece.cmu.edu                                          Berkeley                     michael.a.kozuch@intel.com
+                                                              randy@eecs.berkeley.edu
+
+ABSTRACT                                                                             ments, cloud computing represents much higher diversity in work-
+To better understand the challenges in developing effective cloud-                   load profiles, spanning the patterns of scientific computing, elastic
+based resource schedulers, we analyze the first publicly available                   long-running Internet services, data analytics of many scales, soft-
+trace data from a sizable multi-purpose cluster. The most notable                    ware development and test, engineering optimization, and others.
+workload characteristic is heterogeneity: in resource types (e.g.,                       Although there have been many proposals for new resource man-
+cores:RAM per machine) and their usage (e.g., duration and re-                       agement approaches for cloud infrastructures [1, 12, 23, 25], and
+sources needed). Such heterogeneity reduces the effectiveness of                     effective resource management is a major challenge for the leading
+traditional slot- and core-based scheduling. Furthermore, some                       cloud infrastructure operators (e.g., Google, Microsoft, Amazon),
+tasks are constrained as to the kind of machine types they can use,                  little is understood about the details of the underlying workloads
+increasing the complexity of resource assignment and complicat-                      and their real-world operational demands. To facilitate this un-
+ing task migration. The workload is also highly dynamic, varying                     derstanding, Google recently released a substantial cluster usage
+over time and most workload features, and is driven by many short                    dataset to give researchers some visibility into real workloads [24].
+jobs that demand quick scheduling decisions. While few simplify-                         We analyze this trace to reveal several insights that we believe
+ing assumptions apply, we find that many longer-running jobs have                    are important for designers of new resource scheduling systems in-
+relatively stable resource utilizations, which can help adaptive re-                 tended for multi-purpose clouds. Our analysis exposes and charac-
+source schedulers.                                                                   terizes a number of useful, and sometimes surprising, issues to be
+                                                                                     faced by such schedulers, including:
+                                                                                         Machine and workload heterogeneity and variability. Un-
+Categories and Subject Descriptors                                                   like more traditional application and organization-specific clusters,
+D.4.7 [Operating systems]: Organization and design—Distributed                       consolidated cloud environments are likely to be constructed from a
+systems                                                                              variety of machine classes, representing different points in the con-
+                                                                                     figuration space of processing to memory to storage ratios. Several
+                                                                                     generations of machines, with different specifications, are likely
+General Terms                                                                        to be encountered, as the underlying machine types evolve over
+Measurement                                                                          time with respect to economically attractive price-performance. A
+                                                                                     subset of machines with specialized accelerators, such as graphics
+1.     INTRODUCTION                                                                  processors, may also be available in limited numbers. Finally, as
+                                                                                     the workload spans multiple organizations, it is likely to be inher-
+   Consolidation of differing tenants’ processing demands into a
+                                                                                     ently more diverse in its resource demands than one from any sin-
+common shared infrastructure plays a central role in cloud comput-
+                                                                                     gle organization. Should such a high degree of heterogeneity and
+ing. This has the advantages of statistical multiplexing of phys-
+                                                                                     variability in workload demand be encountered, it will significantly
+ical resource use and centralized asset management, as well as
+                                                                                     complicate the method by which units of resources are allocated to
+workload-specific benefits, such as sharing of common datasets and
+                                                                                     achieve good utilization without excessive waiting for resources.
+intermediate computational results. Nevertheless, consolidated en-
+                                                                                         Highly dynamic resource demand and availability. The greater
+vironments present new resource management challenges. In par-
+                                                                                     the number of organizational entities that share a common comput-
+ticular, unlike traditional scientific and supercomputing environ-
+                                                                                     ing infrastructure, each executing its own particular mix of tasks,
+                                                                                     the more dynamic their aggregated demand and arrival patterns are
+                                                                                     likely to be. Such an environment may be characterized by a large
+Permission to make digital or hard copies of all or part of this work for            dynamic range of resource demands with high variation over short
+personal or classroom use is granted without fee provided that copies are            time intervals. This would have several scheduling consequences,
+not made or distributed for profit or commercial advantage and that copies           including rapid task scheduling decision making, revision of pre-
+bear this notice and the full citation on the first page. To copy otherwise, to      vious assignment decisions, and accommodation of dynamic re-
+republish, to post on servers or to redistribute to lists, requires prior specific   source requests from longer-running jobs that experience difficult
+permission and/or a fee.                                                             to predict interference for resources over time.
+SOCC’12, October 14-17, 2012, San Jose, CA USA
+Copyright 2012 ACM 978-1-4503-1761-0/12/10 ...$15.00.
+   Predictable, but poorly predicted, resource needs. Because of        independently from the cluster scheduler, and are concerned with
+the high degree of heterogeneity and dynamism in the workloads,         metrics like instantaneous availability and tail request response times.
+one would expect that it would be difficult to achieve accurate vis-    Though it may continuously monitor such applications, scheduler
+ibility into future resource demands, thus further complicating the     activity is rare: demand is usually stable, and when it is not, the
+resource allocation problem. Nevertheless, deeper patterns of re-       necessary configuration changes do not require rescheduling most
+source usage may exist, for example, if long running tasks with         instances of the service. The scheduler has plenty of time to mea-
+resource consumption patterns that can be learned form a signifi-       sure the behavior of its long-running applications and few kinds of
+cant portion of the workload. This places a demand on resource          behavior to understand. DAG-of-task systems, on the other hand,
+schedulers to maintain more sophisticated time-based models of          may involve frequent cluster scheduler interactions, as interactive
+resource usage, at least for some tasks that can be characterized as    data analyses are now common, making scheduler latency impor-
+long running.                                                           tant. Used primarily for data-parallel computation, such systems
+   Resource class preferences and constraints. Task specifica-          are often scheduled assuming that each task will have similar re-
+tions may include constraints or preferences for particular classes     source needs, enabling approaches based on fixed-sized slots for
+of machines on which they may run, to obtain machines with spe-         each machine and not bothering with on-line monitoring or migra-
+cific configurations or with specialized accelerators. Thus, the un-    tion. HPC-like environments often have infrequent cluster schedul-
+derlying machines are not fully fungible, and there may be utiliza-     ing, where the scheduler only acts as long-lived jobs start, but with
+tion and task latency consequences when allocating a machine with       a focus on job runtimes and overall cluster utilization.
+specialized capabilities to a task that does not need it (and con-         Existing cluster schedulers are not designed to cope with a large-
+versely, when allocating a task able to exploit specialized capabili-   scale mixture of these and other application needs, let alone with
+ties to a machine without them). Such preferences and constraints       the additional challenges (e.g., extensive use of constraints [21])
+further complicate the scheduling decisions.                            not found in most current environments. Of course, Google must
+   As we shall see the remainder of the paper, these hypotheses hold    have a scheduler for the system from which the Google trace data
+true for our analyzed Google trace. Section 2 introduces the termi-     was collected, but their ongoing effort to create a new scheduler [23]
+nology of cloud resource allocation and related work. The analysis      suggests that new approaches are needed.
+of the trace along dimensions of heterogeneity and dynamicity are          Google trace. The Google cluster trace captures a range of be-
+addressed in Sections 3 and 4, respectively. We show that the trace     haviors that includes all of the above categories, among others. The
+has a wider variety of scheduling requirements than are likely to       “trace” consists of what could be considered several concurrent
+be handled by common schedulers. Section 5 focuses on what the          traces for a month of activity in a single ∼12K machine cluster.
+trace tells us about the predictability of resource usage. The im-      It includes a trace of all cluster scheduler requests and actions, a
+plications of resource preferences and constraints are addressed in     trace of per-task resource usage over time, and a trace of machine
+Section 6. Section 7 discusses our conclusions and future work.         availability. The trace describes hundreds of thousands of jobs,
+                                                                        submitted by users. Each job is composed of one to tens of thou-
+2.     BACKGROUND                                                       sands of tasks, which are programs to be executed on an available
+                                                                        machine. These tasks are not gang-scheduled, but are usually exe-
+   Trace studies play an extensive role in understanding systems
+                                                                        cuted simultaneously.
+challenges, including those facing schedulers. Since most previous
+                                                                           Each task is specified with various parameters, including prior-
+clusters have not been faced with the diverse workloads of multi-
+                                                                        ity, resource request (estimated maximum RAM and CPU needed),
+purpose clouds, most cluster trace analyses report on more homo-
+                                                                        and, sometimes, constraints (e.g., do not run on a machine without
+geneous workloads [20]. This section overviews prior work and the
+                                                                        an external IP address). These parameters span a wider range than
+Google trace analyzed in this paper.
+                                                                        seen in traditional cluster workloads; we examine them in more de-
+   Previous work. Most studied cluster workloads have fallen into
+                                                                        tail in later sections. For each task, the trace also indicates each
+one of three broad categories:
+                                                                        time it is submitted, assigned to a machine, or descheduled; these
+     • long-running services (example analyses: [2, 3, 16]): servers    records allow us to examine task and job durations and identify
+       (such as web servers) that require a certain amount of re-       unusual task and scheduler behavior. The trace also includes per-
+       sources (usually CPU time) to achieve acceptable performance     assigned-task resource usage information every five minutes from
+       and run indefinitely;                                            every machine.
+                                                                           The trace lacks precise information about the purpose of jobs and
+     • DAG-of-task systems (example analyses: [4, 11, 5]):
+                                                                        configuration of machines. The trace does include identifiers for
+       MapReduce[7]- or Dryad[10]-like systems that run many in-
+                                                                        jobs, user names, machine platforms, and configurations; however,
+       dependent short (seconds to minutes) tasks that are assumed
+                                                                        these identifiers have been obfuscated by the trace providers, so we
+       to be CPU-bound or I/O-bound; and
+                                                                        are only able to identify the distributions of job and user names
+     • high-performance (or throughput) computing (example anal-        and machine characteristics across the trace. Thus, we cannot use
+       yses: [14, 27, 9, 15]): batch queuing systems that typically     application or user names to infer what’s running. Instead, we will
+       run CPU-bound programs, can usually tolerate substantial         determine application types from tasks’ scheduling parameters and
+       wait times, and often require many machines simultaneously       resource usage. Similarly, resource (RAM and CPU) information is
+       for a long period of time (hours to days).                       provided in normalized units, so we are able to accurately compare
+                                                                        resource usage, request and capacity measurements, but we cannot
+This paper examines a workload that is a mix of these types; con-
+                                                                        report the exact number of cores or amount of memory available or
+sequently, it has a mix of their quirks. Other analyses of the same
+                                                                        used on any machine.
+workload include [13, 8, 26], which were conducted in parallel with
+                                                                           Analysis of the Google cluster trace has also been conducted
+this work.
+                                                                        independently by three other groups of researchers. Di et al. [8]
+   Each of these categories brings different challenges to a clus-
+                                                                        focus their analysis on comparing the Google trace characteristics
+ter scheduler. For example, long-running interactive services have
+                                                                        to those of Grid/HPC systems. Liu and Cho [13] study machine
+external client loads, which they distribute among their instances
+       Number of machines       Platform     CPUs     Memory                                             1.0
+                                                                                                         0.3
+                    6732        B            0.50     0.50
+                    3863        B            0.50     0.25
+                    1001        B            0.50     0.75                                               0.2
+                     795        C            1.00     1.00                                               0.8
+                     126        A            0.25     0.25
+
+
+
+
+                                                                                portion of cluster CPU
+                       52       B            0.50     0.12                                               0.1
+                        5       B            0.50     0.03                                               0.6
+                        5       B            0.50     0.97
+                        3       C            1.00     0.50                                               0.0
+                        1       B            0.50     0.06
+                                                                                                         0.4
+                                                                                                         0.2
+Table 1: Configurations of machines in the cluster. CPU and
+memory units are linearly scaled so that the maximum machine
+is 1. Machines may change configuration during the trace; we                                             0.2
+                                                                                                         0.1
+show their first configuration.
+
+                                                                                                         0.0
+properties and their lifecycle management, workload behavior, and                                          0.0
+                                                                                                             0   0.2
+                                                                                                                  5       0.4
+                                                                                                                           10     0.6
+                                                                                                                                    15   0.820   1.0
+resource utilization. Zhang et al. [26] study the trace from the per-                                                     time (hour)
+spective of energy-aware provisioning and energy-cost minimiza-
+tion, using it to motivate dynamic capacity provisioning and the
+challenges associated with it.                                            Figure 1: Normal production (top) and lower (bottom) priority
+                                                                          CPU usage by hour of day. The dark line is the median and the
+                                                                          grey band represents the quartiles.
+3.    HETEROGENEITY
+   The traced ‘cloud computing’ workload is much less homoge-
+neous than researchers often assume. It appears to be a mix of            and clock speed. In this trace, exactly 10 keys are used with more
+latency-sensitive tasks, with characteristics similar to web site serv-   than 10 possible values. 6 of these keys are used as constraints. One
+ing, and less latency-sensitive programs, with characteristics sim-       of them has 12569 unique values — an order of magnitude greater
+ilar to high-performance computing and MapReduce workloads.               than all others combined, which roughly corresponds to the number
+This heterogeneity will break many scheduling strategies that might       of machines in the cluster. Based on further analysis in Section 6
+target more specific environments. Assumptions that machines or           and [21], these attributes likely reflect a combination of machine
+tasks can be treated equally are broken; for example, no schedul-         configuration and location information. Since these attributes are
+ing strategy that uses fixed-sized ‘slots’ or uniform randomization       all candidates for task placement constraints (discussed later), their
+among tasks or machines is likely to perform well.                        number and variety are a concern for a scheduler. Scheduler de-
+                                                                          signs can no longer consider heterogeneity of hardware an aberra-
+3.1    Machine types and attributes                                       tion.
+   The cluster machines are not homogeneous; they consist of three
+different platforms (the trace providers distinguish them by indi-        3.2                            Workload types
+cating “the microarchitecture and chipset version” [18]) and a va-           One signal of differing job types is the priority associated with
+riety of memory/compute ratios. The configurations are shown in           the tasks. The trace uses twelve task priorities (numbered 0 to 11),
+Table 1. Exact numbers of CPU cores and bytes of memory are               which we will group into three sets: production (9–11), middle
+unavailable; instead, CPU and memory size measurements are nor-           (2–8), and gratis (0–1). The trace providers tell us that latency-
+malized to the configuration of the largest machines. We will use         sensitive tasks (as marked by another task attribute) in the produc-
+these units throughout this paper. Most of the machines have half         tion priorities should not be “evicted due to over-allocation of ma-
+of the memory and half the CPU of the largest machines.                   chine resources” [18] and that users of tasks of gratis priorities are
+   This variety of configurations is unlike the fully homogeneous         charged substantially less for their resources.
+clusters usually assumed by prior work. It is also distinct from             The aggregate usage shows that the production priorities repre-
+prior work that focuses on clusters where some machines have fun-         sent a different kind of workload than the others. As shown in Fig-
+damentally different types of computing hardware, like GPUs, FP-          ure 1, production priorities account for more resource usage than
+GAs, or very low-power CPUs. The machines here differ in ways             all the other priorities and have the clearest daily patterns in usage
+that can be explained by the machines being acquired over time            (with a peak-to-mean ratio of 1.3). As can be seen from Figure 2,
+using whatever configuration was most cost-effective then, rather         the production priorities also include more long-duration jobs, ac-
+than any deliberate decision to use heterogeneous hardware.               counting for a majority of all jobs which run longer than a day even
+   In addition to the CPU and memory capacity and microarchi-             though only 7% of all jobs run at production priority. Usage at the
+tecture of the machines, a substantial fraction of machine hetero-        lowest priority shows little such pattern, and this remains true even
+geneity, from the scheduler’s perspective, comes from “machine            if short-running jobs are excluded.
+attributes”. They are obfuscated <key,value> pairs, with a total             These are clearly not perfect divisions of job purpose — each
+of 67 unique machine attribute keys in the cell. The majority of          priority set appears to contain jobs that behave like user-facing
+those attributes have fewer than 10 unique values ever used by any        services would and large numbers of short-lived batch-like jobs
+machine. That is consistent with [21], where the only machine at-         (based on their durations and utilization patterns). The trace con-
+tributes with possible values exceeding 10 were number of disks           tains no obvious job or task attribute that distinguishes between
+                  106
+                                                                                                                            1.0
+                                                          all
+                                                                                                                                                            CPU
+                                                          production
+
+
+
+
+                                                                                      portion of tasks requesting less
+                                                                                                                                                            Memory
+                                                          non-production                                                    0.8
+                  105
+    jobs longer
+
+
+
+
+                                                                                                                            0.6
+
+
+                                                                                                                            0.4
+                  104
+
+                                                                                                                            0.2
+
+
+                  103 −2                                                                                                    0.0 −3
+                   10      10−1      100          101         102          103                                                10                                      10−2                 10−1               100
+                                   job duration (hours)                                                                                                 instaneous resource request (normalized CPU/memory)
+
+
+
+
+Figure 2: Log-log scale inverted CDF of job durations. Only the                  Figure 3: CDF of instantaneous task requested resources. (1
+duration for which the job runs during the trace time period is                  unit = max machine size.) These are the raw resource requests
+known; thus, for example, we do not observe durations longer                     in the trace; they do not account for task duration.
+than around 700 hours. The thin, black line shows all jobs; the
+thick line shows production-priority jobs; and the dashed line
+shows non-production priority jobs.                                                                                                               100
+                                                                                                                                                                                                     CPU
+                                                                                                                                                 10−1                                                Memory
+
+
+
+
+                                                                                                                    portion of jobs using more
+types of jobs besides their actual resource usage and duration: even
+‘scheduling class’, which the trace providers say represents how
+                                                                                                                                                 10−2
+latency-sensitive a job is, does not separate short-duration jobs from
+long-duration jobs. Nevertheless, the qualitative difference in the
+aggregate workloads at the higher and lower priorities shows that                                                                                10−3
+
+the trace is both unlike batch workload traces (which lack the com-
+bination of diurnal patterns and very long-running jobs) and unlike                                                                              10−4
+interactive service (which lack large sets of short jobs with little
+pattern in demand).                                                                                                                              10−5 −6
+                                                                                                                                                    10        10−5     10−4     10−3       10−2       10−1    100
+                                                                                                                                                               median resource usage (portion of cluster)
+3.3                Job durations
+   Job durations range from tens of seconds to essentially the entire
+duration of the trace. Over 2000 jobs (from hundreds of distinct
+users) run for the entire trace period, while a majority of jobs last            Figure 4: Log-log scale inverted CDF of instantaneous me-
+for only minutes. We infer durations from how long tasks are active              dian job usage, accounting for both varying per-task usage and
+during the one month time window of the trace; jobs which are cut                varying job task counts.
+off by the beginning or end of the trace are a small portion (< 1%)
+of jobs and consist mostly of jobs which are active for at least sev-
+eral days and so are not responsible for us observing many shorter               0.0001 units of CPU per task, and over 8000 request more than 0.1
+job durations. These come from a large portion of the users, so it is            units of CPU. Both tiny and large resource requesting jobs include
+not likely that the workload is skewed by one particular individual              hundreds of distinct users, so it is not likely that the particularly
+or application. Consistent with our intuition about priorities corre-            large or small requests are caused by the quirky demands of a sin-
+lating with job types, production priorities have a much higher pro-             gle individual or service.
+portion of long-running jobs and the ‘other’ priorities have a much                  We believe that this variety in task “shapes” has not been seen in
+lower proportion. But slicing the jobs by priority or ‘scheduling                prior workloads, if only because most schedulers simply do not
+class’ (which the trace providers say should reflect how latency-                support this range of sizes. The smallest resource requests are
+sensitive a job is) reveals a similar heavy-tailed distribution shape            likely so small that it would be difficult for any VM-based sched-
+with a large number of short jobs.                                               uler to run a VM using that little memory. (0.0001 units would be
+                                                                                 around 50MB if the largest machines in the cluster had 512GB of
+3.4                Task shapes                                                   memory.) Also, any slot-based scheduler, which includes all HPC
+   Each task has a resource request, which should indicate the amount            and Grid installations we are aware of, would be unlikely to have
+of CPU and memory space the task will require. (The requests are                 thousands of slots per commodity machine.
+intended to represent the submitter’s predicted “maximum” usage                      The ratio between CPU and memory requests also spans a large
+for the task.) Both the amount of the resources requested and the                range. The memory and CPU request sizes are correlated, but
+amount actually used by tasks varies by several orders of magni-                 weakly (linear regression R2 ≈ 0.14). A large number jobs request
+tude; see Figures 3 and 4, respectively. These are not just out-                 0 units of CPU — presumably they require so little CPU they can
+liers. Over 2000 jobs request less than 0.0001 normalized units of               depend on running in the ‘left-over’ CPU of a machine; it makes
+memory per task, and over 8000 jobs request more than 0.1 units                  little sense to talk about the CPU:memory ratio without adjusting
+of memory per task. Similarly, over 70000 jobs request less than                 these. Rounding these requests to the next largest request size, the
+CPU:memory ratio spans about two orders of magnitude.                     chines become unavailable to the scheduler more frequently: about
+                                                                          40% of the machines are unavailable to the scheduler at least once.
+3.5    Distributions                                                      The rate of unavailability corresponds to about 9.7 losses of avail-
+   The job durations and total requested resources of jobs appear to      ability per machine per year. Since hardware failures do not occur
+form a heavy-tailed distribution. We found that power law distribu-       so frequently, we suspect that most of the down times represent
+tions are not good fits to the data (p-value  0.1 for the Kolmogorov-    machine maintenance, but the trace lacks information to confirm
+Smirnov test for goodness of fit, from the Monte Carlo method             this. Usually, these periods of unavailability last less than half an
+recommended in [6]– clearly below the 0.10 threshold it recom-            hour, which is more consistent with planned maintenance events
+mends). The same is true for task durations and the total requested       than with hardware failures.
+resources (CPU-days or memory-days) of tasks and jobs.                       There are some indications of space-correlated downtime, in-
+   The median instantaneous usage of the largest 0.2% or so jobs          cluding tens of events where tens to around 100 distinct machine
+does appear to follow a power law distribution by this test. The tail     losses occur within minutes of each other, but these do not account
+(top 20%) of the distribution of the usage (in terms of task-days         for a majority of machine downtimes in the trace. At no point in the
+used) of ‘users’ (which can represent individuals or services) is also    trace does it appear that less than 98% of the machines are avail-
+a plausible power law fit. But generally, the overall distributions in    able, and over 95% of the time, more than 99% of the machines are
+this trace are do not appear to match a power law or other simple         available.
+statistical distributions, like a lognormal, Weibull, or exponential
+distribution.                                                             4.2    Task and Job Churn
+   For durations, there is a bias from our inability to observe when
+                                                                             Since many tasks behave like long-running services, one might
+jobs or tasks are running outside the month of the trace. Particu-
+                                                                          expect the scheduler not to have much work from new tasks. This
+larly, this means that the durations we can observe are limited to the
+                                                                          is especially true since the trace providers indicate that MapReduce
+time from when the job or task starts till the end of the trace time
+                                                                          programs execute separate jobs for the workers and the masters.
+period. We corrected for this by minimizing the K-S distance be-
+                                                                          The cluster jobs serve as execution containers for many map/reduce
+tween the power law distribution with fixed cut-off and identically
+                                                                          tasks. So, at least some common sources of what would be fine-
+cut-off observations. We selected only jobs or tasks that started
+                                                                          grained tasks are not directly managed by this scheduler. However,
+near the beginning of the trace to ensure that the fixed cut-off could
+                                                                          Figure 5 shows that the scheduler must decide where (or whether)
+be large without introducing bias from tasks which start near the
+                                                                          to place runnable tasks frequently. In peak hours, the scheduler
+end of the trace time window. The p-value for the K-S test was still
+                                                                          needs to make hundreds of task placement decisions per second.
+substantially below the threshold recommended in [6] for plausi-
+                                                                          Even during quieter times, the average scheduling throughput is
+bility of fit.
+                                                                          several tasks per second.
+   Job and task parameters, like the number of tasks in jobs or the
+                                                                             There are two reasons for the frequency of scheduling events.
+amount of CPU or memory requested for each task, are very dis-
+                                                                          One is that there are many short-duration tasks being scheduled.
+crete and unsmooth, apparently due to human factors (see Section
+                                                                          Another is that tasks terminate and need to be rescheduled; we will
+5.4). This makes it unlikely that any common distribution will ac-
+                                                                          call this resubmission. The task terminations preceding these re-
+curately model these parameters.
+                                                                          submissions are labeled by the trace providers: they are either fail-
+   Given the lack of a clear statistical fit, we believe that anyone
+                                                                          ures (software crashes of a task), evictions (task ceased to fit on the
+trying to evaluate a scheduler targeting workloads like this trace’s
+                                                                          machine, due to competing workload, over-commitment of the ma-
+would be best advised to sample directly. We believe, however,
+                                                                          chine, or hardware failures) or kills (underlying reason for a task’s
+that using a power-law-like heavy-tailed distribution for task usage
+                                                                          death is not available).
+and task durations with similar distributions heavily-biased towards
+                                                                             Resubmissions account for nearly half of task submissions to the
+powers-of-two and ten for user-set job parameters like task counts
+                                                                          scheduler. However, a principal cause of resubmissions (14M of
+and resource requests may approximate the observed behavior.
+                                                                          the 22M resubmission events) is tasks which repeatedly fail and
+                                                                          are retried. Another major cause (4.5M events) of resubmissions is
+4.    DYNAMICITY                                                          evictions; as discussed later, most of these evictions are attributable
+   Schedulers targeting workloads of long-running services may as-        to machine configuration changes or other (higher priority) work-
+sume that the cluster state changes slowly and, consequently, may         load being started on the machine. For the remaining resubmissions
+assume that considerable time or resources can be expended when           (4.1M events), the task is marked as killed; these may logically rep-
+making scheduling or placement decisions. The mixed workload of           resent software failures or evictions, or other reasons, such as tasks
+this trace violates those assumptions. The scheduler needs to make        being restarted to change their configuration.
+decisions about where to place tasks tens of times per second and            Crash-loops. Large spikes in the rate of task resubmissions seen
+even frequently needs to restart tasks. Even though there are long-       in Figure 5 can be attributed to ‘crash-loops’. These are cases
+running programs whose placement could be carefully optimized,            where the tasks of a job fail deterministically shortly after starting,
+these are not most of the requests to the scheduler; instead, most        but they are restarted after these failures. Of the 14M task failures
+of the requests are shorter tasks which the scheduler must process        recorded in the trace, 10M are in three crash looping jobs, each of
+quickly.                                                                  which has tens of thousands of distinct tasks and repeatedly failing
+   In this section, we take a closer look at the highly dynamic nature    tasks. The length of these three large jobs ranges from around 30
+of the Google cluster analyzed. The dynamicity is both in hardware        minutes to around 5 days.
+availability to the scheduler and the behavior of tasks.                     Jobs with large numbers of tasks are not the only ones that appear
+                                                                          to experience crash-loops. Approximately 2% of the memory-time
+4.1    Machine Churn                                                      requested comes from jobs that experience more than 10 failures
+   Researchers evaluating cluster schedulers which have dedicated         per task over the course of the trace. Most of these failures occur
+clusters usually assume machine downtimes are either negligible or        in lower priority jobs (which are probably used for development),
+occur at a rate similar to hardware failure rates. In this cluster, ma-   but there are some noticeable (but smaller in terms of task failure
+                                                                                                                              1M
+                                                                                      new tasks                                                               gratis
+                            3M                                                        rescheduling                                                            all non-gratis
+
+
+
+
+                                                                                                          evictions per day
+  events per day
+
+
+
+
+                            2M
+
+
+
+
+                            1M
+
+
+
+
+                                                 0                                                                             0
+                                                     0   5       10        15            20      25                                0   5   10        15        20      25
+                                                                      time (days)                                                               time (days)
+
+
+Figure 5: Moving average (over a day-long window) of task                                               Figure 7: Moving average (over day-long window) of task evic-
+submission (a task becomes runnable) rates.                                                             tion rates, broken by priority.
+
+                                                 1.0
+
+                                                                                                        Another likely cause is embarrassingly parallel programs being split
+                                                 0.8
+                                                                                                        into many distinct single-task jobs. (Users might specify many
+                   portion of periods at least
+
+
+
+
+                                                                                                        small jobs rather than one job with many tasks to avoid implying
+                                                 0.6                                                    any co-scheduling requirement between the parallel tasks.) A com-
+                                                                                                        bination of the two of these might explain the very large number of
+                                                 0.4
+                                                                                                        single-task jobs.
+                                                                                                           Evictions. Evictions are also a common cause of task reschedul-
+                                                                                                        ing. There are 4.5M evictions recorded in the trace, more than
+                                                 0.2                                                    the number of recorded software failures after excluding the largest
+                                                                                                        crash-looping jobs. As would be expected, eviction rates are re-
+                                                                                                        lated to task priorities. The rate of evictions for production priority
+                                                  10−1         100                  101           102
+                                                             job interarrival period (seconds)          tasks is comparable to the rate of machine churn: between one per
+                                                                                                        one hundred task days and one per fifteen task days, depending on
+                                                                                                        how many unknown task terminations are due to evictions. Most of
+                                                                                                        these evictions are near in time to a machine configuration record
+Figure 6: Linear-log plot of inverted CDF of interarrival peri-                                         for the machine the task was evicted from, so we suspect most of
+ods between jobs.                                                                                       these evictions are due to machine availability changes.
+                                                                                                           The rate of evictions at lower priorities varies by orders of mag-
+                                                                                                        nitude, with some weekly pattern in the eviction rate. Gratis pri-
+count) crash loops even at the production priorities.                                                   ority tasks average about at least 4 evictions per task-day, though
+   Small jobs. Even though the scheduler runs large, long-lived                                         almost none of these evictions occur on what appear to be week-
+parallel jobs, most of the jobs in the trace only request a small                                       ends. Given this eviction rate, an average 100-task job running at
+amount of a single machine’s resources and only run for several                                         a gratis priority would expect about one task to be lost every 15
+minutes. 75% of jobs consist of only one task, half of the jobs run                                     minutes. These programs must tolerate a very high “failure” rate
+for less than 3 minutes, and most jobs request less than 5% of the                                      by the standards of a typical cloud computing provider or Hadoop
+average machine’s resources. These small job submissions are fre-                                       cluster.
+quent, ensuring that the cluster scheduler has new work to schedule                                        Almost all of these evictions occur within half a second of an-
+nearly every minute of every day.                                                                       other task of the same or higher priority starting on the same ma-
+   Job submissions are clustered together (Figure 6 shows job inter-                                    chine. This indicates that most of these evictions are probably in-
+arrival times), with around 40% of submissions recorded less than                                       tended to free resources for those tasks. Since the evictions occur
+10 milliseconds after the previous submission even though the me-                                       so soon after the higher priority task is scheduled, it is unlikely
+dian interarrival period is 900 ms. The tail of the distribution of                                     that many of these evictions are driven by resource usage monitor-
+interarrival times is power-law-like, though the maximum job in-                                        ing. If the scheduler were measuring resource usage to determine
+terarrival period is only 11 minutes.                                                                   when lower-priority tasks should be evicted, then one would ex-
+   The prevalence of many very small interarrival periods suggest                                       pect many higher-priority tasks to have a ‘warm-up’ period of at
+that some sets of jobs are part of the same logical program and                                         least some seconds. During this period, the resources used by the
+intended to run together. For example, the trace providers indi-                                        lower-priority task would not yet be required, so the task would not
+cate that MapReduce programs run with a separate ‘master’ and                                           be immediately evicted.
+‘worker’ jobs, which will presumably each have a different shape.                                          Given that the scheduler is evicting before the resources actually
+                                   used                            allocated                                                          1.0
+
+                    1.0
+portion of CPU
+
+
+
+
+                                                                                               portion of overall utilization lower
+                                                                                                                                      0.8
+
+                    0.5
+                                                                                                                                      0.6
+
+
+                      0
+                    1.0                                                                                                               0.4
+                                time (days)
+portion of memory
+
+
+
+
+                    1.0
+                    0.8
+                    0.6                                                                                                               0.2                                                       CPU
+                    0.5
+                    0.4                                                                                                                                                                         memory
+                    0.2                                                                                                               0.0
+                                                                                                                                        0.80   0.85     0.90    0.95     1.00    1.05    1.10    1.15
+                      0
+                    0.0                                                                                                                                           hour-to-hour ratio
+                      0.0
+                        0   5   100.2 15   20 0.425     0    0.6
+                                                              5    10   150.8 20   25 1.0
+                                                  time (days)
+
+
+                                                                                            Figure 9: CDF of changes in average task utilization between
+Figure 8: Moving hourly average of CPU (top) and mem-                                       two consecutive hours, weighted by task duration. Tasks which
+ory (bottom) utilization (left) and resource requests (right).                              do not run in consecutive hours are excluded.
+Stacked plot by priority range, highest priorities (production)
+on bottom (in red/lightest color), followed by the middle prior-                                                                               CDF of five minute machine utilization change
+                                                                                                                                      1.0
+ities (green), and gratis (blue/darkest color). The dashed line
+near the top of each plot shows the total capacity of the cluster.
+                                                                                                                                      0.8
+
+
+
+
+                                                                                               portion of samples lower
+come into conflict, some evicted tasks could probably run substan-                                                                    0.6
+tially longer — potentially till completion, without any resource
+conflicts. To estimate how often this might be occurring, we exam-                                                                    0.4
+ined maximum machine usage after evictions events and compared
+these to the requested resources of evicted tasks. After around 30%
+of evictions, resources requested by the evicted tasks appear to re-
+                                                                                                                                      0.2                                                       CPU
+main free for an hour after the eviction, suggesting that these evic-                                                                                                                           Memory
+                                                                                                                                      0.0
+tions were either unnecessary or were to make way for brief usage                                                                      −0.20   −0.15 −0.10 −0.05 0.00            0.05     0.10    0.15   0.20
+spikes we cannot detect in this monitoring data.                                                                                                5m change in utilization (portion of typical machine)
+
+
+
+5.                    RESOURCE USAGE PREDICTABILITY
+   The trace includes two types of information about the resource                           Figure 10: CDF of changes in average machine utilization be-
+usage of jobs running on the cluster: the resource requests that ac-                        tween two consecutive five minute sampling periods. Solid lines
+company each task and the actual resource usage of running tasks.                           exclude tasks which start or stop during one of the five minute
+If the scheduler could predict actual task resource usage more ac-                          sampling periods.
+curately than that suggested by the requests, tasks could be packed
+more tightly without degrading performance. Thus, we are inter-
+ested in the actual usage by jobs on the cluster. We find that, even                        number of types of utilization measurements gathered from Linux
+though there is a lot of task churn, overall resource usage is stable.                      containers. Since they are obtained from the Linux kernel, memory
+This stability provides better predictions of resource usage than the                       usage measurements include some of the memory usage the kernel
+resource requests.                                                                          makes on behalf of the task (such as page cache); tasks are expected
+                                                                                            to request enough memory to include such kernel-managed mem-
+5.1                       Usage overview                                                    ory they require. We will usually use utilization measurements that
+   Figure 8 shows the utilization on the cluster over the 29 day                            represent the average CPU and memory utilization over the mea-
+trace period. We evaluated utilization both in terms of the mea-                            surement period.
+sured resource consumption (left side of figure) and ‘allocations’                             To compute the actual utilization, we divided the trace into the
+(requested resources of running tasks; right side of figure). Based                         five-minute sampling periods; within period, for each task usage
+on allocations, the cluster is very heavily booked. Total resource                          record available, we took the sum of the average CPU and mem-
+allocation at almost any time account for more than 80% of the                              ory usage weighted by the length of the measurement. We did not
+cluster’s memory capacity and more than 100% of the cluster’s                               attempt to compensate for missing usage records (which the trace
+CPU capacity. Overall usage is much lower: averaging over one-                              producers estimate accounts for no more than 1% of the records).
+hour windows, memory usage does not exceed about 50% of the                                 The trace providers state that missing records may result from “the
+capacity of the cluster and CPU usage does not exceed about 60%.                            monitoring system or cluster [getting] overloaded” and from filter-
+   The trace providers include usage information for tasks in five-                         ing out records “mislabeled due to a bug in the monitoring system”
+minute segments. At each five-minute boundary, when data is not                             [18].
+missing, there is at least (and usually exactly) one usage record for
+each task which is running during that time period. Each record                             5.2                                         Usage stability
+is marked with a start and end time. This usage record includes a                             When tasks run for several hours, their resource usage is gener-
+                                             0.08
+                                                      CPU                                                         105
+
+
+
+
+                                                                                                 number of jobs
+                                             0.07
+      portion of overall utilization lower            Memory                                                      104
+                                             0.06
+                                                                                                                  103
+                                             0.05                                                                 102
+                                             0.04                                                                 101 0
+                                                                                                                    10       101            102              103          104
+                                             0.03
+                                                                                                                                          task count
+
+                                                                                                                  105
+
+
+
+
+                                                                                                 number of jobs
+                                             0.02
+                                                                                                                  104
+                                             0.01
+                                                                                                                  103
+                                             0.00
+                                                0.0       0.5          1.0         1.5   2.0                      102
+                                                                duration (hours)
+                                                                                                                  101
+                                                                                                                    0.00   0.05       0.10         0.15            0.20         0.25
+                                                                                                                                   memory request (per task)
+
+                                                                                                                  105
+
+
+
+
+                                                                                                 number of jobs
+Figure 11: CDF of utilization by task duration. Note that tasks
+running for less than two hours account for less than 10% of                                                      104
+utilization by any measure.                                                                                       103
+                                                                                                                  102
+                                                                                                                  101
+ally stable, as can be seen in Figure 9. Task memory usage changes                                                  0.00   0.05       0.10         0.15            0.20         0.25
+                                                                                                                                    CPU request (per task)
+very little once most tasks are running. Memory usage data is based
+on physical memory usage, so this stability is not simply a con-
+sequence of measuring the available address space and not actual
+memory pressure.                                                                               Figure 12: Histograms of job counts by task count (top), mem-
+   Because there are many small tasks, a large relative change in                              ory request size (middle) and CPU request size (bottom). Note
+CPU or memory usage of an individual task may not translate to                                 the log-scale on each y-axis and the log-scale on the top plot’s
+large changes in the overall ability to fit new tasks on a machine.                            x-axis. We speculate that many of the periodic peaks in task
+A simple strategy for determining if tasks fit on a machine is to                              counts and resource request sizes represent humans choosing
+examine what resources are currently free on each machine and                                  round numbers. Memory and CPU units are the same as Table
+predict that those resources will remain free. We examined how                                 1. Due to the choice of x-axis limits, not all jobs appear on these
+well this would perform by examining how much machine usage                                    plots.
+changes. On timescales of minutes, this usually predicts machine
+utilization well as can be seen in Figure 10. Since most tasks only
+run for minutes, this amount of prediction is all that is likely re-
+quired to place most tasks effectively. Longer running tasks may re-                           in how closely requests could be made to reflect the monitored us-
+quire more planning, but their resource usage tends to mimic other                             age.
+longer-running tasks, so the scheduler can even plan well for these                               Non-automation. Resource requests appear to be specified man-
+long-running tasks by monitoring running task usage.                                           ually, which may explain why they do not correspond to actual
+                                                                                               usage. One sign of manual request specification is the uneven
+5.3                                          Short jobs                                        distribution of resource request sizes, shown in Figure 12. When
+                                                                                               users specify parameters, they tend to choose round numbers like
+   One apparent obstacle to forecasting resource availability from
+                                                                                               16, 100, 500, 1000, and 1024. This pattern can clearly be seen in
+previous resource usage is the frequency with which tasks start and
+                                                                                               the number of tasks selected for jobs in this trace; it is not plausi-
+stop. Fortunately, though there are a large number of tasks start-
+                                                                                               ble that the multiples of powers of ten are the result of a technical
+ing and stopping, these short tasks do not contribute significantly
+                                                                                               choice. We cannot directly identify any similar round numbers in
+to usage. This is why, as seen in Figure 10, ignoring the many tasks
+                                                                                               the CPU and memory requests because the raw values have been
+which start or stop within five minutes does not have a very large
+                                                                                               rescaled, but the distribution shows similar periodic peaks, which
+effect. Figure 11 indicates that jobs shorter than two hours account
+                                                                                               might represent, e.g., multiples of 100 megabytes of memory or
+for less than 10% of the overall utilization (even though they repre-
+                                                                                               some fraction of a core. For memory requests, it is unlikely that
+sent more than 95% of the jobs). Hence, the scheduler may safely
+                                                                                               these round numbers accurately reflect requirements. For CPU re-
+ignore short-running jobs when forecasting cluster utilization.
+                                                                                               quests, whole numbers of CPUs would accurately reflect the CPU
+   Even though most jobs are very short, it is not rare for users to
+                                                                                               a disproportionate number of tasks would use [19], but it seems
+run long jobs. 615 of the 925 users of the cluster submit at least
+                                                                                               unlikely that the smallest ‘bands’ (at around 1/80th of a machine)
+one job which runs for more than a day, and 310 do so outside the
+                                                                                               represent a whole number of cores on a 2011 commodity machine.
+gratis priorities.
+                                                                                                  Request accuracy. Requests in this trace are supposed to in-
+                                                                                               dicate the “maximum amount . . . a task is permitted to use” [18].
+5.4                                          Resource requests                                 Large gaps between aggregate usage and aggregate allocation, there-
+   Even though we’ve seen that resource requests in this trace are                             fore, do not necessarily indicate that the requests are inaccurate. If
+not accurate in aggregate, perhaps this behavior only arises because                           a task ever required those CPU and memory resources for even a
+users lack tools to determine accurate requests or because users                               second of its execution, then the request would be accurate, re-
+lack incentives to make accurate requests. Thus, we are interested                             gardless of its average consumption. Thus, resource requests could
+                                                            Memory                              ‘accuracy’ is very different.
+                                  1.0
+                                  0.8                                                              As shown in Figure 13(b), jobs accounting for about 60% of the
+                                  0.6                                                           memory allocated fall within 10% of our estimate of their appropri-
+                                  0.8
+                                  0.4                                                           ate request. The remaining jobs over-estimate their memory usage.
+                                  0.2                                                           Memory requests rarely under-estimate their jobs’ memory utiliza-
+      fraction of jobs
+
+
+
+
+                                  0.6
+                                  0.0
+                                    0.0       0.5               1.0             1.5       2.0
+                                                                                                tion by a large factor, probably because tasks are terminated if their
+                                                              CPU                               memory request is exceeded by too much. The memory overesti-
+                                  1.0
+                                  0.4                                                           mates amount to about a fifth of the total memory allocation while
+                                  0.8
+                                  0.6
+                                                                                                the total difference between the memory usage and allocation is
+                                  0.2
+                                  0.4                                                           about 50% of the memory allocation. The remaining 30% can be
+                                  0.2                                                           accounted for by the difference between high-percentile memory
+                                  0.0                                                           usage and average memory usage within each job, discussed in the
+                                    0.0   0.2 0.5       0.4      1.0    0.6     1.5 0.8   1.0
+                                                                                          2.0
+                                                      portion of request used                   next section.
+                                                    (a) unweighted                                 CPU usage is not as constrained by the request as memory us-
+                                                                                                age. Tasks both use much less or much more than CPU than they
+                                                            Memory                              request. To determine whether the CPU requests are usually too
+                                  1.0
+                                  0.8                                                           high or too low, it is useful to weight each job by the size of its
+                                  0.6
+                                  0.8
+                                                                                                per-task resource request multiplied by the number of task-days for
+                                                                                                which its tasks run. The difference between the request with this
+      fraction of resource-days
+
+
+
+
+                                  0.4
+                                  0.2                                                           weighting is shown in Figure 13(b); the resulting CDF reflects how
+                                  0.6
+                                  0.0
+                                    0.0       0.5               1.0             1.5       2.0
+                                                                                                much each unit of allocation is an over- or under-estimate of its
+                                                              CPU                               usage. As shown in Figure 13(b), with this weighting weighted,
+                                  1.0
+                                  0.4
+                                  0.8
+                                                                                                the ‘middle’ job accurately estimates its CPU usage: about half the
+                                  0.6                                                           weight is in jobs for which 99% of the tasks have no CPU usage
+                                  0.2
+                                  0.4                                                           sample greater than the CPU request, and half in jobs with samples
+                                  0.2                                                           strictly greater.
+                                  0.0
+                                    0.0   0.2 0.5       0.4      1.0    0.6     1.5 0.8   1.0
+                                                                                          2.0
+                                                                                                   Outliers within tasks. Resource usage is not the same between
+                                                      portion of request used                   tasks in a job or over time within a job. As long as requests or
+                                                     (b) weighted                               predictions need to represent maximum usage, this variation will
+                                                                                                hamper the efficiency of any scheduler no matter how accurate the
+                                                                                                requests or predictions are. In this trace, this variation seems to be
+Figure 13: 13(a) shows the CDF of the maximum five-minute
+                                                                                                responsible for more of the inability of resource requests to predict
+usage sample relative to the resource request for the corre-
+                                                                                                usage than the requests being poorly set by users.
+sponding job. The thin line represents the largest five-minute
+                                                                                                   Conceivably, if users understood their resource usage well enough
+sample within each job. The thick line discards outlier tasks
+                                                                                                and the scheduler interface were rich enough, one might imagine
+within a job; for each job, it shows the 99th percentile of the
+                                                                                                that users would identify these outliers explicitly. The system from
+largest five-minute usage measurements for each task. The top
+                                                                                                which the trace was extracted allows users to change their resource
+graphs shows memory usage; the bottom graphs show CPU us-
+                                                                                                requests over time and across tasks in a job, but this feature is rarely
+age. 13(b) shows the same CDFs as 13(a), but with each job
+                                                                                                used: jobs accounting for around 4% of memory allocated adjusted
+weighted by its per-task request times the number of task-days
+                                                                                                their CPU request in this fashion, and jobs accounting for another
+its tasks run.
+                                                                                                3% updated their memory request.
+                                                                                                   Based on the usage measurements in the trace, the maximum
+                                                                                                of the usage samples are much larger than average usage — both
+                                                                                                between tasks in a job and within single long-running tasks over
+be thought of as reflecting the maximum anticipated utilization of
+                                                                                                time. Even though memory usage is very stable overtime, these
+CPU and memory for the requesting task.
+                                                                                                outliers exists even for memory utilization: differences between
+   Without the ability to rerun programs and understand their per-
+                                                                                                the maximum usage of tasks within jobs account for about 20% of
+formance requirements, we cannot find the “correct” resource re-
+                                                                                                the total memory-hours requested (roughly the same as the appar-
+quest for applications, i.e., a request that reflects the maximum re-
+                                                                                                ent inaccuracies of each job’s requests). Differences between the
+sources that the tasks may need. We will make some guesses from
+                                                                                                maximum usage for a task and its typical usage account for another
+the actual usage we observe: we believe the maximum or some
+                                                                                                18%. (Because maximum memory usage can slightly exceed the
+high (e.g. 99th) percentile of the actual usage samples is a good
+                                                                                                memory allocation, the sum of these percentages can exceed the
+estimate of an appropriate resource request. Since the tasks in a
+                                                                                                aggregate difference between requested and used memory-hours.)
+job are usually identical, we will assume that the resource request
+                                                                                                   These large gaps are rare; for example, most of the difference
+needs to be suitable for each task within a job. To avoid being sen-
+                                                                                                is the difference between the maximum and 99th percentile mea-
+sitive to any outlier tasks, we will take the 99th percentile of the
+                                                                                                surements (even for memory usage). We suspect that some of these
+estimates for each task as the estimate for resource request for all
+                                                                                                outliers may be measurement error (e.g., page cache memory for
+tasks of the jobs.
+                                                                                                common system files being accounted to only one program) or spu-
+   The differences between the resource request we would estimate
+                                                                                                rious (extra data being cached by the kernel that would be released
+from usage and the actual request is not what one would infer from
+                                                                                                at no performance cost under memory pressure). However, similar
+the aggregate usage and requests shown in Figure 8. One would
+                                                                                                gaps exist for CPU usage where variability is less surprising. The
+assume that jobs generally requested twice as much as they used
+                                                                                                effect does not appear to arise solely from startup effects, as even
+from the aggregate figures. But considering the high percentile us-
+                                                                                                very long-running jobs experience these outliers.
+age as an estimate of the actual resource request, the typical request
+                                               1.0
+                                                                          CPU                                                        this information, we find that many jobs may represent repeated
+   portion of resource-hours requested
+                                                                          Memory
+                                                                                                                                     programs.
+                                               0.8                                                                                      There are around 40k unique names in the trace. The number of
+                                                                                                                                     jobs per name loosely follows a power-law-like distribution except
+                                               0.6                                                                                   that some numbers of job repetitions are much more popular than
+                                                                                                                                     predicted. These peaks correspond to quantities such as the number
+                                               0.4
+                                                                                                                                     of days in the trace, so they may indicate some periodic jobs.
+                                                                                                                                        Frequently repeated jobs do not, however, account for very much
+                                                                                                                                     of the utilization of the cluster. As shown in Figure 14, jobs names
+                                               0.2                                                                                   which repeat more than 5 times account for only about 30% of
+                                                                                                                                     the utilization, so the effect of any repeated-job-based prediction is
+                                                                                                                                     limited. More concerningly, the usage of repeated jobs is often not
+                                                                  100                          101                             102
+                                                                                       number of repetitions                         very consistent; as shown in Figure 15. Without more information,
+                                                                                                                                     predictions based on this notion of repeated jobs are only likely to
+                                                                                                                                     be accurate within 25% for jobs accounting for less than half of
+                                                                                                                                     usage (in memory-hours) of all the repeated jobs.
+Figure 14: CDF of the portion of CPU-hour and memory-hours
+requested by jobs by the number of apparent repetitions.                                                                             6.    TASK CONSTRAINTS
+                                                                                                                                        In general, a constraint is any specification from the user that
+                                                                                                                                     restricts the placement of a task, such as based on machine capa-
+                                                                  1.0
+                                                                                                                                     bilities or the relative placement of related tasks. These constraints
+                                                                           Memory
+                                                                                                                                     can be challenging for schedulers since they can leave the scheduler
+                            portion of apparently repeated jobs
+
+
+
+
+                                                                           CPU
+                                                                  0.8                                                                with tasks for which sufficient machine resources are free but un-
+                                                                                                                                     usable until less-constrained tasks are moved, terminated, or finish.
+                                                                  0.6                                                                Constraints can be hard or soft. Hard constraints divide the space of
+                                                                                                                                     possible resource assignments into feasible and non-feasible. Soft
+                                                                  0.4
+                                                                                                                                     constraints specify a preference gradient over members of the so-
+                                                                                                                                     lution space [22]. The Google trace provides hard constraints for
+                                                                                                                                     approximately 6% of all tasks submitted to the scheduler. These
+                                                                  0.2
+                                                                                                                                     constraints capture restrictions based on machine attributes and pre-
+                                                                                                                                     vent coscheduling of a job’s tasks on a single machine (known as
+                                                                  0.0
+                                                                    0.0    0.2             0.4         0.6         0.8   1.0
+                                                                                                                                     the anti-affinity constraint). While some soft constraints and other
+                                                                                 relative s.d. of median job usage                   types of hard constraints are supported by the scheduler [18], only
+                                                                                                                                     these two major categories of hard constraints were captured by the
+                                                                                                                                     trace: resource attribute based and anti-affinity restrictions.
+Figure 15: CDF of relative standard deviation of median re-
+peated job utilization.                                                                                                              6.1     General characterization
+                                                                                                                                        In the first category, task constraints are specified as (key, value,
+                                                                                                                                     operator) tuples over machine attributes. There are 17 unique at-
+   Even though these gaps are rare, they have substantial implica-                                                                   tribute keys used by task constraints. Of the 6% that specify con-
+tions for schedulers. For many applications, if any one task in a                                                                    straints, most tasks do so over a single attribute; Table 2 shows
+job can experience a usage spike then schedulers or users might                                                                      how many unique attributes each of the 6% uses in its constraint
+(perhaps correctly) assume that all tasks will eventually. Sched-                                                                    specification.
+ulers that actually set aside resources for this spike will necessarily
+limit their system utilization they can achieve. Instead, to achieve                                                                                 task count    unique constraint count
+high utilization in the face of usage spikes, schedulers should not                                                                                  24019159                            0
+set aside resources, but have resources that can, in the rare cases                                                                                    1368376                           1
+where necessary, be made available by, for example, stopping or                                                                                          33026                           2
+migrating fine-grained or low-priority workload.                                                                                                          2782                           3
+                                                                                                                                                          1352                           4
+5.5                                                               Repeated Submissions                                                                       30                          5
+   The frequency of job submissions suggests that some programs                                                                                               6                          6
+are run repeatedly. Repeated jobs provide a natural opportunity                                                                                      25424731                           17
+for resource prediction. If a workload is composed of primarily
+of repeated jobs — such as periodic batch jobs or programs being
+tweaked while being developed — than over time the scheduler can                                                                     Table 2: Task count by the number of unique attribute keys
+allocate the job exactly the resources it requires by using statistics                                                               specified in constraints.2
+collected during previous runs of the job.
+   We can approximately identify repeated jobs in this trace through                                                                   Operators used in the trace are =, 6=, <, and >. A machine can
+the “logical job name”, which, according the trace providers, will                                                                   be used for a task only if the machine attribute value corresponding
+usually remain the same across different executions of the same                                                                      2 The uniqueness in this case was determined by attribute key alone.
+program. The trace providers do not guarantee, however, that dif-                                                                    This ensures that “range” constraints (e.g., X > 2 and X < 5) and
+ferent programs cannot have the same logical job name. Based on                                                                      attribute value updates are not double-counted.
+       constraint key    task count    job count    user count
+                   o/       958203        51870            173                                1.0                                        gratis(no anti)
+                   5d       307918         2310             68                                                                           gratis(with anti)
+                  ma         20144          1415            73                                                                           prod(no anti)
+                                                                                              0.8
+                                                                                                                                         prod(with anti)
+
+
+
+
+                                                                          fraction of tasks
+Table 3: The three most popular constraint keys by unique
+task, job and user count.                                                                     0.6
+
+
+to the key satisfies the binary relation specified by the operator and                        0.4
+the value provided in the constraint tuple. If the machine specifies
+no value for an attribute, then 0 or the empty string is assumed. This
+permits testing for the presence or absence of a particular attribute.                        0.2
+Note that multiple constraints against the same key are permitted
+on a task. It is possible, for example, for a task’s constraints to
+require that a machine attribute fall within a certain range.                                 0.0
+                                                                                                 0               5           10            15                20
+   According to [21], example attribute keys might be architecture,                                            task scheduling delay (seconds)
+number of cores, number of spindles, number of CPUs, kernel ver-
+sion, CPU clock speed, Ethernet speed, and platform family. The
+trace has all attribute keys anonymized, and numeric values obfus-
+                                                                          Figure 16: Task scheduling delay CDF broken down by both
+cated such that only the relative ordering is preserved. In some
+                                                                          priority and anti-affinity requirement. The dashed line and
+cases, however, we were able to make reasonable guesses as to the
+                                                                          “(with anti)” indicates those tasks with anti-affinity constraints.
+nature of a particular constraint key.
+                                                                          Scheduling delay is higher for tasks with anti-affinity con-
+   All attribute keys used by constraints can be uniquely identi-
+                                                                          straints for two most important classes in the trace.
+fied by their 2-letter prefix. We will thus refer to them as such for
+brevity. Table 3 shows the three most popular constraints. Two of
+them have an order of magnitude more tasks specifying them than
+any other constraint, and, counted by unique users, tasks, or jobs,       time (308 seconds) in the queue, on average.
+they always make the top 3. The most popular constraint, ‘o/’, is at         As shown in Table 4 and Figure 16, the absence of the special
+the top in all three categories. Interestingly, this constraint is only   anti-affinity constraint correlates with a decrease in scheduling la-
+ever used with a single operator—equality—and only one attribute          tency. The difference is a factor of 2 for production priority work-
+value—the empty string. Thus, it specifies all machines that do not       load and a factor of 4 for gratis. The remaining priority groups
+have this attribute key. There are only 142 machines that have this       in aggregate do not follow the same trend, though. In Figure 16,
+attribute and are avoided by the specification of this constraint.        we’ve broken down the scheduling latency by priority group (color)
+   One aspect of constraint specification that we found surprising is     as well as anti-affinity (linestyle). It can be seen that, for a given
+the relatively small number of unique (key, value, operator) tuples       task scheduling delay greater than 2 seconds (for gratis workloads)
+specified, especially considering that values can be numeric and          and 5 seconds for production, more anti-affinity constrained tasks
+operators include < and >. Excluding attribute key ‘GK’ (getting          experience that delay than those without anti-affinity.
+separate treatment in 6.3), there are only 44 unique tuples. The only        Thus, the presence or absence of either the anti-affinity constraint
+constraint that has thousands of possible values specified in this        or constraints specified over the set of machine attributes correlates
+trace is the ‘GK’ constraint, which behaves like a unique machine         with higher or lower scheduling delay respectively. The difference
+identifier. All other constraints have less than 10 unique values they    is not as dramatic as reported in [21] for attribute constraints, but
+compare against.                                                          the anti-affinity requirement did have a factor of 2 to 4 effect.
+   The second class of hard constraints captured by this trace is a
+type of anti-affinity constraint. Each task can specify that it cannot    6.3                       Locality
+run on the same machine as any other task belonging to the same              One machine attribute was found to have the characteristics of a
+job. This constraint is specified as a boolean flag on each task,         unique machine identifier. We will refer to this key as ‘GK’ (con-
+separate from the other constraints, and will be discussed in greater     sistent with Section 6.1). First, there are 12569 unique values for
+detail in Section 6.2.                                                    this attribute, which is only 14 less than the number of machines.
+                                                                          Second, in the trace, a machine’s value for GK never changes. Each
+6.2    Constraint-induced scheduling delay                                machine with the GK attribute has exactly one value throughout the
+   We found the number of constraints poorly correlated with schedul-     entire trace. Conversely, each unique value is ever associated with
+ing latency. For example, mean scheduling delay across all tasks          exactly one machine. The 14 machines unaccounted for simply do
+with one constraint specified is similar to that of tasks with six con-   not have this attribute specified, i.e. there’s a one-to-one, but not
+straints (546 and 507 seconds, respectively), while tasks with five       onto, mapping from the set of GK values to the set of machines.
+constraints see a 16 second mean scheduling delay. The reason for            The number of unique values that the GK attribute was used with
+that is that constraints vary widely in how “constraining” they are.      as a constraint is three orders of magnitude greater than the num-
+As an example, we’ve found at least 4 string-valued constraints that      ber of unique values for all other unique (attribute, operator) pairs
+match the whole cluster. For example, all constraints on attribute        combined. We counted 5977 unique values used with the GK con-
+key "rs", with the exception of attribute value "bf", match the whole     straint and equality operator, but all other constraints had fewer
+cluster. The mere presence or absence of constraints, however, is a       than 10 unique values.
+better predictor of delay. Unconstrained tasks see a mean schedul-           These three observations lead us to conclude that the GK at-
+ing delay of 211 seconds, while constrained ones spend 46% more           tribute is used as a machine location identifier. We will refer to it as
+                    no anti-affinity          with anti-affinity           panies of the PDL Consortium and the AMPLab sponsors for their
+     Priority   task count delay (s)       task count delay (s)            interest, insights, feedback, and support.
+         0-1    28002936        233.49        260809       892.19
+         2-8    14148983        244.19       2945288         11.40
+        9-10      1558255          5.06        80861         13.19         9.   REFERENCES
+                                                                            [1] ISTC-CC: Research Overview, 2012.
+                                                                                http://www.istc-cc.cmu.edu/research.
+Table 4: Anti-affinity and priority as predictors of scheduling
+                                                                            [2] B. Abrahao and A. Zhang. Characterizing application
+delay.
+                                                                                workloads on CPU utilization for utility computing.
+                                                                                Technical Report HPL-2004-157, HP Labs, 2004.
+a locality constraint. It was used by 17% of 253 users that specified       [3] P. Bodik, A. Fox, M. J. Franklin, M. I. Jordan, and D. A.
+constraints, by 1.8% of constrained tasks, and 0.7% of constrained              Patterson. Characterizing, modeling, and generating
+jobs. Although not wide-spread, it is not specific to one or a few              workload spikes for stateful services. In Proc. of the 1st ACM
+jobs, users, or tasks; tens of users, hundreds of jobs, and tens of             Symposium on Cloud Computing, 2010.
+thousand of unique tasks used the GK locality constraint. In addi-          [4] Y. Chen, S. Alspaugh, and R. H. Katz. Design insights for
+tion to equality tests, 5 unique users used the GK constraint with a            mapreduce from diverse production workloads. Technical
+6= test, explicitly avoiding 4 unique machines.                                 Report UCB/EECS-2012-17, EECS Dept, University of
+    Even though the reasons for specifying locality are not available           California, Berkeley, Jan 2012.
+ in this trace, the number of unique tasks (24854) that use it suggests     [5] Y. Chen, A. Ganapathi, R. Griffith, and R. Katz. The case for
+ that it was performance-related. Hypothetical examples might in-               evaluating MapReduce performance using workload suites.
+ clude cache, memory, loaded binary, or disk locality. This locality            In Proc. of 19th IEEE International Symposium on
+ constraint, as all the others, was specified as a hard constraint. If          Modeling, Analysis and Simulation of Computer and
+ our hypothesis is true, and this is indeed a performance-related lo-           Telecommunication Systems (MASCOTS), pages 390–399,
+ cality constraint, its specification as a hard constraint could be sub-        July 2011.
+ optimal. Specifically, it poses an interesting research question of        [6] A. Clauset, C. R. Shalizi, and M. E. J. Newman. Power-law
+ how to trade off constraint-induced scheduling latency for runtime             distributions in empirical data. SIAM Rev., 51(4):661–703,
+ performance improvements [22]. The consequences of specifying                  Nov. 2009.
+ locality preferences as hard constraints versus a placement prefer-        [7] J. Dean and S. Ghemawat. MapReduce: Simplified data
+ ence is an interesting question for further exploration.                       processing on large clusters. Communications of the ACM,
+                                                                                51(1):107–113, 2008.
+7.    CONCLUSIONS                                                           [8] S. Di, D. Kondo, and W. Cirne. Characterization and
+   Analysis of Google trace data exposes a challenging set of con-              Comparison of Google Cloud Load versus Grids. http:
+sequences of consolidation, for which new resource management                   //hal.archives-ouvertes.fr/hal-00705858,
+approaches will likely be necessary. The most notable character-                2012.
+istic, seen in almost every aspect, is heterogeneity: the resources         [9] A. B. Downey and D. G. Feitelson. The elusive goal of
+(e.g., cores:RAM per machine) and, especially, the tasks executed               workload characterization. SIGMETRICS Perform. Eval.
+(e.g., duration and resources needed) vary widely, making popular               Rev., 26:14–29, March 1999.
+simplifications (e.g., slots) unsuitable. Some tasks also come with        [10] M. Isard, M. Budiu, Y. Yu, A. Birrell, and D. Fetterly. Dryad:
+constraints on which machine types are suitable, increasing the im-             distributed data-parallel programs from sequential building
+pact of the heterogeneity and creating concerns with greedy sched-              blocks. In Proc. of the 2nd ACM SIGOPS/EuroSys European
+ulers that are unable to efficiently migrate executing tasks. The               Conference on Computer Systems, 2007.
+workload is also quite dynamic, varying over time on most dimen-           [11] S. Kavulya, J. Tan, R. Gandhi, and P. Narasimhan. An
+sions, driven in part by many short jobs for which quick scheduling             analysis of traces from a production MapReduce cluster. In
+will be important. While few simplifying assumptions appear to                  Proc. of the 10th IEEE/ACM International Conference on
+hold, we do find that many longer-running jobs have relatively sta-             Cluster, Cloud and Grid Computing, May 2010.
+ble resource utilizations, which can help adaptive resource sched-         [12] M. Kozuch, M. Ryan, R. Gass, S. Schlosser, D. O’Hallaron,
+ulers. Overall, we believe that the observations arising from our               J. Cipar, E. Krevat, J. López, M. Stroucken, and G. Ganger.
+analysis confirm the need for new cloud resource schedulers and                 Tashi: location-aware cluster management. In Proc. of the 1st
+also provide useful guidance for their design.                                  Workshop on Automated Control for Datacenters and
+                                                                                Clouds, 2009.
+8.    ACKNOWLEDGMENTS                                                      [13] Z. Liu and S. Cho. Characterizing machines and workloads
+   We thank Google for releasing this trace and John Wilkes for his             on a Google cluster. In Eighth International Workshop on
+valuable feedback on earlier versions of this paper.                            Scheduling and Resource Management for Parallel and
+   This research is supported in part by Intel as part of the Intel Sci-        Distributed Systems, September 2012.
+ence and Technology Center for Cloud Computing (ISTC-CC), by               [14] U. Lublin and D. Feitelson. The workload on parallel
+gifts from Google, SAP, Amazon Web Services, APC, Blue Goji,                    supercomputers: modeling the characteristics of rigid jobs.
+Cloudera, EMC, Emulex, Ericsson, Facebook, Fusion-IO, Gen-                      Journal of Parallel and Distributed Computing,
+eral Electric, Hewlett Packard, Hitachi, Huawei, IBM, Intel, Mark-              63(11):1105–1122, 2003.
+Logic, Microsoft, NEC Labs, NetApp, Oracle, Panasas, Quanta,               [15] A. Oliner and J. Stearley. What supercomputers say: a study
+Riverbed, Samsung, Seagate, Splunk, STEC, Symantec, VMware,                     of five system logs. In Proc. of the 37th Annual IEEE/IFIP
+by an NSERC Postgraduate Doctoral Fellowship, and by DARPA                      International Conference on Dependable Systems and
+(contract number FA8650-11-C-7136). We thank the member com-                    Networks (DSN ’07), pages 575–584, June 2007.
+[16] N. Poggi, D. Carrera, R. Gavalda, J. Torres, and E. Ayguadé.
+     Characterization of workload and resource consumption for
+     an online travel and booking site. In Proc. of the IEEE
+     International Symposium on Workload Characterization
+     (IISWC), 2010.
+[17] C. Reiss, A. Tumanov, G. R. Ganger, R. H. Katz, and M. A.
+     Kozuch. Towards understanding heterogeneous clouds at
+     scale: Google trace analysis. Technical Report
+     ISTC-CC-TR-12-101, Intel Science and Technology Center
+     for Cloud Computing, Apr 2012.
+[18] C. Reiss, J. Wilkes, and J. L. Hellerstein. Google
+     cluster-usage traces: format + schema, 2011.
+     http://goo.gl/5uJri.
+[19] C. Reiss, J. Wilkes, and J. L. Hellerstein. Obfuscatory
+     obscanturism: making workload traces of
+     commercially-sensitive systems safe to release. In Proc. of
+     IEEE/IFIP International Workshop on Cloud Management
+     (CloudMan’12), April 2012.
+[20] M. Schwarzkopf, D. G. Murray, and S. Hand. The seven
+     deadly sins of cloud computing research. In Proc. of the 4th
+     USENIX Workshop on Hot Topics in Cloud Computing, 2012.
+[21] B. Sharma, V. Chudnovsky, J. L. Hellerstein, R. Rifaat, and
+     C. R. Das. Modeling and synthesizing task placement
+     constraints in Google compute clusters. In Proc. of the 2nd
+     ACM Symposium on Cloud Computing, SOCC ’11, 2011.
+[22] A. Tumanov, J. Cipar, M. A. Kozuch, and G. R. Ganger.
+     alsched: algebraic scheduling of mixed workloads in
+     heterogeneous clouds. In Proc. of the 3nd ACM Symposium
+     on Cloud Computing, SOCC ’12, 2012.
+[23] J. Wilkes. Omega: Cluster management at google. Video
+     from 2011 Google Faculty Summit;
+     https://youtu.be/0ZFMlO98Jkc, July 2011.
+[24] J. Wilkes and C. Reiss. Details of the ClusterData-2011-1
+     trace, 2011. https://code.google.com/p/
+     googleclusterdata/wiki/ClusterData2011_1.
+[25] M. Zaharia, B. Hindman, A. Konwinski, A. Ghodsi,
+     A. Joseph, R. Katz, S. Shenker, and I. Stoica. The datacenter
+     needs an operating system. In HotCloud, June 2011.
+[26] Q. Zhang, M. F. Zhani, S. Zhang, Q. Zhu, R. Boutaba, and
+     J. L. Hellerstein. Dynamic energy-aware capacity
+     provisioning for cloud computing enviornments. In
+     Proceedings of the 9th ACM International Conference on
+     Autonomic Computing, 2012.
+[27] Z. Zheng, L. Yu, W. Tang, Z. Lan, R. Gupta, N. Desai,
+     S. Coghlan, and D. Buettner. Co-analysis of RAS log and job
+     log on Blue Gene/P. In Proc. of IEEE International Parallel
+     Distributed Processing Symposium (IPDPS), May 2011.
+

@@ -1,0 +1,263 @@
+URL: https://www.trendforce.com/research/download/RP261030CN
+Scaricata: 2026-12-14 07:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Server DIMM Price Oct. 2026 | TrendForce
+Research Report
+Back
+Research Report
+AI & Smart Terminals
+AI Server / Data Center
+Consumer Electronics
+Robot
+Semiconductors
+Memory & Storage
+Wafer Fabrication / Foundry
+Semiconductor Device
+IC Design
+IC Testing & Packaging
+Optoelectronics & Displays
+Display Panel
+Display Applications
+Specialty LED
+LED Lighting
+LED Display
+Emerging Technologies & Applications
+Green Energy & Storage
+Automotive / EV
+Selected Topics
+Semiconductors
+Telecommunications
+Computer System
+Consumer Electronics
+Automotive / EV
+Green Energy & Storage
+Display Panel & LED
+Economics
+Data Center Tracker
+Membership
+Back
+Semiconductor
+Display
+N
+Optoelectronics
+N
+Green Energy
+ICT Applications Research
+Selected Topics
+Price Trends
+Back
+DRAM
+DRAM Spot Price
+DRAM Contract Price
+Module Spot Price
+GDDR Spot Price
+LPDDR Spot Price
+Mobile DRAM Contract Price
+NAND Flash
+NAND Flash Spot Price
+NAND Flash Contract Price
+Wafer Spot Price
+Memory Card Spot Price
+PC-Client OEM SSD Contract Price
+SSD Street Price
+NAND Flash Wafer Contract Price
+eMMC Spot Price
+eMMC/UFS Contract Price
+TFT-LCD
+Large Size Panel Price
+LCD Smartphone Panel Price
+Street Price
+Large Size Panel Shipment
+PV
+Polysilicon
+Wafer
+Cell
+Module
+PV Glass
+Li-Ion Battery
+Battery Cell & Pack
+Precursor & Cathode Material
+Anode Material
+Separator
+Electrolyte
+Li & Co & Ni
+Other
+Insights
+Back
+Industry Insights
+News
+Press Center
+Roadshow
+Discover
+Back
+DataTrack
+AI Agent
+Careers
+Sign In
+Get Support
+Popular Keywords
+#DRAM
+#Foundry
+#AI Server
+#HBM
+#FOPLP
+#CoWoS
+#NAND Flash
+#Automotive
+#MLCC
+#Server
+#Micro LED
+#IC Design
+Shopping List
+0 items
+Your cart is empty
+Total
+USD 0
+View Cart
+Sign In
+Research Reports
+Home
+Research Reports
+USD
+8,000
+Download Report
+Contact Us
+Server DIMM Price Oct. 2026
+Last Modified
+2026-10-30
+Update Frequency
+Monthly
+Format
+PDF
+Trial Report Download
+Contact Us
+Server DRAM contract prices continued to climb this month, with suppliers keeping strong bargaining power by adjusting product and customer mix. Buyers are rapidly shifting toward low- to mid-capacity modules, narrowing the premium on high-capacity modules, while the demand gap between China and North America persists. As consumer brands cut purchases, suppliers are reallocating capacity to server DRAM, and whole-system demand from emerging CSPs is broadening their customer base.
+Key Highlights
+Price trend: Fourth-quarter contract negotiations continue to point higher, as suppliers maintain pricing leverage through product and customer mix adjustments.
+Capacity divergence: Buyer demand is shifting quickly from high- to low- and mid-capacity modules, compressing high-capacity premiums; most supply is temporarily shipped under a masking model.
+Regional split: Some Chinese CSPs have cut high-capacity pickups, prompting suppliers to redirect volume to OEMs and other regions while spot-market circulation rises; the China–North America divergence is set to continue.
+Supply reallocation: Shrinking consumer sales and elevated inventory have led PC and smartphone brands to trim orders; suppliers are shifting output to server DRAM, keeping capacity well absorbed and inventory low.
+New demand drivers: Emerging US CSPs such as xAI are procuring complete servers; system makers supplying OTS solutions source RDIMMs directly, helping suppliers expand their customer base.
+<Total Pages: 2>
+Sector:
+AI Server / Data Center
+Memory & Storage
+Tag:
+Server Memory
+DRAM
+Server
+DIMM
+Contract Price
+CSP
+Inventory
+Pricing Trends
+Supply & Demand
+Spotlight Report
+DRAM Monthly Datasheet Nov. 2026
+2026/11/16
+Semiconductors
+EXCEL
+NAND Flash Monthly Datasheet Nov. 2026
+2026/11/13
+Semiconductors
+EXCEL
+4Q26 Memory Price Forecast
+2026/09/24
+Semiconductors
+PDF
+Memory Market Outlook: 2026-2027 DRAM & NAND Revenue and Capex Analysis
+2026/10/01
+Semiconductors
+PDF
+DRAM Contract Price Sep. 2026
+2026/09/30
+Semiconductors
+PDF
+DRAM Contract Price Oct. 2026
+2026/10/30
+Semiconductors
+PDF
+Server DIMM Contract Price
+Related Reports
+Server DIMM Price Nov. 2026
+2026/11/30
+AI/HBM/Server
+PDF
+Server DIMM Price Sep. 2026
+2026/09/30
+AI/HBM/Server
+PDF
+Server DIMM Price Aug. 2026
+2026/08/31
+AI/HBM/Server
+PDF
+Server DIMM Price Jul. 2026
+2026/07/31
+AI/HBM/Server
+PDF
+Server DIMM Price Jun. 2026
+2026/06/30
+AI/HBM/Server
+PDF
+Server DIMM Price May 2026
+2026/05/29
+AI/HBM/Server
+PDF
+Download Report
+Sign in and Download Report
+USD
+8,000
+Buy Now
+Membership
+Server DIMM Contract Price
+Spotlight Report
+DRAM Monthly Datasheet Nov. 2026
+2026/11/16
+Semiconductors
+EXCEL
+NAND Flash Monthly Datasheet Nov. 2026
+2026/11/13
+Semiconductors
+EXCEL
+4Q26 Memory Price Forecast
+2026/09/24
+Semiconductors
+PDF
+Memory Market Outlook: 2026-2027 DRAM & NAND Revenue and Capex Analysis
+2026/10/01
+Semiconductors
+PDF
+DRAM Contract Price Sep. 2026
+2026/09/30
+Semiconductors
+PDF
+DRAM Contract Price Oct. 2026
+2026/10/30
+Semiconductors
+PDF
+About Us
+Research Report
+Tags
+Industry Insights
+Terms of Use
+Privacy Policy
+Membership Terms & Conditions
+Careers
+Contact Us
+Subscribe to Industry Insights
+Subscribe
+English
+繁體中文
+简体中文
+© 2026 TrendForce Corp. All rights reserved
+Get in touch with us
+Your Email
+Message
+Send
+Cancel
+Get in touch with us
+Your Email
+Message
+Send
+Cancel
