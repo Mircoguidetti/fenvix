@@ -88,7 +88,7 @@ al "groepsgemachtigde" dei parchi industriali olandesi in congestione.
    "il guadagno sta nell'uso più efficiente" della capacità comune [U1034 r.107, r.111]. Quindi la capacità per crescere
    viene dal **coordinamento**, non dalla firma. A Bergeijk il gestore chiedeva di cedere il 30-34% [R5011 r.303].
    **Regole di ingresso del codice finale (aggiunte, rilievo G2-12).** Il Groeps-GTV parte dai profili veri degli
-   ultimi 24 mesi: i membri devono poter "fare quello che facevano prima" [R5001 r.1253-1266]; l'ACM scrive che dentro
+   ultimi 24 mesi: i membri devono poter "fare quello che facevano prima" [R5001 r.1245-1266]; l'ACM scrive che dentro
    il gruppo si creano "groeimogelijkheden" usando bene la capacità e accordando i prelievi [R5001 r.3436-3438].
    *A favore:* chi entra **senza** GTV proprio non aumenta né cambia il Groeps-GTV [R5001 r.1361-1363]; un'azienda con
    allaccio grande ma ancora in lista d'attesa può entrare nel gruppo, senza portare capacità [R5001 r.2587-2590]:

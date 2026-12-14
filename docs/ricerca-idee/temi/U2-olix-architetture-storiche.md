@@ -17,8 +17,8 @@
 >   servizi fatti da un'altra persona, o strumenti che decidono i dati). Il punto aperto è uno: **se la logica di
 >   calcolo e di controllo scritta da noi sia "decidere i dati"** (condizione 7 e domanda del ruling: sezione "V1a").
 > - **Ancora aperte ma deboli:** V1b (il software suggerisce o sceglie gli abbinamenti: tre decisioni vicine contro,
->   nessuna a favore), V2 (software ai broker a prezzo per pratica), V3 riformulata (formazione e dati grezzi, senza
->   valutare). V4 (protest) è aperta ma fuori dalla riga "cosa vendiamo".
+>   nessuna a favore), V2 (software ai broker a prezzo per pratica), V3 riformulata (formazione e copia completa
+>   degli archivi, senza filtri legati al drawback). V4 (protest) è aperta ma fuori dalla riga "cosa vendiamo".
 > - **Valore che resta in V1a:** l'importatore paga un canone invece del 10-30% al broker [U2019; U2033:77]; conviene
 >   solo a chi ha già personale doganale (fai-da-te "rare" [U2033:215]; privilegi, cauzione, personale [U4004:253];
 >   "above ~$500K/year" [U4026:77]). Ottimizzazione: nelle pratiche con metodo contabile (190.14) il metodo è fissato
@@ -28,7 +28,7 @@
 > - **Mercato contato su "cosa vendiamo"** (non sui rimborsi; `calcoli/U2_mercato_software.*`): V2 = pratiche x prezzo
 >   = **0,23-0,51 M$/anno** al solo prezzo verificato (9,95 $, CargoWise); 2,3-51 M$ con prezzi ipotetici (100-1.000 $).
 >   V1a: **non stimabile con un numero solo**. L'unico dato sui possibili clienti è un'**ipotesi CBP** del 2018: 290
->   richiedenti con un sistema ACE proprio (RM003:3327-3329, 3352-3362). Se tutti comprassero: 2,6 M$/anno (al costo
+>   richiedenti con un sistema ACE proprio (lettura mia di RM003:3327-3329, 3352-3362). Se tutti comprassero: 2,6 M$/anno (al costo
 >   stimato da CBP, 9.000 $/anno) o 7,3-43,5 M$/anno (al listino di un venditore, 25-150 k$). Il criterio 4 resta
 >   **non dimostrato**. Il drawback non chiesto ha **limite basso 0** con soli dati ufficiali.
 > - **Modello di prezzo del progetto (pilot fisso, poi % del risparmio verificato):**
@@ -43,6 +43,8 @@
 >   ruling a CBP (gratis; la può chiedere chiunque abbia un interesse diretto, U6017:44): serve il suo "sì".
 
 Ricercatore: Claude (sotto-agente). Partito da zero: non ho letto memo, registro né altre schede (versione 1).
+**Versione 4 (14/12/2026):** corretta dopo la revisione esterna `revisione-U2-giro3.md` (12 rilievi). Risposta punto
+per punto in `docs/ricerca-idee/risposta-revisione-U2-giro3.md`.
 **Versione 3 (14/12/2026):** corretta dopo la revisione esterna `revisione-U2-giro2.md` (14 rilievi). Risposta punto
 per punto in `docs/ricerca-idee/risposta-revisione-U2-giro2.md`.
 **Versione 2 (14/12/2026):** corretta dopo la revisione esterna `revisione-U2-giro1.md` (18 rilievi). Risposta punto
@@ -67,8 +69,8 @@ U4026 (Tariffs Tool). Rilette quelle della revisione: R4001-R4005, R4007-R4011. 
 
 **Totale ID letti per intero (versioni 1 e 2): 35** (25 + 10).
 
-**Fonti nuove della versione 3 (U6001-U6018).** Lette per intero: U6002 (HQ 114654, testo su un sito terzo,
-open-gov.usebase.io, non su CBP), U6015 (Federal Register 19/1/2018, stima CBP delle pratiche di drawback), U6016
+**Fonti nuove della versione 3 (U6001-U6018).** Lette per intero: U6002 (HQ 114654, preso da un sito terzo,
+open-gov.usebase.io; versione 4: testo ufficiale CBP uguale in RH006), U6015 (Federal Register 19/1/2018, stima CBP delle pratiche di drawback), U6016
 (idem 2014), U6017 (19 CFR 177.1), U6018 (19 CFR 190.14, eCFR). Lette nelle parti pertinenti: U6003 (190.14 su
 Cornell, stessa norma), U6008 (FTZ Board, rapporto annuale 2023: totali ed esportazioni), U6011, U6013, U6014
 (Federal Register 2020 e 2025: solo il modulo 7553). Bloccate o vuote: U6001 (eCFR, CAPTCHA), U6005 (CATAIR drawback
@@ -221,8 +223,8 @@ Non sono un avvocato; ho letto i testi ufficiali e le decisioni CBP scaricate pe
    dell'importatore, non sparisce.
 4. **Mercato grande: sì per la forma scritta (rimborsi), NON dimostrato per le varianti a software.** Dazi FY2025 195
    mld $ [U2032:81]; drawback chiesto 0,63-1,25 mld $/anno nel 2011-2018, media 0,9 [U4022:131-141]. Ma per le varianti
-   si conta quello che pagano a noi: V2 0,23-0,51 M$/anno al prezzo verificato; V1a 0,25-1,5 M$/anno ogni 10 clienti,
-   numero di clienti non noto [`U2_mercato_software.out`]. Concorrenti con soldi: Caspian 5,4 M$ seed [U2018:22], Pax
+   si conta quello che pagano a noi: V2 0,23-0,51 M$/anno al prezzo verificato; V1a non stimabile con un numero
+   solo (ipotesi CBP: 290 possibili clienti; 2,6-43,5 M$/anno se tutti comprassero) [`U2_mercato_software.out`]. Concorrenti con soldi: Caspian 5,4 M$ seed [U2018:22], Pax
    4,5 M$ [J3020:70], broker storici.
 5. **Nuova economia: in parte.** Le pratiche da 50-500k$ diventano convenienti con l'AI [deduzione], ma la fascia è già
    contesa (Caspian, Pax, Flexport) [U2018:65-72; J3 righe 116-119].
@@ -399,7 +401,7 @@ controlli di formato di CBP e con un prezzo fisso più basso del 10-30% del brok
 
 **Condizioni precise perché V1a regga** (dedotte dalle decisioni; nessuna è confermata da CBP):
 1. Chi presenta e firma è l'importatore-esportatore, con il suo accesso ABI, i suoi privilegi e la sua cauzione
-   [U4004:252-253; U4013:21]. Mai pratiche per altri, mai broker in mezzo (altrimenti valgono H068278 e H350722).
+   [U4004:253; U4013:21]. Mai pratiche per altri, mai broker in mezzo. **Da sola non basta** ("immaterial", J3037:69).
 2. Ogni scelta che cambia la pratica (tipo di drawback, metodo contabile, regola di designazione, quali esportazioni
    includere) la fa e la registra un dipendente dell'importatore [R4002:27]. **Il software non propone scelte già
    fatte e non mette valori predefiniti** (H290535: verifica dopo e disclaimer non salvano, J3036:350-366).
@@ -413,18 +415,33 @@ controlli di formato di CBP e con un prezzo fisso più basso del 10-30% del brok
    Se gira sui nostri server, H068278 scenario 2 è più vicino (**non verificato** se cambi la decisione).
 6. Prezzo: pilot fisso, poi canone o % (vedi sotto). Se il software fosse customs business, la sede fuori USA del
    fondatore urterebbe anche 111.3(a) [R4003:10]; se non lo è, 111.3(a) non si applica.
+7. **Chi scrive la logica (versione 4, rilievo A3; da verificare con il ruling).** Nel nostro codice entrano solo:
+   (a) i requisiti e le formule scritti nella legge, ognuno con la norma citata (stessa voce a 8 cifre, 5 anni,
+   "per unit averaging", "99 percent of the lesser of": RM004, RM005; metodi di 190.14: U6018); (b) i controlli di
+   formato pubblicati da CBP per tutti i software ABI (CATAIR drawback: pagina bloccata, U6005, contenuto **non
+   verificato**). **Ogni altra regola** (designazione, metodo, quali esportazioni, ordine, soglie) la scrive o la approva
+   per iscritto un dipendente dell'importatore, dentro il software, e il software la esegue come un foglio di calcolo.
+   Il software **non corregge** codici HTS, valori o importi: segnala solo che un dato viola (a) o (b); la correzione la
+   fa il personale (HQ 115248: quel controllo "may only be performed by the importer or by a licensed broker", RH008).
+   Il codice è leggibile dall'importatore (logica aperta): aiuta a mostrare che le scelte sono sue; che cambi la
+   decisione di CBP: **nessuna fonte, non verificato**.
+   **Contraddizione dichiarata:** con questa condizione il valore di V1a scende ancora (esce ogni controllo che
+   "giudica" classificazione o valore, e ogni regola proposta da noi); se il prodotto tiene quei controlli, le
+   condizioni non lo proteggono (U4017:88; J3036:425-430; RH008).
 
 **Che valore resta in V1a:**
 - L'importatore che presenta da sé non paga il 10-30% al broker [U2019; U2033:77; U4026:107: 15-30%]. Su un recupero di
   500 k$/anno sono 50-150 k$; un canone di 25-150 k$ [U4026:107] può stare sotto (calcolo semplice; prezzo nostro non
   verificato).
 - Ma il fai-da-te chiede privilegi (4-6 mesi), cauzione specifica, personale che valida e risponde ai controlli
-  [U4004:252-253]; conviene "above ~$500K/year" e con "strong customs and IT teams" [U4026:77]. Quindi il cliente è
+  [U4004:253]; conviene "above ~$500K/year" e con "strong customs and IT teams" [U4026:77]. Quindi il cliente è
   l'importatore grande con un ufficio doganale, **non** la fascia 50-500 k$ della forma scritta.
-- L'ottimizzazione che "sceglie" gli abbinamenti **non** fa parte di V1a (è V1b). Resta: raccolta e pulizia dei dati,
-  esecuzione del metodo scelto, calcolo, controlli prima dell'invio (le pratiche TFTEA passano molte validazioni,
-  U2024:138), file pronto per l'invio dell'importatore.
-- Mercato: 0,25-1,5 M$/anno ogni 10 clienti; numero di clienti **non noto** (sezione (3)).
+- L'ottimizzazione che "sceglie" gli abbinamenti **non** fa parte di V1a (è V1b). Con la condizione 7 resta: raccolta
+  e pulizia dei dati, esecuzione delle regole scritte dall'importatore, calcolo con le formule di legge, controlli di
+  **formato** prima dell'invio (le pratiche TFTEA passano molte validazioni, U2024:138), file pronto per l'invio
+  dell'importatore. Escono i controlli che giudicano classificazione e valore (RH008).
+- Mercato: **non stimabile con un numero solo**; ipotesi CBP di 290 richiedenti con sistema proprio; 2,6-43,5 M$/anno se
+  tutti comprassero, secondo il prezzo (sezione (3)). Criterio 4: **non dimostrato**.
 
 **Prezzo compatibile con il progetto (pilot fisso, poi % del risparmio verificato):** pilot fisso: sì, nessuna regola
 contro. % del risparmio: nessuna regola trovata la vieta quando il fornitore non fa customs business (111.36(b)
@@ -433,7 +450,12 @@ riguarda gli accordi dei broker [R4004:17]); ma un compenso legato a ogni pratic
 (non verificata): % del risparmio sul compenso del broker evitato, misurato una volta l'anno.
 
 **Prova che decide:** richiesta di ruling a CBP con i fatti di V1a (19 CFR 177; la può chiedere chi ha "a direct and
-demonstrable interest", U6017:44). Gratis, ma è scrivere a terzi: serve il "sì" di Mirko.
+demonstrable interest", U6017:44). Gratis, ma è scrivere a terzi: serve il "sì" di Mirko. **Domanda principale**
+(bozza completa, da NON inviare, in `risposta-revisione-U2-giro3.md`): un fornitore senza licenza che dà in licenza a un
+richiedente che presenta da sé un software in cui (a) le formule e i requisiti sono quelli di 19 CFR 190, (b) i
+controlli sono quelli di formato di CBP, (c) ogni scelta (designazione, metodo, esportazioni) è scritta o approvata dal
+personale del richiedente, e (d) il personale del fornitore non tocca nessuna pratica, fa customs business secondo 19
+U.S.C. 1641(a)(2)? E la risposta cambia se il software gira sui server del fornitore?
 
 #### Le altre varianti
 
@@ -441,18 +463,21 @@ demonstrable interest", U6017:44). Gratis, ma è scrivere a terzi: serve il "sì
 |---|---|---|---|---|
 | **V1b** Il software suggerisce o sceglie gli abbinamenti migliori; l'importatore approva | Per la legge la designazione è del richiedente [U4014:14]; Alliance vende "global optimization" (ma ha la licenza) [U4004:219] | La matrice di decisione è dello sviluppatore [J3036:425-430]; verifica del cliente e disclaimer non salvano [J3036:350-366, H290535]; strumento agli importatori "irrespective of" broker [J3036:271-273]; H068278 scenari 1-2 [U4017:88-89] | come V1a | **Aperta, la più debole**: tre decisioni vicine contro, nessuna a favore, nessuna decisione sul drawback |
 | **V2** Software ai broker (il broker fissa le regole e decide), a prezzo fisso per pratica | Prassi pubblica: CargoWise 9,95 $ per procedura formale, drawback compreso [U4016:217-224]; licenze "depending on transaction volume" [U4026:107]; 111.36(b) parla di accordi "to transact customs business for others" [R4004:17] | Il broker deve specificare la matrice [J3036:425-430]; commissioni legate a pratiche vietate ai non licenziati [U4003:66-74; U4001:74-80] (decisioni su agenti commerciali, nessuna su un software); CargoWise non prova un motore che sceglie: le righe le sceglie l'operatore [U4008:187-188]; campo occupato (CargoWise, Descartes, CrimsonLogic, ONESOURCE [U4026:56]) | Pilot fisso sì; prezzo fisso per pratica praticato (non verificato davanti a CBP); **% no** | **Aperta, debole**: mercato 0,23-0,51 M$/anno al prezzo verificato |
-| **V3 riformulata** Formazione e impostazione del programma di drawback, più estrazione di dati grezzi dai sistemi del cliente **senza valutarli** (né idoneità, né calcolo, né abbinamenti) | HQ 114199: insegnare e aiutare a impostare programmi di drawback è ammesso [J3037:70, 75]; H097816: Company X ammessa perché "neither evaluates the data, nor prepares", si limita a "identify clients with major international business activity" e trasmette dati grezzi [R4008]; audit dopo la dichiarazione ammesso [U6002:60] | Vietato consigliare su "drawback claims filed or to be filed" [J3037:72]; l'idoneità la valuta "solely" il broker [R4008]; niente benefici dal lavoro del broker [R4008, HQ 113715]. **La forma della versione 2 ("trovare quanto drawback un importatore lascia" da un estratto ACE) cade: è valutare l'idoneità di pratiche precise** | Pilot fisso sì; **% no** | **Aperta solo così riformulata, debole**: che qualcuno paghi dati grezzi senza stima: non verificato |
+| **V3 riformulata** (versione 4, rilievo M4) Formazione e impostazione del programma di drawback, più **copia completa** degli archivi del cliente (acquisti, magazzino, vendite, dati ACE) **senza filtri legati al drawback** (né scelta dei record, né idoneità, né calcolo, né abbinamenti), consegnata al cliente o al suo broker; prezzo fisso | HQ 114199: insegnare e aiutare a impostare programmi di drawback è ammesso [J3037:70, 75]; H097816: Company X ammessa perché passa "electronic purchasing, inventory and sales databases" interi a un broker con licenza che li analizza "solely", e "neither evaluates the data, nor prepares" [R4008, `strings`: righe 31, 43, 71]. (Tolto: "audit dopo la dichiarazione ammesso [U6002:60]": vale per "completed entry transactions", non per drawback da chiedere.) | Scegliere i record utili al drawback è "the gathering of the information which will be placed on those documents" = customs business [RH008]; | vietato consigliare su "drawback claims filed or to be filed" [J3037:72]; l'idoneità la valuta "solely" il broker [R4008]; niente benefici dal lavoro del broker [R4008, HQ 113715]. **La forma della versione 2 ("trovare quanto drawback un importatore lascia" da un estratto ACE) cade: è valutare l'idoneità di pratiche precise** | Pilot fisso sì; **% no** | **Aperta solo così riformulata, debole**: che qualcuno paghi dati grezzi senza stima: non verificato |
 | **V4** Protest con procura (19 CFR 174.3) | Un non broker può farlo con procura [J3037:73; R9101:16]; anche chi ha chiesto un drawback può fare protest, anche tramite agente [R9102:32, 50-55] | Riguarda solo decisioni già prese su pratiche già presentate: **non recupera il drawback mai chiesto**; luogo e accesso ACE non verificati | % forse ammessa (non verificato) | **Aperta, fuori dalla riga "cosa vendiamo" di A** |
 
 **Prova che decide (per tutte):** (a) **legale**: una richiesta di ruling a CBP con i fatti precisi della variante
 scelta (gratis; serve il "sì" di Mirko perché è scrivere a terzi); (b) **tecnica**, gratis su Linux 4 CPU/16 GB, per
-V1a: dati sintetici costruiti dalle regole 19 CFR 190, i metodi di 190.14 eseguiti come li sceglierebbe l'importatore, e
-misura di quante pratiche passerebbero i controlli di formato e di regola (non serve misurare un'ottimizzazione, che in
-V1a non c'è); (c) **commerciale**: un importatore che già presenta da sé e direbbe quanto paga oggi (serve un cliente).
+V1a: dati sintetici costruiti dalle regole 19 CFR 190, i metodi di 190.14 eseguiti come li sceglierebbe l'importatore
+e, per le pratiche a sostituzione (190.22, 190.32), regole di designazione scritte "dall'importatore" (per esempio
+FIFO o "prima più dazio") con il calcolo "lesser of"; misura di quante pratiche passerebbero i controlli di formato e
+di regola, e di quanto cambia il rimborso tra una regola e l'altra (è il valore per l'importatore, non nostro); (c) **commerciale**: un importatore che già presenta da sé e direbbe quanto paga oggi (serve un cliente).
 
 **Esito: scartato nella forma scritta** (preparazione per altri + % + partner che firma: vietato, prove sopra).
-**Resta V1a** (software all'importatore che fa da sé, regole sue): nessuna prova la chiude, ma ha contro decisioni
-vicine e un valore stretto (grandi importatori con ufficio doganale; mercato non noto). V1b, V2, V3 riformulata e V4
+**Resta V1a** (software all'importatore che fa da sé, regole sue): **aperta, la decide un ruling**. Nessuna prova la
+chiude; ha contro decisioni vicine (114199, 115248, H068278, H350722) che trattano servizi di altri o strumenti che
+decidono i dati, non uno strumento usato dal personale dell'importatore; valore stretto (grandi importatori con ufficio
+doganale; mercato non stimabile, ipotesi CBP 290 possibili clienti). V1b, V2, V3 riformulata e V4
 sono aperte ma deboli. (Tolto dalla versione 2: "V1 è la più vicina al modello del progetto": valeva solo per la forma
 con l'ottimizzazione, che è V1b.) Decisione finale a Mirko.
 
@@ -607,8 +632,9 @@ non regge.
 1. **A - Drawback: scartato nella forma scritta; resta V1a** (software all'importatore che presenta da sé, regole
    scelte dal suo personale), compatibile con il pilot fisso; la % del risparmio non è vietata da regole trovate ma non
    è verificata. Aperte ma deboli: V1b, V2, V3 riformulata, V4 (fuori riga). Mercato contato su "cosa vendiamo": piccolo
-   o non noto (V2 0,23-0,51 M$/anno al prezzo verificato; V1a 0,25-1,5 M$ ogni 10 clienti). Decide un ruling CBP, che
-   serve il "sì" di Mirko. Nessun candidato forte in questa scheda.
+   o non stimabile (V2 0,23-0,51 M$/anno al prezzo verificato; V1a: ipotesi CBP 290 possibili clienti, 2,6-43,5 M$/anno
+   se tutti comprassero). V1a: **aperta, la decide un ruling CBP**, che serve il "sì" di Mirko. Nessun candidato forte
+   in questa scheda.
 2. D - Audit trasporti con agenti: candidato debole.
 3. B - Deduzioni retailer: candidato debole, vicino a scartato (la parte sotto soglia misurata è piccola).
 4. C - Uscita dalle VAN EDI: scartato (configurazione esistente + risparmio piccolo per i piccoli).
@@ -619,11 +645,15 @@ a un fondatore solo [deduzione].
 
 ## Cosa non ho potuto verificare
 - Se un software venduto all'importatore che fa da sé (V1a) sia customs business dello sviluppatore: nessuna decisione
-  CBP trovata sul caso preciso; le più vicine (H068278, H350722, H290535) sono contrarie quando il software decide i
-  dati o quando si lavora per altri; HQ 114654 tratta software ABI per chi dichiara in proprio senza vietarlo
-  (letto su un sito terzo, U6002).
-- Quanti importatori presentano il drawback da sé (cioè i clienti possibili di V1a): nessun dato. L'elenco CBP dei
-  venditori di software ABI (con le funzioni certificate) è bloccato (U4006, U4011, U6007).
+  CBP trovata sul caso preciso (ricerca nel database CROSS per parole bloccata, RM011). Contro: 114199 e 115248
+  (servizi di altri, anche se il cliente presenta), H068278 e H350722 (strumenti che decidono i dati, anche
+  "irrespective of" broker). A favore: 114654 ("may provide ABI software to clients", U4017:82; testo ufficiale RH006),
+  143.1(a)(3) (U4013:27). Se la logica di calcolo scritta da noi sia "decidere i dati": **aperta, la decide un ruling**.
+- Quanti importatori presentano il drawback da sé (cioè i clienti possibili di V1a): solo l'ipotesi CBP 2018 (290,
+  RM003). L'elenco CBP dei venditori di software ABI (con le funzioni certificate, anche drawback secondo un riassunto
+  di ricerca che non ho letto: **non verificato**) è bloccato (U4006, U4011, U6007, RM001, RM008, RM009).
+- Quota delle pratiche a sostituzione e senza sostituzione: nessun dato ufficiale (GAO-20-182 bloccata); solo
+  l'indagine KPMG su 42 aziende (RM007).
 - Pratiche di drawback all'anno dopo il 2019: nessun dato ufficiale trovato (ultimi: CBP 2018, 50.836 [U6015]; GAO
   2018-19, 23.440/anno).
 - Se la % del rimborso pagata direttamente dall'importatore (senza broker) sia ammessa: nessuna decisione trovata.
