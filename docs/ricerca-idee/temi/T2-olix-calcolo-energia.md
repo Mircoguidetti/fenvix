@@ -297,6 +297,16 @@ la configurazione non basta per build qualsiasi. Ma il codice BuildXL è pubblic
 BuildXL on GitHub" [fonte: T2033 riga 82], letto dopo la revisione; la pagina GitHub stessa è bloccata, T4006;
 licenza non verificata): base per chi vuole rifarlo.
 
+### (1) Chi lo vende già (aggiunta dopo revisione, con le fonti già lette)
+
+BuildBuddy (cache remota, unione delle esecuzioni uguali) [fonte: T2019]; Namespace, 42 M$ (10/2026) [fonte: T2018];
+RWX Serie A (pagina bloccata, T2017); Blacksmith (registro H1). Prezzi per cliente: non letti.
+
+### (2) I clienti se lo fanno in casa?
+
+Chi usa Bazel, Gradle o Nx ha già la cache [deduzione]; Microsoft ha BuildXL e lo pubblica su GitHub [fonte: T2033].
+Prove di aziende non-Bazel che rifanno da sé la cache verificata: non cercate.
+
 ### (3) Chi paga e quanto
 
 (dopo revisione) Calcolo rifatto: prima valutavo ogni minuto alla **tassa** di 0,002 $/min, che GitHub ha ritirato.

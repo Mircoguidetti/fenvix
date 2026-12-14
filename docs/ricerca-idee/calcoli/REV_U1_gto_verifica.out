@@ -1,0 +1,15 @@
+costo potenza per kW/anno = 70.32 EUR  (U1: 562560/8000 = 70.32)
+U1 f=0.6 corr=1.0: risparmio 225,024 EUR, fee25% 56,256
+U1 f=0.7 corr=1.0: risparmio 168,768 EUR, fee25% 42,192
+U1 f=0.6 corr=1.21: risparmio 154,141 EUR, fee25% 38,535
+U1 f=0.7 corr=1.21: risparmio 86,072 EUR, fee25% 21,518
+contratto al 60%, kWmax f=0.826: risparmio 147,569 EUR (26.2%)
+contratto al 60%, kWmax f=0.95: risparmio 105,072 EUR (18.7%)
+contratto al 70%, kWmax f=0.826: risparmio 125,585 EUR (22.3%)
+contratto al 70%, kWmax f=0.95: risparmio 83,088 EUR (14.8%)
+risparmio da coordinamento kWmax 0,826->0,70 su 8 MW: 43,183 EUR; fee25% 10,796
+aziende per iniziativa = 7.92 (U1 usa 20)
+Bergeijk kW medi per allaccio = 200 (U1 usa 400)
+hub 20.0x400kW: risparmio naturale 136,577; da coordinamento 43,183; fee25% coord 10,796; x500 hub 5,397,840
+hub 7.9x400kW: risparmio naturale 54,062; da coordinamento 17,093; fee25% coord 4,273; x500 hub 2,136,645
+hub 7.9x200kW: risparmio naturale 27,031; da coordinamento 8,547; fee25% coord 2,137; x500 hub 1,068,322

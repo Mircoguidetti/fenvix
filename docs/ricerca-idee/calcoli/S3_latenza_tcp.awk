@@ -16,7 +16,7 @@ function server(a, ln, lp, cap,    i, kk, bud, cost, n, pool, low, r) {
   # restituisce i blocchi in piu' spostabili (oltre k) per un server con pool di "cap" blocchi
   kk = int(K * M + 0.5); bud = 0
   for (i = M - kk + 1; i <= M; i++) bud += ln * R[i]
-  if (lp >= ln || cap < 1) return 0
+  if (cap < 1) return 0   # giro 3: tolta la scorciatoia lp >= ln (rilievo R-M2); lo 0 esce dalla simulazione
   # passo 1: i blocchi spostati piu' caldi entrano nel pool (fino a cap)
   cost = 0; pool = 0
   for (i = M - kk + 1; i <= M; i++) {

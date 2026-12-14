@@ -18,14 +18,15 @@ Modello "stesso rallentamento ammesso" (IPOTESI, dichiarata):
   - Con il pool: le pagine spostate piu' calde vanno nella RAM remota (latenza L_pool), fino alla capacita' c;
     il resto su NVMe. Si sposta la quota f piu' grande che non supera lo stesso B.
     GB in piu' = (f - k) x RAM dei server limitati dalla RAM x u.
-  - Se L_pool >= L_nvme il pool non serve (meglio l'NVMe, che non ha limite di capacita'): f = k.
+  - Nessuna scorciatoia (giro 3, rilievo R-M2): se L_pool >= L_nvme la bisezione stessa trova f = k.
 
 Latenze (per una pagina da 4 KiB, page fault completo):
   L_nvme = 43,2-63,2 us: swap Linux su NVMe, da 1 a 128 thread [S2015].
   di cui lettura del dispositivo D = 25 us [S2015] (altre fonti 20 us [S2003], range 10-40 us [S2004]).
   L_pool(X) = (L_nvme - D) + X: STESSO percorso software dello swap (es. disco di rete come livello di swap,
      IPOTESI), al posto della lettura NVMe c'e' il tempo di rete X per leggere 4 KiB dalla RAM remota.
-  Quindi il pool batte l'NVMe solo se X < D (20-25 us).
+  Con questa ipotesi il pareggio e' X = D PER COSTRUZIONE (rilievo R-M2 del giro 2): non e' un risultato.
+  Il pareggio in funzione di D e di percorsi software diversi e' calcolato in S3_pareggio_D.py / .awk.
   X fatto variare da 4 a 500 us. Punti con fonte:
      4,3 us   RDMA, lettura sola [S2003]
      10,9 us  TCP in user space (DPDK, Shenango), 4 KiB, p90, 26.055 cicli a 2,4 GHz, 25 GbE [S4017 r.579, r.887]
@@ -73,7 +74,7 @@ def coda(y, a):
 def quota_spostata(a, ln, lp, c):
     """Quota f di RAM spostabile con lo stesso rallentamento ammesso del solo NVMe (quota K)."""
     bud = ln * coda(1.0 - K, a)
-    if lp >= ln or c <= 0:
+    if c <= 0:
         return K
 
     def costo(f):
@@ -101,11 +102,7 @@ def gb_in_piu(p_dopo, s0_dopo, a, ln, x):
 
 if __name__ == "__main__":
     print(f"Provider {N} x {C} GB. k={K:.0%}, u={U}, b={B_MIGR}. Prezzo tetto {PREZZO:.2f} euro/GB/anno.")
-    print(f"Lettura NVMe D = {D_NVME} us: il pool batte l'NVMe solo se la rete X < D.\n")
-    print("Punto di pareggio X* (sopra X* il pool non aggiunge nulla) per diverse letture NVMe D:")
-    for d in (10, 20, 25, 40):
-        print(f"  D = {d:2d} us -> X* = {d} us")
-    print()
+    print(f"Lettura NVMe D = {D_NVME} us. Pareggio: vedi S3_pareggio_D.py (qui X = D per ipotesi del modello).\n")
     for nome, p_prima, p_dopo, s0 in SCENARI:
         liv = p_prima * N * C * K / (1 - K) * U
         print(f"== {nome}: livelli (A) +{liv:,.0f} GB; dopo i livelli p={p_dopo}, RAM bloccata {s0:.1%} = "

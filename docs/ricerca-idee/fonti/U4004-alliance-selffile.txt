@@ -1,0 +1,305 @@
+URL: https://alliancechb.com/duty-drawback/how-to-file-duty-drawback/
+Scaricata: 2026-12-14 02:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+How to File a Duty Drawback Claim: Self-File or Managed
+Skip to content
+Services
+Overview
+All Duty Drawback Services
+Turnkey recovery, managed for you
+Our Platform
+Duty Drawback Software
+What we do
+Program Implementation
+Data Aggregation & Validation
+Document Management
+Claim Preparation & Filing
+Compliance & Governance
+Claim Advocacy
+Drawback Consulting
+Training & Education
+Industries we serve
+Pharmaceutical
+Wine & Spirits
+Automotive
+Aerospace & Defense
+Electronics
+Chemicals
+Petroleum
+Duty Drawback
+Start here
+Duty Drawback Explained
+How drawback works, end to end
+Filing provisions
+Unused Merchandise
+Manufacturing
+Rejected Merchandise
+Petrochemical
+Excise Tax
+Matching methods
+Direct Identification
+Substitution
+More opportunities
+Third Party Drawback
+Drawback Trading
+MPF & HMF Fees
+Tariff Refunds
+Start here
+Tariff Refunds Overview
+Which duties are recoverable now
+By section
+IEEPA Tariffs
+Section 301 Drawback
+Section 232 Drawback
+Section 122 Drawback
+Tools & references
+IEEPA Refund Calculator
+Forced Labor Tariff Calculator
+Forced Labor Tariff Lookup
+Tariff Drawback Cheat Sheet
+Resources
+Tools
+Duty Drawback Calculator
+Estimate your refund
+Forced Labor Tariff Calculator
+Price the Section 301 action on your entries
+News
+Drawback News
+Tariff rulings and CBP updates
+Guides
+Tariff Drawback Cheat Sheet
+How to File a Claim
+ACE & AES Setup
+Drawback Reporting
+Drawback Documentation
+Explainers
+What Is a Customs Broker
+Harmonized Tariff Schedule
+FTZ vs Drawback
+About
+Contact
+Get Started
+Services
+All duty drawback services
+Our Platform
+Duty Drawback Software
+What we do
+Program Implementation
+Data Aggregation & Validation
+Document Management
+Claim Preparation & Filing
+Compliance & Governance
+Claim Advocacy
+Drawback Consulting
+Training & Education
+Industries we serve
+Pharmaceutical
+Wine & Spirits
+Automotive
+Aerospace & Defense
+Electronics
+Chemicals
+Petroleum
+Duty Drawback
+Duty Drawback Explained
+Filing provisions
+Unused Merchandise
+Manufacturing
+Rejected Merchandise
+Petrochemical
+Excise Tax
+Matching methods
+Direct Identification
+Substitution
+More opportunities
+Third Party Drawback
+Drawback Trading
+MPF & HMF Fees
+Tariff Refunds
+Tariff Refunds Overview
+By section
+IEEPA Tariffs
+Section 301 Drawback
+Section 232 Drawback
+Section 122 Drawback
+Tools & references
+IEEPA Refund Calculator
+Forced Labor Tariff Calculator
+Forced Labor Tariff Lookup
+Tariff Drawback Cheat Sheet
+Resources
+Duty Drawback Calculator
+Forced Labor Tariff Calculator
+Guides
+Tariff Drawback Cheat Sheet
+How to File a Claim
+ACE & AES Setup
+Drawback Reporting
+Drawback Documentation
+Explainers
+What Is a Customs Broker
+Harmonized Tariff Schedule
+FTZ vs Drawback
+Drawback news
+Drawback News
+About
+Contact
+Get Started
+Home
+/
+Drawback Explained
+/ How to File
+Self-file or managed program
+How to file a
+duty drawback claim.
+Filing a drawback claim is electronic, submitted to CBP through ACE by an ABI-certified filer. So the real question is not which form to complete, it is whether to self-file or run a managed program. Self-filing is possible, but it carries the software cost, the privilege timing, the recordkeeping, and the audit exposure. Answer four questions below to see which path fits, then walk the full process on both.
+8 steps
+From eligibility to audit defense
+4 to 6 months
+To approve CBP privileges, so start early
+~30 days
+To get paid via ACH under accelerated payment
+Interactive
+Self-file or managed? Find your path.
+Answer four quick questions. Your recommendation and a readiness meter update as you go.
+1.
+Do you have CBP-certified drawback software, or the budget to license it?
+Yes
+No
+2.
+Do you have in-house drawback expertise to pick the right provision and validate the calculations? Drawback is nuanced, and self-attested numbers are often wrong.
+Yes
+No
+3.
+Can you prepare the ruling and privilege applications and manage the 4 to 6 month approval wait?
+Yes
+No
+4.
+Do you have staff to maintain records for years and respond to CBP desk reviews?
+Yes
+No
+Recommendation
+Answer the four questions
+As you choose Yes or No, we will point you to the path that fits, self-filing or a managed program.
+Self-file readiness
+Get a free assessment →
+The path, step by step
+Eight steps, on both paths.
+The same sequence, seen from the self-filer's side and the managed side.
+1
+Confirm eligibility
+Determine whether you have recoverable duty and which provision applies, unused merchandise, manufacturing, substitution, and so on. The provision drives everything downstream, including which privileges and rulings you need, so getting it right first is the most valuable step.
+Self-file
+You interpret the statute and proclamations and choose the provision yourself. Drawback is nuanced enough that self-attested eligibility and calculations are frequently wrong.
+With Alliance
+A licensed broker confirms the duty at stake and the optimal, compliant provision.
+2
+Secure privileges and, for manufacturing, a ruling, start now
+Apply to CBP for the accelerated payment privilege and waiver of prior notice, including the one-time waiver for exports made before the privilege is granted. These are provision-specific and take roughly four to six months to approve, so you start them immediately and run steps 3 onward in parallel while the clock is running. Manufacturing drawback also requires a ruling, specific or general, before the manufacturing privilege application can be submitted.
+Self-file
+You prepare and submit the ruling and privilege applications in the right order, then wait out the approval clock while building the rest.
+With Alliance
+We file the ruling and privileges first and in sequence, so the wait runs in the background while we build your program.
+3
+Gather and validate import and export data
+Pull the import entry data and proof of export or destruction, with an 8-digit HTS on every line, then review and validate all of it. This is the evidence the claim stands on.
+Self-file
+You gather and, critically, validate everything in-house.
+With Alliance
+We gather and validate the data. Many providers push this back on the client. We do not.
+4
+Match imports to exports
+Pair imports to exports by
+direct identification
+or
+substitution
+. At any real volume this requires drawback software.
+Self-file
+You license drawback software, which is costly, and run the matching yourself.
+With Alliance
+Every managed program should include the software, but most providers still use dated linear matching. We use global optimization to solve for the highest compliant recovery.
+5
+Post a bond and file the claim through ACE
+Post a surety bond, single-transaction or continuous, and note that it must be a drawback-specific bond (CBP activity code 1a). An existing import bond (activity code 1) does not cover drawback. The bond is required under the accelerated payment privilege and must be in place before submission. Then file the drawback claim electronically through ACE by an ABI-certified filer.
+Self-file
+You need ABI access and software to transmit the claim, plus the bond in place.
+With Alliance
+We arrange the bond and file the claim through ABI on your behalf.
+6
+Get paid
+With the accelerated payment privilege secured in step 2, CBP issues the refund in approximately 30 days via ACH, rather than waiting for the entries to liquidate.
+Self-file
+Same fast payment, but only if you obtained accelerated payment early.
+With Alliance
+The privilege is already in place, so the refund lands on the fast timeline.
+7
+Maintain records
+Keep the import and export documentation for three years from the date of liquidation of the claim. CBP can, and commonly does, extend liquidation, which lengthens how long you must hold the records.
+Self-file
+You store and maintain all of it for the full retention period.
+With Alliance
+We gather and maintain the records. Many providers do not, or make the claimant do it.
+8
+Defend the claim
+CBP can issue desk reviews of paid claims. Responding means producing the import and export documentation and the inventory records from your ERP to substantiate the transactions.
+Self-file
+The review response is entirely on you.
+With Alliance
+We handle the desk review and substantiate the claim on your behalf.
+Common questions
+Filing duty drawback: FAQ.
+Can I file duty drawback myself?
+Yes, through ACE if you are an ABI-certified filer. But it requires drawback software, CBP privileges that take about four to six months to obtain, a bond, and staff to validate data, maintain records, and defend claims. Because drawback is nuanced and self-attested calculations are often wrong, most companies use a
+managed provider
+.
+Do I need a ruling to file drawback?
+Not for every provision. Manufacturing drawback requires a ruling, specific or general, before the manufacturing privilege application. Unused merchandise and other provisions do not. It depends on the provision you qualify under.
+How long until I get paid?
+With accelerated payment, about 30 days after filing, via ACH. That privilege takes four to six months to approve, so it is applied for as early as possible while the rest of the program is built in parallel.
+How long do I keep records?
+Three years from the date of liquidation of the claim, and CBP can extend liquidation, which extends the retention period. Records must be produced on demand during a desk review.
+Complimentary · No obligation
+Let a licensed broker run it.
+Alliance owns the entire path, eligibility, privileges and rulings, validated data, optimized matching, filing, recordkeeping, and audit defense, so recovery happens without the burden landing on you.
+Request a free assessment
+A licensed U.S. Customs broker specializing in turnkey, end to end duty drawback recovery.
+(727) 290-6476
+info@alliancechb.com
+Headquarters
+147 2nd Ave. S. Ste 207
+St. Petersburg, FL 33701
+Satellite office
+6 Concourse Pkwy NE, Suite 1575
+Sandy Springs, GA 30328
+Duty drawback
+Duty Drawback Explained
+Unused Merchandise
+Manufacturing
+Substitution
+Direct Identification
+Excise Tax
+Duty Drawback Calculator
+Tariff refunds
+Tariff Refunds
+Section 301
+Section 232
+Section 122
+Tariff Cheat Sheet
+IEEPA Calculator
+Industries
+Pharmaceutical
+Wine & Spirits
+Automotive
+Electronics
+Petroleum
+Aerospace & Defense
+Chemicals
+Company
+Duty Drawback Services
+About Alliance
+Careers
+News & Updates
+Contact
+©2026 Alliance Drawback Services. All Rights Reserved.
+Privacy Policy

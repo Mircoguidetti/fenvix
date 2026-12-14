@@ -1,0 +1,409 @@
+URL: https://gingercontrol.com/blog/online-customs-platform-compliance-requirements
+Scaricata: 2026-12-14 02:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Online Customs Platforms: Compliance Requirements
+How
+Who
+Why
+EN
+Let’s Begin!
+How it works
+GingerOS
+How Ginger runs your trade compliance
+Business engagement
+How the project runs, and how little of your week it takes
+GingerLite & Services
+The app’s five tools, the enterprise API, plus audits, refunds and advisory
+Who it is for
+Finance
+Know what the next notice costs, the day it lands
+IT
+One read-only layer over your ERPs, not an eighth system
+Procurement & supply chain
+See the duty before you switch the supplier
+Trade compliance
+The reason on paper, for every SKU
+Why GingerControl
+Case studies
+How a broker cut tariff updates to about 30 minutes
+How we test
+Accuracy you can check, ruling by ruling
+Education
+The library: webinars, field guides, the forum and the game
+About us
+The people, the mission, and one fun fact each
+Ginger
+Rebuilding the same evidence for every audit? Start here:
+Try the Classification Researcher on one product
+In this post
+Can an Unlicensed Platform Connect Importers with Customs Brokers?
+The Platform Model CBP Examined
+POA Requirements: No Intermediaries Since October 2022
+Client Confidentiality: Platform Infrastructure Creates Risk
+Fee Structures: What Brokers Can and Cannot Pay Platforms
+Territorial Requirement: Foreign Platforms Face Extra Scrutiny
+Frequently Asked Questions
+References
+All posts
+Trade Compliance
+Online Customs Platforms: Compliance Requirements for Digital Trade Services
+Chen Cui
+Co-Founder of GingerControl
+Published Mar 30, 2026
+·
+Updated Dec 1, 2026
+7 min read
+Reviewed by Michael Weick
+,
+LCB / CCS
+What changed:
+Quotations from 19 CFR 111.36 and CBP ruling HQ H290002 now match their exact wording and credit.
+The short answer
+Online platforms that connect importers with customs brokers, process shipping documents, or offer classification tools must comply with the same customs broker regulations that govern traditional brokerage relationships. CBP's January 2026 ruling in HQ H350722 examined an online platform offering multiple customs services and identified compliance issues spanning POA execution, client confidentiality, fee structures, and territorial requirements.
+Next step:
+Try the Classification Researcher on one product
+In this post
+Can an Unlicensed Platform Connect Importers with Customs Brokers?
+The Platform Model CBP Examined
+POA Requirements: No Intermediaries Since October 2022
+Client Confidentiality: Platform Infrastructure Creates Risk
+Fee Structures: What Brokers Can and Cannot Pay Platforms
+Territorial Requirement: Foreign Platforms Face Extra Scrutiny
+Frequently Asked Questions
+References
+Can an Unlicensed Platform Connect Importers with Customs Brokers?
+Yes, but with strict limitations. The platform's role must be limited to facilitating electronic transmission of information. It cannot actively participate in entry decisions, intermediate the power of attorney process, or provide services that constitute customs business (such as data extraction for entry or classification beyond six digits for merchandise being entered).
+Digital platforms are reshaping how importers access customs services. Platforms promise streamlined onboarding, faster entry filing, integrated document processing, and AI-powered classification. But the regulatory framework governing customs business was built around the relationship between an importer and a licensed broker, not a three-party model with a technology platform in the middle.
+HQ H350722 is the most comprehensive CBP analysis of this platform model to date. It provides a blueprint for understanding where platforms can operate freely and where they need to restructure.
+GingerControl helps companies build in-house AI-augmented compliance capabilities.
+Ginger’s shortcut
+Rebuilding the same evidence for every audit?
+Paste a description. Get the code, the reasoning and the ruling it relied on.
+Try the Classification Researcher on one product
+The Platform Model CBP Examined
+The platform in H350722 offered four integrated services: connecting importers with third-party brokers, OCR document processing, AI classification, and Form 5106 filing. CBP analyzed each service independently (see our
+detailed H350722 analysis
+). But the ruling also identified structural compliance issues that affect any platform operating in this space.
+Resolve the
+CBP Form 5106 importer registration rules
+before setting up the importer identity used for entry and ACE access.
+POA Requirements: No Intermediaries Since October 2022
+One of the most significant findings in H350722 concerns powers of attorney. The platform required importers to execute a POA through the platform interface, which then allowed a third-party broker to access the importer's documents and make entry.
+CBP's 2022 broker modernization rules changed the POA landscape. Under
+19 C.F.R. 111.36(c)(3)
+, a broker "must execute a customs power of attorney directly with the importer of record or drawback claimant, and not via a freight forwarder or other third party, to transact customs business for that importer of record or drawback claimant."
+The
+customs broker versus freight forwarder
+comparison clarifies who handles cargo movement and who handles customs business.
+CBP explained in the 2022 final rule that this requirement "precludes a broker from obtaining a power of attorney from someone other than an importer" (
+87 Fed. Reg. 63288
+). This means:
+The importer must receive the POA directly from the broker
+The broker must receive the executed POA directly from the importer
+An unlicensed platform cannot act as an intermediary in POA execution
+Put
+customs broker selection, national permits and POA governance
+alongside the data workflow so each broker receives the same approved instructions.
+Platforms that currently route POA execution through their interface need to restructure so that the broker and importer execute the POA directly with each other, even if the platform facilitates the introduction.
+Client Confidentiality: Platform Infrastructure Creates Risk
+Under
+19 C.F.R. 111.24
+, records pertaining to broker clients are confidential. Brokers "must not disclose their contents or any information connected with the records to any persons other than those clients," with limited exceptions for specified CBP officials, sureties, and court orders.
+H350722 identified a specific risk: when brokers communicate with importers through a chat function embedded in the platform's infrastructure, the platform operator may have access to confidential client information. If the broker discloses
+client records
+through the platform's chat system, this could violate 19 C.F.R. 111.24 "unless the importer provided written authorization for such a disclosure."
+CBP also noted an important asymmetry: the confidentiality rule binds brokers, not importers. If an importer uploads entry data and documents to the platform, "no violation of 19 C.F.R. 111.24 occurs because the regulation does not constrain an importer's ability to divulge its own records" (citing
+HQ H272715
+, 2017).
+Practical solutions for platforms:
+Implement end-to-end encryption for broker-importer communications so the platform operator cannot access message content
+Obtain written client authorization for any data sharing with the platform, modeled on the POA language in
+HQ H318461
+(2022)
+Clearly distinguish between data uploaded by the importer (not restricted) and data shared by the broker (restricted)
+Include confidentiality consent in the onboarding process
+How
+GingerOS
+handles this
+GingerOS does the reading, checking and drafting. Your team reviews and signs.
+GingerOS
+Import
+Export
+Compliance Radar
+Classification
+Trade checks
+Product Database
+English
+T
+Tiffany
+Tariff notice
+CBSA
+37
+/
+800
+SKUs affected
+Code retired
+14
+Needs a new code
+23
+Past entries hit
+212
+Duty difference
+CA$18,420
+Review and approve
+Reviewed by Michael Weick
+,
+LCB / CCS
+Try the Classification Researcher on one product
+Fee Structures: What Brokers Can and Cannot Pay Platforms
+Under
+19 C.F.R. 111.36(b)
+, a broker "must not enter into any agreement with an unlicensed person to transact customs business for others in such manner that the fees or other benefits resulting from the services rendered for others inure to the benefit of the unlicensed person." The only exception is for freight forwarder referrals under 111.36(c).
+CBP cautioned in H350722 that the platform's fee arrangement "may violate 19 C.F.R. 111.36(b) if the fee paid to the Unlicensed Company by an importer seeking to engage a third-party broker is tied to the entry filed by the broker."
+Two prior rulings define the line:
+Impermissible: Per-transaction fees.
+In
+HQ H276784
+(2016), CBP found that a finder's fee for referrals was an impermissible commission derived from customs business; HQ H290002 later described that fee as "a commission plan ... calculated as a percentage of the entry fee[,] paid either per importer or per shipment." In
+HQ H290002
+(2018), CBP reiterated that commissions "paid per brokerage service sold" were impermissible.
+Permissible: Flat fees.
+In HQ 113965 (1997), CBP suggested that "a flat amount paid by [the broker] to its agents that is not tied to any particular transaction" would be permissible. In HQ H290002, CBP confirmed that "the flat amount received by sales representatives for salaries and wages earned is permissible ... because it is not tied to any particular customs business transacted by [the broker]."
+For platforms, this means:
+Fee Structure
+Permissible?
+Rationale
+Flat subscription fee from importer to platform
+Yes
+Not tied to specific entries
+Per-entry fee from importer to platform
+At risk
+Tied to customs business transaction
+Commission from broker to platform per entry
+No
+Fees from customs business inuring to unlicensed person
+Flat marketing/technology fee from broker to platform
+Yes
+Not tied to specific transactions
+Percentage of brokerage fees shared with platform
+No
+Commission derived from customs business
+Quick self-check
+Three questions. Nobody sees your answers.
+Is trade compliance one or two people at your company?
+Yes
+No
+Do you rebuild the same evidence every time someone asks?
+Yes
+No
+Do part or supplier changes reach you after the goods ship?
+Yes
+No
+0 of 3 answered
+Territorial Requirement: Foreign Platforms Face Extra Scrutiny
+Under
+19 C.F.R. 111.3(a)
+, effective since December 2022, "customs business must be conducted within the customs territory of the United States" (the States, the District of Columbia, and Puerto Rico).
+The platform in H350722 was operated by a foreign entity. CBP cautioned that "licensed customs brokers engaged by the Unlicensed Company must carefully structure their transactions in order to abide by 19 C.F.R. 111.3(a) and ensure that customs business is conducted solely within the customs territory of the United States."
+For foreign-operated platforms, this means that any activity constituting customs business (classification, entry preparation, data extraction) must be performed within U.S. territory, even if the platform's servers or personnel are located elsewhere. Brokers using foreign platforms bear responsibility for ensuring compliance.
+Frequently Asked Questions
+Can a platform charge importers a fee for connecting them with a broker?
+A flat subscription or access fee that is not tied to specific customs transactions is permissible. A per-entry fee or a fee that varies based on the volume of customs business transacted raises concerns under 19 C.F.R. 111.36(b), because it resembles a commission derived from customs business.
+What if the platform also holds a customs broker's license?
+A platform that holds a broker's license can perform customs business under that license, subject to all broker regulations (responsible supervision, confidentiality, POA requirements, territorial restrictions). The key advantage is that a licensed platform can offer entry preparation, classification, and other customs business services directly.
+Can a platform display entry status information to importers?
+Providing importers with status updates on their own entries (submitted, released, liquidated) is not customs business, because it is sharing information about completed or pending transactions with the party who owns that information. The platform should ensure this is structured as sharing the importer's own data, not the broker's confidential records.
+How does GingerControl's platform model differ?
+GingerControl does not prepare or file entries, act as importer of record, or stand between importers and brokers for entry purposes. Its Classification Researcher surfaces candidate codes with GRI reasoning for broker review, the Tariff Calculator simulates duty costs, and the free Policy Briefings send one email when a U.S. trade rule changes. Our classifications are for general reference, educational, and planning purposes; before a code goes on an entry, your licensed customs broker reviews it. For a company-wide system, GingerControl builds GingerOS; its services, from the compliance audit to trade advisory, are each quoted for their scope.
+GingerControl is a pre-classification research tool. It follows the same reasoning process a licensed customs broker uses, including GRI analysis, Section/Chapter Note review, and CROSS ruling research, but the final classification decision benefits from professional judgment.
+Building a customs technology platform? GingerControl's trade advisory gives you senior practitioners as a second pair of eyes, quoted for its scope.
+Book a call
+References
+HQ H350722 (Jan. 16, 2026): Online platform analysis
+Source:
+CROSS
+87 Fed. Reg. 63267 (Oct. 18, 2022): Broker modernization, POA direct execution, territorial requirement
+Source:
+Federal Register
+HQ H258556 (Sept. 6, 2017): Intermediary role, passive transmission
+Source:
+CROSS
+HQ H318461 (Aug. 25, 2022): POA confidentiality consent language
+Source:
+CROSS
+HQ H272715 (Feb. 7, 2017): Confidentiality binds brokers, not importers
+Source:
+CROSS
+HQ H276784 (Dec. 29, 2016): Per-transaction commissions impermissible
+Source:
+CROSS
+HQ H290002 (Nov. 30, 2018): Commission vs. flat fee distinction
+Source:
+CROSS
+19 C.F.R. Part 111: Customs broker regulations
+Source:
+eCFR
+Your next step
+Rebuilding the same evidence for every audit?
+Hand this to GingerOS.
+Try the Classification Researcher on one product
+Get your compliance files audit-ready
+Pick a 30-minute slot on the next page with Chen Cui, our CEO. Bring one notice or one SKU list (an ERP export, a spreadsheet or an email will do) and see what GingerOS does with it.
+Reviewed by Michael Weick
+,
+LCB / CCS
+Customs compliance manager with 42 years of experience (ex Subaru of America, Merck, and Motorola).
+More in Trade Compliance
+Country of Melt and Pour, Smelt and Cast: What They Mean and How to Report Them
+Dec 1, 2026
+Import Compliance Without an ERP: What Records You Need to Start
+Nov 25, 2026
+BIS Affiliates Rule Suspended Again: What the Entity List 50 Percent Rule Means for Exporters Now
+Nov 17, 2026
+Try the Classification Researcher on one product
+Our Risk-Free Promise
+Full refund.
+If you’re
+not satisfied
+before MVP acceptance, get a
+full refund
+of
+your deposit.
+Click Me!
+See if you qualify
+Ginger’s Den
+GingerControl
+Blog
+Guides & deep dives
+GingerControl
+News
+Headlines for importers
+GingerControl
+Policy Digest
+When a rule changes, from the primary documents
+GingerControl
+Resources
+The reference library
+GingerControl
+Free Tools
+Calculators & estimators
+GingerControl
+Glossary
+Trade terms, defined
+Ginger, head teacher
+Ginger, head teacher
+Library of Future
+Now Playing
+1 of 1
+Library of Future
+Ginger’s Den
+Den Radio
+0:00
+-
+-:--
+MENU
+CH
+01
+HTS Classification
+AI-powered HTS code research and classification
+Open ›
+CH
+02
+New
+ECCN Classification
+Export control classification, new on the channel
+Open ›
+CH
+03
+Tariff Calculator
+Calculate duties with full tariff stacking
+Open ›
+CH
+04
+Compliance Radar
+Personalized policy alerts matched to your product portfolio
+Open ›
+CH
+05
+Parts Library
+N x M tariff matrix for product-line sourcing decisions
+Open ›
+POST /openapi/v1/tariff
+{"description": "Cotton knit T-shirt",
+"country_of_origin": "DE"}
+→ {"hts_code": "6109.10.0012",
+"general_rate": "16.5%"}
+CH
+06
+Tariff API
+HTS + Tariff classification and calculation API
+Open ›
+CH
+07
+GingerControl on YouTube
+Webinars and podcast episodes
+Watch ↗
+in
+CH
+08
+GingerControl on LinkedIn
+Follow the company page
+Follow ↗
+1
+HTS
+2
+ECCN
+3
+Tariff
+4
+Radar
+5
+Parts
+6
+API
+CH −
+CH +
+YouTube
+LinkedIn
+ginger
+Our tools, one per channel. Grab the remote
+Industries
+All Industries
+Automotive & Parts
+Electronics & Semiconductors
+Industrial Machinery
+Steel, Aluminum & Copper
+Chemicals & Materials
+Apparel & Footwear
+Consumer Goods & Retail
+Furniture & Home Goods
+Toys & Juvenile Products
+Medical Devices & Life Sciences
+Services
+All services
+Compliance audit
+Duty drawback
+IEEPA refund
+PO reconciliation
+Trade advisory
+Compare
+GingerControl vs Alternatives
+Pax vs Trava vs Caspian vs GingerControl
+Gaia Dynamics vs GingerControl
+About Us
+Data security
+FAQ
+Contact
+Follow
+LinkedIn
+YouTube
+Instagram
+Our Partners
+Address
+Unit 12-324, 701 Tillery Street, Austin, TX 78702
+Research results are for general reference and educational purposes only.
+Privacy Policy
+Compliance Disclaimer
+Cookie settings
+©2026 Flowyth Co - All rights reserved.

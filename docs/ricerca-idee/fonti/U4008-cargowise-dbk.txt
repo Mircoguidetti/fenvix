@@ -1,0 +1,233 @@
+URL: https://cargowise.com/solutions/cargowise-customs/five-ways-to-easily-file-duty-drawback-claims-in-ace/
+Scaricata: 2026-12-14 02:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Five ways to easily file duty drawback claims in ACE | CargoWise
+Menu
+Close
+Solutions
+Solutions
+Freight Forwarders
+Customs Brokers
+Warehouse operators
+Carriers
+Drayage operators
+International Forwarding
+Unlock the world’s supply chains with deeply integrated international forwarding capabilities
+Learn more
+Customs and Compliance
+Centralize your global trade operations and strengthen your supply chain
+Learn more
+International eCommerce
+Faster, safer, and more reliable cross-border ecommerce fulfilment
+Learn more
+Transport
+Optimize transport performance and profitability to drive your business forward
+Learn more
+Transit Warehouse
+Streamline goods-in to goods-out with greater accuracy and control
+Learn more
+Mega features
+Powerful new features that give you greater visibility, productivity, and control
+Learn more
+Parcel
+Grow your business with B2B final-mile shipping and B2C final-mile delivery
+Learn more
+Enterprise
+Work faster and smarter with powerful, deeply integrated enterprise tools
+Learn more
+CargoWise Neo
+Give your customers live access to their shipments, orders, declarations, invoices, and more.
+Learn more
+Container Transport Optimization
+Cut the cost of landside export transportation with Container Transport Optimization.
+Learn more
+eBook
+Reducing empty movements at scale
+Download
+eBook
+The four layers of cost efficiency
+Download
+eBook
+Defining productivity in the global logistics environment
+Download
+Customs and Compliance
+Centralize your global trade operations and strengthen your supply chain
+Learn more
+Enterprise
+Work faster and smarter with powerful, deeply integrated enterprise tools
+Learn more
+Bonded Warehouse
+Integrate your customs brokerage and warehouse operations
+Learn more
+CargoWise Neo
+Give your customers live access to their shipments, orders, declarations, invoices, and more.
+Learn more
+eBook
+The shift to global customs
+Download
+eBook
+Taking complexity out of compliance
+Download
+eBook
+Four layers of cost efficiency
+Download
+Product Warehouse
+A scalable solution to optimize your warehousing and distribution processes
+Learn more
+Bonded Warehouse
+Integrate your customs brokerage and warehouse operations
+Learn more
+Transit Warehouse
+Streamline goods-in to goods-out with greater accuracy and control
+Learn more
+International eCommerce
+Faster, safer, and more reliable cross-border ecommerce fulfilment
+Learn more
+Parcel
+Grow your business with B2B final-mile shipping and B2C final-mile delivery
+Learn more
+Enterprise
+Work faster and smarter with powerful, deeply integrated enterprise tools
+Learn more
+CargoWise Neo
+Give your customers live access to their shipments, orders, declarations, invoices, and more.
+Learn more
+eBook
+Global warehouse suite
+Download
+eBook
+Transit Warehouse ebook
+Download
+eBook
+Four layers cost efficiency ebook
+Download
+Carrier Connectivity
+Put your entire suite of services at the fingertips of the world’s largest forwarders
+Learn more
+Liner and Agency
+Control your entire ocean operations from a single platform for unparalleled visibility, automation, and productivity .
+Learn more
+Enterprise
+Maximize warehouse efficiency and profitability with our global warehouse solution
+Learn more
+CargoWise Neo
+Give your customers live access to their shipments, orders, declarations, invoices, and more.
+Learn more
+eBook
+The four layers of cost efficiency
+Download
+eBook
+Defining productivity in the global logistics environment
+Download
+CargoWise Landside
+Our suite of landside logistics solutions built to power the movement and exchange of containers.
+Learn more
+Container Transport Optimization
+Cut the cost of landside export transportation with Container Transport Optimization.
+Learn more
+Containers by road
+A complete enterprise system built for modern container drayage operators.
+Learn more
+Containers by rail
+Manage and track key rail assets across the entire supply chain.
+Learn more
+Container exchange
+The faster and smarter way to manage your empty containers.
+Learn more
+eBook
+A road map to elevate container drayage operations
+Download
+Webinar
+Streamline your drayage order entry with Order Automation
+Watch
+eBook
+Cargo at Rest is Cargo at Risk
+Download
+Agentic AI
+Value Packs
+Customers
+Partners
+Partners
+Find a partner
+Connect with a skilled CargoWise Partner today
+Learn more
+Become a partner
+Expand your reach and grow your business
+Learn more
+Resources
+Resources
+Academy
+Unlock your potential
+Learn more
+Certifications
+Earn industry recognized credentials
+Learn more
+News
+Keep up to date with the latest industry and product news.
+Learn more
+Support
+Everything you need for CargoWise support.
+Learn more
+My Account
+Demo
+Back to news
+Five ways to easily file duty drawback claims in ACE
+Author
+Craig Seelig, Product Manager – Customs and Government Compliance
+Date
+March 1, 2021
+Share
+Drawback entry summaries are filed for the purpose of obtaining a refund of certain duties, internal revenue taxes and fees collected upon the importation of goods.
+Drawback is paid based on the exportation or destruction of imported merchandise, or a valid substitute, and is a part of the import business that not every customs broker may feel equipped to handle.
+Using our deeply integrated logistics execution platform, CargWise, you can capture the data you need to create a drawback summary file, perform complex calculations and then submit it directly in the Automated Commercial Environment (ACE).
+Need to file duty drawback claims in ACE? Here’s five ways you can get started with CargoWise.
+Step 1
+Begin a new drawback by inputting the basic header information in CargoWise, including the drawback applicant, the drawback type and any additional information regarding the claim you’re about to file.
+Step 2
+You can add the details of the drawback in several ways. If the original entries already exist in CargoWise, you can quickly search and import all the entry lines that are going to be on the claim. In the event that the electronic data isn’t available, it’s just as easy to manually enter the drawback information.
+Step 3
+CargoWise’s import wizard further increases your operators’ productivity, since the data file can be automatically transferred into the drawback file containing both the import and export details. Once completed, CargoWise will perform the necessary calculations and prepare to send the file to the US Customs and Border Protection (CBP) via ACE.
+Step 4
+Once all the data is entered and you’re ready to submit the drawback filing to CBP, simply select the option to send. CargoWise will forward the electronic file and print all of the CBP forms associated with the drawback, in the event these records may be required for drawbacks filed in ACE.
+Step 5
+Sending the filing electronically speeds up the drawback process and helps decrease the time it takes to get a refund back to your client, which is a streamlined service you can now provide as a standard in your business.
+Want to accelerate the speed and accuracy of your customs clearance processes? Create, manage and clear your import and export customs declarations in more than 30 countries with CargoWise.
+Learn more
+Need help optimising your productivity with CargoWise? Our global CargoWise Partner network helps customers of all sizes implement and configure CargoWise to suit your business needs.
+Find out how
+CargoWise Customs and Compliance
+Improve visibility with these easy to use CargoWise Customs features
+Navigating Australian customs: how technology can help you stay compliant
+Three steps to enhancing your South African Cargo Dues processes
+Recommended for you
+News
+Product Demonstration Video
+Freight Management Customer Success Stories
+Recommended
+Solutions
+Forwarding
+Customs
+Warehouse
+Ecommerce
+Enterprise
+Transport
+Parcel
+Carrier
+Resources
+CargoWise Partners
+WiseTech Academy
+Support
+Customer stories
+News
+Contact
+WiseTech Global
+Investors
+Careers
+Subscribe to our newsletter
+Subscribe for the latest updates on new CargoWise functionality, success stories from our customers, and insights from our global team.
+© 2026 WiseTech Global
+Sitemap
+Terms of Use
+Privacy and Data Protection Notice
+Cookie Settings

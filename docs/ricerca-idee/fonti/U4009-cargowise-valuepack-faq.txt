@@ -1,0 +1,460 @@
+URL: https://cargowise.com/cargowise-value-pack/cargowise-value-pack-faq/
+Scaricata: 2026-12-14 02:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CargoWise Value Pack FAQ | CargoWise
+Menu
+Close
+Solutions
+Solutions
+Freight Forwarders
+Customs Brokers
+Warehouse operators
+Carriers
+Drayage operators
+International Forwarding
+Unlock the world’s supply chains with deeply integrated international forwarding capabilities
+Learn more
+Customs and Compliance
+Centralize your global trade operations and strengthen your supply chain
+Learn more
+International eCommerce
+Faster, safer, and more reliable cross-border ecommerce fulfilment
+Learn more
+Transport
+Optimize transport performance and profitability to drive your business forward
+Learn more
+Transit Warehouse
+Streamline goods-in to goods-out with greater accuracy and control
+Learn more
+Mega features
+Powerful new features that give you greater visibility, productivity, and control
+Learn more
+Parcel
+Grow your business with B2B final-mile shipping and B2C final-mile delivery
+Learn more
+Enterprise
+Work faster and smarter with powerful, deeply integrated enterprise tools
+Learn more
+CargoWise Neo
+Give your customers live access to their shipments, orders, declarations, invoices, and more.
+Learn more
+Container Transport Optimization
+Cut the cost of landside export transportation with Container Transport Optimization.
+Learn more
+eBook
+Reducing empty movements at scale
+Download
+eBook
+The four layers of cost efficiency
+Download
+eBook
+Defining productivity in the global logistics environment
+Download
+Customs and Compliance
+Centralize your global trade operations and strengthen your supply chain
+Learn more
+Enterprise
+Work faster and smarter with powerful, deeply integrated enterprise tools
+Learn more
+Bonded Warehouse
+Integrate your customs brokerage and warehouse operations
+Learn more
+CargoWise Neo
+Give your customers live access to their shipments, orders, declarations, invoices, and more.
+Learn more
+eBook
+The shift to global customs
+Download
+eBook
+Taking complexity out of compliance
+Download
+eBook
+Four layers of cost efficiency
+Download
+Product Warehouse
+A scalable solution to optimize your warehousing and distribution processes
+Learn more
+Bonded Warehouse
+Integrate your customs brokerage and warehouse operations
+Learn more
+Transit Warehouse
+Streamline goods-in to goods-out with greater accuracy and control
+Learn more
+International eCommerce
+Faster, safer, and more reliable cross-border ecommerce fulfilment
+Learn more
+Parcel
+Grow your business with B2B final-mile shipping and B2C final-mile delivery
+Learn more
+Enterprise
+Work faster and smarter with powerful, deeply integrated enterprise tools
+Learn more
+CargoWise Neo
+Give your customers live access to their shipments, orders, declarations, invoices, and more.
+Learn more
+eBook
+Global warehouse suite
+Download
+eBook
+Transit Warehouse ebook
+Download
+eBook
+Four layers cost efficiency ebook
+Download
+Carrier Connectivity
+Put your entire suite of services at the fingertips of the world’s largest forwarders
+Learn more
+Liner and Agency
+Control your entire ocean operations from a single platform for unparalleled visibility, automation, and productivity .
+Learn more
+Enterprise
+Maximize warehouse efficiency and profitability with our global warehouse solution
+Learn more
+CargoWise Neo
+Give your customers live access to their shipments, orders, declarations, invoices, and more.
+Learn more
+eBook
+The four layers of cost efficiency
+Download
+eBook
+Defining productivity in the global logistics environment
+Download
+CargoWise Landside
+Our suite of landside logistics solutions built to power the movement and exchange of containers.
+Learn more
+Container Transport Optimization
+Cut the cost of landside export transportation with Container Transport Optimization.
+Learn more
+Containers by road
+A complete enterprise system built for modern container drayage operators.
+Learn more
+Containers by rail
+Manage and track key rail assets across the entire supply chain.
+Learn more
+Container exchange
+The faster and smarter way to manage your empty containers.
+Learn more
+eBook
+A road map to elevate container drayage operations
+Download
+Webinar
+Streamline your drayage order entry with Order Automation
+Watch
+eBook
+Cargo at Rest is Cargo at Risk
+Download
+Agentic AI
+Value Packs
+Customers
+Partners
+Partners
+Find a partner
+Connect with a skilled CargoWise Partner today
+Learn more
+Become a partner
+Expand your reach and grow your business
+Learn more
+Resources
+Resources
+Academy
+Unlock your potential
+Learn more
+Certifications
+Earn industry recognized credentials
+Learn more
+News
+Keep up to date with the latest industry and product news.
+Learn more
+Support
+Everything you need for CargoWise support.
+Learn more
+My Account
+Demo
+CargoWise Value Packs
+Frequently Asked Questions
+The CargoWise Value Packs are designed to be simpler, more transparent, and more predictable, providing you with access to a broad suite of powerful CargoWise features and modules.
+Overview of the CargoWise Value Pack model
+What is the new CargoWise Value Pack model?
+The CargoWise Value Pack model is our new commercial model which replaces the prior STL model, and includes the following features which will significantly benefit our customers:
+Pricing:
+CargoWise Value Pack Transaction Fees are charged at a specific and published price per eligible logistics transaction.  For current pricing, please refer to our
+Pricing page
+. Charging per transaction directly links cost to value. The STL model combined transaction-based charges with individual module and feature fees, seat fees and cloud hosting fees, which meant it could be difficult for customers to accurately estimate their monthly CargoWise costs.  A per job charging model provides clarity, predictability and a more transparent link between transaction activity and cost.
+Ability to pass through certain CargoWise Transaction Fees to customers:
+The CargoWise Value Pack Transaction Fees for the Forwarding Value Pack and Customs Broker Value Pack are designed to enable automatic recovery from your customer (the importer/exporter).  Under the default setting in CargoWise, these fees will be passed through to your customers as a disbursement, appearing as the ‘CargoWise Automation Fee’ on your customer’s invoice. Because disbursements typically post to balance sheet accounts rather than directly through the P&L, passing on CargoWise costs to your customers may positively impact your margins. This approach reflects the CargoWise Value Pack’s goal of keeping pricing simpler, more predictable, and tightly linked to operational value. However you retain the discretion to modify this disbursement to align with your organization’s billing practices should you wish.  Doing so will mean these expenses are booked through your P&L as an expense and will not be disbursed to your customers.
+Access to new features and AI capabilities:
+You will get access to many new features that we believe will enhance operational efficiency and customer experience over time (making it better and lower cost in the long run for both you and your logistics customer). The simplified billing model and bundling of features will make it easier for customers to use more of the system without facing additional per-feature or per-use charges. This is intended to support broader adoption of available functionality, which in turn helps drive higher operational efficiency and reduces risk. Many forwarders already gain tangible value from using these features, and removing cost barriers is expected to help more customers realize similar benefits over time. In addition, AI tools have been made available from 1 December 2025, and our Agentic AI Workflow Engine and AI Management Engines capabilities will roll out over the coming months. Together, these AI tools may help you to automate many tasks that are currently performed manually, enabling your operations to be more efficient, productive and much more scalable. These AI features may drive a significant labor reduction in your workforce over time.
+A summary of the benefits delivered by the
+CargoWise Value Packs
+can be found here.
+What are the different CargoWise Value Packs which I can access, and what do they cover?
+There are four different CargoWise Value Packs which you can access:
+Forwarding Value Pack:
+Includes all freight forwarding and related customs procedures, including formal import and export customs procedures.
+Stand-Alone Customs Formal Entry/ Customs Broker Value Pack:
+Includes all formal import and export customs-related features.
+Contract Warehouse Manager Value Pack:
+Includes Contract (Product based), eCommerce and Duty Deferral Warehouses, and all related features.
+Land Transport Value Pack:
+Includes all capabilities related to land transport.
+The modules, functions and features which are included in the CargoWise Value Packs can be found on the
+CargoWise Value Pack features page
+.
+For current pricing for the CargoWise Value Packs, please refer to our
+Pricing page
+.
+What is the CargoWise Automation Fee, and does it apply to all CargoWise Value Packs?
+Under the default configuration in CargoWise, two CargoWise Value Packs will have the CargoWise Value Pack Transaction Fee presented on your customer’s invoice as a pass-through disbursement line labeled “CargoWise Automation Fee”:
+Forwarding Value Pack
+Stand-Alone Customs Formal Entry/ Customs Broker Value Pack
+Under the default configuration the above noted transaction costs bypass your P&L, and may improve your margins. You retain the ability to modify this disbursement to align with your organization’s billing practices should you wish. Doing so will mean these expenses are booked through your P&L as an expense and will not be automatically disbursed to your customers.
+The following CargoWise Value Pack fees are not passed through to your customer as a disbursement on their invoice by default:
+Contract Warehouse Manager Value Pack
+Land Transport Value Pack
+However, you retain the ability to pass on these costs as a disbursement, if you choose to do so, to align with your organization’s billing practices.
+What commercial behavior does WiseTech expect from its customers regarding the recovery of the CargoWise Automation Fee?
+Given the CargoWise Automation Fee is levied to support the movement of the importer or exporter’s goods, in WiseTech’s view it is a reasonable and appropriate charge to recover (similar to many other industry expenses), and for this reason the default configuration in CargoWise is to pass it on to your customers in full.
+You retain the ability to modify this disbursement to align with your organization’s billing practices should you wish. Doing so will mean these expenses are booked through your P&L as an expense and will not be automatically disbursed to your customers.
+What data or insights informed the decision to introduce the CargoWise Value Packs?
+The decision was guided by several factors and insights, including:
+customer feedback that highlighted friction in accessing new features that, while offering the opportunity for customers to increase efficiency and productivity, carried additional costs
+consistent feedback that the prior STL monthly pricing was difficult to predict and lacked transparency
+customers asking for a simpler way to transparently recover technology costs
+expanding adoption of AI driven capabilities
+These factors indicated that a streamlined commercial model, such as the CargoWise Value Packs, would support faster adoption, clearer value, and more efficient use of CargoWise capabilities.
+Does WiseTech expect the CargoWise Value Pack model to reduce, maintain or increase system costs, particularly for small- and medium-sized forwarders?
+The new CargoWise Value Pack model has been designed to help drive improvements in efficiency and productivity, while providing customers with a convenient option to pass on CargoWise costs and potentially improve margin. The extent to which customers are able to crystalize these benefits will depend on whether the customer uses disbursement billing and the type and volume of usage on CargoWise.
+Where customers choose to apply proposed model of recovering the CargoWise Automation Fee from the importer/exporter (consistent with the treatment of other industry charges), these fees may bypass their P&L. In such cases, customers may experience a corresponding decrease to their P&L expense and a potential improvement to their profit margin.
+For customers who choose not to recover the CargoWise Automation Fee, the overall impact will depend on their usage. For a significant number of customers, their total costs could be similar to what they would have paid under the previous STL model, and they will have been advised of this directly. For others, there could be an increase, which in some cases may be small and in others more material, depending on their operational mix and transaction volumes. If customers see a material increase to their fees under the new model we would be happy to have a conversation with you.
+Pricing
+What is the CargoWise Value Pack pricing model and where can I see what’s included?
+The CargoWise Value Pack model moves pricing from the prior STL model to a published model that charges per eligible logistics transaction. Current prices are published on the
+Pricing page
+.
+It’s designed to be simpler to understand, easier to predict, and more transparently linked to the value created in day‑to‑day operations.
+Under the default configuration, the CargoWise Value Pack Transaction Fees are presented as a pass‑through disbursement on the logistics customer’s invoice as the ‘CargoWise Automation Fee’ for two packs: Forwarding and Stand‑Alone Customs Formal Entry/Customs Broker.
+This structure and default configuration is designed offer a convenient option to pass on CargoWise costs potentially having a positive impact on your margins. In short, it makes it straightforward for forwarders and brokers to recover technology costs precisely at the point where value is delivered. You retain the ability to modify this disbursement to align with your organization’s billing practices should you wish.  Doing so will mean these expenses will not be automatically disbursed to your customers.
+Other packs such as Contract Warehouse Manager and Land Transport do not push charges to the customer invoice by default.
+You can view pack-by-pack inclusions on the
+Value Pack features page
+. Our approach is intentionally inclusive: most forwarding and formal customs capabilities are included at no additional charge, with only a small set of Excluded Items and Optional/Premium Services billed separately. In addition, you’ll gain access to a growing set of features designed to enhance operational efficiency and customer experience over time – meaning better outcomes and lower long-run costs for you and your logistics customer.
+How is the CargoWise Value Pack Transaction Fee calculated and when is it triggered (or not triggered) on a job/shipment? Is there a minimum monthly charge?
+CargoWise Value Pack Transaction Fees are calculated per job, aligning cost directly to when and where operational value is delivered. The CargoWise Value Pack Transaction Fee is only triggered when the shipment billing tab is accessed after the job or shipment has been fully registered and saved. Under the default setting in CargoWise, these fees will then appear on your customer’s invoice as the ‘CargoWise Automation Fee’.
+Rates are published and standardized globally and apply by shipment direction (import, export, domestic, transshipment) and by freight mode (LCL/LTL/AIR/NON
+‑FCL versus FCL/FTL). For stand‑
+alone formal customs procedures, there is a single charge for an Export Entry and a single charge for an Import Entry. Where formal customs declarations are attached to forwarding shipments, those declarations are included at no additional cost within the Forwarding Value Pack. If a job changes mode, the mode at the time of billing dictates the fee that is applied.
+To keep things fair and predictable, a minimum monthly charge applies only in cases of near
+‑
+zero usage, consistent with prior STL practice. In plain terms,
+“extremely low usage”
+means your invoice would otherwise fall below a specified threshold for the month. There are no other minimums or thresholds.
+Operational safeguards are designed to prevent inadvertent over
+‑
+charging. For example, the following actions will
+not
+trigger additional charges:
+Internal activity within a company which falls under the same transaction. This means that multiple CargoWise users within an organization may touch different legs of the same physical shipment, and this will not incur any additional charges.
+Declarations attached to forwarding shipments under the Forwarding Value Pack will be covered at no additional cost.
+If a shipment is cancelled with no billing job, it is not invoiced.
+Sub-house bills will not have CargoWise Value Pack Transaction Fees added to them. Only the master House Bill of Lading will have CargoWise Value Pack Transaction Fees applied.  Please note that in some cases, sub-house bills may temporarily show CargoWise Value Pack Transaction Fees due to a known issue; this is being resolved and impacted data will be corrected. Customers will not be billed for these incorrect charges.
+How does the CargoWise Value Pack Transaction Fee show on invoices and what configuration options are there?
+Under the default configuration, the CargoWise Value Pack Transaction Fee is added to your customer’s invoice as a pass
+‑
+through disbursement for two packs: Forwarding and Stand
+‑
+Alone Customs Formal Entry/Customs Broker. It appears as a clearly labeled line (
+“
+CargoWise Automation Fee
+”
+), making recovery simple, transparent, and aligned to the point where value is delivered in each shipment. Because disbursements post to balance
+‑
+sheet accounts rather than directly through the P&L, this default treatment offers a convenient option to pass on CargoWise costs and so may positively impact margins. This approach reflects the CargoWise Value Pack’s goal of keeping pricing simpler, more predictable, and tightly linked to operational value.
+You retain the ability to modify this disbursement to align with your organization’s billing practices should you wish.  Doing so will mean these expenses will not automatically be disbursed to your customers.
+Note that the CargoWise Value Packs for Contract Warehouse Manager and Land Transport do not push charges to the customer invoice by default.
+From an accounting perspective, the CargoWise Automation Fee is treated as a disbursement with the following key configurations:
+The CargoWise Automation Fee charge codes are created with the ‘Disbursement’ charge code type
+The general ledger accounts that are used in this disbursement charge code are placed in the balance sheet and are not automatically recorded as revenues or costs
+When a job is recorded in CargoWise, the cost accrual is automatically posted into a disbursement accrual account (using a Job Revenue Journal transaction) and the expected invoice value is defaulted to the same values as the cost accrual
+The net impact of the Cost Accrual posting is as follows:
+o
+DR CW Automation Fee Clearing (Clearing Account)
+o
+CR CW Automation Fee Payable (Accrual Account)
+When receiving the CargoWise invoice, your payable invoice will post as follows:
+o
+DR CW Automation Fee Payable (Accrual Account cleared)
+o
+CR Payables Control
+When posting the receivables invoice to your customer, the posting will occur as follows:
+o
+DR Receivables Control
+o
+CR CW Automation Fee Clearing
+The estimated sell accrual is also reversed as part of the AR Invoice posting.
+Please refer to
+the update note
+for further information.
+Are discounts, tiers, commitments, or legacy STL pricing arrangements available under the CargoWise Value Pack model?
+Under the CargoWise Value Pack model, the price list is public and applies equally to all customers. Current prices are published on the
+Pricing page
+.
+The CargoWise Value Pack model replaces the prior STL model and prior STL model discounts do not carry over. That said, there will be a longer-term requirement to have reasonable CargoWise training for operators and line managers, but this will be introduced gradually.
+If you’re on an existing commitment contract, there are no changes to those commitments on 1 December 2025. WiseTech will contact commitment customers to discuss the advantages of moving to the new commercial model in due course. In short, the model is designed to be fair and straightforward—one published rate card, consistent rules, and broad feature access included.
+How do currency (USD and local conversion) and taxes (e.g., GST) apply to the CargoWise Value Pack Transaction Fees?
+Pricing is published in USD, reflecting WiseTech’s global reporting approach. Your invoices convert to local currency using your system configuration, and customers may see both USD and local amounts on their statements. For the Warehouse and Land Transport Value Packs, fees are shown in USD and converted into your preferred currency just as other USD A/P costs are handled.
+Tax application (such as GST) is configurable and should be set to match your customer arrangements and applicable laws. Please refer to
+the update note
+for further information which can be found.
+How do the CargoWise Value Pack Transaction Fees compare to the previous STL model, and will prices change over time?
+In the default pass‑through configuration, recovering the CargoWise Automation Fee from the logistics customer may make CargoWise significantly lower cost in P&L terms than under the STL model, and in some circumstances effectively cost‑neutral to your P&L. You retain the ability to modify this disbursement to align with your organization’s billing practices should you wish.  Doing so will mean these expenses are booked through your P&L as an expense and will not be automatically disbursed to your customers.
+You also gain access to hundreds of features and modules at no additional feature charge, with Agentic AI capabilities rolling out progressively to further streamline workflows. Internal modeling indicates meaningful efficiency and labor savings over time, though actual outcomes will vary with your volumes, operational mix, and recovery practices.
+To help you visualize the change, pro forma invoice views on Forwarding and Customs jobs show how the Automation Fee appears on the customer invoice, and the CargoWise Value Pack billing engine automates the pass‑through disbursement.
+At present, no price rises are planned, however, WiseTech reserves the right to adjust pricing in future. Where pricing changes occur, these will be communicated via the Pricing pages and our normal customer update channels.
+What charges are not included in the CargoWise Value Packs and billed separately (if any)?
+In terms of scope, the CargoWise Value Packs are intentionally inclusive, but there is a small list of Excluded Items and Optional/Premium Services that are billed separately—these are summarized at the bottom of the
+CargoWise Value Pack features page
+.
+Conversely, several cost lines that previously applied to the STL model disappear under the CargoWise Value Pack model: standard CargoWise Cloud hosting fees are now included, and there are no device licence charges for RF or forklift‑mounted devices in Warehouse or Land Transport, reinforcing the shift to charging for delivered value rather than inputs.
+Features
+What modules, functions, and features are included in the CargoWise Value Packs? Are there any exclusions?
+The modules, functions and features which are included in the CargoWise Value Packs can be found on the
+CargoWise Value Pack features page
+.
+A small set of Excluded Items and Optional and/or rarely used billable Premium Services are listed at the bottom of the
+CargoWise Value Pack features page
+. These exclusions have no practical impact on the Forwarding Agent CargoWise Value Pack or the Customs Agent CargoWise Value Pack.
+Are updates and new features included at no additional cost to the CargoWise Value Packs?
+The majority of updates and new features released that relate to the CargoWise Value Packs will be included at no extra cost. We will take an inclusive view of these features, meaning that some features will span all CargoWise Value Packs, and some features will relate to a particular CargoWise Value Pack.
+Can you mix and match CargoWise Value Packs? E.g. Can I use the Contract Warehouse Manager Value Pack but not the Forwarding Value Pack?
+Yes. You can select the CargoWise Value Packs that suit your operations.
+However, you cannot operate on a blended STL model / CargoWise Value Pack model. Once you have transitioned to the CargoWise Value Pack model, the previous STL model (including seat fees) will no longer apply – in other words, running both models side
+‑by‑side is not technically or commercially possible.
+Is WiseTech Academy training included in the CargoWise Value Packs? Are there any exclusions?
+Yes. Most WiseTech Academy courses, including the well-regarded Diploma of Customs Broking, Diploma of International Forwarding, and the Black Belt in Thinking management program, are included in the CargoWise Value Packs.
+Some third-party courses, such as IATA Dangerous Goods, may have extra fees. These charges come directly from the third-party provider and are passed on to the student at cost, with no markup.
+How does bundled language pricing work under the CargoWise Value Packs?
+All languages are now included under the CargoWise Value Packs; the former “Bundled Language Pack” is no longer relevant.
+The modules, functions and features which are included in the CargoWise Value Packs can be found on the
+CargoWise Value Pack features page
+.
+Transition
+What happens on 1 December 2025, and what do customers need to do?
+If you received a CargoWise Value Pack notification, your subscription automatically transitioned on 1 December 2025. No action was required as the default settings are already in place. For most customers, the switch is seamless; where you have current commitment agreements, WiseTech will contact you to discuss the advantages of moving to the CargoWise Value Pack model (including access to the Agentic AI Workflow Engine and AI Management Engines) and the many powerful features delivered in the past 12 months.
+The move is mandatory for notified customers with migration automatic; the previous STL model is no longer available. While no specific implementation work is needed, we appreciate some businesses may take some time to familiarize themselves with the CargoWise Value Pack model.
+Can I switch back or delay the change?
+No. Our standard policy is not to switch back or delay the change. The CargoWise Value Pack model reflects industry‑
+wide change driven a number of factors including the AI revolution. To deliver modern automation safely and at scale, WiseTech is retiring the previous STL model in favor of a simpler, more predictable framework with included features and AI capabilities that will roll out progressively.
+How are prepaid/unused balances and billing safeguards handled during transition?
+During the transition, WiseTech’s established accounting and billing controls will act to prevent
+customers from being double‑
+charged and any overlap between STL and CargoWise Value Pack charges. At the same time, any prepaid or unused subscription balances from the STL model are credited toward upcoming invoices under the CargoWise Value Pack model.
+If you’re on a commitment contract, there are no changes to those commitments on 1 December 2025 - WiseTech will reach out to you shortly to discuss the advantages of the CargoWise Value Pack model.
+When will I switch to paying the CargoWise Value Pack Transaction Fees?
+To keep the commercial treatment straightforward, a date‑
+based rule governs when CargoWise Value Pack Transaction Fees apply: the model applies to jobs whose invoices are opened for the first time on or after 1 December 2025. Practically, that means if the export leg of a shipment was opened in November 2025 and the import side is opened in December 2025, the CargoWise Value Pack Transaction Fee applies to the import side because its first invoice is raised on or after the 1 December 2025.
+This approach aligns charging with the point where value is delivered, supports cleaner reconciliation, and reinforces the broader aim of making billing simpler, more predictable, and tightly linked to operational activity.
+Will there be any loss of functionality by switching?
+No. In fact, most customers will experience an increase in available functions and modules—designed to improve capability and productivity. As part of the transition, you may also see the CargoWise Next home screen - this was rolled out to the vast majority of customers in 2025, and for many was simply enabled during the switch.
+How are system updates managed under the CargoWise Value Pack model?
+Under the CargoWise Value Packs, updates and patches are rolled out automatically. This change is necessary to ensure strong security, reduced defect profiles, and access to all features now included (including for select CargoWise Value Packs, the ability to recover the CargoWise Automation Fee as a disbursement from your customers).
+Patches (critical fixes/security hardening) may be applied urgently and cannot be deferred without unnecessary risk.
+Upgrades (new features/performance) follow WiseTech’s DPR/STD/GPR release rings.
+From December 2025, WiseTech will publish an upgrade/patch schedule on the CargoWise website and, where practical, email update notices. Updates are timed outside main operating hours wherever possible. Daily update notes appear in My Account as soon as new features land in DPR. Regardless of patch timing—or whether you choose to recover the CargoWise Automation Fee—the CargoWise Value Pack pricing model applies from 1 December 2025.
+How should I describe the CargoWise Automation Fee to my customers?
+While how you communicate with customers is ultimately your decision, along with the decision as to whether or not to pass on CargoWise costs, a practical approach is to frame the CargoWise Automation Fee as a relative, minor cost within the landed cost of goods, akin to other industry standard service fees.
+Presenting it transparently as a passthrough disbursement aligned to the shipment where value is delivered helps customers understand the efficiency gains and compliance benefits that CargoWise automation brings to their supply chain.
+Why do I now see CargoWise Next?
+The CargoWise Next experience was rolled out to most customers during 2025. As part of the CargoWise Value Pack transition, anyone still on CargoWise One was automatically updated to CargoWise Next - in many cases the changes had already been deployed and are now simply enabled.
+How many customers have already been upgraded where Automation Fees appear automatically?
+The vast majority (~95%) of customers are now on the CargoWise Value Pack model. Some customers (~5%) remain to be transitioned due to contract or other circumstances.
+Usage
+If a shipment has been deactivated (e.g. due to incorrect data entry), will the CargoWise Automation Fee still be charged to the customer on the next billing cycle?
+The CargoWise Automation Fee only appears on access to the billing tab. Even if the shipment is cancelled at this late stage, the shipment can be reused on another job unless the invoice has been posted or a customs procedure lodged.
+How is the CargoWise Value Pack Transaction Fee allocated when a job changes mode (e.g. sea to air)?
+The mode at the time of billing will determine the CargoWise Value Pack Transaction Fee which is applied.
+Will CargoWise customers be able to add more users at no additional cost?
+Yes. Now that seat fees have been removed, whether you have 1 user or 1,000, users can be added at no additional cost. It will be a longer-term requirement to have CargoWise trained operators and line managers but this will be introduced gradually.
+Will customers still have access to MyAccount and usage detail reports?
+Yes.
+How does the CargoWise Value Pack Transaction Fee apply to jobs shared between companies in a multi company database?
+The CargoWise Value Pack Transaction Fee is allocated to a job based on the Job Invoicing record created for each login company. A separate fee may therefore apply for each company that activates Billing for the shared job.
+When the exporting (sending) company activates the Billing tab for the job, CargoWise records the applicable transaction fee as the Origin Fee (O-CWAF) for that company.
+When the receiving company activates the Billing tab for the same job, CargoWise records the applicable transaction fee as the Destination Fee (D-CWAF) for that company.
+Recovery of the CargoWise Value Pack Transaction Fee (i.e. whether it is passed through to the customer as a disbursement) depends on the job’s Incoterm and your organization’s billing configuration.
+Reporting & Billing
+How will month‑end invoices look under the CargoWise Value Pack, and how does this compare to STL?
+You’ll continue to receive a monthly CargoWise invoice. Under the CargoWise Value Pack model, the invoice is significantly simpler and more predictable because charges are linked to a clearly defined set of logistics transactions, with no seat fees and no standard cloud hosting fees. In the default configuration, the relevant CargoWise Value Pack Transaction Fees are passed through to your logistics customer as a ‘CargoWise Automation Fee’ disbursement on their invoice. You retain the ability to modify this disbursement to align with your organization’s billing practices should you wish.  Doing so will mean these expenses will not be automatically disbursed to your customers.
+This approach keeps pricing transparent and tightly aligned to operational value at the shipment level, while unlocking a broad suite of features and upcoming Agentic AI capabilities at no additional feature charge.
+Can charges be broken down across branches, divisions, and entities, and how are multi‑entity groups handled?
+Yes. CargoWise continues to support cost allocation and reporting by branch, division, and legal entity, with My Account and standard reporting tools functioning as they do today.
+In multi‑
+entity structures, each entity’s activity contributes to the group’s shipment and declaration totals, and charges flow through the standard monthly invoice.
+What reporting is available for reconciliation—do job‑level identifiers appear?
+Detailed job‑
+level reporting remains available via My Account, providing the usage detail finance teams expect. Job references and unique identifiers are included in postings to simplify reconciliation for finance staff and auditor.
+For configuration specifics, please see the following Update Note:
+CargoWise Automation Fee Management
+Are there invoice mock‑ups or tools to visualize cost differences?
+Yes. Pro forma invoice views are available within Forwarding and Customs jobs showing how the CargoWise Automation Fee may appear on the customer invoice. Because disbursements post to balance
+‑
+sheet accounts rather than directly through the P&L, this option to pass on CargoWise costs may positively impact margins, subject to your configuration and billing practices. This approach reflects the CargoWise Value Pack’s goal of keeping pricing simpler, more predictable, and tightly linked to operational value.
+If you need assistance after reviewing the public FAQs, WiseTech can help; please lodge an eRequest with your query. Note this is a global change affecting thousands of customers, so responses may take time.
+AI & Future Capabilities
+What are the new AI capabilities which are currently available under the CargoWise Value Packs?
+From 1 December 2025, those on our CargoWise Value Pack model will have access to:
+·
+AI Classification Assistant
+·
+ComplianceWise
+·
+ACE AI Chatbot
+·
+AI-assisted document ingestion in the CargoWise Value Packs
+These AI capabilities are designed to complement your skilled teams, reduce manual workload, and help you scale efficiently while WiseTech continues to invest heavily in making them smarter and faster.
+What functions will the Agentic AI Workflow Engine and AI Management Engines perform? When will these tools be available?
+Our Agentic AI Workflow Engine and AI Management Engines capabilities will roll out over the coming months, helping you to automate many tasks that are currently performed manually, enabling your operations to be more efficient, productive and much more scalable.
+These AI Agents will help you to reduce complexity and risk in areas like formal export and import procedures and international trade compliance. They can be highly specialized, accurate, and purpose-built for logistics workflows, helping to minimize errors and avoid issues like “hallucination.” They can work 24/7, scale instantly, and deliver consistent performance without downtime or additional cost.
+Can I get access to in-development AI automations?
+If you’d like early access to in-development AI automations, you can request a Trial Access Addendum (
+TAA
+) for production use. TAAs are available exclusively to customers who are accessing the CargoWise Value Packs.
+Further information
+Links
+Summary of the benefits delivered by the CargoWise Value Packs
+Pricing page
+CargoWise Value Pack features page
+Update notes
+CargoWise Automation Fee Management
+How-to Resolve common questions relating to CargoWise Automation Fee
+Recommended for you
+News
+Product Demonstration Video
+Freight Management Customer Success Stories
+Recommended
+Solutions
+Forwarding
+Customs
+Warehouse
+Ecommerce
+Enterprise
+Transport
+Parcel
+Carrier
+Resources
+CargoWise Partners
+WiseTech Academy
+Support
+Customer stories
+News
+Contact
+WiseTech Global
+Investors
+Careers
+Subscribe to our newsletter
+Subscribe for the latest updates on new CargoWise functionality, success stories from our customers, and insights from our global team.
+© 2026 WiseTech Global
+Sitemap
+Terms of Use
+Privacy and Data Protection Notice
+Cookie Settings

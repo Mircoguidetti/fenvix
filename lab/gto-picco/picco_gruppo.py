@@ -102,6 +102,17 @@ def rapporti(x, mesi, sel):
     return r_anno, num / den
 
 
+def senza_picchi_isolati(pools, soglia=1.5):
+    """Sensibilita': toglie le utenze il cui picco e' > 1,5 volte il loro 99,9 percentile
+    (possibile errore di misura che abbassa il rapporto in modo falso)."""
+    out, tolti = [], 0
+    for nome, x, mesi, cols in pools:
+        ok = x.max(axis=0) <= soglia * np.percentile(x, 99.9, axis=0)
+        tolti += int((~ok).sum())
+        out.append((nome, x[:, ok], mesi, [c for c, k in zip(cols, ok) if k]))
+    return out, tolti
+
+
 def simula(pools, N, rng, G=GRUPPI, normalizza=False):
     adatti = [p for p in pools if p[1].shape[1] > N]  # > N: altrimenti il gruppo sarebbe sempre lo stesso
     if not adatti:
@@ -143,10 +154,13 @@ def main():
     rng = np.random.default_rng(SEME)
     kit, kit_misto = pool_kit()
     bdg = pool_bdg2()
-    righe, campione = [], []
+    bdg_pulito, tolti = senza_picchi_isolati(bdg)
+    print(f"BDG2: edifici con picco isolato (>1,5 x 99,9 percentile) tolti nella sensibilita': {tolti}")
+    righe, campione, per_pool = [], [], []
 
     casi = [("KIT (15 min, PMI industriali, stesso anno)", kit, False),
             ("BDG2 (1 ora, edifici non resid., stesso sito)", bdg, False),
+            ("BDG2 senza picchi isolati (sensibilita')", bdg_pulito, False),
             ("KIT misto 49 (sensibilita', anni allineati per giorno settimana)", kit_misto, False),
             ("KIT pari taglia (sensibilita', ogni azienda picco=1)", kit, True),
             ("BDG2 pari taglia (sensibilita', ogni edificio picco=1)", bdg, True)]
@@ -158,6 +172,8 @@ def main():
             righe.append(riassunto(df, etichetta, N, adatti))
             if not norm:
                 campione.append(df.head(40))
+                for nome, sub in df.groupby("pool"):
+                    per_pool.append(riassunto(sub, etichetta, N, None) | {"pool": nome})
     # gruppi "tutti insieme" (unico gruppo possibile)
     righe.append(gruppo_intero(kit[0], "KIT 2016: tutte le 20 aziende"))
     righe.append(gruppo_intero(kit[1], "KIT 2017: tutte le 29 aziende"))
@@ -165,6 +181,8 @@ def main():
 
     res = pd.DataFrame(righe)
     res.to_csv(os.path.join(QUI, "risultati.csv"), index=False, float_format="%.4f")
+    pd.DataFrame(per_pool).to_csv(os.path.join(QUI, "risultati_per_pool.csv"), index=False,
+                                  float_format="%.4f")
     pd.concat(campione).to_csv(os.path.join(QUI, "campione_gruppi.csv"), index=False,
                                float_format="%.6f")
     cols = ["caso", "N", "gruppi", "r_anno_media", "r_anno_mediana", "r_anno_p10", "r_anno_p90",

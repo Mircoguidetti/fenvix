@@ -1,0 +1,172 @@
+# V3 – Obblighi nuovi UE/Italia 2026-2028 (giro "OLIX da zero", 14/12/2026)
+
+Ricercatore: Claude (sotto-agente). Metodo: `istruzioni-ricercatori.md` + `istruzioni-giro-olix-da-zero.md`.
+Non ho letto memo, registro o altre schede.
+
+## Fonti
+
+**Lette per intero (27):** V3001, V3002, V3003, V3005, V3009, V3011, V3012, V3013, V3014, V3015, V3016, V3017,
+V3018, V3019, V3020, V3021, V3025, V3026, V3027, V3028, V3029, V3032, V3035, V3039, V3040, V3041, V3042.
+(V3042 è contata, ma la parte utile è di 30 righe: il resto è menu del sito.)
+
+**Lette in parte (2):**
+- V3006 (D.Lgs. 96/2026, Gazzetta Ufficiale): letti per intero gli articoli 1-17; **non** lette le note redazionali in coda (testi di altre leggi riportati).
+- V3023 (valutazione d'impatto della Commissione sulla trasparenza retributiva, 75.000 parole): letti solo i passaggi sui costi, trovati con una ricerca nel testo. **Questo non rispetta il metodo**, e lo dichiaro.
+
+**Scaricate ma non lette:** V3007 (analisi CNDCEC del D.Lgs. 96/2026), V3031 (venditore Tracextech).
+
+**Bloccate o vuote (11):** V3004 (HSF, 403), V3008 (relazione COM(2026)191, HTTP 000), V3010 (IISD, 403), V3022 (REFIT, 403), V3024, V3033, V3036, V3037, V3038 (tutte conai.org, 403), V3030 (SCA, HTTP 000), V3034 (Ipsoa, "Page expired").
+
+Legenda: [fonte: ID] = fatto letto sulla pagina. "(venditore)" = numero di un venditore, non verificabile. [deduzione] = ragionamento mio. "non verificato" = non ho trovato una fonte leggibile.
+
+---
+
+## 0. Mappa degli obblighi (le domande del punto di partenza)
+
+| Obbligo | Data certa sul testo legale | Aziende colpite | Note per noi |
+|---|---|---|---|
+| **EUDR** (deforestazione) | Si applica dal **30/12/2026**. Per micro e piccole imprese costituite entro il 31/12/2024 si applica dal **30/06/2027**, ma solo per i prodotti che non erano già coperti dall'EUTR [fonte: V3001, art. 38 nuovo]. I prodotti aggiunti nel luglio 2026 entrano dal 30/12/2027 [fonte: V3005] | Numero UE e Italia **non verificato**: la relazione della Commissione era bloccata (V3008). Importazioni italiane interessate, per esempio: caffè dal Brasile 928 M€ (32% del totale), olio di palma dall'Indonesia 772 M€ (38%), soia dal Brasile 750 M€ (38%), legno: Cina e Brasile "appaiati", 1,15 mld€ e 14% del totale (secondo me insieme, non ciascuno: lettura mia). Vedi nota¹ [fonte: V3016] | Per operatori a valle e commercianti resta solo "raccogliere e conservare" i numeri di riferimento delle dichiarazioni (DDS), più i dati di fornitori e clienti, per 5 anni [fonte: V3001 art. 5; V3032] |
+| **Trasparenza retributiva** (dir. 2023/970 → D.Lgs. 96/2026) | Il decreto è in vigore dal 7/6/2026. Primo report sul divario retributivo **entro il 7/6/2027** per chi ha ≥150 dipendenti (≥250: ogni anno; 150-249: ogni 3 anni); entro il 7/6/2031 per chi ne ha 100-149 [fonte: V3006 art. 9 c. 8-9] | Numero di datori italiani con ≥150 dipendenti: non verificato | Il decreto ministeriale sulla raccolta dei dati, "anche attraverso le informazioni in possesso di INPS, INAIL, INL", andava adottato entro 90 giorni [fonte: V3006 art. 9 c. 4]. Se è stato adottato: **non verificato** |
+| **ViDA / fattura elettronica UE** | Comunicazione digitale delle operazioni e fattura elettronica obbligatoria per le operazioni tra paesi UE dal **1/7/2030**. Chi aveva già un sistema nazionale al 1/1/2024 (l'Italia ha lo SdI) deve allinearlo per le operazioni interne **entro il 1/1/2035** [fonte: V3003 art. 6 c. 5] | Tutte le imprese con partita IVA che vendono ad altri paesi UE | **Fuori dalla finestra 2026-2028.** In Italia la fattura elettronica B2B passa già dallo SdI [deduzione] → scartato per V3 |
+| **Rendicontazione di sostenibilità (CSRD) dopo l'Omnibus** | Dir. (UE) 2026/470, in Gazzetta UE il 26/2/2026, in vigore dal 18/3/2026, da recepire entro il 19/3/2027 [fonte: V3027] | Solo imprese con **>1.000 dipendenti e >450 M€** di fatturato. C'è un "tetto sulla catena del valore": le imprese sotto i 1.000 dipendenti possono rifiutarsi di dare ai clienti più dati di quelli del VSME [fonte: V3026, V3027] | Il mercato si è ristretto molto. La raccolta dati dai fornitori piccoli è limitata per legge → scartato per V3 |
+| **Imballaggi (PPWR, Reg. 2025/40)** | Si applica dal **12/8/2026** [fonte: V3020]. Dichiarazione di conformità e documentazione tecnica per ogni tipo di imballaggio; etichettatura dal 2028; riciclabilità e contenuto riciclato dal 2030 [fonte: V3021, studio legale] | Chiunque immetta imballaggi. In Italia ~650.000 imprese aderiscono al CONAI [fonte: V3039]. Il dato preciso 651.713 al 31/12/2024 viene solo da un estratto di ricerca: conai.org bloccato | Vedi idea D |
+| **Passaporto digitale delle batterie / ESPR** | Batterie: passaporto obbligatorio dal **18/2/2027** [fonte: V3040 (Assolombarda); data della Commissione vista solo nell'estratto di ricerca: la pagina V3018 scaricata perde le date]. Tessile: atto delegato previsto nel **Q4 2027** [fonte: V3019, data nell'estratto di ricerca] → obbligo probabilmente dopo il 2028 [deduzione] | L'obbligo è di chi immette la **batteria finita**, non di chi fornisce celle o moduli [fonte: V3018] | Nicchia (batterie per auto elettriche, mezzi leggeri, accumulo domestico, uso industriale). Venditori già presenti, es. osapiens [fonte: V3013] |
+| **AI Act** per chi usa l'AI | Obblighi per i sistemi ad alto rischio dell'allegato III rinviati al **2/12/2027**; allegato I al 2/8/2028 (AI Omnibus, in Gazzetta UE il 24/7/2026) [fonte: V3028] | Chi usa sistemi ad alto rischio (personale, credito…) | Per chi usa l'AI l'obbligo di "alfabetizzazione" è stato ammorbidito [fonte: V3028]. Non c'è un processo costoso di raccolta dati → scartato per V3 |
+| **NIS2 Italia** (D.Lgs. 138/2024) | Misure di sicurezza di base: 18 mesi dalla comunicazione di inserimento (≈ ottobre 2026 per chi è stato inserito nel 2025; nel 2027 per chi è stato inserito nel 2026). Registrazione ogni anno dal 1/1 al 28/2 [fonte: V3025] | Oltre 20.000 soggetti [fonte: V3025, citato in un riquadro editoriale] | Mercato della cybersicurezza affollato. Non è un problema di "raccolta dati dai fornitori" [deduzione] → non approfondito |
+
+¹ Questi numeri sono quote delle importazioni italiane per prodotto nel 2024. Non dicono quanto si spende per mettersi in regola.
+
+**Quanto spendono oggi (fonti non dei venditori):** l'unico numero ufficiale trovato è quello della Commissione per la trasparenza retributiva: il report costa **379-890 € per datore di lavoro**; la valutazione congiunta (solo se c'è un divario ≥5%) costa 1.180-2.266 € [fonte: V3023]. Per l'EUDR ho solo prezzi di venditori: TradeAware Professional costa 3.990 €/anno [fonte: V3012, venditore].
+
+---
+
+## Idea A – EUDR: dichiarazioni di dovuta diligenza (DDS) costruite dai documenti che il fornitore manda già, senza portale fornitori, per PMI che importano da paesi a basso rischio
+
+**Cosa vendiamo e a chi:** a una PMI italiana che importa legno, mobili, caffè, cacao o gomma: un software che legge i documenti che arrivano già (fattura, packing list, file con le coordinate dei terreni, certificati) e da lì prepara e invia la DDS tramite l'API ufficiale UE.
+
+**Avvocato del diavolo prima.**
+
+**5 caratteristiche OLIX:**
+1. Collo di bottiglia: **in parte**. Oggi il lavoro è: scrivere a ogni fornitore per avere coordinate e documenti, raccoglierli in un foglio Excel, convertire le coordinate, poi ribattere tutto a mano su TRACES [fonte: V3012, FAQ LiveEO, venditore]. Il questionario standard di GS1 Italy ha 29 pagine e 12 "domande red flag" [fonte: V3011]. Però la risorsa scarsa è il tempo delle persone, non una risorsa di un intero settore.
+2. Architettura alternativa: **in parte**. Oggi i concorrenti usano un portale in cui il fornitore deve entrare e compilare [fonte: V3012, V3015]. Noi faremmo zero onboarding del fornitore e lettura automatica dei documenti. Però l'invio via API lo fanno già IntegrityNext e LiveEO [fonte: V3015, V3012].
+3. Vantaggio strutturale: **no** [deduzione]. La dipendenza dal fornitore resta: se le coordinate dei terreni non ci sono nei documenti, nessun software le inventa.
+4. Mercato grande e validato: **sì**. osapiens è valutata oltre 1,1 miliardi di dollari [fonte: V3014]; in totale ha raccolto ~247 M$ (147 + 100) [deduzione dai dati di V3014]. Clienti italiani dichiarati, es. Procaffè [fonte: V3013, venditore]. Prezzo PMI 3.990 €/anno [fonte: V3012].
+5. Nuova economia: **no** [deduzione].
+
+**Regola severa:** il gestionale del cliente non basta. La DDS richiede geolocalizzazione in formato GeoJSON (con poligoni sopra i 4 ettari), codici HS e quantità [fonte: V3032]. Questi dati non stanno nell'ERP. Ma il software che lo fa esiste già: non è "configurazione", è un mercato con concorrenti.
+
+**(1) Chi lo vende già:**
+- osapiens: Serie C da 100 M$, oltre 1,1 mld$ di valutazione, ~500 dipendenti [fonte: V3014]; copre EUDR, PPWR, DPP, CSRD con un'unica base dati [fonte: V3013].
+- LiveEO TradeAware: piano gratuito per chi "consuma" numeri di riferimento DDS; Professional a 3.990 €/anno con 5 fornitori e 50 DDS; ogni fornitore in più 15 €/mese [fonte: V3012].
+- IntegrityNext EUDR Starter: prezzo fisso annuo, fino a 50 fornitori, invio DDS via API [fonte: V3015].
+
+**(2) I clienti se lo fanno in casa?** Oggi sì, a mano (email + Excel + TRACES) [fonte: V3012]. Esiste un'API ufficiale gratuita in SOAP, con versioni V3 e V4 [fonte: V3029]. Un grande fornitore come SCA pubblica una propria specifica API per i numeri di riferimento (titolo visto nella ricerca; il file era bloccato, V3030).
+
+**(3) Chi paga e quanto:** firma l'ufficio acquisti o compliance. Calcolo in `calcoli/V3_valore_per_cliente.py`, rifatto con `.awk`. Ipotesi mie: 50 DDS/anno, 1-3 ore per DDS, 35 €/ora → **1.750-5.250 €/anno di lavoro manuale**. Il 30% sono **525-1.575 €/anno** per cliente. È meno dei 3.990 € che il mercato paga già per un abbonamento [fonte: V3012]. Le ore per DDS sono una **mia ipotesi, non verificata**.
+
+**(4) Difendibile contro "lo rifaccio con Claude e open source"?** Poco. L'API UE è pubblica e documentata [fonte: V3029, V3032], e la lettura di documenti con un LLM è facile da copiare [deduzione].
+
+**Il difensore:** la scadenza è dura e vicina: il 30/12/2026 per le medie e grandi imprese, il 30/6/2027 per le piccole [fonte: V3001]. Dal paese a basso rischio basta raccogliere le informazioni (dovuta diligenza semplificata) [fonte: V3009, V3011]: per quelle filiere il lavoro è proprio trascrivere documenti, e lì un LLM toglie quasi tutto il lavoro manuale [deduzione]. Un segmento senza portale, per chi ha pochi fornitori cinesi o UE, è plausibile.
+
+**Prova che decide:** prendere 20 set di documenti reali o di esempio (fattura + packing list + GeoJSON) e misurare quanti campi della DDS si riempiono in automatico e quanti minuti servono a una persona per controllarli. Il confronto è con l'ambiente di prova UE (acceptance) [fonte: V3029]. Costo: 0 €, si fa su una macchina Linux da 4 CPU / 16 GB. Serve però una credenziale di test TRACES: non verificato che si ottenga senza essere un'azienda.
+
+**Esito: candidato debole.** La domanda è vera e vicina, ma il vantaggio è sottile, il valore per cliente è basso (sotto i 4.000 €/anno) e ci sono concorrenti finanziati con piani gratuiti. Non è OLIX.
+
+---
+
+## Idea B – EUDR "raccogli e conserva" per commercianti e operatori a valle italiani, leggendo le fatture SdI
+
+**Cosa vendiamo e a chi:** a chi rivende o trasforma in Italia prodotti EUDR: lettura automatica, dalle fatture elettroniche XML (SdI) e dai DDT, dei numeri di riferimento DDS; verifica con l'API UE; archivio per 5 anni.
+
+**5 caratteristiche OLIX:**
+1. Collo di bottiglia: **no**. L'obbligo per chi sta a valle è stato ridotto a raccogliere e conservare nome, indirizzo, email, numeri DDS dei fornitori e dati dei clienti per 5 anni [fonte: V3001 art. 5 c. 3-4; V3032].
+2. Architettura: **in parte**. I dati di fornitori e clienti sono già nella fattura elettronica [deduzione]. GS1 elenca come canali per trasmettere i numeri DDS: EDI DESADV, ORDRSP, GDSN, EPCIS, PDF o carta. **Non cita la fattura elettronica** [fonte: V3011]. Non ho trovato nessuna regola su quale campo della FatturaPA usare (non verificato).
+3. Vantaggio strutturale: no. 4. Mercato: in parte. 5. Nuova economia: no.
+
+**Regola severa: NON regge.** Basta un campo nel gestionale o nel software di fatturazione che il cliente ha già (fornitore e cliente sono già nella fattura; il numero DDS va in un campo libero) [deduzione]. LiveEO offre gratis il "consumo" dei numeri DDS [fonte: V3012]. L'API UE di verifica dei numeri è gratuita [fonte: V3029].
+
+**(1)** LiveEO (gratis per questo uso), osapiens, IntegrityNext [fonte: V3012, V3013, V3015]. **(2)** Sì: è un campo in più nell'ERP [deduzione]. **(3)** Il valore è vicino a zero: i dati obbligatori sono quasi tutti già archiviati [deduzione]. **(4)** No.
+
+**Esito: scartato.** Motivo: viola la regola severa, perché è una configurazione del software di fatturazione che il cliente usa già. L'obbligo, inoltre, è stato ridotto dal Reg. 2025/2650 [fonte: V3001].
+
+---
+
+## Idea C – Report sul divario retributivo (Italia, ≥150 dipendenti, entro il 7/6/2027)
+
+**Cosa vendiamo e a chi:** alle aziende italiane con ≥150 dipendenti: il calcolo dei 7 indicatori dell'art. 9 e la preparazione della valutazione congiunta.
+
+**5 caratteristiche OLIX:** collo di bottiglia **no**; architettura **no**; vantaggio **no**; mercato **in parte** (l'obbligo è certo [fonte: V3006]); nuova economia **no**.
+
+**Regola severa: NON regge.** Gli indicatori (divario medio e mediano, quartili, componenti variabili) [fonte: V3006 art. 9 c. 1] si calcolano dai dati delle buste paga che il software paghe ha già [deduzione]. Inoltre il decreto prevede che il ministero raccolga i dati "anche attraverso le informazioni in possesso di INPS" [fonte: V3006 art. 9 c. 4]: lo Stato potrebbe fare il calcolo da solo. Applicare un CCNL firmato dai sindacati più rappresentativi è "presunzione di conformità" [fonte: V3006 art. 4 c. 1]: questo riduce il lavoro di "valutazione del lavoro di pari valore" [deduzione].
+
+**(3) Chi paga e quanto:** costo stimato dalla Commissione: 379-890 € per datore di lavoro; valutazione congiunta 1.180-2.266 € [fonte: V3023]. Calcolo (`V3_valore_per_cliente.py` + `.awk`): fee al 30% = **114-947 €/anno per cliente**.
+
+**Il difensore:** la stima della Commissione è del 2021 e non conta il rischio di causa. Il decreto rimanda al Codice pari opportunità per le tutele [fonte: V3006 art. 12-13]. Ma un risparmio "verificato" su un rischio di causa non si misura [deduzione].
+
+**Esito: scartato.** Il valore per cliente è troppo basso (numero ufficiale della Commissione, non mio). È una funzione del software paghe. E c'è il rischio che i dati li calcoli lo Stato da INPS (il decreto ministeriale non l'ho trovato: non verificato).
+
+---
+
+## Idea D – Dati imballaggio per SKU (obbligo PPWR) usati per recuperare il contributo CONAI sugli imballaggi esportati
+
+**Cosa vendiamo e a chi:** a chi in Italia usa o importa imballaggi ed esporta merce imballata. Costruiamo la distinta imballaggi per prodotto (peso e materiale), che serve comunque per la documentazione tecnica PPWR. Da lì calcoliamo e prepariamo l'esenzione o il rimborso CONAI per la quota esportata. Pagamento: percentuale del contributo recuperato.
+
+**5 caratteristiche OLIX:**
+1. Collo di bottiglia: **in parte**. Dal 12/8/2026 chi immette imballaggi deve avere dichiarazione di conformità e documentazione tecnica (composizione dei materiali, sostanze, prove) per ogni tipo di imballaggio, aggiornata a ogni modifica [fonte: V3021, studio legale]. I dati però stanno presso i fornitori: osapiens racconta il caso di un cliente con prodotti fatti in Cina, che per il PPWR "conta come produttore, ma i dati dell'imballaggio li ha il fornitore" [fonte: V3013, venditore].
+2. Architettura alternativa: **in parte**. Oggi il CONAI si dichiara a parte e il PPWR si documenta a parte (questionari ai fornitori). Noi useremmo un solo dato per prodotto che serve a due cose: conformità PPWR e contributo. In più leggeremmo dalle fatture SdI di acquisto il contributo CONAI già pagato. Questo è da verificare: che il contributo compaia nelle fatture lo deduco dal meccanismo del modello 6.5, dove il fornitore calcola il contributo "da indicare in fattura" [fonte: V3041].
+3. Vantaggio strutturale: **no** [deduzione]: il contributo resta.
+4. Mercato grande e validato: **in parte**. ~650.000 imprese aderiscono al CONAI [fonte: V3039]. Le procedure per l'export esistono, sono **facoltative** e si usano solo su richiesta [fonte: V3041]:
+   - esenzione preventiva ("plafond", modello 6.5): basata sulla quota export per materiale, oppure sul rapporto export/fatturato preso dalla dichiarazione IVA [fonte: V3042];
+   - rimborso a consuntivo (modello 6.6);
+   - compensazione import/export (modello 6.10) [fonte: V3041, V3042];
+   - rimborso per chi usa le procedure semplificate all'import: era fino a 7.500 €/anno dal 2021; la soglia è stata alzata nel 2025 (nuovo valore non verificato) [fonte: V3042].
+
+   **Non ho trovato nessun software o servizio specializzato** nel recupero (una ricerca, nessun risultato): nicchia vuota oppure mercato troppo piccolo? Non verificato.
+5. Nuova economia: **no** [deduzione].
+
+**Regola severa:** il gestionale sa le vendite estere, ma di solito non ha peso e materiale degli imballaggi per prodotto [deduzione, non verificato]. Il plafond "a valore" (export/fatturato preso dalla dichiarazione IVA) [fonte: V3042] è invece quasi una configurazione: chi vuole il caso semplice lo fa da solo con il commercialista. **Il nostro spazio esiste solo se il calcolo per peso e materiale rende più di quello a valore**, o dove serve la documentazione PPWR comunque [deduzione].
+
+**(1) Chi lo vende già:** per il PPWR osapiens [fonte: V3013] e IntegrityNext [fonte: V3015, guida PPWR]. Per il recupero CONAI: nessun nome trovato. Le associazioni di categoria hanno convenzioni con il CONAI [fonte: V3040].
+
+**(2) I clienti se lo fanno in casa?** Le procedure sono online sul portale CONAI [estratto di ricerca, non letto]. Le grandi aziende probabilmente lo fanno già [deduzione]. Quante PMI esportatrici **non** chiedono il rimborso: **non verificato. È il dato che decide.**
+
+**(3) Chi paga e quanto:** calcolo (`V3_valore_per_cliente.py` + `.awk`) con i contributi letti su V3035 (forfait per tara 110 €/t; plastica fascia B1.2 228 €/t). Per un'azienda da 200-500 t/anno di imballaggi con il 30-60% di export:
+- contributo recuperabile **6.600-68.400 €/anno**;
+- fee al 30% = **1.980-20.520 €/anno per cliente**.
+
+Tonnellate e quota export sono **ipotesi mie**. Il risparmio si verifica bene: è il rimborso o l'esenzione che il CONAI approva [deduzione].
+
+**(4) Difendibile contro "lo rifaccio con Claude"?** Poco sul calcolo. Di più sulla parte "dati imballaggio per prodotto, presi dai documenti dei fornitori", che serve comunque per il PPWR, e sulla fiducia (chi firma la richiesta al CONAI si prende la responsabilità nei controlli a campione [fonte: V3041]) [deduzione].
+
+**Prova che decide (gratis, Linux 4 CPU / 16 GB):**
+1. Leggere per intero la Guida CONAI 2026, capitolo export (conai.org era bloccato; cercare una copia su federlegnoarredo.it o assolombarda.it), per avere soglie e valori esatti.
+2. Prendere 5 bilanci pubblici di PMI esportatrici alimentari e stimare: (a) il contributo pagato, (b) il recupero possibile "a valore" e "a peso".
+3. Trovare un dato pubblico su quanto contributo viene rimborsato ogni anno per l'export (relazione CONAI) e confrontarlo con il potenziale. Se il rimborsato è già vicino al potenziale → scartato.
+
+**Esito: candidato debole, il più interessante del tema V3.** Il risparmio è in euro veri e verificabili, e non ho trovato concorrenti specializzati. Manca però il dato chiave (quanto recupero è "lasciato sul tavolo"), e la parte più semplice è una configurazione con il commercialista. Non è OLIX.
+
+---
+
+## Giudizio d'insieme sul tema V3 (avvocato del diavolo, poi difensore)
+
+- **Contro:** quasi tutti gli obblighi 2026-2028 sono stati **alleggeriti o rinviati** nel 2025-2026:
+  - EUDR: niente più DDS per chi sta a valle [fonte: V3001];
+  - CSRD: solo >1.000 dipendenti e >450 M€ [fonte: V3027];
+  - AI Act: rinviato al 2/12/2027 [fonte: V3028];
+  - ViDA: arriva nel 2030 [fonte: V3003].
+
+  Dove l'obbligo resta, il costo per azienda stimato dalla Commissione è piccolo (trasparenza: 379-890 € [fonte: V3023]). I mercati con soldi veri (EUDR) sono già occupati da aziende finanziate (osapiens, unicorno [fonte: V3014]). Nessuna idea del tema ha le caratteristiche OLIX 1, 3 e 5.
+- **A favore:** l'architettura "**i dati di conformità viaggiano nei documenti che esistono già** (fattura SdI, DDT, documenti del fornitore) invece che in questionari e portali" è un modo diverso vero. L'Italia è il paese UE dove questo è più facile, perché la fattura B2B è elettronica e strutturata [deduzione]. Ma il valore per singolo obbligo è basso. Potrebbe reggere solo come piattaforma che serve più obblighi insieme (EUDR + PPWR + CONAI), e questo è proprio il modello di osapiens [fonte: V3013].
+
+## Cosa non ho potuto verificare
+
+- Numero di imprese italiane e UE colpite dall'EUDR e quanto spendono oggi: la relazione della Commissione COM(2026)191 era bloccata (V3008), come IISD (V3010).
+- Se il decreto ministeriale dell'art. 9 c. 4 del D.Lgs. 96/2026 (raccolta dati anche da INPS) è stato adottato e come funziona.
+- Numero di datori italiani con ≥150 dipendenti.
+- Dati CONAI ufficiali (651.713 imprese al 31/12/2024; 1.034 M€ di contributo dichiarato nel 2024; rimborsi per export): tutti visti solo negli estratti di ricerca, perché conai.org risponde 403.
+- Valori 2026 del contributo per carta, legno e vetro, e plastica dall'1/10/2026 (304 €/t per la fascia B1.2: solo estratto di ricerca, Ipsoa scaduta).
+- Soglia 2025-2026 del rimborso modello 6.6 bis.
+- Se il contributo CONAI compare in modo strutturato nella fattura XML SdI.
+- Se esiste un campo standard per il numero DDS EUDR nella FatturaPA (nessuna fonte trovata).
+- Le ore di lavoro per DDS e le tonnellate di imballaggio per cliente usate nei calcoli: **sono ipotesi mie**.
+- Le date del passaporto batterie e del tessile sulla pagina della Commissione: il testo scaricato non contiene le date. Batterie 18/2/2027 confermata da Assolombarda (V3040).

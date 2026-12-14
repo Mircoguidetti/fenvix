@@ -3,10 +3,20 @@
 Ricercatore del tema T3. Metodo: `istruzioni-giro-olix.md` e `istruzioni-ricercatori.md` (WebSearch per trovare,
 `prendi.py` per scaricare, lettura con `sed -n`). Nessun commit, nessun contatto, nessuna spesa.
 
+**Aggiornata il 14/12/2026 dopo la revisione esterna** (`revisione-T-giro1.md`; risposta punto per punto in
+`risposta-revisione-T-giro1.md`). Le parti cambiate sono segnate "(dopo revisione)".
+
 ## Pagine
 
-**Lette per intero (27):** T3001, T3004, T3005, T3006, T3007, T3008, T3010, T3011, T3012, T3014, T3015, T3017,
-T3018, T3019, T3020, T3022, T3024, T3025, T3026, T3027, T3029, T3030, T3031, T3033, T3034, T3035, T3036.
+**Lette per intero (27), contate a parte come chiede il revisore (dopo revisione):**
+- tutte le righe (21): T3001, T3004, T3005, T3006, T3007, T3008, T3010, T3011, T3012, T3014, T3015, T3019, T3020,
+  T3022, T3024, T3025, T3026, T3027, T3029, T3033, T3036;
+- con filtro sulle righe corte, poi **rilette per intero dopo la revisione** con le righe corte riunite alle frasi,
+  perché reggono un verdetto (2): T3018 (Sentinel), T3034 (Oracle Java); T3017 (Iceberg): ricontrollata solo la riga
+  usata (627) e il contesto;
+- solo con filtro sulle righe corte (3): T3030, T3031, T3035.
+**Aggiunte dopo la revisione, lette per intero:** T4002 (Snowflake, result cache), R2005 (Snowflake, interactive
+warehouse; scaricata dal revisore, riletta da me con le righe unite), R2004 (note di rilascio: solo la data).
 
 **Bloccate (9):** T3002 Greybeam su ghost.org (403), T3003 VentureBeat su Espresso AI (429), T3009 prezzi Keebo
 (403), T3013 Greybeam su f4.fund (403), T3016 blog Oracle prezzi PMI di Java (403), T3021 comunicato XBOW 120 M$
@@ -50,7 +60,12 @@ prezzo fisso, poi il 25% dei crediti Snowflake risparmiati, misurati dal contato
 
 Vicina a un'idea già studiata? In parte alla "bolletta Datadog" (I4): anche lì si taglia la bolletta di un servizio
 dati a percentuale. Diverso: qui non si riduce il volume, si sposta il lavoro su un altro motore (cambio di
-architettura).
+architettura). (dopo revisione, controllando le schede del registro sul ramo `origin/claude/agenti`) È vicina anche a
+**D-6** ("costi di Snowflake/Databricks/BigQuery", regolazione dei warehouse a percentuale, "debole": Espresso AI 40%
+del risparmio, Keebo, SELECT) e a **K3-B** ("strato tra gli agenti e il magazzino dati", "medio-debole", che già
+proponeva di rispondere alle query piccole "da una copia locale (DuckDB)"). Non l'avevo scritto. Di nuovo qui: le
+query delle **dashboard** (non degli agenti) spostate su un altro motore (non la regolazione del warehouse), la regola
+severa con le leve di configurazione di Snowflake, e il calcolo su un cliente già configurato.
 
 ### Le 5 caratteristiche OLIX
 
@@ -64,8 +79,8 @@ architettura).
    query su DuckDB [fonte: T3012]. Il tetto del risparmio diventa il 100% di quelle query, non il "pavimento" di
    Snowflake [fonte: T3012].
 3. **Vantaggio strutturale: sì.** Toglie la dipendenza dal warehouse per tutta una classe di query. Una macchina
-   DuckDB da 8 vCPU costa circa 0,75 $/ora [fonte: T3036].
-4. **Mercato grande: sì.** Snowflake ha 15.129 clienti e prevede 6,232 mld $ di ricavi prodotto nell'anno fiscale
+   DuckDB da 8 vCPU a "flat $0.75/hr" è un'**ipotesi del blogger**, non un listino [fonte: T3036].
+4. **Mercato grande: sì.** Snowflake ha 15.129 clienti e prevede 6,23 mld $ di ricavi prodotto nell'anno fiscale
    2027 [fonte: T3033]. Concorrenti che vendono già: Greybeam, Keebo (si fa pagare per credito risparmiato, e nel
    piano più alto ha lo "Smart Query Routing") [fonte: T3029], MotherDuck [fonte: T3025], Espresso AI [solo
    ricerca]. Un progetto open source fa la stessa cosa in piccolo (UniverSQL) [fonte: T3008].
@@ -81,9 +96,27 @@ architettura).
 - Le tabelle native Snowflake non si leggono da fuori Snowflake: bisogna copiarle (Iceberg o Parquet) [fonte:
   T3008]. Snowflake permette a motori esterni di leggere solo le tabelle Iceberg, dal 6/2/2026 [fonte: T3017].
 - **Contro (avvocato del diavolo):** la configurazione da sola non basta, ma un cliente bravo può farlo da sé: tabelle
-  Iceberg + catalogo Horizon + DuckDB [fonte: T3017]. Okta l'ha fatto in casa con DuckDB su AWS Lambda [fonte:
-  T3024]. MotherDuck cita un team che ha tagliato del 79% la spesa BI con uno strato DuckDB fatto in casa [fonte:
-  T3025, che rimanda a un post Reddit non letto].
+  Iceberg + catalogo Horizon + DuckDB [fonte: T3017]. Okta ha spostato su DuckDB in AWS Lambda il **pre-trattamento dei
+  dati** (pipeline), non le dashboard [fonte: T3024]: prova che i clienti spostano lavoro da Snowflake a DuckDB da soli,
+  non che lo facciano per le dashboard. MotherDuck cita un team che ha tagliato del 79% la spesa BI con uno strato
+  DuckDB fatto in casa [fonte: T3025, che rimanda a un post Reddit non letto].
+- **(dopo revisione) Tre leve di configurazione che avevo ignorato, e quanto tolgono:**
+  1. **Result cache:** "No warehouse starts. That's free compute. It's especially effective for BI dashboards"
+     [fonte: T3025 riga 52]. Vale solo per query **identiche** su dati **non cambiati** (basta un alias o una
+     minuscola diversa, o il riordino delle micro-partizioni, per perderlo) ed è **acceso di default** [fonte: T4002].
+     Quindi è già dentro la bolletta di oggi: non toglie risparmio "nuovo", ma toglie le dashboard che ricaricano
+     sempre la stessa vista su dati caricati di rado.
+  2. **Configurazione base** (AUTO_SUSPEND 60 s, taglia giusta): "can often reduce spend by 20-40%" (venditore
+     MotherDuck) [fonte: T3025 riga 45]. Questa parte del risparmio non è nostra per la regola severa.
+  3. **Interactive warehouse** (disponibili dall'11/12/2025 [fonte: R2004]): fatti per "real-time dashboards,
+     data-powered APIs", alta concorrenza e "low cost per query", leggono anche le tabelle normali senza copiarle
+     [fonte: R2005]. Limiti letti: minimo fatturato **1 ora** a ogni ripresa, AUTO_SUSPEND minimo 1 ora, query oltre
+     5 secondi rimandate a un warehouse normale, fino a 100 tabelle tenute in cache [fonte: R2005]. Prezzo **non
+     verificato** (R2006 bloccata). Con il minimo di 1 ora sono peggio per le dashboard usate poco; per le dashboard
+     date ai clienti 24/7, cioè proprio il caso dove resta un risparmio (calcolo sotto), sono la risposta di Snowflake
+     stessa. Rischio alto, non misurato.
+  Conclusione: la regola severa passa **solo** per le query non ripetute (filtri diversi per utente), su dati che
+  cambiano spesso, con carico continuo, e solo se gli interactive warehouse non costano meno di DuckDB (non verificato).
 
 ### (1) Chi lo vende già
 
@@ -111,17 +144,34 @@ Chi firma: il CTO se l'azienda vende dati come prodotto; il responsabile dei dat
 [fonte: T3012]. Spesa tipica: 50-100 k$/anno; aziende mature circa 300 k$; grandi 1-25 M$ [fonte: T3012,
 dichiarazione del venditore].
 
-Calcolo in `calcoli/T3_snowflake_bi.py` (uscita `T3_snowflake_bi.out`), rifatto in awk
-(`T3_snowflake_bi.awk`, uscita `T3_snowflake_bi_awk.out`). Cosa conto: risparmio annuo di un cliente e nostra
-quota al 25%, in due modi indipendenti.
+(dopo revisione) Il primo calcolo (`calcoli/T3_snowflake_bi.py`, `.awk`) partiva da un cliente **non configurato**
+(720 ore "sempre acceso", che T3025 riga 112 chiama lo scenario mal gestito). Lo lascio sotto per confronto, ma il
+conto che vale per la regola severa è il nuovo `calcoli/T3_snowflake_configurato.py` (formule, uscita `.out`) rifatto
+in modo indipendente da `calcoli/T3_snowflake_configurato.awk` (simulazione evento per evento della fatturazione,
+uscita `T3_snowflake_configurato_awk.out`). Il confronto tra i due ha trovato un errore nella mia formula (dati
+caricati 1 volta al giorno: 0,2 invece di 0,6 crediti al mese), corretto.
+
+**Cliente già configurato** (AUTO_SUSPEND 60 s, X-Small, result cache acceso; sincronizzazione verso DuckDB non
+contata, quindi i numeri sono un **tetto**):
+- Dashboard interna come nell'esempio di MotherDuck (10 query da 4 s ogni 5 minuti, 8 ore × 22 giorni [T3025]):
+  dati nuovi ogni 5 minuti → Snowflake 117-176 $/mese contro 132 $/mese di una macchina DuckDB: **a noi 0-132 $
+  l'anno**. Dati caricati ogni ora o una volta al giorno → il result cache serve quasi tutto: **risparmio 0**.
+- Dashboard date ai clienti 24/7 con filtri diversi (niente result cache), arrivi casuali: 0,2 query/min → 0;
+  1 query/min → a noi 1.213-2.630 $ l'anno; 5 → 2.679-4.829 $; 20 → 4.140-7.020 $ (per dashboard; la simulazione
+  awk dà gli stessi numeri entro l'1%). È qui che gli interactive warehouse possono togliere anche questo (prezzo non
+  verificato).
+- Metodo A' (dall'alto, togliendo prima il 20-40% della configurazione): cliente da 100 k$ **1.944-8.075 $ l'anno**
+  (prima 3.240-10.094); da 300 k$ 5.832-24.225 $. Servono **124-514 clienti da 100 k$** per 1 M$ l'anno (prima 100-300).
+
+Conti di prima (cliente non configurato), solo per confronto:
 - **Metodo A (dall'alto):** spesa × quota BI (30-50%, mia ipotesi) × quota instradabile (54% misurato su un account
   di prova, 80-90% dichiarato da Greybeam [fonte: T3036]) × risparmio per query (80-95%). Cliente da 100 k$:
   **a noi 3.240-10.094 $/anno**. Cliente da 300 k$: 9.720-30.281 $/anno.
 - **Metodo B (dal basso):** 1-4 warehouse X-Small tenuti accesi per le dashboard 176 o 720 ore al mese, a 2-3 $ per
   credito, meno una macchina DuckDB sempre accesa (6.480 $/anno): **a noi 0-24.300 $/anno**. Se il warehouse è
   acceso solo in orario d'ufficio e ce n'è uno solo, il risparmio è zero: la macchina DuckDB costa di più.
-- I due metodi si sovrappongono (3-10 k$ dentro 0-24 k$). Servono **circa 100-300 clienti da 100 k$** per fare
-  1 M$ l'anno.
+- I due metodi si sovrappongono (3-10 k$ dentro 0-24 k$). Servirebbero circa 100-300 clienti da 100 k$ per fare
+  1 M$ l'anno; con il cliente già configurato 124-514 (sopra).
 - Tetto mondiale (tutti i clienti Snowflake): 0,20-0,63 mld $ l'anno per chi incassa il 25%; con il secondo modo
   (clienti × spesa tipica) 25-153 M$. Non è il nostro mercato, è il tetto.
 - Il costo della sincronizzazione dei dati (copiare le tabelle fuori da Snowflake consuma crediti) **non è nel
@@ -131,8 +181,10 @@ quota al 25%, in due modi indipendenti.
 
 Poco. DuckDB, sqlglot e UniverSQL sono gratis [fonte: T3008, T3036]. Cosa non si copia in un giorno: la garanzia che
 la query su DuckDB dia esattamente lo stesso risultato di Snowflake (dialetti SQL diversi), la sincronizzazione
-affidabile, la misura del risparmio accettata dal cliente. I controlli di accesso di Snowflake (mascheramento,
-righe nascoste) non valgono per DuckDB [solo ricerca, pagina non letta]: per banche e sanità è un blocco.
+affidabile, la misura del risparmio accettata dal cliente. (dopo revisione) Le regole di accesso di Snowflake
+(mascheramento, righe nascoste) stanno nelle tabelle Snowflake [fonte: R2005 riga 697 le elenca come proprietà della
+tabella]; che una copia in Parquet letta da DuckDB **non** le porti con sé è una mia [deduzione], non letta in una
+pagina. Per banche e sanità **può** essere un ostacolo: non lo uso più come "blocco".
 
 ### Il mercato più piccolo e vicino (per un fondatore solo)
 
@@ -148,10 +200,13 @@ Non ho trovato quante sono. In alternativa la stessa idea su BigQuery o Databric
 2. **Serve il sì di Mirko e un account Snowflake di prova (registrazione):** misurare crediti prima e dopo su una
    dashboard vera, includendo il costo della copia dei dati. È la misura che decide se il 25% regge.
 
-**Esito: candidato debole, il migliore del mio tema.** Architettura alternativa vera, risparmio misurabile dal
-contatore del cliente, pagamento a risparmio già accettato dal mercato (Keebo). Contro: almeno quattro
-concorrenti, pezzi open source, i clienti bravi lo fanno da sé, ricavo piccolo per cliente (servono 100-300
-clienti per 1 M$/anno), costo di sincronizzazione non misurato.
+**Esito: candidato debole, più debole dopo la revisione.** Architettura alternativa vera, risparmio misurabile dal
+contatore del cliente, pagamento a risparmio già accettato dal mercato (Keebo, letto da un aggregatore, T3029, non
+dal sito). Contro: almeno quattro concorrenti, pezzi open source, i clienti bravi lo fanno da sé; per un cliente già
+configurato il risparmio è **zero** sulle dashboard interne e resta solo sulle dashboard date ai clienti con carico
+continuo, che è proprio il caso per cui Snowflake vende gli interactive warehouse (prezzo non verificato); servono
+124-514 clienti da 100 k$ per 1 M$/anno; costo di sincronizzazione non misurato. "Il migliore del tema": lo tolgo come
+giudizio; dopo il ricalcolo non è chiaramente sopra le idee 4 e 5 (vedi sintesi).
 
 ---
 
@@ -175,9 +230,12 @@ percentuale della bolletta SIEM evitata.
 ### Regola severa: qui la configurazione basta (per Sentinel)
 
 Microsoft vende già lo stesso cambio come impostazione di Sentinel: il "data lake tier" (generalmente disponibile)
-riceve i log voluminosi a prezzo basso, la conservazione arriva a 12 anni, e dal 1/4/2026 si possono interrogare
-dati che restano in Fabric, ADLS e Databricks ("federation") [fonte: T3018]. Esempio di un dipendente Microsoft:
-10 GB al giorno costano 1.520,40 $/mese nel livello analisi e 202,20 $/mese nel lake [fonte: T3020]. Il cliente lo
+riceve i log voluminosi a prezzo basso ("NetFlow logs, TLS/SSL certificate logs, firewall logs and proxy logs are
+best suited for data lake tier"), la conservazione arriva a 12 anni, e dal 1/4/2026 si possono interrogare dati che
+restano in Fabric, ADLS e Databricks ("federation") [fonte: T3018, riletta per intero dopo la revisione]. Esempio di un
+dipendente Microsoft: 10 GB al giorno costano 1.520,40 $/mese nel livello analisi e 202,20 $/mese nel lake **senza
+il costo delle query** (257,20 $ con un esempio di costo delle query) [fonte: T3020]; le query sul lake si pagano a
+parte [fonte: T3018]. Il cliente lo
 fa cambiando il livello della tabella: è configurazione. Per Splunk non ho verificato se esiste lo stesso.
 
 (1) Chi lo vende: Vega, Microsoft stesso, i filtri citati. (2) In casa: sì, con le impostazioni di Microsoft
@@ -220,7 +278,10 @@ che vendono già Azul, Flexera, Snow [fonte: T3034] e Licenseware con piano grat
 
 (1) Chi lo vende: Azul, BellSoft (aiutano a migrare se compri il loro supporto) [fonte: T3034, T3035], Licenseware
 [fonte: T3030], consulenti come Redress [solo ricerca]. (2) In casa: sì, è il caso facile. (3) Chi paga e quanto:
-calcolo in `calcoli/T3_oracle_java.py` e controllo awk (`T3_oracle_java.out`, `T3_oracle_java_awk.out`). Cosa conto:
+calcolo in `calcoli/T3_oracle_java.py` e controllo awk (`T3_oracle_java.out`, `T3_oracle_java_awk.out`). (dopo
+revisione) Lo script awk mancava: ora c'è (`calcoli/T3_oracle_java.awk`), rilanciato, uscita identica a quella salvata.
+È un controllo dell'aritmetica e della lettura del listino, più l'esempio stampato da Oracle (28.000 → 2.268.000 $):
+per Oracle Java l'unico ingresso pubblico letto è il listino stesso, quindi un metodo con ingressi diversi non c'è. Cosa conto:
 canone annuo da listino per numero di dipendenti e 25% del primo anno evitato. 3.000 dipendenti: 378.000 $/anno
 (a noi 94.500 $); 10.000: 990.000 $ (247.500 $); 28.000: 2.268.000 $ (567.000 $). Sotto 3.000 dipendenti esiste un
 listino per le PMI più basso che non ho potuto leggere (T3016 bloccata), quindi quei casi sono gonfiati.
@@ -316,19 +377,23 @@ non è adatto ai nostri vincoli.
 | Idea vicina | Perché cade (prova) |
 |---|---|
 | Kafka senza dischi per chi non usa WarpStream | Il 2/3/2026 la comunità Apache Kafka ha approvato KIP-1150 (argomenti "diskless"): diventerà una funzione di Kafka, cioè configurazione; Aiven non voleva fare "il settimo progetto compatibile con Kafka", quindi ce ne sono già almeno sei [fonte: T3010]; WarpStream comprata [fonte: T3001] |
-| Togliere i costi di uscita dei dati (egress) | Tigris lo fa con data center propri (Virginia, Chicago, San Jose) [fonte: T3019]: serve hardware, fuori vincoli |
+| Togliere i costi di uscita dei dati (egress) | (dopo revisione) **Non verificato, da approfondire.** Tigris lo fa con data center propri (Virginia, Chicago, San Jose) [fonte: T3019]; ma non ho provato che una via **solo software** (per esempio scegliere o combinare servizi senza costi di uscita) sia impossibile: lo scarto era troppo rapido |
 | Strumento per uscire da VMware | Il 90% dei clienti VMware valuta alternative, ma il sondaggio è pagato da Rimini Street [fonte: T3007]; Proxmox ha già un importatore integrato da ESXi, con importazione "live" [fonte: T3031]: è funzione del software che il cliente usa |
-| Filtri prima del SIEM (Realm, DataBahn, Axoflow) | Ottimizzazione sopra l'architettura esistente, non OLIX; vicina alla bolletta Datadog (I4) già studiata [solo ricerca] |
+| Filtri prima del SIEM (Realm, DataBahn, Axoflow) | (dopo revisione) **Non verificato, da approfondire.** Le aziende e i loro soldi vengono solo dal riassunto della ricerca, nessuna pagina letta. Vicina alla bolletta Datadog (I4) del registro; l'idea che sia "solo ottimizzazione, non OLIX" è una mia deduzione senza prove |
 
 ## Avvocato del diavolo, poi difensore (sintesi)
 
 - **Contro tutto il tema:** nel software "puro" le startup OLIX ben finanziate (WarpStream, Vega, Horizon3, XBOW)
   hanno squadre da 13 a 60 persone e decine di milioni; i pezzi che un fondatore solo può fare da sé (DuckDB,
   OpenRewrite, OpenJDK) sono gratis anche per i clienti.
-- **A difesa dell'idea 1:** è l'unica in cui (a) l'architettura cambia davvero, (b) la configurazione di Snowflake
-  non basta per un motivo scritto nella documentazione (60 secondi minimi), (c) il risparmio si misura con il
-  contatore del cliente, (d) il pagamento a risparmio è già accettato (Keebo). Un concorrente prova la domanda, non
-  è motivo di scarto.
+- **A difesa dell'idea 1:** (a) l'architettura cambia davvero, (c) il risparmio si misura con il contatore del
+  cliente, (d) il pagamento a risparmio è già accettato (Keebo). (b) (dopo revisione) "La configurazione di Snowflake
+  non basta" vale **solo** per le query non ripetute con carico continuo: il result cache, la configurazione base e
+  gli interactive warehouse coprono il resto, con prove [T3025, T4002, R2005]. Un concorrente prova la domanda, non è
+  motivo di scarto.
+- (dopo revisione) Nessun verdetto cambia di categoria: idea 1 debole (più debole), idea 2 scartata per Sentinel
+  (regge, T3018 riletta per intero), idea 3 scartata come OLIX (regge, T3034 riletta per intero), idee 4 e 5 deboli.
+  Due scarti rapidi tornano a "da approfondire": egress (Tigris) e filtri prima del SIEM.
 
 ## Cosa non ho potuto verificare
 
@@ -339,7 +404,11 @@ non è adatto ai nostri vincoli.
 - Quante aziende europee usano Snowflake per dashboard date ai clienti: non trovato.
 - Se Snowflake vieta o scoraggia questi instradatori nei contratti, o sta per cambiare il minimo di 60 secondi: non
   verificato.
-- Che i controlli di accesso di Snowflake non valgano in DuckDB: solo dal riassunto della ricerca.
+- Che i controlli di accesso di Snowflake non valgano in DuckDB: mia deduzione, non letta.
+- Il prezzo degli interactive warehouse di Snowflake (R2006 bloccata; "0,6 crediti/ora" solo da un riassunto).
+- Se i clienti con crediti prepagati (contratti annuali) vedono il risparmio in cassa prima del rinnovo.
+- Una via solo software per i costi di uscita dei dati; soldi e clienti dei filtri prima del SIEM.
+- Keebo: prezzi letti da un aggregatore (T3029), non dal sito (T3009 bloccata).
 - Il listino Oracle Java per le PMI sotto 3.000 dipendenti (pagina bloccata) e quante aziende hanno ancora Oracle
   Java nel 2026.
 - Se Splunk offre già come impostazione l'interrogazione dei log fuori dal SIEM.

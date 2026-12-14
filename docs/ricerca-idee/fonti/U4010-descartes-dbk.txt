@@ -1,0 +1,886 @@
+URL: https://www.descartes.com/solutions/customs-and-regulatory-compliance/duty-drawback-customs-brokers
+Scaricata: 2026-12-14 02:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Duty Drawback for Customs Brokers | Descartes Duty Drawback for Customs Brokers
+Skip to main content
+Solutions
+Solutions
+B2B Connectivity & Messaging
+B2B Connectivity
+& Messaging
+Optimize Electronic Data Interchange (EDI) and e-invoicing with a trusted global provider that centralizes your processes and ensures compliance with local regulations across all markets globally.
+Explore the Solution
+Electronic Data Interchange
+E-Invoicing Compliance
+EDI Partners
+Integrated EDI
+Automated data exchange between systems for seamless supply chain transactions.
+Web EDI
+User-friendly web portal for efficient order and document exchange without system integration.
+Global E-Invoicing
+Keep pace with evolving country- specific e-invoicing mandates without rebuilding your systems.
+Peppol
+Standardized e-invoicing solution ensuring EU compliance and secure transactions.
+Integration Partners
+Descartes collaborates with a broad and growing network of certified EDI integration partners
+Become a Partner
+Join Leading EDI Providers And Become Part of our Trusted Partner Network
+Broker & Forwarder Enterprise Systems
+Broker & Forwarder
+Enterprise Systems
+Delivering complete operational control with world-class freight forwarding technology
+Explore the Solution
+Forwarder TMS
+A SaaS-based transportation management system for freight forwarders to manage operations.
+Shipment Management
+Digitize and streamline freight operations across all modes of transportation.
+Foreign Trade Zone Management
+Automate and proactively manage foreign trade zone and bonded warehouse operations.
+Customs Compliance
+Meet regulatory requirements and keep shipments efficiently moving across borders.
+Global Price Management
+Automate carrier rates and deliver on-demand customer bookings without added labor.
+Accounting & Billing
+Accounting, financial reporting, & billing designed for forwarders and customs brokers.
+Multimodal Shipment Tracking
+Consolidating data from carriers and customs agencies to deliver deeper operational and customer-facing insight.
+Warehousing & PO Management
+Better manage customer purchase orders and achieve higher levels of warehouse performance.
+Shipment Portal
+Take the pulse of operational and customer data with rich analytics to pinpoint trends.
+Customer Relationship Management
+Boost sales efficiency with a CRM purpose-built for customs brokers and forwarders.
+Image Document Management
+Using logistics-trained AI agents for customs entry and shipment creation.
+Customs & Regulatory Compliance
+Customs & Regulatory
+Compliance
+Streamline cross-border customs compliance with preparation, filing, and visibility solutions for security filings, customs declarations, and other regulatory mandates
+Explore the Solution
+Customs Declarations
+Comply with fiscal filing requirements and keep pace with changing regulations.
+Security Filings
+Submit advanced manifest data electronically to customs authorities worldwide.
+Other Government / Industry Programs
+Support for a broad range of government and industry-specific compliance initiatives worldwide.
+Foreign Trade Zone Management
+Automate and proactively manage foreign trade zone and bonded warehouse operations.
+Ecommerce Operations
+Ecommerce Operations
+Avoid overselling and manual updates. Sync inventory in real time across channels, track stock across locations, and improve replenishment with better demand visibility.
+Explore the Solution
+Inventory Management
+Avoid overselling and manual updates. Sync inventory in real time across channels, track stock across locations, and improve replenishment with better demand visibility.
+Order Management
+Avoid delays and manual work. Centralize orders across channels, automate routing and fulfillment decisions, and keep tracking and status updates accurate from purchase to delivery.
+Warehouse Management
+Gain efficiency with barcode scanning, bin-level tracking, and mobile workflows for receiving, picking, and packing. Optimize labor and reduce errors.
+Shipping Software
+Scale confidently with multi-carrier shipping tools that cut costs, boost efficiency, and keep you on track during seasonal peaks and high volumes.
+AI-Driven Inventory Forecasting
+Leverage AI and your historic sales data to predict demand, plan inventory, and automate purchasing decisions. Prevent overbuying and underbuying. Automate replenishment.
+Purchase Orders
+Automate PO creation and vendor communications. Improve buy planning with demand forecasting and velocity-based replenishment.
+Listing & Catalog Management
+Centralize product data across marketplaces and DTC storefronts. Easily manage multichannel listings. Automatically sync updates for inventory accuracy.
+Amazon Seller Software
+Simplify Amazon operations with software for inventory management, order management, FBA, and more. Automate workflows and scale your business.
+Global Trade Intelligence
+Global Trade
+Intelligence
+Leverage powerful solutions for optimized global trade data research, import classification & landed costing, and export compliance to reduce costs and enable growth.
+Explore the Solution
+Global Trade Data
+Import Classification
+Export Compliance
+Import / Export Trade Data
+Analyze import / export shifts, transportation flows and trade trends.
+Global Trade and Supply Chain Intelligence
+Easily discover new suppliers, markets, and more.
+Data Analytics
+Visualize global trade data with a powerful business intelligence solution.
+Product Classification
+Integrate classification and duty determination with your business systems
+Descartes QuestaWeb™ FTZ Software
+Automate FTZ customs filings and simplify import workflows.
+Duty and Tariff Data
+Accurately classify by HTS and tariff codes and calculate landed costs
+Export Classification
+Efficiently classify against U.S., EU, UK, and other export control lists
+Export License Management​
+Automate export license activities and keep your business moving forward
+Denied Party Screening
+Automate screening processes and integrate with your business systems
+Trade Compliance Content for Business Systems
+Leverage industry-leading content for SAP-GTS, Oracle GTM & other systems.
+Export Compliance
+Simplify export control processes and support business growth
+AI Assist for Trade Compliance
+Reduce screening false positives by 60%.
+Fleet Performance Management
+Fleet Performance
+Management
+Solve delivery inefficiencies, enhance customer experience, and unlock real-time visibility with the end-to-end last-mile delivery platform designed for smarter, reliable logistics management.
+Explore the Solution
+Plan & Optimize
+Execute & Engage
+Route Planning
+Routing software that lowers costs, enhances delivery precision, and saves time
+Route Optimization
+Route optimization intelligently optimizes delivery routes to reduce costs, boost fleet efficiency, and improve on-time service
+Dispatch & Tracking
+Real-time dispatch visibility to improve service and reduce costs
+Delivery Appointment Scheduling
+Boost satisfaction with flexible, real-time delivery appointment options
+Artificial Intelligence (AI)
+Optimize delivery routes and reduce costs with AI.
+Route Execution
+Centralized route execution view to track and improve performance
+Mobile Apps
+Mobile apps for POD, tracking, and same-day delivery updates
+Customer Engagement
+Lower inbound calls with real-time ETAs and appointment control
+Fleet Driver Safety
+One platform for safety training, telematics, and compliance reporting
+Fleet Analytics
+Use analytics to improve fleet planning and execution
+Transportation Management
+Transportation
+Management
+Power smarter, faster, and more connected freight across every mode with intelligent transportation management solutions for shippers, brokers, and 3PLs.
+Explore the Solution
+For Shippers
+For Freight Brokers & 3PLs
+TMS for Shippers
+Optimize, automate & execute shipments across all modes.
+Supply Chain Visibility
+Real-time shipment tracking with proactive alerts & risk monitoring.
+AI & Automation
+Purpose-built AI for faster planning, outreach, and exception handling
+Dock Appointment Scheduling
+Streamline dock scheduling, yard workflows, & PO compliance.
+Collaboration Hub
+Integrated portals & APIs for seamless connectivity.
+Carrier Management
+Source, onboard & monitor carriers for compliance & performance.
+Analytics & Reporting
+Unify shipment, carrier, and cost data for network-wide insights
+TMS for Freight Brokers
+End-to-end brokerage platform from sourcing to settlement.
+TMS for 3PLs
+Scale efficiently and improve margins with a modern TMS.
+Visibility & Tracking
+Real-time status, alerting & risk monitoring for your carrier network.
+AI & Automation
+Purpose-built AI for faster planning, outreach, and exception handling
+Carrier Onboarding & Fraud Prevention
+Simplify, automate & secure carrier management.
+Managed Transportation
+Optimize multimodal planning, routing & execution for customers.
+Collaboration Hub
+Connect customers & carriers through integrated portals & APIs.
+Analytics & Reporting
+Unify shipment, carrier, and cost data for network-wide insights
+Global Logistics Network
+Global Logistics Network
+Powering smarter supply chain AI with 40+ years of real-world logistics execution data, domain knowledge and connected workflows.
+Join the world's largest connected community of supply chain and logistics participants managing billions of transactions per year.
+Learn More
+View all Solutions
+Industries
+Industries
+Retail
+Transportation & Logistics
+Manufacturing & Distribution
+Field Service & Sales
+Air Carriers
+View all Industries
+Resources
+Resources
+Success Stories
+Knowledge Center
+Descartes Insights
+Media
+Accessibility
+Legal & Compliance
+View all Resources
+Resources for Customers
+Customer Service Desk
+Customer Support & Training
+Descartes Academy
+Professional Services
+Company
+Company
+About Descartes
+About Descartes
+Who We Are
+About Us
+Leadership
+Careers
+Descartes Innovation Forum
+Environmental, Social and Governance
+Sales
+Sales
+Contact Us
+Asia Pacific
+Europe, the Middle East & Africa
+North America
+South America
+News & Events
+News & Events
+News & Events
+Events
+Financial News
+General News
+Descartes in the News
+Investor Relations
+Investor Relations
+Investor Relations
+Financial Information
+Corporate Governance
+Investor Resources
+Partners
+Partners
+Partners
+Industry Associations
+Who We Are
+About Descartes
+Who We Are
+About Us
+Leadership
+Careers
+Descartes Innovation Forum
+Environmental, Social and Governance
+Sales
+Contact Us
+Asia Pacific
+Europe, the Middle East & Africa
+North America
+South America
+News & Events
+News & Events
+Events
+Financial News
+General News
+Descartes in the News
+Investor Relations
+Investor Relations
+Financial Information
+Corporate Governance
+Investor Resources
+Partners
+Partners
+Industry Associations
+Global Logistics Network
+Login
+Support
+Contact Us
+Change Language
+Americas
+English
+Spanish
+Portuguese
+French
+Europe
+Danish
+Dutch
+English
+French
+German
+Norwegian
+Swedish
+Asia Pacific
+English
+Japanese
+Chinese
+Search
+Search
+Solutions
+Industries
+Resources
+Company
+Global Logistics Network
+Descartes Innovation Forum
+Login
+Support
+Change Language
+Contact Us
+Menu
+Solutions
+B2B Connectivity & Messaging
+Broker & Forwarder Enterprise Systems
+Customs & Regulatory Compliance
+Ecommerce Operations
+Global Trade Intelligence
+Fleet Performance Management
+Transportation Management
+Global Logistics Network
+View all Solutions
+Solutions
+B2B Connectivity & Messaging
+Explore the Solution
+Electronic Data Interchange
+E-Invoicing Compliance
+EDI Partners
+Solutions
+Broker & Forwarder Enterprise Systems
+Explore the Solution
+Forwarder TMS
+A SaaS-based transportation management system for freight forwarders to manage operations.
+Shipment Management
+Digitize and streamline freight operations across all modes of transportation.
+Foreign Trade Zone Management
+Automate and proactively manage foreign trade zone and bonded warehouse operations.
+Customs Compliance
+Meet regulatory requirements and keep shipments efficiently moving across borders.
+Global Price Management
+Automate carrier rates and deliver on-demand customer bookings without added labor.
+Accounting & Billing
+Accounting, financial reporting, & billing designed for forwarders and customs brokers.
+Multimodal Shipment Tracking
+Consolidating data from carriers and customs agencies to deliver deeper operational and customer-facing insight.
+Warehousing & PO Management
+Better manage customer purchase orders and achieve higher levels of warehouse performance.
+Shipment Portal
+Take the pulse of operational and customer data with rich analytics to pinpoint trends.
+Customer Relationship Management
+Boost sales efficiency with a CRM purpose-built for customs brokers and forwarders.
+Image Document Management
+Using logistics-trained AI agents for customs entry and shipment creation.
+Solutions
+Customs & Regulatory Compliance
+Explore the Solution
+Customs Declarations
+Comply with fiscal filing requirements and keep pace with changing regulations.
+Security Filings
+Submit advanced manifest data electronically to customs authorities worldwide.
+Other Government / Industry Programs
+Support for a broad range of government and industry-specific compliance initiatives worldwide.
+Foreign Trade Zone Management
+Automate and proactively manage foreign trade zone and bonded warehouse operations.
+Solutions
+Ecommerce Operations
+Explore the Solution
+Inventory Management
+Avoid overselling and manual updates. Sync inventory in real time across channels, track stock across locations, and improve replenishment with better demand visibility.
+Order Management
+Avoid delays and manual work. Centralize orders across channels, automate routing and fulfillment decisions, and keep tracking and status updates accurate from purchase to delivery.
+Warehouse Management
+Gain efficiency with barcode scanning, bin-level tracking, and mobile workflows for receiving, picking, and packing. Optimize labor and reduce errors.
+Shipping Software
+Scale confidently with multi-carrier shipping tools that cut costs, boost efficiency, and keep you on track during seasonal peaks and high volumes.
+AI-Driven Inventory Forecasting
+Leverage AI and your historic sales data to predict demand, plan inventory, and automate purchasing decisions. Prevent overbuying and underbuying. Automate replenishment.
+Purchase Orders
+Automate PO creation and vendor communications. Improve buy planning with demand forecasting and velocity-based replenishment.
+Listing & Catalog Management
+Centralize product data across marketplaces and DTC storefronts. Easily manage multichannel listings. Automatically sync updates for inventory accuracy.
+Amazon Seller Software
+Simplify Amazon operations with software for inventory management, order management, FBA, and more. Automate workflows and scale your business.
+Solutions
+Global Trade Intelligence
+Explore the Solution
+Global Trade Data
+Import Classification
+Export Compliance
+Solutions
+Fleet Performance Management
+Explore the Solution
+Plan & Optimize
+Execute & Engage
+Solutions
+Transportation Management
+Explore the Solution
+For Shippers
+For Freight Brokers & 3PLs
+Solutions
+Global Logistics Network
+Explore the Solution
+B2B Connectivity & Messaging
+Electronic Data Interchange
+Explore the Solution
+Integrated EDI
+Automated data exchange between systems for seamless supply chain transactions.
+Web EDI
+User-friendly web portal for efficient order and document exchange without system integration.
+B2B Connectivity & Messaging
+E-Invoicing Compliance
+Explore the Solution
+Global E-Invoicing
+Keep pace with evolving country- specific e-invoicing mandates without rebuilding your systems.
+Peppol
+Standardized e-invoicing solution ensuring EU compliance and secure transactions.
+B2B Connectivity & Messaging
+EDI Partners
+Explore the Solution
+Integration Partners
+Descartes collaborates with a broad and growing network of certified EDI integration partners
+Become a Partner
+Join Leading EDI Providers And Become Part of our Trusted Partner Network
+Broker & Forwarder Enterprise Systems
+Capabilities
+Explore the Solution
+Forwarder TMS
+A SaaS-based transportation management system for freight forwarders to manage operations.
+Shipment Management
+Digitize and streamline freight operations across all modes of transportation.
+Foreign Trade Zone Management
+Automate and proactively manage foreign trade zone and bonded warehouse operations.
+Customs Compliance
+Meet regulatory requirements and keep shipments efficiently moving across borders.
+Global Price Management
+Automate carrier rates and deliver on-demand customer bookings without added labor.
+Accounting & Billing
+Accounting, financial reporting, & billing designed for forwarders and customs brokers.
+Multimodal Shipment Tracking
+Consolidating data from carriers and customs agencies to deliver deeper operational and customer-facing insight.
+Warehousing & PO Management
+Better manage customer purchase orders and achieve higher levels of warehouse performance.
+Shipment Portal
+Take the pulse of operational and customer data with rich analytics to pinpoint trends.
+Customer Relationship Management
+Boost sales efficiency with a CRM purpose-built for customs brokers and forwarders.
+Image Document Management
+Using logistics-trained AI agents for customs entry and shipment creation.
+Customs & Regulatory Compliance
+Capabilities
+Explore the Solution
+Customs Declarations
+Comply with fiscal filing requirements and keep pace with changing regulations.
+Security Filings
+Submit advanced manifest data electronically to customs authorities worldwide.
+Other Government / Industry Programs
+Support for a broad range of government and industry-specific compliance initiatives worldwide.
+Foreign Trade Zone Management
+Automate and proactively manage foreign trade zone and bonded warehouse operations.
+Ecommerce Operations
+Capabilities
+Explore the Solution
+Inventory Management
+Avoid overselling and manual updates. Sync inventory in real time across channels, track stock across locations, and improve replenishment with better demand visibility.
+Order Management
+Avoid delays and manual work. Centralize orders across channels, automate routing and fulfillment decisions, and keep tracking and status updates accurate from purchase to delivery.
+Warehouse Management
+Gain efficiency with barcode scanning, bin-level tracking, and mobile workflows for receiving, picking, and packing. Optimize labor and reduce errors.
+Shipping Software
+Scale confidently with multi-carrier shipping tools that cut costs, boost efficiency, and keep you on track during seasonal peaks and high volumes.
+AI-Driven Inventory Forecasting
+Leverage AI and your historic sales data to predict demand, plan inventory, and automate purchasing decisions. Prevent overbuying and underbuying. Automate replenishment.
+Purchase Orders
+Automate PO creation and vendor communications. Improve buy planning with demand forecasting and velocity-based replenishment.
+Listing & Catalog Management
+Centralize product data across marketplaces and DTC storefronts. Easily manage multichannel listings. Automatically sync updates for inventory accuracy.
+Amazon Seller Software
+Simplify Amazon operations with software for inventory management, order management, FBA, and more. Automate workflows and scale your business.
+Global Trade Intelligence
+Global Trade Data
+Explore the Solution
+Import / Export Trade Data
+Analyze import / export shifts, transportation flows and trade trends.
+Global Trade and Supply Chain Intelligence
+Easily discover new suppliers, markets, and more.
+Data Analytics
+Visualize global trade data with a powerful business intelligence solution.
+Global Trade Intelligence
+Import Classification
+Explore the Solution
+Product Classification
+Integrate classification and duty determination with your business systems
+Descartes QuestaWeb™ FTZ Software
+Automate FTZ customs filings and simplify import workflows.
+Duty and Tariff Data
+Accurately classify by HTS and tariff codes and calculate landed costs
+Global Trade Intelligence
+Export Compliance
+Explore the Solution
+Export Classification
+Efficiently classify against U.S., EU, UK, and other export control lists
+Export License Management​
+Automate export license activities and keep your business moving forward
+Denied Party Screening
+Automate screening processes and integrate with your business systems
+Trade Compliance Content for Business Systems
+Leverage industry-leading content for SAP-GTS, Oracle GTM & other systems.
+Export Compliance
+Simplify export control processes and support business growth
+AI Assist for Trade Compliance
+Reduce screening false positives by 60%.
+Fleet Performance Management
+Plan & Optimize
+Explore the Solution
+Route Planning
+Routing software that lowers costs, enhances delivery precision, and saves time
+Route Optimization
+Route optimization intelligently optimizes delivery routes to reduce costs, boost fleet efficiency, and improve on-time service
+Dispatch & Tracking
+Real-time dispatch visibility to improve service and reduce costs
+Delivery Appointment Scheduling
+Boost satisfaction with flexible, real-time delivery appointment options
+Artificial Intelligence (AI)
+Optimize delivery routes and reduce costs with AI.
+Fleet Performance Management
+Execute & Engage
+Explore the Solution
+Route Execution
+Centralized route execution view to track and improve performance
+Mobile Apps
+Mobile apps for POD, tracking, and same-day delivery updates
+Customer Engagement
+Lower inbound calls with real-time ETAs and appointment control
+Fleet Driver Safety
+One platform for safety training, telematics, and compliance reporting
+Fleet Analytics
+Use analytics to improve fleet planning and execution
+Transportation Management
+For Shippers
+Explore the Solution
+TMS for Shippers
+Optimize, automate & execute shipments across all modes.
+Supply Chain Visibility
+Real-time shipment tracking with proactive alerts & risk monitoring.
+AI & Automation
+Purpose-built AI for faster planning, outreach, and exception handling
+Dock Appointment Scheduling
+Streamline dock scheduling, yard workflows, & PO compliance.
+Collaboration Hub
+Integrated portals & APIs for seamless connectivity.
+Carrier Management
+Source, onboard & monitor carriers for compliance & performance.
+Analytics & Reporting
+Unify shipment, carrier, and cost data for network-wide insights
+Transportation Management
+For Freight Brokers & 3PLs
+Explore the Solution
+TMS for Freight Brokers
+End-to-end brokerage platform from sourcing to settlement.
+TMS for 3PLs
+Scale efficiently and improve margins with a modern TMS.
+Visibility & Tracking
+Real-time status, alerting & risk monitoring for your carrier network.
+AI & Automation
+Purpose-built AI for faster planning, outreach, and exception handling
+Carrier Onboarding & Fraud Prevention
+Simplify, automate & secure carrier management.
+Managed Transportation
+Optimize multimodal planning, routing & execution for customers.
+Collaboration Hub
+Connect customers & carriers through integrated portals & APIs.
+Analytics & Reporting
+Unify shipment, carrier, and cost data for network-wide insights
+Menu
+Industries
+Retail
+Transportation & Logistics
+Manufacturing & Distribution
+Field Service & Sales
+Air Carriers
+View all Industries
+Industries
+Retail
+Industries
+Transportation & Logistics
+Industries
+Manufacturing & Distribution
+Industries
+Field Service & Sales
+Industries
+Air Carriers
+Menu
+Resources
+Success Stories
+Knowledge Center
+Descartes Insights
+Media
+Accessibility
+Legal & Compliance
+Resources for Customers
+View all Resources
+Resources
+Resources for Customers
+Customer Service Desk
+Customer Support & Training
+Descartes Academy
+Professional Services
+Resources
+Success Stories
+Resources
+Knowledge Center
+Resources
+Descartes Insights
+Resources
+Media
+Resources
+Accessibility
+Resources
+Legal & Compliance
+Menu
+Company
+About Descartes
+Sales
+News & Events
+Investor Relations
+Partners
+Who We Are
+Company
+About Descartes
+Who We Are
+About Us
+Leadership
+Careers
+Descartes Innovation Forum
+Environmental, Social and Governance
+Company
+Sales
+Contact Us
+Asia Pacific
+Europe, the Middle East & Africa
+North America
+South America
+Company
+News & Events
+News & Events
+Events
+Financial News
+General News
+Descartes in the News
+Company
+Investor Relations
+Investor Relations
+Financial Information
+Corporate Governance
+Investor Resources
+Company
+Partners
+Partners
+Industry Associations
+Menu
+Global Logistics Network
+Global Logistics Network
+Menu
+Descartes Innovation Forum
+Descartes Innovation Forum
+Menu
+Change Language
+Americas
+English
+Spanish
+Portuguese
+French
+Europe
+Danish
+Dutch
+English
+French
+German
+Norwegian
+Swedish
+Asia Pacific
+English
+Japanese
+Chinese
+Customs & Regulatory Compliance
+Capabilities
+Customs Declarations
+Comply with fiscal filing requirements and keep pace with changing regulations.
+Security Filings
+Submit advanced manifest data electronically to customs authorities worldwide.
+Other Government / Industry Programs
+Support for a broad range of government and industry-specific compliance initiatives worldwide.
+Foreign Trade Zone Management
+Automate and proactively manage foreign trade zone and bonded warehouse operations.
+Resources
+Knowledge Center
+European Customs
+Success Stories
+Talk to an expert
+Descartes Customs Compliance Solutions
+Duty Drawback
+Empowering customs brokers to simplify and automate the duty drawback process, reduce labor, and minimize potential errors.
+Get a Quote
+Duty Drawback Software for Customs Brokers
+Customs brokers can drive value to their customers by offering duty drawback services that streamline the challenges of filing to reduce duty spend. Due to the complexity of duty drawback services, creating, managing, and retaining drawback claim documentation can be a challenging and labor-intensive process.
+Descartes web-based duty drawback solution helps to notify you to ensure you never miss a drawback opportunity. The potential advantages include lowered duty payments for your customer base and an additional edge in a competitive marketplace.
+What Is Duty Drawback?
+Duty drawback is a customs and tax term that refers to the refund of customs duties, taxes, and sometimes fees that were paid on imported goods, which are subsequently exported or used in the production of exported goods. For example, a company imports raw materials, parts, or components and pays import duty on them. The company then exports either those same goods or products made from them. Under duty drawback, the company can apply to get back (draw back) some or all of the duties and taxes that were paid when the goods were imported.
+Speak to a Solution Expert
+Delivering Feature-rich Capabilities for Duty Drawback
+Reporting
+Realize insight over time including refund status summaries as well as potential drawback opportunities
+Integration
+Connect with existing back-office platforms to stream duty drawback data to operations and billing
+Alerting
+Maximize potential drawback opportunities with customizable smart alerts and notification features
+Visibility
+Customer-facing visibility to drawback and refund statuses
+Recordkeeping
+Automatically store documentation to meet regulatory requirements
+Speak to a Solution Expert
+Features & Benefits
+Lower duty spend for your customers to help increase their profits and achieve a competitive advantage
+Analyze import transactions and duty payments to find opportunities to reduce costs
+Review reports to view duty recovery efforts at-a-glance
+Easily prepare refund claims via an intuitive web-based interface
+Calculate duties with accurate classification and trade agreement data
+Digitization Resource Center
+Discover How Descartes is Helping Freight Forwarders & Customs Brokers Digitize and Transform Their Operations
+Learn More
+Looking to meet with a solution expert?
+Connect with Us
+Let’s Talk!
+Here's what you can expect once your form submission is received:
+A Personal Consultation:
+One of our experts will take the time to understand the unique needs of your business.
+Insights into Your Challenges:
+Share any roadblocks or pain points you're facing, and we'll provide actionable insights.
+Solution Discussion:
+We'll talk next steps to explore potential strategies and solutions that could enhance your efficiency and performance.
+Also of Interest
+What is a Customs Duty?
+Descartes: A CBP Approved ABI Software Vendor
+IEEPA Tariffs Overturned: What Importers Need to Know Next about Duty Refund / Drawback,...
+Footer menu
+Resources
+About Descartes
+Careers
+Global User Group Conference
+Logistics and Supply Chain Glossary
+Privacy
+Legal
+Accessibility
+Sitemap
+Solutions
+B2B Connectivity and Messaging
+Customs and Regulatory Compliance
+Broker and Forwarder Enterprise Systems
+Global Trade Intelligence
+Ecommerce Operations
+Transportation Management
+Fleet Performance Management
+Industries
+Retail
+Manufacturing and Distribution
+Transportation and Logistics
+Field Service and Sales
+Ecommerce
+North America  +1 (800) 419-8495
+International +1 (519) 746-8110
+info@descartes.com
+© 2026 The Descartes Systems Group Inc |
+Enable High Contrast
+Disable High Contrast
+Solutions
+B2B Connectivity and EDI Messaging
+Integrated EDI
+Web EDI
+Peppol
+Broker and Forwarder Enterprise Systems
+Forwarder TMS
+Shipment Management
+Customs Compliance
+Accounting and Billing
+Digital Rate Management
+Multimodal Shipment Tracking
+Warehousing and PO Management
+Customer Relationship Management (CRM)
+Shipment Portal
+Classification
+Denied Party Screening
+Foreign Trade Zone (FTZ) Management
+Global Price Management
+Customs and Regulatory Compliance
+Security Filings
+Customs Declarations
+Product Classification and Duty Determination
+Denied Party Screening
+Export Compliance
+Other Government / Industry Programs
+Foreign Trade Zone (FTZ) Management
+Ecommerce Operations
+NetSuite Warehouse Management & Shipping
+Listing & Catalog Management
+Inventory & Order Management
+Warehouse Management
+Shipping Software
+Purchasing Software
+Global Trade Intelligence
+Import / Export Data & Trade Research
+Global Trade and Supply Chain Intelligence
+Global Trade Data​
+Duty and Tariff Data
+Product Classification and Duty Determination
+Export Compliance
+Export Classification
+Export License Management​
+Denied Party Screening
+Trade Compliance Content for Business Systems
+AI Assist for Trade Compliance
+Descartes QuestaWeb™ FTZ Software
+Routing, Mobile and Telematics
+Route Planning, Optimization & Dispatch
+Route Execution & Fleet Performance Management
+Mobile Apps
+Delivery Appointment Scheduling
+Safety, Compliance and Telematics
+Customer Engagement
+Retail Distribution
+Fleet Resource Center
+Industries
+Transportation Management
+Carrier Connectivity
+Carrier Onboarding & Fraud Prevention
+TMS
+Flatbed TMS
+Real-time Visibility
+Capacity Matching
+Parcel Shipping
+Freight Broker TMS
+Dock Scheduling and Yard Management
+Industries
+Retail
+Transportation and Logistics
+Manufacturing and Distribution
+Field Service and Sales
+Customer Success
+Customer Support and Training
+Customer Service Desk
+Professional Services
+Resources
+Discover
+Knowledge Center
+Accessibility
+Descartes Insights
+Legal & Compliance
+Media
+Glossary
+Resource Centers
+Russia-Ukraine Sanctions
+EDI (Electronic Data Interchange)
+Global Shipping Insights
+Freight Forwarders & Customs Brokers
+Descartes Solutions for Air Cargo
+Transportation Management
+European Customs
+Fleet Innovation
+Ecommerce Logistics
+Who We Are
+Engage
+Contact Us
+News & Events
+Events
+Past Events
+Financial News
+General News
+Descartes in the News
+Investor Relations
+Financial Information
+Corporate Governance
+Committees of the Board
+Investor Resources
+Partners
+Who
+About Us
+Leadership
+Careers
+Descartes Innovation Forum
+Environmental, Social and Governance
