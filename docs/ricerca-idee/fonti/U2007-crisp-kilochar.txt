@@ -1,0 +1,190 @@
+URL: https://www.gocrisp.com/learning-center/edi/what-is-an-edi-kilo-character
+Scaricata: 2026-12-14 01:51 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+What is an EDI Kilo-Character? - Crisp
+Customer Login
+Talk to an Expert
+AI in Your Cloud White Paper
+Halo Platform
+Crisp Halo Platform
+Platform Overview
+Solutions
+Scalable tools for CPGs, retailers, distributors, and brokers
+Data Foundation
+Ingestion, normalization, and retail-specific semantic modeling
+AI in Your Cloud White Paper
+Featured Resource
+Why vertical AI is the foundation every retail AI investment needs
+Read More
+In Your Cloud
+Select Your Cloud
+Databricks
+Halo on Unity Catalog, Databricks Apps and Model Serving
+Snowflake
+Halo on Snowpark Container Services, Horizon and Cortex AI
+Google Cloud
+Halo on Cloud Run, BigQuery and Vertex AI
+Govern Your Data
+Halo Knox
+Data governance, source by source. Your data stays in your environment
+Start with Halo: Live in 30 days
+Featured Resource
+With Crisp and Snowflake, Ritual formulates a data solution that bypasses build costs
+Read More
+Build with Halo
+Build with Halo
+Start with Halo: Live in 30 days
+Forward Deployed Engineers set up Halo in your cloud, live in 30 days for one fixed fee
+Build with Halo
+Enterprise grade retail AI, out of the box. Customized your way.
+Halo MCP
+Use Claude, ChatGPT, or Gemini on your Halo data with read and write access. Hosted or in your cloud.
+AI in Your Cloud White Paper
+Featured Resource
+Why vertical AI is the foundation every retail AI investment needs
+Read More
+Solutions
+CPGs and Manufacturers
+Solutions for CPGs Overview
+Customer Desk
+Top retailer-specific solutions
+Central Desk
+Decision-making from sales to supply chain
+Category Desk
+Assortments, space planning, and more
+Commercial Desk
+Promotions and scenario planning
+Retailers and Distributors
+Solutions for Retailers Overview
+Buyer Desk
+Sales, assortments, pricing, and more
+Category Desk
+Space planning, automation, and insights
+Replenishment Desk
+Smart forecasting and order automation
+Partner Desk
+White-label analytics and AI Agents
+Brokers
+Solutions for Brokers Overview
+Business Desk
+Client performance and sales strategies
+Commissions Desk
+Commissions tracking and easy invoices
+AI in Your Cloud White Paper
+Resources
+Resources
+Blog
+Our award-winning CPG blog and retail data best practices
+Case Studies
+Top CPG and retailer case studies with real world results
+Learning Center
+Learn all about leveraging data in the world of retail
+AI in Your Cloud White Paper
+Featured Resource
+Australia’s #1 pet retailer advances automation and store planning with Crisp
+Read More
+Company
+Company
+About
+Crisp is the leading vertical AI retail data company
+Mission
+Our mission: create a zero-waste supply chain
+Leadership
+Get to know the Crisp executive team
+Careers
+Ready to join us? Check out our open positions
+Press
+Crisp insights featured in the news
+Contact Us
+Get in touch with our team
+AI in Your Cloud White Paper
+Featured Resource
+How Coty keeps its edge in high-volume beauty with Crisp
+Read More
+Talk to an Expert
+AI in Your Cloud White Paper
+Search
+Customer Login
+Menu
+Search
+Popular Searches
+Halo Platform
+The only AI platform built to run retail
+Data Foundation
+The data foundation behind every insight
+Capabilities
+End-to-end retail capabilities: understand what is happening, plan what is next, and execute at scale.
+Learning Center
+Search
+Search for:
+Retail AI
+Electronic Data Interchange (EDI)
+Data Intelligence
+Retailer Guides
+Sales & Merchandising
+Operations & Supply Chain
+Marketing, Finance, and more
+Back to Learning Center
+What is an EDI Kilo-Character?
+Before the Internet, private Value-Added Networks (VANs) moved EDI data between trading partners. While business before the worldwide web seems a lifetime ago, it is necessary to consider that time to understand the background of kilo-character (KC) charges and why they no longer make sense in 2023.
+So, pre-Internet, VANs stored the data in electronic mailboxes on their servers and used high-speed telephone lines to move the data from one VAN to another. Customers would use regular telephone lines to send and receive data from their mailbox on their chosen VAN.
+Telecommunications companies charged VANs a fee based on the speed that data was transferred through the telephone lines. They spoke in terms of packets of data and bits per second, whereas today, the industry speaks in terms of megabits per second through the Internet — exponentially faster.
+Using the telecommunications companies’ billing practices as a model, the VANs came up with the idea of charging customers a fee for every 1,000 characters of EDI data transmitted. Hence the KC charge was born. If you look at an EDI transaction like an 850 Purchase Order, it’s made up of many characters strung together.
+Here is an example of what one line item on a purchase order (850) looks like — it has 48 characters:
+PO1**32*CA*12.34* *CB*000555555*UA*002840033333~
+Add up the number of characters in each 850 plus every other EDI transaction transmitted during the month, and you get the total number of kilo-characters. For example, 250,000 characters of EDI data equals 250 kilo-characters (250,000 / 1,000 = 250). At $0.20 per KC, it would cost you $50.
+Businesses find this problematic because of the difficulty in predicting monthly invoice charges. One month a VAN bill might be $130. The following month it might be $140, then drop down to $120 the next month. When costs keep shifting, you need to question every invoice. Are we overpaying? Did our VAN make a mistake on our invoice? In the KC invoicing scenario, the simple question — “How much is EDI going to cost us each month?” does not have a simple answer.
+A VAN or EDI service provider would typically respond, “It depends on how many kilo-characters you use”. The onus is on you as the customer to trace the KC fluctuations to your trading partner activity. That process is time-consuming and at odds with the nature of EDI automation.
+The Alternative to Kilo-Characters
+Counting kilo-characters made sense before the Internet. Measuring kilo-characters has become meaningless today and should be removed from the EDI cost equation. There are a few alternatives to KC charges for you to consider.
+If your trading partner supports direct FTP or AS2, you can bypass the VAN entirely and eliminate kilo-characters charges altogether. If you outsource EDI, your service provider might charge you transaction fees instead of KC fees. Transaction fees are easier to understand than KCs, but the cost still fluctuates each month. If your EDI traffic is consistently high, you can negotiate a flat monthly fee from your VAN.
+At Crisp, our Flat-Rate Pricing keeps your costs low, simple and predictable: we do not charge kilo-character fees or transaction fees.
+Let’s Talk about how our Flat-Rate Pricing can help you.
+Contact our team
+(289) 301-2410
+edisales@gocrisp.com
+Get insights from your retail data
+Crisp connects, normalizes, and analyzes disparate retail data sources, providing CPG brands with up-to-date, actionable insights to grow their business.
+See How Crisp Works
+Subscribe to
+our Newsletter
+Halo
+Home
+Halo Platform
+Data Foundation
+Capabilities
+In Your Cloud
+Databricks
+Snowflake
+Google Cloud
+Solutions
+CPGs and Manufacturers
+Customer Desk
+Central Desk
+Category Desk
+Commercial Desk
+Retailers and Distributors
+Buyer Desk
+Category Desk
+Replenishment Desk
+Partner Desk
+Brokers
+Business Desk
+Commissions Desk
+Resources
+Blog
+Learning Center
+Case Studies
+Webinars & Whitepapers
+Company
+About
+Mission
+Careers
+Press
+Crisp | Contact Us
+Legal
+Privacy
+Candidate Privacy
+Partners
+© 2026 Crisp Inc.
