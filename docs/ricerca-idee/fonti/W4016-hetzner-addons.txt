@@ -1,0 +1,283 @@
+URL: https://docs.hetzner.com/robot/dedicated-server/dedicated-server-hardware/price-server-addons/
+Scaricata: 2026-12-14 02:37 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Price Dedicated Server Addons - Hetzner Docs
+Docs
+English
+Choose platform
+Ask AI
+AI
+Docs
+Robot
+Dedicated Server
+Price Dedicated Server Addons
+Last change on 2026-12-01 •
+Created on 2025-11-24
+• ID: RO-6139A
+This overview lists optional hardware upgrades and additional components for dedicated servers at Hetzner. It includes available data storage devices, RAM extensions, and other service, network, and infrastructure addons.
+The prices listed are monthly additional costs. This list is a a rough guide that you can use to plan your individual server configuration or to expland your existing systems.
+The actual availability of individual components can change depending on the specific server model and location.
+❗ The prices do not include VAT.
+Disks
+HDD
+Product Name
+Monthly in €
+Monthly in $
+16 TB SATA Enterprise Hard Drive
+26.00
+31.00
+22 TB SATA Enterprise Hard Drive
+36.00
+43.00
+SSD
+Product Name
+Monthly in €
+Monthly in $
+960 GB SATA SSD Datacenter Edition
+41.00
+49.00
+1.92 TB SATA SSD Datacenter Edition
+58.00
+69.00
+3.84 TB SATA SSD Datacenter Edition
+102.00
+121.00
+512 GB NVMe SSD
+20.00
+23.00
+1 TB NVMe SSD
+38.00
+45.00
+2 TB NVMe SSD
+54.00
+64.00
+960 GB NVMe SSD Datacenter Edition
+59.00
+70.00
+1.92 TB NVMe SSD Datacenter Edition
+100.00
+118.00
+3.84 TB NVMe SSD Datacenter Edition
+153.00
+181.00
+7.68 TB NVMe SSD Datacenter Edition
+254.00
+300.00
+15.36 TB NVMe SSD Datacenter Edition
+438.00
+516.00
+RAM
+Product Name
+Monthly in €
+Monthly in $
+RAM-Upgrade 32 GB to 64 GB DDR4 Non-ECC
+20.00
+24.00
+RAM-Upgrade 64 GB to 128 GB DDR4 Non-ECC
+41.00
+49.00
+RAM-Upgrade 64 GB to 128 GB DDR4 ECC
+72.00
+85.00
+RAM-Upgrade 128 GB to 256 GB DDR4 ECC
+141.00
+167.00
+RAM-Upgrade per 32 GB DDR4 Reg. ECC step
+49.00
+58.00
+RAM-Upgrade per 64 GB DDR4 Reg. ECC step
+64.00
+75.00
+RAM-Upgrade to DDR5 ECC
+177.00
+209.00
+RAM-Upgrade 64 GB to 128 GB DDR5 Non-ECC
+65.00
+77.00
+RAM-Upgrade 64 GB to 128 GB DDR5 ECC
+334.00
+394.00
+RAM-Upgrade 64 GB to 192 GB DDR5 ECC
+317.00
+375.00
+RAM-Upgrade 128 GB to 192 GB DDR5 ECC
+188.00
+222.00
+RAM-Upgrade per 32 GB DDR5 Reg. ECC step
+83.00
+98.00
+RAM-Upgrade per 64 GB DDR5 Reg. ECC step
+119.00
+140.00
+RAM-Upgrade per 96 GB DDR5 Reg. ECC step
+190.00
+225.00
+Other addons
+Services
+Product Name
+Monthly in €
+Monthly in $
+16 GB USB Stick
+1.60
+2.00
+64 GB USB Stick
+2.50
+3.00
+HDMI Emulator
+1.10
+2.00
+Optics
+Product Name
+Monthly in €
+Monthly in $
+1 Gbit Optics SFP
+1.00
+1.50
+10 Gbit Optics SFP+
+3.00
+4.00
+40 Gbit Optics QSFP+
+25.00
+28.00
+100 Gbit Optics
+40.50
+45.00
+NIC
+Product Name
+Monthly in €
+Monthly in $
+1 Gbit NIC
+2.20
+3.00
+Dual 1 Gbit NIC
+5.00
+6.00
+10 Gbit Intel Network Card
+36.10
+41.00
+Dual 10 Gbit NIC
+12.00
+14.00
+Dual 25 Gbit NIC
+12.00
+14.00
+Dual 100 Gbit NIC
+39.00
+44.00
+Connection
+Product Name
+Monthly in €
+Monthly in $
+LAN connection 1 Gbit
+2.00
+3.00
+LAN connection 10 Gbit
+3.50
+4.00
+LAN connection 25 Gbit
+7.50
+9.00
+LAN connection 100 Gbit
+22.00
+24.42
+Switch
+Product Name
+Monthly in €
+Monthly in $
+5-Port 1 Gbit Switch
+2.20
+3.00
+8-Port 1 Gbit Switch
+2.20
+3.00
+24-Port 1 Gbit Switch
+23.00
+26.00
+48-Port 1 Gbit Switch
+134.00
+149.00
+12-Port 10 Gbit Switch
+61.00
+68.00
+48-Port 10 Gbit Switch
+460.00
+511.00
+96-Port 10 Gbit Switch
+708.00
+786.00
+8-Port 25 Gbit Switch
+68.00
+76.00
+16-Port 100 Gbit Switch
+152.00
+169.00
+32-Port 100 Gbit Switch
+861.23
+956.00
+❗ For certain enterprise switches, we have a switch management option. Once you start using this service, you will only has read access to the corresponding switches. If you would like to change the configuration, etc., you can write a support request.
+For more information, send us an email at
+custom@hetzner.com
+or create a ticket.
+Hetzner does not offer a switch management option for the 12-Port 10 Gbit and 24-Port 1 Gbit switches. This means that we only do the basic configurations and do not give you support with any further settings.
+If you make a support request via Robot, we will give you the switch's access data. This allows you to configure the switch yourself. You can configuration the switch via a graphical user interface (GUI).
+If the switch becomes defective, you will receive a new switch with the Hetzner standard configuration. You may need to re-do any individual configurations you had made. Normally, we will replace the switch with the same model. In rare cases, however, this may not be possible. You will then receive a similar switch with an identical port configuration.
+Uplink
+Product Name
+Monthly in €
+Monthly in $
+10 Gbit Uplink
+43.00
+48.00
+Others
+Feature
+€-Price
+$-Price
+Comment
+Operating system installation via KVM Console
+0.00 one-time
+0.00 one-time
+Only when an external data medium is required
+KVM Console (3 hours)
+10.00 one-time
+12.00 one-time
+is charged each time
+Remote Hands (15 minutes)
+21.00 one-time
+24.00 one-time
+is charged each time
+Additional RDP license for Windows Server 2008/2012/2016/2019/2022
+9.10 / month
+11.00 / month
+Server move (regular)
+32.77 one-time
+39.00 one-time
+Only upon request; Server gets new IP(s)
+Server move Dell server
+70.59 one-time
+79.00 one-time
+Only upon request; Server gets new IP(s)
+Server move with chassis rebuild
+99.00 one-time
+110.00 one-time
+Only upon request; Server gets new IP(s)
+Please contact our support team first to check whether or not it is actually necessary to re-build the chassis for your server move.
+Fiber optic cabeling to meet-me-room for colocation racks (single mode)
+499.00 one-time
+554.00 one-time
+Private interconnect (single mode)
+one-time fee depends
+on route + 29.00 / month
+one-time fee depends
+on route + 33.00 / month
+per endpoint-to-endpoint connection
+Rack spot reservation for a dedicated server
+8.32 / month
+10.00 / month
+Limited to half the servers ordered
+Table of Contents
+Legal notice
+Data privacy
+System policies
+Terms and conditions
+© 2026. Hetzner Online GmbH. All Rights Reserved.

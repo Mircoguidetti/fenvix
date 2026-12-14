@@ -1,0 +1,300 @@
+URL: https://capitalandcompute.net/memory-prices/server/
+Scaricata: 2026-12-14 02:37 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Server RAM Prices 2026: RDIMM Cost Per GB
+Skip to content
+Capital
+&
+Compute
+Home
+Latest analysis
+Our Claude Code harness
+How our harness works
+Our dashboard mods
+Agent harness checklist
+Topics
+01
+AI costs
+160
+02
+Coding agents
+95
+03
+Models & benchmarks
+96
+04
+Local AI & hardware
+41
+05
+Compute infrastructure
+46
+06
+AI markets
+81
+Resources
+Tools & trackers
+AI model tracker
+Free AI models
+RAM & DRAM prices
+Model releases by month
+AI by country
+About
+Capital
+&
+Compute
+A field guide to AI economics
+Home
+Latest analysis
+Our Claude Code harness
+How our harness works
+Our dashboard mods
+Agent harness checklist
+Topic worlds
+01
+AI costs
+160
+02
+Coding agents
+95
+03
+Models & benchmarks
+96
+04
+Local AI & hardware
+41
+05
+Compute infrastructure
+46
+06
+AI markets
+81
+Resources
+Tools & trackers
+AI model tracker
+Free AI models
+RAM & DRAM prices
+Model releases by month
+AI by country
+About the project
+244 published analyses
+RSS ↗
+Home
+/
+Memory Prices
+/
+Server RAM prices
+Server RAM prices: what a DDR5 RDIMM costs in 2026
+Tracker
+· Updated December 11, 2026
+Server memory is where the shortage started and where the money is. It is also the channel with two prices: the street price of a new registered ECC module, and the contract price a cloud provider pays, which is capped for some buyers and not for others. This page tracks both, and the gap between them explains why enterprise budgets broke before consumer ones did.
+How much does server RAM cost per GB in 2026?
+A new DDR5 ECC RDIMM costs about $31.61 to $40.63 per gigabyte at retail as of December 11, 2026, against a tracked median of $40.89. That is roughly 2.1x the $19.23 per GB a consumer DDR5 kit averages. In module terms, a 64GB RDIMM runs about $2,537 and a 128GB module about $4,990. On the contract side TrendForce expects conventional DRAM contract prices, which cover server DRAM, to rise 10 to 15% quarter-over-quarter in 4Q26, but several US cloud providers hold multi-year agreements that bar suppliers from raising their prices, so that increase lands disproportionately on buyers without one.
+$40.89
+DDR5 RDIMM per GB
+Median across tracked in-stock modules
+2.1x
+Premium over a consumer kit
+Consumer DDR5 averages $19.23 per GB
+$2,537
+64GB RDIMM, one module
+$39.64 per GB
++10 to 15%
+Conventional DRAM contract, 4Q26
+Quarter over quarter, TrendForce forecast; covers server DRAM
+The channel gap: same gigabyte, two prices
+At the capacities both channels sell, a gigabyte of registered ECC memory costs more than twice what the same gigabyte costs in a consumer kit. Part of that is real extra silicon, since a registered module carries a buffer and ECC dies. The rest is who is bidding: the consumer channel is picking through what a shortage leaves behind, while the server channel is the reason the shortage exists.
+Price per gigabyte, consumer DDR5 kit versus DDR5 ECC RDIMM, by capacity
+Item
+Consumer kit
+Server RDIMM
+16GB
+$18.56
+$40.63
+32GB
+$18.75
+$31.61
+64GB
+$21.25
+$39.64
+Price per gigabyte at matched capacities, consumer DDR5 kit against new DDR5 ECC RDIMM, December 11, 2026. Every capacity roughly doubles crossing into the server channel.
+Source:
+RAM Prices USA and DatacenterDisk
+Why buyers are downshifting module density
+Per gigabyte, this channel has no clean density curve: the six tracked capacities run from $31.61 (32GB) to $40.63 (16GB), and the order reshuffles between reads as single listings come and go. TrendForce has observed a density downshift independently. In its words: CSPs and OEMs have gradually adjusted their RDIMM configurations, with some systems shifting from 96GB and 128GB modules to 32GB and 64GB modules. By 4Q26 suppliers had followed: TrendForce reports they have increased the share of lower-capacity RDIMMs in their product mix to match that demand. At tracked street prices the downshift does not pay this time: two 64GB modules cost about $5,075 against $4,990 for one 128GB module, $85 more, and use an extra DIMM slot. The buyers TrendForce describes pay contract prices, which are not public, so the retail listings cannot confirm the saving they are chasing.
+Price per gigabyte against module capacity, DDR5 ECC RDIMM
+Item
+Module capacity (GB)
+US dollars per GB
+16GB
+16GB
+$41
+32GB
+32GB
+$32
+64GB
+64GB
+$40
+96GB
+96GB
+$39
+128GB
+128GB
+$39
+256GB
+256GB
+$39
+Price per gigabyte against module capacity for new DDR5 ECC RDIMMs, December 11, 2026. No consistent density premium across capacities. Several points rest on one or two tracked listings.
+Source:
+DatacenterDisk, DDR5 ECC RDIMM Server Memory Prices, live cost per GB by module capacity (Amazon US listings via the Amazon Creators API, refreshed every few hours)
+Module prices by capacity
+Two different things sit in this block and they must not be blended. The module rows are new, in-stock registered ECC DDR5 RDIMM listings, read off a single-retailer live tracker (Amazon US), so they are retail street prices for server parts and not the contract prices a hyperscaler pays. The quarterly percentages are TrendForce contract-market forecasts, which are published as quarter-over-quarter changes rather than as free absolute levels. Used server memory is a separate and much cheaper channel that this block deliberately excludes.
+Module
+Price
+Per GB
+16GB DDR5 ECC RDIMM
+$650
+$40.63
+32GB DDR5 ECC RDIMM
+$1,012
+$31.61
+64GB DDR5 ECC RDIMM
+$2,537
+$39.64
+96GB DDR5 ECC RDIMM
+$3,700
+$38.54
+128GB DDR5 ECC RDIMM
+$4,990
+$38.98
+256GB DDR5 ECC RDIMM
+$10,000
+$39.06
+The contract market, and who is shielded from it
+Everything above is a street price for a new module. The prices that actually move the AI build-out are negotiated contracts, and TrendForce publishes those as quarter-over-quarter changes rather than levels. For 4Q26 itpublished no separate server figure and expects conventional DRAM, which covers server DRAM and which it still calls undersupplied on the server side, up 10 to 15%, and
+NAND flash
+up 8 to 13%. The distribution of that increase is the part worth reading twice. Several U.S.-based CSPs have entered into multi-year long-term agreements which, in TrendForce's words, restrict suppliers from raising prices for these clients. From 3Q26 the primary source of server DRAM price increases shifted toward customers without an LTA, and toward incremental supply sold outside an LTA to existing LTA customers. For 4Q26 TrendForce still expects increases for some suppliers to lag the market average because of pricing mechanisms set in those agreements. By TrendForce's December 1 2026 count, nearly half of DRAM procurement volumes are now subject to price ceilings set in those agreements.
+Consumer price tolerance is the brake. TrendForce reported in July that consumer customers had reached their limit, which moderated the 3Q26 increase to 13-18%, and for 4Q26 it expects consumer DRAM to keep rising at a slower pace while notebook inventories reflecting higher component costs weigh on end-market sales. AI server demand is what keeps the conventional DRAM forecast at 10-15%. That is a demand-side ceiling, not a supply-side fix: the moderation comes from consumer buyers refusing to pay, while cloud providers keep buying ahead of an expected 2027 squeeze. For the signals that would show a genuine turn, see
+whether the 2026 memory cycle is peaking
+.
+Get each breakdown before it makes the rounds
+You get one email when a new source-backed analysis goes live: what AI agents actually cost, which models are worth running, and what the benchmarks really mean. No hype.
+Email address
+Send me the analysis
+No spam. Unsubscribe anytime.
+Server RAM prices: frequently asked questions
+How much does server RAM cost per GB in 2026?
+About $31.61 to $40.63 per gigabyte for a new in-stock DDR5 ECC RDIMM, with a tracked median of $40.89 as of December 11, 2026. These are single-retailer street prices for new modules, not the contract prices hyperscalers negotiate, and not the much cheaper used-server-pull market. A consumer DDR5 kit averages $19.23 per GB over the same week, so registered ECC memory carries roughly a 2.1x premium per gigabyte.
+Why is server memory more expensive per GB than desktop memory?
+Three reasons compound. Registered ECC modules carry extra silicon (a register or buffer plus the ECC dies), so there is more part per gigabyte. They ship in far higher capacities per module, and capacity is exactly what repriced in this shortage. And they sit in the demand path of the AI build-out, which is the buyer with the least price sensitivity in the market. The consumer channel gets the leftovers of a shortage; the server channel is the shortage.
+Are cloud providers paying these price increases?
+Not all of them, and that is the most underreported mechanic in this market. Several U.S.-based CSPs have entered into multi-year long-term agreements which, in TrendForce's words, restrict suppliers from raising prices for these clients. From 3Q26 the primary source of server DRAM price increases shifted toward customers without an LTA, and toward incremental supply sold outside an LTA to existing LTA customers. For 4Q26 TrendForce still expects increases for some suppliers to lag the market average because of pricing mechanisms set in those agreements. By TrendForce's December 1 2026 count, nearly half of DRAM procurement volumes are now subject to price ceilings set in those agreements. In practice a large US cloud provider with an agreement signed before the squeeze holds its price while a smaller buyer, an enterprise refresh or a regional host pays the full 10 to 15% quarterly increase. Reported "server memory prices" are therefore an average of two very different experiences.
+Why are buyers switching to smaller RDIMM modules?
+TrendForce reports the shift from the buyer side: CSPs and OEMs have gradually adjusted their RDIMM configurations, with some systems shifting from 96GB and 128GB modules to 32GB and 64GB modules. By 4Q26 suppliers had followed: TrendForce reports they have increased the share of lower-capacity RDIMMs in their product mix to match that demand. The retail listings tracked here do not show the saving this time: two 64GB modules cost about $5,075 against $4,990 for one 128GB module, so the motive sits in contract prices and supply, which are not public. Several capacities rest on one or two tracked listings, so treat them as thin-liquidity readings rather than a settled market price.
+When will server RAM prices stop rising?
+TrendForce now has a date, though only in scenarios: in its November 27 2026 base case, conventional DRAM contract increases narrow through 2027 and prices fall across all categories from 1Q28, and in its bear case, where server shipment growth slows in 2027, declines start in 4Q27. Near term the increases keep shrinking: TrendForce expects the 4Q26 increase to moderate to 10 to 15% for conventional DRAM, and only 3 to 8% in 1Q27, partly because consumer price tolerance is the brake. TrendForce reported in July that consumer customers had reached their limit, which moderated the 3Q26 increase to 13-18%, and for 4Q26 it expects consumer DRAM to keep rising at a slower pace while notebook inventories reflecting higher component costs weigh on end-market sales. AI server demand is what keeps the conventional DRAM forecast at 10-15%. Note the asymmetry in that sentence: the moderation comes from consumer buyers refusing, not from supply arriving. AI server demand is still the bid: Chinese cloud providers began trimming server DRAM orders in 4Q26, and North American cloud providers largely absorbed the freed supply.
+Where this fits
+This page is a spoke off the
+RAM price index and DRAM price tracker
+, which carries the buy-or-wait verdict table, the spot-versus-inflation divergence chart, and the full method note. The sibling trackers are
+ddr5 prices
+,
+ddr4 prices
+,
+hbm prices
+and
+ram price chart
+.
+For the analysis behind the numbers:
+why RAM is so expensive in 2026
+argues the squeeze is a deliberate business choice,
+the 2026 RAM price forecast
+maps what each forecaster expects,
+how to save money on RAM in 2026
+is the tactical version, and
+what CXMT is
+covers the one supply-side force large enough to eventually push prices down.
+Sources
+16GB DDR5 ECC RDIMM:
+DatacenterDisk lowest in-stock 16GB DDR5 ECC RDIMM listing, read December 11 2026, unchanged from December 2 2026. Thin liquidity: two offers tracked on this listing
+32GB DDR5 ECC RDIMM:
+DatacenterDisk lowest in-stock 32GB DDR5 ECC RDIMM listing, read December 11 2026, unchanged since November 16 2026. Thin liquidity: two offers tracked on this listing
+64GB DDR5 ECC RDIMM:
+DatacenterDisk lowest in-stock 64GB DDR5 ECC RDIMM listing, read December 11 2026, unchanged from December 2 2026
+96GB DDR5 ECC RDIMM:
+DatacenterDisk lowest in-stock 96GB DDR5 ECC RDIMM listing (NEMIX, a Micron-part-number module), read December 11 2026, unchanged from December 2 2026
+128GB DDR5 ECC RDIMM:
+DatacenterDisk lowest in-stock 128GB DDR5 ECC RDIMM listing, read December 11 2026, unchanged since November 16 2026. Single in-stock listing at this capacity (the SK hynix module is out of stock)
+256GB DDR5 ECC RDIMM:
+DatacenterDisk lowest in-stock 256GB DDR5 ECC RDIMM listing, read December 11 2026, up from US$8,999.99 on December 2 2026. Single in-stock listing at this capacity
+DatacenterDisk (2026-12-11).
+DDR5 ECC RDIMM Server Memory Prices, live cost per GB by module capacity (Amazon US listings via the Amazon Creators API, refreshed every few hours)
+. Single-retailer live tracker for new in-stock modules, not a contract price. Verified 2026-12-11.
+https://datacenterdisk.com/server-ram/ddr5
+TrendForce (2026-09-30).
+AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists
+. Contract-market forecast, quoted as QoQ change. Verified 2026-12-02.
+https://www.trendforce.com/presscenter/news/20260930-13258.html
+TrendForce (2026-07-03).
+AI Server Demand Continues to Support Memory Prices in 3Q26, but Gains Moderate as Consumer Demand Weakens and High Base Effects Take Hold
+. Contract-market forecast, quoted as QoQ change. Verified 2026-08-14.
+https://www.trendforce.com/presscenter/news/20260703-13134.html
+RAM Prices USA (2026-11-20).
+Compare DDR4 and DDR5 prices daily (4,486+ modules, refreshed daily via the Amazon Creators API)
+. Aggregated retail, used only for the comparison. Verified 2026-12-02.
+https://rampricesusa.com/
+← Back to the memory price tracker
+Get the analysis by email
+One email per new post on AI infrastructure economics. Source-backed, no hype, unsubscribe anytime.
+Email address
+Send it to me
+Tools
+Can I Run This LLM?
+Cost-Per-Task Calculator
+Cost Per Task Ranking
+Model Comparison
+Subscription vs API
+Value Leaderboard
+Non-China AI Models
+AI Benchmarks
+Benchmark Trust Ranking
+Free AI Models
+Model Release Tracker
+Releases by Month
+Inference Providers
+Coding Plan Pricing
+AI Coding Agents
+Claude Skills & Agent Directory
+Best Open Agent Harnesses
+Memory Price Tracker
+Should You Buy RAM Now?
+DDR5 Price Tracker
+DDR4 Price Tracker
+HBM Price Tracker
+Server RAM Price Tracker
+RAM Price Chart
+GPU Price Tracker
+Nvidia GPU Price Tracker
+AMD GPU Price Tracker
+Why VRAM Costs So Much
+SSD Price Tracker
+Hosting Price Hike Tracker
+PC Build Cost Calculator
+AI Usage by Country
+AI Pricing Keyword Trends
+All tools
+Site
+Blog
+About
+Contact
+Start Here
+List a Tool
+Advertise
+Editorial Standards
+Disclaimer
+Privacy
+Terms
+© 2026 Capital & Compute. All rights reserved.
+RSS
+Sitemap
+WebMCP tools
