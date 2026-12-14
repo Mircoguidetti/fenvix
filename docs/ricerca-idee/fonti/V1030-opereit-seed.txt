@@ -1,0 +1,150 @@
+URL: https://dealroom.co/news/131056-opereit-raises-2-5m-seed-to-fix-logistics-1b-claims-blind-spot/
+Scaricata: 2026-12-14 02:05 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Opereit raises $2.5M seed to fix logistics' €1B claims blind spot | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Opereit raises $2.5M seed to fix logistics' €1B claims blind…
+Fundraise
+Jun 3, 2026, 08:40 UTC
+Opereit raises $2.5M seed to fix logistics' €1B claims blind spot
+What's the deal?
+Opereit, a startup using AI to recover money lost to carrier overbilling and botched claims in logistics, has raised a $2.5M seed round led by
+Seedcamp
+and
+Yellow
+, the fund of
+Glovo
+co-founders Oscar Pierre and Sacha Michaud.
+The company estimates that more than €1B disappears from the global logistics industry each year — not through fraud, but through avoidable errors: invoice overcharges, lost or damaged shipments, and claims processes so manual that most companies simply write off the losses.
+Why now?
+Filing a carrier claim has historically required navigating emails, portals, and phone calls — messy enough to resist traditional automation. Generative AI changed the equation. Opereit's AI agents now detect billing errors, flag lost shipments, and file claims through to resolution with no human in the loop.
+Founder Pablo Cousin saw the problem firsthand as part of the founding team at YC-backed
+REVER
+. "Every month we saw the same black hole," he said. "Carriers overcharging, claims that were impossible to track, and money lost in processes that lacked visibility. The problem isn't operational, it's structural."
+Early traction is strong. In its first audit with fashion brand Nude Project, Opereit identified over $200,000 in recoverable claims.
+What could go wrong?
+Opereit's value proposition depends on sustained accuracy from its AI agents across a fragmented landscape of carriers, billing systems, and claims portals. Scaling that across Europe — the company's next target — means adapting to different carriers, languages, and regulatory frameworks. If error rates creep up, so does the risk of eroding client trust.
+The market is also likely to attract competition. Carrier billing disputes represent a clear, quantifiable pain point — exactly the kind of problem that draws well-funded rivals once the category is proven.
+The signal:
+The involvement of Yellow — backed by Glovo co-founders Oscar Pierre and Sacha Michaud — is notable, given their direct operational experience with the carrier billing pain points Opereit targets. Seedcamp's co-lead adds further weight; the firm has a long track record of backing vertical AI plays at the earliest stages. With logistics still riddled with manual back-office workflows, Opereit is betting that agentic AI can unlock value hiding in plain sight across one of Europe's most fragmented industries.
+Read more:
+Seedcamp
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+In this story
+OPERIT
+Seedcamp
+Power Law #94
+→
+Yellow
+Company
+→
+Glovo
+$992M raised
+·
+Signal 92
+→
+Rever
+$29M raised
+·
+Signal 18
+→
+Go deeper
+Logistics Value Chain Market Map 2026
+XAnge and La Poste Ventures mapped the startups and scaleups reshaping the logistics value chain (July 2026):…
+The European industrial tech logistics landscape
+Logistics is a €6 trillion global turnover sector. In Europe alone, logistics turns over €1.1 trillion per ye…
+Deal multiples
+→
+EV/revenue on comparable rounds, by sector, region and year.
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+20h ago
+Chart of the day: UK startups raised $33.2B in 2026, more than France and Germany combined
+2d ago
+Avere lands $820M to back once-weekly oral psoriasis drug
+6d ago
+Analysis: Defence took 7.6% of European venture funding in 2026, up from 2.8% in 2025
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

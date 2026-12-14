@@ -83,7 +83,7 @@ def pool_bdg2():
         print(f"BDG2 {s}: {len(ids)} edifici ({meta.loc[ids].timezone.iloc[0]})")
     # file pulito per il controllo indipendente in awk
     out = e[colonne].interpolate(limit_direction="both")
-    out.insert(0, "mese", out.index.month)
+    out = pd.concat([pd.Series(out.index.month, index=out.index, name="mese"), out], axis=1)
     out.to_csv(os.path.join(DATI, "bdg2_2017_pulito.csv"), index=False, float_format="%.6g")
     return pools
 
@@ -171,8 +171,10 @@ def main():
             "r_mese_media", "r_mese_mediana", "r_mese_p10", "r_mese_p90",
             "r_anno_sotto70", "r_anno_sotto826"]
     with open(os.path.join(QUI, "risultati.md"), "w") as f:
-        f.write(res[cols].to_markdown(index=False, floatfmt=".3f"))
-        f.write("\n")
+        f.write("| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n")
+        for _, r in res[cols].iterrows():
+            f.write("| " + " | ".join(f"{v:.3f}" if isinstance(v, float) else str(v)
+                                      for v in r.values) + " |\n")
     pd.set_option("display.width", 250)
     print(res[cols].round(3).to_string(index=False))
 

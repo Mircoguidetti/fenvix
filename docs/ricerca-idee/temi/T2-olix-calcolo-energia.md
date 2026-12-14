@@ -1,16 +1,20 @@
 # T2 - Giro OLIX: calcolo ed energia (14/12/2026)
 
 Ricercatore: prefisso T2. Istruzioni seguite: `istruzioni-giro-olix.md` e `istruzioni-ricercatori.md`.
-Stato: **non ancora passato da gstack né dal revisore esterno**. Niente commit, nessun contatto, nessuna spesa.
+Stato: **passato dal revisore esterno** (`revisione-T-giro1.md`) e corretto il 14/12/2026; risposta punto per punto
+in `risposta-revisione-T-giro1.md`. Le parti cambiate sono segnate "(dopo revisione)". Non ancora passato da gstack.
+Niente commit, nessun contatto, nessuna spesa.
 
 ## Pagine
 
-- **Lette per intero (27):** T2001, T2002, T2003, T2004, T2005 (pagina arXiv con il riassunto), T2006, T2010, T2012,
-  T2013, T2014 (PDF intero), T2016, T2018, T2019, T2020, T2021, T2022, T2023, T2025, T2026, T2027 (pagina arXiv con il
-  riassunto), T2029, T2030, T2031, T2032, T2033, T2035, T2036.
-  Nota onesta sul metodo: per le pagine HTML con menu lunghi (T2002, T2003, T2010, T2012, T2013, T2016, T2018, T2023,
-  T2025, T2032, T2033, T2035) ho letto il testo togliendo le righe brevi (menu, sotto 25-60 caratteri), come P2, K3 e
-  R3; per T2004, T2020, T2021, T2022, T2029, T2030 ho letto tutte le righe; i PDF interi.
+- (dopo revisione, contate a parte come chiede il revisore)
+  - **Lette per intero, tutte le righe (15):** T2001, T2004, T2005 (pagina arXiv con il riassunto), T2006, T2014 (PDF
+    intero), T2019, T2020, T2021, T2022, T2026, T2027 (pagina arXiv con il riassunto), T2029, T2030, T2031, T2036.
+    Più, dopo la revisione: T4005 (listino runner GitHub), T4007 (InferenceX B200 contro H100).
+  - **Lette con filtro sulle righe corte, poi rilette per intero dopo la revisione** (righe corte riunite alle frasi,
+    perché reggono un verdetto) **(4):** T2010, T2012, T2013, T2033.
+  - **Lette solo con filtro sulle righe corte (8):** T2002, T2003, T2016, T2018, T2023, T2025, T2032, T2035. I fatti
+    presi da queste sono stati ricontrollati dal revisore nel contesto (controlli 50-85 della revisione, tutti "OK").
 - **Letta in parte (1):** T2008 (SemiAnalysis su AMD, circa 12.000 parole: lette introduzione, raccomandazioni e la
   parte software, righe 1-70 e 255-345; saltata la parte sull'hardware del rack Helios).
 - **Scaricata e non letta (1):** T2009 (SemiAnalysis 2025 su AMD): non usata.
@@ -19,8 +23,10 @@ Stato: **non ancora passato da gstack né dal revisore esterno**. Niente commit,
   MSBuildCache, 403), T2037 (Duke, protezione anti-robot).
 - **Totale scaricate:** 37. **Ricerche WebSearch:** 16.
 - **Calcoli:** `calcoli/T2_calcoli.py` (uscita `T2_calcoli.py.out`) e `calcoli/T2_calcoli.awk` (uscita
-  `T2_calcoli.awk.out`): stessi numeri nei due modi (il conto per token differisce dell'1% per l'arrotondamento dei
-  $/Mtok pubblicati).
+  `T2_calcoli.awk.out`). (dopo revisione) Nostra quota portata al **25%** come in T1 e T3. Cosa è davvero
+  indipendente: idea A "parco già pagato" (Python formula, awk simulazione mese per mese), idea B (Occam in Python,
+  Accenture in awk). Non indipendenti, dichiarato: idea A "spesa × quota" (solo controllo aritmetico) e idea C (stessa
+  formula, cambia solo l'ingresso). Il "conto per token" di idea A **non è una conferma**: usa lo stesso 39% di Spheron.
 
 ## Prima di cercare: cosa c'era già (non riproposto)
 
@@ -30,13 +36,16 @@ GPU), C (energia: scheda 1 Emerald, 2 power capping), H1-B (test e CI), memo del
 smentita). Ogni idea qui sotto dice cosa ha di diverso da queste.
 
 **Fatto di cornice (avvocato del diavolo, vale per tutto il tema):** nel 2026 la risorsa scarsa è la potenza, e per
-token l'hardware **nuovo** vince di molto. Su Qwen 3.5 397B a 118 token/s per utente: B200 0,049 $ per milione di
-token, RTX PRO 6000 0,35 $, "B200 86% cheaper" [fonte: T2020]; costo orario di possesso B200 1,73 $, H100 1,17 $, RTX
-PRO 6000 0,68 $ [fonte: T2020, T2021]. a16z: "We are running out of watts" [fonte: T2003]. Quindi "usare hardware
+token l'hardware **nuovo** vince di molto. (dopo revisione: prima citavo B200 contro RTX PRO 6000, che è HBM contro
+GDDR della stessa generazione, non nuovo contro vecchio) **Nuovo contro vecchio, stessa traccia agentica fp8, stessa
+pagina:** su Qwen 3.5 397B la B200 costa 0,013 $ per milione di token contro 0,054 dell'H100 a 71 token/s per utente,
+0,014 contro 0,091 a 123, 0,022 contro 0,13 a 176: l'H100 costa **4,2-6,5 volte** di più per token [fonte: T4007].
+**HBM contro GDDR, stessa generazione:** B200 0,049 $ contro RTX PRO 6000 0,35 $, "B200 86% cheaper", traccia 8k/1k
+[fonte: T2020]. Costo orario di possesso B200 1,73 $, H100 1,17 $, RTX PRO 6000 0,68 $ [fonte: T2020, T2021]. a16z: "We are running out of watts" [fonte: T2003]. Quindi "usare hardware
 vecchio o diverso al posto delle GPU scarse" non regge come idea generale: regge solo dove l'hardware è **già pagato e
-già alimentato**, o dove l'hardware nuovo **non entra** (sale ad aria, siti piccoli). Attenzione: la pagina InferenceX
-che ho letto porta la scritta "Unofficial Deployment ... not affiliated with or endorsed by SemiAnalysis" [fonte:
-T2020]: i numeri vanno ricontrollati sul sito ufficiale.
+già alimentato**, o dove l'hardware nuovo **non entra** (sale ad aria, siti piccoli). Attenzione: le pagine InferenceX
+che ho letto portano la scritta "Unofficial Deployment ... not affiliated with or endorsed by SemiAnalysis" [fonte:
+T2020, T4007]: i numeri vanno ricontrollati sul sito ufficiale.
 
 **Altro fatto di cornice:** le GPU vecchie non sono ferme. Gli affitti salgono anche per l'A100 (+9%, il minimo del
 gruppo; H200 +143% da gennaio, dati Ornn citati) [fonte: T2031]; CoreWeave ha "contracted A100 GPUs all the way out
@@ -70,7 +79,8 @@ di OLIX (OLIX evita l'HBM; qui si evita di usare HBM dove non serve).
    grande cloud e un laboratorio tra i primi tre, "billions of dollars' worth of customer orders" (numero del
    venditore) [fonte: T2001]; ricavi "eight figures" a marzo 2026 [fonte: T2002].
 5. **Nuova economia: in parte.** Allunga la vita economica del parco già pagato. Ma per chi deve crescere il nuovo
-   vince: B200 86% più economico per token di RTX PRO 6000 [fonte: T2020]; Nvidia dichiara per Rubin un costo per token
+   vince: l'H100 costa 4,2-6,5 volte la B200 per token sulla stessa traccia [fonte: T4007] (e la B200 è l'86% più
+economica della RTX PRO 6000 GDDR [fonte: T2020]); Nvidia dichiara per Rubin un costo per token
    10 volte più basso di Blackwell (numero del venditore) [fonte: T2030].
 
 ### Regola severa: la configurazione esistente basta?
@@ -83,8 +93,10 @@ di OLIX (OLIX evita l'HBM; qui si evita di usare HBM dove non serve).
   misti "P/D Disaggregation: Not supported", "Wide Expert Parallelism: Not supported"; la separazione P/D stessa è
   solo "Technology Preview"; per AMD MI300X solo instradamento e scarico della cache su CPU [fonte: T2029].
 - **Tra fornitori diversi (Nvidia + AMD + GDDR): no.** "MemHA serving is inherently cross-vendor ... This breaks two
-  assumptions ... a KV format both ends consume natively, and a shared software stack" [fonte: T2005]; un'altra ricerca
-  dice che le affermazioni cross-vendor sono "design guidance", non prodotto [fonte: T2027]. Ma qui c'è Gimlet.
+  assumptions ... a KV format both ends consume natively, and a shared software stack" [fonte: T2005]. (dopo revisione:
+  prima avevo letto T2027 al contrario) Un'altra ricerca apre con "Heterogeneous prefill-decode (PD) inference is now
+  in production" e chiama "design guidance" solo le **proprie** conclusioni [fonte: T2027]: il P/D eterogeneo è già in
+  produzione presso qualcuno. E qui c'è Gimlet.
 
 ### (1) Chi lo vende già
 
@@ -94,8 +106,8 @@ di OLIX (OLIX evita l'HBM; qui si evita di usare HBM dove non serve).
   e un server suo [fonte: T2001].
 - **Modular**: 250 M$ a 1,6 mld $ (9/2025), 380 M$ in tutto; gira su Nvidia, AMD, Apple; dichiara +20-50% su vLLM e
   SGLang (numero del venditore) [fonte: T2032].
-- **Nvidia Dynamo, vLLM, llm-d**: gratuiti; llm-d è sostenuto da Red Hat, Google, IBM, CoreWeave, Nvidia (dalla
-  ricerca, pagina CNCF non letta) [fonte: T2029 per il supporto].
+- **Nvidia Dynamo, vLLM, llm-d**: gratuiti; Red Hat supporta llm-d nel suo prodotto [fonte: T2029]; l'elenco degli
+  altri sostenitori (Google, IBM, CoreWeave, Nvidia) è [solo ricerca, pagina CNCF non letta] e non regge nessun verdetto.
 - **AMD stessa** chiude il buco software con agenti: ROCm.ai, GEAK, Hyperloom; "testing and writing software is not
   the moat it was last year" [fonte: T2008, letta in parte]; ATOMesh fa già instradamento P/D su AMD [fonte: T2008].
 
@@ -104,22 +116,34 @@ di OLIX (OLIX evita l'HBM; qui si evita di usare HBM dove non serve).
 Sì, chi ha ingegneri: Spheron pubblica la ricetta completa da copiare [fonte: T2004]; SemiAnalysis con 2,5 ingegneri e
 agenti ha portato correzioni a vLLM e SGLang per AMD in pochi giorni [fonte: T2008]. Le aziende su prodotti supportati
 (OpenShift) oggi non possono, perché il fornitore non lo supporta [fonte: T2029].
+**Obiezione (dopo revisione), che indebolisce proprio il segmento rimasto:** chi compra OpenShift AI paga per avere un
+supporto. Un componente di un fondatore solo che fa ciò che Red Hat dichiara "Not supported" [fonte: T2029] toglie a
+quel cliente il motivo per cui ha comprato [deduzione]. Prova contraria cercata: nessuna fonte su clienti OpenShift che
+installano componenti non supportati per il P/D. Quindi il "segmento scoperto" è scoperto anche per noi.
 
 ### (3) Chi paga e quanto
 
 Paga chi compra GPU-ore o GPU (responsabile della piattaforma AI); risparmio = costo per token più basso a parità di
-lavoro. Calcolo `T2_calcoli.py` / `.awk` (cosa si conta: spesa annua del parco H100 × quota di risparmio × 20% a noi;
-utilizzo 80% IPOTESI):
+lavoro. Calcolo `T2_calcoli.py` / `.awk` (cosa si conta: spesa annua del parco H100 × quota di risparmio × 25% a noi;
+utilizzo 80% IPOTESI). **Attenzione (dopo revisione):** il 25% e il 39% vengono da una tabella che Spheron stessa
+chiama "representative. Actual results vary" [fonte: T2004 riga 300], e il carico dichiarato (1.000 richieste/ora ×
+512 token in uscita, circa 142 token/s) non spiega i 3.200-4.800 token/s riportati [fonte: T2004 riga 273]: sono
+**numeri illustrativi di un venditore di GPU, non misure**.
 
-| Parco | Prezzo per GPU-ora | Risparmio 10% (ipotesi) | 25% (Spheron FAQ) | 39% (Spheron) | Nostro 20% |
+| Parco | Prezzo per GPU-ora | Risparmio 10% (ipotesi) | 25% (Spheron FAQ, illustrativo) | 39% (Spheron, illustrativo) | Nostro 25% |
 |---|---|---|---|---|---|
-| 32 H100 | 1,17 $ (TCO [T2021]) - 4,29 $ (neocloud [T2030]) | 26-96 k$ | 66-241 k$ | 102-375 k$ | 5-75 k$ |
-| 128 H100 | idem | 105-385 k$ | 262-962 k$ | 409-1.501 k$ | 21-300 k$ |
-| 512 H100 | idem | 420-1.539 k$ | 1.050-3.848 k$ | 1.637-6.003 k$ | 84-1.201 k$ |
+| 32 H100 | 1,17 $ (TCO [T2021]) - 4,29 $ (neocloud [T2030]) | 26-96 k$ | 66-241 k$ | 102-375 k$ | 7-94 k$ |
+| 128 H100 | idem | 105-385 k$ | 262-962 k$ | 409-1.501 k$ | 26-375 k$ |
+| 512 H100 | idem | 420-1.539 k$ | 1.050-3.848 k$ | 1.637-6.003 k$ | 105-1.501 k$ |
 
-Secondo modo (dai token, $/Mtok di Spheron 0,89 → 0,54 [fonte: T2004]): 128 GPU → 904-915 k$ l'anno, coerente con la
-riga 128 GPU, 2,57-2,86 $/h, 39% (1.001 k$). Il 25-39% è **numero di un venditore di GPU**; la ricerca HMA-Serve dà di
-più (4,8×) ma su modelli 4-32B [fonte: T2005].
+Questa tabella conta "spesa × %": vale per chi **compra o affitta ore** in più. **Sul parco già pagato** (dopo
+revisione) il risparmio vero è solo l'acquisto o l'affitto di H100 **in più** che il mix evita, e solo se la domanda
+cresce. Formula (Python, 128 H100, guadagno di capacità k = 10-64%, crescita della domanda g, ipotesi): con g = 0 il
+valore è **0**; con g = 20% 105-210 k$ l'anno a TCO (a noi 26-52 k$), 257-513 k$ in affitto; con g = 50% fino a
+525 k$ a TCO. Simulazione mese per mese per 3 anni (awk, metodo diverso): g = 0 → 0; g = 20% → 97-356 k$ l'anno a TCO
+(a noi 24-89 k$); g = 50% → 103-534 k$. Stesso ordine di grandezza; **zero se la domanda non cresce**.
+Il "conto con i token" ($/Mtok di Spheron 0,89 → 0,54 [fonte: T2004]) dà 915 k$ a 128 GPU, ma usa lo stesso 39%:
+non è una conferma. La ricerca HMA-Serve dà di più (4,8×) ma su modelli 4-32B [fonte: T2005].
 
 ### (4) Difendibile contro "lo rifaccio con Claude e open source"?
 
@@ -135,9 +159,11 @@ versione successiva [deduzione].
 2. Con spesa (serve il sì): 1 H100 + 2 L40S per qualche ora (circa 5 $/h on-demand ai prezzi Spheron: 2,86 + 2 × 1,06 [T2004]): costo per token
    omogeneo contro misto sul nostro modello e traffico. Se sotto il 15% di risparmio, cade.
 
-**Esito: candidato debole.** Mercato vero e grande, ma (a) dove è configurazione non è OLIX; (b) dove non è
-configurazione c'è Gimlet con 392 M$; (c) il nuovo hardware vince per token, quindi il valore è solo sul parco già
-pagato. Non lo chiudo: la fascia "aziende su prodotti supportati" è scoperta oggi [T2029].
+**Esito: candidato debole (più debole dopo revisione).** Mercato vero e grande, ma (a) dove è configurazione non è
+OLIX; (b) dove non è configurazione c'è Gimlet con 392 M$; (c) il nuovo hardware vince per token di 4-6 volte
+[T4007], quindi il valore è solo sul parco già pagato, e lì è zero se la domanda non cresce; (d) i numeri di
+risparmio sono illustrativi (Spheron); (e) il segmento "aziende su prodotti supportati" [T2029] compra proprio il
+supporto che un fondatore solo non dà. Non lo chiudo: nessuna prova che il segmento non esista.
 
 ---
 
@@ -156,17 +182,22 @@ chiedono il controllo fisico) e R3-B (kW interrompibili dentro un colocation). *
 
 1. **Collo di bottiglia: sì, il più forte del tema.** "Unlike chips or servers, electricity cannot be expedited by
    spending more" [fonte: T2035]; quasi metà dei data center USA previsti nel 2026 in ritardo o cancellati [fonte:
-   T2036]; in PJM gli allacci nuovi saranno interrompibili [fonte: T2013]; in Texas ogni carico da 75 MW deve avere
+   T2036]; PJM "is moving toward" (si sta orientando a) collegare solo data center nuovi che accettano di essere
+   interrotti [fonte: T2013] (un titolo nella stessa pagina T2012, non letto come articolo, dice che il 12/10/2026 la
+   FERC ha respinto gran parte del piano di PJM); in Texas ogni carico da 75 MW deve avere
    uno "kill switch" [fonte: T2010].
 2. **Architettura alternativa: sì.** "AI inference is highly portable across networks and can be served outside of
    grid-strained areas" [fonte: T2014]: un sito non ha più bisogno di potenza garantita 100% delle ore se il suo
    lavoro può andare altrove.
-3. **Vantaggio strutturale: sì.** Toglie la dipendenza dalla potenza "ferma"; Aligned/PGE è entrato in servizio due
-   anni prima con una batteria che PGE può comandare [fonte: T2010].
+3. **Vantaggio strutturale: sì in teoria.** Toglie la dipendenza dalla potenza "ferma". (dopo revisione) L'esempio
+   Aligned/PGE (due anni prima) è stato ottenuto **con una batteria da 31 MW** che PGE comanda [fonte: T2010], non
+   spostando il calcolo: è un caso "con hardware", non una prova del nostro prodotto. Gli sviluppatori accettano
+   interruzioni "in exchange for faster power" [fonte: T2013].
 4. **Mercato grande e validato: sì.** Emerald (registro C), GridCARE con PGE su "hundreds of megawatts" [fonte: T2036],
    Verrus, Voltus (VPP per hyperscaler) [fonte: T2014].
-5. **Nuova economia: sì in teoria.** Ricavi di mercato 10-12 mld $ per GW-anno [fonte: T2036]; oltre 1 mld $ di
-   ricavi rinviati per un anno di ritardo su 100 MW [fonte: T2035].
+5. **Nuova economia: sì in teoria.** Ricavi di mercato 10-12 mld $ per GW-anno, cioè 0,7-0,9 mld $ per GW-mese con
+   utilizzo 80-90% [fonte: T2036]; oltre 1 mld $ di ricavi rinviati per un anno di ritardo su 100 MW [fonte: T2035].
+   Sono ricavi lordi, non margine.
 
 ### Regola severa
 
@@ -191,17 +222,19 @@ critica la tolleranza è bassa [fonte: T2013].
 ### (3) Chi paga e quanto
 
 Paga lo sviluppatore o il neocloud che vuole accendere prima; firma il capo dello sviluppo. Calcolo (cosa si conta:
-valore di accendere un sito N mesi prima; due fonti indipendenti, Occam [T2036] in Python, Accenture [T2035] in awk):
+**ricavi lordi** che si incassano prima accendendo un sito N mesi prima, non margine; due fonti indipendenti, Occam
+[T2036] in Python, Accenture [T2035] in awk). (dopo revisione) Applicato l'utilizzo 80-90% di Occam (0,7-0,9 mld $
+per GW-mese): i ricavi di mercato scendono del 10-20%.
 
-| Sito | 6 mesi prima (ipotesi bassa) | 24 mesi prima (caso Aligned [T2010]) |
+| Sito | 6 mesi prima (ipotesi bassa) | 24 mesi prima (solo caso **con batteria**, Aligned [T2010]) |
 |---|---|---|
-| 5 MW | ricavi di mercato 25-30 M$; ricavi sviluppatore 4,5 M$ | 100-120 M$; 18 M$ |
-| 20 MW | 100-120 M$; 18 M$ | 400-480 M$; 72 M$ |
-| 100 MW | 500-600 M$; 90 M$ | 2.000-2.400 M$; 360 M$ |
+| 5 MW | ricavi di mercato 21-27 M$; ricavi sviluppatore 4,5 M$ | 84-108 M$; 18 M$ |
+| 20 MW | 84-108 M$; 18 M$ | 336-432 M$; 72 M$ |
+| 100 MW | 420-540 M$; 90 M$ | 1.680-2.160 M$; 360 M$ |
 
-Accenture dà lo stesso ordine (oltre 10 M$ per MW-anno). A noi l'1% dei ricavi dello sviluppatore (IPOTESI, nessun
-prezzo pubblico di Emerald o GridCARE): 0,04-3,6 M$ per sito. Il valore c'è; **il problema è l'accesso**, non il
-numero.
+Accenture dà lo stesso ordine (oltre 10 M$ per MW-anno di ricavi). A noi l'1% dei ricavi dello sviluppatore (IPOTESI,
+nessun prezzo pubblico di Emerald o GridCARE): 0,04-0,9 M$ per sito a 6 mesi; 3,6 M$ solo nel caso con batteria. Il
+margine dello sviluppatore non lo conosco (non trovato). Il valore c'è; **il problema è l'accesso**, non il numero.
 
 ### (4) Difendibile?
 
@@ -215,18 +248,21 @@ Nvidia: circa 100.000 siti di rete con "enough spare power to offer more than 10
 [fonte: T2023]; Akamai su oltre 4.400 siti con RTX PRO 6000; il piano di controllo lo fanno già Armada, Rafay, Spectro
 Cloud [fonte: T2023]; scettici: "the graveyard of edge computing narratives" [fonte: T2025]; l'articolo sulle torri
 (70% del calcolo fermo, 35-70 mld $ per i telco nel 2030) è un'opinione con numeri non verificati [fonte: T2026]. E le
-RTX PRO 6000 senza NVLink perdono molto sui modelli grandi (1,72 contro 0,72 $/Mtok a 8 GPU) [fonte: T2022]. Pochi
+RTX PRO 6000 senza NVLink perdono molto sui modelli grandi (8 RTX PRO 6000 a 1,72 $/Mtok contro 8 **H200** a
+0,72 $/Mtok) [fonte: T2022]. Pochi
 compratori enormi (telco), piano di riferimento Nvidia già pronto: **debole**.
 
 ### Prova che decide
 
-Gratis su Linux (4 CPU): simulare un instradatore tra 2-3 siti con eventi di riduzione di durata media 1,7 ore (Duke,
-riportato dalla ricerca, PDF non letto) e misurare quanta latenza si perde. Ma la domanda che decide non è tecnica: un
+Gratis su Linux (4 CPU): simulare un instradatore tra 2-3 siti con eventi di riduzione di 1-3 ore [ipotesi; la cifra
+"1,7 ore" del PDF Duke era solo nel riassunto della ricerca, PDF bloccato T2037: tolta] e misurare quanta latenza si
+perde. Ma la domanda che decide non è tecnica: un
 gestore di rete accetta lo spostamento tra siti al posto del suo interruttore? Serve parlare con un'utility (serve il
 sì; per ora vietato).
 
 **Esito: candidato debole.** Il più "OLIX" del tema (risorsa davvero scarsa, architettura diversa, soldi enormi), ma
-Emerald fa già la versione spaziale con Nvidia ed EPRI, e l'accesso alle utility è il fossato. Stesso esito di C
+Emerald fa già la versione spaziale con Nvidia ed EPRI, l'accesso alle utility è il fossato, e (dopo revisione) l'unico
+caso di "due anni prima" è stato fatto con una batteria, non con il software. Stesso esito di C
 scheda 1, rafforzato: non è un motivo per chiudere, è un motivo per non partire da qui da soli.
 
 ---
@@ -243,8 +279,9 @@ i test con una stima, si riusa il risultato solo se si prova che gli ingressi so
 ### Le 5 caratteristiche OLIX
 
 1. **Collo di bottiglia: no.** Il collo c'è ("the bottleneck has shifted from writing code to validating code written
-   by agents" [fonte: T2019]) ma la risorsa (CPU per CI) non è scarsa per il settore; il conto è piccolo: GitHub voleva
-   0,002 $/min sui runner propri, poi ha rinviato; "96 percent of its customers will see no change" [fonte: T2016].
+   by agents" [fonte: T2019]) ma la risorsa (CPU per CI) non è scarsa per il settore: non ho trovato prove di carenza di
+   CPU per la CI. (dopo revisione) La tassa di 0,002 $/min sui runner propri è stata rinviata [fonte: T2016]: non è il
+   costo vero di un minuto, che è la macchina (vedi calcolo).
 2. **Architettura alternativa: sì.** Microsoft: la cache diventa affidabile con "runtime file access monitoring", da
    oltre 24 ore a minuti [fonte: T2033].
 3. **Vantaggio strutturale: in parte** (toglie il lavoro ripetuto, non una dipendenza scarsa).
@@ -256,14 +293,19 @@ i test con una stima, si riusa il risultato solo se si prova che gli ingressi so
 
 Bazel, Gradle, Nx danno la cache solo a chi riscrive la build nel loro formato [deduzione]; BuildXL fa il
 monitoraggio dei file ma è uno strumento Microsoft centrato su MSBuild (MSBuildCache, pagina bloccata T2034). Quindi
-la configurazione non basta per build qualsiasi. Ma il codice BuildXL è pubblico su GitHub (visto nei risultati di
-ricerca; licenza non verificata): base per chi vuole rifarlo.
+la configurazione non basta per build qualsiasi. Ma il codice BuildXL è pubblico su GitHub ("You can check out
+BuildXL on GitHub" [fonte: T2033 riga 82], letto dopo la revisione; la pagina GitHub stessa è bloccata, T4006;
+licenza non verificata): base per chi vuole rifarlo.
 
 ### (3) Chi paga e quanto
 
-Calcolo (cosa si conta: minuti CI evitati × 0,002 $/min; base: utente che stimava 3.500 $/mese di quota, cioè 1,75 M
-minuti/mese [fonte: T2016]; minuti evitabili 20-50% IPOTESI): risparmio 8.400-21.000 $/anno, a noi 1.680-4.200 $/anno.
-Il valore vero è il tempo degli sviluppatori e degli agenti che aspettano, non contato.
+(dopo revisione) Calcolo rifatto: prima valutavo ogni minuto alla **tassa** di 0,002 $/min, che GitHub ha ritirato.
+Cosa si conta ora: minuti evitati × prezzo di un minuto di **macchina**. Prezzo: listino GitHub dei runner ospitati
+Linux: 1 core 0,002, 2 core 0,006, 4 core 0,012, 8 core 0,022 $/min [fonte: T4005]; per un runner proprio è un **tetto**
+(la propria macchina costa meno: quanto, non verificato). Minuti: 1,75 M al mese (utente che stimava 3.500 $/mese alla
+tassa [fonte: T2016]); evitabili 20-50% IPOTESI. Risultato: da 8.400 $ (1 core, 20%) a 231.000 $ l'anno (8 core, 50%),
+a noi (25%) **2.100-57.750 $ l'anno**. Il secondo modo in awk usa la stessa formula (dichiarato: non indipendente).
+Il tempo degli sviluppatori e degli agenti che aspettano non è contato.
 
 ### (4) Difendibile?
 
@@ -276,8 +318,9 @@ Gratis su Linux (4 CPU, 16 GB): su un progetto open source medio, rifare build e
 `strace`/`fanotify` e contare quanti passi avevano ingressi identici al commit precedente. Se meno del 30% dei minuti,
 cade anche come prodotto normale.
 
-**Esito: scartato come idea OLIX** (manca la risorsa scarsa e il valore per cliente è piccolo al prezzo dei minuti);
-resta un prodotto normale debole, come H1-B.
+**Esito: scartato come idea OLIX** (manca la risorsa scarsa: questo regge). (dopo revisione) Tolto "il valore per
+cliente è piccolo": al prezzo della macchina può arrivare a decine di migliaia di dollari a noi per un cliente grande
+(tetto, non misurato). Resta un prodotto normale debole, come H1-B.
 
 ---
 
@@ -292,25 +335,34 @@ resta un prodotto normale debole, come H1-B.
 - **Calcolo inattivo in azienda (Mac e PC dei dipendenti, Exo):** solo risultati di ricerca, nessuna pagina letta; per
   token il nuovo hardware da data center vince [T2020]; nessun cliente pagante trovato. Non approfondita, non scartata
   con prove.
-- **Spostare il calcolo nel tempo verso le ore a prezzo basso:** chi usa il cloud paga lo stesso prezzo a ogni ora,
-  quindi niente risparmio [deduzione]; per chi ha GPU proprie è C scheda 2 (power capping, debole).
+- **Spostare il calcolo nel tempo verso le ore a prezzo basso:** (dopo revisione) **non verificato, da
+  approfondire.** Prima l'avevo lasciata con una sola deduzione ("il cloud costa uguale a ogni ora"), che non regge per
+  i prezzi spot, che cambiano nel tempo; non ho letto fonti su quanto cambiano i prezzi spot delle GPU nell'arco del
+  giorno. Per chi ha GPU proprie è vicina a C scheda 2 del registro (power capping, debole).
 
 ## Conclusione del ricercatore (avvocato del diavolo, poi difensore)
 
 - **Contro:** in calcolo ed energia i posti "stile OLIX" sono già presi da aziende con centinaia di milioni (Gimlet
   392 M$, Modular 380 M$, Emerald oltre 220 M$ dal registro) o da Nvidia con software gratuito (Dynamo, DSX, AI Grid);
-  e la fisica premia l'hardware nuovo per token [T2020].
+  e la fisica premia l'hardware nuovo per token [T4007, T2020].
 - **Per:** due buchi veri e documentati: (1) le aziende su prodotti supportati non possono mescolare generazioni di GPU
   per P/D (Red Hat, 3/12/2026 [T2029]); (2) l'inferenza è il carico più facile da spostare tra siti [T2014] e la potenza
   è la risorsa più cara da aspettare [T2035, T2036]. Nessuno dei due è adatto a partire da soli senza accesso a
   clienti grandi.
 - **Nessuna idea del tema batte il candidato memoria a livelli KVM** del registro come rapporto tra spazio libero e
   fattibilità per un fondatore solo [deduzione].
+- (dopo revisione) Nessun verdetto cambia di categoria: A, B, B2 deboli; C scartata come OLIX. A e B più deboli nei
+  motivi (numeri Spheron illustrativi, obiezione sul supporto, valore zero senza crescita; anticipo con batteria);
+  C ha un valore per cliente più alto di quanto scritto. "Spostare il calcolo nel tempo" passa a "da approfondire".
 
 ## Cosa non ho potuto verificare
 
-- Il guadagno reale del parco misto: 25-48% è di Spheron, che vende quelle GPU [T2004]; 4,8× è una ricerca su modelli
-  piccoli [T2005]. Nessuna misura mia.
+- Il guadagno reale del parco misto: 25-48% è di Spheron, che vende quelle GPU e lo chiama "representative" [T2004];
+  4,8× è una ricerca su modelli piccoli [T2005]. Nessuna misura mia.
+- Quanto costa un minuto di runner proprio (il listino GitHub [T4005] è un tetto); la licenza di BuildXL.
+- Se i clienti OpenShift accetterebbero un componente non supportato da Red Hat.
+- Il margine degli sviluppatori di data center (contati solo i ricavi).
+- Come variano nel giorno i prezzi spot delle GPU (idea "spostare nel tempo").
 - Se Dynamo supporta davvero P/D tra generazioni diverse in produzione (Spheron sì [T2004], Red Hat "not supported" nel
   suo prodotto [T2029]): fonti in contraddizione.
 - I numeri InferenceX letti su una pagina che si dichiara "Unofficial Deployment" [T2020, T2021].

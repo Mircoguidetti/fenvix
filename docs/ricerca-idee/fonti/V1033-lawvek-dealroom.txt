@@ -1,0 +1,140 @@
+URL: https://dealroom.co/news/175292-lawvek-raises-550k-to-automate-vendor-billing-recovery/
+Scaricata: 2026-12-14 02:05 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Lawvek raises $550K to automate vendor billing recovery | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Lawvek raises $550K to automate vendor billing recovery
+Fundraise
+Nov 24, 2026, 12:28 UTC
+Lawvek raises $550K to automate vendor billing recovery
+What's the deal?
+Lawvek
+, a San Francisco-based AI startup, has raised $550,000 in a pre-seed round led by
+Neon
+Fund, with participation from Inzas Ventures. Founded this year by Amrit Khandelwal and Sudip Chhatui, the company uses AI agents to help enterprises recover vendor overcharges, missed rebates, and service credits.
+What's the endgame?
+Lawvek's platform compares vendor contracts with invoices, usage data, and service records to flag discrepancies — price hikes beyond agreed caps, missing volume discounts, and unused prepaid capacity. When a vendor owes money, it gathers evidence, submits claims, and follows up until the customer gets a credit or refund.
+Why now?
+Enterprise pricing agreements and service commitments are scattered across contracts, billing records, and operational data, making vendor obligations hard to track.
+McKinsey
+estimates unmet supplier commitments cost large enterprises roughly 2% of their spending — about $20 million a year for a company spending $1 billion.
+What's the money for?
+The capital will expand Lawvek's enterprise customer base and strengthen its platform. "We're pleased to back the team at this early stage as they build and validate the platform with enterprise customers," said Siddhartha Ahluwalia, partner at Neon Fund.
+The signal:
+The round backs a narrow but growing pitch: using AI to find savings in complex business spending. The category has drawn bigger bets —
+SpendRule
+raised $4 million in October for similar contract-to-invoice auditing, and procurement platform
+Freehand
+raised $75 million in July. For Lawvek, proving recoveries and converting pilots into repeatable enterprise sales will matter more than the funding headline.
+Read more:
+m.dailyhunt.in
+Image credit: Generated with Gemini
+Knowledge graph
+Companies and investors this story names.
+In this story
+Lawvek
+McKinsey & Company
+Signal 19
+→
+Freehand
+$75M raised
+·
+Signal 94
+→
+B2B Software
+→
+Funding, companies and investors in this sector.
+Deal multiples
+→
+EV/revenue on comparable rounds, by sector, region and year.
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+21h ago
+Chart of the day: UK startups raised $33.2B in 2026, more than France and Germany combined
+2d ago
+Avere lands $820M to back once-weekly oral psoriasis drug
+6d ago
+Analysis: Defence took 7.6% of European venture funding in 2026, up from 2.8% in 2025
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

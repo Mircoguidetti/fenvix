@@ -1,0 +1,536 @@
+URL: https://www.rvo.nl/sites/default/files/2026-08/Versnellingsagenda-Energiehubs.pdf
+Scaricata: 2026-12-14 02:04 UTC
+HTTP: 200 application/pdf 
+---
+Versnellingsagenda
+Energiehubs
+
+In opdracht van het Ministerie van Economische Zaken en Klimaat
+Versnellingsagenda Energiehubs
+Versnellingsacties voor de opschaling van energiehubs vanuit het
+Stimuleringsprogramma Energiehubs.
+
+
+Versie 1.2 | 27-05-2026
+Samenvatting Versnellingsagenda Energiehubs
+Energiehubs bieden grote kansen voor het energiesysteem. Door samen te werken in lokale hubs kunnen bedrijven en bewoners
+beter toegang krijgen tot energie, sneller verduurzamen, en tegelijk het bestaande net efficiënter benutten. De potentie is
+aanzienlijk, door het elektriciteitsnet slim te gebruiken kunnen energiehubs tegen 2050 naar verwachting circa 3 tot 6 gigawatt
+aan flexibel vermogen opleveren. Daarom is binnen het Stimuleringsprogramma Energiehubs medio 2025 de ambitie vastgesteld
+om 500 energiehubs in 2030 te realiseren. Landelijk zijn er al honderden initiatieven in voorbereiding en neemt het aantal
+gerealiseerde energiehubs toe; tegelijkertijd is duidelijk dat de huidige realisatiegraad nog beperkt is en gerichte versnelling nodig
+blijft om het volle potentieel van energiehubs te benutten.
+
+Deze versnellingsagenda brengt mogelijke versnellingsacties binnen het Stimuleringsprogramma Energiehubs in beeld voor
+opschaling en realisatie. Om focus aan te brengen onderscheidt de versnellingsagenda drie samenhangende ontwikkellijnen: (1)
+Versnellen – het optimaliseren van bestaande processen en instrumenten om nu meer hubs te realiseren; (2) Verbreden – het
+doorontwikkelen en aanscherpen van complexere energiehub-concepten; (3) Innoveren – het gecoördineerd innoveren van de
+ontwikkeling naar gebiedsgerichte multi-commodity energiehubs. Binnen deze lijnen worden concrete versnellingsacties
+voorgesteld onder het motto ‘regionaal programmeren en landelijk faciliteren’. De versnellingsacties gaan in op: het inrichten van
+regionale programmeertafels, het ontwikkelen van geïntegreerde IT-tooling, het bieden van inzicht in het GTO+ ontwikkelpad, het
+doorontwikkelen en helder communiceren van energiehub proposities en het coördineren van gezamenlijke innovatie.
+
+De partners van het stimuleringsprogramma hebben met deze versnellingsagenda een pakket van ‘no-regret’ versnellingsacties
+om in uitvoering te nemen. Ons advies is om deze acties op korte termijn te prioriteren en te concretiseren in een uitvoeringsplan
+o.l.v. het coördinatieteam Energiehubs. Concretisering betekent voor de versnellingsacties binnen regionaal programmeren dat
+er samen met de provincies afspraken worden gemaakt over de inrichting van de regionale programmeertafels en de
+(door)ontwikkeling van een gezamenlijk afwegingskader. Voor de versnellingsacties onder landelijk faciliteren betekent dit het
+per actie uitwerken van een tijdslijn, verantwoordelijk(e) actiehouder(s) en de verwachte impact en middelen.
+INHOUDSOPGAVE
+
+
+
+
+1. AANLEIDING EN AMBITIE                                    5
+
+AANLEIDING VERSNELLINGSAANPAK                                5
+STAND VAN ZAKEN REALISATIE ENERGIEHUBS                       5
+INHOUD VERSNELLINGSAGENDA                                    5
+
+
+2. ONTWIKKELLIJNEN VOOR DE OPSCHALING VAN ENERGIEHUBS       6
+
+ONTWIKKELLIJN 1: VERSNELLEN (EFFECT OP KORTE TERMIJN)        6
+ONTWIKKELIJN 2: VERBREDEN (EFFECT OP MIDDELLANGE TERMIJN)    6
+ONTWIKKELIJN 3: INNOVEREN (EFFECT OP LANGE TERMIJN)          7
+
+
+3. VERSNELLINGSACTIES VOOR OPSCHALING VAN REALISATIE        8
+
+REGIONAAL PROGRAMMEREN                                       8
+LANDELIJK FACILITEREN                                        9
+
+
+4. ADVIES VOOR VERVOLG                                      13
+1. Aanleiding en ambitie                                                                                        wordt veel ondersteuning geboden aan initiatieven (bijvoorbeeld via
+                                                                                                                hubregisseurs,      gemeentelijke      begeleiding    en      provinciale
+Aanleiding versnellingsaanpak                                                                                   subsidieregelingen), maar ondanks deze inspanningen signaleert het
+                                                                                                                coördinatieteam van het Stimuleringsprogramma Energiehubs dat er meer
+Binnen het Stimuleringsprogramma Energiehubs werken rijk, regio’s,                                              nodig is om de realisatie op te schalen en om de ambitie van 500 hubs in
+netbeheerders en bedrijfsleven samen om energiehubs van visie naar                                              2030 mogelijk te maken.
+praktijk te brengen. Binnen het Stimuleringsprogramma Energiehubs wordt
+een energiehub gedefinieerd als:                                                                                Stand van zaken realisatie energiehubs
+
+‘Een lokale collectieve afspraak over het in ieder geval beter benutten                                         Onder druk van netcongestie en de energietransitie ontstaan in Nederland
+van huidige en toekomstige publieke elektriciteitsinfrastructuur door                                           steeds meer energiehubinitiatieven. De laatste monitor van RVO (april 2026)
+middel van slimme sturing, en/of opslag en/of conversie’.                                                       geeft een beeld van ca. 480 initiatieven die samen ca. 3800 bedrijven
+                                                                                                                vertegenwoordigen. Ruim de helft van deze initiatieven koerst aan op een
+Energiehubs bieden grote kansen voor ons energiesysteem. Ze kunnen een                                          groepstransportovereenkomst (GTO). Sinds publicatie van het codebesluit
+belangrijke bijdrage leveren aan betere toegang tot energie voor bedrijven en                                   van de Autoriteit Consument & Markt (ACM) in december 2025 zijn er
+bewoners, zorgen voor een snellere verduurzaming van de                                                         inmiddels 8 getekende GTO’s en enkele tientallen in de pijplijn. De
+                                                                                                                initiatieven vragen echter nog veel maatwerk. Om de potentie van
+energievoorziening en kunnen bijdragen aan een betere benutting van
+                                                                                                                energiehubs breder te ontsluiten, zijn standaardisatie en passende
+duurzame opwek. Volgens een recente studie van CE Delft1 is het potentieel
+                                                                                                                randvoorwaarden nodig.
+significant: door het elektriciteitsnet slim te gebruiken kunnen energiehubs
+tegen 2050 zo’n 3 tot 6 gigawatt aan flexibel vermogen opleveren. Het
+                                                                                                                Inhoud versnellingsagenda
+stimuleren van de totstandkoming van energiehubs sluit dan ook aan bij het
+Nationaal Plan Energiesysteem 2 en de visie van het rijk op decentrale                                          Deze versnellingsagenda brengt mogelijke versnellingsacties in beeld, die
+ontwikkelingen van het energiesysteem 3. Medio 2025 is daarom binnen het                                        kunnen helpen bij het wegnemen van knelpunten en het creëren van
+Stimuleringsprogramma Energiehubs de gezamenlijke bestuurlijke ambitie                                          gunstige randvoorwaarden voor de realisatie van energiehubs. Deze agenda
+                                                                                                                bouwt voort op bestaande samenwerkingen en is gericht op het versnellen
+geformuleerd voor 500 energiehubs in 2030. Tegelijkertijd is er ook
+                                                                                                                van de realisatie van energiehubs. De knelpunten en versnellingsacties in
+vastgesteld dat er diverse uitdagingen bestaan bij het realiseren van deze
+                                                                                                                deze versnellingsagenda zijn geïdentificeerd op basis van werksessies met
+ambitie.                                                                                                        vertegenwoordiging vanuit de provincies en IPO, de regionale
+                                                                                                                netbeheerders, regionale ontwikkelmaatschappijen (ROMs), enkele
+Het besef is breed dat “business as usual” onvoldoende is om de ambitie                                         gemeenten als ook de VNG, diverse experts, informatie van Netbeheer
+van 500 energiehubs in 2030 te realiseren. Hoewel er honderden initiatieven                                     Nederland en de ‘Stand van zaken Energiehubs in Nederland 2026’.
+in voorbereiding zijn, blijft het aantal gerealiseerde hubs nog beperkt. Er
+
+    CE Delft: https://ce.nl/wp-content/uploads/2025/11/CE_Delft_240439_Mkba-energiehubs_Kernrapport_Def-1.pdf
+                                                                                                                                            :
+1
+
+2
+    NPE: https://www.rijksoverheid.nl/documenten/rapporten/2023/12/01/nationaal-plan-energiesysteem
+                                                                                                                3
+                                                                                                                 Zie o.a. recente kamerbrieven https://www.rijksoverheid.nl/documenten/kamerstukken/2026/04/13/versterking-van-decentrale-
+                                                                                                                ontwikkelingen-in-het-energiesysteem
+
+
+
+                                                                                                                                                                                                                                             4
+                                                                               Ontwikkellijn 1: Versnellen (effect op korte termijn)
+2. Ontwikkellijnen voor de opschaling van energiehubs
+                                                                               Ontwikkellijn 1 focust zich op het optimaliseren van huidige instrumenten en
+                                                                               processen om de realisatie van energiehubs te versnellen en op te schalen.
+Om de opschaling van energiehubs te structureren, onderscheiden we drie
+                                                                               Hierbinnen hebben we enkele knelpunten geïdentificeerd die op dit moment
+verschillende ontwikkellijnen. Elke ontwikkellijn kent haar eigen knelpunten
+                                                                               versnelling en opschaling beperken:
+en versnellingsacties. In dit hoofdstuk beschrijven we kort de
+ontwikkellijnen, in hoofdstuk drie werken we uit hoe deze versnellingsacties
+                                                                               Geen gezamenlijke focus ondersteuningscapaciteit
+in de praktijk worden gebracht op regionaal en landelijk niveau. Belangrijk
+                                                                               Er komen steeds meer initiatiefnemers, en de energiehub initiatieven die zij
+om hierbij te benoemen is dat de drie ontwikkellijnen even urgent zijn, maar
+                                                                               vertegenwoordigen variëren zeer in kansrijkheid en mate van volwassenheid.
+dat de versnellingsacties hierbinnen op verschillende termijnen (kort,
+                                                                               Er zijn beperkt middelen en mensen beschikbaar bij de verschillende
+middellang, lang) effect voorsorteren.
+                                                                               uitvoerende            partijen            (provincies/gemeenten/regionale
+                                                                               ontwikkelmaatschappijen en netbeheerders) om deze initiatieven te
+                                                                               ondersteunen. Daarbij hebben de verschillende partijen andere inzichten
+                                                                               over de actieve en kansrijke initiatieven en geven zij daarmee soms ook
+                                                                               prioriteit en ondersteuning aan initiatieven die bij andere partijen niet
+                                                                               bekend, of soms zelfs als niet kansrijk worden geacht. Vooral de workdruk
+                        Ontwikkelijn 1: versnellen                             bij de netbeheerders (en met name de netarchitecten) voor het
+     Focust zich op het optimaliseren van de huidige instrumenten en           ondersteunen en doorrekenen van de initiatieven is op dit moment hoog.
+        processen om de realisatie van energiehubs te versnellen.
+                                                                               Hub- en contractvorming zijn per casus maatwerk
+                                                                               De huidige situatie kenmerkt zich door fragmentatie en onduidelijkheid in
+                       Ontwikkelijn 2: verbreden
+                                                                               processen. Er is een landelijk stappenplan, maar er is nog geen landelijk
+      Focust zich op de opschaling van complexe(re) energiehub                 uniforme werkwijze. Mede doordat elk hub-initiatief nu maatwerk is, nemen
+                             concepten.                                        de ontwerpfase (het vaak meermaals doorrekenen van initiatieven) en de
+                                                                               onderhandelfase (het komen tot een (GTO)-overeenkomst) vaak veel tijd in
+                                                                               beslag. In de praktijk moeten initiatiefnemers en netbeheerders vaak talloze
+                                                                               afstemmingsrondes doorlopen voordat een overeenkomst tot stand komt.
+                       Ontwikkelijn 3: innoveren
+                                                                               Deze langdurige aanloop ontmoedigt initiatieven en vertraagt de realisatie
+      Focust zich op de ontwikkeling van innovatieve energiehub
+                                                                               van energiehubs.
+                             concepten.
+
+
+
+
+                                                                                                                                                              5
+                                                                                   Om deze knelpunten weg te nemen, zijn de volgende versnellingsacties
+Spanning individueel en collectief spoor                                           gedefinieerd:
+Er is veel urgentie om de wachtrij voor netaansluitingen of – uitbreidingen te     • Regionaal gezamenlijk afwegen en programmeren
+verkorten. In het verlengde hiervan ervaren netbeheerders druk om te sturen        • Landelijk een gestandaardiseerde klantreis ontwikkelen
+op individuele (flex-) oplossingen. Dit kan een oplossing bieden voor              • Landelijk geïntegreerde tooling ontwikkelen
+individuele bedrijven, maar kan soms ook vergevorderde energiehub
+initiatieven belemmeren. Als één van de beoogde deelnemers via een                 Ontwikkelijn 2: Verbreden (effect op middellange termijn)
+individueel spoor wordt geholpen en daarom het collectieve initiatief verlaat,
+ontstaat het risico dat het gehele initiatief strandt of aanzienlijke vertraging   Ontwikkellijn 2 focust zich op de verbreding en opschaling van complexere
+oploopt. Zo ontstaat een structurele spanning: enerzijds moeten de                 energiehub concepten. Denk hierbij bijvoorbeeld aan energiehub concepten
+netbeheerders het individuele bedrijf op de wachtlijst zo snel mogelijk            voor kleinverbruikers,      GTO met A3-5 en AC6/7 (grootverbruikers)
+helpen, anderzijds heeft een werkende collectieve oplossing wellicht meer          combinaties, GTO bij greenfield bedrijventerreinen en woonwijken, GTO in
+systeemwaarde en helpt deze meerdere partijen tegelijk.                            vermaasde ringen of over ringen heen, GTO i.c.m. logistieke hubs, en GTO
+                                                                                   i.c.m.     andere       contractvormen       (groeps-CBC,      blokstroom,
+Er is versnippering in processen, data en IT                                       congestieverzachters).       Hierbinnen zijn de volgende knelpunten
+Hoewel er de afgelopen jaren diverse tools zijn ontwikkeld door                    geïdentificeerd die versnelling en opschaling beperken:
+netbeheerders en marktpartijen – zoals netcapaciteitskaarten,
+energiehub‑scaninstrumenten en optimalisatiesoftware voor opwek en                 Onduidelijke energiehub proposities
+verbruik – zijn deze hulpmiddelen momenteel versnipperd en onvoldoende             Onduidelijke energiehub-proposities van bestaande en nieuwe
+met elkaar verbonden. Initiatiefnemers hebben slechts beperkt toegang tot          energiehubproducten belemmeren de versnelling en opschaling van
+deze tools en cruciale informatie (zoals netdata en technische standaarden)        energiehubs. Vaak is de waardepropositie van een energiehub – zowel qua
+zijn niet altijd beschikbaar. Daardoor verloopt het ontwikkelproces van            inhoud, financiën, techniek als organisatie – nog niet scherp genoeg voor de
+energiehubs nog grotendeels handmatig en is het sterk afhankelijk van een          betrokkenen. Inhoudelijk is bijvoorbeeld niet altijd duidelijk wat een
+beperkte groep gespecialiseerde experts die verschillende instrumenten             energiehub precies inhoudt en welke voordelen het oplevert voor de
+naast elkaar kunnen gebruiken. Dit belemmert schaalbaarheid en leidt tot           iniatiefnemer, het energiesysteem en de maatschappij. Financieel is de
+langere doorlooptijden. Daar komt bij dat niet alle energiehub initiatieven        business case soms complex of (ogenschijnlijk) onaantrekkelijk. En qua
+beschikken over (betrouwbare) Energie Management Systemen (EMS). Dit               organisatie zijn er vaak nog veel vragen over verantwoordelijkheden en
+leidt tot onzekerheid bij netbeheerders over of energiehubs hun afspraken          aansprakelijkheid. Dit beperkt het aantal initiatiefnemers maar ook de
+betrouwbaar nakomen en of dit verifieerbaar is. Deze onzekerheid vormt een         bereidheid om te investeren in verbreding naar complexere energiehub
+risico voor het energiesysteem.                                                    concepten.
+
+
+
+
+                                                                                                                                                                  6
+Beperkte mogelijkheden voor (combinaties met) kleinverbruikers                Ontwikkelijn 3: Innoveren (effect op lange termijn)
+Bedrijventerreinen zijn vaak een mix van groot- en kleinverbruikers. Met de
+                                                                              Ontwikkellijn 3 focust zich op de (door)ontwikkeling en opschaling van
+inwerkingtreding van het nieuwe prioriteringskader op 1 juli, kunnen ook
+                                                                              innovatieve energiehub oplossingen. Hierbij wordt vooral gedacht aan
+kleinverbruik-aanvragen op de wachtlijst komen. Er zijn nu (nog) geen
+                                                                              systeem integrale energiehubs die meerdere energiedragers en
+(gestandaardiseerde) mogelijkheden om klein- en grootverbruikers te
+                                                                              schaalniveaus omvatten. Hierbinnen hebben we het volgende knelpunt
+combineren in één energiehub. De huidige GTO-contracten bieden daar
+                                                                              geïdentificeerd:
+bijvoorbeeld nog geen ruimte voor. Dat betekent dat voor een grote groep
+ondernemers energiehubs nu nog geen geschikte oplossing bieden, terwijl
+                                                                              Beperkte coördinatie op een gezamenlijke leeragenda
+zij en het energiesysteem hier mogelijk wel profijt van kunnen hebben.
+                                                                              Er is de afgelopen jaren een veelheid aan losse pilots en experimenten voor
+                                                                              energiehubs geweest, uitgevoerd door individuele netbeheerders, regionale
+Een versnipperde ontwikkeling van energiehub concepten
+                                                                              overheden en marktpartijen. Veel pilots proberen vergelijkbare vraagstukken
+De netbeheerders werken samen in de ontwikkeling van nieuwe energiehub
+                                                                              op te lossen, maar elk op een eigen manier zonder centrale landelijke
+concepten (contractvormen), maar ontwikkelen deze wel in eigen tempo, op
+                                                                              coördinatie. Zonder centrale regie is er een (groter) risico dat veelbelovende
+eigen wijze en met beperkte betrokkenheid van andere partijen. Op dit
+                                                                              innovaties in de pilotsfeer blijven hangen en niet doorgroeien naar
+moment zijn meerdere energiehub concepten (contractvormen) in
+                                                                              gestandaardiseerde producten die breder uitgerold kunnen worden. Het is
+ontwikkeling, waaronder verschillende 'GTO+' varianten. Zonder
+                                                                              zonder deze regie lastiger om best-practices te identificeren en op basis
+gezamenlijke kennisdeling, uniforme definities en een duidelijk
+                                                                              daarvan nieuwe standaarden te ontwikkelen, omdat de ervaringen niet
+ontwikkelpad bestaat het risico dat doorontwikkeling achter blijft, dat
+                                                                              gebundeld worden. Dit werkt mogelijk ook door in de besluitvorming; zonder
+overheden en initiatiefnemers niet op de hoogte zijn van beschikbare
+                                                                              solide, gedeeld bewijs zal men doorgaans terughoudender zijn in het doen
+concepten en/of dat de mogelijkheden straks zeer variëren per regio en/of
+                                                                              van investeringen of het aanpassen van wet- en regelgeving. Dit kan zorgen
+netbeheerder.
+                                                                              voor stagnatie in de verdere uitrol van innovatieve energiehub-concepten.
+                                                                              Om dit knelpunt weg te nemen, is de volgende versnellingsactie
+Om deze knelpunten weg te nemen, zijn de volgende versnellingsacties
+                                                                              gedefinieerd:
+gedefinieerd:
+                                                                                   • Landelijk coördineren van een innovatie-aanpak
+• Landelijk inzicht creëren in het ontwikkelpad van GTO
+   productvarianten.
+• Landelijk bestaande en nieuwe energiehub proposities
+   aanscherpen
+• Landelijk templates opzetten voor de aanpak van green field
+   bedrijventerreinen en woonwijken
+
+
+
+
+                                                                                                                                                               7
+3. Versnellingsacties voor opschaling van realisatie                             regionale programmeertafel. Gemeenten zijn vaak al in een vroeg stadium bij
+                                                                                 energiehub-plannen betrokken; via de regionale programmeertafel kan hun
+In dit hoofdstuk beschrijven we hoe de oplossingsrichtingen uit hoofdstuk 2      inbreng       beter    worden      gekoppeld        aan      provinciale    en
+in de praktijk worden gebracht via gerichte versnellingsacties op regionaal en   netbeheerdersinspanningen. Door de link te leggen met nauw verbonden
+landelijk niveau.                                                                programma’s kan gezorgd worden dat initiatiefnemers voorzien worden van
+                                                                                 de juiste informatie en contacten, ook als blijkt dat een energiehub oplossing
+Regionaal programmeren                                                           geen antwoord biedt op hun behoefte.
+Regionale partijen brengen hun initiatieven periodiek gezamenlijk in kaart,
+wegen deze aan de hand van gedeelde criteria en stemmen af welke                 Door structureel overleg tussen provincie, regionale netbeheerder(s) en
+initiatieven welke ondersteuning nodig hebben en hoe zij onderling de            (waar passend) ROMs, gemeenten en andere programma’s ontstaat een
+capaciteit hiervoor verdelen. Dit zorgt voor focus: de schaarse menskracht       gezamenlijk beeld van initiatieven, prioriteiten en leervragen. Dit leidt tot
+en middelen worden gericht op de meest kansrijke en maatschappelijk              effectievere inzet van schaarse middelen en capaciteit, snellere
+waardevolle hubs.                                                                ondersteuning van kansrijke initiatieven en meer transparantie richting
+                                                                                 initiatiefnemers over verwachtingen en doorlooptijden. Partijen kunnen bij
+Inrichten regionale programmeertafels                                            beperkingen samen besluiten waar de inspanning het meest nodig is. Deze
+Elke provincie richt een regionale programmeertafel in waarin de relevante       aanpak formaliseert en uniformeert bestaande regionale praktijken (zoals
+partijen vertegenwoordigd zijn: minimaal de provincie en de regionale            ‘het verdeelstation-overleg’ in Oost-Nederland) en draagt bij aan een
+netbeheerder(s). Deze partijen komen minimaal 6x per jaar samen. In dit          lerende, programmatische werkwijze.
+overleg worden de bij de verschillende partijen bekende initiatieven
+vanuit de regio naast elkaar gelegd en besproken. Men beoordeelt                 Opstellen uniform afwegingskader
+gezamenlijk de kansrijkheid van initiatieven en maakt afgewogen keuzes:          Een uniform afwegingskader (bijvoorbeeld aan de hand van het
+welke initiatieven zijn ver genoeg ontwikkeld en passen bij de regionale         afwegingskader uit de ‘Handreiking Energiehubs’ 4) helpt voor het
+ambities en leervragen om versneld te ondersteunen, en welke kunnen beter        gezamenlijk afwegen van de te ondernemen activiteiten en het prioriteren
+(nog) niet actief worden opgepakt?                                               van deze activiteiten bij schaarse capaciteit. Criteria die daarbij
+                                                                                 minimaal mee zouden moeten wegen zijn:
+In de ondersteuning van concrete initiatieven werken de provincies en               • Korte-termijn haalbaarheid: o.a. de situatie op het net (is er ruimte
+netbeheerders uiteraard nauw samen met de betrokken gemeenten, ROMs                     of al congestie?), de urgentie en mate van betrokkenheid bij
+en parallelle programma’s (bijv. het programma verduurzaming                            initiatiefnemers, en de organisatorische vorm (is er al een
+bedrijventerreinen). In sommige regio’s zal het dan ook logisch zijn om de              rechtspersoon of consortium?).
+ROMs, (een deel van de) gemeenten of programma’s te betrekken bij de
+
+4 https://www.rvo.nl/onderwerpen/energiehubs/stimuleringsprogramma-energiehubs
+
+
+
+
+                                                                                                                                                                  8
+    •   Maatschappelijke en economische impact: draagt het initiatief bij           Landelijk faciliteren
+        aan beleidsdoelen (duurzaamheid, energiebesparing, economische
+                                                                                    Op nationaal niveau zorgen de samenwerkingspartners van het
+        ontwikkeling, congestiereductie), aan het vestigingsklimaat, en             stimuleringsprogramma energiehubs voor de randvoorwaarden, kaders en
+        heeft het voldoende schaal/potentieel?                                      ontwikkelingen die lokaal versnelling mogelijk maken. Onderstaand worden
+    •   Netimpact: in hoeverre ontlast of belast het initiatief het net op de       enkele versnellingsacties die op landelijk niveau opgepakt kunnen worden
+        korte en langere termijn? Bijvoorbeeld: betreft het een hub die             uitgewerkt. Het bestaande coördinatieteam prioriteert en coördineert de
+        congestie lokaal verlicht of net verergert, en wat betekent dat             uitvoering van deze versnellingsacties. Het voorstel hierbij is om per
+        voor TenneT en de regionale netten?                                         versnellingsactie een afgebakend project met een duidelijk team en
+                                                                                    projectplan in te richten. Vanuit dit project worden dan de resultaten
+Aan de hand van het afwegingskader komen de partijen van
+                                                                                    teruggekoppeld naar het coördinatieteam.
+de programmeertafel tot een gezamenlijke prioritering. Initiatieven die hoog
+scoren worden waar mogelijk extra ondersteund – bijvoorbeeld door
+                                                                                    Ontwikkelen landelijk gestandaardiseerde klantreis
+gerichte toekenning van subsidiemiddelen, extra inzet van hub-regisseurs
+                                                                                    De huidige situatie kenmerkt zich door fragmentatie en onduidelijkheid in
+of versneld netonderzoek door de netbeheerder. Initiatiefnemers weten
+                                                                                    processen. Er is een landelijk stappenplan, maar er is nog geen landelijk
+daarmee beter wat ze van partijen kunnen verwachten en wanneer
+                                                                                    uniforme werkwijze – procedures verschillen bijvoorbeeld per netbeheerder.
+(transparantie). Tegelijk zorgt dit proces ervoor dat initiatieven die (nog) niet
+                                                                                    Een eenduidige, landelijk gestandaardiseerde “klantreis” zorgt voor een
+rijp of passend zijn, tijdig die feedback krijgen en eventueel worden
+                                                                                    voorspelbaar, transparant en schaalbaar proces. Dit betekent dat een
+doorverwezen naar andere (individuele) oplossingen.
+                                                                                    energiehub-initiatief ongeacht het netbeheerdersgebied via hetzelfde
+                                                                                    stappenplan en dezelfde criteria wordt begeleid van idee tot realisatie en
+Monitoren van voortgang en knelpunten
+                                                                                    exploitatie. Het effect is daardoor dat initiatiefnemers weten waar ze aan toe
+De regionale overleggen leveren niet alleen lokaal maatwerk, maar voeden
+                                                                                    zijn en ondersteunende partijen efficiënter kunnen werken. Om dit te
+ook het landelijke programma. Provincies geven op dit moment halfjaarlijks
+                                                                                    bewerkstelligen, stellen we binnen deze versnellingsactie de volgende
+een update van de bij hen bekende initiatieven ten behoeve van de landelijke
+                                                                                    activiteiten voor:
+monitoring (o.a. via de landelijke uitvraag & de initiatievenradar). Hiermee
+ontstaat landelijk zicht op de voortgang richting 500 energiehubs. Daarnaast
+                                                                                    ➢ Doorontwikkeling van het landelijk stappenplan: het bestaande
+kunnen de regionale programmeer tafels een manier worden om signalen uit
+                                                                                      stappenplan wordt doorontwikkeld, breed gecommuniceerd en door
+de praktijk over knelpunten en behoeften te verzamelen en te agenderen
+                                                                                      alle partijen (regionale netbeheerders, regionale
+voor de projecten die opgepakt worden binnen het stimuleringsprogramma
+                                                                                      ontwikkelmaatschappijen en provincies) geïmplementeerd in
+energiehubs.
+                                                                                      bestaande klantprocessen. Voor elke stap in het stappenplan worden
+                                                                                      de minimale vereisten vastgelegd (bijv. vereiste onderbouwingen voor
+                                                                                      de businesscase, technische ontwerpcriteria, etc.) evenals de
+
+
+                                                                                                                                                                     9
+   verantwoordelijkheid van verschillende partijen per stap. Daarmee kan          goed mee kunnen werken. Meer kennisdeling en het trainen (of zelfs
+   het stappenplan, naast een leidraad voor initiatiefnemers, ook een             certificeren) van hubregisseurs helpt hierbij.
+   ‘stage-gate’ model vormen voor de afweging van initiatieven op de
+                                                                               Ontwikkelen geïntegreerde tooling
+   regionale programmeertafels.
+                                                                               Hoewel er de afgelopen jaren diverse tools zijn ontwikkeld door
+                                                                               netbeheerders en marktpartijen – zoals netcapaciteitskaarten, energiehub
+➢ Versimpeld klantperspectief opstellen: Binnen de klantreis wordt een
+                                                                               scaninstrumenten en optimalisatiesoftware voor opwek en verbruik – zijn
+  “one-stop-shop” benadering nagestreefd: zo veel mogelijk één loket           deze hulpmiddelen momenteel versnipperd en onvoldoende met elkaar
+  voor initiatiefnemers, waar alle nodige informatie en ondersteuning          verbonden. Door het koppelen en integreren van de verschillende tools die
+  samenkomt. Hierbij wordt expliciet onderzocht hoe initiatiefnemers           worden gebruikt in het energiehub-proces, kan een doorlopende digitale
+  sneller inzicht hebben in wat voor type oplossing geschikt is (dit betreft   keten ontstaan van de eerste verkenning tot de exploitatie. Het doel hierbij is
+  ook inzicht in niet-energiehub oplossingen, bijvoorbeeld individuele         om alle stappen van een energiehub (‘scan → analyse → ontwerp → contract
+  oplossingen achter de meter). Hiermee zorgen we dat initiatiefnemers         → operatie’) door ICT te ondersteunen, op elkaar aan te laten sluiten, en waar
+  snel ‘op het juiste spoor komen’, de juiste ondersteuning en informatie      mogelijk te automatiseren. Dit zorgt voor snellere en minder foutgevoelige
+  krijgen en niet in een vergevorderd stadium met de netbeheerder tot de       processen, net-conforme ontwerpen van hubs en efficiëntere samenwerking
+  conclusie komen dat een energiehub niet de juiste oplossing is.              tussen de betrokken partijen. Om dit te bewerkstelligen, stellen we binnen
+  Netbeheerder Liander heeft reeds positieve ervaringen met het                deze versnellingsactie de volgende activiteiten voor:
+  opzetten van een dergelijke ‘one-stop-shop’.
+                                                                               ➢ Integrale toolketen opzetten: breng de bestaande tools in kaart en
+➢ Gestandaardiseerde intake & vereisten ontwikkelen: Ontwikkel                   ontwikkel een platform dat ze aan elkaar koppelt tot één logisch proces.
+  uniforme formats voor hub-aanvragen en plannen. Dit omvat
+  bijvoorbeeld een standaard intakeformulier en duidelijke                     ➢ Een toegangspunt voor tools inrichten: richt een centraal punt in
+  kwaliteitseisen (minimale data over verbruiksprofielen, planningen,            (bijvoorbeeld via het Kennisplatform Energiehubs), waar
+  deelnemende partijen, etc.) om direct bij de start in te dienen. Een hub-      initiatiefnemers en ondersteuners alle relevante instrumenten kunnen
+  regisseur of procesbegeleider kan initiatieven helpen deze vereisten te        vinden en (deels) gebruiken.
+  verzamelen, waardoor de eerste fase van verkenning sneller tot een
+  compleet dossier leidt.                                                      ➢ Standaardisatie data-uitwisseling: zet in op het gebruik van open
+                                                                                 standaarden voor data-uitwisseling tussen tools. Waar nodig worden
+➢ Kennisdeling tussen en/of certificering van hubregisseurs: om deze             nieuwe interfaces ontwikkeld om bestaande systemen te laten
+  klantreis te borgen is het nodig dat hubregisseurs deze doorleven en er        communiceren. Uitgangspunt bij de integratie is een federatieve
+                                                                                 aanpak – data blijven bij de bron (bijvoorbeeld bij netbeheerders) en
+
+
+
+                                                                                                                                                                 10
+       worden via gestandaardiseerde koppelingen opvraagbaar gemaakt door                               duidelijkheid over fases, leervragen, afhankelijkheden en beslismomenten),
+       andere tools (minimale duplicatie van gevoelige data).                                           zodat alle betrokken partijen gericht kunnen bijdragen en tijdig kunnen
+                                                                                                        beslissen over de introductie en opschaling van nieuwe contractvormen. Dit
+➢ Ontwikkel minimale eisen voor EMS-systemen: formuleer in                                              zorgt voor versnelling, consistentie en voorkomt dat verschillende regio’s of
+  samenwerking met het Nationaal EMS-programma basiseisen voor                                          netbeheerders langs elkaar heen werken. Om dit te bewerkstelligen, stellen
+  EMS-systemen die voor energiehubs worden ingezet. Denk hierbij aan                                    we binnen deze versnellingsactie de volgende activiteiten voor:
+  real-time meetfunctionaliteit, automatische sturing (bijv. afschakel-
+  functionaliteit bij overschrijding van vermogen), cybersecurity                                       ➢ Inventarisatie GTO-varianten en pilots: breng de reeds beschikbare
+                                                                                                          GTO-varianten en lopende pilots en hun huidige status en resultaten in
+  compliance en data-uitwisselingscapaciteit.
+                                                                                                          kaart (bijv. tijdsgebonden transportrechten, variabel transport, GTO
+                                                                                                          voor kleinverbruik, GTO over verschillende ringen).
+➢ Stimuleer EMS-adoptie: Geef actief voorlichting over het belang en de
+  mogelijkheden van EMS (bijv. via het kennisplatform energiehubs en/of                                 ➢ Ontwikkelpad opstellen: definieer een landelijk ontwikkelpad waarin de
+  het nationaal programma EMS) en zorg dat EMS-systemen voldoen aan                                       stappen en fasen voor ontwikkeling van GTO-varianten zijn vastgelegd.
+  de (in de vorige actie) geformuleerde basiseisen. Dit kan bijvoorbeeld                                  Hierbij worden volwassenheidsniveaus benoemd (experimenteren,
+                                                                                                          kleinschalige uitrol en grootschalige uitrol) en worden beslismomenten
+  door het gebruik van een EMS die voldoet aan de basiseisen
+                                                                                                          gepland voor eventuele landelijke uitrol of codewijzigingen. Op dit
+  voorwaardelijk te maken voor het ontvangen van een energiehub-                                          moment lijken de 'GTO met een capaciteitsbeperkend contract (CBC)’
+  subsidie.                                                                                               en de ‘GTO met A65-invoeding’ op korte termijn de meeste impact te
+                                                                                                          kunnen maken.
+    ➢ Ontwikkelen van ontwerp- en interface-standaarden: ontwikkel
+      samen met marktpartijen (technologiebedrijven, EMS-leveranciers)                                  ➢ GTO+ beoordelingskade ontwikkelen: het opstellen van een landelijk
+      ontwerpstandaarden voor energiehubs. Deze standaarden worden                                        uniform kader voor het uitvoeren en evalueren van GTO+ concepten.
+      vastgelegd en breed gecommuniceerd in technische richtlijnen.                                       Hierin worden eenduidige criteria opgenomen voor het wel/niet kunnen
+                                                                                                          sluiten van verschillende productvarianten 6, zoals:
+Opstellen ontwikkelpad GTO-productvarianten                                                               o GTO over meerdere ringen, met combinaties vermaasd.
+Door landelijk een gecoördineerd overzicht te creëren van de huidige en                                   o GTO met CBC/CSC
+beoogde GTO-productvarianten, inclusief pilots en evaluaties, ontstaat een                                o GTO met A3-A54 en A6 (invoeding)
+gemeenschappelijk beeld waarop beleid en uitvoering kunnen sturen. Het                                    o GTO met meerdere A6 of A74 aansluitingen
+doel hiervan is om een transparant ontwikkelpad neer te zetten (met                                       o GTO met meerdere combinaties van A6 en A74.
+
+
+5   A3: 60 kVA – 0,3 MVA, A4: 0,3 MVa – 3MVA, A5: 0,3 MVA – 3MVA, A6: 3MVA – 10 MVA, A7: > 10 MVA MS,          Zie ook Artikel 7.1e uit het ACM Codebesluit over aansluitcombinaties die mogelijk gemaakt
+                                                                                                               6
+
+
+A7: >10 MVA TS/HS.                                                                                             worden: https://zoek.officielebekendmakingen.nl/stcrt-2025-43262.pdf
+
+
+
+
+                                                                                                                                                                                                            11
+   o   GTO met daarbinnen diverse samenhangende GTO’s                           kosten/baten en randvoorwaarden. Deze profielen fungeren als
+   o   Energiehub product voor kleinverbruikers                                 template of “menu” voor nieuwe initiatiefnemers.
+
+
+➢ Transparant communiceren: het ontwikkelpad en de varianten                ➢ Landelijk templates opzetten voor de aanpak van green field
+                                                                              bedrijventerreinen en woonwijken:
+  publiceren via bijvoorbeeld het Kennisplatform Energiehubs of
+                                                                              Nieuwe bedrijventerreinen en nieuwe woonwijken (greenfields) bieden
+  Netbeheer Nederland, zodat initiatiefnemers, netbeheerders,
+                                                                              kansen om energiehubs van meet af aan (“by design”) in te richten,
+  overheden en marktpartijen weten welke GTO-producten beschikbaar
+                                                                              maar tot nu toe ontbreekt een generieke aanpak om dit consequent te
+  zijn of in de pijplijn zitten (en hierop kunnen anticiperen).
+                                                                              doen. Door landelijk templates en richtlijnen op te stellen voor
+                                                                              netbewust ontwerpen en ontwikkelen van nieuwe gebieden, zorgen we
+Doorontwikkelen energiehub proposities                                        dat bij ruimtelijke planning al rekening wordt gehouden met collectieve
+Door landelijk de bestaande en nieuwe energiehub-proposities te               energie-oplossingen.
+analyseren en scherper te definiëren, kunnen we zorgen dat energiehubs
+herkenbare en aantrekkelijkere concepten worden. Het doel hiervan is om     ➢ Uniforme communicatieboodschap uitdragen: landelijk afstemmen
+de inhoudelijke, economische, technische en organisatorische kant van         hoe energiehubs als propositie worden gepositioneerd (consistent
+energiehubs te verhelderen en te standaardiseren, waardoor betrokken          verhaal over wat is een energiehub, wat is de rol in het energiesysteem,
+partijen beter begrijpen wat verschillende energiehubconcepten inhouden       en waarom is het aantrekkelijk). Dit verwoorden in communicatie-
+en wat de waarde is. Dit zorgt voor een sterkere businesscase, meer           uitingen, leidraden en subsidies, zodat één helder beeld uitgedragen
+vertrouwen bij deelnemers en investeerders, en gemakkelijkere opschaling.     wordt.
+Om dit te bewerkstelligen, stellen we de volgende activiteiten voor:
+                                                                            Coördineren landelijke innovatie-aanpak
+➢ Typologie en best practices verzamelen: systematisch bestaande en in      Deze versnellingsactie focust zich op het coördineren van de
+  ontwikkeling zijnde energiehub-concepten in kaart brengen (bijv.          (door)ontwikkeling en opschaling van innovatieve energiehub oplossingen.
+  bedrijfspark-hubs, buurtbatterijen, laadplein-hubs, multi-commodity       Hierbij wordt vooral gedacht aan systeem integrale energiehubs die
+  hubs) en hun kenmerken, verdienmodellen en organisatievormen              meerdere energiedragers en schaalniveaus omvatten, zoals:
+  analyseren. Hieruit een typologie afleiden van een beperkt aantal
+  hoofdcategorieën energiehubs.                                             •   Multi commodity: hubs waarbij verschillende energiedragers
+                                                                                gecombineert worden
+➢ Propositieprofielen aanscherpen: per type energiehub een uitgewerkt       •   Multi schaal: hubs waar gebruikers op verschillende
+  profiel maken met onder andere een beschrijving van functionaliteiten         netvlakken/schaalniveaus samenwerken
+  (techniek, IT, EMS), betrokken partijen en rollen, verwachte
+
+
+                                                                                                                                                         12
+•   Multi gebruiker: hubs waarbij groot verbruik, klein verbruik en             4. Advies voor vervolg
+    bijvoorbeeld energiegemeenschappen samenwerken.                             Deze versnellingsagenda vormt een pakket van ‘no-regret’ versnellingsacties
+                                                                                die nu in uitvoering gebracht kunnen worden om de realisatie van
+Door centraal regie te nemen kan er tussen lopende innovaties, pilots en
+                                                                                energiehubs te versnellen. Ons advies is om deze acties met urgentie te
+onderzoeken kennis uitgewisseld worden en kun je kennis hiaten en best
+                                                                                prioriteren en te concretiseren. Het coördinatieteam Energiehubs kan hierin
+practices beter identificeren. Dit helpt in de opschaling en standaardisering
+                                                                                een regierol nemen om te zorgen voor samenhang en voortgang over de
+van nieuwe concepten en in het regisseren van pilots. Om dit te
+                                                                                acties heen. Dit team ziet erop toe dat de acties worden omgezet naar
+bewerkstelligen, stellen we de volgende activiteiten voor:
+                                                                                concrete projecten en koppelt de resultaten daarvan periodiek terug binnen
+                                                                                het Stimuleringsprogramma Energiehubs.
+➢ Innovatie-ecosysteem opzetten: het opzetten en coördineren van een
+  nationaal netwerk waarin netbeheerders, provincies, ROMs, bedrijven,          Concretisering betekent voor de versnellingsacties binnen regionaal
+  kennisinstellingen en marktpartijen samenkomen om kennis en                   programmeren dat er samen met de provincies afspraken worden gemaakt
+  ervaringen rond energiehub-innovaties te delen (bijvoorbeeld via de           over de inrichting van de regionale programmeertafels en de
+  ontmoetingsplaats en het kennisplatform). Hierbij expliciet ook de            (door)ontwikkeling van een gezamenlijk afwegingskader. Aandachtspunt
+  samenwerking zoeken met bestaande initiatieven en programma's                 hierbij is het bieden van duidelijkheid én tegelijkertijd het behouden van
+  zoals de ‘Multi-Commodity Energyhub Roadmap’ en de Topsector                  voldoende ruimte voor eigen invulling op basis van de regionale context.
+  energie.
+                                                                                Concretisering betekent voor de versnellingsacties onder ‘landelijk
+➢   Gezamenlijke innovatieagenda formuleren: een gezamenlijke agenda            faciliteren’ dat op korte termijn een gecommitteerde uitvoeringsplanning
+    opstellen met prioritaire leervragen en pilotthema’s.                       wordt opgesteld, waarin minimaal de tijdslijn, een verantwoordelijk(e)
+                                                                                actiehouder(s) en de verwachte impact of benodigde middelen zijn
+➢ Centrale leer- en kennisstructuur uitbreiden: via het Kennisplatform          uitgewerkt.
+  Energiehubs relevante resultaten van innovatietrajecten en pilots
+  ontsluiten (bijv. factsheets, evaluaties, best-practices).                    Tot slot adviseren we om deze versnellingsagenda jaarlijks te herijken op
+                                                                                basis van de voortgang, ervaringen uit de regionale programmeertafels en
+                                                                                nieuwe inzichten. Op deze manier blijft de versnellingsagenda een lerend en
+                                                                                adaptief instrument dat meegroeit met de praktijk en tussentijds bijstuurt
+                                                                                waar nodig. Zo wordt geborgd dat het stimuleringsprogramma ook op
+                                                                                langere termijn flexibel blijft inspelen op wat nodig is voor de succesvolle
+                                                                                opschaling van energiehubs.
+
+
+
+
+                                                                                                                                                               13
+COLOFON
+
+
+28 mei 2026, versie 1.2
+
+Opgesteld door APPM in opdracht van het ministerie van Economische
+Zaken en Klimaat en de Rijksdienst voor Ondernemend Nederland, in het
+kader van het Stimuleringsprogramma Energiehubs.
+
+
+
+
+                                                                        14
+Dit is een publicatie van:
+
+Rijksdienst voor Ondernemend Nederland
+Graadt van Roggenweg 200, 3531 AH Utrecht
+Postbus 8242, 3503 RE Utrecht
+T +31 (0) 88 042 42 42
+Contact
+www.rvo.nl
+Deze publicatie is tot stand gekomen in opdracht van het Ministerie van
+Economische Zaken en Klimaat.
+
+© Rijksdienst voor Ondernemend Nederland | augustus 2026
+Publicatienummer: RVO-182-2026/RP-DUZA
+
+De Rijksdienst voor Ondernemend Nederland (RVO) stimuleert duurzaam,
+agrarisch, innovatief en internationaal ondernemen. Met subsidies, het vinden
+van zakenpartners, kennis en het voldoen aan wet- en regelgeving. RVO werkt
+in opdracht van ministeries en de Europese Unie.
+
+
+RVO is een onderdeel van het ministerie van Economische Zaken en Klimaat.
+

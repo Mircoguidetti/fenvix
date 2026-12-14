@@ -1,0 +1,733 @@
+URL: https://www.tomshardware.com/news/optanes-final-voyage-intel-quietly-launches-p5810x-ssds
+Scaricata: 2026-12-14 02:05 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Optane's Final Voyage: Intel Quietly Launches P5810X SSDs | Tom's Hardware
+Skip to main content
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+Contact me with news and offers from
+tomshardware
+and other Future brands.
+Sign Up
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Join Tom’s Hardware today
+Upgrade to Tom’s Hardware Premium
+Explore
+GO PREMIUM
+Choose how you want to join Tom’s Hardware
+MEMBER
+Get started with free access to reviews, badges and discussions.
+Become a member
+Premium member
+Unlock exclusive tools and insights for enthusiasts who want more.
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+Become a premium member
+Go beyond the headlines with Tom’s Hardware Premium
+Access Bench, Roadmaps, deep analysis and other exclusive tools.
+Explore PREMIUM
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+of
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+1
+of
+5
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+2
+of
+5
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+3
+of
+5
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+4
+of
+5
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+5
+of
+5
+Explore PREMIUM
+Welcome
+to
+Tom's Hardware club
+!
+Hi
+,
+Your membership journey starts here.
+Keep exploring and earning more as a member.
+MY ACCOUNT
+Earn your first
+badge
+Read 1 article to unlock your first badge.
+Keep earning badges
+Explore ways to get more involved as a member.
+Latest on CPUs
+News, reviews, and technical insights.
+Explore
+GPU Insights
+Reviews, benchmarks, and updates on current GPUs.
+Explore
+See what you’ve unlocked.
+Explore your membership
+benefits.
+Explore
+Unlock Premium
+Limited-time Premium offer
+Cancel anytime
+Explore premium
+Sign Out
+Premium Member
+Hi
+,
+Keep exploring with your premium access.
+GO TO PREMIUM HUB
+Premium Tools
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+My Account
+Sign Out
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+Contact me with news and offers from
+tomshardware
+and other Future brands.
+Sign Up
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Tom's Hardware
+US Edition
+UK
+US
+Australia
+Canada
+RSS
+Sign in
+View Profile
+Sign out
+Search
+Search Tom's Hardware
+Best Picks
+CPU Buying Advice
+CPU Best Picks
+CPU Reviews
+GPU Buying Advice
+GPU Best Picks
+GPU Reviews
+Laptop Buying Advice
+Laptop Best Picks
+Laptop Reviews
+More Buying Advice
+Keyboard Best Picks
+Gaming Monitor Best Picks
+Gaming Headset Best Picks
+3D Printer Best Picks
+Webcam Best Picks
+Mice Best Picks
+How We Test
+CPUs
+CPU Brands
+Nvidia RTX Spark
+AMD Ryzen
+Intel Core Ultra
+Qualcomm Snapdragon X
+Apple Silicon (M-Series)
+Platforms
+X86
+RISC-V
+ARM
+Zen 5
+AM5
+Oryon
+Chipmaking
+DUV
+EUV
+Rare Earth Metals
+Photonics
+GPUs
+GPU Brands
+Nvidia Blackwell
+Nvidia GeForce
+AMD Radeon
+Intel Arc
+Memory Tech
+GDDR7
+GDDR8
+HBM
+AI Architecture
+Nvidia Vera Rubin
+Meta MTIA
+Google TPU
+AMD Instinct
+Microsoft Maia
+Drivers
+PC Components
+Memory
+RAM
+DRAM
+DDR5
+Storage
+HDDs
+SSDs
+Cooling
+Air Cooling
+Liquid Cooling
+Thermal Paste
+Networking
+Routers
+Motherboards
+Overclocking
+PC Cases
+PC Building
+Power Supplies
+News
+Tech Industry News
+CPU News
+GPU News
+Chips Act
+Semiconductors
+Cybersecurity
+Supercomputers
+Quantum Computing
+Company News
+AMD
+Intel
+Nvidia
+Microsoft
+TSMC
+IBM
+ASML
+Newsletters
+Laptops
+Gaming Laptops
+Ultrabooks
+Processors
+Intel Lunar Lake
+Intel Panther Lake
+AMD Strix Point
+AMD Gorgon Point
+Qualcomm Snapdragon X
+Qualcomm Snapdragon X2
+Laptop Brands
+Apple
+Asus
+HP
+Lenovo
+Microsoft
+MSI
+Razer
+Desktops
+PC Building
+PC Cases
+Gaming PCs
+Monitors
+Gaming Monitors
+Peripherals
+Keyboards
+Mice
+3D Printers
+Headphones
+Desktop Brands
+Acer
+Alienware
+Corsair
+CyberPowerPC
+Gigabyte
+MSI
+Software & AI
+Artificial Intelligence
+Machine Learning
+R&D
+Intel Gaudi
+Cerebras
+xAI
+LLMs
+OpenAI
+Anthropic
+DeepSeek
+Gemini
+Grok
+Operating Systems
+Windows
+MacOS
+iOS
+ChromeOS
+Linux
+Software
+Programming
+Applications
+Microsoft Office
+Web Browsers
+Coupons
+Laptop and PC Coupons
+Dell Coupon Codes
+Asus Coupon Codes
+Logitech Promo Codes
+Samsung Promo codes
+Hardware Coupons
+Newegg Promo Codes
+Corsair Discount Codes
+Razer Promo Codes
+Anycubic Discount codes
+Software Coupons
+Bitdefender Coupons
+Simplisafe Coupons
+MacPaw Coupons
+Squarespace Coupon Codes
+Gaming Coupons
+Kinguin Discount Codes
+Loaded Discount Codes
+Logitech G Promo Codes
+SteelSeries Coupons
+More
+Premium
+Forums
+Home
+Best Picks
+View Best Picks
+CPU Buying Advice
+CPU Best Picks
+CPU Reviews
+GPU Buying Advice
+GPU Best Picks
+GPU Reviews
+Laptop Buying Advice
+Laptop Best Picks
+Laptop Reviews
+More Buying Advice
+Keyboard Best Picks
+Gaming Monitor Best Picks
+Gaming Headset Best Picks
+3D Printer Best Picks
+Webcam Best Picks
+Mice Best Picks
+How We Test
+CPUs
+View CPUs
+CPU Brands
+Nvidia RTX Spark
+AMD Ryzen
+Intel Core Ultra
+Qualcomm Snapdragon X
+Apple Silicon (M-Series)
+Platforms
+X86
+RISC-V
+ARM
+Zen 5
+AM5
+Oryon
+Chipmaking
+View Chipmaking
+DUV
+EUV
+Rare Earth Metals
+Photonics
+GPUs
+View GPUs
+GPU Brands
+Nvidia Blackwell
+Nvidia GeForce
+AMD Radeon
+Intel Arc
+Memory Tech
+GDDR7
+GDDR8
+HBM
+AI Architecture
+Nvidia Vera Rubin
+Meta MTIA
+Google TPU
+AMD Instinct
+Microsoft Maia
+Drivers
+PC Components
+View PC Components
+Memory
+RAM
+DRAM
+DDR5
+Storage
+View Storage
+HDDs
+SSDs
+Cooling
+View Cooling
+Air Cooling
+Liquid Cooling
+Thermal Paste
+Networking
+View Networking
+Routers
+Motherboards
+Overclocking
+PC Cases
+PC Building
+Power Supplies
+News
+View News
+Tech Industry News
+View Tech Industry News
+CPU News
+GPU News
+Chips Act
+Semiconductors
+Cybersecurity
+Supercomputers
+Quantum Computing
+Company News
+AMD
+Intel
+Nvidia
+Microsoft
+TSMC
+IBM
+ASML
+Newsletters
+Laptops
+View Laptops
+Gaming Laptops
+Ultrabooks
+Processors
+Intel Lunar Lake
+Intel Panther Lake
+AMD Strix Point
+AMD Gorgon Point
+Qualcomm Snapdragon X
+Qualcomm Snapdragon X2
+Laptop Brands
+Apple
+Asus
+HP
+Lenovo
+Microsoft
+MSI
+Razer
+Desktops
+View Desktops
+PC Building
+View PC Building
+PC Cases
+Gaming PCs
+Monitors
+View Monitors
+Gaming Monitors
+Peripherals
+View Peripherals
+Keyboards
+Mice
+3D Printers
+Headphones
+Desktop Brands
+Acer
+Alienware
+Corsair
+CyberPowerPC
+Gigabyte
+MSI
+Software & AI
+View Software & AI
+Artificial Intelligence
+View Artificial Intelligence
+Machine Learning
+R&D
+Intel Gaudi
+Cerebras
+xAI
+LLMs
+View LLMs
+OpenAI
+Anthropic
+DeepSeek
+Gemini
+Grok
+Operating Systems
+View Operating Systems
+Windows
+MacOS
+iOS
+ChromeOS
+Linux
+Software
+View Software
+Programming
+Applications
+Microsoft Office
+Web Browsers
+Coupons
+View Coupons
+Laptop and PC Coupons
+View Laptop and PC Coupons
+Dell Coupon Codes
+Asus Coupon Codes
+Logitech Promo Codes
+Samsung Promo codes
+Hardware Coupons
+View Hardware Coupons
+Newegg Promo Codes
+Corsair Discount Codes
+Razer Promo Codes
+Anycubic Discount codes
+Software Coupons
+View Software Coupons
+Bitdefender Coupons
+Simplisafe Coupons
+MacPaw Coupons
+Squarespace Coupon Codes
+Gaming Coupons
+View Gaming Coupons
+Kinguin Discount Codes
+Loaded Discount Codes
+Logitech G Promo Codes
+SteelSeries Coupons
+Premium
+Forums
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Become a Member in Seconds
+Unlock instant access to exclusive member features.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+Join the club
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+An account already exists for this email address, please log in.
+Trending
+Go Ad-free
+Gift Guides
+RTX Spark Deals
+AI Data Centers
+TH App
+AMD Venice
+Nova Lake
+Vera Rubin
+RAM Shortage
+Tom's 30th Anniversary
+RAM Combo Deals
+PC Components
+Storage
+SSDs
+Optane's Final Voyage: Intel Quietly Launches P5810X SSDs
+News
+By
+Anton Shilov
+Published
+11 November 2022
+Everything comes to an end eventually.
+When you purchase through links on our site, we may earn an affiliate commission.
+Here’s how it works
+.
+(Image credit: Intel)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Email
+Instagram
+Share this article
+7
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Intel has quietly begun shipping its Optane SSD DC P5810X drives, which could be its last storage device based on the 3D XPoint memory. The new SSDs offer extremely high performance and ultimate durability at 100 drive writes per day (DWPD). Still, they are hardly different from the original Optane SSD DC P5800X-series products. So, what would you expect from
+the deceased Optane division
+?
+Intel's Optane SSD DC P5810X series currently includes 400GB and 800GB models that come in a 2.5-inch U.2 form factor with a PCIe 4.0 x4 interface. The drives sport performance figures up to 7200 MBps sequential read speed as well as up to 5400 MBps (800GB SKU) or 6000 MBps (400GB SKU) sequential write speed (such speeds make these drives one of the
+best SSDs
+today). As for random read/write performance, the drives are capable of up to 1.5M/1.38M IOPS at a five µs read/write latency.
+The main selling point of these drives is, of course, their endurance rating of 100 DWPD, something that conventional 3D NAND-based products cannot offer, which is why
+Kioxia has XL-NAND
+and
+Samsung has Z-NAND
+(and which still cannot match the endurance of Intel's Optane DC).
+Intel's Optane SSD DC P5810X line belongs to the codenamed Alder Stream family of drives, which already includes P5800X-series products, so it is logical to expect the new products to use similar controllers and 3D XPoint memory media. Meanwhile, the new P5810X drives have a considerably higher active power rating than their P5810X brethren, which on the one hand, means that they can sustain high temperatures for prolonged periods (yet they are not going higher than 70°C), but on the other hand indicates their lower their economic efficiency.
+(Image credit: Tom's Hardware/Intel)
+We do not know how exactly Intel plans to position the new P5810X SSDs against existing P5800X drives. Intel has barely ever publicly talked about its Optane SSD DC P5810X drives. We only know about them because these devices (along with their Optane SSD DC P5811X counterparts in ruler form factor)
+passed NVMe interoperability tests early this year
+at the University of New Hampshire InterOperability Laboratory (the main validator of NVMe-compliant SSDs and controllers).
+You may like
+Kioxia unveils E1.L SSDs for hyperscalers with up to 122.88TB capacity
+Kioxia's 3rd-gen XL-Flash hits Optane-class 3-microsecond read latency with 70% higher density
+Enterprise SSD roadmaps examined: who has dated 512TB drives and 100 million IOPS
+Perhaps the most important thing about the Optane SSD DC P5810X and Optane SSD DC P5811X is that these are probably the last 3D XPoint drives ever launched by Intel, as the company officially
+killed its Optane business
+earlier this year. We have no idea how long Intel plans to ship its 3D XPoint-based products, though we are sure that the company does not intend to produce 3D XPoint devices with a PCIe Gen5 interface.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+TOPICS
+Intel
+See all comments (7)
+Anton Shilov
+Social Links Navigation
+Contributing Writer
+Anton Shilov is a contributing writer at Tom’s Hardware. Over the past couple of decades, he has covered everything from CPUs and GPUs to supercomputers and from modern process technologies and latest fab tools to high-tech industry trends.
+Read more
+SSDs
+Kioxia unveils E1.L SSDs for hyperscalers with up to 122.88TB capacity
+SSDs
+Kioxia's 3rd-gen XL-Flash hits Optane-class 3-microsecond read latency with 70% higher density
+SSDs
+Enterprise SSD roadmaps examined: who has dated 512TB drives and 100 million IOPS
+SSDs
+Phison details SSD with a built-in NPU and 64GB of memory that supports AI frameworks on the drive
+SSDs
+VAST says petabyte SSDs will outgrow today’s parallel file system RAID
+SSDs
+Micron's next-generation 3D NAND to double bit density with over 400 layers, offering extreme performance
+Latest in SSDs
+SSDs
+With flash prices dropping, SSDs are primed to get cheaper — steep declines in spot pricing are set to collide with more capacity coming online
+SSDs
+Global retail SSD shipments fell 19% in 2025 amid sky-high NAND prices
+SSDs
+SSD pricing relief could be coming as flash pricing plummets more than 20% in spot market as demand weakens
+External SSDs
+Samsung Portable SSD P7 1TB review: A bursty, good first impression
+SSDs
+Cohesity’s new 430TB QLC flash appliance wants to supplant HDDs in the data center with a rapid all-flash array
+SSDs
+Best Buy accused of taking 4TB Samsung SSD during laptop warranty repair
+Latest in News
+Data Centers
+Elon Musk plans to build massive 64-foot-tall wall around Colossus AI data center power plant to reduce noise pollution
+Big Tech
+Nvidia to tackle chip smuggling by leasing advanced AI chips to regional cloud providers, rather than selling them
+Applications
+Discord rebuilt using Rust to reduce impact on PC resources and gaming performance
+Linux
+Linux-based media player brings native Dolby Vision and HDR10+ to PCs for 4K viewing
+Retro Gaming
+Developer builds open-source emulator that supports 386, 486, and Pentium-era PCs with automatic game configuration
+Data Centers
+400-megawatt Texas AI data center pauses construction amid uncertainty about electrical grid connection
+7 Comments
+Comment from the forums
+helper800
+Ill buy a 2 drives and leave one in the box as an investment. May be worth something to a collector some day.
+Reply
+bit_user
+Meanwhile, the new P5810X drives have a considerably higher active power rating than their P5810X brethren
+I'm guessing the second one should be "P5800X".
+I stumbled across these, a month ago, while looking up the P5800X on ark.intel.com.
+Reply
+2Be_or_Not2Be
+helper800
+said:
+Ill buy a 2 drives and leave one in the box as an investment. May be worth something to a collector some day.
+If you can even find them! Newegg has the P5800X in U.2 format listed for a lot higher than it should be, based upon prev gen pricing. I'm not even sure where you would get the P5810X, unless you have a business connection with some distributors like Ingram Micro, etc.
+I would be drooling over a drive that matches the best PCIe 4.0 x4 drives in r/w, but beat all of them in latency & sheer responsiveness. The higher price, of course, is why Intel decided it wasn't going to continue. But I guess if you have to have it, especially for a replacement/expansion of a server currently with Optane drives as primary storage, you'll pay the price. 'Cause if you only use Optane, you probably have a specific performance reason for it, and the pricing of the drives is only a bump in the road.
+Reply
+Mpablo87
+Intel Quietly ? ?
+Good Intel !
+Reply
+bit_user
+2Be_or_Not2Be
+said:
+If you can even find them! Newegg has the P5800X in U.2 format listed for a lot higher than it should be, based upon prev gen pricing.
+For a while, you could buy the 400 GB model directly from Newegg for $1057. That's the best online price I saw for it, except when you factor in their markdown they had during the Oct 12-13 SSD sale (but it was sold out, by the time I even noticed). I no longer see them listing the 400 GB model as "sold by Newegg". So, I guess they're not expecting any more to come back in stock?
+As for U.2 vs PCIe half-height/half-length, I have only ever seen the P5800X in U.2 form factor. And I definitely looked around. I don't mind, because my drive bays are directly behind a big 140 mm intake fan, whereas the PCIe cards are passively cooled and wouldn't get as much airflow. The only annoying part is having to buy a ~$35 adapter + cable to connect it to a M.2 slot.
+2Be_or_Not2Be
+said:
+I'm not even sure where you would get the P5810X, unless you have a business connection with some distributors like Ingram Micro, etc.
+Yeah... the P5800X wasn't exactly a retail product, but at least they were individually packaged. It could be that the P5810X is only available in bulk.
+2Be_or_Not2Be
+said:
+I would be drooling over a drive that matches the best PCIe 4.0 x4 drives in r/w, but beat all of them in latency & sheer responsiveness.
+I'm conflicted about whether to use it, because disk caching and write buffering works
+really
+well. So, the advantage over a
+reasonably
+fast SSD is probably going to be unnoticeable by me.
+2Be_or_Not2Be
+said:
+The higher price, of course, is why Intel decided it wasn't going to continue.
+I think Intel cancelled it when they noticed battery-backed RAM was both faster and a similar cost per GB. If you add some NAND, the battery just has to be big enough to save the contents on power-loss. Maybe a super-capacitor would even be enough?
+And as good as the new drive's endurance is (100 DWPD!), DRAM is far better.
+2Be_or_Not2Be
+said:
+But I guess if you have to have it, especially for a replacement/expansion of a server currently with Optane drives as primary storage, you'll pay the price. 'Cause if you only use Optane, you probably have a specific performance reason for it, and the pricing of the drives is only a bump in the road.
+It's really for use cases like databases and storing index data for distributed filesystems that Optane comes into its own. Also, super write-heavy use cases that would wear out NAND drives too rapidly.
+Reply
+polnoch
+I'm owner of INTEL SSDPEK1W120GA. And I can say, it's very sad that they killed optane. Why? Because I use this drive for SWAP for host system and VMs. And it's very first time in my life when I never see out-of-memory things... Optane has latency in about 10 times less than just normal nvme SSD, also it has good durability - exactly what is important for a swap.
+Reply
+bit_user
+polnoch
+said:
+it's very sad that they killed optane. Why?
+I know it's kind of buried in a longish post (above), but the best explanation I've heard is:
+"I think Intel cancelled it when they noticed battery-backed RAM was both faster and a similar cost per GB."
+The math is just upside down, for Optane. They couldn't get good scaling in the vertical direction, and I don't know if areal density is even scaling as well as DRAM, much less NAND.
+polnoch
+said:
+Because I use this drive for SWAP for host system and VMs. And it's very first time in my life when I never see out-of-memory things... Optane has latency in about 10 times less than just normal nvme SSD, also it has good durability - exactly what is important for a swap.
+Ideally, don't over-provision your VMs' memory, and then you shouldn't have so many issues with swapping. But, if you must provision more total RAM than you have on the host, I agree that a fast swap drive is very beneficial.
+However, if the host can accommodate more DRAM, that's an even better option and probably not much more expensive than relying on Optane-backed swap.
+Either way, another thing you might look into is memory-compression. I think there are a couple different implementations, but one is called ZRAM. I have no experience with them.
+Reply
+View All 7 Comments
+Show more comments
+Tom's Hardware is part of Future US Inc, an international media group and leading digital publisher.
+Visit our corporate site
+.
+Add as a preferred source on Google
+Terms and conditions
+Contact Future's experts
+Privacy policy
+Cookies policy
+Accessibility Statement
+Advertise with us
+About us
+Coupons
+Careers
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036.

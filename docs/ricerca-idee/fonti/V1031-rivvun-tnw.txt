@@ -1,0 +1,136 @@
+URL: https://thenextweb.com/news/rivvun-ai-seed-enterprise-spend-recovery-icertis
+Scaricata: 2026-12-14 02:05 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Icertis veterans raise $7.55 million to build the AI layer that recovers money enterprises don’t know they’re losing
+Skip to content
+Toggle Navigation
+News
+Events
+TNW Conference
+All Events
+Newsletters
+Advertise with us
+Jobs
+Contact
+News
+News
+News
+News
+Latest
+Deep tech
+Sustainability
+Ecosystems
+Data and security
+Fintech and ecommerce
+Future of work
+More
+Startups and technology
+Investors and funding
+Government and policy
+Corporates and innovation
+This article was published on
+June 10, 2026 GMT
+Insider
+Icertis veterans raise $7.55 million to build the AI layer that recovers money enterprises don’t know they’re losing
+June 10, 2026 - 11:55 am GMT
+Add as a preferred source
+Read more TNW news
+Credit: Rivvun AI
+TL;DR
+Icertis veterans raised $7.55M in seed funding for Rivvun AI, which builds autonomous agents to recover enterprise spend and revenue that disappears between contract obligations and financial settlement. The $2T headline figure is a company projection, not an independently verified total.
+Rivvun AI, a Seattle-based startup founded by former senior executives at contract management platform Icertis, has raised $7.55 million in an oversubscribed seed round co-led by Sitara Capital and 3one4 Capital. The company is building what it calls an autonomous AI execution layer that sits between enterprise systems and recovers money lost in the gap between commercial obligations and financial settlement.
+The founding team spent a decade at
+Icertis
+, which manages contract lifecycles for some of the world’s largest commercial portfolios and has approached $350 million in annual recurring revenue. CEO Anand Veerkar and co-founder Niranjan Umarane say they saw the same pattern across every industry: terms were precisely structured, but financial execution against them was not.
+The $2 trillion claim
+Rivvun cites McKinsey research finding that enterprise procurement functions lose up to one-third of planned savings during execution, with an additional 3 to 4% of total external spend lost to transaction inefficiency and non-compliance. The company extrapolates this to more than $2 trillion across Fortune 2000 revenues.
+That figure is a company projection based on applying McKinsey’s percentages to aggregate revenue, not an independently verified total. The McKinsey research itself is about procurement savings leakage, not a measurement of the full gap Rivvun claims to address. The underlying problem, that money owed under negotiated agreements goes uncollected because no system enforces outcomes, is real and well-documented. The $2 trillion headline should be treated as directional, not precise.
+How it works
+Rivvun connects to existing ERP, CRM, and procurement systems without replacing them. Its agents interpret commercial obligations, identify what has not settled as agreed, and initiate recovery at the transaction level.
+Two agent families power the platform.
+Spend Assurance
+on the buy side recovers supplier rebates, pricing commitments, and procurement obligations that have gone unenforced. Margin Defence on the sell side recovers customer settlement variances, trade term discrepancies, and revenue that left the P&L without authorisation.
+Vertical-first design
+Rivvun deploys with industry-specific agent logic rather than a horizontal approach. Chargeback mechanics in pharma, which involve GPO compliance and government pricing obligations, are structurally different from settlement gaps in banking or trade term failures in consumer goods.
+The company says it launches across pharma, healthcare, banking, CPG/retail, and industrial verticals. Whether
+vertical-specific agents
+can deliver accurate recovery at the transaction level across all five sectors simultaneously from a seed-stage company is an open question.
+The team
+Veerkar and Umarane are joined by serial entrepreneur Patrick Linton, who brings experience scaling global operations for
+enterprise software companies
+. 3one4 Capital manages $800 million in committed capital and called the founding team “one of the strongest founder-market fits we’ve seen in the vertical AI category.”
+“The enterprise has spent years being told AI will transform how it operates,” Veerkar said. “What it needed was AI that creates direct, measurable impact on the P&L.” That framing, tying AI value to recovered dollars rather than productivity narratives, is deliberate. It is also the
+exact claim
+that will be easiest to verify or disprove once the platform is deployed.
+Story by
+Cristian Dina
+Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing hi
+(show all)
+Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing himself as one of the most connected and respected voices in the ecosystem. At just 23 years old, Cristian was included in the Forbes 30 Under 30 2025 list, representing a new generation of tech builders, bold thinkers who move fast, build with purpose, and create real impact.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Published
+June 10, 2026 - 11:55 am UTC
+Back to top
+Get more TNW on Google
+Add as a preferred source
+Read more TNW news
+Follow on Google
+@thenextweb
+Story by a
+Cristian Dina
+Popular articles
+1
+Fig and Elastic partner to help security teams prevent silent gaps in detection coverage
+2
+Italy fines Meta €805m over Facebook’s access to Android photos
+3
+AI stocks suffer their biggest sell-off in months as data centre backlash reaches Washington
+4
+DoorDash agrees to buy Instacart in a deal worth about $17bn
+5
+DeepSeek reportedly raises $15bn from Tencent and CATL ahead of IPO
+Get the TNW newsletter
+✕
+Close
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Related Articles
+contributed
+Fig and Elastic partner to help security teams prevent silent gaps in detection coverage
+insider
+Italy fines Meta €805m over Facebook’s access to Android photos
+insider
+AI stocks suffer their biggest sell-off in months as data centre backlash reaches Washington
+merge-and-acquisition
+DoorDash agrees to buy Instacart in a deal worth about $17bn
+insider
+DeepSeek reportedly raises $15bn from Tencent and CATL ahead of IPO
+The heart of tech
+More TNW
+Media
+Events
+Newsletters
+About TNW
+Advertise with us
+Terms & Conditions
+Cookie Statement
+Privacy Statement
+Consent Preferences
+A Tekpon Company
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.
