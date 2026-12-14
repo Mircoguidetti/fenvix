@@ -1,0 +1,27 @@
+Rete 25 GbE in affitto: 28.00 euro/mese per host
+
+G= 64 GB freddi per host (euro per GB-mese):
+  DRAM DDR5 1.859 | DRAM DDR4 1.000
+  NVMe mirror: 15,36 TB 0.0570 | 7,68 TB 0.0661 | 3,84 TB 0.0797
+  pool RAM ferma: rete gia' presente 0.0000 | rete 25 GbE nuova 0.4375 | + copia su NVMe 7,68 TB 0.5036
+  DRAM DDR5 / NVMe 7,68 TB = 28 volte
+
+G=128 GB freddi per host (euro per GB-mese):
+  DRAM DDR5 1.859 | DRAM DDR4 1.000
+  NVMe mirror: 15,36 TB 0.0570 | 7,68 TB 0.0661 | 3,84 TB 0.0797
+  pool RAM ferma: rete gia' presente 0.0000 | rete 25 GbE nuova 0.2188 | + copia su NVMe 7,68 TB 0.2849
+  DRAM DDR5 / NVMe 7,68 TB = 28 volte
+
+G=256 GB freddi per host (euro per GB-mese):
+  DRAM DDR5 1.859 | DRAM DDR4 1.000
+  NVMe mirror: 15,36 TB 0.0570 | 7,68 TB 0.0661 | 3,84 TB 0.0797
+  pool RAM ferma: rete gia' presente 0.0000 | rete 25 GbE nuova 0.1094 | + copia su NVMe 7,68 TB 0.1755
+  DRAM DDR5 / NVMe 7,68 TB = 28 volte
+
+G=512 GB freddi per host (euro per GB-mese):
+  DRAM DDR5 1.859 | DRAM DDR4 1.000
+  NVMe mirror: 15,36 TB 0.0570 | 7,68 TB 0.0661 | 3,84 TB 0.0797
+  pool RAM ferma: rete gia' presente 0.0000 | rete 25 GbE nuova 0.0547 | + copia su NVMe 7,68 TB 0.1208
+  DRAM DDR5 / NVMe 7,68 TB = 28 volte
+
+Pareggio rete 25 GbE nuova = NVMe mirror: 423 GB (7,68 TB), 491 GB (15,36 TB), 351 GB (3,84 TB) per host

@@ -28,6 +28,8 @@ Dati (con fonte):
   Hetzner CX23 5,99 euro/mese per 4 GB [K2005]
   Hydra TCO RDMA 970 $ per macchina in 3 anni [S2002]
 Ipotesi: ammortamento 36 o 60 mesi; mirror NVMe x2.
+Giro 2: il secondo modo DAVVERO indipendente (altra fonte di prezzo: affitto mensile Hetzner 2026, per host) e'
+  S2_costo_gb_mese_hetzner.awk. S2_costo_gb_mese.awk resta solo come CONTROLLO ARITMETICO (stesse costanti).
 """
 
 EUR_USD = 7.09 / 5.99
@@ -43,6 +45,8 @@ def costi(mesi):
     b = NVME_EUR_GB * MIRROR / mesi
     righe = [("(a) DRAM in piu' sull'host", a), ("(b) NVMe locale (mirror x2)", b)]
     righe.append(("(c1) RAM ferma, TCP, ridondanza EC 1,25x (solo RAM ferma)", 0.0))
+    # giro 2 (rilievo S2-2): se schede RDMA e switch ci sono GIA' (condizione 1 del verdetto), sono gia' pagati
+    righe.append(("(c1) RAM ferma, RDMA GIA' PRESENTE (gia' pagato), EC 1,25x", 0.0))
     righe.append(("(c1) RAM ferma, TCP, copia di sicurezza su NVMe", b))
     rdma_eur_mese = RDMA_USD_MACCHINA_3ANNI / EUR_USD / 36
     for gb in (64, 128, 256):

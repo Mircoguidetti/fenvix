@@ -1,5 +1,7 @@
 # Uso: awk -f S2_costo_gb_mese.awk < /dev/null
-# S2 - secondo metodo, indipendente dal .py: si parte dal COSTO PER HOST IN UN ANNO e poi si divide.
+# S2 - CONTROLLO ARITMETICO del .py (giro 2, rilievo S2-5): stesse costanti e stessa formula riordinata (per host
+# e poi diviso per G). Controlla solo i conti, NON le ipotesi. Il secondo modo indipendente e'
+# S2_costo_gb_mese_hetzner.awk (altra fonte di prezzo).
 # Cosa vendiamo e a chi: software che sposta le pagine fredde delle VM KVM fuori dalla DRAM locale,
 #   per provider di hosting medi e MSP che comprano i server. Qui solo costo per GB-mese, niente mercato.
 # Esempio: un host con G GB di pagine fredde da sistemare (G = 64, 128, 256).

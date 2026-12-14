@@ -1,0 +1,18 @@
+== ammortamento 3 anni (euro per GB-mese) ==
+G= 64  DRAM 1.3056  NVMe 0.0354  RDMA+EC 0.3557  RDMA+EC+NVMe_backup 0.3910  RAM_vendibile_EC 1.8719
+G=128  DRAM 1.3056  NVMe 0.0354  RDMA+EC 0.1778  RDMA+EC+NVMe_backup 0.2132  RAM_vendibile_EC 1.8719
+G=256  DRAM 1.3056  NVMe 0.0354  RDMA+EC 0.0889  RDMA+EC+NVMe_backup 0.1243  RAM_vendibile_EC 1.8719
+pareggio RDMA=NVMe: G = 644 GB per host
+
+== ammortamento 5 anni (euro per GB-mese) ==
+G= 64  DRAM 0.7833  NVMe 0.0212  RDMA+EC 0.3557  RDMA+EC+NVMe_backup 0.3769  RAM_vendibile_EC 1.8719
+G=128  DRAM 0.7833  NVMe 0.0212  RDMA+EC 0.1778  RDMA+EC+NVMe_backup 0.1991  RAM_vendibile_EC 1.8719
+G=256  DRAM 0.7833  NVMe 0.0212  RDMA+EC 0.0889  RDMA+EC+NVMe_backup 0.1101  RAM_vendibile_EC 1.8719
+pareggio RDMA=NVMe: G = 1073 GB per host
+
+  1 Gbit/s:  32.77 us/pagina,       31 mila pagine/s
+ 10 Gbit/s:   3.28 us/pagina,      305 mila pagine/s
+ 25 Gbit/s:   1.31 us/pagina,      763 mila pagine/s
+100 Gbit/s:   0.33 us/pagina,     3052 mila pagine/s
+A=3 anni: NVMe deve salire di 2.5 volte per pareggiare RDMA; DRAM costa 14.7 volte RDMA
+A=5 anni: NVMe deve salire di 4.2 volte per pareggiare RDMA; DRAM costa 8.8 volte RDMA

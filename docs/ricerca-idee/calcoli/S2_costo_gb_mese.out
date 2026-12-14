@@ -1,0 +1,44 @@
+NVMe 0.6365 euro/GB; DRAM 47.00 euro/GB; RAM venduta 1.4975 euro/GB-mese
+RDMA (Hydra) 22.76 euro/mese per macchina
+
+== ammortamento 36 mesi (euro per GB-mese) ==
+(a) DRAM in piu' sull'host                                       1.3056
+(b) NVMe locale (mirror x2)                                      0.0354
+(c1) RAM ferma, TCP, ridondanza EC 1,25x (solo RAM ferma)        0.0000
+(c1) RAM ferma, RDMA GIA' PRESENTE (gia' pagato), EC 1,25x       0.0000
+(c1) RAM ferma, TCP, copia di sicurezza su NVMe                  0.0354
+(c1) RAM ferma, RDMA, EC 1,25x, 64 GB per macchina               0.3557
+(c1) RAM ferma, RDMA, EC 1,25x, 128 GB per macchina              0.1778
+(c1) RAM ferma, RDMA, EC 1,25x, 256 GB per macchina              0.0889
+(c2) RAM vendibile (prezzo CX23), EC 1,25x                       1.8719
+(c2) RAM vendibile (prezzo CX23), replica 2x                     2.9950
+
+== ammortamento 60 mesi (euro per GB-mese) ==
+(a) DRAM in piu' sull'host                                       0.7833
+(b) NVMe locale (mirror x2)                                      0.0212
+(c1) RAM ferma, TCP, ridondanza EC 1,25x (solo RAM ferma)        0.0000
+(c1) RAM ferma, RDMA GIA' PRESENTE (gia' pagato), EC 1,25x       0.0000
+(c1) RAM ferma, TCP, copia di sicurezza su NVMe                  0.0212
+(c1) RAM ferma, RDMA, EC 1,25x, 64 GB per macchina               0.3557
+(c1) RAM ferma, RDMA, EC 1,25x, 128 GB per macchina              0.1778
+(c1) RAM ferma, RDMA, EC 1,25x, 256 GB per macchina              0.0889
+(c2) RAM vendibile (prezzo CX23), EC 1,25x                       1.8719
+(c2) RAM vendibile (prezzo CX23), replica 2x                     2.9950
+
+Pareggio RDMA = NVMe con ammortamento NVMe 36 mesi: 644 GB prestati per macchina
+
+Pareggio RDMA = NVMe con ammortamento NVMe 60 mesi: 1073 GB prestati per macchina
+
+DRAM costa 36.9 volte l'NVMe mirror per GB
+
+Rete (solo serializzazione, senza intestazioni ne' protocollo):
+  1 Gbit/s:  32.77 us per pagina 4 KiB, max       31 mila pagine/s, 0.125 GB/s
+ 10 Gbit/s:   3.28 us per pagina 4 KiB, max      305 mila pagine/s, 1.250 GB/s
+ 25 Gbit/s:   1.31 us per pagina 4 KiB, max      763 mila pagine/s, 3.125 GB/s
+100 Gbit/s:   0.33 us per pagina 4 KiB, max     3052 mila pagine/s, 12.500 GB/s
+
+Ammortamento NVMe 36 mesi: RDMA+EC a 256 GB = NVMe se il prezzo NVMe sale di 2.5 volte
+  RDMA+EC a 256 GB costa 14.7 volte MENO della DRAM nuova
+
+Ammortamento NVMe 60 mesi: RDMA+EC a 256 GB = NVMe se il prezzo NVMe sale di 4.2 volte
+  RDMA+EC a 256 GB costa 8.8 volte MENO della DRAM nuova
