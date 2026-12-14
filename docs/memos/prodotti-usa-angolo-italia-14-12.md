@@ -154,7 +154,8 @@ fisso poi percentuale del risparmio". Gli unici dove la percentuale è naturale 
   FSE 2.0 come difesa" con il **filtro vecchio** ("solo codice"). Qui sono rivalutati con il filtro nuovo di Mirco (mesi
   o anni per il prodotto vero, manutenzione come difesa) e passano deboli, per i motivi e con le prove sopra. Non è una
   contraddizione sui fatti: cambia il filtro.
-- `docs/memos/copia-prodotto-angolo-14-12.md` (giro W, altro thread) guarda altre coppie (Blacksmith + GitLab): nessuna
+- `docs/memos/copia-prodotto-angolo-14-12.md` (giro W, altro thread) guarda 7 coppie di infrastruttura (Blacksmith,
+  ScaleOps, VMware, Turbonomic, Nutanix, Spot/Zesty, Blacksmith UE) e sceglie Blacksmith + GitLab: nessuna
   sovrapposizione con queste.
 - Gli ID delle fonti di questo memo usano i prefissi Z1-Z7 (giro 15: Z1-Z3; giro 16: Z4-Z7), perché W e X erano già
   usati da altri thread per altre pagine.
@@ -189,5 +190,17 @@ esterno: vedi la sezione "Registro della revisione" in fondo (aggiornata a ogni 
   CEO diceva 36 coppie (sono 38); la scheda Z6 diceva "circa 10 concorrenti" (43 applicativi di 38 fornitori); la
   scheda Z5 diceva "quasi 2.000 studi" per EvenUp (la fonte dice più di 2.000). Corretti.
 - **Giro 4** (revisore nuovo, solo sulle correzioni del giro 3): 0 errori. **PULITO.**
+- **Giro 5** (revisore nuovo, sulla sezione "Rapporto con gli altri memo" aggiunta dopo l'unione con il lavoro degli
+  altri thread e sul cambio dei prefissi in Z1-Z7): 0 critici, 0 alti, 1 medio, 1 basso; pulito per la regola (zero
+  critici o alti). Medio: il numero "94 applicativi riconvalidati su 476" (scheda Z6) aveva solo il calcolo in Python;
+  l'uscita awk salvata conteneva una riga che il programma awk non calcolava → scritto
+  `calcoli/Z6-mercato-riconvalide.awk` (dà 94 su 476 come il Python) e rigenerato `Z6-mercato_awk.out`. Basso: l'altro
+  memo guarda 7 coppie, non solo Blacksmith + GitLab → frase corretta.
+- **Giro 6** (revisore nuovo, sulle correzioni del giro 5): 0 critici, 0 alti, 0 medi, 2 bassi. **PULITO.** Bassi: questa
+  riga era un segnaposto (ora scritta); non era nominato `calcoli/Z6-mercato-riconvalide_awk.out` (stessa riga, 94 su
+  476). Nota del revisore: l'awk usa la stessa regola del Python in un altro linguaggio; un suo terzo controllo con
+  grep/sort/uniq dà lo stesso 94 su 476.
 
-Totale: 4 giri; rilievi per giro (critici/alti/medi/bassi): 0/1/1/3, 0/0/0/2, 0/0/0/3, 0/0/0/0. Esito dell'ultimo giro: pulito.
+Totale: 6 giri; rilievi (critici/alti/medi/bassi): 0/1/1/3, 0/0/0/2, 0/0/0/3, 0/0/0/0, 0/0/1/1, 0/0/0/2. Esito
+dell'ultimo giro: pulito. I due bassi dell'ultimo giro sono corretti qui e riguardano solo questo registro.
+
