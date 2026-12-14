@@ -1,0 +1,24 @@
+pareggio: 44.4x un core
+sr2   parendi/1core=    0.5x  costo IPU/CPU per test=85.87
+sr3   parendi/1core=    2.9x  costo IPU/CPU per test=15.18
+sr4   parendi/1core=    9.7x  costo IPU/CPU per test= 4.58
+sr5   parendi/1core=   16.1x  costo IPU/CPU per test= 2.75
+sr6   parendi/1core=   21.7x  costo IPU/CPU per test= 2.04
+sr7   parendi/1core=   28.9x  costo IPU/CPU per test= 1.54
+sr8   parendi/1core=   31.5x  costo IPU/CPU per test= 1.41
+sr9   parendi/1core=   42.9x  costo IPU/CPU per test= 1.03
+sr10  parendi/1core=   49.8x  costo IPU/CPU per test= 0.89
+sr11  parendi/1core=   56.1x  costo IPU/CPU per test= 0.79
+sr12  parendi/1core=   61.9x  costo IPU/CPU per test= 0.72
+sr13  parendi/1core=   65.2x  costo IPU/CPU per test= 0.68
+sr14  parendi/1core=   70.0x  costo IPU/CPU per test= 0.63
+sr15  parendi/1core=   73.7x  costo IPU/CPU per test= 0.60
+lr2   parendi/1core=    0.5x  costo IPU/CPU per test=84.90
+lr3   parendi/1core=    6.7x  costo IPU/CPU per test= 6.60
+lr4   parendi/1core=   12.3x  costo IPU/CPU per test= 3.60
+lr5   parendi/1core=   21.2x  costo IPU/CPU per test= 2.09
+lr6   parendi/1core=   26.6x  costo IPU/CPU per test= 1.67
+lr7   parendi/1core=   37.9x  costo IPU/CPU per test= 1.17
+lr8   parendi/1core=   52.7x  costo IPU/CPU per test= 0.84
+lr9   parendi/1core=   65.9x  costo IPU/CPU per test= 0.67
+lr10  parendi/1core=   85.0x  costo IPU/CPU per test= 0.52

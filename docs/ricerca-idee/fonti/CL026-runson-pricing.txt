@@ -1,0 +1,1350 @@
+URL: https://runs-on.com/pricing/
+Scaricata: 2026-12-14 17:04 UTC
+HTTP: 200 text/html 
+---
+GitHub Actions runner pricing — one flat annual license | RunsOn
+runs
+-
+on
+:
+v3.8
+changelog
+pricing
+benchmarks
+docs
+blog
+1.4k
+search
+⌘
+K
+Quickstart →
+runs
+-
+on
+:
+Search docs
+⌘
+K
+Pricing
+Benchmarks
+Docs
+Blog
+Changelog
+Troubleshooting
+GitHub
+Install in 10 min
+One flat license.
+Compute at cost.
+AWS bills you for the instances at spot prices, with no markup. You
+pay us one license a year per company, sized by the jobs you run:
+no seats, no minute-metering.
+EUR €
+USD $
+Free
+non-commercial
+€0
+OSS, non-profits
+get it free →
+Starter
+< 50k jobs/mo
+€300
+/ yr
+fits ~65% of teams
+start trial →
+Growth
+< 200k jobs/mo
+€900
+/ yr
+~23% of teams
+start trial →
+Scale
+< 500k jobs/mo
+€1,800
+/ yr
+~7% of teams
+start trial →
+enterprise
+Sponsorship
+500k+ jobs/mo, no limit
+full server and agent source code
+priority support on Slack Connect
+your logo on our homepage, if you want
+€3,600
+/ yr
+Buy on AWS Marketplace →
+goes on your AWS bill and commit
+Or pay by card →
+15 days free on Starter, Growth and Scale
+Not sure how many jobs you run?
+Start on Starter. No limit
+is enforced, so your jobs keep running whatever the volume. Once
+your numbers are in, we move you to the step that fits.
+Every step includes
+Flex
+and Fleet
+, every
+release and AMI, community Slack (email support on every paid
+step), and one license for all the GitHub orgs and AWS accounts you
+own. Short spikes never move you up a step.
+Free for open source and non-profits.
+These run on it:
+The full product for non-profit, open-source and personal
+non-commercial projects, in exchange for a public link back to
+runs-on.com.
+Get a free license →
+“After
+benchmarking a lot of tools
+, it's the best. We run
+thousands of jobs per day
+. Costs divided by 4.”
+Corentin Smith, CTO
+“
+Less than 10 min
+to test, install and use. Cache download speed is
+blazing fast
+.”
+Christopher Brookes, SRE
+Your AWS bill,
+per minute
+#
+This is your AWS bill, not ours — RunsOn adds no markup. Per-minute
+rates below fold in a gp3 root volume (set its size and throughput
+below) and the runner's public IPv4, compared against the equivalent GitHub-hosted runner.
+Estimate your own bill in the calculator →
+arch
+x64 · intel/amd
+arm64
+windows
+gpu
+generation
+auto · best price/perf
+6 · intel
+7a · amd
+7i · intel
+8a · amd
+8i · intel
+8azn · hi-freq
+8i · burstable
+auto · best price/perf
+graviton2
+graviton3
+graviton4
+graviton5
+n/a
+n/a
+pricing
+spot
+on-demand
+gp3 root
+gb
+mb/s
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+1cpu
+t8i.medium
+$0.0007
+$0.0020
+3×
+3,246
+2,269
++43%
+2cpu
+m8a.large
+$0.0009
+$0.0060
+7×
+3,809
+2,269
++68%
+4cpu
+m8a.xlarge
+$0.0016
+$0.0120
+8×
+3,809
+2,269
++68%
+8cpu
+c8id.2xlarge
+$0.0022
+$0.0220
+10×
+3,258
+2,269
++44%
+16cpu
+c8id.4xlarge
+$0.0042
+$0.0420
+10×
+3,258
+2,269
++44%
+32cpu
+c8id.8xlarge
+$0.0078
+$0.0820
+11×
+3,258
+2,269
++44%
+48cpu
+c8a.12xlarge
+$0.0121
+—
+—
+3,817
+—
+—
+64cpu
+c8i-flex.16xlarge
+$0.0089
+$0.1620
+18×
+3,258
+2,269
++44%
+96cpu
+c8id.24xlarge
+$0.0183
+$0.2520
+14×
+3,258
+2,269
++44%
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+1cpu
+m8g.medium
+$0.0007
+—
+—
+1,942
+—
+—
+2cpu
+m8g.large
+$0.0011
+$0.0050
+5×
+1,942
+1,874
++4%
+4cpu
+m8g.xlarge
+$0.0017
+$0.0080
+5×
+1,942
+1,874
++4%
+8cpu
+c8g.2xlarge
+$0.0034
+$0.0140
+4×
+1,947
+1,874
++4%
+16cpu
+c8g.4xlarge
+$0.0047
+$0.0260
+6×
+1,947
+1,874
++4%
+32cpu
+c8g.8xlarge
+$0.0079
+$0.0500
+6×
+1,947
+1,874
++4%
+48cpu
+c8g.12xlarge
+$0.0097
+—
+—
+1,947
+—
+—
+64cpu
+c8g.16xlarge
+$0.0123
+$0.0980
+8×
+1,947
+1,874
++4%
+96cpu
+c8g.24xlarge
+$0.0159
+—
+—
+1,947
+—
+—
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+2cpu
+m8i.large
+$0.0021
+$0.0100
+5×
+4cpu
+m8i.xlarge
+$0.0038
+$0.0220
+6×
+8cpu
+m8i.2xlarge
+$0.0072
+$0.0420
+6×
+16cpu
+c8i.4xlarge
+$0.0139
+$0.0820
+6×
+32cpu
+c8i.8xlarge
+$0.0274
+$0.1620
+6×
+64cpu
+c8i.16xlarge
+$0.0545
+$0.3220
+6×
+96cpu
+c8i.24xlarge
+$0.0815
+$0.5520
+7×
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+4cpu·T4
+g4dn.xlarge
+$0.0038
+$0.0520
+14×
+8cpu·T4
+g4dn.2xlarge
+$0.0044
+—
+—
+16cpu·A10G
+g5.4xlarge
+$0.0149
+—
+—
+48cpu·4×T4
+g4dn.12xlarge
+$0.0208
+—
+—
+spot prices (7-day average, cheapest zone)
+· us-east-1 · gpu families  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+2cpu
+c6i.large
+$0.0009
+$0.0060
+7×
+2,289
+2,269
++1%
+4cpu
+c6i.xlarge
+$0.0014
+$0.0120
+9×
+2,289
+2,269
++1%
+8cpu
+c6i.2xlarge
+$0.0026
+$0.0220
+8×
+2,289
+2,269
++1%
+16cpu
+c6i.4xlarge
+$0.0076
+$0.0420
+6×
+2,289
+2,269
++1%
+32cpu
+c6i.8xlarge
+$0.0152
+$0.0820
+5×
+2,289
+2,269
++1%
+48cpu
+c6i.12xlarge
+$0.0118
+—
+—
+2,289
+—
+—
+64cpu
+c6i.16xlarge
+$0.0128
+$0.1620
+13×
+2,289
+2,269
++1%
+96cpu
+c6i.24xlarge
+$0.0222
+$0.2520
+11×
+2,289
+2,269
++1%
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+1cpu
+m7a.medium
+$0.0006
+$0.0020
+3×
+2,875
+2,269
++27%
+2cpu
+c7a.large
+$0.0008
+$0.0060
+7×
+2,875
+2,269
++27%
+4cpu
+c7a.xlarge
+$0.0016
+$0.0120
+7×
+2,875
+2,269
++27%
+8cpu
+c7a.2xlarge
+$0.0031
+$0.0220
+7×
+2,875
+2,269
++27%
+16cpu
+c7a.4xlarge
+$0.0052
+$0.0420
+8×
+2,875
+2,269
++27%
+32cpu
+c7a.8xlarge
+$0.0092
+$0.0820
+9×
+2,875
+2,269
++27%
+48cpu
+c7a.12xlarge
+$0.0111
+—
+—
+2,875
+—
+—
+64cpu
+c7a.16xlarge
+$0.0139
+$0.1620
+12×
+2,875
+2,269
++27%
+96cpu
+c7a.24xlarge
+$0.0205
+$0.2520
+12×
+2,875
+2,269
++27%
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+2cpu
+c7i.large
+$0.0008
+$0.0060
+7×
+3,000
+2,269
++32%
+4cpu
+c7i.xlarge
+$0.0014
+$0.0120
+9×
+3,000
+2,269
++32%
+8cpu
+c7i.2xlarge
+$0.0029
+$0.0220
+8×
+3,000
+2,269
++32%
+16cpu
+c7i.4xlarge
+$0.0052
+$0.0420
+8×
+3,000
+2,269
++32%
+32cpu
+c7i.8xlarge
+$0.0105
+$0.0820
+8×
+3,000
+2,269
++32%
+48cpu
+c7i.12xlarge
+$0.0142
+—
+—
+3,000
+—
+—
+64cpu
+c7i.16xlarge
+$0.0197
+$0.1620
+8×
+3,000
+2,269
++32%
+96cpu
+c7i.24xlarge
+$0.0253
+$0.2520
+10×
+3,000
+2,269
++32%
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+1cpu
+m8a.medium
+$0.0006
+$0.0020
+3×
+3,809
+2,269
++68%
+2cpu
+c8a.large
+$0.0009
+$0.0060
+7×
+3,817
+2,269
++68%
+4cpu
+c8a.xlarge
+$0.0015
+$0.0120
+8×
+3,817
+2,269
++68%
+8cpu
+c8a.2xlarge
+$0.0031
+$0.0220
+7×
+3,817
+2,269
++68%
+16cpu
+c8a.4xlarge
+$0.0050
+$0.0420
+8×
+3,817
+2,269
++68%
+32cpu
+c8a.8xlarge
+$0.0102
+$0.0820
+8×
+3,817
+2,269
++68%
+48cpu
+c8a.12xlarge
+$0.0121
+—
+—
+3,817
+—
+—
+64cpu
+c8a.16xlarge
+$0.0148
+$0.1620
+11×
+3,817
+2,269
++68%
+96cpu
+c8a.24xlarge
+$0.0196
+$0.2520
+13×
+3,817
+2,269
++68%
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+2cpu
+c8i.large
+$0.0009
+$0.0060
+7×
+3,258
+2,269
++44%
+4cpu
+c8i.xlarge
+$0.0014
+$0.0120
+9×
+3,258
+2,269
++44%
+8cpu
+c8i.2xlarge
+$0.0027
+$0.0220
+8×
+3,258
+2,269
++44%
+16cpu
+c8i.4xlarge
+$0.0037
+$0.0420
+11×
+3,258
+2,269
++44%
+32cpu
+c8i.8xlarge
+$0.0099
+$0.0820
+8×
+3,258
+2,269
++44%
+48cpu
+c8i.12xlarge
+$0.0126
+—
+—
+3,258
+—
+—
+64cpu
+c8i.16xlarge
+$0.0145
+$0.1620
+11×
+3,258
+2,269
++44%
+96cpu
+c8i.24xlarge
+$0.0249
+$0.2520
+10×
+3,258
+2,269
++44%
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+1cpu
+m8azn.medium
+$0.0008
+$0.0020
+2×
+4,261
+2,269
++88%
+2cpu
+m8azn.large
+$0.0014
+$0.0060
+4×
+4,261
+2,269
++88%
+4cpu
+m8azn.xlarge
+$0.0028
+$0.0120
+4×
+4,261
+2,269
++88%
+48cpu
+m8azn.12xlarge
+$0.0230
+—
+—
+4,261
+—
+—
+96cpu
+m8azn.24xlarge
+$0.0428
+$0.2520
+6×
+4,261
+2,269
++88%
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+1cpu
+t8i.medium
+$0.0007
+$0.0020
+3×
+3,246
+2,269
++43%
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+2cpu
+t4g.large
+$0.0008
+$0.0050
+6×
+1,108
+1,874
+−41%
+4cpu
+t4g.xlarge
+$0.0012
+$0.0080
+7×
+1,108
+1,874
+−41%
+8cpu
+t4g.2xlarge
+$0.0018
+$0.0140
+8×
+1,108
+1,874
+−41%
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+1cpu
+m7g.medium
+$0.0008
+—
+—
+1,568
+—
+—
+2cpu
+c7g.large
+$0.0009
+$0.0050
+6×
+1,566
+1,874
+−16%
+4cpu
+c7g.xlarge
+$0.0015
+$0.0080
+5×
+1,566
+1,874
+−16%
+8cpu
+c7g.2xlarge
+$0.0031
+$0.0140
+5×
+1,566
+1,874
+−16%
+16cpu
+c7g.4xlarge
+$0.0042
+$0.0260
+6×
+1,566
+1,874
+−16%
+32cpu
+c7g.8xlarge
+$0.0073
+$0.0500
+7×
+1,566
+1,874
+−16%
+48cpu
+c7g.12xlarge
+$0.0088
+—
+—
+1,566
+—
+—
+64cpu
+c7g.16xlarge
+$0.0115
+$0.0980
+9×
+1,566
+1,874
+−16%
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+1cpu
+m8g.medium
+$0.0007
+—
+—
+1,942
+—
+—
+2cpu
+c8g.large
+$0.0009
+$0.0050
+6×
+1,947
+1,874
++4%
+4cpu
+c8g.xlarge
+$0.0017
+$0.0080
+5×
+1,947
+1,874
++4%
+8cpu
+c8g.2xlarge
+$0.0034
+$0.0140
+4×
+1,947
+1,874
++4%
+16cpu
+c8g.4xlarge
+$0.0047
+$0.0260
+6×
+1,947
+1,874
++4%
+32cpu
+c8g.8xlarge
+$0.0079
+$0.0500
+6×
+1,947
+1,874
++4%
+48cpu
+c8g.12xlarge
+$0.0097
+—
+—
+1,947
+—
+—
+64cpu
+c8g.16xlarge
+$0.0123
+$0.0980
+8×
+1,947
+1,874
++4%
+96cpu
+c8g.24xlarge
+$0.0159
+—
+—
+1,947
+—
+—
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+runner
+instance
+RunsOn / min
+GitHub / min
+you save
+RunsOn CPU
+GitHub CPU
+CPU vs GitHub
+1cpu
+m9g.medium
+$0.0006
+—
+—
+2,471
+—
+—
+2cpu
+m9g.large
+$0.0009
+$0.0050
+6×
+2,471
+1,874
++32%
+4cpu
+m9g.xlarge
+$0.0019
+$0.0080
+4×
+2,471
+1,874
++32%
+8cpu
+m9g.2xlarge
+$0.0036
+$0.0140
+4×
+2,471
+1,874
++32%
+16cpu
+m9g.4xlarge
+$0.0057
+$0.0260
+5×
+2,471
+1,874
++32%
+32cpu
+m9g.8xlarge
+$0.0088
+$0.0500
+6×
+2,471
+1,874
++32%
+48cpu
+m9g.12xlarge
+$0.0124
+—
+—
+2,471
+—
+—
+64cpu
+m9g.16xlarge
+$0.0141
+$0.0980
+7×
+2,471
+1,874
++32%
+96cpu
+m9g.24xlarge
+$0.0264
+—
+—
+2,471
+—
+—
+spot prices (7-day average, cheapest zone)
+· us-east-1  · incl.
+30
+GB gp3 @
+400
+MB/s
++ public IPv4
+billed by AWS, to the second
+Everything you'll pay,
+line by line
+#
+Three lines, two of them to AWS. There is no fourth.
+See the fixed monthly cost and where it breaks even against GitHub →
+01
+The license
+A flat annual fee to RunsOn, divided however you like. It doesn't
+move with short spikes — only sustained overage above your tier
+moves you up a tier, prorated for the rest of the term.
+paid to
+RunsOn
+· once a year
+02
+EC2 compute
+Spot or on-demand instances and their EBS volumes, billed per
+second by AWS. You only pay while a job is running.
+paid to AWS · on your bill
+03
+Control plane
+The small Fargate service that launches your runners and the AWS
+services around it, plus the S3 cache bucket and data transfer, in
+your region. From about $7 a month; no egress to a third party.
+paid to AWS · on your bill
+Already a customer?
+#
+Already have a license? Everything you need to manage payment, review
+invoices, and track your runner volume lives in one of these portals.
+Billing portal
+Update payment details and download invoices, or find where to manage an AWS Marketplace license.
+Open portal →
+License usage
+Check your monthly runner volume and tier.
+View usage →
+LemonSqueezy
+legacy
+Older billing portal for pre-Stripe licenses.
+Open portal →
+The fine print,
+up front
+#
+Metered by the minute?
+No.
+a flat fee a year
+Priced per seat?
+No.
+everyone in the company
+Short spikes charged?
+Never.
+only two months over moves you up
+How many AWS accounts?
+All of them.
+and every GitHub org you own
+Your license
+Do you meter minutes or charge per seat?
++
+No. The license is a flat annual fee per legal entity. Whether you run 10k or 490k jobs a month, the license price is the same within a tier — it's keyed to a volume tier, not a per-minute meter. Short spikes are never charged; only sustained overage above your tier (two months running) moves you up a tier, prorated. Your compute cost lives entirely on your own AWS bill.
+Which tier am I on?
++
+The three Commercial tiers map to jobs per month (one runner per job):
+Starter
+under 50k (about 65% of teams),
+Growth
+under 200k (~23%), and
+Scale
+under 500k (~7%). Past 500k jobs a month (~5% of teams) you're on Sponsorship, our Enterprise plan for sponsors, which has no volume limit. A "runner" is a single ephemeral runner RunsOn launches — one per GitHub Actions job. Not sure where you land? Start on
+Starter
+. No limit is enforced: your jobs keep running whatever the volume, and once your numbers are in we move you to the tier that fits. You can follow your monthly runner counts on the
+license usage page
+.
+Who can use the license?
++
+Your employees and contractors can use RunsOn solely on your behalf, and you're responsible for their compliance. Affiliates are covered only when included in the applicable License Plan, order form, invoice, checkout terms, or written agreement.
+What's a stack deployment?
++
+One RunsOn install — a CloudFormation stack in one AWS account/region. Deploy as many as you need (e.g. prod + staging + multiple regions); your license covers all of them.
+Paying and trying
+Can I pay in USD, or through AWS Marketplace?
++
+Both. Checkout supports EUR and USD, and Sponsorship (the Enterprise plan) can be bought through
+AWS Marketplace
+so the license lands on your existing AWS invoice and draws down committed spend.
+How does the free trial work?
++
+15 days, with payment details collected at checkout. You deploy the real stack into your own account and run real jobs — there's no sandbox, because the product only ever runs in your account. If you stop, the stack is yours to tear down.
+Flex vs Fleet — what's the difference?
++
+Both are included.
+Flex
+launches one ephemeral instance per job — the simplest, most isolated mode.
+Fleet
+lets a platform team publish runner fleets in Terraform, and pulls jobs from GitHub's runner scale sets with no inbound endpoint. You can run both under one license.
+Try it on your own AWS account.
+The 15-day trial is the real product, running in your account from the first job.
+After it, Starter is
+€300
+a year, flat, for up to
+50k jobs a month.
+Start 15-day free trial →
+read the install guide
+payment details collected at checkout
+01
+Deploy the stack
+One CloudFormation template in your AWS account, about 10 minutes.
+02
+Change one line
+runs-on: runs-on=${{ github.run_id }}/family=m8+r8/cpu=4
+03
+Pay AWS for the minutes
+Spot prices with no markup; the license stays flat.
+Self-hosted GitHub Actions runners, in your own AWS account.
+Bootstrapped and self-funded: no VC, just paying customers.
+Quickstart →
+star on github
+Product
+quickstart
+self-hosted runners
+pricing
+github enterprise
+changelog
+blog
+testimonials
+Docs
+docs home
+runners
+magic cache
+security
+troubleshooting
+Compare
+benchmarks
+customer stories
+vs hosted runners
+vs ARC
+vs Blacksmith
+vs WarpBuild
+vs CodeBuild
+vs Namespace
+vs Depot
+vs terraform-aws-github-runner
+vs CircleCI
+vs Buildkite
+calculator
+Free tools
+bill bonsai
+state of actions
+actions lens
+github actions guide
+all tools
+© 2026 RunsOn
+·
+about
+·
+support
+·
+legal
+·
+built by
+Cyril Rohr
+ask AI about RunsOn
+runs-on
+:

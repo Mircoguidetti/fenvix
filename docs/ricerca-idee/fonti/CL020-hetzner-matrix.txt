@@ -1,0 +1,588 @@
+URL: https://www.hetzner.com/dedicated-rootserver/matrix-ax/
+Scaricata: 2026-12-14 17:03 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+AMD Processors Server – High-Performance Hetzner Servers
+THIS WEBSITE USES COOKIES
+We want you to have the best possible user experience on our website. We use cookies to analyze how visitors like you use our website, so we can make improvements. And we use cookies to make sure that the website functions normally. For more info, see our
+privacy policy
+. You can edit your cookie settings there at any time.
+Allow all cookies
+Allow necessary cookies
+×
+Choose your location settings
+Language
+Deutsch
+English
+Français
+Español
+Currency
+€
+EUR
+$
+USD
+Country (VAT)
+Country (VAT)
+All others
+Australia
+Austria
+Belgium
+Bulgaria
+Croatia
+Cyprus
+Czech Republic
+Denmark
+Estonia
+Finland
+France
+Germany
+Greece
+Hungary
+Ireland
+Italy
+Latvia
+Lithuania
+Luxembourg
+Malta
+Netherlands
+Norway
+Poland
+Portugal
+Romania
+Singapore
+Slovakia
+Slovenia
+South Africa
+Spain
+Sweden
+Switzerland
+Ukraine
+United Kingdom
+USA
+Save settings
+Ask AI
+Console
+Robot
+konsoleH
+Accounts
+AI
+New
+Inference API
+With open-weight AI models
+GPU-Line
+For AI workloads
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Dedicated
+Server Finder
+Find the right server for you
+AX-Line
+AMD based performance
+EX-Line
+Intel based performance
+GPU-Line
+Maximum workloads & ai
+SX-Line
+For large amounts of data
+DX-Line
+Dell server for heavy computing
+Server Auction
+Refurbished dedicated deals
+Server Auction
+Save money and do good for the planet with refurbished servers
+from
+€ 86.70 per month, excl. VAT
+Cloud
+Cloud Overview
+Affordable Cloud Hosting
+Cost-Optimized
+Perfect for test environments
+Regular Performance
+Best price-performance ratio
+General Purpose
+Ideal for business applications
+European Cloud
+Lower costs, more data sovereignty – with Hetzner Cloud
+Storage
+Object Storage
+S3-compatible storage
+Storage Box
+Cheap backup servers
+Sovereignty starts with hosting it yourself
+Start self-hosting with Hetzner
+Managed
+Web & Mail
+Webhosting
+Simple & cheap web hosting
+Domain Check
+Search for domains
+Registration Robot
+Domain registration
+Servers
+Managed Server
+Fully managed servers
+Cloud Storage
+Storage Share
+GDPR-compliant storage
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Services
+Domain & Security
+DNS Management
+Manage DNS entries and zones
+SSL-Certificate
+For any usecase
+Network
+Load Balancer
+Automatically distributing traffic
+For Business
+Custom Solutions
+Customized IT infrastructure
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Resources
+New
+Blog
+Inspiration, usecases & insights
+Newsletter
+Product news & updates
+Docs
+Self service and technical docs
+Tutorials
+Guides and how-tos
+Forum
+Community support & discussion
+Status
+System and service status
+API
+Automate via REST API
+Downloads
+Documents and forms
+Current topics
+Engineering
+Inference Experiment
+Engineering
+One-click self-hosting with coolify
+Engineering
+Your own vpn server with wireguard
+We noticed you're browsing from a different part of the world.
+Switch to settings tailored to your location?
+yes
+no
+AX-Line
+In the fast lane with AMD Processors Servers
+High performance thanks to AMD Ryzen™ and Epyc™ Processors with Zen architecture.
+AX servers are suitable for a wide range of applications and demonstrate high read and write speeds, especially when used as a database server.
+100% renewable grid electricity
+Waterless cooling
+Our servers are
+available in different locations.
+AX42
+2
+Types
+starting from
+max/mo.
+max/mo.
+€ 99.00 per month, excl. VAT
+€ 0.1586 per hour, excl. VAT
+/hr
+Configure
+setup fee
+once
+€ 49.00 one-time setup fee, excl. VAT
+speed
+*¹
+storage
+*¹
+Product details
+AX102
+4
+Types
+starting from
+max/mo.
+max/mo.
+€ 259.00 per month, excl. VAT
+€ 0.4150 per hour, excl. VAT
+/hr
+Configure
+setup fee
+once
+€ 129.00 one-time setup fee, excl. VAT
+speed
+*¹
+storage
+*¹
+Product details
+AX162
+4
+Types
+starting from
+max/mo.
+max/mo.
+€ 614.00 per month, excl. VAT
+€ 0.9840 per hour, excl. VAT
+/hr
+Configure
+setup fee
+once
+€ 304.00 one-time setup fee, excl. VAT
+speed
+*¹
+storage
+*¹
+Product details
+Hardware
+CPU
+AMD Ryzen™ 7 PRO 8700GE
+AMD Ryzen™ 9 7950X3D
+AMD EPYC™ 9454P
+CPU-Details
+Octa-Core
+Phoenix 1 (Zen4)
+Simultaneous Multithreading
+Virtualization (AMD-V)
+16 Core
+Raphael (Zen 4) mit AMD 3D V-Cache™ Technology
+Simultaneous Multithreading
+Virtualization (AMD-V)
+48-Core
+Genoa (Zen4)
+Simultaneous Multithreading
+Virtualization (AMD-V)
+RAM
+64 GB  up to 64 GB DDR5 ECC
+128 GB  up to 128 GB DDR5 ECC
+128 GB up to 512 GB DDR5 ECC reg.
+NVMe SSD
+NVMe Gen3 x4 SSD: The usable storage space is the total size of the hard disk(s) (RAID 1) minus the required storage space for the operating system, services, log files, temporary files and caching files.
+2x 512 GB  NVMe
+2x 1.92 TB up to 2x 7.68 TB  Gen4 NVMe DC-Edition
+2x 1.92 TB up to 2x 15.36 TB  NVMe DC-Edition
+Connection
+1 GBit/s port
+Guaranteed bandwidth
+1 GBit/s
+Software
+Operating system installation
+preinstalled
+Linux operating System (64-Bit)
+Debian 12.14 base, Debian 11.11 base, Arch Linux minimal, Ubuntu 24.04 LTS base, AlmaLinux 9.7 base, Rocky Linux 9.7 base, CentOS Stream 9 base, CentOS Stream 10 base, Debian 13 base, AlmaLinux 10 base, Rocky Linux 10 base, openSUSE 16 base, Ubuntu 26.04 LTS  base
+Arch Linux minimal, Debian 11.11 base, Ubuntu 22.04 LTS base, Debian 12.14 base, Ubuntu 22.04 LTS Nextcloud, Ubuntu 24.04 LTS base, AlmaLinux 9.7 base, Rocky Linux 9.7 base, CentOS Stream 9 base, CentOS Stream 10 base, Debian 13 base, AlmaLinux 10 base, Rocky Linux 10 base, openSUSE 16 base, Ubuntu 26.04 LTS  base
+Debian 11.11 base, Debian 12.14 base, Ubuntu 22.04 LTS Nextcloud, Ubuntu 22.04 LTS base, Arch Linux minimal, Ubuntu 24.04 LTS base, AlmaLinux 9.7 base, Rocky Linux 9.7 base, CentOS Stream 9 base, CentOS Stream 10 base, Debian 13 base, AlmaLinux 10 base, Rocky Linux 10 base, openSUSE 16 base, Ubuntu 26.04 LTS  base
+Windows Server 2025 Standard Edition
+optional
+€ 27.90, excl. VAT
+/ month
+€ 55.90, excl. VAT
+/ month
+Windows Server 2025 Datacenter Edition
+optional
+€ 173.40, excl. VAT
+/ month
+€ 346.80, excl. VAT
+/ month
+Operating system via VNC
+Virtual Network Computing, VNC, lets you install an operating system directly via the admin interface Robot.
+openSUSE 15.5
+Fedora 39, openSUSE 15.5
+Linux
+Apache
+MySQL
+available for LAMP
+PHP
+available for LAMP
+Power Consumption
+Idle Power Usage
+Power consumption values of the basic configuration. The values originate from the server qualification and may deviate in practice.
+26 Watt
+34 Watt
+61 Watt
+Max Power Usage
+Power consumption values of the basic configuration. The values originate from the server qualification and may deviate in practice.
+83 Watt
+166 Watt
+349 Watt
+Sustainability
+100% renewable grid electricity
+Service
+Traffic
+Traffic usage is unlimited and free of charge. Please note that our unlimited traffic policy does not apply to servers that have the 10G uplink addon.
+Unlimited
+Free internal traffic
+Primary IPv4
+optional IPv4 address
+1
+1
+1
+IPv6-Subnet (/64)
+24h server monitoring with email notification
+Full root access
+24h reset service via web interface
+You can trigger an automatic hardware reset via your Hetzner web interface or send a "Ctrl-Alt-Del" to your server. You also have the option of requesting a free manual hardware reset around the clock.
+Rescue-System
+VNC-Installation
+Virtual Network Computing, VNC, enables the operating system installation directly via the admin interface Robot.
+Image-Installer
+The Image Installer allows you to install operating system images conveniently via the Rescue System.
+Traffic statistics
+Keep track of the graphical and tabular evaluation of your traffic usage. You can view daily, monthly and yearly reports via the admin interface. The Traffic Reporting function informs you by email if the limits you have set have been exceeded.
+Reverse DNS Administration
+Reverse DNS Administration determines the host name associated with a given IP address.
+Domain Registration Robot
+Wake On Lan
+With "Wake On Lan" (WOL) you can start up a Dedicated Root Server which has been shut down by using the administration interface Robot. Especially environmentally-conscious customers turn off their servers when not in use to reduce energy consumption.
+Support
+Basic support
+Basic support includes the free replacement of defective hardware and the renewed loading of the basic system (in so far as a disk image system can be loaded).
+Documentation
+Free phone support
+Free email support
+Data center 24/7 on-site service
+Infrastructure
+Total bandwidth
+50.74 TBit/s
+Network availability
+min. 99.9 %
+DDoS protection
+Firewall
+Hetzner Online's stateless firewall allows customers to define filter rules for incoming traffic via their accounts in the customer administration interface Robot. For example, customers can set rules regarding IPv4 source addresses or the TCP/UDP source port. Defining firewall rules like these prevents unpermitted access to customers' servers. (Primary IPv4 required)
+vSwitch
+With the vSwitch feature, you can connect your dedicated root servers in multiple locations to each other using VLAN via the administration interface Robot.
+Redundant network
+Juniper routing technology
+High-speed access to all Internet uplinks
+24/7 monitoring
+Optional Features
+Remote Hands
+Remote Hands covers the processing of extensive support requests.
+€ 21.00, excl. VAT
+(1/4 h)
+Additional Single IP
+Primary IPv4 required
+€ 1.70, excl. VAT
+per month
+/
+€ 0.0027, excl. VAT
+per hour
++
+€ 4.90, excl. VAT
+setup
+Additional IP subnet
+Allocation only according to RIPE guidelines; primary IPv4 required
+/29 (6 usable IPs)
+€ 13.60, excl. VAT
+per month
+/
+€ 0.0218, excl. VAT
+per hour
++
+€ 34.90, excl. VAT
+setup
+/28 (14 usable IPs)
+€ 27.20, excl. VAT
+per month
+/
+€ 0.0436, excl. VAT
+per hour
++
+€ 59.90, excl. VAT
+setup
+/27 (30 usable IPs)
+€ 54.40, excl. VAT
+per month
+/
+€ 0.0872, excl. VAT
+per hour
++
+€ 109.00, excl. VAT
+setup
+/26 (62 usable IPs)
+€ 108.80, excl. VAT
+per month
+/
+€ 0.1744, excl. VAT
+per hour
++
+€ 199.00, excl. VAT
+setup
+/25 (126 usable IPs)
+€ 217.60, excl. VAT
+per month
+/
+€ 0.3487, excl. VAT
+per hour
++
+€ 369.00, excl. VAT
+setup
+/24 (254 usable IPs)
+€ 435.20, excl. VAT
+per month
+/
+€ 0.6974, excl. VAT
+per hour
++
+€ 659.00, excl. VAT
+setup
+Failover-IP
+Primary IPv4 required
+€ 4.20, excl. VAT
+per month
+/
+€ 0.0067, excl. VAT
+per hour
++
+€ 4.90, excl. VAT
+setup
+Additional Failover Subnet
+Primary IPv4 required
+/29 (6 usable IPs)
+-
+€ 22.00, excl. VAT
+per month
+/
+€ 0.0353, excl. VAT
+per hour
++
+€ 34.90, excl. VAT
+setup
+/28 (14 usable IPs)
+-
+€ 35.60, excl. VAT
+per month
+/
+€ 0.0571, excl. VAT
+per hour
++
+€ 59.90, excl. VAT
+setup
+/27 (30 usable IPs)
+-
+€ 62.80, excl. VAT
+per month
+/
+€ 0.1006, excl. VAT
+per hour
++
+€ 109.00, excl. VAT
+setup
+/26 (62 usable IPs)
+-
+€ 117.20, excl. VAT
+per month
+/
+€ 0.1878, excl. VAT
+per hour
++
+€ 199.00, excl. VAT
+setup
+/25 (126 usable IPs)
+-
+€ 226.00, excl. VAT
+per month
+/
+€ 0.3622, excl. VAT
+per hour
++
+€ 369.00, excl. VAT
+setup
+/24 (254 usable IPs)
+-
+€ 443.60, excl. VAT
+per month
+/
+€ 0.7109, excl. VAT
+per hour
++
+€ 659.00, excl. VAT
+setup
+Storage Box
+1 TB
+€ 3.20, excl. VAT
+per month
+/
+€ 0.0051, excl. VAT
+per hour
+5 TB
+€ 10.90, excl. VAT
+per month
+/
+€ 0.0175, excl. VAT
+per hour
+10 TB
+€ 20.80, excl. VAT
+per month
+/
+€ 0.0333, excl. VAT
+per hour
+20 TB
+€ 40.60, excl. VAT
+per month
+/
+€ 0.0651, excl. VAT
+per hour
+Terms
+Minimum contract period
+none
+Cancellation period
+immediately
+Possible payment methods
+bank transfer, credit card, Paypal and SEPA direct debit (only in EUR) for accounts from SEPA countries
+Data Processing Agreement
+Data Processing Agreement (DPA) in accordance with Article 28 of the GDPR (General Data Protection Regulation, a European Union regulation)
+optional
+*¹
+AX Servers score
+:
+This value is based on the specifications of each product. The score is only used to make comparisons between other products in the same category.
+Get your domain now
+www.
+Search
+Enter
+any search term
+or use the following form
+example.de
+to start a fast check. Additional information such as
+www
+or
+http://
+are not required.
+Hetzner Online – Web hosting for the pros
+Certification
+The data centers in Nuremberg, in Falkenstein/Vogtland and Helsinki are
+ISO 27001:2022
+and thus meet international safety standards.
+Certification
+24/7 Support
+Our well-trained data center technicians will be happy to provide you with expert and personal support around the clock via telephone and email.
+Support requests
+Security
+Our tried and tested security management system ensures that your data remains safe and private and that you always have access to your IT systems.
+More info
+Subscribe to our Newsletter
+Hetzner
+Hetzner
+Company
+Our Customers
+Sustainability
+new
+Blog
+Career
+Pressroom
+Support
+Support
+Support Center
+Contact
+Downloads
+Hetzner Docs
+Status
+Legal
+Legal
+Legal notice
+Data privacy
+System policies
+Terms and conditions
+Digital Services Act
+Abuse form
+© 2026
+Hetzner Online GmbH. All Rights Reserved.
+Prices

@@ -1,0 +1,165 @@
+URL: https://buildjet.com/
+Scaricata: 2026-12-14 17:03 UTC
+HTTP: 200 text/html 
+---
+BuildJet for GitHub Actions | BuildJet for GitHub Actions
+BuildJet
+Pricing
+Documentation
+Security
+Blog
+Log in
+Notice
+BuildJet for GitHub Actions has been shut down
+Make GitHub Actions Faster
+Managed performance runners for Github Actions.
+Change 1 line, get 2x faster and cheaper builds
+.
+BuildJet is trusted by companies all over the world
+Proven performance
+Double the performance with BuildJet
+signalapp/Signal-Android
+Github Actions
+2 vCPU / 8 GB RAM
+11m 28m
+BuildJet Runner
+4 vCPU / 16 GB RAM
+5m 4s
+Ylianst/MeshCentral
+Github Actions
+2 vCPU / 8 GB RAM
+14m 12s
+BuildJet Runner
+4 vCPU / 16 GB RAM
+6m 21s
+Netflix/dispatch
+Github Actions
+2 vCPU / 8 GB RAM
+22m 10s
+BuildJet Runner
+4 vCPU / 16 GB RAM
+10m 12s
+Neuraxio/Neuraxle
+Github Actions
+2 vCPU / 8 GB RAM
+25m 32s
+BuildJet Runner
+8 vCPU / 32 GB RAM
+8m 8s
+nasa/astrobee
+Github Actions
+2 vCPU / 8 GB RAM
+46m 10s
+BuildJet Runner
+4 vCPU / 16 GB RAM
+17m 23s
+facebook/proxygen
+Github Actions
+2 vCPU / 8 GB RAM
+1h 13m
+BuildJet Runner
+4 vCPU / 16 GB RAM
+26m 29s
+reactor/reactor-core
+Github Actions
+2 vCPU / 8 GB RAM
+32m 8s
+BuildJet Runner
+4 vCPU / 16 GB RAM
+14m 33s
+google/xls
+Github Actions
+2 vCPU / 8 GB RAM
+1h 50m
+BuildJet Runner
+4 vCPU / 16 GB RAM
+43m 49s
+alicevision/AliceVision
+Github Actions
+2 vCPU / 8 GB RAM
+1h 10m
+BuildJet Runner
+4 vCPU / 16 GB RAM
+39m 39s
+Not only faster
+Reduce the cost per workflow run
+AMD64
+ARM
+All prices are exclusive of VAT
+Hardware
+2
+vCPU
+8
+GB
+RAM
+$0.004 / min
+$0.008 / min
+4
+vCPU
+16
+GB
+RAM
+$0.008 / min
+$0.016 / min
+8
+vCPU
+32
+GB
+RAM
+$0.016 / min
+$0.032 / min
+16
+vCPU
+64
+GB
+RAM
+$0.032 / min
+$0.064 / min
+32
+vCPU
+64
+GB
+RAM
+$0.048 / min
+$0.128 / min
+Keep GitHub Actions, just not their runners
+BuildJet for GitHub Actions gives you access to a secure and fast runner fleet. Simply change 1 line in your configuration file and you're ready to be more productive
+Incredibly easy to set up
+Installing BuildJet for GitHub Actions can't be easier. You simply sign in with your GitHub Account and authorize BuildJet to access your organisation. Now you can add BuildJet for GitHub Actions where ever you see the runs-on property.
+Your security, our priority
+We believe people who use our service expect us to store their data securely, respect their business secrets and have their data security a primary priority. We pledge to keep your code secret and not accessed by anyone, including us.
+Read more
+Isolated VM
+Complete wipe after every job
+Heavily audited access
+You're in good company
+BuildJet for GitHub Actions gives you access to a secure and fast runner fleet. Simply change 1 line in your configuration file and you're ready to be more productive
+BuildJet made my Github Actions run so much faster. After a simple installation, we went went from 40 min to 10 min. Very happy and satisfied with the service.
+Rema Rocca
+Lead SRE @ TillyPay
+Not only did BuildJet cut our costs in half, but it also cut our GitHub Actions build time with about 50%. Great idea and great execution!
+Nathan Humphreys
+CTO @ Shrunken Jumper Software Ltd.
+Our developers complained about GitHub Actions being slow. We went looking for how to speed up GA and found BuildJet. Let's just say they don't complain anymore!
+Julia Wallin
+CTO @ Amöba AB
+Love the speed and absolutely love being able to select different hardware for different tasks. Some of my jobs can use more cores, some can’t.
+Jack Mahoney
+CTO @ Mailslurp
+Make Github Actions Faster
+Change 1 line, get 2x faster and cheaper builds
+Read the docs
+Managed high-performance runners for Github Actions
+Support
+Pricing
+Docs
+BuildJet Status
+Github API Status
+Company
+Blog
+Terms
+Privacy
+©
+2026
+BuildJet, Inc. - All rights reserved.
+BuildJet has no affiliation with GitHub, Inc. or any of its parent or subsidiary companies and/or affiliates.

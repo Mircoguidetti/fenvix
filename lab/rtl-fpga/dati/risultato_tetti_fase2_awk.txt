@@ -1,0 +1,12 @@
+lr10 1x225 media soglia 4.58 calcolo 3.32 hbm 2.14 istrM 32.2 com_e 0.92 NO
+lr10 1x225 migliore soglia 4.58 calcolo 12.23 hbm 16.84 istrM 8.7 com_e 0.92 passa
+lr10 1x398 media soglia 4.58 calcolo 5.87 hbm 2.14 istrM 32.2 com_e 1.63 NO
+lr10 1x398 migliore soglia 4.58 calcolo 21.63 hbm 16.84 istrM 8.7 com_e 1.63 passa
+lr10 8x398 media soglia 36.67 calcolo 47.00 hbm -1.00 istrM 32.2 com_e 13.04 passa
+lr10 8x398 migliore soglia 36.67 calcolo 173.03 hbm -1.00 istrM 8.7 com_e 13.04 passa
+sr15 1x225 media soglia 4.38 calcolo 3.71 hbm 2.45 istrM 28.8 com_e 0.92 NO
+sr15 1x225 migliore soglia 4.38 calcolo 13.67 hbm 23.07 istrM 7.8 com_e 0.92 passa
+sr15 1x398 media soglia 4.38 calcolo 6.57 hbm 2.45 istrM 28.8 com_e 1.63 NO
+sr15 1x398 migliore soglia 4.38 calcolo 24.18 hbm 23.07 istrM 7.8 com_e 1.63 passa
+sr15 8x398 media soglia 35.04 calcolo 52.54 hbm -1.00 istrM 28.8 com_e 13.04 passa
+sr15 8x398 migliore soglia 35.04 calcolo 193.43 hbm -1.00 istrM 7.8 com_e 13.04 passa

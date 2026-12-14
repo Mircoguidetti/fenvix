@@ -1,0 +1,15 @@
+# Ingressi per i tetti della fase 2. Fonti: Manticore 2301.09413 tab. 3 (# instr. in migliaia di istruzioni x86 per ciclo RTL, kHz a 225 core e 475 MHz)
+# e sez. 8 (circa 900k istruzioni = 4096 per core x 225); Parendi 2403.04714 tab. 3 (#I milioni di istruzioni x86 per ciclo, MiB binario Verilator);
+# AMD: VU47P Block RAM 70,9 Mb + UltraRAM 270,0 Mb (guida di selezione UltraScale+), HBM 460 GB/s (pagina famiglia HBM).
+tipo,nome,a,b
+manticore,vta,169,278.1
+manticore,mc,148,423.0
+manticore,noc,88,293.6
+manticore,mm,74,567.5
+manticore,rv32r,43,221.0
+manticore,cgra,38,421.5
+manticore,bc,20,1562
+manticore,blur,12,1015
+manticore,jpeg,3,214.2
+soc,lr10,5.12,74.0
+soc,sr15,4.58,75.6
