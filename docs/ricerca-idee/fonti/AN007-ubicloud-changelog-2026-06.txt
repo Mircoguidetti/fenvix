@@ -1,0 +1,114 @@
+URL: https://www.ubicloud.com/docs/changelog/2026-06
+Scaricata: 2026-12-14 15:26 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+June 2026 - Ubicloud Documentation
+Documentation Index
+Fetch the complete documentation index at:
+/docs/llms.txt
+Use this file to discover all available pages before exploring further.
+Skip to main content
+Assistant
+Responses are generated using AI and may contain mistakes.
+Ubicloud Documentation
+home page
+Search...
+⌘
+K
+Ask Assistant
+⌘
+I
+Support
+Sign In
+ubicloud/ubicloud
+ubicloud/ubicloud
+Search...
+Navigation
+Changelog
+June 2026
+Documentation
+API Reference
+Architecture
+Changelog
+Changelog
+November 2026
+October 2026
+September 2026
+August 2026
+July 2026
+June 2026
+May 2026
+April 2026
+March 2026
+February 2026
+January 2026
+December 2025
+November 2025
+October 2025
+September 2025
+August 2025
+July 2025
+June 2025
+May 2025
+April 2025
+March 2025
+February 2025
+January 2025
+December 2024
+On this page
+Back to top
+Compute
+Machine Images (Preview)
+Ubuntu 26.04 and Debian 13 VMs
+GitHub Runners
+Ubuntu 26.04 runners
+Provisioning failure notifications
+GitHub Runners default to using Premium Runners
+Managed PostgreSQL
+Committed memory in metrics
+IPv6 (AAAA) records
+Capabilities API
+Ubicloud Kubernetes
+Retire worker nodes
+Billing & Account
+2026 pricing applied to existing resources
+Changelog
+June 2026
+Compute
+Machine Images (Preview)
+Machine Images feature is available in preview. You can now list, inspect, create, and delete machine images through the web UI, API or CLI; and when creating a VM you can pick one of your project’s published machine images directly from the Boot Image selector. This feature is gated behind a flag; reach out if you’re interested in trying it. The VM overview page, along with
+vm show
+in the CLI and API, now displays the image a VM was booted from — the image name for base images, or
+name@version
+for machine images.
+Ubuntu 26.04 and Debian 13 VMs
+You can now create VMs running Ubuntu 26.04 or Debian 13. Both images are available across the fleet.
+GitHub Runners
+Ubuntu 26.04 runners
+You can now run GitHub Actions jobs on Ubuntu 26.04 runners, matching GitHub’s newly published public-preview image.
+Provisioning failure notifications
+When a runner can’t be provisioned because of a configuration issue on user side — self-hosted runners disabled, GitHub Actions turned off, an organization IP allow list, or the repository not shared with the Ubicloud GitHub App, etc. — we now email everyone with GitHub access on the project, explaining the exact error and how to fix it automatically.
+GitHub Runners default to using Premium Runners
+Premium runners are now the standard experience for new projects. The free monthly runner credits have doubled from $1 to $2 to keep the same 1,250 free minutes for premium runners.
+Managed PostgreSQL
+Committed memory in metrics
+The PostgreSQL metrics dashboard now graphs committed memory, giving you more visibility into instance memory usage.
+IPv6 (AAAA) records
+Public IPv6 (AAAA) DNS records are no longer added to Postgres databases by default, since some Postgres clients don’t fall back to IPv4 cleanly when IPv6 connectivity is impaired. Private AAAA records are still published, and you can re-enable public AAAA records anytime from the “Add IPv6 (AAAA) DNS record” option on the database’s settings page.
+Capabilities API
+A new
+/project/{project_id}/postgres/capabilities
+endpoint reports the locations available to your project alongside their SKU details, making it easier to discover where and with which options you can create Postgres instances.
+Ubicloud Kubernetes
+Retire worker nodes
+You can now retire an individual Kubernetes worker node, which schedules the node for retirement and reduces its node pool’s node count.
+Billing & Account
+2026 pricing applied to existing resources
+The 2026 price update for VMs, PostgreSQL, Kubernetes, and standard GitHub runners in Germany, Finland, and Virginia — in effect for new resources since May 1, 2026 — now applies to existing resources as well, effective June 1, 2026.
+July 2026
+May 2026
+github
+x
+linkedin
+Powered by
+This documentation is built and hosted on Mintlify, a developer documentation platform

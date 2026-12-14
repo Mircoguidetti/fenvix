@@ -1,0 +1,211 @@
+URL: https://docs.nvidia.com/ai-enterprise/release-9/latest/infra-software/vgpu/features/mig-backed-vgpu.html
+Scaricata: 2026-12-14 15:32 UTC
+HTTP: 200 text/html 
+---
+MIG-Backed vGPU — NVIDIA AI Enterprise
+Skip to main content
+Back to top
+Ctrl
++
+K
+NVIDIA AI Enterprise
+Documentation Home
+Search
+Ctrl
++
+K
+Search
+Ctrl
++
+K
+NVIDIA AI Enterprise
+Documentation Home
+Table of Contents
+Getting Started
+Quick Start Guide
+Support Matrix
+9.1 (Latest)
+9.0
+Releases
+Release Notes
+9.1 (Latest)
+9.0
+Upgrading from 9.0 to 9.1
+NVIDIA vGPU for Compute
+Overview
+Limitations
+Features
+MIG-Backed vGPU
+Device Groups
+GPUDirect RDMA and GPUDirect Storage
+Heterogeneous vGPU
+Live Migration
+Multi-vGPU and P2P
+Multi-vGPU
+Multi-vGPU Board Support
+Peer-To-Peer (P2P) CUDA Transfers
+NVIDIA NVSwitch
+Scheduling Policies
+Suspend-Resume
+Unified Virtual Memory (UVM)
+UVM Board Support
+Choosing a vGPU Mode for Inference
+Installation
+Host Setup
+Installing NVIDIA vGPU Guest Driver
+AI Enterprise Workload Setup
+Licensing
+Configuration
+Host MIG Provisioning
+Guest MIG Reconfiguration
+Virtual GPU Types for Supported GPUs
+Blackwell Architecture vGPU Types
+Hopper Architecture vGPU Types
+Hopper H800 vGPU Types
+Hopper H200 vGPU Types
+Hopper H100 vGPU Types
+Hopper H20 vGPU Types
+Ada Lovelace Architecture vGPU Types
+Ampere Architecture vGPU Types
+Ampere Workstation and General Compute vGPU Types
+Ampere A800 and AX800 vGPU Types
+Ampere A100 vGPU Types
+Ampere A30 vGPU Types
+Turing Architecture vGPU Types
+Kubernetes Operators
+GPU Operator
+vGPU Guest Driver
+Data Center Driver
+OpenShift
+Government Ready
+Troubleshooting
+Troubleshooting
+Reference
+Glossary
+Features
+MIG-Backed vGPU
+Is this page helpful?
+MIG-Backed vGPU
+#
+A Multi-Instance GPU (MIG)-backed vGPU™ combines MIG hardware partitioning with
+vGPU virtualization. Instead of sharing a full physical GPU, each vGPU runs on a
+GPU instance - a hardware-isolated slice of a MIG-capable GPU. In a 1:1
+configuration, one vGPU occupies a complete GPU instance. On GPUs that support
+MIG time-slicing, multiple vGPUs can instead share the compute resources of one
+GPU instance through time-slicing (n:1).
+Multi-Instance GPU (MIG)
+technology divides a physical GPU into multiple GPU instances, each with dedicated compute cores, memory, and video engines. A MIG-backed vGPU is then created from one of these instances and assigned to a virtual machine.
+This architecture provides:
+Hardware-level isolation between GPU instances
+- MIG partitioning isolates one GPU instance from another. A 1:1 vGPU has exclusive access to its GPU instance’s resources, including compute and video decode engines. Time-sliced vGPUs in the same GPU instance share that instance’s compute resources, so MIG partitioning does not guarantee each of them exclusive compute or contention-free execution
+Parallel execution across GPU instances
+- Workloads on vGPUs in different GPU instances run simultaneously on the same physical GPU without competing for shared compute resources. Time-sliced vGPUs in the same GPU instance take turns on that instance
+Note
+NVIDIA® vGPU for Compute supports MIG-Backed vGPUs on all the
+GPU boards
+that support Multi-Instance GPU (MIG).
+Universal MIG technology on Blackwell enables both compute and graphics workloads to be consolidated and securely isolated on the same physical GPU.
+Ideal Use Cases
+MIG-backed vGPUs are ideal for running multiple high-priority workloads that
+require guaranteed, consistent performance and strong isolation:
+Multi-tenant environments
+- MLOps platforms, shared research clusters
+Simultaneous workloads
+- Training, inference, video analytics, and data processing running concurrently
+SLA requirements
+- Workloads requiring consistent performance and maximum GPU utilization
+Supported MIG-Backed vGPU Configurations on a Single GPU
+#
+NVIDIA vGPU supports both homogeneous and mixed MIG-backed virtual GPU
+configurations, and on GPUs with MIG time-slicing support, each MIG instance
+supports multiple time-sliced vGPU VMs.
+On the NVIDIA RTX™ PRO 6000 Blackwell Server Edition, up to four MIG slices can
+be created on a single GPU. Within each MIG slice, one to three time-sliced
+vGPUs for Compute with 8 GB frame buffer each can be created, depending on
+workload requirements and user density goals. Each vGPU instance can be assigned
+to a separate VM, enabling up to 12 virtual machines to share a single physical
+GPU while benefiting from the isolation boundaries provided by MIG.
+The NVIDIA RTX PRO 4500 Blackwell Server Edition supports up to two MIG slices
+per GPU, providing a similar MIG-backed vGPU feature set in a more compact 32 GB
+VRAM configuration.
+The previous figure shows how each MIG slice on the NVIDIA RTX PRO 6000
+Blackwell can be time-sliced across multiple VMs, supporting up to three NVIDIA
+vGPU for Compute VMs per slice, with isolation enforced by MIG partitioning.
+Note
+You can determine whether time-sliced, MIG-backed vGPUs are supported with your GPU on your chosen hypervisor by running the
+nvidia-smi
+-q
+command.
+$
+nvidia-smi
+-q
+vGPU Device Capability
+MIG Time-Slicing                  : Supported
+MIG Time-Slicing Mode             : Enabled
+If
+MIG
+Time-Slicing
+is shown as
+Supported
+, the GPU supports time-sliced, MIG-backed vGPUs.
+If
+MIG
+Time-Slicing
+Mode
+is shown as
+Enabled
+, your chosen hypervisor supports time-sliced, MIG-backed vGPUs on GPUs that also support this feature.
+The following figure shows examples of valid homogeneous and mixed MIG-backed virtual GPU configurations on NVIDIA HGX™ B200 180 GB.
+A valid homogeneous configuration with 3 B200X-2-45C vGPUs on 3 MIG 2g.45gb GPU instances
+A valid homogeneous configuration with 2 B200X-3-90C vGPUs on 2 MIG 3g.90gb GPU instances
+A valid mixed configuration with 1 B200X-4-90C vGPU on a MIG 4g.90gb GPU instance, 1 B200X-2-45C vGPU on a MIG 2g.45gb GPU instance, and 1 B200X-1-23C vGPU on a MIG 1g.23gb instance
+Limitations
+#
+MIG-backed vGPU is only available on GPUs that support Multi-Instance GPU (MIG). Refer to the
+MIG User Guide
+for the list of supported GPUs.
+MIG-backed vGPU is not supported for Windows guest VMs on NVIDIA A30, A100, A800, H100, H200, B200, and B300 GPUs. Only time-sliced vGPU is supported on those GPUs; assigning a MIG-backed profile to a Windows VM fails at guest driver install. Windows guest VMs with MIG-backed vGPU are supported on NVIDIA RTX PRO 6000 Blackwell Server Edition and NVIDIA RTX PRO 4500 Blackwell Server Edition.
+Live migration between different MIG profiles (for example, migrating a VM from a 1g.5gb instance to a 2g.10gb instance) is not supported. The target host must have a matching MIG configuration.
+The number and size of MIG instances available depend on the GPU model. Not all slice combinations are valid; refer to
+Virtual GPU Types for Supported GPUs
+for supported profiles.
+Time-sliced MIG-backed vGPUs (MIG time-slicing within a GPU instance) require both GPU and hypervisor support. Use
+nvidia-smi
+-q
+to verify
+MIG
+Time-Slicing
+capability.
+Related Topics
+#
+Configuring NVIDIA vGPU for Compute
+- creating MIG instances and assigning vGPUs
+Virtual GPU Types for Supported GPUs
+- MIG-backed vGPU profiles, framebuffer sizes, and instance limits
+Overview
+- comparison of time-sliced, MIG-backed, and time-sliced MIG-backed modes
+Scheduling Policies
+- how time-slicing within MIG instances is scheduled
+previous
+Features
+next
+Device Groups
+On this page
+Supported MIG-Backed vGPU Configurations on a Single GPU
+Limitations
+Related Topics
+Privacy Policy
+|
+Your Privacy Choices
+|
+Terms of Service
+|
+Accessibility
+|
+Corporate Policies
+|
+Product Security
+|
+Contact
+Copyright © 2021-2026, NVIDIA Corporation.
+Last updated on Nov 25, 2026.

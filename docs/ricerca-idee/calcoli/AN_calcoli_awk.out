@@ -1,0 +1,14 @@
+awk §1 GPU intera $/ora al 100%: 1.5330 ; $/min fetta 24GB: 0.00639
+awk §2 GitHubT4   pareggio 12.3%
+awk §2 SS5090     pareggio 21.1%
+awk §2 SSPRO6000  pareggio 9.9%
+awk §2 md_A10G    pareggio 48.2%
+awk §2 md_L4      pareggio 80.3%
+awk §2 RunsOnT4   pareggio 172.6%
+awk §2b PRO6000 intera a prezzo StarSling: 39.8%
+awk §3 vLLM: 676000 e 46800 $/mese
+awk §4 Pydantic: 4.56 e 1.31
+awk §5 Blacksmith: 5000
+awk §6 $/ora per GB: GEX45 0.01367 ; fetta GEX63 0.01597 ; rapporto 1.17
+awk §6 $/ora per TOPS: GEX45 0.0004261 ; GEX63 intera 0.0004366
+awk §7 GEX63 intera a prezzo machine.dev RTX 6000: 158.3% ; GEX45 a prezzo A10G 41.3% e L4 68.8%

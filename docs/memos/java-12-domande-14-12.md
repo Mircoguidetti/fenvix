@@ -247,7 +247,7 @@ citazioni J, W, RB e lab controllate: combaciano. Rilievi e cosa ho fatto (prima
 - MEDIO, risposta 3 citava W1 al contrario e FlexHeap classificato male: **accettato** (W1 r.251, 303-304; W1049 r.17).
 - MEDIO, secondo modo del calcolo non indipendente: **accettato**. Ora il secondo modo somma nodo per nodo in GiB e usa
   prezzi di una fonte diversa (listino AWS, metodo C di W1), e i due modi danno lo stesso ordine di grandezza
-  (8-19 mila contro 15-22 mila $/anno; numeri del giro 1, poi superati nel giro 2).
+  (8-19 mila contro 15-22 mila $/anno; il modo 2 del giro 1 dava 8-19 mila, poi superato nel giro 2; il modo 1 è rimasto 15-22 mila).
 - BASSI (data di JEP 546, sezione di revisione mancante, NON VERIFICATO in fondo alla frase): corretti.
 
 **Giro 2 — PULITO: 0 critici, 0 alti, 5 medi, 4 bassi.** Calcoli rilanciati: identici; citazioni controllate. I medi e
@@ -256,7 +256,7 @@ i bassi provati sono stati corretti (prima ho riletto le fonti per difendere ogn
   "fatto nuovo 2" del verdetto ora si regge su TeraHeap; Clove resta come "termometro" pubblicato.
 - MEDIO, "il paper non ha misurato G1": **accettato** (W4002 r.900-908: +21-48% a pari DRAM). Domanda 10 e 4 corrette.
 - MEDIO, secondo modo non indipendente nella quantità: **accettato**. Il modo 2 ora parte dai byte freddi per oggetto
-  misurati da noi (55,8 B, `lab/exp2b`), non dall'heap di LinkedIn né dal 21,3%. Risultato: 421 GiB contro 596 GB, stesso
+  misurati da noi (55,8 B, `lab/exp2b`), non dall'heap di LinkedIn né dal 21,3%. (Poi corretto nel giro 3: la misura dei byte freddi è la stessa del 21,3%.) Risultato: 421 GiB contro 596 GB, stesso
   ordine. Quota nostra 1.900-6.500 $/anno.
 - MEDIO, manca SoftMaxHeapSize nella domanda 4: **accettato** (exp3 README r.143-161). Il motivo per sceglierci
   contro SoftMax è la RAM in più che si somma (−25% contro −48% STIMATO). Verdetto aggiornato.
@@ -278,3 +278,10 @@ i bassi provati sono stati corretti (prima ho riletto le fonti per difendere ogn
 al file `.awk` allineato al memo (indipendente nei prezzi e nel peso per oggetto, non nella misura dei byte freddi);
 nota "numeri del giro 1, poi superati" nel registro; il conto del raddoppio della quota fredda messo in tutti e due i
 programmi.
+
+**Giro 5 — PULITO: 0 critici, 0 alti, 0 medi, 2 bassi** (solo precisione del registro storico). Calcoli rilanciati:
+identici; numeri del memo combaciano con le uscite. I due bassi sono stati corretti con due note nel registro; queste
+due note non sono passate da un sesto revisore (limite di 5 giri della regola).
+
+**Riepilogo:** 5 giri; rilievi per giro (critici/alti/medi/bassi): 0/1/4/3, 0/0/5/4, 0/0/2/1, 0/0/1/2, 0/0/0/2.
+Esito dell'ultimo giro: pulito.

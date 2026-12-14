@@ -1,0 +1,207 @@
+URL: https://starsling.dev/products/gpu-runners
+Scaricata: 2026-12-14 15:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+StarSling GPU Runners for GitHub Actions | StarSling
+11 CI Playbooks: lessons from software factories
+11 CI Playbooks from software factories
+Read the playbooks
+→
+→
+Pricing
+Products
+Skills
+Resources
+Get Started
+Pricing
+Products
+Runners
+GPU Runners
+Review Runners
+New
+Skills
+ci-speedup
+ci-secure
+ci-score
+sling CLI
+All skills
+Resources
+Blog
+Playbooks
+New
+Customers
+Docs
+Guides
+Get Started
+GPU Runners
+Your production GPUs should run your product, not your test suite.
+NVIDIA RTX PRO 6000, RTX 5090 and RTX 4090, in the GitHub Actions workflow you already have. Same platform, same agents opening pull requests that make your runs faster.
+Contact us to get started
+→
+Label reference
+What Partcl measured on GPU CI
+bar: time removed
+GPU queue time
+14×
+Shorter wait for a GPU runner
+16m 01s → 1m 06s
+p99
+GPU test suite
+1.8×
+Faster full test run
+3m 59s → 2m 12s
+wall p50
+GPU timing analysis
+1.3×
+Faster timing verification
+1m 40s → 1m 17s
+wall p50
+Where the numbers come from
+Partcl: AI-native chip design systems
+the lineup
+Three GPU options
+with more coming soon
+Every GPU runs Ubuntu 26.04 or 24.04 with the same agents watching your workflows. Click a label to copy it, then paste it after
+runs-on:
+. Prices are per minute.
+StarSling GPU runners, with the label and per-minute price of each GPU
+Label
+GPU
+Host
+Per minute
+starsling-ubuntu-26.04-gpu
+NVIDIA RTX PRO 6000
+default
+The default GPU. Large-model and memory-heavy CI workloads.
+4 vCPU · 16 GB · 100 GB
+$0.06422
+/ min
+starsling-ubuntu-26.04-gpu/gpus=rtx-5090:1
+NVIDIA RTX 5090
+Fast inference tests and model evals.
+4 vCPU · 16 GB · 100 GB
+$0.03022
+/ min
+starsling-ubuntu-26.04-gpu/gpus=rtx-4090:1
+NVIDIA RTX 4090
+Everyday GPU tests at the lowest cost.
+4 vCPU · 16 GB · 100 GB
+$0.02522
+/ min
+Coming soon
+NVIDIA H100
+Maximum throughput for large-model CI workloads.
+Coming soon
+Coming soon
+Tell us which GPU you want and what you plan to run on it, and we will open access for your org.
+For the latest labels and pricing, see
+the StarSling docs
+.
+Weighing a fleet of your own? Our guide to
+self-hosted GitHub Actions runners
+has the instance cost, the operating surface and the fork-code exposure that comes with running them.
+running gpu jobs
+Spend GPU minutes
+on the jobs that need them
+Trigger the heavy suite deliberately
+Put the long CUDA builds and model eval suites behind a pull request label or a
+workflow_dispatch
+, and let every push run the CPU suite. The jobs that need a GPU are usually a small share of the pipeline, and they are the ones worth choosing.
+Run the full matrix nightly
+A
+schedule:
+trigger at a quiet hour covers the combinations a pull request does not, and the results are waiting when the team starts. Billing runs from job start to finish, so a nightly matrix costs the minutes it runs.
+Filter by path
+Scope the GPU workflow with
+paths:
+so it fires on the source it actually covers. Our guide on
+path filters
+has the allowlist versus denylist reasoning and the traps.
+what you get
+The hardware, the billing,
+and the agents
+NVIDIA RTX PRO 6000 to 4090
+The same platform, backed by an NVIDIA GPU. Pick it in the
+runs-on:
+label, and the job runs on it in less wall time than the box it runs on today. The GPU is dedicated to that job for as long as it runs, so nothing reclaims it partway through your suite.
+You pay for run time
+Every job is billed in whole seconds from job start to finish. Partial seconds round up, with no one-minute minimum. Queue time is never billed. Concurrency is unlimited. New accounts get 2,000 free minutes in their first month.
+Agents that keep tuning
+StarSling reads your real runs and opens pull requests that shard suites, fix cache configuration and cut critical path. The runners get faster after the swap, not just at it.
+the rest of the family
+Same YAML,
+different silicon
+StarSling Runners
+Drop-in GitHub Actions runners on 5th Gen AMD EPYC
+Explore StarSling Runners
+StarSling Review Runners
+Code review agents you configure, run in CI
+Explore StarSling Review Runners
+Give production its GPUs back.
+Tell us your org and the GPU you want, and we will open GPU access. CPU runners are available today if you want to move the rest of the pipeline first.
+Contact us to get started
+→
+StarSling Runners
+→
+Self-improving CI for GitHub Actions.
+Install prompt
+#
+Set me up on StarSling
+Product
+StarSling Runners
+StarSling GPU Runners
+StarSling Review Runners
+Open-source benchmarks
+Pricing
+How StarSling works
+Sign up
+CLI
+ci-speedup
+ci-score
+ci-secure
+Agent skills
+Book a Demo
+Resources
+Blog
+CI Playbooks
+Sandbox benchmarks
+GA launch
+Adaptive Compute
+Fast GitHub Actions
+GitHub Actions too slow
+GitHub Actions alternatives
+GitHub Actions pricing
+Self-hosted GitHub runners
+GitHub Actions CI/CD
+Automated code review
+AI code review
+CI best practices
+GitHub Actions optimizations
+GitHub Actions problems
+Customers
+Docs
+YC Launch
+For AI
+llms.txt
+/
+llms-full.txt
+/
+facts
+/
+docs llms.txt
+/
+catalog.json
+Compare
+AI-native CI
+vs GitHub-hosted runners
+Compare other runners
+Company
+About Us
+Careers
+Privacy
+/
+Terms
+View as Markdown
+©
+2026
+StarSling, Inc. All rights reserved.
