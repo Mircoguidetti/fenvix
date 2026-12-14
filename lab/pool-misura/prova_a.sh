@@ -3,7 +3,7 @@
 # Uscite: risultati/A/fault_<backend>.csv (ns per pagina), risultati/A/log.txt
 D=$(cd "$(dirname "$0")" && pwd); . $D/comune.sh
 O=$D/risultati/A; mkdir -p $O
-MB=${MB:-1024}; S=${S:-30000}
+MB=${MB:-1024}; S=${S:-20000}
 gcc -O2 -Wall -o /usr/local/bin/faultlat $D/faultlat.c || { log "compilazione fallita"; exit 1; }
 info_sistema > $O/sistema.txt 2>&1
 echo 0 > /proc/sys/vm/page-cluster   # niente readahead di swap: si misura la singola pagina

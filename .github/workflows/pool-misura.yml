@@ -1,0 +1,65 @@
+# Misure del "pool di memoria": latenza dei page fault (A) e rallentamento di Redis/memcached in VM
+# quando l'host sposta in swap parte della memoria della VM (B). Script in lab/pool-misura/.
+# Gira solo quando cambia questo file, solo su questo ramo; ogni job scrive in lab/pool-misura/risultati/<nome>/.
+# giro: 1
+name: pool-misura
+on:
+  push:
+    branches: [claude/festive-planck-nqs3n9]
+    paths: [.github/workflows/pool-misura.yml]
+permissions:
+  contents: write
+jobs:
+  misura:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {nome: A, cmd: "prova_a.sh"}
+          - {nome: B_redis_disco, cmd: "prova_b.sh redis disco"}
+          - {nome: B_redis_nbd, cmd: "prova_b.sh redis nbd"}
+          - {nome: B_redis_zswap, cmd: "prova_b.sh redis zswap"}
+          - {nome: B_redis_damon, cmd: "prova_b.sh redis damon"}
+          - {nome: B_memcached_disco, cmd: "prova_b.sh memcached disco"}
+          - {nome: B_memcached_nbd, cmd: "prova_b.sh memcached nbd"}
+          - {nome: B_memcached_zswap, cmd: "prova_b.sh memcached zswap"}
+          - {nome: B_memcached_damon, cmd: "prova_b.sh memcached damon"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installa
+        shell: bash {0}
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          mkdir -p lab/pool-misura/risultati/${{ matrix.nome }}; L=lab/pool-misura/risultati/${{ matrix.nome }}/installazione.txt
+          sudo apt-get -qq update > /dev/null 2>&1
+          for p in qemu-system-x86 qemu-utils cloud-image-utils nbd-server nbd-client nvme-cli redis-server memcached linux-modules-extra-$(uname -r); do
+            sudo -E apt-get -qq install -y $p > /dev/null 2>&1 && echo "ok $p" >> $L || echo "FALLITO $p" >> $L
+          done
+          sudo systemctl stop redis-server memcached nbd-server 2>/dev/null
+          if ! command -v memtier_benchmark; then
+            curl -fsSL https://packages.redis.io/gpg | sudo gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
+            echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/redis.list
+            sudo apt-get -qq update > /dev/null 2>&1; sudo -E apt-get -qq install -y memtier-benchmark > /dev/null 2>&1 && echo "ok memtier (apt redis.io)" >> $L
+          fi
+          if ! command -v memtier_benchmark; then
+            sudo -E apt-get -qq install -y build-essential autoconf automake libevent-dev pkg-config zlib1g-dev libssl-dev libpcre2-dev > /dev/null 2>&1
+            git clone -q --depth 1 https://github.com/RedisLabs/memtier_benchmark.git /tmp/mt && cd /tmp/mt && autoreconf -ivf > /dev/null 2>&1 && ./configure -q > /dev/null && make -s -j2 > /dev/null 2>&1 && sudo make install > /dev/null && echo "ok memtier (compilato)" >> $GITHUB_WORKSPACE/$L
+            cd $GITHUB_WORKSPACE
+          fi
+          memtier_benchmark --version >> $L 2>&1
+      - name: Misura
+        shell: bash {0}
+        run: sudo -E bash lab/pool-misura/${{ matrix.cmd }} > lab/pool-misura/risultati/${{ matrix.nome }}/uscita.txt 2>&1; echo "uscita $?" >> lab/pool-misura/risultati/${{ matrix.nome }}/uscita.txt
+      - name: Salva risultati sul ramo
+        if: always()
+        shell: bash {0}
+        run: |
+          sudo chown -R $(id -u):$(id -g) lab/pool-misura
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add lab/pool-misura/risultati/${{ matrix.nome }} && git commit -q -m "pool-misura: risultati ${{ matrix.nome }}"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            git pull -q --rebase origin claude/festive-planck-nqs3n9 && git push -q origin HEAD:claude/festive-planck-nqs3n9 && break
+            sleep $((RANDOM % 20 + 5))
+          done
