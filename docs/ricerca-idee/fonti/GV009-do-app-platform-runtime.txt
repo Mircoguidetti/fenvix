@@ -1,0 +1,331 @@
+URL: https://www.digitalocean.com/blog/introducing-new-runtime-performance-improvements-app-platform
+Scaricata: 2026-12-14 15:50 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Introducing new runtime performance improvements for App Platform | DigitalOcean
+Blog
+Docs
+Careers
+Get Support
+Contact Sales
+DigitalOcean
+Products
+Featured AI Products
+Compute
+Build, deploy, and scale cloud compute resources
+Containers and Images
+Safely store and manage containers and backups
+Managed Databases
+Fully managed resources running popular database engines
+Management and Dev Tools
+Control infrastructure and gather insights
+Networking
+Secure and control traffic to apps
+Security
+Help protect your account and resources with these security features
+Storage
+Store and access any amount of data reliably in the cloud
+Browse all products
+Featured AI Products
+Managed Agents
+Run AI agents in the cloud with governed tool access
+New
+Learning Services
+Improve agents and models with evidence
+New
+Data Services
+Store, retrieve, and surface the context you need
+Inference Engine
+Run inference at scale with policy-driven routing
+Model Library
+Discover, compare, and evaluate AI models
+GPU Droplets
+GPU-powered virtual machines to build and run AI apps
+Browse all products
+Solutions
+AI/ML
+CMS
+Data and IoT
+Developer Tools
+Gaming and Media
+Hosting
+Security and Networking
+Startups and SMBs
+Web and App Platforms
+See all solutions
+AI/ML
+AI HR Knowledge Assistant
+Deploy AI tools developed for Human Resources
+AI Training GPU
+Accelerate model training with dedicated GPU infrastructure
+AI Recommendation Engine
+Build tools to personalize user experiences
+Multimodal AI
+Run models that process multiple data types
+GPU Clusters
+GPUs clustered together for large-scale tasks
+GPU Inference
+Serve models efficiently with optimized GPU compute
+Developers
+Community
+Documentation
+Developer Tools
+Get Involved
+Utilities and Help
+Community
+Blog
+The latest product releases and insights from our experts
+The Wave
+Content to level up your business
+Tutorials
+Our extensive library of technical articles
+Q&A
+Answers to your cloud and coding questions
+YouTube
+Educational content and tutorials
+Visit DigitalOcean's Community Site
+Partners
+Become a Partner
+Marketplace
+Become a Partner
+About Partner Pod
+Discounts, revenue share, and more for businesses
+AI Partner Program
+Boost your AI business
+DigitalOcean Startups
+Resources and support to propel your startup
+Partners Directory
+Current list of DigitalOcean Partners
+Customer Stories
+Customers growing on DigitalOcean
+Need help? Talk to an expert
+Become a Partner
+Pricing
+Log in
+Sign up
+Log in
+Sign up
+Company
+About
+Leadership
+Blog
+Careers
+Customers
+Partners
+Referral Program
+Affiliate Program
+Press
+Legal
+Privacy Policy
+Security
+Brand
+Investor Relations
+Products
+Managed Agents
+Knowledge Bases
+GPU Droplets
+Bare Metal GPUs
+Inference Engine
+Data Services
+Learning Services
+Insights
+Evaluations
+Model Library
+MicroVMs
+Droplets
+Kubernetes
+Functions
+App Platform
+Load Balancers
+Managed Databases
+Spaces
+Block Storage
+Network File Storage
+API
+Uptime
+Secrets Manager
+Cloud Security Posture Management (CSPM)
+Identity and Access Management (IAM)
+Cloudways
+View all Products
+Resources
+Community Tutorials
+Community Q&A
+Write for DOnations
+Currents Research
+DigitalOcean Startups
+Wavemakers Program
+Compass Council
+Open Source
+Newsletter Signup
+Marketplace
+Pricing
+Pricing Calculator
+Documentation
+Release Notes
+Code of Conduct
+Shop Swag
+Solutions
+AI Training GPU
+GPU Inference
+VPS Hosting
+Website Hosting
+VPN
+Docker Hosting
+Node.js Hosting
+Web Mobile Apps
+WordPress Hosting
+Virtual Machines
+View all Solutions
+Contact
+Support
+Sales
+Report Abuse
+System Status
+Share your ideas
+Company
+About
+Leadership
+Blog
+Careers
+Customers
+Partners
+Referral Program
+Affiliate Program
+Press
+Legal
+Privacy Policy
+Security
+Brand
+Investor Relations
+Products
+Managed Agents
+Knowledge Bases
+GPU Droplets
+Bare Metal GPUs
+Inference Engine
+Data Services
+Learning Services
+Insights
+Evaluations
+Model Library
+MicroVMs
+Droplets
+Kubernetes
+Functions
+App Platform
+Load Balancers
+Managed Databases
+Spaces
+Block Storage
+Network File Storage
+API
+Uptime
+Secrets Manager
+Cloud Security Posture Management (CSPM)
+Identity and Access Management (IAM)
+Cloudways
+View all Products
+Resources
+Community Tutorials
+Community Q&A
+Write for DOnations
+Currents Research
+DigitalOcean Startups
+Wavemakers Program
+Compass Council
+Open Source
+Newsletter Signup
+Marketplace
+Pricing
+Pricing Calculator
+Documentation
+Release Notes
+Code of Conduct
+Shop Swag
+Solutions
+AI Training GPU
+GPU Inference
+VPS Hosting
+Website Hosting
+VPN
+Docker Hosting
+Node.js Hosting
+Web Mobile Apps
+WordPress Hosting
+Virtual Machines
+View all Solutions
+Contact
+Support
+Sales
+Report Abuse
+System Status
+Share your ideas
+© 2026 DigitalOcean, LLC.
+Sitemap
+Engineering
+Introducing new runtime performance improvements for App Platform
+By
+Markus Thömmes
+Published:
+May 2, 2024
+4 min read
+<-
+Back to blog home
+At DigitalOcean, our mission is to provide the tools and infrastructure needed to scale exponentially and accelerate successful cloud journeys. In order to improve the efficiency of
+App Platform
+, we have migrated all applications to a newly upgraded infrastructure, which includes substantial improvements to the runtime performance. In this blog, we will walk through how we implemented the latest version of gVisor and share the results of our performance testing.
+gVisor enhancements
+App Platform is DigitalOcean’s Platform-as-a-Service. You as a user bring the code, we breathe life into it and let it run. One of the core promises of App Platform is that users don’t have to worry about the underlying infrastructure and ensuring that it’s always up-to-date. That’s what we do! There are a lot of building blocks that work together to give you that seamless experience of “just deploying an app”. One of these building blocks is Google’s gVisor container runtime, which helps enable us to securely and densely pack applications next to each other on the same host.
+However, gVisor doesn’t come without a price for that added security. One of its core principles is that it intercepts syscalls of the application and handles those syscalls in gVisor rather than the kernel. That interception, implemented with ptrace, has
+a lot
+of overhead. To address this issue, Google
+released a new approach to intercepting syscalls
+called
+systrap
+. This new platform drastically reduces the overhead of handling syscalls in gVisor and thus improves the observed performance of a wide spectrum of applications. Essentially, any workload that is not purely CPU-bound by expensive computations will benefit from this improvement.
+To put the improvements into perspective, we’ve measured end-to-end* (as your users would observe it) throughput against a minimal Node.js app, which will likely be network-bound, and a WordPress app, cycling through different themes. The WordPress use case was deliberately chosen because the performance of PHP applications was notably impacted by the gVisor sandbox. This is due to the considerable amount of file operations necessary to run a PHP application, and cycling through different themes makes this a pathological test.
+The above graph clearly showcases the improvements available with the new gVisor version alongside its systrap platform, resulting in more than twice the throughput on the basic Node.js app, and more than seven times the throughput on the WordPress app. Depending on the profile of your application, the improvements might be more or less noticeable than our results here, which serve as an indicator and confirmation of the numbers that Google shared
+in their systrap announcement
+.
+Rolling it out
+In our testing, we’ve found a couple of regressions in gVisor as compared to the older version we’ve been using. Some of these were incompatibilities with how applications were supposed to behave and others were issues in the platform itself. We’ve worked in a close feedback loop with the gVisor team upstream to collect the necessary information about the issues we’ve seen to pinpoint their root cause and have them swiftly fixed. We’re very thankful for the fast responses of the gVisor team and their responsiveness in helping to get these issues fixed.
+Making a platform change like this isn’t without risk and it’s of utmost importance to us not to disturb or break your applications while doing such a change. Almost 60 clusters spread across all of our regions had to be upgraded safely. As such, we’ve taken a rather slow, canary-based approach to rolling this change out across our fleet of clusters. The gVisor update was part of a larger package of updates across our entire stack, including new versions of the Linux kernel and Kubernetes among others. Instead of opting for in-place upgrades to existing clusters, we’ve created new clusters and slowly enabled applications to be deployed to them. Once deemed stable, we started the process of creating replacement clusters for the old ones and moving apps from the old to the new clusters. This process is now complete and all apps are running on new clusters.
+Give the improved App Platform performance a try!!
+If you had issues with the outright performance of your application on App Platform before, consider giving it another shot. We’ve gotten great feedback from customers that we’ve moved early in this process saying that their respective performance issues have been solved by simply moving the application to the new infrastructure.
+Give it a shot!
+Sign into your App Platform account
+on the cloud console, or sign up for App Platform today by
+creating a DigitalOcean account
+.
+*
+The benchmark throughput numbers are based on DigitalOcean’s internal testing framework and parameters, using an App with 2 dedicated vCPUs. Actual performance numbers may vary depending on a variety of factors such as system configuration, operating environment, and type of workloads.
+About the author
+Markus Thömmes
+Author
+See author profile
+See author profile
+Share
+Engineering
+Start building today
+From GPU-powered inference and Kubernetes to managed databases and storage, get everything you need to build, scale, and deploy intelligent applications.
+Sign up
+Related Articles
+Engineering
+Technical Deep Dive: Inside Ideogram's Rebuild—Serving a Flagship Model with DigitalOcean and AMD
+Maddy Osman
+December 2, 2026
+7 min read
+Read more
+Engineering
+Memory as Prediction
+Shuguang Chen
+December 1, 2026
+7 min read
+Read more
+GPU
+Benchmarking v5 Droplets: what the numbers say across real workloads
+Debabrata Subudhiray
+November 19, 2026
+4 min read
+Read more

@@ -1,0 +1,1087 @@
+URL: https://scail.cs.wisc.edu/papers/vee20-isolation.pdf
+Scaricata: 2026-12-14 15:50 UTC
+HTTP: 200 application/pdf 
+---
+                Blending Containers and Virtual Machines:
+                    A Study of Firecracker and gVisor
+                        Anjali                                    Tyler Caraza-Harter                         Michael M. Swift
+      University of Wisconsin-Madison                       University of Wisconsin-Madison            University of Wisconsin-Madison
+              anjali@wisc.edu                                      tharter@wisc.edu                           swift@cs.wisc.edu
+
+Abstract                                                                          Keywords serverless computing, virtualization, operating
+With serverless computing, providers deploy application                           systems, code coverage, benchmarking, firecracker, gvisor
+code and manage resource allocation dynamically, eliminat-                        ACM Reference Format:
+ing infrastructure management from application develop-                           Anjali, Tyler Caraza-Harter, and Michael M. Swift. 2020. Blend-
+ment.                                                                             ing Containers and Virtual Machines: A Study of Firecracker and
+   Serverless providers have a variety of virtualization plat-                    gVisor. In 16th ACM SIGPLAN/SIGOPS International Conference on
+forms to choose from for isolating functions, ranging from                        Virtual Execution Environments (VEE ’20), March 17, 2020, Lau-
+                                                                                  sanne, Switzerland. ACM, New York, NY, USA, 13 pages. https:
+native Linux processes to Linux containers to lightweight
+                                                                                  //doi.org/10.1145/3381052.3381315
+isolation platforms, such as Google gVisor [7] and AWS Fire-
+cracker [5]. These platforms form a spectrum as they move                         1   Introduction
+functionality out of the host kernel and into an isolated guest
+environment. For example, gVisor handles many system calls                        Serverless computing is a new execution model in which
+in a user-mode Sentry process while Firecracker runs a full                       tenants provide lightweight functions to a platform provider,
+guest operating system in each microVM. A common theme                            which is responsible for finding a host and launching them
+across these platforms are the twin goals of strong isolation                     on that host. As public clouds are multi-tenant, serverless
+and high performance.                                                             computing naturally seeks to run functions from multiple
+   In this paper, we perform a comparative study of Linux                         tenants on the same physical machine, which requires strong
+containers (LXC), gVisor secure containers, and Firecracker                       isolation between tenants. For example, AWS ran serverless
+microVMs to understand how they use Linux kernel services                         functions in Linux containers inside virtual machines, with
+differently: how much does their use of host kernel function-                     each virtual machine dedicated to functions from a single
+ality vary? We also evaluate the performance costs of the                         tenant [36]. In contrast, Azure multiplexed functions from
+designs with a series of microbenchmarks targeting different                      multiple tenants on a single OS kernel in separate contain-
+kernel subsystems.                                                                ers [36]. As a result, a kernel bug could compromise inter-
+   Our results show that despite moving much functional-                          tenant security on Azure but not AWS.
+ity out of the kernel, both Firecracker and gVisor execute                           Recently, lightweight isolation platforms have been in-
+substantially more kernel code than native Linux. gVisor                          troduced as a bridge between containers and full system
+and Linux containers execute substantially the same code,                         virtualization. Amazon Web Services (AWS) Firecracker [4]
+although with different frequency.                                                and Google’s gVisor [7] both seek to provide additional de-
+                                                                                  fense and isolation in their respective serverless environ-
+CCS Concepts • Computer systems organization →                                    ments. Both are based on the principles of least privilege
+Cloud computing; • Software and its engineering →                                 and privilege separation. Firecracker takes advantage of the
+Operating systems; Cloud computing; • Security and                                security and workload isolation provided by traditional VMs
+privacy → Virtualization and security.                                            but with much less overhead via lightweight I/O services and
+Permission to make digital or hard copies of all or part of this work for         a stripped-down guest operating system. gVisor, in contrast,
+personal or classroom use is granted without fee provided that copies are not     implements a new user-space kernel in Go to provide an ad-
+made or distributed for profit or commercial advantage and that copies bear       ditional layer of isolation between containerized applications
+this notice and the full citation on the first page. Copyrights for components    and the host operating system.
+of this work owned by others than ACM must be honored. Abstracting with
+credit is permitted. To copy otherwise, or republish, to post on servers or to
+                                                                                     In order to make sense of these new platforms and how
+redistribute to lists, requires prior specific permission and/or a fee. Request   they compare with containers and heavyweight system vir-
+permissions from permissions@acm.org.                                             tual machines, we can organize the platforms on a spectrum,
+VEE ’20, March 17, 2020, Lausanne, Switzerland                                    illustrated in Figure 1. The position illustrates how much of
+© 2020 Association for Computing Machinery.                                       their functionality resides in the host operating system. At
+ACM ISBN 978-1-4503-7554-2/20/03. . . $15.00                                      the left, the host operating system provides all functionality.
+https://doi.org/10.1145/3381052.3381315
+                                                                                  With Linux containers (LXC), a user-mode daemon plays an
+                                                                                  important role in provisioning and configuring containers.
+VEE ’20, March 17, 2020, Lausanne, Switzerland                                                 Anjali, Tyler Caraza-Harter, and Michael M. Swift
+
+
+   Native       Linux           gVisor        Firecracker   KVM/QEMU
+                                                                           Next, we separately look at the code coverage and perfor-
+   Linux      Containers      Containers      microVMs       Full VMs      mance of CPU (§4), networking (§5), memory management
+                                                                           (§6), and file access (§7). Finally, we summarize our findings
+   Host Kernel                                              Guest Kernel   and discuss the limitations of our work (§8), describe related
+                           Location of Functionality                       work (§9), and conclude (§10).
+Figure 1. Spectrum of OS functionality location in isolation
+platforms.                                                                 2     Isolation Platforms
+                                                                           In this section, we describe the four isolation platforms that
+gVisor sits in the middle, as it moves execution of most sys-              we will analyze (§4-7). First, we introduce LXC-based con-
+tem calls out of the kernel into a user-mode Sentry process.               tainers (§2.1), as implemented by Docker’s default container
+Firecracker runs a lightweight virtual machine (microVM)                   engine, runc. Although LXC is sometimes used to refer specif-
+with a complete guest kernel, but relies on the host operating             ically to the liblxc library [18] that creates and manages con-
+system to securely isolate the Firecracker hosting process.                tainers, we use LXC to more broadly refer to the "capabilities
+Full virtualization, such as QEMU/KVM, moves most func-                    of the Linux kernel (specifically namespaces and control
+tionality out of the host kernel into either the guest operating           groups) which allow sandboxing" [15]; we explore these fea-
+system or the host QEMU process.                                           tures as used by runc. Second, we describe KVM/QEMU
+   This paper evaluates the architectures of lightweight iso-              (§2.2), a popular virtual machine platform. Finally, we give
+lation platforms based on how they use functionality in the                an overview of gVisor (§2.3) and Firecracker (§2.4), two new
+host kernel. We compare the Linux kernel code footprint and                platforms that both use a mix of LXC and KVM/QEMU com-
+performance of three isolation platforms: Linux containers,                ponents. gVisor’s OCI-compliant [20] runsc engine and ongo-
+AWS Firecracker, and Google gVisor. We perform the first                   ing efforts to implement a similar engine for Firecracker [16]
+fine-grained code coverage analysis of these isolation plat-               suggest it will soon be trivial to choose and switch between
+forms to determine how kernel services are used differently                LXC, gVisor, and Firecracker when deploying with tools such
+by each isolation platform: we compare which kernel code                   as Docker and Kubernetes.
+executes for different workloads as well as the frequency of
+                                                                           2.1   Linux Containers (LXC)
+invocation across platforms. For example, we investigate the
+impact of gVisor’s user-mode networking stack on its usage                 Linux Containers (LXC) [1, 19] are an OS-level virtualization
+of kernel networking code.                                                 method for running multiple isolated applications sharing
+   We also perform microbenchmarking of the three plat-                    an underlying Linux kernel. A container consists of one or
+forms compared to native Linux to measure the performance                  more processes (generally running with reduced privileges)
+impact of the architectural choices. For CPU, networking,                  having shared visibility into kernel objects and a common
+memory, and file system workloads, we measure the achiev-                  share of host resources.
+able performance on all three platforms.                                      Shared visibility into kernel objects is governed by names-
+   Some highlights of our findings are:                                    paces, which prevent processes in one container from inter-
+                                                                           acting with kernel objects, such as files or processes, in an-
+     • The code coverage analysis shows that despite moving
+                                                                           other container. Resource allocation is governed by cgroups
+       much operating system functionality out of the kernel,
+                                                                           (control groups), provided by the kernel to limit and priori-
+       both gVisor and Firecracker execute substantially more
+                                                                           tize resource usage. An LXC container is a set of processes
+       Linux kernel code than native Linux alone, and that
+                                                                           sharing the same collection of namespaces and cgroups.
+       much of the code executed is not in different functions,
+                                                                              Docker is an extension of LXC that adds a user-space
+       but rather conditional code within the same functions
+                                                                           Docker daemon to instantiate and manage containers. The
+       executed by native Linux.
+                                                                           Docker daemon needs root privileges, although a version
+     • The frequency of invocation varies widely: gVisor, for
+                                                                           that drops this requirement is under development. The dae-
+       example, handles most memory mapping operations
+                                                                           mon can be configured to launch containers with different
+       internally, and hence invokes the kernel much less
+                                                                           container engines; by default, Docker uses the runc engine.
+       frequency than Linux containers.
+                                                                           It can also be configured to use other container engines
+     • Our performance results show that neither gVisor nor
+                                                                           such as runsc, which wraps gVisor (§2.3). Unless otherwise
+       Firecracker are best of all workloads; Firecracker has
+                                                                           stated, any evaluation of “Docker” in this paper refers to
+       high network latency while gVisor is slower for mem-
+                                                                           an evaluation of “runc”. The runc engine enables isolation
+       ory management and network streaming.
+                                                                           for a running container by creating a set of namespaces and
+   The rest of the paper is organized as follows. First, we de-            cgroups. Kubernetes functions like Docker in managing and
+scribe how various isolation mechanisms work (§2). We then                 launching containers.
+evaluate the system calls available from each platform and
+the amount of kernel code executed on each platform (§3).
+Blending Containers and Virtual Machines:
+A Study of Firecracker and gVisor                                                                VEE ’20, March 17, 2020, Lausanne, Switzerland
+
+   Docker can also initialize storage and networking for the                                                         Sandbox
+container engine to then use. The storage driver provides
+a union file system, using the Linux kernel, which allows                                            Sentry (userspace kernel)   9P
+                                                                                   Container                                              Gofer
+sharing of read-only files. Files created inside a Docker con-
+                                                                                                              netstack
+tainer are stored on a writable layer private to the container       User
+provided through a storage driver. Each container has its
+own virtual network interface. By default, all containers on         Kernel
+                                                                                   KVM/ptrace              Syscalls(limited)          File access
+a given Docker host communicate through bridge interfaces,
+which prevents a container from having privileged access to
+the sockets or interfaces of another container. Interactions                                                   Host Kernel
+between containers are possible through overlay networks
+or through containers’ public ports.
+
+2.2   KVM/QEMU                                                                          Figure 2. gVisor architecture
+KVM (Kernel-based Virtual Machine) [10] is a type-2 hyper-
+visor built into the Linux kernel that allows a host machine
+                                                                                      Block
+to run multiple, isolated virtual machines. QEMU [13] is a                  vCPU
+                                                                                     Storage
+                                                                                                     Memory        vNIC
+
+full-system emulation platform that uses KVM to execute
+                                                                                         microVM
+guest code natively using hardware-assisted virtualization
+and provides memory management, device emulation, and                                                                                 Hardware
+                                                                                                                                      Emulation
+I/O for guest virtual machines. KVM/QEMU provides each                                         KVM
+guest with private virtualized hardware, such as a network                                                                            Firecracker
+                                                                                    Filesystem and Network                               VMM
+card and disk. On this platform, most operating system func-
+tionality resides in the guest OS running inside a virtual                              Linux Kernel
+machine and in the QEMU process that performs memory
+management and I/O.
+                                                                                    Figure 3. Firecracker architecture
+   While commonly used for full-system virtualization and
+in infrastructure-as-a-service clouds, KVM/QEMU virtualiza-
+tion is heavyweight, due to both the large and full-featured           gVisor starts a Gofer process with each container that
+QEMU process and to full OS installations running inside            provides the Sentry with access to file system resources.
+virtual machines. As a result, it is too costly to run individual   Thus, a compromised Sentry cannot directly read or write
+functions in a serverless environment.                              any files. A writable tmpfs can be overlaid on the entire
+                                                                    file system to provide complete isolation from the host file
+2.3   gVisor                                                        system. To enable sharing between the running containers
+Google gVisor [7, 23] is a sandboxed container runtime that         and with the host, a shared file access mode may be used.
+uses paravirtualization to isolate containerized applications          gVisor has its own user-space networking stack written
+from the host system without the heavy-weight resource              in Go called netstack. The Sentry uses netstack to handle
+allocation that comes with full virtual machines. It imple-         almost all networking, including TCP connection state, con-
+ments a user space kernel, Sentry, that is written in the Go        trol messages, and packet assembly, rather than relying on
+Language and runs in a restricted seccomp container. Fig-           kernel code that shares much more state across containers.
+ure 2 shows gVisor’s architecture. All syscalls made by the         gVisor also provides an option to use host networking for
+application are redirected into the Sentry, which implements        higher performance.
+most system call functionality itself for the 237 syscalls it
+supports. Sentry makes calls to 53 host syscalls to support         2.4      Firecracker
+its operations. This prevents the application from having           AWS Firecracker [4, 26, 32] is a new virtualization technol-
+any direct interaction with the host through syscalls. gVisor       ogy that uses KVM to create and run virtual machines. Like
+supports two methods of redirecting syscalls: ptrace-mode           KVM/QEMU, it uses the KVM hypervisor to launch VM
+uses ptrace in the Linux kernel to forward syscalls to the          instances on a Linux host and with Linux guest operating
+sentry and KVM-mode uses KVM to trap syscalls before they           system. It has a minimalist design and provides lightweight
+hit the Linux kernel so they can be forwarded to the sentry.        virtual machines termed microVMs. Firecracker excludes un-
+As KVM-mode performs better than ptrace for many work-              necessary devices and guest-facing functionality to reduce
+loads [38] and has several benefits over the ptrace platform        the memory footprint and attack surface of each microVM.
+according to the gVisor documentation [17], we perform all          Multiple microVMs can be launched by running separate
+experiments with it enabled.                                        instances of Firecracker, each running one VM. Compared
+VEE ’20, March 17, 2020, Lausanne, Switzerland                                        Anjali, Tyler Caraza-Harter, and Michael M. Swift
+
+
+to KVM/QEMU, Firecracker has a minimal device model to              Platform
+                                                                                                 Total allowed syscalls
+support the guest operating system and stripped-down func-                                       to the host kernel
+tionality. Both of these allow it to make fewer syscalls and        LXC                                       all except 44
+execute with fewer privileges than KVM/QEMU.                        Firecracker                                          36
+   As shown in Figure 3, each microVM runs as a process             gVisor w/o host networking                           53
+within the host OS, which is associated with a dedicated            gVisor w/ host networking                            68
+socket and API endpoint. Firecracker provides VirtIO/block         Table 1. Total number of system calls allowed out of 350
+and VirtIO/net emulated devices which are backed by files
+and TAP devices on the host respectively. To ensure fair          480 GB 6G SATA SSD and 10Gbps NIC. We run on Ubuntu
+usage of resource, it enforces rate limiters on each volume       18.04 (kernel v5.4.13). We performed all the experiments on
+and network interface, which can be created and configured        gVisor release-20200127.0 version and Firecracker v0.19.1.
+by administrators.                                                Since these systems are in continuous development, results
+   Each Firecracker process is started by a jailer process. The   might vary with the older and future versions.
+jailer sets up system resources that require elevated permis-        We run all experiments across four configurations: host
+sions (e.g., cgroups, namespaces, etc.), drops privileges, and    Linux with no special isolation, Linux containers (labeled
+then launches the Firecracker binary with exec, which then        LXC), Firecracker, and gVisor. For gVisor we use KVM-mode
+runs as an unprivileged process. To further limit the syscalls,   to trap system calls from a container. The official perfor-
+Firecracker uses the kernel’s seccomp filters to restrict the     mance guide of gVisor [21] uses ptrace mode in almost all
+set of available operations.                                      their experiments, so many of our performance results are
+   Both Firecracker and gVisor rely on host kernel functional-    different. For starting a Firecracker microVM, we set the
+ity. Firecracker provides a narrower interface to the kernel by   memory to 8GB, storage to 4GB and vCPU to 1. For gVisor
+starting guest VMs and providing full virtualization, whereas     and LXC memory was set to 8GB by passing the –memory
+gVisor has a wider interface by being paravirtualized. Al-        flag with docker run. Each platform’s default file systems are
+though Firecracker uses a minimal device model, its design        used for the measurements.
+can be viewed as more heavy-weight than gVisor. They both
+                                                                  3.2   Security Policies
+have low overhead in terms of memory footprint. Firecracker
+and gVisor are written in Rust and Golang respectively, both      The Linux kernel provides over 350 syscalls as entry points
+being type safe languages adding to their security models.        to operating system functionality. Each syscall is a possible
+                                                                  vector for attack against the kernel, as a flaw in the kernel
+3     Isolation Platform Comparison                               could allow user-mode code to subvert OS protection and
+                                                                  security mechanisms. However, most programs use only a
+A major distinction between isolation platforms is the loca-
+                                                                  subset of the available system calls. The remaining system
+tion of operating system functionality: is it all handled by
+                                                                  calls should never occur. If they do occur, it is perhaps be-
+the host kernel, or is it moved out to user-space processes or
+                                                                  cause of a compromised program.
+guest kernels within a VM? We evaluate isolation platforms
+                                                                     Linux provides a secure computing mode—seccomp [12]—
+by comparing how they utilize Linux kernel functionality.
+                                                                  to restrict the system calls a running process may make.
+We measure the code coverage of common operations: how
+                                                                  We focus on use of seccomp-bpf, which allows a user space-
+much Linux kernel code executes in response to different
+                                                                  created policy to define (a) the permitted syscalls, (b) allowed
+workloads on each platform? This assists us in understanding
+                                                                  arguments for those syscalls, and (c) the action to be taken
+how functionality is split between system components.
+                                                                  when an illegal syscall is made.
+   Furthermore, isolation can directly reduce performance:
+                                                                     All three systems we study (LXC, gVisor, and Firecracker)
+additional safety checks, layers of indirection such as names-
+                                                                  use seccomp filters to reduce application-host kernel inter-
+paces, overlay file systems, and virtual networking all add
+                                                                  action, thereby increasing isolation and reducing the attack
+extra code to system call and I/O paths. For multiple work-
+                                                                  surface. A summary of the allowed syscalls in each system
+loads, we evaluate the performance of isolation platforms
+                                                                  is shown in Table 1.
+in order to determine the runtime cost of isolation. As a
+                                                                     LXC can use seccomp [3] to limit actions available to the
+baseline, we compare against native Linux processes with
+                                                                  process running inside the container. By default, Docker
+no special isolation. We have not evaluated KVM/QEMU in
+                                                                  blocks 44 system calls that are obsolete, can only be called
+this paper.
+                                                                  with root privilege, or are not protected by kernel names-
+3.1   Methodology                                                 paces.
+                                                                     Firecracker has a whitelist of 36 syscalls [6] that it re-
+We run all our experiments on Cloudlab [2] xl170 machine,
+                                                                  quires to function. It supports two levels of seccomp filtering.
+with a ten-core Intel E5-2640v4 running at 2.4 GHz, 64GB
+                                                                  With simple filtering, only the 36 calls are permitted and the
+ECC Memory (4x 16 GB DDR4-2400 DIMMs), Intel DC S3520
+                                                                  remainder denied; with advanced filtering, Firecracker adds
+Blending Containers and Virtual Machines:
+A Study of Firecracker and gVisor                                                       VEE ’20, March 17, 2020, Lausanne, Switzerland
+
+
+                 Host Firecracker LXC            gVisor              When determining whether to consider a line of code as
+   Lines         63,163          77,392 90,595 91,161             executed by a platform, we filter out invocations not related
+   Coverage 7.83%                 9.59% 11.23% 11.31%             to the application running in the isolation platform. To do
+Table 2. Union of line coverage across all workloads out of       this, we measure the code coverage of an idle host Linux
+806,318 total lines in the Linux kernel.                          system for 10 minutes and calculate the hit rate of every line
+                                                                  of code—how often it is called. When determining which
+constraints on the values allowed as arguments to system          code was executed by a platform, we compare the hit rates of
+calls as well. A syscall is blocked if the argument values do     the code with the platform against the idle system and only
+not match the filtering rule.                                     include the code if it was executed more frequently with the
+   gVisor limits the syscalls to the host by implementing         isolation platform present. With this mechanism, we mini-
+most of them in the Sentry process [34]. The Sentry itself        mize the noise from the background processes, though we
+is only allowed to make a limited set of syscalls to the host.    cannot eliminate it completely in our measurements. Strip-
+As of November 2019, Sentry supports 237 syscalls out of          ping idle code removes approximately 10k-15k lines of code,
+350 within the 5.3.11 version of the Linux kernel. It uses a      depending on platform.
+seccomp whitelist of 68 syscalls to the host with host net-
+working enabled and 53 without networking.                        4     CPU Workload
+   Overall, both gVisor and Firecracker provide much stronger
+                                                                  4.1   Coverage Analysis
+system call limits than Linux containers, with Firecracker
+being a bit stricter due to its use of fewer system calls and     We run the sysbench CPU benchmark [14] on each virtual-
+tighter controls over the arguments to those system calls.        ization platform and identify the footprint in case. Figure 4a
+In contrast, Linux containers allow isolated applications to      shows the lines of code in each footprint across the entire
+make most system calls.                                           Linux kernel, and how the footprints overlap: darker por-
+                                                                  tions of the diagrams corresponding to larger line counts.
+3.3   Total Code Footprint                                           We see a majority of the lines (35,692) are shared by all
+We measure the code coverage for four different microbench-       three platforms; Firecracker has the most unique lines (7,403)
+marks, described in later sections: CPU, network, memory,         not shared by any other platform, and LXC and gVisor share
+and file write on the four systems (host, LXC, Firecracker        a significant footprint not exercised by Firecracker (33,557
+and gVisor).                                                      lines). We note that although gVisor implements many sys-
+   Each workload runs for ten minutes. We run the lcov [11]       tem calls in the Sentry, it exercises more host code than
+code coverage tool, version 1.14 on kernel v5.4.13, which         LXC; although surprising, the same was found in prior anal-
+reports which lines of source code were executed and what         ysis [24]). Overall, gVisor has the largest total footprint (78k
+fraction of functions, lines, and branches of total kernel code   LOC) and Firecracker has the smallest (49k LOC).
+were executed. It also reports how many times each line of           We illustrate the source of the differences between plat-
+code was executed. Using these results, we can compare the        forms by analyzing code in specific Linux source directories.
+kernel code coverage for the same workload across different       The code in /virt directory shown in Figure 4b is executed
+isolation platforms to see first, how much code they exe-         only in Firecracker and gVisor, because they virtualize with
+cute, and second, whether a platform uses the same code as        KVM. Firecracker has the highest footprint here of 1,190 LOC
+another platform or does something different.                     (541+649) as it uses VirtIO emulated Network and Block de-
+   Table 2 shows the union of line coverage across the work-      vices, while gVisor relies on system calls for I/O, resulting in
+loads. The lines row shows the number of lines of code ex-        a footprint that is 43% smaller than and nearly a subset of
+ecuted at least once out of the total 806,318 lines of code       Firecracker’s footprint.
+in the linux kernel. Overall, we find that native Linux exe-         Firecracker and gVisor have a much larger /arch footprint
+cutes the least code and that both Firecracker and gVisor,        than LXC (Figure 4c); most of the additional code is under
+despite having a separate guest kernel and a user-space ker-      /arch/x86/kvm, as shown in Figure 4d. Here, we see gVi-
+nel respectively, execute substantially more Linux kernel         sor’s footprint is 42% smaller than and nearly a subset of
+code.                                                             Firecracker’s exercised lines of code. KVM code is used by
+   While this gives us a broad picture, it does not tell us       Firecracker for microVMs and by gVisor to redirect system
+anything about whether the platforms are largely executing        calls to the Sentry; however, Firecracker has 2,550 more lines
+the same code and more, or if there are large non-overlapping     of code than gVisor. This difference is mostly from the emu-
+bodies of code. In the following sections, we take a detailed     lation code that Firecracker executes but gVisor does not.
+look at the code executed for different kernel subsystems            Despite these substantial differences in functionality, much
+when running microbenchmarks exercising that subsystem.           of the new code executed by gVisor and Firecracker is not
+Figures 4, 6, 13, and 18 show the intersection of code executed   in new functions. Rather, it is conditional code in the same
+by each system, represented as a set of Venn diagrams.            functions exercised by containers. For instance most of the
+VEE ’20, March 17, 2020, Lausanne, Switzerland                                                                                                                    Anjali, Tyler Caraza-Harter, and Michael M. Swift
+
+
+Firecracker                                          LXC           Firecracker                       LXC    Firecracker                                           LXC          Firecracker                    LXC
+
+
+                                          864                                            0                                                             104                                        0
+             7403                                     2079              541                            0      2825                                                   118          2701                          0
+
+
+
+                                          35692                                          0                                                             1752                                      16
+
+                                   6026           33557                       649                0                                       3537                 399                        3354             0
+
+
+
+
+                                          2725                                           32                                                            227                                       151
+                                                    gVisor                                        gVisor                                                          gVisor                                  gVisor
+
+                  (a) CPU workload overall                                          (b) /virt                                                     (c) /arch                              (d) /arch/x86/kvm
+
+                                                                                         Figure 4. CPU workload coverage
+  CPU speed(events per second)
+
+
+
+
+                                           host           Firecracker          LXC            gVisor                                                          host         Firecracker          LXC       gVisor
+
+
+
+
+                                                                                                                   Total probes per instance
+                                 400                                                                                                           30000
+
+                                 300
+                                                                                                                                               20000
+                                 200
+                                                                                                                                               10000
+                                 100
+
+                                  0                                                                                                               0
+                                            2             4             6            8            10                                                          2            4          6               8         10
+                                                           No. of instances                                                                                                No. of instances
+
+
+                                                      (a) CPU Speed                                                                                                     (b) LLC Probe
+                                                                                                Figure 5. CPU workload
+
+code in the file block/blk-cgroup.c is executed just by gVisor                                               4.3                               Insights
+as an extra check. We will see more such examples in the                                                     Despite the user-mode Sentry, gVisor has the largest footprint
+following sections.                                                                                          and Firecracker the smallest. But, all three platforms exercise
+                                                                                                             a significant body of code not exercised by the other two.
+4.2                               Performance
+                                                                                                             While not all lines of code are equally likely to be vulnerable
+We conduct two experiments to measure how choice of iso-                                                     to an exploit, more code indicates potentially higher risk.
+lation platform affects CPU performance. First, we run the                                                      Firecracker and gVisor require more architecture-specific
+sysbench CPU benchmark [14] for ten seconds and observe                                                      code due to their dependence on hardware virtualization,
+the number of events it executes. An event is the loop that                                                  which may make portability to other processor architectures
+finds prime numbers up to a limit. This workload is CPU-                                                     more difficult. Firecracker depends on KVM to achieve the
+bound, and hence measures the processing overhead of the                                                     lightweight virtualization, adding to the lines of code it exe-
+platforms. We observe in Figure 5a that all the platforms                                                    cutes in the kernel. gVisor is heavily paravirtualized and also
+perform similarly. As we increase the number of instances                                                    uses a smaller fraction of this functionality when running
+to ten, performance per instance drops 23%.                                                                  with the KVM platform. LXC does not use this functionality
+   In the second experiment, we execute LLCProbe [35],                                                       as it lies on the leftmost side of the isolation spectrum as
+which sequentially probes 4B from every 64B of data within                                                   seen in Figure 1.
+an LLC-sized buffer, using cache coloring to balance access                                                     The CPU performance corresponding to these architec-
+across cache sets. To measure the performance, we measure                                                    tural differences does not vary significantly for both the
+the number of probes completed in 10 seconds. Figure 5b                                                      workloads, as overall there is fairly little kernel involvement.
+reports the average probes observed per instance. There is
+a slight drop in performance as the number of instances in-                                                  5                        Networking
+creases across all the environment, due to overhead of the                                                   5.1                               Coverage Analysis
+platform. All platforms achieve approximately 33k probes
+per instance.                                                                                                We measure code coverage of network operations for each
+                                                                                                             platform using iperf3 [9], which streams data over TCP/IP.
+Blending Containers and Virtual Machines:
+A Study of Firecracker and gVisor                                                                            VEE ’20, March 17, 2020, Lausanne, Switzerland
+
+
+Firecracker                LXC        Firecracker                   LXC        Firecracker               LXC            Firecracker                LXC
+
+
+                2280                                   1923                                   0                                        136
+  7280                      2453         2449                            808      0                           14           239                       156
+
+
+
+                41237                                  7627                                   25                                       2224
+
+         5777           30200                   357              10047                 0              1426                       127          2231
+
+
+
+
+                3378                                   1003                                   0                                         69
+                          gVisor                                   gVisor                                gVisor                                    gVisor
+
+ (a) Network workload overall                         (b) /net                         (c) /net/bridge                             (d) /net/core
+
+                                                      Figure 6. Network Workload Coverage
+
+Figure 6a shows the overall kernel footprints and Figure 6b                            bool is_skb_forwardable(const struct net_device ∗dev,             1823
+
+shows the footprints in the /net directory alone. Despite                                     const struct sk_buff ∗skb){
+                                                                                         unsigned int len;                                               1824
+having an in-Sentry networking stack (including TCP, UDP,
+                                                                                         if (!(dev−>flags & IFF_UP))                                     1825
+IP4, IP6 and ICMP), gVisor has the highest overall coverage                                  return false;                                               1826
+and surprisingly exercises much of the same code as LXC                                  len = dev−>mtu + dev−>hard_header_len +                         1827
+under /net. Some parsing of packets still happens in the host                                 VLAN_HLEN;
+kernel as a sanity check before routing them. Similarly, when                            if (skb−>len <= len)                                            1828
+                                                                                             return true;                                                1829
+Generic Segmentation Offload (GSO) is enabled in gVisor, the                             if (skb_is_gso(skb))                                            1830
+host kernel does more processing of packets. The /net/bridge                                 return true;                                                1831
+and /net/core directories also show a high overlap among                                 return false;                                                   1832
+them with 1,426 and 2,231 lines shared by LXC and gVisor                               }                                                                 1833
+
+as presented in Figures 6c and 6d respectively.
+                                                                                                              (a) net/core/dev.c
+   Firecracker runs the fewest lines of networking code. This
+reflects that most networking happens in the guest OS.                                                                   Hits
+                                                                                           Lines     LXC             gVisor   Firecracker
+5.2   Code Differences
+                                                                                            1823     1.012e+8        1.805e+6           0
+In comparison to the host, all three isolation platforms exe-                               1825     2.111e+8        5.099e+6           0
+cute more setup code for their network interfaces and more                                  1827     2.111e+8        5.099e+6           0
+extra checks across all networking code. dev_get_by_index(),                                1828     2.111e+8        5.099e+6           0
+defined in /net/core/dev.c, searches for a network device; it                               1830     8.270e+6        9.974e+5           0
+only gets executed in LXC and gVisor but not on host and
+Firecracker which suggests that gVisor and LXC have the                                           (b) Number of hits in net/core/dev.c
+same type of network interface, i.e., a bridge network.
+                                                                                                   Figure 7. Hits in net/core/dev.c
+   There are some functions that execute only on some of
+the platforms, such as tcp_sum_lost in /net/ipv4/tcp_input.c,
+which checks the sum of the packets lost on the wire. This                      that it handles part of this inside netstack. Firecracker does
+gets executed 27,719 times in LXC, 3 times in Firecracker and                   not execute this code.
+not executed in gVisor. This shows functionality that gVisor
+                                                                                5.3   Performance
+handles in Sentry; hence not using the kernel network stack
+for this processing.                                                            We evaluate network performance by measuring bandwidth
+   Figure 7a shows the code snippet and Figure 7b shows the                     and latency. The network bandwidth is measured by run-
+hits (number of times a line executes) for some of the lines.                   ning iperf3 between two Cloudlab machines with a 10 Gbps
+LXC has the highest hits, more than 100 million, followed by                    network link and the latency by measuring the round-trip
+gVisor, which calls this function 1,805,02012 times showing                     time with ping.
+1 https://stackoverflow.com/questions/46447674/function-coverage-is-
+                                                                                   Host and Firecracker achieve the highest bandwidth; LXC
+lesser-even-with-100-code-coverage-when-objects-created-in
+                                                                                is slightly slower while gVisor is the slowest with 0.805
+2 https://stackoverflow.com/questions/2780950/gcov-line-count-is-               Gbps3 , (805 Mbps) but the aggregate increases to 3.294 Gbps
+different-from-no-of-lines-in-source-code                                       3 We get similar result on Google Cloud Platform (GCP).
+ VEE ’20, March 17, 2020, Lausanne, Switzerland                                                                                                                                                           Anjali, Tyler Caraza-Harter, and Michael M. Swift
+                                                                                                                                          06/12/2019                                                                                   runc_net.svg
+
+                                                                                                                                            Reset Zoom                                                                              Flame Graph
+
+
+
+
+                                            host                                         LXC           gVisor+host
+                                                                                                                                                                        n..
+                                                                                                                                                                        i..
+                                            Firecracker                                  gVisor                                                                         i..
+   Aggr. bandwidth (Gbps)
+
+
+
+
+                                                                                                                                                                        ip..
+                                                                                                                                                                        ip..
+
+                            10.0                                                                                                                                        ip_f..
+                                                                                                                                                                        ip_rcv..
+                                                                                                                                                                        ip_sa..
+                                                                                                                                                                        nf_ho..
+                                                                                                                                                                        ip_rcv
+                             7.5                                                                                                                                        __net..
+                                                                                                                                                                     __netif_..
+                                                                                                                                                                     netif_rec..
+                                                                                                                                                                     netif_rec..
+                                                                                                                                                                     br_netif..
+                             5.0                                                                                                                                     br_pass..
+                                                                                                                                                                     br_hand..
+                                                                                                                                                                     br_nf_h..
+                                                                                                                                                                     br_nf_p..
+                                                                                                                                                                     br_nf_pr..
+                             2.5                                                                                                                                     nf_hook_..
+                                                                                                                                                   n..               br_handl..
+                                                                                                                                                                     __netif_r..
+                                                                                                                                                                     __netif_r..
+                                                                                                                                                                     process_..
+                                                                                                                                                                     net_rx_ac..
+                                            2                        4                           6     8              10                           n..               __softirq..              ip_..                                                                                              i..
+                                                                                                                                                                     do_softir..              ip_..                                                                                              ip..
+                                                                          No. of instances                                                                           do_softir..
+                                                                                                                                                                     __local_..
+                                                                                                                                                                                              ip..
+                                                                                                                                                                                              ip..
+                                                                                                                                                                                                                                                                                                 _.. i..
+                                                                                                                                                                                                                                                                                                 _.. i..
+                                                                                                                                                   _..               ip_finish_o..          ip_..                                                                                                net.. i..
+06/12/2019                                                                             host_net.svg
+
+                                   Figure 8. Aggregate Network Bandwidth
+                                                                                                                                                   i..               ip_finish_ou..       __tcp..                                                                                                na.. i..
+                                                                                                                                                   i..             ip_output              __tcp..                                                                                               ml..
+  Reset Zoom                                                                        Flame Graph                                                    i..             ip_local_out          tcp_ret..                                                                                            mlx..
+                                                                                                                                                   i..             ip_queue_xmit         tcp_xm..                                                                                             mlx..
+                                                                                                                                                   i..             __tcp_transm..        tcp_xm..                                                                                             net_rx_..
+                                                                                                                                                                 tcp_write_xmit      t.. tcp_xm.. __..                                                                                        __softirq..
+                                                                                                                                                   t..          __tcp_push_pe.. tcp_ack             tc..                                                                                      irq_exit             get..
+                                                                                                                                                                tcp_rcv_established                                                                                                           do_IRQ           __allo..
+                                                                                                                                                   tcp..        tcp_v4_do_rcv                                                                                                                 ret_from_..      alloc_pa..
+                                                                                                                                                   tcp..      __release_sock                                 copy_user_enhanced_fast_string                                                                   skb_page.. _
+                                                                                                                                                  __re..      __sk_flush_backlog                             _copy_from_iter_full                                                                            sk_page_f.. s
+                                                                                                                                                  rele.. tcp_sendmsg_locked
+                                                                                                                                                tcp_sendmsg
+                                                                                                                                                inet_sendmsg
+                                                                                                                                                sock_sendmsg
+                                                                                                                                                sock_write_iter
+                                                                                                                                                new_sync_write
+                                                                                                                                                __vfs_write
+                                                                                                                                                vfs_write
+                                                                                                                                            sys_write
+                                                                                                                                            do_syscall_64
+                                                                                                                                            entry_SYSCALL_64_after_hwframe
+                                                                                                                                            __GI___libc_write
+                                                                                                                                            [unknown]
+
+                                                                                                                                                                                      Figure 11. LXC network profile
+                       t..
+                     nf_..                                                                                                                  iperf3
+                    ipv4..                                                                                                                  all
+                 nf_hoo..
+               __ip_loca..
+                                                                                                                                          12/02/2020                                                                                runsc_net_new.svg
+               ip_local_out
+               ip_queue_..                                                                                                 i..              Reset Zoom                                                                              Flame Graph
+               __tcp_tran..
+      t..      tcp_write_xmit                                                                                              r..
+      t..      tcp_tsq_handle..   _..    copy_user_enhanced_fast_string                                                          skb
+      _..      tcp_release_cb     _..   _copy_from_iter_full                                                                     sk_                                                  mlx5..
+      release_sock              tcp_sendmsg_locked                                                                                                                                   dev_ha..
+      tcp_sendmsg                                                                                                                                                                  sch_direct..    n..
+     inet_sendmsg                                                                                                                                                               __dev_queue..      n..
+     sock_sendmsg                                                                                                                                                               dev_queue_xmit    nf..
+     sock_write_iter                                                                                                                                                          ip_finish_output2   ipt..
+    new_sync_write                                                                                                                                                            ip_finish_output    nf_..   i..
+    __vfs_write                                                                                                                                                              ip_output                    i.. f..
+    vfs_write                                                                                                                                                                ip_forward_finish            n.. ip..
+   sys_write
+06/12/2019                                                                               fc_net.svg                                                                         ip_forward                        ip..
+   do_syscall_64                                                                                                                                                           ip_rcv_finish
+   entry_SYSCALL_64_after_hwframe                                                                                                                                          ip_sabotage_in
+  Reset Zoom
+   __GI___libc_write
+                                                                                     Flame Graph
+                                                                                                                                                                           nf_hook_slow
+  [unknown]
+
+                                            Figure 9. Host network profile
+                                                                                                                                                                         ip_rcv
+  iperf3                                                                                                                                                                 __netif_receive_skb_core
+  all                                                                                                                                                                    __netif_receive_skb
+                                                                                                                                                                        netif_receive_skb_internal
+                                                                                                                                                                        netif_receive_skb
+                                                                                                                                                                        br_netif_receive_skb
+                                                                                                                                                                        br_pass_frame_up
+                                                                                                                                                                      br_handle_frame_finish                            nf_con..
+                                                                                                                                                                     br_nf_hook_thresh                                 ipv4_c..
+                                                                                                                                                                    br_nf_pre_routing_finish                          nf_hook_..
+                                                                                                                                                                  br_nf_pre_routing
+                                                                                                                                                                  nf_hook_slow
+                                                                                                                                                                br_handle_frame
+                                                                                                                                                              __netif_receive_skb_core
+                                                                                                                                                              __netif_receive_skb
+                                                                                                                                          ﬁle:///Users/shally/Downloads/proﬁling/runc_net.svg                                                                                                                           1/1
+                                                                                                                                                             process_backlog
+                                                                                                                                                           net_rx_action
+                                                                                                                                                           __softirqentry_text_start
+                         de..                                                                                                                              do_softirq_own_stack                                                      d..                                                                                 get_
+                         sch..                                                                                                                            do_softirq.part.17                                                        ve..                                                                             __alloc_
+                 s.. __dev..                                                                                                                              __local_bh_enable_ip                                                     dev..      va..           copy_user_enhanced_fast_string                     _.. alloc_pag
+                _..    dev_q..   n..                                                                                                                    __dev_queue_xmit                                                                                  copy_page_from_iter                                 alloc_skb_with_
+                d..    neigh_.. nf..                                                                                                                    dev_queue_xmit                                                                               skb_copy_datagram_from_iter                             sock_alloc_send
+               ip_finish_outp.. ip..                                                                                                                 packet_sendmsg
+             ip_finish_output nf.. i..                                                                                                              sock_sendmsg
+             ip_output               ip..                                                                                                          sock_write_iter
+             ip_forward_finish       n..          nf..                                                                                             do_iter_readv_writev
+             ip_forward                           ipv..                                                                                          do_iter_write
+             ip_rcv_finish                      nf_h..                                                                                           vfs_writev
+            ip_rcv                                                                                                      get_page_from_f      do_writev
+          __netif_receive_skb_core                                                                                 __alloc_pages_nodem       sys_writev
+                                                                                                                                             do_syscall_64
+          __netif_receive_skb                                         copy_user_enhanced_fast_string            alloc_pages_current
+                                                                                                                                             entry_SYSCALL_64_after_hwframe
+          netif_receive_skb_internal                        copy_page_from_iter                            alloc_skb_with_frags
+                                                                                                                                             [runsc]
+        netif_receive_skb                                 skb_copy_datagram_from_iter                      sock_alloc_send_pskb
+                                                                                                                                             [runsc]
+
+                                                                                                                                                                                   Figure 12. gVisor network profile
+    tun_get_user
+                                                                                                                                             [runsc]
+   tun_chr_write_iter
+                                                                                                                                             [runsc]
+   new_sync_write
+                                                                                                                                             [runsc]
+   __vfs_write
+                                                                                                                                             [runsc]
+  vfs_write
+                                                                                                                                             [runsc]
+  sys_write
+                                                                                                                                             [runsc]
+  do_syscall_64
+                                                                                                                                             [runsc]
+  entry_SYSCALL_64_after_hwframe
+                                                                                                                                             [runsc]
+  __syscall
+                                                                                                                                           on the call stack. Several patterns are visible. Compared to
+                                                                                                                                             [runsc]
+
+
+                                    Figure 10. Firecracker network profile
+  fc_vmm
+                                                                                                                                             [runsc]
+  all
+                                                                                                                                             [runsc]
+
+
+                                                                                                                                           host networking in Figure 9, LXC in Figure 11 has a much
+                                                                                                                                             [runsc]
+                                                                                                                                             [runsc]
+                                                                                                                                             [runsc]
+
+
+                                                                                                                                           taller stack, which represents the cost of traversing two net-
+                                                                                                                                             [runsc]
+                                                                                                                                             [runsc]
+                                                                                                                                             [runsc]
+
+
+ at 10 instances. This is likely due to its user space network
+                                                                                                                                             [runsc]
+ﬁle:///Users/shally/Downloads/proﬁling/host_net.svg                                                                              1/1
+                                                                                                                                           work interfaces to implement bridging. For gVisor, the trace
+                                                                                                                                             [runsc]
+                                                                                                                                             [runsc]
+
+
+ stack, which is not as optimized as the Linux network stack.
+                                                                                                                                             [runsc]
+
+
+                                                                                                                                           is done for the Sentry process that does a lot of processing on
+                                                                                                                                             [runsc]
+                                                                                                                                             [runsc]
+                                                                                                                                             exe
+
+ When using the host networking stack, gVisor is still slowest,                                                                            the packet. Firecracker runs TCP in the guest, so it invokes
+                                                                                                                                             all
+
+
+
+
+ but achieves 3.03 Gbps. The performance of ptrace platform                                                                                packet forwarding code at the IP layer and has a much flatter
+ as stated in the gVisor official guide [21] is faster. The gVisor                                                                         profile.
+ network performance for the KVM platform has increased                                                                                       We show the aggregate bandwidth as the number of in-
+ substantially from its release-20190304 version, nearly by                                                                                stances increases in Figure 8. With increasing instances, there
+ 800%.                                                                                                                                     is almost no change in aggregate and average bandwidth in
+    To better understand how the different platform architec-                                                                              most cases. For gVisor with host networking, the aggregate
+                                                                                                                                          ﬁle:///Users/shally/Documents/runsc_net_new.svg                                                                                                                               1/1
+
+ tures use the kernel differently, we show flame graphs [28]                                                                               increases with more instances, but peaks below the other
+ for the sys_write system call in Figures 9–12. Each rectangle                                                                             platforms at 10 instances.
+ represents a function, and the stacks represent call stacks.                                                                                 We measured the round-trip time (RTT) by running ping
+ The width represents the fraction of time that function was                                                                               for ten seconds and taking the average RTT shown in Table 3.
+ﬁle:///Users/shally/Downloads/proﬁling/fc_net.svg                                                                                  1/1
+Blending Containers and Virtual Machines:
+A Study of Firecracker and gVisor                                                       VEE ’20, March 17, 2020, Lausanne, Switzerland
+
+
+                    Host Firecracker LXC        gVisor            6.2   Code Differences
+       RTT (µs)      146          371 149          319            Several kernel functions show significant differences in in-
+                   Table 3. Round-trip time                       vocation frequency. The do_mmap() function in mm/mmap.c
+Firecracker incurs maximum latency followed by gVisor, LXC        for the memory workload is called more than 1 million times
+and host. In case of Firecracker, a packet traverses through      by LXC, but only 5,382 times from gVisor, due to the two-level
+two levels of kernel network stack, that explains its high        page table implemented in Sentry that reduces the number
+latency. gVisor does not go through all the layers of host        of syscalls to the host. Firecracker invokes this function only
+network making its latency slightly better than Firecracker,      3,741 times, as it is only used by the VMM for physical page
+but still far from host or LXC.                                   management and not in response to guest mmap() calls.
+                                                                     zap_page_range_single() defined in mm/memory.c which
+5.4   Insights                                                    removes user pages in a given range is executed 459,984
+For the network workload we observe that Firecracker has          times in gVisor and 0 times in Firecracker and LXC. This
+most of the implementation inside the guest and uses less func-   is likely due to the memory management implementation
+tionality of the host compared to gVisor and LXC. It also shows   inside the Sentry process.
+high performance. Even though gVisor has its own network-            The vma_wants_writenotify() in /mm/mmap.c checks for
+ing stack, it touches a lot of kernel code. LXC uses much of      write events in pages marked read-only. This function gets
+the same code as the host, but adds substantially to it for       called in all the three platforms, but only Firecracker and
+bridging, which comes at little performance cost.                 gVisor execute the conditional code inside it.
+   Although LXC has high performance, it relies completely        6.3   Performance
+on the kernel for all the packet processing and sanity checks,
+which lowers its isolation. gVisor does most of the process-      We benchmark memory allocation cost by allocating and
+ing inside netstack, but some checks are still performed at       freeing memory with mmap() and munmap() system calls.
+the host, which provides more isolation. Firecracker has al-      The benchmark allocates 1 GB of memory using mmap()
+most all the processing inside the guest, which makes its         calls with varying granularity from 4KB to 1MB, so with
+networking stack relatively more isolated.                        larger requests there are far fewer allocations. After each
+                                                                  call, the test program touches one word of each allocated
+6     Memory management                                           page by writing to it. We also run the same experiment with
+                                                                  calling munmap() after touching the pages of each allocation
+6.1   Coverage Analysis
+                                                                  so physical memory and virtual addresses can be recycled.
+We show the overall kernel coverage in Figure 13a for a work-        In Figures 14 and 15, we present the time taken for mmap()
+load that mmaps and munmaps regions. The /mm directory            and touch respectively. In this case we do not unmap pages
+in 13b shows 1,743 lines of common code between LXC and           after each allocation. In Figure 16, time includes mmap() and
+gVisor. Memory management in gVisor [8] has two levels of         munmap(), and the touch time is presented separately in
+virtual to physical page mapping, one from application to         Figure 17.
+Sentry and the other from Sentry to host. Sentry requests            For both the cases, gVisor is expensive, taking the highest
+memory from host in 16MB chunks to minimize the number            time for allocation, allocation+munmap, and touch. However,
+of mmap() calls. For a 1GB memory request by an applica-          we observe that it becomes competitive with the increase in
+tion, Sentry will make 64 mmap() calls to the host. Although      mmap size. We suspect this is due to the two levels of page
+gVisor reduces the number of such calls, it still executes the    mapping, from application to Sentry and then to the host
+same lines of code as LXC for any memory request. Thus,           which needs management of more code and data structures
+we observe both having similar coverage in this directory.        contributing to this overhead. Firecracker and LXC perform
+Firecracker has lower coverage here with only 54 unique           similarly to the host in most of the cases, but becomes more
+lines of code. It does not make any mmap() calls to the host      expensive if we unmap, likely due to higher costs of shoot-
+after the first initialization needed to run the microVM and      downs on virtualized platforms.
+has only 54 unique lines of code.
+   Figure 13c shows the architecture specific memory man-         6.4   Insights
+agement code with Firecracker having 211 unique lines of          The large difference in invocation frequency for gVisor occurs
+code. LXC and gVisor have similar footprints in this direc-       because it has moved some of the memory management
+tory. Although gVisor implements memory management in             inside Sentry. This design makes it very expensive for work-
+the Sentry, it still depends on the host for this functionality   loads that do allocation in smaller chunks sizes. Firecracker
+like LXC, whereas Firecracker implements the whole mem-           does not use any of the host functionality after initializing
+ory stack inside the guest and does not use this after running    the microVM, making the memory stack fully isolated with
+some initial architecture specific setup code.                    high performance in most cases. But system virtualization
+VEE ’20, March 17, 2020, Lausanne, Switzerland                                                                               Anjali, Tyler Caraza-Harter, and Michael M. Swift
+
+
+Firecracker                           LXC                               Firecracker                     LXC                               Firecracker               LXC
+
+
+                           977                                                           43                                                                0
+      8830                                2562                             54                                130                              211                       0
+
+
+
+                          37243                                                         5125                                                              468
+
+                 6039              31215                                         313             1743                                               61            105
+
+
+
+
+                          2280                                                           305                                                               3
+                                      gVisor                                                            gVisor                                                     gVisor
+
+ (a) Memory workload overall                                                           (b) /mm                                                      (c) /arch/x86/mm
+
+                                                                Figure 13. Memory workload coverage
+
+
+                                host                      LXC              gVisor                                        host                       LXC            gVisor
+                                Firecracker                                                                              Firecracker
+
+
+               1000
+                                                                                                            6000
+    Time(ms)
+
+
+
+
+                                                                                                 Time(ms)
+                750
+                                                                                                            4000
+                500
+                                                                                                            2000
+                250
+
+                     0                                                                                        0
+                         4KB        8KB          16KB   64KB    256KB      1MB                                     4KB       8KB       16KB     64KB      256KB    1MB
+                                                   mmap size                                                                            mmap size
+
+Figure 14. Total allocation time (without munmap) for 1GB                                                    Figure 16. Total allocation+unmap time for 1GB
+
+
+                               host                      LXC               gVisor                                        host                       LXC            gVisor
+                               Firecracker                                                                               Firecracker
+
+
+               600
+    Time(ms)
+
+
+
+
+                                                                                                 Time(ms)
+
+
+
+
+                                                                                                            1000
+               400
+                                                                                                             500
+               200
+
+                0                                                                                              0
+                         4KB       8KB           16KB   64KB    256KB      1MB                                     4KB       8KB       16KB     64KB      256KB    1MB
+                                                  mmap size                                                                             mmap size
+
+    Figure 15. Total touch time (without munmap) for 1GB                                                Figure 17. Total touch time (with munmap) for 1GB
+
+becomes slower when we start unmapping and re-mapping,                                         which includes VFS code as well as the implementations
+so for workloads that do a lot of mmap() and munmap(), this                                    for various file systems. We observe that most lines (about
+might come with an overhead. LXC heavily uses the kernel                                       18k) are shared between gVisor and LXC; Firecracker uses
+code with very high hit rates, which makes it less isolated.                                   about half of these lines as well.
+But it has high performance, better than Firecracker in some                                      In our experiments, all three systems use the ext4 file
+cases.                                                                                         system. Figure 18c shows that gVisor and LXC exercise more
+                                                                                               ext4 code than Firecracker. Storage in Firecracker is provided
+7              File access                                                                     by an emulated block device, which is backed by a file on
+7.1             Coverage Analysis                                                              the host, so there are no directory operations.
+                                                                                                  gVisor and LXC containers do not directly access ext4
+We measure coverage with a workload that opens, reads, and
+writes to files. Figure 18a shows the overall kernel footprints                                files; rather, they interact with overlayfs, which provides
+and Figure 18b shows the footprints in the /fs directory,                                      copy-on-write and stitches together a single file-system view
+                                                                                               from multiple ext4 directories. Figure 18d show that LXC
+Blending Containers and Virtual Machines:
+A Study of Firecracker and gVisor                                                                                                                VEE ’20, March 17, 2020, Lausanne, Switzerland
+
+
+Firecracker                                           LXC              Firecracker                       LXC        Firecracker               LXC         Firecracker             LXC
+
+
+                                         758                                                49                                      0                                     0
+               8826                                        2041            486                                579      66                       194           0                        18
+
+
+
+                                        46658                                             12491                                    3339                                   0
+
+                                6829               22371                          568                  6349                  368          667                      0            1703
+
+
+
+
+                                         3511                                              555                                     10                                     0
+                                                      gVisor                                             gVisor                               gVisor                              gVisor
+
+(a) File write workload overall                                                           (b) /fs                              (c) /fs/ext4                       (d) fs/overlayfs
+
+                                                                                         Figure 18. File write workload coverage
+
+
+                                             host                   Firecracker+reboot                  gVisor
+                                                                                                                      reboot. Nonetheless, in both cases Firecracker is much faster
+                                             Firecracker            LXC                                               than the other platforms because it makes no effort to write
+ Write throughput(MB/sec)
+
+
+
+
+                             1000
+                                                                                                                      data back to persistent storage. As a result, it operates much
+                             750
+                                                                                                                      closer to the speed of memory. In contrast, gVisor and LXC
+                                                                                                                      perform very similarly to native Linux; gVisor is a bit slower
+                             500
+                                                                                                                      for small files where the overhead of calling through the
+                                                                                                                      Sentry is not masked by data movement costs.
+                             250
+
+                               0
+                                       4KB          16KB          64KB           256KB           1MB                     Read throughout is shown in Figure 20. Host, LXC, gVisor
+                                                                  Write size                                          all perform similar across all read sizes, as they all must
+                                              Figure 19. Write Throughput                                             read from storage. For Firecracker we run three variations:
+                                                                                                                      plain Firecracker flushes the file cache in the microVM only;
+                                                                                                                      Firecracker+host, flushes the cache only in host Linux and
+                                              host                                 Firecracker
+                                                                                                                      not the microVM, and Firecracker(fc+host) flushes caches
+                                              Firecracker(fc+host)                 LXC
+                                                                                                                      in both locations. When all caches are flushed, Firecracker
+   Read throughput(MB/sec)
+
+
+
+
+                                              Firecracker+host                     gVisor
+                                                                                                                      behaves similarly to the other platforms, as it must fetch
+                                                                                                                      data from storage. When only the cache in the microVM
+                             6000
+
+                             4000                                                                                     is flushed, performance is closer to memory speed, but still
+                             2000                                                                                     pays the cost of exiting the VM to copy data from the cache in
+                                                                                                                      the host kernel. Finally, when just the host cache is flushed,
+                                0
+                                       4KB           16KB           64KB          256KB           1MB                 performance is near memory speed: the data can still be
+                                                                    Read size
+                                                                                                                      accessed from the guest OS cache. Overall, a warm cache
+                                               Figure 20. Read Throughput                                             within the microVM results in nearly double the throughput
+                                                                                                                      as a warm cache in the host.
+and gVisor have a similar overlayfs footprint, and that (as                                                            7.3    Insights
+expected) Firecracker makes no use of overlayfs.
+                                                                                                                      Firecracker only uses ext4 as a backing for a virtual disk;
+7.2                            Performance                                                                            this results in only a moderate footprint since this use case
+We measure I/O throughput with a microbenchmark that                                                                  only involves file-system data, not metadata. In contrast,
+performs reads and writes of various sizes on a 1 GB file. For                                                        gVisor and LXC use overlayfs over ext4; this results in increased
+writes, the test creates the file and then writes sequentially.                                                       footprint for overlayfs, as well as more ext4 code being exercised
+After each iteration, the file is flushed to disk; the cache is                                                       (overlay file systems heavily use metadata in the underlying
+cleared between each read test.                                                                                       file system).
+   For the write throughput shown in Figure 19, we run two
+variations for Firecracker. In the first case, we run the test
+                                                                                                                       8     Summary
+repeatedly on the same microVM. In the second case, we                                                                 Outcomes The preceding sections analyzed how LXC, Fire-
+reboot the microVM before each test. This causes Firecracker                                                           cracker, and gVisor make different use of kernel functionality,
+to close and reopen the backing file for its block device,                                                             and how they exercise different kernel code. Our analysis
+which may account for the lower performance following a                                                                demonstrated several aspects of these isolation platforms.
+VEE ’20, March 17, 2020, Lausanne, Switzerland                                        Anjali, Tyler Caraza-Harter, and Michael M. Swift
+
+
+   First, using Linux containers, while highly performant,        9    Related Work
+greatly increases the amount of kernel code exercised. In         In this work, we explore the host kernel footprint and perfor-
+some cases, this was new functionality that greatly length-       mance of Firecracker [4] and gVisor [7]. These are both KVM-
+ened code paths, such as networking where bridging ex-            based sandboxes attempting to compete on performance
+panded the amount of code needed for transmitting data.           with traditional LXC containers [18], on which Docker is
+However, in many cases the new code was not an entire             built. New sandboxing systems with similar goals include
+module, but instead was conditional code interspersed with        Kata Containers [29] (which attempt to provide “The speed
+code run by native Linux. In such cases, existing functions       of containers, the security of VMs”), Nabla containers [24],
+execute more slowly due to the added code.                        and LightVM, built by Manco et al. [31]. Manco et al. argue
+   Second, Firecracker’s microVMs are effective at reducing       that traditional containers are insecure because malicious
+the frequency of kernel code invocations, but had a much          code has access to a large attack surface (all Linux system
+smaller impact on reducing the footprint of kernel code. In-      calls); many of the new systems are structured much like
+deed, running workloads under Firecracker often expanded          Drawbridge [33], in an attempt to narrow this interface. Nar-
+the amount of kernel code executed with support for vir-          rowed interfaces are then typically protected with stricter
+tualization. In addition, Firecracker’s use of more limited       seccomp [12] filters. Our methodology is not specific to gVi-
+functionality, such as memory mapping only at startup, file       sor and Firecracker; it could be applied to these other isola-
+I/O for data but not directories, and networking at the IP        tion platforms as well.
+level, show that future kernel releases targeting microVMs           Both gVisor and Firecracker restrict the set of system calls
+could aggressively optimize specific hot code paths at the ex-    available to improve security and isolation. Narrowing the
+pense of sacrificing performance of more general workloads        interface of a platform will not necessarily improve security,
+needed by a general purpose OS.                                   unless it reduces the footprint of host code likely to contain
+   Finally, we found that the gVisor design leads to much         vulnerabilities, so we have focused on understanding the
+duplicated functionality: while gVisor handles the majority       kernel footprint underneath each virtualization system. Bot-
+of system calls in its user-space Sentry, it still depends on     tomley [24] takes a similar view and measures the footprint
+the same kernel functionality as Linux containers. Thus, its      of various sandboxes at function granularity; we explore
+design is inherently more complicated, as it depends on mul-      footprint at line and branch granularity, using lcov [11]. gVi-
+tiple independent implementations of similar functionality.       sor implements the network stack in the Sentry; while the
+In contrast, LXC relies on a single implementation of OS          work of Williams et al. [25] shows that moving subsystems
+functions in the Linux kernel, and Firecracker relies on a        out of the host kernel can significantly reduce kernel foot-
+much-reduced set of kernel functionality for performance.         print, our work shows gVisor and LXC have a surprisingly
+   We believe our findings serve as an architectural guide        large coverage overlap in /net.
+for building future systems and also be a motivation for             In addition to measuring code footprint, we also evaluate
+future research concerning the coverage and security of new       performance, building on prior virtualization performance
+isolation platforms.                                              analysis studies [22, 27, 30, 36–38]. Our work differs from
+   Limitations Our methodology is a middle ground be-             past studies in that it focuses on the performance impact of
+tween full-system profiling and foreground-only profiling,        architectural choices and identifies the kernel code differ-
+and may err by capturing a bit of background activity, even       ences that play a role in performance.
+though the goal is capturing all kernel activity induced from
+the isolation platform. Furthermore, while we focus on code       10    Conclusion
+coverage, studying coverage with microbenchmarks only             In this paper, we presented a system-wide Linux code-coverage
+provides a hint as to the security of a system; more investiga-   analysis for three isolation platforms. This enables us to
+tion of coverage under richer workloads, including exploring      study the impact of different isolation architectures that
+the total coverage available from a platform, may be needed
+                                                                  move more and more code out of the kernel. We also ran
+to make stronger security claims.
+                                                                  performance benchmarks to understand the runtime cost
+   The microbenchmarks we use for the study allow us to           of each platform. Our results show that despite adding sub-
+stress particular subsystems and study their performance          stantial code outside the kernel for OS functionality, both
+and coverage. While running more complex workloads or             gVisor and Firecracker sill exercise more kernel code for
+test suites would provide more information about total code       most workloads.
+coverage, their complexity could obscure significant differ-
+ences in usage of different subsystems. Moreover, running         11    Acknowledgments
+existing containerized benchmarks is a challenge because
+                                                                  We would like to thank our shepherd, Tim Harris, and the
+Firecracker is not yet integrated with Docker.
+                                                                  reviewers for their feedback. This work was supported by
+                                                                  the National Science Foundation grant CNS-1763810.
+Blending Containers and Virtual Machines:
+A Study of Firecracker and gVisor                                                                       VEE ’20, March 17, 2020, Lausanne, Switzerland
+
+
+References                                                                    [31] Filipe Manco, Costin Lupu, Florian Schmidt, Jose Mendes, Simon
+ [1] 2019.        CHAPTER 1. INTRODUCTION TO LINUX CON-                            Kuenzer, Sumit Sati, Kenichi Yasukata, Costin Raiciu, and Felipe
+     TAINERS.                https://access.redhat.com/documentation/en-           Huici. 2017. My VM is Lighter (and Safer) than your Container.
+     us/red_hat_enterprise_linux_atomic_host/7/html/overview_of_                   http://dl.acm.org/citation.cfm?doid=3132747.3132763. Proceedings of
+     containers_in_red_hat_systems/introduction_to_linux_containers.               the 26th Symposium on Operating Systems Principles (2017).
+ [2] 2019. Cloudlab. https://www.cloudlab.us/.                                [32] Janakiram MSV. 2018. How Firecracker Is Going to Set Modern Infras-
+ [3] 2019. Docker seccomp. https://docs.docker.com/engine/security/                tructure on Fire. https://thenewstack.io/how-firecracker-is-going-to-
+     seccomp/.                                                                     set-modern-infrastructure-on-fire/.
+ [4] 2019. Firecracker documentation. https://github.com/firecracker-         [33] Don E. Porter, Silas Boyd-Wickizer, Jon Howell, Reuben Olinsky, and
+     microvm/firecracker/tree/master/docs.                                         Galen C. Hunt. 2011. Rethinking the Library OS from the Top Down.
+ [5] 2019. Firecracker Getting started. https://github.com/firecracker-            16th International Conference on Architectural Support for Programming
+     microvm/firecracker/blob/master/docs/getting-started.md.                      Languages and Operating Systems (2011).
+ [6] 2019. Firecracker seccomp. https://github.com/firecracker-microvm/       [34] Jeremiah Spradlin and Zach Koopmans. 2019. gVisor Security Basics -
+     firecracker/tree/master/src/vmm/src/default_syscalls.                         Part 1. https://gvisor.dev/blog/2019/11/18/gvisor-security-basics-part-
+ [7] 2019. gVisor Documentation. https://gvisor.dev/docs/.                         1/.
+ [8] 2019. gVisor mm. https://github.com/google/gvisor/tree/master/pkg/       [35] Venkatanathan Varadarajan, Thawan Kooburat, Benjamin Farley,
+     sentry/mm.                                                                    Thomas Ristenpart, and Michael M. Swift. 2012. Resource-freeing At-
+ [9] 2019. iperf3. https://github.com/esnet/iperf.                                 tacks: Improve Your Cloud Performance (at Your Neighbor’s Expense).
+[10] 2019. KVM. https://wiki.archlinux.org/index.php/KVM.                          In Proceedings of the 2012 ACM Conference on Computer and Communi-
+[11] 2019. lcov. http://ltp.sourceforge.net/coverage/lcov.php.                     cations Security (Raleigh, North Carolina, USA) (CCS ’12). ACM, New
+[12] 2019. Linux seccomp.         http://man7.org/linux/man-pages/man2/            York, NY, USA, 281–292. https://doi.org/10.1145/2382196.2382228
+     seccomp.2.html.                                                          [36] Liang Wang, Mengyuan Li, Yinqian Zhang, Thomas Ristenpart, and
+[13] 2019. QEMU. https://wiki.archlinux.org/index.php/QEMU.                        Michael Swift. 2018. Peeking Behind the Curtains of Serverless Plat-
+[14] 2019. sysbench. https://github.com/akopytov/sysbench.                         forms. In Proceedings of the 2018 USENIX Conference on Usenix Annual
+[15] 2020. Docker frequently asked questions (FAQ). https://docs.docker.           Technical Conference (Boston, MA, USA) (USENIX ATC ’18). USENIX
+     com/engine/faq/.                                                              Association, Berkeley, CA, USA, 133–145. http://dl.acm.org/citation.
+[16] 2020. firecracker-containerd. https://github.com/firecracker-microvm/         cfm?id=3277355.3277369
+     firecracker-containerd.                                                  [37] Xu Wang. 2018. Kata Containers and gVisor: a Quantitative Com-
+[17] 2020. gVisor Platforms. https://gvisor.dev/docs/user_guide/platforms/.        parison. https://www.openstack.org/summit/berlin-2018/summit-
+[18] 2020. Linux containers. https://linuxcontainers.org/lxc/introduction/.        schedule/events/22097/kata-containers-and-gvisor-a-quantitative-
+[19] 2020. LXC. https://en.wikipedia.org/wiki/LXC.                                 comparison.
+[20] 2020. Open Container Initiative. https://www.opencontainers.org/.        [38] Ethan G. Young, Pengfei Zhu, Tyler Caraza-Harter, Andrea C. Arpaci-
+[21] 2020. Performance Guide. https://gvisor.dev/docs/architecture_guide/          Dusseau, and Remzi H. Arpaci-Dusseau. 2019. The True Cost of
+     performance/.                                                                 Containing: A gVisor Case Study. In Proceedings of the 11th USENIX
+[22] Marcelo Amaral, Jorda Polo, David Carrera, Iqbal Mohomed, Merve               Conference on Hot Topics in Cloud Computing (Renton, WA, USA) (Hot-
+     Unuvar, and Malgorzata Steinder. 2015. Performance Evaluation of              Cloud’19). USENIX Association, Berkeley, CA, USA, 16–16. http:
+     Microservices Architectures Using Containers. In 2015 IEEE 14th Inter-        //dl.acm.org/citation.cfm?id=3357034.3357054
+     national Symposium on Network Computing and Applications. Boston,
+     MA, 27–34.
+[23] Antoine Beaupré. 2018. Updates in container isolation. https://lwn.
+     net/Articles/754433/.
+[24] James Bottomley. 2018. Measuring the Horizontal Attack Profile of
+     Nabla Containers. https://blog.hansenpartnership.com/measuring-
+     the-horizontal-attack-profile-of-nabla-containers/.
+[25] Dan Williams and Ricardo Koller and Brandon Lum. 2018. Say Goodbye
+     to Virtualization for a Safer Cloud. In 10th USENIX Workshop on Hot
+     Topics in Cloud Computing (HotCloud 18). USENIX Association, Boston,
+     MA. https://www.usenix.org/conference/hotcloud18/presentation/
+     williams
+[26] Azhar Desai. 2019. The Firecracker virtual machine monitor. https:
+     //lwn.net/Articles/775736/.
+[27] Wes Felter, Alexandre Ferreira, Ram Rajamony, and Juan Rubio. 2015.
+     An Updated Performance Comparison of Virtual Machines and Linux
+     Containers. 2015 IEEE International Symposium on Performance Analy-
+     sis of Systems and Software (ISPASS) (2015).
+[28] Brendan Gregg. 2019. Flame Graphs. http://www.brendangregg.com/
+     flamegraphs.html.
+[29] kata 2018. Kata Design Document Github. https://github.com/kata-
+     containers/documentation.
+[30] Zhanibek Kozhirbayev and Richard O. Sinnott. 2017. A Performance
+     Comparison of Container-based Technologies for the Cloud. http://
+     www.sciencedirect.com/science/article/pii/S0167739X16303041. Future
+     Generation Computer Systems 68 (2017).
+
