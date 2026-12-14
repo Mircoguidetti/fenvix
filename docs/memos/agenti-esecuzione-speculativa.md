@@ -14,7 +14,8 @@
 - **Brevetti: controllo parziale.** Google Patents ha bloccato i download automatici (U045, U046, U049 = HTTP 503);
   FreePatentsOnline non ha risposto (U055, U056); Justia ha risposto 403 (U057-U059); la ricerca USPTO (ppubs) ha
   risposto 404, Espacenet 403. Ho cercato allora con il motore web limitato ai siti di brevetti e letto due pagine con
-  lo strumento di lettura (non salvate intere, perché il download è bloccato): Google US 11,664,028 (concesso
+  lo strumento di lettura (non salvate intere, perché il download è bloccato; quindi questi dati sui brevetti non si
+  possono ricontrollare dal repo): Google US 11,664,028 (concesso
   30/5/2023, data 6/1/2022 sulla pagina) "pre-caching data, corresponding to predicted interactions" con un assistente
   automatico, cioè l'idea generale "prevedi e prepara prima", non i tool degli agenti; Adobe US20250272544A1 (piani di
   azioni con un modello linguistico) che non parla di esecuzione anticipata. **Nessun brevetto trovato sull'esecuzione
@@ -28,20 +29,28 @@
 lettura di un file, grep...) e la esegue prima, in una copia della sandbox; se indovina il risultato è già pronto, se
 sbaglia la copia si butta. Come la predizione dei salti nella CPU.
 
+**Parole usate:** *top-1* o *Hit@1* = la prima ipotesi del predittore è quella giusta; *top-3* = quella giusta è
+tra le prime tre; *P99* = il caso lento, quello peggiore 1 volta su 100; *copy-on-write* = una copia della sandbox
+che costa poco perché copia solo i file che cambiano; *1,31x* = 1,31 volte più veloce.
+
 ## 1. Verdetto
 
-**Occupato** sul piano delle idee e del codice aperto. **Libero** solo come prodotto venduto da un'azienda (non ne ho
-trovato nessuno), ma con un dubbio grosso su quanto vale nei coding agent veri.
+**Occupato** come idea e come codice aperto. Come prodotto venduto non ho trovato nessuno, ma non è uno spazio
+libero: i ricercatori delle grandi aziende ci lavorano già (sotto), e il guadagno nei coding agent c'è solo quando
+l'agente aspetta tool lenti come test e build.
 
 Motivo principale: l'idea esatta, con la stessa analogia della CPU, è già pubblicata e misurata proprio sui coding
-agent. **TomasuLLM** (HKUST, ottobre 2026) predice le prossime azioni, le esegue in copie copy-on-write della sandbox,
-le scarta se sbagliate e ottiene 1,31 volte più veloce su 100 compiti di SWE-bench Verified [U008 r.64]. Intorno ci
-sono almeno altri 15 paper del 2025-2026 e almeno 5 progetti open source, due dei quali sono plugin per Claude Code e
-Codex.
+agent. **TomasuLLM** (HKUST, arXiv settembre 2026, versione 2 del 1/10/2026 [U008 r.15]) predice le prossime azioni,
+le esegue in copie copy-on-write della sandbox, le scarta se sbagliate e ottiene 1,31 volte più veloce su 100 compiti
+di SWE-bench Verified [U008 r.64]. Intorno ci sono almeno altri 15 paper del 2025-2026 e almeno 5 progetti open
+source, due dei quali lavorano con Claude Code e con Codex.
 
-Cosa resta aperto (non è un motivo per chiudere, è dove guardare): nessuno dei grandi (Cursor, Claude Code, Codex,
-Devin, Factory, Replit) né delle piattaforme sandbox lo dichiara come funzione; e sul guadagno reale le fonti non
-sono d'accordo (sezione 3).
+Chi ci lavora tra le grandi aziende (autori dei paper, non prodotti): Microsoft Research (PASTE [U002 r.9],
+DualSpec [U048 r.63-65]), Microsoft Azure Research (Sherlock [U013 r.8-11]), AWS (un autore [U009 r.8]),
+Salesforce Research [U011 r.10], LinkedIn [U006]. OpenAI nel changelog di Codex fa avvio anticipato dei thread
+("history-aware prewarming for idle threads" [U047 r.13506]; "managed thread prewarming" [U047 r.7174]) e una
+"speculative remote V2 compaction" [U047 r.11204], cioè la sintesi del contesto, non i tool. Il rischio è che i
+grandi lo mettano dentro i loro agenti senza venderlo a parte.
 
 ## 2. Chi lo fa già
 
@@ -49,61 +58,77 @@ sono d'accordo (sezione 3).
 
 | Chi | Cosa fa | Risultato dichiarato |
 |---|---|---|
-| **TomasuLLM** (HKUST, ott 2026) [U008] | coding agent; predice azioni e osservazioni, le esegue in sandbox copy-on-write, conferma in ordine; analogia CPU esplicita | 1,31x SWE-bench Verified, 1,35x Terminal-Bench 2.0 (r.64-65); zero accettazioni sbagliate su 4.010 controlli (r.66-67) |
+| **TomasuLLM** (HKUST, set-ott 2026) [U008] | coding agent; predice azioni e osservazioni, le esegue in sandbox copy-on-write, conferma in ordine; analogia CPU esplicita | 1,31x SWE-bench Verified, 1,35x Terminal-Bench 2.0 (r.64-65); zero accettazioni sbagliate su 4.010 controlli (r.66-67) |
 | **PASTE** (SJTU, Microsoft Research, mar 2026) [U002] | predice i tool da schemi ricorrenti (es. "modifica → lancia i test") e li esegue mentre il modello genera; anche coding | −43,5% tempo medio del compito (r.33) |
 | **AOSpec** (Imperial College, ago 2026) [U007] | predice azioni e risultati, azioni lente in fork isolati; 4 harness, 5 modelli | −11,8-32,5% latenza media (r.46) |
-| **Speculative Actions** (Columbia, ott 2025, ICLR 2026 [U060]) [U001] | modello veloce predice le prossime azioni e le esegue in parallelo | fino al 55% di azioni indovinate, fino al −20% di latenza (r.31) |
+| **Speculative Actions** (Columbia, ott 2025, ICLR 2026 [U060]) [U001] | modello veloce predice le prossime azioni e le esegue in parallelo; giochi, e-commerce, ricerca web | fino al 55% (almeno una di 3 ipotesi giusta), fino al −20% di latenza (r.31, r.390-396) |
 | **SPORK** (lug 2026) [U015] | il modello stesso predice il proprio prossimo tool, senza addestramento | nome del tool indovinato 74,6-99,6% (r.39-41, solo il nome, non gli argomenti) |
 | Speculate While You Reason (UCSB e LinkedIn, lug 2026) [U006] | addestra l'agente a predire la propria prossima chiamata | Hit@1 da 44,1 a 61,2 (r.48), ricerca e conversazione, non coding |
-| SpecBox (Beihang, lug 2026) [U005] | prepara le sandbox in anticipo leggendo il testo del modello | P99 fino a 2,9x meglio, −45,9% memoria di picco (r.42-44); già nel memo `agenti-modo-diverso.md` |
-| Nichols e altri (LLNL, dic 2025) [U003] | tool speculativi dentro vLLM, propone una API "tool cache" ai fornitori di modelli | +196 token/s con 32 agenti |
-| Altri [U004, U009-U012, U017, U019, U023, U024, U041] | varianti: costo in dollari, memoria del predittore, fasci di rami, agenti vocali, setup degli ambienti | 1,3-2,2x su vari benchmark |
-| Reading the Plan (NeurIPS 2026) [U038] | legge le prossime chiamate dallo stato interno del modello | predice 1, 3, 5 passi avanti in 0,09 ms |
+| SpecBox (Beihang, lug 2026) [U005] | prepara le sandbox in anticipo leggendo il testo del modello | P99 fino a 2,9x meglio rispetto all'avvio su richiesta; −45,9% memoria di picco rispetto a sandbox sempre accese (r.42-44); già nel memo `agenti-modo-diverso.md` |
+| Nichols e altri (LLNL, dic 2025) [U003] | tool speculativi dentro vLLM, propone una API "tool cache" ai fornitori di modelli | +196 token/s con 32 agenti (r.42) |
+| Altri [U004, U009-U012, U017, U019, U023, U024, U041, U048] | varianti: costo in dollari, memoria del predittore, fasci di rami, agenti vocali, setup degli ambienti | esempi: 1,3-1,7x e 1,6-2,2x [U004 r.44, r.48]; fino a −40% [U017 r.36]; fino a 1,65x [U024 r.47]; gli altri non riportati qui |
+| Reading the Plan (NeurIPS 2026) [U038] | legge le prossime chiamate dallo stato interno del modello (serve accesso al modello, quindi non con modelli chiusi) | predice 1, 3, 5 passi avanti in 0,09 ms (r.91) |
 | Ghost Tool Calls [U018] | rischio privacy: le chiamate speculative rivelano l'intenzione a servizi esterni | — |
 
-### Codice aperto e prodotti
+### Codice aperto e aziende
 
 | Chi | Cosa | Numero dichiarato |
 |---|---|---|
-| **Speculate** (plugin per Claude Code, npm) [U025] | prefetch delle letture MCP mentre Claude pensa | attesa MCP mediana −44% su 171 sessioni (r.50), misura dell'autore |
-| **spex** (per Codex) [U029] | predice le chiamate di Codex da tracce SWE-bench e OpenHands | −13,9% tempo su 42 compiti SWE-bench Verified (r.17) |
-| speculate-tools (DevPatel3547) [U026] | libreria TypeScript, anche per Claude Agent SDK | risultato **negativo** sulle tracce vere (sezione 3) |
+| **Speculate** (plugin per Claude Code, npm) [U025] | prefetch delle letture MCP mentre Claude pensa | attesa MCP mediana −44% su 171 sessioni, ma il tempo totale della sessione "did not measurably change" (r.50); misura dell'autore |
+| **spex** (client che predice le chiamate di Codex) [U029] | tabella di probabilità costruita da tracce SWE-bench e OpenHands; serve soprattutto i controlli (test) | −13,9% tempo su 42 compiti SWE-bench Verified (r.11); ma l'agente guidato ha anche controllato il 64% più spesso (r.25), quindi non è solo speculazione |
+| speculate-tools (DevPatel3547) [U026] | libreria TypeScript, anche per Claude Agent SDK | risultato **negativo** sulle tracce pubbliche (sezione 3) |
 | speculative-tools, SpeculativeExecutor, genpark [U027, U037, U036] | librerie dimostrative | — |
-| Cursor [U043] | usa speculative decoding (indovina i token), **non** i tool | — |
-| Claude Code, Codex (changelog) [U050, U047] | nessuna voce su tool speculativi; Codex ha "Pre-warm sandboxes" (r.204), cioè avvio anticipato, non predizione | — |
+| Chanl (azienda) [U030] | vende osservabilità per agenti; il suo blog spiega PASTE e dice che la piattaforma mostra "which tool sequences are your best speculation candidates" (r.1130) | non esegue la speculazione |
+| Cursor [U043] | la fonte (un blog esterno, ByteByteGo) elenca speculative decoding (indovina i token), non i tool; il silenzio di un blog non prova che Cursor non lo faccia | — |
+| Claude Code (changelog intero) [U050] | nessuna voce su "specul", "prefetch" o "prewarm" dei tool | — |
+| Codex (changelog intero) [U047] | avvio anticipato dei thread e "speculative" sulla compattazione del contesto (sezione 1), niente sui tool | — |
 | Vercel Sandbox, Morph Cloud [U052, U042] | danno snapshot e fork, cioè il mattone che serve; non predicono niente | — |
 
-Nessuna azienda trovata che venda l'esecuzione speculativa dei tool come prodotto. Inco AI (TechCrunch 8/12/2026,
-45 M$) [U032] fa speculative decoding, non tool.
+Nessuna azienda trovata che venda l'esecuzione speculativa dei tool come prodotto. Chanl vende uno strumento che le
+sta accanto. Inco AI (TechCrunch 8/12/2026, 45 M$ [U032 r.79]) fa speculative decoding, non tool [U032 r.76].
 
 ## 3. Quanto spesso si indovina la prossima azione (prove pubbliche)
 
 Sì, ci sono prove, ma i numeri cambiano molto a seconda di cosa si conta:
 
-- **Nome del tool soltanto:** 74,6-99,6% [U015 r.39-41].
-- **Chiamata esatta (nome e argomenti), un passo avanti:** 27,8% top-1 in PASTE [U002 r.836]; 46% in TomasuLLM
-  (accettato 42%) [U008 r.834]; 44-66% in UCSB [U006 r.48]; fino al 55% in Speculative Actions [U001 r.31]; 40% in
-  media per gli agenti di ricerca [U024 r.29]; 20,9% su Terminal-Bench [U007 r.125].
+- **Nome del tool soltanto:** 74,6-99,6% con SPORK [U015 r.39-41]; 42,2% con un semplice modello statistico sulle
+  tracce di coding [U026 r.270].
+- **Chiamata esatta (nome e argomenti), un passo avanti:** fino al 27,8% top-1 in PASTE (43,9% tra le prime tre)
+  [U002 r.836]; 46% in TomasuLLM (accettato 42%) [U008 r.834]; dopo l'addestramento 61,2% e 66,3% su due modelli
+  (prima 44,1% e 48,9%), ricerca e conversazione, non coding [U006 r.48-49]; 40% in media per gli agenti di ricerca
+  [U024 r.64]; 20,9% su Terminal-Bench [U007 r.125]. Speculative Actions arriva al 55% ma contando "almeno una di 3
+  ipotesi giusta", e in un gioco [U001 r.390-396].
 - **Più passi avanti:** crolla, da 20,9% a 2,4% a tre passi e 1,2% a cinque [U007 r.125-126].
-- **Su 8.754 tracce vere di coding agent, solo chiamate di sola lettura:** 5,0% top-1, risparmio 0,1-0,2% del tempo,
-  tetto 0,8-1,8% anche con un predittore perfetto [U026 r.27-29]. Motivo dichiarato: il modello pensa 5,3 s in
-  mediana, il tool dura 0,45 s [U026 r.30].
+- **Su 8.754 tracce pubbliche di coding agent** (quasi tutte tracce di addestramento; solo 82 di utenti veri
+  [U026 r.245-246, r.264]), con un modello statistico semplice e solo chiamate di sola lettura: 5,0% top-1,
+  risparmio 0,1-0,2% del tempo, tetto 0,8-1,8% anche con un predittore perfetto [U026 r.27-29, r.278-279]. Il motivo:
+  sulle tracce con i tempi (solo quelle degli utenti veri) il modello pensa 5,3 s in mediana e il tool dura 0,45 s
+  [U026 r.30, r.273]. Lo stesso autore dice che le tracce tolgono i risultati dei tool e quindi sottostimano il
+  predittore [U026 r.292].
 
-**Le due prove sui coding agent non sono d'accordo.** TomasuLLM trova 1,31x perché esegue anche test e comandi in
-copie isolate e i suoi compiti passano il 35% del tempo nei tool [U008 r.774]. speculate-tools trova quasi zero
-perché esegue solo letture e su tracce dove i tool sono brevi. Il guadagno dipende da quanto tempo l'agente passa ad
-aspettare tool lenti (test, build): TomasuLLM stesso misura 1,07x quando i tool sono sotto il 15% del tempo e 1,60x
-sopra il 40% [U008 r.771-772]. AOSpec dice la stessa cosa: il 17% delle chiamate, quelle lente, contiene il 97% del
-tempo dei tool [U007 r.74-76].
+**Le fonti sui coding agent, lette insieme, dicono la stessa cosa:** le letture (file, ls, grep) sono troppo veloci
+per guadagnare; il guadagno viene dai tool lenti, cioè test e build.
+- speculate-tools: permettendo anche `python` e `pytest` il tetto sale dall'1,8% al 5,9% [U026 r.279-280]; "the
+  read-only tools ... are also the fastest ones" [U026 r.288].
+- spex: il guadagno viene dai controlli, "Spex served 80% of verification calls" [U029 r.20].
+- Speculate: solo letture, tempo totale invariato [U025 r.50].
+- TomasuLLM: esegue anche test e comandi in copie isolate, con un predittore molto migliore (46% contro 5%); 1,07x
+  quando i tool sono sotto il 15% del tempo, 1,60x sopra il 40% [U008 r.771-772].
+- AOSpec: il 17% delle chiamate, quelle lente, contiene il 97% del tempo dei tool [U007 r.74-76].
+
+Quindi il guadagno vero dipende da quanto tempo l'agente passa ad aspettare test e build. Nelle tracce pubbliche
+usate da speculate-tools è poco; nei benchmark di TomasuLLM è il 24-40% del tempo [U008 r.773-776].
 
 ## 4. Cosa vuol dire per noi
 
-- Regola di Mirco: un concorrente prova la domanda e non scarta. Qui però non c'è un concorrente che vende: ci sono
-  paper e codice aperto. La domanda pagante non è provata da nessuna fonte trovata.
+- Regola di Mirco: un concorrente prova la domanda e non scarta. Qui non c'è un concorrente che vende la cosa: ci
+  sono paper (anche di Microsoft, AWS, Salesforce), codice aperto e un'azienda (Chanl) che vende uno strumento
+  accanto. È un segno di interesse, non una prova che qualcuno paghi.
 - Collegamento con il lavoro sulla RAM: TideSand (già nei nostri memo) usa lo stesso segnale del modello per la
   memoria [U016]. Il "segnale del modello" era già segnato come non nostro in `agenti-modo-diverso.md`.
-- Se si vuole continuare, la domanda giusta non è "si può fare?" (sì, fatto) ma "chi ha agenti che passano più del
-  40% del tempo in test e build lenti, e pagherebbe per farli finire prima?". Non l'ho cercato.
+- Se si vuole continuare, la domanda giusta non è "si può fare?" (sì, è fatto) ma "chi ha agenti che passano più del
+  40% del tempo in test e build lenti, e pagherebbe per farli finire prima?". Questa ricerca non è stata fatta qui:
+  è un lavoro nuovo e serve il sì di Mirco.
 
 ## Fonti (docs/ricerca-idee/fonti/)
 
@@ -112,8 +137,8 @@ U006 Speculate While You Reason · U007 AOSpec · U008 TomasuLLM · U009 costo i
 Commit · U011 Speculate with Memory · U012 B-PASTE · U013 Sherlock · U014 Dynamic Speculative Planning · U015 SPORK ·
 U016 TideSand · U017 SpecHop · U018 Ghost Tool Calls · U019 agenti vocali · U020-U022 previsione del passo (marginali)
 · U023 arXiv 2612.00940 · U024 SPAgent · U025 Speculate (Claude Code) · U026 speculate-tools · U027 speculative-tools ·
-U028 dev.to · U029 spex · U030 channel.tel · U031 sPTC · U032 TechCrunch Inco · U033 blog SpecBox e Codex ·
+U028 dev.to · U029 spex · U030 blog di Chanl · U031 sPTC · U032 TechCrunch Inco · U033 blog SpecBox e Codex ·
 U034 agents-best-practices · U035 SpecPTC · U036 genpark · U037 SpeculativeExecutor · U038 Reading the Plan ·
 U039 Auton (marginale) · U040 riassunto LLNL · U041 SpecBuild · U042 Morph · U043 Cursor (ByteByteGo) · U044 Lacuna ·
-U045-U046, U049 Google Patents (bloccato) · U055-U056 FreePatentsOnline (nessuna risposta) · U057-U059 Justia (bloccato) · U047 changelog Codex · U048 arXiv 2603.07416 · U050 changelog Claude Code ·
+U045-U046, U049 Google Patents (bloccato) · U055-U056 FreePatentsOnline (nessuna risposta) · U057-U059 Justia (bloccato; U058 era la domanda di brevetto 20240403603 sui modelli che prevedono le chiamate di dati, non letta) · U049 era US20230367602A1 (esecuzione speculativa di programmi dataflow, non letta) · U047 changelog Codex · U048 DualSpec (Microsoft Research, arXiv 2603.07416) · U050 changelog Claude Code ·
 U051-U052 confronti sandbox · U053 Factory (bloccato) · U054 DeltaBox · U060 pagina ICLR 2026 di Speculative Actions.
