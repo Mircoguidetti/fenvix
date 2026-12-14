@@ -1,7 +1,7 @@
 # Misure del "pool di memoria": latenza dei page fault (A) e rallentamento di Redis/memcached in VM
 # quando l'host sposta in swap parte della memoria della VM (B). Script in lab/pool-misura/.
-# Gira solo quando cambia questo file, solo su questo ramo; ogni job scrive in lab/pool-misura/risultati/<nome>/.
-# giro: 1
+# Giro 2: 10 job in parallelo. Gira solo quando cambia questo file, solo su questo ramo; ogni job scrive in lab/pool-misura/risultati/<nome>/.
+# giro: 2 (A gia' fatta nel giro 1; B con cache=none, misure da 60 s, passi del 5%, anche nvmetcp)
 name: pool-misura
 on:
   push:
@@ -17,15 +17,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {nome: A, cmd: "prova_a.sh"}
-          - {nome: B_redis_disco, cmd: "prova_b.sh redis disco"}
-          - {nome: B_redis_nbd, cmd: "prova_b.sh redis nbd"}
-          - {nome: B_redis_zswap, cmd: "prova_b.sh redis zswap"}
-          - {nome: B_redis_damon, cmd: "prova_b.sh redis damon"}
-          - {nome: B_memcached_disco, cmd: "prova_b.sh memcached disco"}
-          - {nome: B_memcached_nbd, cmd: "prova_b.sh memcached nbd"}
-          - {nome: B_memcached_zswap, cmd: "prova_b.sh memcached zswap"}
-          - {nome: B_memcached_damon, cmd: "prova_b.sh memcached damon"}
+          - {nome: giro2/B_redis_disco, cmd: "prova_b.sh redis disco"}
+          - {nome: giro2/B_redis_nbd, cmd: "prova_b.sh redis nbd"}
+          - {nome: giro2/B_redis_nvmetcp, cmd: "prova_b.sh redis nvmetcp"}
+          - {nome: giro2/B_redis_zswap, cmd: "prova_b.sh redis zswap"}
+          - {nome: giro2/B_redis_damon, cmd: "prova_b.sh redis damon"}
+          - {nome: giro2/B_memcached_disco, cmd: "prova_b.sh memcached disco"}
+          - {nome: giro2/B_memcached_nbd, cmd: "prova_b.sh memcached nbd"}
+          - {nome: giro2/B_memcached_nvmetcp, cmd: "prova_b.sh memcached nvmetcp"}
+          - {nome: giro2/B_memcached_zswap, cmd: "prova_b.sh memcached zswap"}
+          - {nome: giro2/B_memcached_damon, cmd: "prova_b.sh memcached damon"}
     steps:
       - uses: actions/checkout@v4
       - name: Installa

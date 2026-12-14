@@ -17,7 +17,7 @@ swap_su $SBK || { log "backend $BK non disponibile"; exit 1; }
 [ $BK = damon ] && zswap_set N
 { echo "--- DAMON"; grep -i damon /boot/config-$(uname -r); ls /sys/kernel/mm/damon /sys/module/damon_reclaim 2>&1; } >> $O/sistema.txt 2>&1
 
-porta_ok() { timeout 3 bash -c "exec 3<>/dev/tcp/$1/$2; printf '$3\r\n' >&3; head -c 4 <&3" 2>/dev/null | grep -q "$4"; }
+porta_ok() { timeout 3 bash -c "exec 3<>/dev/tcp/$1/$2; printf '$3\r\n' >&3; head -c 8 <&3" 2>/dev/null | grep -q "$4"; }
 if [ $CAR = redis ]; then PROTO=redis; GP=6379; FP=16379; CMD=PING; ATT=PONG; else PROTO=memcache_text; GP=11211; FP=21211; CMD=version; ATT=VERS; fi
 
 avvia_vm() {
