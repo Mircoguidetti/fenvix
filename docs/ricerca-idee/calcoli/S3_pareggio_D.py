@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """S3 (giro 3) - Pool di RAM tra server contro NVMe del cliente: punto di pareggio e GB in piu', con la latenza
 dell'NVMe del cliente (D) come PARAMETRO insieme alla latenza della rete (X). Risponde ai rilievi R-A1, R-M1, R-M2
-della revisione giro 2. Uso: python3 -I S3_pareggio_D.py (uscita salvata in S3_pareggio_D.out).
+della revisione giro 2; giro 4: rilievi G3-A1, G3-M2, G3-B4 della revisione giro 3.
+Uso: python3 -I S3_pareggio_D.py (uscita salvata in S3_pareggio_D.out).
 
 Cosa vendiamo e a chi: un software per provider di hosting e MSP medi con server KVM (Proxmox, OpenStack, VPS) che
 fa vendere piu' RAM sui server che hanno gia'. Si contano SOLO i GB di RAM vendibili in piu' oltre i livelli locali
@@ -25,14 +26,25 @@ Latenze (page fault completo, pagina da 4 KiB):
      [R3007 r.169, r.222]; 90 us Kioxia CM6/CD6 QD1 [S5004 r.49, r.70]; 110-120 us generazione PCIe 3 [S5004].
   Percorso pool "stesso software" (P1): L_pool = S_n + X. IPOTESI ottimista: somma misure di sistemi diversi
      (es. X = 10,9 us di AIFM, senza page fault, + software dello swap del kernel). Risultati = LIMITE ALTO.
-  Percorso pool "misurato intero" (P2): L_pool = F, page fault di una VM KVM servito da RAM remota con
-     userfaultfd (FluidMem): 34,9 / 48,3 / 86,2 us di media [S3015 r.528-538]. Confronto tra sistemi diversi
-     (FluidMem contro lo swap di S2015): INDICATIVO.
+  Percorso pool "misurato intero" (P2): L_pool = F, page fault servito da RAM remota con userfaultfd (FluidMem
+     con RAMCloud): 34,9 / 48,3 / 86,2 us di media [S3015 r.528-538]. ATTENZIONE (giro 4, rilievo G3-A1):
+     RAMCloud gira su InfiniBand NATIVO, kernel-bypass [R8001 r.321-327; S3015 r.416-418], e la misura e' fatta
+     da un programma di prova SULL'HOST, "without the involvement of the virtualization layer" [S3015 r.555-560]:
+     NON e' una prova "senza RDMA" e NON e' dentro una VM. Confronto tra sistemi diversi: INDICATIVO.
+     Il pareggio di P2 e' aritmetica: D* = F - S_n (rilievo G3-B4); i programmi lo ritrovano.
   Valori di X con fonte: 4,3 RDMA [S2003]; 10,9 TCP DPDK user space 4 KiB p90 [S4017 r.877-887]; 12,9 / 19 TCP
-     del KERNEL, 64 B, media / p99,9, 1 thread isolato, 400 Gbit/s [S5002 r.324-326]; 51 GET memcached via TCP
+     del KERNEL, 64 B, media / p99,9, 1 thread isolato, 400 Gbit/s [S5002 r.324-326]; 19 anche NVMe-oF su TCP
+     del kernel, 4 KiB, coda 1: 34 - 15 us del disco locale [S6001 r.346, r.599]; 41 / 54,6 TCP del KERNEL
+     DENTRO UNA VM KVM (FluidMem + Memcached su IP-su-InfiniBand 40 Gb/s, CPU 2013-2016), differenza nello
+     stesso banco, quota locale 0 / 25% [R8001 r.321-327, r.402; calcolo S3_fluidmem_vm.py]; 51 GET memcached via TCP
      del kernel con un salto memcached in piu' [S1020 r.500-511]; 155 RTT 10 GbE 2013 [S3016 r.505-508];
      500 ordine di grandezza [S3016 r.77].
 Scenari (RAM bloccata dopo i livelli, come S3_latenza_tcp.py): Coach [S3010], simulazione; VPS = IPOTESI.
+BUDGET DI RALLENTAMENTO (giro 4, rilievo G3-M2), due casi:
+  caso 1 (tabelle 1-2): K = 30% fisso per ogni D, cioe' rallentamento ammesso B = L_nvme x coda(0,7),
+     PROPORZIONALE a L_nvme (con D = 80 e' 2,27 volte quello di D = 25);
+  caso 2 (tabella 3): rallentamento ammesso FISSO in valore assoluto = quello del caso D = 25; la quota del solo
+     NVMe K' si cerca con una bisezione e cambia con D (anche il valore del candidato 1 cambia).
 """
 import math
 
@@ -42,7 +54,7 @@ PREZZO = 5.99 / 4 * 12  # euro/GB/anno, tetto Hetzner CX23 [K2005]
 SN = (18.2, 9.0)
 D_PAREGGIO = (5, 6, 10, 20, 25, 30, 40, 60, 80, 90, 120)
 D_TAB = (6, 25, 30, 80, 90, 120)
-X_TAB = (4.3, 10.9, 12.9, 19, 30, 51, 155, 500)
+X_TAB = (4.3, 10.9, 12.9, 19, 30, 41, 51, 54.6, 155, 500)
 F_TAB = (34.9, 48.3, 86.2)
 SCENARI = [
     # nome, p prima (livelli), p dopo, s0 dopo
@@ -61,17 +73,19 @@ def coda(y, a=A):
     return (1.0 - y ** (1.0 - a)) / (1.0 - a)
 
 
-def quota(ln, lp, c):
-    """Quota f spostabile fuori dalla DRAM con lo stesso rallentamento del solo NVMe. Nessuna scorciatoia."""
-    bud = ln * coda(1.0 - K)
+def quota(ln, lp, c, k=K, bud=None):
+    """Quota f spostabile fuori dalla DRAM con lo stesso rallentamento del solo NVMe. Nessuna scorciatoia.
+    Caso 1: bud = ln x coda(1-K). Caso 2: bud fisso dato da fuori e k = K' (solo NVMe con quel bud)."""
+    if bud is None:
+        bud = ln * coda(1.0 - k)
     if c <= 0:
-        return K
+        return k
 
     def costo(f):
         cp = min(c, f)
         return lp * (coda(1.0 - f) - coda(1.0 - f + cp)) + ln * coda(1.0 - f + cp)
 
-    lo, hi = K, 1.0 - 1e-12
+    lo, hi = k, 1.0 - 1e-12
     if costo(hi) <= bud:
         return hi
     for _ in range(200):
@@ -144,6 +158,43 @@ if __name__ == "__main__":
                 ln = sn + d
                 vals = [gb(pd, s0, ln, sn + x) for x in X_TAB] + [gb(pd, s0, ln, f) for f in F_TAB]
                 print(f"  {d:5}  " + "".join(f"{v:9.0f}" for v in vals))
+    print()
+    print("TABELLA 3 - CASO 2 (rilievo G3-M2): rallentamento ammesso FISSO = quello di D=25 (S_n=18,2, K=30%).")
+    print("  K' = quota del solo NVMe con quel rallentamento (bisezione); (A) = livelli; pool = GB in piu' oltre (A).")
+    sn = 18.2
+    bud2 = (sn + 25) * coda(1.0 - K)
+    for d in (6, 25, 80, 120):
+        ln = sn + d
+        lo, hi = 0.0, 1.0 - 1e-12
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            if ln * coda(1.0 - mid) <= bud2:
+                lo = mid
+            else:
+                hi = mid
+        k2 = lo
+        print(f"  D={d:3} us: K'={k2:6.1%}  rallentamento caso 1 / caso 2 = {ln / (sn + 25):4.2f}")
+        for nome, pp, pd, s0 in SCENARI:
+            a_liv = pp * N * C * k2 / (1 - k2) * U
+            riga = f"    {nome:42s} (A)={a_liv:7.0f}"
+            for x in (4.3, 10.9, 19, 54.6):
+                g = pd * N * C * (quota(ln, sn + x, s0 / pd, k=k2, bud=bud2) - k2) * U
+                riga += f" | X={x}: {g:6.0f} ({g / a_liv:6.1%})"
+            print(riga)
+    print("  Valore a listino (tetto) di (A), VPS medio, a noi 25%, nei due casi:")
+    for d in (6, 25, 80, 120):
+        ln = sn + d
+        lo, hi = 0.0, 1.0 - 1e-12
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            if ln * coda(1.0 - mid) <= bud2:
+                lo = mid
+            else:
+                hi = mid
+        a1 = 0.90 * N * C * K / (1 - K) * U
+        a2 = 0.90 * N * C * lo / (1 - lo) * U
+        print(f"    D={d:3}: caso 1 (A)={a1:,.0f} GB = a noi {a1 * PREZZO * 0.25:,.0f} euro/anno; "
+              f"caso 2 (A)={a2:,.0f} GB = a noi {a2 * PREZZO * 0.25:,.0f} euro/anno")
     print()
     print("Valore a listino (tetto) del caso core dedicati, S_n=18,2, a noi 25%:")
     for d in D_TAB:

@@ -2,6 +2,12 @@
 
 Ricerca del 14/12/2026, giro "OLIX da zero" (senza memo). Metodo: `istruzioni-ricercatori.md`.
 
+**Aggiornata il 14/12/2026 dopo la revisione esterna** (`revisione-V-giro1.md`; risposta punto per punto in
+`risposta-revisione-V-giro1.md`). Cambiano: valore delle domande IVA (da 3,3 a ~4,2-4,5 mld, anno 2016), peso della
+"coda" (3-7%, non 10%), motivo "troppo piccoli" (= sotto il minimo di legge; il costo è l'8%), pareggio (54-190 €),
+provenienza del 50% di VAT IT. Nuovi calcoli: `calcoli/V1_correzioni.py` (`.out`), secondo modo
+`calcoli/V1_correzioni.awk` (`_awk.out`). Nuove fonti: V4001 (VAT IT, pagina CAA), V4002 (fiscoetasse 2010, delegati).
+
 ## Fonti
 
 **Lette per intero (24):** V1001, V1002, V1003, V1004, V1005, V1007, V1008, V1009, V1010, V1012, V1013, V1014,
@@ -21,19 +27,24 @@ Calcoli: `docs/ricerca-idee/calcoli/V1_soglie.py` (uscita `V1_soglie.out`), rifa
 
 - La soglia esiste davvero e si vede scritta nei contratti e nelle norme:
   - nei contratti: l'agenzia VAT IT chiede **minimo 200 sterline a invio** e si riserva di **non lavorare sotto una
-    soglia decisa da lei** [fonte: V1022]; la commissione standard è **50%** del recuperato [fonte: V1014];
+    soglia decisa da lei** [fonte: V1022, condizioni generali]; la commissione "standard" dichiarata da VAT IT è
+    **50%** in una pagina per un'associazione di Singapore [fonte: V1014 r.162] e **35%** ("normal rate") in una
+    pagina per un'associazione di aviazione [fonte: V4001 r.160]: numeri del venditore, cambiano da pagina a pagina.
+    Lo studio UE dà per le agenzie il **5-25%** (campioni piccoli, Grecia e Polonia) [fonte: V1006 r.5122-5126];
   - nelle norme: la direttiva UE mette un minimo di **50 euro** (domanda annuale) e **400 euro** (trimestrale)
     [fonte: V1002]; in Italia il risarcimento del corriere per merce persa è al massimo **1 euro al kg** nei trasporti
     nazionali [fonte: V1034].
 - I soldi lasciati sul tavolo, con dati ufficiali:
-  - compensazioni voli EU261: circa **1,95 miliardi di euro l'anno** dovuti e non pagati (stima della Commissione,
-    2025) [fonte: V1005; calcolo B1];
+  - compensazioni voli EU261: circa **1,95 miliardi di euro l'anno** dovuti e non pagati. È una **previsione** dello
+    studio per la Commissione costruita col tasso di richiesta del 2018 (38%); la stessa fonte stima oggi il 45-50%,
+    quindi il non pagato è più basso [fonte: V1005 r.72, r.222, r.323-334; calcolo B1];
   - assicurazioni sanitarie USA: meno dell'**1%** delle richieste rifiutate viene contestato [fonte: V1004].
 - Il modello "agente + percentuale del recuperato" è già normale e già finanziato:
   - Chargeflow: 25% sulle contestazioni vinte, 15.000-20.000 commercianti, round da 35 milioni di dollari
     [fonte: V1019, V1020];
   - Opereit (reclami ai corrieri, Spagna, 2,5 milioni di dollari) [fonte: V1030];
-  - AppZen (agenti per il recupero IVA, disponibili da gennaio 2027) [fonte: V1013];
+  - AppZen (agenti per il recupero IVA, disponibili da gennaio 2027; comunicato del venditore, "for enterprises")
+    [fonte: V1013 r.10];
   - Rivvun e Lawvek (crediti e sconti dei fornitori) [fonte: V1031, V1033].
 - Non ho trovato una norma UE o italiana che vieti a un software (o a una società delegata) di presentare le domande
   di rimborso IVA estera. I limiti veri sono altri: in alcuni Paesi solo una persona fisica può entrare nel portale, e
@@ -54,9 +65,15 @@ incassato.
 1. **Grande collo di bottiglia: in parte.**
    - L'ostacolo è il costo fisso di una pratica, che è lo stesso per 50 o per 5.000 euro:
      - preparare una domanda costa 2-5 ore [fonte: V1006];
-     - circa il 70% delle imprese riceve "spesso o quasi sempre" richieste di informazioni in più [fonte: V1006];
+     - circa il 70% delle imprese riceve "spesso o quasi sempre" richieste di informazioni in più [fonte: V1006
+       r.828-829]. **Ma** la stessa pagina dice che il fisco ha interrogato solo il **9%** delle domande del 2016, e
+       che la domanda interrogata vale in media 23.400 € (cioè il fisco interroga soprattutto le domande grandi)
+       [fonte: V1006 r.818-821]. Le due fonti si contraddicono; la fonte stessa lo nota (r.825-827);
      - la traduzione giurata chiesta dalla Polonia costa più del rimborso, per le domande piccole [fonte: V1001];
-     - gli agenti stessi dicono che i costi di traduzione possono rendere "non economica" una domanda [fonte: V1006].
+     - gli agenti stessi dicono che i costi di traduzione possono rendere "non economica" una domanda [fonte: V1006
+       r.5274-5275, r.12451-12455];
+     - le imprese dicono che per le domande piccole il numero di richieste di informazioni è tale che "non è
+       commercialmente conveniente" rispondere [fonte: V1006 r.14833-14835].
    - Stripe scrive che con 15.000 dollari di IVA recuperabile fare tutto in casa "probabilmente non conviene"
      [fonte: V1015].
    - Lo chiamo "in parte" perché è un collo di bottiglia dentro un settore, non una risorsa che blocca un'industria
@@ -70,20 +87,41 @@ incassato.
    - Toglie la dipendenza dalle ore dell'esperto, e quindi dal minimo fisso.
    - Non toglie la dipendenza dai portali nazionali né dalle loro regole sulle deleghe [fonte: V1001].
 4. **Mercato grande e già pagante: sì per il mercato, in parte per la "coda".**
-   - Nel 2016 sono arrivate **670.157 domande** (UE-26, senza Germania e Regno Unito), con un valore medio di
-     **4.900 euro**. Sono circa **3,3 miliardi di euro l'anno** di domande [fonte: V1006; calcolo A1]. Il secondo
-     metodo dà 3,1 miliardi [calcolo A1bis].
-   - In 15 Paesi su 19 più di metà delle domande è sotto i 1.000 euro. In Slovenia queste domande sono il 57% del
-     numero ma solo il 9% del valore [fonte: V1006].
-   - Le agenzie esistono e prendono dal 5-10% al 20-25% [fonte: V1006]. VAT IT prende il 50% standard e il 40%
-     scontato [fonte: V1014].
-5. **Nuova economia: sì (calcolo).**
-   - Con un'agenzia al 50% e 230 euro di minimo (200 sterline, cambio ipotizzato 1,15):
+   - **Valore delle domande (corretto).** La fonte non dà un totale "presentato". Dà:
+     - **4,2 miliardi di euro approvati** nel 2016 (EU-26, senza Germania e Regno Unito), pari al **93,6%** del valore
+       trattato [fonte: V1006 r.6494-6496] → valore trattato ≈ 4,2 / 0,936 = **4,49 miliardi** [calcolo
+       V1_correzioni A2];
+     - secondo modo, per esito: 629.000 approvate × ~7.000 € + 40.000 respinte × ~7.700 € = **4,71 miliardi**
+       [fonte: V1006 r.6416-6417, r.6535-6536, r.6542-6543; calcolo V1_correzioni.awk A bis];
+     - il mio vecchio calcolo (670.157 domande × 4.900 € di media) dava 3,28 miliardi: la media 4.900 € è di sole 20
+       amministrazioni [fonte: V1006 r.4078-4083] e sta sotto la media implicita del trattato (6.707 €); il metodo
+       sta il 22% **sotto il solo approvato**. Lo ritiro.
+     - **Contraddizione della fonte:** nella sintesi scrive "695,000 claims amounting to EUR 109.4 million" [fonte:
+       V1006 r.758-759]: sono 157 € a domanda, 31 volte meno della media del resto del rapporto. La sintesi è
+       incoerente; uso i numeri del capitolo 5 (approvato e trattato).
+     - Sono dati del **2016** (10 anni fa) e senza la Germania. Non sono "l'anno" di oggi.
+   - In 15 Paesi su 19 più di metà delle domande è sotto i 1.000 euro; in 6 su 19 più di due terzi [fonte: V1006
+     r.4270-4272]. In Slovenia queste domande sono il 57% del numero ma solo il 9% del valore [fonte: V1006
+     r.4321-4324]; ma la Slovenia è il caso **meno** concentrato: nella maggior parte dei Paesi le domande sopra i
+     30.000 € fanno più di metà del valore [fonte: V1006 r.4331-4336, r.3945-3946].
+   - Le agenzie esistono e prendono dal 5-10% al 20-25% [fonte: V1006 r.5122-5126, campioni di 6 e 21 imprese].
+     VAT IT dichiara 50% "standard" (40% scontato) in una pagina per Singapore [fonte: V1014 r.162] e 35% "normal
+     rate" in un'altra [fonte: V4001 r.160]; il minimo di 200 sterline è nelle condizioni generali [fonte: V1022 r.56].
+5. **Nuova economia: in parte (calcolo corretto).**
+   - Con un'agenzia che ha un **minimo fisso** (VAT IT: 200 sterline, cambio ipotizzato 1,15 = 230 €), al 35% o al
+     50%:
      - su una domanda da 100 euro il cliente non incassa nulla;
-     - su una da 250 euro incassa 20 euro [calcolo A3, A6].
-   - Con un agente al 20% e un costo ipotizzato di 10 euro a domanda (non verificato):
-     - il pareggio arriva già a **50 euro**, che è il minimo di legge;
-     - su una domanda da 250 euro il cliente incassa 200 euro [calcolo A5, A6, A5bis].
+     - su una da 250 euro incassa 20 euro [calcolo A3, A6; V1_correzioni D].
+   - Con un agente al 20% e un costo ipotizzato di 10 euro a domanda (non verificato), **più** il costo delle
+     risposte alle richieste di informazioni (10-40 € l'una, ipotesi), il pareggio va da **54-68 €** (se le richieste
+     sono il 9% delle domande, dato del fisco) a **85-190 €** (se sono il 70%, dato delle imprese) [calcolo
+     V1_correzioni C, rifatto euro per euro in `.awk`: 55-68 e 85-190]. Il mio vecchio "50 €" non contava le risposte.
+     A favore: il fisco interroga soprattutto le domande grandi (media 23.400 €) [fonte: V1006 r.820-821].
+   - **Contro un'agenzia senza minimo** il vantaggio sparisce: un'agenzia al 5-10% lascia al cliente **più** di noi
+     al 20% a ogni importo; contro un'agenzia al 25% siamo meglio di poco (su 250 €: 200 contro 188)
+     [calcolo V1_correzioni D e `.awk` D]. Lo spazio "nuovo" è quindi solo dove c'è un minimo fisso o dove l'agenzia
+     rifiuta le domande piccole (VAT IT: "minimum threshold" a sua discrezione, V1022 r.94-98).
+   - Manca il costo per acquisire un cliente: non calcolato.
 
 ### Regola severa (basta una configurazione?)
 
@@ -94,7 +132,8 @@ incassato.
 - Le soluzioni che esistono sono aggiunte per grandi aziende (Concur/VATBox, AppZen "per enterprise"), oppure servizi
   fatti da persone [fonte: V1007, V1013]. Una PMI senza Concur non ha niente da accendere.
 - Avvocato del diavolo: AppZen e VAT IT ("eezi") stanno già mettendo agenti sopra i sistemi di note spese. Per i
-  loro clienti grandi potrebbe davvero diventare "una funzione da accendere".
+  loro clienti grandi potrebbe davvero diventare "una funzione da accendere". ("eezi" l'ho visto solo nel titolo di
+  un risultato di ricerca: pagina non letta, non verificato.)
 
 ### (1) Chi lo vende già
 
