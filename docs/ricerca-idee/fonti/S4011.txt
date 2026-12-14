@@ -2,4 +2,41 @@ URL: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11379131
 Scaricata: 2026-12-14 01:37 UTC
 HTTP: 200 application/pdf 
 ---
-
+NOTA: il PDF della USPTO e' solo immagine (57 pagine, nessun testo). Pagina 1 e rivendicazioni (pagine 56-57, colonne
+78-80) lette a vista e trascritte sotto (Claude, 14/12/2026). Trascrizione mia: per citarle, ricontrollare sul PDF.
+
+US 11,379,131 B2 - Paging of external memory - Kove IP, LLC - Date of Patent: Jul. 5, 2022 - Appl. 16/395,329,
+filed Apr. 26, 2019 - Division of application 14/854,657 (Sep. 15, 2015, now Pat. 10,275,171). 24 Claims.
+
+1. A memory appliance comprising:
+a communication interface configured to communicate over a network;
+a processor; and
+a memory configured in an address space addressable by the processor, wherein the processor is configured to:
+memory map at least a portion of a file to a memory region included in the memory, wherein a virtual address
+addressable by the processer is generated, and the at least the portion of file is accessible through the memory
+region at the virtual address; and
+register the virtual address with the communication interface, wherein registration of the virtual address provides
+client-side memory access to the memory region, wherein the communication interface is configured to access to the
+memory region for a client of the memory appliance in a client-side memory access operation conforming to a memory
+access protocol,
+wherein the memory region at the memory appliance is allocated as external memory at the client, wherein the external
+memory is memory treated as primary memory at the client, and wherein the client is configured to allocate, in
+response to a request at the client to allocate a portion of the external memory, a subset of the memory region to
+which the at least the portion of the file is mapped.
+
+7. A system comprising: a client [...] and a memory appliance comprising a second communication interface [...]
+wherein the second communication interface is configured to access the memory region on behalf of the client in a
+client-side memory access operation conforming to a memory access protocol, [...]
+
+17. A method comprising:
+memory mapping at least a portion of a file to a memory region of a memory appliance by invoking a memory-mapped
+interface [...];
+enabling client-side memory access to the memory region by registering the virtual address with a communication
+interface of the memory appliance, wherein the communication interface is configured to access to the memory region
+on behalf of a client of the memory appliance in a client-side memory access operation conforming to a memory access
+protocol; and
+allocating, at the client in response to a request at the client to allocate a portion of the external memory, a
+subset of the memory region to which the at least the portion of the file is mapped, wherein at least the subset of
+the memory region is treated as primary memory at the client.
+22. The method of claim 18, wherein the initializing of the uninitialized portion is in response to an I/O fault or a
+page fault for the client-side memory access.

@@ -2,4 +2,53 @@ URL: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10372335
 Scaricata: 2026-12-14 01:37 UTC
 HTTP: 200 application/pdf 
 ---
-
+NOTA: il PDF della USPTO e' solo immagine (42 pagine, nessun testo: pdftotext da' 0 parole).
+Le rivendicazioni (pagine 41-42 del PDF, colonne 53-56) le ho lette a vista e trascritte sotto (Claude, 14/12/2026).
+Trascrizione mia: per citarle, ricontrollare sul PDF. Il testo della DOMANDA (non del brevetto concesso) e' in S4012.
+
+US 10,372,335 B2 - External memory for virtualization - Kove IP, LLC
+
+1. An apparatus comprising: a processor configured to execute a virtualization instance, the processor further
+configured to:
+allocate a region of an external primary memory, the region of the external primary memory accessible on a memory
+appliance by the apparatus over a network, wherein the external primary memory is memory that is external to the
+apparatus but is primary memory to the apparatus;
+allocate at the apparatus a subset of the previously allocated region of the external primary memory to be a slab of
+the external primary memory in response to a request to allocate the slab, the request comprising an invocation of a
+programmatic method of a memory allocation interface;
+map, at the apparatus, at least the slab of the external primary memory to a virtual address space; and
+access the external primary memory on the memory appliance over the network with client-side memory access in which a
+communication interface of the memory appliance is configured to access the external primary memory, wherein the
+external primary memory is accessible by the virtualization instance through the virtual address space.
+
+13. A method comprising: allocating a first region of an external primary memory for a virtualization instance [...]
+accessible over the network with client-side memory access in which a communication interface of the memory appliance
+is configured to access the external primary memory; [...] migrating the virtualization instance from the first client
+to a second client by: copying data stored in the first region of the external primary memory to a second region [...]
+included in the memory appliance; and resuming operation of the virtualization instance on the second client [...]
+
+18. A method for limiting local primary memory usage, the method comprising:
+backing a plurality of memory portions by a file, a subset of the memory portions included in local primary memory,
+wherein the memory portions are mapped to an address space of a virtualization instance;
+including, in the local primary memory, a plurality of portion-tracking data structures that correspond to the memory
+portions;
+unmapping a page table entry for a selected memory portion from the address space of the virtualization instance;
+updating a portion-tracking data structure corresponding to the selected memory portion to indicate that the page
+table entry for the selected memory portion was dirty when unmapped;
+flushing or shooting down a translation lookaside buffer (TLB) for the page table entry;
+marking, after the flushing or the shooting down the translation lookaside buffer, the selected memory portion
+corresponding to the page table entry dirty based on the portion-tracking data structure indicating that the page
+table entry for the selected memory portion was dirty when unmapped; and
+writing the selected memory portion to the file based on the selected memory portion being marked dirty.
+
+19. A method for limiting local primary memory usage, the method comprising: [come la 18, ma senza "virtualization
+instance": "unmapping a page table entry for a selected memory portion from a virtual address space"] [...]
+20. The method of claim 19, wherein the file is memory mapped external primary memory.
+22. The method of claim 19, wherein content of the file is accessed via client side memory access.
+
+23. A method comprising: allocating an external primary memory for a client [...] accessible over a communication
+interface of the client with client-side memory access in which a communication interface of a memory appliance on
+which the external primary memory resides is configured to access the external primary memory, [...] wherein the
+client includes a virtual machine on a first physical machine [...]; and migrating the virtual machine from the first
+physical machine to a second physical machine without copying the data by accessing the data in the external primary
+memory by the virtual machine from the second physical machine.

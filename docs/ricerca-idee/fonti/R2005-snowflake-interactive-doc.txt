@@ -1,0 +1,796 @@
+URL: https://docs.snowflake.com/en/user-guide/interactive
+Scaricata: 2026-12-14 01:47 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Snowflake interactive analytics | Snowflake Documentation
+DOCUMENTATION
+/
+EN
+Language
+English
+Français
+Deutsch
+日本語
+한국어
+Português
+Get started
+Guides
+Developer
+Reference
+Release notes
+Tutorials
+Status
+For AI agents: documentation index at /llms.txt — fetch to discover all Snowflake documentation pages. Markdown version of this page: /en/user-guide/interactive.md
+Overview
+Snowflake Horizon Catalog
+Applications and tools for connecting to Snowflake
+Virtual warehouses
+Overview
+Multi-cluster
+Considerations
+Working with warehouses
+Next-generation standard warehouses
+Adaptive warehouses
+Query Acceleration Service
+Monitoring load
+Snowpark-optimized warehouses
+Interactive analytics
+Performance
+Cloud availability
+Cortex Code skills
+Databases, Tables, & Views
+Data types
+Data Integration
+Snowflake Openflow
+Apache Iceberg™
+Apache Iceberg™ Tables
+Snowflake Open Catalog
+Zero-Copy Connectors
+About SAP® and Snowflake
+About Salesforce Data Cloud and Snowflake
+About Workday Live Data Query for Snowflake
+About Workday Data Cloud and Snowflake
+Data engineering
+Data loading
+Dynamic tables
+Streams and tasks
+Row timestamps
+DCM Projects
+Pipeline Builder
+dbt Projects on Snowflake
+Data Unloading
+Storage lifecycle policies
+Migrations
+Queries
+Collaboration
+Snowflake AI & ML
+Snowflake Postgres
+Alerts & Notifications
+Security
+Organizations & Accounts
+Business continuity & data recovery
+Performance optimization
+Cost & Billing
+Guides
+Virtual warehouses
+Interactive analytics
+Snowflake interactive analytics
+¶
+Overview
+¶
+Snowflake interactive analytics provides low-latency, high-concurrency query execution through interactive warehouses. An interactive warehouse contains a query engine optimized for sub-second response times and high throughput, making it ideal for real-time dashboards, data-powered APIs, and high-concurrency serving workloads.
+Use cases
+¶
+Real-time dashboards
+Serving selective dashboard queries that power thousands of user requests with low-latency, high concurrency.
+Especially useful for serving use cases where some aggregations and flexibility are required.
+Data-powered APIs
+Serving data-powered APIs that require predictable, consistent latency, that contain repetitive query shapes.
+Alerting and selective agentic AI workloads
+For observability and selective AI agentic workloads that can generate unpredictable query load spikes and require low cost per query.
+All table format support
+¶
+Interactive warehouses support all table types on Snowflake:
+Table type
+Use case
+Standard tables
+Best default, same performance as Interactive tables
+Dynamic tables
+Similar to Standard tables in terms of performance, supports dynamic updates
+Interactive tables
+Best for consistent query latency, reserved for future capabilities
+Iceberg tables
+Most flexible, lower query performance than other options
+Hybrid tables
+Supported for surface compatibility only. Not recommended for interactive analytics workloads; use only when a hybrid table must participate in a query, such as a join with another table, that runs on an interactive warehouse.
+Expand
+Show less
+See more
+Note
+Hybrid tables aren’t the recommended table type for interactive analytics. Interactive warehouses can query hybrid tables so that you can join a hybrid table with other tables in the same query, but hybrid tables don’t provide the same query performance as standard, dynamic, interactive, or Iceberg tables on an interactive warehouse. For interactive analytics workloads, use one of the other supported table types.
+Getting started
+¶
+To get started with interactive analytics:
+Create an interactive warehouse. For more information, see
+Creating an interactive warehouse
+.
+Resume the interactive warehouse. For more information, see
+Resuming and suspending an interactive warehouse
+.
+(Optional)
+Add tables to the interactive warehouse. For more information, see
+(Optional) Adding tables to an interactive warehouse
+.
+Start querying through the interactive warehouse. For more information, see
+Querying tables through an interactive warehouse
+.
+If you want to use interactive tables for maximum performance, create the interactive table first using a standard warehouse. For more information, see
+Creating an interactive table
+.
+Getting started with Cortex Code skills
+¶
+Cortex Code includes two skills that can guide you through these steps:
+snowflake-interactive
+: Helps you start using interactive warehouses, including creating a warehouse and adding your tables. It also helps you evaluate whether a query is a good fit, choose clustering keys, and troubleshoot issues. Available in Cortex Code CLI, Cortex Code Desktop, and Snowsight.
+interactive-benchmark
+: Load tests a query on an interactive warehouse to check whether it meets your latency goal under concurrency. Available in Cortex Code CLI and Cortex Code Desktop.
+For descriptions and example prompts, see
+Cortex Code skills for Snowflake interactive analytics
+.
+Working with interactive warehouses
+¶
+Creating an interactive warehouse
+¶
+Specify the keyword INTERACTIVE in the
+CREATE WAREHOUSE
+or CREATE OR REPLACE WAREHOUSE command.
+You can immediately run a
+USE WAREHOUSE
+command for the interactive warehouse and begin running queries:
+Copy code
+CREATE OR REPLACE
+INTERACTIVE
+WAREHOUSE
+interactive_demo
+WAREHOUSE_SIZE
+=
+'
+XSMALL
+'
+;
+Resuming and suspending an interactive warehouse
+¶
+The following command resumes an interactive warehouse.
+Copy code
+ALTER
+WAREHOUSE
+interactive_demo
+RESUME
+;
+If you have tables added to an interactive warehouse, those added tables will be proactively warmed upon warehouse resumption. Queries will be slow while the cache warms after resuming. Warming speed depends on data size and warehouse size. An XS warehouse warms roughly at 300-400MB/s. The larger the table, the longer the cache-warming time. Larger warehouses warm faster. For example, warming 1 TB takes roughly 650-850 seconds on a medium warehouse and 330-420 seconds on a large warehouse. For details, see
+Adding tables to an interactive warehouse
+.
+The following command suspends an interactive warehouse:
+Copy code
+ALTER
+WAREHOUSE
+interactive_demo
+SUSPEND
+;
+Resizing an interactive warehouse
+¶
+You can change the size of an interactive warehouse only while it’s suspended. If you try to change
+the size of an interactive warehouse that’s running, Snowflake returns error 090094
+(“Unable to perform warehouse operation”).
+This restriction exists because the size of the data cache depends on the warehouse size. When the
+size changes, Snowflake must drop and recreate the cache, which can’t happen while the warehouse is
+running. Suspend the warehouse, change the size, and then resume the warehouse. The cache is rebuilt
+and warmed when the warehouse resumes.
+The following example resizes the
+interactive_demo
+warehouse to Small:
+Copy code
+ALTER
+WAREHOUSE
+interactive_demo
+SUSPEND
+;
+ALTER
+WAREHOUSE
+interactive_demo
+SET
+WAREHOUSE_SIZE
+=
+'
+SMALL
+'
+;
+ALTER
+WAREHOUSE
+interactive_demo
+RESUME
+;
+Changing the cluster count of an interactive warehouse
+¶
+Unlike the warehouse size, you can change the multi-cluster warehouse (MCW) cluster count while the
+interactive warehouse is active. You don’t need to suspend the warehouse to change
+MIN_CLUSTER_COUNT
+or
+MAX_CLUSTER_COUNT
+:
+Copy code
+ALTER
+WAREHOUSE
+interactive_demo
+SET
+MAX_CLUSTER_COUNT
+=
+5
+;
+For an example that changes the cluster count on a schedule, see
+Auto-scaling for high-concurrency
+.
+Auto-suspend and auto-resume for interactive warehouses
+¶
+Interactive warehouses support auto-suspend and auto-resume. You can set the AUTO_SUSPEND
+and AUTO_RESUME properties when creating or altering an interactive warehouse.
+The minimum AUTO_SUSPEND value for an interactive warehouse is 3600 seconds (1 hour). This minimum ensures that the cache stays warm long enough to provide consistent low-latency performance. You can manually suspend the warehouse at any time; you can also use scheduled scaling to suspend it sooner.
+The following example creates an interactive warehouse with auto-suspend after 1 hour of
+inactivity, and auto-resume enabled:
+Copy code
+CREATE
+INTERACTIVE
+WAREHOUSE
+interactive_demo
+WAREHOUSE_SIZE
+=
+'
+XSMALL
+'
+AUTO_SUSPEND
+=
+3600
+AUTO_RESUME
+=
+TRUE
+;
+You can also set these properties on an existing interactive warehouse:
+Copy code
+ALTER
+WAREHOUSE
+interactive_demo
+SET
+AUTO_SUSPEND
+=
+3600
+AUTO_RESUME
+=
+TRUE
+;
+Note
+In a production environment, you typically use interactive warehouses for workloads running 24x7, or where low latency is crucial for queries.
+Suspending and resuming an interactive warehouse (whether manually or through auto-suspend) resets the cache and incurs cache warm-up time (this can be significant when you have large tables). Evaluate whether auto-suspend is appropriate for your workload pattern.
+(Optional) Adding tables to an interactive warehouse
+¶
+Adding a table to an interactive warehouse indicates to Snowflake that this table should be maintained in the data cache.
+The following command associates the
+orders
+table with the
+interactive_demo
+warehouse.
+You can specify multiple table names, separated by commas, with the ADD TABLES clause.
+Copy code
+ALTER
+WAREHOUSE
+interactive_demo
+ADD
+TABLES
+(
+orders
+);
+If the table is already associated with the interactive warehouse, the command succeeds but
+has no effect. You can associate a table with multiple interactive warehouses.
+This action starts the data cache-warming process.
+The warming process doesn’t block the warehouse from accepting new queries. Priority of warming is:
+Micropartitions required to serve user-issued queries
+Newly added micropartitions through auto-refresh or other means of data ingestion
+Other micropartitions of attached tables
+Warming runs in the background, so queries that need data that isn’t cached yet read it from remote storage
+and run slower until warming completes. The total warming time depends on the amount of data in the attached
+tables and on the size of the warehouse. Larger warehouses have more aggregate
+I/O bandwidth, so they warm faster.
+Warming speed scales with warehouse size. An XSMALL warehouse warms at roughly 300-400 MB/s, and each
+larger size warms about twice as fast as the previous size. For example, a medium warehouse warms at
+roughly 1.2-1.5 GB/s.
+The following estimates are approximate and show how warming time scales with warehouse size. They
+assume 1 TB of attached table data, which requires at least a medium warehouse.
+Warehouse size
+Approximate warming speed
+Approximate time to warm 1 TB
+Medium
+1.2-1.5 GB/s
+650-850 seconds
+Large
+2.4-3.0 GB/s
+330-420 seconds
+Expand
+Show less
+See more
+Actual warming times vary with data layout, table size, and concurrent query load.
+To run ADD TABLES command, the role must have the MANAGE ATTACHED TABLES or MODIFY privilege on
+the warehouse. Use MANAGE ATTACHED TABLES to grant scoped access to cache management
+operations without granting full warehouse modification rights:
+Copy code
+GRANT
+MANAGE
+ATTACHED
+TABLES
+ON
+WAREHOUSE
+interactive_demo
+TO
+ROLE
+data_engineer
+;
+Because cache warming depends on your queries, the best way to monitor whether the cache is warm is to review the remote read percentage in
+Snowsight Query Profile
+.
+For programmatic access to query operator statistics, see
+GET_QUERY_OPERATOR_STATS
+. In ideal execution scenarios, low-latency queries should have a remote read percentage close to 0%.
+Querying tables through an interactive warehouse
+¶
+In your query session, ensure that the warehouse for your current session is an interactive warehouse:
+Copy code
+USE
+WAREHOUSE
+interactive_demo
+;
+After this, you can query your tables normally.
+Note
+Certain types of queries are especially suited for interactive warehouses. For more information,
+see
+Use cases
+and
+Performance considerations
+.
+Detaching tables from an interactive warehouse
+¶
+You can detach one or more tables from an interactive warehouse by running an
+ALTER WAREHOUSE
+command with the DROP TABLES clause on the interactive warehouse. To run this command, the role must have the MANAGE ATTACHED TABLES or MODIFY privilege on the warehouse.
+Copy code
+ALTER
+WAREHOUSE
+interactive_demo
+DROP
+TABLES
+(
+orders
+,
+customers
+);
+Note
+The tables still exist after this operation. This ALTER WAREHOUSE clause isn’t the same as performing the SQL command DROP TABLE.
+Automatically handling statement timeouts
+¶
+To ensure interactive warehouses’ resources are available for high-concurrency, low-latency queries, Snowflake interactive warehouses have a query runtime limit of 5 seconds. You should configure a
+fallback warehouse
+where longer-running queries will be re-executed on a warehouse of your choice. This fallback behavior is transparent to the client issuing the query. It behaves as an internal retry.
+Note
+The fallback warehouse is a standard warehouse and can be shared with non-interactive workloads.
+You should usually pick a warehouse size that is either the same or larger than the interactive
+warehouse.
+Timeout Threshold:
+The STATEMENT_TIMEOUT_IN_SECONDS for queries on interactive warehouses is fixed at a default and maximum of 5 seconds. If a query doesn’t complete within this window, then Snowflake automatically retries the query on the fallback warehouse.
+Retry logic:
+When a retry on the fallback warehouse occurs, the failed query time shows up in fault_handling_time in Query Profile.
+Warehouse state:
+The fallback warehouse must be started (or set to auto-resume) to accept the retried query. Standard credit consumption applies to the fallback warehouse once it is active.
+RBAC requirements:
+To query with fallback support, the querying role must have USAGE on both the interactive warehouse and its fallback warehouse. To set a fallback warehouse, the administrator role must have ALTER WAREHOUSE on the interactive warehouse and USAGE on the fallback warehouse.
+To set a fallback warehouse, you can use the following command:
+Copy code
+ALTER
+WAREHOUSE
+interactive_demo
+SET
+FALLBACK_WAREHOUSE
+=
+<
+fallback_warehouse_name
+>;
+To remove a fallback warehouse, you can use the following command:
+Copy code
+ALTER
+WAREHOUSE
+interactive_demo
+UNSET
+FALLBACK_WAREHOUSE
+;
+To view the fallback warehouse for an interactive warehouse, you can use the following command:
+Copy code
+SHOW
+PARAMETERS
+LIKE
+'
+FALLBACK_WAREHOUSE
+'
+FOR
+WAREHOUSE
+interactive_demo
+;
+The
+value
+column shows the fallback warehouse. An empty value means none is set.
+Auto-scaling for high-concurrency
+¶
+For workloads that require high-concurrency, that is, high queries per second, set the
+MAX_CLUSTER_COUNT using auto-scaling policy to accommodate peak concurrency for your workload
+and MIN_CLUSTER_COUNT to accommodate base concurrency. Typically, we recommend using scheduled
+scaling to configure MIN_CLUSTER_COUNT to warm up warehouses before workload surges, and using
+MAX_CLUSTER_COUNT to handle unpredictable spikes in concurrency.
+Copy code
+-- 1) Task to scale OUT during business hours
+CREATE OR REPLACE
+TASK
+mcw_scale_out_morning
+WAREHOUSE
+=
+my_wh
+-- the warehouse that *executes the task*
+SCHEDULE
+=
+'
+USING CRON 11 8 * * * UTC
+'
+-- 08:11 UTC daily; use a random minute such as 11
+AS
+ALTER
+WAREHOUSE
+my_wh
+-- the warehouse you want to change (can be same or different)
+SET
+MIN_CLUSTER_COUNT
+=
+10
+;
+-- optional: ECONOMY or STANDARD
+-- 2) Task to scale IN after hours
+CREATE OR REPLACE
+TASK
+mcw_scale_in_evening
+WAREHOUSE
+=
+my_wh
+SCHEDULE
+=
+'
+USING CRON 2 20 * * * UTC
+'
+-- 20:02 UTC daily; use a random minute such as 2
+AS
+ALTER
+WAREHOUSE
+my_wh
+SET
+MIN_CLUSTER_COUNT
+=
+2
+;
+Dropping an interactive warehouse
+¶
+You can run the
+DROP WAREHOUSE
+command to remove an interactive warehouse
+entirely. Dropping an interactive warehouse removes the associations between that warehouse and
+any tables. However, you can still use other interactive warehouses to query those same tables.
+Limitations of interactive warehouses
+¶
+Snowflake interactive warehouses are optimized for short-running queries.
+You should configure a fallback warehouse. Queries running more than 5 seconds will be transparently re-run on the fallback warehouse to ensure resources on the interactive warehouse are freed up for low-latency queries. This provides workload isolation.
+If a query consistently times out, that’s a signal that it might not be suitable for use with interactive warehouses. Commonly, applying some of the performance tuning techniques can help reduce query latency. See
+Performance considerations
+for more details.
+Interactive warehouses support auto-suspend and auto-resume. The minimum auto-suspend interval is 1 hour (3600 seconds). Manual suspension/resume of interactive warehouse is supported with a minimum 1 hour billing period. Expect significant query latency when you resume an interactive warehouse, because the data cache needs to warm up again. For more information, see
+Resuming and suspending an interactive warehouse
+.
+You can resize an interactive warehouse only while it’s suspended. Resizing an active warehouse fails with error 090094.
+You can attach up to 100 tables to an interactive warehouse for proactive cache warming. You can query any table without attaching it. If you need to attach more than 100 tables, contact Snowflake Support.
+You can’t run
+CALL commands
+to call stored procedures in an interactive warehouse.
+You can’t use the
+->>
+pipe operator
+. That operator uses stored procedures behind the scenes.
+Working with interactive tables
+¶
+Interactive tables are a specialized table type designed for maximum performance with interactive warehouses.
+Creating an interactive table
+¶
+Table creation follows the standard CTAS (
+CREATE TABLE AS SELECT
+) syntax,
+with the additional INTERACTIVE keyword that defines the table type.
+The CREATE INTERACTIVE TABLE command also requires a CLUSTER BY clause.
+Specify one or more columns in the CLUSTER BY clause to match the WHERE clauses in your queries. The columns you specify in the CLUSTER BY clause can significantly affect the performance of queries on the interactive table. Therefore, choose the clustering columns carefully. For more information about choosing the best clustering columns, see
+Clustering Keys & Clustered Tables
+.
+Note
+You run the CREATE INTERACTIVE TABLE command with a standard warehouse.
+You only use the interactive warehouse in later steps, to query the interactive table.
+The following command creates an interactive table containing the same columns and data
+as a standard table. The CLUSTER BY clause refers to a column named
+id
+from the source table.
+Copy code
+CREATE
+INTERACTIVE
+TABLE
+IF NOT EXISTS
+orders
+CLUSTER
+BY
+(
+id
+)
+AS
+SELECT
+*
+FROM
+demoSource
+;
+Specifying auto-refresh for an interactive table
+¶
+Interactive tables also support automatic refresh mode, similar to dynamic tables. It supports most dynamic table features. To make an interactive table automatically refresh, specify the TARGET_LAG clause with an interval.
+When you specify TARGET_LAG, you must also specify the WAREHOUSE clause and the name of a standard warehouse that Snowflake will use for regular
+maintenance refreshes.
+You can also optionally specify INITIALIZATION_WAREHOUSE to run initial refreshes on a separate warehouse. Initial refreshes often process more
+data than maintenance refreshes. In many cases, you can use a larger warehouse, such as 2XL, for the initial refresh and a smaller warehouse, such as S, for ongoing maintenance refreshes.
+The time interval for the TARGET_LAG clause lets you specify the maximum lag in terms of some number of minutes, hours, or days:
+Copy code
+TARGET_LAG
+=
+'
+<num> { seconds | minutes | hours | days }
+'
+If you don’t specify a unit, the number represents seconds. The minimum value is 60 seconds, or 1 minute.
+For example, the following CREATE INTERACTIVE TABLE statement defines an
+interactive table that lags no more than 20 minutes behind a specified
+source table, uses a larger warehouse for the initial refresh, and uses
+a smaller warehouse for ongoing maintenance refreshes:
+Copy code
+CREATE
+INTERACTIVE
+TABLE
+my_dynamic_interactive_table
+CLUSTER
+BY
+(
+c1
+,
+c2
+)
+TARGET_LAG
+=
+'
+20 minutes
+'
+WAREHOUSE
+=
+s_maintenance_wh
+INITIALIZATION_WAREHOUSE
+=
+xl_initial_wh
+AS
+SELECT
+c1
+,
+SUM
+(
+c2
+)
+FROM
+my_source_table
+GROUP BY
+c1
+;
+For more information about choosing an appropriate lag time that balances costs and freshness of data,
+see
+How Snowflake uses target lag
+. For guidance on using separate warehouses for initial and
+maintenance refreshes, see
+WAREHOUSE vs INITIALIZATION_WAREHOUSE
+. Similar considerations apply to
+interactive tables as to dynamic tables.
+You can also manually trigger a refresh for a dynamic interactive table by running:
+Copy code
+ALTER
+INTERACTIVE
+TABLE
+my_dynamic_interactive_table
+REFRESH
+;
+Materialized view support for interactive tables
+¶
+You can create materialized views on interactive tables. An
+interactive materialized view
+precomputes and stores the results of a query on an interactive table, which can further improve
+query performance for common aggregation patterns.
+To create an interactive materialized view, use the INTERACTIVE keyword in the
+CREATE MATERIALIZED VIEW
+statement:
+Copy code
+CREATE
+INTERACTIVE
+MATERIALIZED
+VIEW
+IF NOT EXISTS
+mv_order_summary
+AS
+SELECT
+region
+,
+SUM
+(
+quantity
+)
+AS
+total_quantity
+,
+SUM
+(
+net_paid
+)
+AS
+total_net_paid
+FROM
+orders
+GROUP BY
+region
+;
+After you create the interactive materialized view, you must add
+both
+the materialized view
+and the underlying base table to your interactive warehouse:
+Copy code
+ALTER
+WAREHOUSE
+interactive_demo
+ADD
+TABLES
+(
+mv_order_summary
+,
+orders
+);
+Interactive tables and storage lifecycle policies
+¶
+You can use
+storage lifecycle policies
+to archive or expire specific table rows based on conditions that you define, such as data age or other criteria.
+Limitations of interactive tables
+¶
+Interactive tables don’t support the following features:
+Data manipulation language (DML) commands
+such as UPDATE and DELETE.
+The recommended workflow is to use auto-refresh interactive tables (by setting TARGET_LAG) and apply DML to the source table instead. The auto-refresh mechanism is more efficient and cost-effective than using DML on the interactive table. The only DML that you can perform is INSERT OVERWRITE.
+Fail-safe. This data recovery mechanism isn’t available for interactive tables. However, you can still
+use Time Travel with interactive tables.
+Query insights
+. They currently aren’t collected or available for queries executing on
+interactive tables to help reduce query execution latency when queries are executed using SDKs. Snowsight queries still produce insights, but at a cost of higher query latency.
+You can’t perform the following operations:
+Use an interactive table as the source for a standard (non-interactive) materialized view. To create a materialized view
+on an interactive table, use the INTERACTIVE keyword. See
+Materialized view support for interactive tables
+.
+Modify properties of an interactive table by using
+ALTER TABLE
+clauses such as ADD COLUMN or REMOVE COLUMN.
+ALTER TABLE operations that you
+can
+perform include:
+Renaming the table.
+Modifying columns to set or unset comments.
+Setting or unsetting masking policies on columns.
+Adding or unsetting a
+masking policy
+,
+join policy
+,
+aggregation policy
+,
+or
+row access policy
+on the table.
+Adding a
+storage lifecycle policy
+to the table, or dropping a storage lifecycle policy from the table.
+Use
+streams
+with an interactive table.
+Create a
+dynamic table
+with an interactive table as a base table.
+Use the
+RESAMPLE clause
+for queries on an interactive table.
+Set the Time Travel retention period using CREATE INTERACTIVE TABLE or ALTER TABLE.
+Interactive tables inherit the DATA_RETENTION_TIME_IN_DAYS value from their parent
+schema, database, or account.
+Using standard and Iceberg tables
+¶
+You can use interactive warehouses to query standard tables and Iceberg tables directly, without copying or transforming your data into interactive tables. This zero-copy approach lets you benefit from the performance characteristics of interactive warehouses on your existing data.
+Performance considerations
+¶
+For guidance on query best practices, data layout, warehouse sizing, troubleshooting slow or queuing queries, search optimization, and AI-assisted tuning with Cortex Code, see
+Performance for Snowflake interactive analytics
+.
+Cloud availability
+¶
+For the list of supported AWS, GCP, and Azure regions, see
+Cloud availability for Snowflake interactive analytics
+.
+Disaster recovery and replication
+¶
+When added to a replication group, interactive tables and warehouses are replicated to the target account. Interactive table replication behaves the same as standard table replication.
+Interactive warehouse replication assumes interactive warehouse support in the target region. Snowflake doesn’t validate interactive warehouse replication in the target region at this time. When using interactive warehouses and replication you must ensure that the target region supports interactive warehouses.
+The interactive warehouse in the target account will auto-resume upon querying. However, due to cache warming requirements, the performance of the warehouse is not guaranteed. To ensure consistent performance, you
+must
+keep the warehouse running in the target region.
+Cost and billing considerations
+¶
+Interactive warehouses incur compute charges when active. The minimum billable period for an interactive warehouse is one hour and at one-second granularity thereafter.
+Note
+If you resume an interactive warehouse that was suspended (whether manually or through auto-resume), that operation results in a new minimum billable period charge. That charge applies even if you were already being billed for that period because of other recent activity in the warehouse. Therefore, avoid suspending and resuming an interactive warehouse multiple times within a short period. The 1-hour minimum auto-suspend interval helps prevent excessive suspend/resume cycles.
+Note that this differs from auto-scaling, where the minimum billing period for each cluster is 1 hour, with per-second billing after 1 hour. Auto-scaled clusters will remain up and running until the 1 hour minimum billing period has elapsed unless explicitly spun down due to a warehouse suspend or changes to MAX_CLUSTER_COUNT.
+Interactive tables incur standard storage costs. The price for storage of interactive tables is the same as for standard tables per TB.
+For more information about cost and billing for interactive warehouses and interactive tables, see the
+Snowflake service consumption table
+.
+Affected SQL statements
+¶
+This feature introduces changes to the following Snowflake SQL commands:
+ALTER WAREHOUSE
+: new ADD TABLES and DROP TABLES clauses.
+CREATE INTERACTIVE TABLE
+: creates interactive tables with required CLUSTER BY clause.
+CREATE INTERACTIVE WAREHOUSE
+: creates interactive warehouses with an
+optional TABLES clause.
+CREATE MATERIALIZED VIEW
+: new optional INTERACTIVE keyword for creating
+materialized views on interactive tables.
+SHOW INTERACTIVE TABLES
+: lists interactive tables in your account, database, or schema.
+Was this page helpful?
+Yes
+No
+Visit Snowflake
+Join the conversation
+Develop with Snowflake
+Share your feedback
+Read the latest on our blog
+Get your own certification
+Privacy Notice
+Site Terms
+Cookies Settings
+©
+2026
+Snowflake, Inc.
+All Rights Reserved
+.
+On this page
+Overview
+Use cases
+Getting started
+Working with interactive warehouses
+Working with interactive tables
+Using standard and Iceberg tables
+Performance considerations
+Cloud availability
+Disaster recovery and replication
+Cost and billing considerations
+Affected SQL statements
