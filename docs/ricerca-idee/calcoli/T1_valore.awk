@@ -38,6 +38,6 @@ BEGIN {
   nl = split("9 7 6 5 1 1", L, " ")
   for (j=1;j<=nl;j++) printf "  T1-B liberate %d: ferma %.0f / %.0f; cresce %.0f - %.0f, a noi %.0f - %.0f\n", L[j], L[j]*elo-ram, L[j]*ehi-ram, L[j]*0.68*8760-ram, L[j]*1.17*8760-ram, (L[j]*0.68*8760-ram)/4, (L[j]*1.17*8760-ram)/4
   print "== C1 (awk): cliente Runtime, RAM tolta / anni =="
-  for (i=1;i<=2;i++) for (r=1;r<=2;r++) for (a=3;a<=5;a+=2) { gb = g[i]*((r==1)?0.10:0.30); v = gb*3066.99/64/a
+  for (i=1;i<=2;i++) for (rr=1;rr<=2;rr++) for (a=3;a<=5;a+=2) { gb = g[i]*((rr==1)?0.10:0.30); v = gb*3066.99/64/a
     printf "  %d GB, tolto %d GB, %d anni: %.0f $/anno, a noi %.0f\n", g[i], gb, a, v, v/4 }
 }

@@ -71,9 +71,10 @@ for n in (128,):
 
 print()
 print("REGOLA UNICA delle GPU proprie (giro 2, rilievi M1 e M2; la stessa e' in T1_valore.py, sezione R):")
-print("  domanda ferma -> 0 (il mix non spegne H100: energia non contata);")
+print("  domanda ferma -> qui 0; (giro 3, rilievo B3) con la regola unica vale l'energia delle H100 che si spengono")
+print("  (tetto al TDP): 3,2-42,9 k$ l'anno, a noi 0,8-10,7 k$, in T1_T2_regola_unica.py / .awk;")
 print("  domanda che cresce -> capacita' NUOVA evitata al prezzo di quella che si comprerebbe davvero.")
-print("  Chi cresce compra B200 (la scheda lo dice sopra): costo per token 4,2-6,3 volte piu' basso dell'H100 [T4007],")
+print("  Chi cresce compra B200 ([deduzione], rilievo B5: CoWoS 'booked through 2027' [T2030]): costo per token 4,2-6,3 volte piu' basso dell'H100 [T4007],")
 print("  quindi la capacita' evitata vale 1,17/6,3 - 1,17/4,2 $ per ora-H100 (un solo modello grande: vedi B1).")
 for k in (0.10, 0.25, 0.64):
     for g in (0.0, 0.20, 0.50):

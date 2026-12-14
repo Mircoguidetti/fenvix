@@ -1,0 +1,57 @@
+== A (awk) ==
+  8000 token -> 1.0 GB
+  32000 token -> 4.0 GB
+  128000 token -> 16.0 GB
+  p=1.17 s=0.10: 1025 $/anno, a noi 256
+  p=1.17 s=0.25: 2562 $/anno, a noi 641
+  p=1.17 s=0.50: 5125 $/anno, a noi 1281
+  p=3.00 s=0.10: 2628 $/anno, a noi 657
+  p=3.00 s=0.25: 6570 $/anno, a noi 1642
+  p=3.00 s=0.50: 13140 $/anno, a noi 3285
+  p=3.38 s=0.10: 2961 $/anno, a noi 740
+  p=3.38 s=0.25: 7402 $/anno, a noi 1851
+  p=3.38 s=0.50: 14804 $/anno, a noi 3701
+  p=3.90 s=0.10: 3416 $/anno, a noi 854
+  p=3.90 s=0.25: 8541 $/anno, a noi 2135
+  p=3.90 s=0.50: 17082 $/anno, a noi 4270
+== B (awk) ==
+  u=0.05 p=1.17: servono 1 GPU, valore 89687 $/anno, a noi 22422
+  u=0.05 p=3.00: servono 1 GPU, valore 233964 $/anno, a noi 58491
+  u=0.05 p=3.90: servono 1 GPU, valore 304920 $/anno, a noi 76230
+  u=0.20 p=1.17: servono 4 GPU, valore 58939 $/anno, a noi 14735
+  u=0.20 p=3.00: servono 4 GPU, valore 155124 $/anno, a noi 38781
+  u=0.20 p=3.90: servono 4 GPU, valore 202428 $/anno, a noi 50607
+  u=0.50 p=1.17: servono 9 GPU, valore 7693 $/anno, a noi 1923
+  u=0.50 p=3.00: servono 9 GPU, valore 23724 $/anno, a noi 5931
+  u=0.50 p=3.90: servono 9 GPU, valore 31608 $/anno, a noi 7902
+== C (awk) ==
+  2000 GB, tolto 0.10: 200 GB, 50000 EUR/anno, a noi 12500
+  2000 GB, tolto 0.25: 500 GB, 125000 EUR/anno, a noi 31250
+  2000 GB, tolto 0.30: 600 GB, 150000 EUR/anno, a noi 37500
+  5000 GB, tolto 0.10: 500 GB, 125000 EUR/anno, a noi 31250
+  5000 GB, tolto 0.25: 1250 GB, 312500 EUR/anno, a noi 78125
+  5000 GB, tolto 0.30: 1500 GB, 375000 EUR/anno, a noi 93750
+  licenza 1500 GB: 1000 $/GB, supporto 220 $/GB/anno
+  licenza 1600 GB: 938 $/GB, supporto 206 $/GB/anno
+== R (awk): regola GPU proprie ==
+  energia per GPU spenta: 292-875 $/anno [T5005, T5006]
+  ora-H100 al costo per token B200: 0.186-0.279 $/h [T4007]
+  T1-B liberate 9: domanda che cresce 51055 (RTX PRO 6000) - 89687 (H100) $/anno
+  T1-B liberate 1: domanda che cresce 3401 (RTX PRO 6000) - 7693 (H100) $/anno
+  T1-A s=0.10: ferma 29-88 (a noi 7-22); cresce B200 163-244 (a noi 41-61); H100 1025 (a noi 256)
+  T1-A s=0.50: ferma 146-438 (a noi 36-109); cresce B200 813-1220 (a noi 203-305); H100 5125 (a noi 1281)
+  T1-B liberate 9: ferma 71 / 5320; cresce 51055 - 89687, a noi 12764 - 22422
+  T1-B liberate 7: ferma -513 / 3569; cresce 39142 - 69189, a noi 9785 - 17297
+  T1-B liberate 6: ferma -805 / 2694; cresce 33185 - 58939, a noi 8296 - 14735
+  T1-B liberate 5: ferma -1096 / 1819; cresce 27228 - 48690, a noi 6807 - 12173
+  T1-B liberate 1: ferma -2264 / -1681; cresce 3401 - 7693, a noi 850 - 1923
+  T1-B liberate 1: ferma -2264 / -1681; cresce 3401 - 7693, a noi 850 - 1923
+== C1 (awk): cliente Runtime, RAM tolta / anni ==
+  2000 GB, tolto 200 GB, 3 anni: 3195 $/anno, a noi 799
+  2000 GB, tolto 200 GB, 5 anni: 1917 $/anno, a noi 479
+  2000 GB, tolto 600 GB, 3 anni: 9584 $/anno, a noi 2396
+  2000 GB, tolto 600 GB, 5 anni: 5751 $/anno, a noi 1438
+  5000 GB, tolto 500 GB, 3 anni: 7987 $/anno, a noi 1997
+  5000 GB, tolto 500 GB, 5 anni: 4792 $/anno, a noi 1198
+  5000 GB, tolto 1500 GB, 3 anni: 23961 $/anno, a noi 5990
+  5000 GB, tolto 1500 GB, 5 anni: 14377 $/anno, a noi 3594

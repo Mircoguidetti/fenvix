@@ -80,8 +80,7 @@ provato; **medio** = errore o omissione che cambia il peso di un argomento; **ba
 ### G4-M2 (MEDIO) Graph500: la fonte dice che FluidMem vince per la gestione delle pagine, non per la rete
 
 - **Schede:** S1 r.145 ("meglio anche in Graph500, 'for cloud datacenters with standard Ethernet networks'"), S2 r.346-347
-  (sotto "**Velocità senza RDMA**": "ha battuto lo swap su SSD ... sia in latenza ... sia in Graph500"), S3 r.211-212;
-  S1 r.191.
+  (sotto "**Velocità senza RDMA**": "ha battuto lo swap su SSD ... sia in latenza ... sia in Graph500"), S3 r.211-212.
 - **Fonte:** subito dopo la frase citata: "**This is due to the increased amount of application pages in local memory
   due to full memory disaggregation**" [R8001 r.518-519]; e prima: "The large performance difference is primarily
   because FluidMem allows more unused kernel pages to be removed from DRAM and replaced with useful application pages"
@@ -124,7 +123,7 @@ provato; **medio** = errore o omissione che cambia il peso di un argomento; **ba
   (metodo 2: 41.020 / 19.749 / 10.033 / 7.827 / 5.435; 149.838 / 57.575 / 26.033 / 19.744 / 13.290; scarto ≤ 39 GB.)
 - **Problema:** "con un NVMe da 80 µs (A) scende del 60%" vale solo se il rallentamento accettato è quello di un disco
   da 25 µs con il 30% fuori. Se il 25-35% di memoria fredda del memo è stato misurato su dischi comuni (o su memoria
-  compressa: Google usa zswap [S1021 r.55-58]), l'ancora giusta può essere un'altra, e allora a D = 80 (A) **non scende
+  compressa o swap: "persistent memory, in-memory compression, or a real swap device" [S1021 r.55-57]), l'ancora giusta può essere un'altra, e allora a D = 80 (A) **non scende
   affatto**. Lo stesso calcolo mostra che il modello porta K' fino al 47% a D = 6 e oltre l'80% con ancore alte: più
   della memoria "idle" (32% [S1021 r.61]) — il modello sposta pagine usate. Il massimo di 184.000 €/anno è per un SSD
   tipo Optane, fuori produzione (S3 r.160).
@@ -178,7 +177,7 @@ provato; **medio** = errore o omissione che cambia il peso di un argomento; **ba
 ## 3. Verdetti per scheda
 
 - **S1 "debole, non scartato": SOSTENUTO.** Kove, brevetti, TidalScale/HPE, Swap Tiers invariati e già controllati nei
-  giri 2-3. Le correzioni G3-A1 e G3-M1 sono fatte. Da correggere: Graph500 come prova della rete (G4-M2, r.145, r.191),
+  giri 2-3. Le correzioni G3-A1 e G3-M1 sono fatte. Da correggere: Graph500 come prova della rete (G4-M2, r.145),
   il range 41-55 (G4-M1, r.122, r.160). Il test proposto (r.160) con riferimento 84-88 µs per fault e pmbench è giusto
   e confrontabile. Nessun rilievo fa cadere l'idea.
 - **S2 "fattibile con condizioni": SOSTENUTO.** Costo: due metodi rilanciati e uguali. Velocità "dipende da tre misure":
@@ -239,8 +238,8 @@ OK = la scheda dice quello che dice la fonte o l'uscita. ✗ = problema (rilievo
 | 29 | (A) 41.023 / 19.749 / 7.828 / 5.435; 184.000 → 24.400 € | S3 r.470-471; `S3_pareggio_D.out` r.129-132 | OK nei numeri; ✗ G4-M4 sul significato |
 | 30 | Ancora D = 25 | S3 r.325; nessuna fonte; `RF_ancora_budget.out` | ✗ G4-M4 |
 | 31 | "caso 2 da 14 a 75; circa 8 a D = 120" | `S3_pareggio_D.out` r.118, r.124 (4,6; 2,8) | ✗ G4-M3 |
-| 32 | "caso 2 cambia poco il pool" | `S3_pareggio_D.out` riga D = 80 core dedicati e Coach, r.119-120 | ✗ G4-B3 |
-| 33 | 3.948 contro 2.522 (157%); 1.216 e 676 (27%) | S3 r.481-483; `S3_pareggio_D.out` r.120 e tabella 2 | OK |
+| 32 | "caso 2 cambia poco il pool" | `S3_pareggio_D.out` r.120-121 (Coach e core dedicati, D = 80) | ✗ G4-B3 |
+| 33 | 3.948 contro 2.522 (157%); 1.216 e 676 (27%) | S3 r.481-483; `S3_pareggio_D.out` r.121 e tabella 2 | OK |
 | 34 | Colonne X = 41 / 54,6 a D = 80 (10 celle) | S3 r.377-381; `S3_pareggio_D.out` tabella 2 | OK |
 | 35 | € 943-5.463 (X = 54,6, D = 80) | 210 × 4,4925 = 943; 1.216 × 4,4925 = 5.463 | OK |
 | 36 | +1,1% ... +19% di (A) | 210 / 19.749; 1.216 / 6.363 | OK |
