@@ -1,0 +1,7 @@
+URL: https://www.texastribune.org/2026/01/19/ercot-texas-data-centers-electricty-demand/
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 403 text/html 
+---
+403 Forbidden
+403 Forbidden
+nginx

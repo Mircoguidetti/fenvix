@@ -1,0 +1,577 @@
+URL: https://www.interconnection.fyi/
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Latest Interconnection Queue Requests with daily data updates — Interconnection.fyi by GridTracker
+Interconnection
+.fyi
+By GridTracker™
+Email Alerts
+Charts
+Data Centers
+GridTracker
+GridTracker
+Data center projects
+Distribution grid (DG) data
+Clusters
+Insights
+Charts
+Latest interconnection queue requests
+Sign up for email alerts
+About
+Tracking
+44,976
+interconnection queue requests
+from 1995 to 2026
+Every request to connect new generation to the grid, compiled daily from U.S. and Canadian ISO and utility interconnection queues — filterable, mapped, and free.
+Data last updated today
+Filter
+Region
+:
+🇺🇸 United States
+State
+:
+All
+Year
+:
+All
+Market
+:
+All
+Type
+:
+Generation
+Status
+:
+Active In Queue
+Developer 🔒
+U.S. county map of interconnection queue requests
+8,321 requests — 1.91 TW
+Counties
+States
+Trends
+Queued Capacity by Year Enqueued
+Requests & capacity by state
+More full-screen charts →
+The record
+Data table
+See the full list view — free, no signup →
+Developer names, contacts, documents, and full export are available in
+GridTracker →
+📊 The 2026 H1 Queue Activity Report
+What changed in the interconnection queues in the first half of 2026 — free to read.
+Read the report →
+Get the analysis behind the data
+Interconnection.fyi is a free public resource by
+GridTracker
+, the research firm behind the interconnection data in LBNL's Queued Up.
+Building with AI? Your agents can query the full record directly via the
+GridTracker MCP server
+.
+FAQs
+Q:
+Where is this data from?
+A:
+This dataset has been built using publicly-available data from ISOs/RTOS and non-ISO utilities. We update this data at least once a day.
+Q:
+What is an ISO, RTO, and/or non-ISO utility?
+A:
+An Independent System Operator (ISO) or Regional Transmission Organization (RTO) is a non-profit organization that operates the high-voltage electric power transmission grid in a specific region, ensuring reliability and providing non-discriminatory access. ISOs and RTOs play a critical role in the electric power industry, helping to ensure that the grid is reliable and that electricity is delivered to consumers at a reasonable cost. Learn more about
+ISOs and RTOs here.
+A non-ISO utility is an electric utility that does not operate under the umbrella of an ISO or RTO. Non-ISO utilities are typically smaller utilities that operate in rural or remote areas, facing challenges such as meeting the same reliability standards as ISOs and RTOs, but without the same resources and economies of scale.
+Q:
+What is an interconnection queue?
+A:
+What is an interconnection queue?
+An interconnection queue is a list of power generation and transmission projects that have requested to connect to the electric grid. The queue is managed by the grid operator, which is typically an independent system operator (ISO) or regional transmission organization (RTO).
+Q:
+Why is the interconnection queue important?
+A:
+The interconnection queue is important because it ensures that new power generation and transmission projects can be safely and reliably connected to the grid. The grid operator reviews each project to assess its impact on the grid and to make sure that it will not compromise the reliability of the electric system. To learn more about interconnection queues, see this NPR Planet Money episode
+"Green Energy Gridlock"
+and
+this article/podcast from Volts
+.
+Q:
+Where can I contact the owners, submit feature requests, get data, or submit an error?
+A:
+Please
+email us
+if you have any questions, see an error, want to request data, or have feature requests.
+Q:
+Who are you?
+A:
+Interconnection.fyi is a free public resource by
+GridTracker
+, the research firm behind the interconnection data in LBNL's Queued Up (2025 and 2026 editions). Our researchers compile, clean, and standardize interconnection queue data from 50+ ISOs and utilities across the United States, with daily updates. Follow
+GridTracker on LinkedIn
+.
+Q:
+How can I access the underlying data?
+A:
+The complete dataset — including developer names, documents, and daily updates — is available through
+GridTracker
+, with monthly CSV delivery and daily Snowflake direct-share subscription options. You can also contact us
+here
+Interconnection
+.fyi
+By GridTracker™
+Interconnection queue requests/projects in list format
+All transmission grid interconnection queue requests/projects
+All distribution grid (DG) interconnection queue requests/projects
+Data center projects by state
+EIA860 planned and operational power plant projects
+Insights
+Charts
+State of interconnection queues — January 2024
+In 2024, interconnection queues shrank for the first time in years
+All insights
+GridTracker
+GridTracker — the full interconnection data platform
+About GridTracker
+Queue requests/projects by country
+🇺🇸 United States
+🇨🇦 Canada
+Queue requests/projects by power market
+CAISO
+SPP
+PJM
+NYISO
+ERCOT
+ISO-NE
+MISO
+West
+Southeast
+AESO
+IESO
+Quebec
+Maritimes
+BC
+Manitoba
+Saskatchewan
+Queue requests/projects by status
+Active queue requests/projects
+Withdrawn queue requests/projects
+Operational queue requests/projects
+Suspended queue requests/projects
+Unknown queue requests/projects
+Queue requests/projects by cluster
+SPP clusters
+MISO clusters
+PJM clusters
+Queue requests/projects by U.S. state
+All States and Provinces
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+Colorado
+Connecticut
+D.C.
+Delaware
+Florida
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+Queue requests/projects by Canadian province
+Alberta
+British Columbia
+Manitoba
+New Brunswick
+Newfoundland and Labrador
+Nova Scotia
+Northwest Territories
+Nunavut
+Ontario
+Prince Edward Island
+Quebec
+Saskatchewan
+Yukon
+Queue requests/projects by energy type
+Battery
+Biofuel
+Biogas
+Biomass
+Coal
+Compressed Air
+Diesel
+Flywheel
+Fuel Cell
+Gas
+Geothermal
+Hydro
+Hydrogen
+Landfill
+Methane
+Nuclear
+Offshore Wind
+Oil
+Other
+Other Storage
+Pumped Storage
+Solar
+Waste
+Waste Heat
+Wave
+Wind
+Queue requests/projects by project type
+Generation
+Load
+Replacement
+Surplus
+Transmission
+Upgrade
+Data Centers
+All data center projects
+By U.S. State
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+Colorado
+Connecticut
+D.C.
+Delaware
+Florida
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+Interconnection queue requests/projects by transmission owner
+1803 Electric Cooperative
+Alberta Electric System Operator
+Allegheny Power
+Alliant Energy East
+Alliant Energy West
+Ameren Illinois
+Ameren Missouri
+American Electric Power
+American Municipal Power
+American Transmission Company
+American Transmission Systems
+Arizona Public Service
+Arkansas Electric Cooperative Corporation
+Associated Electric Cooperative
+Avista Utilities
+BC Hydro
+Baltimore Gas and Electric
+Bangor Hydro Electric
+Basin Electric Power Cooperative
+Big Rivers Electric Corporation
+Black Hills Cheyenne Light Fuel and Power Transmission
+Black Hills Colorado Electric
+Black Hills Power
+Bonneville Power Administration
+Cedar Falls Utilities
+Central Hudson Gas and Electric
+Central Maine Power
+Central Power Electric Cooperative
+Chelan County Public Utility District
+City Utilities of Springfield Missouri
+City Water, Light and Power
+City of Ames, Iowa
+City of Columbia, Missouri
+City of Muscatine, Iowa
+Cleco Holdings
+Colorado River Storage Project Transmission
+Colorado Springs Utilities
+Commonwealth Edison
+Consolidated Edison
+Consumers Energy
+Cooperative Energy
+Corn Belt Power Cooperative
+DCR Transmission
+Dairyland Power Cooperative
+Dayton Power and Light
+Delmarva Power and Light
+DesertLink
+Dominion Energy
+Dominion Energy South Carolina
+Duke Energy
+Duke Energy Carolinas
+Duke Energy Florida
+Duke Energy Indiana
+Duke Energy Ohio and Kentucky
+Duke Energy Progress
+Duquesne Light Company
+East Kentucky Power Cooperative
+East River Electric Power Cooperative
+East Texas Electric Cooperative
+El Paso Electric
+Empire District Electric Company
+Entergy
+Entergy Arkansas
+Entergy Louisiana
+Entergy Mississippi
+Entergy New Orleans
+Entergy Texas
+Essential Power
+Evergy
+Evergy Missouri West
+Eversource
+Ewington Energy Systems
+Farmers Electric Cooperative of New Mexico
+Farmington Electric Utility System
+FirstEnergy
+Florida Power and Light
+Georgia Transmission
+Grand River Dam Authority
+Grant County Public Utility District
+Great River Energy
+GridLiance
+GridLiance West
+GridUnity
+Henderson Municipal Power and Light
+Hoosier Energy
+Horizon West Transmission
+Hydro-Québec
+IMEU
+ISO New England
+ITC Great Plains
+ITC Midwest
+ITC Transmission
+Idaho Power Company
+Imperial Irrigation District
+Independence Power and Light
+Independent Electricity System Operator
+Indianapolis Power and Light
+Jacksonville Electric Authority
+Jersey Central Power and Light
+KACY
+Kansas City Board of Public Utilities
+Kansas City Power and Light
+Kansas Power Pool
+LS Power
+LS Power Grid New York
+Lafayette Utilities System
+Lea County Electric Cooperative
+Lincoln Electric System
+Long Island Power Authority
+Los Angeles Department of Water and Power
+Louisville Gas and Electric and Kentucky Utilities Energy
+Loveland Area Projects Transmission
+Lower Yellowstone Rural Electric Cooperative
+Madison Gas and Electric
+Maine Public Service
+Manitoba Hydro
+McKenzie Electric Cooperative
+McPherson Board of Public Utilities
+Metropolitan Edison Company
+Michigan Electric Transmission Company
+Michigan Public Power Agency
+Mid-Kansas Electric Company
+MidAmerican Energy
+Midcontinent Independent System Operator
+Midwest Energy
+Minnesota Municipal Power Agency
+Minnesota Power
+Minnkota Power Cooperative
+Missouri River Energy Services
+Missouri Western Energy Corporation
+Montana-Dakota Utilities
+Municipal Commission of Boonville
+NAEA
+NB Power
+NV Energy
+National Grid
+Navajo-Crystal
+Nebraska Public Power District
+New York Power Authority
+New York State Electric and Gas
+New York Transco
+NextEra Energy Transmission
+NextEra Energy Transmission Southwest
+NorthWestern Energy
+Northeast Utilities
+Northern Indiana Public Service
+Northern States Power Company
+Northwest Iowa Power Cooperative
+Northwestern Wisconsin Electric Company
+Nova Scotia Power
+Ohio Valley Electric Corporation
+Oklahoma Gas and Electric
+Old Dominion Electric Cooperative
+Omaha Public Power District
+Orange and Rockland
+Orlando Utilities Commission
+Otter Tail Power Company
+PECO Energy Company
+PJM
+PPL Corporation
+PacifiCorp
+Pacific Gas and Electric Company
+Pennsylvania Electric Company
+People's Electric Cooperative
+Platte River Power Authority
+Portland General Electric
+Potomac Electric Power Company
+Prairie Power
+Public Service Company Of Colorado
+Public Service Company of New Mexico
+Public Service Electric and Gas
+Puget Sound Energy
+Rochester Gas and Electric
+Rochester Public Utilities
+Rockland Electric Company
+Sacramento Municipal Utility District
+Salt River Project
+Sam Houston Electric Cooperative
+San Diego Gas and Electric
+Santee Cooper
+SaskPower
+Seminole Electric Cooperative
+South Mississippi Electric Power Association
+South Plains Electric Cooperative
+Southern California Edison
+Southern Company
+Southern Illinois Power Cooperative
+Southern Indiana Gas and Electric Company
+Southern Maryland Electric Cooperative
+Southern Minnesota Municipal Power Agency
+Southwestern Electric Power Company
+Southwestern Power Administration
+Southwestern Public Service Company
+Sunflower Electric Power Corporation
+Tacoma Public Utilities
+Tampa Electric Company
+Tennessee Valley Authority
+Transource Missouri
+Tri-County Electric Cooperative
+Tri-State Generation and Transmission Association
+Tucson Electric Power
+United Gas Improvement Company
+United Illuminating Company
+Upper Peninsula Power Company
+Valley Electric Association
+Village of Arcade
+WAPA Sierra Nevada
+WAPA/BEPC/HCPD Integrated System
+Wabash Valley Power Association
+Westar Energy
+Western Area Power Administration
+Western Area Power Administration Desert Southwest Region
+Western Farmers Electric Cooperative
+Wisconsin Electric Power Company
+Wisconsin Public Service Corporation
+Wolverine Power Supply Cooperative
+Xcel Energy
+Interconnection queue requests/projects by year
+Queue requests/projects in 2026
+Queue requests/projects in 2025
+Queue requests/projects in 2024
+Queue requests/projects in 2023
+Queue requests/projects in 2022
+Queue requests/projects in 2021
+Queue requests/projects in 2020
+Queue requests/projects in 2019
+Queue requests/projects in 2018
+Queue requests/projects in 2017
+Queue requests/projects in 2016
+Queue requests/projects in 2015
+Queue requests/projects in 2014
+Queue requests/projects in 2013
+Queue requests/projects in 2012
+Queue requests/projects in 2011
+Queue requests/projects in 2010
+Queue requests/projects in 2009
+Queue requests/projects in 2008
+Queue requests/projects in 2007
+Queue requests/projects in 2006
+Queue requests/projects in 2005
+Queue requests/projects in 2004
+Queue requests/projects in 2003
+Queue requests/projects in 2002
+Queue requests/projects in 2001
+Queue requests/projects in 2000
+Queue requests/projects in 1999
+Queue requests/projects in 1998
+Queue requests/projects in 1997
+Queue requests/projects in 1996
+Queue requests/projects in 1995
+Interconnection.fyi is a free public resource by
+GridTracker
+, the research firm behind the interconnection data in LBNL's Queued Up.
+© 2026 Interconnection.fyi. All rights reserved.
+Deeper asset-level intelligence
+Full access via GridTracker
+See all the data
+Find relevant dockets and filings
+Track data center builds
+Get the full dataset

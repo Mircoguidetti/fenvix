@@ -1,0 +1,12 @@
+ER: euro spostati dai controlli per dimesso      =    14.96
+ER: euro per esito interno                       =      161
+ER: euro per esito esterno (abbattimento)        =      716
+ER: abbattimenti esterni per dimesso             =     4.75
+Italia (ipotesi ER rappresentativa): M EUR/anno  =    120.3
+Italia: remunerazione teorica per dimissione EUR =     3555
+Privati (ipotesi quota letti): dimissioni/anno   =    2550281
+Privati: dimissioni per ospedale (media)         =       4498
+Privati: EUR spostati dai controlli per ospedale =      67284
+Ore di codifica Italia a  5 min/SDO =       670421 h =    406 persone; per ospedale privato medio =    375 h
+Ore di codifica Italia a 15 min/SDO =      2011262 h =   1219 persone; per ospedale privato medio =   1124 h
+Ore di codifica Italia a 45 min/SDO =      6033788 h =   3657 persone; per ospedale privato medio =   3373 h

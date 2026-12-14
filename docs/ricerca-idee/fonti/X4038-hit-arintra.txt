@@ -1,0 +1,155 @@
+URL: https://hitconsultant.net/2026/08/24/arintra-autonomous-medical-coding-funding/
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Arintra Secures $25M to Scale GenAI Autonomous Medical Coding
+Skip to main content
+Skip to secondary menu
+Skip to primary sidebar
+Skip to secondary sidebar
+Skip to footer
+Opinion
+Health IT
+Behavioral Health
+Care Coordination
+EMR/EHR
+Interoperability
+Patient Engagement
+Population Health Management
+Revenue Cycle Management
+Social Determinants of Health
+Digital Health
+AI
+Blockchain
+Precision Medicine
+Telehealth
+Wearables
+Life Sciences
+Investments
+M&A
+Value-based Care
+Accountable Care (ACOs)
+Medicare Advantage
+Arintra Secures $25M to Scale GenAI Autonomous Medical Coding
+by
+Fred Pennic
+08/24/2026
+Leave a Comment
+What You Should Know
+Arintra
+, an autonomous medical coding startup headquartered in Austin, Texas, with engineering operations in Bengaluru, raised approximately $25 million in a Series B funding round led by
+Define Ventures
+.
+The syndicate includes new strategic backing from
+Yale New Haven Ventures
+and
+Endeavor Ventures
+, alongside participation from existing investors
+Y Combinator
+,
+Ten13 Capital
+,
+Counterpart Ventures
+,
+Spider Capital
+, and
+Peak XV Partners
+(which previously led Arintra’s $21 million Series A).
+Founded by AI PhDs Nitesh Shroff (CEO) and Preeti Bhargava (CTO), Arintra’s platform pairs large language models (LLMs) with clinical knowledge graphs to interpret unstructured medical charts in clinical context and autonomously apply specialty-specific CPT, ICD-10, HCC, and HCPCS billing codes.
+The platform integrates bidirectionally with major
+electronic health record (EHR)
+systems—including Epic and Athenahealth—to create direct-to-billing claims with zero manual human retyping, driving documented operational outcomes including a 5%+ revenue uplift, 12%+ reduction in A/R days, and 43%+ reduction in coding-related denials.
+Addressing the Mid-Revenue Cycle Bottleneck
+Medical coding has been a headache for health systems for years, mostly because the gap between how doctors write notes and what billing systems require keeps getting wider. Turning complex operative notes, pathology reports, and daily visit summaries into accurate ICD-10, CPT, and HCPCS codes costs providers billions every year. Most hospitals are still running on older computer-assisted coding (CAC) tools that rely on basic keyword matching. When those tools miss the nuance of a chart, human coders get stuck reviewing massive backlogs by hand—dragging out accounts receivable (A/R) timelines, missing reimbursable charges, and running into avoidable payer denials.
+To take that manual lift off revenue cycle teams,
+Arintra
+just closed a $25 million Series B round led by Define Ventures, bringing on support from Yale New Haven Ventures, Endeavor Ventures, Y Combinator, and Peak XV Partners.
+Here is how their platform actually works and what it changes for hospital billing teams:
+Context-Aware Coding:
+Instead of searching for keywords, Arintra combines large language models with medical knowledge graphs. This lets the system understand clinical intent, track patient progression across a visit, and correctly determine E/M levels, diagnosis codes, and procedure modifiers on its own.
+Direct EHR Integration:
+The software hooks directly into major
+EHRs
+like Epic and Athenahealth. It pulls clinical notes straight from the encounter, generates the codes, and sends clean, verified claims back into the billing system without anyone having to re-enter data.
+Built-in Audit Trails:
+Every single code the system suggests is linked back to the exact sentence or phrase in the physician’s note that justified it, making it straightforward to defend during payer audits.
+Measurable Results:
+Across live health system rollouts, providers are seeing a 5% or higher increase in captured revenue, claim processing speeds improve by 12%, and coding-related denials drop by up to 43%.
+The company was founded by
+AI
+researchers Nitesh Shroff and Preeti Bhargava, with commercial operations run out of Austin, Texas, and core engineering based in Bengaluru. With certified coders hard to find and hospital margins still razor-thin, this funding will help them scale their autonomous billing tech to more health systems and specialty groups looking to cut down on back-office rework.
+Tagged With:
+Artificial Intelligence
+,
+Revenue Cycle Management
+Tap Native
+Get in-depth healthcare technology analysis and commentary delivered straight to your email weekly
+Reader Interactions
+Leave a Reply
+Your email address will not be published.
+Required fields are marked
+*
+Comment
+*
+Name
+*
+Email
+*
+Website
+Primary Sidebar
+Search the site ...
+Subscribe to HIT Consultant
+Latest insightful articles delivered straight to your inbox weekly.
+Submit a Tip or Pitch
+Featured Insights
+How eClinicalWorks Agentic AI Is Helping Revenue Cycle Leaders Improve Financial Performance
+Most-Read
+Google Releases MedGemma 2 on Gemma 4 for Tool-Using, Offline-Capable Clinical Workflows
+Innovaccer-CHIME 2030 Survey Reveals AI Will Automate Nearly Two-Thirds of Administrative Work and Do 3x the Work With the Same Staff
+CB Insights’ 2026 Digital Health 50 Reveals How Agentic AI Is Becoming the Clinical Provider and Medication Access Engine
+M&A: Oura Acquires Counsel Health for $625M: Scaling Continuous Biometrics into On-Demand Medical Care
+WittKieffer 2026 Healthcare CIO Survey: 82% Sit on Executive Teams, Yet Only 36% Have Formal Succession Plans
+CVS Health Formalizes Tax-Free Split-Off to Carve Out CVS Pharmacy by 2028
+ONC Finalizes HTI-5 Deregulatory Rule to Cut $1.55B in Health IT Compliance and Accelerate FHIR APIs
+Redesign Health Merges with Sheba Medical Center’s ARC Global and Agrees to Acquire AVIA
+M&A: Sword Acquires Headspace in All-Cash Deal Worth Up to $300M to Unify Physical and Mental AI Care
+M&A: Francisco Partners to Acquire Weave in $650M Take-Private Deal
+Secondary Sidebar
+Footer
+Company
+About Us
+2026 Editorial Calendar
+Advertise with Us
+Reprints and Permissions
+Op-Ed Submission Guidelines
+Contact
+Subscribe
+Editorial Coverage
+Opinion
+Health IT
+Care Coordination
+EMR/EHR
+Interoperability
+Population Health Management
+Revenue Cycle Management
+Digital Health
+Artificial Intelligence
+Blockchain Tech
+Precision Medicine
+Telehealth
+Wearables
+Startups
+Value-Based Care
+Accountable Care
+Medicare Advantage
+Connect
+Subscribe to HIT Consultant Media
+Latest insightful articles delivered straight to your inbox weekly
+Copyright © 2026 ·
+Magazine Pro
+on
+Genesis Framework
+·
+WordPress
+·
+Log in

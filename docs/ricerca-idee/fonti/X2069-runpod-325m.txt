@@ -1,0 +1,129 @@
+URL: https://www.runpod.io/press/runpod-325m-arr-new-cfo
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Runpod Surpasses $325M in ARR, Appoints Brian Erickson as CFO
+Batch Inference is now generally available on Runpod Serverless
+Skip to main content
+Product
+Pods
+On-demand GPUs, deployed across 31 global regions.
+Serverless
+Run API-based AI workloads with serverless GPU endpoints.
+Clusters
+Run multi-node GPU clusters for distributed AI workloads.
+Hub
+Deploy open-source AI models and templates on Runpod.
+Hybrid Cloud
+Manage your or our compute from one unified control plane
+Use Cases
+Inference
+Serve models in real-time with low-latency GPUs.
+Agents
+Deploy AI agents that run, react, and scale instantly.
+Fine-Tuning
+Train models faster with efficient, scalable compute.
+Compute-Heavy Tasks
+Process massive workloads with zero bottlenecks.
+Resources
+Case Studies
+Loved by leaders. But don’t just take it from us.
+Articles
+In-depth perspectives, ideas, and updates from our team.
+Reports
+Data on AI compute, GPU usage, and infrastructure trends.
+Press
+Company news and media coverage.
+Blog
+Our team’s insights on building better and scaling smarter.
+Model Hub
+Find a model. Deploy it in minutes.
+Company
+About
+Redefining cloud compute with speed, scale, and innovation.
+Partner
+Bring enterprise-grade GPU infrastructure to your customers.
+Careers
+Join our mission to build the launchpad for AI apps.
+Pricing
+Enterprise
+Contact Sales
+Docs
+Sign in
+Get Started
+Questions? Call, text, or connect on WhatsApp.
+October 13, 2026
+Runpod Surpasses $325 Million in ARR, Appoints Brian Erickson as Chief Financial Officer
+AI Developer Cloud sees nearly 3x revenue growth since January as developer adoption and enterprise demand accelerate
+SAN FRANCISCO, Oct. 13, 2026 /PRNewswire/ -- Runpod, the AI Developer Cloud, today announced that Brian Erickson has joined the company as Chief Financial Officer as Runpod surpasses $325 million in annual recurring revenue (ARR), up from $120 million in January 2026. Erickson brings more than 25 years of financial and operational leadership experience, including senior roles at DigitalOcean, Amazon and Microsoft, to support Runpod's next phase of growth.
+Runpod's momentum is being driven by rapid developer adoption and growing enterprise demand for AI infrastructure. More than 1.2 million developers now build on Runpod, up from approximately 495,000 a year ago. September marked the platform's biggest month on record, with more than 95,000 new signups.
+Erickson joins Runpod from Suzy, an AI-powered consumer insights and market research platform, where he served as Chief Financial Officer. Previously, he was CFO of Transfix, a technology-enabled transportation marketplace, where he helped guide the company through a successful sale transaction. Earlier, Erickson held senior finance leadership roles at DigitalOcean, helping the cloud infrastructure provider scale profitably and navigate its initial public offering. He also held finance roles at Amazon and Microsoft, supporting the growth of their cloud computing businesses. Erickson holds a bachelor's degree in business administration from the University of Notre Dame and an MBA from the University of Washington.
+"Runpod has built something rare in cloud infrastructure: a platform that developers genuinely want to use, with enterprise adoption following naturally from that demand," Erickson said. "Having spent much of my career helping cloud and technology companies scale, I see a tremendous opportunity to build on that foundation. I'm excited to help Runpod translate its developer momentum into a durable, category-defining business."
+More than one million developers at companies of all sizes trust Runpod for AI development: major global enterprises (Sony, Toyota, Intel), premier academic institutions (Columbia University, Cornell University, UCLA), and high-growth AI companies including Deep Cogito, Rendair, and Nodalview use Runpod to build and scale AI applications. Its platform supports the full AI development lifecycle, from training and fine-tuning to inference and deployment, without requiring developers to switch infrastructure as their needs evolve.
+"We've grown nearly threefold this year because developers are building real businesses on Runpod, and those businesses are scaling fast," said Zhen Lu, CEO and Co-founder of Runpod. "That creates enormous opportunity, but also demands a different level of financial and operational discipline. Brian has helped some of the world's most successful cloud companies grow. He brings the experience to strengthen our financial and operational discipline as we scale."
+About Runpod
+Runpod is the AI Developer Cloud. Purpose-built for AI workloads, Runpod provides the infrastructure AI developers need across the full lifecycle: experiment, train, fine-tune, deploy and scale. Over 1 million developers build on Runpod. From a solo developer's first deployment to the largest AI teams running at scale, Runpod offers a fast, trusted path from AI experiment to production. Learn more at
+runpod.io
+.
+SOURCE Runpod
+Other articles
+December 1, 2026
+Runpod Hybrid Cloud Lets AI Teams Run All Their Compute from One Console
+One place to schedule, scale and access compute across on-premises hardware, colocation and reserved cloud capacity.
+All
+November 10, 2026
+Runpod for Agents Lets Developers Hand Infrastructure Work to Their Coding Agents
+One-step setup, tested skills and built-in safeguards give coding agents like Claude Code, Codex and Cursor a reliable way to provision, run and scale workloads on Runpod.
+All
+September 29, 2026
+Runpod Fall 2026 State of AI Compute Report Finds AI Developers Adapting to GPU Crunch
+Runpod workloads from over 1 million AI builders in 186 countries shows how developers are responding to rising GPU costs through quantization, hybrid model stacks and increasingly automated infrastructure.
+All
+Build what’s next.
+Build, train, and scale AI workloads on Runpod with cloud GPUs, Serverless, and Clusters.
+Get started
+Request a demo
+329 Bryant St #4D
+San Francisco, CA 94107
+Product
+Cloud GPUs
+Serverless
+POPULAR
+Clusters
+Hub
+Use Cases
+Inference
+Fine-Tuning
+Agents
+Compute-Heavy Tasks
+Resources
+Blog
+Product updates
+Press
+GPU Benchmarks
+Model Hub
+Referral Program
+Brandkit
+Articles
+Pricing
+Case Studies
+Startup Program
+Docs
+Company
+About
+Partners
+Contact
+Call +1 (888) 478-6012
+Text us
+Message or call on WhatsApp
+Careers
+Make infrastructure our job, so it doesn't have to be yours.
+Thank you! Your submission has been received!
+Oops! Something went wrong while submitting the form.
+All systems operational
+Using an AI agent? Point it to agents.runpod.io
+© 2026 Runpod Inc.
+Terms of Service
+Privacy Policy
+Cookie Policy
+Compliance

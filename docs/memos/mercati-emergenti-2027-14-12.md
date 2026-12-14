@@ -1,0 +1,94 @@
+# Prodotti da copiare nei mercati emergenti e nelle scarsità del 2027 (giro X, 14/12/2026)
+
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Metodo scelto con gstack `office-hours` (registro in `docs/ricerca-idee/istruzioni-giroX.md`, scelte "deciso da
+  Claude, da rivedere").
+- 4 ricercatori (istanze di Claude) con le regole di `istruzioni-ricercatori.md` e `istruzioni-giroX.md`. Schede:
+  `docs/ricerca-idee/temi/X1-energia-data-center.md`, `X2-gpu-materiali.md`, `X3-sicurezza-compliance-ai.md`,
+  `X4-persone-salute-finanza.md`. Pagine lette per intero, dichiarate dai ricercatori: 36 + 64 + 34 + 43 = 177; bloccate
+  15 + 7 + 6 + 10. Fonti salvate in `docs/ricerca-idee/fonti/` (ID `X1xxx`-`X4xxx`).
+- Le frasi su cui poggia il verdetto (coppia 1) le ho rilette io nelle fonti: decreto 23/10/2025, art. 1 [X4041
+  r.157-170]; controlli Emilia-Romagna 2024 [X4049 r.10-30]; 567 strutture private accreditate [X4048 r.2014];
+  Solventum HIS 1.360 M$ nel 2025 [X4056 r.367]; progetto AUSL Bologna "AI for SDO coding" [X4051 r.27-42].
+- Calcoli: `docs/ricerca-idee/calcoli/X1_calcoli.*`, `X2_calcoli.*`, `X3_calcoli.*`, `X4_codifica_sdo.*`,
+  `X0_sdo_perdita.*`, ognuno in Python e rifatto in awk, uscite uguali.
+
+**NON verificato:**
+- Quanto pagano oggi le case di cura per codificare (licenze, consulenti, persone): nessun listino trovato.
+- Se un assistente di codifica SDO è un dispositivo medico (MDR) in Italia.
+- Che l'Emilia-Romagna rappresenti l'Italia; che i ricoveri privati stiano nella stessa quota dei posti letto.
+- I ricavi dei prodotti nati nel 2023-2026 sono quasi tutti dichiarati dalle aziende o stimati (Sacra), non bilanci.
+- Nessun cliente contattato (escluso). Nessuna prova pratica.
+
+## 1. Risposta breve
+
+**Nessuna coppia passa tutti e cinque i passi ed è fattibile per un fondatore solo con budget minimo.** Il motivo è
+lo stesso in tutti i temi: dove la difesa non è codice, è uno status che costa capitale o anni (impianti, GPU,
+licenze, accreditamenti, contratti con le società elettriche o con gli editori). Dove un fondatore solo ci arriva, è
+solo codice e si copia in settimane.
+
+**La più vicina, una sola: codifica automatica dei ricoveri (modello: Solventum, AKASA) → SDO in ICD-10-IM e CIPI per
+le 567 case di cura private accreditate italiane.** È buona su tre punti e debole su due:
+
+- **Cambiamento nuovo, con data certa:** dal 1° gennaio 2027 tutte le SDO passano da ICD-9-CM a ICD-10-IM e CIPI
+  [X4041 art. 1]. CIPI esiste solo in Italia: i prodotti USA (AKASA, Arintra) non la coprono [X4038, X4057].
+- **Scarsità di persone, misurata:** ricodificare una SDO richiede 5-60 minuti negli ospedali pilota; gli uffici
+  codifiche riducono gli altri controlli per mancanza di tempo [X4044, X4052, X4053].
+- **Soldi del prodotto da copiare:** Solventum, segmento Health Information Systems, 1.360 M$ di ricavi nel 2025
+  [X4056 r.367]. Ma Solventum (ex 3M) non è nata nel 2023-2026, e AKASA non dichiara ricavi.
+- **Debole 1, la difesa:** le tabelle sono pubbliche, quindi il codice si rifà in settimane [stima]. La difesa sono i
+  dati "cartella → codici corretti" che si accumulano con ogni cliente (è quello che fa AKASA [X4057]), più le regole
+  dei controlli di ogni regione. Il primo giorno non c'è: si costruisce con i primi clienti.
+- **Debole 2, i soldi per cliente:** i soldi che una casa di cura perde davvero sono gli abbattimenti dei controlli
+  esterni: circa 21.000 € l'anno per casa di cura media, 12 M€ per tutte le 567 [calcolo `X0_sdo_perdita.out`; ipotesi
+  dichiarate sopra]. Contando anche le riqualificazioni interne si arriva a circa 67.000 € [X4_codifica_sdo.out], ma
+  quelle spostano soldi nei due sensi. A questo si aggiungono le ore di codifica (375-3.373 ore l'anno per casa di
+  cura). Il prezzo che pagano oggi non l'ho trovato.
+- **Cosa la chiude:** il fornitore del gestionale ospedaliero lo dà incluso; AUSL Bologna con Engineering ha già un
+  progetto di AI per la codifica SDO [X4051]; la Regione Emilia-Romagna dà CodeFinder di Solventum a tutti [X4043].
+
+Quindi è un risultato vicino, non un fallimento: c'è un cambiamento con data, una scarsità di persone misurata, un
+prodotto da copiare con ricavi grandi e un angolo che i prodotti USA non coprono. Mancano due cose per farla passare
+pulita: (a) il prezzo pagato oggi dalle case di cura per la codifica; (b) una difesa che esista prima dei dati, per
+esempio un accordo con chi vende il gestionale alle case di cura. Tutte e due si cercano con fonti pubbliche (gare,
+listini, elenchi dei fornitori dei gestionali); è lavoro nuovo, quindi serve il sì di Mirco.
+
+**Attenzione:** è fuori dall'idea attiva (agenti, `fenvixd`). Cambiare idea è una decisione di Mirko.
+
+## 2. Le altre coppie che passano il filtro 1 (non fattibili per noi)
+
+| Tema | Prodotto e angolo | Difesa non-codice (fonte) | Ricavi | Perché non per noi |
+|---|---|---|---|---|
+| X1 | Nira Energy: studi di connessione che rifanno quelli degli operatori di rete | modelli della rete protetti (CEII), dati solo a chi chiede la connessione [X1009 r.234, X1014 r.342] | "profitable", nessun numero [X1011 r.467] | in Italia il portale di Terna oggi non è aperto ai richiedenti; lo sarà "secondo le modalità stabilite da ARERA", senza data [X1040 r.3454-3457] |
+| X1 | UIG (microreti per data center, comprata da Vertiv per 1,45 mld $) | impianti e ingegneria [X1058] | indiretti (circa 111,5 M$ di EBITDA 2027 atteso) | hardware |
+| X2 | Scimplify: materiali chimici da fonti non cinesi | oltre 500 fabbriche partner, laboratori [X2061] | circa 200 M$ di run rate, dichiarato [X2061 r.89] | fabbriche e capitale |
+| X2 | Runpod: GPU in cloud senza data center propri | capacità a contratto, 1,2 M di sviluppatori [X2069] | 325 M$ di ARR, dichiarato [X2069, X2070]; nata a fine 2021 | servono GPU e anticipi fino al 100% [X2050] |
+| X3 | Knox Systems: autorizzazione FedRAMP condivisa per software AI | 18 autorizzazioni federali; farlo da soli costa 2-5 M$ [X3005, X3006, X3023] | non dichiarati (calcolo 10-19 M$, deduzione) | in Italia la qualificazione ACN è comune: 596 servizi già nel 2020 [X3029] |
+| X3 | Componenti contro i deepfake per chi identifica a distanza (eIDAS) | test di laboratori accreditati [X3030] | iProov 28,3 M£ nel 2024 [X3033]; nata nel 2011 | biometria e laboratorio |
+| X4 | OpenEvidence: medici italiani dopo l'uscita dall'UE (aprile 2026) | licenze degli editori; in UE MDR e AI Act [X4036, X4058, X4060] | circa 300 M$, stima Sacra [X4036] | senza certificazione è codice; con certificazione fuori budget |
+| X4 | Reserv: sinistri assicurativi | periti abilitati, contratti con circa 200 assicuratori [X4019] | 100 M$ di ARR [X4019] | persone abilitate e capitale |
+
+**Scartati al filtro 1 (solo codice o dati pubblici):** Paces, Grid Status, Interconnection.fyi (X1); software per
+l'origine dei magneti, Zenode, Amplio, indice europeo dei prezzi GPU (X2); Vanta, Drata, Delve, Credo AI, Holistic AI,
+Saidot, Zenity, Lakera, Keycard, Astrix, Reality Defender, GetReal (X3); Basis, Rillet, AI per doganalisti, Augment,
+Freight Hero, accreditamento al FSE 2.0 come difesa (X4). Delve, nata nel 2023, ha copiato Vanta e superato 500 clienti
+in due anni [X3004]: è la prova che in questi mercati il codice da solo non difende.
+
+## 3. Cosa insegna questo giro
+
+Con il filtro 1 applicato prima di tutto, i prodotti nati nel 2023-2026 che fanno milioni si dividono in due: quelli
+con una difesa fisica, finanziaria o regolatoria (fuori dalla portata di un fondatore solo) e quelli fatti di codice
+(copiabili). L'unico spazio trovato tra i due è dove una regola nuova crea lavoro per persone scarse **e** la difesa
+sono i dati che si raccolgono servendo i clienti: oggi, nei temi guardati, è solo la codifica SDO italiana.
+
+## 4. KILL/CONTINUE (proposta, da decidere con Mirko)
+
+Per la coppia SDO: si continua se entro il 31/1/2027 si trovano con fonti pubbliche (a) un prezzo pagato oggi dalle
+case di cura per la codifica o i controlli (gare, listini, contratti di consulenza) di almeno 10.000 € l'anno per
+struttura, e (b) almeno un canale verso le case di cura che non sia il fornitore del gestionale. Altrimenti si ferma.
+
+## Revisione
+
+(compilata dopo i giri di gstack `plan-ceo-review` e del revisore esterno)

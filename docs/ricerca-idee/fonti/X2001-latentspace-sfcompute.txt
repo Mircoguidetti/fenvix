@@ -1,0 +1,479 @@
+URL: https://latent.space/wiki/sf-compute-0739be6d/
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+SF Compute — Latent Space
+Skip to content
+The AI Engineer publication
+Search
+⌘ K
+Appearance
+Light
+Dark
+System
+Subscribe
+Welcome back
+⌄
+Signed in with Google
+Email & account
+My shortlist
+Membership & billing
+View paid plans
+Sign out
+Menu
+Articles
+AI News
+Podcasts
+YouTube
+Archive
+Wiki
+Best of AI
+About
+Community
+About
+·
+Community
+·
+YouTube
+Overview
+All entries
+Topics
+People
+Organizations
+Writeups
+Connections
+Browse · Organizations
+Overview
+All entries
+Topics
+People
+Organizations
+Writeups
+Connections
+Organization · Latent Space wiki
+SF Compute
+A GPU infrastructure company that operates clusters and lets customers resell reserved capacity, developed from an audio AI lab's need to sublease its own compute.
+As of 2026-09-17
+8 sources
+On this page
+Overview
+From Junelark to a compute market
+Reservations, resale and physical operation
+Product changes in 2026
+Givemeanode and programmable capacity
+Resale outcomes and dedicated B300 agreements
+At a glance
+Timeline
+Financing
+From the archive
+Sources
+On this page
+Overview
+From Junelark to a compute market
+Reservations, resale and physical operation
+Product changes in 2026
+Givemeanode and programmable capacity
+Resale outcomes and dedicated B300 agreements
+At a glance
+Timeline
+Financing
+From the archive
+Sources
+SF Compute
+, also called San Francisco Compute Company, operates GPU clusters and lets customers resell unused reserved capacity. Its model combines long-term compute commitments with a market for shorter windows: customers can sell anything from a single hour to the remainder of a reservation. On September 10, 2026, the company announced
+$245 million in compute agreements
+with an unnamed AI company across two dedicated NVIDIA Blackwell B300 clusters, with capacity scheduled to come online through Q4 2026 and into 2027.
+[2]
+[6]
+The resale model grew out of an earlier AI lab's difficulty obtaining short-term GPU access. In its September 2026 announcement, SF Compute identified that predecessor as
+Junelark
+, a small lab working out of a Victorian in San Francisco.
+[6]
+From Junelark to a compute market
+In an
+April 2025 interview
+, CEO Evan Conrad recalled that the company initially intended to train music and general audio models. The team wanted about a month of access to a large GPU cluster, but providers required contracts lasting a year or longer. Rather than raise a large initial round to cover training, it took a year-long commitment, intending to use one month and lease out the other eleven.
+[1]
+That decision made selling compute an immediate survival requirement. Conrad said the company owed approximately $500,000 every 30 days and had approximately $500,000 in the bank; failing to sell out the cluster could bankrupt it. After spending its first year selling capacity, the team began arranging bespoke brokerage deals, combining customers who wanted shorter periods into a vendor's longer contract and typically operating the cluster as bare metal. The resulting book of buyers and sellers became the foundation of SF Compute's market.
+[1]
+PYMNTS reported on July 16, 2024
+, relaying Bloomberg, that Evan Conrad and Alex Gajewski co-founded San Francisco Compute Co. and that it had raised
+$12 million
+, led by Alt Capital, to build a computing-power trading platform. Doubling staff to 30 was a reported plan.
+Data Center Dynamics reported on December 2, 2025
+that the company had secured
+$40 million in Series A equity financing
+to expand its AI compute marketplace.
+[4]
+[5]
+Reservations, resale and physical operation
+By April 2025, Conrad described a market with bids, asks and a matching engine. Long-term buyers could sell capacity back, supplying shorter bursts to other users. He said customers could obtain thousands of H100s for an hour—a stated purchasing capability, rather than a fleet count. He cited Standard Intelligence, Phind and Schmidt Futures grantees as customers, and emphasized researchers who could afford a large burst of compute but could not sustain a long-term commitment.
+[1]
+The market's short reservations allowed customers to construct their own purchasing policy. In Conrad's explanation, a customer could repeatedly reserve the next hour while setting a maximum price: purchases continued at market prices until that ceiling was exceeded. This exposed customers to changing prices and the possibility that a subsequent hour would not be purchased. As unused compute approached its delivery time, sellers could lower their asking prices because expired compute time could no longer be sold.
+[1]
+SF Compute also operated the clusters behind the transactions. Conrad described LINPACK burn-in, performance tests approximating real workloads, passive checks during customer workloads and active checks during idle periods. Problematic hardware could be taken offline. In almost all cases, the company had BMC access for remote machine control; a UEFI-layer mechanism downloaded and booted customer images, allowing the team to standardize cluster software and automate testing. Automated refunds were only partly implemented in April 2025, and failures that checks missed could still require manual handling.
+[1]
+Conrad explicitly called SF Compute an
+online spot market
+, not a derivatives market, in April 2025. He described an eventual goal of producing an index price that could support a cash-settled future, allowing data centers to hedge compute prices. That was a proposed extension of the business.
+[1]
+At the time of the interview, Conrad identified Eric Park, a Voltage Park cofounder, as CTO. He credited design firm Airfoil, John Pham and COO Ethan Anderson, who had a RISD design background, for the company's visual design. Conrad said the restrained presentation was intended to set expectations around useful short-term compute and pricing rather than an exaggerated product experience.
+[1]
+Product changes in 2026
+SF Compute's
+changelog
+records the Large Scale Inference (LSI) batch-inference dashboard becoming generally available on January 1, 2026, followed by B200 and B300 fleet availability on January 12. On March 2, the company sunsetted LSI batch inference, stating that it wanted to better support inference providers running on SFC. It also removed the legacy
+sf buy
+,
+sf sell
+and
+sf extend
+commands in CLI v0.30.0.
+[8]
+On April 7, 2026, SF Compute introduced a rewritten API and Rust CLI in preview, with a model that separated compute allocation from running machines and added resale support.
+Deployments
+maintained a target number of running nodes;
+procurements
+bought and sold automatically within price bounds. The v2 API and CLI remained in public preview on May 12, when the company clarified its terminology: a node was a physical machine purchased by an order, while an instance was a VM used for workloads. June 9 migration tooling converted legacy v1 nodes to v2 instances without interrupting running VMs.
+[8]
+Givemeanode and programmable capacity
+A
+September 9, 2026 technical post
+described
+givemeanode
+, SF Compute's autoresearch product, as a market maker on SFC. Its capacity manager, called the treasury, bought wholesale GPU time for customer work, extended occupied capacity, sold spare windows and bid for future delivery. Capacity planning accounted for active and queued work, buffers, external supply and placement constraints. Low GPU utilization alone did not justify resale: disks and queued work could still require a node.
+[7]
+The treasury coordinated trading with scheduling. It blocked new work before offering spare time, saved order intent before submission and reused stable idempotency keys when retrying requests. An open bid provided no capacity until it filled, and a resale listing earned nothing until it filled. Because cancellation could race with a fill, the treasury reconciled final sold intervals before reusing capacity or replacing an order. The post's prices and budgets were illustrative examples.
+[7]
+Resale outcomes and dedicated B300 agreements
+On September 9, 2026, Conrad reported that on-platform customers received an average
+25% realized discount through resale
+: a customer buying $100,000 of compute recovered $25,000 on average by selling unused capacity. This was a company-reported recovery of spending, rather than a reduction in posted GPU prices; the post did not specify the measurement period, sample size or weighting.
+[7]
+The next day's
+announcement by Evan Conrad and Eric Park
+described two 36-month agreements worth $122.5 million each, totaling $245 million across two dedicated B300 clusters. The announced figure was contract value, with deployment extending into 2027. Customers could resell unused reservations; the announcement also described prospective bidding for future capacity using limit orders specifying quantity, delivery time and maximum price.
+[6]
+Timeline
+2026-01-12
+release
+Adds B200 and B300 fleet availability
+B200 and B300 fleet availability
+[8]
+Financing
+$40 million Series A equity financing
+Data Center Dynamics reported on December 2, 2025 that the company had secured $40 million in Series A equity financing to expand its AI compute marketplace.
+[5]
+From the Latent Space archive
+Original posts and separately reviewed explanations.
+Conversation
+SF Compute: Commoditizing Compute to solve the GPU Bubble forever
+Grounded writeup
+SF Compute: Making GPU Time Tradable
+Sources
+Accessed
+2026-09-18
+.
+1
+SF Compute: Commoditizing Compute to solve the GPU Bubble forever
+2
+SF Compute
+3
+About San Francisco Compute
+4
+San Francisco Compute Co. to Build Computing Power Trading Platform
+5
+SF Compute raises $40m for AI compute marketplace offering
+6
+San Francisco Compute sells $245M worth of compute
+7
+The average customer now saves 25% with SFC
+8
+Changelog
+AI-generated. Awaiting human review.
+At a glance
+organization
+San Francisco Compute Company
+[2]
+[6]
+founder
+Evan Conrad and Alex Gajewski
+[4]
+project
+givemeanode autoresearch product
+[7]
+In Latent Space
+1 original post · 1 writeups
+SF Compute: Commoditizing Compute to solve the GPU Bubble forever
+SF Compute: Making GPU Time Tradable
+8 sources ↓
+By and for AI engineers. Original analysis, the podcast and the daily AI News briefing.
+Subscribe
+Explore
+Articles
+AI News
+Podcasts
+YouTube
+The archive
+The wiki
+Best of AI
+Community
+Community AI news
+The Latent Space community
+AI Engineer conferences
+Subscribe to the newsletter
+Become a paid member
+About us
+Sponsorship inquiries
+Listen & follow
+Apple Podcasts
+Spotify
+YouTube
+X / Twitter
+RSS feeds
+Podcast RSS
+© 2026 Latent Space
+Meet us at
+Status
+Privacy
+Terms
+×
+Join Latent Space.
+Google sign-in…
+or subscribe by email
+Email address
+Choose your newsletters
+Newsletters
+Select all
+Latent Space
+2–3 times a week
+AI engineering insights and conversations.
+AI for Science
+2–3 times a month
+How AI is changing scientific discovery.
+AINews
+Every weekday
+The day’s essential AI news.
+Browse samples
+Latent Space
+AI engineering insights and conversations.
+Greg Brockman
+OpenAI
+Thariq Shihipar
+Anthropic
+Marc Andreessen
+a16z
+×
+From the conversation
+OpenAI’s road to AGI
+A conversation with Greg Brockman about OpenAI’s path to AGI, alongside our analysis of GPT-5, Codex, and the shift to agentic coding.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Claude Code’s next era
+Thariq Shihipar on Claude Code’s next era: prompts, harnesses, plugins, and agents—and what it takes to keep pace with the frontier.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Why this time is different
+Marc Andreessen on the future of the browser, Pi and OpenClaw, and why this wave of AI feels different.
+Read the story ↗
+Watch episode ↗
+AI for Science
+How AI is changing scientific discovery.
+Mark Zuckerberg & Priscilla Chan
+Biohub · CZI
+Anima Anandkumar
+Caltech
+John Platt
+Google
+×
+From the conversation
+Can AI help cure all disease?
+Priscilla Chan and Mark Zuckerberg on Biohub’s plans for frontier AI and virtual biology, and the ambition to cure or prevent disease.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Foundation models for physics
+Anima Anandkumar on modeling the physical world, from weather to fusion reactors, and why physics needs more than language models.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+The AI scientist
+John Platt on automating science, tackling climate change, and how the next generation can contribute in the age of AI.
+Read the story ↗
+Watch episode ↗
+AINews
+The day’s essential AI news.
+Read sample ↗
+MCP Apps
+Read sample ↗
+AI Combinator
+Read sample ↗
+Kimi K2.5
+×
+From the briefing
+Apps arrive inside Claude
+Anthropic brings interactive apps into Claude with an open MCP standard for richer AI interfaces.
+Read the issue ↗
+×
+From the briefing
+Sam Altman’s AI Combinator
+What Sam Altman’s town hall reveals about building startups in the age of AI.
+Read the issue ↗
+×
+From the briefing
+Kimi K2.5 raises the open-model bar
+Moonshot’s multimodal model brings competitive coding, native image and video understanding, and parallel agents.
+Read the issue ↗
+Verification unavailable.
+Try again
+Subscribe free
+Free. Change your preferences or unsubscribe any time.
+Explore Latent Space Pro
+→
+Full weekday AINews by email. Support our work.
+Choose your newsletters
+Newsletters
+Select all
+Latent Space
+2–3 times a week
+AI engineering insights and conversations.
+AI for Science
+2–3 times a month
+How AI is changing scientific discovery.
+AINews
+Every weekday
+The day’s essential AI news.
+Browse samples
+Latent Space
+AI engineering insights and conversations.
+Greg Brockman
+OpenAI
+Thariq Shihipar
+Anthropic
+Marc Andreessen
+a16z
+×
+From the conversation
+OpenAI’s road to AGI
+A conversation with Greg Brockman about OpenAI’s path to AGI, alongside our analysis of GPT-5, Codex, and the shift to agentic coding.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Claude Code’s next era
+Thariq Shihipar on Claude Code’s next era: prompts, harnesses, plugins, and agents—and what it takes to keep pace with the frontier.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Why this time is different
+Marc Andreessen on the future of the browser, Pi and OpenClaw, and why this wave of AI feels different.
+Read the story ↗
+Watch episode ↗
+AI for Science
+How AI is changing scientific discovery.
+Mark Zuckerberg & Priscilla Chan
+Biohub · CZI
+Anima Anandkumar
+Caltech
+John Platt
+Google
+×
+From the conversation
+Can AI help cure all disease?
+Priscilla Chan and Mark Zuckerberg on Biohub’s plans for frontier AI and virtual biology, and the ambition to cure or prevent disease.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Foundation models for physics
+Anima Anandkumar on modeling the physical world, from weather to fusion reactors, and why physics needs more than language models.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+The AI scientist
+John Platt on automating science, tackling climate change, and how the next generation can contribute in the age of AI.
+Read the story ↗
+Watch episode ↗
+AINews
+The day’s essential AI news.
+Read sample ↗
+MCP Apps
+Read sample ↗
+AI Combinator
+Read sample ↗
+Kimi K2.5
+×
+From the briefing
+Apps arrive inside Claude
+Anthropic brings interactive apps into Claude with an open MCP standard for richer AI interfaces.
+Read the issue ↗
+×
+From the briefing
+Sam Altman’s AI Combinator
+What Sam Altman’s town hall reveals about building startups in the age of AI.
+Read the issue ↗
+×
+From the briefing
+Kimi K2.5 raises the open-model bar
+Moonshot’s multimodal model brings competitive coding, native image and video understanding, and parallel agents.
+Read the issue ↗
+Uncheck all to create an account without newsletter emails.
+Finish
+Email preferences
+Subscribe to the newsletter
+Sign out
+Sign in to manage preferences
+Use a different email
+Help us reach your inbox.
+We recently moved email providers. Look for Latent Space in your inbox, Spam or Promotions. If we're in Spam, mark the message as “Not spam,” then move it to your inbox. This helps future emails reach you.
+Keep exploring
+Discover technical newsletters we recommend, then explore Latent Space membership. Both are optional.
+Discover newsletters
+View paid plans
+Continue reading
+Your newsletter choice is optional.
+How we use your account data
+.
+The AI Engineer publication
+Conversations that move AI forward.
+Meet the people building it. Then go deeper.
+Get the newsletters ↓
+Mark Zuckerberg
+Meta
+Satya Nadella
+Microsoft
+Cat Wu
+Anthropic
+Boris Cherny
+Anthropic
+Diogo Almeida
+TypeSafe
+Jeff Dean
+Google
+George Hotz
+tiny corp
+Noam Brown
+OpenAI
+Katelyn Lesse
+Anthropic
+Dylan Patel
+SemiAnalysis
+Greg Brockman
+OpenAI
+Thariq Shihipar
+Anthropic
+Marc Andreessen
+a16z
+Explore
+↗
+Guests and affiliations at the time of recording.
+←
+→

@@ -1,0 +1,189 @@
+URL: https://www.amcompute.com/solutions/valuations
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+GPU Valuations for Funds and Lenders | American Compute
+Solutions
+Appraisals and Tech DD
+Residual insurance
+Backup operator
+Compute default protection
+Deal flow
+Managed GPUs
+Standard insurance
+Get GPU financing
+A-
+Rated capacity
+Read the announcement
+→
+Customers
+Resources
+GPU Resale Index
+Neocloud Directory
+Structures Deck
+Residual Value Report
+Neolab Directory
+Loan Default Playbook
+Blog
+Rack Report
+GPU Resale Index
+Read the latest issue
+→
+Our firm
+Contact us
+GPU Valuations
+What the collateral is worth each month or quarter, for fund marks, loan-to-value tests and borrowing bases.
+Contact us
+See values by GPU
+Book value drifts away from resale value.
+Lessors carry GPUs at cost less straight-line depreciation, and lenders often carry the collateral at its value at closing. Resale prices follow neither. In 2025, H100 rental rates fell while H100 resale prices rose, in part because many data centers could not yet host Blackwell.
+We mark GPU collateral from completed resale transactions, the data behind the Rack Report, so loan-to-value tests, borrowing bases and fund marks rest on what the equipment would sell for now.
+Mark the collateral as often as you test it.
+A third-party valuation from the same sale data as our appraisals.
+Fund marks
+:
+the value of the GPU equipment behind each loan or lease, each quarter, with the sale evidence behind each mark for your valuation committee and auditors.
+Collateral marks during the loan
+:
+monthly or quarterly values for loan-to-value covenants and borrowing bases.
+Residual updates
+:
+the residual curve re-run at each mark, for lessors and residual value insurance.
+Appraisal vs valuation
+·
+Values by GPU
+·
+Residual values by year
+·
+GPU Resale Index
+·
+Appraisals at origination
+Realized resale value index ·
+December 2026
+H1 2025 = 100
+100
+640
+90
+48
+Memory
++180.7% YoY
+Enterprise SSD
+Full report
+GPU
++4.4% YoY
+Server CPU
+-33.6% YoY
+Network Cards / DPU
+Full report
+Rack Report
+December 2026
+· Datacenter hardware secondary market
++
+2.7
+%
++
+8.4
+%
+-8.8
+%
+American Compute · amcompute.com/rack-report
+December 2026
+issue
+Published monthly.
+Read the latest issue
+Where GPU Deals Break
+The 52-slide deck: where GPU loans and leases break, from the order to the site to the lease, one diagram per risk.
+Email me the deck
+Contact us
+Tell us about the book or the fleet, and how often you need it marked.
+Company website
+Name
+Business Email
+Business Name
+Company type
+Select one
+Equipment finance
+Private credit
+Equity investor
+Neocloud / GPU operator
+Compute buyer (AI lab or enterprise)
+Colocation
+Equipment vendor
+Consultant & advisory
+Student
+Media
+Other
+Do you have a specific transaction in mind?
+Select one
+Yes, I have an active transaction
+Not yet, but exploring one
+No, just researching
+Request
+Submit
+Prefer email?
+hello@amcompute.com
+Valuation questions
+How is a valuation different from an appraisal?
+An appraisal sets values at origination: fair market, orderly and forced liquidation values at the dates the deal cares about. A valuation marks the same equipment again during the loan or the hold, from the latest sale data.
+How often do you mark?
+Monthly or quarterly, to match your covenant tests or your fund’s reporting. Our resale data updates monthly.
+What goes into a mark?
+Completed resale transactions for every component in the rack, not dealer asking prices or rental rates. Asks for used GPUs routinely run above what they sell for.
+Who uses it?
+Private credit funds and lenders with GPU loans on their books, and lessors and equity investors who own GPU fleets.
+Rack Report
+Monthly GPU resale prices by email.
+Work email
+Agree to emails. Unsubscribe anytime.
+Raising financing?
+Get seen by 50+ lenders
+Want your own GPUs?
+We’ll deploy and run them
+San Francisco
+1160 Battery Street East
+Suite 100
+San Francisco, CA 94111
+New York
+430 Park Avenue
+New York, NY 10022
+Proud to be
+Solutions
+Appraisals and Tech DD
+Residual insurance
+Backup operator
+Compute default protection
+Deal flow
+Managed GPUs
+Standard insurance
+Operators
+Get GPU financing
+GPU loans
+GPU loan calculator
+GPU lenders directory
+GPU financing rates
+GPU Financing 101
+Resources
+GPU Resale Index (Rack Report)
+Neocloud Directory
+How GPU Financing Is Structured (Deck)
+2026 GPU Residual Value Report
+Neolab Directory
+GPU Loan Default Playbook
+GPU Residual Insurance Primer
+Residual value protection compared
+Blog
+All research
+Company
+Customers
+Our firm
+Contact us
+LinkedIn
+Twitter
+Privacy
+Terms
+© 2026 American Compute, Inc.
+Insurance solutions are placed by Matcha Specialty Insurance Services (Matcha Specialty LLC), a licensed surplus lines broker, CA License No. 6018236, which operates the American Compute program. Matcha Specialty LLC is an Accelerant Member and accesses insurance capacity through the Accelerant Risk Exchange, including capacity from Incline P&C Group, which does not write every policy placed under the program. American Compute, Inc. is not an insurer, a licensed insurance producer, or a lender. Coverage is bound only when confirmed in writing, may be placed with nonadmitted insurers, and is subject to the policy's terms, limits, and exclusions.
+Licensing and disclosures
+Modified NVIDIA SimReady DSX (
+CC BY 4.0
+).

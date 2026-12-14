@@ -1,0 +1,385 @@
+URL: https://www.utilitydive.com/news/gridcare-portland-general-pge-data-centers/803097/
+Scaricata: 2026-12-14 13:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Portland General Electric invests in AI-powered flexibility to speed data center connection | Utility Dive
+Skip to main content
+Don't miss tomorrow's electric utility industry news
+Let Utility Dive's free newsletter keep you informed, straight from your inbox.
+Daily Dive
+M-F
+Storage Weekly
+Every Tuesday
+Load Management Weekly
+Every Wednesday
+In partnership with
+Renewable Energy Weekly
+Every Thursday
+In partnership with
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Informa TechTarget
+|
+Smart Cities Dive
+Waste Dive
+Explore our brands
+An Informa TechTarget Publication
+Deep Dive
+Opinion
+Library
+Events
+Press Releases
+Topics
+Sign up
+Search
+Sign up
+Search
+Searching our publications…
+People also ask
+Loading questions...
+Generation
+T&D
+Grid Reliability
+Electrification
+Load Management
+Renewables
+Storage
+DER
+Regs
+Corp News
+An article from
+Dive Brief
+Portland General Electric invests in AI-powered flexibility to speed data center connection
+The utility is working with startup GridCARE to help data centers plug into transmission-constrained grids without waiting for new infrastructure, executives said.
+Published Oct. 20, 2025
+By
+Brian Martucci
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Add us on Google
+A Google data center at The Dalles, Oregon. Portland General Electric worked with GridCARE to free up more than 80 MW for data center interconnections next year, the companies said Oct. 8, 2025.
+Courtesy of Google
+Listen to the article
+5 min
+This audio is auto-generated. Please let us know if you have
+feedback
+.
+Dive Brief:
+Portland General Electric has freed up more than 80 MW for data center interconnections next year using a new, artificial intelligence-enabled flexibility tool, the utility
+said Oct. 8
+.
+PGE partnered with the California-based startup GridCARE, which uses AI, detailed hourly demand modeling and optimized flexible resources like batteries and onsite generators to find spare capacity. The added flexibility allows PGE “to interconnect multiple data center customers years earlier than initially expected,” the companies said.
+“We are taking tools that have been in use for many years, that are well understood and well utilized … and moving them into the [grid] planning space,” GridCARE CEO Amit Narayan said in an interview. “In doing that, we realized we could open up quite a bit of capacity.”
+Dive Insight:
+PGE’s territory includes the Portland suburb of Hillsboro, long a global hub for chipmaker Intel. More recently, Hillsboro developed into a major data center hub thanks to its position at the mouth of an undersea fiber highway connecting North America and Asia, said Larry Bekkedahl, PGE’s senior vice president of strategy and advanced energy delivery.
+Bekkedahl said Hillsboro alone has 800 MW of data center capacity operating today on a grid with a total system load of about 4.5 GW. PGE has around 3 GW of active data center load requests, more than 400 MW of which could energize by 2029, he added.
+Bekkedahl said data centers eager to hook up to the transmission-constrained Pacific Northwest grid are coming to the realization that more onsite or nodal flexibility can speed up the process. That’s a big change from just a few years ago, when data centers presented as flat, round-the-clock loads that could push the system to its limits during the five or 10 days each year when demand peaks.
+“We’d say to them, if that’s what you need, you’re going to have to wait until the transmission’s built… and so they realize they can flex themselves in our queue to get hooked up sooner,” he said.
+The steady deployment of batteries, onsite generation and microgrids over the past decade has “created an opportunity that was not available to planners previously,” said Narayan, who founded and led virtual power plant platform AutoGrid before Uplight acquired it in 2023. Customers tend to use those resources for reliability and price hedging rather than mitigating strain on the grid, he said.
+With
+electricity demand rising
+and
+speed to power
+top of mind for data center developers and tenants, Narayan said the moment for solutions like GridCARE’s has arrived. Every megawatt of additional capacity adds $30 million to $40 million in value for large data centers, he said.
+And because the U.S. takes longer to build energy infrastructure than its principal geopolitical competitor, there’s a national security dimension to getting more out of the existing grid as well, he said.
+“The U.S. is ahead in chips and algorithms, but the speed at which things are getting built in China and other places puts us at risk,” Narayan said.
+Bekkedahl cautioned that grid flexibility can’t on its own address the challenges posed by headline-grabbing hyperscale AI data center proposals, which envision gigawatts of concentrated computing capacity. Former Energy Secretary Rick Perry’s Fermi America project, for example, has said
+it will deploy 11 GW
+of AI compute and energy infrastructure to support it in northwest Texas. Meta has more advanced plans for a data center in Louisiana that Entergy has said
+may require up to 2.2 GW of power
+.
+“We do not solve the 2-GW data center problem,” he said.
+But Bekkedahl said GridCARE’s tools gave PGE confidence to bring on data center loads ranging from 50 MW to 500 MW. It helped the utility and data centers work together to ramp up load and service in parallel and develop operational parameters for service agreements as new computing capacity came online, he said.
+Narayan said it meant a lot that PGE took a chance on GridCARE. Famously risk-averse utilities like to see proof of concept before investing in non-wires alternatives, so this first real-world project is a big boost, he said. The grid tech company was developed out of the Stanford Sustainability Accelerator program.
+“Once we show this can be done, it opens up a lot of opportunities in other places,” he said. “If we can get more from our existing infrastructure, that is helpful to all consumers using that infrastructure.”
+Recommended Reading
+EPRI launches data center flexibility initiative with utilities, Google, Meta, NVIDIA
+By
+Robert Walton
+•
+Oct. 30, 2024
+Data center demand drives 33% jump in VPP deployments: Wood Mackenzie
+By Brian Martucci •
+Sept. 22, 2025
+Multidirectional flows of power and information are the grid’s future
+By
+Herman K. Trabish
+•
+Aug. 12, 2025
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Filed Under:
+Load Management, Efficiency & Demand Response
+,
+Energy Storage
+,
+Distributed Energy
+Utility Dive news delivered to your inbox
+Get the free daily newsletter read by industry experts
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Storage Weekly
+Every Tuesday
+Select Newsletter:
+Load Management Weekly
+Every Wednesday
+Select Newsletter:
+Renewable Energy Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Editors' picks
+Jon Cherry via Getty Images
+Grid operators file closely watched large load interconnection reforms at FERC
+The PJM Interconnection proposed revamping its interconnection process by studying large load and generation interconnection requests in a single, one-year review. Others focused on load flexibility, bring-your-own-capacity rules and cost transparency.
+By Ethan Howland •
+Nov. 17, 2026
+Andrew Harnik via Getty Images
+What the permitting reform bill could do for renewable energy
+The bill speeds construction and shields existing permits, but groups like the Natural Resources Defense Council said they expect the Trump administration to find other ways to limit clean energy development.
+By Diana DiGangi •
+Dec. 3, 2026
+Get the free newsletter
+Subscribe to Utility Dive for top news, trends & analysis
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Storage Weekly
+Every Tuesday
+Select Newsletter:
+Load Management Weekly
+Every Wednesday
+Select Newsletter:
+Renewable Energy Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Take your
+knowledge further with
+Sign up for the free
+newsletter.
+Interested? Explore more of what
+has to offer.
+One-click newsletter signup
+You're all set
+Thanks for signing up!
+Please keep an eye out for a confirmation email from
+[email protected]
+To ensure we make it into your inbox regularly,
+add us to your allow list, mark us as a safe sender, or add us to your address book.
+Check out more from
+Most Popular
+Most data centers planned in Texas ‘have no end-use customer under contract’
+NextEra, Dominion reach agreement with South Carolina stakeholders on $66.8B merger
+‘The most detailed utility data ever made public’ could level playing field, experts say
+Deep Dive
+FERC to flex new transmission powers, but staffing could pose challenge
+Library resources
+Webinar - on demand
+Tackling Affordability:  Strategies for Better Customer Engagement
+Custom content for
+Kraken Technologies Ltd
+Playbook
+How Utilities Can Boost Engagement and Address Affordability
+Custom content for
+Kraken Technologies
+Webinar - on demand
+Why Better Customer Communication Matters More Than Ever
+Custom content for
+Convey
+View all
+Company Announcements
+View all
+|
+Post a press release
+What We're Reading
+Reuters
+Orsted’s Sunrise Wind project off US Northeast coast generates first electricity
+The New York Times
+Top Executive of Utility Linked to the Eaton Fire Will Retire
+Wall Street Journal
+Here’s One Place Where Data Centers Are Lowering Residents’ Electric Bills
+View all
+Events
+View all
+|
+Promote an event
+Industry Intel
+Integrating Geospatial Data and Analytics Into Your Cloud Strategy: A Game Changer For Utilities
+Webinar - on demand
+•
+Provided by Korem
+The New Rate Case for Gas AMI
+Webinar - on demand
+•
+Provided by Sensus
+Reducing Grid Strain With Automated Energy Management for EV Charging
+Webinar - on demand
+•
+Provided by Amply
+Utility Dive news delivered to your inbox
+Get the free daily newsletter read by industry experts
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Storage Weekly
+Every Tuesday
+Select Newsletter:
+Load Management Weekly
+Every Wednesday
+Select Newsletter:
+Renewable Energy Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Company Announcements
+View all
+|
+Post a press release
+Nodiac and Syrcuit Partner to Build Colorado and the Mountain West into Nodiac’s Next Regional…
+From Nodiac
+December 14, 2026
+Students Are Turning Back to Teachers for Trusted Energy Information. Utilities Should Pay Att…
+From National Energy Foundation
+December 09, 2026
+Survey: Half of Americans Cannot Identify Their Electricity Rate Plan
+From Smart Energy Consumer Collaborative (SECC)
+December 09, 2026
+LineVision and Idaho Power Bring Dynamic Line Ratings to Critical Circuits
+From LineVision, Inc.
+December 01, 2026
+Editors' picks
+Jon Cherry via Getty Images
+Grid operators file closely watched large load interconnection reforms at FERC
+The PJM Interconnection proposed revamping its interconnection process by studying large load and generation interconnection requests in a single, one-year review. Others focused on load flexibility, bring-your-own-capacity rules and cost transparency.
+By Ethan Howland •
+Nov. 17, 2026
+Andrew Harnik via Getty Images
+What the permitting reform bill could do for renewable energy
+The bill speeds construction and shields existing permits, but groups like the Natural Resources Defense Council said they expect the Trump administration to find other ways to limit clean energy development.
+By Diana DiGangi •
+Dec. 3, 2026
+Latest in Load Management, Efficiency & Demand Response
+‘The most detailed utility data ever made public’ could level playing field, experts say
+By Herman K. Trabish
+Massachusetts municipal VPP adds another battery option
+By Brian Martucci
+TXU Energy taps Enphase for battery-based retail choice plan
+By Brian Martucci
+Ontario to stand up Canada’s ‘first multi-utility flexibility market’
+By Brian Martucci
+Explore
+About
+Editorial Team
+Contact Us
+Newsletter
+Purchase Licensing Rights
+Press Releases
+What We're Reading
+Reach our audience
+Advertising
+Post a press release
+Submit an opinion piece
+Promote an event
+Related Publications
+Smart Cities Dive
+Waste Dive
+This website is owned and operated by
+Informa TechTarget
+,
+a global network that informs, influences and connects the world's technology buyers and sellers.
+© 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+Privacy policy
+|
+Terms of use
+|
+Take down policy
+|
+Cookie Preferences / Do Not Sell
+Search
+Searching our publications…
+Home
+Topics
+Generation
+T&D
+Grid Reliability
+Electrification
+Load Management
+Renewables
+Storage
+DER
+Regs
+Corp News
+Deep Dive
+Opinion
+Library
+Events
+Press Releases
+Get Utility Dive in your inbox
+The free newsletter covering the top industry headlines
+Email:
+Select Newsletter:
+Daily Dive
+M-F
+Select Newsletter:
+Storage Weekly
+Every Tuesday
+Select Newsletter:
+Load Management Weekly
+Every Wednesday
+Select Newsletter:
+Renewable Energy Weekly
+Every Thursday
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.

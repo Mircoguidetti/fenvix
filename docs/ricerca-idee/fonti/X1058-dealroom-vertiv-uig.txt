@@ -1,0 +1,140 @@
+URL: https://dealroom.co/news/148377-vertiv-to-buy-microgrid-firm-uig-for-1-45b-to-speed-ai-data-center-power/
+Scaricata: 2026-12-14 13:59 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Vertiv to buy microgrid firm UIG for $1.45B to speed AI data center power | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Vertiv to buy microgrid firm UIG for $1.45B to speed AI data…
+M&A
+Sep 2, 2026, 13:08 UTC
+Vertiv to buy microgrid firm UIG for $1.45B to speed AI data center power
+What's the deal?
+Vertiv
+has agreed to acquire
+UtilityInnovation Group (UIG)
+for approximately $1.45 billion in cash, with up to $1.15 billion more tied to EBITDA targets over 12- and 24-month periods. The Columbus, Ohio-based critical infrastructure company announced the deal on September 2, 2026, through its subsidiary Vertiv Corporation.
+What each side brings:
+Vertiv sells power and cooling systems for data centers. UIG designs microgrid solutions, advanced power controls, and behind-the-meter power architecture — the systems that coordinate onsite generation and energy storage.
+What's the endgame?
+The acquisition extends Vertiv's portfolio upstream to the grid interconnect, giving it a coordinated architecture "from source to chip," per chief executive officer Gio Albertazzi. That means Vertiv can support grid-connected sites, bridge-to-grid deployments, and islanded sites running on onsite generation.
+Why now?
+Power availability is becoming a critical constraint on AI infrastructure, pushing architecture decisions earlier in site planning. Microgrids let operators reduce reliance on utility power and secure capacity faster.
+The price:
+The base $1.45 billion equals roughly 13x UIG's expected 2027 EBITDA — a multiple that drops if the full earnout is paid. Vertiv expects the deal to add to adjusted earnings per share in the first year after closing.
+In their words:
+"For AI data center operators, competitive advantage increasingly depends on how quickly they can move from site selection to first token," Albertazzi said. UIG founder and CEO Sidney Hinton called Vertiv's global scale and service capabilities "a strong strategic fit for what we have built."
+The signal:
+The deal reflects how power, not just compute, now dictates the pace of AI buildout. As grid constraints tighten, infrastructure suppliers are racing to own the full stack from utility interconnect to the chip.
+Image credit: bugeaters
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+Key deal info
+Type
+Acquisition
+Amount
+$1.45B
+Vertiv
+Buyer
+→
+Others in this story
+Utility Innovation Group
+Go deeper
+AI Bottlenecks
+The AI capital cycle is defined by moving bottlenecks: GPUs first, then power, memory, networking and cooling…
+The AI data center stack
+Bessemer's roadmap of the AI data center stack, covering startups across software & orchestration, power gene…
+Terrestrial compute: the AI build-out
+The physical, ground-based AI-compute stack — neoclouds, hyperscalers and sovereign clouds; GPU brokers and t…
+Deal multiples
+→
+EV/revenue on comparable exits, by sector, region and year.
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+34m ago
+Anthropic's $124M Series A lead turns critic over AI safety
+3h ago
+Hillhouse pulls in $2.5B first close, far below $7B cap
+9h ago
+Chart of the day: Revolut is 21% of Index Ventures’ $22.9B in estimated holdings
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all
