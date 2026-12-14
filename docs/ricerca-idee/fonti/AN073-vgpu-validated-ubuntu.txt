@@ -1,0 +1,1318 @@
+URL: https://docs.nvidia.com/vgpu/latest/grid-vgpu-release-notes-ubuntu/validated-platforms.html
+Scaricata: 2026-12-14 15:34 UTC
+HTTP: 200 text/html 
+---
+Validated Platforms — NVIDIA Virtual GPU Software Documentation
+Skip to main content
+Back to top
+Ctrl
++
+K
+NVIDIA Virtual GPU Software Documentation
+Choose version
+Search
+Ctrl
++
+K
+Search
+Ctrl
++
+K
+NVIDIA Virtual GPU Software Documentation
+Choose version
+Table of Contents
+What's New
+Updates by Release
+Resolved Issues
+Supported Products
+XenServer Support
+Linux with KVM Support
+Microsoft Azure Local Support
+Microsoft Windows Server Support
+Nutanix AHV Support
+Red Hat Enterprise Linux with KVM Support
+Ubuntu Support
+VMware vSphere ESXi Support
+Quick Start Guide
+Getting NVIDIA vGPU Software
+Installing Your NVIDIA vGPU Software License Server and License Files
+Installing and Configuring NVIDIA vGPU Manager and the Guest Driver
+Hypervisor Release Notes
+XenServer
+Release Notes
+Validated Platforms
+Known Product Limitations
+Resolved Issues
+Known Issues
+Linux with KVM
+Release Notes
+Validated Platforms
+Known Product Limitations
+Resolved Issues
+Known Issues
+Microsoft Azure Local
+Release Notes
+Validated Platforms
+Known Product Limitations
+Resolved Issues
+Known Issues
+Microsoft Windows Server
+Release Notes
+Validated Platforms
+Known Product Limitations
+Resolved Issues
+Known Issues
+Red Hat Enterprise Linux with KVM
+Release Notes
+Validated Platforms
+Known Product Limitations
+Resolved Issues
+Known Issues
+Ubuntu
+Release Notes
+Validated Platforms
+Known Product Limitations
+Resolved Issues
+Known Issues
+VMware vSphere
+Release Notes
+Validated Platforms
+Known Product Limitations
+Resolved Issues
+Known Issues
+Known Issues
+Known Issues
+Migrating a Windows VM to a host running an earlier NVIDIA vGPU software release unloads the guest driver
+Switching a Windows VM to MCDM mode unloads the guest driver
+GSP firmware cannot be disabled when NVIDIA Linux open GPU kernel modules are installed
+Task Manager reports less dedicated GPU memory than the vGPU frame buffer
+NovaCore prevents the NVIDIA vGPU Manager service from starting on Ubuntu 26.04
+Migration of multiple vGPU-enabled VMs between XenServer 9 hosts might fail
+Wayland with Ubuntu 24.04 does not work with multi-vGPU VMs
+Wayland sessions on Red Hat Enterprise Linux 10 with vGPUs on Blackwell-architecture GPUs are corrupted and unusable
+Display resolutions can’t be changed in GNOME Settings with Wayland
+Application windows disappear after display resolution change in Wayland
+Remote desktop connections fail for vGPUs with 1 GB of frame buffer when used with Wayland
+With Red Hat Enterprise Linux 10 on VMware vSphere, the VM crashes when
+graphical.target
+is set
+The
+dmesg
+command reports non-fatal asserts and warnings
+vGPUs created with a vendor-specific VFIO framework on Ubuntu do not support Console VNC
+NVIDIA vGPU software does not support Ubuntu 22.04 with an upgraded HWE kernel
+Linux graphics driver installation from a
+.run
+file fails
+GPU device is unavailable on Windows 11 VMs with more than 1 TB of memory
+Default client configuration token folder missing on Windows client VMs
+vGPU VM fails to boot with error
+vmiop-display
+unable
+to
+reserve
+vgpu
+NVIDIA Control Panel is not available in multiuser environments
+NVIDIA Control Panel crashes if a user session is disconnected and reconnected
+VM assigned multiple fractional vGPUs from the same GPU hangs
+CUDA profilers cannot gather hardware metrics on NVIDIA vGPU
+NVIDIA vGPU software graphics driver for Windows sends a remote call to
+ngx.download.nvidia.com
+Multiple RDP session reconnections on Windows Server 2022 can consume all frame buffer
+VM with multiple legacy fractional vGPUs on the same GPU fails to boot
+On NVIDIA H100, creation of multiple compute instances after deletion of existing compute instances fails
+NLS client fails to acquire a license with the error
+The
+allowed
+time
+to
+process
+response
+has
+expired
+NVIDIA vGPU software graphics driver fails to load on KVM-based hypervsiors
+With multiple active sessions, NVIDIA Control Panel incorrectly shows that the system is unlicensed
+VP9 and AV1 decoding with web browsers are not supported on Microsoft Windows Server 2019
+Ubuntu guest driver initialization fails with vGPUs and GPUs that support SR-IOV
+nvidia-smi
+ignores the second NVIDIA vGPU device added to a Microsoft Windows Server 2016 VM
+After an upgrade of the Linux graphics driver from an RPM package in a licensed VM, licensing fails
+After an upgrade of the Linux graphics driver from a Debian package, the driver is not loaded into the VM
+Desktop session freezes when a VM is migrated to or from a host running an NVIDIA vGPU software 14 release
+Application or vGPU VM crashes when multiple application instances are launched
+The reported NVENC frame rate is double the actual frame rate
+VM fails after a second vGPU is assigned to it
+Hypervisor host reboots when multiple cloned VMs are simultaneously powered on or migrated
+NVENC does not work with Teradici Cloud Access Software on Windows
+When a licensed client deployed by using VMware instant clone technology is destroyed, it does not return the license
+A licensed client might fail to acquire a license if a proxy is set
+Session connection fails with four 4K displays and NVENC enabled on a 2Q, 3Q, or 4Q vGPU
+Disconnected sessions cannot be reconnected or might be reconnected very slowly with NVWMI installed
+For some accounted processes,
+nvidia-smi
+incorrectly reports maximum memory use of 0 MiB
+Windows VM crashes during
+Custom (Advanced)
+driver upgrade
+VMs with vGPUs on GPUs based on the NVIDIA Ampere architecture fail to power on
+Linux VM hangs after vGPU migration to a host running a newer vGPU manager version
+NVIDIA A100 HGX 80GB vGPU names shown as
+Graphics
+Device
+by
+nvidia-smi
+Idle Teradici Cloud Access Software session disconnects from Linux VM
+GPU Operator doesn’t support vGPU on GPUs based on architectures before NVIDIA Turing
+No virtual GPU types are listed in Citrix XenCenter
+Idle NVIDIA A100, NVIDIA A40, and NVIDIA A10 GPUs show 100% GPU utilization
+NVIDIA vGPU software graphics driver fails to load after upgrade on XenServer
+Windows guest VMs with vGPUs or GPUs with large BAR memory settings fail to boot to the desktop in UEFI mode
+Guest VM frame buffer listed by
+nvidia-smi
+for vGPUs on GPUs that support SRIOV is incorrect
+Migrated VM with more than two vGPUs crashes on destination host
+VMs fail to boot on RHV 4.4
+Driver upgrade in a Linux guest VM with multiple vGPUs might fail
+NVIDIA Control Panel fails to start if launched too soon from a VM without licensing information
+VNC client session goes blank and console VNC is corrupted when the guest driver is uninstalled
+Citrix Virtual Apps and Desktops session corruption occurs in the form of residual window borders
+Omnissa Horizon clients cannot connect to a Windows 10 2004 VM with multiple displays
+Suspend and resume between hosts running different versions of the vGPU manager fails
+On Linux, a VMware Horizon 7.12 session freezes after a switch to full screen
+On Linux, a VMware Horizon 7.12 session with two 4K displays freezes
+On Linux, the frame rate might drop to 1 after several minutes
+Frame buffer consumption grows with Omnissa Horizon over Blast Extreme
+Citrix XenCenter displays misleading information about vGPU types
+Citrix Virtual Apps and Desktops connection freezes initially
+Microsoft DDA fails with some GPUs
+DWM crashes randomly occur in Windows VMs
+NVIDIA Control Panel fails to launch in a platform layer or published image
+Remote desktop session freezes with assertion failure and XID error 43 after migration
+Citrix Virtual Apps and Desktops session freezes when the desktop is unlocked
+NVIDIA vGPU software graphics driver fails after Linux kernel upgrade with DKMS enabled
+Red Hat Enterprise Linux and CentOS 6 VMs hang during driver installation
+On XenServer, all vGPUs in a VM must be of the same type
+Console VGA cannot be disabled
+Console VNC is unusable with Xorg on multiple vGPUs in a VM
+Blue screen crash occurs or no devices are found after VM reset
+Tesla T4 is enumerated as 32 separate GPUs by VMware vSphere ESXi
+Migrating a VM configured with NVIDIA vGPU software release 21.1 to a host running release 21.0 fails
+Users’ sessions may freeze during vMotion migration of VMs configured with vGPU
+Migration of VMs configured with vGPU stops before the migration is complete
+ECC memory settings for a vGPU cannot be changed by using NVIDIA X Server Settings
+Changes to ECC memory settings for a Linux vGPU VM by
+nvidia-smi
+might be ignored
+Incorrect GPU type shown for Quadro RTX 8000 GPUs in Citrix XenCenter
+NVIDIA Notification Icon prevents log off of Citrix Published Application user sessions
+Host core CPU utilization is higher than expected for moderate workloads
+H.264 encoder falls back to software encoding on 1Q vGPUs with a 4K display
+H.264 encoder falls back to software encoding on 2Q vGPUs with 3 or more 4K displays
+Frame capture while the interactive logon message is displayed returns blank screen
+RDS sessions do not use the GPU with Microsoft Windows Server as guest OS
+VMware vMotion fails gracefully under heavy load
+View session freezes intermittently after a Linux VM acquires a license
+When the scheduling policy is fixed share, GPU utilization is reported as higher than expected
+Benign warnings during Virtual GPU Manager installation or uninstallation after hypervisor upgrade
+Benign
+not
+in
+gzip
+format
+messages during Virtual GPU Manager installation or uninstallation
+License is not acquired in Windows VMs
+nvidia-smi
+reports that vGPU migration is supported on all hypervisors
+NVIDIA Control Panel Crashes in a VM connected to two 4K displays
+Hot plugging and unplugging vCPUs causes a blue-screen crash in Windows VMs
+GPU
+resources
+not
+available
+error during VMware instant clone provisioning
+Module load failed during VIB downgrade from R390 to R384
+vGPU guest VM driver not properly loaded on servers with more than 512 GB or 1 TB or more of system memory
+Luxmark causes a segmentation fault on an unlicensed Linux client
+On Linux, 3D applications run slowly when windows are dragged
+A segmentation fault in DBus code causes
+nvidia-gridd
+to exit on Red Hat Enterprise Linux and CentOS
+No
+Manage License
+option available in NVIDIA X Server Settings by default
+Licenses remain checked out when VMs are forcibly powered off
+Memory exhaustion can occur with vGPU profiles that have 512 Mbytes or less of frame buffer
+VM bug checks after the guest VM driver for Windows 10 RS2 is installed
+On XenServer 7.0, VMs unexpectedly reboot and XenServer crashes or freezes
+With no NVIDIA driver installed, XenServer misidentifies Tesla M10 cards
+vGPU VM fails to boot in ESXi if the graphics type is Shared
+GNOME Display Manager (GDM) fails to start on Red Hat Enterprise Linux 7.2 and CentOS 7.0
+NVIDIA Control Panel fails to start and reports that “you are not currently using a display that is attached to an Nvidia GPU”
+VM configured with more than one vGPU fails to initialize vGPU when booted
+A VM configured with both a vGPU and a passthrough GPU fails to start the passthrough GPU
+vGPU allocation policy fails when multiple VMs are started simultaneously
+Before Horizon agent is installed inside a VM, the Start menu’s sleep option is available
+vGPU-enabled VMs fail to start,
+nvidia-smi
+fails when VMs are configured with too high a proportion of the server’s memory.
+On reset or restart VMs fail to start with the error
+VMIOP:
+no
+graphics
+device
+is
+available
+for
+vGPU…
+nvidia-smi
+shows high GPU utilization for vGPU VMs with active Horizon sessions
+Video goes blank when run in loop in Windows Media Player
+Local VGA console is momentarily unblanked when Citrix Virtual Apps and Desktops changes resolution of the VM desktop
+VM bugchecks on shutdown/restart when Citrix Virtual Apps and Desktops is installed and NVIDIA driver is uninstalled or upgraded.
+Application frame rate may drop when running Citrix Virtual Apps and Desktops at 2560×1600 resolution.
+Windows VM BSOD
+Windows VM BSOD when upgrading NVIDIA drivers over a Citrix Virtual Apps and Desktops session
+XenCenter does not allow vGPUs to be selected as a GPU type for Linux VMs
+If X server is killed on a RHEL7 VM running vGPU, XenCenter console may not automatically switch to text console
+Citrix Virtual Apps and Desktops shows only a black screen when connected to a vGPU VM
+Installation, Administration, and Management
+User Guide
+Introduction to NVIDIA vGPU Software
+Installing and Configuring NVIDIA Virtual GPU Manager
+Using GPU Pass-Through
+Installing the NVIDIA vGPU Software Graphics Driver
+Modifying a VM’s NVIDIA vGPU Configuration
+Monitoring GPU Performance
+Changing Scheduling Behavior for Time-Sliced vGPUs and MIG-Backed, Time-Sliced vGPUs
+Troubleshooting
+Virtual GPU Types Reference
+Allocation Strategies
+Configuring x11vnc for Checking the GPU in a Linux Server
+Disabling NVIDIA Notification Icon for Citrix Published Application User Sessions
+XenServer Basics
+XenServer vGPU Management
+XenServer Performance Tuning
+Client Licensing User Guide
+Introduction to NVIDIA vGPU Software Licensing
+Configuring a Licensed Client of NVIDIA License System
+Advanced Topics
+Troubleshooting
+Management SDK User Guide
+Introduction to the NVIDIA vGPU Software Management SDK
+Managing vGPUs from a hypervisor by using NVML
+Managing vGPUs from a guest VM
+Virtual GPU Software R620 for Ubuntu Release Notes
+Validated Platforms
+Is this page helpful?
+Validated Platforms
+#
+This release family of NVIDIA vGPU software provides support for several NVIDIA GPUs on validated server hardware platforms, Ubuntu hypervisor software versions, and guest operating systems. It also supports the version of NVIDIA CUDA Toolkit that is compatible with R620  drivers.
+Supported NVIDIA GPUs and Validated Server Platforms
+#
+This release of NVIDIA vGPU software on Ubuntu provides support for several NVIDIA GPUs running on validated server hardware platforms.
+For a list of validated server platforms, refer to
+NVIDIA GRID Certified Servers
+.
+The supported products for each type of NVIDIA vGPU software deployment depend on the GPU.
+GPUs Based on the NVIDIA Blackwell Architecture
+#
+Note
+GPUs based on the NVIDIA Blackwell architecture support SR-IOV.
+GPUs based on the NVIDIA Blackwell architecture support manual placement of vGPUs on GPUs in equal-size mode.
+GPU
+Mixed vGPU Configuration - Ubuntu Releases
+Supported NVIDIA vGPU Software Products
+[
+1
+]
+,
+[
+2
+]
+,
+[
+3
+]
+Frame Buffer Size (Mixed-Size Mode)
+Series
+Time-Sliced NVIDIA vGPU on Single-Instance GPU
+[
+4
+]
+1:1 MIG-Backed NVIDIA vGPU
+[
+5
+]
+Time-Sliced, MIG-Backed NVIDIA vGPU
+GPU Pass Through
+NVIDIA RTX PRO 6000 Blackwell Server Edition
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vPC
+vApps
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA RTX PRO 6000 Blackwell Server Edition liquid cooled
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vPC
+vApps
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA RTX PRO 4500 Blackwell Server Edition
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vPC
+vApps
+vWS
+vPC
+vApps
+vWS
+vApps
+GPUs Based on the NVIDIA Ada Lovelace Architecture
+#
+Note
+GPUs based on the NVIDIA Ada Lovelace architecture support SR-IOV.
+GPUs based on the NVIDIA Ada Lovelace architecture support manual placement of vGPUs on GPUs in equal-size mode.
+GPU
+Mixed vGPU Configuration - Ubuntu Releases
+Supported NVIDIA vGPU Software Products
+[
+1
+]
+,
+[
+2
+]
+,
+[
+3
+]
+Frame Buffer Size (Mixed-Size Mode)
+Series
+NVIDIA vGPU
+GPU Pass Through
+NVIDIA L40S
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA L40
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA L20
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA L20 liquid cooled
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA L4
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA L2
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA RTX 6000 Ada
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA RTX 5880 Ada
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA RTX 5000 Ada
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+GPUs Based on the NVIDIA Ampere Architecture
+#
+Note
+GPUs based on the NVIDIA Ampere architecture support SR-IOV.
+The manual placement of vGPUs on GPUs in equal-size mode
+is not
+supported on GPUs based on the NVIDIA Ampere architecture.
+GPU
+Mixed vGPU Configuration - Ubuntu Releases
+Supported NVIDIA vGPU Software Products
+[
+1
+]
+,
+[
+2
+]
+,
+[
+3
+]
+Frame Buffer Size (Mixed-Size Mode)
+Series
+NVIDIA vGPU
+GPU Pass Through
+NVIDIA A40
+[
+6
+]
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA A16
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA A10
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA A2
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA RTX A6000
+[
+6
+]
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA RTX A5500
+[
+6
+]
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+NVIDIA RTX A5000
+[
+6
+]
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+GPUs Based on the NVIDIA Turing Architecture
+#
+Note
+SR-IOV and the manual placement of vGPUs on GPUs in equal-size mode are
+not
+supported on GPUs based on the NVIDIA Turing™ architecture.
+GPU
+Mixed vGPU Configuration - Ubuntu Releases
+Supported NVIDIA vGPU Software Products
+[
+1
+]
+,
+[
+2
+]
+,
+[
+3
+]
+Frame Buffer Size (Mixed-Size Mode)
+Series
+NVIDIA vGPU
+GPU Pass Through
+Tesla T4
+24.04, 22.04, 20.04
+24.04, 22.04, 20.04
+vWS
+vPC
+vApps
+vWS
+vApps
+Support for a Mixture of Time-Sliced vGPU Types on the Same GPU
+#
+Ubuntu supports a mixture of different types of time-sliced vGPUs on the same physical GPU. Any combination of A-series, B-series, and Q-series vGPUs with any amount of frame buffer can reside on the same physical GPU simultaneously. The total amount of frame buffer allocated to the vGPUs on a physical GPU must not exceed the amount of frame buffer that the physical GPU has.
+For example, the following combinations of vGPUs can reside on the same physical GPU simultaneously:
+A40-2B and A40-2Q
+A40-2Q and A40-4Q
+A40-2B and A40-4Q
+By default, a GPU or GPU instance supports only vGPUs with the same amount of frame buffer and, therefore, is in equal-size mode. To support vGPUs with different amounts of frame buffer, the GPU or GPU instance must be put into mixed-size mode. In mixed-size mode, the maximum number of some types of vGPU allowed on a GPU or GPU instance is less than in equal-size mode. For more information, refer to
+Virtual GPU Software User Guide
+.
+Switching the Mode of a GPU that Supports Multiple Display Modes
+#
+Some GPUs support display-off and display-enabled modes but must be used in NVIDIA vGPU software deployments in display-off mode.
+The GPUs listed in the following table support multiple display modes. As shown in the table, some GPUs are supplied from the factory in display-off mode, but other GPUs are supplied in a display-enabled mode.
+GPU
+Mode as Supplied from the Factory
+NVIDIA A40
+Display-off
+NVIDIA L40
+Display-off
+NVIDIA L40S
+Display-off
+NVIDIA L20
+Display-off
+NVIDIA L20 liquid cooled
+Display-off
+NVIDIA RTX 5000 Ada
+Display enabled
+NVIDIA RTX 6000 Ada
+Display enabled
+NVIDIA RTX 5880 Ada
+Display enabled
+NVIDIA RTX A5000
+Display enabled
+NVIDIA RTX A5500
+Display enabled
+NVIDIA RTX A6000
+Display enabled
+NVIDIA RTX PRO 6000 Blackwell Server Edition
+Display-off
+NVIDIA RTX PRO 6000 Blackwell Server Edition liquid cooled
+Display-off
+A GPU that is supplied from the factory in display-off mode, such as the NVIDIA A40 GPU, might be in a display-enabled mode if its mode has previously been changed.
+To change the mode of a GPU that supports multiple display modes, use the
+displaymodeselector
+tool, which you can request from the
+NVIDIA Display Mode Selector Tool
+page on the NVIDIA Developer website.
+Note
+Only the GPUs listed in the table support the
+displaymodeselector
+tool. Other GPUs that support NVIDIA vGPU software do not support the
+displaymodeselector
+tool and, unless otherwise stated, do not require display mode switching.
+Hypervisor Software Releases
+#
+This release supports
+only
+the hypervisor software releases listed in the table.
+Note
+If a specific release, even an update release, is not listed, it’s
+not
+supported.
+Software
+Releases Supported
+Notes
+Ubuntu
+26.04 LTS
+All NVIDIA GPUs that NVIDIA vGPU software supports are supported with vGPU and in pass-through mode,
+except
+on systems that are based on NVIDIA® NVSwitch™ on-chip memory fabric.
+Ubuntu
+24.04 LTS
+All NVIDIA GPUs that NVIDIA vGPU software supports are supported with vGPU and in pass-through mode,
+except
+on systems that are based on NVIDIA® NVSwitch™ on-chip memory fabric.
+Ubuntu
+22.04 LTS
+All NVIDIA GPUs that NVIDIA vGPU software supports are supported with vGPU and in pass-through mode,
+except
+on systems that are based on NVIDIA® NVSwitch™ on-chip memory fabric.
+Ubuntu
+20.04 LTS
+All NVIDIA GPUs that NVIDIA vGPU software supports are supported with vGPU and in pass-through mode,
+except
+on systems that are based on NVIDIA® NVSwitch™ on-chip memory fabric.
+Guest OS Support
+#
+NVIDIA vGPU software supports several Linux distributions as a guest OS. The supported guest operating systems depend on the hypervisor software version.
+Note
+Use only a guest OS release that is listed as supported by NVIDIA vGPU software with your virtualization software. To be listed as supported, a guest OS release must be supported not only by NVIDIA vGPU software, but also by your virtualization software. NVIDIA
+cannot
+support guest OS releases that your virtualization software does not support.
+NVIDIA vGPU software supports
+only
+64-bit guest operating systems. No 32-bit guest operating systems are supported.
+Windows Guest OS Support
+#
+NVIDIA vGPU software supports
+only
+the 64-bit Windows releases listed as a guest OS on Ubuntu. The releases of Ubuntu for which a Windows release is supported depend on whether NVIDIA vGPU or pass-through GPU is used.
+Note
+If a specific release, even an update release, is not listed, it’s
+not
+supported.
+Windows Guest OS Support in Release 21.1
+#
+Windows Server 2025
+Supported
+only
+in GPU pass through mode
+Windows Server 2022
+Windows 11 26H2 and all Windows 11 releases supported by Microsoft up to and including this release
+Windows 10 2022 Update (22H2) and all Windows 10 releases supported by Microsoft up to and including this release
+Note
+The hardware-accelerated GPU scheduling feature introduced in Windows 10 May 2020 Update (2004) is
+not
+supported on GPUs based on the Maxwell architecture. On GPUs based on an architecture later than the Maxwell architecture and earlier than the NVIDIA Blackwell architecture, this feature is supported only in pass-through mode.
+On GPUs based on the NVIDIA Blackwell architecture or a later architecture, hardware-accelerated GPU scheduling is supported for a vGPU on Windows 11 24H2 (build 26100) or a later Windows 11 release. The feature is enabled only for the Windows Display Driver Model (WDDM). It is
+not
+enabled for the Microsoft Compute Driver Model (MCDM) or the Tesla Compute Cluster (TCC) driver model.
+Windows Guest OS Support in Release 21.0
+#
+Windows Server 2025
+Supported
+only
+in GPU pass through mode
+Windows Server 2022
+Windows 11 26H2 and all Windows 11 releases supported by Microsoft up to and including this release
+Windows 10 2022 Update (22H2) and all Windows 10 releases supported by Microsoft up to and including this release
+Note
+The hardware-accelerated GPU scheduling feature introduced in Windows 10 May 2020 Update (2004) is
+not
+supported on GPUs based on the Maxwell architecture. On GPUs based on an architecture later than the Maxwell architecture and earlier than the NVIDIA Blackwell architecture, this feature is supported only in pass-through mode.
+On GPUs based on the NVIDIA Blackwell architecture or a later architecture, hardware-accelerated GPU scheduling is supported for a vGPU on Windows 11 24H2 (build 26100) or a later Windows 11 release. The feature is enabled only for the Windows Display Driver Model (WDDM). It is
+not
+enabled for the Microsoft Compute Driver Model (MCDM) or the Tesla Compute Cluster (TCC) driver model.
+Linux Guest OS Support
+#
+NVIDIA vGPU software supports
+only
+the 64-bit Linux distributions listed as a guest OS on Ubuntu. The releases of Ubuntu for which a Linux release is supported depend on whether NVIDIA vGPU or pass-through GPU is used.
+Note
+If a specific release, even an update release, is not listed, it’s
+not
+supported.
+Linux Guest OS Support in Release 21.1
+#
+Guest OS
+Wayland Support
+X11 Support
+Ubuntu 26.04 LTS
+Not supported on Ubuntu hypervisor releases earlier than Ubuntu 26.04 LTS
+✓×
+✓✓
+Ubuntu 24.04 LTS
+✓×
+✓✓
+Ubuntu 22.04 LTS
+××
+✓✓
+Ubuntu 20.04 LTS
+××
+✓✓
+✓✓ Supported by NVIDIA vGPU software and enabled by default in the OS.
+✓× Supported by NVIDIA vGPU software but disabled by default in the OS and must be enabled.
+✓! Supported by NVIDIA vGPU software but requires the
+alternative
+display server protocol to be disabled in the OS.
+×× Not supported by NVIDIA vGPU software or the OS.
+×! Not supported by NVIDIA vGPU software and must be disabled in the OS.
+Linux Guest OS Support in Release 21.0
+#
+Guest OS
+Wayland Support
+X11 Support
+Ubuntu 26.04 LTS
+Not supported on Ubuntu hypervisor releases earlier than Ubuntu 26.04 LTS
+✓×
+✓✓
+Ubuntu 24.04 LTS
+✓×
+✓✓
+Ubuntu 22.04 LTS
+××
+✓✓
+Ubuntu 20.04 LTS
+××
+✓✓
+✓✓ Supported by NVIDIA vGPU software and enabled by default in the OS.
+✓× Supported by NVIDIA vGPU software but disabled by default in the OS and must be enabled.
+✓! Supported by NVIDIA vGPU software but requires the
+alternative
+display server protocol to be disabled in the OS.
+×× Not supported by NVIDIA vGPU software or the OS.
+×! Not supported by NVIDIA vGPU software and must be disabled in the OS.
+NVIDIA CUDA Toolkit Version Support
+#
+The releases in this release family of NVIDIA vGPU software support NVIDIA CUDA Toolkit 13.5.
+To build a CUDA application, the system must have the NVIDIA CUDA Toolkit and the libraries required for linking. For details of the components of NVIDIA CUDA Toolkit, refer to
+NVIDIA CUDA Toolkit 13.5 Release Notes
+.
+To run a CUDA application, the system must have a CUDA-enabled GPU and an NVIDIA display driver that is compatible with the NVIDIA CUDA Toolkit release that was used to build the application. If the application relies on dynamic linking for libraries, the system must also have the correct version of these libraries.
+For more information about NVIDIA CUDA Toolkit, refer to
+CUDA Toolkit Documentation 13.5
+.
+Note
+If you are using NVIDIA vGPU software with CUDA on Linux, avoid conflicting installation methods by installing CUDA from a distribution-independent runfile package. Do not install CUDA from a distribution-specific RPM or Deb package.
+To ensure that the NVIDIA vGPU software graphics driver is not overwritten when CUDA is installed, deselect the CUDA driver when selecting the CUDA components to install.
+For more information, see
+NVIDIA CUDA Installation Guide for Linux
+.
+Wayland Display Server Protocol Support
+#
+The Wayland display server protocol is supported with only a subset of supported GPUs, guest OS releases, and display resolutions.
+Supported GPUs
+#
+All GPUs supported by NVIDIA vGPU software,
+except
+GPUs based on the NVIDIA Turing™ architecture.
+Supported Guest OS Releases
+#
+Ubuntu 26.04 LTS
+Ubuntu 24.04 LTS
+Supported Display Resolutions
+#
+2560×1600
+3840×2160
+4096×2160
+5120×2880
+7680×4320
+Limitations with Wayland Display Server Protocol Support
+#
+The following use cases are not supported:
+VDPAU
+Vulkan video playback
+Frame-rate limiting (FRL)
+Known Issues with Wayland Display Server Protocol Support
+#
+Wayland with Ubuntu 24.04 does not work with multi-vGPU VMs
+Display resolutions can’t be changed in GNOME Settings with Wayland
+Remote desktop connections fail for vGPUs with 1 GB of frame buffer when used with Wayland
+vGPU Migration Support
+#
+vGPU Migration is supported on all supported GPUs, but only on a subset of supported Ubuntu releases and guest operating systems.
+Limitations with vGPU Migration Support
+#
+For a host that is running an Ubuntu release earlier than Ubuntu 26.04 LTS, migration between hosts that are running different versions of the NVIDIA Virtual GPU Manager driver is
+not
+supported, even within the same NVIDIA Virtual GPU Manager driver branch.
+Unless explicitly stated otherwise, this restriction does not apply when both hosts are running Ubuntu 26.04 LTS. Migration between hosts that are running different versions of the NVIDIA Virtual GPU Manager driver is supported.
+vGPU migration is disabled for a VM for which unified memory is enabled.
+Enabling NVIDIA CUDA Toolkit debuggers or profilers for a VM does
+not
+disable vGPU migration for the VM. Earlier restrictions on migrating a VM for which these tools are enabled no longer apply.
+However, a VM cannot be migrated while a NVIDIA CUDA Toolkit debugger or profiler is actively performing an operation that would not survive migration:
+Profiling the system or an application
+Debugging an application
+Running Compute Sanitizer
+Migration is permitted after the operation stops.
+Supported Hypervisor Software Releases
+#
+Since Ubuntu 24.04
+Supported Guest OS Releases
+#
+Windows and Linux.
+Known Issues with vGPU Migration Support
+#
+Use Case
+Affected GPUs
+Issue
+Migration of a VM configured with NVIDIA vGPU software release 21.1 to a host running release 21.0
+All GPUs that support vGPU Migration
+Migrating a VM configured with NVIDIA vGPU software release 20.1 to a host running release 20.0 fails
+Migration between hosts with different ECC memory configuration
+All GPUs that support vGPU Migration
+Migration of VMs configured with vGPU stops before the migration is complete
+Multiple vGPU Support
+#
+To support applications and workloads that are compute or graphics intensive, multiple vGPUs can be added to a single VM. The assignment of more than one vGPU to a VM is supported only on a subset of vGPUs and hypervisor software releases.
+vGPUs that Support Multiple vGPUs Assigned to a VM
+#
+The supported vGPUs depend on the architecture of the GPU on which the vGPUs reside:
+For GPUs based on the NVIDIA Volta architecture and later GPU architectures,
+all
+Q-series vGPUs are supported.
+On GPUs that support the Multi-Instance GPU (MIG) feature, both time-sliced and MIG-backed vGPUs are supported.
+For GPUs based on the NVIDIA Pascal™ graphics architecture, only Q-series vGPUs that are allocated all of the physical GPU’s frame buffer are supported.
+For GPUs based on the NVIDIA Maxwell™ graphics architecture, only Q-series vGPUs that are allocated all of the physical GPU’s frame buffer are supported.
+You can assign multiple vGPUs with differing amounts of frame buffer to a single VM, provided the board type and the series of all the vGPUs is the same. For example, you can assign an A40-48Q vGPU and an A40-16Q vGPU to the same VM. However, you cannot assign an A30-8Q vGPU and an A16-8Q vGPU to the same VM.
+Multiple vGPU Support on the NVIDIA Blackwell Architecture
+#
+Board
+vGPU
+NVIDIA RTX PRO 6000 Blackwell Server Edition
+NVIDIA RTX PRO 6000 Blackwell Server Edition liquid cooled
+All Q-series vGPUs
+NVIDIA RTX PRO 4500 Blackwell Server Edition
+All Q-series vGPUs
+Multiple vGPU Support on the NVIDIA Ada Lovelace Architecture
+#
+Board
+vGPU
+NVIDIA L40S
+All Q-series vGPUs
+NVIDIA L40
+All Q-series vGPUs
+NVIDIA L20
+NVIDIA L20 liquid cooled
+All Q-series vGPUs
+NVIDIA L4
+All Q-series vGPUs
+NVIDIA L2
+All Q-series vGPUs
+NVIDIA RTX 6000 Ada
+All Q-series vGPUs
+NVIDIA RTX 5880 Ada
+All Q-series vGPUs
+NVIDIA RTX 5000 Ada
+All Q-series vGPUs
+Multiple vGPU Support on the NVIDIA Ampere GPU Architecture
+#
+Board
+vGPU
+NVIDIA A40
+All Q-series vGPUs
+[
+7
+]
+NVIDIA A16
+All Q-series vGPUs
+[
+7
+]
+NVIDIA A10
+All Q-series vGPUs
+[
+7
+]
+NVIDIA A2
+All Q-series vGPUs
+[
+7
+]
+NVIDIA RTX A6000
+All Q-series vGPUs
+[
+7
+]
+NVIDIA RTX A5500
+All Q-series vGPUs
+[
+7
+]
+NVIDIA RTX A5000
+All Q-series vGPUs
+[
+7
+]
+Multiple vGPU Support on the NVIDIA Turing GPU Architecture
+#
+Board
+vGPU
+Tesla T4
+All Q-series vGPUs
+Maximum Number of vGPUs Supported per VM
+#
+NVIDIA vGPU software supports up to a maximum of 16 vGPUs per VM.
+Hypervisor Releases that Support Multiple vGPUs Assigned to a VM
+#
+All hypervisor releases that support NVIDIA vGPU software are supported.
+Peer-to-Peer CUDA Transfers over NVLink Support
+#
+Peer-to-peer CUDA transfers enable device memory between vGPUs on different GPUs that are assigned to the same VM to be accessed from within the CUDA kernels. NVLink is a high-bandwidth interconnect that enables fast communication between such vGPUs. Peer-to-Peer CUDA transfers over NVLink are supported only on a subset of vGPUs, Ubuntu releases, and guest OS releases.
+vGPUs that Support Peer-to-Peer CUDA Transfers
+#
+Only Q-series time-sliced vGPUs that are allocated all of the physical GPU’s frame buffer on physical GPUs that support NVLink are supported.
+Peer-to-Peer CUDA Transfer Support on the NVIDIA Ampere GPU Architecture
+#
+Board
+vGPU
+NVIDIA A40
+A40-48Q
+NVIDIA RTX A6000
+A6000-48Q
+NVIDIA RTX A5500
+A5500-24Q
+NVIDIA RTX A5000
+A5000-24Q
+Peer-to-Peer CUDA Transfer Support on the NVIDIA Turing GPU Architecture
+#
+Board
+vGPU
+Quadro RTX 6000
+RTX6000-24Q
+Quadro RTX 6000 passive
+RTX6000P-24Q
+Quadro RTX 8000
+RTX8000-48Q
+Quadro RTX 8000 passive
+RTX8000P-48Q
+Peer-to-Peer CUDA Transfer Support on the NVIDIA Volta GPU Architecture
+#
+Board
+vGPU
+Tesla V100 SXM2 32GB
+V100DX-32Q
+Tesla V100 SXM2
+V100X-16Q
+Hypervisor Releases that Support Peer-to-Peer CUDA Transfers
+#
+Peer-to-Peer CUDA transfers over NVLink are supported on all hypervisor releases that support the assignment of more than one vGPU to a VM. For details, see
+Multiple vGPU Support
+.
+Guest OS Releases that Support Peer-to-Peer CUDA Transfers
+#
+Linux only. Peer-to-Peer CUDA transfers over NVLink are
+not
+supported on Windows.
+Limitations on Support for Peer-to-Peer CUDA Transfers
+#
+NVSwitch is not supported. Only direct connections are supported.
+Only time-sliced vGPUs are supported. MIG-backed vGPUs are
+not
+supported.
+PCIe is not supported.
+SLI is not supported.
+Unified Memory Support
+#
+Unified memory is a single memory address space that is accessible from any CPU or GPU in a system. It creates a pool of managed memory that is shared between the CPU and GPU to provide a simple way to allocate and access data that can be used by code running on any CPU or GPU in the system. Unified memory is supported only on a subset of vGPUs and guest OS releases.
+Note
+Unified memory is disabled by default. If used, you must enable unified memory individually for each vGPU that requires it by setting a vGPU plugin parameter. NVIDIA CUDA Toolkit profilers are supported and can be enabled on a VM for which unified memory is enabled.
+vGPUs that Support Unified Memory
+#
+On GPUs that support the MIG feature and on which this feature is enabled,
+only
+Q-series MIG-backed vGPUs that occupy an entire GPU instance are supported. All other MIG-backed vGPUs are
+not
+supported.
+On single-instance GPUs, only Q-series vGPUs that are allocated all of the physical GPU’s frame buffer on physical GPUs that support unified memory are supported.
+Unified Memory Support on the NVIDIA Blackwell GPU Architecture
+#
+Board
+vGPU
+NVIDIA RTX PRO 6000 Blackwell Server Edition
+NVIDIA RTX PRO 6000 Blackwell Server Edition liquid cooled
+NVIDIA RTX PRO 6000 Blackwell DC-96Q
+All Q-series MIG-backed vGPUs that occupy an entire GPU instance
+NVIDIA RTX PRO 4500 Blackwell Server Edition
+NVIDIA RTX PRO 4500 Blackwell DC-32Q
+All Q-series MIG-backed vGPUs that occupy an entire GPU instance
+Unified Memory Support on the NVIDIA Ada Lovelace GPU Architecture
+#
+Board
+vGPU
+NVIDIA L40
+L40-48Q
+NVIDIA L40S
+L40S-48Q
+NVIDIA L20
+NVIDIA L20 liquid cooled
+L20-48Q
+NVIDIA L4
+L4-24Q
+NVIDIA L2
+L2-24Q
+NVIDIA RTX 6000 Ada
+RTX 6000 Ada-48Q
+NVIDIA RTX 5880 Ada
+RTX 5880 Ada-48Q
+NVIDIA RTX 5000 Ada
+RTX 5000 Ada-32Q
+Unified Memory Support on the NVIDIA Ampere GPU Architecture
+#
+Board
+vGPU
+NVIDIA A40
+A40-48Q
+NVIDIA A16
+A16-16Q
+NVIDIA A10
+A10-24Q
+NVIDIA A2
+A2-16Q
+NVIDIA RTX A6000
+A6000-48Q
+NVIDIA RTX A5500
+A5500-24Q
+NVIDIA RTX A5000
+A5000-24Q
+Guest OS Releases that Support Unified Memory
+#
+Linux only. Unified memory is
+not
+supported on Windows.
+Limitations on Support for Unified Memory
+#
+Only time-sliced Q-series and C-series vGPUs that are allocated all of the physical GPU’s frame buffer on physical GPUs that support unified memory are supported. Fractional time-sliced vGPUs are
+not
+supported.
+Microsoft Compute Driver Model (MCDM) Support
+#
+MCDM is supported only on a subset of vGPUs, GPUs, and guest operating systems.
+If you want to use MCDM, you must enable it explicitly as explained in
+Enabling MCDM
+.
+Supported vGPUs
+#
+Only Q-series vGPUs are supported. B-series and A-series vGPUs are
+not
+supported.
+Supported GPUs
+#
+MCDM is supported only on GPUs based on the NVIDIA Ampere architecture and later architectures.
+Supported Guest OS Releases
+#
+Windows 11 24H2 (build 26100) or a later Windows 11 release
+Windows Server 2025
+NVIDIA Deep Learning Super Sampling (DLSS) Support
+#
+NVIDIA vGPU software supports NVIDIA DLSS on NVIDIA RTX Virtual Workstation.
+Supported DLSS versions:
+2.0. Version 1.0 is
+not
+supported.
+Supported GPUs:
+NVIDIA L40
+NVIDIA L40S
+NVIDIA L20
+NVIDIA L20 liquid cooled
+NVIDIA L4
+NVIDIA L2
+NVIDIA RTX 6000 Ada
+NVIDIA RTX 5880 Ada
+NVIDIA RTX 5000 Ada
+NVIDIA A40
+NVIDIA A16
+NVIDIA A2
+NVIDIA A10
+NVIDIA RTX A6000
+NVIDIA RTX A5500
+NVIDIA RTX A5000
+NVIDIA RTX PRO 6000 Blackwell Server Edition
+NVIDIA RTX PRO 6000 Blackwell Server Edition liquid cooled
+NVIDIA RTX PRO 4500 Blackwell Server Edition
+Tesla T4
+Note
+NVIDIA graphics driver components that DLSS requires are installed only if a supported GPU is detected during installation of the driver. Therefore, if the creation of VM templates includes driver installation, the template should be created from a VM that is configured with a supported GPU while the driver is being installed.
+Supported applications:
+only applications that use
+nvngx_dlss.dll
+version 2.0.18 or newer
+[
+1
+]
+(
+1
+,
+2
+,
+3
+,
+4
+)
+The supported products are as follows:
+vWS: NVIDIA RTX Virtual Workstation
+vPC: NVIDIA Virtual PC
+vApps: NVIDIA Virtual Applications
+[
+2
+]
+(
+1
+,
+2
+,
+3
+,
+4
+)
+N/A indicates that the deployment is not supported.
+[
+3
+]
+(
+1
+,
+2
+,
+3
+,
+4
+)
+vApps is supported only on Windows operating systems.
+[
+4
+]
+A single-instance GPU is a GPU that is not partitioned into multiple GPU instances.
+[
+5
+]
+A 1:1 MIG-backed NVIDIA vGPU is a MIG-backed vGPU that occupies an entire GPU instance.
+[
+6
+]
+(
+1
+,
+2
+,
+3
+,
+4
+)
+This GPU is supported only in displayless mode. In displayless mode, local physical display connectors are disabled.
+[
+7
+]
+(
+1
+,
+2
+,
+3
+,
+4
+,
+5
+,
+6
+,
+7
+)
+This type of vGPU cannot be assigned with other types of vGPU to the same VM.
+previous
+Release Notes
+next
+Known Product Limitations
+On this page
+Supported NVIDIA GPUs and Validated Server Platforms
+GPUs Based on the NVIDIA Blackwell Architecture
+GPUs Based on the NVIDIA Ada Lovelace Architecture
+GPUs Based on the NVIDIA Ampere Architecture
+GPUs Based on the NVIDIA Turing Architecture
+Support for a Mixture of Time-Sliced vGPU Types on the Same GPU
+Switching the Mode of a GPU that Supports Multiple Display Modes
+Hypervisor Software Releases
+Guest OS Support
+Windows Guest OS Support
+Windows Guest OS Support in Release 21.1
+Windows Guest OS Support in Release 21.0
+Linux Guest OS Support
+Linux Guest OS Support in Release 21.1
+Linux Guest OS Support in Release 21.0
+NVIDIA CUDA Toolkit Version Support
+Wayland Display Server Protocol Support
+Supported GPUs
+Supported Guest OS Releases
+Supported Display Resolutions
+Limitations with Wayland Display Server Protocol Support
+Known Issues with Wayland Display Server Protocol Support
+vGPU Migration Support
+Limitations with vGPU Migration Support
+Supported Hypervisor Software Releases
+Supported Guest OS Releases
+Known Issues with vGPU Migration Support
+Multiple vGPU Support
+vGPUs that Support Multiple vGPUs Assigned to a VM
+Multiple vGPU Support on the NVIDIA Blackwell Architecture
+Multiple vGPU Support on the NVIDIA Ada Lovelace Architecture
+Multiple vGPU Support on the NVIDIA Ampere GPU Architecture
+Multiple vGPU Support on the NVIDIA Turing GPU Architecture
+Maximum Number of vGPUs Supported per VM
+Hypervisor Releases that Support Multiple vGPUs Assigned to a VM
+Peer-to-Peer CUDA Transfers over NVLink Support
+vGPUs that Support Peer-to-Peer CUDA Transfers
+Peer-to-Peer CUDA Transfer Support on the NVIDIA Ampere GPU Architecture
+Peer-to-Peer CUDA Transfer Support on the NVIDIA Turing GPU Architecture
+Peer-to-Peer CUDA Transfer Support on the NVIDIA Volta GPU Architecture
+Hypervisor Releases that Support Peer-to-Peer CUDA Transfers
+Guest OS Releases that Support Peer-to-Peer CUDA Transfers
+Limitations on Support for Peer-to-Peer CUDA Transfers
+Unified Memory Support
+vGPUs that Support Unified Memory
+Unified Memory Support on the NVIDIA Blackwell GPU Architecture
+Unified Memory Support on the NVIDIA Ada Lovelace GPU Architecture
+Unified Memory Support on the NVIDIA Ampere GPU Architecture
+Guest OS Releases that Support Unified Memory
+Limitations on Support for Unified Memory
+Microsoft Compute Driver Model (MCDM) Support
+Supported vGPUs
+Supported GPUs
+Supported Guest OS Releases
+NVIDIA Deep Learning Super Sampling (DLSS) Support
+Privacy Policy
+|
+Your Privacy Choices
+|
+Terms of Service
+|
+Accessibility
+|
+Corporate Policies
+|
+Product Security
+|
+Contact
+Copyright © 2013-2026, NVIDIA Corporation.
+Last updated on Dec 11, 2026.

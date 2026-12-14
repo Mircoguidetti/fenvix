@@ -1,0 +1,70 @@
+URL: https://docs.blacksmith.sh/introduction/why-blacksmith.md
+Scaricata: 2026-12-14 15:26 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.blacksmith.sh/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.blacksmith.sh/llms.txt
+> Use this file to discover all available pages before exploring further.
+# Blacksmith Docs
+> The fastest way to run your GitHub Actions
+# Blacksmith is the CI cloud.
+Today, that means the fastest way to run GitHub Actions. Change one line.
+Get CI that's twice as fast with unlimited concurrency, at less than half
+the cost.
+[Quickstart](https://docs.blacksmith.sh/introduction/quickstart.md)
+[Pricing](https://www.blacksmith.sh/pricing)
+\- runs-on: ubuntu-latest
+\+ runs-on: blacksmith-4vcpu-ubuntu-2604
+GitHub Actions
+[Runners
+Linux, macOS, and Windows. x64 and ARM, 2 to 32 vCPU.
+→](https://docs.blacksmith.sh/blacksmith-runners/overview.md)
+[Caching
+Dependencies, Docker layers, sticky disks, remote build cache.
+→](https://docs.blacksmith.sh/blacksmith-caching/dependencies-actions.md)
+[Git checkouts
+A sticky disk with a snapshot of your repository. Checkouts fetch only new commits.
+→](https://docs.blacksmith.sh/blacksmith-caching/git-checkout-caching.md)
+[Machine ImagesBeta
+Bake your CI setup into an image. Jobs skip the installs, and agents run where CI runs.
+→](https://docs.blacksmith.sh/blacksmith-caching/machine-images.md)
+[Observability
+Logs, metrics, monitors, SSH, and test analytics.
+→](https://docs.blacksmith.sh/blacksmith-observability/history.md)
+[Testbox
+Let agents run commands inside a real CI VM.
+→](https://docs.blacksmith.sh/blacksmith-testbox/overview.md)
+[CLI
+Logs, jobs, cache, and usage from the command line.
+→](https://docs.blacksmith.sh/blacksmith-cli/overview.md)
+[Administration
+Permissions, GitHub app, network allowlisting.
+→](https://docs.blacksmith.sh/blacksmith-administration/permissions.md)
+Proof
+Review results, not just the diff. Proof runs each pull request in its
+own sandbox, tries the change the way a person would, and posts
+screenshots or a recording on the pull request.
+[How it works
+Runs on its own when a pull request opens, or when you ask for it.
+→](https://docs.blacksmith.sh/proof/overview.md)
+[Proof rules
+Choose which pull requests are worth an automatic run.
+→](https://docs.blacksmith.sh/proof/proof-md.md)
+[Pricing
+Compute and tokens. No seats, no per-run fee.
+→](https://docs.blacksmith.sh/proof/pricing.md)
+Where we're going
+We believe cloud agents are the future of building software. They do their
+best work in a real environment where they can iterate and verify their
+own changes.
+[\[code\]smithEarly
+A cloud agent that sets up its own environment from your CI pipelines, so it can run and verify its changes, not just write them.
+→](https://docs.blacksmith.sh/codesmith/why)
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

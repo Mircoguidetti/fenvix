@@ -1,0 +1,44 @@
+URL: https://docs.blacksmith.sh/introduction/github-enterprise.md
+Scaricata: 2026-12-14 15:26 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.blacksmith.sh/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.blacksmith.sh/llms.txt
+> Use this file to discover all available pages before exploring further.
+# GitHub Enterprise
+> Run Blacksmith on GitHub Enterprise Server and Cloud
+Blacksmith fully supports **GitHub Enterprise Server** (GHES) and **GitHub Enterprise Cloud with data residency** (`*.ghe.com`), in addition to github.com. To get set up on either, email our support team at [support@blacksmith.sh](mailto:support@blacksmith.sh).
+## Create and install the App
+Once your GitHub Enterprise instance is registered with Blacksmith, you will receive a setup link. The setup page will walk you through configuring your GitHub instance to work with Blacksmith.
+> [!NOTE]
+>
+> The setup link is valid for 7 days and can be used once. Open it as a user who can create GitHub Apps on your instance and authorize apps for use in your organization.
+![Creating the Blacksmith App on a GitHub Enterprise instance, installing it, and signing in](https://mintcdn.com/blacksmith/SV-ru8kAQx8JYEYR/images/embeds/github-app-setup-connect.png?fit=max\&auto=format\&n=SV-ru8kAQx8JYEYR\&q=85\&s=20204f6aacfaae53522358786c5cdbbf)
+**Creating the Blacksmith App on a GitHub Enterprise instance, installing it, and signing in**
+**1. Open the setup link**
+The page shows your instance's hostname and the three steps to connect it.
+**2. Create the App**
+The card names the organization that will own the Blacksmith App; it comes from the setup link support issued for you. Any organization on your instance can install the App.
+Click **Create the App**. Your instance opens GitHub's **Create GitHub App** page, prefilled with Blacksmith's app configuration. Review it and click **Create GitHub App**. GitHub sends you back to Blacksmith.
+**3. Install the App**
+Click **Install the App** and pick an organization on your instance. Repeat for each organization that should run jobs on Blacksmith. As on github.com, you can grant access to all repositories or to a selection.
+**4. Sign in to Blacksmith**
+Click **Sign in to Blacksmith**. You authenticate against your instance and land in the Blacksmith dashboard for your enterprise. Everyone on your team signs in through the same login link, `https://app.blacksmith.sh/enterprise/
+/login`.
+## Make Blacksmith actions available
+GitHub Enterprise Server can't use actions from github.com by default, so jobs that reference [`useblacksmith/*`](https://github.com/useblacksmith) actions, such as `useblacksmith/setup-docker-builder` or `useblacksmith/stickydisk`, fail until a site administrator enables them via [GitHub Connect](https://docs.github.com/en/enterprise-server@latest/admin/managing-github-actions-for-your-enterprise/managing-access-to-actions-from-githubcom/enabling-automatic-access-to-githubcom-actions-using-github-connect) or imports them [manually](https://docs.github.com/en/enterprise-server@latest/admin/managing-github-actions-for-your-enterprise/managing-access-to-actions-from-githubcom/manually-syncing-actions-from-githubcom). These actions are optional: jobs run on Blacksmith without them.
+## Network access for firewalled instances
+If your GitHub Enterprise Server instance sits behind a firewall, allow the following traffic before you run jobs on Blacksmith:
+* **Inbound from Blacksmith's control plane.** Blacksmith uses these addresses to reach your instance and register runners. Find the current list in the Blacksmith dashboard under [**Settings > Features**](https://app.blacksmith.sh/settings?tab=features). See [Network & IP Allowlisting](https://docs.blacksmith.sh/blacksmith-administration/network-allowlisting.md) for details.
+* **Outbound to `webhooks.blacksmith.sh` on port 443.** Your instance sends the Blacksmith App's webhook events here.
+Your jobs run on Blacksmith runners, which also need to reach your instance. Email [support@blacksmith.sh](mailto:support@blacksmith.sh) and we'll work with you to give our runners access.
+## Move your jobs to Blacksmith
+Migrate your workflows with the **Migration Wizard**, as described in the [quickstart](https://docs.blacksmith.sh/introduction/quickstart.md).
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
