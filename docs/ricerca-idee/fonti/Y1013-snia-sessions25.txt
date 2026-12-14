@@ -1,0 +1,861 @@
+URL: https://www.snia.org/sniadeveloper/sessions-2025
+Scaricata: 2026-12-14 07:25 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Sessions 2025 | SNIA | Experts on Data
+Skip to main content
+SNIA Developer
+Attend
+Why attend
+Pricing/register
+Hotel and venue
+Agenda
+Conference schedule
+Full Conference Agenda
+Speakers
+Call for presentations/Present a Birds of a Feather session
+Sponsorship Opportunities
+Plugfests/Birds of a Feather
+SMB3 Plugfest
+Cloud Object Storage Plugfest
+STA Storage Plugfest
+Present a Birds of a Feather Session
+Archives
+Contact
+SNIA Home
+Sessions 2025
+Full Agenda
+- Any -
+Mon Sep 16
+Tue Sep 17
+Wed Sep 18
+Track
+- Any -
+AI / ML
+Backup Presentations
+Birds of a Feather
+Cloud Storage
+Data / Storage Architecture
+Data Security
+Emerging Technologies
+File Systems & Protocols
+Keynote
+Magic Memory
+Management
+Modeling & Simulation
+Solid State Storage Solutions
+Sustainability & Green
+Backup Presentations
+-
+Asynchronous Erasure Coding for Scalable, Resilient, and Efficient Storage
+Sarthak Moorjani
+Member of Technical Staff
+Nutanix Inc
+Snehal Kamble
+Staff Engineer
+Nutanix
+Backup Presentations
+-
+Integrate Multiple Offload Fixed Function Storage Services to Storage Subsystem
+Mahinder Saluja
+Director of SSD Technology
+KIOXIA
+Backup Presentations
+-
+Maximizing GenAI Potential: A Deduplication-Centric Approach to VectorDB Storage
+Manoj Srivatsav
+Nuthan Prasad B N
+Expert,
+HPE
+Dhishankar Sengupta
+Distinguished Technologist
+HPE
+Backup Presentations
+-
+Object Store Federation: Enabling Global Namespace and Scalability for Object Storage
+Mayur Sadavarte
+Senior Staff Engineer
+Nutanix
+Sadhana Kannan
+Staff Engineer
+Nutanix
+Backup Presentations
+-
+Revamping Block-Level I/O Caching for Emerging Tiered Storage
+Lianjie Cao
+Senior Research Scientist
+HPE
+Sustainability & Green
+Winchester - Mon Sep 15 | 8:30am
+Advancing the AI Factory Sustainability
+Chih-Tsung Huang
+Senior Director
+Cisco
+Wei-Jen Huang
+Distinguished Engineer,
+Cisco
+Data / Storage Architecture
+Lafayette - Mon Sep 15 | 8:30am
+HDD Innovation for Hyperscale: CDLs, SMR, Depop and SCSI Advancements in Linux
+Damien Le Moal
+Distinguished Engineer,
+Western Digital
+Rick Kutcipal
+At-Large Director, Board of Directors,
+SNIA SCSI Trade Association (STA)
+Solid State Storage Solutions
+San Tomas + Lawrence - Mon Sep 15 | 8:30am
+Host Management of NVM Express™ Exported NVM Subsystems in PCIe™ SSDs
+Mike Allison
+Sr. Director NAND Product Planning - Standards
+Samsung Semiconductor Inc.
+Lee Prewitt
+Director of Cloud Hardware Storage
+Microsoft
+AI / ML
+Stevens Creek - Mon Sep 15 | 8:30am
+Storage for AI 102, A Further Perspective on Storage use in AI Workflows
+Curtis Ballard
+Storage Technology Architect
+AMD
+Data / Storage Architecture
+Lafayette - Mon Sep 15 | 9:30am
+SMR and HAMR Advancing HDD Areal Density
+Babar Khan
+AI Engineer and PhD Candidate,
+Independent
+Sustainability & Green
+Winchester - Mon Sep 15 | 9:30am
+SNIA Emerald Update for V1.0 Device and V5.0 System Specifications
+Wayne Adams
+SNIA Chairman Emeritus,
+Industry Advisor
+Solid State Storage Solutions
+San Tomas + Lawrence - Mon Sep 15 | 9:30am
+Sprandom - A Fast Method to Reduce the Random Preconditioning Time of SSDs from Days to Hours
+Steven Sprouse
+Distinguished Engineer,
+SanDisk
+AI / ML
+Stevens Creek - Mon Sep 15 | 9:30am
+Why does NVMe Need to Evolve for Efficient Storage Access from GPUs?
+Chandra Guda
+SMTS SSD Systems Architect
+Micron Technology
+Suresh Rajgopal
+SSD Systems Architect - DMTS,
+Micron Technology
+Data / Storage Architecture
+Lafayette - Mon Sep 15 | 10:35am
+Command Duration Limits - Improving IOPS per TB in HDDs
+David Landsman
+Distinguished Engineer,
+Western Digital
+Damien Le Moal
+Distinguished Engineer,
+Western Digital
+AI / ML
+Stevens Creek - Mon Sep 15 | 10:35am
+Disaggregated KV Storage: A New Tier for Efficient Scalable LLM Inference
+Eshcar Hillel
+Principal Research Scientist
+AsteraLabs
+Solid State Storage Solutions
+San Tomas + Lawrence - Mon Sep 15 | 10:35am
+Navigating NVMe-oF Authentication: Best Practices for Key Management in Pre-AVE and Post-AVE Deployments
+Swati Chawdhary
+Senior Manager,
+Samsung
+Sustainability & Green
+Winchester - Mon Sep 15 | 10:35am
+Panel: Driving Sustainability in Datacenters – Standardizing Carbon Assessment Methodologies
+Shruti Sethi
+Senior PM
+Microsoft
+Ines Sousa
+Sr Sustainability Industry Advisor,
+Microsoft
+Bahar Riazi
+Technical Program Manager - Net Zero,
+Google
+Alan Deng
+Senior Supply Engagement Manager - Net Zero,
+Google
+Lisa Rivalin
+Senior Staff Systems Engineer
+Meta
+Magic Memory
+Winchester - Mon Sep 15 | 11:35am
+Disrupting the GPU Hegemony: Can Smart Memory and Storage Redefine AI Infrastructure
+Nilesh Shah
+VP Business Development,
+ZeroPoint Technologies
+Jungmin Choi
+Director of Memory Systems
+Sk Hynix
+Vikas Chaudhary
+VP & GM,
+MaxLinear
+Nilesh Gharia
+Founder & CTO,
+Numem
+Stephen Bates
+Fellow
+AMD
+Jonmichael Hands
+CEO, FarmGPU / AI Technologist, Solidigm / Chair, Board of Directors - Circular Drive Initiative
+Data / Storage Architecture
+Lafayette - Mon Sep 15 | 11:35am
+Drive Regeneration in Action: Enhancing Fault Tolerance in Datacenters
+Curtis Stevens
+Technologist
+Seagate Technology
+Dave Craton
+Principal Product Manager,
+Seagate Techology
+AI / ML
+Stevens Creek - Mon Sep 15 | 11:35am
+Rethinking Storage for the AI/ML Era: Disaggregation Powered with FDP
+Sathish Kumar M
+Associate Technical Director,
+Samsung Semiconductor India Research
+Modeling & Simulation
+San Tomas + Lawrence - Mon Sep 15 | 11:35am
+Total Cost and Performance Analysis of SSDs in AI Data Centers
+Andy Banta
+Storage Janitor,
+Magnition IO
+Scott Shadley
+Director of Leadership Narrative and Evangelist,
+Solidigm
+Cloud Storage
+Stevens Creek - Mon Sep 15 | 1:30pm
+Accelerating Object Storage for AI/ML with S3 RDMA
+Jason Goldschmidt
+Distinguished Engineer
+Dell
+Modeling & Simulation
+San Tomas + Lawrence - Mon Sep 15 | 1:30pm
+CXL Ecosystem Innovation Leveraging QEMU-based Emulation
+Anisa Su
+Associate Engineer,
+Samsung
+Adam Manzanares
+Director,
+Samsung
+AI / ML
+Winchester - Mon Sep 15 | 1:30pm
+KV-Cache Storage Offloading for Efficient Inference in LLMs
+Ugur Kaynar
+Distinguished Engineer,
+Dell
+Magic Memory
+Lafayette - Mon Sep 15 | 1:30pm
+Radical Reduction in Computing Costs with AI-powered Predictive Memory Technology
+Gary Smerdon
+CEO & Founder
+MEXT
+File Systems & Protocols
+Stevens Creek - Mon Sep 15 | 2:30pm
+Scalable Metadata in Distributed File Systems: Revisiting the GoogleFS Design for Exabyte-Scale Namespaces
+Piotr Modrzyk
+Principal Architect,
+Leil Storage
+AI / ML
+Winchester - Mon Sep 15 | 2:30pm
+Scaling RAG with NVME: DISKANN's Hybrid Approach to Vector Databases Indexing
+Alessandro Goncalves
+Storage Solutions Architect
+Solidigm
+Modeling & Simulation
+San Tomas + Lawrence - Mon Sep 15 | 2:30pm
+Simulating CXL.mem for Fun and Profit
+Diman Zad Tootaghaj
+Senior Researcher
+HPE
+Magic Memory
+Lafayette - Mon Sep 15 | 2:30pm
+Towards Memory Efficient RAG Pipelines with CXL Technology
+Arun George
+Associate Technical Director,
+Samsung Semiconductor India Research
+Roshan Nair
+Staff Engineer
+Samsung Semiconductor India Research, Bangalore
+AI / ML
+Winchester - Mon Sep 15 | 3:35pm
+448G/lane? PCIe™ 7.0? E2 form factor? Suffer the egos of the opinionated experts working to meet the bandwidth, interconnect, and capacity for these AI capable interconnects and form factors.
+Anthony Constantine
+Distinguished Member of Technical Staff,
+Micron Technology
+Mike Allison
+Sr. Director NAND Product Planning - Standards
+Samsung Semiconductor Inc.
+John Geldman
+Director, SSD Industry Standards
+KIOXIA
+Magic Memory
+Lafayette - Mon Sep 15 | 3:35pm
+Compute Express Link (CXL) as a Scalable and Highly Cost-Effective Memory Architecture for Modern Computing Workloads
+Pramod Peethambaran
+Director of Engineering,
+Samsung
+Modeling & Simulation
+San Tomas + Lawrence - Mon Sep 15 | 3:35pm
+Smarter Cloud Storage—Optimizing Costs with Tiering and Automation
+Shruti Sethi
+Senior PM
+Microsoft
+Vignesh Shanbhag
+PM,
+Microsoft
+File Systems & Protocols
+Stevens Creek - Mon Sep 15 | 3:35pm
+Zoned XFS: Transparent and Efficient Zoned Storage Support For Scalable Storage Systems
+Christoph Hellwig
+Kernel Hacker,
+[N/A]
+Damien Le Moal
+Distinguished Engineer,
+Western Digital
+Magic Memory
+Lafayette - Mon Sep 15 | 4:35pm
+Advantages of CXL Memory Pooling and Tiering
+Anil Godbole
+MWG Co-Chair,
+CXL Consortium
+Modeling & Simulation
+San Tomas + Lawrence - Mon Sep 15 | 4:35pm
+Design Specification and AI-Driven Digital Twin Architecture for Storage Devices
+Hemant Gaikwad
+Technical Staff,
+Dell Technologies
+Rahul Vishwakarma
+CTO
+WorkOnward
+File Systems & Protocols
+Stevens Creek - Mon Sep 15 | 4:35pm
+Open Flash Platform: An Initiative for Open, Highly Efficient AI Storage
+David Flynn
+CEO, Co-Founder,
+Hammerspace
+AI / ML
+Winchester - Mon Sep 15 | 4:35pm
+Small Granularity Graph Neural Network Training and the Future of Storage
+John Mazzie
+MTS Systems Performance Engineer
+Micron Technology
+Magic Memory
+Lafayette - Mon Sep 15 | 5:00pm
+Host Addressing of NVMe Subsystem Local Memory
+Jason Molgaard
+Principal Storage Solutions Architect,
+Solidigm
+Birds of a Feather
+Stevens Creek - Mon Sep 15 | 7:00pm
+Object Storage for Structured Storage
+Himabindu Tummala
+Distinguished Engineer
+Dell Technologies
+Birds of a Feather
+San Tomas + Lawrence - Mon Sep 15 | 7:00pm
+Power Metric Extensions for Performance IO Tools
+Wayne Adams
+SNIA Chairman Emeritus,
+Industry Advisor
+David Slik
+Scientist,
+Huawei Technologies Canada Co., Ltd
+Birds of a Feather
+Winchester - Mon Sep 15 | 7:00pm
+S3 Interoperability - Adoption Proliferation and Strategic Testing
+Michael Hoard
+Chair for Cloud Storage Technologies (CST) Community,
+SNIA
+Adam Gray
+Principal Software Engineer, IBM / Cloud Object Storage (COS) Test Tools TWG Chair, SNIA
+Birds of a Feather
+San Tomas + Lawrence - Mon Sep 15 | 8:00pm
+AI and Performance Expansion - Total Cost of Ownership (TCO) Model 2.0
+Jonmichael Hands
+CEO, FarmGPU / AI Technologist, Solidigm / Chair, Board of Directors - Circular Drive Initiative
+Nader Salessi
+Principal
+Salessi Technology Advisors
+Birds of a Feather
+Stevens Creek - Mon Sep 15 | 8:00pm
+S3 over RDMA
+Jason Goldschmidt
+Distinguished Engineer
+Dell
+Birds of a Feather
+Winchester - Mon Sep 15 | 8:00pm
+Toward an ISO Standard for an Open Long-Term Storage Framework
+Steffen Hellmold
+Fellow
+Everspin
+Keynote
+Santa Clara Ballroom - Tue Sep 16 | 8:30am
+Welcome Remarks and Keynote Introduction
+Scott Shadley
+Director of Leadership Narrative and Evangelist,
+Solidigm
+Keynote
+Santa Clara Ballroom - Tue Sep 16 | 8:45am
+State of the HPC-AI Market ― Highlights from End-User Research on Technology Gaps for HPC and AI
+Addison Snell
+CEO,
+Intersect360 Research
+Keynote
+Santa Clara Ballroom - Tue Sep 16 | 9:25am
+Storage Blending: The Evolving Role of HDD and SSD in Data Systems for an AI and Analytics Era
+Steven Wells
+Fellow Emeritus,
+Industry Veteran
+Curtis Ballard
+Storage Technology Architect
+AMD
+Mohamad EL-Batal
+Office of the CTO Chief Technologist,
+Seagate Technology
+Madhavan Ravi
+Hardware Systems Engineer,
+Meta
+Currie Munce
+Senior Storage Strategist & Advisor
+Micron Technology
+Keynote
+Santa Clara Ballroom - Tue Sep 16 | 10:20am
+Maximizing the Benefits of QLC Flash with Pure's Hyperscale Architecture for Applications Ranging from AI/ML to HDD Displacement
+Riley Thomasson
+Member of Technical Staff,
+Pure Storage
+Keynote
+Santa Clara Ballroom - Tue Sep 16 | 11:00am
+SNIA and OCP - Driving Open Storage and Networking
+James Kelly
+VP Market Intelligence and Innovation,
+OCP Foundation
+Keynote
+Santa Clara Ballroom - Tue Sep 16 | 11:30am
+Storage.AI™ from SNIA - Industry Leaders and Partners Join Forces
+J Metz
+Chair, SNIA Board of Directors / Technical Director for Systems Design, AMD
+Magic Memory
+Lafayette - Tue Sep 16 | 1:00pm
+CXL Memory in Windows
+Chet Douglas
+Principal Software Engineer,
+Microsoft
+Scott Lee
+Principal Software Engineer Lead,
+Microsoft
+Data / Storage Architecture
+San Tomas + Lawrence - Tue Sep 16 | 1:00pm
+SSD Virtualization: Enabling New Possibilities for SSD-Based Ecosystems
+Daniel Helmick
+Principal Architect,
+Samsung
+AI / ML
+Stevens Creek - Tue Sep 16 | 1:00pm
+Storage Devices for the AI Data Center
+Erich Haratsch
+Senior Distinguished Engineer
+Marvell
+File Systems & Protocols
+Winchester - Tue Sep 16 | 1:00pm
+Taming the Multi-Protocol Jungle: Unifying File and Object Access in Modern Data Workflows
+Erez Zilber
+SW Architect,
+VAST Data
+File Systems & Protocols
+Winchester - Tue Sep 16 | 2:00pm
+Choosing Your AI Storage Protocol: A Deep Dive into SMB and NFS Performance, Tuning, and Overhead
+Sergei Platonov
+VP of Strategy
+Xinnor
+Magic Memory
+Lafayette - Tue Sep 16 | 2:00pm
+SNIA SDXI v1.1 Data Movement Accelerator Interface Update
+William Moyes
+Fellow
+AMD
+Shyam Iyer
+Distinguished Engineer
+--
+Technical Council, SDXI TWG Chair
+Dell Technologies
+--
+SNIA
+AI / ML
+Stevens Creek - Tue Sep 16 | 2:00pm
+Storage for AI in Public Clouds: Case Study of Vela in IBM Cloud
+Vasily Tarasov
+Principal Research Scientist,
+IBM
+Data / Storage Architecture
+San Tomas + Lawrence - Tue Sep 16 | 2:00pm
+Storage Multi-Queue on Windows - A New Stack for High Performance Storage Hardware
+Scott Lee
+Principal Software Engineer Lead,
+Microsoft
+Magic Memory
+Lafayette - Tue Sep 16 | 2:25pm
+Can SDXI work with NVMe?
+Jason Molgaard
+Principal Storage Solutions Architect,
+Solidigm
+Shyam Iyer
+Distinguished Engineer
+--
+Technical Council, SDXI TWG Chair
+Dell Technologies
+--
+SNIA
+File Systems & Protocols
+Winchester - Tue Sep 16 | 3:05pm
+Eliminating NTLM in Storage: Modernizing SMB Authentication on Windows
+Mariam Gewida
+Product Manager,
+Microsoft
+Tanmay Pydisetti
+Software Engineer,
+Microsoft
+AI / ML
+Stevens Creek - Tue Sep 16 | 3:05pm
+Storage Implications for the New Generation of AI Applications
+CJ Newburn
+Distinguished Engineer,
+NVIDIA
+Wen-Mei Hwu
+Senior Distinguished Research Scientist and Senior Research Director,
+NVIDIA
+Cloud Storage
+Lafayette - Tue Sep 16 | 3:05pm
+War Stories from the Storage Trenches: Moving Data Across NFS, SMB, and S3
+Carl D'Halluin
+CTO,
+Datadobi
+Data / Storage Architecture
+San Tomas + Lawrence - Tue Sep 16 | 3:05pm
+Why should we have yet another Enterprise and Datacenter Standard Form Factor for SSDs?
+Anthony Constantine
+Distinguished Member of Technical Staff,
+Micron Technology
+File Systems & Protocols
+Winchester - Tue Sep 16 | 4:05pm
+Activating Untapped Tier 0 Storage Within Your GPU- and CPU-based Compute Clusters
+Floyd Christofferson
+VP Product Marketing,
+Hammerspace
+Emerging Technologies
+San Tomas + Lawrence - Tue Sep 16 | 4:05pm
+OCP Storage Project Update
+Ross Stenfort
+Distinguished Engineer, SSD Architecture
+Sandisk
+Emerging Technologies
+Lafayette - Tue Sep 16 | 4:05pm
+The Information Bank: A Proposal for the Next Class of Storage Solving 50 Year Old Problems Managing Unstructured Data
+Bruce Thompson
+CEO,
+In2Bank
+AI / ML
+Stevens Creek - Tue Sep 16 | 4:05pm
+Towards Building Flexible, Efficient and Resilient Training with Adaptive Checkpointing on AMD GPU Platforms
+Pratik Mishra
+Senior Staff - Research,
+AMD
+Data / Storage Architecture
+San Tomas + Lawrence - Tue Sep 16 | 4:30pm
+Fibre Channel Update - What you need to know about the Dawn of 256GFC (Gen 9)
+Howard Johnson
+Brocade Storage Networking, Technology Architect - Broadcom / Board, FCIA
+Mark Jones
+ECD, Director of Technical Marketing and Performance / Chairman
+Broadcom / FCIA
+Birds of a Feather
+Winchester - Tue Sep 16 | 7:00pm
+Cruising with Automotive Storage
+Jason Molgaard
+Principal Storage Solutions Architect,
+Solidigm
+Birds of a Feather
+San Tomas + Lawrence - Tue Sep 16 | 7:00pm
+SMB3 Posix/Linux Extensions
+Steven  French
+Principal Software Engineer,
+Microsoft
+Birds of a Feather
+Stevens Creek - Tue Sep 16 | 7:00pm
+Storage.AI - The Evolution of Data with SNIA
+J Metz
+Chair, SNIA Board of Directors / Technical Director for Systems Design, AMD
+Birds of a Feather
+Winchester - Tue Sep 16 | 8:00pm
+Challenges and Solutions to Testing AI at Scale
+Venkat Pullela
+Chief Technologist, Networking,
+Keysight Technologies
+Birds of a Feather
+San Tomas + Lawrence - Tue Sep 16 | 8:00pm
+Directing the Future of our Industry: Can we develop the next class of storage?
+Bruce Thompson
+CEO,
+In2Bank
+Birds of a Feather
+Stevens Creek - Tue Sep 16 | 8:00pm
+Storage Blending: The Evolving Role of HDD and SSD in Data Systems for an AI and Analytics Era
+Steven Wells
+Fellow Emeritus,
+Industry Veteran
+Cloud Storage
+Winchester - Wed Sep 17 | 8:30am
+Cloud Storage Considerations for Retrieval Augmented Generation (RAG) in AI Applications
+Scott Hoag
+Principal Product Manager,
+Microsoft
+AI / ML
+Stevens Creek - Wed Sep 17 | 8:30am
+Discussion and Analysis of the MLPerf Storage Benchmark Suite and AI Storage Workloads
+Wes Vaske
+SMTS, High Performance Storage Solutions Architect
+Micron Technology
+File Systems & Protocols
+Lafayette - Wed Sep 17 | 8:30am
+Famfs: Get Ready for Big Pools of Disaggregated Shared Memory
+John Groves
+Technical Director / Co-Chair
+Micron Technology / CXL Consortium Software and Systems Working Group
+File Systems & Protocols
+San Tomas + Lawrence - Wed Sep 17 | 8:30am
+Highly Scalable, Masterless, Distributed Filesystem at Rubrik
+Abhinav Agarwal
+Senior Software Engineer,
+Rubrik
+Avishek Ganguli
+Senior Software Engineer,
+Rubrik
+AI / ML
+Stevens Creek - Wed Sep 17 | 9:30am
+Assessing AI Storage Communication Performance At Scale
+Cliff Tavares
+Senior Director Engineering,
+Keysight Technologies
+Venkat Pullela
+Chief Technologist, Networking,
+Keysight Technologies
+Cloud Storage
+Winchester - Wed Sep 17 | 9:30am
+Blending Objects and Files in Google Cloud Storage
+Jeff Terrace
+Senior Staff Software Engineer,
+Google
+Hsiu-Fan Wang
+Senior Staff Software Engineer,
+Google
+Emerging Technologies
+San Tomas + Lawrence - Wed Sep 17 | 9:30am
+Chiplets, UCIe, Persistent Memory, and Heterogeneous Integration: The Processor Chip of the Future!
+Jim Handy
+General Director
+Objective Analysis
+Tom Coughlin
+President,
+Coughlin Associates
+File Systems & Protocols
+Lafayette - Wed Sep 17 | 9:30am
+Scaling Secure File Access - what's New in Linux SMB3.1.1: Performance, Security, and Beyond
+Steven  French
+Principal Software Engineer,
+Microsoft
+File Systems & Protocols
+Lafayette - Wed Sep 17 | 10:35am
+Always-On Diagnostics: eBPF-Powered Insights for Linux SMB and NFS Clients
+Meetakshi Setiya
+Software Engineer,
+Microsoft
+AI / ML
+Stevens Creek - Wed Sep 17 | 10:35am
+Beyond Throughput: Benchmarking Storage for the Complex I/O Patterns of AI with MLPerf Storage and DLIO
+Huihuo Zheng
+Computer Scientist,
+Argonne National Laboratory
+Cloud Storage
+Winchester - Wed Sep 17 | 10:35am
+CSAL with Core Scaling for RAID5F: Revolutionizing Cloud Storage Performance and Reliability
+Mariusz Barczak
+Principal Engineer - Storage Software Architect,
+Solidigm
+Sarika Mehta
+Senior Storage Solutions Architect,
+Solidigm
+Data / Storage Architecture
+San Tomas + Lawrence - Wed Sep 17 | 10:35am
+Towards Unified Knowledge Platforms: Evolving Storage Systems for Generative and Agentic AI
+Annmary Justine Koomthanam
+Senior Research Engineer,
+HPE
+Srikant Varadan
+Distinguished Technologist,
+HPE
+Cloud Storage
+Winchester - Wed Sep 17 | 11:35am
+Enabling Standard Block Protocols on a Distributed Cloud-Native Platform - Azure Storage
+Emily Kilian
+Principal Software Engineer,
+Microsoft
+Yuemin Lu
+Principal Product Manager/Architect,
+Microsoft
+AI / ML
+Stevens Creek - Wed Sep 17 | 11:35am
+Gen6 is coming, but what is Needed from NV Storage?
+Suresh Rajgopal
+SSD Systems Architect - DMTS,
+Micron Technology
+Data / Storage Architecture
+San Tomas + Lawrence - Wed Sep 17 | 11:35am
+Global Distributed Client-side Caching for HPC/AI Storage Systems
+Clarete Crasta
+Senior Principal Engineer
+HPE
+David Emberson
+Senior Distinguished Technologist,
+HPE
+File Systems & Protocols
+Lafayette - Wed Sep 17 | 11:35am
+New Transports in Samba: QUIC and SMB-Direct Support
+Stefan Metzmacher
+Developer
+SerNet
+Emerging Technologies
+San Tomas + Lawrence - Wed Sep 17 | 1:30pm
+Data-Intensive Inference Done Better: Scaling Models and RAG in Limited Memory with SSD Offload
+Ace Stryker
+Director of Market Development,
+Solidigm
+AI / ML
+Stevens Creek - Wed Sep 17 | 1:30pm
+Demystifying Data Flows During LLM Training
+Bill Lynn
+Fellow, Systems Design Engineering
+AMD
+Cloud Storage
+Winchester - Wed Sep 17 | 1:30pm
+Modern Data Management at Exabyte Scale — With Visibility, Efficiency, and Control
+Akshay Agrawal
+Principal Product Manager,
+Microsoft
+Preethi Thippeswamy
+Product Manager,
+Microsoft
+File Systems & Protocols
+Lafayette - Wed Sep 17 | 1:30pm
+Samba 2025: Enterprise-Ready, Cloud-Optimized
+Ralph Böhme
+Developer
+SerNet
+Cloud Storage
+Winchester - Wed Sep 17 | 2:30pm
+CDMI 3.0: Standardized Management of any URI-accessible Resource
+David Slik
+Scientist,
+Huawei Technologies Canada Co., Ltd
+AI / ML
+Stevens Creek - Wed Sep 17 | 2:30pm
+Optimizing Hyperscale Flash Storage Innovations in Large-Capacity QLC, Host-Based FTL, Configurable Indirection Unit and Application-Optimizing Data Placement
+Joshua Freilich
+Principal Engineer
+Everpure
+Data Security
+San Tomas + Lawrence - Wed Sep 17 | 2:30pm
+SPDM PQC & Authorization
+Jeff Hilland
+President / SPDM WG Co-Chair; Distinguished Technologist,
+HPE
+Brett Henning
+Security Architect, Broadcom; President / SPDM WG Co-Chair,
+DMTF
+File Systems & Protocols
+Lafayette - Wed Sep 17 | 2:30pm
+Why S3FS Fails in AI/ML — and How to Achieve Scalable POSIX Access Anyway
+Rui Su
+Co-Founder,
+Juicedata
+AI / ML
+Stevens Creek - Wed Sep 17 | 3:35pm
+AI Driven Mass-Storage Evolution
+Mohamad EL-Batal
+Office of the CTO Chief Technologist,
+Seagate Technology
+Thomas Prohofsky
+Principal Engineer, CTO Office,
+Seagate Technology
+Data Security
+San Tomas + Lawrence - Wed Sep 17 | 3:35pm
+New Developments in Data Security Algorithms
+Paul Suhler
+Principal Engineer, SSD Standards, KIOXIA; Security in Storage Working Group Chair,
+IEEE
+Cloud Storage
+Winchester - Wed Sep 17 | 3:35pm
+Report from September ‘25 Cloud Object Storage Plugfest (community driven S3 compatibility testing)
+Jeff Terrace
+Senior Staff Software Engineer,
+Google
+Frank Borich
+Principal Software Engineer,
+IBM
+Management
+Lafayette - Wed Sep 17 | 3:35pm
+What’s New with SNIA Swordfish®: Standards-Based Storage Management for Enterprise and Data Center
+Richelle Ahlvers
+Ecosystem Enabling Director, Datacenter - AI Business, Intel / Vice Chair, Board of Directors, SNIA
+Cloud Storage
+Winchester - Wed Sep 17 | 4:00pm
+SNIA Cloud Object Storage Test Tools - Foundation for Heterogeneous Multi-Vendor Interoperability
+Adam Gray
+Principal Software Engineer, IBM / Cloud Object Storage (COS) Test Tools TWG Chair, SNIA
+Michael Hoard
+Chair for Cloud Storage Technologies (CST) Community,
+SNIA
+Data Security
+San Tomas + Lawrence - Wed Sep 17 | 4:35pm
+Emerging Trends in Automotive Fabrics and Data Security
+Bill Gervasi
+Principal Memory Solutions Architect / Chair, Emerging Memories
+Monolithic Power Systems / JEDEC
+Junjian Zhao
+Technical Marketing & Apps Engineering,
+MPS
+AI / ML
+Stevens Creek - Wed Sep 17 | 4:35pm
+Enhancing Defect Triaging in Storage Systems Using Generative AI from Integration Test-Based Knowledge Graphs
+Nuthan Prasad B N
+Expert,
+HPE
+Dhishankar Sengupta
+Distinguished Technologist
+HPE
+Emerging Technologies
+Winchester - Wed Sep 17 | 4:35pm
+Media Objectives for Next-Generation Video Games
+John Carlsen
+Principal,
+Syncopated Systems
+Management
+Lafayette - Wed Sep 17 | 4:35pm
+The Latest Features in DMTF Redfish® for Storage Management
+Jeff Hilland
+President / SPDM WG Co-Chair; Distinguished Technologist,
+HPE
+Management
+Lafayette - Wed Sep 17 | 5:00pm
+OFA Sunfish: New Applications for Distributed Storage with SNIA Swordfish®
+Nathan Hanford
+Computer Scientist,
+Livermore Computing Division, Lawrence Livermore National Laboratory
+SNIA Developer Conference(SDC) - September 27-29, 2027
+Follow us on LinkedIn
+SDC 2027 is brought to you by SNIA. SNIA is an industry association committed to its mission of worldwide leadership developing and promoting architectures, standards, education and vendor-neutral collaboration.
