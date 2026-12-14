@@ -17,7 +17,7 @@ ramo `claude/festive-planck-nqs3n9` (`docs/ricerca-idee/`); le misure del labora
 - **Verificato:** che le funzioni gratuite di OpenJDK (JEP 346, 351, 546, bozze G1) lavorano sulla memoria vuota e non
   sugli oggetti vivi freddi (lette le JEP e gli articoli InfoQ); che Clove misura la temperatura per oggetto dentro ZGC/JDK 21
   ma non toglie il freddo dal lavoro del GC (letto il paper); l'heap della NameNode di LinkedIn (380 GB, 1,1 miliardi di oggetti); il valore in $ della RAM
-  liberabile su tutte le NameNode di quel cluster (calcolo con due prezzi indipendenti; numero di Observer ipotizzato);
+  liberabile su tutte le NameNode di quel cluster (calcolo in due modi indipendenti nella quantità e nei prezzi; numero di Observer ipotizzato);
   che Hitachi ha già un heap fuori dal GC, ma contro le pause; che Azul non pubblica i ricavi.
 - **NON verificato:** i ricavi di Azul (solo una stima di terzi); il prezzo di MEXT; quanta parte dei job Spark tiene
   oggetti nell'heap; il tempo e il costo per costruire la JVM modificata (stima mia); che un cliente paghi; se TeraHeap
