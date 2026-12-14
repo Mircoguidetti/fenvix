@@ -1,0 +1,10 @@
+A) Counterpoint 12 $/GB x 2Q x 3Q x 4Q (senza 1Q26): 23.57 - 26.54 $/GB (limite basso)
+   meno NVMe 0,504..0,753 $/GB [W4021, W4020], k=1..2: 22.06 - 26.04 $/GB
+B) Hetzner 64->192 GB DDR5 ECC: 2.930 $/GB-mese; 128->192: 3.469; NVMe 2 TB: 0.0312 $/GB-mese
+   netto (k=1..2): 2.867 - 3.438 $/GB-mese = 34.4 - 41.2 $/GB-anno
+C) on-demand: RAM 2.85 $/GiB-mese, NVMe locale 0.147 $/GB-mese, rapporto 19 : 1
+C) riservata 3 anni: RAM 1.25 $/GiB-mese, NVMe locale 0.051 $/GB-mese, rapporto 25 : 1
+C) regressione c7i/m7i/r7i on-demand: 2.66 $/GiB-mese = 31.9 $/GiB-anno
+C) EMR Serverless memoria: 50.6 $/GB-anno [W4023:282]
+AX102 12 mesi: (259+129/12)/(104+269/12) = +113%
+AX102 36 mesi: (259+129/36)/(104+269/36) = +136%

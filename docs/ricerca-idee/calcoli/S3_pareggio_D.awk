@@ -33,7 +33,6 @@ function server2(ln, lp, cap, kk, bud,    i, cost, n, pool, low, r) {
   for (i = M - kk + 1; i <= M; i++) {
     if (i <= M - kk + cap) { cost += lp * R[i]; pool++ } else cost += ln * R[i]
   }
-  if (cost > bud) return 0     # il pool peggiora: la simulazione non sposta nulla in piu'
   low = M - kk + pool; n = kk
   while (n < M - 1) {
     i = M - n

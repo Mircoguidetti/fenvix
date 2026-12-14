@@ -12,6 +12,14 @@ Differenze nello stesso banco (non dipendono da L_loc):
   f=0.25: X_tcp_kernel= 54.6  X_ib= 0.0  X_nvmeof= 20.5  D_ssd= 107.0  -> X_tcp_kernel < D_ssd: si
   f=0.30: X_tcp_kernel= 58.5  X_ib= 0.0  X_nvmeof= 22.0  D_ssd= 114.6  -> X_tcp_kernel < D_ssd: si
 
+(f = 0,00: escluso dalla fonte, R8001 r.452-454; stampato solo per confronto con il giro 4)
+Lettura sincrona da RAMCloud misurata [R8001 Tabella I]: READ_PAGE 15.62 us; X_ib dalla sottrazione: 0.0 us -> la sottrazione misura il ritardo visibile, non la rete
+
 Confronto diretto nella stessa VM (f=0,25, L_loc 0-10 us):
   FluidMem Memcached (TCP kernel, IPoIB): 84.4-87.7  contro  Swap SSD: 138.7-142.1
   FluidMem Memcached (TCP kernel, IPoIB): 84.4-87.7  contro  Swap NVMeoF (RDMA): 52.3-55.6
+
+Rilievo G4-B5: swap con quota locale piu' bassa (f_swap = (1 - 0,3)/4), FluidMem con f = 0,25-0,30:
+  Swap SSD: f_swap=0.175: 127.0-129.2 us per fault remoto
+  Swap NVMeoF (RDMA): f_swap=0.175: 48.5-50.6 us per fault remoto
+  FluidMem Memcached (TCP kernel), f 0,25-0,30: 84.4-94.0 us per fault remoto

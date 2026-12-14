@@ -8,6 +8,8 @@ Ricercatore del tema T3. Metodo: `istruzioni-giro-olix.md` e `istruzioni-ricerca
 **Corretta ancora dopo il giro 2** (`revisione-T-giro2.md`; risposta in `risposta-revisione-T-giro2.md`): parti segnate
 "(giro 2)". Calcoli nuovi o rifatti: `calcoli/T3_snowflake_configurato.py` e `.awk` (motore al secondo, result cache
 non garantito), `calcoli/T3_pentest.py` e `.awk` (idea 5).
+**Corretta dopo il giro 3** (`revisione-T-giro3.md`; risposta in `risposta-revisione-T-giro3.md`): parti segnate
+"(giro 3)". `calcoli/T3_pentest.py` riscritto nei testi (numeri uguali).
 
 ## Pagine
 
@@ -46,7 +48,7 @@ warehouse; scaricata dal revisore, riletta da me con le righe unite), R2004 (not
 | Greybeam (Snowflake) | seed nel 2025, cifra non trovata | il warehouse Snowflake per le query di lettura: le esegue su DuckDB | T3012 |
 | Espresso AI (Snowflake) | 11 M$ seed (maggio 2024) | spreco di calcolo Snowflake (prima SQL, poi instradamento) | [solo ricerca, pagina non letta: T3003 bloccata] |
 | Tigris (archiviazione) | 25 M$ Serie A (ottobre 2025) | i costi di uscita dei dati (egress) dei grandi cloud | T3019 |
-| Horizon3 (test di intrusione) | 100 M$ (2025), poi 250 M$ a 2 mld $ di valutazione (agosto 2026) | il pentester umano una volta l'anno | T3022 |
+| Horizon3 (test di intrusione) | 100 M$ (2025), poi 250 M$ a 2 mld $ di valutazione (agosto 2026) | il campione annuale del 5% (giro 3: per il venditore il pentest umano "won't disappear", si aggiunge) | T3022 riga 89 |
 | XBOW (test di intrusione) | 75 M$ Serie B, 117 M$ in tutto; poi 120 M$ Serie C nel 2026 | il pentester umano | T3026; Serie C [solo ricerca, T3021 bloccata] |
 | Realm, DataBahn, Axoflow (dati di sicurezza) | 15, 17, 7 M$ (2025) | volume di dati mandato al SIEM (filtro prima) | [solo ricerca, pagine non lette] |
 
@@ -174,7 +176,8 @@ guarantee" il riuso [T4002]; prima supponevo rho = 100%, ipotesi **favorevole a 
 | Esterna 24/7, 5 query/min | 2.679-4.829 | 3.579-6.269 | - | - |
 | Esterna 24/7, 20 query/min | 4.140-7.020 | 2.880-7.920 | - | - |
 
-(per dashboard; la simulazione awk dà gli stessi numeri entro l'1-2%). Quindi "risparmio zero sulle dashboard interne"
+(per dashboard; la simulazione awk dà gli stessi numeri entro il 4% (giro 3, rilievo B6: righe con rho 0,5, 120 contro
+125 $, 268 contro 276, 107 contro 111; le altre entro l'1%)). Quindi "risparmio zero sulle dashboard interne"
 **non era un risultato, era l'effetto dell'ipotesi della macchina sempre accesa**: con il motore al secondo è 282-510 $
 a noi l'anno per dashboard. Restano numeri piccoli. Sulle dashboard esterne gli interactive warehouse possono togliere
 anche questo (prezzo non verificato).
@@ -225,10 +228,10 @@ Non ho trovato quante sono. In alternativa la stessa idea su BigQuery o Databric
 **Esito: candidato debole, più debole dopo la revisione.** Architettura alternativa vera, risparmio misurabile dal
 contatore del cliente, pagamento a risparmio già accettato dal mercato (Keebo, letto da un aggregatore, T3029, non
 dal sito). Contro: almeno quattro concorrenti, pezzi open source, i clienti bravi lo fanno da sé; per un cliente già
-configurato il risparmio è **zero** sulle dashboard interne e resta solo sulle dashboard date ai clienti con carico
-continuo, che è proprio il caso per cui Snowflake vende gli interactive warehouse (prezzo non verificato).
-(giro 2) "Risparmio zero sulle dashboard interne" era l'effetto dell'ipotesi della macchina sempre accesa: con il motore
-al secondo [T3025] è 282-510 $ a noi l'anno per dashboard, e di più se il result cache non riusa (non è garantito,
+configurato il risparmio è piccolo sulle dashboard interne (giro 3, rilievo B8: tolto "zero", che era l'effetto
+dell'ipotesi della macchina sempre accesa) e resta più alto sulle dashboard date ai clienti con carico continuo, che è
+proprio il caso per cui Snowflake vende gli interactive warehouse (prezzo non verificato).
+(giro 2) Con il motore al secondo [T3025] il risparmio sulle dashboard interne è 282-510 $ a noi l'anno per dashboard, e di più se il result cache non riusa (non è garantito,
 T4002); servono **almeno** 124-514 clienti da 100 k$ per 1 M$/anno (minimo sotto ipotesi); costo di sincronizzazione
 non misurato. "Il migliore del tema": lo tolgo come
 giudizio; dopo il ricalcolo non è chiaramente sopra le idee 4 e 5 (vedi sintesi).
@@ -362,9 +365,11 @@ risparmio.
 
 ## Idea 5: test di intrusione continui fatti da agenti, per aziende medie europee
 
-**Cosa vendiamo e a chi:** test di intrusione (pentest) continui fatti da agenti, al posto dei giorni-uomo di un
-pentester una volta l'anno, per aziende medie europee che lo devono fare per NIS2 o DORA; pilot fisso, poi
-percentuale della spesa di pentest evitata.
+**Cosa vendiamo e a chi:** test di intrusione (pentest) continui fatti da agenti, per aziende medie europee che lo
+devono fare per NIS2 o DORA; pilot fisso, poi (giro 3, rilievo M3) **prezzo del servizio** come Horizon3. Prima
+scrivevo "al posto dei giorni-uomo di un pentester" e "percentuale della spesa di pentest evitata": la fonte che uso
+dice il contrario (sotto), quindi tolto. Questo **non rispetta** il vincolo del progetto "poi percentuale del risparmio
+verificato": è un motivo in più di debolezza per noi.
 
 Vicina a un'idea già studiata? Poco: K3 era "provare le patch su una copia del server", non attaccare.
 
@@ -373,10 +378,14 @@ Vicina a un'idea già studiata? Poco: K3 era "provare le patch su una copia del 
 1. **Collo di bottiglia: sì, in parte provato.** Il pentest umano campiona circa il 5% dell'infrastruttura una volta
    l'anno [fonte: T3022, dichiarazione di Horizon3]. Tariffe UE di 1.000-2.000 € al giorno per consulente [solo
    ricerca, T3023 bloccata].
-2. **Architettura alternativa: sì.** "Il vero concorrente non sono altri software, è il modello esistente" [fonte:
-   T3022]; XBOW è stato il primo sistema autonomo al primo posto della classifica USA di HackerOne [fonte: T3026].
+2. **Architettura alternativa: sì, ma si aggiunge, non sostituisce.** (giro 3, rilievo M3, frase intera) "The real
+   competition isn't other software vendors; it's the existing model, according to Hartley. Most companies hire human
+   security firms to run annual tests and those won't disappear, he continued. What's shifting is what clients demand
+   after signing up: Instead of sampling 5% of infrastructure once yearly, they now want to scan everything monthly or
+   weekly" [fonte: T3022 riga 89]. Per il venditore stesso il test automatico **si aggiunge** al pentest umano annuale;
+   prima citavo solo la prima frase. Se NIS2 o DORA chiedano test fatti da persone: non l'ho verificato. XBOW è stato il primo sistema autonomo al primo posto della classifica USA di HackerOne [fonte: T3026].
 3. **Vantaggio strutturale: sì** (toglie la dipendenza da persone scarse).
-4. **Mercato grande: sì.** Horizon3 vicino a 100 M$ di ricavi ricorrenti, circa 7.200-7.300 clienti, 250 M$ a 2 mld $
+4. **Mercato grande: sì.** Horizon3 vicino a 100 M$ di ricavi ricorrenti l'anno prima ("last year" [T3022 riga 85], giro 3, B9), circa 7.200-7.300 clienti, 250 M$ a 2 mld $
    di valutazione [fonte: T3022]; XBOW 117 M$ raccolti fino alla Serie B [fonte: T3026].
 5. **Nuova economia: sì.** Prova continua di tutto invece del campione annuale [fonte: T3022].
 
@@ -389,10 +398,14 @@ sicurezza. (giro 2) **Calcolo fatto** con l'unico ingresso pubblico letto (`calc
 aritmetico in `T3_pentest.awk`, non indipendente: un solo ingresso). Si conta: quanto paga in media un cliente per il
 sostituto automatico. Horizon3 "approached $100 million in annual recurring revenue last year" [fonte: T3022 riga 85]
 con "roughly 7,200 to 7,300 customers" [fonte: T3022 riga 95] (numeri del venditore): **13.699-13.889 $ per cliente
-l'anno**, fino a circa 30.556 $ se l'ARR di quest'anno è cresciuto ancora del 120% (ipotesi). Limiti: ARR dell'anno
-prima contro clienti di oggi; media tirata in alto dai clienti grandi (da piccole imprese tramite fornitori gestiti a
-Fortune 10). Per noi: se facciamo pagare come Horizon3, servono **33-73 clienti** per 1 M$ l'anno; se prendiamo il 25%
-di una spesa evitata pari a quel prezzo (ipotesi), 3.425-7.639 $ per cliente e **131-292 clienti**. Le tariffe dei
+l'anno**; (giro 3, rilievo B9) la fonte dice +120% "last year" e che "expects to accelerate growth this year" [T3022
+riga 85]: se il venditore ha ragione la crescita di quest'anno è **almeno** +120%, quindi **almeno circa 30.556 $** per
+cliente a fine 2026 (con i clienti fermi a 7.200, ipotesi). Limiti: ARR dell'anno prima contro clienti di oggi; media
+tirata in alto dai clienti grandi (da piccole imprese tramite fornitori gestiti a Fortune 10). Per noi: se facciamo
+pagare come Horizon3, servono **33-73 clienti** per 1 M$ l'anno (al massimo 33 se il prezzo medio è salito a 30.556 $).
+(giro 3, rilievo M3) Il "Modo 2" di prima (25% di una spesa evitata pari al prezzo di Horizon3, 131-292 clienti) **non ha
+base**: per la fonte la spesa per il pentest umano "won't disappear" [T3022 riga 89], quindi la spesa evitata può essere
+vicina a zero. Resta solo il "Modo 1", che è un prezzo, non una percentuale del risparmio. Le tariffe dei
 pentest umani in Europa restano non lette (T3023 bloccata). (4) Difendibile: no per
 noi. Il "mercato più piccolo" è già preso: Horizon3 vende anche a fornitori di servizi gestiti per piccole imprese e
 ha aperto ad Amsterdam a giugno 2026 [fonte: T3022].
@@ -401,8 +414,10 @@ ha aperto ad Amsterdam a giugno 2026 [fonte: T3022].
 si prende un rischio legale e di danno che non posso verificare io con un test. Horizon3 dice di aver speso circa
 100 M$ in ricerca per rendere gli attacchi prevedibili e controllabili [fonte: T3022].
 
-**Esito: candidato debole per noi.** Idea OLIX vera e soldi veri, ma il segmento piccolo è già servito e il rischio
-non è adatto ai nostri vincoli.
+**Esito: candidato debole per noi, più debole dopo il giro 3.** Idea OLIX vera e soldi veri, ma il segmento piccolo è
+già servito e il rischio non è adatto ai nostri vincoli. (giro 3) Motivo in più: per il venditore stesso il test
+automatico non toglie il pentest umano [T3022 riga 89], quindi il pagamento a percentuale del risparmio (vincolo del
+progetto) non ha base; resta solo un prezzo di servizio (33-73 clienti per 1 M$, come Horizon3).
 
 ---
 
@@ -453,3 +468,5 @@ non è adatto ai nostri vincoli.
   guarantee" [T4002]. Il prezzo al secondo del motore DuckDB è quello di MotherDuck (venditore e concorrente) [T3025].
 - (giro 2) Ricavi medi per cliente di Horizon3: ARR e numero di clienti sono del venditore e di anni diversi [T3022];
   la mediana non è nota.
+- (giro 3) Se NIS2 o DORA chiedono test di intrusione fatti da persone; se qualche cliente riduce davvero i giorni di
+  pentest umano dopo il test automatico (la sola fonte letta, il venditore, dice di no [T3022 riga 89]).

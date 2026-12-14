@@ -223,7 +223,7 @@ Secondi modi:
     | B200 160 GB, phi = 1 | 0% | 0-13,6% | 0-24,5% | 15-78% |
 
     Il "circa zero" di prima regge **solo** con la ricarica sovrapposta al calcolo (0% in tutti i casi, anche B200 e GPU
-    non piena) oppure con ricarica che blocca ma GPU piena di KV e HBM da H100. Con ricarica che blocca, pause brevi
+    non piena) oppure con ricarica che blocca ma GPU piena di KV, HBM da H100 e pause di almeno 2 s. Con ricarica che blocca, pause brevi
     (1-2 s), GPU non piena o B200 la ritenzione toglie **fino al 9-25%** del tempo-GPU (i massimi vengono dalle pause di
     1,1-2 s; con le sole pause 2-30 s di R7001 il massimo va da 0% a 19% secondo il caso).
   - (giro 3) **Controllo indipendente, misurato (RD002, testo intero RG003):** RD002 usa **lo stesso conto 1:1** come
@@ -356,6 +356,21 @@ possesso da grande compratore [T4007 riga 45]: un piccolo paga di più).
 | 50% | 31.608 a 3,90 $/h (23.724-31.608) | negativo (-2.264 / -1.681) | 3.401-7.693 | 850-1.923 |
 
   A domanda ferma la RAM in più può costare più dell'energia risparmiata: valore **circa zero o negativo**.
+  (giro 3, rilievo B4) L'energia è un **tetto**: queste GPU erano usate al 5-50%, e spegnendole si risparmia il loro
+  consumo a vuoto, sotto il TDP di 350-700 W (quanto sotto, non l'ho verificato).
+- (giro 3, rilievo M2) **Le colonne "domanda che cresce" sopra sono un tetto**: valore = GPU liberate × prezzo vuol
+  dire che il cliente avrebbe comprato 7-9 GPU nuove su 10 (crescita del 70-90%). Con la regola di T2-A, **min(g, k)**,
+  e g = 20% (2 modelli nuovi su 10; RAM per 12 modelli: 3.067 $ l'anno) (`T1_T2_regola_unica.py`; simulazione
+  indipendente con 12 modelli in `T1_T2_regola_unica.awk`):
+
+| Uso | GPU nuove evitate (formula / simulazione) | Solo capacità, $ l'anno (RTX PRO 6000 - H100) | A noi 25% | Con l'energia delle GPU libere (tetto), a noi |
+|---|---|---|---|---|
+| 5% | 2 / 2 | 8.847-17.431 | **2.212-4.358** | 2.795-6.108 (sim. 2.722-5.889) |
+| 20% | 2 / 2 | 8.847-17.431 | **2.212-4.358** | 2.577-5.452 (sim. 2.504-5.233) |
+| 50% | 2 / 2 | 8.847-17.431 | **2.212-4.358** | uguale (nessuna GPU libera) |
+
+  Circa **4 volte meno** del tetto (a noi 9.785-22.422 $ a uso 5%). Con g = 50%: a noi 6.488-11.853 $ (uso 5-20%),
+  2.020-6.728 $ (uso 50%).
 Il valore dipende tutto dall'uso reale per modello, che non conosco (il 5% di Cast AI [T1030] è una media di cluster,
 non per modello).
 **(4) Difendibile?** Debole: un cliente con un ingegnere rifà llmux + un po' di regole.
@@ -369,7 +384,9 @@ un'impostazione di Run:ai (R2001), che Nvidia ha reso open source (T4004), oltre
 Streamer. Resta solo chi serve molti modelli senza Run:ai. (giro 2) Con GPU proprie il valore è **circa zero a domanda
 ferma**; se la domanda cresce, a uso 5% è 39.142-89.687 $ l'anno (prima 236.520-307.476 $ a prezzo d'affitto senza
 RAM: da 2,6 a 7,9 volte più basso; con la sola H100 2,6-3,4 volte con la formula, 3,4-4,4 con la simulazione).
-Nessuna prova che qualcuno paghi un terzo.
+(giro 3) Quei 39.142-89.687 $ sono il **tetto** (crescita del 70-90%); con crescita del 20% il valore è 8.847-17.431 $
+l'anno per 10 modelli, **a noi 2.212-4.358 $** (fino a 6.108 $ con l'energia, tetto), uguale con formula e
+simulazione. Nessuna prova che qualcuno paghi un terzo.
 
 ---
 
@@ -502,11 +519,17 @@ Nessun candidato forte in T1. Il motivo comune, con prove: in memoria e dati l'a
 arrivata dentro il software gratuito (vLLM, Kafka, OpenSearch) o è venduta da chi ha raccolto molto (Tensormesh,
 WEKA, turbopuffer, SNP). (giro 2) Tolto "la più vicina a OLIX resta A": non regge, perché anche il cuneo di A è in
 gran parte configurazione gratuita di Nvidia (Dynamo, SGLang, TensorRT-LLM) e il secondo modo indipendente lo dà
-vicino a zero contro un offload veloce. Nessuna delle tre deboli è chiaramente sopra le altre: A, B, C hanno ognuna un
+vicino a zero contro un offload veloce. (giro 3) Precisato: "circa zero" vale **in tempo-GPU, con la ricarica
+sovrapposta al calcolo o con GPU piena di KV e HBM da H100**; con ricarica che blocca, GPU non piena o B200 la
+ritenzione toglie fino al 9-25% del tempo-GPU, e le ricerche nuove (RD002, RD003) trovano guadagni grandi sui tempi
+quando la RAM dell'offload è piena. Il verdetto "debole" non cambia: il campo è affollato e vLLM ci lavora (RFC
+#37003). Nessuna delle tre deboli è chiaramente sopra le altre: A, B, C hanno ognuna un
 buco stretto (A: vLLM e il TTL non ancora in produzione; B: chi serve molti modelli senza Run:ai; C: clienti HANA
 Enterprise). La prova di A (30-80 $ di GPU, con il quarto modo) resta la più economica da fare. Dopo i due giri di
 revisione nessun verdetto è cambiato di categoria: A, B, C restano "deboli", tutte più deboli nei numeri (costo di
-possesso, regola delle GPU proprie, RAM, licenza Runtime, prezzi a gradini).
+possesso, regola delle GPU proprie, RAM, licenza Runtime, prezzi a gradini). (giro 3) Dopo il terzo giro: con la regola
+min(g, k) e crescita del 20%, A vale a noi 45-210 $ per GPU l'anno e B 2.212-4.358 $ per 10 modelli (prima 41-305 $ e
+9.785-22.422 $: erano tetti).
 
 ## Cosa non ho potuto verificare
 
@@ -524,7 +547,15 @@ possesso, regola delle GPU proprie, RAM, licenza Runtime, prezzi a gradini).
 - (giro 2) Se vLLM ha già la priorità nella ritenzione della KV (forum vLLM scaricato vuoto, T5001; solo ricerca dice
   "non ancora"). Perché il TTL sperimentale di Dynamo v1.0 non è nell'ultima versione (T5002 contro T5003).
 - (giro 2) Il consumo vero di una H100 ferma o spenta nel server (uso solo il TDP della scheda, T5005) e il prezzo
-  dell'energia fuori dagli USA.
+  dell'energia fuori dagli USA. (giro 3) Per questo tutti i valori "energia" sono **tetti**.
+- (giro 3) In T1-A: il rapporto vero tra HBM tenuta e tempo-GPU perso (phi) nel carico di un cliente (RD002 lo misura
+  1,3-1,7 a GPU satura, su un 70B, non sul mio 8B); se Dynamo, LMCache e vLLM sovrappongono la ricarica dalla RAM al
+  calcolo (decide tra 0% e 9-25%); i tempi di coda e la latenza (non contati); la HBM libera su B200 (180 GB è un dato
+  di un listino [T2030]; 160 GB per la KV è una mia ipotesi).
+- (giro 3) Il testo della RFC vLLM #37003 (GitHub bloccato, RG001) e lo stato di issue #47802 / PR #47837 (citati solo
+  dalla risposta automatica del forum, RG002).
+- (giro 3) "Chi cresce compra B200": nessuna fonte lo dice [deduzione]; con CoWoS "booked through 2027" [T2030] può
+  ricomprare H100 (caso stampato in `T1_T2_regola_unica.out`). La crescita della domanda g = 20% è un'ipotesi.
 - (giro 2) Il rapporto 4,2-6,3 di costo per token B200/H100 è misurato su un solo modello grande (T4007): per i
   modelli piccoli non verificato.
 - Prezzi di WEKA, VAST, Tensormesh, SNP: non pubblici o pagine bloccate.

@@ -16,8 +16,13 @@ Metodo (diverso dal metodo A, che e' una formula con rapporti letti nelle fonti)
     phi x (picco annuo naturale del gruppo) e durata 2 ore (si sposta al massimo 2 ore di quella
     potenza; l'energia spostata viene recuperata quando il gruppo e' sotto la soglia). Per ogni mese
     si cerca (bisezione) la soglia piu' bassa che il gruppo riesce a non superare mai.
-  * phi = 5%, 10%, 15%: IPOTESI, non verificata (fonti: tariffe orarie, 5,2% atteso e 7,1% misurato [U5020 r.42-43]; Lage Weide: il frigo sposta 0,5-1 MW
-    in un hub di 5 aziende, R5007 r.34 e r.38; dimensione dell'hub non nota).
+  * phi = 5%, 10%, 15%: IPOTESI, non verificata. Corretto giro 2 (G2-1): U5020 r.42-43 (5,2% / 7,1%) misura
+    altro (picchi di rete, alta tensione, tariffe orarie), non e' una conferma di phi. Indizi su un gruppo vero:
+    Lage Weide (5 aziende, 8 allacci GV, GTO Stedin): rispettato il contratto per un anno e "10-15% extra" da
+    togliere tra le 16 e le 20 [RI005 r.300, r.310, detto dal coordinatore, non una misura]; il frigo sposta
+    0,5-1 MW [R5007 r.38]. Fluvius/Sweco: load balancing della sola ricarica -26 kW su 828 kW di picco
+    [RI001 r.2302-2306, simulazione]. Nota: B sceglie la soglia del mese conoscendo il mese intero: e' un
+    MASSIMO; un EMS senza previsione ottiene in media il 62-67% del taglio [REV_U1_giro2_previsione.out].
 - tariffa: Liander MS 2026, kWcontract 2,29 e kWmax 3,57 EUR/kW/mese [U1022 r.116-125]; nel GTO le
   due voci si fatturano sul profilo netto del gruppo, kWmax sul massimo del MESE [R5001 r.2048-2051].
   kWcontract di gruppo = picco annuo del gruppo (stessa regola nei due casi, quindi il margine di

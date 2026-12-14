@@ -5,6 +5,8 @@ Stato: **passato dal revisore esterno** (`revisione-T-giro1.md`) e corretto il 1
 in `risposta-revisione-T-giro1.md`. Le parti cambiate sono segnate "(dopo revisione)". Non ancora passato da gstack.
 **Corretto ancora dopo il giro 2** (`revisione-T-giro2.md`; risposta in `risposta-revisione-T-giro2.md`): parti segnate
 "(giro 2)".
+**Corretto dopo il giro 3** (`revisione-T-giro3.md`; risposta in `risposta-revisione-T-giro3.md`): parti segnate
+"(giro 3)".
 Niente commit, nessun contatto, nessuna spesa.
 
 ## Pagine
@@ -151,12 +153,21 @@ valore è **0**; con g = 20% 105-210 k$ l'anno al prezzo H100 di possesso, 257-5
 525 k$. Simulazione mese per mese per 3 anni (awk): g = 20% → 97-356 k$; g = 50% → 103-534 k$. (giro 2) L'awk **non è
 un metodo indipendente**: stesso modello, controlla solo l'integrazione nel tempo.
 (giro 2) **Regola unica per le GPU proprie** (la stessa di T1-A e T1-B): a domanda ferma il valore è 0; se la domanda
-cresce vale la capacità **nuova** evitata, al prezzo di quella che si comprerebbe davvero. Chi cresce compra B200 (lo
-dice questa scheda), che per token costa 4,2-6,3 volte meno dell'H100 [T4007]. Ricalcolo (`T2_calcoli.py`, `.awk`):
+cresce vale la capacità **nuova** evitata, al prezzo di quella che si comprerebbe davvero. Chi cresce compra B200
+[deduzione: nessuna fonte lo dice; (giro 3, rilievo B5) CoWoS "booked through 2027" [T2030] vuol dire che chi cresce può
+non trovarle e ricomprare H100: caso stampato in `T1_T2_regola_unica.out`, 105-534 k$ con g = 20-50% e k = 10-64%], che per token
+costa 4,2-6,3 volte meno dell'H100 [T4007]. Ricalcolo (`T2_calcoli.py`, `.awk`):
 - g = 20%, k ≥ 20%: **33-50 k$ l'anno, a noi 8-12,5 k$** (prima 105-210 k$ e 26-52 k$); k = 10%: 17-25 k$;
 - g = 50%, k = 64%: 83-125 k$, a noi 21-31 k$. Il controllo mese per mese (awk), su tutti i casi con g > 0, dà
   15-127 k$ (a noi 4-32 k$).
 Il valore sul parco già pagato scende di 4-6 volte. Il rapporto 4,2-6,3 è misurato su un solo modello grande.
+(giro 3, rilievi M2 e B3) La regola ora è **una sola formula** per T1-A, T1-B e T2-A (`T1_T2_regola_unica.py`, `.awk`):
+capacità nuova evitata min(g, k) × N, più l'energia delle H100 che restano libere e si spengono, N − N(1+g)/(1+k)
+(**tetto**: consumo al TDP 350-700 W [T5005 riga 376], 9,52-14,27 c/kWh [T5006]). Per T2-A cambia solo la domanda
+ferma, che prima mettevo a 0 senza fonte ("il mix non spegne H100"): con k = 10-64% si spengono 11-49 H100 su 128,
+**3,2-42,9 k$ l'anno, a noi 0,8-10,7 k$** (k = 25%: 25 H100, a noi 1,8-5,5 k$). Con g = 20%: k = 25% 34,8-54,4 k$ (a
+noi 8,7-13,6 k$), k = 64% 43,2-79,7 k$ (a noi 10,8-19,9 k$). Il percorso mese per mese su 3 anni (awk) dà lo stesso
+ordine (g = 20%: 15,6-105,1 k$).
 Il "conto con i token" ($/Mtok di Spheron 0,89 → 0,54 [fonte: T2004]) dà 915 k$ a 128 GPU, ma usa lo stesso 39%:
 non è una conferma. La ricerca HMA-Serve dà di più (4,8×) ma su modelli 4-32B [fonte: T2005].
 
@@ -177,7 +188,8 @@ versione successiva [deduzione].
 **Esito: candidato debole (più debole dopo revisione).** Mercato vero e grande, ma (a) dove è configurazione non è
 OLIX; (b) dove non è configurazione c'è Gimlet con 392 M$; (c) il nuovo hardware vince per token di 4-6 volte
 [T4007], quindi il valore è solo sul parco già pagato, e lì è zero se la domanda non cresce e (giro 2) 33-50 k$
-l'anno per 128 H100 se cresce del 20% (capacità nuova al costo per token B200), a noi 8-12,5 k$; (d) i numeri di
+l'anno per 128 H100 se cresce del 20% (capacità nuova al costo per token B200), a noi 8-12,5 k$; (giro 3) a domanda
+ferma non è zero ma l'energia delle H100 spente, a noi 0,8-10,7 k$ l'anno (tetto); (d) i numeri di
 risparmio sono illustrativi (Spheron); (e) il segmento "aziende su prodotti supportati" [T2029] compra proprio il
 supporto che un fondatore solo non dà. Non lo chiudo: nessuna prova che il segmento non esista.
 
@@ -384,6 +396,9 @@ cliente è piccolo": al prezzo della macchina può arrivare a decine di migliaia
   clienti grandi.
 - **Nessuna idea del tema batte il candidato memoria a livelli KVM** del registro come rapporto tra spazio libero e
   fattibilità per un fondatore solo [deduzione].
+- (giro 3) Nessun verdetto cambia di categoria. A: la regola delle GPU proprie è la stessa formula di T1 (min(g, k) più
+  energia, tetto); a domanda ferma vale ora 0,8-10,7 k$ a noi invece di 0; "chi cresce compra B200" segnato come
+  deduzione.
 - (giro 2) Nessun verdetto cambia di categoria. A più debole nei numeri (parco già pagato: 33-50 k$ invece di
   105-210 k$ con +20% di domanda); B: ricavi rinviati, non persi, e il titolo FERC indebolisce la prova PJM; C: zero
   per i runner propri sempre accesi.

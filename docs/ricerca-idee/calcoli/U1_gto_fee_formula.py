@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """U1 - risposta alla revisione (rilievo U1-1), METODO A: formula con soli numeri letti nelle fonti.
-(Il metodo B, indipendente, e' una simulazione su profili veri: U1_gto_fee_sim.py.)
+(Il metodo B e' una simulazione su profili veri: U1_gto_fee_sim.py. NB revisione giro 2 (G2-1): A e B sono due
+modi di CALCOLO con la STESSA ipotesi sul parametro che decide (delta = phi, quota di picco tolta dal
+coordinamento): non sono indipendenti su quel parametro. Fee in funzione di phi: U1_gto_fee_giro2.py.)
 
 COSA SI CONTA (una riga): software di coordinamento per un gruppo GTO olandese (lo compra il
 groepsgemachtigde); si conta SOLO il valore che dipende dal coordinamento, cioe' i kW di picco di
@@ -21,13 +23,17 @@ Due usi possibili dei kW tolti dal coordinamento (o l'uno o l'altro, NON sommati
 
 DATI:
 - rapporto naturale r_nat = picco gruppo / somma picchi: 0,826 (= 1/1,21, "gelijktijdigheid" dei
-  gestori [U1033 r.269; R5001 r.1977]); 0,95 Bergeijk "nauwelijks lager" [R5011 r.303].
-- quanto il coordinamento abbassa il picco del gruppo (delta, frazione del picco naturale):
-  5,2% = spostamento atteso dai gestori con tariffe orarie per grandi utenti [U5020 r.43];
-  7,1% = calo misurato del picco mensile dei clienti TenneT con tariffe orarie, 1a meta' 2025 [U5020 r.42];
-  15,3% = obiettivo di U1 (da 0,826 a 0,70) [U1 "prova che decide"], caso alto non verificato.
-- hub: 7,9 aziende per iniziativa (3.800/480 [U1028 r.76-77]); 200 kW medi (Bergeijk 2,8 MW / 14
-  allacci [R5011 r.300, 311]) o 400 kW (ipotesi U1); 20 x 400 (caso alto). 500 hub nel 2030 [U1028].
+  gestori [U1033 r.269; R5001 r.1977]; dati giudicati NON rappresentativi dall'ACM: un solo gestore, dati
+  d'esempio [R5001 r.5670-5674]); 0,95 Bergeijk "nauwelijks lager" [R5011 r.303], detto da chi contestava
+  la richiesta Enexis di cedere il 30-34% (parte interessata).
+- delta = quanto il coordinamento abbassa il picco del gruppo: IPOTESI, non misurata su un gruppo.
+  Valori di prova 5,2% e 7,1% presi da U5020 r.42-43, che pero' misurano ALTRO (corretto giro 2, G2-1):
+  7,1% = calo del carico nei momenti di picco della RETE dei clienti TenneT in alta tensione con tariffe
+  orarie; 5,2% = "fino a" 5,2% di domanda spostata, atteso dai gestori dal 2028. Non sono il calo del picco
+  proprio di un gruppo di PMI. 15,3% = obiettivo di U1 (da 0,826 a 0,70), caso alto non verificato.
+- hub: 7,9 aziende per iniziativa (3.800/480 [U1028 r.76-77]); 200 kW medi = IPOTESI (da un esempio,
+  "Stel dat de groep ... 2,8 MW contracteert", 14 allacci [R5011 r.300, r.311]) o 400 kW (ipotesi U1);
+  20 x 400 (caso alto). 500 hub = obiettivo 2030 [U1028 r.80]; solo "ruim de helft" punta al GTO [U1028 r.77].
 - fee 25% (ipotesi U1).
 """
 KW_ANNO = (2.29 + 3.57) * 12          # 70,32 EUR/kW/anno [U1022]

@@ -33,10 +33,14 @@ Latenze (page fault completo, pagina da 4 KiB):
      NON e' una prova "senza RDMA" e NON e' dentro una VM. Confronto tra sistemi diversi: INDICATIVO.
      Il pareggio di P2 e' aritmetica: D* = F - S_n (rilievo G3-B4); i programmi lo ritrovano.
   Valori di X con fonte: 4,3 RDMA [S2003]; 10,9 TCP DPDK user space 4 KiB p90 [S4017 r.877-887]; 12,9 / 19 TCP
-     del KERNEL, 64 B, media / p99,9, 1 thread isolato, 400 Gbit/s [S5002 r.324-326]; 19 anche NVMe-oF su TCP
-     del kernel, 4 KiB, coda 1: 34 - 15 us del disco locale [S6001 r.346, r.599]; 41 / 54,6 TCP del KERNEL
+     del KERNEL, 64 B, media / p99,9, 1 thread isolato, 400 Gbit/s [S5002 r.324-326]; 41 / 54,6 TCP del KERNEL
      DENTRO UNA VM KVM (FluidMem + Memcached su IP-su-InfiniBand 40 Gb/s, CPU 2013-2016), differenza nello
-     stesso banco, quota locale 0 / 25% [R8001 r.321-327, r.402; calcolo S3_fluidmem_vm.py]; 51 GET memcached via TCP
+     stesso banco, quota locale 0 / 25% [R8001 r.321-327, r.402; calcolo S3_fluidmem_vm.py]. Giro 5 (rilievo
+     G4-M1): la fonte dice quota locale "slightly over 25%" [R8001 r.452-454], quindi X = 41 (quota 0) e' ESCLUSO
+     dalla fonte (colonna tenuta solo per confronto con il giro 4); X = 54,6 e' il limite basso (58,5 con 30%).
+     E' il ritardo VISIBILE nel percorso FluidMem con ottimizzazioni asincrone [R8001 r.445-448], non il tempo
+     di rete. (Tolto nel giro 5, rilievo G4-B2: "19 anche NVMe-oF/TCP = 34 - 15 us": i 15 us sono a 6 job x
+     coda 4 [S6001 r.342-346], non a coda 1.) 51 GET memcached via TCP
      del kernel con un salto memcached in piu' [S1020 r.500-511]; 155 RTT 10 GbE 2013 [S3016 r.505-508];
      500 ordine di grandezza [S3016 r.77].
 Scenari (RAM bloccata dopo i livelli, come S3_latenza_tcp.py): Coach [S3010], simulazione; VPS = IPOTESI.

@@ -14,8 +14,16 @@ Dati [R8001]:
   trasporto [R8001 r.321-327]: RAMCloud e NVMeoF su InfiniBand NATIVO (kernel-bypass / RDMA);
     Memcached su IP-su-InfiniBand a 40 Gb/s, cioe' TCP DEL KERNEL su schede InfiniBand.
   quota servita dalla DRAM locale: "slightly over 25%" [R8001 r.452-454] (1 GB su 4 GB).
-IPOTESI: quota locale f = 0,25 (sensibilita' 0,30; f = 0 da' il limite basso); tempo di un accesso locale
-  L_loc da 0 a 10 us (la fonte: "less than 10 us" [R8001 r.452]).
+IPOTESI: quota locale f = 0,25 (sensibilita' 0,30); tempo di un accesso locale L_loc da 0 a 10 us (la fonte:
+  "less than 10 us" [R8001 r.452]). Giro 5 (rilievo G4-M1): f = 0 e' ESCLUSO dalla fonte ("slightly over 25%"):
+  la colonna f = 0 resta stampata solo per confronto con il giro 4, non e' un limite basso.
+  ATTENZIONE (G4-M1): la differenza "X" e' il ritardo che RESTA VISIBILE nel percorso FluidMem, che sovrappone
+  letture e scritture asincrone ("asynchronous optimizations effectively hide network latency" [R8001 r.445-448]);
+  non e' il tempo per portare 4 KiB. Prova: per RAMCloud la stessa sottrazione da' 0,0 us, mentre la lettura
+  sincrona da RAMCloud misurata a parte e' READ_PAGE 15,62 us di media [R8001 Tabella I, r.456-466].
+Giro 5 (rilievo G4-B5): con lo swap la DRAM della VM (1 GB) contiene anche il sistema operativo, circa 300 MB
+  al boot [R8001 r.496-499], mentre FluidMem toglie dalla DRAM le pagine del kernel non usate [R8001 r.511-514]:
+  quota locale dello swap stimata f_swap = (1 - 0,3) / 4 = 0,175 (IPOTESI: tutto il resto della DRAM va a pmbench).
 Formula: media = f x L_loc + (1 - f) x L_rem  ->  L_rem = (media - f x L_loc) / (1 - f).
 Differenze nello STESSO banco (stessa VM, stesso software, stesso f e L_loc, quindi L_loc si cancella):
   X_tcp_kernel = L_rem(FluidMem Memcached) - L_rem(FluidMem DRAM)   (rete + server memcached, TCP del kernel)
@@ -49,9 +57,21 @@ for f in (0.0, 0.25, 0.30):
     print(f"  f={f:.2f}: X_tcp_kernel={xt:5.1f}  X_ib={xi:4.1f}  X_nvmeof={xn:5.1f}  D_ssd={ds:6.1f}"
           f"  -> X_tcp_kernel < D_ssd: {'si' if xt < ds else 'no'}")
 print()
+print("(f = 0,00: escluso dalla fonte, R8001 r.452-454; stampato solo per confronto con il giro 4)")
+print("Lettura sincrona da RAMCloud misurata [R8001 Tabella I]: READ_PAGE 15.62 us; X_ib dalla sottrazione:",
+      f"{l_rem(MEDIE['FluidMem RAMCloud (IB nativo)'], 0.25, 0) - l_rem(MEDIE['FluidMem DRAM'], 0.25, 0):.1f} us",
+      "-> la sottrazione misura il ritardo visibile, non la rete")
+print()
 print("Confronto diretto nella stessa VM (f=0,25, L_loc 0-10 us):")
 for a, b in (("FluidMem Memcached (TCP kernel, IPoIB)", "Swap SSD"),
              ("FluidMem Memcached (TCP kernel, IPoIB)", "Swap NVMeoF (RDMA)")):
     ra = [l_rem(MEDIE[a], 0.25, l) for l in (10.0, 0.0)]
     rb = [l_rem(MEDIE[b], 0.25, l) for l in (10.0, 0.0)]
     print(f"  {a}: {ra[0]:.1f}-{ra[1]:.1f}  contro  {b}: {rb[0]:.1f}-{rb[1]:.1f}")
+print()
+print("Rilievo G4-B5: swap con quota locale piu' bassa (f_swap = (1 - 0,3)/4), FluidMem con f = 0,25-0,30:")
+fs = (1.0 - 0.3) / 4.0
+for b in ("Swap SSD", "Swap NVMeoF (RDMA)"):
+    print(f"  {b}: f_swap={fs:.3f}: {l_rem(MEDIE[b], fs, 10.0):.1f}-{l_rem(MEDIE[b], fs, 0.0):.1f} us per fault remoto")
+ra = [l_rem(MEDIE["FluidMem Memcached (TCP kernel, IPoIB)"], f, l) for f, l in ((0.25, 10.0), (0.30, 0.0))]
+print(f"  FluidMem Memcached (TCP kernel), f 0,25-0,30: {min(ra):.1f}-{max(ra):.1f} us per fault remoto")

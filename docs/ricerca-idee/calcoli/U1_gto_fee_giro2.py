@@ -8,7 +8,7 @@ naturale). Ogni numero fuori da questa riga non si conta.
 COSA SI CONTA, punto per punto:
 1) "La crescita vale X volte la bolletta": valore di 1 kW di crescita / 70,32 EUR/kW/anno (Liander MS,
    kWcontract 2,29 + kWmax 3,57 al mese [U1022 r.124-125]). Prezzi di 1 kW:
-   - gestori, KV Flex Slimme Apparaten (piccoli apparecchi), 2/4/6 ore: 60/90/120 EUR/kW/anno [U5007 r.29, r.36-41];
+   - gestori, KV Flex Slimme Apparaten (piccoli apparecchi), 2/4/6 ore: 60/90/120 EUR/kW/anno [U5007 r.29, r.33-41];
    - batteria "equivalente" (NUOVO): il metodo B toglie il picco con una batteria virtuale di potenza
      bp = phi x picco naturale e 2 ore; una batteria vera di uguale potenza e durata libera gli stessi kW.
      Costo per kW liberato = (bp / kW liberati) x 2 kWh x prezzo x (1/10 + 2,5%) [vita e O&M U5006 r.2439-2440];
