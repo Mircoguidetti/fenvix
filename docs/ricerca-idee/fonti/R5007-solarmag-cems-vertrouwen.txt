@@ -1,0 +1,166 @@
+URL: https://solarmagazine.nl/nieuws-zonne-energie/i43470/collectief-energiemanagement-binnen-energiehubs-het-vraagt-om-vertrouwen-en-vergt-wat-moed
+Scaricata: 2026-12-14 02:01 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Collectief energiemanagement binnen energiehubs: ‘Het vraagt om vertrouwen en vergt wat moed’ | Solar & Storage Magazine
+Nieuws
+Laatste nieuws
+Nieuws NL
+Nieuws BE
+Energieopslag
+Elektrisch rijden
+Productzoeker
+Installateurzoeker
+Bedrijvenregister
+Tijdschrift
+Contact
+Licht
+Donker
+© Groendus
+13 april 2026
+Collectief energiemanagement binnen energiehubs: ‘Het vraagt om vertrouwen en vergt wat moed’
+Collectief energiemanagement door bedrijven ten behoeve van efficiënter netgebruik ontgroeit de kinderschoenen, aldus Frank Mak van Kenter Groendus. ‘De volgende stap is gezamenlijke sturing van energiehubs.’
+Maak ons je Google-favoriet
+Deel dit artikel:
+Hoe kijken jullie bij Kenter Groendus naar de huidige fase van de energietransitie?
+‘Opwek van groene stroom staat niet langer centraal. Het draait meer en meer om vraag en aanbod van energie lokaal bij elkaar te brengen; balans creëren, onder meer middels energie uitwisselen, opslaan, distributie en meten. Daar kwam in maart 2021 Groendus uit voort.
+Hoe?
+‘Groendus ontstond uit het samenvoegen van 8 bedrijven, ieder met zijn eigen specialisatie in de energiemarkt. Een van hen had al 10 jaar een energiemanagementsysteem (ems) in de steigers staan. Dat ontwikkelden we door en passen we nu toe bij bedrijven voor integraal beheer van energiesystemen van bedrijven, zowel individueel als collectief. Sinds juli 2025 werken we bovendien als één organisatie samen met Kenter, dat gespecialiseerd is in energie-infrastructuur en meetdiensten.’
+De vraag naar slimme sturing neemt toe?
+‘Zeker. Bedrijven worden, na de piek in de eerste jaren van de Oekraïne-oorlog, wederom geconfronteerd met sterk stijgende energieprijzen. Ze willen die in de hand houden en zekerheid voor de toekomst. Netcongestie zorgt er bovendien voor dat de gecontracteerde capaciteit van de aansluiting in het geding komt, bijvoorbeeld wanneer ze willen elektrificeren of uitbreiden. Vele zoeken naar oplossingen, allereerst voor zichzelf, en als dat niet mogelijk is gezamenlijk in energiehubs.’
+Iedereen heeft het over energiehubs, hoe gaat het in de praktijk?
+‘Ik houd me er als Business Manager Energiehubs bij Kenter Groendus nu zo’n 3 jaar mee bezig. Momenteel lopen er wel zo’n 200 initiatieven. De meeste verkeren in een verkennend stadium, sommige in de volgende fase; het sluiten van een contract met de netbeheerder. Zo’n 6 à 7 zijn inmiddels operationeel, waaronder Lage Weide in Utrecht, dat nu ongeveer anderhalf jaar draait.’
+Dat is een project van Groendus?
+‘Energiehub Lage Weide kent 5 deelnemende bedrijven die gezamenlijk één aansluitcapaciteit delen en efficiënter van het net gebruikmaken. Daarbij werkt de koel-vriesinstallatie van Van Heezik als een batterij, bijvoorbeeld door te koelen bij veel opwek van zonnestroom en uit te schakelen als anderen een grote behoefte aan stroom hebben. Een andere flexibele asset is bijvoorbeeld de laadinfra voor elektrische vrachtwagens van de Stiho Groep; laadsessies kunnen op- en afgeschaald worden al naargelang de behoefte van andere deelnemers en beschikbare capaciteit. Groendus bracht alle energiestromen in kaart en maakte de meerwaarde inzichtelijk, leverde en beheert het ems.’
+Hoe ingewikkeld is dit, in vergelijking met individueel energiemanagement?
+‘Complexer, bijvoorbeeld omdat je op meerdere plekken realtime moet meten en daar ook snel op moet kunnen reageren. Daarnaast zijn er veel individuele randvoorwaarden waar je als groep aan moet voldoen, grenzen die niet overschreden mogen worden in verband met veiligheid en mogelijke schade aan bedrijfsactiviteiten, en dat variabel in de tijd. Wie hoeveel wanneer stroom mag gebruiken, is key.’
+Daar moeten afspraken over worden gemaakt…
+‘En een belangrijk deel van de uitdaging is hoe je een systeem ontwerpt, zodat de pieken er echt kunnen worden uitgehaald. Of het echt werkt, merk je bovendien pas in de praktijk. Dat is deels ook een kwestie van leren. Als de koelinstallatie afschakelt, zo merken we bijvoorbeeld, dan scheelt dat in één keer een halve tot 1 megawatt in de gezamenlijke stroomvraag. Dan moet je heel snel reageren om de balans te herstellen, een deel van de zonnepanelen bijvoorbeeld direct afschakelen als de zon volop schijnt of die opwek voor ander gebruik binnen de groep aanwenden, om binnen de toegestane capaciteitslimiet te blijven. Kortom, hoe meer bedrijven en aanstuurbare assets, hoe complexer het wordt. Bovendien ligt deze energiehub in de provincie Utrecht. Hier is de druk op het elektriciteitsnet groot en gelden er extra beperkingen op netafname door TenneT.’
+Wat het nog complexer maakt?
+‘Deze beperkingen gelden tussen 16.00 en 20.00 uur, op tijdstippen dat de laadbehoefte vaak groot is. Het doet dan pijn om laders uit te moeten zetten. Een deel kan opgevangen worden door ons ems. Maar in dat kader zijn ook afspraken gemaakt. Zo wordt door de deelnemende bedrijven veel gebruikgemaakt van elektrische heftrucks. Die worden tijdens die uren niet meer geladen. Plaats dan een batterij, zou je kunnen zeggen… Dat kan een oplossing zijn, maar de investering moet natuurlijk wel rendabel zijn. Dat is die in dit geval niet, mede omdat we al een batterij hebben in de vorm van dat koelhuis.’
+Collectief energiemanagement gaat mainstream worden?
+‘Het vraagt allereerst om veel vertrouwen. Dat is zeer belangrijk voor succes. Daarnaast, er wordt in zo’n samenwerking ingezet op een collectieve capaciteit die lager is dan de som van de capaciteit van individuele deelnemers. Dat is een lastig gegeven voor velen. Het vergt wat moed om je daaraan te committeren. Bovendien is het niet de beste oplossing voor iedereen. Een positief gegeven is dat de groepstransportovereenkomst inmiddels in de netcode is opgenomen en netbeheerders daar invulling aan beginnen te geven. En het is technisch allemaal mogelijk, ook rekening houdend met bovenliggende netvlakken.’
+Wat bedoel je daarmee?
+‘Wij nemen momenteel deel aan een pilot gericht op gebiedsgericht energiemanagement met het oog op het creëren van meer ruimte voor de inpassing van zonne-energie- en windprojecten. Dat is een volgende stap. Maar die is uitdagend, bijvoorbeeld omdat ems’en van verschillende partijen met elkaar moeten kunnen communiceren en een open standaard nog niet bestaat. Dit is dus een ontwikkeling voor de komende 10 jaar.’
+Maak Solar & Storage Magazine jouw voorkeursbron in Google
+Met een nieuwe functie van Google bepaal je zelf welke bronnen je als eerste ziet wanneer je zoekt naar nieuws. Volg ons en mis nooit meer het laatste nieuws over zonne-energie en energieopslag.
+Voeg Solar & Storage Magazine toe aan Google
+Meer informatie
+Door:
+Marco de Jonge Baas
+Laatste Nieuws
+12 dec 2026
+Subsidiepot voor warmtepompen en isolatie dreigt deze maand leeg te raken na nieuwe stormloop
+12 dec 2026
+‘Nog steeds voordeel voor sociale huurder na afschaffing salderingsregeling’
+12 dec 2026
+‘Teruggave dubbele energiebelasting op thuisbatterij mag niet afhangen van je energieleverancier’
+12 dec 2026
+Dé-installateur in actie bij incidenten met zonnepanelen: ‘Er is een specialist nodig’
+12 dec 2026
+Project van de week | Ziekenhuis op Bonaire wekt stroom op met 2.191 zonnepanelen
+Bekijk al het nieuws
+Producten
+SAJ Automatic Transfer Switch
+Force H3X 1-fase
+ValkCableCare rvs-connectorklem
+APbattery 10,24 kWh
+Aelex gevelmontagesysteem
+Tiger Neo 48 N-type 3.0 | JKM460-485N-48QL6-DB
+Nieuwsbrief
+Meld u aan voor de nieuwsbrief met het laatste nieuws!
+E-mailadres
+Verzenden
+Ja, ik wil de nieuwsbrief ontvangen en heb de
+privacy policy
+gelezen.
+Meest gelezen
+9 dec 2026
+Verzekeraars grijpen in bij stekkerbatterijen, zonder aparte groep geen dekking meer bij uitgangsvermogen boven 800 watt
+Verzekeraars stellen voor het eerst harde eisen aan stekkerbatterijen. Wie een losse thuisbatterij met meer dan 800 watt vermogen niet op een aparte groep aansluit, is bij FBTO en Interpolis niet langer verzekerd tegen schade.
+7 dec 2026
+Kabinet wil weten waar omvormers van batterijen en zonnepanelen vandaan komen en verkent herkomsteisen
+Minister Van Veldhoven verkent of Nederland herkomsteisen voor omvormers kan opnemen in het nationale beleid. Welke omvormers daaronder zouden kunnen vallen, bakende zij tijdens het Kamerdebat niet af.
+7 dec 2026
+Dubbele energiebelasting op thuisbatterij verdwijnt tegelijk met salderingsregeling, maar alleen als energieleverancier meewerkt
+Energieleveranciers mogen vanaf 1 januari 2027, dus zodra de salderingsregeling verdwijnt, stroom die klanten alleen tijdelijk in hun thuisbatterij opslaan buiten de energiebelasting houden. Dat meldt het kabinet, een wetswijziging voor het aanpakken van de dubbele energiebelasting blijkt niet nodig.
+8 dec 2026
+Consumenten laten einddatum energiecontract op grote schaal voorbijgaan en rollen ongemerkt het duurste tarief in
+Ruim een derde van de consumenten laat de einddatum van het energiecontract ongemoeid. Wie niets regelt, rolt het variabele tarief in en dat kost dit jaar volgens Overstappen.nl gemiddeld 820 euro per jaar meer dan een vast contract.
+Vacatures
+Eigenenergie.net
+AC Monteur zonnepanelen
+Geldrop
+Fulltime (40 uur)
+Flexpowernet
+Projectcoördinator Flexibel vermogen
+Lucasbolwerk 10, Utrecht
+>32-40 uur
+Bekijk alle vacatures
+Nu in Het Tijdschrift
+Solar & Storage Magazine Marktgids 2027
+De Marktgids 2027 van Solar & Storage Magazine is verschenen. De jaarlijkse bijlage bij de december 2026-editie biedt een totaaloverzicht van de energieopslag- en zonne-energiemarkt. Het tijdschrift is kosteloos te downloaden.
+Bekijk alle magazines
+Dossiers
+De harde cijfers | Marktdata
+Dwangarbeid productie zonnepanelen
+Dynamische energiecontracten
+Importheffingendossier
+Salderingsregeling
+SDE++
+Terugdraaiende teller
+Verbod zonneparken
+Agenda
+16 dec
+2026
+Midea thuisbatterij installatie training
+17 dec
+2026
+Growatt-installatietraining
+25 dec
+2026
+Kennissessie: De Kracht van Slimme zakelijke Energieopslag
+27 - 28 jan 2027
+InterSolution 2027
+16 - 18 mar 2027
+Sustainable Solutions Amsterdam
+Bekijk de volledige agenda
+Nieuws
+Laatste nieuws
+Energieopslag
+Elektrisch rijden
+Tijdschrift
+Snel naar
+Privacy
+Disclaimer
+Nieuwsbrief
+Adverteren
+Abonneren
+Vacatures
+Bedrijvenregister
+Installateurzoeker
+Cookievoorkeuren wijzigen
+English
+Geef ons feedback
+Vertel ons wat je van onze website vindt.
+Tip de redactie
+Geef tips aan ons door.
+Adverteren
+Bekijk hier de mogelijkheden.
+© Dé Duurzame Uitgeverij
+Gelukt!
+Bericht sluiten
+Oeps, daar ging iets fout...
+Bericht sluiten
+Meld u aan voor onze nieuwsbrief
+Blijf op de hoogte van het laatste nieuws!
+E-mailadres
+Verzenden
+Ja, ik wil de nieuwsbrief ontvangen en heb kennis genomen van de
+privacy policy
+.
+Het lijkt erop dat u een adblocker gebruikt
+Beste bezoeker, wij zien dat u gebruikmaakt van software om advertenties te blokkeren. Door het gebruik van deze software kan het zijn dat sommige onderdelen van onze website niet optimaal functioneren.
+Bovendien willen wij u wijzen op het feit dat advertentieopbrengsten het voor de redactie mogelijk maken om u kosteloos dagelijks van het laatste zonne-energienieuws te voorzien.
+Wij willen u daarom vragen om de betreffende software uit te schakelen. Dit heeft geen gevolgen voor uw privacy, omdat de website van Solar & Storage Magazine geen gebruikmaakt van advertentietrackers.
+Ga door zonder adblocker

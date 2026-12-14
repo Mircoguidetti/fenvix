@@ -1,0 +1,4 @@
+URL: https://optimizely.sca.com/siteassets/hallbarhet/eudr/sca_eudr_references_api_specification_v110.pdf
+Scaricata: 2026-12-14 02:03 UTC
+HTTP: 000 curl: (56) CONNECT tunnel failed, response 502
+---

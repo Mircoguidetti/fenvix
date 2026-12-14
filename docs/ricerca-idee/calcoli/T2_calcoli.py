@@ -5,12 +5,14 @@ Ogni blocco scrive COSA si conta. Fonti tra parentesi quadre (file in docs/ricer
 Ipotesi nostre segnate "IPOTESI". Il secondo modo indipendente e' in T2_calcoli.awk.
 """
 ORE_ANNO = 8760
-QUOTA = 0.20  # IPOTESI: nostra percentuale del risparmio verificato
+QUOTA = 0.25  # IPOTESI: nostra percentuale del risparmio verificato (una sola quota per tutto il giro, come T1 e T3)
 
 print("=" * 78)
 print("IDEA A - inferenza su parco misto (decode sulle GPU gia' pagate)")
 print("Cosa si conta: risparmio annuo di chi serve inferenza su un parco di GPU tipo H100,")
-print("se la parte 'decode' passa su GPU meno care, a parita' di token. Nostra quota 20%.")
+print("se la parte 'decode' passa su GPU meno care, a parita' di token. Nostra quota 25%.")
+print("ATTENZIONE: 25% e 39% vengono da una tabella che Spheron chiama 'representative. Actual results vary'")
+print("[T2004 riga 300]: numeri illustrativi, non misurati.")
 print("-" * 78)
 # Prezzi per GPU-ora (tre fonti diverse, tre livelli)
 prezzi = {
@@ -34,7 +36,7 @@ for n in (32, 128, 512):
         print("\n".join(riga))
     print()
 
-print("Controllo con i token (modo 1, stesso conto fatto dai token in awk):")
+print("Conto con i token (NON e' una conferma: usa lo stesso 39% di Spheron, la coincidenza con la riga 128 GPU e' automatica):")
 # Spheron [T2004]: 4xH100 = 3200 tok/s a 10.28 $/h (0,89 $/Mtok); 2xH100+4xA100 = 4800 tok/s a 9.30 $/h (0,54 $/Mtok)
 base_mtok = 10.28 / (3200 * 3600 / 1e6)
 etero_mtok = 9.30 / (4800 * 3600 / 1e6)
@@ -46,35 +48,54 @@ for n in (32, 128, 512):
     print(f"  {n:4d} GPU H100 a 2,57 $/h: {token_anno/1e12:6.2f} mila mld token/anno -> risparmio {risp:11,.0f} $, nostro {risp*QUOTA:10,.0f} $")
 
 print()
-print("Contro-prova (avvocato del diavolo): costo per milione di token, Qwen 3.5 397B, 118 tok/s/utente")
-print("  B200 0,049 $ contro RTX PRO 6000 0,35 $ [T2020]: la GPU nuova costa", f"{1-0.049/0.35:.0%}", "in meno per token.")
+print("Contro-prova 1 (HBM contro GDDR, stessa generazione): Qwen 3.5 397B, 118 tok/s/utente, traccia 8k/1k fp4")
+print("  B200 0,049 $ contro RTX PRO 6000 0,35 $ per Mtok [T2020]: la B200 costa", f"{1-0.049/0.35:.0%}", "in meno per token.")
+print("Contro-prova 2 (NUOVO contro VECCHIO, stessa traccia agentica fp8, stessa pagina) [T4007]:")
+for tps, b, h in ((71, 0.013, 0.054), (123, 0.014, 0.091), (176, 0.022, 0.13)):
+    print(f"  {tps:3d} tok/s/utente: B200 {b:.3f} $/Mtok, H100 {h:.3f} $/Mtok -> H100 costa {h/b:.1f} volte la B200")
 print("  Quindi chi deve CRESCERE compra GPU nuove; il parco misto vale solo per le GPU gia' pagate.")
+
+print()
+print("Valore sul PARCO GIA' PAGATO (rilievo M5): il mix da' k% di capacita' in piu' con le stesse GPU;")
+print("vale solo se la domanda cresce di g%: si evita di comprare/affittare min(g,k) x N H100 in piu'.")
+print("k e g sono IPOTESI (k=39% e' il caso Spheron illustrativo, convertito in capacita' = 1/(1-0,39)-1 = 64%).")
+for n in (128,):
+    for k in (0.10, 0.25, 0.64):
+        for g in (0.0, 0.20, 0.50):
+            for pn, p in (("TCO 1,17", 1.17), ("affitto 2,86", 2.86)):
+                v = min(g, k) * n * p * ORE_ANNO * UTILIZZO
+                print(f"  {n} H100, k={k:.0%} g={g:.0%} {pn}: evitati {v:10,.0f} $/anno, nostro {v*QUOTA:9,.0f} $")
 
 print()
 print("=" * 78)
 print("IDEA B - inferenza che segue la potenza (allaccio flessibile ottenuto spostando l'inferenza)")
 print("Cosa si conta: valore di accendere un sito di inferenza N mesi prima grazie a un allaccio")
 print("flessibile; due livelli: ricavi di mercato e ricavi contrattuali dello sviluppatore.")
+print("SONO RICAVI LORDI, NON MARGINE. 24 mesi = caso Aligned/PGE, ottenuto con una BATTERIA da 31 MW [T2010 riga 151],")
+print("non con lo spostamento del software: e' il caso 'con batteria', non il caso del nostro prodotto.")
 print("-" * 78)
-mercato_mw_mese = (10e9 / 1000 / 12, 12e9 / 1000 / 12)  # Occam: 10-12 mld $/GW-anno [T2036]
+mercato_mw_mese = (0.7e9 / 1000, 0.9e9 / 1000)  # Occam: 0,7-0,9 mld $ per GW-mese, gia' con utilizzo 80-90% [T2036 righe 21, 30]
 svil_mw_mese = 150e6 / 1000                              # Occam: ~150 M$ per GW-mese [T2036]
 for mw in (5, 20, 100):
     for mesi in (6, 24):  # 24 mesi: Aligned/PGE "due anni prima" [T2010]; 6 mesi IPOTESI bassa
         lo = mw * mercato_mw_mese[0] * mesi
         hi = mw * mercato_mw_mese[1] * mesi
         sv = mw * svil_mw_mese * mesi
-        print(f"  {mw:4d} MW, {mesi:2d} mesi prima: ricavi di mercato {lo/1e6:8.1f}-{hi/1e6:8.1f} M$; "
+        print(f"  {mw:4d} MW, {mesi:2d} mesi prima{' (con batteria)' if mesi == 24 else ''}: ricavi di mercato {lo/1e6:8.1f}-{hi/1e6:8.1f} M$; "
               f"ricavi sviluppatore {sv/1e6:7.1f} M$; 1% di questi a noi {sv*0.01/1e6:5.2f} M$")
 print("  (1% e' IPOTESI: nessun prezzo pubblico di Emerald/GridCARE trovato)")
 
 print()
 print("=" * 78)
 print("IDEA C - CI che non ricalcola (cache verificata senza migrare a Bazel)")
-print("Cosa si conta: minuti di runner self-hosted evitati, valorizzati al prezzo della quota")
-print("GitHub di 0,002 $/min (annunciata e rinviata) e al runner ospitato da 1 core (stesso prezzo) [T2016].")
+print("Cosa si conta: minuti di runner evitati x prezzo di un minuto di MACCHINA. Prezzo: listino GitHub dei")
+print("runner OSPITATI Linux x64 [T4005]: 1 core 0,002; 2 core 0,006; 4 core 0,012; 8 core 0,022 $/min.")
+print("Per un runner proprio e' un TETTO (la propria macchina costa meno del listino GitHub: non verificato quanto).")
+print("Minuti: utente che stimava 3.500 $/mese alla tassa di 0,002 $/min, cioe' 1,75 M min/mese [T2016].")
 print("-" * 78)
-minuti_mese = 3500 / 0.002  # utente Reddit: 3.500 $/mese a 0,002 $/min [T2016]
-for f in (0.20, 0.35, 0.50):  # IPOTESI: quota di minuti evitabili
-    risp = minuti_mese * 12 * 0.002 * f
-    print(f"  {minuti_mese/1e6:.2f} M min/mese, evitati {f:.0%}: risparmio {risp:9,.0f} $/anno, nostro {risp*QUOTA:8,.0f} $/anno")
-print("  Nota: al prezzo di 0,002 $/min il valore e' piccolo; il valore vero (tempo degli sviluppatori) non e' contato.")
+minuti_mese = 3500 / 0.002  # [T2016]
+for core, pm in ((1, 0.002), (2, 0.006), (4, 0.012), (8, 0.022)):
+    for f in (0.20, 0.50):  # IPOTESI: quota di minuti evitabili
+        risp = minuti_mese * 12 * pm * f
+        print(f"  {core} core ({pm} $/min), evitati {f:.0%}: risparmio {risp:10,.0f} $/anno, nostro {risp*QUOTA:9,.0f} $/anno")
+print("  Il tempo degli sviluppatori e degli agenti che aspettano non e' contato.")

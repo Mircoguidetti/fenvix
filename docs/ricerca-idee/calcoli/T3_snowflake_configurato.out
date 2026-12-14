@@ -1,0 +1,18 @@
+METODO B' (dal basso, cliente gia' configurato), $ al mese e $ l'anno a noi
+Scenario | crediti/mese | Snowflake $/mese (2-3 $) | DuckDB VM $/mese | risparmio $/anno | a noi 25%
+  interna, dati ogni 5 min           |    58.7 |     117-    176 |    132 |       0-    528 |      0-   132
+  interna, dati ogni ora             |     4.9 |      10-     15 |    132 |       0-      0 |      0-     0
+  interna, dati 1 volta al giorno    |     0.6 |       1-      2 |    132 |       0-      0 |      0-     0
+  esterna 24/7, 0.2 query/min        |   138.3 |     277-    415 |    540 |       0-      0 |      0-     0
+  esterna 24/7, 1 query/min          |   472.2 |     944-   1417 |    540 |    4853-  10520 |   1213-  2630
+  esterna 24/7, 5 query/min          |   716.5 |    1433-   2150 |    540 |   10717-  19315 |   2679-  4829
+  esterna 24/7, 20 query/min         |   960.0 |    1920-   2880 |    540 |   16560-  28080 |   4140-  7020
+  (per cliente con 1-4 dashboard di questo tipo moltiplicare per il numero; sincronizzazione non contata)
+
+METODO A' (dall'alto): spesa x (1 - c) x quota BI x instradabile x risparmio per query x 25%
+  c = parte che la configurazione toglie da sola, 20-40% [T3025:45, venditore]; il result cache non si
+  toglie di nuovo perche' e' acceso di default ed e' gia' nella bolletta [T4002].
+  spesa 100000: a noi 1944-8075 $/anno (prima, senza togliere c: 3240-10094)
+    clienti per 1 M$/anno: 124-514
+  spesa 300000: a noi 5832-24225 $/anno (prima, senza togliere c: 9720-30281)
+    clienti per 1 M$/anno: 41-171

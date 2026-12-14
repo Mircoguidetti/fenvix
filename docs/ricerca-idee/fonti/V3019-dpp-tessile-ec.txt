@@ -1,0 +1,214 @@
+URL: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/textile-apparel_en
+Scaricata: 2026-12-14 02:01 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Textile apparel - European Commission
+Skip to main content
+en
+Select your language
+Close
+EU official languages
+bg
+български
+es
+español
+cs
+čeština
+da
+dansk
+de
+Deutsch
+et
+eesti
+el
+ελληνικά
+en
+English
+fr
+français
+ga
+Gaeilge
+hr
+hrvatski
+it
+italiano
+lv
+latviešu
+lt
+lietuvių
+hu
+magyar
+mt
+Malti
+nl
+Nederlands
+pl
+polski
+pt
+português
+ro
+română
+sk
+slovenčina
+sl
+slovenščina
+fi
+suomi
+sv
+svenska
+Other languages
+uk
+yкраїнська
+Search
+Search
+Internal Market, Industry, Entrepreneurship and SMEs
+Menu
+Close
+Menu
+Back
+Previous items
+Next items
+Home
+Single market
+Digital Product Passport
+Single market strategy
+Single market for goods
+Single market for services
+The Chief Economist & Business Intelligence Unit
+Internal Market Emergency and Resilience Act
+Single market simplification
+Single Market Programme (SMP)
+Public procurement
+The Single Market Enforcement Taskforce
+Single digital gateway
+See all
+Industry
+Advanced Manufacturing
+European industrial strategy
+Cluster policy
+Industrial alliances
+Sustainability
+Transition pathways
+International activities
+See all
+Entrepreneurship and SMEs
+Learn and plan
+SME fundamentals
+SME-friendly business conditions
+Growing and scaling as an SME
+Funding and support
+Challenges and resilience
+Continuity and exit
+See all
+Access to finance
+Policy areas
+European Competitiveness Fund
+InvestEU
+Data and surveys - SAFE
+Access to Finance portal
+See all
+Sectors
+Automotive industry
+Biotechnology
+Chemicals
+Construction sector
+Cosmetics
+Cultural and Creative Industries
+Electrical and Electronic Engineering Industries (EEI)
+The Agri-food Industrial Ecosystem
+Legal metrology
+Maritime industries
+Mechanical engineering
+Postal services
+Pressure equipment and gas appliances
+Proximity and social economy ecosystem
+Raw materials, metals, minerals and forest-based industries
+Toys
+Textiles Ecosystem – TCLF (Textiles, clothing, leather and footwear) industries
+See all
+Tools and databases
+Home
+…
+Single market
+Digital Product Passport
+Textile apparel
+Textile Apparel and the Digital Product Passport (DPP)
+Textile apparel is among the priority product groups identified under the
+Ecodesign Regulation
+(ESPR)
+Working Plan 2025-2030
+for the introduction of ecodesign requirements and a DPP.
+Textile-specific DPP requirements will be defined through the same future delegated act that will introduce the ecodesign requirements themselves. These textile-specific DPP requirements build on the horizontal DPP requirements and standards being put in place for products that will soon be subject to Ecodesign requirements and, where relevant, for all products required to have a DPP under legislation other than the ESPR.
+The DPP would support greater transparency across textile value chains by making relevant product information more accessible and comparable throughout a product's lifecycle. In the context of the ESPR, the DPP forms part of the EU's broader efforts to promote more sustainable, circular and resource-efficient products.
+Why textile apparel?
+The textile sector plays an important role in EU value chains and in circular economy policies. The EU retains a central role in the worldwide textile sector. Overall, in the EU, 194,000 textile companies generate an annual turnover of €166 billion (52% for textiles more broadly and 48% for clothing). However, also in the EU, the consumption of textiles now accounts on average for the fourth highest negative impact on the environment and on climate change and third highest for water and land use from a global life cycle perspective.
+Textiles apparel is the largest textile product subgroup in terms of apparent consumption (4.85 bn kg in 2019) compared to home/interior textiles (3.28 bn kg) and technical textiles (3.55 bn kg).
+The DPP is expected to improve access to information on textile apparel products. It will provide a platform for businesses to demonstrate objectively how sustainable and circular their products are, while giving consumers access to trustworthy information to guide their purchasing decisions. In this way, the DPP will support more sustainable patterns of production and consumption.
+Information contained on the DPP will also prove itself useful for downstream economic operators, potentially facilitating repair, reuse and recycling, also here with important environmental benefits.
+Key requirements
+The DPP will be accessible both in online points of sale and through a data carrier on the product itself, such as a QR code, providing access to the ecodesign information and, for authorities, to the conformity assessment information required under the applicable legislation.
+Depending on the final requirements of the delegated act, information may include, beyond sustainability-related product information, documentation relevant for compliance and traceability, as well as ancillary information such as:
+Product identification and characteristics;
+Fibre composition (as required under the
+Textile Labelling Regulation
+), where relevant for the DPP;
+Information supporting use, repair and maintenance;
+Information relevant to reuse, resale, disassembly, refurbishment and disposal at end-of-life and recycling;
+Origin information;
+Identification of relevant economic operators;
+The exact information requirements will be defined through the relevant delegated acts and supporting technical specifications.
+Who is the subject of DPP requirements?
+DPP requirements will apply primarily to economic operators placing textile apparel products on the EU market or putting them into service in EU territory – these operators are required to make a DPP, as prescribed by EU law, available for such products. Depending on the economic circumstances, these operators may be manufacturers, producers or importers.
+Other economic operators, such as distributors and dealers, are required to ensure a DPP is available for those products they distribute or deal with in the EU market.
+Some supply chain actors, notably suppliers of products or service providers, may be subject to specific requirements to provide relevant information that is available to them.
+Indicative implementation timeline*
+Q4 2027
+: Planned adoption of the ESPR Delegated Act for textiles
+Following adoption
+: Additional guidance, technical specifications and implementation measures will be developed to support the introduction of DPP requirements for textile products.
+*Implementation timelines may evolve as legislative and technical work progresses.
+Resources and further information
+The European Commission is engaging with stakeholders across the textile ecosystem to develop the future framework for Digital Product Passports in the sector.
+The development of the impact assessment and delegated act is supported by a technical study, including stakeholder consultation, performed by the Joint Research Centre (JRC). More information on the JRC recommendations to support DPP requirements in the framework of the ESPR Regulation can be found
+here
+.
+This proposal is based on the
+JRC methodology for defining data requirements for the Digital Product Passport
+under the ESPR framework.
+For more information, please consult:
+Ecodesign requirements for sustainable and circular apparel textiles
+Product Bureau | Circular Economy: Environmental and Waste Management
+Stakeholders are encouraged to follow the latest legislative developments, consultation activities and implementation updates through the
+News & Updates
+,
+Upcoming Events
+and
+Resources & Documentation
+sections of this website.
+Internal Market, Industry, Entrepreneurship and SMEs
+This site is managed by:
+Directorate-General for Internal Market, Industry, Entrepreneurship and SMEs
+X
+Facebook
+Instagram
+Youtube
+Newsletter
+Contact us
+Contact our DG
+About us
+Our department
+Jobs at the European Commission
+Follow the European Commission
+Mastodon
+LinkedIn
+Bluesky
+Facebook
+Youtube
+Other
+Contact us
+Report an IT vulnerability
+Languages on our websites
+Cookies
+Privacy policy
+Legal notice
+Accessibility

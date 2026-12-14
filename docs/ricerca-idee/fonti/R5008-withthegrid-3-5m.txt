@@ -1,0 +1,263 @@
+URL: https://withthegrid.com/withthegrid-secures-3-5-million/
+Scaricata: 2026-12-14 02:01 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Withthegrid secures €3.5 million to advance grid flexibility and real-time asset control
+Teleport
+Teleport Gateway
+Connect and control renewable energy assets.
+Teleport: product overview
+Asset library
+Partner directory
+Monthly report
+FAQ
+Specs
+For who?
+Asset owners / IPPs
+Energy traders
+Installers
+OEMs
+Use cases
+➞ Reference projects
+Hear it from our customers: discover success stories across multiple use cases.
+BESS: Large-scale
+BESS: Mobile
+BESS: Small-scale
+Cable pooling, hybrid sites
+EV charging
+Energy hubs
+Local EMS
+Wind turbine control
+Solar (PV) control
+TSO/DSO compliance
+Asset Monitoring Platform
+Asset Monitoring Platform
+Insights and anomalie detection for grids, pipelines, transformers.
+AMP: Product overview
+IoT connectivity
+Managed solutions
+Monthly report
+Use cases
+Cathodic protection monitoring
+Digital leak detection
+Power quality monitoring
+Water grid monitoring
+Company
+Company
+About Withthegrid
+Manifesto
+Careers
+Security
+Press & Media
+Resources
+Teleport
+Teleport Gateway
+Connect and control renewable energy assets.
+Teleport: product overview
+Asset library
+Partner directory
+Monthly report
+FAQ
+Specs
+For who?
+Asset owners / IPPs
+Energy traders
+Installers
+OEMs
+Use cases
+➞ Reference projects
+Hear it from our customers: discover success stories across multiple use cases.
+BESS: Large-scale
+BESS: Mobile
+BESS: Small-scale
+Cable pooling, hybrid sites
+EV charging
+Energy hubs
+Local EMS
+Wind turbine control
+Solar (PV) control
+TSO/DSO compliance
+Asset Monitoring Platform
+Asset Monitoring Platform
+Insights and anomalie detection for grids, pipelines, transformers.
+AMP: Product overview
+IoT connectivity
+Managed solutions
+Monthly report
+Use cases
+Cathodic protection monitoring
+Digital leak detection
+Power quality monitoring
+Water grid monitoring
+Company
+Company
+About Withthegrid
+Manifesto
+Careers
+Security
+Press & Media
+Resources
+EN
+English ✓
+Dutch
+Greek
+Contact
+Withthegrid secures €3.5 million to advance grid flexibility and real-time asset control
+Home
+→
+Blog
+→
+Company news
+→
+Withthegrid secures €3.5 million to advance grid flexibility and real-time energy asset control
+Company news
+Withthegrid secures €3.5 million to advance grid flexibility and real-time energy asset control
+By Anaïs Wampack
+Reading time: 3-5 minutes
+TL;DR
+Withthegrid secured €3.5 million in funding from Move Energy, Rabobank, and Nationaal Groenfonds to accelerate product development and European expansion.
+March 19, 2025
+Table of contents:
+Meeting Europe’s demand for secure solutions
+Enhancing security and scalability
+Share the article:
+LinkedIn
+Email
+Copy link
+Link copied!
+Contact our team:
+Start the conversation
+Utrecht, Netherlands – March 19th, 2025
+– Withthegrid, the company behind the Teleport Gateway, announced €3.5 million in new funding to accelerate its mission of increasing grid flexibility and asset control. The investment consists of €2 million from the Amsterdam-based venture capital firm
+Move Energy
+Move Energy is an early-stage venture capital firm dedicated to supporting early-stage companies pioneering hardware and software solutions to decarbonise the power, transport, and buildings sectors. With a focus on impact-driven investments, Move Energy aims to support the next generation of transformative ventures contributing to a more sustainable world. Move Energy is headquartered in Amsterdam and is backed by InvestNL, the European Investment Fund, family offices, and private investors. For more information visit:
+moveenergy.vc
+and €1.5 million debt financing jointly funded by
+Rabobank
+Rabobank is a leading bank headquartered in the Netherlands, with international operations in over 35 countries. Rabobank has a broad mission to embrace innovation, growth, and sustainability in the financial services it provides, and supports innovative, high-growth companies in their ambitions and growth with a dedicated Startup & Scale-up Team. For more information visit:
+rabobank.nl/en/business/startups-and-scale-ups
+and
+Nationaal Groenfonds.
+Nationaal Groenfonds is a Netherlands-based fund that finances projects and
+companies working to improve the green living environment and drive sustainable
+innovation. Established to connect ecology and economy, Nationaal Groenfonds
+supports initiatives in areas such as nature conservation, sustainable energy, circular
+economy, and environmental infrastructure by providing accessible financing.
+For more information visit:
+nationaalgroenfonds.nl
+This new capital will enable Withthegrid to expand internationally, accelerate product development, and scale its operations to better support partners and customers amid the rapid changes in the energy sector and geopolitical landscape.
+Meeting Europe’s rising demand for secure energy solutions
+As Europe accelerates its transition to renewable energy sources – while grappling with rising electricity demand, costs, and uncertainty in the geopolitical environment – grid congestion and secure data flows have become critical concerns.
+As an independent and secure asset controller, the
+Teleport Gateway
+solves this by enabling real-time control and data integration for 450+ asset types – from solar inverters to wind turbines, batteries, and electric vehicle charging stations. Trusted by industry leaders including Eneco, Vattenfall, Essent, Vandebron, and Novar, it provides them with the necessary tools to maximize flexibility and capitalize on new market opportunities.
+The Teleport also offers plug-and-play integrations with major analytics and monitoring platforms such as
+ACCURE,
+Read more about the integration here:
+Integration Teleport – ACCURE.
+SynaptiQ,
+Read more about the integration here:
+Integration Teleport – SynaptiQ.
+or Withthegrid’s own
+Power Quality monitoring solution
+, allowing customers to incorporate real-time data into their existing workflows.
+Enhancing security and scalability
+Friso Bensdorp, Partner at Move Energy, highlighted the importance of Withthegrid’s work: “We believe unlocking asset flexibility in a scalable, secure and independent manner is essential to achieving a sustainable energy system. Withthegrid’s achievements with the Teleport Gateway are impressive, particularly in helping asset owners, energy traders, and grid operators manage assets effectively in increasingly congested energy grids.”
+Nationaal Groenfonds echoed this sentiment: “We fully support Withthegrid in its further development. The ambitious scale up and the incremental funding requirements that this brings is generally a delicate phase, and we are proud that we can help Withthegrid breed through this, and continue its path to further growth.”
+Paul Mignot, CEO of Withthegrid, expressed his enthusiasm about the successful funding round: “We are pleased to have attracted funding from such reputable and energy sector knowledgeable organizations as Move Energy, Rabobank, and Nationaal Groenfonds. Their confidence in our vision not only validates our business strategy but also propels us forward to achieve our ambitious goals. We look forward to working together as we continue to innovate and grow.”
+This latest investment will directly benefit Teleport users by enhancing its capabilities in response to the evolving geopolitical landscape, expanding the
+Teleport Asset Library
+, and scaling operational capacity to support European expansion. Customers can expect quicker project deployments, compatibility with new asset types, full compliance with European grid operator standards, and reinforced secure data management – all crucial for a reliable, decentralized energy future.
+“The energy transition relies heavily on real-time asset control and secure, independent data exchange,” said Paul Mignot. “With this investment, we are further strengthening our offering and empowering our customers and partners with the required tools to meet the demands of an increasingly digital energy system. Our mission remains clear: to enable reliable and future-proof energy flexibility.”
+Any questions?
+Our team is here to help you! Fill the form below to start the conversation.
+Form not loading?
+Your privacy settings or ad blocker might be blocking this form.
+Please enable cookies/scripts for this site or contact us at
+info@withthegrid.com
+.
+ISO:27001 certified
+ISO:9001 certified
+To learn more about our products’ compliance and certifications, please
+contact us
+.
+Teleport
+Product overview
+FAQ
+Partner directory
+Asset library
+Monthly report
+Reference projects
+Use cases:
+Curtailment PV
+Curtailment wind
+Realtime Interface
+Battery (small)
+Battery (large)
+Battery (mobile)
+EV charging points
+Local EMS
+Hybrid plants (cable pooling)
+Energy hubs
+TSO/DSO compliance
+Technical:
+Status
+Documentation
+Asset Monitoring Platform
+Product overview
+IoT Connectivity
+Managed solutions
+Monthly report
+Managed solutions:
+Cathodic Protection
+Power Quality Monitoring
+Leak detection
+Water grid
+Technical:
+Status
+Documentation
+API
+Company
+About us
+Manifesto
+Join us!
+Security
+Press and media
+Blog
+Legal
+Disclaimer
+Privacy Policy
+Cookie Policy
+Management Policy
+Responsible disclosure
+Declarations of conformity
+Terms and conditions
+Manage Cookie Consent
+To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+Functional
+Functional
+Always active
+The technical storage or access is strictly necessary for the legitimate purpose of enabling the use of a specific service explicitly requested by the subscriber or user, or for the sole purpose of carrying out the transmission of a communication over an electronic communications network.
+Preferences
+Preferences
+The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user.
+Statistics
+Statistics
+The technical storage or access that is used exclusively for statistical purposes.
+The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you.
+Marketing
+Marketing
+The technical storage or access is required to create user profiles to send advertising, or to track the user on a website or across several websites for similar marketing purposes.
+Manage options
+Manage services
+Manage {vendor_count} vendors
+Read more about these purposes
+Accept
+Deny
+View preferences
+Save preferences
+View preferences
+{title}
+{title}
+{title}
+Manage consent

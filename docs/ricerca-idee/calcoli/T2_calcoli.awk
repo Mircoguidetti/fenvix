@@ -1,27 +1,42 @@
-# T2 - secondo modo indipendente (awk). Uso: awk -f T2_calcoli.awk
-# Idea A: risparmio per GPU-ora * ore, e conto per token con i $/Mtok arrotondati pubblicati [T2004].
-# Idea B: fonte diversa (Accenture: >1 mld $ di ricavi rinviati per anno su 100 MW [T2035]).
-# Idea C: parte dalla quota in dollari dichiarata (3.500 $/mese [T2016]), non dai minuti.
+# T2 - secondo modo (awk). Uso: awk -f T2_calcoli.awk
+# Cosa e' davvero indipendente e cosa no (rilievo M1 della revisione):
+# - Idea A, spesa x quota: SOLO controllo aritmetico di T2_calcoli.py (stessa formula).
+# - Idea A, parco gia' pagato: METODO DIVERSO. Python usa la formula min(g,k) x N; qui si simula mese per
+#   mese per 3 anni una domanda che cresce, e si contano le GPU-ora comprate/affittate in piu' con e senza mix.
+# - Idea B: FONTE DIVERSA (Accenture: >1 mld $ rinviati per un anno su 100 MW [T2035]) contro Occam in Python.
+# - Idea C: stessa formula di Python (minuti x prezzo al minuto); l'ingresso diverso e' solo il listino [T4005].
+#   Un metodo davvero indipendente richiede i minuti per job del cliente: non li ho. Dichiarato.
 BEGIN {
-  ore = 8760; u = 0.80; q = 0.20
-  print "IDEA A (awk): risparmio = n * (prezzo*f) * ore * utilizzo"
+  ore = 8760; u = 0.80; q = 0.25
+  print "IDEA A (awk), controllo aritmetico: risparmio = n * (prezzo*f) * ore * utilizzo"
   split("1.17 2.86 4.29", p, " "); split("0.10 0.25 0.39", f, " "); split("32 128 512", n, " ")
   for (i = 1; i <= 3; i++) for (j = 1; j <= 3; j++) for (k = 1; k <= 3; k++) {
-    risp_ora = p[j] * f[k]                       # dollari risparmiati per GPU-ora
-    tot = n[i] * risp_ora * ore * u
+    tot = n[i] * p[j] * f[k] * ore * u
     printf "  %4d GPU, %.2f $/h, f=%.2f: %12.0f $/anno, nostro %10.0f\n", n[i], p[j], f[k], tot, tot*q
   }
-  print "IDEA A (awk), conto per token con 0,89 e 0,54 $/Mtok pubblicati [T2004]:"
-  for (i = 1; i <= 3; i++) {
-    tok = n[i] * 800 * 3600 * ore * u           # 800 tok/s per H100 (3200/4) [T2004]
-    risp = tok / 1e6 * (0.89 - 0.54)
-    printf "  %4d GPU: risparmio %12.0f $, nostro %10.0f $\n", n[i], risp, risp*q
+  print "IDEA A (awk), parco gia' pagato: simulazione mensile 36 mesi, 128 H100 all'inizio"
+  print "  la domanda cresce g all'anno (composto mese per mese); quando supera la capacita' si aggiungono H100."
+  print "  Con il mix la capacita' e' (1+k) volte. Si conta la media annua delle GPU-ora aggiunte evitate."
+  split("0.10 0.25 0.64", kk, " "); split("0 0.20 0.50", gg, " ")
+  for (a = 1; a <= 3; a++) for (b = 1; b <= 3; b++) {
+    k = kk[a]; g = gg[b]; N = 128; dom = N; agg0 = 0; agg1 = 0; ev = 0
+    for (m = 1; m <= 36; m++) {
+      dom = dom * (1+g)^(1/12)
+      x0 = dom - N; if (x0 < 0) x0 = 0                 # H100 da aggiungere senza mix
+      x1 = dom - N*(1+k); if (x1 < 0) x1 = 0           # con mix
+      x0 = int(x0 + 0.999); x1 = int(x1 + 0.999)
+      ev += (x0 - x1) * 730 * u                        # GPU-ora evitate nel mese
+    }
+    ev = ev / 3                                        # media per anno
+    printf "  k=%.2f g=%.2f: GPU-ora evitate %8.0f/anno -> %9.0f $ (TCO 1,17) - %9.0f $ (affitto 2,86), nostro %8.0f - %8.0f\n", k, g, ev, ev*1.17, ev*2.86, ev*1.17*q, ev*2.86*q
   }
-  print "IDEA B (awk): Accenture >1 mld $/anno per 100 MW => >10 M$ per MW-anno [T2035]"
+  print "IDEA B (awk): Accenture >1 mld $/anno per 100 MW => >10 M$ per MW-anno [T2035] (ricavi lordi)"
   split("5 20 100", mw, " "); split("6 24", mesi, " ")
   for (i = 1; i <= 3; i++) for (j = 1; j <= 2; j++)
-    printf "  %4d MW, %2d mesi: ricavi rinviati > %8.1f M$\n", mw[i], mesi[j], mw[i] * 10 * mesi[j] / 12
-  print "IDEA C (awk): quota GitHub 3.500 $/mese [T2016] * 12 * f"
-  split("0.20 0.35 0.50", g, " ")
-  for (i = 1; i <= 3; i++) printf "  evitati %.0f%%: %8.0f $/anno, nostro %6.0f\n", g[i]*100, 3500*12*g[i], 3500*12*g[i]*q
+    printf "  %4d MW, %2d mesi%s: ricavi rinviati > %8.1f M$\n", mw[i], mesi[j], (mesi[j]==24?" (con batteria)":""), mw[i] * 10 * mesi[j] / 12
+  print "IDEA C (awk): 1,75 M min/mese [T2016] x listino runner Linux GitHub [T4005] x quota evitata"
+  split("0.002 0.006 0.012 0.022", pm, " "); split("1 2 4 8", co, " "); split("0.20 0.50", e, " ")
+  for (i = 1; i <= 4; i++) for (j = 1; j <= 2; j++) {
+    v = 1750000 * 12 * pm[i] * e[j]
+    printf "  %d core, evitati %.0f%%: %9.0f $/anno, nostro %8.0f\n", co[i], e[j]*100, v, v*q }
 }

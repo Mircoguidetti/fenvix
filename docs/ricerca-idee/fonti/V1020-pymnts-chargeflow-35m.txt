@@ -1,0 +1,337 @@
+URL: https://www.pymnts.com/?p=3242160
+Scaricata: 2026-12-14 02:02 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+PYMNTS | Chargeflow Raises $35 Million to Expand Chargeback Automation
+Partner with us
+Subscribe
+Today
+AI: The Prompt Economy
+News & analysis
+Daily AI coverage
+All AI news
+Agentic AI & agentic commerce
+Enterprise AI
+AI policy & regulation
+AI data
+From Trendscapes and Data Dashboards
+AI & Agentic Adoption studies
+Enterprise AI Benchmark
+See all AI charts in Data Dashboards
+Featured
+The flagship AI products
+The Prompt Economy home
+The AI Prediction Market
+AI events & PYMNTS TV
+Digital Assets
+News & analysis
+Daily digital assets coverage
+Latest digital assets news
+Stablecoins
+Tokenization
+Crypto
+Policy & regulation
+Featured
+Where AI and digital assets meet
+The AI Prediction Market, with Crypto.com
+Latest analysis
+Bitcoin Defenders Back Protections Against Post-Quantum AI
+B2B
+Retail
+Fintech
+All Topics
+News beats
+Folded here to make room in the bar
+Fintech
+Retail
+B2B
+Payments
+Banking
+Buy Now Pay Later
+Cross-Border Payments
+Real-Time Payments
+Working Capital & Liquidity
+Industries
+Grocery & Pharmacy
+Healthcare Payments
+Insurtech
+Restaurants
+Travel
+Small & Medium Businesses
+More beats
+TechREG
+Cloud
+Gig Economy
+Social Platforms
+Subscription Commerce
+EMEA
+Opinion & more
+Editor's Picks
+Opinion
+CE100 Index
+Competition Policy International
+Newswire
+TV & Events
+Watch
+Video from tv.pymnts.com
+Latest videos
+Executive interviews
+PYMNTS On Air
+Event replays
+Latest video
+Local Governments Look to Simplify the Business of Getting Paid
+Series
+Recurring shows
+What's Next in Payments
+The Digital Shift
+Need to Know
+Go to PYMNTS TV
+Events
+In person and online
+Upcoming events
+Next event
+The State of AI and the Prompt Economy
+Nov 19 – Dec 17, 2026
+See the events calendar
+Research & Data
+Explore by topic
+What you want to learn
+Consumer Sentiment & Financial Resilience
+Business Conditions & Working Capital
+AI & Agentic Adoption
+Fraud, Financial Crime & Identity
+Retail, Digital Commerce & Consumer Spending
+Payments Infrastructure and Money Movement
+Browse all research
+Explore by product
+How you want to use it
+Trendscapes
+Proprietary studies and recurring trackers
+Data Dashboards
+Interactive charts and data exploration
+Flagship Indexes
+Signature research and measurements
+AI Disruption Index
+Consumer Expectation Index
+Search PYMNTS
+Today
+AI: The Prompt Economy
+All AI: The Prompt Economy
+News & analysis
+Daily AI coverage
+All AI news
+Agentic AI & agentic commerce
+Enterprise AI
+AI policy & regulation
+AI data
+From Trendscapes and Data Dashboards
+AI & Agentic Adoption studies
+Enterprise AI Benchmark
+See all AI charts in Data Dashboards
+Featured
+The flagship AI products
+The Prompt Economy home
+The AI Prediction Market
+AI events & PYMNTS TV
+Digital Assets
+All Digital Assets
+News & analysis
+Daily digital assets coverage
+Latest digital assets news
+Stablecoins
+Tokenization
+Crypto
+Policy & regulation
+Featured
+Where AI and digital assets meet
+The AI Prediction Market, with Crypto.com
+Latest analysis
+Bitcoin Defenders Back Protections Against Post-Quantum AI
+B2B
+Retail
+Fintech
+All Topics
+All All Topics
+Payments
+Banking
+Buy Now Pay Later
+Cross-Border Payments
+Real-Time Payments
+Working Capital & Liquidity
+Industries
+Grocery & Pharmacy
+Healthcare Payments
+Insurtech
+Restaurants
+Travel
+Small & Medium Businesses
+More beats
+TechREG
+Cloud
+Gig Economy
+Social Platforms
+Subscription Commerce
+EMEA
+Opinion & more
+Editor's Picks
+Opinion
+CE100 Index
+Competition Policy International
+Newswire
+TV & Events
+All TV & Events
+Watch
+Video from tv.pymnts.com
+Latest videos
+Executive interviews
+PYMNTS On Air
+Event replays
+Latest video
+Local Governments Look to Simplify the Business of Getting Paid
+Series
+Recurring shows
+What's Next in Payments
+The Digital Shift
+Need to Know
+Go to PYMNTS TV
+Events
+In person and online
+Upcoming events
+Next event
+The State of AI and the Prompt Economy
+Nov 19 – Dec 17, 2026
+See the events calendar
+Research & Data
+All Research & Data
+Explore by topic
+What you want to learn
+Consumer Sentiment & Financial Resilience
+Business Conditions & Working Capital
+AI & Agentic Adoption
+Fraud, Financial Crime & Identity
+Retail, Digital Commerce & Consumer Spending
+Payments Infrastructure and Money Movement
+Browse all research
+Explore by product
+How you want to use it
+Trendscapes
+Proprietary studies and recurring trackers
+Data Dashboards
+Interactive charts and data exploration
+Flagship Indexes
+Signature research and measurements
+AI Disruption Index
+Consumer Expectation Index
+Partner with us
+Subscribe
+Chargeflow Raises $35 Million to Expand AI-Powered Chargeback Automation Platform
+By
+PYMNTS
+|
+November 18, 2025
+|
+Listen to Article
+Listen
+Chargeflow
+raised $35 million in a Series A funding round to fuel its global expansion and the launch of additional products related to its artificial intelligence-powered chargeback automation platform.
+Get the Full Story
+Complete the form to unlock this article and enjoy unlimited free access to all PYMNTS content — no additional logins required.
+yes
+Subscribe to our daily newsletter, PYMNTS Today.
+By completing this form, you agree to receive marketing communications from PYMNTS and to the sharing of your information with our sponsor, if applicable, in accordance with our
+Privacy Policy
+and
+Terms and Conditions
+.
+Δ
+The company’s platform is designed to prevent and combat illegitimate chargebacks, according to a Tuesday (Nov. 18)
+press release
+.
+The platform is used by more than 15,000 merchants worldwide, and the company is now expanding to serve enterprise-level merchants in addition to small- to medium-sized businesses, according to the release.
+“Chargebacks were designed to protect consumers, but over time the system has become unbalanced, favoring buyers and leaving merchants powerless,” Chargeflow CEO and co-founder
+Ariel Chen
+said in the release. “We’re on a mission to redefine the chargeback system itself, using AI to shift the balance of power back to merchants and create a truly fair, transparent and automated future for digital commerce.”
+Chargeflow’s platform integrates with more than 100 payment, data and eCommerce platforms to detect, manage and prevent chargebacks at scale, according to the release.
+Get more PYMNTS in your Google feed
+Google News:
+PYMNTS headlines in your news feed.
+Follow PYMNTS
+Google Search:
+more PYMNTS in your results.
+Add as preferred source
+The platform identifies and prevents friendly fraud before it occurs by alerting merchants when a potential chargeback is detected, the release said.
+When there is a chargeback, the platform collects and analyzes transaction data, builds and submits evidence, and tracks dispute outcomes in real time, per the release.
+Natalie Refuah
+, general partner at
+Viola Growth
+, which led the funding round, said in the release that chargeback volumes have surged and become “a significant challenge” for merchants.
+“Beyond its powerful dispute automation platform, we’re equally excited about the company’s expansion into new products—
+Chargeflow Connect
+and
+Chargeflow Prevent
+—which will further enhance its value to merchants worldwide,” Refuah said.
+The PYMNTS Intelligence report “
+Securing the Season: Fighting Fraud Without Losing Customers
+” found that 75% of the fraud faced by digital goods merchants during last year’s holiday shopping season came from friendly fraud, or legitimate buyers later disputing charges because of post-holiday remorse or budget stress.
+The report also found that 84% of those customers bypassed the retailer entirely and filed disputes directly with banks.
+Welsh FinTech
+Burbank
+said in March that it raised $6 million to develop a “Card Present over Internet” tool that it said will address fraud and
+chargeback
+issues.
+In December 2024,
+chargeback
+management firm
+Justt
+raised $30 million to bolster its AI-powered platform that “leverages machine learning to optimize dispute win rates and continuously improve outcomes over time.”
+Recommended
+Former OpenAI COO Brad Lightcap Seeks $300 Million to Solve AI’s Power Bottleneck
+Banks Face a Patchwork of AI Rules as Washington Pushes Adoption
+Bottomline Says Fraud Hides in Ordinary-Looking Payment Requests
+Local Governments Look to Simplify the Business of Getting Paid
+See More In:
+artificial intelligence
+,
+automation
+,
+B2B
+,
+B2B Payments
+,
+ecommerce
+,
+FinTech
+,
+funding
+,
+Investments
+,
+News
+,
+PYMNTS News
+,
+What's Hot
+,
+What's Hot In B2B
+Trending News
+Former OpenAI COO Brad Lightcap Seeks $300 Million to Solve AI’s Power Bottleneck
+Banks Face a Patchwork of AI Rules as Washington Pushes Adoption
+Bottomline Says Fraud Hides in Ordinary-Looking Payment Requests
+The Big Story
+Thredd CEO Says Agentic Commerce Has a Demand Advantage and a Payments Problem
+Featured News
+Bottomline Says Fraud Hides in Ordinary-Looking Payment Requests
+Local Governments Look to Simplify the Business of Getting Paid
+70% of Companies Tap Partners to Help Grow Embedded Finance
+FinTechs Let Overseas Contractors Keep Their Pay in Dollars
+Stablecoins Are Coming for the Cost of Capital
+Payments Innovation Is Turning Washington Allies Into Business Rivals
+Payment Fraud’s $3.5 Billion Price Tag Hides an Even Bigger Cost
+Subscribe
+Get PYMNTS Today, AI, B2B and more.
+CONTINUE
+View all newsletters.
+Strategic B2B Partnerships
+Partner With PYMNTS
+Own the conversation. Drive demand.
+Start a Conversation →

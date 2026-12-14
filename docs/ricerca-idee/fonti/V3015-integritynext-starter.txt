@@ -1,0 +1,337 @@
+URL: https://integritynext.com/esg-solutions/eudr-deforestation-regulation/eudr-starter
+Scaricata: 2026-12-14 02:01 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+EUDR Starter - Live in Days | IntegrityNext
+Skip to main content
+Skip navigation
+Academy
+Contact us
+English
+German - Deutsch
+French - français
+en
+Log in
+Skip navigation
+Home
+Platform
+Platform
+Platform
+Explore Our Supply Chain Sustainability Platform
+AI Intelligence Layer
+Our Approach to AI
+Verdantix VVD Study Finds IntegrityNext Delivers 180% ROI.
+Independent study validates IntegrityNext’s role in enabling continuous supplier risk intelligence, audit-ready compliance, and more resilient supply chains.
+Learn more
+Solutions
+Solutions
+Supply Chain Due Diligence
+Comply with key supply chain legislation
+German Supply Chain Act (LkSG)
+Norwegian Transparency Act (NTA)
+Swiss Supply Chain Act (VSoTr)
+Corporate Sustainability Due Diligence Directive (CSDDD)
+Product Compliance
+Comply with EUDR, ROHS, 3TG, and more
+Product & Material Compliance
+EU Deforestation Regulation (EUDR)
+PPWR - EU Packaging Regulation
+Conflict Minerals
+REACH Regulation
+EU PFAS
+RoHS
+California Prop 65
+US Packaging EPR
+EU POPs
+Sustainable Procurement
+Embed sustainability into every decision
+Forced Labor Prevention
+Detect and address forced labor risks
+EU Forced Labor Regulation (EUFLR)
+Uyghur Forced Labor Prevention Act (UFLPA)
+Canadian Forced Labor Framework
+Carbon Emissions
+Reduce Scope 3 and comply with CBAM
+California SB 253
+Product Carbon Footprint
+Corporate Carbon Footprint
+Carbon Border Adjustment Mechanism (CBAM)
+Sustainability Reporting
+Simplify CSRD and ESG disclosures
+Corporate Sustainability Reporting Directive (CSRD/ESRS)
+Supply Chain Visibility
+Uncover ESG risks across all supply tiers
+Industries
+Industries
+Automotive
+Building & Construction
+Electronics
+Chemicals
+Energy Utilities
+Finance & Insurance
+Industrial Manufacturing
+Pharmaceuticals
+Heidelberg Materials Harmonizes Group-Wide Supply Chain Sustainability Management
+The company leverages IntegrityNext to streamline and scale supply chain due diligence, enhance transparency, and advance decarbonization.
+Read Success Story
+Resources
+Resources
+Resource Center
+Explore our white papers, case studies and on-demand videos
+Events and upcoming Webinars
+Find out about future events and webinars
+Blog
+Customer Stories
+Academy
+PPWR Implementation Playbook
+Prepare for the PPWR in 7 practical steps with actionable checklists, guidance on data, suppliers, risks and governance, plus a readiness assessment to close compliance gaps.
+Learn More
+About Us
+About Us
+Our Company
+Partners
+Press
+Careers
+IntegrityNext Innovation Days
+Join us in Munich, London, Paris or New York to explore how AI and innovation are reshaping sustainable supply chains.
+Explore the Events
+Book a demo (Old)
+Skip navigation
+Book a demo
+EU Deforestation Regulation
+→
+EUDR Starter
+EUDR compliance for SMEs,
+live in days.
+Built for SMEs with up to 50 suppliers. Meet the
+December 30, 2026
+deadline without a long IT project.
+Book a demo
+Right-sized for SMEs & SME importers with EUDR exposure
+Live in days, not months — no IT project needed
+Free EUDR readiness check for you and your suppliers
+Your suppliers use the platform for free — always
+WHO IS IT FOR
+Built for SMEs of EUDR-regulated goods
+Any SME placing EUDR-relevant products on the EU market
+Any company with
+up to 50 EUDR-relevant suppliers
+Operators, as defined under the EUDR regulation
+EU-based — or non-EU with an EU representative
+Check If You Are in Scope for EUDR
+Back
+Meeting EUDR Requirements – Easier Than You Think
+Request your personalized demo today and discover how to easily onboard suppliers, automatically verify geodata, and submit Due Diligence Statements directly to the EU portal – all in a seamless workflow.
+Book a demo
+HOW IT WORKS
+Live in 3 steps
+01
+Take the free readiness check.
+Sign up, run the "EUDR Readiness" role finder, and get a clear picture of your EUDR obligations and readiness gaps. About 10 minutes end-to-end.
+02
+Request a quote.
+A member of our team gets in touch with you shortly to discuss your setup and share a formal offer.
+03
+Onboard yourself and go live.
+Self-serve through the guided Digital Success Plan — no consultants to schedule, no long IT project to run. Use the platform from day 1.
+WHAT'S IN THE BUNDLE
+Everything you need for EUDR
+Meet every EUDR requirement, in one platform.
+Supplier risk assessment, geolocation data collection, record-keeping, audit-ready reporting — the full scope of the Regulation in one place.
+Go live without a project team.
+Guided self-serve setup inside the platform — no consultants to schedule, no IT integration project, no long onboarding cycle.
+One fixed annual price.
+No per-supplier fees, no usage-based charges — what you sign up for is what you pay.
+Onboard your suppliers without friction.
+Your suppliers use IntegrityNext free of charge. Invite them in one click and let them submit their data on their own time.
+Submit due diligence statements to TRACES automatically.
+Statements are generated automatically and submitted directly to the EU portal — no manual re-entry, no exports, no back-and-forth.
+Get up to speed from day one.
+Video courses, in-product guidance, and direct access to our IntegrityNext Academy — everything you need to feel confident from the start.
+Request a personalized quote
+A single fixed annual price for the EUDR Starter bundle. No per-supplier fees, no usage-based charges — what you sign up for is what you pay. Your suppliers use IntegrityNext free of charge, always.
+Book a demo
+COMMODITIES
+Which commodity do you import?
+EUDR Starter covers every commodity group in Regulation 2023/1115 (Annex I). Hover a commodity to see what EUDR requires and how the platform handles it.
+Wood
+What EUDR requires
+Trace every product back to its harvest plot. Verify legality — under the country's forest laws or a FLEGT license (recognised for the EUDR legality check).
+How EUDR Starter handles it
+Suppliers submit plot geolocation via the free supplier portal. The platform checks against deforestation risk data and generates DDS statements ready for TRACES.
+Cattle
+What EUDR requires
+Trace bovine products to the last farm before slaughter. Plots over 4 hectares need polygon geolocation; smaller plots need a single point. No deforestation after 31 December 2020.
+How EUDR Starter handles it
+Suppliers submit farm coordinates or polygons directly via the free portal. The platform cross-references historical forest-cover data and prepares DDS statements for TRACES.
+Cocoa
+What EUDR requires
+Geolocate every cocoa plot back to farm level. Verify no deforestation after 31 December 2020. Traceability must cover the full multi-tier chain — buyer, cooperative, aggregator, farmer.
+How EUDR Starter handles it
+Smallholders submit geolocation via the free portal. Data forwards through cooperatives and aggregators to the importer, consolidated at batch level for DDS.
+Coffee
+What EUDR requires
+Trace coffee back to origin plots. The May 2026 Annex I update broadened scope: soluble extracts (HS 2101), husks, and preparations now require the same due diligence as green beans.
+How EUDR Starter handles it
+Supports direct-trade single-origin and blended multi-origin supply chains. Plot-level data from any number of suppliers is consolidated into one DDS ready for TRACES.
+Oil palm
+What EUDR requires
+Geolocate palm plantations and mills. The May 2026 Annex I update expanded scope to derivatives (HS 1516, 1520, 3823) used in cosmetics, biodiesel, and cleaning products.
+How EUDR Starter handles it
+Supports concession-level geolocation, mill-list traceability, and mapping of downstream palm content in derivatives — so you can track palm through complex chains.
+Rubber
+What EUDR requires
+Trace natural rubber back to plantation-level geolocation. Synthetic rubber is out of scope, but blended products (like tyres) must correctly split obligations for the natural rubber component.
+How EUDR Starter handles it
+Plantation coordinates come in via the supplier portal. For blended products, the platform splits natural rubber from synthetic content — only in-scope material triggers a DDS.
+Soy
+What EUDR requires
+Trace soybean crops back to the field. Verify no deforestation on that land after 31 December 2020. Large-plot soy (often thousands of hectares) requires polygon geolocation.
+How EUDR Starter handles it
+Suppliers upload polygons directly as GeoJSON — the industry standard for large-plot data. The platform consolidates across multiple farms into a single DDS for TRACES.
+We have been using IntegrityNext for many years to manage sustainability and due diligence in our supply chain – so it was a logical next step to also cover the EUDR requirements with the platform.
+Given the complexity and process intensity of the topic, it quickly became clear to us that a manual solution was not an option.
+It was important for us to be well prepared early on and to choose a solution that integrates seamlessly into our existing processes.
+Rahim El Baraka
+Director
+Corporate Purchasing Strategy | DMG MORI
+As a book wholesale and logistics provider, Umbreit is directly impacted by the upcoming EU Deforestation Regulation (EUDR). To navigate the regulatory complexity and prepare with confidence, the company has selected the IntegrityNext platform to ensure scalable, efficient compliance.
+“With IntegrityNext, we’re confident we can meet the EUDR requirements efficiently while keeping our processes lean.”
+Ingrid Stratmann,
+Head of Purchasing & Marketing I G. Umbreit GmbH & Co. KG
+Why IntegrityNext is the Right Partner for Your EUDR Compliance Journey
+From full supplier traceability to automated due diligence – IntegrityNext delivers end-to-end capabilities to meet EUDR requirements at scale, while reducing the burden on your sustainability, compliance, procurement, and IT teams.
+Read the White Paper now
+Experience Automated EUDR Compliance – Live
+A 30-minute, personalized walk-through of the IntegrityNext platform, tailored to your EUDR challenges and supply chain.
+What You’ll See in Your Demo:
+Onboarding suppliers in just a few clicks
+Capturing and verifying geodata against the 2020  deforestation baseline
+Running automated risk analysis
+Assigning and tracking risk mitigation actions directly in-platform
+Auto-generating Due Diligence Statements and submitting to TRACES via secure API
+Archiving all evidence for 5+ years – audit-ready at any time
+Subscribe to our newsletter
+For the latest industry trends, expert strategies, and exclusive updates on supply chain sustainability.
+Subscribe now
+Platform
+Skip navigation
+Platform Overview
+Carbon Emissions Navigator
+Multi-Tier Supply Chain Visibility
+Sustainable Procurement
+Supply Chain Due Diligence
+Forced Labor Prevention
+Supply Chain Visibility
+Carbon Emissions
+Product Compliance
+Sustainability Reporting
+API Documentation
+Integrations
+Regulatory Compliance
+Skip navigation
+CSDDD
+EUDR
+CSRD/ESRS
+CBAM
+LkSG
+VSoTR
+REACH
+NTA
+IntegrityNext for
+Skip navigation
+Automotive
+Industrial Manufacturing
+Building & Construction
+Public Sector
+Chemicals
+Electronics
+Energy Utilities
+Finance & Insurance
+Pharmaceuticals
+Resources
+Skip navigation
+Webinars & Events
+Case Studies
+Resource Center
+Blog
+Glossary
+IntegrityNext Academy
+Company
+Skip navigation
+About Us
+Partners
+Careers
+Press
+Skip navigation
+Legal notice
+Terms & Conditions
+Data Privacy Website
+Cookie Settings
+Copyright © 2026
+Integrity Next GmbH. All rights reserved.
+Skip navigation
+Linkedin
+Youtube
+Skip navigation
+Home
+Platform
+Platform
+AI Intelligence Layer
+Solutions
+Supply Chain Due Diligence
+German Supply Chain Act (LkSG)
+Norwegian Transparency Act (NTA)
+Swiss Supply Chain Act (VSoTr)
+Corporate Sustainability Due Diligence Directive (CSDDD)
+Product Compliance
+Product & Material Compliance
+EU Deforestation Regulation (EUDR)
+PPWR - EU Packaging Regulation
+Conflict Minerals
+REACH Regulation
+EU PFAS
+RoHS
+California Prop 65
+US Packaging EPR
+EU POPs
+Sustainable Procurement
+Forced Labor Prevention
+EU Forced Labor Regulation (EUFLR)
+Uyghur Forced Labor Prevention Act (UFLPA)
+Canadian Forced Labor Framework
+Carbon Emissions
+California SB 253
+Product Carbon Footprint
+Corporate Carbon Footprint
+Carbon Border Adjustment Mechanism (CBAM)
+Sustainability Reporting
+Corporate Sustainability Reporting Directive (CSRD/ESRS)
+Supply Chain Visibility
+Industries
+Automotive
+Building & Construction
+Electronics
+Chemicals
+Energy Utilities
+Finance & Insurance
+Industrial Manufacturing
+Pharmaceuticals
+Resources
+Resource Center
+Events and upcoming Webinars
+Blog
+Customer Stories
+Academy
+About Us
+Our Company
+Partners
+Press
+Careers
+Book a demo
+Contact us
+English
+German - Deutsch
+French - français
+en
+Log in

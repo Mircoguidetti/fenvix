@@ -1,0 +1,294 @@
+URL: https://www.mondaq.com/unitedstates/international-trade-investment/1766374/even-ai-needs-a-license-know-when-automation-unlawfully-crosses-into-customs-business
+Scaricata: 2026-12-14 02:00 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Even AI Needs A License – Know When Automation Unlawfully Crosses Into “Customs Business” | Legal 500
+Search
+Search
+Search
+Search
+Log in or register
+Menu
+Close
+Close
+Search
+Search
+Rankings
+Jurisdictions
+Submissions
+Future Lawyers
+Explorer
+New
+Firms & Lawyers
+Service Providers
+Barristers’ Sets
+Networks
+Interview with…
+In-House
+In-House Content
+GC Powerlist
+Knowledge Centre
+Data Products
+Legal Business
+Market Intelligence
+About us
+Legal 500
+FAQs
+Marketing
+Careers
+Trust Centre
+Contact us
+Comparative Guides
+Events
+Legal 500 TV
+About us
+Legal 500
+FAQs
+Marketing
+Careers
+Trust Centre
+Contact us
+Deutschland
+DE
+Paris
+FR
+Market Intelligence
+United States
+International Law
+Print
+Copy link to clipboard
+Share on LinkedIn
+ARTICLE
+·
+30 MARCH 2026
+Even AI Needs A License – Know When Automation Unlawfully Crosses Into “Customs Business”
+Contributor
+Diaz Trade Law
+Explore more from Diaz Trade Law
+In January of this year, CBP quietly released a ruling (January 16, 2026/CEE.HQ H350722) that demarcates clear boundaries of where AI is permitted to facilitate Customs filings and where such artificial tools cross the “human-brokers-only” line.
+United States
+International Law
+Jennifer Diaz
+Author LinkedIn connections
+In January of this year, CBP quietly released a
+ruling
+(January 16, 2026/CEE.HQ H350722) that demarcates clear boundaries of where AI is permitted to facilitate Customs filings and where such artificial tools cross the “human-brokers-only” line.
+Case Background
+A foreign “Unlicensed Company” was operating an online platform and marketing to importers without seeking approval or a license from CBP. This platform offered four key services: 1) connecting importers to brokers, 2) utilizing an optical character recognition (OCR) tool to cull entry data from shipping documents, 3) generating HTSUS subheading suggestions for specific articles, and 4) submitting CBP Form 5106 on behalf of new importers. The question before CBP was whether the company is conducting customs business without a license.
+CBP Ruling
+In its ruling, CBP stated that the definition of “customs business” is quite broad. To that end, developers could accidentally create agentic parameters that trespass the bounds of what it means to engage in “customs business.” Here are some key takeaways from the ruling:
+“CBP cautioned that an unlicensed entity
+may not serve as an intermediary between a broker and importer if the unlicensed entity is actively participating ‘in decisions and activities relating to the preparation or filing of Customs documents for imported merchandise,
+or relating to any other action amounting to customs business.’” However, since the “Unlicensed Company was not actively participating in deciding what information must be transmitted to a broker for entry purposes, nor participating in the transmission of such documents and data to CBP, the Unlicensed Company is not impermissibly conducting customs business.”
+“Whether data is extracted manually or automatically through an OCR tool, CBP has repeatedly held that
+an unlicensed entity cannot decide what data should appear on an entry.
+” Even if “the Unlicensed Company instead contracted to utilize an OCR tool developed by another unlicensed entity as part of the Unlicensed Company’s online platform,” CBP would find it isimpermissibly conducting customs business.
+An unlicensed entity, which may incorporate an AI tool,
+cannot derive the HTSUS “subheadings beyond the six-digit level,”
+as a customs broker’s license is generally required in those instances (i.e., classification information will or may eventually be used for an entry). However, “if the Unlicensed Company’s AI classification tool only derives potential HTSUS subheadings to the six-digit level, then customs business is not being conducted.”
+Since the preparation and electronic transmission of documents, intended to be filed with CBP, is part of the statutory definition of “customs business,” then “
+only a licensed customs broker may complete and submit CBP Form 5106 on behalf of another party
+.”
+While the identity of the company remains undisclosed, we know that other AI agents currently under development and designed to automate the highly complex arena of imports will now be far more limited than they previously envisioned. CBP has defined the new digital trade world order: AI can connect humans to humans, but it cannot replace U.S. brokers – either in their administrative or analytical capacity.
+Contact Diaz Trade Law for Assistance with CBP Compliance
+There are many companies that offer import-related services, but not all of them are trustworthy or experts in customs law. At the end of the day, if you import products into the U.S., YOU are the responsible party. Who do you have in your corner helping ensure you are compliant with Customs’ vast laws and regulations? Diaz Trade Law can help you navigate the complex web of CBP regulations and ensure your business remains compliant.
+The content of this article is intended to provide a general guide to the subject matter. Specialist advice should be sought about your specific circumstances.
+View source
+Related Articles
+Article
+Supply Chain Visibility: Your Company’s Readiness For Coming Changes
+United States
+International Law
+Benesch, Friedlander, Coplan & Aronoff LLP
+Video
+Bob Brewer Is Joined By Victoria Holmes Of The Dispatch In DC To Talk About Her Trip To Israel (Video)
+United States
+International Law
+Braumiller Group (Dallas)
+Article
+The Month In International Trade - November 2026
+Global
+International Law
+Crowell & Moring LLP
+Article
+South Africa And Rwanda To Lose AGOA Duty-Free Benefits Jan. 1, 2027
+Global
+International Law
+Barnes & Thornburg LLP
+Article
+Reshoring Manufacturing And Building A Resilient Supply Chain
+United States
+International Law
+Foley & Lardner LLP
+Read more about
+International Law
+International Trade & Investment
+Technology
+New Technology
+See more popular content from
+International Law
+Diaz Trade Law
+Article
+Trump Administration Waives New Russia Sanctions And Tariffs Under Graham Act
+President Trump issued an executive order implementing the Graham Act, which establishes substantial new tariffs on Russian goods and countries purchasing Russian energy, but simultaneously waives their application. The order creates a monitoring framework that leaves open the possibility of future enforcement while maintaining existing Russia sanctions regimes.
+Global
+International Law
+Herbert Smith Freehills Kramer LLP
+Video
+Money Tree (Video)
+For those companies struggling with the US-China trade war why not simply do what your parents told you to when you were younger and begging for money?
+United States
+International Law
+Braumiller Group (Dallas)
+Article
+总部在哪里，管制跟到哪里——美国AI芯片对华出口管制新指引解读与合规影响
+美国对华先进计算芯片出口管制持续升级，监管逻辑从关注物项与目的地转向穿透审查主体与控制关系。2026年5月31日，美国商务部工业与安全局发布&
+United States
+International Law
+Jincheng Tongda & Neal
+Article
+Trump Administration Announces New Tariff On Imports Linked To Iranian Trade
+On January 12, 2026, President Trump announced via Truth Social: "[e]ffective immediately, any Country doing business with the Islamic Republic of Iran will pay...
+Global
+International Law
+Herbert Smith Freehills Kramer LLP
+Article
+U.S.-China Trade Truce Extended Two Months: BIS Affiliates Rule Suspension Follows
+The U.S.-China trade truce has been extended through January 10, 2027, pushing back the effective date of the Bureau of Industry and Security's Affiliates Rule. While the suspension delays immediate compliance obligations, the rule remains in place and companies should use this additional time to prepare their compliance programs before the suspension potentially expires.
+Global
+International Law
+Crowell & Moring LLP
+Article
+President Trump Signs Graham Sanctions Act, Expanding Russia Sanctions And Tariff Authorities
+President Trump has signed into law the Lindsey O. Graham Sanctioning Russia and Iran Act of 2026, dramatically expanding U.S. sanctions on Russia's financial and energy sectors while establishing unprecedented tariff authorities on Russian goods and imports from countries purchasing Russian energy.
+United States
+International Law
+Baker Botts L.L.P.
+Article
+The Lindsey Graham Sanctions Act: What Businesses Need To Know About The New Tariffs
+President Trump signed the Lindsey O. Graham Sanctioning Russia and Iran Act into law on September 18, 2026, establishing mandatory tariffs of up to 500% on Russian goods and up to 100% on goods from countries that continue to buy Russian energy. The Act targets major importers like China, India, and Turkey, with limited relief mechanisms including natural gas exceptions, presidential waivers, and a 270-day winddown period for entities divesting from Russian operations.
+Global
+International Law
+Crowell & Moring LLP
+Article
+Updates On Export Controls Impacting AI & Advanced Computing
+The U.S. Department of Commerce's Bureau of Industry and Security issued guidance on May 31, 2026, clarifying licensing requirements for advanced computing items and AI technologies. The guidance maintains export restrictions for entities in certain countries while providing limited relief for data center operators, though questions remain about future regulatory direction. Companies must now strengthen their compliance programs and supply-chain due diligence as BIS continues to prioritize national security
+Global
+International Law
+Finnegan, Henderson, Farabow, Garrett & Dunner LLP
+Article
+A New Floor For Solar: Section 232 Sets New Tariffs And Price Floors On Polysilicon Imports
+The renewable energy industry is facing another significant tariff development. On August 6, 2026, a Presidential Proclamation confirmed that the government’s Section 232 investigation...
+United States
+International Law
+Sheppard
+Article
+USTR Proposes New Tariffs Following Section 301 Investigations Into Manufacturing Overcapacity
+On November 25, 2026, the Office of the United States Trade Representative (USTR) announced determinations in 14 investigations concerning structural excess capacity and production in manufacturing sectors.
+Global
+International Law
+Herbert Smith Freehills Kramer LLP
+Article
+The Megaspeed Investigation: What The Commerce And DOJ Joint Statement Signals For Semiconductor Exporters And Resellers
+On November 16, 2026, the Department of Commerce and the Department of Justice issued a joint statement setting out the timeline of their investigation into Megaspeed, a Singaporean company, for potential export control violations. The statement traces how a Commerce export inquiry moved from a records request to a supplier, to an overseas end-use check, to a DOJ-led criminal investigation. Manufacturers, distributors, resellers, and data center operators that handle controlled semiconductors should read it as a map of how these matters can develop.
+United States
+International Law
+Diaz Trade Law
+Article
+OFAC Extends Cuba Sector Sanctions Risk To Electronics, Manufacturing, Marine, And Technology
+On November 5, 2026, the Office of Foreign Assets Control (OFAC) determined that the sector-based sanctions authority in Executive Order (E.O.) 14404 applies to the electronics, manufacturing, marine, and technology sectors of the Cuban economy. Any foreign person that the State Department or Treasury determines operates, or has operated, in those sectors is now exposed to blocking sanctions. U.S. importers, exporters, carriers, and logistics providers are affected through their foreign suppliers, vessel operators, and customers, which is where screening and contract reviews should start.
+United States
+International Law
+Diaz Trade Law
+Article
+BIS Issues New Export Controls Targeting Remote Access To Advanced U.S. AI Technology
+The U.S. Department of Commerce’s Bureau of Industry and Security (BIS) has issued a new interim final rule designed to prevent foreign entities from circumventing U.S. export controls by remotely accessing advanced American computing technology through data centers located in third countries.
+United States
+International Law
+Diaz Trade Law
+Article
+CBP Releases Foreign IOR Overview, Reference Guide, And Broker Delayed Compliance Form
+U.S. Customs and Border Protection (CBP) has published three implementation documents for its Heightened Requirements for Foreign Importers of Record interim final rule: a one-page Overview, a three-page Reference Guide on U.S. importer of record (IOR) status, and a Broker Delayed Compliance Request Form.
+United States
+International Law
+Diaz Trade Law
+Article
+$4.4M False “Made In USA” Claims Enforcement Action
+On November 17, 2026, the FTC announced an enforcement action against Elk River Inc., an Alabama-based manufacturer of safety harnesses and fall protection equipment, alleging that the company falsely advertised its products as “Made in USA” despite relying heavily on imported components.
+United States
+International Law
+Diaz Trade Law
+Article
+CTPAT Certification: Benefits, Eligibility, And Requirements
+Recent changes to U.S. customs enforcement have brought renewed attention to the Customs Trade Partnership Against Terrorism (CTPAT) program. Under Executive Order 14411, non-resident importers face new requirements involving CTPAT certification or the use of a CTPAT-certified U.S. customs broker, making it more important than ever for businesses engaged in international trade to understand the program’s eligibility requirements, certification process, and benefits.
+United States
+International Law
+Diaz Trade Law
+Article
+New Section 232 Action: What The June 2026 Aluminum, Steel & Copper Proclamation Means For Your Imports
+Topline summary: On June 1, 2026, President Trump amended the Section 232 tariff framework for aluminum, steel, and copper. Importers of agricultural, industrial, and mobile equipment may qualify for temporarily reduced rates of 10–15%, while certain furniture parts, lithographic plates, and steel racks are newly dutiable for the first time. With a December 31, 2027, sunset on all temporary reductions, importers should audit their HTS classifications now to avoid overpaying or underpaying.
+United States
+International Law
+Diaz Trade Law
+Article
+CBP Seized My Goods: What Happens Next And What Are My Options?
+Receiving notice that U.S. Customs and Border Protection (CBP) has seized your merchandise can bring an import transaction to an immediate halt. More importantly, a seizure means CBP believes there is a legal basis to take possession of the merchandise and potentially pursue forfeiture.
+United States
+International Law
+Diaz Trade Law
+Article
+Treasury’s First Outbound Investment Penalty: $200,000 Against Amidi LLC
+On October 7, 2026, the U.S. Department of the Treasury announced the first civil penalty issued under its Outbound Investment Security Program (OISP): $200,000 against Amidi LLC, the U.S. parent company of the organization known as Plug and Play Tech Center, for failing to notify Treasury of an investment its Chinese fund subsidiary made in a Chinese embodied artificial intelligence company.
+United States
+Government, Public Sector
+Diaz Trade Law
+Article
+BIS FY2025 Annual Report Signals Major Increase In Export Enforcement
+The U.S. Department of Commerce’s Bureau of Industry and Security (BIS) released its Fiscal Year 2025 Annual Report to Congress, providing a detailed look at the agency’s export control, licensing, and enforcement activity.
+United States
+International Law
+Diaz Trade Law
+Rankings
+Jurisdictions
+Submissions
+Future Lawyers
+Explorer
+New
+Firms & Lawyers
+Service Providers
+Barristers’ Sets
+Networks
+Interview with…
+In-House
+In-House Content
+GC Powerlist
+Knowledge Centre
+Data Products
+Legal Business
+Market Intelligence
+About us
+Legal 500
+FAQs
+Marketing
+Careers
+Trust Centre
+Contact us
+Comparative Guides
+Events
+Legal 500 TV
+About us
+Legal 500
+FAQs
+Marketing
+Careers
+Trust Centre
+Contact us
+Deutschland
+DE
+Paris
+FR
+© 2026 Legalease Ltd. All rights reserved
+Registered company in England & Wales No. 02427356 VAT GB 321 5727 22
+Registered address: 188 Fleet Street, London, EC4A 2AG
+Legal 500 Trust Centre
+Contact Us

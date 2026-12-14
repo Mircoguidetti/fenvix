@@ -1,0 +1,117 @@
+URL: https://www.stibbe.com/publications-and-insights/uioli-enforcement-unused-electricity-transport-capacity-at-risk
+Scaricata: 2026-12-14 02:01 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+UIOLI enforcement: unused electricity transport capacity at risk | Stibbe
+Skip to main content
+Main navigation
+Expertise
+Publications & Insights
+People
+Careers
+Secondary navigation
+Value added services
+CSR
+About us
+Back
+U
+UIOLI enforcement: unused electricity transport capacity at risk
+Article
+22.09.2026
+NL Law
+Expertise
+Energy, Industry and Climate
+Infrastructure and Mobility
+As announced in the National Grid Congestion Action Programme (
+Landelijk Actieprogramma Netcongestie
+,
+LAN),  both regional system operators and TenneT will apply the use-it-or-lose-it principle (
+UIOLI)
+(in Dutch:
+Gebruik Op Tijd Of Raak Het Kwijt
+,
+GOTORK
+) as from Q3 2026 to all connected parties with substantial unused contracted transport capacity (
+CTC
+), including those already connected to the grid. System operators have already started sending notifications relating to the UIOLI principle.
+Image
+As the UIOLI regulatory framework is still developing and has not yet fully crystallised, this blog discusses certain
+elements of the UIOLI principle and the conditions under which system operators could reduce CTC.
+Threshold for applying UIOLI
+The UIOLI principle was introduced by the Authority for Consumers and Markets (
+Autoriteit Consument en Markt
+)
+(
+ACM
+) in response to the current grid congestion issues in the Netherlands. The system operator must initiate the UIOLI procedure if the following cumulative conditions are met:
+the connection is located in an actual or expected congestion area; and
+the connected party has a connection to a medium-voltage grid or to a high-voltage grid and has used less than 50% of its CTC over a twelve-month period, or the connected party has left at least 1 MW (for parties connected to medium-voltage and high-voltage grids up to 110 kV) or at least 10 MW (for parties connected to the high-voltage grid of 110 kV and above) of its CTC unused; and
+all or part of the unused CTC as referred to under (b) above will not be used by the connected party within a reasonable period of at least twelve months.
+If these conditions are met, the system operator must follow the procedure as set out in the System Code, as described below.
+UIOLI procedure – reasonable period of time requirement
+The UIOLI procedure starts with a written notification from the system operator to the connected party, informing it that there is unused CTC. This notification can be sent by letter or by e-mail. In the two subsequent months, the system operator provides the connected party the opportunity to enter into discussions on whether, to what extent and within what time frame the unused CTC will be used. This period starts directly after the written notification. The connected party is not obliged to enter into discussions with the system operator. However, if the connected party does not enter into such discussions, the system operator can assume after the expiry of the two-month period that there is unused CTC which will not be used within a reasonable period of time. In that case, the system operator is not required to provide the connected party an additional opportunity to substantiate to what extent and within what time frame it will use its unused CTC.
+According to the ACM, these discussions provide the connected party the opportunity to substantiate, based on existing plans, that the CTC will be used within a reasonable period of time. The ACM notes that it has purposely not specified which documentation should be provided, as this depends on the facts and circumstances of the case. As non-exhaustive examples of documentation that can be provided by the connected party, the ACM among others refers to: (i) the currently installed (peak) capacity, (ii) planned increases of the peak capacity, (iii) existing and concrete sustainability plans, (iv) (growth) prognoses of expected electricity production, (v) intended changes to operations and (vi) existing and concrete (expansion) plans of operations and/or (production) installations.
+To substantiate these existing plans, the ACM notes that the connected party could for example rely on: (i) applications for or granted permits and subsidies, (ii) planning and (awarded) contracts for the realisation of the intended sustainability or expansion plans and (iii) (signed) agreements showing that the expected growth in demand is plausible in the short term. In addition, based on such documentation the connected party could demonstrate that the CTC has not yet been used due to force majeure. The ACM states that this could for example be the case if the provided documentation shows that the CTC is required and the permits have been timely requested, but the permits have not yet been (irrevocably) granted due to circumstances outside the influence of the connected party.
+Assessment by the system operator
+The system operator subsequently determines whether the CTC will be used within a reasonable period of time, which according to the ACM is at least twelve months as from the written notification.
+In making this assessment, the system operator takes into account, among other things: (i)
+the transport capacity usage peak (also referred to as 'kWmax' in the System Code) during the preceding 24 months
+, (ii) planning and
+prognoses shared by the connected party with the system operator pursuant to the
+System Code and (iii) information provided from the discussions with the connected party.
+The 'reasonable period' within which the connected party will use its CTC can exceed twelve months if the connected party substantiates with concrete documentation, as discussed above, that a longer period of time is required. The ACM refers to the following non-exhaustive examples of information which could be referred to by the connected party: (i) the average realisation times of comparable projects, (ii) the growth path to full utilisation of the installations or the connection and (iii) lead times of permit applications and delays caused by force majeure.
+Adjusting the CTC based on UIOLI
+If the conditions discussed above are met and the system operator determines that the CTC will not be fully used within a reasonable period of at least twelve months, the system operator can adjust the connected party's CTC. Reducing the CTC is a discretionary decision of the system operator. The ACM notes that, in its view, the principle is that the system operator will reduce the CTC unless this would be disproportionate in a specific case. This is, for example, the case if the application of the UIOLI principle does not contribute to alleviating transport scarcity.
+Based on the information that the system operator uses in its assessment of whether the CTC will be used within a reasonable period of time, as discussed above, the new CTC is set at the highest of the following three values: (i) the peak capacity used (kWmax) by the connected party during the preceding 24 months, or (ii) the value resulting from certain specified planning and prognoses shared with the system operator, or (iii) the value resulting from the information provided during the discussions with the connected party. The values under (ii) and (iii) only apply if they exceed the kWmax and the connected party demonstrates that a higher CTC is required.
+The adjustment of the CTC takes effect from the moment the system operator amends the CTC in the connection and transport agreement and informs the connected party in writing of this amendment.
+Exceptions to the UIOLI rules
+The System Code provides that the system operator will not adjust the CTC to the extent that the CTC is used in relation to the following:
+connections used for vital processes as published by the National Coordinator for Counterterrorism and Security, excluding connections of electricity producers, in the event that reducing the CTC would pose a risk to the functioning of the vital process;
+connections of the Judicial Institutions Department (
+Dienst Justitiële Inrichtingen
+), hospitals and public transport companies to the extent adjusting the CTC affects the functioning of the public services; and
+connections in respect of which the connected party demonstrates that the CTC must be able to be used incidentally and unexpectedly for peak use that is unavoidable from the perspective of the technical safety of the installation.
+As noted above, the UIOLI regulatory framework is still developing and has not yet fully crystallised. This among others applies to the exceptions described above. For example, the list with vital processes from the National Coordinator for Counterterrorism and Security (NCTV) which is referred to in the System Code is as from August 2026 no longer available on the NCTV website. It seems likely that this is related to the entry into force on 15 August 2026 of the Critical Entities Resilience Act (
+Wet weerbaarheid kritieke entiteiten,
+which
+implements the Critical Entities Resilience Directive (the CER-Directive)) and the Cyber Security Act (
+Cyberbeveiligingswet
+, which implements the second Network and Information Security Directive (the NIS2-Directive)). The system operators and the ACM have not yet publicly stated how these developments will be addressed in light of the application of the UIOLI rules.
+Conclusion
+The LAN shows that the implementation of UIOLI by system operators is gaining relevance, and current practice shows that connected parties are already being confronted with written notifications from their system operators informing them that they have unused CTC. Whilst the UIOLI principle currently exists as an option, a board member of the ACM has noted that there are growing calls to make its application mandatory (see for example the ACM publication
+Focus on Energy 2026
+).
+Even though the application of the UIOLI principle is meant to contribute to reducing grid congestion in the Netherlands, it has significant consequences for connected parties
+: a reduction of the CTC limits the ability to consume or feed-in electricity and can directly impact business operations. It is therefore of great importance that parties who receive a written notification from their system operator act in a timely and adequate manner by entering into discussions with the system operator regarding the possible application of the UIOLI principle.
+Energy Contracts
+Energy Projects
+Energy Regulation
+Infrastructure Projects
+News alert
+Stay current with our latest insights
+Subscribe
+Author(s)
+Jaap Waverijn
+Senior Associate Amsterdam
+Lars Striekwold
+Associate Amsterdam
+Fay van Alphen
+Associate Amsterdam
+Footer main navigation
+Expertise
+Publications & Insights
+People
+Careers
+Footer secondary navigation
+Value added services
+CSR
+About us
+Follow us:
+© 2026 Stibbe
+Footer navigation
+Contact
+Disclaimer
+General Conditions
+Register of legal practice areas
+Privacy and Cookie Policy
+Important Information

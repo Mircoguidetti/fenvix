@@ -2,29 +2,50 @@
   contesto    8000 token -> KV    1.0 GB (H100 = 80 GB HBM [T1039])
   contesto   32000 token -> KV    4.0 GB (H100 = 80 GB HBM [T1039])
   contesto  128000 token -> KV   16.0 GB (H100 = 80 GB HBM [T1039])
-  prezzo 3.00 $/h, quota tolta 10%: valore     2628 $/GPU/anno, a noi     657
-  prezzo 3.00 $/h, quota tolta 25%: valore     6570 $/GPU/anno, a noi    1642
-  prezzo 3.00 $/h, quota tolta 50%: valore    13140 $/GPU/anno, a noi    3285
-  prezzo 3.38 $/h, quota tolta 10%: valore     2961 $/GPU/anno, a noi     740
-  prezzo 3.38 $/h, quota tolta 25%: valore     7402 $/GPU/anno, a noi    1851
-  prezzo 3.38 $/h, quota tolta 50%: valore    14804 $/GPU/anno, a noi    3701
-  prezzo 3.90 $/h, quota tolta 10%: valore     3416 $/GPU/anno, a noi     854
-  prezzo 3.90 $/h, quota tolta 25%: valore     8541 $/GPU/anno, a noi    2135
-  prezzo 3.90 $/h, quota tolta 50%: valore    17082 $/GPU/anno, a noi    4270
+  GPU propria (possesso) [T2021]   1.17 $/h, quota tolta 10%: valore     1025 $/GPU/anno, a noi     256
+  GPU propria (possesso) [T2021]   1.17 $/h, quota tolta 25%: valore     2562 $/GPU/anno, a noi     641
+  GPU propria (possesso) [T2021]   1.17 $/h, quota tolta 50%: valore     5125 $/GPU/anno, a noi    1281
+  affitto GCP [T1039]              3.00 $/h, quota tolta 10%: valore     2628 $/GPU/anno, a noi     657
+  affitto GCP [T1039]              3.00 $/h, quota tolta 25%: valore     6570 $/GPU/anno, a noi    1642
+  affitto GCP [T1039]              3.00 $/h, quota tolta 50%: valore    13140 $/GPU/anno, a noi    3285
+  affitto Spheron [T1039]          3.38 $/h, quota tolta 10%: valore     2961 $/GPU/anno, a noi     740
+  affitto Spheron [T1039]          3.38 $/h, quota tolta 25%: valore     7402 $/GPU/anno, a noi    1851
+  affitto Spheron [T1039]          3.38 $/h, quota tolta 50%: valore    14804 $/GPU/anno, a noi    3701
+  affitto AWS [T1039]              3.90 $/h, quota tolta 10%: valore     3416 $/GPU/anno, a noi     854
+  affitto AWS [T1039]              3.90 $/h, quota tolta 25%: valore     8541 $/GPU/anno, a noi    2135
+  affitto AWS [T1039]              3.90 $/h, quota tolta 50%: valore    17082 $/GPU/anno, a noi    4270
 == B) GPU come cache dei modelli: N modelli, uso medio u, obiettivo di uso 60% ==
-  u=5% p=3.00: GPU 10->1, liberate 9, valore    236520 $/anno, a noi    59130
-  u=5% p=3.90: GPU 10->1, liberate 9, valore    307476 $/anno, a noi    76869
-  u=20% p=3.00: GPU 10->4, liberate 6, valore    157680 $/anno, a noi    39420
-  u=20% p=3.90: GPU 10->4, liberate 6, valore    204984 $/anno, a noi    51246
-  u=50% p=3.00: GPU 10->9, liberate 1, valore     26280 $/anno, a noi     6570
-  u=50% p=3.90: GPU 10->9, liberate 1, valore     34164 $/anno, a noi     8541
-  RAM per parcheggiare 10 modelli 8B BF16 (sleep livello 1): 160 GB
+  RAM per parcheggiare 10 modelli 8B BF16 (sleep livello 1): 160 GB = 7667 $ una tantum, 2556 $/anno in 3 anni
+  u=5% p=1.17: GPU 10->1, liberate 9, valore meno RAM     89687 $/anno, a noi    22422
+  u=5% p=3.00: GPU 10->1, liberate 9, valore meno RAM    233964 $/anno, a noi    58491
+  u=5% p=3.90: GPU 10->1, liberate 9, valore meno RAM    304920 $/anno, a noi    76230
+  u=20% p=1.17: GPU 10->4, liberate 6, valore meno RAM     58939 $/anno, a noi    14735
+  u=20% p=3.00: GPU 10->4, liberate 6, valore meno RAM    155124 $/anno, a noi    38781
+  u=20% p=3.90: GPU 10->4, liberate 6, valore meno RAM    202428 $/anno, a noi    50607
+  u=50% p=1.17: GPU 10->9, liberate 1, valore meno RAM      7693 $/anno, a noi     1923
+  u=50% p=3.00: GPU 10->9, liberate 1, valore meno RAM     23724 $/anno, a noi     5931
+  u=50% p=3.90: GPU 10->9, liberate 1, valore meno RAM     31608 $/anno, a noi     7902
 == C) SAP HANA: memoria tolta ==
+  C0) TCO dichiarato da SNP (venditore, 250.000 EUR/TB l'anno): solo come TETTO, non vale per Runtime
   2 TB, tolto 10%: valore     50000 EUR/anno (TCO SNP), a noi    12500
   2 TB, tolto 25%: valore    125000 EUR/anno (TCO SNP), a noi    31250
   2 TB, tolto 30%: valore    150000 EUR/anno (TCO SNP), a noi    37500
   5 TB, tolto 10%: valore    125000 EUR/anno (TCO SNP), a noi    31250
   5 TB, tolto 25%: valore    312500 EUR/anno (TCO SNP), a noi    78125
   5 TB, tolto 30%: valore    375000 EUR/anno (TCO SNP), a noi    93750
+  C1) cliente RUNTIME: la licenza non cambia [T1008]; resta solo la RAM, e solo se la macchina si rimpicciolisce
+  2 TB, tolto 10% (200 GB), RAM 3 anni:     3195 $/anno, a noi     799
+  2 TB, tolto 10% (200 GB), RAM 5 anni:     1917 $/anno, a noi     479
+  2 TB, tolto 30% (600 GB), RAM 3 anni:     9584 $/anno, a noi    2396
+  2 TB, tolto 30% (600 GB), RAM 5 anni:     5751 $/anno, a noi    1438
+  5 TB, tolto 10% (500 GB), RAM 3 anni:     7987 $/anno, a noi    1997
+  5 TB, tolto 10% (500 GB), RAM 5 anni:     4792 $/anno, a noi    1198
+  5 TB, tolto 30% (1500 GB), RAM 3 anni:    23961 $/anno, a noi    5990
+  5 TB, tolto 30% (1500 GB), RAM 5 anni:    14377 $/anno, a noi    3594
+  C2) cliente ENTERPRISE (a GB): supporto 22% sulla licenza dei GB tolti, SE SAP lascia ridurre i GB (non verificato)
   licenza Enterprise:   1000 $/GB una tantum, supporto   220 $/GB/anno
   licenza Enterprise:    938 $/GB una tantum, supporto   206 $/GB/anno
+  2 TB, tolto 10% (200 GB): supporto evitato    41250-   44000 $/anno, a noi   10312-  11000
+  2 TB, tolto 30% (600 GB): supporto evitato   123750-  132000 $/anno, a noi   30938-  33000
+  5 TB, tolto 10% (500 GB): supporto evitato   103125-  110000 $/anno, a noi   25781-  27500
+  5 TB, tolto 30% (1500 GB): supporto evitato   309375-  330000 $/anno, a noi   77344-  82500

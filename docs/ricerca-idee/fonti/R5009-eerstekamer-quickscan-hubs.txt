@@ -1,0 +1,272 @@
+URL: https://www.eerstekamer.nl/nonav/overig/20260428/samenvatting_uitkomsten_quickscan/document
+Scaricata: 2026-12-14 02:01 UTC
+HTTP: 200 application/pdf 
+---
+Samenvatting
+Uitkomsten quickscan
+risicomaatregelen FGU
+Rutger Bianchi, Anna Meijering,
+Jort Wolda, Merel van Leeuwen
+
+15-04-2026
+Introductie
+Dit document bevat een samenvatting van de belangrijkste uitkomsten van een drietal analyses uitgevoerd in het kader van de FGU crisisaanpak.
+Berenschot is gevraagd inzicht te bieden in de ruimte die gecreëerd wordt op het net door op een drietal sporen, in afstemming met netbeheerders,
+een snelle analyse uit te voeren. De in dit document geanalyseerde sporen betreffen:
+Spoor 1: Verwachte flexibiliteit door toekomstige financiële prikkels inboeken
+Het effect van toekomstige financiële prikkels is momenteel niet meegenomen in prognoses. Denk daarbij aan het tijdsafhankelijke nettarief voor
+zowel kleine als grote aansluitingen en de verwachte toename van dynamische leveringscontracten. Berenschot heeft de opdracht gekregen om een
+onafhankelijk beeld te vormen van het verwachte effect in een laag, midden en hoog scenario.
+Spoor 2: Challengen natuurlijke groei
+Huishoudens en andere afnemers kunnen vaak groeien in elektriciteitsverbruik binnen hun bestaande aansluiting. Stedin en Liander hebben
+aannames gedaan voor natuurlijke groei op zichtjaren 2026, 2029 en 2033. Berenschot heeft de opdracht gekregen om een onafhankelijk beeld te
+vormen van de verwachte aantallen voor natuurlijke groei van warmtepompen en thuislaadpalen binnen bestaande aansluitingen.
+→ Berenschot komt op basis van andere aannames tot een lagere natuurlijke groei cijfers. Zowel Berenschot als de netbeheerders onderkennen dat
+het maken van een goede prognose lastig is vanwege de vele onzekerheden die de prognose beïnvloeden. In het korte tijdsbestek van de crisistafel
+ontbrak de tijd om het verschil tussen beide uitkomsten te challengen.
+Spoor 3: Potentie mitigerende maatregelen GV
+Op het moment dat het risico op een dreigende storing/uitval zich toch voordoet, zijn er mitigerende maatregelen mogelijk. Dat gaat om
+voorspelbare (vrijwillige) afschakelafspraken met sectoren/bedrijven/instellingen in geval van nood, die ingezet kunnen worden voordat het
+afschakelplan in werking treedt. In het afschakelplan worden tijdelijk netvlakken uitgeschakeld om schade aan het elektriciteitsnet te voorkomen.
+Momenteel wordt bepaald welke mitigerende maatregelen het meest kansrijk zijn om uit te werken. Welke clustering van (groot)verbruikers is
+logisch om op te verdiepen? Denk daarbij aan het afschakelen van kantoren of (delen van) top 100 grote verbruikers. Berenschot doet middels deze
+analyse een voorstel voor relevante clustering inclusief een inschatting van MW ruimte die een afspraak zou kunnen opleveren.
+
+
+Deze analyses zijn tot stand gekomen in de periode 16 maart tot 14 april 2026. Afstemming heeft wekelijks plaatsgevonden met afgevaardigden van
+het Ministerie EZK, Stedin, Liander en TenneT. Daarbij hebben Liander en TenneT output van Berenschotanalyses toegepast op eigen assets om tot
+betere impact inschatting te komen met aanvullende analyses.                                                                                        2
+Overzicht hoofdconclusies
+Spoor 1: Verwachte flexibiliteit door           Spoor 2: Challengen natuurlijke groei            Spoor 3: Potentie mitigerende
+toekomstige financiële prikkels inboeken                                                         maatregelen en nettarieven GV
+
+Doorrekening van macro-analyse Berenschot       Berenschot raamt een lagere natuurlijke dan     Mitigerende maatregelen bij kantoor- en
+op stations van netbeheerders komt tot          de netbeheerders met een verschil van:          zorgpanden in totaal FGU (geschatte GV
+schatting piekreductie als gevolg van           2026: 19-30 MW                                  bijdrage aan piek is 16%) hebben een
+prijsprikkels KV in gehele FGU-net van:         2029: 57-84 MW                                  theoretische potentie van ±210 tot 270 MW
+2029: 45-73 MW (midden-hoog)                    2033: 133-174 MW                                bij volledig uitschakelen. Meer realistisch is
+2033: 48-77 MW (midden-hoog)                                                                    een reductie van: ±50 tot 70 MW.
+                                                Verschillen komen voort uit:                    Tijdsafhankelijke GV-nettarieven leiden op
+Doorrekening Berenschot op macroniveau          • aanzienlijk lagere inschatting van de groei   basis van macro-analyse tot een geschatte
+komt op hogere opbrengst, vanwege:                 in aantallen warmtepompen;                   piekreductie van: ±13 MW.
+•   Minder “te verplaatsen” verbruik;           • lagere inschatting van de mogelijkheden
+                                                                                                        Geschatte GV bijdrage aan piek
+•   Opbrengst is niet 1-op-1 optelbaar in het      voor groei ‘achter de meter’;                              (Liander gebied)
+    net;                                        • Het in Berenschots analyse niet               40%                                  Zorg
+•   Ander weerjaar, andere piekmomenten;           meenemen van airco’s en elektrisch           30%                 8%               Glastuinbouw
+•   Ook andere maatregelen zijn gericht op         koken;                                                          11%
+                                                                                                                                     Logistiek
+                                                                                                20%
+    piekreductie.                               • geen verschillen in groei van thuisladen.                                          Industrie
+                                                                                                10%                15%               Overig
+
+                                                                                                  0%                1%               Kantoor
+
+
+Extra toelichting op pagina 4 en 5              Extra toelichting op pagina 6                   Extra toelichting op pagina 7 en 8
+
+
+
+
+                                                                                                                                                    3
+Spoor 1 – Verwachte flexibiliteit door toekomstige financiële prikkels
+kleinverbruikers inboeken
+De macro-inschatting van Berenschot leidt tot een overschatting van het effect waarbij geen rekening wordt gehouden met niet-huishoudelijk
+verbruik en verschil tussen stations. De doorvertaling van Liander kan tot een onderschattingen hebben geleid. Hier rekening mee houdend wordt
+op basis van overleg door experts van TenneT, Stedin, Liander en Berenschot het midden- en hoog-scenario gerapporteerd, met een reductie van
+45 tot 73 MW in 2029 en 48 tot 77 MW in 2033. Hierbij zijn thuisbatterijen een bron van onzekerheid.
+                                                                                                     Effect op HS-net – TenneT
+Macro inschatting – Berenschot                    Effect op stations – Liander
+                                                                                                     TenneT gebruikt Lianders resultaten om het
+De macro inschatting van Berenschot vindt         Alliander gebruikt de vraagverschuiving van
+                                                                                                     effect op het hoogspanningsnet in het FGU-
+een piekreductie* van:                            Berenschot per profiel (Baseload, (h)WP, EV)
+                                                                                                     gebied in te schatten.
+• Laag: 104 MW (6%)                               en past dit toe op stations. Dit leidt tot een
+                                                                                                     •    Hierbij is aangenomen dat dezelfde
+• Midden: 167 MW (10%)                            reductie van de avondpieken van 15 tot 50
+                                                                                                          reducties plaatsvinden bij Stedin stations
+• Hoog: 233 MW (14%)                              MW in het Liandergebied van FGU
+                                                                                                          als bij Liander stations.
+                                                  • Hierbij is een correctie toegepast voor de
+*Reductie van 10 hoogste pieken na                  EVs in de baseload.                                                 2029          2033
+vraagverschuiving vergeleken met 10
+                                                                                                         Laag           22 MW         23 MW
+hoogste pieken voor vraagverschuiving.            Ook worden enkele reboundpieken gevonden
+                                                  die hoger zijn dan de originele piek                   Midden         45 MW         48 MW
+Tariefontwerp                                     • Dit ontstaat bij vlakke baseload profielen           Hoog           73 MW         77 MW
+• Het exacte ontwerp van het tariefstelsel          waar verbruik van de avond naar de
+  heeft grote invloed op de resultaten                                                               Hierbij is Midden tot Hoog het meest
+                                                    middag wordt verplaatst
+• We sluiten zo goed mogelijk aan bij het                                                            aannemelijk. Omdat:
+  huidige concept code-voorstel                                                                      •    Modellen die niet goed op elkaar zijn
+                                                  Oorzaken verschillen Berenschot / Liander               afgestemd leidt tot een onderschatting
+Effect toevoeging thuisbatterijen                 Het effect van komt aanzienlijk lager uit dan de
+                                                                                                     •    De sturingspercentages van het midden en
+                                                  macro-analyse van Berenschot. De voornaamste
+• Laag: Grotere piekreductie van 8%               reden is dat er wordt gerekend met een andere           hoog scenario sluiten beter aan bij 2033
+• Midden: Grotere piekreductie van 14%            uitgangssituatie, dit wordt verder toegelicht op
+                                                  de volgende pagina.
+• Hoog: nieuwe, extreme pieken ontstaan
+                                                                                                                                                       4
+Spoor 1: Verklarende toelichting verschil
+netbeheerdersanalyse ten opzichte van de macro-analyse
+De uitkomsten van de doorrekening van het effect van prijsprikkels door de netbeheerders komt aanzienlijk lager uit dan de macro-analyse van
+Berenschot. Hiervoor zien we vier verklaringen.
+
+
+1. Minder “te verplaatsen” verbruik
+In de netbeheerdersdata zijn de belastingprofielen gelijkmatiger. Als er minder scherpe pieken zijn, kun je ook minder verschuiven met
+prijsprikkels—dus is de piekreductie beperkter.
+
+
+2. Opbrengst is niet 1-op-1 optelbaar in het net
+Een reductie bij het ene station vertaalt zich niet automatisch naar dezelfde winst voor het hele gebied, omdat stations een onderlinge samenhang
+kennen. Lokale winst kan elders (deels) wegvallen.
+
+
+3. Ander weerjaar, andere piekmomenten
+Het gekozen weerjaar beïnvloedt wanneer de hoogste pieken optreden. Omdat Berenschot een ander weerjaar hanteerde, vallen de piekuren niet
+één-op-één samen met die in de netbeheerdersdata. Hierdoor kan dezelfde sturing in de netbeheerdersanalyse minder effectief uitpakken op de
+hoogste pieken.
+
+
+4. Ook andere maatregelen zijn gericht op piekreductie
+Het effect van de maatregel ‘financiële prikkels’ heeft, net als bijvoorbeeld congestiebeperkende BESS en uitgesteld publiek opladen van EV’s, ook tot
+doel om pieken uit te vlakken. Alhoewel de effecten hiervan nu niet in samenhang zijn beschouwd in deze korte analyse, is het de verwachting dat
+reducties oplopend tot 200 MW in de praktijk niet worden gehaald, vanwege de gecombineerde effecten.
+
+
+
+
+                                                                                                                                                         5
+Spoor 2: Challengen natuurlijke groei
+De quickscan inschatting van Berenschot voor natuurlijke groei van warmtepompen komt 19-30 MW (2026), 57-84 MW (2029) en 133-174 MW
+(2033) lager uit dan de inschatting van de netbeheerders. Dit komt voornamelijk door een lagere inschatting van de groei in aantallen, een
+lagere inschatting van groei achter de meter en het niet meenemen van airco’s en elektrisch koken in Berenschots analyse. Voor
+thuislaadpunten komen inschattingen van de netbeheerders en Berenschot overeen, zowel in het resultaat als in (de aannames van) de tussenstappen.
+1. Autonome groei - aantallen                  2. Natuurlijke groei - aantallen                       3. Natuurlijke groei - megawatten
+• Toename warmtepompen netbeheerders           • Toename warmtepompen netbeheerders hoger             • Vermogensgroei warmtepompen
+   hoger (+3% tot +112%) dan bovenkant            (+31% tot +204%) dan bovenkant bandbreedte             netbeheerders hoger dan bovenkant
+   bandbreedte Berenschot.                        Berenschot. Dit komt deels door hogere aanname         bandbreedte Berenschot. Dit komt deels door
+• Toename thuislaadpunten netbeheerders           groei ‘achter de meter’.                               het meenemen van airco’s en elektrisch koken
+   valt binnen of onder de bandbreedte van     • Toename thuislaadpunten netbeheerders valt              bij netbeheerders en niet door andere
+   Berenschot                                     binnen de bandbreedte van Berenschot.                  aannames voor gelijktijdigheid.
+All-electric                                   Natuurlijke                                            • Vermogensgroei thuislaadpunten
+                2026       2029      2033                       2026          2029          2033
+WP                                             groei
+Bandbreedte     7.637-    19.092-   40.785-                                                              netbeheerders ligt binnen de bandbreedte van
+                                               F&G: 42%        3.097-        7.742-        16.550-
+BT              17.373    42.257    75.436
+                                               U: 37%          7.073         17.194        30.690        Berenschot.
+KM-scenario                                    F&G: 53% *
+                12.751    43.407    140.602                    6.446 *       22.605 *     73.081 *    Warmtepompen           2026        2029           2033
+netbeheerders                                  U: 48%
+                                                                                                      Bandbreedte BT        9-20 MW   22-49 MW       47-88 MW
+                2026       2029      2033      Natuurlijke
+Hybride WP                                                      2026          2029          2033      Rekenronde 3
+                                               groei                                                                        39 MW       106 MW        266 MW
+                                                                                                      netbeheerders
+Bandbreedte     10.177-   25.443-   54.320-
+                                               F&G: 60%        5.978-        14.944-       31.922-
+BT              23.039    56.089    100.156                                                           Gelijktijdigheid BT       2 kW all-E; 0,45 kW hybride
+                                               U: 56%          13.571        33.028        58.969
+
+KM-scenario                                    F&G: 86% *                                             Thuislaadpunten        2026        2029           2033
+                31.369    95.465    211.510                    26.512 *      80.833 *     179.478 *
+netbeheerders                                  U: 84%
+                                                                                                      Bandbreedte BT        4-20 MW   11-50 MW       32-90 MW
+
+Thuislaad-                                     Natuurlijke                                            Rekenronde 3
+                 2026      2029      2033                      2026           2029         2033                              5 MW       21 MW          67 MW
+punten                                         groei                                                  netbeheerders
+
+                                               F&G: 76%        10.715-       34.089-      95.590-     Gelijktijdigheid BT              0,33 kW/TLP
+Bandbreedte     13.835-   43.996-   123.243-
+BT              76.835    194.451   351.143    U: 80%          56.692        151.175      273.152
+                                                                                                        * Berenschot heeft inschatting gemaakt van natuurlijke
+KM-scenario                                    F&G: 86% *                                               groei aantallen KM-scenario o.b.v. methodologische
+                14.398    44.640    120.144                   12.271 *       38.044 *     102.388 *                                                              6
+netbeheerders                                  U: 84%                                                   documentatie gedeeld door de netbeheerders.
+Spoor 3a: Potentie mitigerende maatregelen GV
+De totale piekbelasting van utiliteitsgebouwen wordt geschat op circa 210–270 MW. Mitigerende maatregelen voor deze gebouwen (de grootste
+piekbijdrage binnen het GV-segment) kunnen in het hele FGU-gebied naar verwachting ongeveer 50–70 MW aan piekreductie opleveren.
+
+
+Bijdrage aan de piek per sector voor Liander gebieden*                  Theoretisch potentieel bij utiliteitsgebouwen tijdens piekuren
+• Gemiddeld genomen is de bijdrage van GV aan de (avond)piek 40%        De totale vermogensvraag van utiliteitsgebouwen tijdens piekuren (18:00–
+• O.b.v. SBI-codes, GTV en MOOI/KO-profielen is een schatting           21:00) is naar schatting gemiddeld +-210 tot 270 MW. Een realistische
+  gemaakt van de bijdrage aan de piek per sector.                       reductie door mitigerende maatregelen ligt tussen de ±50 en 70 MW*.
+• Utiliteitsgebouwen (waarbij detailhandel, zorg en onderwijs bij                                                                *Waarvan ±10% achter de stations:
+                                                                                                                                 • Station Almere 150 (CBL)
+                                                                        Gehanteerde aannames
+  kantoren zijn gevoegd) vormen het grootste deel van de bijdrage.                                                               • Station Zeewolde 150 (CBL)
+                                                                        • 20% van de baseload van deze panden wordt              • Station Zuiderveld 150 (CBL)
+    • Zie kader rechts voor inschatting flex van deze sector.                                                                    • Station Almere De Vaart 150 (CBL)
+                                                                          uitgezet (behalve voor zorginstellingen)               • Station Pampus 150 (CBL)
+• Overig en industrie vormen ook een grote bijdrage.                                                                             • Station Soest 150
+                                                                        • EV laden bij deze panden wordt volledig uitgezet       • Station Bunschoten
+
+                                                                        • Elektrisch verwarmen bij deze panden wordt volledig uitgezet
+      Verdeling aantal GV       Verdeling bijdrage aan
+         aansluitingen           de netbelastingspiek
+                                                                        Haalbaarheid en doelgroep
+                                Totaal GV: 40% piek
+                                                                        Het volledig uitschakelen op vrijwillige basis lijkt lastig haalbaar. Hierbij
+                                                                        moet rekening worden gehouden met het grote aantal betrokken panden
+               39%                     15%
+                                                         Kantoor        en gebruikers (ruim 4.000).
+                                                         Zorg           • Kantoor – groot (2.500 m2 t/m 13.000 m2) : 2.618
+                 4%                       1%
+                                                         Overig         • Kantoor – zeer groot (>13.000 m2): 612
+                                       11%
+                                                         Industrie      • Onderwijs: 506
+               35%
+                                                         Logistiek      • Zorg: 209
+                                          8%                            • Detailhandel: 56
+                                                         Glastuinbouw
+               14%
+                      1%   2%
+                                               2%
+                                                    1%   Agrarier       De groep Kantoor – zeer groot is goed voor +-42% van het potentieel
+            5%                       2%
+
+                                                                                                                                                                 7
+Spoor 3b: Inschatting verwachte flexibiliteit
+grootverbruikers als gevolg van nettarieven
+Tijdsafhankelijke GV-nettarieven leiden op basis van macro-analyse tot een geschatte piekreductie van: ±13 MW. De opbrengst op stationsniveau
+valt naar verwachting lager uit. Daarnaast heeft dit potentieel volledige overlap met het potentieel zoals beschreven bij mitigerende maatregelen GV
+(spoor 3a).
+1. Vertaling sectorbijdrages naar hoogste                     3. Resultaat op piekbelasting
+                                                                                                                       Verdeling bijdrage GV aan de hoogste
+piek in het jaar                                              In totaal is er op basis van nieuwe GV-                            netbelastingspiek
+• Sectorbijdragen in procenten vertalen we                    nettarieven een reductie in de totale
+                                                                                                                                        -13 MW
+     naar sectorbijdrage aan hoogste piek in het              piekbelasting te verwachten van 13 MW.
+     jaar o.b.v. Liander-schattingen verdeling                                                                         1.078 MW                  1.065 MW
+     KV/GV aan avondpiek in de winter (GV:                    LET OP:
+     35%)                                                     • Deze analyse komt niet tot stand o.b.v. een
+                                                                                                                             395                      388
+•     Schaling naar MW op basis van metingen                     vraagverschuivingsmodel, maar betreft een
+     RNB: 3080 MW                                                doorvertaling van gerapporteerde
+2. Vertaling vraagverschuiving                                   vraagverschuivingspercentages.                              31                       31          Kantoor
+
+• Percentages piekverschuiving zijn gebaseerd                 • Het potentieel betreft een macro-analyse: uit                                                     Zorg
+                                                                                                                             304                      301
+     op CE Delft1 rapport naar GV-nettarieven.                   de analyse in spoor 1 blijkt dat resultaten op                                                   Overig
+                                                                 stationsniveau aanzienlijk lager kunnen                                                          Industrie
+    Sector                     Verschuiving
+                                                                 uitvallen.                                                  218                                  Logistiek
+    Agrariër                   0,0%                                                                                                                   218
+    Glastuinbouw               0,0%                           • Dit potentieel overlapt volledig met het                                                          Glastuinbouw
+                                                                                                                        46                       43
+    Logistiek                  5,0%                              potentieel dat ook aangesproken wordt via                         49                       49    Agrarier
+                                                                                                                        36                       36
+    Industrie                  0,0%                              een mitigerende maatregel voor GV (spoor
+    Overig                     1,0%                              3a).                                               Bijdrage GV aan            Bijdrage GV na
+    Zorg                       1,8%                                                                                hoogste avondpiek         vraagverschuiving
+                                                                                                                          2025              door GV-nettarieven
+    Kantoor                    1,8%
+                   1 CE Delft 2025, Verkenning nieuwe tariefstructuur voor grootverbruikers op regionale netten.
+                                                                                                                                                                                 8
+

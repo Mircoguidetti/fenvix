@@ -1,0 +1,8 @@
+SIMULAZIONE (awk) crediti/mese, da confrontare con T3_snowflake_configurato.py
+  interna, dati ogni    5 min:    58.7 crediti/mese ->   117-  176 $/mese; DuckDB VM 132 $/mese
+  interna, dati ogni   60 min:     4.9 crediti/mese ->    10-   15 $/mese; DuckDB VM 132 $/mese
+  interna, dati ogni 1440 min:     0.6 crediti/mese ->     1-    2 $/mese; DuckDB VM 132 $/mese
+  esterna 24/7,  0.2 query/min:   138.1 crediti/mese -> risparmio      0-     0 $/anno, a noi     0-    0
+  esterna 24/7,  1.0 query/min:   471.7 crediti/mese -> risparmio   4841- 10502 $/anno, a noi  1210- 2625
+  esterna 24/7,  5.0 query/min:   716.5 crediti/mese -> risparmio  10715- 19313 $/anno, a noi  2679- 4828
+  esterna 24/7, 20.0 query/min:   960.8 crediti/mese -> risparmio  16580- 28110 $/anno, a noi  4145- 7027

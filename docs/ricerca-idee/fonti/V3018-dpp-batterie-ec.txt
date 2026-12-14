@@ -1,0 +1,211 @@
+URL: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/batteries_en
+Scaricata: 2026-12-14 02:01 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Batteries - European Commission
+Skip to main content
+en
+Select your language
+Close
+EU official languages
+bg
+български
+es
+español
+cs
+čeština
+da
+dansk
+de
+Deutsch
+et
+eesti
+el
+ελληνικά
+en
+English
+fr
+français
+ga
+Gaeilge
+hr
+hrvatski
+it
+italiano
+lv
+latviešu
+lt
+lietuvių
+hu
+magyar
+mt
+Malti
+nl
+Nederlands
+pl
+polski
+pt
+português
+ro
+română
+sk
+slovenčina
+sl
+slovenščina
+fi
+suomi
+sv
+svenska
+Other languages
+uk
+yкраїнська
+Search
+Search
+Internal Market, Industry, Entrepreneurship and SMEs
+Menu
+Close
+Menu
+Back
+Previous items
+Next items
+Home
+Single market
+Digital Product Passport
+Single market strategy
+Single market for goods
+Single market for services
+The Chief Economist & Business Intelligence Unit
+Internal Market Emergency and Resilience Act
+Single market simplification
+Single Market Programme (SMP)
+Public procurement
+The Single Market Enforcement Taskforce
+Single digital gateway
+See all
+Industry
+Advanced Manufacturing
+European industrial strategy
+Cluster policy
+Industrial alliances
+Sustainability
+Transition pathways
+International activities
+See all
+Entrepreneurship and SMEs
+Learn and plan
+SME fundamentals
+SME-friendly business conditions
+Growing and scaling as an SME
+Funding and support
+Challenges and resilience
+Continuity and exit
+See all
+Access to finance
+Policy areas
+European Competitiveness Fund
+InvestEU
+Data and surveys - SAFE
+Access to Finance portal
+See all
+Sectors
+Automotive industry
+Biotechnology
+Chemicals
+Construction sector
+Cosmetics
+Cultural and Creative Industries
+Electrical and Electronic Engineering Industries (EEI)
+The Agri-food Industrial Ecosystem
+Legal metrology
+Maritime industries
+Mechanical engineering
+Postal services
+Pressure equipment and gas appliances
+Proximity and social economy ecosystem
+Raw materials, metals, minerals and forest-based industries
+Toys
+Textiles Ecosystem – TCLF (Textiles, clothing, leather and footwear) industries
+See all
+Tools and databases
+Home
+…
+Single market
+Digital Product Passport
+DPP for Batteries
+Digital Product Passport for Batteries (Battery Passport)
+Certain types of batteries are the first product group for which a DPP will become mandatory in the European Union.
+The battery passport is introduced under the
+EU Batteries Regulation
+and relies on the common DPP technical system established under the
+Ecodesign Regulation
+(ESPR). It aims to improve transparency and sustainability throughout the battery lifecycle.
+Why batteries?
+Batteries play a key role in Europe's transition to clean energy and sustainable mobility. At the same time, battery value chains involve complex information on materials, performance, repair, reuse and recycling.
+The battery passport will help make relevant information more accessible to economic operators, consumers, repairers and recyclers and public authorities, supporting a more circular and sustainable battery value chain.
+Key requirements
+The battery passport will be linked to a battery through a QR code, in line with the requirements set out in the Batteries Regulation and the applicable DPP technical framework. It will provide access to information defined under the Batteries Regulation.
+Depending on the battery category and applicable requirements, information may include
+Battery identification and technical characteristics
+Manufacturer and economic operator information
+Performance and durability data
+Information supporting repair, reuse and recycling
+Sustainability and circularity-related information
+The battery passport will operate through a decentralised system, with detailed battery information maintained by the responsible economic operator.
+Who is affected?
+Battery passport requirements will apply to economic operators placing certain types of batteries on the EU market: electric vehicle batteries, batteries for e-bikes, e-mopeds and e-scooters, home storage batteries and industrial batteries.
+The obligation to create and maintain the battery passport lies with the economic operator placing the finished battery on the market, rather than suppliers of individual components or modules.
+Implementation timelines*
+July 2026:
+Implementing Act for the DPP Registry adoption.
+July 2026
+: Implementing decision on the adoption of six of the eight harmonised standards developed by CEN-CENLEC JTC24.
+20 July 2026:
+DPP Registry becomes operational.
+18 February 2027:
+The battery passport becomes mandatory for relevant battery categories placed on the EU market.
+*
+These are indicative timelines and subject to publication requirements.
+Related documents
+Digital Batteries Passport - data point by category
+(last update 19 November 2026).
+Disclaimer:
+please always check if a more recent version is available.
+Latest updates
+Data point 8: “Town” replaced by “Locality”;
+Data point 12: possibility of adding free text;
+Data points 17-23 and 45: dates made precise;
+Data points 43, 47-50: clarification that different documents are to be linked, and added a field on their integrity.
+Learn more
+FAQ for Batteries
+Find answers to the most frequently asked questions about the battery passport
+Resources & documentation
+Access guidance, tools and supporting materials related to the implementation and use of the DPP
+News & Updates
+Stay up to date with the latest news and developments on the DPP
+Internal Market, Industry, Entrepreneurship and SMEs
+This site is managed by:
+Directorate-General for Internal Market, Industry, Entrepreneurship and SMEs
+X
+Facebook
+Instagram
+Youtube
+Newsletter
+Contact us
+Contact our DG
+About us
+Our department
+Jobs at the European Commission
+Follow the European Commission
+Mastodon
+LinkedIn
+Bluesky
+Facebook
+Youtube
+Other
+Contact us
+Report an IT vulnerability
+Languages on our websites
+Cookies
+Privacy policy
+Legal notice
+Accessibility

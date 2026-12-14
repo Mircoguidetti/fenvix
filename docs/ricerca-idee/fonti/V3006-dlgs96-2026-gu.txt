@@ -1,0 +1,1039 @@
+URL: https://www.dirittobancario.it/wp-content/uploads/2026/06/Decreto-legislativo-07-maggio-2026-n.-96-estratto-della-Gazzetta-Ufficiale.pdf
+Scaricata: 2026-12-14 01:59 UTC
+HTTP: 200 application/pdf 
+---
+1-6-2026                               GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                      Serie generale - n. 125
+
+
+                 LEGGI ED ALTRI ATTI NORMATIVI
+DECRETO LEGISLATIVO 7 maggio 2026, n. 96.                            Visto il decreto legislativo 30 giugno 2003, n. 196, re-
+  Attuazione della direttiva (UE) 2023/970 del Parlamento
+                                                                 cante «Codice in materia di protezione dei dati personali,
+europeo e del Consiglio, del 10 maggio 2023, volta a raffor-     recante disposizioni per l’adeguamento dell’ordinamento
+zare l’applicazione del principio della parità di retribuzione   nazionale al regolamento (UE) n. 2016/679 del Parlamen-
+tra uomini e donne per uno stesso lavoro o per un lavoro di      to europeo e del Consiglio, del 27 aprile 2016, relativo
+pari valore attraverso la trasparenza retributiva e i relativi   alla protezione delle persone fisiche con riguardo al trat-
+meccanismi di applicazione.                                      tamento dei dati personali, nonché alla libera circolazione
+                                                                 di tali dati e che abroga la direttiva 95/46/CE»;
+                                                                     Visto il decreto legislativo 9 luglio 2003, n. 215, recan-
+       IL PRESIDENTE DELLA REPUBBLICA                            te «Attuazione della direttiva 2000/43/CE per la parità di
+                                                                 trattamento tra le persone indipendentemente dalla razza
+   Visti gli articoli 37, 76 e 87, quinto comma, della           e dall’origine etnica»;
+Costituzione;
+                                                                     Visto il decreto legislativo 9 luglio 2003, n. 216, re-
+   Vista la legge 23 agosto 1988, n. 400, recante «Di-           cante «Attuazione della direttiva 2000/78/CE per la pari-
+sciplina dell’attività di Governo e ordinamento della            tà di trattamento in materia di occupazione e di condizio-
+Presidenza del Consiglio dei Ministri» e, in particolare,        ni di lavoro e della direttiva n. 2014/54/UE relativa alle
+l’articolo 14;                                                   misure intese ad agevolare l’esercizio dei diritti confe-
+   Vista la legge 24 dicembre 2012, n. 234, recante «Nor-        riti ai lavoratori nel quadro della libera circolazione dei
+me generali sulla partecipazione dell’Italia alla forma-         lavoratori»;
+zione e all’attuazione della normativa e delle politiche             Visto il decreto legislativo 11 aprile 2006, n. 198, re-
+dell’Unione europea» e, in particolare, gli articoli 31 e 32;    cante «Codice delle pari opportunità tra uomo e donna,
+   Vista la legge 21 febbraio 2024, n. 15, recante «De-          a norma dell’articolo 6 della legge 28 novembre 2005,
+lega al Governo per il recepimento delle direttive euro-         n. 246»;
+pee e l’attuazione di altri atti dell’Unione europea - Leg-          Visto il decreto legislativo 15 gennaio 2016, n. 8, re-
+ge di delegazione europea 2022-2023» e, in particolare,          cante «Disposizioni in materia di depenalizzazione, a
+l’articolo 9;                                                    norma dell’articolo 2, comma 2, della legge 28 aprile
+   Vista la direttiva (UE) 2023/970 del Parlamento euro-         2014, n. 67»;
+peo e del Consiglio, del 10 maggio 2023, volta a rafforza-           Visto il decreto legislativo 10 agosto 2018, n. 101,
+re l’applicazione del principio della parità di retribuzione     recante «Disposizioni per l’adeguamento della norma-
+tra uomini e donne per uno stesso lavoro o per un lavoro         tiva nazionale alle disposizioni del regolamento (UE)
+di pari valore attraverso la trasparenza retributiva e i rela-   2016/679 del Parlamento europeo e del Consiglio, del
+tivi meccanismi di applicazione;                                 27 aprile 2016, relativo alla protezione delle persone fisi-
+   Vista la direttiva 2006/54/CE del Parlamento europeo e        che con riguardo al trattamento dei dati personali, nonché
+del Consiglio, del 5 luglio 2006, riguardante l’attuazione       alla libera circolazione di tali dati e che abroga la diretti-
+del principio delle pari opportunità e della parità di trat-     va 95/46/CE (regolamento generale sulla protezione dei
+tamento fra uomini e donne in materia di occupazione e           dati)»;
+impiego;
+                                                                     Visto il decreto legislativo 27 giugno 2022, n. 104,
+   Visto il regolamento (UE) 2016/679 del Parlamento             recante «Attuazione della direttiva (UE) 2019/1152 del
+europeo e del Consiglio, del 27 aprile 2016, relativo alla       Parlamento europeo e del Consiglio del 20 giugno 2019,
+protezione delle persone fisiche con riguardo al tratta-         relativa a condizioni di lavoro trasparenti e prevedibili
+mento dei dati personali, nonché alla libera circolazione        nell’Unione europea»;
+di tali dati e che abroga la direttiva 95/46/CE (regolamen-
+to generale sulla protezione dei dati);                              Sentite le parti sociali in data 2 febbraio 2026;
+   Vista la raccomandazione 2003/361/CE, adottata dalla              Vista la preliminare deliberazione del Consiglio dei
+Commissione europea il 6 maggio 2003 e relativa alla de-         ministri, adottata nella riunione del 5 febbraio 2026;
+finizione delle micro, piccole e medie imprese;                      Acquisiti i pareri delle competenti Commissioni della
+   Vista la legge 20 maggio 1970, n. 300, recante «Nor-          Camera dei deputati e del Senato della Repubblica;
+me sulla tutela della libertà e dignità dei lavoratori, della        Acquisito il parere del Garante per la protezione dei
+libertà sindacale e dell’attività sindacale, nei luoghi di la-   dati personali in data 26 marzo 2026;
+voro e norme sul collocamento»;                                      Vista la deliberazione del Consiglio dei ministri, adot-
+   Visto il decreto legislativo 25 luglio 1998, n. 286, re-      tata nella riunione del 30 aprile 2026;
+cante «Testo unico delle disposizioni concernenti la disci-          Sulla proposta dei Ministri per gli affari europei, il
+plina dell’immigrazione e norme sulla condizione dello           PNRR e le politiche di coesione, del lavoro e delle po-
+straniero»;                                                      litiche sociali e per la famiglia, la natalità e le pari op-
+   Visto il decreto legislativo 30 marzo 2001, n. 165, re-       portunità, di concerto con i Ministri degli affari esteri e
+cante «Norme generali sull’ordinamento del lavoro alle           della cooperazione internazionale, dell’economia e delle
+dipendenze delle amministrazioni pubbliche»;                     finanze, della giustizia e per la pubblica amministrazione;
+
+                                                           — 1 —
+1-6-2026                                 GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                       Serie generale - n. 125
+
+
+                          EMANA                                          e) «divario retributivo mediano di genere»: la dif-
+              il seguente decreto legislativo:                     ferenza tra il livello retributivo mediano dei lavoratori di
+                                                                   sesso femminile e il livello retributivo mediano dei lavo-
+                                                                   ratori di sesso maschile di un datore di lavoro, espressa in
+                            Capo I                                 percentuale del livello retributivo mediano dei lavoratori
+                    DISPOSIZIONI GENERALI                          di sesso maschile;
+                                                                         f) «quartile retributivo»: ciascuno dei quattro gruppi
+                                                                   uguali in cui i lavoratori sono suddivisi in base al loro
+                            Art. 1.                                livello retributivo, dal più basso al più elevato;
+                      Oggetto e finalità                                 g) «lavoro di pari valore»: il lavoro ritenuto di pari
+                                                                   valore secondo i criteri non discriminatori, oggettivi e
+   1. Il presente decreto attua la direttiva (UE) 2023/970         neutri sotto il profilo del genere di cui all’articolo 4 del
+del Parlamento europeo e del Consiglio, del 10 maggio              presente decreto;
+2023, volta a rafforzare l’applicazione del principio della              h) «categoria di lavoratori»: l’insieme di lavoratori
+parità di retribuzione tra uomini e donne per uno stesso           e lavoratrici che svolgono lo stesso lavoro o lavori consi-
+lavoro o per un lavoro di pari valore attraverso la traspa-        derati di pari valore, ai sensi dell’articolo 4 del presente
+renza retributiva e i relativi meccanismi di applicazione.         decreto;
+                                                                         i) «discriminazione diretta»: la discriminazione di
+                            Art. 2.                                cui agli articoli 25, commi 1 e 2-bis, e 26 del codice delle
+                  Ambito di applicazione                           pari opportunità tra uomo e donna, di cui al decreto legi-
+                                                                   slativo 11 aprile 2006, n. 198;
+   1. Il presente decreto si applica ai datori di lavoro del             l) «discriminazione indiretta»: la discriminazione di
+settore pubblico e del settore privato, per gli aspetti non        cui agli articoli 25, commi 2 e 2-bis, e 26 del codice di cui
+disciplinati dal diritto nazionale, nel rispetto della norma-      al decreto legislativo n. 198 del 2006;
+tiva dell’Unione europea.                                                m) «discriminazione intersezionale»: la discrimina-
+   2. Il presente decreto si applica ai contratti di lavoro su-    zione originata dalla combinazione della discriminazione
+bordinato, a tempo determinato e a tempo indeterminato,            fondata sul genere con quella derivante da altri fattori di
+anche se a tempo parziale, ivi comprese le posizioni diri-         discriminazione, quali la razza, l’origine etnica, la religio-
+genziali, ad esclusione dei contratti di lavoro domestico e        ne, le convinzioni personali, la disabilità, l’età o l’orienta-
+dei contratti di lavoro intermittente.                             mento sessuale, di cui ai decreti legislativi 9 luglio 2003,
+   3. Per le finalità di cui all’articolo 5, il presente decreto   n. 215 e n. 216, all’articolo 15 della legge 20 maggio
+si applica anche ai candidati a un impiego.                        1970, n. 300, e agli articoli 43 e 44 del decreto legislativo
+                                                                   25 luglio 1998, n. 286;
+                            Art. 3.                                      n) «organismo per la parità»: le consigliere e i con-
+                                                                   siglieri di parità di cui al libro I, titolo II, capo IV, del
+                         Definizioni                               codice di cui al decreto legislativo n. 198 del 2006;
+   1. Ai fini del presente decreto si applicano le definizio-            o) «rappresentanti dei lavoratori»: i componenti
+ni seguenti:                                                       delle rappresentanze sindacali unitarie (RSU), delle rap-
+                                                                   presentanze sindacali aziendali (RSA) o, in assenza di
+      a) «retribuzione»: il salario o lo stipendio di base e       queste, i rappresentanti territoriali delle organizzazioni
+tutte le somme e i valori versati dal datore di lavoro, di-        sindacali firmatarie del contratto collettivo nazionale di
+rettamente o indirettamente, anche in natura, al lavoratore        lavoro (CCNL) applicato in azienda e i soggetti a cui i la-
+in relazione al rapporto di lavoro, ivi comprese le compo-         voratori possano legalmente conferire specifico mandato.
+nenti complementari o variabili;                                      2. Per le finalità del presente decreto, i datori di lavoro
+      b) «livello retributivo»: la retribuzione lorda annua e      non sono tenuti a raccogliere dati diversi da quelli con-
+la corrispondente retribuzione oraria lorda, da intendersi         nessi al sesso, che possono essere necessari a rilevare una
+come la totalità degli elementi retributivi continuativi e         discriminazione intersezionale.
+fissi, ad esclusione dei trattamenti economici individuali
+non strutturali quali componenti retributive riconosciute                                     Art. 4.
+su base personale, discrezionale o temporanea non gene-
+ralizzate all’interno della medesima categoria di lavorato-                   Stesso lavoro e lavoro di pari valore
+ri e fondate su criteri oggettivi individuali;
+                                                                      1. I contratti collettivi nazionali di lavoro e le dispo-
+      c) «divario retributivo di genere»: la differenza tra i      sizioni di legge assicurano sistemi di determinazione e
+livelli retributivi medi corrisposti da un datore di lavoro        classificazione retributiva fondati su criteri oggettivi e
+ai lavoratori di sesso femminile e a quelli di sesso maschi-       neutri rispetto al genere, idonei a garantire la parità di re-
+le, espressa in percentuale del livello retributivo medio          tribuzione per uno stesso lavoro o per un lavoro di pari
+dei lavoratori di sesso maschile;                                  valore. L’applicazione di un contratto collettivo nazio-
+      d) «livello retributivo mediano»: il livello retributi-      nale di lavoro stipulato da organizzazioni sindacali com-
+vo rispetto al quale una metà dei lavoratori di un datore di       parativamente più rappresentative sul piano nazionale,
+lavoro guadagna di più e l’altra metà guadagna di meno;            comprensivo dei sistemi di classificazione professionale,
+
+                                                            — 2 —
+1-6-2026                                 GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                       Serie generale - n. 125
+
+
+inquadramento e trattamento economico, costituisce pre-            ne, sulla base di criteri oggettivi e neutri sotto il profilo
+sunzione di conformità ai principi di parità retributiva e         del genere, e alle pertinenti disposizioni del contratto col-
+di trasparenza, ferma restando la dimostrazione dell’esi-          lettivo applicato dal datore di lavoro in relazione alla po-
+stenza di trattamenti retributivi individuali discriminatori.      sizione. Tali informazioni sono fornite negli avvisi e nei
+    2. Ai sensi del presente decreto e dell’articolo 28 del        bandi con cui vengono rese note le opportunità di lavoro.
+codice delle pari opportunità tra uomo e donna, di cui al             2. Ai candidati a un impiego non possono essere chie-
+decreto legislativo 11 aprile 2006, n. 198, si intende:            ste informazioni sulle retribuzioni percepite negli attuali
+       a) per «stesso lavoro», la prestazione lavorativa svol-     o nei precedenti rapporti di lavoro. Le stesse informazioni
+ta nell’esercizio di mansioni identiche o riconducibili alla       non possono essere acquisite con altre modalità dai da-
+stessa qualifica esemplificativa nell’ambito del medesimo          tori di lavoro, neanche indirettamente, per il tramite di
+livello retributivo e categoria legale di inquadramento previ-     soggetti ai quali abbiano affidato la fase di selezione o di
+sti dal contratto collettivo nazionale di lavoro (CCNL) appli-     assunzione.
+cato dal datore di lavoro o, in mancanza, dal CCNL siglato            3. Per non compromettere il diritto alla parità di retri-
+dalle organizzazioni sindacali comparativamente più rappre-        buzione per uno stesso lavoro o per un lavoro di pari va-
+sentative sul piano nazionale per il settore di riferimento;       lore, le procedure di selezione e assunzione sono condotte
+       b) per «lavoro di pari valore», la prestazione lavorativa   in modo non discriminatorio. Gli avvisi e i bandi con cui
+diversa svolta nell’esercizio di mansioni comparabili, previ-      sono rese note le opportunità di lavoro pubblico e priva-
+ste dai livelli di inquadramento stabiliti dal CCNL applicato      to sono redatti secondo criteri neutri sotto il profilo del
+dal datore di lavoro o, in mancanza, del CCNL siglato dalle        genere, anche in relazione ai titoli professionali richiesti.
+organizzazioni sindacali comparativamente più rappresen-
+tative sul piano nazionale per il settore di riferimento.                                     Art. 6.
+    3. La valutazione del lavoro di pari valore è effettuata         Trasparenza della determinazione delle retribuzioni
+sulla base di criteri comuni, oggettivi e neutrali rispetto al           e dei criteri per la progressione economica
+genere, che tengono conto delle competenze, delle respon-
+sabilità e delle condizioni di lavoro nonché di qualsiasi             1. I datori di lavoro rendono accessibili ai lavoratori
+altro fattore pertinente al lavoro o alla posizione specifici.     i criteri utilizzati per determinare la retribuzione e i li-
+    4. I sistemi di classificazione e inquadramento pre-           velli retributivi, elaborati sulla base dell’articolo 4, non-
+visti dai CCNL, dalla contrattazione decentrata, dalla             ché quelli stabiliti per la progressione economica dei
+contrattazione integrativa, ove consentito, o dalla legge          lavoratori.
+costituiscono lo strumento di riferimento ai fini della               2. L’informativa resa al lavoratore all’atto dell’instau-
+comparazione, in quanto conformi ai criteri di cui al com-         razione del rapporto di lavoro, ai sensi dell’articolo 1,
+ma 3. Sono, altresì, consentiti sistemi di classificazione         comma 1, del decreto legislativo 26 maggio 1997, n. 152,
+professionale e di valutazione decisi dal datore di lavoro         costituisce modalità ordinaria di adempimento degli ob-
+ai fini della determinazione delle retribuzioni, ad integra-       blighi di trasparenza retributiva, in quanto idonea a rende-
+zione di quanto previsto dal CCNL, a condizione che gli            re conoscibili il livello di inquadramento, la retribuzione
+stessi siano caratterizzati da criteri oggettivi e neutri sotto    iniziale, il contratto collettivo nazionale di lavoro appli-
+il profilo di genere.                                              cato e i relativi criteri di determinazione. Per i datori di
+                                                                   lavoro che applicano un contratto collettivo nazionale di
+    5. Ai fini di cui al comma 2, è consentita la comparazio-      lavoro stipulato da organizzazioni sindacali comparati-
+ne di uno stesso lavoro o di un lavoro di pari valore anche        vamente più rappresentative sul piano nazionale o equi-
+con riferimento a lavoratori che si trovano alle dipendenze        valenti, l’obbligo di cui al comma 1 si intende assolto
+di datori di lavoro diversi, qualora le condizioni retribu-        mediante il rinvio ai criteri, ai livelli di inquadramento
+tive derivino dalla medesima disposizione di legge o del           e ai trattamenti economici previsti dal contratto collet-
+contratto collettivo nazionale di lavoro ovvero derivino da        tivo nazionale applicato, nonché dagli eventuali accordi
+contratti aziendali o regolamenti stabiliti per più organiz-       aziendali stipulati ai sensi dell’articolo 51 del decreto le-
+zazioni o imprese facenti parte di un gruppo societario.           gislativo 15 giugno 2015, n. 81.
+    6. Il Ministro del lavoro e delle politiche sociali può           3. I datori di lavoro con meno di cinquanta dipendenti,
+adottare entro il 31 dicembre 2026 atti di indirizzo per           computati ai sensi dell’articolo 18, commi ottavo e nono,
+l’attuazione del presente articolo.                                della legge 20 maggio 1970, n. 300, e degli articoli 9, 18,
+                                                                   27 e 47 del decreto legislativo 15 giugno 2015, n. 81, non
+                        Capo II                                    sono tenuti a rendere disponibili i criteri per la progres-
+                 TRASPARENZA RETRIBUTIVA                           sione economica.
+
+                                                                                              Art. 7.
+                            Art. 5.
+                                                                                     Diritto di informazione
+     Trasparenza retributiva prima dell’assunzione
+                                                                      1. Fermo restando quanto previsto dall’articolo 1, com-
+   1. Ferme restando le informazioni da fornire ai lavo-           ma 1, lettera n), del decreto legislativo 26 maggio 1997,
+ratori successivamente all’assunzione, ai candidati ad un          n. 152, è riconosciuto ai lavoratori il diritto di richiedere e
+impiego sono fornite indicazioni in ordine alla retribuzio-        ricevere per iscritto, entro due mesi dalla richiesta, anche
+ne iniziale o alla relativa fascia da attribuire alla posizio-     per il tramite dei loro rappresentanti o degli organismi per
+
+                                                            — 3 —
+1-6-2026                                  GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                         Serie generale - n. 125
+
+
+la parità, su specifica delega, le informazioni sui livelli                c) il divario retributivo mediano di genere;
+retributivi medi, ripartiti per sesso, delle categorie di la-              d) il divario retributivo mediano di genere nelle
+voratori che svolgono lo stesso lavoro o un lavoro di pari           componenti complementari o variabili;
+valore. Il diritto di cui al presente comma non può essere
+esercitato più di una volta all’anno.                                      e) la percentuale di lavoratori di sesso femminile e
+                                                                     di quelli di sesso maschile che ricevono componenti com-
+    2. I datori di lavoro possono assolvere all’obbligo di cui al    plementari o variabili;
+comma 1 pubblicando, nella propria rete intranet o nell’area
+riservata del sito internet aziendale, le informazioni sui livelli         f) la percentuale di lavoratori di sesso femminile e di
+retributivi medi, ripartiti per sesso, delle categorie di lavora-    quelli di sesso maschile in ogni quartile retributivo;
+tori che svolgono lo stesso lavoro o un lavoro di pari valore.             g) il divario retributivo di genere tra lavoratori per
+    3. Le informazioni di cui al comma 1 possono essere,             categorie di lavoratori ripartito in base al salario o allo
+altresì, estrapolate dai dati pertinenti presentati dai dato-        stipendio normale di base e alle componenti complemen-
+ri di lavoro, anche su base volontaria, e raccolti ai sensi          tari o variabili.
+dell’articolo 9. Tali informazioni sono rese disponibili di-            2. L’esattezza delle informazioni concernenti i dati di
+rettamente ai rappresentanti dei lavoratori o agli organi-           cui al comma 1 è confermata dal datore di lavoro, previa
+smi per la parità, destinatari della rilevazione.                    consultazione dei rappresentanti di lavoro che hanno ac-
+    4. I datori di lavoro informano annualmente tutti i la-          cesso alle metodologie applicate.
+voratori del loro diritto di ricevere le informazioni di cui            3. Il datore di lavoro che adotta una politica salariale
+al comma 1 e delle modalità per l’esercizio di tale diritto.         unitaria di gruppo può fornire le informazioni aggregando
+    5. Qualora le informazioni ricevute siano imprecise o            i dati a livello nazionale, qualora tale modalità consenta
+incomplete, i lavoratori hanno il diritto di richiedere, perso-      una rappresentazione più affidabile dei dati anche al fine
+nalmente o tramite i loro rappresentanti, ulteriori chiarimen-       di ridurre le distorsioni statistiche e di favorire una gestio-
+ti riguardo ai dati forniti. La risposta deve essere motivata.       ne accentrata degli adempimenti.
+    6. Ai lavoratori non può essere impedito di rendere                 4. Con uno o più decreti del Ministro del lavoro e delle
+nota la propria retribuzione. Sono vietate le clausole con-          politiche sociali, sentito il Garante per la protezione dei
+trattuali che limitano la facoltà dei lavoratori di rendere          dati personali, da adottare, ai sensi dell’articolo 17, com-
+note informazioni sulla propria retribuzione.                        ma 3, della legge 23 agosto 1988, n. 400, entro novanta
+    7. Le informazioni diverse da quelle relative alla propria       giorni dalla data di entrata in vigore del presente decreto,
+retribuzione o al proprio livello retributivo, ottenute a nor-       sono definite:
+ma del presente articolo, sono utilizzabili esclusivamente                 a) le modalità per la raccolta e il trattamento dei dati
+ai fini dell’esercizio del diritto alla parità retributiva e non     da parte del Ministero del lavoro e delle politiche sociali,
+possono determinare la conoscibilità diretta o indiretta del-        per il datore di lavoro in relazione ad ogni lavoratore ai
+le condizioni economiche individuali di altri lavoratori.            fini di cui al comma 1, anche con modalità telematiche e
+    8. Al fine di evitare l’identificazione diretta o indiretta      attraverso l’acquisizione delle informazioni in possesso
+dei singoli lavoratori in conformità al regolamento (UE)             dell’Istituto nazionale della previdenza sociale (INPS),
+2016/679 del Parlamento europeo e del Consiglio, del                 dell’Istituto nazionale per l’assicurazione contro gli in-
+27 aprile 2016, fermi restando gli obblighi di trasparenza           fortuni sul lavoro (INAIL), dell’Ispettorato nazionale del
+di cui al decreto legislativo 27 giugno 2022, n. 104, per i          lavoro (INL) e di altri soggetti istituzionali ai sensi del
+datori di lavoro che occupano fino a quarantanove dipen-             codice dell’amministrazione digitale, di cui al decreto
+denti, le informazioni di cui al comma 1 possono essere              legislativo 7 marzo 2005, n. 82, e del testo unico delle
+fornite con le modalità previste dall’articolo 9, comma 4.           disposizioni legislative e regolamentari in materia di do-
+                                                                     cumentazione amministra, di cui al decreto del Presidente
+                             Art. 8.                                 della Repubblica 28 dicembre 2000, n. 445;
+                                                                           b) l’individuazione dei dati utili ai fini del comma 1
+              Accessibilità delle informazioni                       e le relative modalità di acquisizione;
+   1. Tutte le informazioni da condividere con i lavoratori o              c) le attività di assistenza tecnica ed eventuali ini-
+i candidati a un impiego ai sensi degli articoli 5, 6 e 7 sono       ziative di formazione a sostegno dei datori di lavoro, al
+fornite dai datori di lavoro con modalità accessibili alle           fine di agevolare l’adempimento degli obblighi previsti
+persone con disabilità e che tengano conto delle particolari         dal presente decreto;
+esigenze derivanti dalla specifica tipologia di disabilità.                d) le modalità di raccolta ed esposizione dei dati per
+                                                                     i datori di lavoro di cui all’articolo 7, comma 8.
+                             Art. 9.                                    5. Tutti i dati di cui al comma 1 sono comunicati all’or-
+  Informazioni e comunicazioni sul divario retributivo               ganismo di monitoraggio previsto dall’articolo 14, il qua-
+ di genere tra lavoratori di sesso maschile e femminile              le provvede alla pubblicazione, limitatamente ai dati di
+                                                                     cui al comma 1, lettere a), b), c), d), e) ed f), del presente
+  1. I dati oggetto di comunicazione ai fini del presente            articolo. Questi ultimi possono essere, altresì, resi dispo-
+decreto sono quelli relativi a:                                      nibili pubblicamente dal datore di lavoro, anche attraver-
+     a) il divario retributivo di genere;                            so il proprio sito internet.
+     b) il divario retributivo di genere nelle componenti               6. Le informazioni di cui al comma 1, lettera g), sono rese
+complementari o variabili;                                           accessibili dal datore di lavoro ai lavoratori e ai loro rappre-
+
+                                                              — 4 —
+1-6-2026                                 GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                         Serie generale - n. 125
+
+
+sentanti e sono trasmesse, in caso di richiesta, all’Ispettora-     glioramento delle retribuzioni in seguito al loro rientro dal
+to del lavoro e agli organismi per la parità territorialmente       congedo di maternità o di paternità, dal congedo parentale
+competenti. Su richiesta, sono altresì fornite le informazioni      o dal congedo per i prestatori di assistenza, se tale miglio-
+relative ai quattro anni precedenti, se disponibili.                ramento si è verificato nella categoria di lavoratori perti-
+   7. I lavoratori, i rappresentanti dei lavoratori, l’Ispettora-   nente durante il periodo in cui è stato fruito il congedo;
+to del lavoro e gli organismi per la parità hanno diritto di ri-           f) le misure volte ad affrontare le differenze di re-
+chiedere ai datori di lavoro chiarimenti e ulteriori dettagli in    tribuzione che risultino non motivate sulla base di criteri
+merito ai dati comunicati. I datori di lavoro forniscono una        oggettivi e neutri sotto il profilo del genere;
+risposta motivata entro sessanta giorni dal ricevimento della              g) una valutazione dell’efficacia delle misu-
+richiesta e pongono rimedio a discriminazioni immotivate.           re derivanti da precedenti valutazioni congiunte delle
+   8. Le disposizioni di cui al presente articolo si applica-       retribuzioni.
+no ai datori di lavoro con almeno cento dipendenti.                     3. Il datore di lavoro mette gli esiti della valutazione
+   9. Per i datori di lavoro che occupano almeno due-               congiunta a disposizione dei lavoratori e dei loro rappre-
+centocinquanta dipendenti, i dati sono raccolti entro il            sentanti, li comunica all’organismo di monitoraggio a
+7 giugno 2027 e successivamente ogni anno. Per i da-                norma dell’articolo 14 nonché all’Ispettorato del lavoro
+tori di lavoro che occupano tra i centocinquanta e i due-           e agli organismi per la parità territorialmente competenti,
+centoquarantanove dipendenti, i dati sono raccolti entro            in caso di loro richiesta.
+il 7 giugno 2027 e successivamente ogni tre anni. Per i                 4. Il datore di lavoro adotta, entro un termine ragio-
+datori di lavoro che occupano tra i cento e centoquaran-            nevole e in collaborazione con i rappresentanti dei lavo-
+tanove dipendenti, i dati sono raccolti entro il 7 giugno           ratori, le misure emerse come necessarie per rimuovere
+2031 e successivamente ogni tre anni.                               le differenze retributive non giustificate. L’Ispettorato
+                                                                    del lavoro e gli organismi per la parità territorialmente
+                           Art. 10.                                 competenti, in caso di mancato accordo in sede aziendale,
+           Valutazione congiunta delle retribuzioni                 possono essere invitati a prendere parte alla procedura di
+                                                                    attuazione di dette misure.
+   1. I datori di lavoro, soggetti all’obbligo di comunica-             5. L’attuazione delle misure comprende un’analisi dei
+zione di informazioni sulle retribuzioni a norma dell’arti-         sistemi di valutazione e classificazione professionali neu-
+colo 9, effettuano, con i rappresentanti dei lavoratori, una        tri sotto il profilo del genere vigenti nell’organizzazione o
+valutazione congiunta delle retribuzioni nel caso in cui si         l’istituzione di tali sistemi, al fine di garantire l’esclusio-
+verificano tutte le seguenti condizioni:                            ne di qualsiasi discriminazione retributiva diretta o indi-
+      a) le informazioni sulle retribuzioni rivelano una dif-       retta fondata sul sesso.
+ferenza del livello retributivo medio tra lavoratori di sesso
+femminile e lavoratori di sesso maschile pari ad almeno il                                     Art. 11.
+5 per cento in una qualsiasi categoria di lavoratori;                                    Protezione dei dati
+      b) il datore di lavoro non ha motivato tale differenza
+di livello retributivo medio sulla base di criteri oggettivi e         1. Le informazioni fornite in applicazione degli articoli
+neutri sotto il profilo del genere;                                 7, 9 e 10 che comportano il trattamento di dati personali
+      c) il datore di lavoro non ha corretto tale differenza im-    sono fornite in conformità alle disposizioni del regola-
+motivata di livello retributivo medio entro sei mesi dalla data     mento (UE) 2016/679 del Parlamento europeo e del Con-
+della comunicazione delle informazioni sulle retribuzioni.          siglio, del 27 aprile 2016.
+   2. La valutazione congiunta è finalizzata a individuare,            2. L’accesso alle informazioni di cui agli articoli 7, 9 e
+correggere e prevenire differenze retributive non giustifi-         10 è riservato esclusivamente ai rappresentanti dei lavora-
+cate tra lavoratrici e lavoratori e comprende:                      tori, all’Ispettorato del lavoro e agli organismi per la parità
+      a) un’analisi della percentuale delle persone di sesso        territorialmente competenti ove comporti la divulgazione,
+femminile e di quelle di sesso maschile in ciascuna cate-           diretta o indiretta, della retribuzione di un lavoratore identi-
+goria di lavoratori;                                                ficabile. I rappresentanti dei lavoratori o l’organismo per la
+                                                                    parità forniscono consulenza ai lavoratori in merito a even-
+      b) le informazioni sui livelli retributivi medi delle         tuali ricorsi connessi al principio della parità di retribuzio-
+persone di sesso femminile e di quelle di sesso maschile e          ne senza divulgare i livelli retributivi effettivi dei singoli
+sulle componenti complementari o variabili, per ciascuna            lavoratori che svolgono lo stesso lavoro o un lavoro di pari
+categoria di lavoratori;                                            valore. Ai fini del monitoraggio a norma dell’articolo 14, le
+      c) le eventuali differenze nei livelli retributivi medi       informazioni sono rese disponibili senza restrizioni.
+tra persone di sesso femminile e di sesso maschile in cia-             3. I dati trattati ai sensi degli articoli 7, 9 e 10 non sono
+scuna categoria di lavoratori;                                      utilizzabili per scopi diversi dall’applicazione del princi-
+      d) le ragioni di tali differenze nei livelli retributivi      pio della parità di retribuzione. La trasmissione dei dati
+medi, sulla base di criteri oggettivi e neutri sotto il profilo     personali è consentita nei casi, nelle forme e nei limiti
+del genere, se del caso, stabilite congiuntamente dai rap-          previsti dalla normativa vigente.
+presentanti dei lavoratori e dal datore di lavoro;                     4. Il Ministero del lavoro e delle politiche sociali è au-
+      e) la percentuale di persone di sesso femminile e di          torizzato alla raccolta e all’utilizzo dei dati a norma degli
+quelle di sesso maschile che hanno beneficiato di un mi-            articoli 9 e 10 per le finalità di monitoraggio.
+
+                                                             — 5 —
+1-6-2026                                GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                      Serie generale - n. 125
+
+
+                          Capo III                                consentendo un confronto agevole tra datori di lavoro,
+                      MEZZI DI TUTELA                             settori economici e regioni, e garantire che i dati dei quat-
+                                                                  tro anni precedenti, ove disponibili, siano accessibili;
+                                                                        d) raccogliere le relazioni di valutazione congiunta
+                           Art. 12.                               delle retribuzioni a norma dell’articolo 10, comma 3;
+                     Tutela giudiziaria                                 e) aggregare i dati sul numero e sul tipo di reclami
+                                                                  in materia di discriminazione retributiva presentati dinan-
+   1. Alle violazioni dei diritti derivanti dal presente decre-   zi alle autorità competenti, compresi gli organismi per la
+to si applicano le disposizioni di cui al libro III, titolo I,    parità, e sui ricorsi presentati dinanzi agli organi giurisdi-
+capo III del codice delle pari opportunità tra uomo e donna,      zionali nazionali.
+di cui al decreto legislativo 11 aprile 2006, n. 198. I mez-
+zi di tutela previsti dalle disposizioni richiamate al primo         2. L’organismo di monitoraggio elabora una relazione
+periodo possono essere attivati, su specifica delega, anche       concernente i dati di cui al comma 1, lettere c), d) ed e),
+dai rappresentanti dei lavoratori di cui all’articolo 3, com-     e la trasmette alla Commissione europea, in sede di prima
+ma 1, lettera o), dalle organizzazioni sindacali nonché dalle     applicazione, entro il 7 giugno 2028 e, successivamente,
+associazioni che, per statuto o atto costitutivo, hanno un        ogni due anni.
+legittimo interesse a garantire la parità tra uomini e donne.        3. Entro il 7 giugno 2031, l’organismo di monitoraggio
+   2. Si applica l’articolo 41-bis del codice di cui al de-       informa la Commissione europea in merito all’applica-
+creto legislativo n. 198 del 2006 avverso ogni discrimi-          zione della direttiva (UE) 2023/970 del Parlamento euro-
+nazione consistente in un trattamento meno favorevole da          peo e del Consiglio, del 10 maggio 2023.
+parte del datore di lavoro nei confronti dei lavoratori e dei        4. Dell’organismo di monitoraggio fanno parte rappre-
+loro rappresentanti per aver esercitato i diritti derivanti       sentanti del Ministero del lavoro e delle politiche sociali,
+dal presente decreto.                                             del Dipartimento della funzione pubblica e del Dipartimen-
+                                                                  to per le pari opportunità della Presidenza del Consiglio
+                           Art. 13.                               dei ministri, del Ministero dell’economia e delle finanze,
+                                                                  dell’Istituto nazionale della previdenza sociale (INPS),
+           Adempimenti amministrativi e sanzioni                  dell’Istituto nazionale di statistica (ISTAT), del Consiglio
+  1. In caso di accertamento di discriminazioni poste in          nazionale dell’economia e del lavoro (CNEL), dell’Istituto
+essere in violazione del presente decreto, si applica l’arti-     nazionale per l’analisi delle politiche pubbliche (INAPP),
+colo 41 del codice delle pari opportunità tra uomo e don-         nonché, in numero paritetico, delle confederazioni sin-
+na, di cui al decreto legislativo 11 aprile 2006, n. 198.         dacali dei lavoratori e dei datori di lavoro comparativa-
+                                                                  mente più rappresentative su base nazionale. Tra queste
+                                                                  ultime, ai fini della pariteticità, viene conteggiata anche
+                        Capo IV                                   l’Agenzia per la rappresentanza negoziale delle pubbliche
+                MONITORAGGIO E STATISTICHE                        amministrazioni (ARAN). Al Ministero del lavoro e delle
+                                                                  politiche sociali è affidata la presidenza dell’organismo.
+                                                                  Ai componenti dell’organismo di monitoraggio non sono
+                           Art. 14.                               corrisposti compensi, gettoni di presenza, rimborsi di spe-
+                Organismo di monitoraggio                         se o altri emolumenti comunque denominati.
+                                                                     5. Entro centottanta giorni dalla data di entrata in vigo-
+    1. Presso il Ministero del lavoro e delle politiche socia-    re del presente decreto, con uno o più decreti del Ministro
+li è istituito un «organismo di monitoraggio» incaricato di       del lavoro e delle politiche sociali, di concerto con i Mi-
+monitorare e promuovere l’attuazione delle misure previ-          nistri per la famiglia, la natalità e le pari opportunità, per
+ste nel presente decreto. Ad esso sono affidati, in partico-      la pubblica amministrazione e dell’economia e delle fi-
+lare, i seguenti compiti:                                         nanze, sono definite la composizione e le modalità di fun-
+       a) sensibilizzare le imprese e le organizzazioni           zionamento dell’organismo di monitoraggio e la nomina
+pubbliche e private, le parti sociali e i cittadini al fine di    dei componenti, nonché le caratteristiche e le garanzie del
+promuovere il principio della parità di retribuzione e il         trattamento di cui al comma 1, lettera c).
+diritto alla trasparenza retributiva, anche affrontando la
+discriminazione intersezionale in relazione alla parità di                                  Art. 15.
+retribuzione per uno stesso lavoro o per un lavoro di pari
+valore;                                                                                    Statistiche
+       b) analizzare le cause del divario retributivo di ge-         1. A partire dal 31 gennaio 2028 per l’anno di riferi-
+nere e mettere a punto strumenti che contribuiscano a             mento 2026, il Ministero del lavoro e delle politiche
+valutare le disparità retributive, anche avvalendosi del la-      sociali trasmette su base annuale all’Ufficio statistico
+voro e degli strumenti di analisi dell’Istituto europeo per       dell’Unione europea (Eurostat) della Commissione euro-
+l’uguaglianza di genere (EIGE);                                   pea i dati nazionali aggiornati per il calcolo del divario
+       c) raccogliere i dati presentati dai datori di lavoro a    retributivo di genere in forma grezza, suddivisi per sesso,
+norma dell’articolo 9, pubblicare tempestivamente i dati          settore economico, orario di lavoro a tempo pieno o par-
+di cui al comma 1, lettere a), b), c), d), e) e f), del mede-     ziale, settore pubblico o settore privato ed età, acquisiti ai
+simo articolo 9, in modo facilmente accessibile e fruibile,       sensi dell’articolo 9.
+
+                                                           — 6 —
+1-6-2026                                        GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                                      Serie generale - n. 125
+
+
+                                Capo V                                        n.1092, al solo fine di facilitare la lettura delle disposizioni di legge alle
+                                                                              quali è operato il rinvio. Restano invariati il valore e l’efficacia degli atti
+                         DISPOSIZIONI FINALI                                  legislativi qui trascritti.
+                                                                                   Per le direttive CEE vengono forniti gli estremi di pubblicazione
+                                Art. 16.                                      nella Gazzetta Ufficiale dell’Unione europea (GUUE).
+
+              Clausola di invarianza finanziaria                              Note alle premesse:
+                                                                                    — Si riporta il testo degli articoli 37, 76 della Costituzione:
+  1. Le amministrazioni interessate provvedono allo                                    «Art. 37. — La donna lavoratrice ha gli stessi diritti e, a parità di
+svolgimento delle attività ivi previste con le risorse uma-                   lavoro, le stesse retribuzioni che spettano al lavoratore. Le condizioni di
+ne, strumentali e finanziarie disponibili a legislazione vi-                  lavoro devono consentire l’adempimento della sua essenziale funzione
+                                                                              familiare e assicurare alla madre e al bambino una speciale adeguata
+gente e, comunque, senza nuovi o maggiori oneri a carico                      protezione.
+della finanza pubblica.                                                                La legge stabilisce il limite minimo di età per il lavoro salariato.
+                                                                                       La Repubblica tutela il lavoro dei minori con speciali norme e
+                                Art. 17.                                      garantisce ad essi, a parità di lavoro, il diritto alla parità di retribuzione.»
+                                                                                       «Art. 76. — L’esercizio della funzione legislativa non può essere
+                          Entrata in vigore                                   delegato al Governo se non con determinazione di principi e criteri di-
+                                                                              rettivi e soltanto per tempo limitato e per oggetti definiti.»
+   1. Il presente decreto legislativo entra in vigore a de-                         L’art. 87, quinto comma, della Costituzione conferisce al Presiden-
+correre dal 7 giugno 2026.                                                    te della Repubblica il potere di promulga le leggi ed emanare i decreti
+   Il presente decreto, munito del sigillo dello Stato, sarà                  aventi valore di legge e i regolamenti.
+inserito nella Raccolta ufficiale degli atti normativi della                        — Si riporta l’articolo 14 della legge 23 agosto 1988, n. 400, recan-
+                                                                              te «Disciplina dell’attività di Governo e ordinamento della Presidenza
+Repubblica italiana. È fatto obbligo a chiunque spetti di                     del Consiglio dei Ministri», pubblicata nella Gazz. Uff. 12 settembre
+osservarlo e di farlo osservare.                                              1988, n. 214, S.O.:
+      Dato a Roma, addì 7 maggio 2026                                                  «Art. 14 (Decreti legislativi). — 1. I decreti legislativi adottati
+                                                                              dal Governo ai sensi dell’articolo 76 della Costituzione sono emanati
+                                                                              dal Presidente della Repubblica con la denominazione di “decreto legi-
+                                                                              slativo” e con l’indicazione, nel preambolo, della legge di delegazione,
+                          MATTARELLA                                          della deliberazione del Consiglio dei ministri e degli altri adempimenti
+                                                                              del procedimento prescritti dalla legge di delegazione.
+                                     MELONI, Presidente del Con-                       2. L’emanazione del decreto legislativo deve avvenire entro il
+                                       siglio dei ministri                    termine fissato dalla legge di delegazione; il testo del decreto legislativo
+                                                                              adottato dal Governo è trasmesso al Presidente della Repubblica, per la
+                                     FOTI, Ministro per gli affari            emanazione, almeno venti giorni prima della scadenza.
+                                       europei, il PNRR e le po-                       3. Se la delega legislativa si riferisce ad una pluralità di ogget-
+                                       litiche di coesione                    ti distinti suscettibili di separata disciplina, il Governo può esercitarla
+                                                                              mediante più atti successivi per uno o più degli oggetti predetti. In rela-
+                                     CALDERONE, Ministro del la-              zione al termine finale stabilito dalla legge di delegazione, il Governo
+                                       voro e delle politiche so-             informa periodicamente le Camere sui criteri che segue nell’organizza-
+                                       ciali                                  zione dell’esercizio della delega.
+                                                                                       4. In ogni caso, qualora il termine previsto per l’esercizio della
+                                     ROCCELLA, Ministro per la                delega ecceda i due anni, il Governo è tenuto a richiedere il parere del-
+                                       famiglia, la natalità e le             le Camere sugli schemi dei decreti delegati. Il parere è espresso dalle
+                                       pari opportunità                       Commissioni permanenti delle due Camere competenti per materia en-
+                                                                              tro sessanta giorni, indicando specificamente le eventuali disposizioni
+                                     TAJANI, Ministro degli affari            non ritenute corrispondenti alle direttive della legge di delegazione. Il
+                                       esteri e della cooperazio-             Governo, nei trenta giorni successivi, esaminato il parere, ritrasmette,
+                                       ne internazionale                      con le sue osservazioni e con eventuali modificazioni, i testi alle Com-
+                                                                              missioni per il parere definitivo che deve essere espresso entro trenta
+                                     GIORGETTI, Ministro dell’eco-            giorni.»
+                                       nomia e delle finanze                        — Si riportano gli articoli 31 e 32 della legge 24 dicembre 2012,
+                                     NORDIO, Ministro della giu-              n. 234, recante «Norme generali sulla partecipazione dell’Italia alla for-
+                                                                              mazione e all’attuazione della normativa e delle politiche dell’Unione
+                                       stizia                                 europea», pubblicata nella Gazz. Uff. 4 gennaio 2013, n. 3:
+                                     ZANGRILLO, Ministro per la                        «Art. 31 (Procedure per l’esercizio delle deleghe legislative
+                                       pubblica amministrazio-                conferite al Governo con la legge di delegazione europea). — 1. In re-
+                                                                              lazione alle deleghe legislative conferite con la legge di delegazione
+                                       ne                                     europea per il recepimento delle direttive, il Governo adotta i decreti
+Visto, il Guardasigilli: NORDIO                                               legislativi entro il termine di quattro mesi antecedenti a quello di recepi-
+                                                                              mento indicato in ciascuna delle direttive; per le direttive il cui termine
+                                                                              così determinato sia già scaduto alla data di entrata in vigore della legge
+                                                                              di delegazione europea, ovvero scada nei tre mesi successivi, il Governo
+                                                                              adotta i decreti legislativi di recepimento entro tre mesi dalla data di
+                                                                              entrata in vigore della medesima legge; per le direttive che non pre-
+                                NOTE                                          vedono un termine di recepimento, il Governo adotta i relativi decreti
+                                                                              legislativi entro dodici mesi dalla data di entrata in vigore della legge di
+AVVERTENZA:                                                                   delegazione europea.
+     Il testo delle note qui pubblicato è stato redatto dall’amministrazio-            2. I decreti legislativi sono adottati, nel rispetto dell’articolo 14
+ne competente per materia, ai sensi dell’art.10, comma 3, del testo unico     della legge 23 agosto 1988, n. 400, su proposta del Presidente del Con-
+delle disposizioni sulla promulgazione delle leggi, sull’emanazione dei       siglio dei Ministri o del Ministro per gli affari europei e del Ministro
+decreti del Presidente della Repubblica e sulle pubblicazioni ufficia-        con competenza prevalente nella materia, di concerto con i Ministri de-
+li della Repubblica italiana, approvato con D.P.R. 28 dicembre 1985,          gli affari esteri, della giustizia, dell’economia e delle finanze e con gli
+
+                                                                       — 7 —
+1-6-2026                                           GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                                        Serie generale - n. 125
+
+
+altri Ministri interessati in relazione all’oggetto della direttiva. I decreti     verso il riassetto e la semplificazione normativi con l’indicazione espli-
+legislativi sono accompagnati da una tabella di concordanza tra le di-             cita delle norme abrogate, fatti salvi i procedimenti oggetto di sempli-
+sposizioni in essi previste e quelle della direttiva da recepire, predispo-        ficazione amministrativa ovvero le materie oggetto di delegificazione;
+sta dall’amministrazione con competenza istituzionale prevalente nella                          c) gli atti di recepimento di direttive dell’Unione europea non
+materia.                                                                           possono prevedere l’introduzione o il mantenimento di livelli di rego-
+         3. La legge di delegazione europea indica le direttive in relazio-        lazione superiori a quelli minimi richiesti dalle direttive stesse, ai sensi
+ne alle quali sugli schemi dei decreti legislativi di recepimento è acqui-         dell’articolo 14, commi 24-bis, 24-ter e 24-quater, della legge 28 no-
+sito il parere delle competenti Commissioni parlamentari della Camera              vembre 2005, n. 246;
+dei deputati e del Senato della Repubblica. In tal caso gli schemi dei                          d) al di fuori dei casi previsti dalle norme penali vigenti, ove
+decreti legislativi sono trasmessi, dopo l’acquisizione degli altri pareri         necessario per assicurare l’osservanza delle disposizioni contenute nei
+previsti dalla legge, alla Camera dei deputati e al Senato della Repub-            decreti legislativi, sono previste sanzioni amministrative e penali per le
+blica affinché su di essi sia espresso il parere delle competenti Commis-          infrazioni alle disposizioni dei decreti stessi. Le sanzioni penali, nei limiti,
+sioni parlamentari. Decorsi quaranta giorni dalla data di trasmissione, i          rispettivamente, dell’ammenda fino a 150.000 euro e dell’arresto fino a tre
+decreti sono emanati anche in mancanza del parere. Qualora il termine              anni, sono previste, in via alternativa o congiunta, solo nei casi in cui le
+per l’espressione del parere parlamentare di cui al presente comma ov-             infrazioni ledano o espongano a pericolo interessi costituzionalmente pro-
+vero i diversi termini previsti dai commi 4 e 9 scadano nei trenta giorni          tetti. In tali casi sono previste: la pena dell’ammenda alternativa all’arresto
+che precedono la scadenza dei termini di delega previsti ai commi 1 o 5            per le infrazioni che espongano a pericolo o danneggino l’interesse protet-
+o successivamente, questi ultimi sono prorogati di tre mesi.                       to; la pena dell’arresto congiunta a quella dell’ammenda per le infrazioni
+         4. Gli schemi dei decreti legislativi recanti recepimento delle di-       che rechino un danno di particolare gravità. Nelle predette ipotesi, in luogo
+rettive che comportino conseguenze finanziarie sono corredati della re-            dell’arresto e dell’ammenda, possono essere previste anche le sanzioni al-
+lazione tecnica di cui all’articolo 17, comma 3, della legge 31 dicembre           ternative di cui agli articoli 53 e seguenti del decreto legislativo 28 agosto
+2009, n. 196. Su di essi è richiesto anche il parere delle Commissioni             2000, n. 274, e la relativa competenza del giudice di pace. La sanzione am-
+parlamentari competenti per i profili finanziari. Il Governo, ove non in-          ministrativa del pagamento di una somma non inferiore a 150 euro e non
+tenda conformarsi alle condizioni formulate con riferimento all’esigenza           superiore a 150.000 euro è prevista per le infrazioni che ledono o espon-
+di garantire il rispetto dell’articolo 81, quarto comma, della Costituzione,       gono a pericolo interessi diversi da quelli indicati dalla presente lettera.
+ritrasmette alle Camere i testi, corredati dei necessari elementi integrati-                 Nell’ambito dei limiti minimi e massimi previsti, le sanzioni
+vi d’informazione, per i pareri definitivi delle Commissioni parlamentari          indicate dalla presente lettera sono determinate nella loro entità, te-
+competenti per i profili finanziari, che devono essere espressi entro venti        nendo conto della diversa potenzialità lesiva dell’interesse protetto che
+giorni.                                                                            ciascuna infrazione presenta in astratto, di specifiche qualità persona-
+         5. Entro ventiquattro mesi dalla data di entrata in vigore di cia-        li del colpevole, comprese quelle che impongono particolari doveri di
+scuno dei decreti legislativi di cui al comma 1, nel rispetto dei principi         prevenzione, controllo o vigilanza, nonché del vantaggio patrimoniale
+e criteri direttivi fissati dalla legge di delegazione europea, il Governo         che l’infrazione può recare al colpevole ovvero alla persona o all’ente
+può adottare, con la procedura indicata nei commi 2, 3 e 4, disposizioni           nel cui interesse egli agisce. Ove necessario per assicurare l’osservanza
+integrative e correttive dei decreti legislativi emanati ai sensi del citato       delle disposizioni contenute nei decreti legislativi, sono previste inoltre
+comma 1, fatto salvo il diverso termine previsto dal comma 6.                      le sanzioni amministrative accessorie della sospensione fino a sei mesi e,
+         6. Con la procedura di cui ai commi 2, 3 e 4 il Governo può adot-         nei casi più gravi, della privazione definitiva di facoltà e diritti derivanti
+tare disposizioni integrative e correttive di decreti legislativi emanati ai       da provvedimenti dell’amministrazione, nonché sanzioni penali accesso-
+sensi del comma 1, al fine di recepire atti delegati dell’Unione europea           rie nei limiti stabiliti dal codice penale. Al medesimo fine è prevista la
+di cui all’articolo 290 del Trattato sul funzionamento dell’Unione euro-           confisca obbligatoria delle cose che servirono o furono destinate a com-
+pea, che modificano o integrano direttive recepite con tali decreti legi-          mettere l’illecito amministrativo o il reato previsti dai medesimi decreti
+slativi. Le disposizioni integrative e correttive di cui al primo periodo          legislativi, nel rispetto dei limiti stabiliti dall’articolo 240, terzo e quarto
+sono adottate nel termine di cui al comma 5 o nel diverso termine fis-             comma, del codice penale e dall’articolo 20 della legge 24 novembre
+sato dalla legge di delegazione europea. Resta ferma la disciplina di cui          1981, n. 689, e successive modificazioni. Entro i limiti di pena indicati
+all’articolo 36 per il recepimento degli atti delegati dell’Unione europea         nella presente lettera sono previste sanzioni anche accessorie identiche
+che recano meri adeguamenti tecnici.                                               a quelle eventualmente già comminate dalle leggi vigenti per violazioni
+                                                                                   omogenee e di pari offensività rispetto alle infrazioni alle disposizioni
+         7. I decreti legislativi di recepimento delle direttive previste dal-     dei decreti legislativi. Nelle materie di cui all’articolo 117, quarto com-
+la legge di delegazione europea, adottati, ai sensi dell’articolo 117, quin-       ma, della Costituzione, le sanzioni amministrative sono determinate dal-
+to comma, della Costituzione, nelle materie di competenza legislativa              le regioni;
+delle regioni e delle province autonome, si applicano alle condizioni e                         e) al recepimento di direttive o all’attuazione di altri atti
+secondo le procedure di cui all’articolo 41, comma 1.                              dell’Unione europea che modificano precedenti direttive o atti già at-
+         8. I decreti legislativi adottati ai sensi dell’articolo 33 e attinenti   tuati con legge o con decreto legislativo si procede, se la modificazione
+a materie di competenza legislativa delle regioni e delle province auto-           non comporta ampliamento della materia regolata, apportando le corri-
+nome sono emanati alle condizioni e secondo le procedure di cui all’ar-            spondenti modificazioni alla legge o al decreto legislativo di attuazione
+ticolo 41, comma 1.                                                                della direttiva o di altro atto modificato;
+         9. Il Governo, quando non intende conformarsi ai pareri par-                           f) nella redazione dei decreti legislativi di cui all’articolo 31
+lamentari di cui al comma 3, relativi a sanzioni penali contenute negli            si tiene conto delle eventuali modificazioni delle direttive dell’Unio-
+schemi di decreti legislativi recanti attuazione delle direttive, ritrasmette      ne europea comunque intervenute fino al momento dell’esercizio della
+i testi, con le sue osservazioni e con eventuali modificazioni, alla Ca-           delega;
+mera dei deputati e al Senato della Repubblica. Decorsi venti giorni                            g) quando si verifichino sovrapposizioni di competenze tra am-
+dalla data di ritrasmissione, i decreti sono emanati anche in mancanza             ministrazioni diverse o comunque siano coinvolte le competenze di più
+di nuovo parere.»                                                                  amministrazioni statali, i decreti legislativi individuano, attraverso le più
+         «Art. 32 (Principi e criteri direttivi generali di delega per l’at-       opportune forme di coordinamento, rispettando i principi di sussidiarie-
+tuazione del diritto dell’Unione europea). — 1. Salvi gli specifici prin-          tà, differenziazione, adeguatezza e leale collaborazione e le competenze
+cipi e criteri direttivi stabiliti dalla legge di delegazione europea e in         delle regioni e degli altri enti territoriali, le procedure per salvaguardare
+aggiunta a quelli contenuti nelle direttive da attuare, i decreti legislativi      l’unitarietà dei processi decisionali, la trasparenza, la celerità, l’efficacia
+di cui all’articolo 31 sono informati ai seguenti principi e criteri direttivi     e l’economicità nell’azione amministrativa e la chiara individuazione dei
+generali:                                                                          soggetti responsabili;
+            a) le amministrazioni direttamente interessate provvedono                           h) qualora non siano di ostacolo i diversi termini di recepi-
+all’attuazione dei decreti legislativi con le ordinarie strutture ammini-          mento, vengono attuate con un unico decreto legislativo le direttive che
+strative, secondo il principio della massima semplificazione dei proce-            riguardano le stesse materie o che comunque comportano modifiche de-
+dimenti e delle modalità di organizzazione e di esercizio delle funzioni           gli stessi atti normativi;
+e dei servizi;                                                                                  i) è assicurata la parità di trattamento dei cittadini italiani ri-
+            b) ai fini di un migliore coordinamento con le discipline vi-          spetto ai cittadini degli altri Stati membri dell’Unione europea e non
+genti per i singoli settori interessati dalla normativa da attuare, sono           può essere previsto in ogni caso un trattamento sfavorevole dei cittadini
+introdotte le occorrenti modificazioni alle discipline stesse, anche attra-        italiani.»
+
+                                                                            — 8 —
+1-6-2026                                          GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                                      Serie generale - n. 125
+
+
+      — Si riporta l’articolo 9 della legge 21 febbraio 2024, n. 15, re-                — Il decreto legislativo 9 luglio 2003, n. 215, recante «Attuazione
+cante «Delega al Governo per il recepimento delle direttive europee e             della direttiva 2000/43/CE per la parità di trattamento tra le persone
+l’attuazione di altri atti dell’Unione europea - Legge di delegazione eu-         indipendentemente dalla razza e dall’origine etnica», è pubblicato nella
+ropea 2022-2023», pubblicata nella Gazz. Uff. 24 febbraio 2024, n. 46:            Gazz. Uff. 12 agosto 2003, n. 186.
+         «Art. 9 (Principi e criteri direttivi per l’esercizio della delega             — Il decreto legislativo 9 luglio 2003, n. 216, recante «Attuazio-
+per il recepimento della direttiva (UE) 2023/970 del Parlamento euro-             ne della direttiva 2000/78/CE per la parità di trattamento in materia di
+peo e del Consiglio, del 10 maggio 2023, volta a rafforzare l’applicazio-         occupazione e di condizioni di lavoro e della direttiva n. 2014/54/UE
+ne del principio della parità di retribuzione tra uomini e donne per uno          relativa alle misure intese ad agevolare l’esercizio dei diritti conferiti ai
+stesso lavoro o per un lavoro di pari valore attraverso la trasparenza            lavoratori nel quadro della libera circolazione dei lavoratori», è pubbli-
+retributiva e i relativi meccanismi di applicazione). — 1. Nell’esercizio         cato nella Gazz. Uff. 13 agosto 2003, n. 187.
+della delega per il recepimento della direttiva (UE) 2023/970 del Parla-                — Il decreto legislativo 11 aprile 2006, n. 198, recante «Codice
+mento europeo del Consiglio, del 10 maggio 2023, il Governo osserva,              delle pari opportunità tra uomo e donna, a norma dell’articolo 6 della
+oltre ai principi e criteri direttivi generali di cui all’articolo 32 della       legge 28 novembre 2005, n. 246», è pubblicato nella Gazz. Uff. 31 mag-
+legge 24 dicembre 2012, n. 234, anche i seguenti principi e criteri di-           gio 2006, n. 125, S.O. n. 133.
+rettivi specifici:
+                                                                                        — Il decreto legislativo 15 gennaio 2016, n. 8, recante «Disposi-
+           a) apportare alla normativa vigente le modificazioni necessa-          zioni in materia di depenalizzazione, a norma dell’articolo 2, comma 2,
+rie ad assicurare la corretta e integrale applicazione della direttiva (UE)       della legge 28 aprile 2014, n. 67», è pubblicato nella Gazz. Uff. 22 gen-
+2023/970, tenendo conto anche di quanto riportato nei considerando                naio 2016, n. 17.
+della direttiva medesima, in coerenza con la strategia per la parità di ge-             — Il decreto legislativo 10 agosto 2018, n. 101, recante «Disposi-
+nere 2020-2025, di cui alla comunicazione della Commissione europea               zioni per l’adeguamento della normativa nazionale alle disposizioni del
+COM(2020) 152 definitivo, del 5 marzo 2020, e nel rispetto dell’auto-             regolamento (UE) 2016/679 del Parlamento europeo e del Consiglio,
+nomia delle parti sociali nazionali;                                              del 27 aprile 2016, relativo alla protezione delle persone fisiche con ri-
+           b) introdurre disposizioni volte a individuare gli strumenti o le      guardo al trattamento dei dati personali, nonché alla libera circolazione
+metodologie per valutare e raffrontare il valore del lavoro, prevedendo           di tali dati e che abroga la direttiva 95/46/CE (regolamento generale
+anche un coinvolgimento delle parti sociali nella definizione di tale va-         sulla protezione dei dati)», è pubblicato nella Gazz. Uff. 4 settembre
+lore ed evitando incertezze interpretative e applicative;                         2018, n. 205.
+           c) ai fini del rafforzamento dei meccanismi di trasparenza                   — Il decreto legislativo 27 giugno 2022, n. 104, recante «Attua-
+retributiva, estendere a una più ampia platea di destinatari gli obbli-           zione della direttiva (UE) 2019/1152 del Parlamento europeo e del Con-
+ghi concernenti l’accessibilità e le comunicazioni di informazioni sul            siglio del 20 giugno 2019, relativa a condizioni di lavoro trasparenti e
+divario retributivo, tenuto conto della rilevanza delle informazioni sul          prevedibili nell’Unione europea», è pubblicato nella Gazz. Uff. 29 lu-
+divario retributivo di genere, verificando altresì la possibilità di ricavare     glio 2022, n. 176.
+in modo automatico le informazioni richieste da dati amministrativi già
+esistenti, quali i flussi informativi trasmessi mensilmente dai datori di         Note all’art. 1:
+lavoro agli enti previdenziali, al fine di ridurre gli oneri amministrativi
+per le imprese.»                                                                      — Per i riferimenti della direttiva (UE) 2023/970 del Parlamento
+                                                                                  Europeo e del Consiglio del 10 maggio 2023 si veda nelle note alle
+      — La direttiva (UE) 2023/970 del Parlamento europeo e del Consi-            premesse.
+glio, del 10 maggio 2023, volta a rafforzare l’applicazione del principio
+della parità di retribuzione tra uomini e donne per uno stesso lavoro o           Note all’art. 3:
+per un lavoro di pari valore attraverso la trasparenza retributiva e i re-
+lativi meccanismi di applicazione, è pubblicata nella GUUE 17 maggio                    — Si riportano gli articoli 25 e 26 del citato decreto legislativo
+2023, n. L 132.                                                                   11 aprile 2006, n. 198:
+      — La direttiva 2006/54/CE del Parlamento europeo e del Consi-                        «Art. 25 (Discriminazione diretta e indiretta). — 1. Costituisce
+glio, del 5 luglio 2006, riguardante l’attuazione del principio delle pari        discriminazione diretta, ai sensi del presente titolo, qualsiasi disposi-
+opportunità e della parità di trattamento fra uomini e donne in materia di        zione, criterio, prassi, atto, patto o comportamento, nonché l’ordine
+occupazione e impiego, è pubblicata nella GUUE 26 luglio 2006, L 204.             di porre in essere un atto o un comportamento, che produca un effetto
+                                                                                  pregiudizievole discriminando le candidate e i candidati, in fase di
+      — Il regolamento (UE) 2016/679 del Parlamento europeo e del                 selezione del personale, le lavoratrici o i lavoratori in ragione del loro
+Consiglio, del 27 aprile 2016, relativo alla protezione delle persone fi-         sesso e, comunque, il trattamento meno favorevole rispetto a quello
+siche con riguardo al trattamento dei dati personali, nonché alla libera          di un’altra lavoratrice o di un altro lavoratore in situazione analoga.
+circolazione di tali dati e che abroga la direttiva 95/46/CE (regolamento
+generale sulla protezione dei dati), è pubblicato nella GUUE 4 maggio                      2. Si ha discriminazione indiretta, ai sensi del presente titolo,
+2016, L 119.                                                                      quando una disposizione, un criterio, una prassi, un atto, un patto o un
+                                                                                  comportamento, compresi quelli di natura organizzativa o incidenti
+      — La raccomandazione 2003/361/CE, adottata dalla Commissione                sull’orario di lavoro, apparentemente neutri mettono o possono mettere
+europea il 6 maggio 2003 e relativa alla definizione delle micro, piccole         i candidati in fase di selezione e i lavoratori di un determinato sesso in
+e medie imprese, è pubblicata nella GUUE 20 maggio 2003, L 124.                   una posizione di particolare svantaggio rispetto a lavoratori dell’altro
+      — La legge 20 maggio 1970, n. 300, recante «Norme sulla tutela              sesso, salvo che riguardino requisiti essenziali allo svolgimento dell’at-
+della libertà e dignità dei lavoratori, della libertà sindacale e dell’attività   tività lavorativa, purché l’obiettivo sia legittimo e i mezzi impiegati per
+sindacale, nei luoghi di lavoro e norme sul collocamento», è pubblicata           il suo conseguimento siano appropriati e necessari.
+nella Gazz. Uff. 27 maggio 1970, n. 131.                                                   2-bis. Costituisce discriminazione, ai sensi del presente titolo,
+      — Il decreto legislativo 25 luglio 1998, n. 286, recante «Testo             ogni trattamento o modifica dell’organizzazione delle condizioni e dei
+unico delle disposizioni concernenti la disciplina dell’immigrazione e            tempi di lavoro che, in ragione del sesso, dell’età anagrafica, delle esi-
+norme sulla condizione dello straniero», è pubblicato nella Gazz. Uff             genze di cura personale o familiare, dello stato di gravidanza nonché di
+18 agosto 1998, n. 191, S.O.                                                      maternità o paternità, anche adottive, ovvero in ragione della titolarità e
+                                                                                  dell’esercizio dei relativi diritti, pone o può porre il lavoratore in almeno
+      — Il decreto legislativo 30 marzo 2001, n. 165, recante «Norme              una delle seguenti condizioni:
+generali sull’ordinamento del lavoro alle dipendenze delle amministra-                        a) posizione di svantaggio rispetto alla generalità degli altri
+zioni pubbliche», è pubblicato nella Gazz. Uff 9 maggio 2001, n. 106,             lavoratori;
+S.O.
+                                                                                              b) limitazione delle opportunità di partecipazione alla vita o
+      — Il decreto legislativo 30 giugno 2003, n. 196, recante «Codice in         alle scelte aziendali;
+materia di protezione dei dati personali, recante disposizioni per l’ade-
+guamento dell’ordinamento nazionale al regolamento (UE) n. 2016/679                           c) limitazione dell’accesso ai meccanismi di avanzamento e di
+del Parlamento europeo e del Consiglio, del 27 aprile 2016, relativo alla         progressione nella carriera.»
+protezione delle persone fisiche con riguardo al trattamento dei dati per-                 «Art. 26 (Molestie e molestie sessuali). — 1. Sono considerate
+sonali, nonché alla libera circolazione di tali dati e che abroga la diretti-     come discriminazioni anche le molestie, ovvero quei comportamenti
+va 95/46/CE», è pubblicato nella Gazz. Uff. 29 luglio 2003, n. 174, S.O.          indesiderati, posti in essere per ragioni connesse al sesso, aventi lo
+
+                                                                           — 9 —
+1-6-2026                                        GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                                        Serie generale - n. 125
+
+
+scopo o l’effetto di violare la dignità di una lavoratrice o di un lavora-              2. In ogni caso compie un atto di discriminazione:
+tore e di creare un clima intimidatorio, ostile, degradante, umiliante o                   a) il pubblico ufficiale o la persona incaricata di pubblico
+offensivo.                                                                     servizio o la persona esercente un servizio di pubblica necessità che
+         2. Sono, altresì, considerate come discriminazioni le molestie        nell’esercizio delle sue funzioni compia od ometta atti nei riguardi di un
+sessuali, ovvero quei comportamenti indesiderati a connotazione ses-           cittadino straniero che, soltanto a causa della sua condizione di straniero
+suale, espressi in forma fisica, verbale o non verbale, aventi lo scopo o      o di appartenente ad una determinata razza, religione, etnia o nazionali-
+l’effetto di violare la dignità di una lavoratrice o di un lavoratore e di     tà, lo discriminino ingiustamente;
+creare un clima intimidatorio, ostile, degradante, umiliante o offensivo.                  b) chiunque imponga condizioni più svantaggiose o si rifiuti
+         2-bis. Sono, altresì, considerati come discriminazione i tratta-      di fornire beni o servizi offerti al pubblico ad uno straniero soltanto a
+menti meno favorevoli subiti da una lavoratrice o da un lavoratore per il      causa della sua condizione di straniero o di appartenente ad una deter-
+fatto di aver rifiutato i comportamenti di cui ai commi 1 e 2 o di esservisi   minata razza, religione, etnia o nazionalità;
+sottomessi.                                                                                c) chiunque illegittimamente imponga condizioni più svan-
+         3. Gli atti, i patti o i provvedimenti concernenti il rapporto di     taggiose o si rifiuti di fornire l’accesso all’occupazione, all’alloggio,
+lavoro dei lavoratori o delle lavoratrici vittime dei comportamenti di         all’istruzione, alla formazione e ai servizi sociali e socio- assistenzia-
+cui ai commi 1, 2 e 2-bis sono nulli se adottati in conseguenza del rifiu-     li allo straniero regolarmente soggiornante in Italia soltanto in ragione
+to o della sottomissione ai comportamenti medesimi. Sono considerati,          della sua condizione di straniero o di appartenente ad una determinata
+altresì, discriminazioni quei trattamenti sfavorevoli da parte del datore      razza, religione, etnia o nazionalità;
+di lavoro che costituiscono una reazione ad un reclamo o ad una azio-
+ne volta ad ottenere il rispetto del principio di parità di trattamento tra                d) chiunque impedisca, mediante azioni od omissioni, l’eser-
+uomini e donne.                                                                cizio di un’attività economica legittimamente intrapresa da uno stra-
+                                                                               niero regolarmente soggiornante in Italia, soltanto in ragione della sua
+         3-bis. La lavoratrice o il lavoratore che agisce in giudizio per      condizione di straniero o di appartenente ad una determinata razza, con-
+la dichiarazione delle discriminazioni per molestia o molestia ses-            fessione religiosa, etnia o nazionalità;
+suale poste in essere in violazione dei divieti di cui al presente capo
+non può essere sanzionato, demansionato, licenziato, trasferito o sot-                     e) il datore di lavoro o i suoi preposti i quali, ai sensi dell’arti-
+toposto ad altra misura organizzativa avente effetti negativi, diretti o       colo 15 della legge 20 maggio 1970, n. 300, come modificata e integrata
+indiretti, sulle condizioni di lavoro, determinati dalla denuncia stessa.      dalla legge 9 dicembre l977, n. 903, e dalla legge 11 maggio 1990, n. 108,
+Il licenziamento ritorsivo o discriminatorio del soggetto denunciante          compiano qualsiasi atto o comportamento che produca un effetto pregiu-
+è nullo. Sono altresì nulli il mutamento di mansioni ai sensi dell’ar-         dizievole discriminando, anche indirettamente, i lavoratori in ragione del-
+ticolo 2103 del codice civile, nonché qualsiasi altra misura ritorsiva         la loro appartenenza ad una razza, ad un gruppo etnico o linguistico, ad
+o discriminatoria adottata nei confronti del denunciante. Le tutele di         una confessione religiosa, ad una cittadinanza. Costituisce discriminazio-
+cui al presente comma non sono garantite nei casi in cui sia accertata,        ne indiretta ogni trattamento pregiudizievole conseguente all’adozione di
+anche con sentenza di primo grado, la responsabilità penale del de-            criteri che svantaggino in modo proporzionalmente maggiore i lavoratori
+nunciante per i reati di calunnia o diffamazione ovvero l’infondatezza         appartenenti ad una determinata razza, ad un determinato gruppo etnico
+della denuncia.                                                                o linguistico, ad una determinata confessione religiosa o ad una cittadi-
+         3-ter. I datori di lavoro sono tenuti, ai sensi dell’articolo 2087    nanza e riguardino requisiti non essenziali allo svolgimento dell’attività
+del codice civile, ad assicurare condizioni di lavoro tali da garantire        lavorativa.
+l’integrità fisica e morale e la dignità dei lavoratori, anche concordan-               3. Il presente articolo e l’articolo 44 si applicano anche agli atti
+do con le organizzazioni sindacali dei lavoratori le iniziative, di natura     xenofobi, razzisti o discriminatori compiuti nei confronti dei cittadini
+informativa e formativa, più opportune al fine di prevenire il fenomeno        italiani, di apolidi e di cittadini di altri Stati membri dell’Unione euro-
+delle molestie sessuali nei luoghi di lavoro. Le imprese, i sindacati, i       pea presenti in Italia.»
+datori di lavoro e i lavoratori e le lavoratrici si impegnano ad assicurare             «Art. 44 (Azione civile contro la discriminazione). — 1. Quando
+il mantenimento nei luoghi di lavoro di un ambiente di lavoro in cui sia       il comportamento di un privato o della pubblica amministrazione produ-
+rispettata la dignità di ognuno e siano favorite le relazioni interpersona-    ce una discriminazione per motivi razziali, etnici, linguistici, nazionali,
+li, basate su principi di eguaglianza e di reciproca correttezza.»             di provenienza geografica o religiosi, è possibile ricorrere all’autorità
+      — Per i riferimenti del decreto legislativo 9 luglio 2003, n. 215, si    giudiziaria ordinaria per domandare la cessazione del comportamento
+veda nelle note alle premesse.                                                 pregiudizievole e la rimozione degli effetti della discriminazione.
+      — Per i riferimenti del decreto legislativo 9 luglio 2003, n. 216, si             2. Alle controversie previste dal presente articolo si applica l’ar-
+veda nelle note alle premesse.                                                 ticolo 28 del decreto legislativo 1° settembre 2011, n. 150.
+      — Si riporta l’articolo 15 della citata legge n. 300 del 1970:                    3.- 7.
+         «Art. 15 (Atti discriminatori). — È nullo qualsiasi patto od atto              8. Chiunque elude l’esecuzione di provvedimenti, diversi dalla
+diretto a:                                                                     condanna al risarcimento del danno, resi dal giudice nelle controversie
+            a) subordinare l’occupazione di un lavoratore alla condizione      previste dal presente articolo è punito ai sensi dell’articolo 388, primo
+che aderisca o non aderisca ad una associazione sindacale ovvero cessi         comma, del codice penale.
+di farne parte;                                                                         9.
+            b) licenziare un lavoratore, discriminarlo nella assegnazione               10. Qualora il datore di lavoro ponga in essere un atto o un compor-
+di qualifiche o mansioni, nei trasferimenti, nei provvedimenti discipli-       tamento discriminatorio di carattere collettivo, anche in casi in cui non sia-
+nari, o recargli altrimenti pregiudizio a causa della sua affiliazione o       no individuabili in modo immediato e diretto i lavoratori lesi dalle discri-
+attività sindacale ovvero della sua partecipazione ad uno sciopero.            minazioni, il ricorso può essere presentato dalle rappresentanze locali delle
+         Le disposizioni di cui al comma precedente si applicano altresì       organizzazioni sindacali maggiormente rappresentativi a livello nazionale.
+ai patti o atti diretti a fini di discriminazione politica, religiosa, raz-             11. Ogni accertamento di atti o comportamenti discriminatori ai
+ziale, di lingua o di sesso, di handicap, di età, di nazionalità o basata      sensi dell’articolo 43 posti in essere da imprese alle quali siano stati accor-
+sull’orientamento sessuale o sulle convinzioni personali.»                     dati benefici ai sensi delle leggi vigenti dello Stato o delle regioni, ovvero
+      — Si riportano gli articoli 43 e 44 del citato decreto legislativo       che abbiano stipulato contratti di appalto attinenti all’esecuzione di opere
+n. 286 del 1998:                                                               pubbliche, di servizi o di forniture, è immediatamente comunicato dal pre-
+                                                                               tore, secondo le modalità previste dal regolamento di attuazione, alle am-
+         «Art. 43 (Discriminazione per motivi razziali, etnici, nazionali
+o religiosi). — 1. Ai fini del presente capo, costituisce discriminazione      ministrazioni pubbliche o enti pubblici che abbiano disposto la concessione
+ogni comportamento che, direttamente o indirettamente, comporti una            del beneficio, incluse le agevolazioni finanziarie o creditizie, o dell’appalto.
+distinzione, esclusione, restrizione o preferenza basata sulla razza, il co-   Tali amministrazioni o enti revocano il beneficio e, nei casi più gravi, di-
+lore, l’ascendenza o l’origine nazionale o etnica, le convinzioni e le pra-    spongono l’esclusione del responsabile per due anni da qualsiasi ulteriore
+tiche religiose, e che abbia lo scopo o l’effetto di distruggere o di com-     concessione di agevolazioni finanziarie o creditizie, ovvero da qualsiasi
+promettere il riconoscimento, il godimento o l’esercizio, in condizioni        appalto.
+di parità, dei diritti umani e delle libertà fondamentali in campo politico             12. Le regioni, in collaborazione con le province e con i comu-
+economico, sociale e culturale e in ogni altro settore della vita pubblica.    ni, con le associazioni di immigrati e del volontariato sociale, ai fini
+
+                                                                       — 10 —
+1-6-2026                                            GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                                        Serie generale - n. 125
+
+
+dell’applicazione delle norme del presente articolo e dello studio del                          q) il contratto collettivo, anche aziendale, applicato al rappor-
+fenomeno, predispongono centri di osservazione, di informazione e di                to di lavoro, con l’indicazione delle parti che lo hanno sottoscritto;
+assistenza legale per gli stranieri, vittime delle discriminazioni per mo-                      r) gli enti e gli istituti che ricevono i contributi previdenziali e
+tivi razziali, etnici, nazionali o religiosi.»                                      assicurativi dovuti dal datore di lavoro e qualunque forma di protezione
+      — Per i riferimenti del decreto legislativo 11 aprile 2006, n. 198, si        in materia di sicurezza sociale fornita dal datore di lavoro stesso;
+veda nelle note alle premesse.                                                                  s) gli elementi previsti dall’articolo 1-bis qualora le modalità
+                                                                                    di esecuzione della prestazione siano organizzate mediante l’utilizzo di
+Note all’art. 4:                                                                    sistemi decisionali o di monitoraggio automatizzati.
+     — Si riporta l’articolo 28 del citato decreto legislativo n. 198 del                    2. L’obbligo di informazione di cui al comma 1 è assolto me-
+2006:                                                                               diante la consegna al lavoratore, all’atto dell’instaurazione del rapporto
+        «Art. 28 (Divieto di discriminazione retributiva). — 1. È vietata           di lavoro e prima dell’inizio dell’attività lavorativa, alternativamente:
+qualsiasi discriminazione, diretta e indiretta, concernente un qualunque                        a) del contratto individuale di lavoro redatto per iscritto;
+aspetto o condizione delle retribuzioni, per quanto riguarda uno stesso                         b) della copia della comunicazione di instaurazione del rapporto
+lavoro o un lavoro al quale è attribuito un valore uguale.                          di lavoro di cui all’articolo 9-bis del decreto-legge 1° ottobre 1996, n. 510,
+        2. I sistemi di classificazione professionale ai fini della determi-        convertito, con modificazioni, dalla legge 28 novembre 1996, n. 608.
+nazione delle retribuzioni debbono adottare criteri comuni per uomini                        3. Le informazioni di cui al comma 1 eventualmente non conte-
+e donne ed essere elaborati in modo da eliminare le discriminazioni.»               nute nei documenti di cui al comma 2, lettere a) e b), sono in ogni caso
+                                                                                    fornite per iscritto al lavoratore entro i sette giorni successivi all’inizio
+Note all’art. 6:                                                                    della prestazione lavorativa. Le informazioni di cui alle lettere g), i), l),
+      — Si riporta l’articolo 1 del decreto legislativo 26 maggio 1997,             m), q) e r) possono essere fornite al lavoratore entro un mese dall’inizio
+n. 152, recante «Attuazione della direttiva 91/533/CEE concernente                  della prestazione lavorativa.
+l’obbligo del datore di lavoro di informare il lavoratore delle condizioni                   4. In caso di estinzione del rapporto di lavoro prima della sca-
+applicabili al contratto o al rapporto di lavoro», pubblicato nella Gazz.           denza del termine di un mese dalla data dell’instaurazione, al lavoratore
+Uff. 12 giugno 1997, n. 135:                                                        deve essere consegnata, al momento della cessazione del rapporto stes-
+         «Art. 1 (Informazioni sul rapporto di lavoro). — 1. Il datore di           so, una dichiarazione scritta contenente le informazioni di cui al com-
+lavoro pubblico e privato è tenuto a comunicare al lavoratore, secondo              ma 1, ove tale obbligo non sia stato già adempiuto.
+le modalità di cui al comma 2, le seguenti informazioni:                                     5. Agli obblighi informativi di cui al presente articolo è tenu-
+            a) l’identità delle parti ivi compresa quella dei co-datori di          to, nei limiti della compatibilità, anche il committente nell’ambito dei
+cui all’articolo 30, comma 4-ter e 31, commi 3-bis e 3-ter, del decreto             rapporti di lavoro di cui all’articolo 409, n. 3, del codice di procedura
+legislativo 10 settembre 2003, n. 276;                                              civile, dei rapporti di cui all’articolo 2, comma 1, del decreto legislativo
+                                                                                    15 giugno 2015, n. 81, nonché dei contratti di prestazione occasionale
+            b) il luogo di lavoro. In mancanza di un luogo di lavoro fisso o        di cui all’articolo 54-bis del decreto-legge 24 aprile 2017, n. 50, conver-
+predominante, il datore di lavoro comunica che il lavoratore è occupato             tito, con modificazioni, dalla legge 21 giugno 2017, n. 96.
+in luoghi diversi, o è libero di determinare il proprio luogo di lavoro;
+                                                                                             5-bis. Le informazioni di cui al comma 1, lettere h), i), l), m), n),
+            c) la sede o il domicilio del datore di lavoro;                         o) e r), possono essere comunicate al lavoratore, e il relativo onere rite-
+            d) l’inquadramento, il livello e la qualifica attribuiti al lavo-       nersi assolto, con l’indicazione del riferimento normativo o del contratto
+ratore o, in alternativa, le caratteristiche o la descrizione sommaria del          collettivo, anche aziendale, che ne disciplina le materie.
+lavoro;
+                                                                                             6. Le disposizioni normative e dei contratti collettivi nazionali
+            e) la data di inizio del rapporto di lavoro;                            relative alle informazioni che devono essere comunicate dai datori di la-
+            f) la tipologia di rapporto di lavoro, precisando in caso di rap-       voro sono disponibili a tutti gratuitamente e in modo trasparente, chiaro,
+porti a termine la durata prevista dello stesso;                                    completo e facilmente accessibile, tramite il sito internet istituzionale
+            g) nel caso di lavoratori dipendenti da agenzia di sommini-             del Ministero del lavoro e delle politiche sociali. Per le pubbliche am-
+strazione di lavoro, l’identità delle imprese utilizzatrici, quando e non           ministrazioni tali informazioni sono rese disponibili tramite il sito del
+appena è nota;                                                                      Dipartimento della funzione pubblica.
+            h) la durata del periodo di prova, se previsto;                                  6-bis. Ai fini della semplificazione degli adempimenti di cui al
+                                                                                    comma 1 del presente articolo e della uniformità delle comunicazioni,
+            i) il diritto a ricevere la formazione erogata dal datore di la-        il datore di lavoro è tenuto a consegnare o a mettere a disposizione del
+voro, se prevista;                                                                  personale, anche mediante pubblicazione sul sito web, i contratti collet-
+            l) la durata del congedo per ferie, nonché degli altri congedi re-      tivi nazionali, territoriali e aziendali, nonché gli eventuali regolamenti
+tribuiti cui ha diritto il lavoratore o, se ciò non può essere indicato all’atto    aziendali applicabili al rapporto di lavoro.
+dell’informazione, le modalità di determinazione e di fruizione degli stessi;                7. Ai lavoratori marittimi e ai lavoratori della pesca non si appli-
+            m) la procedura, la forma e i termini del preavviso in caso di          cano le disposizioni di cui al comma 1, lettere p) e r).
+recesso del datore di lavoro o del lavoratore;                                               8. Le informazioni di cui al comma 1 sono conservate e rese
+            n) l’importo iniziale della retribuzione o comunque il com-             accessibili al lavoratore ed il datore di lavoro ne conserva la prova della
+penso e i relativi elementi costitutivi, con l’indicazione del periodo e            trasmissione o della ricezione.»
+delle modalità di pagamento;                                                              — Si riporta l’articolo 51 del decreto legislativo 15 giugno 2015,
+            o) la programmazione dell’orario normale di lavoro e le even-           n. 81, recante «Disciplina organica dei contratti di lavoro e revisione
+tuali condizioni relative al lavoro straordinario e alla sua retribuzione,          della normativa in tema di mansioni, a norma dell’articolo 1, comma 7,
+nonché le eventuali condizioni per i cambiamenti di turno, se il contratto          della legge 10 dicembre 2014, n. 183», pubblicato nella Gazz. Uff.
+di lavoro prevede un’organizzazione dell’orario di lavoro in tutto o in             24 giugno 2015, n. 144, S.O.:
+gran parte prevedibile;
+                                                                                             «Art. 51 (Norme di rinvio ai contratti collettivi). — 1. Salvo
+            p) se il rapporto di lavoro, caratterizzato da modalità organizza-      diversa previsione, ai fini del presente decreto, per contratti collettivi
+tive in gran parte o interamente imprevedibili, non prevede un orario nor-          si intendono i contratti collettivi nazionali, territoriali o aziendali sti-
+male di lavoro programmato, il datore di lavoro informa il lavoratore circa:        pulati da associazioni sindacali comparativamente più rappresentative
+                1) la variabilità della programmazione del lavoro, l’am-            sul piano nazionale e i contratti collettivi aziendali stipulati dalle loro
+montare minimo delle ore retribuite garantite e la retribuzione per il              rappresentanze sindacali aziendali ovvero dalla rappresentanza sinda-
+lavoro prestato in aggiunta alle ore garantite;                                     cale unitaria.»
+                2) le ore e i giorni di riferimento in cui il lavoratore è tenuto         — Si riporta l’articolo 18 della legge 20 maggio 1970, n. 300, re-
+a svolgere le prestazioni lavorative;                                               cante «Disciplina organica dei contratti di lavoro e revisione della nor-
+                3) il periodo minimo di preavviso a cui il lavoratore ha di-        mativa in tema di mansioni, a norma dell’articolo 1, comma 7, della
+ritto prima dell’inizio della prestazione lavorativa e, ove ciò sia consen-         legge 10 dicembre 2014, n. 183»:
+tito dalla tipologia contrattuale in uso e sia stato pattuito, il termine entro              «Art. 18 (Tutela del lavoratore in caso di licenziamento illegit-
+cui il datore di lavoro può annullare l’incarico;                                   timo). — Il giudice, con la sentenza con la quale dichiara la nullità del
+
+                                                                            — 11 —
+1-6-2026                                          GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                                      Serie generale - n. 125
+
+
+licenziamento perché discriminatorio ai sensi dell’articolo 3 della legge        globale di fatto, in relazione all’anzianità del lavoratore e tenuto conto
+11 maggio 1990, n. 108, ovvero intimato in concomitanza col matrimo-             del numero dei dipendenti occupati, delle dimensioni dell’attività eco-
+nio ai sensi dell’articolo 35 del codice delle pari opportunità tra uomo         nomica, del comportamento e delle condizioni delle parti, con onere di
+e donna, di cui al decreto legislativo 11 aprile 2006, n. 198, o in viola-       specifica motivazione a tale riguardo.
+zione dei divieti di licenziamento di cui all’articolo 54, commi 1, 6, 7                  Nell’ipotesi in cui il licenziamento sia dichiarato inefficace per
+e 9, del testo unico delle disposizioni legislative in materia di tutela e       violazione del requisito di motivazione di cui all’articolo 2, comma 2,
+sostegno della maternità e della paternità, di cui al decreto legislativo        della legge 15 luglio 1966, n. 604, e successive modificazioni, della
+26 marzo 2001, n. 151, e successive modificazioni, ovvero perché ri-             procedura di cui all’articolo 7 della presente legge, o della procedura di
+conducibile ad altri casi di nullità previsti dalla legge o determinato da       cui all’articolo 7 della legge 15 luglio 1966, n. 604, e successive modifi-
+un motivo illecito determinante ai sensi dell’articolo 1345 del codice           cazioni, si applica il regime di cui al quinto comma, ma con attribuzione
+civile, ordina al datore di lavoro, imprenditore o non imprenditore, la          al lavoratore di un’indennità risarcitoria onnicomprensiva determinata,
+reintegrazione del lavoratore nel posto di lavoro, indipendentemente dal         in relazione alla gravità della violazione formale o procedurale com-
+motivo formalmente addotto e quale che sia il numero dei dipendenti              messa dal datore di lavoro, tra un minimo di sei e un massimo di dodici
+occupati dal datore di lavoro. La presente disposizione si applica anche         mensilità dell’ultima retribuzione globale di fatto, con onere di specifica
+ai dirigenti. A seguito dell’ordine di reintegrazione, il rapporto di lavoro     motivazione a tale riguardo, a meno che il giudice, sulla base della do-
+si intende risolto quando il lavoratore non abbia ripreso servizio entro         manda del lavoratore, accerti che vi è anche un difetto di giustificazione
+trenta giorni dall’invito del datore di lavoro, salvo il caso in cui abbia ri-   del licenziamento, nel qual caso applica, in luogo di quelle previste dal
+chiesto l’indennità di cui al terzo comma del presente articolo. Il regime       presente comma, le tutele di cui ai commi quarto, quinto o settimo.
+di cui al presente articolo si applica anche al licenziamento dichiarato
+inefficace perché intimato in forma orale.                                                Il giudice applica la medesima disciplina di cui al quarto comma
+                                                                                 del presente articolo nell’ipotesi in cui accerti il difetto di giustificazio-
+         Il giudice, con la sentenza di cui al primo comma, condanna             ne del licenziamento intimato, anche ai sensi degli articoli 4, comma 4,
+altresì il datore di lavoro al risarcimento del danno subito dal lavora-         e 10, comma 3, della legge 12 marzo 1999, n. 68, per motivo oggettivo
+tore per il licenziamento di cui sia stata accertata la nullità, stabilendo      consistente nell’inidoneità fisica o psichica del lavoratore, ovvero che il
+a tal fine un’indennità commisurata all’ultima retribuzione globale di           licenziamento è stato intimato in violazione dell’articolo 2110, secondo
+fatto maturata dal giorno del licenziamento sino a quello dell’effettiva         comma, del codice civile. Può altresì applicare la predetta disciplina
+reintegrazione, dedotto quanto percepito, nel periodo di estromissione,          nell’ipotesi in cui accerti la manifesta insussistenza del fatto posto a
+per lo svolgimento di altre attività lavorative. In ogni caso la misu-           base del licenziamento per giustificato motivo oggettivo; nelle altre ipo-
+ra del risarcimento non potrà essere inferiore a cinque mensilità della          tesi in cui accerta che non ricorrono gli estremi del predetto giustificato
+retribuzione globale di fatto. Il datore di lavoro è condannato inoltre,         motivo, il giudice applica la disciplina di cui al quinto comma. In tale
+per il medesimo periodo, al versamento dei contributi previdenziali e            ultimo caso il giudice, ai fini della determinazione dell’indennità tra il
+assistenziali.                                                                   minimo e il massimo previsti, tiene conto, oltre ai criteri di cui al quin-
+         Fermo restando il diritto al risarcimento del danno come pre-           to comma, delle iniziative assunte dal lavoratore per la ricerca di una
+visto al secondo comma, al lavoratore è data la facoltà di chiedere al           nuova occupazione e del comportamento delle parti nell’ambito della
+datore di lavoro, in sostituzione della reintegrazione nel posto di lavoro,      procedura di cui all’articolo 7 della legge 15 luglio 1966, n. 604, e suc-
+un’indennità pari a quindici mensilità dell’ultima retribuzione globale          cessive modificazioni. Qualora, nel corso del giudizio, sulla base della
+di fatto, la cui richiesta determina la risoluzione del rapporto di lavo-        domanda formulata dal lavoratore, il licenziamento risulti determinato
+ro, e che non è assoggettata a contribuzione previdenziale. La richiesta         da ragioni discriminatorie o disciplinari, trovano applicazione le relative
+dell’indennità deve essere effettuata entro trenta giorni dalla comuni-          tutele previste dal presente articolo.
+cazione del deposito della sentenza, o dall’invito del datore di lavoro a                 Le disposizioni dei commi dal quarto al settimo si applicano al
+riprendere servizio, se anteriore alla predetta comunicazione.                   datore di lavoro, imprenditore o non imprenditore, che in ciascuna sede,
+         Il giudice, nelle ipotesi in cui accerta che non ricorrono gli          stabilimento, filiale, ufficio o reparto autonomo nel quale ha avuto luo-
+estremi del giustificato motivo soggettivo o della giusta causa addotti          go il licenziamento occupa alle sue dipendenze più di quindici lavoratori
+dal datore di lavoro, per insussistenza del fatto contestato ovvero per-         o più di cinque se si tratta di imprenditore agricolo, nonché al datore di
+ché il fatto rientra tra le condotte punibili con una sanzione conserva-         lavoro, imprenditore o non imprenditore, che nell’ambito dello stesso
+tiva sulla base delle previsioni dei contratti collettivi ovvero dei codici      comune occupa più di quindici dipendenti e all’impresa agricola che nel
+disciplinari applicabili, annulla il licenziamento e condanna il datore          medesimo ambito territoriale occupa più di cinque dipendenti, anche se
+di lavoro alla reintegrazione nel posto di lavoro di cui al primo com-           ciascuna unità produttiva, singolarmente considerata, non raggiunge tali
+ma e al pagamento di un’indennità risarcitoria commisurata all’ultima            limiti, e in ogni caso al datore di lavoro, imprenditore e non imprendito-
+retribuzione globale di fatto dal giorno del licenziamento sino a quello         re, che occupa più di sessanta dipendenti.
+dell’effettiva reintegrazione, dedotto quanto il lavoratore ha percepi-                   Ai fini del computo del numero dei dipendenti di cui all’otta-
+to, nel periodo di estromissione, per lo svolgimento di altre attività           vo comma si tiene conto dei lavoratori assunti con contratto a tempo
+lavorative, nonché quanto avrebbe potuto percepire dedicandosi con               indeterminato parziale per la quota di orario effettivamente svolto, te-
+diligenza alla ricerca di una nuova occupazione. In ogni caso la misura          nendo conto, a tale proposito, che il computo delle unità lavorative fa
+dell’indennità risarcitoria non può essere superiore a dodici mensilità          riferimento all’orario previsto dalla contrattazione collettiva del settore.
+della retribuzione globale di fatto. Il datore di lavoro è condannato,           Non si computano il coniuge e i parenti del datore di lavoro entro il
+altresì, al versamento dei contributi previdenziali e assistenziali dal          secondo grado in linea diretta e in linea collaterale. Il computo dei limiti
+giorno del licenziamento fino a quello della effettiva reintegrazione,           occupazionali di cui all’ottavo comma non incide su norme o istituti che
+maggiorati degli interessi nella misura legale senza applicazione di             prevedono agevolazioni finanziarie o creditizie.
+sanzioni per omessa o ritardata contribuzione, per un importo pari al                     Nell’ipotesi di revoca del licenziamento, purché effettuata entro
+differenziale contributivo esistente tra la contribuzione che sarebbe            il termine di quindici giorni dalla comunicazione al datore di lavoro
+stata maturata nel rapporto di lavoro risolto dall’illegittimo licenzia-         dell’impugnazione del medesimo, il rapporto di lavoro si intende ri-
+mento e quella accreditata al lavoratore in conseguenza dello svolgi-            pristinato senza soluzione di continuità, con diritto del lavoratore alla
+mento di altre attività lavorative. In quest’ultimo caso, qualora i con-         retribuzione maturata nel periodo precedente alla revoca, e non trovano
+tributi afferiscano ad altra gestione previdenziale, essi sono imputati          applicazione i regimi sanzionatori previsti dal presente articolo.
+d’ufficio alla gestione corrispondente all’attività lavorativa svolta dal
+dipendente licenziato, con addebito dei relativi costi al datore di la-                   Nell’ipotesi di licenziamento dei lavoratori di cui all’articolo 22,
+voro. A seguito dell’ordine di reintegrazione, il rapporto di lavoro si          su istanza congiunta del lavoratore e del sindacato cui questi aderisce
+intende risolto quando il lavoratore non abbia ripreso servizio entro            o conferisca mandato, il giudice, in ogni stato e grado del giudizio di
+trenta giorni dall’invito del datore di lavoro, salvo il caso in cui abbia       merito, può disporre con ordinanza, quando ritenga irrilevanti o insuffi-
+richiesto l’indennità sostitutiva della reintegrazione nel posto di lavo-        cienti gli elementi di prova forniti dal datore di lavoro, la reintegrazione
+ro ai sensi del terzo comma.                                                     del lavoratore nel posto di lavoro.
+         Il giudice, nelle altre ipotesi in cui accerta che non ricorrono gli             L’ordinanza di cui al comma precedente può essere impugnata
+estremi del giustificato motivo soggettivo o della giusta causa addotti          con reclamo immediato al giudice medesimo che l’ha pronunciata. Si
+dal datore di lavoro, dichiara risolto il rapporto di lavoro con effetto dal-    applicano le disposizioni dell’articolo 178, terzo, quarto, quinto e sesto
+la data del licenziamento e condanna il datore di lavoro al pagamento di         comma del codice di procedura civile.
+un’indennità risarcitoria onnicomprensiva determinata tra un minimo di                    L’ordinanza può essere revocata con la sentenza che decide la
+dodici e un massimo di ventiquattro mensilità dell’ultima retribuzione           causa.
+
+                                                                         — 12 —
+1-6-2026                                          GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                                       Serie generale - n. 125
+
+
+         Nell’ipotesi di licenziamento dei lavoratori di cui all’articolo 22,             5. Per le regioni e le province autonome e i settori ove la disci-
+il datore di lavoro che non ottempera alla sentenza di cui al primo com-         plina di cui al presente capo non sia immediatamente operativa, trovano
+ma ovvero all’ordinanza di cui all’undicesimo comma, non impugna-                applicazione le regolazioni vigenti. In assenza della offerta formativa
+ta o confermata dal giudice che l’ha pronunciata, è tenuto anche, per            pubblica di cui all’articolo 44, comma 3, trovano immediata applicazio-
+ogni giorno di ritardo, al pagamento a favore del Fondo adeguamento              ne le regolazioni contrattuali vigenti.
+pensioni di una somma pari all’importo della retribuzione dovuta al                       6. La disciplina del reclutamento e dell’accesso, nonché l’applica-
+lavoratore.»                                                                     zione del contratto di apprendistato per i settori di attività pubblici, di cui
+       — Si riportano gli articoli 9, 18, 27 e 47 del citato decreto legisla-    agli articoli 44 e 45, sono definite con decreto del Presidente del Consiglio
+tivo n. 81 del 2015:                                                             dei ministri, su proposta del Ministro per la semplificazione e la pubblica
+         «Art. 9 (Criteri di computo dei lavoratori a tempo parziale).           amministrazione e del Ministro del lavoro e delle politiche sociali, di con-
+— 1. Ai fini della applicazione di qualsiasi disciplina di fonte legale          certo con il Ministro dell’economia e delle finanze, sentite le parti sociali
+o contrattuale per la quale sia rilevante il computo dei dipendenti del          e la Conferenza unificata di cui all’articolo 8 del decreto legislativo n. 281
+datore di lavoro, i lavoratori a tempo parziale sono computati in pro-           del 1997.
+porzione all’orario svolto, rapportato al tempo pieno. A tal fine, l’ar-                  7. I benefici contributivi in materia di previdenza e assistenza
+rotondamento opera per le frazioni di orario che eccedono la somma               sociale sono mantenuti per un anno dalla prosecuzione del rapporto di
+degli orari a tempo parziale corrispondente a unità intere di orario a           lavoro al termine del periodo di apprendistato, con esclusione dei lavo-
+tempo pieno.»                                                                    ratori assunti ai sensi del comma 4 del presente articolo.
+         «Art. 18 (Computo del lavoratore intermittente). — 1. Ai fini                    8. I datori di lavoro che hanno sedi in più regioni o province
+dell’applicazione di qualsiasi disciplina di fonte legale o contrattuale         autonome possono fare riferimento al percorso formativo della regione
+per la quale sia rilevante il computo dei dipendenti del datore di lavo-         dove è ubicata la sede legale e possono altresì accentrare le comuni-
+ro, il lavoratore intermittente è computato nell’organico dell’impresa in        cazioni di cui all’articolo 9-bis del decreto-legge n. 510 del 1996 nel
+proporzione all’orario di lavoro effettivamente svolto nell’arco di cia-         servizio informatico dove è ubicata la sede legale.
+scun semestre.»                                                                           9. Restano in ogni caso ferme le competenze delle regioni a sta-
+         «Art. 27 (Criteri di computo). — 1. Salvo che sia diversamente          tuto speciale e delle province autonome di Trento e di Bolzano ai sensi
+disposto, ai fini dell’applicazione di qualsiasi disciplina di fonte legale      dello statuto speciale e delle relative norme di attuazione.
+o contrattuale per la quale sia rilevante il computo dei dipendenti del                   10. Con successivo decreto, ai sensi dell’articolo 1, comma 4,
+datore di lavoro, si tiene conto del numero medio mensile di lavoratori a        lettera a), della legge 10 dicembre 2014, n. 183, sono definiti gli in-
+tempo determinato, compresi i dirigenti, impiegati negli ultimi due anni,        centivi per i datori di lavoro che assumono con l’apprendistato per la
+sulla base dell’effettiva durata dei loro rapporti di lavoro.»                   qualifica e il diploma professionale, il diploma di istruzione secondaria
+         «Art. 47 (Disposizioni finali). — 1. In caso di inadempimento nel-      superiore e il certificato di specializzazione tecnica superiore e con l’ap-
+la erogazione della formazione a carico del datore di lavoro, di cui egli sia    prendistato di alta formazione e ricerca.»
+esclusivamente responsabile e che sia tale da impedire la realizzazione
+delle finalità di cui agli articoli 43, 44 e 45, il datore di lavoro è tenuto    Note all’art. 7:
+a versare la differenza tra la contribuzione versata e quella dovuta con              — Per il testo dell’articolo 1 del decreto legislativo 26 maggio
+riferimento al livello di inquadramento contrattuale superiore che sareb-        1997, n. 152, si veda nelle note all’art. 6.
+be stato raggiunto dal lavoratore al termine del periodo di apprendista-              — Il regolamento (UE) 2016/679 del Parlamento europeo e del
+to, maggiorata del 100 per cento, con esclusione di qualsiasi sanzione           Consiglio del 27 aprile 2016 relativo alla protezione delle persone fi-
+per omessa contribuzione. Nel caso in cui rilevi un inadempimento nella          siche con riguardo al trattamento dei dati personali, nonché alla libera
+erogazione della formazione prevista nel piano formativo individuale, il         circolazione di tali dati e che abroga la direttiva 95/46/CE (regolamento
+personale ispettivo del Ministero del lavoro e delle politiche sociali adotta    generale sulla protezione dei dati).
+un provvedimento di disposizione, ai sensi dell’articolo 14 del decreto
+legislativo n. 124 del 2004, assegnando un congruo termine al datore di               — Per i riferimenti al decreto legislativo 27 giugno 2022, n. 104, si
+lavoro per adempiere.                                                            veda nelle note alle premesse.
+         2. Per la violazione della disposizione di cui all’articolo 42,         Note all’art. 9:
+comma 1, nonché per la violazione delle previsioni contrattuali colletti-
+ve attuative dei principi di cui all’articolo 42, comma 5, lettere a), b) e            — Si riporta il comma 3 dell’articolo 17 della citata legge n. 400
+c), il datore di lavoro è punito con la sanzione amministrativa pecuniaria       del 1988:
+da 100 a 600 euro. In caso di recidiva la sanzione amministrativa pecu-                  «3. Con decreto ministeriale possono essere adottati rego-
+niaria è aumentata da 300 a 1500 euro. Alla contestazione delle sanzioni         lamenti nelle materie di competenza del ministro o di autorità sot-
+amministrative di cui al presente comma provvedono gli organi di vi-             tordinate al ministro, quando la legge espressamente conferisca tale
+gilanza che effettuano accertamenti in materia di lavoro e legislazione          potere. Tali regolamenti, per materie di competenza di più ministri,
+sociale nei modi e nelle forme di cui all’articolo 13 del decreto legislati-     possono essere adottati con decreti interministeriali, ferma restando la
+vo n. 124 del 2004. L’autorità competente a ricevere il rapporto ai sensi        necessità di apposita autorizzazione da parte della legge. I regolamenti
+dell’articolo 17 della legge 24 novembre 1981, n. 689, è la direzione            ministeriali ed interministeriali non possono dettare norme contrarie
+territoriale del lavoro.                                                         a quelle dei regolamenti emanati dal Governo. Essi debbono essere
+         3. Fatte salve le diverse previsioni di legge o di contratto collet-    comunicati al Presidente del Consiglio dei ministri prima della loro
+tivo, i lavoratori assunti con contratto di apprendistato sono esclusi dal       emanazione.»
+computo dei limiti numerici previsti da leggi e contratti collettivi per               — Il decreto legislativo del 7 marzo 2005, n. 82, recante «Codice
+l’applicazione di particolari normative e istituti.                              dell’amministrazione digitale», è pubblicato nella Gazz. Uff. 16 maggio
+         4. Ai fini della loro qualificazione o riqualificazione professio-      2005, n. 112, S.O.
+nale è possibile assumere in apprendistato professionalizzante, senza                  — Il decreto del Presidente della Repubblica 28 dicembre 2000,
+limiti di età, i lavoratori beneficiari di indennità di mobilità o di un trat-   n. 445, recante «Testo unico delle disposizioni legislative e regolamen-
+tamento di disoccupazione, i condannati e gli internati ammessi alle mi-         tari in materia di documentazione amministrativa», è pubblicato nella
+sure alternative alla detenzione e i detenuti assegnati al lavoro all’ester-     Gazz. Uff. 20 febbraio 2001, n. 42, S.O.
+no ai sensi dell’articolo 21 della legge 26 luglio 1975, n. 354.
+         A decorrere dal 1° gennaio 2022, ai fini della loro qualificazione      Note all’art. 11:
+o riqualificazione professionale, è possibile assumere in apprendistato               — Per i riferimenti del regolamento (UE) 2016/679 del Parlamento
+professionalizzante, senza limiti di età, anche i lavoratori beneficiari del     europeo e del Consiglio del 27 aprile 2016 si veda nelle note alle premesse.
+trattamento straordinario di integrazione salariale di cui all’articolo 22-
+ter del decreto legislativo 14 settembre 2015, n. 148. Per essi trovano          Note all’art. 12:
+applicazione, in deroga alle previsioni di cui all’articolo 42, comma 4,
+le disposizioni in materia di licenziamenti individuali, nonché, per i la-            — Si riporta l’articolo 41-bis del citato decreto legislativo n. 198
+voratori beneficiari di indennità di mobilità, il regime contributivo age-       del 2006:
+volato di cui all’articolo 25, comma 9, della legge n. 223 del 1991, e                   «Art. 41-bis (Vittimizzazione). — 1. La tutela giurisdizionale
+l’incentivo di cui all’articolo 8, comma 4, della medesima legge.                di cui al presente capo si applica, altresì, avverso ogni comportamen-
+
+                                                                         — 13 —
+1-6-2026                                         GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA                                   Serie generale - n. 125
+
+
+to pregiudizievole posto in essere, nei confronti della persona lesa da         rio, la revoca del beneficio e, nei casi più gravi o nel caso di recidiva,
+una discriminazione o di qualunque altra persona, quale reazione ad una         possono decidere l’esclusione del responsabile per un periodo di tempo
+qualsiasi attività diretta ad ottenere il rispetto del principio di parità di   fino a due anni da qualsiasi ulteriore concessione di agevolazioni finan-
+trattamento tra uomini e donne.»                                                ziarie o creditizie ovvero da qualsiasi appalto.
+                                                                                         Tale disposizione si applica anche quando si tratti di agevola-
+Note all’art. 13:                                                               zioni finanziarie o creditizie ovvero di appalti concessi da enti pub-
+      — Si riporta l’articolo 41 del citato decreto legislativo n. 198 del      blici, ai quali la direzione della città metropolitana e dell’ente di area
+2006:                                                                           vasta di cui alla legge 7 aprile 2014, n. 56, del lavoro comunica di-
+                                                                                rettamente la discriminazione accertata per l’adozione delle sanzioni
+         «Art. 41 (Adempimenti amministrativi e sanzioni). — 1. Ogni            previste. Le disposizioni del presente comma non si applicano nel caso
+accertamento di discriminazioni in violazione dei divieti di cui al capo        sia raggiunta una conciliazione ai sensi degli articoli 36, comma 1, e
+II del presente titolo, o di qualunque discriminazione nell’accesso al          37, comma 1.
+lavoro, nella promozione e nella formazione professionale, ivi compresa
+la progressione professionale e di carriera, nelle condizioni di lavoro                  2. L’inosservanza delle disposizioni contenute negli articoli 27,
+compresa la retribuzione, nonché in relazione alle forme pensionistiche         commi 1, 2 e 3, 28, 29, 30, commi 1, 2, 3 e 4, è punita con l’ammenda
+complementari collettive di cui al decreto legislativo 5 dicembre 2005,         da 250 euro a 1500 euro.»
+n. 252, poste in essere da soggetti ai quali siano stati accordati benefici
+ai sensi delle vigenti leggi dello Stato, ovvero che abbiano stipulato con-     Note all’art. 14:
+tratti di appalto attinenti all’esecuzione di opere pubbliche, di servizi o
+forniture, viene comunicato immediatamente dalla direzione della città               — Per i riferimenti della direttiva (UE) 2023/970 del Parlamen-
+metropolitana e dell’ente di area vasta di cui alla legge 7 aprile 2014,        to europeo e del Consiglio del 10 maggio 2023 si veda nelle note alle
+n. 56, del lavoro territorialmente competente ai Ministri nelle cui ammi-       premesse.
+nistrazioni sia stata disposta la concessione del beneficio o dell’appalto.
+Questi adottano le opportune determinazioni, ivi compresa, se necessa-          26G00112
+
+
+
+DECRETI, DELIBERE E ORDINANZE MINISTERIALI
+           MINISTERO DELL’ECONOMIA                                              finanziario 2026 gli obiettivi, i limiti e le modalità cui il Di-
+                E DELLE FINANZE                                                 partimento del Tesoro dovrà attenersi nell’effettuare le ope-
+                                                                                razioni finanziarie di cui al medesimo articolo prevedendo
+                                                                                che le operazioni stesse vengano disposte dal direttore ge-
+DECRETO 25 maggio 2026.
+                                                                                nerale del Tesoro o, per sua delega, dal direttore della Di-
+  Emissione decreto operatività REPO maggio 2026, conte-                        rezione seconda del Dipartimento medesimo e che, in caso
+nente l’emissione dei buoni del Tesoro poliennali.                              di assenza o impedimento di quest’ultimo, le operazioni
+                                                                                predette possano essere disposte dal medesimo direttore ge-
+       IL DIRETTORE GENERALE DEL TESORO                                         nerale del Tesoro, anche in presenza di delega continuativa;
+                                                                                   Visto il decreto ministeriale n. 1416 del 10 gennaio
+    Visto il decreto del Presidente della Repubblica 30 di-                     2022 e successive modificazioni (di seguito «decreto di-
+cembre 2003, n. 398, e successive modificazioni, con il                         sponibilità»), ed in particolare l’art. 3, comma 2, in cui si
+quale è stato approvato il «Testo unico delle disposizioni                      specifica che le operazioni di gestione della liquidità pos-
+legislative e regolamentari in materia di debito pubblico»                      sono anche avere la forma tecnica di operazioni di pronti
+(di seguito «testo unico»), ed in particolare l’art. 3, ove si                  contro termine o di altre operazioni in uso nei mercati;
+prevede che il Ministro dell’economia e delle finanze è                            Visto l’art. 3, comma 1 e 2, del «decreto disponibilità»
+autorizzato, in ogni anno finanziario, ad emanare decreti                       e successive modificazioni, ove si stabilisce che le opera-
+cornice che consentano, fra l’altro, al Tesoro di effettuare                    zioni di gestione della liquidità sono eseguite, tra l’altro,
+operazioni di indebitamento sul mercato interno o estero                        sui mercati regolamentati e che i titoli di Stato movimen-
+nelle forme di prodotti e strumenti finanziari a breve, me-                     tati per le operazioni di cui al presente comma possono
+dio e lungo termine, indicandone l’ammontare nominale,                          essere depositati in un conto specifico presso la società
+il tasso di interesse o i criteri per la sua determinazione,                    cui è stato affidato il servizio di gestione accentrata, ai
+la durata, l’importo minimo sottoscrivibile, il sistema di                      sensi del decreto del direttore generale del Dipartimento
+collocamento ed ogni altra caratteristica e modalità;                           del Tesoro del 23 agosto 2000, oppure in conti specifici
+    Visto in particolare l’art. 3, comma 1, lettera b-bis, del                  intestati al Ministero presso le istituzioni finanziarie che
+«testo unico», ove si prevede la possibilità di disporre                        svolgono il servizio di depositari centrali internazionali
+l’emissione di tranche di prestiti vigenti volte a costituire                   di titoli, ovvero in conti segregati intestati al Ministero
+un portafoglio attivo di titoli di Stato da utilizzarsi per ef-                 presso la Banca;
+fettuare operazioni di pronti contro termine o altre in uso                        Visti gli articoli 24 e seguenti del «testo unico», in ma-
+nei mercati finanziari, finalizzate a promuovere l’efficien-                    teria di gestione accentrata dei titoli di Stato;
+za dei medesimi e che al predetto portafoglio attivo si ap-                        Visto il decreto ministeriale n. 143 del 17 aprile 2000,
+plicano le norme in materia di impignorabilità ed altre mi-                     con cui è stato adottato il regolamento concernente la di-
+sure cautelari di cui all’art. 5, comma 6, del «testo unico»;                   sciplina della gestione accentrata dei titoli di Stato;
+    Visto il decreto ministeriale n. 58779 del 31 dicembre                         Visto il decreto 23 agosto 2000, con cui è stato affida-
+2025, emanato in attuazione dell’art. 3 del «testo unico» (di                   to a Monte Titoli S.p.a. (oggi Euronext Securities Milan
+seguito «decreto cornice»), ove si definiscono per l’anno                       S.p.a.) il servizio di gestione accentrata dei titoli di Stato;
+
+                                                                        — 14 —
+

@@ -1,0 +1,157 @@
+URL: https://lexetius.com/EnWG/17
+Scaricata: 2026-12-14 02:03 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+§ 17 EnWG. Netzanschluss, Verordnungsermächtigung; Festlegungskompetenz
+[
+Kanzlei
+]
+[
+Gesetze
+]
+[
+Titelei
+]  [
+Inhalt
+]  [
+Quellen
+]
+[
+<
+]
+§ 17 EnWG
+[
+>
+]
+§ 17 EnWG. Netzanschluss, Verordnungsermächtigung; Festlegungskompetenz
+Gesetz über die Elektrizitäts- und Gasversorgung (Energiewirtschaftsgesetz - EnWG) vom 7. Juli 2005
+Teil 3. Regulierung des Netzbetriebs
+Abschnitt 2. Netzanschluss
+Paragraf 17. Netzanschluss, Verordnungsermächtigung; Festlegungskompetenz
+[23. Dezember 2025]
+1
+§ 17
+.
+2
+Netzanschluss, Verordnungsermächtigung; Festlegungskompetenz.
+(1)
+3
+[1] Betreiber von Energieversorgungsnetzen haben Letztverbraucher, gleich- oder nachgelagerte Elektrizitäts- und Gasversorgungsnetze sowie -leitungen, Ladepunkte für Elektromobile, Erzeugungs- und Gasspeicheranlagen, Biogasaufbereitungsanlagen sowie Anlagen zur Speicherung elektrischer Energie zu technischen und wirtschaftlichen Bedingungen an ihr Netz anzuschließen, die angemessen, diskriminierungsfrei, transparent und nicht ungünstiger sind, als sie von den Betreibern der Energieversorgungsnetze in vergleichbaren Fällen für Leistungen innerhalb ihres Unternehmens oder gegenüber verbundenen oder assoziierten Unternehmen angewendet werden.
+4
+[2] Diese Pflicht besteht nicht für Betreiber eines L-Gasversorgungsnetzes hinsichtlich eines Anschlusses an das L-Gasversorgungsnetz, es sei denn, die beantragende Partei weist nach, dass ihr der Anschluss an ein H-Gasversorgungsnetz aus wirtschaftlichen oder technischen Gründen unmöglich oder unzumutbar ist.
+5
+[3] Hat die beantragende Partei diesen Nachweis erbracht, bleibt der Betreiber des L-Gasversorgungsnetzes berechtigt, den Anschluss an das L-Gasversorgungsnetz unter den Voraussetzungen von Absatz 2 zu verweigern.
+6
+[4] Die Sätze 2 und 3 sind nicht anzuwenden, wenn der Anschluss bis zum 21. Dezember 2018 beantragt wurde.
+(2)
+7
+[1] Betreiber von Energieversorgungsnetzen können einen Netzanschluss nach Absatz 1 Satz 1 verweigern, soweit sie nachweisen, dass ihnen die Gewährung des Netzanschlusses aus betriebsbedingten oder sonstigen wirtschaftlichen oder technischen Gründen unter Berücksichtigung des Zwecks des § 1 nicht möglich oder nicht zumutbar ist.
+[2] Die Ablehnung ist in Textform zu begründen.
+8
+[3] Auf Verlangen der beantragenden Partei muss die Begründung im Falle eines Kapazitätsmangels auch aussagekräftige Informationen darüber enthalten, welche Maßnahmen und damit verbundene Kosten zum Ausbau des Netzes im Einzelnen erforderlich wären, um den Netzanschluss durchzuführen; die Begründung kann nachgefordert werden.
+[4] Für die Begründung nach Satz 3 kann ein Entgelt, das die Hälfte der entstandenen Kosten nicht überschreiten darf, verlangt werden, sofern auf die Entstehung von Kosten zuvor hingewiesen worden ist.
+9
+(2a) Der Netzanschlussvorrang gemäß § 8 Absatz 1 Satz 1 des Erneuerbare-Energien-Gesetzes und § 3 Absatz 1 Satz 1 des Kraft-Wärme-Kopplungsgesetzes ist nicht gegenüber Energiespeicheranlagen anzuwenden.
+10
+(2b)
+[1] Betreiber von Elektrizitätsversorgungsnetzen können Anschlussnehmern den Abschluss einer flexiblen Netzanschlussvereinbarung anbieten.
+[2] Eine flexible Netzanschlussvereinbarung nach Satz 1 gibt dem Betreiber von Elektrizitätsversorgungsnetzen das Recht, vom Anschlussnehmer eine statische oder dynamische Begrenzung der maximalen Entnahme- oder Einspeiseleistung zu verlangen.
+[3] Eine flexible Netzanschlussvereinbarung muss insbesondere folgende Regelungen enthalten:
+1.
+Höhe der Begrenzung der Entnahme- oder Einspeiseleistung,
+2.
+Zeitraum oder Zeiträume der Begrenzung der Entnahme- oder Einspeiseleistung,
+3.
+Dauer der flexiblen Netzanschlussvereinbarung,
+4.
+technische Anforderungen an die Begrenzung der Entnahme- oder Einspeiseleistung und
+5.
+Haftung des Anschlussnehmers bei Überschreitung der vereinbarten maximalen Entnahme- oder Einspeiseleistung.
+[4] § 8a des Erneuerbare-Energien-Gesetzes sowie Inhalte einer Festlegung der Bundesnetzagentur nach § 14a bleiben unberührt.
+(3)
+11
+[1] Die Bundesregierung wird ermächtigt, durch Rechtsverordnung mit Zustimmung des Bundesrates Vorschriften über die technischen und wirtschaftlichen Bedingungen für einen Netzanschluss nach Absatz 1 Satz 1 zu erlassen.
+[2] Insbesondere können durch Rechtsverordnungen nach Satz 1 unter angemessener Berücksichtigung der Interessen der Betreiber von Energieversorgungsnetzen und der Anschlussnehmer
+1.
+die Bestimmungen der Verträge einheitlich festgesetzt werden,
+2.
+Regelungen über den Vertragsabschluss, den Gegenstand und die Beendigung der Verträge getroffen werden und
+3.
+festgelegt sowie näher bestimmt werden, in welchem Umfang und zu welchen Bedingungen ein Netzanschluss nach Absatz 2 zumutbar ist; dabei kann auch das Interesse der Allgemeinheit an einer möglichst kostengünstigen Struktur der Energieversorgungsnetze berücksichtigt werden.
+12
+(4)
+13
+[1] Die Bundesnetzagentur kann durch Festlegung nach § 29 Absatz 1 Vorgaben zu den technischen und wirtschaftlichen Bedingungen für einen Netzanschluss nach Absatz 1 Satz 1 oder Absatz 2b oder zu den Methoden für die Bestimmung dieser Bedingungen machen; dabei kann sie von Verordnungen nach Absatz 3 abweichen oder ergänzende Regelungen treffen.
+[2] Dies umfasst insbesondere Vorgaben zu Anschlusskosten und Baukostenzuschüssen.
+[25. Februar 2025–23. Dezember 2025]
+[16. Mai 2024–25. Februar 2025]
+[29. Dezember 2023–16. Mai 2024]
+[27. Juli 2021–29. Dezember 2023]
+[21. Dezember 2018–27. Juli 2021]
+[30. Juli 2016–21. Dezember 2018]
+[28. Dezember 2012–30. Juli 2016]
+[5. August 2011–28. Dezember 2012]
+[4. August 2011–5. August 2011]
+[1. Januar 2009–4. August 2011]
+[17. Dezember 2006–1. Januar 2009]
+[13. Juli 2005–17. Dezember 2006]
+Anmerkungen:
+1
+. 13. Juli 2005: Artt. 1, 5 Abs. 2 des
+Gesetzes vom 7. Juli 2005
+.
+2
+. 29. Dezember 2023: Artt. 1 Nr. 17 Buchst. a, 15 Abs. 1 S. 1 des
+Ersten Gesetzes vom 22. Dezember 2023
+.
+3
+. 23. Dezember 2025: Artt. 1 Nr. 29, 29 des
+Gesetzes vom 18. Dezember 2025
+.
+4
+. 21. Dezember 2018: Artt. 3 Nr. 9 Buchst. a, 15 Abs. 1 des
+Gesetzes vom 17. Dezember 2018
+.
+5
+. 21. Dezember 2018: Artt. 3 Nr. 9 Buchst. a, 15 Abs. 1 des
+Gesetzes vom 17. Dezember 2018
+.
+6
+. 21. Dezember 2018: Artt. 3 Nr. 9 Buchst. a, 15 Abs. 1 des
+Gesetzes vom 17. Dezember 2018
+.
+7
+. 21. Dezember 2018: Artt. 3 Nr. 9 Buchst. b, 15 Abs. 1 des
+Gesetzes vom 17. Dezember 2018
+.
+8
+. 30. Juli 2016: Artt. 1 Nr. 12 Buchst. b Doppelbuchst. bb, 13 Abs. 1 des
+Gesetzes vom 26. Juli 2016
+.
+9
+. 16. Mai 2024: Artt. 2 Nr. 9, 14 Abs. 1 des
+Gesetzes vom 8. Mai 2024
+.
+10
+. 25. Februar 2025: Artt. 1 Nr. 4 Buchst. a, 9 Abs. 1 des
+Gesetzes vom 21. Februar 2025
+.
+11
+. 29. Dezember 2023: Artt. 1 Nr. 17 Buchst. c, 15 Abs. 1 S. 1 des
+Ersten Gesetzes vom 22. Dezember 2023
+.
+12
+. 29. Dezember 2023: Artt. 1 Nr. 17 Buchst. d, 15 Abs. 1 S. 1 des
+Ersten Gesetzes vom 22. Dezember 2023
+.
+13
+. 25. Februar 2025: Artt. 1 Nr. 4 Buchst. b, 9 Abs. 1 des
+Gesetzes vom 21. Februar 2025
+.
+Umfeld von § 17 EnWG
+§ 16a EnWG. Aufgaben der Betreiber von Gasverteilernetzen
+§ 17 EnWG. Netzanschluss, Verordnungsermächtigung; Festlegungskompetenz
+§ 17a EnWG
+[
+Impressum/Datenschutz
+]

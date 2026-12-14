@@ -1,0 +1,18 @@
+URL: https://ffnews.com/news/appzen-launches-specialized-ai-agents-to-make-vat-reclaim-an-always-on-autonomou-aa8b342b
+Scaricata: 2026-12-14 02:01 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+FF News - The Fintech News Network
+Published Wednesday 21st October 2026 · Press release and insight approved by
+Lauren Towner
+AppZen Launches AI VAT Reclaim Agents to Automate Global Tax Recovery
+At a Glance
+AppZen has launched VAT Reclaim Agents, a team of AI agents that automate the entire VAT recovery process, helping enterprises reduce costs by 50% through autonomous finance operations.
+Automation Rate:
+80% or more
+Cost Reduction:
+Up to 50%
+Deployment Time:
+Weeks, not months
+Availability:
+January 2027

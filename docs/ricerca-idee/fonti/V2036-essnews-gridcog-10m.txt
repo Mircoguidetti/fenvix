@@ -1,0 +1,242 @@
+URL: https://www.ess-news.com/2026/07/14/gridcog-raises-10-million-to-model-storage-and-hybrid-energy-projects/
+Scaricata: 2026-12-14 02:03 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+ABB leads $10 million funding round for Gridcog - Energy Storage
+Advertisement
+Search for
+News & Analysis
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Markets
+Policy
+Supply chain
+Tenders
+Industry
+Finance
+Manufacturing
+Recycling
+Technologies
+Flow batteries
+R&D
+Sodium-ion batteries
+Products & Services
+Fire risk and safety
+Products
+Software
+Products & Services
+Software
+Fire risk and safety
+Products
+Magazine
+Global Events
+More
+Sponsored Content
+Press Releases
+Opinion & Analysis
+About Us
+Advertise
+Products & Services
+Software
+Fire risk and safety
+Products
+Terms & Conditions
+Privacy Policy
+Legal notice
+© pv magazine 2026
+Search for
+Search
+Newsletter
+News & Analysis
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Markets
+Policy
+Supply chain
+Tenders
+Industry
+Finance
+Manufacturing
+Recycling
+Technologies
+Flow batteries
+R&D
+Sodium-ion batteries
+Products & Services
+Fire risk and safety
+Products
+Software
+Products & Services
+Software
+Fire risk and safety
+Products
+Magazine
+Global Events
+More
+Sponsored Content
+Press Releases
+Opinion & Analysis
+About Us
+Advertise
+Products & Services
+Software
+Fire risk and safety
+Products
+Advertisement
+Advertisement
+Software
+ABB leads $10 million funding round for Gridcog
+Gridcog, a platform for modeling energy flexibility, has raised a $10 million Series A round led by ABB to scale software used to plan storage, renewable, and hybrid energy projects.
+By
+Brian Publicover
+Jul 14, 2026
+Finance
+Industry
+Products & Services
+Software
+Image: Gridcog
+Gridcog has raised a $10 million Series A round led by
+ABB
+, with participation from Axpo, DNV Ventures, and VERBUND X Ventures, to expand software used to model storage, renewables, flexible load, and hybrid energy projects.
+The London-based company’s software models generation, storage, flexible load, grid constraints, network tariffs, and market participation across the full lifecycle of a project, from initial concept to investment decision.
+The platform has been used to model more than 16,000 energy projects across more than 40 countries, according to the company.
+Existing shareholders AlbionVC and Clean Energy Finance Corp. also provided support in the round.
+Gridcog
+said its software is used by companies including Shell and
+Octopus Energy Generation
+.
+“Renewables completely dominate new power additions worldwide, but renewables-dominant power systems need an enormous amount of flexibility,” said Gridcog CEO Fabian Le Gay Brereton. “This is where the energy transition will be won or lost, and right now flexibility is the hardest thing to model well.”
+Grid connections are scarce, pushing developers toward projects that co-locate solar, wind, battery storage, and load behind a single connection, Gridcog said, adding that existing modeling tools – bespoke studies, black-box models, or in-house spreadsheets – have not kept pace with that complexity.
+“The energy transition increasingly depends on projects that combine renewables, storage and flexible loads, making accurate modeling more important than ever,” said Stuart Thompson, president of ABB’s electrification service division.
+More about
+Battery Storage
+flexible load
+Written by
+Brian Publicover
+View author posts
+This content is protected by copyright and may not be reused. If you want to cooperate with us and would like to reuse some of our content, please contact:
+editors@pv-magazine.com
+.
+Advertisement
+Advertisement
+PV MAGAZINE
+Out now: Winter Issue
+Best and brightest
+The new issue of pv magazine Global is out now!
+Available in print and digital – get your copy today!
+VISIT WEBSHOP
+IN PERSON EVENT
+Battery Business & Development Forum 2027
+April 6-7, 2027
+Connect with Europe’s energy storage leaders at the Battery Business & Development Forum 2026 Frankfurt and gain insights into evolving business models, financing strategies, and market trends.
+Hotel Meliá Frankfurt City | Frankfurt am Main, Germany
+REGISTER NOW
+Popular Posts
+View article
+Grid-scale
+Terra One, Mirai Power, Greentech, and Aukera secure major slices of Germany’s 12.4 GW battery grid allocation
+6.45 GW is now public, leaving some nearly 5.95 GW still to be revealed.
+Tristan Rayner
+Dec 09, 2026
+View article
+Projects & Applications
+UK residential batteries are on a charge
+Monthly records continue to tumble for UK small-scale battery installations. Leading distributors, manufacturers and utilities all expect further growth for a segment that may finally be taking flight, amid volatile energy prices, planned government policy support and a growing range of products.
+Matthew Lynas
+Dec 08, 2026
+View article
+Markets
+Philippines adopts first energy storage rules, eyes 65 GWh by 2030
+The new rules eliminate double transmission charges, enable revenue stacking and restrict grid operator participation in commercial ancillary services markets.
+Vincent Shaw
+Dec 08, 2026
+View article
+Manufacturing
+South Korean battery maker ships first US-made LFP storage system
+Samsung SDI has started shipping its first US-made lithium iron phosphate (LFP) energy storage system from its Indiana joint venture with Stellantis, giving the South Korean battery maker US production of both LFP and nickel-based storage batteries.
+Brian Publicover
+Dec 03, 2026
+Newsletter
+Get the latest news about energy storage in your inbox
+Sign up to our daily free newsletter below by entering your email
+Email
+(Required)
+Sign Up
+Advertisement
+Advertisement
+Related articles
+View article
+Policy
+EU approves 45 GW energy storage target in bid to reduce gas exposure
+Tripartite agreement puts new energy storage obligations on 22 member states, while renewable and energy storage developers commit to robust deployment pipeline, and multinational investors prepare to assign more capital to segment. More funds for EU manufacturing anticipated plus significant C&I segment expansion.
+Matthew Lynas
+Jun 29, 2026
+View article
+Flow batteries
+Energy security push highlights need for long-duration storage
+Energy storage is essential to ensuring grid stability as demand grows for intermittent renewables, like solar PV. Different options are gaining traction, supported by international standards.
+Adrian Pennington
+Jun 09, 2026
+View article
+Grid-scale
+‘Indian battery energy storage set for unprecedented growth’
+A transformative shift in India’s energy landscape will take place by 2029, positioning the country as a global leader in energy storage innovation, according to Saurabh Kumar, vice president for India at the Global Energy Alliance for People and Planet (GEAPP) nonprofit.
+Uma Gupta
+Oct 03, 2024
+View article
+Manufacturing
+Battery makers bullish about Brazilian market prospects
+Chinese and Brazilian battery energy storage system (BESS) manufacturers and installers are preparing to invest in a promising market beset by rising energy costs and unreliable grid supply just as battery prices have fallen.
+Alessandra Neris
+Jun 11, 2025
+View article
+Press releases
+LIPA Board of Trustees Approve Two Utility-Scale Battery Energy Storage Contracts
+Approved Contracts will Enhance LIPA’s Clean Energy Portfolio and Ensure Continued Reliability of the Electric Grid
+Plans Include State-of-the-Art Technology, along with Enhanced Fire Safety Features
+The Long Island Power Authority
+Dec 20, 2024
+View article
+Grid-scale
+“Standalone battery storage is a strategic differentiator for us,” says India’s Sunsure
+Sunsure Energy, founded in 2014, has evolved from a solar developer into a clean energy solutions provider delivering integrated power solutions across solar, wind, and battery storage. Kartikeya Sharma, co-founder and chief business officer at Sunsure, speaks to pv magazine on the key trends reshaping India’s renewable energy landscape, the rising role of battery storage, and Sunsure’s plans for the market.
+Uma Gupta
+Oct 22, 2025
+Advertisement
+Advertisement
+Back to top
+Newsletter
+Get the latest news about energy storage in your inbox
+Sign up to our daily free newsletter below by entering your email
+Email
+(Required)
+Sign Up
+News & Analysis
+Projects & Applications
+Markets
+Industry
+Technologies
+Products & Services
+Helpful Links
+Advertise
+The Team
+About us
+Advertise with us
+Terms & Conditions
+Privacy Policy
+Legal notice
+© pv magazine 2026
+Back to top
+This website uses cookies to anonymously count visitor numbers.
+View our privacy policy.
+x
+The cookie settings on this website are set to "allow cookies" to give you the best browsing experience possible. If you continue to use this website without changing your cookie settings or you click "Accept" below then you are consenting to this.
+Close

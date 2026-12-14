@@ -1,0 +1,7 @@
+URL: https://op.europa.eu/webpub/com/refit-scoreboard/en/policy/11/11-14.html
+Scaricata: 2026-12-14 02:02 UTC
+HTTP: 403 text/html 
+---
+Azure WAF
+An unexpected error occured.
+20261214T020225Z-1568bd48f59z4cr5hC1DTThw380000000u10000000001txc

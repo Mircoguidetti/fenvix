@@ -1,0 +1,261 @@
+URL: https://www.ampcontrol.io/post/flexconnect-truck-charging-depots
+Scaricata: 2026-12-14 02:00 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How to Open Your EV Depot Years Early with PG&E FlexConnect | Ampcontrol
+Products
+Products
+Platform Overview
+Ampcontrol optimises energy and operation for depots and Industrial Sites
+Charger Management
+AC and DC chargers integration, remote monitoring, API access
+Energy Management
+Load management, cost optimization, oversubscription
+Fleet Management
+Real-time GPS, SoC, efficiency monitoring, fleet management
+See all products
+Services
+Microgrid Services
+Plan and monitor battery storage, grid and other grid assets
+TCO Calculations
+Run feasibility Studies, ROI and TCO Calculations before electrifying fleets
+Solutions
+By business need
+Efficency
+Reduce grid contraints and fuel costs
+Operation & Monitoring
+Connect and manage chargers and vehicles
+Compliance
+Report data and stay compliant with EV programs
+EV Charging Payment
+Seamless Payment Process for EV Charging Sites
+See all solutions
+By industry
+Transport & Logistics
+Transit Buses
+Food & Beverages
+Ports
+Rideshare & Taxi
+School Buses
+Solution Company
+Customers
+Customer success
+Case Studies
+Highlighted success stories From Our Customers
+Support Services
+Learn more about Ampcontrol’s support services
+Featured Customer Stories
+How Lidl Electrifies Deliveries to 440 Stores in the Netherlands
+Lidl Netherlands has partnered with Ampcontrol for its energy management and charge planning needs at select distribution centers—a decisive step toward supplying all 440 Dutch stores via a 100% electric fleet by 2027.
+View Case Study
+AlphaStruxure uses Ampcontrol for Largest Transit Depot Microgrid
+Montgomery County's AlphaStruxure microgrid—the largest transit depot microgrid—uses Ampcontrol software to reliably charge electric buses, even off-grid.
+View Case Study
+Resources
+Customer success
+Blog
+Webinars
+Reports
+Product guides
+API Documentation
+Glossary
+OCPP Guide
+EV Fleet Guide
+Blog Highlight
+Why EV Charging Sessions Fail: A Diagnostic Guide for Operators and Drivers
+Charger shows Available but the session won't start? Walk through the real root causes of EV charging failures and how to fix them remotely.
+Read Article
+REPORT HIGHLIGHT
+Feasibility, TCO & ROI Analysis for electric fleets and sites
+Know the numbers before you electrify. Ampcontrol's electrification assessment covers TCO comparison, ROI projections, grid capacity analysis, charger sizing, BESS and solar savings — tailored to your fleet, routes, and site.
+read report
+Company
+COMPANY
+Company news
+Careers
+About
+Contact Us
+COMPANY NEWS Highlight
+A Letter from Our CEO: Looking Back on 2026
+Ampcontrol CEO Joachim Lohse looks back on 2026: unified fleet and energy optimization, PG&E Flex Connect, 99.995% uptime, and what's ahead for 2027.
+Read News
+Lidl Netherlands Partners with Ampcontrol to Electrify Deliveries to 440 Stores
+Lidl Netherlands partners with Ampcontrol for energy management and charge planning, increasing solar self-consumption by 22% and charging power by 32%.
+Read News
+Request a Demo
+Languages
+English
+German
+Spanish
+Dutch
+French
+Arabic
+Check Our Prices
+English
+German
+Spanish
+Dutch
+French
+Arabic
+Subscribe & get the latest news in your email
+First Name
+Last Name
+Email
+Submit
+Utilities
+How to Use FlexConnect to Open Truck Charging Depots Years Ahead of the Grid
+By
+Jonas Schlund
+July 3, 2026
+Getting a grid connection for a new charging depot is the single biggest hurdle for fleet electrification. In capacity-constrained parts of California, a site can request the power it needs and be told the upgrade won't be ready for years.
+WattEV just showed there's another way.
+3.6 MW on a 1 MW connection: WattEV's Fresno depot
+On June 30, 2026, WattEV opened a heavy-duty electric truck
+charging depot
+on the Highway 99 corridor in Fresno, roughly two years before the grid upgrade that would normally have gated it .
+WattEV needed 3.6 MW to run the site. Only about 1 MW of firm capacity was actually available on the local grid. Under a traditional interconnection, the depot would have waited for a capacity upgrade at least until 2028 or 2029. Instead,
+PG&E's FlexConnect program
+paired with flexible
+load management
+unlocked access to the full 3.6 MW during most hours of the year, and the site opened now.
+This site is built for serious throughput: seven Megawatt Charging System (MCS) chargers with dwell times of 30 minutes or less, plus fifteen 240 kW CCS chargers. It's WattEV's seventh depot in California and the first of a planned Northern California network.
+PG&E is proud to (…) deliver faster paths to power for large-load customers
+Josh Simes, Regional Vice President, Central Valley PG&E (
+News Announcement Fresno Site
+)
+‍
+So how do you get the same outcome for your site? Here's the path, step by step.
+1. Understand FlexConnect
+FlexConnect is PG&E's
+flexible interconnection program
+. It exists to solve a specific problem: high-demand sites (EV charging depots, large industrial loads, data centers) keep hitting local capacity limits that would otherwise take a full grid upgrade, and years, to relieve.
+Traditional interconnection is built on worst-case planning. The utility studies your site and guarantees you the full requested capacity every hour of every day, 365 days a year. If the local grid can't support that today, you wait for the upgrade.
+Instead of a fixed guarantee, FlexConnect gives you dynamic load limits. You accept a limited connection during the hours when the grid is actually constrained and in exchange you connect far sooner, often without waiting on the upgrade at all.
+For most FlexConnect customers, full capacity is still available the large majority of hours in the year. You're only trimming during the windows when the grid genuinely needs you to.
+Mechanically, PG&E's Distributed Energy Resource Management System (DERMS) sends your site automated day-ahead hourly limits. Your job is to receive those limits and turn them into real load reduction on-site — and to fail safe to a preset limit if communication with the utility ever drops. That last part is why PG&E gates participation on
+certified technology
+like Ampcontrol.
+2. Find out how big your capacity gap is
+Before any of this applies, you apply for the connection and PG&E runs a pre-assessment. If there's a constraint, they issue a load limit letter spelling out the firm capacity available today and the timeline for the upgrades you'd otherwise wait on.
+If your firm capacity is close to what you need, flexible interconnection may not be worth the effort. If there's a big gap as seen in Fresno, FlexConnect is how you close it without losing years.
+3. Choose a certified vendor
+Your energy management system has to speak the utility's language: IEEE 2030.5 CSIP, the mature, cyber-secure protocol PG&E uses to talk to customer equipment. And it has to pass PG&E's interoperability testing before it can control load under the program.
+There are three ways in:
+Use an
+approved vendor
+.
+Pick from PG&E's list of vendors that have already cleared CSIP interoperability testing and integrate with the vendor.
+Bring your own vendor.
+If your platform supports IEEE 2030.5 CSIP, your provider can get CSIP certified and complete PG&E's testing process to qualify.
+Plug and play.
+If your charger or charging-management platform is an approved vendor, you can participate directly.
+Very few vendors have actually completed the control-application testing FlexConnect requires. Choosing a vendor that's already certified means you skip a one-time integration effort that can be a real barrier to participation, especially for smaller operators.
+This is where Ampcontrol comes in. Ampcontrol is
+certified for IEEE 2030.5 CSIP
+and built to operate under dynamic grid programs like FlexConnect. Our AmpEdge controller receives PG&E's day-ahead hourly limits, holds the site within them in real time, and handles the failsafe behavior the utility requires if communication is lost.
+Just as usefully, it speaks the mix of protocols a real depot runs on. Chargers, batteries, and inverters often talk
+OCPP, Modbus, and MQTT
+. AmpEdge manages them as
+one coordinated system
+rather than three disconnected ones.
+4. Energize now and upgrade later
+With a certified vendor in place and a signed FlexConnect participation agreement, the site can come online against available capacity while the longer-term upgrade proceeds in the background. You start operating today instead of waiting for years. Once the grid has been upgraded, you can run your site on the full connection all hours of the year.
+Open your depot years ahead of the grid
+If your site is stuck behind a capacity constraint, FlexConnect may be your fastest path to power. Ampcontrol is a
+certified FlexConnect vendor
+, and we take you from load limit letter to live site (as we did in Fresno!").
+Book a FlexConnect assessment
+Authored by
+Jonas Schlund
+Jonas Schlund is the Chief Product Officer and Founding Member of Ampcontrol, an AI-powered software company that helps commercial sites and fleets to electrify. He leads product strategy, solutions, go-to-market, and partnerships, driving Ampcontrol's evolution into a unified platform for EV charging management, energy management, and fleet intelligence. Schlund is a passionate EV and energy expert with a doctorate in computer science (Dr.-Ing.). He is an active voice in the EV space, sharing perspectives on smart charging, utility interoperability, and the future of fleet electrification.
+Learn more
+Tags:
+FlexConnect, flexible interconnection, EV charging infrastructure, heavy-duty truck charging, fleet electrification, PG&E, grid interconnection, IEEE 2030.5, CSIP, load management, megawatt charging, WattEV, Ampcontrol
+Related Posts
+See All Posts
+Charging Technology
+Why EV Charging Sessions Fail: A Diagnostic Guide for Operators and Drivers
+Charger shows Available but the session won't start? Walk through the real root causes of EV charging failures and how to fix them remotely.
+Running Many Depots From One Dashboard: A Guide to Multi-Site EV Charging Management
+Scaling past one depot? Learn how to monitor, report on, and control multiple EV charging sites from a single pane instead of juggling logins.
+Charging Technology
+Why "OCPP Compliant" Doesn't Mean Interoperable
+OCPP-certified chargers still behave differently. Learn how to manage multi-vendor depots and prevent load management failures with charging software.
+Learn how fleet operators use Ampcontrol
+Ampcontrol is a cloud-based software that seamlessly connects to charging networks, vehicles, fleet systems, and other software systems. No hardware needed, just a one-time integration.
+Talk to an expert
+Get Started With Ampcontrol
+Request a demo
+Wöhrmühle 2
+91056 Erlangen
+Germany
+C. de Eloy Gonzalo 27
+28010 Madrid
+Spain
+345 7th Avenue
+New York, NY 10001
+United States
+products
+PRODUCT
+Energy Management
+Charger Management
+Payment & Reimbursement
+SIM Cards & Connectivity
+Fleet Management
+Alert Center
+Hardware Diagnostics
+Charging Management System
+AmpEdge
+SERVICES
+24/7/365 Monitoring
+Simulation
+LCFS
+Security & Deployment
+Solutions
+BY BUSINESS NEED
+Efficency
+Operation & Monitoring
+Access Control
+Cybersecurity
+Compliance
+EV Charging Payment
+BY INDUSTRY
+Electric Fleets
+Transport & Logistics
+Transit Buses
+Food & Beverages
+Solution Company
+Rideshare & Taxi
+School Buses
+Resources
+Resources
+Resources
+Blog
+Webinars
+Reports
+Product guides
+API Documentation
+Glossary
+OCPP Guide
+EV Fleet Guide
+Compatible Chargers
+Company
+Company
+Company
+Company News
+Careers
+About
+Contact Us
+Privacy Policy
+Customer success
+Customer Stories
+Support Service
+Copyright ©
+0000
+Ampcontrol Technologies, Inc. All rights reserved
+English
+Deutsch
+Español
+Nederlands
+عربي
+Français

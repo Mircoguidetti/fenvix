@@ -1,0 +1,363 @@
+URL: https://eudr.webcloud.ec.europa.eu/tracesnt/help/eudr-documentation/operator/index.html
+Scaricata: 2026-12-14 02:03 UTC
+HTTP: 200 text/html 
+---
+EUDR Information System - Operator API Reference
+Skip to content
+EUDR Information System - Operator API Reference
+Home
+Initializing search
+EUDR Information System - Operator API Reference
+Home
+Home
+Table of contents
+Overview
+Quick Start
+Base URL
+Which service do I use?
+Authentication
+Multi-Operator Support (BodyIdentity Header)
+Who can generate a Web Service Access Identifier?
+Using the identifier in SOAP requests
+Behaviour summary
+Finding an existing identifier
+User information messages (V4 only)
+XSD access
+Target audience
+Contact information
+Versioning policy
+API version history
+Previous API versions (V1 and V2)
+Acquiring Credentials
+Echo Service
+V4 API Reference
+V4 API Reference
+Due Diligence Statement
+Simplified Declaration
+V3 API Reference
+V3 API Reference
+Due Diligence Statement
+Simplified Declaration
+Sample XML
+Sample XML
+DDS Samples V4
+SD Samples V4
+DDS Samples V3
+SD Samples V3
+Migration Guide
+Migration Guide
+DDS V3 to V4
+SD V3 to V4
+DDS V1 to V4
+DDS V2 to V4
+Field-Level Mapping
+Field-Level Mapping
+DDS V3→V4
+SD V3→V4
+DDS V1→V4
+DDS V2→V4
+Change Log
+GeoJSON File Description
+Validation Rules
+Troubleshooting
+FAQ
+Table of contents
+Overview
+Quick Start
+Base URL
+Which service do I use?
+Authentication
+Multi-Operator Support (BodyIdentity Header)
+Who can generate a Web Service Access Identifier?
+Using the identifier in SOAP requests
+Behaviour summary
+Finding an existing identifier
+User information messages (V4 only)
+XSD access
+Target audience
+Contact information
+Versioning policy
+API version history
+Previous API versions (V1 and V2)
+📥 Download as PDF
+EUDR Information System - Operator API Reference
+¶
+Welcome to the EUDR SOAP API documentation for operators, micro or small primary operators, and authorised representatives integrating with the EUDR Information System.
+Overview
+¶
+The EU Deforestation Regulation (EUDR),
+Regulation (EU) 2023/1115
+, requires operators placing relevant commodities (cattle, cocoa, coffee, oil palm, rubber, soya and wood) on the EU market to demonstrate that their products are deforestation-free and produced in compliance with the legislation of the country of production. The regulation establishes an Information System where operators submit due diligence statements and MSPOs submit simplified declarations before market placement or export.
+This version of documentation may not be final and will be adapted as needed. Readers are encouraged to check the European Commission website for updates and
+subscribe to the Newsletter
+for the latest information.
+Quick Start
+¶
+Base URL
+¶
+Environment
+Base URL
+Production
+https://eudr.webcloud.ec.europa.eu/tracesnt/
+Acceptance
+https://acceptance.eudr.webcloud.ec.europa.eu/tracesnt/
+Which service do I use?
+¶
+You are...
+Service
+Endpoint
+An
+operator
+or
+authorised representative
+placing products on the market or exporting
+DDS
+— Due Diligence Statement
+/ws/EUDRDueDiligenceStatementServiceV4?wsdl
+A
+micro or small primary operator
+established in a low-risk country, producing and placing own products
+SD
+— Simplified Declaration
+/ws/EUDRSimplifiedDeclarationServiceV4?wsdl
+Testing connectivity and WS-Security credentials (acceptance only)
+Echo
+— Connectivity Test
+/ws/EudrEchoService?wsdl
+Authentication
+¶
+Both services use
+WS-Security
+(UsernameToken over HTTPS):
+Transport: HTTPS with TLS
+Token:
+UsernameToken
+with
+PasswordDigest
+(hashed)
+Timestamp: Required (
+wsu:Created
+/
+wsu:Expires
+)
+Header:
+WebServiceClientId
+- your client identifier, visible in the "Web Services Access" section of your profile (see
+Acquiring Credentials
+)
+Multi-Operator Support (BodyIdentity Header)
+¶
+If your organisation operates
+multiple operators
+under a single API user account, or if a service provider submits declarations on behalf of several operators, a
+Web Service Access Identifier
+must be assigned to each operator. This identifier is included in the
+BodyIdentity
+SOAP header to specify which operator context to use for each request.
+Who can generate a Web Service Access Identifier?
+¶
+New operators
+(created after this feature became available): A Web Service Access Identifier is
+automatically generated
+when the operator is created in the system. No manual request is needed.
+Existing operators
+(created before this feature was available): The identifier must be requested from the EUDR support team, as it is managed by
+EC administrators
+(EC Admin, EC Support, or Technical Management roles).
+How to request (existing operators only)
+Contact
+SANTE-TRACES@ec.europa.eu
+with the subject line
+"EUDR API — Web Service Access Identifier request"
+and include:
+The
+operator name
+and
+country
+for which the identifier is needed
+The
+username
+of the API user that will use this identifier
+Confirmation that the user is linked to the operator in the system
+Using the identifier in SOAP requests
+¶
+Include the assigned identifier in the
+BodyIdentity
+SOAP header for every request where the API user acts on behalf of that operator:
+<soapenv:Header>
+<!-- WS-Security and WebServiceClientId as usual -->
+...
+<body:BodyIdentity
+xmlns:body=
+"http://ec.europa.eu/tracesnt/body/v4"
+>
+<OperatorAccessIdentifier>
+YOUR_IDENTIFIER
+</OperatorAccessIdentifier>
+</body:BodyIdentity>
+</soapenv:Header>
+Use the body namespace that matches your service version
+The
+body
+namespace is version-specific. The example above targets the
+V4
+endpoints (
+.../tracesnt/body/v4
+). When calling the
+V3
+endpoints, use
+http://ec.europa.eu/tracesnt/body/v3
+instead. Using the wrong
+body
+namespace for the endpoint will cause the header to be ignored or rejected.
+Behaviour summary
+¶
+Scenario
+Behaviour
+User linked to
+one
+operator, no
+BodyIdentity
+header
+Works as before — operator resolved automatically
+User linked to
+one
+operator,
+BodyIdentity
+header present
+Header is used to resolve the operator
+User linked to
+multiple
+operators,
+BodyIdentity
+header present
+Header resolves the specific operator
+User linked to
+multiple
+operators, no
+BodyIdentity
+header
+Request
+rejected
+— the system cannot determine which operator to use
+Supported identifier types
+Only
+OperatorAccessIdentifier
+is accepted for EUDR endpoints. Other identifier types (
+AuthorityActivityAccessIdentifier
+,
+OrganicControlBodyAccessIdentifier
+,
+OtherBodyAccessIdentifier
+) defined in the schema are not supported and will be rejected with an
+UnauthenticatedException
+.
+Child element namespace
+The
+OperatorAccessIdentifier
+child element must be in
+no namespace
+(unqualified). Do not apply the parent's namespace prefix to it. See the XML example above for the correct format.
+Finding an existing identifier
+¶
+If an identifier has already been assigned, it is visible in the EUDR Information System:
+Navigate to
+Directory → Operators → [your operator]
+Look in the
+"Operator Identifiers"
+section for an entry of type
+"Web Service Access Identifier"
+If no identifier is present, contact the EUDR support team to have one generated.
+User information messages (V4 only)
+¶
+Introduced in V4
+The
+EudrUserMessage
+response header is available only on the V4 endpoints. V3 responses do not include it.
+Any announcements related to EUDR will appear in the
+EudrUserMessage
+element of the response header:
+<soapenv:Header>
+<!-- WS-Security and WebServiceClientId as usual -->
+...
+<eudr:EudrUserMessage>
+Test
+message
+</eudr:EudrUserMessage>
+</soapenv:Header>
+XSD access
+¶
+Replace
+?wsdl
+with
+?xsd=1
+,
+?xsd=2
+etc to retrieve the XSD schema (refer to the
+<xs:import>
+section in the WSDL for schema numbering).
+Service availability
+V3 endpoints remain available alongside V4 during the transition period, but will be deprecated in a future release — new integrations should target V4. As noted above, the service contracts are subject to change as the amendment of the Implementing Regulation (EU) 2024/3084 is finalised.
+Target audience
+¶
+This documentation is intended for:
+Economic operators
+with IT systems that manage DDS electronically and wish to automate submission to the EUDR Information System
+Authorised representatives
+acting on behalf of operators
+Micro or small primary operators
+submitting simplified declarations
+Software providers
+developing solutions to service operators' needs in submitting DDS or SD to the EUDR system
+Contact information
+¶
+Purpose
+Contact
+Registration and technical support
+SANTE-TRACES@ec.europa.eu
+Implementation guidance
+Deforestation Regulation implementation
+Note
+When contacting technical support, email titles must start with
+"EUDR API"
+. Questions should concern API behaviour, testing, errors, or integration.
+Versioning policy
+¶
+Service versions are identified by the suffix in the endpoint URL (e.g.,
+V4
+).
+When a new version is released without backward compatibility, the previous version remains available for a transition period to allow operators to adapt their systems.
+For the production environment, the duration of version coexistence is published in advance.
+Old versions are decommissioned after the transition period — operators are required to switch to the latest available version.
+Readers are invited to regularly verify whether new specifications are published, as services and their behaviour may evolve.
+API version history
+¶
+The EUDR Information System API has been released in four major versions:
+V1
+- the initial API, released with the original Regulation (EU) 2023/1115. Supported DDS submission and retrieval for operators.
+V2
+- an incremental update to V1 with additional retrieval operations and minor data model refinements. Both V1 and V2 supported only the Due Diligence Statement (DDS).
+V3
+- a redesign driven by Regulation (EU) 2025/2650, which introduced new actor types (micro or small primary operators, downstream operators), the Simplified Declaration (SD), and grouped declarations. V3 replaces the V1/V2 service contracts with new namespaces, operations, and data structures.
+V4
+(current) - an evolution of V3 for the operator services (DDS, SD). V4 keeps the V3 operations and data model, removes statement detail retrieval over the API (detail is UI-only), adds a human-readable reference-number status and a summary address, widens the SD internal reference type, and enables Member State submission of Simplified Declarations. The Competent Authority (
+EUDR4Authorities
+) service has its own V4, documented in the Competent Authority API Reference.
+The
+DDS V3 → V4
+and
+SD V3 → V4
+migration guides document the differences between V3 and V4. The earlier
+V1 → V4
+and
+V2 → V4
+guides and the
+Field-Level Mapping
+sections cover the differences between the other versions.
+Previous API versions (V1 and V2)
+¶
+API versions V1 and V2, which were available before the entry into application of Regulation (EU) 2025/2650, will be decommissioned with the release of V3. The regulatory amendment introduces structural changes to the data model and service contracts that are not backward-compatible.
+Due diligence statements submitted before the amendment remain accessible in read-only mode through the V3 API.
+Back to top
+Made with
+Material for MkDocs

@@ -1,0 +1,262 @@
+URL: https://withthegrid.com/knowledge/pannenweg-ii-gto/
+Scaricata: 2026-12-14 01:59 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+How Pannenweg II implements a GTO using the Teleport Gateway
+Teleport
+Teleport Gateway
+Connect and control renewable energy assets.
+Teleport: product overview
+Asset library
+Partner directory
+Monthly report
+FAQ
+Specs
+For who?
+Asset owners / IPPs
+Energy traders
+Installers
+OEMs
+Use cases
+➞ Reference projects
+Hear it from our customers: discover success stories across multiple use cases.
+BESS: Large-scale
+BESS: Mobile
+BESS: Small-scale
+Cable pooling, hybrid sites
+EV charging
+Energy hubs
+Local EMS
+Wind turbine control
+Solar (PV) control
+TSO/DSO compliance
+Asset Monitoring Platform
+Asset Monitoring Platform
+Insights and anomalie detection for grids, pipelines, transformers.
+AMP: Product overview
+IoT connectivity
+Managed solutions
+Monthly report
+Use cases
+Cathodic protection monitoring
+Digital leak detection
+Power quality monitoring
+Water grid monitoring
+Company
+Company
+About Withthegrid
+Manifesto
+Careers
+Security
+Press & Media
+Resources
+Teleport
+Teleport Gateway
+Connect and control renewable energy assets.
+Teleport: product overview
+Asset library
+Partner directory
+Monthly report
+FAQ
+Specs
+For who?
+Asset owners / IPPs
+Energy traders
+Installers
+OEMs
+Use cases
+➞ Reference projects
+Hear it from our customers: discover success stories across multiple use cases.
+BESS: Large-scale
+BESS: Mobile
+BESS: Small-scale
+Cable pooling, hybrid sites
+EV charging
+Energy hubs
+Local EMS
+Wind turbine control
+Solar (PV) control
+TSO/DSO compliance
+Asset Monitoring Platform
+Asset Monitoring Platform
+Insights and anomalie detection for grids, pipelines, transformers.
+AMP: Product overview
+IoT connectivity
+Managed solutions
+Monthly report
+Use cases
+Cathodic protection monitoring
+Digital leak detection
+Power quality monitoring
+Water grid monitoring
+Company
+Company
+About Withthegrid
+Manifesto
+Careers
+Security
+Press & Media
+Resources
+EN
+English ✓
+Dutch
+Greek
+Contact
+How Pannenweg II implements a Group Transport Agreement (GTO) using the Teleport Gateway
+Home
+→
+Blog
+→
+Projects & partnerships
+→
+How Pannenweg II implements a Group Transport Agreement (GTO) using the Teleport Gateway
+Projects & partnerships
+How Pannenweg II implements a Group Transport Agreement (GTO) using the Teleport Gateway
+By Anaïs Wampack
+Reading time: 5 minutes
+TL;DR
+Pannenweg II businesses overcame grid limits by signing a Group Transport Agreement (GTO) with Enexis, pooling their energy capacity to keep expanding. The Teleport Gateway and ACC’s cloud EMS ensure safe, optimized power flows across the energy hub.
+December 8, 2025
+Table of contents:
+What's a GTO?
+The technical backbone
+A blueprint
+Share the article:
+LinkedIn
+Email
+Copy link
+Link copied!
+Contact our team:
+Start the conversation
+The energy transition went from a question of generating enough green power to a question of logistics: how do we keep growing when the grid is full?
+For the businesses at Pannenweg II in Nederweert, this question was a real barrier to growth. As
+reported by Eva Rooijers in a story for FD,
+See: Rooijers, E. (2025, November 26).
+Op bedrijvenpark Pannenweg kunnen ondernemers eindelijk de ruimte op het stroomnet delen.
+FD Nederlands Dagblad.
+cheese processor Geris Dairy Solutions needed more power for new freezers to expand their facility by 50%, ventilator manufacturer Interduct faced monthly surcharge fines for charging their fleet of electric vans, and All-Inn Carwash had a roof full of solar panels but had to switch them off on sunny days because they could not feed back into the grid.
+They had two options: wait years for grid reinforcement, or rewrite the rules of how they use the existing grid. Under the leadership of park manager Wim Schilders and the Energy Trading Platform Pannenweg (EHP-P), 14 companies chose the latter. And after years of preparation, they signed a Group Transport Agreement (Groepstransportovereenkomst or GTO) with grid operator Enexis.
+What’s a Group Transport Agreement (GTO)?
+The concept stems from an observation: not everyone uses their maximum capacity at the same time. A bakery might peak in the early morning, while a logistics center peaks in the afternoon or a crane rental company charges at night. So what if, when one business isn’t using its full share, another could use it?
+That’s where the GTO comes in. This contract allows those companies to pool their individual rights into
+one collective "bucket" of capacity.
+Please note: The collective limit might be lower than the combined individual capacities of each participant as it is based on historical profiles. It usually represents between 60% and 80% of the total sum of the original individually contracted capacities.
+As long as the group stays within the collective limits, individual companies can exceed their old caps.
+However, this freedom comes with an important operational risk. If the group collectively exceeds the limit, the consequences can be severe, potentially leading to blackouts for the entire region or massive liability claims. To mitigate this risk, legal tools are not enough; you need a technical system that guarantees the group stays within the lines.
+The technical backbone
+A legal agreement is as important as the technology that enforces it. To manage the group’s limits, you need two things:
+Local connectivity (
+The Teleport
+):
+Every participating company installed a Teleport Gateway. The gateway connects directly to the company’s meters and flexible assets, such as batteries or solar inverters. It acts as the secure local entry point, reading data in real-time to monitor consumption and generation. It forwards this telemetry to the cloud-based Energy Management System (EMS) provided by ACC, and receives control setpoints to steer assets when necessary. It also provides a fallback logic in case the connectivity with the cloud is lost.
+Cloud intelligence (
+A Consultancy Company
+):
+ACC’s software calculates the available capacity for the group and determines which assets need to be steered – for instance, charging/discharging a battery, or curtailing PV – to keep the energy hub within the agreed collective limits.
+Supplier integration (
+OM | Nieuwe Energie
+):
+Because all companies share the same energy supplier, OM | Nieuwe Energie, the hub optimizes not just for grid capacity (kW) but also for energy volume (kWh).
+A blueprint
+On November 26, 2025,
+the agreement was officially signed.
+See: Enexis Groep. (2025, November 26).
+Enexis sluit eerste groepstransportovereenkomst met 14 bedrijven op Bedrijvenpark Pannenweg: mijlpaal voor slim en duurzaam stroomverbruik.
+It means that the companies can keep expanding and electrifying.
+This project was realized through the persistence of the park management and the technical expertise of partners like Rethink Zero (
+Marien Boonman
+&
+Enzo Diependaal
+) and ACC. It proves that with the right technical foundation, businesses can continue to grow despite the wait for more copper.
+Get started
+Are you developing an energy hub? The Teleport Gateway provides the secure, standardized connectivity required to make these complex collaborations work. Contact our team to discuss how we can support your project.
+Form not loading?
+Your privacy settings or ad blocker might be blocking this form.
+Please enable cookies/scripts for this site or contact us at
+info@withthegrid.com
+.
+ISO:27001 certified
+ISO:9001 certified
+To learn more about our products’ compliance and certifications, please
+contact us
+.
+Teleport
+Product overview
+FAQ
+Partner directory
+Asset library
+Monthly report
+Reference projects
+Use cases:
+Curtailment PV
+Curtailment wind
+Realtime Interface
+Battery (small)
+Battery (large)
+Battery (mobile)
+EV charging points
+Local EMS
+Hybrid plants (cable pooling)
+Energy hubs
+TSO/DSO compliance
+Technical:
+Status
+Documentation
+Asset Monitoring Platform
+Product overview
+IoT Connectivity
+Managed solutions
+Monthly report
+Managed solutions:
+Cathodic Protection
+Power Quality Monitoring
+Leak detection
+Water grid
+Technical:
+Status
+Documentation
+API
+Company
+About us
+Manifesto
+Join us!
+Security
+Press and media
+Blog
+Legal
+Disclaimer
+Privacy Policy
+Cookie Policy
+Management Policy
+Responsible disclosure
+Declarations of conformity
+Terms and conditions
+Manage Cookie Consent
+To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+Functional
+Functional
+Always active
+The technical storage or access is strictly necessary for the legitimate purpose of enabling the use of a specific service explicitly requested by the subscriber or user, or for the sole purpose of carrying out the transmission of a communication over an electronic communications network.
+Preferences
+Preferences
+The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user.
+Statistics
+Statistics
+The technical storage or access that is used exclusively for statistical purposes.
+The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you.
+Marketing
+Marketing
+The technical storage or access is required to create user profiles to send advertising, or to track the user on a website or across several websites for similar marketing purposes.
+Manage options
+Manage services
+Manage {vendor_count} vendors
+Read more about these purposes
+Accept
+Deny
+View preferences
+Save preferences
+View preferences
+{title}
+{title}
+{title}
+Manage consent

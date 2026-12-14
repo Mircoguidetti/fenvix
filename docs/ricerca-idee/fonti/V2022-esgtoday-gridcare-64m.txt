@@ -1,0 +1,159 @@
+URL: https://www.esgtoday.com/?p=23650
+Scaricata: 2026-12-14 02:00 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+GridCARE Raises $64 Million to Squeeze More Power out of Grids - ESG Today
+ESG Investing, sustainable finance & business sustainability news
+Twitter
+Facebook
+LinkeIn
+ESG investing news, analysis, research and information
+Top Stories
+ESG News
+Companies
+Government
+Investors
+Regulators
+Sustainable Finance
+ESG Solutions
+ESG Tools, Services
+Companies
+Companies
+Investors
+Investors
+ESG Disclosure
+ESG Reporting
+Analysis
+Regulators
+Reports, Studies
+Newsfeed
+Resources
+Events
+About
+About us
+Our Team
+Advertise With Us
+Energy Transition
+/
+Private Equity & Venture Capital
+GridCARE Raises $64 Million to Squeeze More Power out of Grids
+Kenny Fisher
+May 19, 2026
+Grid intelligence startup GridCARE announced that it has raised $64 million in a Series A financing round, with proceeds aimed at scaling the company’s AI-powered platform designed to help data centers gain faster access to electricity from the grid.
+According to the company, despite existing power infrastructure operating at only approximately 30% utilization on average, large-scale projects such as AI data centers often face interconnection timelines of six to 10 years and require costly grid upgrades, paid for by customers.
+Founded in 2024, California-based GridCARE has developed GridCARE Energize, a platform that uses physics-based AI to identify and activate near-term capacity on today’s grid, enabling AI factories, utilities, and energy providers to unlock underutilized capacity and accelerate the delivery of large-scale AI infrastructure.
+The company said that the platform evaluates quadrillions of grid conditions in real time, modeling congestion, outages, weather and demand variability simultaneously to identify available capacity that traditional interconnection processes cannot detect. The platform compresses interconnection timelines from years to months, the company added, enabling AI factories, utilities, and energy providers to bring gigawatts of new power online and operate reliably.
+GridCARE said that the new capital will support the expansion of its GridCARE Energize platform and help establish “Power Acceleration” as a new category focused on delivering power infrastructure for the AI economy. The company added that it is currently engaged in projects spanning more than a dozen markets and over 2 GW of new AI compute capacity, and has unlocked more than $10 billion in economic value for data center developers by accelerating the deployment of hundreds of megawatts of power capacity.
+Amit Narayan, co-founder and CEO of GridCARE said:
+“This gap between when power is needed and when it can be delivered is emerging as one of the most significant constraints on growth in the AI economy. We call this the Time-to-Energize Crisis. It’s leaving AI factories waiting for power when they should be driving progress, slowing critical innovation across health, education, and climate, and putting national security and competitiveness at risk.”
+The new funding round was led by Sutter Hill Ventures, an original investor in NVIDIA, Snowflake and Astera Labs, and new investors John Doerr, an early investor in Amazon, Google and Netscape, National Grid Partners, Future Energy Ventures, Laurene Powell Jobs’ Emerson Collective, and Stanford University, with participation from existing investors Xora, Aina Ventures, Overture, Acclimate Ventures, and Clearvision Ventures, alongside several individuals and family offices deeply involved in the AI infrastructure buildout.
+Vic Miller, Managing Director at Sutter Hill Ventures said:
+“A year ago, few people were talking about power as a bottleneck for AI – today it’s the rate-limiting step for the entire industry. GridCARE is directly addressing that bottleneck, with an unmatched team, deep domain expertise, and overwhelming customer demand. Power sits beneath every other layer of the AI stack, and we believe Power Acceleration will be the key technology that enables the AI economy to scale.”
+Kenny Fisher
+Kenny Fisher is a writer and editor covering ESG, finance, and broader business trends. Most recently, Kenny worked as a content writer at Oanda, a leading online currency trading firm.  His articles have been featured on major business and financial online media platforms.
+Related Posts
+Energy Transition
+/
+Bain Capital Signs SAF Purchase Deal with Delta to Address Travel Emissions
+Private Equity & Venture Capital
+/
+Copenhagen Infrastructure Partners Raises €2.5 Billion for Energy Transition Credit Fund
+Energy Transition
+/
+Rivan Raises $100 Million to Build Supply Chain for Low-Cost Synthetic Fuels
+‹
+Carbon Equity Launches Fund Giving Investors Access to Energy Transition Loans
+›
+Temasek Likely to Miss 2030 Portfolio Decarbonization Goals, Remains Committed to Net Zero by 2050: CEO
+ESG Today Newsletter
+Daily climate, sustainable finance & policy coverage
+✓ Subscribed!
+✉ SUBSCRIBE
+Free daily · Unsubscribe anytime
+Sustainable Finance
+Copenhagen Infrastructure Partners Raises €2.5 Billion for Energy Transition Credit Fund
+AIIB Signs $1.25 Billion Finance Deals to Back Decarbonization Projects in India
+ChainCraft Raises $170 Million to Replace Fossil Fuels, Palm Oil with Green Chemicals
+HSBC Launches $1 Billion Energy Transition Finance Facility for Mexican Companies
+Government
+Canada to Miss 2030 Climate Target, Resets 2050 Net Zero Strategy
+EU Lawmakers Back Major Reforms to Emissions Trading System to Ease Pressure on Industry
+EU Commission Launches €5.2 Billion in Funding for Clean Tech, Industrial Decarbonization Projects
+EU Commission Greenlights €2.1 Billion State Aid for Synthetic Sustainable Aviation Fuel Production
+Categories
+Select Category
+Companies
+Energy Transition
+Environment
+ESG Reporting
+ESG Tools, Services
+Executive Moves
+Governance
+Government
+Guest Posts
+Investors
+M&A
+New funds & products
+Platforms & Markets
+Private Equity & Venture Capital
+Professional bodies
+Regulators
+Reports, Studies
+Social
+Social & Governance
+Sustainable Finance
+Back to Top
+Twitter
+Facebook
+LinkeIn
+Home
+About us
+Disclosure, cookies & privacy policy
+©
+ESG Today
+2026
+ESG Today Newsletter
+Daily coverage of climate, sustainable finance and policy —
+delivered straight to your inbox every morning.
+Get the Newsletter
+ESG Today Newsletter
+Daily coverage of climate, sustainable finance and policy —
+delivered straight to your inbox every morning.
+Get the Newsletter
+×
+ESG Today Newsletter
+Daily coverage of climate, sustainable finance and policy — delivered straight to your inbox.
+Email Address *
+First Name
+Last Name
+Level
+Select...
+C-Level
+SVP / EVP
+Director / VP
+Manager / Supervisor
+Mid or Entry Level
+Freelance / Contract
+Student / Intern
+Retired
+Other
+Function
+Select...
+Accounting & Finance
+Business Development & Sales
+Customer Support
+Facilities
+HR & Talent
+Legal
+Marketing & Communications
+Operations
+Procurement & Contracting
+R & D
+Strategy
+Supply Chain & Distribution
+Sustainability
+Technology
+Investing
+Other
+✉ Get the Newsletter
+Free daily newsletter · Unsubscribe anytime

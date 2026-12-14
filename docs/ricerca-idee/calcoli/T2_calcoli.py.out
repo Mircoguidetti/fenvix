@@ -1,76 +1,113 @@
 ==============================================================================
 IDEA A - inferenza su parco misto (decode sulle GPU gia' pagate)
 Cosa si conta: risparmio annuo di chi serve inferenza su un parco di GPU tipo H100,
-se la parte 'decode' passa su GPU meno care, a parita' di token. Nostra quota 20%.
+se la parte 'decode' passa su GPU meno care, a parita' di token. Nostra quota 25%.
+ATTENZIONE: 25% e 39% vengono da una tabella che Spheron chiama 'representative. Actual results vary'
+[T2004 riga 300]: numeri illustrativi, non misurati.
 ------------------------------------------------------------------------------
   32 GPU | TCO proprietario H100 (InferenceX, lug 2026) [T2021] | spesa      262,380 $/anno
-   basso 10% (IPOTESI)                                    : risparmio      26,238 $  nostro      5,248 $
-   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio      65,595 $  nostro     13,119 $
-   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio     102,328 $  nostro     20,466 $
+   basso 10% (IPOTESI)                                    : risparmio      26,238 $  nostro      6,559 $
+   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio      65,595 $  nostro     16,399 $
+   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio     102,328 $  nostro     25,582 $
   32 GPU | affitto on-demand H100 Spheron [T2004]               | spesa      641,372 $/anno
-   basso 10% (IPOTESI)                                    : risparmio      64,137 $  nostro     12,827 $
-   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio     160,343 $  nostro     32,069 $
-   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio     250,135 $  nostro     50,027 $
+   basso 10% (IPOTESI)                                    : risparmio      64,137 $  nostro     16,034 $
+   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio     160,343 $  nostro     40,086 $
+   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio     250,135 $  nostro     62,534 $
   32 GPU | mediana neocloud H100 dic 2026 [T2030]               | spesa      962,058 $/anno
-   basso 10% (IPOTESI)                                    : risparmio      96,206 $  nostro     19,241 $
-   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio     240,515 $  nostro     48,103 $
-   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio     375,203 $  nostro     75,041 $
+   basso 10% (IPOTESI)                                    : risparmio      96,206 $  nostro     24,051 $
+   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio     240,515 $  nostro     60,129 $
+   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio     375,203 $  nostro     93,801 $
 
  128 GPU | TCO proprietario H100 (InferenceX, lug 2026) [T2021] | spesa    1,049,518 $/anno
-   basso 10% (IPOTESI)                                    : risparmio     104,952 $  nostro     20,990 $
-   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio     262,380 $  nostro     52,476 $
-   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio     409,312 $  nostro     81,862 $
+   basso 10% (IPOTESI)                                    : risparmio     104,952 $  nostro     26,238 $
+   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio     262,380 $  nostro     65,595 $
+   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio     409,312 $  nostro    102,328 $
  128 GPU | affitto on-demand H100 Spheron [T2004]               | spesa    2,565,489 $/anno
-   basso 10% (IPOTESI)                                    : risparmio     256,549 $  nostro     51,310 $
-   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio     641,372 $  nostro    128,274 $
-   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio   1,000,541 $  nostro    200,108 $
+   basso 10% (IPOTESI)                                    : risparmio     256,549 $  nostro     64,137 $
+   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio     641,372 $  nostro    160,343 $
+   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio   1,000,541 $  nostro    250,135 $
  128 GPU | mediana neocloud H100 dic 2026 [T2030]               | spesa    3,848,233 $/anno
-   basso 10% (IPOTESI)                                    : risparmio     384,823 $  nostro     76,965 $
-   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio     962,058 $  nostro    192,412 $
-   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio   1,500,811 $  nostro    300,162 $
+   basso 10% (IPOTESI)                                    : risparmio     384,823 $  nostro     96,206 $
+   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio     962,058 $  nostro    240,515 $
+   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio   1,500,811 $  nostro    375,203 $
 
  512 GPU | TCO proprietario H100 (InferenceX, lug 2026) [T2021] | spesa    4,198,072 $/anno
-   basso 10% (IPOTESI)                                    : risparmio     419,807 $  nostro     83,961 $
-   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio   1,049,518 $  nostro    209,904 $
-   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio   1,637,248 $  nostro    327,450 $
+   basso 10% (IPOTESI)                                    : risparmio     419,807 $  nostro    104,952 $
+   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio   1,049,518 $  nostro    262,380 $
+   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio   1,637,248 $  nostro    409,312 $
  512 GPU | affitto on-demand H100 Spheron [T2004]               | spesa   10,261,955 $/anno
-   basso 10% (IPOTESI)                                    : risparmio   1,026,195 $  nostro    205,239 $
-   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio   2,565,489 $  nostro    513,098 $
-   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio   4,002,162 $  nostro    800,432 $
+   basso 10% (IPOTESI)                                    : risparmio   1,026,195 $  nostro    256,549 $
+   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio   2,565,489 $  nostro    641,372 $
+   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio   4,002,162 $  nostro  1,000,541 $
  512 GPU | mediana neocloud H100 dic 2026 [T2030]               | spesa   15,392,932 $/anno
-   basso 10% (IPOTESI)                                    : risparmio   1,539,293 $  nostro    307,859 $
-   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio   3,848,233 $  nostro    769,647 $
-   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio   6,003,243 $  nostro  1,200,649 $
+   basso 10% (IPOTESI)                                    : risparmio   1,539,293 $  nostro    384,823 $
+   medio 25% (Spheron FAQ, venditore) [T2004]             : risparmio   3,848,233 $  nostro    962,058 $
+   alto 39% (Spheron, stesso throughput, venditore) [T2004]: risparmio   6,003,243 $  nostro  1,500,811 $
 
-Controllo con i token (modo 1, stesso conto fatto dai token in awk):
+Conto con i token (NON e' una conferma: usa lo stesso 39% di Spheron, la coincidenza con la riga 128 GPU e' automatica):
   costo per milione di token: omogeneo 0.892 $, misto 0.538 $, risparmio 39.7%
-    32 GPU H100 a 2,57 $/h:   0.65 mila mld token/anno -> risparmio     228,741 $, nostro     45,748 $
-   128 GPU H100 a 2,57 $/h:   2.58 mila mld token/anno -> risparmio     914,964 $, nostro    182,993 $
-   512 GPU H100 a 2,57 $/h:  10.33 mila mld token/anno -> risparmio   3,659,858 $, nostro    731,972 $
+    32 GPU H100 a 2,57 $/h:   0.65 mila mld token/anno -> risparmio     228,741 $, nostro     57,185 $
+   128 GPU H100 a 2,57 $/h:   2.58 mila mld token/anno -> risparmio     914,964 $, nostro    228,741 $
+   512 GPU H100 a 2,57 $/h:  10.33 mila mld token/anno -> risparmio   3,659,858 $, nostro    914,964 $
 
-Contro-prova (avvocato del diavolo): costo per milione di token, Qwen 3.5 397B, 118 tok/s/utente
-  B200 0,049 $ contro RTX PRO 6000 0,35 $ [T2020]: la GPU nuova costa 86% in meno per token.
+Contro-prova 1 (HBM contro GDDR, stessa generazione): Qwen 3.5 397B, 118 tok/s/utente, traccia 8k/1k fp4
+  B200 0,049 $ contro RTX PRO 6000 0,35 $ per Mtok [T2020]: la B200 costa 86% in meno per token.
+Contro-prova 2 (NUOVO contro VECCHIO, stessa traccia agentica fp8, stessa pagina) [T4007]:
+   71 tok/s/utente: B200 0.013 $/Mtok, H100 0.054 $/Mtok -> H100 costa 4.2 volte la B200
+  123 tok/s/utente: B200 0.014 $/Mtok, H100 0.091 $/Mtok -> H100 costa 6.5 volte la B200
+  176 tok/s/utente: B200 0.022 $/Mtok, H100 0.130 $/Mtok -> H100 costa 5.9 volte la B200
   Quindi chi deve CRESCERE compra GPU nuove; il parco misto vale solo per le GPU gia' pagate.
+
+Valore sul PARCO GIA' PAGATO (rilievo M5): il mix da' k% di capacita' in piu' con le stesse GPU;
+vale solo se la domanda cresce di g%: si evita di comprare/affittare min(g,k) x N H100 in piu'.
+k e g sono IPOTESI (k=39% e' il caso Spheron illustrativo, convertito in capacita' = 1/(1-0,39)-1 = 64%).
+  128 H100, k=10% g=0% TCO 1,17: evitati          0 $/anno, nostro         0 $
+  128 H100, k=10% g=0% affitto 2,86: evitati          0 $/anno, nostro         0 $
+  128 H100, k=10% g=20% TCO 1,17: evitati    104,952 $/anno, nostro    26,238 $
+  128 H100, k=10% g=20% affitto 2,86: evitati    256,549 $/anno, nostro    64,137 $
+  128 H100, k=10% g=50% TCO 1,17: evitati    104,952 $/anno, nostro    26,238 $
+  128 H100, k=10% g=50% affitto 2,86: evitati    256,549 $/anno, nostro    64,137 $
+  128 H100, k=25% g=0% TCO 1,17: evitati          0 $/anno, nostro         0 $
+  128 H100, k=25% g=0% affitto 2,86: evitati          0 $/anno, nostro         0 $
+  128 H100, k=25% g=20% TCO 1,17: evitati    209,904 $/anno, nostro    52,476 $
+  128 H100, k=25% g=20% affitto 2,86: evitati    513,098 $/anno, nostro   128,274 $
+  128 H100, k=25% g=50% TCO 1,17: evitati    262,380 $/anno, nostro    65,595 $
+  128 H100, k=25% g=50% affitto 2,86: evitati    641,372 $/anno, nostro   160,343 $
+  128 H100, k=64% g=0% TCO 1,17: evitati          0 $/anno, nostro         0 $
+  128 H100, k=64% g=0% affitto 2,86: evitati          0 $/anno, nostro         0 $
+  128 H100, k=64% g=20% TCO 1,17: evitati    209,904 $/anno, nostro    52,476 $
+  128 H100, k=64% g=20% affitto 2,86: evitati    513,098 $/anno, nostro   128,274 $
+  128 H100, k=64% g=50% TCO 1,17: evitati    524,759 $/anno, nostro   131,190 $
+  128 H100, k=64% g=50% affitto 2,86: evitati  1,282,744 $/anno, nostro   320,686 $
 
 ==============================================================================
 IDEA B - inferenza che segue la potenza (allaccio flessibile ottenuto spostando l'inferenza)
 Cosa si conta: valore di accendere un sito di inferenza N mesi prima grazie a un allaccio
 flessibile; due livelli: ricavi di mercato e ricavi contrattuali dello sviluppatore.
+SONO RICAVI LORDI, NON MARGINE. 24 mesi = caso Aligned/PGE, ottenuto con una BATTERIA da 31 MW [T2010 riga 151],
+non con lo spostamento del software: e' il caso 'con batteria', non il caso del nostro prodotto.
 ------------------------------------------------------------------------------
-     5 MW,  6 mesi prima: ricavi di mercato     25.0-    30.0 M$; ricavi sviluppatore     4.5 M$; 1% di questi a noi  0.04 M$
-     5 MW, 24 mesi prima: ricavi di mercato    100.0-   120.0 M$; ricavi sviluppatore    18.0 M$; 1% di questi a noi  0.18 M$
-    20 MW,  6 mesi prima: ricavi di mercato    100.0-   120.0 M$; ricavi sviluppatore    18.0 M$; 1% di questi a noi  0.18 M$
-    20 MW, 24 mesi prima: ricavi di mercato    400.0-   480.0 M$; ricavi sviluppatore    72.0 M$; 1% di questi a noi  0.72 M$
-   100 MW,  6 mesi prima: ricavi di mercato    500.0-   600.0 M$; ricavi sviluppatore    90.0 M$; 1% di questi a noi  0.90 M$
-   100 MW, 24 mesi prima: ricavi di mercato   2000.0-  2400.0 M$; ricavi sviluppatore   360.0 M$; 1% di questi a noi  3.60 M$
+     5 MW,  6 mesi prima: ricavi di mercato     21.0-    27.0 M$; ricavi sviluppatore     4.5 M$; 1% di questi a noi  0.04 M$
+     5 MW, 24 mesi prima (con batteria): ricavi di mercato     84.0-   108.0 M$; ricavi sviluppatore    18.0 M$; 1% di questi a noi  0.18 M$
+    20 MW,  6 mesi prima: ricavi di mercato     84.0-   108.0 M$; ricavi sviluppatore    18.0 M$; 1% di questi a noi  0.18 M$
+    20 MW, 24 mesi prima (con batteria): ricavi di mercato    336.0-   432.0 M$; ricavi sviluppatore    72.0 M$; 1% di questi a noi  0.72 M$
+   100 MW,  6 mesi prima: ricavi di mercato    420.0-   540.0 M$; ricavi sviluppatore    90.0 M$; 1% di questi a noi  0.90 M$
+   100 MW, 24 mesi prima (con batteria): ricavi di mercato   1680.0-  2160.0 M$; ricavi sviluppatore   360.0 M$; 1% di questi a noi  3.60 M$
   (1% e' IPOTESI: nessun prezzo pubblico di Emerald/GridCARE trovato)
 
 ==============================================================================
 IDEA C - CI che non ricalcola (cache verificata senza migrare a Bazel)
-Cosa si conta: minuti di runner self-hosted evitati, valorizzati al prezzo della quota
-GitHub di 0,002 $/min (annunciata e rinviata) e al runner ospitato da 1 core (stesso prezzo) [T2016].
+Cosa si conta: minuti di runner evitati x prezzo di un minuto di MACCHINA. Prezzo: listino GitHub dei
+runner OSPITATI Linux x64 [T4005]: 1 core 0,002; 2 core 0,006; 4 core 0,012; 8 core 0,022 $/min.
+Per un runner proprio e' un TETTO (la propria macchina costa meno del listino GitHub: non verificato quanto).
+Minuti: utente che stimava 3.500 $/mese alla tassa di 0,002 $/min, cioe' 1,75 M min/mese [T2016].
 ------------------------------------------------------------------------------
-  1.75 M min/mese, evitati 20%: risparmio     8,400 $/anno, nostro    1,680 $/anno
-  1.75 M min/mese, evitati 35%: risparmio    14,700 $/anno, nostro    2,940 $/anno
-  1.75 M min/mese, evitati 50%: risparmio    21,000 $/anno, nostro    4,200 $/anno
-  Nota: al prezzo di 0,002 $/min il valore e' piccolo; il valore vero (tempo degli sviluppatori) non e' contato.
+  1 core (0.002 $/min), evitati 20%: risparmio      8,400 $/anno, nostro     2,100 $/anno
+  1 core (0.002 $/min), evitati 50%: risparmio     21,000 $/anno, nostro     5,250 $/anno
+  2 core (0.006 $/min), evitati 20%: risparmio     25,200 $/anno, nostro     6,300 $/anno
+  2 core (0.006 $/min), evitati 50%: risparmio     63,000 $/anno, nostro    15,750 $/anno
+  4 core (0.012 $/min), evitati 20%: risparmio     50,400 $/anno, nostro    12,600 $/anno
+  4 core (0.012 $/min), evitati 50%: risparmio    126,000 $/anno, nostro    31,500 $/anno
+  8 core (0.022 $/min), evitati 20%: risparmio     92,400 $/anno, nostro    23,100 $/anno
+  8 core (0.022 $/min), evitati 50%: risparmio    231,000 $/anno, nostro    57,750 $/anno
+  Il tempo degli sviluppatori e degli agenti che aspettano non e' contato.

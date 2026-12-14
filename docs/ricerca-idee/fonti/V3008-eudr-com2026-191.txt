@@ -1,0 +1,4 @@
+URL: https://www.cdep.ro/afaceri_europene/CE/2026/COM_2026_191_1_EN_ACT_part1_v2.pdf
+Scaricata: 2026-12-14 02:00 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

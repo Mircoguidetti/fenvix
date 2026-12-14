@@ -1,0 +1,274 @@
+URL: https://www.strtrade.com/trade-news-resources/str-trade-report/march/cbp-clarifies-limits-for-importer-services-tech-platforms
+Scaricata: 2026-12-14 02:00 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+CBP Clarifies Limits for Importer Services Tech Platforms | Sandler, Travis & Rosenberg, P.A.
+Skip to main content
+Open Menu
+Open Search
+Careers
+Services
+Services
+Services
+View all services
+Customs & Import Compliance
+Customs & Import Compliance
+Overview
+Tariff Classification
+Customs Valuation
+Country of Origin & Marking
+Forced Labor: Programs, Section 307 WROs & Detentions
+Customs Inquiries, Rulings, & Protests
+Proactive Risk Assessments & Import Compliance Reviews
+IPR: Trademarks, Copyrights & Gray Market
+Import Quotas, Licenses & Permits
+Government Procurement: BAA, TAA & Other Buy America Provisions
+Product Admissibility & Safety
+Duty Savings, Tariff Mitigation & Supply Chain Efficiencies
+Duty Savings, Tariff Mitigation & Supply Chain Efficiencies
+Overview
+First Sale Valuation
+Duty Refund & Recovery Program
+Free Trade Agreements and Trade Preference Programs
+Tariff Classification Engineering & Chapter 98 Provisions
+Foreign-Trade Zones
+Bonded Facilities & Movements
+Section 232 & 301 China Tariffs Exclusion / Avoidance Opportunities
+CTPAT Supply Chain Security & Trade Compliance Programs
+E-Commerce & Section 321 De Minimis
+M&A Due Diligence
+Duty Drawback
+Customs / Trade Audits & Enforcement
+Customs / Trade Audits & Enforcement
+Overview
+Prior Disclosures
+Customs Audit Support
+Seizures & Forfeitures
+Penalties
+Liquidated Damages
+Litigation & Dispute Resolution
+Litigation & Dispute Resolution
+Overview
+Customs & International Trade Settlement / Litigation
+Surety & Insurance Settlement / Litigation
+Transportation & Cargo Settlement / Litigation
+Federal Maritime Commission (FMC) Services
+Government Relations Representation & Advocacy
+Government Relations Representation & Advocacy
+Overview
+Trade Legislation
+Trade Policy & Regulation
+Regulatory Agency Strategy & Representation
+Trade Remedies Advocacy
+Trade Remedies Advocacy
+Overview
+Antidumping & Countervailing Duty Investigations & Proceedings
+Section 301 Unfair Trade Practice Proceedings
+Section 232 National Security Proceedings
+Section 201 Escape Clause Proceedings
+Section 337 Unfair Trade / Trademark Infringement
+Export Compliance & Sanctions
+Export Compliance & Sanctions
+Overview
+Commodity Jurisdiction & Classification
+Licensing & License Exceptions
+Export Controls, Sanctions & Embargoes
+Deemed Exports & Technology Transfers
+Export Compliance Programs (BIS, DDTC, OFAC, Census)
+Investigations, Voluntary Self-Disclosures & Audits
+The Committee on Foreign Investment in the United States (CFIUS)
+Asia-Pacific Practice
+Asia-Pacific Practice
+Overview
+Asia-Pacific Support for Global Trade Issues
+Asia-Pacific Import & Export Compliance
+Industries Served
+Industries Served
+Overview
+Food, Beverage & Perishables (USDA Regulated)
+Heavy Industry
+Automotive
+Electronics & High-Tech
+Fashion & Retail
+Life Sciences
+Textile & Apparel
+Trade News & Resources
+Trade News & Resources
+Trade News & Resources
+View all
+All News
+STR Trade Report
+Two Minutes in Trade Podcast
+Advisories
+Tariff Action Updates & Resource Center
+Trade Report en Español
+Subscribe
+Training
+Training
+Training
+View all webinars
+Upcoming Webinars
+On Demand Webinars
+Customs Broker Exam Prep Course
+Continuing Education for Licensed Customs Brokers
+Corporate Webinar Subscriptions
+Customized Training & Benchmarking
+Professionals
+About
+About
+About
+Company Overview
+Company
+Company
+Overview
+Our Firm
+Leadership
+Art Collection
+Careers
+Firm News & Events
+Firm News & Events
+Overview
+Press Coverage
+Press Releases
+Upcoming Events
+Past Events
+Careers
+Locations
+Locations
+Locations
+View all locations
+Washington, D.C.
+New York, NY
+Hong Kong, China
+Miami, FL
+San Francisco, CA
+Houston, TX
+Boston, MA
+Guangzhou, China
+Los Angeles, CA
+Portland, ME
+Buffalo, NY
+Contact
+Open Search
+Careers
+Search
+search
+Search
+Close
+March 20, 2026 // Trade Report
+CBP Clarifies Limits for Importer Services Tech Platforms
+Subscribe to daily updates
+Go Back to Trade Report
+In
+a ruling
+dated Jan. 16, 2026, but only recently made public, U.S. Customs and Border Protection sets some guidelines for providers of automated importer services.
+This ruling involves a foreign online platform that does not have an organizational customs broker license or a national permit that provides various services to potential importers for a fee. The ruling holds that the company is impermissibly conducting customs business by engaging in some of these activities.
+Connecting Importers and Brokers
+The platform connects importers, who upload shipping documents and provide entry, to third-party customs brokers, who make entry on behalf of the importers. CBP finds that this activity is permissible without a license because the company is not actively participating in deciding what information must be transmitted to a broker for entry purposes or the transmission of such documents and data to CBP. At the same time, CBP notes that the company may not act as an intermediary between an importer and broker in the formation or execution of a power of attorney and that that the company’s chat function raises confidentiality concerns.
+OCR Tool
+The company enables importers to utilize an optical character recognition tool that scans uploaded shipping documents and identifies information that will be utilized to make entry and can pre-fill that data into an entry document. However, the ruling states, 19 USC 1641(a)(2) explicitly defines “customs business” to include the preparation of documents or forms in any format, or parts thereof, that are ultimately intended to be filed with CBP, and the agency has thus consistently held that an unlicensed entity is precluded from inputting entry data into a filing that will be transmitted to CBP.
+Classification Tool
+Importers can input information for specific articles (e.g., product name, material, and end-use) into an artificial intelligence classification tool that then generates suggested HTSUS subheadings. The number of potential suggestions is tied to the specificity and sufficiency of the information given.
+CBP holds that customs business is not being conducted if this tool only derives potential subheadings to the six-digit level; i.e., if it provides general classification information disconnected from an actual or intended importation requiring entry. However, if the tool is providing subheadings at the eight- or ten-digit level to customers that have engaged a third-party broker to make entry through the company’s platform, it is impermissibly directing customers and brokers on how to prepare the requisite entry documents.
+Importer ID Forms
+The company has also certified and submitted CBP Form 5106 (create/update importer identity form) on behalf of several new importers. The ruling states that this constitutes customs business, because it is the preparation of a document or form intended to be filed with CBP in furtherance of making entry, that only a licensed customs broker may engage in on behalf of another party.
+Other
+CBP also finds that the company may be violating (1) 19 CFR 111.36(b) if the fee paid to it by an importer seeking to engage a third-party broker is tied to the entry filed by the broker and (2) 19 CFR 111.3(a) because it is conducting customs business outside the customs territory of the U.S.
+Copyright © 2026 Sandler, Travis & Rosenberg, P.A.; WorldTrade Interactive, Inc. All rights reserved.
+Share This Post
+Share on LinkedIn
+Share on X (Twitter)
+Share on Facebook
+Share via Email
+Practice Areas
+Customs & Import Compliance
+ST&R: International Trade Law & Policy
+Since 1977, we have set the standard for international trade lawyers and consultants, providing comprehensive and effective customs, import and export services to clients worldwide.
+View Our Services
+Related Trade Report Articles
+December 10, 2026 | Trade Report
+Customs Advisory Committee Seeks New Members
+Customs & Import Compliance
+Learn More
+December 3, 2026 | Trade Report
+Customs Assistance Pacts Signed with Two Countries
+Customs & Import Compliance
+Learn More
+December 1, 2026 | Trade Report
+Trade Enforcement Expanding Beyond CBP; Learn More at Dec. 3 Webinar
+Customs & Import Compliance
+Learn More
+November 30, 2026 | Trade Report
+Heightened Import Disclosure Requirements Get Extended Comment Period
+Customs & Import Compliance
+Learn More
+November 24, 2026 | Trade Report
+IOR Rule, Business Identifier Functionality Added to ACE Schedule
+Customs & Import Compliance
+Learn More
+November 23, 2026 | Trade Report
+Cotton Import Fee Falls Again
+Customs & Import Compliance, Textile & Apparel
+Learn More
+Receive
+STR Trade Report
+articles directly in your inbox
+Subscribe now
+Services
+Import, Customs & Related Regulatory Compliance
+Duty Savings & Tariff Mitigation
+Government Relations Representation & Advocacy
+Customs Audits & Investigations
+Trade Remedies Advocacy
+Export Compliance
+China & Asia-Pacific Services
+Industries Served
+Trade News & Resources
+All News
+STR Trade Report
+Two Minutes in Trade Podcast
+Advisories
+Tariff Action Updates & Resource Center
+Trade Report en Español
+Subscribe
+Training
+Upcoming Webinars
+On Demand Webinars
+Customs Broker Exam Prep Course
+Continuing Education for Licensed Customs Brokers
+Corporate Webinar Subscriptions
+Customized Training & Benchmarking
+Professionals
+About
+Careers
+Leadership
+Art Collection
+Firm News & Events
+Our International Trade Law Firm
+Locations
+Washington, D.C.
+New York, NY
+Hong Kong, China
+Miami, FL
+San Francisco, CA
+Houston, TX
+Boston, MA
+Guangzhou, China
+Los Angeles, CA
+Portland, ME
+Buffalo, NY
+Contact
+Contact us
+**The hiring of an attorney is an important decision that should not be based solely upon advertisements. Before you decide, ask us to send you free written information about our qualifications and experience. Materials contained on this site are for informational purposes only and not to be considered legal advice.
+Copyright © 2026 Sandler, Travis & Rosenberg, P.A.; WorldTrade Interactive, Inc. All rights reserved.
+Site Map
+Terms & Conditions
+Privacy Policy
+Copyright/Trademark
+Cookie Consent
+We have updated our Privacy Policy relating to our use of cookies on our website and the sharing of information. By continuing to use our website or subscribe to our publications, you agree to the
+Privacy Policy
+and
+Term & Conditions
+.
+Close cookie consent

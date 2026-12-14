@@ -1,0 +1,197 @@
+URL: https://www.live-eo.com/tradeaware-pricing
+Scaricata: 2026-12-14 02:01 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+tradeaware pricing
+Products
+TradeAware
+End-to-end EUDR software solution
+Pricing
+Precision Deforestation Analytics
+Integrated Legal Analysis
+ERP Integration
+DDS Submission & TRACES
+Supplier Onboarding
+Treeline
+Vegetation management platform
+Automated Risk Detection and Classification
+Risk Prioritization Engine
+Work Management
+Reporting Tools
+SurfaceScout
+AI-powered pipeline monitoring solution
+Automated Risk Detection and Prioritization
+Integrated Case Management
+Audit-Ready Reporting
+Historical Change Analysis
+Integrations
+Plug LiveEO insights directly into your workflows via secure, flexible APIs
+Security & Compliance
+Built for enterprise-grade trust, privacy, and regulatory alignment
+Twinspector
+The first satellite constellation built for infrastructure monitoring
+Not sure which is the right product for you?
+Button Text
+Button Text
+Contact our expert team
+Solutions
+Solutions by:
+Industry
+Use Case
+Team
+TradeAware
+Paper & Publishing Supply Chain
+Retail & Wholesale
+Treeline
+Electric Utilities
+Rail Operators
+SurfaceScout
+Oil Pipeline Operations
+Gas Pipeline Operations
+TradeAware
+Operators
+Traders
+DCF Sourcing
+Treeline
+Cycle Optimization
+Outage Prevention
+Risk-Based Vegetation Planning
+Cutback Audit
+Proactive Wildfire Defense
+SurfaceScout
+Third-Party Risk Mitigation
+Natural Hazard Monitoring
+Field Optimization
+Regulatory Compliance
+TradeAware
+Procurement
+Compliance / IT
+Treeline
+Vegetation Management
+Asset Managers
+Utility Leadership
+SurfaceScout
+Damage Prevention
+Customers
+Our liveEO customers:
+Case Studies
+See how industry leaders put satellite insights into action
+Testimonials
+Trusted feedback from teams managing risk at scale
+Customers
+Resources
+Featured resources
+EUDR In 20 Days: Hand It Off, Keep Control
+The Performance Guarantee Behind Your Deforestation Score
+Educational Content
+Webinars
+Discover expert-led sessions on infrastructure monitoring, and EUDR compliance
+Guides
+Download handbooks, reports, and how-tos on key topics like EUDR and infrastructure risk
+Blog
+Stay updated on the latest in infrastructure, compliance, and Earth observation
+Partners
+Partners
+Explore our trusted partners expanding the impact of our satellite-powered solutions
+Summits
+Pipeline Safety Summit
+Virtual summit on scaling damage prevention for modern pipeline networks
+Company
+About
+Get to know our mission, vision, and the people behind LiveEO
+Careers
+Explore open roles and grow your career with us
+Press
+Explore our latest announcements and media coverage
+Events
+Meet us at industry events around the world
+Looking for a new career?
+Button Text
+Button Text
+Get in touch
+Government
+Contact us
+Contact us
+Contact us
+TradeAware Pricing
+Choose the plan that fits
+your EUDR journey
+Whether you're just consuming DDS reference numbers or running multi-entity compliance programs, TradeAware scales with you: Start free to test our platform and upgrade as your obligations grow.
+Leading companies globally
+comply to EUDR with TradeAware
+Our customer stories
+Our customer stories
+Our customer stories
+FAQs
+Understand how TradeAware helps you onboard suppliers across every tier, collect structured EUDR data, and scale traceability without adding friction to your relationships.
+Need an intro call?
+Contact us
+Contact us
+Contact us
+Professional doesn’t include legal review. Does that mean the legality side of EUDR isn’t covered?
+Legality is covered. What isn’t included is a lawyer’s opinion on it.
+EUDR asks you to show the wood was harvested legally: land rights, harvest permits, taxes, customs, and human rights. Professional collects all of that. Your suppliers fill in questionnaires and upload their documents against each answer, and it’s all kept on the supplier’s profile as part of your evidence.
+What you don’t get is CMS, the law firm we work with, reading those documents and telling you whether they hold up. You do that yourself. With a few suppliers you already know well, that’s usually simple enough. It gets harder when your chain runs through many tiers and land rights are unclear — that’s when the legal review is worth paying for, and it comes with Enterprise.
+‍
+How does the deforestation check actually work?
+Every plot is checked against open-source deforestation data as soon as it arrives. You don’t export coordinates, convert files or open a second tool. The result shows on the supplier’s profile, plot by plot, and is saved with the documents as part of your evidence.
+Professional uses open-source data. Precision Analytics, our own deforestation models, plus a team that reviews the plots where the answer isn’t clear-cut — comes with Enterprise. Most simple supply chains don’t need it.
+‍
+I already handle EUDR internally. What actually changes?
+Three things, usually: the chasing, the copying and the filing.
+A manual process tends to look like this. You email each supplier for coordinates and documents. You collect the replies in a spreadsheet. You convert the coordinates by hand to run a check. You paste satellite images into a separate document. Then you log in to TRACES and type the statement in.
+With TradeAware, suppliers send their own plots and answers through an invite link, and can pass the same request on to their own suppliers. Checks run as soon as a plot arrives. The supplier risk score tells you what to follow up on. Your statement is built from the same record and sent to TRACES, using only the plots for that shipment.
+‍
+What if I have more than 5 suppliers or 50 statements?
+Professional includes risk scoring for 5 suppliers and 50 due diligence statements per contract year. Plots and geolocations are unlimited. Extra suppliers cost €15 per supplier per month, up to 20.
+One thing to check before you sign up: statements follow shipments, not suppliers. EUDR asks you to file each time you place goods on the market, so count shipments rather than suppliers when you work out whether 50 is enough.
+If you need more than 20 suppliers, several users, more than one legal entity or API access, Professional isn’t the right fit. Talk to us about Enterprise instead.
+‍
+What exactly is the three-month opt-out?
+You’re invoiced €1,197 when you sign up. That covers the first three months, and you have full access from day one.
+If it hasn’t done what you needed within those three months, tell us and the contract ends. You pay nothing more. If you carry on, we invoice the remaining €2,793 for the rest of the year.
+That way you can test it on your own suppliers and your own shipments before committing to a full year, instead of deciding from a demo.
+Footer
+Built For Teams Managing Complex, Distributed Risk
+From vegetation to pipeline to supply chain compliance, LiveEO helps organizations scale risk detection, prioritize action, and align operational decisions with business goals without adding headcount.
+Products
+TradeAware
+Treeline
+SurfaceScout
+Products
+Industries
+Use Cases
+Teams
+Customers
+Customer Stories
+Resources
+Blog
+Webinars
+E-Books / Whitepaper
+Company
+About Us
+Careers
+Press
+Events
+Germany
+LiveEO GmbH
+Cuvrystraße 3 – 4
+10997 Berlin
+Germany
++49 162 3414693
+USA
+LiveEO Inc.
+120 Wall Street
+20th Floor
+New York, NY 10005
+United States
++1 844 942 2545
+Latvia
+SIA LiveEO Services LLC
+18. Novembra St 68
+5404 Daugavpils
+2025 LiveEO. All rights reserved.
+Associations
+Data Privacy
+Imprint
+Whistleblowing

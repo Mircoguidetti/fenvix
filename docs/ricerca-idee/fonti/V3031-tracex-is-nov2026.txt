@@ -1,0 +1,1521 @@
+URL: https://tracextech.com/eudr-information-system-updates-november-2026/
+Scaricata: 2026-12-14 02:03 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+EUDR Information System Updates 2026: DDS Grouping, APIs & Outages
+Introducing a New Era of Compliance: Agentic AI for EUDR is Here. Simplify, Scale, Stay Compliant. |
+Get Your Free Trial
+Solutions
+PLATFORM
+One platform, every supply chain
+Pick your industry to see the traceability & compliance solutions built for it.
+Explore all solutions →
+Sustainable Sourcing
+Regulatory Compliance
+DMRV for Carbon Management
+Sustainable Sourcing
+3 solutions
+Farm Digitization
+Digitize farm operations to improve visibility, efficiency, and traceability.
+Learn more »
+Farm to Fork Traceability
+Enable end-to-end traceability from farm to market with complete supply chain visibility.
+Learn more »
+Sustainability Verifications
+Verify sustainability claims with trusted, audit-ready data and reporting.
+Learn more »
+Regulatory Compliance
+4 solutions
+EUDR Compliance
+Achieve EUDR compliance with end-to-end traceability, risk assessment, and automated due diligence.
+Learn more »
+PPWR Compliance Solutions
+Simplify PPWR compliance with connected packaging data, technical documentation, and conformity management.
+Learn more »
+ESPR - DPP Compliance
+Create Digital Product Passports with trusted product data and end-to-end traceability.
+Learn more »
+Illegal Logging Prohibition Act (ILPA)
+Ensure timber traceability and due diligence to comply with ILPA requirements.
+Learn more »
+DMRV for Carbon Management
+1 solution
+DMRV for NBS
+Digitally measure, monitor, and verify nature-based projects with trusted, standards-aligned data.
+Learn more »
+Industries
+INDUSTRIES
+Built for your industry
+Industry-focused solutions for sustainable sourcing, product traceability, packaging data, and regulatory compliance.
+Explore all industries →
+Food & Agri
+Manufacturing
+Automotive
+Textiles
+Battery & EV
+Paper & Packaging
+Environmental Services
+Customer Stories
+EUDR
+EUDR
+Deforestation-free, done right
+The solution, the guidance, and the tools to get compliant, whether you import or export.
+Explore EUDR hub →
+Get Compliant
+Solution
+Importers
+Exporters
+Resources
+Guides
+FAQs
+Tools
+Resources
+RESOURCES
+Insights that keep you ahead
+Explore expert insights, practical guides, webinars, and industry resources to stay ahead of evolving sustainability and regulatory requirements.
+Explore all resources →
+Blogs
+Glossary
+Ebooks
+White Paper
+Webinars
+Media
+Company
+COMPANY
+Building a transparent future
+The team helping supply chains go traceable, compliant, and sustainable.
+About TraceX →
+About Us
+Our mission and story
+Become a Partner
+Join the TraceX ecosystem
+Request Demo
+Solutions
+Sustainable Sourcing
+◈
+Farm Digitization
+Digitize farm operations to improve visibility, efficiency, and traceability.
+◈
+Farm to Fork Traceability
+Enable end-to-end traceability from farm to market with complete supply chain visibility.
+◈
+Sustainability Verifications
+Verify sustainability claims with trusted, audit-ready data and reporting.
+Regulatory Compliance
+◈
+EUDR Compliance
+Achieve EUDR compliance with end-to-end traceability, risk assessment, and automated due diligence.
+◈
+PPWR Compliance Solutions
+Simplify PPWR compliance with connected packaging data, technical documentation, and conformity management.
+◈
+ESPR - DPP Compliance
+Create Digital Product Passports with trusted product data and end-to-end traceability.
+◈
+Illegal Logging Prohibition Act (ILPA)
+Ensure timber traceability and due diligence to comply with ILPA requirements.
+DMRV for Carbon Management
+◈
+DMRV for NBS
+Digitally measure, monitor, and verify nature-based projects with trusted, standards-aligned data.
+Industries
+◈
+Food & Agri
+◈
+Manufacturing
+◈
+Automotive
+◈
+Textiles
+◈
+Battery & EV
+◈
+Paper & Packaging
+◈
+Environmental Services
+Customer Stories
+EUDR
+Get Compliant
+◈
+Solution
+◈
+Importers
+◈
+Exporters
+Resources
+◈
+Guides
+◈
+FAQs
+◈
+Tools
+Resources
+◈
+Blogs
+◈
+Glossary
+◈
+Ebooks
+◈
+White Paper
+◈
+Webinars
+◈
+Media
+Company
+About Us
+Our mission and story
+Become a Partner
+Join the TraceX ecosystem
+Call
+Email
+Request Demo
+EUDR Information System Updates in November 2026: DDS Grouping, API Changes and System Outage Procedures
+Published
+November 11, 2026
+, 10 minute read
+Share this article
+Quick summary:
+Explore the November 2026 EUDR Information System updates, including DDS grouping, TRACES API improvements, declaration verification and the 60-minute outage contingency procedure.
+The November 2026 EUDR Information System
+updates
+introduces grouping of up to 1,000 DDS or Simplified Declaration members, declaration versioning, API and verification improvements, and expanded operator management. A separate Commission contingency arrangement allows designated identifiers only when an unplanned system outage exceeds 60 minutes and the official Public Status Page confirms that contingency measures are active. Due diligence and record-keeping obligations continue during an outage.
+Key Takeaways
+The November 2026 EUDR Information System updates signal an important shift: businesses must prepare not only for submitting Due Diligence Statements (DDS), but also for managing declarations, API integrations and system availability throughout their compliance workflows.
+Five areas deserve attention:
+1. DDS Grouping Simplifies Declaration Management:
+Businesses can group previously submitted DDSs or Simplified Declarations by submitting a new declaration that references the original declarations. Once grouped, the individual declarations receive a grouped status and are replaced by the new grouped declaration. Businesses should review their internal reference-management processes before using this functionality.
+2. API Integration Requires Active Maintenance:
+The Information System supports machine-to-machine submissions. The current operator API documentation identifies V4 as the current version, with changes to response handling, reference-number status information and retrieval functionality. ERP and software providers should review the latest API specifications and migration guidance rather than rely on older integrations.
+3. System Outage Procedures Need to Be Understood:
+Under the updated implementing rules, the Commission must publish information on system availability and contingency arrangements. For an unplanned outage exceeding 60 minutes, the arrangements must include digital notifications and contingency reference numbers or declaration identifiers where normal submission is not possible.
+4. Production and Acceptance Environments Are Different:
+The Production server is used for legally valid submissions, while the Acceptance server is intended for training and testing. Registration in one environment does not automatically provide access to the other. Businesses should test integrations in the appropriate environment before relying on them for live submissions.
+5. Compliance Systems Must Go Beyond DDS Submission:
+Grouping, API integration, reference tracking and contingency handling all depend on reliable supplier, product, geolocation and shipment information. Businesses need connected systems that can maintain these records and support retrieval when required.
+Download our eBook
+Assess your EUDR readiness, uncover data gaps, and take proactive steps towards stronger compliance.
+Get Your Free eBook Today!
+EUDR Information System Updates in November 2026
+The European Union Deforestation Regulation (EUDR) is moving into an operational phase. Businesses need more than supplier information and deforestation-risk assessments: they need reliable processes for preparing Due Diligence Statements (DDS), managing Simplified Declarations (SD), checking upstream references and maintaining records when the EU Information System is unavailable.
+Two European Commission publications dated November 2026 provide important operational guidance. The EUDR Information System Release Notes cover versions 8.2.1 and 8.2.2. The Contingency Arrangement for Unplanned Unavailability explains how users may proceed when an unplanned outage lasts more than 60 minutes. Together, they highlight the importance of digital workflow controls and operational resilience.
+Explore our blog to understand the EU Information System, its role in EUDR compliance and how businesses can prepare for digital due diligence submissions.
+[Read Our Guide to the EU Deforestation Regulation Information System]
+DDS and Simplified Declaration grouping: up to 1,000 members
+Version 8.2.1 allows users to create and submit a Group Head for DDS and SD members through the TRACES user interface or API. A DDS Group Head may contain DDS and/or SD members; an SD Group Head may contain SD members only. Each Group Head receives a dedicated reference number and a visual indicator in search results.
+The release notes allow up to 1,000 DDS/SD members in one group submission. Users can search and filter Group Heads, navigate to their members, and view or edit Group Head details. A Group Head can be withdrawn or amended within 72 hours from when its reference number becomes visible.
+Once a Group Head is submitted, its members are locked from reuse, amendment or independent customs presentation. Version 8.2.2 adds authority checks for grouped members and prevents members with different activity types from being grouped. Businesses should therefore verify the intended members, activity type and submitting authority before submission.
+Read our blog to understand DDS consolidation and how to streamline your EUDR submission process.
+Declaration versioning and operator profiles
+Version 8.2.1 adds full versioning support for Simplified Declarations across API operations, including submit, update, retrieve, withdraw and lookup. Version numbers appear on generated PDFs and are reflected in the user interface. Businesses should align their internal document controls with the version displayed in TRACES and retain records that explain declaration changes.
+The release also expands non-EU operator profile management, including address management and competent-authority activity permissions. Registration includes selectable SME and non-SME downstream operator or trader roles. Micro and small primary operators can create, manage, edit, copy, search and generate PDFs for Simplified Declarations. Review operator profiles, user roles and permissions before relying on delegated or automated workflows.
+Explore our blog to understand who can use simplified declarations, what information must still be collected, and how the simplified process differs from standard due diligence.
+Read our guide to understand simplified declarations under the EUDR and prepare your business for compliance.
+API improvements and multi-operator authentication
+Version 8.2.2 introduces a new V4 API for DDS, SD and verification services, with improved error messages, user-information response headers and updated API documentation. The release also includes fixes to declaration retrieval and verification, plus XSD/GeoJSON validation and complex-country polygon checks.
+Version 8.2.1 adds multi-operator API authentication. An API user associated with more than one EUDR operator can specify the operator they are acting for through the BodyIdentity SOAP header, using that operator’s Web Service Identifier. New operator registrations receive a Web Service Identifier automatically.
+Companies connecting ERP, procurement or compliance platforms to TRACES should review the current API documentation in the TRACES NT Help menu. Integration testing should cover operator identity, permissions, declaration submission and retrieval, validation errors, GeoJSON files and historical versions not just the successful submission scenario.
+Read our guide to discover how API integration can simplify EUDR data management and improve operational readiness.
+Verification of upstream declarations
+The release notes introduce verification responses of VALID, NOT VALID or NOT FOUND. They also describe a full declaration content view for non-SME downstream operators, separate from a basic reference-existence check. Access to the content view requires the DDS or SD reference number and verification number.
+SME and non-SME downstream operators or traders can verify the validity of upstream Group Heads. For businesses receiving references from suppliers, this creates a reason to formalise upstream verification: check the reference, review the result and, where available and appropriate, inspect the declaration content. Retain the outcome with the related supplier, product and transaction records.
+When can the EUDR contingency procedure be used?
+The Commission’s Contingency Arrangement is version 1.0 and has an effective date of 30 December 2026. It applies when an unplanned unavailability of the EUDR Information System exceeds 60 minutes and the duration is confirmed on the official Public Status Page. It does not apply to planned maintenance or scheduled updates, even if they last more than an hour.
+Before using the contingency procedure, users should rule out local issues such as internet connectivity, browser settings, internal IT restrictions or EU Login credentials. They must then check the Public Status Page. A local access problem, delayed response or API error alone does not establish that the contingency conditions have been met.
+Contingency identifiers and operator responsibilities
+The Commission establishes two identifiers: the DDS Contingency Reference Number is 00EU0000000000; the Simplified Declaration Contingency Declaration Identifier is S00EU000000000. These are not standard reference numbers generated by a successful TRACES submission.
+They may be used only when the confirmed outage exceeds 60 minutes, a DDS or SD could not be submitted for the relevant product, and no standard reference number or declaration identifier has already been issued for that product. The identifiers apply only to transactions taking place during the qualifying unavailability. If a standard identifier already exists, the contingency identifier cannot replace it.
+An outage does not waive due diligence. The operator must already have exercised due diligence and gathered the information required under Annex II or Annex III before placing the product on the market or exporting it. The contingency process addresses the inability to submit the declaration and obtain its normal identifier; it is not an exemption from the underlying EUDR requirements.
+What records should businesses retain?
+Operators using a contingency identifier must record and retain the data required under Annex II or Annex III for the relevant products. The Commission advises keeping a brief explanation of why the DDS or SD could not reasonably have been submitted before the outage, along with evidence that the Information System had been unavailable for more than 60 minutes. A screenshot of the Public Status Page is given as an example.
+The contingency identifier may be provided to customs authorities, competent authorities during checks, and downstream operators or traders. Its use in customs declarations is recorded in customs systems, and authorities may request evidence that the conditions for its use were satisfied.
+What happens when TRACES is restored?
+When the Public Status Page indicates that the Information System is available again, contingency measures cease and users must return to normal submission procedures. Contingency identifiers can no longer be used for new transactions after recovery.
+The Commission clarifies that a shipment already placed on the market or exported during a qualifying outage using a contingency identifier does not require a retrospective DDS or SD after recovery. However, subsequent relevant transactions must be covered by a standard DDS or SD, as applicable.
+How digital traceability software can support EUDR readiness
+TRACES is the EU system for EUDR declarations, but businesses must organise the supplier, sourcing and transaction data that supports those declarations. That information may be spread across spreadsheets, procurement tools, ERP systems, processing records and shipment documentation.
+Digital traceability software can connect supplier onboarding, plot-level geolocation, procurement, aggregation, processing, inventory and shipment records. It can support geospatial validation, centralise evidence and maintain an internal history of checks, approvals and declaration references. TraceX
+EUDR Solutions
+helps businesses connect these workflows so information is more structured and accessible when preparing for EUDR processes. TraceX does not replace TRACES, determine an operator’s legal responsibilities or guarantee compliance; the responsible business remains accountable for due diligence.
+Prepare your EUDR data and workflows
+TraceX helps businesses connect supplier onboarding, plot-level geolocation, sourcing, procurement, processing, batch traceability and compliance evidence through digital workflows.
+Book an EUDR readiness consultation with TraceX. »
+Conclusion: readiness now includes operational resilience
+The November 2026 updates make EUDR readiness more operational. Businesses need to manage grouped declarations carefully, track SD versions, verify upstream references, test APIs and understand the strict conditions for using contingency identifiers during an unplanned outage.
+The contingency procedure is exceptional, not a workaround for incomplete data or local IT issues. The 60-minute threshold must be confirmed on the Public Status Page, due diligence must already have been completed, supporting information must be retained and normal submissions must resume after recovery. Businesses that connect supplier, geolocation, procurement, processing and shipment data and test these workflows before they are under pressure will be better prepared.
+Frequently asked questions
+What is the maximum number of members in an EUDR Group Head?
+The November 2026 release notes state that a group submission can contain up to 1,000 DDS/SD members.
+Can an SD Group Head include DDS members?
+No. A DDS Group Head may include DDS and/or SD members, while an SD Group Head may include SD members only.
+When can the contingency reference number be used?
+Contingency reference number can be used only when an unplanned outage has exceeded 60 minutes and the Public Status Page confirms that contingency measures are permitted.
+Does an outage remove the need to complete due diligence?
+No. The operator must have completed due diligence and gathered the required information before relying on the contingency procedure.
+Is a retrospective DDS required after recovery?
+Not for a shipment validly placed on the market or exported during the qualifying outage using the contingency identifier. Later transactions must follow normal procedures.
+What verification results are available?
+The release notes specify VALID, NOT VALID and NOT FOUND. A separate full-content view is available to non-SME downstream operators under the described access conditions.
+Start using TraceX
+Transparency, Trust, & Success for your Climate Journey.
+Get the demo
+Use Cases & Case Studies
+🌿 EUDR & Deforestation Compliance
+Global Tire Co. — Rubber EUDR
+Tire Co. Future-Proofed Rubber Exports
+Nigerian Trading Firm — EUDR
+SA Exporters Meet EU Standards
+Automate Rubber Onboarding (SFTP)
+☕ Coffee, Cocoa & Spices
+MTR Foods — Byadagi Chilly
+Jama Botanics — Davana
+Spice Tech Co. — Blockchain
+Nessos Fragrant Traceability
+TechnoServe Coffee Programme
+🌾 Grains, Dairy & Produce
+ITC — Potato Traceability
+Onganic — Paddy Value Chain
+Srinergy Farms — Paddy Digitisation
+IFH — Maize Traceability
+KMIT — Sustainable Maize
+Milk Mantra — Dairy Chain
+CSafe — Tomato Digitisation
+Potato Cold Chain Digitalization
+🍌 Fruits, Seeds & Botanicals
+MABIF — Banana Traceability
+Nendran Banana — Kerala to UK
+Mango — Transparency & Auth
+Grape Traceability for Exports
+Seed Traceability — Telangana Uni
+Anti-Spurious Seeds — Telangana
+🌱 Organic, Carbon & Sustainability
+Organic India — Sustainability
+Cannsol — Nutraceuticals
+Bio-Nutraceutical Co. — ESG
+Green Initiative Foundation — dMRV
+SGIS — Climate Action Baseline
+Climate Co. — Water Security dMRV
+Climate Consultancy — Energy Savings
+VNV Advisory — Sustainable Practices
+🐝 Niche & Featured Stories
+Svojas — Honey Traceability
+Svojas — Millet Traceability
+GIC — Farmer Empowerment
+N3F — Pesticide-Free Revolution
+Sri Sri Tattva — Brand Authenticity
+Go Desi — Blockchain Adoption
+NIST Research — Farm Blockchain
+Tobacco Giant — Farmer Settlements
+Tea Supply Chain Transformation
+Traceability
+What is food traceability
+|
+Types of traceability in supply chains
+|
+Food traceability best practices
+|
+Traceability in the food industry
+|
+Digital traceability system
+|
+Blockchain food traceability solutions
+|
+QR code traceability for consumer trust
+|
+ERP integration for traceability
+|
+Conscious consumerism through traceability
+|
+Food system transformation with traceability
+|
+Coffee supply chain guide
+|
+Coffee traceability from bean to cup
+|
+Sustainable coffee supply chain
+|
+Regenerative agriculture for coffee
+|
+Agroforestry in the coffee value chain
+|
+Rainforest Alliance certified coffee
+|
+Single origin coffee explained
+|
+Cocoa supply chain traceability
+|
+Child labour in cocoa supply chains
+|
+Child labour monitoring and remediation systems
+|
+Fairtrade cocoa sourcing
+|
+Agroforestry in cocoa supply chains
+|
+Tea supply chain transformation
+|
+Sustainability in the tea value chain
+|
+Seed supply chain traceability
+|
+Seed supply chain basics
+|
+Forward traceability in seed industry
+|
+Seed supply chain challenges
+|
+Seed procurement process
+|
+Livestock traceability for meat safety
+|
+Blockchain traceability in livestock
+|
+Carbon traceability on blockchain
+|
+Maize value chain traceability
+|
+Farm to fork journey of millets
+|
+Millet value chain overview
+|
+Millets for a sustainable future
+|
+Pulse value chain traceability
+|
+Fruit and vegetable supply chain traceability
+|
+Banana supply chain traceability
+|
+Carbon footprint of banana production
+|
+Grape traceability for exports
+|
+Digital procurement for fruits and vegetables
+|
+Mango supply chain transparency
+|
+Tomato value chain challenges
+|
+Reducing post-harvest losses in potatoes
+|
+Sugarcane supply chain traceability
+|
+Sustainable sugarcane farming practices
+|
+Flower traceability from seed to scent
+|
+Orris root traceability in fragrance
+|
+Fair trade in fragrance oil supply chains
+|
+Hive to honey traceability
+|
+Cannabis supply chain traceability
+|
+Wine traceability grape to glass
+|
+Nutraceuticals and herbal supplements traceability
+|
+Rice supply chain traceability
+|
+Mill level rice traceability
+|
+Sustainable rice farming
+|
+Direct seeded rice cultivation
+|
+Sustainable rice platform standards
+|
+System of rice intensification
+|
+Alternate wetting and drying rice cultivation
+|
+Cotton supply chain traceability
+|
+Sustainability in the cotton industry
+|
+Organic cotton traceability
+|
+Fashion supply chain explained
+|
+Mapping the textile value chain
+|
+Traceability in the fashion industry
+|
+Traceability in waste management
+|
+Plastic value chain explained
+|
+Traceability for GI tagged products
+|
+Traceability for organic food brands
+|
+Spice supply chain traceability
+|
+Pepper traceability farm to table
+|
+Chilli value chain overview
+|
+Turmeric value chain
+|
+Batch level traceability for spice exports
+|
+Batch traceability in spice manufacturing
+|
+Sustainable spice sourcing technology
+|
+Sustainable farming practices for spices
+|
+Grocery supply chain challenges
+|
+Dairy supply chain guide
+|
+Real-time milk collection tracking
+|
+Dairy supply chain risk and issues
+|
+Batch level traceability in dairy
+|
+Ghee adulteration prevention
+|
+Sustainable dairy farming
+|
+Seafood supply chain ocean to plate
+|
+Sustainable fishing through supply chain transparency
+|
+Poultry value chain chicken to nugget
+|
+Tobacco supply chain overview
+|
+Digitizing tobacco farming
+|
+Tobacco traceability for compliance
+|
+Sustainable tobacco production
+|
+Sustainable tobacco programs
+|
+Digitizing the paper supply chain
+|
+Sustainable soy supply chains
+|
+RTRS certification in soy
+|
+Sustainable rubber from tree to tyre
+|
+FSC certified rubber solutions
+|
+Palm oil supply chain insights
+|
+RSPO certification with EUDR compliance
+|
+Seed oils traceability farm to refinery
+|
+Aggregation risk in oilseed supply chains
+|
+Digital traceability for cold pressed oils
+|
+Timber value chain from forest to product
+|
+Sustainable cashew production traceability
+|
+Arecanut value chain traceability
+|
+Essential guide to food supply chains
+|
+Factors influencing food supply chain management
+|
+Food supply chain in India
+|
+Blockchain for food supply chain
+|
+Agriculture and food supply chain factors
+|
+Traceability in food safety
+|
+Supply chain transparency for food safety
+|
+Understanding food recalls
+|
+Product recall in the food industry
+|
+Food waste in supply chains
+|
+Food waste recycling and composting
+|
+Food waste upcycling solutions
+|
+Supply chain traceability framework
+|
+Complete guide to supply chain traceability
+|
+Product traceability in supply chains
+|
+Material traceability in supply chains
+|
+Elements of supply chain provenance
+|
+Chain of custody in agriculture
+|
+Supplier mapping for traceability
+|
+Real-time supply chain visibility
+|
+Traceability for ESG compliance
+|
+Supply chain due diligence
+|
+Examples of food supply chain traceability
+|
+Supply chain traceability challenges
+|
+Multi-tier supply chain transparency
+|
+Traceability for supply chain managers
+|
+Mitigating supply chain risks for exporters
+|
+CTOs driving digital transformation with traceability
+|
+Digital transformation for licensed cocoa buyers
+|
+Bulk food product traceability
+|
+Automated farm input distribution
+|
+Supplier onboarding challenges
+|
+Digital process configuration in food production
+|
+Bulk GRN processing in procurement
+|
+Batch IDs in food traceability systems
+|
+Inventory management in the food industry
+Compliance
+Supply chain compliance simplified
+|
+Food traceability regulations
+|
+Global traceability standards overview
+|
+FSMA and food traceability
+|
+FSMA compliance for dairy brands
+|
+ACO standards compliance
+|
+Export compliance for fruits and vegetables
+|
+OECD seed certification scheme
+|
+Food safety regulations explained
+|
+Global GAP certification guide
+|
+GS1 standards for traceability
+|
+GS1 standards traceability solutions
+|
+GS1 identifiers for traceability
+|
+GS1 EPCIS for end-to-end traceability
+|
+GTIN for product level traceability
+|
+Integrating GS1 with traceability
+|
+Streamlining compliance for food processing
+EUDR
+Deforestation-free supply chains for EUDR
+|
+Causes of deforestation
+|
+Ways to fight deforestation
+|
+Cocoa deforestation impact
+|
+Coffee deforestation impact
+|
+Deforestation risk in beef supply chains
+|
+Towards deforestation-free palm oil
+|
+Rubber deforestation risk
+|
+Soy deforestation challenges
+|
+Illegal logging in the timber industry
+|
+Deforestation-free sourcing for EUDR
+|
+EUDR procurement challenges
+|
+EU Timber Regulation vs EUDR
+|
+EUDR explained
+|
+EUDR delay confirmed update
+|
+EUDR simplification package 2026
+|
+EU information system for EUDR
+|
+Digital traceability for EUDR compliance
+|
+EUDR compliance guide
+|
+EUDR regulatory requirements
+|
+EUDR scope of products covered
+|
+EUDR relevant HSN codes
+|
+EUDR gap analysis
+|
+EUDR penalties and fines
+|
+Steps for EUDR compliance
+|
+EUDR reporting requirements
+|
+Competent authorities under EUDR
+|
+EU-based representative for EUDR
+|
+EUDR due diligence guide
+|
+How to file DDS for EUDR
+|
+Common DDS filing errors
+|
+EU importer DDS filing preparation
+|
+EUDR due diligence statement examples
+|
+DDS best practices for importers
+|
+EUDR DDS consolidation explained
+|
+EU TRACES system for DDS submission
+|
+Multiple farm plots in one DDS
+|
+EUDR risk assessment guide
+|
+EUDR risk assessment and mitigation
+|
+Country benchmarking under EUDR
+|
+EUDR country risk classifications
+|
+EU Deforestation Observatory role
+|
+Conducting deforestation risk assessment
+|
+Supplier assessment for EUDR
+|
+Supplier data management for EUDR
+|
+Onboarding smallholder suppliers for EUDR
+|
+EUDR data from smallholder producers
+|
+Supplier data gaps for EUDR compliance
+|
+Polygon mapping for traceability
+|
+EUDR geolocation requirements
+|
+Common GeoJSON file errors
+|
+GeoJSON data capture and validation
+|
+EUDR solutions for deforestation-free chains
+|
+EUDR interoperability and integration
+|
+Satellite monitoring for EUDR
+|
+Blockchain solution for EUDR
+|
+EUDR APIs and integration
+|
+EUDR compliance data management
+|
+EUDR legality requirements
+|
+Agentic AI for EUDR compliance
+|
+EUDR cocoa compliance
+|
+EUDR cocoa compliance for importers
+|
+EUDR compliance tools for cocoa exporters
+|
+Smallholder data for cocoa traceability
+|
+EUDR rubber regulations
+|
+EUDR rubber buyer’s guide
+|
+EUDR rubber supply chain examples
+|
+EUDR compliance for tire manufacturers
+|
+EUDR rubber compliance for importers
+|
+EUDR compliance tools for rubber exporters
+|
+EUDR coffee buyer’s guide
+|
+EUDR palm oil compliance
+|
+EUDR soy compliance
+|
+EUDR compliance for wood products
+|
+EUDR compliance tools for wood exporters
+|
+EUDR wood compliance tool for importers
+|
+Wood chip traceability for EUDR
+|
+EUDR sawmill compliance
+|
+EUDR compliance for pulp and paper
+|
+Segregation in EUDR pulp value chain
+|
+EUDR compliance for publishers
+|
+EUDR compliance for plywood
+|
+EUDR furniture compliance
+|
+EUDR leather compliance
+|
+EUDR packaging requirements
+|
+EUDR regulations for packaging companies
+|
+EUDR compliance for healthcare sector
+|
+Deforestation compliance in oleochemicals
+|
+EUDR compliance for charcoal supply chain
+|
+Forest compliance tools guide
+|
+Timber traceability for EUDR
+|
+EUDR compliance for timber
+|
+FSC certified wood for EUDR
+|
+Timber and wood EUDR challenges
+|
+EUDR coffee compliance
+|
+EUDR coffee compliance for importers
+|
+EUDR coffee compliance for exporters
+|
+Supply chain mapping for EUDR
+|
+Chain of custody for EUDR
+|
+Aggregated traceability under EUDR
+|
+Supply chain integrity under EUDR
+|
+EUDR compliance for composite products
+|
+EUDR impact on global supply chains
+|
+EUDR for food companies
+|
+Role of certifications in EUDR
+|
+Leveraging EUDR for positive impact
+|
+Strategies for EUDR compliance challenges
+|
+EUDR impact analysis
+|
+EUDR for supply chain stakeholders
+|
+EUDR for upstream operators
+|
+EUDR for producer companies
+|
+Downstream operators EUDR compliance
+|
+EUDR downstream operator examples
+|
+EUDR compliance for traders
+|
+Non-SME downstream operator requirements
+|
+MSPOs under EUDR explained
+|
+EUDR for consumer brands
+|
+EUDR importer compliance checklist
+|
+EUDR challenges for retailers
+|
+EUDR compliance for coffee roasters
+|
+Minimizing EUDR risk for producers
+|
+Why CSCOs need EUDR compliance software
+|
+EUDR compliance for SMEs
+|
+EUDR challenges in warehouse management
+|
+EUDR impact on India palm oil
+|
+EUDR impact on Indian rubber producers
+|
+EUDR challenges for Indian exporters
+|
+EUDR for India’s coffee exporters
+|
+EUDR for paper exporters in India
+|
+Debunking EUDR myths
+|
+EUDR compliance in agribusiness
+|
+Real-world EUDR examples
+|
+EUDR coffee supply chain examples
+|
+Real-world EUDR failures
+|
+EUDR-ready traceability solutions
+|
+Must-have features in EUDR software
+|
+Sustainable forest management
+|
+EUDR forest data misconceptions
+|
+Sustainable sourcing strategies for EUDR
+|
+Sustainable procurement practices for EUDR
+ILPA
+Timber traceability systems
+|
+Global regulations on illegal logging
+|
+Timber legality verification
+|
+Chain of custody in timber
+|
+AILPA regulatory guide for timber importers
+|
+AILPA compliance for timber importers
+|
+AILPA information collection requirements
+|
+AILPA risk assessment
+|
+AILPA due diligence requirements
+|
+Timber exporter AILPA challenges
+|
+FSC for AILPA compliance
+|
+AILPA supply chain traceability requirements
+|
+DAFF infringement under illegal logging laws
+|
+Digital due diligence system for ILPA Australia
+|
+Documented import compliance program Australia
+|
+Illegal logging risk in furniture industry
+PPWR
+EU PPWR regulation guide
+|
+Extended producer responsibility under PPWR
+|
+Why PPWR was introduced
+|
+Circular economy goals for packaging
+|
+Packaging waste in the European Union
+|
+Environmental cost of packaging waste
+|
+EU packaging sustainability regulations
+|
+Sustainable packaging in food supply chains
+|
+PPWR regulatory requirements
+|
+PPWR compliance requirements
+|
+PPWR packaging design requirements
+|
+Packaging traceability for PPWR
+DPP
+EU Green Deal guide
+|
+Circular economy explained
+|
+EU Green Deal regulations
+|
+ESPR regulation overview
+|
+Circular Economy Action Plan
+|
+Digital product passport explained
+|
+ESPR DPP regulation
+|
+DPP product scope
+|
+Digital product passport requirements
+|
+DPP data requirements
+|
+JTC24 DPP framework
+|
+Digital product passport implementation guide
+|
+DPP delegated acts
+|
+DPP data architecture and standards
+|
+DPP interoperability standards
+|
+DPP technology stack
+|
+DPP data carrier options
+|
+DPP integration with PLM systems
+|
+Data ownership in digital product passports
+|
+GS1 standards for DPP
+|
+Supply chain traceability for DPP
+|
+Source-level traceability for DPP
+|
+Batch-level traceability for DPP
+|
+DPP in product lifecycle
+|
+Lifecycle data in circular economy
+|
+Supplier engagement for DPP
+|
+Supplier data for digital product passports
+|
+Supplier collaboration for DPP
+|
+Onboarding suppliers for DPP
+|
+DPP use cases industry guide
+|
+DPP readiness for manufacturers
+|
+DPP readiness for importers
+|
+DPP readiness for brands
+|
+Cross-border DPP compliance strategy
+|
+DPP and EUDI eIDAS 2 compliance
+|
+DPP for circular economy
+|
+EU Battery Regulation 2023/1542 guide
+|
+Battery value chain mapping for DPP
+|
+Battery digital product passport
+|
+EU textile strategy and DPP
+|
+Digital product passports for textiles
+|
+Origin traceability for textile DPP
+Carbon Management
+Climate change mitigation and adaptation
+|
+Ecosystem restoration for climate mitigation
+|
+Carbon footprint importance in climate change
+|
+Climate-smart agriculture
+|
+Carbon farming in agriculture
+|
+Carbon baselining in agriculture
+|
+Climate resilience in agriculture
+|
+Low carbon agriculture supply chains
+|
+Life cycle assessment in agriculture
+|
+Coffee carbon footprint
+|
+Food miles impact on carbon footprint
+|
+Reducing carbon footprints with data management
+|
+Supply chain decarbonization
+|
+Net zero supply chain strategies
+|
+Guide to carbon neutrality
+|
+Net zero supply chains decoded
+|
+CPG companies and environmental change
+|
+Scope 3 emissions guide
+|
+Best carbon accounting software
+|
+Carbon accounting guide
+|
+Measuring GHG emissions
+|
+Principles of GHG accounting
+|
+Carbon accounting standards
+|
+Best carbon accounting practices
+|
+Farm-level sustainability data for ESG
+|
+Digital MRV explained
+|
+Digital MRV for carbon and NBS
+|
+Digital MRV for carbon credits
+|
+DMRV in nature-based carbon offsets
+|
+Digital monitoring in carbon management
+|
+Carbon emissions reporting with digital MRV
+|
+TraceX DMRV for carbon projects
+|
+DMRV solutions for agroforestry
+|
+DMRV for carbon credit verification
+|
+Guide to nature-based solutions
+|
+Carbon sequestration in agroforestry
+|
+Benefits of reforestation
+|
+Ways to wetland restoration
+|
+Role of blue carbon in climate mitigation
+|
+Afforestation vs reforestation
+|
+Nature-based solution projects for offsets
+|
+Guide to ARR projects
+|
+Best practices for ecosystem restoration
+|
+Forest carbon projects for climate action
+|
+Biochar for soil health
+|
+Biochar for carbon removal
+|
+Understanding the GHG protocol
+|
+ISO 14044 guidelines explained
+|
+Carbon Disclosure Project reporting
+|
+SBTi net zero standard
+|
+GHG accounting in voluntary carbon markets
+|
+Setting science-based targets
+|
+Guide to SBTi
+|
+ICVCM shaping the voluntary carbon market
+|
+Carbon neutrality standards
+|
+GHG accounting methodologies and standards
+|
+Science-based targets network
+|
+Voluntary carbon markets guide
+|
+Verified carbon standard lifecycle
+|
+Carbon offset lifecycle
+|
+Navigating voluntary carbon market standards
+|
+Integrity in the voluntary carbon market
+|
+Role of carbon offset registries
+|
+Carbon offset verification
+|
+Understanding carbon offset markets
+|
+Carbon offset projects
+|
+Validation and verification bodies with DMRV
+|
+Role of carbon project developers
+|
+DMRV for carbon project developers
+|
+TraceX DMRV for sustainability managers
+|
+Digital MRV for environmental NGOs
+|
+High-quality carbon credits
+|
+Things to know about carbon credits
+|
+Cookstove carbon credits
+|
+Carbon credits and water conservation
+|
+Clean water carbon credits
+|
+Agroforestry carbon credits
+|
+Role of verified carbon credits
+|
+Carbon insetting for sustainable agriculture
+|
+Carbon insetting examples
+|
+Blockchain for voluntary carbon market
+|
+Technology for carbon farming in India
+|
+Agricultural GHG emissions foundations
+|
+Land-based emissions in agriculture
+|
+Methane emissions from agriculture
+|
+Environmental benefits of plant-based diets
+|
+Ethanol from maize as a sustainable fuel
+|
+Mapping supply chain emissions
+|
+GHG accounting in food and agriculture
+|
+Traceability for GHG accounting in agriculture
+|
+SBTi FLAG explained
+|
+SBTi FLAG guidance
+|
+Land use change emissions
+|
+Deforestation and conversion-free sourcing
+|
+Agroforestry solutions for carbon
+|
+Agroforestry for sustainable agriculture
+|
+Benefits of agroforestry
+|
+Digital nursery management in agroforestry
+|
+Farmer and plot digitization in agroforestry
+|
+Tree monitoring in agroforestry
+|
+Agroforestry in commodity supply chains
+|
+DMRV for carbon sequestration in agroforestry
+|
+Agroforestry in Africa for EU goals
+|
+Sustainable cocoa agroforestry in Ghana
+|
+Agroforestry in Kenya
+|
+Agroforestry in Indonesia
+|
+Promoting agroforestry in Nigeria
+|
+Agroforestry for sustainable livelihoods in India
+Value Chain Blogs
+☕ Coffee
+Coffee Supply Chains
+Coffee Traceability Value Chain
+Bean to Cup Traceability
+Coffee Sustainability Farming
+Coffee Carbon Footprint
+Agroforestry in Coffee Chain
+Single Origin Coffee
+Ethiopian Coffee Challenges
+🍫 Cocoa
+Cocoa Traceability End-to-End
+Cocoa Traceability in Africa
+Agroforestry in Cocoa Chains
+Child Labour in Cocoa
+Cocoa Farming in Ghana
+Cocoa Farming in Nigeria
+Fairtrade Cocoa
+🌾 Grains & Rice
+Rice Supply Chain Traceability
+Sustainable Rice Farming
+AWD Rice Cultivation
+DSR for Rice
+Maize Value Chain Traceability
+Seed Supply Chain Traceability
+Seed Supply Chain Challenges
+🌿 Rubber, Palm Oil & Soy
+Rubber & Deforestation
+Palm Oil Supply Chain
+Deforestation-Free Palm Oil
+Soy & Deforestation
+Sustainable Soy Supply Chains
+FSC-Certified Rubber
+🥛 Dairy & Livestock
+Dairy Supply Chain
+Dairy Value Chain
+Sustainable Dairy Farming
+Livestock Value Chain
+Livestock Traceability & Food Safety
+Poultry Value Chain
+Seafood Value Chain
+🌶 Spices, Fruits & Vegetables
+Spice Value Chain
+Spice Supply Chain Traceability
+Chilli Value Chain
+Spice Export Batch Traceability
+Fruit & Veg Supply Chain
+F&V Food Safety
+Tomato Supply Chain Challenges
+Banana Supply Chain
+🌱 Agroforestry & Sustainable Farming
+Agroforestry for Sustainability
+Agroforestry in Commodity Chains
+Benefits of Agroforestry
+Agroforestry in Indonesia
+Agroforestry in Kenya
+Cocoa Agroforestry in Ghana
+Agroforestry Carbon Sequestration
+Agroforestry Carbon Credits
+🌍 Carbon & Climate
+Carbon Farming & Climate Change
+Carbon Farming in Africa
+Climate Smart Agriculture
+Climate Smart Ag in Africa
+Carbon Insetting in Agri
+Tech for Carbon Farming — India
+Glossary & Key Terms
+🌿 EUDR & Regulation
+What is EUDR?
+Deforestation-Free
+Deforestation (EUDR context)
+Forest Degradation (EUDR)
+Due Diligence System
+Risk Analysis in EUDR
+Due Diligence Statement
+Country Benchmarking
+EU Green Deal
+EU Information System
+RSPO
+Forest Stewardship Council
+🌍 Carbon & Climate
+Carbon Credits
+Carbon Accounting
+Carbon Footprint
+Carbon Offsets
+Carbon Sequestration
+Carbon Neutral
+Carbon Management
+Net Zero
+Carbon Farming
+Carbon Neutrality
+Climate Positive
+Scope 3 Emissions
+MRV
+Digital MRV Systems
+VCS Standard
+Core Carbon Principles
+🔍 Traceability & Supply Chain
+Food Traceability
+Food Traceability Software
+Traceability in Supply Chains
+Supply Chain Management
+Food Supply Chain Mgmt
+Chain of Custody
+Backward Traceability
+External Traceability
+Internal Traceability
+Real-Time Visibility
+Supply Chain Visibility
+Batch ID
+QR Codes
+RFID Technology
+Tracking & Tracing
+Geo-Mapping
+GeoJSON
+GS1 Standards
+🌾 Farming & Agriculture
+Agroforestry
+Agroecology
+Regenerative Agriculture
+Sustainable Agriculture
+Climate Smart Agriculture
+Organic Farming
+Farm Management
+Sustainable Farm Management
+Precision Agriculture
+Crop Rotation
+Tillage
+Post-Harvest Management
+Pre-Harvest Management
+Soil Carbon Cycle
+Biochar
+Alternate Wetting & Drying
+📋 ESG, Standards & Frameworks
+What is ESG?
+What is CSRD?
+CS3D
+CSR
+Supply Chain Sustainability
+SDGs
+Science-Based Targets
+Paris Agreement
+Fairtrade
+GlobalG.A.P Certification
+Circular Economy
+Nature Positive
+⛓ Blockchain & Technology
+Blockchain
+What is Blockchain?
+Smart Contracts
+Decentralization
+Distributed Ledger Technology
+Immutability in Blockchain
+API
+Company
+About us
+Partnership
+Media
+Careers
+Contact Us
+Resources
+Case Studies
+Blogs
+Ebooks
+Whitepapers
+Glossary
+Webinars
+Quick Links
+EUDR
+Climate Smart Agriculture
+DMRV
+CSRD
+ESG for the Food and Agribusiness
+Value Chains
+Dairy Value Chain
+Spice Value Chain
+Plantation Crops Value Chain
+Field Crops Value Chain
+Fruits & Vegetable Value Chain
+Sustainability and Compliance Platform for Food and Agri supply chains
+#251, 3rd Floor, G R Plaza, Kenchena Halli Road, Halagevaderahalli
+Rajarajeshwari Nagar, Bengaluru, Karnataka 560098
+Linkedin
+X-twitter
+Facebook
+Privacy Policy
+DPA
+Subscribe to TraceX Times
+About cookies on this site
+We use cookies on our website to give you the most relevant experience by remembering your preferences and repeat visits. By clicking “Accept All”, you consent to the use of ALL the cookies. However, you may visit "Cookie Settings" to provide a controlled consent.
+Cookie Settings
+Accept All
+Manage consent
+Close
+Privacy Overview
+This website uses cookies to improve your experience while you navigate through the website. Out of these, the cookies that are categorized as necessary are stored on your browser as they are essential for the working of basic functionalities of the website. We also use third-party cookies that help us analyze and understand how you use this website. These cookies will be stored in your browser only with your consent. You also have the option to opt-out of these cookies. But opting out of some of these cookies may affect your browsing experience.
+Necessary
+Necessary
+Always Enabled
+Necessary cookies are absolutely essential for the website to function properly. These cookies ensure basic functionalities and security features of the website, anonymously.
+Cookie
+Duration
+Description
+cookielawinfo-checkbox-analytics
+11 months
+This cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category "Analytics".
+cookielawinfo-checkbox-functional
+11 months
+The cookie is set by GDPR cookie consent to record the user consent for the cookies in the category "Functional".
+cookielawinfo-checkbox-necessary
+11 months
+This cookie is set by GDPR Cookie Consent plugin. The cookies is used to store the user consent for the cookies in the category "Necessary".
+cookielawinfo-checkbox-others
+11 months
+This cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category "Other.
+cookielawinfo-checkbox-performance
+11 months
+This cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category "Performance".
+viewed_cookie_policy
+11 months
+The cookie is set by the GDPR Cookie Consent plugin and is used to store whether or not user has consented to the use of cookies. It does not store any personal data.
+Functional
+Functional
+Functional cookies help to perform certain functionalities like sharing the content of the website on social media platforms, collect feedbacks, and other third-party features.
+Performance
+Performance
+Performance cookies are used to understand and analyze the key performance indexes of the website which helps in delivering a better user experience for the visitors.
+Analytics
+Analytics
+Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics the number of visitors, bounce rate, traffic source, etc.
+Advertisement
+Advertisement
+Advertisement cookies are used to provide visitors with relevant ads and marketing campaigns. These cookies track visitors across websites and collect information to provide customized ads.
+Others
+Others
+Other uncategorized cookies are those that are being analyzed and have not been classified into a category as yet.
+SAVE & ACCEPT
+WhatsApp us
+Get your free trial
+Request for a Demo Session
+Download your EUDR Information System Updates in November 2026: DDS Grouping, API Changes and System Outage Procedures here
+Download your EUDR Information System Updates in November 2026: DDS Grouping, API Changes and System Outage Procedures here
+Download your EUDR Information System Updates in November 2026: DDS Grouping, API Changes and System Outage Procedures here
+[hubspot type=form portal=8343454 id=304874ea-d4e0-4653-9825-707360746edb]
+[hubspot type=form portal=8343454 id=b8321ac0-687a-4075-8035-ce57dd47662a]
+How Mature Is Your Traceability Program?
+Download the 2026 Traceability Scorecard and Benchmark Your Supply Chain Across 10 Critical Capabilities.
+Are you EUDR Due-Diligence Ready?
+Your essential compliance guide
+Register now
+Please leave your details with us and we will connect with you for relevant positions.
+[hubspot type=form portal=8343454 id=e6eb5c02-8b9e-4194-85cc-7fe3f41fe0f4]
+Please fill the form for all Media Enquiries, we will contact you shortly.
+[hubspot type=form portal=8343454 id=a77c8d9d-0f99-4aba-9ea6-3b5c5d2f53dd]
+Kindly fill the form and our Partnership team will get in touch with you!
+[hubspot type=form portal=8343454 id=b8cad09c-2e22-404d-acd4-659b965205ec]

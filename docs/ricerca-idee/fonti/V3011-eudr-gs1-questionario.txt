@@ -1,0 +1,1326 @@
+URL: https://gs1it.org/files/sharing/1760950485/3823/gs1-italy-questionario-prontezza-eudr-v10.pdf
+Scaricata: 2026-12-14 02:00 UTC
+HTTP: 200 application/pdf 
+---
+Questionario di prontezza EUDR
+Questionario di autovalutazione e sensibilizzazione sui
+presidi EUDR attivi
+Versione 1.0 - Approvato, ottobre 2025
+                                                                         GS1 Italy - Questionario di prontezza EUDR
+
+
+
+
+Disclaimer
+
+Nonostante lo sforzo profuso al fine di garantire che i contenuti riportati nel presente documento siano
+corretti, GS1 Italy e qualsiasi altra parte coinvolta nella creazione e predisposizione dello stesso declinano
+qualsivoglia forma di responsabilità, diretta o indiretta, nei confronti degli utenti ed in generale di
+qualsiasi soggetto terzo per ogni possibile pregiudizio che possa derivare da eventuali violazioni di diritti
+(anche di proprietà intellettuale) di terzi, imprecisioni, errori ed omissioni dei suddetti contenuti nonché
+da un utilizzo non corretto o riponendo in ogni caso un improprio affidamento sulla correttezza degli
+stessi. Nello specifico il presente documento viene fornito senza alcuna garanzia connessa inter alia alla
+sua commerciabilità, assenza di violazioni di qualsiasi natura, idoneità per uno specifico scopo ed utilizzo
+o qualsivoglia ulteriore garanzia.
+Il presente documento potrebbe inoltre essere soggetto in qualsiasi momento e senza obbligo alcuno di
+preventivo avviso a modifiche unilaterali da parte di GS1 Italy e ciò a causa delle evoluzioni tecnologiche
+e degli standard GS1 o di nuove norme di legge e regolamentari. GS1 e il logo GS1 sono marchi registrati
+di titolarità di GS1 AISBL.
+
+
+
+
+Versione 1.0 - Approvato, ottobre 2025   Copyright © GS1 Italy. Tutti i diritti riservati     Pagina 2 di 29
+                                                                         GS1 Italy - Questionario di prontezza EUDR
+
+
+
+
+                                               Indice
+
+
+Introduzione​                                                                                                    4
+
+    Contesto​                                                                                                    4
+    Finalità, destinatari e uso del questionario​                                                                4
+    Struttura del questionario​                                                                                  5
+    Document summary​                                                                                            6
+    Contributors​                                                                                                6
+    Log of changes​                                                                                              6​
+
+
+1. Scoping​                                                                                                      7
+
+2. Due diligence​                                                                                              11
+
+3. Processo di filiera​                                                                                        24
+
+4. PMI​                                                                                                        27
+
+
+
+
+Versione 1.0 - Approvato, ottobre 2025   Copyright © GS1 Italy. Tutti i diritti riservati     Pagina 3 di 29
+                                                                           GS1 Italy - Questionario di prontezza EUDR
+
+
+
+
+Introduzione
+Il presente questionario è stato elaborato da GS1 Italy con il supporto dello studio legale Legance al fine
+di supportare le aziende nella compliance EUDR. Il questionario, che trae ispirazione dal questionario
+elaborato da GS1 Germany, sarà oggetto di confronto tra GS1 Italy e le società associate per valutare
+eventuali modifiche e/o integrazioni e raccogliere feedback.
+
+
+         Contesto
+Il Regolamento UE sulla Deforestazione (“EUDR”) è entrato in vigore il 30 giugno 2023 e troverà
+applicazione a partire dal 30 dicembre 2025 per le imprese di medie e grandi dimensioni, mentre per le
+società che al 31 dicembre 2020 erano costituite come piccole e micro imprese sarà applicabile a partire
+dal 30 giugno 2026 (a eccezione dei prodotti soggetti a EUTR - Regolamento UE 995/2010 Timber
+Regulation). Per conformarsi all’EUDR, le società devono, tra le altre cose, valutare se:
+
+    ●​   I ”prodotti interessati” che immettono o mettono a disposizione sul mercato UE, o esportano al di
+         fuori del mercato UE, rientrano tra quelli riportati nell’Allegato I del Regolamento (“Prodotti
+         Interessati”) in quanto contengono - o sono stati nutriti o fabbricati usando - materie prime
+         quali bovini, cacao, caffè, palma da olio, gomma, soia e legno (“Materie Prime Interessate”). A
+         questo scopo si invita a consultare la guida dedicata “GS1 Italy - Guida Prodotti EUDR”.
+
+    ●​   I ”prodotti interessati” a) sono a deforestazione zero; b) sono stati prodotti nel rispetto della
+         legislazione pertinente del paese di produzione; e c) sono oggetto di una dichiarazione di dovuta
+         diligenza.
+
+Si tenga presente che il Regolamento EUDR prevede adempimenti specifici a seconda del differente
+“ruolo” che le società hanno nella filiera dei Prodotti Interessati. In particolare, il Regolamento EUDR
+distingue tra:
+
+    ●​   Società che importano nell’Unione europea o producono direttamente in Unione europea Prodotti
+         Interessati (“Operatore Upstream”);
+
+    ●​   Società che esportano al di fuori dell’Unione europea o trasformano e, in seguito, vendono
+         Prodotti Interessati (i.e., a partire da Prodotti Interessati producono Prodotti Interessati differenti
+         destinati alla vendita) (“Operatore Downstream”);
+
+    ●​   Rivendono Prodotti Interessati all’interno dell’Unione europea (“Commerciante”).
+
+
+
+         Finalità, destinatari e uso del questionario
+Le finalità del presente questionario è duplice, a seconda che venga compilato dalla Società o da un
+proprio fornitore (“Fornitore”):
+
+     ●​ Nel primo caso, la Società potrà verificare se il Regolamento EUDR le si applica direttamente, sia
+        in qualità di Commerciante, che di Operatore Downstream od Operatore Upstream (anche in
+        relazione alle linee di prodotto “private label”) e, in caso di esito positivo, potrà procedere a una
+        mappatura delle misure di dovuta diligenza che ha già in essere e valutare l’opportunità di
+        adottarne di ulteriori;
+
+     ●​ Nel secondo caso, la Società potrà “sensibilizzare” i propri Fornitori verificando, in primis, se
+        rientrano nell’ambito di applicazione dell’EUDR e, successivamente, se hanno adottato le misure
+        di dovuta diligenza relative al rischio deforestazione. In questo modo la Società:
+
+         ○​ Mitiga il rischio di interruzione nella catena di approvvigionamento, in particolare per quanto
+            riguarda forniture considerate strategiche, qualora il Fornitore non conforme a EUDR subisca il
+            fermo o la confisca dei Prodotti Interessati.
+
+         ○​ Pone in essere misure di dovuta diligenza “supplementari” che:
+
+
+
+Versione 1.0 - Approvato, ottobre 2025     Copyright © GS1 Italy. Tutti i diritti riservati     Pagina 4 di 29
+                                                                         GS1 Italy - Questionario di prontezza EUDR
+
+
+           -​ Rafforzano le misure di accertamento della dichiarazione di dovuta diligenza presentata dal
+              Fornitore (“DDS”), dal momento che la Società mantiene la responsabilità giuridica di
+              quanto riportato nel proprio DDS. Se dalle risposte al questionario risulta infatti che non è
+              possibile accertare l’esercizio della dovuta diligenza da parte del Fornitore, la Società
+              incorrerebbe nel rischio di violare il Regolamento EUDR.
+           -​ Possono essere riportate nel proprio report annuale sul sistema di dovuta diligenza tra le
+              misure di gestione del rischio che la Società ha adottato.
+
+In generale, e in ogni caso, basandosi sull'Articolo 12 dell'EUDR, la verifica della conformità dovrebbe
+essere eseguita almeno una volta all'anno.
+
+
+        Struttura del questionario
+Il questionario è strutturato al fine di effettuare un’analisi esaustiva di tutti gli aspetti rilevanti per la
+valutazione dell’applicabilità dell’EUDR alla Società che si sottopone al questionario nonché
+dell’adeguatezza delle misure di dovuta diligenza, minimizzando al contempo lo sforzo richiesto per
+rispondere alle domande e fornire le informazioni necessarie.
+
+Il questionario è strutturato in quattro moduli:
+
+    1.​ Scoping: per individuare se la società è coinvolta dal Regolamento e il suo ruolo EUDR.
+
+    2.​ Due diligence: per individuare le misure di dovuta diligenza richieste dal Regolamento in base al
+        proprio ruolo EUDR.
+
+    3.​ Processo di filiera: per individuare le misure utili a garantire la conformità e collaborazione
+        lungo l’intera filiera.
+
+    4.​ PMI: per individuare il ruolo EUDR delle PMI e le misure di dovuta diligenza richieste dal
+        Regolamento.​
+        ​
+
+All'interno del questionario sono indicate delle c.d. "Domande Red Flag", relative a requisiti EUDR
+fondamentali per la compliance con la normativa e la cui assenza determinerebbe un elevato rischio
+sanzionatorio.
+
+GS1 Italy ha inoltre sviluppato una guida dedicata all’individuazione dei prodotti soggetti a EUDR (GS1
+Italy - Guida Prodotti EUDR).
+
+
+
+Maggiori informazioni sulla guida su come gli standard GS1 supportano l'implementazione dell'EUDR nelle
+catene di fornitura:
+https://ref.gs1.org/standards/eudr/artefacts
+https://gs1.eu/activities/deforestation-regulation-using-gs1-standards/
+
+
+
+
+Versione 1.0 - Approvato, ottobre 2025   Copyright © GS1 Italy. Tutti i diritti riservati     Pagina 5 di 29
+                                                                         GS1 Italy - Questionario di prontezza EUDR
+
+
+
+
+        Document summary
+Nome del Documento: GS1 Italy - Questionario di Prontezza EUDR
+Date latest changes: 21 ottobre 2025
+Document version: V1.0
+Status: APPROVATO
+
+
+        Contributors
+Il presente questionario è stato predisposto, validato e verrà periodicamente aggiornato dal Gruppo di
+Interesse sul Regolamento Deforestazione, con il coordinamento di GS1 Italy.
+Partecipano al gruppo, su base volontaria, aziende rappresentanti dell'industria, della distribuzione,
+solution provider attivi sul tema.
+
+
+        Log of changes
+Versione DRAFT - 30 settembre 2025 - In revisione dal Gruppo di Interesse EUDR di GS1 Italy
+Versione DRAFT.2 - 15 ottobre 2025 - In revisione dal Gruppo di Interesse EUDR di GS1 Italy
+Versione 1.0 - 21 ottobre 2025 - Approvato
+
+
+
+
+Il presente questionario è stato elaborato da GS1 Italy con il supporto dello studio legale Legance.
+
+
+
+
+Versione 1.0 - Approvato, ottobre 2025   Copyright © GS1 Italy. Tutti i diritti riservati     Pagina 6 di 29
+                                                                                                                                          GS1 Italy - Questionario di prontezza EUDR
+
+
+
+
+        1.​ Scoping
+                                                                                                                                                            Condizione
+                                                                                                                                                Tipo                         Facolt
+ ID     Categoria                              Domanda                                                Opzioni di risposta                                        di
+                                                                                                                                              risposta                       ativa?
+                                                                                                                                                            attivazione
+        Informazioni
+C.1.1                  Nome della via della sede centrale della società                                                                      Testo libero                      No
+           società
+
+        Informazioni
+C.1.2                  CAP della sede centrale della società                                                                                 Testo libero                      No
+           società
+        Informazioni                                                                                                                           Scelta
+C.1.3                  Paese della sede centrale della società                                                                                                                 No
+           società                                                                                                                             singola
+                       La società commercia o produce Prodotti Interessati,
+                       ossia le materie prime e/o le merci, classificate                  ●​   Sì (rispondere alle domande
+                       attraverso la nomenclatura combinata di cui all’allegato                successive).
+        Informazioni   I del regolamento (CEE) n. 2658/87, citate all’Allegato I          ●​   No (gli obblighi EUDR non si applicano,         Scelta
+C.1.4                  del regolamento EUDR, e riportate nell’allegato “GS1                                                                                                    No
+           società                                                                             fatto salvo quanto previsto dalla               singola
+                       Italy - Guida prodotti EUDR”?                                           domanda C.5.1 relativamente al
+                                                                                               packaging dei prodotti).
+                       Nota: i prodotti con data di produzione anteriore al 29
+                       giugno 2023 sono esclusi)
+                                                                                          ●​   Sì, la società soddisfa due o più di
+                                                                                               questi criteri dimensionali (in base al
+                       La società (nel caso di gruppi aziendali, solo l'entità                 ruolo della società ai sensi dell’EUDR
+                       legale di riferimento) soddisfa almeno due dei seguenti                 identificato sulla base delle risposte
+                       criteri dimensionali? (1) Il fatturato netto annuo supera i             alle domande successive, rispondere
+                       50 milioni di euro, (2) Il totale dello stato patrimoniale              alle domande di cui ai moduli 2 e 3).
+        Informazioni                                                                                                                           Scelta
+C.1.5                  supera i 25 milioni di euro, (3) Il numero medio di                ●​   No, la società soddisfa solo uno o                           C.1.4 = “Sì”       No
+           società                                                                                                                             singola
+                       dipendenti durante l'esercizio supera le 250 unità.                     nessuno di questi criteri dimensionali
+                                                                                               (in base al ruolo della società ai sensi
+                       Questa domanda serve a valutare se sei un operatore                     dell’EUDR identificato sulla base delle
+                       PMI o non-PMI.                                                          risposte alle domande successive,
+                                                                                               rispondere alle domande di cui al
+                                                                                               modulo 4 “PMI”).
+                       La società (nel caso di gruppi aziendali, solo l'entità
+                                                                                          ●​   Sì, la società soddisfaceva due o più di
+                       legale di riferimento) presentava al 31 dicembre 2020
+        Informazioni                                                                           questi criteri dimensionali (gli obblighi       Scelta
+C.1.6                  almeno due dei seguenti criteri dimensionali?                                                                                        C.1.4 = “Sì”       No
+           società                                                                             EUDR si applicano a partire dal 30              singola
+                           1.​ Il fatturato netto annuo supera i 10 milioni di
+                                                                                               dicembre 2025).
+                               euro.
+
+
+ Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati        Pagina 7 di 29
+                                                                                                                                            GS1 Italy - Questionario di prontezza EUDR
+
+
+
+                                                                                                                                                              Condizione
+                                                                                                                                                  Tipo                         Facolt
+ ID     Categoria                                Domanda                                                  Opzioni di risposta                                      di
+                                                                                                                                                risposta                       ativa?
+                                                                                                                                                              attivazione
+                           2.​ Il totale di stato patrimoniale supera i 5 milioni           ●​     No, la società soddisfaceva solo uno o
+                               di euro.                                                            nessuno di questi criteri dimensionali
+                           3.​ Il numero medio di dipendenti durante                               (gli obblighi EUDR si applicano a
+                               l'esercizio supera le 50 unità.                                     partire dal 30 giugno 2026).
+
+                       Questa domanda serve a valutare da quando si applica
+                       EUDR.
+                       La società importa Prodotti Interessati in UE secondo la
+                       procedura di “immissione in libera pratica”? ​
+
+                       Nota: Per importatore si intende la persona indicata nel dato
+                       pertinente della dichiarazione doganale, ossia, ove applicabile:     ●​     Sì (rispondere alle domande di cui ai
+                            ●​ L’“importatore” nel dato 13 04 000 000 (Allegato B del              moduli 2, 3 o 4, indicizzate nella
+                                Regolamento Delegato 2015/244635).                                 colonna “Ruolo EUDR” come                     Scelta
+C.2.1   Ruolo EUDR          ●​ Il dato DE 3/15 in una versione precedente del
+                                                                                                                                                              C.1.4 = “Sì”       No
+                                                                                                   “Operatore Upstream” o “All”).                singola
+                                Modello di Dati Doganali UE (EUCDM).                        ●​     No (la società non è un Operatore
+                            ●​ Il “Destinatario” nella casella 8 del Documento                     Upstream).
+                                Amministrativo Unico
+
+                       Questa domanda serve a valutare se sei un Operatore
+                       Upstream.
+                                                                                                ●​ Sì (rispondere alle domande di cui ai
+                                                                                                   moduli 2, 3 o 4, indicizzate nella
+                       La società produce direttamente Prodotti Interessati in
+                                                                                                   colonna “Ruolo EUDR” come
+                       UE?
+                                                                                                   “Operatore Upstream” o “All”).                Scelta
+C.2.2   Ruolo EUDR                                                                                                                                            C.1.4 = “Sì”       No
+                                                                                                ●​ No (la società non è un Operatore             singola
+                       Questa domanda serve a valutare se sei un Operatore
+                                                                                                   Upstream).
+                       Upstream.
+
+
+                       La società esporta Prodotti Interessati al di fuori dell'UE?
+
+                       Nota: per rispondere alla presente domanda si tenga conto del            ●​ Sì (rispondere alle domande di cui ai
+                       regime di cui all’articolo 269 del regolamento (UE) n.                      moduli 2, 3 o 4, indicizzate nella
+                       952/2013, per cui sono escluse, ad esempio, merci fornite,                  colonna “Ruolo EUDR” come                     Scelta
+C.3.1   Ruolo EUDR                                                                                                                                            C.1.4 = “Sì”       No
+                       esenti da IVA o da accise, come approvvigionamento di                       “Operatore Downstream” o “All”).              singola
+                       aeromobili o navi, indipendentemente dalla destinazione                  ●​ No (la società non è un Operatore
+                       dell'aeromobile o della nave, per cui è necessaria una prova di             Downstream).
+                       tale approvvigionamento)​
+
+
+
+
+ Versione 1.0 - Approvato, ottobre 2025      Copyright © GS1 Italy. Tutti i diritti riservati          Pagina 8 di 29
+                                                                                                                                           GS1 Italy - Questionario di prontezza EUDR
+
+
+
+                                                                                                                                                             Condizione
+                                                                                                                                                 Tipo                         Facolt
+ ID     Categoria                                Domanda                                                  Opzioni di risposta                                     di
+                                                                                                                                               risposta                       ativa?
+                                                                                                                                                             attivazione
+                       Nota: Per esportatore si intende la persona indicata nel dato
+                       pertinente della dichiarazione doganale, ossia, ove applicabile:
+                            ●​ L’“esportatore” nel dato 13 01 000 000 (Allegato B del
+                                Regolamento Delegato 2015/2446);
+                            ●​ Il dato DE 3/1 in una versione precedente del Modello
+                                di Dati Doganali dell'UE (EUCDM);
+                            ●​ Lo “Speditore/Esportatore” nella casella 2 del
+                                Documento Amministrativo Unico.
+
+                       Questa domanda serve a valutare se sei un Operatore
+                       Downstream.
+                       La società acquista in UE e, prima della rivendita in UE,
+                       trasforma Prodotti Interessati?                                          ●​ Sì (rispondere alle domande di cui ai
+                                                                                                   moduli 2, 3 o 4, indicizzate nella
+                       Nota: Per trasformazione si intende che a seguito della stessa
+                                                                                                   colonna “Ruolo EUDR” come                    Scelta
+C.3.2   Ruolo EUDR     il codice doganale del prodotto ottenuto sia diverso dal codice                                                                       C.1.4 = “Sì”       No
+                       doganale del prodotto originario                                            “Operatore Downstream” o “All”).             singola
+                                                                                                ●​ No (la società non è un Operatore
+                       Questa domanda serve a valutare se sei un Operatore                         Downstream).
+                       Downstream.
+                                                                                                ●​ Sì (rispondere alle domande di cui ai
+                       La società acquista in UE e rivende in UE Prodotti                          moduli 2, 3 o 4, indicizzate nella
+                       Interessati già immessi in libera pratica in UE?                            colonna “Ruolo EUDR” come
+                                                                                                                                                Scelta
+C.4.1   Ruolo EUDR                                                                                 “Commerciante” o “All”).                                   C.1.4 = “Sì”      No
+                                                                                                                                                singola
+                       Questa domanda serve a valutare se sei un                                ●​ No (la società non è un
+                       Commerciante.                                                               Commerciante).
+
+                       Rispetto a eventuali materiali di packaging della società
+                       che rientrano tra i Prodotti Interessati, il packaging è
+                       “caratteristica essenziale” del prodotto? ​
+                       Nota: Si ha “caratteristica essenziale” ove il packaging sia             ●​ Sì (si applica l’EUDR).
+                                                                                                                                                Scelta
+C.5.1   Esclusioni     indicato con un codice doganale differente rispetto al prodotto          ●​ No (il packaging è escluso                                                   No
+                                                                                                                                                singola
+                       contenuto al suo interno o dove il packaging sia                            dall’applicazione dell’EUDR).
+                       commercializzato in quanto tale. Al contrario accompagna il
+                       prodotto come semplice supporto per la sua
+                       commercializzazione).
+
+
+
+
+ Versione 1.0 - Approvato, ottobre 2025      Copyright © GS1 Italy. Tutti i diritti riservati          Pagina 9 di 29
+                                                                                                                                      GS1 Italy - Questionario di prontezza EUDR
+
+
+
+                                                                                                                                                        Condizione
+                                                                                                                                            Tipo                         Facolt
+ ID     Categoria                                  Domanda                                                  Opzioni di risposta                              di
+                                                                                                                                          risposta                       ativa?
+                                                                                                                                                        attivazione
+                       La società commercializza Prodotti Interessati da
+                       considerarsi come “rifiuto”?                                               ●​ Sì (i rifiuti sono esclusi
+                                                                                                                                           Scelta
+C.5.2    Esclusioni    Nota: Ai sensi della richiamata Direttiva 2008/98/CE, Art.                    dall’applicazione dell’EUDR).                      C.1.4 = “Sì”       No
+                                                                                                                                           singola
+                       3(1), per rifiuto si intende “qualsiasi sostanza od oggetto di cui         ●​ No
+                       il detentore si disfi o abbia l’intenzione o l’obbligo di disfarsi”.
+                       La società commercializza Prodotti Interessati da                          ●​ Sì (tali prodotti sono esclusi
+                                                                                                                                           Scelta
+C.5.3    Esclusioni    considerarsi come “samples” o prodotti usati per esami,                       dall’applicazione dell’EUDR).                      C.1.4 = “Sì”       No
+                                                                                                                                           singola
+                       analisi o test?                                                            ●​ No
+        Informazioni
+C.6.1                  Referente/i EUDR – Nome                                                                                           Testo libero                      No
+         di contatto
+        Informazioni
+C.6.2                  Referente/i EUDR – Cognome                                                                                        Testo libero                      No
+         di contatto
+        Informazioni
+C.6.3                  Referente/i EUDR – E-mail                                                                                         Testo libero                      No
+         di contatto
+        Informazioni
+C.6.4                  Referente/i EUDR – Ruolo aziendale                                                                                Testo libero                      No
+         di contatto
+
+
+
+
+ Versione 1.0 - Approvato, ottobre 2025        Copyright © GS1 Italy. Tutti i diritti riservati          Pagina 10 di 29
+                                                                                                                                      GS1 Italy - Questionario di prontezza EUDR
+
+
+
+
+         2.​ Due diligence
+                                                                                                                                            Tipo   Condizione di       Facolta
+ ID      Ruolo EUDR         Categoria                                  Domanda                                      Opzioni di risposta
+                                                                                                                                          risposta  attivazione         tiva?
+                                      RACCOLTA INFORMAZIONI E VALUTAZIONE PRELIMINARE DEL RISCHIO
+                                          Per i Prodotti Interessati commercializzati sono disponibili
+                                          almeno tutte le seguenti informazioni e corredate di
+                                          elementi di prova?​
+
+                                              ●​   Descrizione dei Prodotti Interessati, comprendente
+                                                   denominazione commerciale e tipo. ​
+
+                                          Nota: La descrizione dei Prodotti Interessati comprende l’elenco
+                                          delle materie prime interessate o dei prodotti interessati ivi
+                                          contenuti o utilizzati per la loro fabbricazione; nel caso dei
+                                          prodotti interessati che contengono o sono stati fabbricati usando
+                                          legno, occorre conoscere il nome comune della specie e
+                                          denominazione scientifica completa.
+
+                                              ●​   Quantità dei Prodotti Interessati. ​
+
+DD.1.1                                    Nota: la quantità si riferisce ai Prodotti Interessati che entrano          ●​   Sì
+          Operatore         Raccolta di   nel mercato UE o ne escono, la quale deve essere espressa in                                    Scelta
+                                                                                                                      ●​   No                                             No
+          Upstream         informazioni   chilogrammi di massa netta e, se applicabile, nell’unità                                        singola
+                                          supplementare di cui all’allegato I del regolamento (CEE) n.
+                                                                                                                      ●​   In parte
+                                          2658/87 del Consiglio corrispondente al codice del sistema
+                                          armonizzato indicato, o, in tutti gli altri casi, deve essere espressa
+                                          in massa netta o, se applicabile, in volume netto o numero di
+                                          unità; l’unità supplementare è applicabile quando è definita in
+                                          modo uniforme per tutte le possibili sottovoci del codice del
+                                          sistema armonizzato indicato nella dichiarazione di dovuta
+                                          diligenza.
+
+                                              ●​   Paese di produzione e, ove pertinente, parti di
+                                                   esso.
+                                              ●​   Geolocalizzazione di tutti gli appezzamenti nei
+                                                   quali sono state prodotte le materie prime
+                                                   interessate che il Prodotto Interessato contiene o
+                                                   con cui è stato fabbricato, unitamente alla data o
+                                                   al periodo di produzione.​
+
+
+ Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati       Pagina 11 di 29
+                                                                                                                                         GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                               Tipo   Condizione di       Facolta
+  ID      Ruolo EUDR         Categoria                                  Domanda                                        Opzioni di risposta
+                                                                                                                                             risposta  attivazione         tiva?
+                                           Nota: se il Prodotto Interessato contiene o è stato fabbricato con
+                                           materie prime interessate prodotte in appezzamenti diversi, si
+                                           indica la geolocalizzazione di tutti gli appezzamenti.
+                                           ​
+                                           Nota 2: qualsiasi deforestazione o degrado forestale negli
+                                           appezzamenti in questione esclude automaticamente l’immissione
+                                           o la messa a disposizione sul mercato o l’esportazione di tutte le
+                                           materie prime interessate e tutti i Prodotti Interessati provenienti
+                                           da tali appezzamenti.
+                                           ​
+                                           Nota 3: per i Prodotti Interessati che contengono o sono stati
+                                           fabbricati a partire da bovini, e per i Prodotti Interessati che sono
+                                           stati nutriti con Prodotti Interessati, la geolocalizzazione si
+                                           riferisce a tutti gli stabilimenti in cui i bovini sono stati tenuti. ​
+
+                                           ●​   Nome, indirizzo postale e indirizzo di posta elettronica
+                                                di qualsiasi società o persona presso cui la sua
+                                                società si sia rifornita dei Prodotti Interessati.
+                                           ●​   Nome, indirizzo postale e indirizzo di posta elettronica
+                                                di qualsiasi impresa, operatore o commerciante a cui
+                                                siano stati forniti i Prodotti Interessati.
+                                           ●​   Informazioni adeguatamente probanti e verificabili
+                                                secondo cui i Prodotti Interessati sono a
+                                                deforestazione zero.
+                                           ●​   Informazioni adeguatamente probanti e verificabili
+                                                secondo cui le materie prime interessate sono state
+                                                prodotte nel rispetto della legislazione pertinente del
+                                                paese di produzione, compresi eventuali accordi che
+                                                conferiscono il diritto di adibire l’area specifica alla
+                                                produzione della materia prima interessata.
+
+                                           DOMANDA RED FLAG N. 1
+                                           Se gli Operatori Upstream non sono in grado di raccogliere tutte
+                                           queste informazioni, non potranno ottenere il DDS. Di
+                                           conseguenza, anche la risposta “In parte” attiva la Red flag.
+
+
+DD.1.1.    Operatore         Raccolta di                                                                                                      Testo      DD.1.1 = “In
+                                           Se la risposta precedente è “In parte”, specificare dettagli.                                                                      Sì
+  1        Upstream         informazioni                                                                                                      libero        parte”
+
+
+
+
+  Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati         Pagina 12 di 29
+                                                                                                                                       GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                             Tipo   Condizione di       Facolta
+ ID      Ruolo EUDR         Categoria                                  Domanda                                   Opzioni di risposta
+                                                                                                                                           risposta  attivazione         tiva?
+                                                                                                             ●​     Paesi/regioni a
+                                                                                                                    basso rischio
+                                                                                                                    (rispondere alle
+                                                                                                                    domande
+                                                                                                                    successive DD.2.2
+                                                                                                                    e DD.3.1).
+                                          Da quali paesi/regioni, secondo il sistema di benchmarking         ●​     Paesi/regioni a
+                                          dell’UE, provengono i Prodotti Interessati?                               rischio alto,
+          Operatore        Valutazione                                                                                                      Scelta
+DD.2.1                                                                                                              standard o                                             No
+          Upstream        rischio-paese                                                                                                    multipla
+                                          Per la valutazione del rischio-paese, si veda il seguente                 sconosciuto
+                                          link).                                                                    (rispondere alla
+                                                                                                                    domanda DD.2.2
+                                                                                                                    e alla sezione
+                                                                                                                    successiva
+                                                                                                                    "Valutazione e
+                                                                                                                    mitigazione del
+                                                                                                                    rischio").
+          Operatore        Valutazione    Indicare i paesi e il relativo livello di rischio da cui                                          Testo
+DD.2.2                                                                                                                                                                     No
+          Upstream        rischio-paese   provengono i Prodotti Interessati importati.                                                      libero
+                                          La società ha un processo per valutare i seguenti                 ●​      Sì (se il rischio di
+                                          indicatori di rischio:                                                    violazione EUDR è
+                                            ●​ Complessità della catena di approvvigionamento                       valutato come
+                                               pertinente.​                                                         trascurabile
+                                               Al fine di valutare la complessità della catena di                   (negligible), è
+                                               approvvigionamento, gli operatori e i commercianti                   sufficiente
+                                               possono utilizzare il seguente elenco di domande:                    rispondere solo
+                                              ○​ È stata rilevata la presenza di molteplici                         alla domanda
+                                                                                                                                                      DD.2.1 =
+                                                   trasformatori e/o fasi della catena di                           DD.1.1 in quanto
+          Operatore       Due Diligence                                                                                                    Scelta     "Paesi/regioni
+DD.3.1                                             approvvigionamento prima che un particolare                      si applica la Due                                      No
+          Upstream        Semplificata                                                                                                     singola    a basso
+                                                   prodotto interessato fosse immesso sul mercato                   Diligence
+                                                                                                                                                      rischio"
+                                                   dell'Unione o messo a disposizione sul mercato                   semplificata che
+                                                   dell'Unione o esportato da tale mercato?                         prevede la sola
+                                              ○​ Il prodotto interessato contiene materie prime                     raccolta di
+                                                   interessate provenienti da diversi appezzamenti                  informazioni. Nel
+                                                   e/o paesi di produzione?                                         caso dovessero
+                                              ○​ Il prodotto interessato è un prodotto altamente                    successivamente
+                                                   trasformato (che a sua volta può contenere diversi               emergere nuove
+                                                   altri prodotti interessati)?                                     informazioni che
+
+ Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati    Pagina 13 di 29
+                                                                                                                                         GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                              Tipo   Condizione di        Facolta
+ ID      Ruolo EUDR         Categoria                                  Domanda                                  Opzioni di risposta
+                                                                                                                                            risposta  attivazione          tiva?
+                                           ●​ Rischio di elusione o di miscelazione con prodotti di                facciano
+                                              origine sconosciuta o provenienti da paesi o parti di                aumentare il
+                                              essi ad alto o medio rischio.                                        livello di rischio,
+                                                                                                                   rispondere alle
+                                                                                                                   domande di cui
+                                                                                                                   alla sezione
+                                                                                                                   successiva
+                                                                                                                   "Valutazione e
+                                                                                                                   mitigazione del
+                                                                                                                   rischio").
+                                                                                                             ●​    No (rispondere
+                                                                                                                   alle domande di
+                                                                                                                   cui alla sezione
+                                                                                                                   successiva
+                                                                                                                   "Valutazione e
+                                                                                                                   mitigazione del
+                                                                                                                   rischio").
+                                                        VALUTAZIONE E MITIGAZIONE DEL RISCHIO
+                                          È stato implementato un processo strutturato per la
+                                          valutazione e la mitigazione dei rischi EUDR prima che i           ●​    Sì (specificare                         DD.2.1 =
+                                          DDS vengano inviati al sistema informativo dell’UE                       domande                              "Paesi/regioni
+M.1.01                      Sistema di                                                                             successive in base                   a rischio alto,
+                                          (TRACES)?                                                                                          Scelta
+              All          gestione del                                                                            al proprio “Ruolo                      standard o         No
+                                                                                                                                             singola
+                              rischio     DOMANDA RED FLAG N. 2                                                    EUDR”).                              sconosciuto"
+                                          Tutti i soggetti EUDR, sebbene in diversa misura e con diverse     ●​    No
+                                          modalità, devono avere sviluppato un processo per la valutazione   ●​    In parte                             DD.3.1 = "No"
+                                          e la mitigazione dei rischi EUDR.
+                            Sistema di
+M.1.01                                                                                                                                        Testo      M.1.01 = “In
+              All          gestione del   Se la risposta precedente è “In parte”, specificare dettagli.                                                                       Sì
+  .1                                                                                                                                          libero        parte”
+                              rischio
+                                          Il sistema di valutazione del rischio EUDR considera                                                             DD.2.1 =
+                                          almeno tutti i seguenti indicatori?                                                                           "Paesi/regioni
+M.1.02                      Sistema di                                                                       ●​    Sì                                   a rischio alto,
+          Operatore
+                           gestione del   ●​   Rischio attribuito al paese di produzione in questione        ●​    No                                     standard o
+          Upstream
+                              rischio          o a parti di esso.                                            ●​    In parte                              sconosciuto"
+                                          ●​   Presenza di foreste nel paese di produzione o in parti
+                                               di esso.                                                                                                 DD.3.1 = "No"
+
+
+ Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati   Pagina 14 di 29
+                                                                                                                                 GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                       Tipo   Condizione di       Facolta
+ID      Ruolo EUDR         Categoria                                 Domanda                                   Opzioni di risposta
+                                                                                                                                     risposta  attivazione         tiva?
+                                         ●​   Presenza di popoli indigeni nel paese di produzione o
+                                              in parti di esso.
+                                         ●​   Consultazione e cooperazione in buona fede con i
+                                              popoli indigeni del paese di produzione o di parti di
+                                              esso.
+                                         ●​   Esistenza di segnalazioni debitamente motivate dei
+                                              popoli indigeni basate su informazioni oggettive e
+                                              verificabili riguardanti l’uso o la proprietà della
+                                              superficie utilizzata ai fini della produzione della
+                                              materia prima interessata.
+                                         ●​   Diffusione della deforestazione o del degrado
+                                              forestale nel paese di produzione o in parti di esso.
+                                         ●​   Fonte, attendibilità e validità delle informazioni di cui
+                                              all’art. 9, nonché collegamenti con altra
+                                              documentazione disponibile.
+                                         ●​   Preoccupazioni inerenti al paese di produzione e di
+                                              origine o a parti di esso, ad esempio a livello di
+                                              corruzione, diffusione di pratiche di falsificazione di
+                                              documenti e dati, carenze nell’applicazione della
+                                              legge, violazioni dei diritti umani riconosciuti a livello
+                                              internazionale, conflitti armati o esistenza di sanzioni
+                                              imposte dal Consiglio di sicurezza delle Nazioni Unite
+                                              o dal Consiglio dell’Unione europea.
+                                         ●​   Complessità della catena di approvvigionamento e
+                                              fase di trasformazione dei prodotti interessati, in
+                                              particolare difficoltà nel collegare i prodotti interessati
+                                              all’appezzamento in cui sono state prodotte le
+                                              materie prime interessate (ad esempio quanti
+                                              trasformatori e/o intermediari sono presenti lungo la
+                                              catena di fornitura del prodotto commercializzato
+                                              dalla società?).
+                                         ●​   Rischio di elusione dell’EUDR o di commistione con
+                                              prodotti interessati di origine sconosciuta o che sono
+                                              stati prodotti in una zona in passato o tuttora oggetto
+                                              di deforestazione o degrado forestale.
+                                         ●​   Conclusioni delle riunioni dei gruppi di esperti della
+                                              Commissione che sostengono l’attuazione dell’EDUR,
+                                              pubblicate nel registro dei gruppi di esperti della
+                                              Commissione.
+
+Versione 1.0 - Approvato, ottobre 2025   Copyright © GS1 Italy. Tutti i diritti riservati    Pagina 15 di 29
+                                                                                                                                      GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                            Tipo   Condizione di       Facolta
+  ID      Ruolo EUDR         Categoria                                  Domanda                                  Opzioni di risposta
+                                                                                                                                          risposta  attivazione         tiva?
+                                           ●​   Indicazioni comprovate presentate a norma dell’EUDR
+                                                e informazioni sui precedenti di non conformità
+                                                all’EUDR di operatori o commercianti lungo la
+                                                pertinente catena di approvvigionamento.
+                                           ●​   Qualsiasi informazione che indichi il rischio che i
+                                                prodotti interessati siano non conformi.
+                                           ●​   Informazioni complementari sulla conformità a EUDR,
+                                                anche provenienti dalla certificazione o da altri
+                                                sistemi di verifica da parte di terzi.
+
+                                           DOMANDA RED FLAG N. 3
+                                           Gli operatori Upstream (eccetto nel caso di DD semplificata)
+                                           devono sviluppare un sistema di valutazione del rischio EUDR che
+                                           consideri almeno tutti gli indicatori di rischio indicati.
+                             Sistema di
+M.1.02.    Operatore                                                                                                                       Testo      M.1.02 = “In
+                            gestione del   Se la risposta precedente è “In parte”, specificare dettagli.                                                                   Sì
+   1       Upstream                                                                                                                        libero        parte”
+                               rischio
+                                                                                                              ●​    Sì, effettuata
+                                                                                                                    internamente.
+                                                                                                              ●​    Sì, effettuata da
+                                                                                                                    un revisore
+                                                                                                                                                        DD.2.1 =
+                                                                                                                    indipendente.
+                                                                                                                                                     “Paesi/regioni
+                                                                                                              ●​    Sì, effettuata da
+                             Sistema di    Vengono effettuati, all’interno della propria                                                             a rischio alto,
+           Operatore                                                                                                un revisore            Scelta
+M.1.03                      gestione del   organizzazione, audit regolari di conformità EUDR e                                                         standard o         No
+           Upstream                                                                                                 indipendente ai       multipla
+                               rischio     revisioni periodiche delle procedure di conformità?                                                       sconosciuto"
+                                                                                                                    sensi dell’art. 11,
+                                                                                                                    comma 2, lettera
+                                                                                                                                                     DD.3.1 = "No"
+                                                                                                                    b) del
+                                                                                                                    regolamento
+                                                                                                                    EUDR.
+                                                                                                              ●​    No
+                                           È stata nominata una funzione di audit indipendente delle                                                    DD.2.1 =
+                                           politiche, dei controlli e delle procedure interne?                                                       “Paesi/regioni
+M.1.04                       Sistema di                                                                                                              a rischio alto,
+           Operatore                                                                                          ●​    Sì                    Scelta
+                            gestione del   DOMANDA RED FLAG N. 4                                                                                       standard o
+           Upstream                                                                                           ●​    No                    singola
+                               rischio     Gli operatori Upstream (eccetto nel caso di DD semplificata)                                               sconosciuto"
+                                           devono nominare una funzione di audit indipendente sui processi
+                                           di compliance EUDR.                                                                                       DD.3.1 = "No"
+
+
+
+  Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati   Pagina 16 di 29
+                                                                                                                                     GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                            Tipo   Condizione di        Facolta
+ ID      Ruolo EUDR         Categoria                                  Domanda                                   Opzioni di risposta
+                                                                                                                                          risposta  attivazione          tiva?
+                                          È presente un comitato/dipartimento con competenze                                                            DD.2.1 =
+                                          dedicate a EUDR o è stato nominato un responsabile della                                                   “Paesi/regioni
+M.1.05                      Sistema di    conformità EUDR a livello dirigenziale?                                                                    a rischio alto,
+          Operatore                                                                                           ●​    Sì                    Scelta
+                           gestione del                                                                                                                standard o         No
+          Upstream                        DOMANDA RED FLAG N. 5                                               ●​    No                    singola
+                              rischio                                                                                                                 sconosciuto"
+                                          Gli operatori Upstream (eccetto nel caso di DD semplificata)
+                                          devono nominare un responsabile della compliance EUDR a livello
+                                          dirigenziale.                                                                                              DD.3.1 = "No"
+                                          Sono presenti sistemi di conservazione dei registri relativi                                                  DD.2.1 =
+                                          a informazioni e adempimenti EUDR?                                                                         “Paesi/regioni
+M.1.06                      Sistema di                                                                                                               a rischio alto,
+          Operatore                                                                                           ●​    Sì                    Scelta
+                           gestione del   DOMANDA RED FLAG N. 6                                                                                        standard o         No
+          Upstream                                                                                            ●​    No                    singola
+                              rischio     Gli operatori Upstream (eccetto nel caso di DD semplificata)                                                sconosciuto"
+                                          devono conservare tutte le informazioni relative a DDS e processi
+                                          di compliance EUDR per almeno 5 anni.                                                                      DD.3.1 = "No"
+                                                                                                                                                        DD.2.1 =
+                                                                                                                                                     “Paesi/regioni
+                            Sistema di                                                                                                                a rischio alto,
+          Operatore                       Indicare quali certificazioni sono state ottenute per il                                         Testo
+M.1.07                     gestione del                                                                                                                standard o         Sì
+          Upstream                        sistema di due diligence della società.                                                          libero
+                              rischio                                                                                                                 sconosciuto"
+
+                                                                                                                                                     DD.3.1 = "No"
+                                                                                                              ●​    Fissato in clausole
+                                                                                                                    contrattuali.
+                                                                                                              ●​    Intesa
+                                                                                                                    informale/conferm
+                                                                                                                    a verbale.
+                                                                                                              ●​    Audit regolari dei                  DD.2.1 =
+                                                                                                                    fornitori.                       “Paesi/regioni
+                            Sistema di                                                                        ●​    Controlli a                      a rischio alto,
+          Operatore                       Come la società verifica se le materie prime e/o i prodotti                                      Scelta
+M.1.08                     gestione del                                                                             campione regolari                  standard o         No
+          Upstream                        forniti dai fornitori sono conformi al Regolamento EUDR?                                        multipla
+                              rischio                                                                               (spot check).                    sconosciuto"
+
+                                                                                                              ●​    Documentazione                   DD.3.1 = "No"
+                                                                                                                    sulla catena di
+                                                                                                                    custodia (Chain of
+                                                                                                                    custody
+                                                                                                                    documentation).
+                                                                                                              ●​    Audit a campione​.
+
+ Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati    Pagina 17 di 29
+                                                                                                                                    GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                          Tipo   Condizione di       Facolta
+ ID      Ruolo EUDR         Categoria                                 Domanda                                  Opzioni di risposta
+                                                                                                                                        risposta  attivazione         tiva?
+                                                                                                           ●​     Dichiarazione/altri
+                                                                                                                  metodi legali.
+                                                                                                           ●​     Sistema per
+                                                                                                                  raccogliere tutte
+                                                                                                                  le informazioni di
+                                                                                                                  tracciabilità
+                                                                                                                  rilevanti (es. dati
+                                                                                                                  di
+                                                                                                                  geolocalizzazione,
+                                                                                                                  ecc.) per la
+                                                                                                                  conformità EUDR.
+                                                                                                           ●​     No, al momento
+                                                                                                                  non disponiamo di
+                                                                                                                  un sistema per
+                                                                                                                  verificare la
+                                                                                                                  conformità EUDR
+                                                                                                                  dei fornitori.
+                                                                                                           ●​     Altro (specificare
+                                                                                                                  nella domanda
+                                                                                                                  successiva)
+                            Sistema di
+          Operatore                       Come la società verifica se le materie prime e/o i prodotti                                    Testo        M.1.08 =
+M.1.09                     gestione del                                                                                                                                 No
+          Upstream                        forniti dai fornitori sono conformi al Regolamento EUDR?                                       libero        “Altro”
+                              rischio
+                                                                                                                                                      DD.2.1 =
+                                                                                                                                                   “Paesi/regioni
+                                                                                                               ●​ Sì (specificare
+                            Sistema di                                                                                                             a rischio alto,
+          Operatore                       La società utilizza un sistema automatizzato (ad esempio                nella domanda         Scelta
+M.1.10                     gestione del                                                                                                              standard o         No
+          Upstream                        software) ai fini della gestione del rischio EUDR?                      successiva).          singola
+                              rischio                                                                                                              sconosciuto"
+                                                                                                               ●​ No
+                                                                                                                                                   DD.3.1 = "No"
+                            Sistema di
+          Operatore                                                                                                                      Testo
+M.1.11                     gestione del   Se sì, quale software di due diligence EUDR utilizzate?                                                   M1.10 = “Sì”         Sì
+          Upstream                                                                                                                       libero
+                              rischio
+
+
+
+
+ Versione 1.0 - Approvato, ottobre 2025   Copyright © GS1 Italy. Tutti i diritti riservati   Pagina 18 di 29
+                                                                                                                                      GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                           Tipo   Condizione di         Facolta
+ ID      Ruolo EUDR         Categoria                                  Domanda                                   Opzioni di risposta
+                                                                                                                                         risposta  attivazione           tiva?
+                                                                                                                                                     DD.2.1 =
+                                                                                                                                                  “Paesi/regioni
+                            Sistema di    Si prega di caricare qualsiasi documento (descrizione del                                                a rischio alto,
+M.1.12        All          gestione del   processo/certificazioni/rapporto di audit del fornitore/linea                                             standard o             Sì
+                              rischio     guida interna, ecc.) relativo al sistema di gestione.                                                    sconosciuto"
+
+                                                                                                                                                     DD.3.1 = "No"
+                                          La società si assicura che il sistema di gestione del rischio                                                 DD.2.1 =
+                                          EUDR venga controllato almeno una volta all'anno e                                                         “Paesi/regioni
+M.1.13                      Sistema di    aggiornato regolarmente ogni qualvolta cambi la base                                                       a rischio alto,
+                                          della valutazione del rischio?                                     ●​     Sì                    Scelta
+              All          gestione del                                                                                                                standard o         No
+                                                                                                             ●​     No                    singola
+                              rischio                                                                                                                sconosciuto"
+                                          DOMANDA RED FLAG N. 7
+                                          In generale, è necessario aggiornare il proprio sistema di EUDR
+                                          Due Diligence almeno una volta all'anno.                                                                   DD.3.1 = "No"
+                                                                                                                                                     DD.2.1 =
+                                                                                                                                                     “Paesi/regioni
+                                          La società si assicura che i Clienti siano immediatamente
+                            Sistema di                                                                                                               a rischio alto,
+          Operatore                       informati di eventuali cambiamenti di rischio nell'ambito          ●​     Sì                    Scelta
+M.1.14                     gestione del                                                                                                              standard o           No
+          Upstream                        delle materie prime interessate e dei Prodotti Interessati         ●​     No                    singola
+                              rischio                                                                                                                sconosciuto"
+                                          da EUDR?
+                                                                                                                                                     DD.3.1 = "No"
+                                                                                                                                                        DD.2.1 =
+                                                                                                                                                     “Paesi/regioni
+                            Sistema di                                                                                                                a rischio alto,
+          Operatore                       I dipendenti coinvolti in tema EUDR ricevono una                   ●​     Sì                    Scelta
+M.1.15                     gestione del                                                                                                                standard o         No
+          Upstream                        formazione regolare?                                               ●​     No                    singola
+                              rischio                                                                                                                 sconosciuto"
+
+                                                                                                                                                     DD.3.1 = "No"
+                                          È stato implementato un processo strutturato per
+                                          raccogliere i numeri di riferimento e i numeri di verifica dei                                                DD.2.1 =
+                                          DDS presentati a monte dai fornitori, verificando altresì la                                               “Paesi/regioni
+M.1.16    Operatore                                                                                          ●​     Sì (specificare
+                            Sistema di    validità di tali numeri di riferimento?                                                                    a rischio alto,
+         Downstream/                                                                                                nella domanda
+                           gestione del                                                                                                                standard o         No
+         Commerciant                                                                                                successiva).
+                              rischio     DOMANDA RED FLAG N. 8                                                                                       sconosciuto"
+              e                                                                                              ●​     No
+                                          Gli Operatori Downstream e i Commercianti, come esercizio di
+                                          due diligence, devono verificare i numeri di riferimento e di                                              DD.3.1 = "No"
+                                          verifica DDS
+
+
+
+ Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati    Pagina 19 di 29
+                                                                                                                                     GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                          Tipo   Condizione di        Facolta
+ ID      Ruolo EUDR         Categoria                                  Domanda                                  Opzioni di risposta
+                                                                                                                                        risposta  attivazione          tiva?
+                                          Nel caso in cui emergano informazioni non coerenti e/o
+                                          che portino a valutare la presenza di un rischio di non
+                                          conformità, è presente un processo che permetta di
+                                          accertarsi che la due diligence sia stata effettuata in
+                                          precedenza e che preveda almeno di:
+                                              ●​ Controllare la catena dei DDS presentati.
+                                              ●​ Verificare le informazioni fornite nei precedenti
+                                                   DDS riguardo a paese di produzione, quantità e
+          Operatore                                codici HS dei prodotti dichiarati e – quando              ●​    Sì (specificare
+                            Sistema di
+         Downstream/                               disponibili – geolocalizzazione e nomi scientifici, al          nella domanda
+M.1.17                     gestione del                                                                                                              M.1.16 = “Sì”       No
+         Commerciant                               fine di verificare la completezza e la plausibilità             successiva).
+                              rischio
+              e                                    delle informazioni.                                       ●​    No
+                                              ●​ Raccogliere e analizzare informazioni ulteriori
+                                                   rispetto a quelle contenute nel sistema di
+                                                   informazione UE (dove vengono caricati i DDS).
+                                                   Ad esempio, attraverso la richiesta di ulteriori
+                                                   informazioni ai propri fornitori, volte a verificare la
+                                                   presenza di un sistema di dovuta diligenza
+                                                   operativo e aggiornato, comprensivo di politiche,
+                                                   controlli e procedure adeguati.
+                                          Ove la società abbia adottato ulteriori misure di gestione
+          Operatore                       del rischio, rispondere alle domande pertinenti previste
+                            Sistema di    per il Ruolo "Operatore Upstream".
+         Downstream/
+M.1.18                     gestione del                                                                                                             M.1.17 = “Sì”        Sì
+         Commerciant
+                              rischio     Nota: questa domanda serve per valorizzare eventuali misure
+              e
+                                          adottate dal soggetto, non espressamente richieste dalla
+                                          normativa per operatori downstream e commercianti.
+                                          Ove parti dei Prodotti Interessati non fossero state
+                            Sistema di    precedentemente soggette a due diligence EUDR, per
+          Operatore
+M.1.19                     gestione del   quelle parti di prodotto si applicano gli stessi obblighi degli                                                                No
+         Downstream
+                              rischio     Operatori Upstream. Si prega di rispondere alle domande
+                                          previste per il Ruolo "Operatore Upstream".
+                                          La società dispone di un sistema per presentare i DDS al
+                                          sistema EU Traces e per comunicare ai soggetti più a valle
+M.2.1                       Sistema di    nella catena di fornitura tutte le informazioni necessarie
+                                                                                                             ●​    Sì                    Scelta
+               All         trasmissione   per dimostrare che è stata esercitata la dovuta diligenza                                                                      No
+                                                                                                             ●​    No                    singola
+                               DDS        EUDR e che il rischio riscontrato è nullo o trascurabile,
+                                          compresi i numeri di riferimento dei DDS rilevanti?
+
+
+ Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati   Pagina 20 di 29
+                                                                                                                                      GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                             Tipo   Condizione di      Facolta
+ ID      Ruolo EUDR         Categoria                                  Domanda                                    Opzioni di risposta
+                                                                                                                                           risposta  attivazione        tiva?
+                                          DOMANDA RED FLAG N. 9
+                                          I soggetti EUDR devono caricare i DDS nel sistema Traces prima
+                                          di effettuare un'operazione rilevante (importazione, esportazione,
+                                          vendita, ecc.) ai sensi dell'EUDR.
+                                                                                                               Possibili esempi
+                                                                                                               facoltativi da definire a
+                                                                                                               cura del mittente del
+                                                                                                               questionario:
+                                                                                                                ●​ Nel software di
+                                                                                                                    tua preferenza.
+                                                                                                                ●​ EDI DESADV​.
+                                                                                                                ●​ EDI ORDRSP.
+                                                                                                                ●​ GDSN​.
+                                                                                                                ●​ Web Vocabulary​.
+                                                                                                                ●​ EPCIS​.
+                                                                                                                ●​ PDF-despatch
+                                                                                                                    advice​
+                                                                                                                ●​ Paper-despatch
+                                          Di quali metodi di trasmissione la società dispone per                    advice​
+                            Sistema di
+                                          inviare o ricevere, in modo tempestivo, il numero di                  ●​ Altro (specificare):     Scelta
+M.2.2         All          trasmissione                                                                                                                                    Sì
+                                          riferimento e numero di verifica validi del DDS per tutte le               ○​ Non                multipla
+                               DDS
+                                          merci spedite?                                                                  trasmettiamo
+                                                                                                                          ancora i
+                                                                                                                          numeri di
+                                                                                                                          riferimento e
+                                                                                                                          i numeri di
+                                                                                                                          verifica delle
+                                                                                                                          Dichiarazioni
+                                                                                                                          di Dovuta
+                                                                                                                          Diligenza
+                                                                                                                     ○​ Nessuna delle
+                                                                                                                          precedenti
+                                                                                                                          (specificare
+                                                                                                                          nella
+                                                                                                                          domanda
+                                                                                                                          successiva)
+
+
+
+
+ Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati     Pagina 21 di 29
+                                                                                                                                        GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                              Tipo   Condizione di       Facolta
+ ID      Ruolo EUDR         Categoria                                  Domanda                                     Opzioni di risposta
+                                                                                                                                            risposta  attivazione         tiva?
+
+                                          Quali metodi di trasmissione dati la società può utilizzare
+                            Sistema di                                                                                                                     M.2.2 =
+                                          per inviare ai clienti, in modo tempestivo, numero di                                              Testo
+M.2.3         All          trasmissione                                                                                                                "Nessuna delle        Sì
+                                          riferimento e numero di verifica validi del DDS per tutte le                                       libero
+                               DDS                                                                                                                       precedenti"
+                                          merci spedite?
+
+                                          La società dispone di procedure, politiche e/o linee guida
+                                          scritte (ad esempio misure attuate, processi) per garantire
+M.3.1
+                                          la conformità dei prodotti rilevanti al regolamento EUDR?            ●​     Sì                    Scelta
+              All             Policy                                                                                                                                        No
+                                                                                                               ●​     No                    singola
+                                          DOMANDA RED FLAG N. 10
+                                          In generale, è necessario formalizzare dei processi interni per la
+                                          conformità a EUDR.
+                                                                                                               ●​     Ruoli e
+                                                                                                                      responsabilità
+                                                                                                                      chiaramente
+                                                                                                                      definiti per la
+                                                                                                                      gestione del
+                                                                                                                      rischio.
+                                                                                                               ●​     Una descrizione
+                                                                                                                      del processo di
+                                                                                                                      valutazione e
+                                                                                                                      mitigazione del
+                                                                                                                      rischio ​
+                                                                                                               ●​     Impegno al
+                                          Seleziona quali tra i seguenti temi sono affrontati nelle tue               rispetto dei           Scelta
+M.3.2         All             Policy                                                                                                                    M.3.1 = “Sì”         Sì
+                                          politiche dedicate a EUDR.                                                  requisiti normativi   multipla
+                                                                                                                      applicabili.
+                                                                                                               ●​     Determinazione
+                                                                                                                      dell'applicabilità
+                                                                                                                      dell'EUDR e
+                                                                                                                      processo accurato
+                                                                                                                      di invio delle
+                                                                                                                      Dichiarazioni di
+                                                                                                                      Dovuta Diligenza
+                                                                                                                      (ove applicabile).
+                                                                                                               ●​     Processi di
+                                                                                                                      comunicazione
+                                                                                                                      con gli
+
+
+ Versione 1.0 - Approvato, ottobre 2025    Copyright © GS1 Italy. Tutti i diritti riservati      Pagina 22 di 29
+                                                                                                                                     GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                           Tipo   Condizione di       Facolta
+ ID      Ruolo EUDR         Categoria                                 Domanda                                  Opzioni di risposta
+                                                                                                                                         risposta  attivazione         tiva?
+                                                                                                                  stakeholder
+                                                                                                                  rilevanti.
+                                                                                                           ●​     Formazione dei
+                                                                                                                  dipendenti sulla
+                                                                                                                  politica e sui
+                                                                                                                  requisiti EUDR.
+                                                                                                           ●​     Rafforzamento
+                                                                                                                  delle competenze
+                                                                                                                  della vostra filiera
+                                                                                                                  estesa in materia
+                                                                                                                  di EUDR e relativa
+                                                                                                                  conformità.
+                                                                                                           ●​     Altro (specificare
+                                                                                                                  nella domanda
+                                                                                                                  successiva).
+
+                                                                                                                                          Testo
+M.3.3         All             Policy      Quali temi sono affrontati nelle tue politiche?                 -                                         M.3.2 = “Altro”       Sì
+                                                                                                                                          libero
+
+
+
+
+ Versione 1.0 - Approvato, ottobre 2025   Copyright © GS1 Italy. Tutti i diritti riservati   Pagina 23 di 29
+                                                                                                                                  GS1 Italy - Questionario di prontezza EUDR
+
+
+
+
+        3.​ Processo di filiera
+                                                                                                                                                   Condizione
+        Ruolo                                                                                                                            Tipo                      Facolta
+ ID                Categoria              Domanda                                          Opzioni di risposta                                          di
+        EUDR                                                                                                                           risposta                     tiva?
+                                                                                                                                                   attivazione
+                                                               ●​   Sistema di tracciabilità lungo l'intera catena di
+                                                                    approvvigionamento.
+                                                               ●​   Certificazione della catena di custodia lungo la catena di
+                                  Come viene garantita              approvvigionamento.
+                                  la conformità al             ●​   Documentazione di tutti i partecipanti alla catena di
+                                  regolamento EUDR                  approvvigionamento, dall'origine all'ingresso.
+                                  delle materie prime          ●​   Limitazione dei punti di trasbordo.
+                 Tracciabilità/   rilevanti ai fini EUDR o     ●​   Miscelazione documentata lungo la catena di                         Scelta
+S.1.1     All                                                                                                                                                         No
+                 segregazione     delle materie prime               approvvigionamento solo con altre commodity conformi al            multipla
+                                  utilizzate nel processo           regolamento EUDR.
+                                  produttivo lungo             ●​   Stoccaggio/manipolazione documentata e separata delle
+                                  l'intera catena di                commodity conformi al regolamento EUDR.
+                                  fornitura?                   ●​   Non esiste alcun sistema per limitare il rischio di miscelazione
+                                                                    tra Prodotti Interessati conformi e non conformi al regolamento
+                                                                    EUDR.
+                                                               ●​   Altro (specificare nella domanda successiva).
+                                  Come garantite la
+                                  conformità al
+                                  regolamento EUDR dei
+                                  Prodotti Interessati,
+                 Tracciabilità/                                                                                                         Testo         S.1.1 =
+S.1.2     All                     inclusi quelli utilizzati   -                                                                                                       Sì
+                 segregazione                                                                                                           libero        “Altro”
+                                  nel processo
+                                  produttivo lungo
+                                  l'intera catena di
+                                  approvvigionamento?
+
+                                                               ●​   Sì, esistono procedure e controlli stabiliti per garantire la
+                                  La società mantiene la
+                                                                    completa separazione tra prodotti conformi e non conformi
+                                  segregazione fisica dei
+                                                                    durante lo stoccaggio, la manipolazione e la consegna.
+                 Tracciabilità/   prodotti conformi al                                                                                  Scelta
+S.1.3     All                                                  ●​   No, attualmente non esiste un sistema per separare i prodotti                                     No
+                 segregazione     regolamento EUDR                                                                                      singola
+                                                                    conformi da quelli non conformi.
+                                  lungo l'intera catena di
+                                                               ●​   Non applicabile, ci sono solo prodotti conformi al regolamento
+                                  approvvigionamento?
+                                                                    EUDR.
+
+
+ Versione 1.0 - Approvato, ottobre 2025     Copyright © GS1 Italy. Tutti i diritti riservati      Pagina 24 di 29
+                                                                                                                                      GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                                       Condizione
+        Ruolo                                                                                                                                Tipo                      Facolta
+ ID                Categoria              Domanda                                          Opzioni di risposta                                              di
+        EUDR                                                                                                                               risposta                     tiva?
+                                                                                                                                                       attivazione
+                                  La società garantisce
+                                  che sia stata valutata
+                                                               ●​   Sì                                                                      Scelta
+S.2.1     All       Legalità      la legalità della                                                                                                                       No
+                                                               ●​   No                                                                      singola
+                                  produzione nei paesi di
+                                  produzione rilevanti?​
+                                                               ●​   Utilizzando le informazioni del benchmarking dei paesi.
+                                                               ●​   Conclusione sul paese da parte della Commissione europea.
+                                                               ●​   Considerando gli indici dei paesi.
+                                                               ●​   Tenendo conto delle certificazioni fornite dai fornitori.
+                                                               ●​   Tenendo conto delle certificazioni fornite dai produttori.
+                                                               ●​   Raccogliendo la legislazione e documentazione rilevante dei
+                                                                    paesi di produzione. In particolare:
+                                                                    ○​ Documenti ufficiali rilasciati dalle autorità del paese, ad
+                                                                        esempio autorizzazioni amministrative.
+                                                                    ○​ Documenti attestanti gli obblighi contrattuali, compresi i
+                                                                        contratti e gli accordi con i popoli indigeni o le comunità
+                                                                        locali.
+                                                                    ○​ Informazioni complementari rilasciate da sistemi di
+                                  Come la società valuta
+                                                                        certificazione pubblici e privati o da altri sistemi di verifica
+                                  se i Prodotti
+                                                                        da parte di terzi.
+                                  Interessati sono stati
+                                                                    ○​ Decisioni giudiziarie.                                               Scelta
+S.2.2     All       Legalità      prodotti in conformità                                                                                               S.2.1 = “Sì”       Sì
+                                                                    ○​ Valutazioni d'impatto, piani di gestione, relazioni di audit        multipla
+                                  con la legislazione
+                                                                        ambientale.​
+                                  vigente nel paese di
+                                                                        Possono risultare utili anche i documenti supplementari
+                                  produzione?
+                                                                        seguenti:
+                                                                    ○​ Documenti attestanti le politiche e i codici di condotta
+                                                                        dell'impresa.
+                                                                    ○​ Autodichiarazione volontaria dei produttori delle materie
+                                                                        prime interessate in cui un produttore dichiara che il
+                                                                        prodotto è stato fabbricato conformemente alla legislazione
+                                                                        del paese di produzione.
+                                                                    ○​ Accordi di responsabilità sociale tra soggetti privati e terzi
+                                                                        titolari di diritti.
+                                                                    ○​ Relazioni specifiche su rivendicazioni di proprietà fondiarie e
+                                                                        diritti nonché conflitti.
+                                                               ●​   Consultando avvocati locali e/o comunità locali.
+                                                               ●​   Altro (specificare nella domanda successiva).
+
+
+ Versione 1.0 - Approvato, ottobre 2025     Copyright © GS1 Italy. Tutti i diritti riservati      Pagina 25 di 29
+                                                                                                                    GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                                     Condizione
+        Ruolo                                                                                                              Tipo                      Facolta
+ ID                Categoria              Domanda                                          Opzioni di risposta                            di
+        EUDR                                                                                                             risposta                     tiva?
+                                                                                                                                     attivazione
+                                  Come la società valuta
+                                  se i Prodotti
+                                  Interessati sono stati
+                                                                                                                          Testo         S.2.2 =
+S.2.3     All       Legalità      prodotti in conformità      -                                                                                         Sì
+                                                                                                                          libero        “Altro”
+                                  con la legislazione
+                                  vigente nel paese di
+                                  produzione?
+
+
+
+
+ Versione 1.0 - Approvato, ottobre 2025     Copyright © GS1 Italy. Tutti i diritti riservati      Pagina 26 di 29
+                                                                                                                                  GS1 Italy - Questionario di prontezza EUDR
+
+
+
+
+        4.​ PMI
+                                                                                                                       Opzioni
+                                Categori                                                                                              Tipo      Condizione di      Facolta
+   ID         Ruolo EUDR                                                        Domanda                                   di
+                                   a                                                                                                risposta     attivazione        tiva?
+                                                                                                                       risposta
+                                   Due
+                Operatore                   Vd. Moduli 2 e 3. Si applicano le stesse domande per ruolo
+DDPMI.1.1                       Diligence                                                                                             Rinvio     C.1.5 = “No”
+                Upstream                    "Operatore Upstream"
+                                   PMI
+                                            La società raccoglie, conserva per almeno cinque anni e comunica al
+                                            soggetto più a valle nella supply chain i numeri di riferimento delle
+DDPMI.1.2                          Due
+                Operatore                   DDS?                                                                       ●​   Sì       Scelta
+                                Diligence                                                                                                        C.1.5 = “No”         No
+               Downstream                                                                                              ●​   No       singola
+                                   PMI      DOMANDA RED FLAG N. 11
+                                            L’Operatore Downstream PMI deve essere in grado di adempiere a questo
+                                            obbligo per essere conforme al Regolamento.
+
+                                   Due      Nel caso di un prodotto composto, se parti di Prodotti Interessati non
+                Operatore
+DDPMI.1.3                       Diligence   sono state soggette a due diligence EUDR, vd. Moduli 2 e 3. Si                            Rinvio      C.1.5 = “No”
+               Downstream
+                                   PMI      applicano stesse domande per ruolo "Operatore Upstream".
+
+                                            La società raccoglie e conserva almeno cinque anni le informazioni
+                                            seguenti relative ai Prodotti Interessati che intende mettere a
+                                            disposizione sul mercato:
+                                                A.​ Il nome, la denominazione commerciale registrata o il
+                                                    marchio registrato, l’indirizzo postale, l’indirizzo di posta
+                                                    elettronica e, se disponibile, l’indirizzo web degli operatori o
+                                                    dei commercianti che gli hanno fornito i prodotti interessati,
+DDPMI.1.4                                           nonché i numeri di riferimento delle dichiarazioni di dovuta       ●​   Sì
+                                   Due
+                                                    diligenza associate a tali prodotti.                               ●​   No       Scelta
+              Commerciante      Diligence                                                                                                         C.1.5 = “No”        No
+                                                B.​ Il nome, la denominazione commerciale registrata o il              ●​   In       singola
+                                   PMI
+                                                    marchio registrato, l’indirizzo postale, l’indirizzo di posta           parte
+                                                    elettronica e, se disponibile, l’indirizzo web degli operatori o
+                                                    dei commercianti ai quali ha fornito i prodotti interessati.
+
+                                            DOMANDA RED FLAG N. 12
+                                            L’Operatore Commerciante PMI deve essere in grado di raccogliere e
+                                            conservare per almeno cinque anni le informazioni sopra riportare. Di
+                                            conseguenza, anche la risposta “In parte” attiva la Red flag.
+
+
+
+
+ Versione 1.0 - Approvato, ottobre 2025     Copyright © GS1 Italy. Tutti i diritti riservati    Pagina 27 di 29
+                                                                                                                             GS1 Italy - Questionario di prontezza EUDR
+
+
+                                                                                                                  Opzioni
+                                Categori                                                                                         Tipo      Condizione di      Facolta
+   ID         Ruolo EUDR                                                        Domanda                              di
+                                   a                                                                                           risposta     attivazione        tiva?
+                                                                                                                  risposta
+
+                                   Due
+DDPMI.1.4.                                                                                                                       Testo      DDPMI.1.14 =
+              Commerciante      Diligence   Se la risposta precedente è “In parte”, specificare dettagli.                                                         Sì
+    1                                                                                                                            libero      “In parte”
+                                   PMI
+
+                                   Due      Sebbene non ne sussista l'obbligo, la tua azienda comunica al
+                                                                                                                  ●​   Sì       Scelta
+DDPMI.1.5     Commerciante      Diligence   soggetto più a valle nella supply chain i numeri di riferimento dei                             C.1.5 = “No”         No
+                                                                                                                  ●​   No       singola
+                                   PMI      DDS?
+
+
+
+
+ Versione 1.0 - Approvato, ottobre 2025     Copyright © GS1 Italy. Tutti i diritti riservati   Pagina 28 di 29
+                          GS1 Italy - Questionario di prontezza EUDR
+
+
+
+
+GS1 ITALY
+Via Pietro Paleocapa, 7
+20121 Milano
+T +39 02 7772121
+E info@gs1it.org
+
+
+gs1it.org
+

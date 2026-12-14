@@ -1,43 +1,56 @@
-IDEA A (awk): risparmio = n * (prezzo*f) * ore * utilizzo
-    32 GPU, 1.17 $/h, f=0.10:        26238 $/anno, nostro       5248
-    32 GPU, 1.17 $/h, f=0.25:        65595 $/anno, nostro      13119
-    32 GPU, 1.17 $/h, f=0.39:       102328 $/anno, nostro      20466
-    32 GPU, 2.86 $/h, f=0.10:        64137 $/anno, nostro      12827
-    32 GPU, 2.86 $/h, f=0.25:       160343 $/anno, nostro      32069
-    32 GPU, 2.86 $/h, f=0.39:       250135 $/anno, nostro      50027
-    32 GPU, 4.29 $/h, f=0.10:        96206 $/anno, nostro      19241
-    32 GPU, 4.29 $/h, f=0.25:       240515 $/anno, nostro      48103
-    32 GPU, 4.29 $/h, f=0.39:       375203 $/anno, nostro      75041
-   128 GPU, 1.17 $/h, f=0.10:       104952 $/anno, nostro      20990
-   128 GPU, 1.17 $/h, f=0.25:       262380 $/anno, nostro      52476
-   128 GPU, 1.17 $/h, f=0.39:       409312 $/anno, nostro      81862
-   128 GPU, 2.86 $/h, f=0.10:       256549 $/anno, nostro      51310
-   128 GPU, 2.86 $/h, f=0.25:       641372 $/anno, nostro     128274
-   128 GPU, 2.86 $/h, f=0.39:      1000541 $/anno, nostro     200108
-   128 GPU, 4.29 $/h, f=0.10:       384823 $/anno, nostro      76965
-   128 GPU, 4.29 $/h, f=0.25:       962058 $/anno, nostro     192412
-   128 GPU, 4.29 $/h, f=0.39:      1500811 $/anno, nostro     300162
-   512 GPU, 1.17 $/h, f=0.10:       419807 $/anno, nostro      83961
-   512 GPU, 1.17 $/h, f=0.25:      1049518 $/anno, nostro     209904
-   512 GPU, 1.17 $/h, f=0.39:      1637248 $/anno, nostro     327450
-   512 GPU, 2.86 $/h, f=0.10:      1026195 $/anno, nostro     205239
-   512 GPU, 2.86 $/h, f=0.25:      2565489 $/anno, nostro     513098
-   512 GPU, 2.86 $/h, f=0.39:      4002162 $/anno, nostro     800432
-   512 GPU, 4.29 $/h, f=0.10:      1539293 $/anno, nostro     307859
-   512 GPU, 4.29 $/h, f=0.25:      3848233 $/anno, nostro     769647
-   512 GPU, 4.29 $/h, f=0.39:      6003243 $/anno, nostro    1200649
-IDEA A (awk), conto per token con 0,89 e 0,54 $/Mtok pubblicati [T2004]:
-    32 GPU: risparmio       226050 $, nostro      45210 $
-   128 GPU: risparmio       904200 $, nostro     180840 $
-   512 GPU: risparmio      3616801 $, nostro     723360 $
-IDEA B (awk): Accenture >1 mld $/anno per 100 MW => >10 M$ per MW-anno [T2035]
+IDEA A (awk), controllo aritmetico: risparmio = n * (prezzo*f) * ore * utilizzo
+    32 GPU, 1.17 $/h, f=0.10:        26238 $/anno, nostro       6559
+    32 GPU, 1.17 $/h, f=0.25:        65595 $/anno, nostro      16399
+    32 GPU, 1.17 $/h, f=0.39:       102328 $/anno, nostro      25582
+    32 GPU, 2.86 $/h, f=0.10:        64137 $/anno, nostro      16034
+    32 GPU, 2.86 $/h, f=0.25:       160343 $/anno, nostro      40086
+    32 GPU, 2.86 $/h, f=0.39:       250135 $/anno, nostro      62534
+    32 GPU, 4.29 $/h, f=0.10:        96206 $/anno, nostro      24051
+    32 GPU, 4.29 $/h, f=0.25:       240515 $/anno, nostro      60129
+    32 GPU, 4.29 $/h, f=0.39:       375203 $/anno, nostro      93801
+   128 GPU, 1.17 $/h, f=0.10:       104952 $/anno, nostro      26238
+   128 GPU, 1.17 $/h, f=0.25:       262380 $/anno, nostro      65595
+   128 GPU, 1.17 $/h, f=0.39:       409312 $/anno, nostro     102328
+   128 GPU, 2.86 $/h, f=0.10:       256549 $/anno, nostro      64137
+   128 GPU, 2.86 $/h, f=0.25:       641372 $/anno, nostro     160343
+   128 GPU, 2.86 $/h, f=0.39:      1000541 $/anno, nostro     250135
+   128 GPU, 4.29 $/h, f=0.10:       384823 $/anno, nostro      96206
+   128 GPU, 4.29 $/h, f=0.25:       962058 $/anno, nostro     240515
+   128 GPU, 4.29 $/h, f=0.39:      1500811 $/anno, nostro     375203
+   512 GPU, 1.17 $/h, f=0.10:       419807 $/anno, nostro     104952
+   512 GPU, 1.17 $/h, f=0.25:      1049518 $/anno, nostro     262380
+   512 GPU, 1.17 $/h, f=0.39:      1637248 $/anno, nostro     409312
+   512 GPU, 2.86 $/h, f=0.10:      1026195 $/anno, nostro     256549
+   512 GPU, 2.86 $/h, f=0.25:      2565489 $/anno, nostro     641372
+   512 GPU, 2.86 $/h, f=0.39:      4002162 $/anno, nostro    1000541
+   512 GPU, 4.29 $/h, f=0.10:      1539293 $/anno, nostro     384823
+   512 GPU, 4.29 $/h, f=0.25:      3848233 $/anno, nostro     962058
+   512 GPU, 4.29 $/h, f=0.39:      6003243 $/anno, nostro    1500811
+IDEA A (awk), parco gia' pagato: simulazione mensile 36 mesi, 128 H100 all'inizio
+  la domanda cresce g all'anno (composto mese per mese); quando supera la capacita' si aggiungono H100.
+  Con il mix la capacita' e' (1+k) volte. Si conta la media annua delle GPU-ora aggiunte evitate.
+  k=0.10 g=0.00: GPU-ora evitate        0/anno ->         0 $ (TCO 1,17) -         0 $ (affitto 2,86), nostro        0 -        0
+  k=0.10 g=0.20: GPU-ora evitate    83123/anno ->     97254 $ (TCO 1,17) -    237731 $ (affitto 2,86), nostro    24313 -    59433
+  k=0.10 g=0.50: GPU-ora evitate    87795/anno ->    102720 $ (TCO 1,17) -    251093 $ (affitto 2,86), nostro    25680 -    62773
+  k=0.25 g=0.00: GPU-ora evitate        0/anno ->         0 $ (TCO 1,17) -         0 $ (affitto 2,86), nostro        0 -        0
+  k=0.25 g=0.20: GPU-ora evitate   181235/anno ->    212045 $ (TCO 1,17) -    518331 $ (affitto 2,86), nostro    53011 -   129583
+  k=0.25 g=0.50: GPU-ora evitate   206347/anno ->    241426 $ (TCO 1,17) -    590151 $ (affitto 2,86), nostro    60356 -   147538
+  k=0.64 g=0.00: GPU-ora evitate        0/anno ->         0 $ (TCO 1,17) -         0 $ (affitto 2,86), nostro        0 -        0
+  k=0.64 g=0.20: GPU-ora evitate   304264/anno ->    355989 $ (TCO 1,17) -    870195 $ (affitto 2,86), nostro    88997 -   217549
+  k=0.64 g=0.50: GPU-ora evitate   456688/anno ->    534325 $ (TCO 1,17) -   1306128 $ (affitto 2,86), nostro   133581 -   326532
+IDEA B (awk): Accenture >1 mld $/anno per 100 MW => >10 M$ per MW-anno [T2035] (ricavi lordi)
      5 MW,  6 mesi: ricavi rinviati >     25.0 M$
-     5 MW, 24 mesi: ricavi rinviati >    100.0 M$
+     5 MW, 24 mesi (con batteria): ricavi rinviati >    100.0 M$
     20 MW,  6 mesi: ricavi rinviati >    100.0 M$
-    20 MW, 24 mesi: ricavi rinviati >    400.0 M$
+    20 MW, 24 mesi (con batteria): ricavi rinviati >    400.0 M$
    100 MW,  6 mesi: ricavi rinviati >    500.0 M$
-   100 MW, 24 mesi: ricavi rinviati >   2000.0 M$
-IDEA C (awk): quota GitHub 3.500 $/mese [T2016] * 12 * f
-  evitati 20%:     8400 $/anno, nostro   1680
-  evitati 35%:    14700 $/anno, nostro   2940
-  evitati 50%:    21000 $/anno, nostro   4200
+   100 MW, 24 mesi (con batteria): ricavi rinviati >   2000.0 M$
+IDEA C (awk): 1,75 M min/mese [T2016] x listino runner Linux GitHub [T4005] x quota evitata
+  1 core, evitati 20%:      8400 $/anno, nostro     2100
+  1 core, evitati 50%:     21000 $/anno, nostro     5250
+  2 core, evitati 20%:     25200 $/anno, nostro     6300
+  2 core, evitati 50%:     63000 $/anno, nostro    15750
+  4 core, evitati 20%:     50400 $/anno, nostro    12600
+  4 core, evitati 50%:    126000 $/anno, nostro    31500
+  8 core, evitati 20%:     92400 $/anno, nostro    23100
+  8 core, evitati 50%:    231000 $/anno, nostro    57750

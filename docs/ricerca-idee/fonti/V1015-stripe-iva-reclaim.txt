@@ -1,0 +1,689 @@
+URL: https://stripe.com/resources/more/reclaiming-vat-across-borders
+Scaricata: 2026-12-14 02:01 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How Does Reclaiming VAT Work? | Stripe
+Products
+Solutions
+Developers
+Resources
+Pricing
+Contact sales
+Back
+Products
+Solutions
+Developers
+Resources
+Pricing
+See all products
+Explore our full product catalog
+Payments
+Payments
+Online payments
+Terminal
+In-person payments
+Agentic commerce
+Buy, sell, or build with agents
+Managed Payments
+Merchant of record solution
+Checkout
+Optimized payment experiences
+Payment links
+No-code payments
+Link
+Accelerated checkout
+Payment methods
+Access to 125+
+Financial Connections
+Linked financial account data
+Authorization Boost
+Acceptance optimizations
+Revenue
+Billing
+Recurring revenue
+Metronome
+Usage-based billing
+Subscriptions
+Subscription management
+Invoicing
+One-time or recurring
+Tax
+Sales tax & VAT automation
+Revenue Recognition
+Accounting automation
+Stripe Sigma
+Custom reports
+Data Pipeline
+Data sync
+Money management
+Treasury
+Business finances
+Global Payouts
+Payouts to third parties
+Capital
+Business financing
+Crypto
+Wallet, stablecoin issuing, and card infrastructure
+Crypto Onramp
+Embeddable crypto purchases
+Embedded Finance
+Connect
+Payments for platforms
+Capital for platforms
+Customer financing
+Treasury for platforms
+Embedded financial services
+Issuing
+Physical and virtual cards
+More
+Product roadmap
+See what’s ahead
+Radar
+Fraud prevention
+Atlas
+Startup incorporation
+Climate
+Carbon removal
+Identity
+Online identity verification
+OpenRouter
+AI model access, routing, and governance
+Stripe Sessions 2027
+Join us in San Francisco to see what’s next for the AI economy.
+Register now
+By stage
+Enterprises
+Startups
+By use case
+Agentic commerce
+Crypto
+Ecommerce
+Embedded finance
+Finance automation
+Global businesses
+In-app payments
+Marketplaces
+Money management
+Platforms
+SaaS
+By industry
+AI companies
+Creator economy
+Fintech
+Gaming
+Hospitality, travel, and leisure
+Insurance
+Media and entertainment
+Nonprofits
+Professional services
+Retail
+Ecosystem
+Partners
+Stripe App Marketplace
+Documentation
+Stripe docs
+API reference
+Libraries and SDKs
+Stripe Apps
+Guides
+Accept online payments
+Implement a prebuilt checkout
+Build a platform or marketplace
+Manage subscriptions
+Offer usage-based billing
+Issue stablecoin-backed cards
+Provision and manage services with agents
+Resources
+App integrations
+Code samples
+Developers blog
+API status
+Learn
+Blog
+Customer stories
+Guides
+Support
+Get support
+Managed support plans
+Professional services
+Company
+Product roadmap
+Sessions annual conference
+Careers
+Newsroom
+Stripe Press
+About
+Contact
+Contact sales
+Become a partner
+Start now
+Contact sales
+Payments
+Payments
+Online payments
+Terminal
+In-person payments
+Agentic commerce
+Buy, sell, or build with agents
+Managed Payments
+Merchant of record solution
+Checkout
+Optimized payment experiences
+Payment links
+No-code payments
+Link
+Accelerated checkout
+Payment methods
+Access to 125+
+Financial Connections
+Linked financial account data
+Authorization Boost
+Acceptance optimizations
+Revenue
+Billing
+Recurring revenue
+Metronome
+Usage-based billing
+Subscriptions
+Subscription management
+Invoicing
+One-time or recurring
+Tax
+Sales tax & VAT automation
+Revenue Recognition
+Accounting automation
+Stripe Sigma
+Custom reports
+Data Pipeline
+Data sync
+Money management
+Treasury
+Business finances
+Global Payouts
+Payouts to third parties
+Capital
+Business financing
+Crypto
+Wallet, stablecoin issuing, and card infrastructure
+Crypto Onramp
+Embeddable crypto purchases
+Embedded Finance
+Connect
+Payments for platforms
+Capital for platforms
+Customer financing
+Treasury for platforms
+Embedded financial services
+Issuing
+Physical and virtual cards
+See all products
+More
+Product roadmap
+See what’s ahead
+Radar
+Fraud prevention
+Atlas
+Startup incorporation
+Climate
+Carbon removal
+Identity
+Online identity verification
+OpenRouter
+AI model access, routing, and governance
+Stripe Sessions 2027
+Join us in San Francisco to see what’s next for the AI economy.
+Register now
+By stage
+Enterprises
+Startups
+By use case
+Agentic commerce
+Crypto
+Ecommerce
+Embedded finance
+Finance automation
+Global businesses
+In-app payments
+Marketplaces
+Money management
+Platforms
+SaaS
+By industry
+AI companies
+Creator economy
+Fintech
+Gaming
+Hospitality, travel, and leisure
+Insurance
+Media and entertainment
+Nonprofits
+Professional services
+Public sector
+Retail
+Ecosystem
+Partners
+Stripe App Marketplace
+Documentation
+Stripe docs
+API reference
+Libraries and SDKs
+Stripe Apps
+Guides
+Accept online payments
+Implement a prebuilt checkout
+Build a platform or marketplace
+Manage subscriptions
+Offer usage-based billing
+Issue stablecoin-backed cards
+Provision and manage services with agents
+Resources
+App integrations
+Code samples
+Developers blog
+API status
+Learn
+Blog
+Customer stories
+Guides
+Support
+Get support
+Managed support plans
+Professional services
+Company
+Product roadmap
+Sessions annual conference
+Careers
+Newsroom
+Stripe Press
+About
+Contact
+Contact sales
+Become a partner
+Start now
+Contact sales
+More resources
+Tax
+Reclaiming VAT across borders: How the process works for US companies
+Get started with Stripe
+Last updated May 5, 2026
+Tax
+Stripe Tax automates global tax compliance from start to finish, so you can focus on scaling your business. Identify your tax obligations, manage registrations, calculate and collect the right amount of tax worldwide, and enable filings—all in one place.
+Learn more
+Introduction
+What is VAT reclaim?
+How does reclaiming VAT work?
+Why do US businesses pay foreign VAT?
+Which expenses can US businesses reclaim foreign VAT on?
+How far back can US businesses reclaim foreign VAT?
+What are the risks and common mistakes in reclaiming foreign VAT?
+Is reclaiming foreign VAT worth the effort for your business?
+How Stripe Tax can help
+Get started with Stripe
+Reclaiming value-added tax (VAT) across borders can be complicated for international businesses, as more than
+170 countries use VAT
+. US businesses that operate abroad often have to pay foreign
+VAT
+, but many don’t reclaim it. This isn’t because they’re ineligible, but rather because the recovery process is fragmented, specific to each country, and easy to delay until the deadlines have passed.
+Below, we’ll explore how reclaiming VAT works for US businesses, which expenses are recoverable, and how to avoid the documentation mistakes that kill claims before they’re processed.
+Highlights
+US businesses can reclaim VAT paid on eligible overseas expenses such as travel, trade shows, and supplier invoices, but they must apply separately to each country’s tax authority.
+Deadlines are often strict and unforgiving, with EU countries typically requiring claims by June 30 of the year following when the expenses were incurred.
+The effort is most worthwhile for businesses with decent international spending, where recoverable VAT across multiple jurisdictions can add up to a substantial sum.
+What is VAT reclaim?
+Reclaiming VAT means recovering the VAT businesses have paid on business-related goods and services from tax authorities.
+VAT is a consumption tax that’s applied at each stage of the supply chain from production to distribution. This differs from US sales tax, which is collected once at the point of sale. The rates vary considerably across the more than 170 countries that use VAT (e.g., 20% in the
+UK
+, 27% in
+Hungary
+).
+How does reclaiming VAT work?
+Each country runs its own VAT reclamation scheme for nonresident businesses, with specific forms, deadlines, documentation requirements, and minimum claim thresholds. Here’s what the general process looks like:
+Gather valid VAT invoices:
+Every claim needs a valid
+VAT invoice
+that shows the supplier’s VAT registration number, the VAT amount charged, and a description of the goods or services. Missing any of these fields typically invalidates the claim.
+Submit to each country separately:
+A German VAT claim goes to the Bundeszentralamt für Steuern, a UK VAT claim goes to His Majesty’s Revenue and Customs (HMRC), and a French VAT claim goes to the Direction générale des Finances publiques.
+Exceed the minimum thresholds:
+Some countries will set a minimum claim amount. Germany, for example, sets a requirement for a
+minimum annual claim of €250
+. Other countries set varying thresholds.
+Reclaim before the deadline:
+Many EU countries require claims by a specific date so check what that is for the countries where you’re doing business.
+Respond to queries promptly:
+Tax authorities might request additional documentation. You must respond within the required time window or the claim might be denied.
+Why do US businesses pay foreign VAT?
+US businesses that operate in other countries must comply with local VAT regulations.These are the categories where US businesses commonly accumulate foreign VAT:
+Business travel:
+Hotels, ground transportation, and domestic flights within VAT-charging countries all carry VAT.
+Trade shows and conferences:
+Booth fees, exhibition space, and event services are usually taxable.
+Overseas suppliers:
+If you’re buying goods or services from VAT-registered foreign businesses and they’re delivering to you locally rather than exporting, you’ll often pay VAT on those
+invoices
+.
+Equipment and materials:
+Purchasing or renting equipment abroad, or buying materials for a project in a foreign country, often triggers VAT.
+Professional services consumed locally:
+Legal fees, consulting, or other services engaged and delivered in a foreign country can carry local VAT.
+Which expenses can US businesses reclaim foreign VAT on?
+Eligibility varies by country, but the broad categories are consistent across most VAT regimes. The expense must have an obvious business purpose, and you need a valid VAT invoice for every line item you’re claiming.
+Businesses can usually recover VAT on the following expenses:
+Hotel accommodations:
+Business travel lodging is recoverable in many jurisdictions, which makes it one of the most straightforward categories to reclaim.
+Ground transportation:
+Taxis, trains, and car rentals used for business purposes generally carry recoverable VAT.
+Trade show and exhibition fees:
+VAT paid on booth fees and exhibition space in Europe is
+typically recoverable
+. So it’s one of the higher-value categories for US businesses that operate internationally.
+Conference registration fees:
+Business conference fees typically carry VAT and are recoverable where a clear business purpose exists.
+Fuel:
+Fuel for rental vehicles used for business is recoverable in many jurisdictions, although personal use can complicate claims.
+VAT is usually not recoverable on the following expenses:
+Client entertainment:
+VAT regimes often specifically block reclamation of costs from entertaining third parties.
+Personal expenses:
+Any personal expenditure that’s mixed into a business trip isn’t recoverable.
+Passenger vehicles:
+Jurisdictions often block VAT recovery on vehicle purchases, with narrow exceptions for businesses in the motor trade or vehicle hires.
+How far back can US businesses reclaim foreign VAT?
+Deadlines vary by country, but the standard window across many EU countries extends through the first six months of the year after the date VAT was incurred. Here’s a closer look:
+EU member states:
+These deadlines generally follow the calendar year basis, with slight differences between countries. That means VAT incurred between January 1 and December 31 of a given year must be claimed by June 30 next year.
+UK:
+HMRC’s
+deadline is June 30
+following the calendar year when the expense was paid.
+Switzerland and Norway:
+Both run schemes outside the EU framework. While Switzerland has its own system, the
+deadline is also June 30
+. In Norway, refund applications for foreign businesses must be
+submitted by September 30
+of the following year.
+For businesses that haven’t been reclaiming at all, it’s worth checking whether any claims from the prior year are still within the window before writing off the historic amounts. Verify each country’s specific rules to do so.
+What are the risks and common mistakes in reclaiming foreign VAT?
+Companies that attempt to reclaim foreign VAT without specialist support tend to make the following errors:
+Submitting invalid or incomplete invoices:
+A foreign supplier’s invoice that omits their
+VAT registration
+number, shows the wrong entity name, or lacks a straightforward description of services will likely be rejected.
+Missing deadlines:
+Companies miss the deadline when they treat VAT reclaim as a year-end task rather than build it into their regular expense management processes. When someone finally gets to it in July, the prior year’s claims are ineligible.
+Making currency and threshold errors:
+Claims submitted in the wrong currency or that fall below the minimum threshold after conversion are generally rejected. If your total German VAT for the year is €245 and the minimum is €250, you can’t reclaim it.
+Assuming consistency across countries:
+The forms, documentation requirements, response timelines, and appeal processes differ around the world.
+Is reclaiming foreign VAT worth the effort for your business?
+The administrative cost of reclaiming foreign VAT is roughly fixed regardless of claim size, which makes the calculation straightforward.
+A US company that sends employees to European trade shows, buys from German and
+Dutch suppliers
+, and runs a UK sales office might spend $2 million annually in VAT-charging countries, with $400,000 in VAT. At that scale, it’s worth building a process to reclaim VAT.
+For a company with modest recoverable foreign VAT (e.g., $15,000) that runs the process in-house, it’s probably not worthwhile. Businesses can work with a reclaim agency to remove the up-front cost, but the agency will typically take a percentage of what it recovers. That trade-off might make sense for companies without the bandwidth to manage multijurisdiction submissions, but again, they should weigh the potential upside against the work involved.
+How Stripe Tax can help
+Stripe Tax
+reduces the complexity of tax compliance so you can focus on growing your business. Stripe Tax helps you monitor your obligations and alerts you when you exceed a tax registration threshold based on your Stripe transactions. In addition, it automatically calculates and collects sales tax, VAT, and goods and services tax (GST) on both physical and digital goods and services—in all US states and in more than 100 countries.
+Start collecting taxes globally by adding a single line of code to your existing integration, clicking a button in the Dashboard, or using our powerful application programming interface (API).
+Stripe Tax can help you:
+Understand where to register and collect taxes:
+See where you need to collect taxes based on your Stripe transactions. After you register, switch on tax collection in a new state or country in seconds. You can start collecting taxes by adding one line of code to your existing Stripe integration or add tax collection with the click of a button in the Stripe Dashboard.
+Register to pay tax:
+Let Stripe manage your
+global tax registrations
+and benefit from a simplified process that prefills application details—saving you time and simplifying compliance with local regulations.
+Automatically collect tax:
+Stripe Tax calculates and collects the right amount of tax owed, no matter what or where you sell. It supports hundreds of products and services and is up-to-date on tax rules and rate changes.
+Simplify filing:
+Stripe Tax seamlessly integrates with
+filing partners
+, so your global filings are accurate and timely. Let our partners manage your filings so you can focus on growing your business.
+Learn more
+about Stripe Tax, or
+get started
+today.
+The content in this article is for general information and education purposes only and should not be construed as legal or tax advice. Stripe does not warrant or guarantee the accurateness, completeness, adequacy, or currency of the information in the article. You should seek the advice of a competent attorney or accountant licensed to practice in your jurisdiction for advice on your particular situation.
+More articles
+See all invoicing articles
+Something went wrong. Please try again or contact support.
+Ready to get started?
+Create an account and start accepting payments—no contracts or banking details required. Or, contact us to design a custom package for your business.
+Start now
+Contact sales
+Tax
+Know where to register, automatically collect the right amount of tax, and access the reports you need to file returns.
+Explore Tax
+Tax docs
+Automate sales tax, VAT, and GST collection and reporting on all your transactions—low- and no-code integrations are available.
+Explore the docs
+United States (English)
+Australia
+English
+Austria
+Deutsch
+English
+Belgium
+Nederlands
+Français
+Deutsch
+English
+Brazil
+Português
+English
+Bulgaria
+English
+Canada
+English
+Français
+Croatia
+English
+Italiano
+Cyprus
+English
+Czech Republic
+English
+Denmark
+English
+Estonia
+English
+Finland
+English
+Svenska
+France
+Français
+English
+Germany
+Deutsch
+English
+Gibraltar
+English
+Greece
+English
+Hong Kong SAR, China
+English
+简体中文
+Hungary
+English
+India
+English
+Ireland
+English
+Italy
+Italiano
+English
+Japan
+日本語
+English
+Latvia
+English
+Liechtenstein
+Deutsch
+English
+Lithuania
+English
+Luxembourg
+Français
+Deutsch
+English
+Mainland China
+简体中文
+English
+Malaysia
+English
+简体中文
+Malta
+English
+Mexico
+Español
+English
+Netherlands
+Nederlands
+English
+New Zealand
+English
+Norway
+English
+Poland
+English
+Portugal
+Português
+English
+Romania
+English
+Singapore
+English
+简体中文
+Slovakia
+English
+Slovenia
+English
+Italiano
+Spain
+Español
+English
+Sweden
+Svenska
+English
+Switzerland
+Deutsch
+Français
+Italiano
+English
+Thailand
+ไทย
+English
+United Arab Emirates
+English
+United Kingdom
+English
+United States
+English
+Español
+简体中文
+Products & pricing
+Pricing
+Atlas
+Authorization Boost
+Billing
+Capital
+Checkout
+Climate
+Connect
+Crypto
+Data Pipeline
+Financial Connections
+Identity
+Invoicing
+Issuing
+Link
+Managed Payments
+Payment links
+Payments
+Payouts
+Radar
+Revenue Recognition
+Stripe Sigma
+Tax
+Terminal
+Treasury
+Solutions
+Enterprises
+Startups
+Agentic commerce
+Crypto
+Ecommerce
+Embedded finance
+Finance automation
+Global businesses
+In-app payments
+Marketplaces
+Money management
+Platforms
+SaaS
+AI companies
+Creator economy
+Fintech
+Gaming
+Hospitality, travel, and leisure
+Insurance
+Media and entertainment
+Nonprofits
+Professional services
+Public sector
+Retail
+Integrations & custom solutions
+Stripe App Marketplace
+Stripe Partner ecosystem
+Professional services
+Developers
+Documentation
+API reference
+API status
+API changelog
+Libraries and SDKs
+Stripe Projects
+Developer blog
+Resources
+Guides
+Customer stories
+Blog
+Community
+Sessions annual conference
+Privacy & terms
+Prohibited & restricted businesses
+Licenses
+Sitemap
+Cookie settings
+Your privacy choices
+More resources
+Company
+About
+Product roadmap
+Careers
+Newsroom
+Stripe Press
+Public Goods at Stripe
+Contact sales
+Support
+Get support
+Managed support plans
+CA residents:
++1 888 926 2289
+Sign in
+Get industry insights and updates from Stripe
+Enter your company website
+Thanks for subscribing. Look out for Stripe updates in your inbox.
+Continue
+Subscribe
+Subscribed
+Please enter a valid work email
+Receive marketing communication from Stripe (including via automated systems) regarding product updates, industry news, and event invitations. You can
+unsubscribe
+at any time.
+Privacy Policy
+.
+Something went wrong on our end. Sorry about that. You can still contact us at
+sales@stripe.com
+.
+We're sorry, but we're unable to serve your request.
+© 2026 Stripe, LLC

@@ -1,0 +1,211 @@
+URL: https://www.concur.co.uk/blog/article/hidden-potential-vat-reclaim
+Scaricata: 2026-12-14 01:59 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Unlocking the Hidden Potential of VAT Reclaim: Challenges and Solutions
+Skip to main content
+PRODUCTS
+Expense products
+Concur Expense
+Concur Detect
+Concur Request
+Intelligent Audit
+Company Bill Statements
+Budget
+Drive
+ExpenseIt
+Expense Report
+Verify
+Travel products
+Concur Travel
+Budget
+Concur Request
+Concur TripLink
+Tripit Pro
+Invoice products
+Concur Invoice
+Payment providers
+Purchase Request
+Three-way match
+Data insights
+Budget
+Intelligence
+Consultative Intelligence
+Data Delivery Service
+Support Offerings
+User Support Desk
+Service Assistant
+Concur Essential Care
+Concur Select Care
+Concur Advanced Care
+Managed Rate Administration
+Premium Assistant
+WalkMe
+Integrations
+Software integration
+SAP
+NetSuite
+Quickbooks
+Xero
+Concur TripLink
+App Centre
+TMC Products
+Concur Compleat
+Concur Trip Approval
+TravPay Hotel
+Traveller Self-Service
+TMC Solutions
+Joule
+All products
+Travel and Expense demo
+Invoice demo
+SOLUTIONS
+By business need
+Control costs and cashflow
+Duty of care
+Employee experience
+Sustainable travel
+By industry
+Financial services
+Non profits
+Healthcare
+Public sector
+By role
+Finance leader
+IT leader
+Travel manager
+HR leader
+For public sector
+Higher Education
+Artificial intelligence
+Concur for SMEs
+Complete
+Travel & Expense
+Intelligent spend management
+REQUEST PRICING
+ABOUT US
+Why SAP Concur
+Partners
+Reviews
+Contact sales
+RESOURCES
+Events and webinars
+Customer webinars
+All events and webinars
+Blog
+Resource Centre
+Case studies
+Support
+SAP Concur Community
+Partners
+App Centre
+Privacy Policy
+FAQs
+Login
+Americas
+United States (English)
+Canada (English)
+Canada (Français)
+México (Español)
+Brasil (Português)
+Europe
+United Kingdom (English)
+France (Français)
+Deutschland (Deutsch)
+Italia (Italiano)
+Nederlands (English)
+Sweden (English)
+Denmark (English)
+Finland (English)
+Belgium (English)
+España (Español)
+Norway (English)
+Asia Pacific
+Australia (English)
+India (English)
+日本（日本語)
+Singapore (English)
+See a demo
+Login
+Blog
+Article topics
+Topics
+Business Continuity
+Company News
+Control Company Costs
+Duty of Care
+Employee Experience
+Fraud and Compliance
+Growth and Optimization
+Sustainability
+Travel and Expense
+Search the blog
+Growth and Optimization
+The Hidden Potential of VAT Reclaim
+Pierre-Emmanuel Tetaz
+|
+16-03-2021
+SHARE
+2020 turned Europe’s economy on its head: to get it back up and running some governments reduced VAT on a wide range of items and extended payment terms for struggling businesses, allowing them to find ways to remain sustainable amid the pandemic.
+In principle, such tactics are good news for businesses. They provide more flexibility, enable the market to run faster and improve competition. In practice, changing VAT rules can lead to significant challenges down the line – something that many businesses are experiencing today.
+To learn more about the challenges our customers are facing, we ran a survey among 3,500 European business and finance leaders to ask them about the ways they handle VAT reclaim, the challenges they face and how they have adjusted to the pandemic*. Today, we are releasing the results of this survey, which show that the VAT reclaim picture is complex. This complexity boils down to three primary challenges: compliance in a multi-currency, multi-tax rate world; processes used to manage VAT reclaim; and the technology used to file and process expenses and invoices.
+The compliance mystery
+A majority of companies we surveyed reclaim VAT in up to 10 countries (76%); a little over a quarter state that VAT reclaim is vital to boosting their revenue and cashflow. The more countries a business reclaims VAT in, the more likely it is that they are facing a diverse landscape of regulations including adjusted tax regulations to help local businesses weather the storm.
+This has created confusion among businesses, with more than half admitting that the COVID-19 pandemic has created challenges with understanding the impact of the changing VAT regulations on claims. Combined with the fact the pandemic has drastically reduced the amount of potential foreign VAT to reclaim for close to half of businesses, it’s clear that the tax picture we’re looking at today is very different to previous years.
+Such a complex picture explains why with 14% only a small proportion of businesses have prioritised reclaiming outstanding VAT during the pandemic. And while you would be excused to expect businesses with the largest number of employees to reclaim VAT better, there is a threshold where the risk of non-compliance makes the project unattractive: companies of over 1,000 employees making €500 million or more in revenue. Simply put, the bigger the company, the more complex VAT filing and processing becomes – and with it, the higher the chances of penalties in case of non-compliance.
+This issue needs to be addressed today, as half of all surveyed companies expect this complexity to get even more challenging over time, and a similar proportion believe that they will face more frequent audits and punitive penalties compliance in the future.
+Simplifying VAT reclaim
+While businesses will need to remain attentive about changing VAT rules and regulations, there are some easy steps they can take, starting with improving their internal processes. Four in ten companies are processing expense claims and invoices slower than before the pandemic. To counter this, companies are investing in digital transformation tools and processes: one in two have implemented digital tools to submit claims and invoices; a similar proportion has taken this one step further and deployed digital tools, including AI, to process these claims.
+While these are steps in the right direction, the reality is that almost half of European businesses still rely on paper-based evidence for claims. This outdated approach to expense and invoice management is ill-adjusted to a world where remote working is the norm for many. It also creates issues with documentation for one in four businesses at a time when over half of finance teams were already struggling for time and resources, resulting in a surge in errors in submission and processing for four in ten companies.
+Implementing digital tools would enable companies to simplify the expense claim and invoice submission process for employees, reduce the pressure on finance teams and ensure that all VAT reclaim operations are compliant with the company and government’s regulations. Many companies are already aware of the benefits of AI-powered tools designed to automate the process and improve VAT reclaim. These include better data and reporting to optimise spending, which is seen as a benefit of AI for 39% of survey participants, increased revenue back into the business (33%), reducing the penalties due to errors or non-compliance with regulations (31%), deploying the finance team to more strategic initiatives (29%) and reducing refused claims and improving the experience for employees (25%).
+While digitally transforming the finance department is crucial, focusing solely on tools would be short-sighted. Over half of companies admit that they aren’t getting the best out of their digital tools, and a similar proportion admit that their system and process to reclaim VAT needs to be better defined. With that in mind, it’s clear that more needs to be done to ensure that businesses have the
+right tools
+, but also clear policies and expertise in place to manage their VAT reclaim potential properly and without having to worry about non-compliance. Only then will they be able to truly tap into the hidden potential of VAT reclaim.
+To learn more about the hidden potential of VAT reclaim, please join us for our EMEA breakout session at SAP Concur Fusion
+Leveraging AI Technology to Ensure Global Tax Compliance
+on March 18th, 11:30am CET. The session will take a closer look the complexity of Value Added Tax and how businesses can automate the entire process and mitigate risks. Alternatively, learn more about our solution Concur Tax Assurance by VATBox
+here
+.
+*‘The Hidden Potential of VAT Reclaim’ report is based on the views of 3,587 survey respondents in France, Germany, Italy, Netherlands, Nordics, Spain and the UK. The survey was conducted by Censuswide in January/February 2021.
+Growth and Optimization
+How SMB finance leaders can drive growth, control costs, and improve AI ROI
+Learn how SMB finance leaders can improve cost control, drive growth, and increase AI ROI while meeting CEO expectations.
+Keep reading
+Growth and Optimization
+CFO Insights: How to manage digital risk, AI ROI, data quality, and skills gaps
+In 2026, finance leaders face rising digital risk, pressure to prove AI ROI, and persistent data quality and skills gaps. Explore these challenges and key actions from SAP Concur CFO Insights research
+Keep reading
+Growth and Optimization
+What Makes SAP Concur Solutions a Superpower Partner to Work With
+The challenges of recent times have been many and weve all learned how important security and reliability can be From times of difficulty and change to everyday process management your...
+Keep reading
+Business Continuity
+Company News
+Control Company Costs
+Duty of Care
+Employee Experience
+Fraud and Compliance
+Growth and Optimization
+Sustainability
+Travel and Expense
+About SAP Concur
+SAP Concur is the world’s leading brand for integrated travel, expense, and invoice management solutions, backed by the industry’s largest global partner ecosystem. Powerful AI embedded across our products can anticipate needs, reduce manual work, transform data into insights, and guide employees, administrators, and budget owners through every interaction and decision. Agentic AI goes further to understand your goals, interpret context, and autonomously complete tasks within defined policy and compliance rules. Secure, scalable, and built for organisations of any size, SAP Concur is committed to a world where travel and expenses practically manage themselves. Learn more at concur.co.uk.
+facebook
+x
+linkedin
+youtube
+BLOG
+CONTACT SALES
+REQUEST A DEMO
+REQUEST A QUOTE
+LEGAL DISCLOSURE
+FAQ
+VISIT SAP.COM
+© Copyright 2026 Concur Technologies, Inc. All rights reserved.
+|
+Privacy Policy
+|
+Terms of Use
+|
+Gender Pay Equality
+|
