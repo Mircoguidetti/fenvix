@@ -1,0 +1,52 @@
+URL: https://altair.com/resource/central-statistics-office-ireland-implements-altair-slc
+Scaricata: 2026-12-14 09:30 UTC
+HTTP: 200 text/html 
+---
+Altair is now part of Siemens | Siemens
+Skip to main content
+Home
+Company
+About us
+Businesses
+Digital Industries
+Siemens acquires Altair
+Siemens acquires Altair
+Altair has been acquired by Siemens, creating the world's most complete AI-powered portfolio of industrial software for simulation, high-performance computing, data science and artificial intelligence as part of the Siemens Xcelerator platform.
+Forward together with Siemens
+For forty years, Altair has explored the science of possibility with our customers. We have made the impossible, possible by leveraging the convergence of rocket science and data science, propelled by high-performance computing.
+As Altair technology joins Siemens, the world’s #1 industrial software company, we’re poised to help you create faster, build smarter and scale beyond what we ever imagined, together.
+Helping you find your way
+Transform and scale your processes with cutting edge solutions within the Siemens Xcelerator portfolio. Altair software has been integrated throughout the Siemens software portfolio to continue providing proven results for your toughest challenges.
+Altair HyperWorks
+The software within the Altair HyperWorks platform have been integrated into the Simcenter simulation and test solution portfolio.
+Learn about Simcenter
+Altair HPCWorks
+HPC and cloud products that were formerly within the Altair HPCWorks platform can now be found within HPCWorks.
+Learn about HPCWorks
+Altair RapidMiner
+Data analytics, AI, and machine learning solutions that were part of the Altair RapidMiner portfolio are now part of Rapidminer.
+Learn about Rapidminer
+Altair One
+Access your tools, data, and computing resources while unleashing the power of AI with Altair One, a revolutionary cloud gateway.
+More about Altair One
+Altair Units
+Get full access to our suite of software tools whenever you need them with Altair Units. Learn more about our all-in and always-on licensing system.
+More about Altair Units
+Altair Partner Alliance
+The Altair Partner Alliance is now referred to as the Advanced Partner Alliance. Learn how to become a partner and how you can benefit as a customer.
+More about APA
+Customer support
+Visit the Siemens Customer Center
+Altair's support services have transitioned to the Siemens Support Center. For up-to-date information on the migration and for getting started how-to’s on the Siemens Support Center please visit the following pages:
+Support migration updates
+Siemens Digital Industries Software - Getting started
+Four steps to: Register for Support Center
+Starting your Support Center Journey
+Visit Customer Center
+Additional resources
+Contact us
+Learning and training
+Free trials
+DMCA
+京ICP备06054295号
+京公网安备 11010502040638号

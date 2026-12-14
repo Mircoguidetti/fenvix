@@ -1,0 +1,473 @@
+URL: https://community.databricks.com/t5/data-engineering/why-is-photon-increasing-dbu-used-per-hour/m-p/41495
+Scaricata: 2026-12-14 09:30 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Solved: Re: Why is Photon increasing DBU used per hour? - Databricks Community - 41481
+registration-reminder-modal
+Learning & Certification
+Certifications
+Learning Paths
+Databricks Product Tours
+Get Started Guides
+Free Instructor-Led Training
+Discussions
+Databricks Platform Discussions
+Administration & Architecture
+Data Engineering
+Data Governance
+Generative AI
+Machine Learning
+Warehousing & Analytics
+Community Discussions
+Certifications
+Training offerings
+Get Started Discussions
+Databricks Free Edition Help
+Resources
+Get Started Resources
+Announcements
+Community Articles
+Databricks TV
+Learning Events
+MVP Articles
+Product Platform Updates
+Support FAQs
+Technical Blog
+Community Events
+BrickTalks TV
+Lakebase Hub
+Lakebase Articles
+Lakebase Blogs
+Lakebase Discussions
+Groups
+Databricks Academy Learners
+Databricks Academy Learners
+Forum
+Regional and Interest Groups
+Private Groups
+Databricks Asia Pacific Community
+India Partner Ecosystem
+India Partner Sellers
+Partner Champions India
+Partner Community
+Community Cove
+Databricks Community Champions
+Khoros Community Forums Support (Not for Databricks Product Questions)
+Databricks Community Code of Conduct
+DAIS 2026
+Genie Hub
+Register to join the community
+Databricks Community
+Learning & Certification
+Certifications
+Learning Paths
+Databricks Product Tours
+Get Started Guides
+Free Instructor-Led Training
+Register to join the community
+Discussions
+Databricks Platform Discussions
+Administration & Architecture
+Data Engineering
+Data Governance
+Generative AI
+Machine Learning
+Databricks Platform Discussions
+Warehousing & Analytics
+Community Discussions
+Certifications
+Training offerings
+Get Started Discussions
+Databricks Free Edition Help
+Register to join the community
+Resources
+Lakebase Hub
+Lakebase Articles
+Lakebase Blogs
+Lakebase Discussions
+Get Started Resources
+Announcements
+Community Articles
+Databricks TV
+Learning Events
+MVP Articles
+Product Platform Updates
+Support FAQs
+Technical Blog
+Community Events
+BrickTalks TV
+Register to join the community
+Groups
+Databricks Academy Learners
+Databricks Academy Learners
+Forum
+Private Groups
+Databricks Asia Pacific Community
+India Partner Ecosystem
+India Partner Sellers
+Partner Champions India
+Regional and Interest Groups
+Partner Community
+Register to join the community
+Community Cove
+Databricks Community Champions
+Khoros Community Forums Support (Not for Databricks Product Questions)
+Databricks Community Code of Conduct
+DAIS 2026
+Register to join the community
+Genie Hub
+cancel
+Turn on suggestions
+Auto-suggest helps you quickly narrow down your search results by suggesting possible matches as you type.
+Showing results for
+Search instead for
+Did you mean:
+Help
+Login/
+Register
+Data Engineering
+Join discussions on data engineering best practices, architectures, and optimization strategies within the Databricks Community. Exchange insights and solutions with fellow data engineers.
+All community
+This category
+This board
+Knowledge base
+Users
+Products
+cancel
+Turn on suggestions
+Auto-suggest helps you quickly narrow down your search results by suggesting possible matches as you type.
+Showing results for
+Search instead for
+Did you mean:
+Databricks Community
+Data Engineering
+Re: Why is Photon increasing DBU used per hour?
+Options
+Subscribe to RSS Feed
+Mark Topic as New
+Mark Topic as Read
+Float this Topic for Current User
+Bookmark
+Subscribe
+Mute
+Printer Friendly Page
+Why is Photon increasing DBU used per hour?
+Go to solution
+564824
+New Contributor II
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎08-25-2023
+03:34 AM
+I noticed that enabling photon acceleration is increasing the number of DBU utilized per hour which in turn increases our cost.
+In light of this, I am interested in gaining clarity on the costing of Photon acceleration as I was led to believe that Photon acceleration optimizes and reduces cost.
+Kindly provide with insights regarding the pricing.
+I have attached the screenshots where we can see enabling Photon acceleration increases DBU/hour
+Preview file
+149 KB
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+All forum topics
+Previous Topic
+Next Topic
+1 ACCEPTED SOLUTION
+Accepted Solutions
+Go to solution
+-werners-
+Esteemed Contributor III
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎08-25-2023
+04:44 AM
+Photon is more expensive DBU wise.
+The cost optimization/reduction is achieved by (possible) faster runtimes.
+So as you already noticed, it can be a cost reduction but not in all cases (as with you apparently).
+But it can also be interesting to serve data faster, even with a higher cost.
+View solution in original post
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+6 REPLIES
+6
+Go to solution
+-werners-
+Esteemed Contributor III
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎08-25-2023
+04:44 AM
+Photon is more expensive DBU wise.
+The cost optimization/reduction is achieved by (possible) faster runtimes.
+So as you already noticed, it can be a cost reduction but not in all cases (as with you apparently).
+But it can also be interesting to serve data faster, even with a higher cost.
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Go to solution
+yj940525
+New Contributor III
+In response to
+-werners-
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎06-04-2024
+10:35 AM
+i don't understand why customers have to pay higher cost for faster runtime if it is pure software solution which doesn't need any extra infrastructure cost.   is it databrick's job to improve runtime? i am not sure whether this is  databricks marketing strategy, but doesnt sound reasonable. E.g. AWS athena engine 3 provides better performance than engine 2, but AWS doesnt increase cost of using athena new engine.
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Go to solution
+-werners-
+Esteemed Contributor III
+In response to
+yj940525
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎06-04-2024
+11:16 PM
+Well, the reason why is probably because Photon is not standard Spark anymore.  Databricks has completely rewritten the spark query engine in C++ (instead of Scala) and applied all kinds of optimizations to allow for faster processing.
+So it is not merely a question of a new version of spark (which are all priced the same), using your Athena example, but actually another product which is integrated flawlessly in the Databricks platform.
+If you do not want to pay extra for Photon, it is no problem at all to not use it.
+IMO it seems fair to charge extra as the development of Photon was surely no easy and free task.
+There is also the fact that if your job finishes faster you pay less, so that makes the pricing difference smaller.
+In the end it is a question of figuring out if you want to use it for a certain workload or not.
+I use it from time to time, but not always.
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Go to solution
+yj940525
+New Contributor III
+In response to
+-werners-
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎06-07-2024
+08:45 AM
+thanks for response, the reason i asked the question is that i observed photon performed better and better when runtime upgraded, while just upgrading runtime might not see much performance improvement at all (i used the same test data), this pretty much enforces customer to enable photon. My concern is that in the future if databricks come up with another improvement, they will increase the cost again.
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Go to solution
+yj940525
+New Contributor III
+In response to
+-werners-
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎06-07-2024
+09:02 AM
+Also, our company has three options for data warehousing solution, snowflake, AWS athena/glue and databrick, based on my test results, i noticed Snowflake and Athena performance improved a lot during past few year, especially Athena, but Databrick without enabling photon, i didn't see much performance improvement, this could really drive us away from databrick option if increasing cost is concern
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Go to solution
+-werners-
+Esteemed Contributor III
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎06-09-2024
+11:58 PM
+well that depends on what kinds of tests you do.  In data warehousing there are different kinds of loads.
+What have you tested?  Data transformations or analytical queries.  Because for the latter databricks sql is a better choice than a common spark cluster (with or without photon).
+So I suggest you check the different products of Databricks: managed spark clusters (with or without photon, ML/classic), (serverless/classic) SQL warehouses and to tests/ cost comparison likewise.
+Also it might be interesting to check what language your data engineering part will use (sql, python, ...).
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Post Reply
+Preview
+Exit Preview
+never-displayed
+Additional options
+Associated Products
+You do not have permission to remove this product association.
+Announcements
+Love our content but not a Community member yet? Join for a chance to win Databricks swag!
+419
+Views
+1
+replies
+9
+kudos
+on Thursday
+🌟 Community Pulse: Your Weekly Roundup! November 30 – December 06, 2026
+266
+Views
+0
+replies
+1
+kudos
+on Wednesday
+🏆 We're nominated! Help Databricks Community win Customer Support Community of the Year!
+294
+Views
+0
+replies
+3
+kudos
+on Tuesday
+Databricks Community Champion - November 2026 - Sai Saran
+638
+Views
+7
+replies
+7
+kudos
+on Tuesday
+Solution Accelerator Series | Digital Pathology Image Analysis
+205
+Views
+0
+replies
+1
+kudos
+on Tuesday
+Related Content
+Serverless declarative pipeline ingestion from ADLS is running x4 SLOWER randomly
+in
+Data Engineering
+11-11-2026
+Resource Throttling; Large Merge Operation - Recent Engine Change?
+in
+Data Engineering
+07-01-2025
+DLT Performance Issue
+in
+Data Engineering
+06-17-2025
+photon is being used by a job or not
+in
+Administration & Architecture
+01-29-2025
+Getting OOM error while processing xml data
+in
+Data Engineering
+01-15-2025
+Product
+Expand View
+Collapse View
+Platform Overview
+Pricing
+Open Source Tech
+Try Databricks
+Demo
+Learn & Support
+Expand View
+Collapse View
+Documentation
+Glossary
+Training & Certification
+Help Center
+Legal
+Online Community
+Solutions
+Expand View
+Collapse View
+By Industries
+Professional Services
+Company
+Expand View
+Collapse View
+Company
+About Us
+Careers at Databricks
+Diversity and Inclusion
+Company Blog
+Contact Us
+See Careers
+at Databricks
+Databricks Inc.
+160 Spear Street, 13th Floor
+San Francisco, CA 94105
+1-866-330-0121
+© Databricks 2026. All rights reserved.
+Apache, Apache Spark, Spark and the Spark logo are trademarks of the Apache Software Foundation.
+Privacy Notice
+|
+Terms of Use
+|
+Your Privacy Choices
+|
+Your California Privacy Rights

@@ -1,0 +1,533 @@
+URL: https://www.bmc.com/blogs/understanding-mainframe-mlc-software-pricing-no-easy-task/
+Scaricata: 2026-12-14 09:28 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+What is the Rolling 4-Hour Average? - BMC Software
+Free Trials & Demos
+Request Pricing
+Contact Us
+English
+English
+Solutions
+Products
+Partners
+Support
+About BMC
+Free Trials & Demos
+Request Pricing
+Contact Us
+Search
+Back to Main Menu
+Solutions
+Featured Topics
+AIOps
+Agentic Mainframe
+Agentic Orchestration
+Artificial Intelligence (AI)
+Automation & Orchestration
+DataOps
+Developer Experience
+DevOps
+Job Scheduling
+Workload Automation
+Industries
+Financial Services
+Healthcare
+Manufacturing
+Public Sector
+Telecommunications
+Technologies
+AWS
+Hybrid & Multi-Cloud
+Mainframe
+SAP
+View all solutions
+Back to Main Menu
+Workflow Orchestration
+CONTROL-M
+Workflow Orchestration
+Agentic Orchestration
+SAP Orchestration
+Managed File Transfer
+Data pipeline orchestration
+WHAT'S NEW
+Latest Release
+Take a tour of
+Control-M
+Mainframe Simplification
+BMC AMI PORTFOLIO
+Portfolio Overview
+DevOps
+Hybrid Cloud Data Protection
+Operations
+Data
+Storage
+Security
+WHAT'S NEW
+BMC AMI Assistant wins 2025 AI Breakthrough award
+Latest Release Notes
+Take a tour of BMC AMI
+View all Products
+Back to Main Menu
+Partners
+Partners
+Overview
+Find a Partner
+Become a Partner
+Awards
+Back to Main Menu
+Support & Services
+Support
+Support Central
+Customer Support Offerings
+Downloads
+Documentation
+Knowledge Base
+Case and Defect Management
+Ask the Community
+Services & Consulting
+Services Overview
+Success Subscriptions
+Mainframe Services
+Deployment Services
+Education & Certification
+Learn with BMC
+BMC Academy Login (iLearn)
+Education Catalog
+IT Certifications
+Mainframe Education
+Back to Main Menu
+About BMC
+Why BMC?
+About BMC
+Customer Stories
+Leadership Team
+Corporate Social Responsibility
+Voice of the Customer Program
+BMC Innovation Labs
+Customer Design Partnership
+Engage with BMC
+Contact Us
+Careers
+BMC Community
+Join BMC Collective
+BMC Blogs
+Newsroom
+Let us know how we can help
+Sales & Pricing
+Speak to a rep about your business needs
+Contact Sales
+Help & Support
+See our product support options
+Contact Support
+General inquiries and locations
+Contact us
+Search
+Popular destinations
+BMC AMI Cloud
+BMC AMI DevX
+Control-M Workload Automation
+Support for Control-M/Enterprise Manager
+Careers
+View all results
+close
+Select your language
+中文 (中国大陆)
+Deutsch
+English
+Español (Latinoamérica)
+Français (France)
+日本語
+Português (Portugal)
+We use AI tools to help make our content available in multiple languages.
+Because these translations are automated, there may be some variation
+between the English and translated versions. The English version of this
+content is the official version.
+Contact BMC
+to talk to an expert who can answer any
+questions you may have.
+Redirecting…
+close
+Redirecting…
+Select your languages
+Based on your browser's settings, we noticed you might prefer to view
+this site in a different language.
+Deutsch
+English
+Español (Latinoamérica)
+日本語
+We use AI tools to help make our content available in multiple
+languages. Because these translations are automated, there may be some
+variation between the English and translated versions. The English
+version of this content is the official version.
+Contact BMC
+to talk to an expert who can answer any
+questions you may have.
+What is the Rolling 4-Hour Average?
+Mainframe
+Updated Jan 27, 2016
+Written by:
+Vatsal Raicha
+Resources
+Subscribe
+Orchestration
+Mainframe
+ITOps & DevOps
+Cloud
+AI
+More
+Subscribe
+Back to Main Menu
+Resources
+browse by topic
+Orchestration
+Mainframe
+ITOps & DevOps
+Cloud
+AI
+Security
+browse by format
+Blogs
+Explainers
+Research & Reports
+Strategy
+Trends
+Customer Stories
+featured resource
+BMC named a Leader in service orchestration for 2026
+Read the 2026 Gartner® Magic Quadrant™ for Service Orchestration and Automation Platforms to learn why BMC was positioned highest for Ability to Execute among 12 vendors evaluated.
+Resources
+browse by topic
+Orchestration
+Mainframe
+ITOps & DevOps
+Cloud
+AI
+Security
+browse by format
+Blogs
+Explainers
+Research & Reports
+Strategy
+Trends
+Customer Stories
+Shares
+TL;DR Summary:
+The Rolling 4-Hour Average (R4HA) is crucial for optimizing mainframe efficiency and reducing costs linked to IBM's licensing model. Understanding R4HA allows for strategic workload scheduling to minimize monthly license charges based on peak usage.
+R4HA affects monthly license fees and overall mainframe costs.
+Scheduling workloads during off-peak hours can lower MSU consumption.
+Why is the Rolling 4-Hour Average (R4HA) important? Why should you and I care? Developers, testers, system administrators, and other technical professionals are actually very affected by this important metric. For those who are not familiar with the mainframe rolling 4-hour average, this blog helps describe its importance.
+Figure 1. Hourly Peak MSU utilization, R4HA and Soft Capping on LPAR A
+Take a look at Figure 1. The blue columns are the peak utilization per hour, the orange line is the rolling 4-hour average for the last 4 hours, and the red line is the
+defined capacity
+or
+soft capping
+limit.
+Whether you are a DBA, system programmer, capacity manager or a developer, it is important to understand that regardless of the type of workload running, the type of code that you are writing, the tables that you support, and the system parameters that you set, all of these factors contribute to the 4-hour rolling average.
+How R4HA works
+Here’s the critical part: If you are able to lower this metric for your customer, you are directly helping that customer save money—perhaps significant sums of money.
+IBM uses its Sub-Capacity pricing/licensing model to charge its customers on the basis of the peak rolling 4-hour average that a customer runs each month. This is also referred to as the Monthly License Charge, or MLC. You can read more about it here -
+Seven High-Potential ROI Strategies for Reducing Mainframe Costs
+Every Sub-capacity product is charged based on the peak 4-hour rolling average on the logical partition (LPAR) that it runs on.
+Figure 2. LPARs Running DB2 with their Hourly MSU peaks, R4HA and combined R4HA of both LPAR A and B
+Figure 3. LPARs Running IMS with their Hourly MSU peaks, R4HA and combined R4HA of both LPAR B and C
+Figure 4. LPARs Running CICS and z/OS with their Hourly MSU peaks, R4HA and combined R4HA of both LPAR A, B & C
+Understanding the math
+In the first graph, the peak R4HA for LPARs A and B (which run DB2) is not 140 + 160. It is 293.75.
+Similarly, for the LPARs running IMS, the peak R4HA is not 170, but instead 166.25 and for all 3 LPARs together, it is 322.5 instead of just the sum of the individual peaks on the 3 LPARs. So, DB2 will be priced based on 293.75 MSUs, CICS will be charged at 322.5 MSUs, IMS will be charged at 166.25 MSUs, and z/OS will be charged at 322.5 MSUs. This is much more expensive than most think.
+All of the LPARs seem quiet between 1 AM and 4 AM, so from a developer’s perspective, if you run a poorly designed SQL application during this time, is not much of a concern, compared to running a bad SQL application when all 3 LPARs are peaking. In the above charts, this starts at around 6 PM till midnight.
+Hence, it is important to understand whether the code that you are writing will run during the peak processing period or the lean period. This will not only push you to write better code, but it will also help the Mainframe box consume only those MSUs that are appropriate to process the workload and not one bit more.
+Similarly, if you have a set of jobs that are currently scheduled to run during the peak processing and consume lot of MSUs themselves, you might consider moving these jobs to a different time. If such a set of jobs is moved by about 30 minutes or so, it can greatly reduce the peak R4HA. If you cannot move the jobs at all, then the current peak R4HA is justified.
+The takeaway is this: Being R4HA sensitive will always help you. Every MSU saved during the peak period can significantly reduce the cost of running the same workload, bringing down the overall cost of the mainframe.
+These postings are my own and do not necessarily represent BMC's position, strategies, or opinion.
+Back to top
+What mainframe teams are prioritizing in 2026
+Read the 2026 State of the Mainframe report to learn the priorities and technologies guiding mainframe teams this year.
+Get the report
+More from Mainframe
+Sign up for The Brief, the BMC newsletter
+Once a month, The Brief brings together articles, customer stories, product news and upcoming events about the mainframe and enterprise orchestration.
+Business Email
+Country/Region
+USA
+Canada
+Afghanistan
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Cape Verde
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Colombia
+Comoros
+Congo, Democratic Republic of the
+Congo, Republic of
+Cook Islands
+Costa Rica
+Cote D'Ivoire
+Croatia
+Cyprus
+CZECH Republic
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+East Timor
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Ethiopia
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard/McDonald Islands
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iraq
+Ireland
+Israel
+Italy
+Jamaica
+Japan
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Korea, Republic of
+Kuwait
+Kyrgyzstan
+Laos
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macau
+Macedonia, the Former Yugosla
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia, Federated States of
+Moldova, Republic of
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+Netherlands Antilles
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk island
+Norway
+Oman
+Pakistan
+Palau
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Poland
+Portugal
+Puerto Rico
+Qatar
+Reunion
+Romania
+Rwanda
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Slovak Republic
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Sudan
+Spain
+Sri Lanka
+St. Helena
+St. Kitts and Nevis
+St. Lucia
+St. Vincent & the Grenadines
+Sudan
+Suriname
+Swaziland
+Sweden
+Switzerland
+Taiwan, Republic of China
+Tajikistan
+Tanzania, United Republic of
+Thailand
+Togo
+Tokelau
+Tonga
+Trinidad & Tobago
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+Uruguay
+Uzbekistan
+Vanuatu
+Vatican City State
+Venezuela
+Vietnam
+Virgin Islands (British)
+Virgin Islands (U.S.)
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+State or Province
+I would like to receive marketing communications regarding BMC products, services, and events. I can unsubscribe at a later time.
+(optional
+I agree with the transfer of my personal data outside China, in accordance with BMC’s
+Privacy Policy
+and
+Binding Corporate Rules Policy.*
+Subscribe
+By registering for this offer you are confirming that you have read and agreed to
+BMC’s Privacy Policy
+.
+You have subscribed to The Brief
+The Brief covers the mainframe and enterprise orchestration—BMC AMI and Control-M—and the analyst research, customer deployments and events across both.
+Read Issue 01
+Explore BMC
+Footer
+Company
+About BMC
+Events
+Webinars
+Careers
+Global Contacts
+Sitemap
+Newsroom
+Support
+Support Central
+Knowledge Base
+Vulnerability Disclosure
+Documentation
+Downloads
+Resources Hub
+Social
+Community
+LinkedIn
+Facebook
+YouTube
+BMC Blogs
+X
+Instagram
+Search BMC
+English
+Contact
+Free Trials
+Legal
+Privacy Policy
+Email Opt-Out
+Trust Center
+© Copyright 2005-2026 BMC Software, Inc. Use of this site signifies your acceptance of BMC’s
+Terms of Use
+. BMC, the BMC logo, and other BMC marks are assets of BMC Software,
+Inc. These trademarks are
+registered
+and
+may be registered
+in the U.S. and in other
+countries.

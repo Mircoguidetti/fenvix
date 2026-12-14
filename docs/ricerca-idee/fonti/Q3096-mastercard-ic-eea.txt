@@ -1,0 +1,10 @@
+ID: Q3096-mastercard-ic-eea (scaricata con prendi.py come Q3025-mastercard-ic-eea, rinominata per ID unico)
+URL: https://www.mastercard.com/content/dam/mccom/eu/business/Support/merchant-interchange-rates/pdfs/Website_Intra-EEA_Fallback_Interchange_Fees_2608_03.pdf
+Scaricata: 2026-12-14 09:32 UTC
+HTTP: 403 text/html 
+---
+Access Denied
+Access Denied
+You don't have permission to access "http://www.mastercard.com/content/dam/mccom/eu/business/Support/merchant-interchange-rates/pdfs/Website_Intra-EEA_Fallback_Interchange_Fees_2608_03.pdf" on this server.
+Reference #18.c192117.1797240722.274af1b1
+https://errors.edgesuite.net/18.c192117.1797240722.274af1b1

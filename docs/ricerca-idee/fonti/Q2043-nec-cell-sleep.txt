@@ -1,0 +1,754 @@
+URL: https://www.nec.com/en/global/techrep/journal/g23/n01/pdf/230104.pdf
+Scaricata: 2026-12-14 09:31 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Explore Past Special Issues by Theme
+NEC Technical Journal
+Explore Past Special Issues by Theme
+This archive features past special issues from NEC Technical Journal, first published in 1902, and draws on its extensive collection of back issues published since 2004. Special issues are organized by technology focus areas and other themes.
+※Indication of any technology in the NEC Technical Journal does not, in and by itself, mean that such technology is actually used in any of NEC’s products unless expressly written as so. Products referenced in the past NEC Technical Journals may no longer be sold or available, so please check for other references or contacts for current availability.
+【Looking for articles from past issues of NEC Technical Journal?】
+As part of the website renewal, special issues published prior to the three most recent special issues are no longer available on this website.
+Digital Transformation(DX)
+#h-4e92e3b
+Biometrics
+#h-7467d9dc
+AI
+#h-5276fe69
+Network/5G
+#h-ea34d6c
+Cybersecurity
+#h-f1685750
+Cloud
+#h-870cc140
+SDGs
+#h-100b0a82
+Services/Solutions
+#h-68d6e4e2
+Devices
+#h-5fa3be0
+bottomMargin
+Spacing07
+Digital Transformation(DX)
+grid
+true
+center
+fixed-3-2
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2501/index
+Vol.19 No.1
+Special Issue on NEC BluStellar
+This special issue presents systematically introduces the overall picture of its value-creation model "NEC BluStellar," examined from the perspectives of strategy, technology, implementation, and future vision, centered on its four focus areas of AI, security, data management, and modernization.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2401/index
+Vol.18 No.1
+Special Issue on Green Transformation
+We will introduce the NEC Group's efforts to support the green transformation of society as a whole and to address increasingly serious environmental issues through services and solutions that combine the NEC Group's long-standing environmental expertise with cutting-edge technologies.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2301/index
+Vol.17 No.1
+Special Issue on Open Network Technologies
+In this issue, we introduce our suite NEC Open Networks, efforts to open networks, research and development for Beyond 5G/6G, and reduction of energy consumption in network operations in order to contribute to carbon neutrality.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2102/index
+Vol.16 No.2
+Special Issue on DX Offerings to Accelerate the Digital Transformation of Society
+To accelerate DX, summarizes our DX efforts to date as best practices, and introduces our DX offerings that solve customers' DX issues quickly and high quality.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2101/index
+Vol.16 No.1
+Special Issue on Social Infrastructure that Guarantees Safety, Security, Fairness, and Efficiency
+NEC takes a look at how DX is making an impact on social infrastructure. We also introduce our R & D in the infrastructure technology that can help shape the future.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2001/index
+Vol.15 No. 1
+Special Issue on NEC Value Chain Innovation
+We introduce case studies showcasing the values produced by NEC Value Chain Innovation and discuss the digital technologies at the core of this process.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1901/index
+Vol.14 No. 1
+Special Issue on AI and Social Value Creation
+This special issue introduces case studies demonstrating NEC’s ability to use AI to create social value; cutting-edge AI technologies contributing to the promotion of digital inclusion; and efforts in developing policies and expertise on artificial intelligence and human rights.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1801/index
+Vol. 13 No. 1
+Special Issue on Sustainable Data-driven City Management
+This special issue highlights NEC's aim to create people-centered societies and transform the lives of citizens based on the idea of city management.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1701/index
+Vol.12 No. 1
+Special Issue on IoT That Supports Digital Businesses
+We will zoom in for a close-in look at the NEC the WISE IoT Platform and other IoT solutions, examining how they have been successfully implemented by a variety of different businesses in a variety of different situations.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1602/index
+Vol. 11 No. 2
+Special Issue on FinTech That Accelerates Digital Transformation
+This special issue discusses NEC’s commitment to developing the advanced technology that we believe will provide the foundation for future FinTech innovation, as well as offering unprecedented social value.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1301/index
+Vol.8 No.1
+Special Issue on Solving Social Issues Through Business Activities
+This special issue, entitled "Solving Social Issues Through Business Activities," introduces NEC's business activities, products, technologies and services in connection with our endeavors for becoming a "Social Value Innovator," based on the above 4 initiatives.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+Biometrics
+grid
+true
+center
+fixed-3-2
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2001/index
+Vol.15 No. 1
+Special Issue on NEC Value Chain Innovation
+We introduce case studies showcasing the values produced by NEC Value Chain Innovation and discuss the digital technologies at the core of this process.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1802/index
+Vol. 13 No. 2
+Special Issue on Social Value Creation Using Biometrics
+This special issue introduces the biometric solutions NEC has developed and is developing, multimodal biometrics that combines a variety of different recognition technologies, and the cutting-edge technology that supports them.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1602/index
+Vol. 11 No. 2
+Special Issue on FinTech That Accelerates Digital Transformation
+This special issue discusses NEC’s commitment to developing the advanced technology that we believe will provide the foundation for future FinTech innovation, as well as offering unprecedented social value.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1003/index
+Vol.5 No.3
+Special Issue on Public Safety
+This special issue takes a close look at our public safety business and how it will contribute to building a safer and more secure world, and introduces our new products, solutions and services as well as the platform technologies that support them.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+AI
+grid
+true
+center
+fixed-3-2
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2501/index
+Vol.19 No.1
+Special Issue on NEC BluStellar
+This special issue presents systematically introduces the overall picture of its value-creation model "NEC BluStellar," examined from the perspectives of strategy, technology, implementation, and future vision, centered on its four focus areas of AI, security, data management, and modernization.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2302/index
+Vol.17 No.2
+Special Issue on Revolutionizing Business Practices with Generative AI
+This special feature broadly introduces NEC's generative AI technology solutions. It includes improvements to the core technology of generative AI, the development of associated technologies, advanced application technologies such as the automation of video analysis tasks, and the development of rules and risk management methods that conform to global standards.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2102/index
+Vol.16 No.2
+Special Issue on DX Offerings to Accelerate the Digital Transformation of Society
+To accelerate DX, summarizes our DX efforts to date as best practices, and introduces our DX offerings that solve customers' DX issues quickly and high quality.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2001/index
+Vol.15 No. 1
+Special Issue on NEC Value Chain Innovation
+We introduce case studies showcasing the values produced by NEC Value Chain Innovation and discuss the digital technologies at the core of this process.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1901/index
+Vol.14 No. 1
+Special Issue on AI and Social Value Creation
+This special issue introduces case studies demonstrating NEC’s ability to use AI to create social value; cutting-edge AI technologies contributing to the promotion of digital inclusion; and efforts in developing policies and expertise on artificial intelligence and human rights.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1701/index
+Vol.12 No. 1
+Special Issue on IoT That Supports Digital Businesses
+We will zoom in for a close-in look at the NEC the WISE IoT Platform and other IoT solutions, examining how they have been successfully implemented by a variety of different businesses in a variety of different situations.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1602/index
+Vol. 11 No. 2
+Special Issue on FinTech That Accelerates Digital Transformation
+This special issue discusses NEC’s commitment to developing the advanced technology that we believe will provide the foundation for future FinTech innovation, as well as offering unprecedented social value.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1601/index
+Vol.11 No. 1
+Special Issue on AI & Social Value Creation
+This special issue introduces our activities in creating social value with NEC’s AI platforms, our vision for social solutions, and the broad range of AI technologies that support their realization.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1501/index
+Vol.10 No. 1
+Special Issue on Enterprise Solutions to Support a Safe, Secure and Comfortable Life
+This special issue introduces the reader to concrete examples of how NEC is tackling this objective in each stage of the value chain, the solutions that deliver innovation, various case studies, and our ICT supporting NEC’s Value Chain Innovation.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1202/index
+Vol.7 No.2
+Special Issue on Big Data
+We would like to introduce our readers to our information collection platforms, large-volume data processing platforms, analysis technologies, and other Big Data technologies, products and solutions that enhance the business environment of our customers with new value.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+Network/5G
+grid
+true
+center
+fixed-3-2
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2301/index
+Vol.17 No.1
+Special Issue on Open Network Technologies
+In this issue, we introduce our suite NEC Open Networks, efforts to open networks, research and development for Beyond 5G/6G, and reduction of energy consumption in network operations in order to contribute to carbon neutrality.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1503/index
+Vol. 10 No. 3
+Special Issue on Telecom Carrier Solutions for New Value Creation
+This special issue describes how NEC technologies and solutions are not only responding to the many challenges facing telecom carriers, but also providing new value.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1104/index
+Vol.6 No.4
+Special Issue on the “Network of Things”
+This special issue will introduce readers to NEC's approach to our M2M business and services as well as the devices and essential technologies that support them.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1101/index
+Vol.6 No.1
+Special Issue on Space Systems
+This special issue will describe our vision for NEC's space system business, our roadmap to its achievement, and details of the activities and programs that will lead us to our destination.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1001/index
+Vol.5 No.1
+Special Issue on Optical Submarine Cable System
+This special issue reports on our related products and system technologies and also deals with various challenges of ours in this field.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0804/index
+Vol.3 No.4
+Special Issue: Supercomputer SX-9/Special Issue: Home Server and Home Client Solution “Lui”
+The special issue focused on Supercomputer SX-9, provides readers with an introduction to the advanced hardware technology, the basic software that maximizes hardware performance, and application case studies. The special issue on Lui explores the concept behind Lui and provides an outline of Lui products along with an explanation of the proprietary technologies that transform these products into reality.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0803/index
+Vol.3 No.3
+Special Issue: UNIVERGE, Tap into the Future with Unified Communications/ Special Issue: Medical Care Systems
+In the special issue on UNIVERGE, we take a closer look at UNIVERGE-related solutions, products, services and essential technologies, and their ongoing evolution driven by UC. The issue on medical care systems presents a broad overview of NEC's activities in the field of medical and health care, and provides readers with a detailed introduction to some of our solutions, and our vision for the future.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0703/index
+Vol.2 No.3
+Special Issue: REAL IT PLATFORM / Special Issue: Video Display Technology
+The special issue on NEC's REAL IT PLATFORM focuses on the cutting-ege technologies that enable the platform to satisfy the three key requirements of flexible, dependable, and simple.  In the special issue on video display technologies, we introduce the latest trends on device technologies such as LCD and backlight.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0702/index
+Vol.2 No.2
+Special Issue: Embedded Software and Solutions / Special Issue: User Participation Type WEB Services / Optimized Solutions by Network System Integration
+In the special issue on embedded software and solutions, we introduce readers to platforms, components and development environments. The special issue on user participation type web services provides a broad overview of how NEC Group companies are rising to the challenge of providing user-participatory web services.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0701/index
+Vol.2 No.1
+Special Issue: Information Security in Enterprises / Special Issue: Nanotechnology
+In the first special issue focused on introducing NEC's activities to achieve comprehensive and fundamental security measures that will be essential in the future, we explore trends and case studies in relation to specific products, systems, and system integration technologies. The second special issue explores aspects of nanotechnology, including NEC’s development strategy that applies nanoscale physical properties to innovative nanodevices, the use of open innovation through third party collaboration, NEC-owned platform technology, and typical nanodevice technologies.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0603/index
+Vol.1 No.3
+Special Issue: Dependable IT and Network Technology / Special Issue: Video Display Technology
+The special issue on dependable IT and network technology introduces some of the fruits of NEC's R&D activities in various network, IT, and device-related technological fields that will make our vision of dependable IT and networks a reality. The special issue on video display technology focuses on the directions pursued by NEC in the development of LCDs and on the innovative products that have resulted.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0602/index
+Vol.1 No.2
+Special Issue: Next Generation Network / Special Issue: RFID
+In the special issue on next generation networks, we provide an overall picture of NEC's initiatives in this area and introduce our related solutions and products in detail. The special issue on RFID introduces trends and NEC's activities related to RFID.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0601/index
+Vol.1 No.1
+Special Issue: C&C User Forum & iEXPO2005
+This special issue pages are intended to introduce the advanced solutions, products, technologies and services that were exhibited on this occasion.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0503/index
+NEC Journal of Advanced Technology Vol.2 No.3
+Special Issue: Device Technologies Supporting IT / Network Integration
+The NEC Group is continuously contributing to the advancement of the ubiquitous society by pursuing the synergy of key devices, focused on IT/Network integrated systems and semiconductors.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0404/index
+NEC Journal of Advanced Technology Vol.1 No.4
+Special Issue: IT/Network Integrated Solution "UNIVERGE"
+At NEC, we have developed a network platform called UNIVERGE that can integrate sound, images, and data-processing by fully utilizing broadband and wireless network technologies, thereby reducing the communications costs, and at the same time significantly improving office work productivity.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0403/index
+NEC Journal of Advanced Technology Vol.1 No.3
+Special Issue: Advanced Technologies and Solutions toward Ubiquitous Network Society
+Few companies can provide all the IT and network technologies, terminal and device technologies, and the services based on them that are necessary to create a more affluent society. To achieve such a society, NEC integrates its advanced technologies, collaborates with the organizations concerned as well as with customers, and continues to move forward.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+Cybersecurity
+grid
+true
+center
+fixed-3-2
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2501/index
+Vol.19 No.1
+Special Issue on NEC BluStellar
+This special issue presents systematically introduces the overall picture of its value-creation model "NEC BluStellar," examined from the perspectives of strategy, technology, implementation, and future vision, centered on its four focus areas of AI, security, data management, and modernization.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2101/index
+Vol.16 No.1
+Special Issue on Social Infrastructure that Guarantees Safety, Security, Fairness, and Efficiency
+NEC takes a look at how DX is making an impact on social infrastructure. We also introduce our R & D in the infrastructure technology that can help shape the future.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1702/index
+Vol. 12 No. 2
+Special Issue on Cybersecurity
+We will introduce our efforts to ensure cybersecurity and the solutions we have to offer to our customers, as well the cutting-edge technologies.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1602/index
+Vol. 11 No. 2
+Special Issue on FinTech That Accelerates Digital Transformation
+This special issue discusses NEC’s commitment to developing the advanced technology that we believe will provide the foundation for future FinTech innovation, as well as offering unprecedented social value.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1401/index
+Vol.9 No.1
+Special Issue on Solutions for Society
+This special issue will focus on introducing the reader to our public solutions for the public sector.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0701/index
+Vol.2 No.1
+Special Issue: Information Security in Enterprises / Special Issue: Nanotechnology
+In the first special issue focused on introducing NEC's activities to achieve comprehensive and fundamental security measures that will be essential in the future, we explore trends and case studies in relation to specific products, systems, and system integration technologies. The second special issue explores aspects of nanotechnology, including NEC’s development strategy that applies nanoscale physical properties to innovative nanodevices, the use of open innovation through third party collaboration, NEC-owned platform technology, and typical nanodevice technologies.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+Cloud
+grid
+true
+center
+fixed-3-2
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2301/index
+Vol.17 No.1
+Special Issue on Open Network Technologies
+In this issue, we introduce our suite NEC Open Networks, efforts to open networks, research and development for Beyond 5G/6G, and reduction of energy consumption in network operations in order to contribute to carbon neutrality.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1701/index
+Vol.12 No. 1
+Special Issue on IoT That Supports Digital Businesses
+We will zoom in for a close-in look at the NEC the WISE IoT Platform and other IoT solutions, examining how they have been successfully implemented by a variety of different businesses in a variety of different situations.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1502/index
+Vol.10 No. 2
+Special Issue on NEC's Smart Energy Solutions Led by ICT
+This special issue will introduce the reader to our solutions, services and technology that are paving the way for the Smart Energy society – solutions for general users and enterprises as well as end-user solutions for the customers of energy industry and utility companies.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1501/index
+Vol.10 No. 1
+Special Issue on Enterprise Solutions to Support a Safe, Secure and Comfortable Life
+This special issue introduces the reader to concrete examples of how NEC is tackling this objective in each stage of the value chain, the solutions that deliver innovation, various case studies, and our ICT supporting NEC’s Value Chain Innovation.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1402/index
+Vol.9 No.2
+Special Issue on Future Cloud Platforms for ICT Systems
+This special issue introduces “NEC Cloud IaaS,” the lineup of products that comprise our services, the latest technology from our research laboratories and a few customer case studies.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1401/index
+Vol.9 No.1
+Special Issue on Solutions for Society
+This special issue will focus on introducing the reader to our public solutions for the public sector.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1302/index
+Vol.8 No.2
+Special Issue on SDN and Its Impact on Advanced ICT Systems
+This special issue introduces SDN advanced technologies and NEC SDN Solutions, which contribute to realization of safety, security, efficiency, equality of an information society friendly to humans and the earth, and also introduces case studies.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1203/index
+Vol.7 No.3
+Special Issue on Smart Device Solutions
+We hope to introduce our readers to a broad diversity of the latest technology of NEC: from actual solutions that exploit the potential of smart devices to a variety of technologies that support these solutions such as imaging, voice recognition, sensing and the user interface.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1202/index
+Vol.7 No.2
+Special Issue on Big Data
+We would like to introduce our readers to our information collection platforms, large-volume data processing platforms, analysis technologies, and other Big Data technologies, products and solutions that enhance the business environment of our customers with new value.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1002/index
+Vol.5 No.2
+Special Issue on Cloud Computing
+We would like to introduce our concept for the NEC Cloud System, our roadmap for realizing the overall system and a detailed look at some of our cloud solutions and products.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+SDGs
+grid
+true
+center
+fixed-3-2
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g2401/index
+Vol.18 No.1
+Special Issue on Green Transformation
+We will introduce the NEC Group's efforts to support the green transformation of society as a whole and to address increasingly serious environmental issues through services and solutions that combine the NEC Group's long-standing environmental expertise with cutting-edge technologies.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1502/index
+Vol.10 No. 2
+Special Issue on NEC's Smart Energy Solutions Led by ICT
+This special issue will introduce the reader to our solutions, services and technology that are paving the way for the Smart Energy society – solutions for general users and enterprises as well as end-user solutions for the customers of energy industry and utility companies.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1301/index
+Vol.8 No.1
+Special Issue on Solving Social Issues Through Business Activities
+This special issue, entitled "Solving Social Issues Through Business Activities," introduces NEC's business activities, products, technologies and services in connection with our endeavors for becoming a "Social Value Innovator," based on the above 4 initiatives.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1201/index
+Vol.7 No.1
+Special Issue on Smart Energy Solutions
+In response to growing market needs for answers to environmental and energy issues, this special issue introduces the reader to solution that employ energy devices developed by NEC.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1004/index
+Vol.5 No.4
+Special Issue on Total Eco-Solution for Office
+We would like to introduce not only our eco-friendly office, but also NEC’s approach to making a comfortable and work-friendly office environment for office workers through the development of innovative products and services inspired by our vision.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+Services/Solutions
+grid
+true
+center
+fixed-3-2
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1303/index
+Vol.8 No.3
+Special Issue on Social Value Design
+This special issue introduces the NEC Group’s approach to Social Value Design from the perspective of “Basic Promotion Activities” and “Practical Application Promotion Activities,” examines the methodologies for analysis of the results of projects that employ Human-Centered Design and Design Thinking principles.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1103/index
+Vol.6 No.3
+Imaging and Recognition Solutions
+We would like to introduce the reader to our imaging and recognition solutions and the wide array of products and technologies that comprise them.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g1102/index
+Vol.6 No.2
+Special Issue on User-Centered Design
+We would like to introduce the reader to how we define and optimize Accessibility, Usability and Innovation in our product development, and to describe the development process that transforms those ideals into NEC Group products.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0802/index
+Vol.3 No.2
+Special Issue: Human Interface/Special Issue: Technologies for Mobile Terminals
+Focusing on SI-related and software package-related aspects of NEC's technology, the special issue focused on the human interface introduces processes with improved ease of use, our activities aimed at improving usability, and functions designed to promote ease of use. The special issue on technologies for mobile terminals introduces the latest trends related to the hardware/software platforms and essential NEC technologies.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0801/index
+Vol.3 No.1
+Special Issue: ITS
+We would like to introduce our approach to solutions that are enhancing the safety, security, environment and convenience of ITS, and the various core technologies that make these advances possible.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0604/index
+Vol.1 No.4
+Special Issue: Business Continuity and Disaster Recovery
+We would like to introduce not only the broad selection of BC/DR services and related solutions that are provided by NEC, but also our own approach to BC, relevant case studies and a glimpse at the technologies of tomorrow.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0502/index
+NEC Journal of Advanced Technology Vol.2 No.2
+Special Issue: Information Utilizing Technologies for Value Creation
+This special issue features the ubiquitous information technology that will be able to analyze enormous amounts of information in order to produce additional value when the ubiquitous society is achieved.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0501/index
+NEC Journal of Advanced Technology Vol.2 No.1
+Special Issue: Security for Network Society
+NEC’s intention is to gain experience of the construction,  maintenance and administration of systems and to consider them in the context of solutions to the security of customer issues, so that optimum solutions can be provided.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0402/index
+NEC Journal of Advanced Technology Vol.1 No.2
+Special Issue: Advanced Technologies Driving "Dynamic Collaboration"
+NEC will continue to deliver “high-performance,” “high-reliability” platforms suitable for the forthcoming broadband age, in addition to other products that will contribute to the innovation of the customer’s work style and the creation of enterprise value.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0401/index
+NEC Journal of Advanced Technology Vol.1 No.1
+Special Issue: Advanced Technologies Driving "Dynamic Collaboration"
+We at NEC are determined to resolve our customers’ management issues by offering business solutions that converge our advanced computing and networking technologies, and thereby serve as a business partner that evolves along side our customers.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+Devices
+grid
+true
+center
+fixed-3-2
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0901/index
+Vol.4 No.1
+Special Issue: Electronic Devices
+This special issue will report on the latest technological advances in the respective domains of NEC Electronics and NEC TOKIN.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0704/index
+Vol.2 No.4
+Special Issue: Electronic Devices
+This special issue will report on the latest results of the technological development activities of NEC Electronics and NEC TOKIN on the frontier of our respective fields.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+topic
+/content/nec/global/en/about/technology/rd/journal/archives/g0605/index
+Vol.1 No.5
+Special Issue: Electronic Devices
+NEC Technical Journal features a Special Issue on Electronic Devices to offer a wide perspective of NEC Group’s current status in developing electronic devices.
+/content/nec/global/ja/about/technology/rd/journal/archives/g2501/index
+true
+true
+true
+Go to NEC Technical Journal TOP
+bottomMargin
+Spacing14

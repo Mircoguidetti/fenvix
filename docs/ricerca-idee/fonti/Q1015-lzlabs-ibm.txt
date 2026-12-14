@@ -1,0 +1,233 @@
+URL: https://www.theregister.com/2025/03/11/ibm_legal_victory/
+Scaricata: 2026-12-14 09:29 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+IBM secures legal victories against LzLabs, BMC Software
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+On-Prem
+IBM dodges BMC's $1.6B bullet in US as London court slaps down LzLabs
+Big Blue's legal eagles soar on both sides of the pond
+Tobias Mann
+Tobias
+Mann
+Published
+tue 11 Mar 2025 // 07:33 UTC
+Make us preferred on Google
+IBM scored a pair of legal wins this week: The US Supreme Court declined to reinstate a $1.6 billion judgment previously awarded to BMC Software, and the High Court in London, England, ruled in favor of Big Blue in a lawsuit against LzLabs, which was accused of misappropriating IBM's mainframe technology.
+In 2017, BMC
+accused
+IBM of unfairly replacing BMC's software with its own on AT&T's mainframes. In 2022, a Texas court ordered Big Blue to pay BMC $1.6 billion for breach of contract.
+The United States Court of Appeals for the Fifth Circuit
+overturned
+that ruling last year, finding that AT&T independently chose to replace BMC's software with IBM's, and that Big Blue's actions were permissible under the existing contract.
+REG AD
+The legal battle concluded on Monday after the US Supreme Court
+refused
+[PDF] to review BMC's appeal, effectively upholding the appellate court's decision in favor of IBM. KKR, the parent company of BMC, declined to comment, and BMC has not responded to our inquiries regarding the decision.
+REG AD
+Meanwhile, in the UK, IBM won its legal battle against software startup LzLabs, owned by John Moores, the same person who founded BMC Software.
+Big Blue had accused the Zurich-based software vendor of using a UK-based subsidiary to purchase an IBM mainframe in 2023 and reverse engineer part of it to further develop a software-defined mainframe (SDM) platform, allegedly in breach of its license agreement with IBM.
+As we've previously
+discussed
+, LzLabs' SDM offering, launched in 2016, claimed to enable customers to run mainframe code on standard Linux servers and cloud platforms.
+After a trial last year, High Court Judge Finola O'Farrell
+ruled
+in IBM's favor on Monday after determining that Winsopia, a UK-based subsidiary of LzLabs, had in fact violated Big Blue's terms of service.
+MORE CONTEXT
+ASML will open Beijing facility despite US sanctions on China
+IBM likes Hashicorp, finally puts a $6.4B ring on it
+IBM plans to buy open source Cassandra wrangler DataStax
+IBM Consulting workers told management wants to 'more closely align pay, performance'
+"IBM is delighted that the court has upheld our claims against Winsopia, LzLabs GmbH, and John Moores," an IBM spokesperson told
+El Reg
+.
+"The court found that these parties had conspired to breach Winsopia's licence agreement in a deliberate, systematic and intentionally hidden effort to unlawfully reverse engineer critical IBM mainframe technology. This technology represents billions of dollars of IBM investment."
+We've asked LzLabs for comment regarding the decision; we'll let you know if we hear anything back.
+While IBM has claimed victory in its UK lawsuit, Big Blue's case against LzLabs in the US is still ongoing. ®
+on_prem
+ibm
+lawsuit
+mainframe
+on-prem
+Make us preferred on Google
+REG AD
+AI tripled our hardware bills in a year, wails Wikimedia Foundation
+Warns we’re now in ‘a world where even large, for-profit companies are struggling to compete with tech giants for hardware’
+Cisco says Belgian copyright law is offside, will pull OpenDNS on Dec 17
+ICANN officer points out that European courts are weakening DNS resilience
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Asia in brief
+Australian supermarket Woolworths using ‘manual procedures’ to get food into stores after cyberattacks
+PLUS: MH 370 search resumes; Chinese and Korean AI chips challenge; and more
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+Microsoft has broken its own cloud again – this time Azure storage, and a dozen downstream services
+Bad update, not a cyberattack, was the cause of 11-hour SNAFU
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Microsoft has broken its own cloud again – this time Azure storage, and a dozen downstream services
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+2 days ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+5 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+6 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+6 days ago
+Infosec
+Who me?
+Consultant replaced flying toasters screensaver with flying password humiliation
+Microsoft's shabby security and a manager’s outsized ego added up to an irresistible opportunity
+2 hours ago
+Asia in brief
+Australian supermarket Woolworths using ‘manual procedures’ to get food into stores after cyberattacks
+PLUS: MH 370 search resumes; Chinese and Korean AI chips challenge; and more
+7 hours ago
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+2 days ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+2 days ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+2 days ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+5 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+5 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+5 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+5 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+9 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

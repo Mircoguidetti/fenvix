@@ -1,0 +1,237 @@
+URL: https://datatracker.ietf.org/meeting/123/materials/slides-123-sustain-an-evaluation-of-ran-sustainability-strategies-in-production-networks-01
+Scaricata: 2026-12-14 09:28 UTC
+HTTP: 200 application/pdf 
+---
+An Evaluation of RAN Sustainability
+Strategies in Production Networks
+
+
+ Orlando E. Martínez-Durive*, José Suáres-Varela†, Jesús A. Omana Iglesias†,
+                         Andra Lutu†, Marco Fiore*
+
+         * IMDEA Networks                                                                   †
+                                                                                                Telefónica Research
+
+
+Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of
+the European Union or the European Research Executive Agency.
+The energy challenge in telecommunications
+
+ Mobile Network Operators consumed around 320 TWh of
+ electricity in 2022, accounting for 1.3% of global electricity
+ usage.
+
+ The Radio Access Network is the largest energy consumer,
+ responsible for 73% of a typical operator's total energy
+ costs.
+
+ Depending on the energy source, this demand leads to
+ significant CO₂ emissions, contributing to the
+ environmental impact.
+
+
+                                                                  2
+GSMA climate action task force
+
+
+
+
+                                 3
+Measuring energy consumption
+
+ Metrics to evaluate energy use at different
+ network levels: network, core, and antennas.
+
+
+ Energy consumption assessment in different
+ context: urban/rural areas and RAT.
+
+ Energy models based on extensive data
+ collection.
+
+ Carbon footprint estimation.
+
+
+
+                                                4
+Optimizing energy consumption
+
+ Accurate traffic prediction for timely BS
+ activation/deactivation.
+
+
+ Carrier shutdown transfers the load to
+ neighboring BSs during low-demand periods.
+
+ Reinforcement learning methods for policy
+ optimization have been proposed but tested
+ only in simulations.
+
+
+
+
+                                              5
+Our contribution: a reality check
+  While many studies have addressed energy efficiency in
+  telecom networks, there’s a lack of empirical evidence on
+  the real-world impact of energy-saving policies.
+
+  Real evaluation of:
+  • Benchmark five different energy-saving strategies
+
+     • Measuring the cell downtime, energy consumption,
+       and user throughput impact.
+
+         • The trade-off between energy savings and end-
+           user performance
+
+  • Recommendations for future energy-saving strategies
+
+                                                              6
+Implementing energy
+saving policies
+
+RANs are highly redundant systems.
+Antennas at High frequency for capacity.
+Antennas at Low frequency for coverage.
+
+
+
+
+                                           7
+Implementing energy
+saving policies
+Two-threshold energy-saving framework
+
+• Power groups: cohort of antennas in an
+  area
+• Utilization: KPIs of power groups
+• Thresholds: ON/OFF trigger
+• Activation time: stability requirement
+• Deployment time: night/day, 24H/12H
+
+
+      Sustainability goals
+               VS
+ Strict quality Requirements
+                                           8
+Spatial characteristics of the trial
+
+
+
+                          Pink: Antennas in the trial
+                          Blue: No part of the trial
+
+
+
+
+       Dense area                                         Sparse region
+    Area of 189.28 𝑘𝑚!                                  Area of 4986 km!
+    Density of 5.41 LTE                                 Density of 0.21 LTE
+       antenna per 𝑘𝑚!                                  antenna per 𝑘𝑚!       9
+Temporal characteristics of the trial
+
+
+
+
+                                        10
+Datasets for assessing trials’ performance
+
+
+  Network Deployment           KPIs          Mobility management
+
+  • Country wide       • Country wide        • Country wide
+  • Daily resolution   • Hourly resolution   • Real-time resolution
+  • Lat, Lon           • +200 KPIs           • ~ 5TB per day
+  • Manufacturer       • PRB                 • Handover
+  • Generation         • Network side        • Service requests
+  • Power              • User side           • Change in TAU
+  • Azimuth            …                     • Attach
+  • Tilt                                     …
+  • Deployment date
+  …
+                                                                  11
+Results
+Antennas downtime
+  Hourly time series of the mean downtime
+
+                                            Dense region
+
+
+
+
+                                            Sparse region
+                                                       13
+Antennas downtime
+Percentage of capacity cells affected by the energy-saving strategies
+and their corresponding mean downtime
+
+
+
+
+                          Dense region                             Sparse region
+                                                                                   14
+Energy consumption savings
+   “How much energy would the antennas have consumed without the
+   energy-saving strategies?”
+
+
+
+
+                              Dense region                                            Sparse region
+
+          Y. Ma, et al, “Sustainable connections: Exploring energy efficiency in 5 G networks,” in CoNEXT ’24.
+                                                                                                                 16
+Network usage
+
+
+                Current strategies leave a significant
+                gap between the actual available cells
+                and the minimum needed to meet
+                demand, leaving room for
+                improvement.
+
+                Night-strict and Full-strict strategies are
+                the most effective within their
+                timeframes.
+
+
+
+                                                      20
+Carbon efficiency ≠ Energy efficiency
+
+
+                             • Scope 2 covers indirect emissions
+                               from purchased energy, i.e, electricity
+                               from the grid.
+                             • Estimated carbon intensity in gCO2
+                               eq/kWh and energy consumption in
+                               the Sparse region during the week of
+                               the second trial.
+                             • Carbon emissions during Night-strict
+                               week show daily patterns and
+                               exploitable day-to-day variability for
+                               efficient policies.
+                                                                 21
+Lessons learned
+
+ • Uniform ON/OFF thresholds are sub-optimal Applying the
+   same thresholds across all cells leads to inefficiencies, too
+   conservative for some cells, and disruptive for others.
+ • Potential of dynamic thresholds. ML can be used to adjust
+   thresholds based on traffic and network context dynamically.
+ • Neighbor-aware decisions. Incorporating information about
+   nearby cell loads could further enhance the performance of
+   sleep strategies.
+ • Opportunity for carbon-aware policies. Considering carbon
+   intensity in cell sleep decisions to improve emissions
+   reduction.
+
+
+
+                                                                   22
+Thank you!   Questions?
+jesusalberto.omana@telefonica.com
+Backup
+Slides
+

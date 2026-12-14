@@ -1,0 +1,121 @@
+URL: https://doit.missouri.edu/services/software/software-sales/sas/
+Scaricata: 2026-12-14 09:29 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+SAS 9.4
+Skip to navigation
+Skip to content
+MU Logo
+University of Missouri
+Students
+Faculty/Staff
+Live Chat
+Search
+search
+Division of Information Technology
+menu
+About
+Services
+Departments
+Get Help
+Status
+Software Directory
+SAS 9.4
+Home
+Services
+Software Directory
+SAS 9.4
+Contract Ranges:
+May 31 – May 30
+SAS (Statistical Analysis System) is a software suite developed by SAS Institute for data management, advanced analytics, multivariate analysis, business intelligence, and predictive analytics.
+Important:
+The software on this page has been reviewed and approved for lower-level data use.
+SAS 9.4
+has IT Compliance approval for Data Classification Level
+1
+only (See the
+UM System Data Classification page
+for more information).
+If you are using these tools for business, research or academic use and the data moves into student coursework or activities with Sensitive, Restricted, and/or Highly Restricted data is used you must enter an IT compliance review ticket for your specific software use and receive approval.  If you need to consult, please ask
+your IT professional
+or someone from the
+IT Compliance team
+for further assistance
+How to get the software
+Faculty, Staff, & Researchers
+Students
+Request Access (Step 1):
+Click Here to Request SAS
+Purchase & Download (Step 2):
+Click Here to Access SAS
+Click Here to Access SAS
+Support Resources
+SAS Learning
+Licensing Info
+SAS Terms & Conditions
+Your Responsibility
+It is the user’s responsibility to protect university resources and data by ensuring that you use software in compliance with relevant
+university policies and standards
+, store and process all sensitive data
+within approved systems
+, and ensure
+equitable access to information technology for users with disabilities
+.
+Individuals at MU are ultimately responsible for any infringing software on their computers or devices or for violating the terms and conditions of software licenses. Individuals are responsible for reviewing the
+Acceptable Use Policy on the UM System website.
+Permitted Use
+Non-commercial Research
+Information
+Operating Systems
+Linux
+Windows
+Available to
+Faculty/Staff
+Researchers
+Cost
+$265.50
+Uses AI
+Yes
+Data Classification Level
+Public (1)
+Export Controlled
+No
+Category
+Data Management
+Research
+What does permitted use mean?
+Teaching and learning activities
+Non-research, non-instruction uses related to the function of one’s university job (e.g., production, infrastructure)
+Non-research, non-instruction uses related to institutional business operations and support functions (e.g., finance, infrastructure, resource management)
+Nonprofit or academic research; results are published
+University of Missouri Homepage
+University of Missouri Homepage
+Contact us
+Division of Information Technology
+920 S. College Ave
+Columbia
+,
+Missouri
+65211
+techsupport@missouri.edu
+Phone:
+573-882-5000
+Students
+Faculty/Staff
+Live Chat
+Mizzou is an
+equal opportunity employer
+.
+© Copyright
+2026
+by
+The Curators of the University of Missouri
+, a public corporation.
+Restrictions on Use of University Marks, Identifiers and Content
+.
+DMCA/Copyright Information
+.
+Accessibility
+.
+Privacy policy
+.

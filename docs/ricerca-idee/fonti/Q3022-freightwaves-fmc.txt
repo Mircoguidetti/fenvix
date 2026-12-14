@@ -1,0 +1,194 @@
+URL: https://www.freightwaves.com/?p=505664
+Scaricata: 2026-12-14 09:30 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+FMC tightens rules on charging container late fees - FreightWaves
+SONAR Demo
+|
+SONAR Login
+|
+Customer Support
+|
+SONAR Demo
+|
+Subscribe
+|
+Newsletters
+Contact Us
+Brands
+Search
+Close
+Search for:
+Search
+News
+Analysis & Insights
+Top Stories
+Technology & Startups
+Fuel & Energy
+Compliance & Regulation
+Freight Fraud
+Legal Issues
+Layoffs & Bankruptcies
+Cross-Border (Mexico/Canada)
+Equipment & OEM
+Drivers & Workforce
+Company Earnings
+Payments & Finance
+M&A
+Trade & Tariffs
+Trade Compliance
+Infrastructure & Reindustrialization
+Logistics & Brokerage
+Warehousing
+E-Commerce & Fulfillment
+Weather & Critical Events
+Modes
+Truckload
+LTL
+Maritime
+Intermodal
+Rail
+Air Cargo
+Parcel & Last Mile
+Markets & Data
+Inside SONAR
+SONAR Sitreps
+SONAR Chart of the Week
+Pricing Power Index
+Freightonomics
+SONAR
+Learn More
+Request a Demo
+SONAR Self-Serve Data
+SONAR API
+SONAR Knowledge Center
+Media
+FreightWaves Today
+What the Truck?!?
+Brake Check
+The Long Haul
+Events
+Cross Border Logistics Summit 2026
+FreightWaves Roadshow - Chicago
+3PL Summit
+Family Business Summit
+FreightWaves Capacity Summit - Spring
+Small Fleet & Owner Operator Summit
+Freight Fraud Symposium
+Domestic Supply Chain Summit
+Supply Chain AI Symposium
+Future of Last Mile Summit
+Enterprise Fleet Summit
+F3 Awards Dinner
+Supply Chain Day
+F3: Future of Freight Festival 2027
+Cross Border Summit
+Awards
+Fraud Fighters Awards
+AI Excellence in Supply Chain Awards
+FreightTech Awards
+Shipper of Choice Awards
+Resources
+Sponsored Insights
+Insurance & Risk Management
+Webinars
+White Papers
+FreightWaves Playbook
+FreightWaves Checkpoint
+FreightWaves Health
+CFCO (Compliance Certification)
+CFPA (Pricing Certification)
+Advertise With Us
+RSS
+Facebook
+Twitter
+LinkedIn
+YouTube
+Instagram
+●
+Watch
+Now
+Click here to open Menu
+Click to close the product launchpad
+Home
+/
+American Shipper
+/
+FMC tightens rules on charging container late fees
+American Shipper
+Compliance & Regulation
+Intermodal
+Maritime
+News
+Top Stories
+FMC tightens rules on charging container late fees
+Shippers not obligated to pay demurrage or detention if carriers fail to properly bill
+John Gallagher
+·
+Friday, February 23, 2024
+FMC gives relief to shippers by issuing new requirements on container invoicing. (Photo: Jim Allen/FreightWaves)
+The Federal Maritime Commission has imposed new billing standards on ocean carriers and terminal operators in an effort to crack down on abusive container late fees.
+The
+new requirements
+focus on
+demurrage
+fees charged by carriers and container terminals when full containers have not been picked up by customers within a certain number of days, and detention fees charged to customers if they are late returning the empty containers to the terminal.
+Starting May 26, container ship carriers and marine terminal operators will be required to issue
+detention
+and demurrage invoices within 30 calendar days from when charges were last incurred.
+Shippers and other billed parties will have at least 30 calendar days to request that charges be refunded. Carriers and terminal operators must try to resolve the matter within 30 calendar days unless the parties agree to a longer time frame.
+The new rules also stipulate minimum data requirements for demurrage and detention invoices:
+The invoice date
+The invoice due date
+The allowed free time in days
+The start date of free time
+The end date of free time
+For imports, the container availability date
+For exports, the earliest return date
+The specific date(s) for which demurrage and/or detention were charged
+“Failing to include any of the required information in a detention or demurrage invoice eliminates any obligation of the billed party to pay the applicable charge,” the rule states.
+Another provision of the rule states that demurrage or detention invoices can be issued to a consignee — that is, the ultimate recipient of the cargo — as an alternative to the shipper.
+The new rule “will advance the Commission’s goal of promoting supply chain fluidity by ensuring a clear connection between the failure to pick up cargo or return equipment in a timely manner and the appropriate fee,” the FMC stated in announcing the changes.
+“The rule ensures that billed parties understand the demurrage or detention invoices they receive by requiring certain identifiable information be included by the billing party on the invoice.”
+The FMC’s demurrage and detention regulation was authorized by the Ocean Shipping Reform Act of 2022, which itself was prompted by what many, including President Joe Biden, saw as market power abuse by foreign-owned container carriers taking advantage of supply chain disruptions during the pandemic.
+The FMC states in the preamble to the rule that between 2020 and 2022, nine of the largest carriers serving the U.S. container trades charged approximately $8.9 billion in demurrage and detention.
+Praise from shippers, port truckers
+The Agriculture Transportation Coalition (AgTC), which represents U.S. importers and exporters, said the FMC’s rule “marks a major step towards the long-sought objective of AgTC – reform of abusive detention and demurrage practices … despite vigorous (but ultimately unsuccessful) opposition by the ocean carrier and marine terminal organizations.”
+Because the new regulation also clarifies that motor carriers — port drayage truckers in particular — that do not contract with ocean carriers will no longer receive demurrage and detention bills, the
+American Trucking Associations
+’ Intermodal Motor Carriers Conference (IMCC) also praised the changes.
+“Motor carriers often face major detention and demurrage charges from ocean carriers when shipping containers are delayed either on the dock or after being taken off the port complex,” the IMCC stated in response to the rule.
+“This is the case even though trucking firms are not party to the contracts between the ocean lines and their shippers. During the supply chain disruptions of the pandemic, these charges resulted in major increases in costs for shippers that ultimately were passed onto American consumers.”
+Warning from carriers
+The FMC estimated the costs for carriers and terminal operators to comply with the updated invoicing requirements at between $6.3 million and $12.7 million.
+John Butler, president of the World Shipping Council (WSC), whose members will be responsible for implementing invoice changes, told FreightWaves that he is “digesting the final rule and will discuss with our members, so we do not have any public statement now.”
+In comments filed with the FMC when the
+rule was proposed in 2022
+, WSC warned that if adopted, the stricter requirements “will disincentivize many parties in the supply chain from timely collecting goods from marine terminals and returning empty equipment for use by other customers. That in turn will only increase congestion in our nation’s ports — threatening to worsen the very problem that properly applied detention and demurrage charges are designed to minimize.”
+Related articles
+:
+New FMC rule expands shippers’ eligibility for carrier refunds
+Both sides blast proposal affecting ocean carrier profits, service contracts
+FMC regulating capacity? ‘Hard to imagine the chaos’
+Click for more FreightWaves articles by John Gallagher.
+John Gallagher
+Based in Washington, D.C., John specializes in regulation and legislation affecting all sectors of freight transportation. He has covered rail, trucking and maritime issues since 1993 for a variety of publications based in the U.S. and the U.K. John began business reporting in 1993 at Broadcasting & Cable Magazine. He graduated from Florida State University majoring in English and business.
+Twitter
+WATCH FWTV IN HD
+© Copyright 2026, All Rights Reserved, FreightWaves, Inc
+Home
+About
+Advertise
+FreightWaves Health
+Contact
+Terms
+Privacy
+Logout
+Do Not Sell
+RSS
+Facebook
+Twitter
+LinkedIn
+YouTube
+Instagram
+Close AI search

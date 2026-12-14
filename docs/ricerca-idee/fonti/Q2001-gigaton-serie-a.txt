@@ -1,0 +1,124 @@
+URL: https://thenextweb.com/news/gigaton-26m-series-a-autonomous-plants
+Scaricata: 2026-12-14 09:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Gigaton raises $26M to rip out the control software running heavy industry
+Skip to content
+Toggle Navigation
+News
+Events
+TNW Conference
+All Events
+Newsletters
+Advertise with us
+Jobs
+Contact
+News
+News
+News
+News
+Latest
+Deep tech
+Sustainability
+Ecosystems
+Data and security
+Fintech and ecommerce
+Future of work
+More
+Startups and technology
+Investors and funding
+Government and policy
+Corporates and innovation
+This article was published on
+June 3, 2026 GMT
+Investors and funding
+Gigaton raises $26M to rip out the control software running heavy industry
+The London company, formerly Carbon Re, wants to replace the decades-old systems that run cement, steel and glass plants, not sit on top of them.
+June 3, 2026 - 7:31 am GMT
+Add as a preferred source
+Read more TNW news
+A cement kiln is one of the least forgiving machines in industry. It runs at fourteen hundred degrees, it cannot easily be stopped, and the software deciding its fuel mix and oxygen levels is often older than the engineers tending it. Gigaton wants to throw that software out and let an AI run the kiln instead. On 3 June, it raised $26M to do it at scale.
+The Series A is led by Plural, with 2150, Semapa Next and existing backers including Planet A Ventures, Cambridge Enterprise Ventures, the UCL Technology Fund managed by AlbionVC, and the Clean Growth Fund.
+It brings the company’s total funding past $35M and will fund a fivefold increase in headcount and expansion beyond cement into steel, glass and chemicals.
+Gigaton was known as Carbon Re, but rebranded in late May. The original spun out in 2020 as the first joint venture from University College London and the University of Cambridge, founded by Daniel Summerbell, Buffy Price, Sherif Elsayed-Ali and Aidan O’Sullivan. Josh Vernon, who previously co-founded the Australian fintech Earnd, joined as chief executive in early 2024. The renaming signals the wider ambition: not carbon reduction as a feature, but control of the plant itself.
+That distinction is the company’s whole pitch. Most AI sold into heavy industry sits on top of the existing control stack, offering recommendations a human operator can take or ignore. Gigaton says it spent five years inside control rooms learning why those systems fail, and built its technology to replace the control stack rather than advise it.
+Its software simulates process behaviour, forecasts the effect of each action before taking it, and then autonomously adjusts parameters like fuel mix, kiln speed and oxygen, retraining continuously on live plant data as conditions shift.
+The case for letting an AI take the controls rests on numbers the company supplies. Deployments with Mannok, Adani Cement, Heidelberg Materials and Holcim deliver $1M to $3M in annual operational savings and around 30,000 tonnes of avoided CO2 per plant, Gigaton says, scaling toward $100M or more across large multi-site customers.
+Those are company figures rather than independently audited results, and the comparison to 11,000 UK households’ emissions is a framing device, but the named customers are real and substantial, and a venture investor has put money behind the readings.
+The competitive anxiety the company is selling against is geographic. China is already building “dark factories”, plants that run without on-site operators, and Gigaton frames the rest of the world as falling behind.
+There is real pressure underneath the pitch. Energy costs have climbed, market volatility has grown, and the shift to alternative fuels has made plants harder to run, not easier.
+Kevin Lunney, operations director at Mannok, put that last point concretely. Moving to solid recovered fuel instead of coal, he said, is “genuinely harder to operate with,” varying in calorific value and moisture in ways coal does not, and the real challenge is making operators in the control room comfortable with being asked to do something so different.
+That is the unglamorous reality of decarbonising heavy industry: the carbon and cost benefits are large, but the operational transition is where projects succeed or stall.
+The harder question is the one any autonomous-control pitch raises. Handing a fourteen-hundred-degree kiln to software that retrains itself on live data demands a level of operator trust that recommendation tools never required, and the failure modes are physical, not just financial.
+Gigaton’s answer is that operators see precisely why each action is taken. Whether that transparency is enough to make plant managers cede the controls is the thing the next phase, dozens of sites, will actually test.
+Story by
+Cristian Dina
+Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing hi
+(show all)
+Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing himself as one of the most connected and respected voices in the ecosystem. At just 23 years old, Cristian was included in the Forbes 30 Under 30 2025 list, representing a new generation of tech builders, bold thinkers who move fast, build with purpose, and create real impact.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Published
+June 3, 2026 - 7:31 am UTC
+Back to top
+Get more TNW on Google
+Add as a preferred source
+Read more TNW news
+Follow on Google
+@thenextweb
+Story by a
+Cristian Dina
+Popular articles
+1
+Anthropic shares close 17% above their IPO price on first day of trading
+2
+Magnific passes $300M ARR and may raise outside money next year
+3
+Everful raises $48.5M for AI agents that source products from factories
+4
+Model ML raises $250m at a $1.5bn valuation for bankers’ AI agents
+5
+Anthropic shares jump 34% at open in record Nasdaq debut
+Get the TNW newsletter
+✕
+Close
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Related Articles
+anthropic
+Anthropic shares close 17% above their IPO price on first day of trading
+artificial-intelligence
+Magnific passes $300M ARR and may raise outside money next year
+artificial-intelligence
+Everful raises $48.5M for AI agents that source products from factories
+investors-funding
+Model ML raises $250m at a $1.5bn valuation for bankers’ AI agents
+anthropic
+Anthropic shares jump 34% at open in record Nasdaq debut
+The heart of tech
+More TNW
+Media
+Events
+Newsletters
+About TNW
+Advertise with us
+Terms & Conditions
+Cookie Statement
+Privacy Statement
+Consent Preferences
+A Tekpon Company
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

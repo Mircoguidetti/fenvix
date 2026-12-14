@@ -1,0 +1,11 @@
+ID: Q3091-sao-duplicati (scaricata con prendi.py come Q3006-sao-duplicati, rinominata per ID unico)
+URL: https://sao.wa.gov/the-audit-connection-blog/2022/paying-vendors-twice-problem-sao-offers-tips-prevent-duplicate-payments
+Scaricata: 2026-12-14 09:27 UTC
+HTTP: 403 text/html; charset=utf-8 
+---
+403 Forbidden
+Error 403 Forbidden
+Forbidden
+Error 54113
+Details: cache-iad-kiad7000203-IAD 1797240446 1557074940
+Varnish cache server

@@ -1,0 +1,6 @@
+ID: Q3095-everest-pi-peak (scaricata con prendi.py come Q3025-everest-pi-peak, rinominata per ID unico)
+URL: https://www2.everestgrp.com/Libraries/reports/Products/EGR-2024-53-R-6307/MarketingBrochure
+Scaricata: 2026-12-14 09:31 UTC
+HTTP: 403 text/html; charset=UTF-8 
+---
+Just a moment...

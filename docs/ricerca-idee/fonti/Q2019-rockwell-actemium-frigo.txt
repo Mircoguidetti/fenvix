@@ -1,0 +1,308 @@
+URL: https://www.foodingredientsfirst.com/news/rockwell-automation-actemium-ai-refrigeration-energy-savings.html
+Scaricata: 2026-12-14 09:28 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Rockwell Automation and Actemium unveil AI-powered refrigeration system for frozen food energy savings
+Newsletter subscription
+Industry news
+Industry news
+All news
+Business
+New product development
+Nutrition & health
+Packaging & processing
+Personal care & cosmetics
+Policy & regulation
+Research & science
+Tech & innovation
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Category news
+Category news
+Alcoholic beverages
+Animal feed
+Bakery
+Cell-based
+Cereals
+Child nutrition
+Colors
+Confectionery
+Dairy
+Desserts & ice cream
+Fibers
+Flavors
+Fruit & vegetables
+Functional ingredients
+Hot drinks
+Infant nutrition
+Meat, fish & eggs
+Plant-based
+Proteins
+Ready meals
+Snacks
+Soft drinks
+Soups & sauces
+Spreads
+Sugar & sweeteners
+Texturizers
+Reports
+Reports
+Key interviews
+Special reports
+Technical papers
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Key trends
+Key trends
+All key trends
+Trend analysis
+Ingredient focus
+Product innovation
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Multimedia
+Multimedia
+All multimedia
+Videos
+Webinars
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Journal
+Journal
+Access all Editions
+Advertising options
+Subscribe now
+Editorial enquiries
+Latest editions
+Dairy’s New Value
+Snacks for Impact
+Supplements for Everyday Vitality
+Souped-Up Flavors
+Events
+Events
+Event listing
+Event previews
+Event reviews
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Suppliers
+Suppliers
+Supplier profiles
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Home
+Industry news
+Industry news
+All news
+Business
+New product development
+Nutrition & health
+Packaging & processing
+Personal care & cosmetics
+Policy & regulation
+Research & science
+Tech & innovation
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Category news
+Category news
+Alcoholic beverages
+Animal feed
+Bakery
+Cell-based
+Cereals
+Child nutrition
+Colors
+Confectionery
+Dairy
+Desserts & ice cream
+Fibers
+Flavors
+Fruit & vegetables
+Functional ingredients
+Hot drinks
+Infant nutrition
+Meat, fish & eggs
+Plant-based
+Proteins
+Ready meals
+Snacks
+Soft drinks
+Soups & sauces
+Spreads
+Sugar & sweeteners
+Texturizers
+Reports
+Reports
+Key interviews
+Special reports
+Technical papers
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Key trends
+Key trends
+All key trends
+Trend analysis
+Ingredient focus
+Product innovation
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Multimedia
+Multimedia
+All multimedia
+Videos
+Webinars
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Journal
+Journal
+Access all Editions
+Advertising options
+Subscribe now
+Editorial enquiries
+Latest editions
+Dairy’s New Value
+Snacks for Impact
+Supplements for Everyday Vitality
+Souped-Up Flavors
+Events
+Events
+Event listing
+Event previews
+Event reviews
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Suppliers
+Suppliers
+Supplier profiles
+Trending now
+US “ultra-processed” food definition sparks industry concerns over sweeteners and reformulation
+Brenntag expands Cargill food ingredients distribution to DACH
+US FDA extends consultation on mandatory GRAS notifications as industry weighs costs
+Home
+Rockwell Automation and...
+Rockwell Automation and Actemium unveil AI-powered refrigeration system for frozen food energy savings
+12 May 2026
+| By
+Insha Naureen
+Key takeaways
+Rockwell Automation and Actemium unveil an AI-driven refrigeration optimization solution for the frozen food industry.
+The solution improves energy efficiency by continuously monitoring and optimizing refrigeration systems.
+It aims to address energy, cost, and sustainability challenges in industrial refrigeration across food production.
+See more of our coverage in your search results
+Add
+Food Ingredients First
+as
+a preferred source on Google ›
+US-based Rockwell Automation and industrial engineering firm Actemium have introduced an AI-driven refrigeration optimization solution that reduces energy use by nearly 17% in frozen food production. The innovation aims to address the energy, cost, and sustainability challenges in industrial refrigeration, which accounts for up to 70% of a plant’s electricity consumption.
+Paris-based Actemium has developed the solution, known as Real-Time Coefficient of Performance (RtCOP), for a large producer of frozen French fry products (identity not disclosed). It runs on the PlantPAx control platform from Rockwell Automation, which says RtCOP delivers nearly US$130,000 annual savings per site.
+The system continuously monitors the cooling system in real time and automatically chooses the most energy-efficient way to operate refrigeration systems, helping reduce electricity costs and improve performance.
+“Autonomous optimization can help food producers conserve energy, reduce costs, and ease demands on their workforce,” says Jim Gillis, general manager, Actemium Atlantic Canada.
+He emphasizes that the system can potentially transform refrigeration across food manufacturing. “Energy‑based equipment ranking that is performed continuously and consistently is something human operators simply can’t do in real time.”
+Overcoming frozen food industry challenges
+Studies show that refrigeration accounts for
+nearly 35%
+of electricity consumption in the global food industry. In the
+EU
+, cooling and freezing in the food industry contribute to about 30% of electricity consumption.
+The companies’ refrigeration optimization system is currently helping a frozen French fry producer increase energy efficiency by 17% (
+Image credit: Actemium
+).
+Rockwell, based in Milwaukee, Wisconsin, emphasizes that historically, refrigeration systems are aimed at meeting the cooling demand rather than maximizing energy efficiency. This is partly because operators do not have the time and tools to continuously evaluate performance shifts, notes the company.
+“Solutions like RtCOP are increasingly needed as food producers face skills shortages, particularly in specialized areas like refrigeration, and pressure to operate more efficiently and sustainably,” says Kris Dornan, commercial marketing manager at Rockwell Automation.
+“Technologies like the PlantPAx modern DCS make AI-driven autonomous applications possible, and experienced partners like Actemium make them happen.”
+Actemium is helping the unnamed food producer scale the solution across its refrigeration systems, and uses digital dashboards to monitor and compare how efficiently each plant’s refrigeration system is performing.
+F&B sector advances energy saving
+Rockwell and Actemium’s innovation comes amid a rise in demand for frozen foods driven by urbanization and consumer demand for convenient, ready-to-eat meals, according to
+Innova Market Insights
+. This, in turn, increases the need for energy-efficient production systems.
+The food industry is making an effort to bring down energy costs through techniques like
+raising frozen storage temperatures
+. For instance, increasing the temperature by 3°C can potentially reduce freezer energy use by 10% without affecting food quality or safety in frozen products like poultry, fish fingers, salmon filets, pizza, and peas.
+This week,
+Bühler Group
+spoke to
+Food Ingredients Fir
+s
+t
+about its new energy-saving roasting and mixing systems for the chocolate and bakery industry at Interpack 2026 in Düsseldorf, Germany. The AI-based tools cut energy use by up to 30%, while increasing throughput and speed.
+All content and features on this website are copyrighted with all rights reserved. The full details can be found in our
+privacy statement
+Found this useful?
+See more of our coverage in
+your Google search results
+Add us as a preferred source
+Save in your AI
+ChatGPT
+Google AI
+Claude
+Perplexity
+Grok
+-
+Aa
++
+Upcoming events
+JAN
+11
+2027
+Horecava 2027
+Europaplein 24, 1078 GZ Amsterdam The Netherlands
+JAN
+31
+2027
+ISM Cologne 2027
+Messeplatz 1, 50679 Cologne, Germany.
+FEB
+16
+2027
+BIOFACH 2027
+Messezentrum 1 90471 Nürnberg, Germany
+All events
+Subscribe to our newsletters
+Subscribe
+Platforms
+Food Ingredients First
+Nutrition Insight
+Packaging Insights
+Personal Care Insights
+The World of Food Ingredients
+About us
+Contact us
+Advertising
+Sitemap
+Archive
+Editorial team
+Follow us
+© CNS Media B.V. 2026. All rights reserved.
+Registered Office: Velperweg 18, 6824 BH Arnhem, The Netherlands
+Publisher site
+|
+Privacy statement
+|
+AI & transparency
+By continuing to browse our site you agree to our
+Privacy Statement
+I
+Agree

@@ -1,0 +1,6 @@
+ID: Q3094-machinify-performant (scaricata con prendi.py come Q3011-machinify-performant, rinominata per ID unico)
+URL: https://www.fiercehealthcare.com/health-tech/machinify-closes-670m-acquisition-performant-healthcare-broaden-its-reach
+Scaricata: 2026-12-14 09:29 UTC
+HTTP: 403 text/html; charset=UTF-8 
+---
+Just a moment...

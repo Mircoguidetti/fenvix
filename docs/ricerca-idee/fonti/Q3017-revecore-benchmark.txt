@@ -1,0 +1,150 @@
+URL: https://www.revecore.com/healthcare-underpayment-benchmarks/
+Scaricata: 2026-12-14 09:30 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Healthcare Underpayment Benchmarks: Revenue Loss Explained | Revecore
+Skip to main content
+Solutions
+Technology
+Insights
+Company
+Partners
+Complex Claims
+Denials Management & Prevention
+Underpayment Identification & Recovery
+Accounts Receivable Management
+All solutions
+→
+Workers' Compensation
+Motor Vehicle Accident Recovery
+Veterans Affairs
+Medicaid Eligibility & Enrollment
+ReClaim™ Platform
+Network Intelligence
+AI Innovation
+Technology & Security
+All technology
+→
+Client Outcomes & Case Studies
+Resources
+Industry Recognition
+News & Press
+Events
+Why Revecore
+About Revecore
+Careers
+Patients
+Contact
+Contact
+Solutions
+Complex Claims
+Denials Management & Prevention
+Underpayment Identification & Recovery
+Accounts Receivable Management
+All solutions
+Technology
+ReClaim™ Platform
+Network Intelligence
+AI Innovation
+Technology & Security
+All technology
+Insights
+Client Outcomes & Case Studies
+Resources
+Company
+Industry Recognition
+News & Press
+Events
+Why Revecore
+About Revecore
+Partners
+Careers
+Patients
+Socials
+LinkedIn
+Underpayment Recovery
+Healthcare Underpayment Benchmarks: How Much Revenue Are Hospitals Losing?
+November 20, 2025
+One of the most challenging aspects of managing healthcare underpayments is understanding the true scale of the problem. Most organizations don’t systematically measure what they don’t recover—making underpayment exposure difficult to quantify.
+These gaps are part of the broader challenge of healthcare underpayments that often go undetected in standard workflows.
+However, available benchmarks and industry data tell a consistent story: hospitals are losing significant revenue to underpayments, and in many cases, the full extent remains hidden.
+The Macro Picture
+Start with government payers. The
+American Hospital Association's Costs of Caring report
+documents that Medicare reimbursed hospitals at just 83 cents on the dollar in 2024, generating more than $100 billion in government payer shortfalls. That structural deficit hasn't narrowed meaningfully in years and forces health systems to depend more heavily on commercial payer performance than the underlying math would suggest is prudent.
+Commercial payer performance follows a similar pattern, though the numbers vary more widely depending on payer mix and contract complexity.
+Becker's Hospital Review
+has cited industry analyses estimating that hospitals lose between 1% and 3% of net patient revenue annually to commercial payer underpayments, with some analyses placing that figure much higher. The range is wide because underpayment exposure correlates strongly with payer mix, contract complexity, and the degree to which an organization has invested in detection capability.
+What's Happening to the Numbers
+The trend line is moving in the wrong direction. A
+2025 analysis from Kodiak Solutions
+found that net revenue leakage from denials and bad debt combined grew by roughly 25% in a single year, with hospitals collectively losing more than $48.4 billion, up from $38.6 billion the prior year. That acceleration reflects several converging pressures: increasing contract complexity, more aggressive payer adjudication practices, and growing Medicare Advantage volume — a payer category with particularly complex reimbursement logic.
+These trends reflect broader industry dynamics behind why healthcare underpayments are increasing across payer environments.
+The Medicare Advantage dynamic deserves specific attention.
+AHA data from 2024
+shows that MA observation stays were 36.9% longer than under Traditional Medicare, yet MA plans reimbursed only 49% of costs. For hospitals with significant MA volume, this creates underpayment exposure that's difficult to quantify without dedicated analytics capability.
+These trends highlight the growing importance of healthcare underpayment benchmarks in understanding revenue risk.
+The Claims Error Rate Context
+One way to benchmark underpayment exposure is through error rates in commercial payer claims processing. The
+AMA's 2011 National Health Insurer Report Card
+measured a 19.3% claims-processing error rate among commercial health insurers. Not all of those errors result in underpayments; some may be in the hospital's favor, and some may be corrected before final adjudication. But applied to the claim volumes typical of a large health system, that error rate suggests a substantial population of potentially underpaid accounts.
+Many of these discrepancies are first identified as payment variances before being confirmed as true underpayments
+.
+Notably, this figure comes from the AMA's surveys of physician practice experience and reflects commercial payer accuracy across the broader provider community, not just hospital claims. Given the complexity of hospital billing, inpatient DRGs, and multi-payer contract environments, hospital-specific error rates may be higher.
+Recovery Rates: The Performance Gap
+Perhaps the most telling benchmark is the gap between what organizations identify as underpayments and what they actually recover. Research cited by
+Ascend Analytics
+drawing on HFMA data found that analytics-driven underpayment recovery programs delivered recovery rates more than 30% better performance than traditional manual audits. The 30%+ performance gap between analytics-driven programs and manual audits reflects the structural limitation of periodic, sample-based reviews compared to continuous, population-level analysis, not just a technology difference.
+This gap highlights why a structured healthcare underpayment audit is critical for identifying missed revenue at scale.
+Manual audit approaches tend to find the obvious cases: high-dollar claims, payers known for specific adjudication errors, service lines where staff have prior experience identifying discrepancies. The subtler underpayments, including low-dollar patterns spread across thousands of accounts, payer behavior changes that haven't yet reached internal awareness, and zero-balance accounts that closed months ago, typically escape manual review entirely.
+Many of these missed opportunities exist within zero-balance claims that are no longer reviewed after closure
+.
+What Recovery Programs Actually Return
+For hospitals that have invested in systematic underpayment recovery, the return benchmarks are meaningful. Recovery programs anchored in analytics and specialized expertise typically yield between 0.25% - 1.25% of net patient revenue. For a $2 billion health system, a 0.5% recovery rate represents $10 million in recaptured revenue.
+The
+2025 Blue Cross Blue Shield antitrust settlement
+, in which a federal judge approved $2.8 billion in payments to hospitals and healthcare organizations, provides a concrete illustration of what systematic underpayment exposure looks like when finally quantified. That settlement reflects years of accumulated discrepancies that, claim by claim, might have appeared too small to pursue.
+Comparing Against Your Own Baseline
+External benchmarks are useful for framing the problem, but the more valuable comparison is internal: what percentage of your claim population receives post-adjudication review, what percentage of zero-balance accounts have been audited in the past 12 months, and what has your actual recovery yield been relative to identified opportunity?
+Organizations that have run their first systematic underpayment audit frequently report that the results significantly exceeded prior estimates. The benchmarks were accurate; prior estimates simply reflected what existing tools could detect, not the full scope of what was there.
+Health systems working with specialized recovery partners, including Revecore, gain access not only to broader detection capability but to cross-client payer intelligence that allows them to benchmark their recovery performance against a much larger population than any single organization's data can support.
+What These Benchmarks Mean for Hospitals
+Healthcare underpayment benchmarks provide a critical reference point—but they don’t capture the full opportunity within any individual organization.
+The only way to understand true exposure is to evaluate your own claim population, identify discrepancies, and compare actual recovery performance against industry benchmarks.
+Organizations that move from benchmarking to action typically focus on both recovery and strategies to prevent payer underpayments over time.
+How Revecore Helps Hospitals Benchmark and Recover Underpayments
+Revecore helps health systems quantify underpayment exposure and benchmark performance against industry standards through advanced analytics, contract expertise, and large-scale claim evaluation.
+Learn how Revecore helps hospitals identify and recover underpayments
+.
+Similar Content
+Revecore Insights
+Underpayment Recovery
+Where the Other Half of Your Underpayments Are Hiding
+September 10, 2026
+Underpayment Recovery
+Three Underpayment Patterns Variance Tools Overlook
+August 13, 2026
+Revecore News
+Denials Management
+Underpayment Recovery
+Revecore Launches AI-Powered Underpayment Recovery and Denial Appeals Capabilities
+April 28, 2026
+Services
+Solutions
+Technology
+Partners
+Resources
+Company
+Careers
+Patients
+Follow Us
+LinkedIn
+Address
+6840 Carothers Pkwy.
+Suite 400
+Franklin, TN 37067
+615-905-2678
+© 2026 Revecore Technologies® All rights reserved.
+Transparency In Coverage Rule: UnitedHealthcare creates and publishes the Machine-Readable Files on behalf of Revecore. To link to the Machine-Readable Files, please click
+here
+.

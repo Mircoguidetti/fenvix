@@ -1,0 +1,1030 @@
+URL: https://public.dhe.ibm.com/software/os/systemz/pdf/TCO_lessons_from_customer_engagements_v4.pdf
+Scaricata: 2026-12-14 09:31 UTC
+HTTP: 200 application/pdf 
+---
+   TCO Lessons Learned
+From Customer Engagements
+
+    TheClick
+        Newto  add text –
+             zEnterprise
+    A Cost-Busting Platform
+        IBM CPO System z Customer Briefing 2013
+Eagle TCO Engagements
+ Free of Charge total cost of ownership study that helps customers evaluate the lowest
+  cost option among alternative approaches. The study usually requires one day for an on-
+  site visit and is specifically tailored to a customer’s enterprise.
+ The study can be focused on at least one of the areas below :
+
+
+
+
+          Fit For Purpose                                                  Enterprise
+                                         Private Cloud
+              Platform                                                       Server
+                                        Implementation
+              Selection                                                    Economics
+
+
+
+
+ We conduct Eagle studies for System z, POWER, and PureSystems accounts
+ Over 300 customer studies since the formation of the TCO Eagle team in 2007
+ Engage our Eagle-Eyed TCO Experts!
+    Start by sending an email to: eagletco@us.ibm.com
+
+
+
+                               06. TCO Lessons From Customer Engagements                    3
+TCO: Understand The Complete Picture
+
+               Production/Online
+                                                                        Environments
+                                   Development          Test       QA   DR
+Components       Batch/Failover
+
+
+Hardware
+
+
+Software
+
+                                                                               Time
+People       Qualities of Service such as availability,
+               reliability, security and scalability
+Network
+
+
+Storage
+
+
+Facilities
+
+
+                       06. TCO Lessons From Customer Engagements                      4
+Competitors Tell Stories
+
+                                                          Our competitor’s claims
+ Your competitor says I can                               are often false….We’ve
+  save money by moving                                     shown several cases
+  workloads off System z                                 where System z was the
+                                                          lowest cost platform for
+                                                         core business workloads
+
+
+
+
+                  CIO                                               IBM
+
+                        06. TCO Lessons From Customer Engagements                    5
+Is There A Cross-Over Point?
+
+
+       Is a 500 MIPS                                       It depends on the
+       workload small                                         nature of the
+     enough to offload                                      workload, rather
+      from System z?                                          than the size!
+
+
+
+
+               CIO                                               IBM
+
+                     06. TCO Lessons From Customer Engagements                 6
+Core Proliferation For A Small Offload Project
+
+2x 16-way Production / Dev / Test / Education                       z890 2-way Production / Dev / Test / Education
+     App, DB, Security, Print and Monitoring                        App, DB, Security, Print, Admin & Monitoring
+4x 1-way Admin / Provisioning / Batch Scheduling
+
+
+
+                                                                0.88 processors
+              16 16                                                                (332 MIPS)
+                                                                                                     2
+
+
+      1   1        1    1
+                                  36 Unix processors
+                                  (222,292 Performance Units)
+    $17.9M (4 yr. TCO)                      41x more cores                                 $4.9M (4 yr. TCO)
+
+                                    Almost 5 Year Migration
+                                       670 Performance Units per MIPS
+Plus:
+2x HP SAN Servers (existing)
+Many (existing) Windows servers                    No Disaster Recovery
+                                       06. TCO Lessons From Customer Engagements                               7
+Core Proliferation For A Smaller Offload Project
+
+                                                                                z890 Production / Test
+  4x p550 (1ch/2co)
+  Application and DB
+
+                                                   0.24 processors
+  2             2                                                   (88 MIPS)
+
+  2             2
+
+
+                       8 Unix processors
+                       (43,884 Performance Units)
+  $8.1M (5 yr. TCO)               33x more cores                            $4.7M (5 yr. TCO)
+
+                                 3 Year Migration
+                           499 Performance Units per MIPS
+
+                             06. TCO Lessons From Customer Engagements                                   8
+Status Of An In-flight Example
+
+
+      We did a big offload*!
+          Big savings!
+                                                     The reality…
+                                                       …a couple of years later
+        ROI in 2 years!
+
+                                          No decrease in mainframe MIPS…
+                                           …but addition of 10s of Intel multi-core
+                                           servers…
+                                          Project only 2/3 done, but $34M spent
+                                           already…
+                                          Operational FTEs increased by 4 so far…
+        The claim…
+   *actually a projection for a project   Project 18 months behind schedule…
+  not yet started (financial customer)
+
+                                          DB2 migration proving difficult…
+                                          Executive sponsor no longer employed…
+What About “Failed” Rehosts?
+
+
+        ?                                   ?
+                      ?                                         Nobody likes to
+                                                                admit “failure”!
+
+
+    Infer failures
+       Search for announcements of mainframe rehosting claims…
+
+       Follow up to determine what was achieved…
+
+       Is IBM still receiving mainframe revenues from the customers?
+
+
+
+    Based on Eagle Team experience, we know a couple
+     of representative real examples…
+
+
+                        06. TCO Lessons From Customer Engagements                  10
+2005 Offload Failure Example
+
+Lombard Canada Ltd. partnered with Micro Focus to replace their old
+mainframe
+                                                                     “We estimate this project will save us in
+ 200 MIPS
+                                                                     excess of $1 million a year, but more
+ CICS, COBOL, VSAM, DB2                                             importantly, it will enable us to become
+                                                                     more competitive in our industry both
+                                                                     today and in the future.” *
+
+
+                   VP of IT
+        Lombard Canada Ltd.
+
+
+BUT one year after starting, the project was abandoned
+ System Integrator and Micro Focus did not have the skills
+ Lombard spent millions on conversion with no results
+ VP lost his position
+Today, Lombard continues as a System z customer, moving to z114
+
+*Source: http://www.finextra.com/news/Announcement.aspx?pressreleaseid=4858
+                                               06. TCO Lessons From Customer Engagements                         11
+2011 Offload Failure Example
+
+
+     Offload 3,500 MIPS
+     with Micro Focus…
+                                                    18 months later…
+       $10M budget…
+     1 year schedule…                    $25M spent already, only 350 MIPS
+                                          offloaded
+                                         Increased staff to cover over-run
+                                         Implemented manual steps to replace
+                                          mainframe automation
+                                         Had to acquire additional distributed
+                                          capacity over initial prediction (to support
+                                          only 10% of total MIPS offloaded)
+Customer’s objective…
+                                         Extending the dual-running period of the
+                                          rehost…
+                                         Executive sponsor no longer
+                                          employed…
+
+                          06. TCO Lessons From Customer Engagements                  12
+Projects Delayed And Expensive
+
+   Rehosting projects tend to be larger than anticipated
+      1 year projections typically* turn into 2 or 3 years projects
+
+
+   Even if annual savings are a result, resultant TCO is quite poor
+
+   A couple of examples…
+
+                             European Government                        US County Government
+Project Completion           +1 year delay                              +1 year and 8 months delay
+Migration Cost               $19.6M                                     $6M
+(inc. hardware and
+software)
+Payback Period               >29 years                                  >20 years
+
+* On average, real customer migrations that completed took double the original projected period
+                                    06. TCO Lessons From Customer Engagements                        13
+Question: Are Rehosting Vendor Estimates
+Based On Real Migration Experiences?
+
+ Rehosting vendor estimates are ridiculously low...
+
+
+
+                                                                    Core proliferation
+                                                                     of less than 3x
+                                                                  understates observed
+                                                                    migration results
+
+
+
+
+...off by a factor of 25x from our best-case real example!
+                      06. TCO Lessons From Customer Engagements                          14
+Lessons Learned Can Be Grouped Into Three
+Broad Categories
+
+
+   Always compare
+    to an optimum System z
+    environment
+   Look for not-so-obvious
+    distributed platform costs
+    to avoid
+   Consider additional platform
+    differences that affect cost
+
+
+
+
+       All examples discussed
+            are from actual
+     Eagle Team customer studies
+
+                            06. TCO Lessons From Customer Engagements   15
+(1) Always Compare To An Optimum System z
+Environment
+
+   Updating hardware and
+    software reduces cost
+   Sub-capacity may produce
+    free workloads
+   Replace ISV software
+    with IBM software
+   System z Linux consolidation
+    saves money
+   Changing database can impact
+    capacity requirements
+   Specialty processors
+    reduce mainframe cost
+   Don’t forget Solution Edition!
+
+                           06. TCO Lessons From Customer Engagements   16
+Currency Reduces Cost – Hardware
+                                    Accumulated Cost Comparison
+
+                90
+     Millions
+
+
+
+
+                80
+
+                70
+
+                60
+
+                50                                                                    Existing mainframe
+                40                                                                    Upgraded mainframe
+                                                                                      2 generations,
+                30                                                                    from z9 to z196
+                20
+
+                10
+
+                0
+                     2012   2013           2014             2015               2016
+                                           Year
+
+
+         Typical customer (European bank) hardware refresh scenario
+             2M investment pays back >1M savings every year – most cases positive
+                
+             in a 3 year period
+            Savings from technology dividends and specialty processor offload
+
+         Comparing latest technology servers to old mainframes is unfair but often done
+                                   06. TCO Lessons From Customer Engagements                               17
+Performance Improvements Means MLC Costs
+Go Down And Frees Up Hardware Capacity
+
+ 300                                                                     Customer examples:
+ 250
+                                                                         (1) Large MEA bank
+ 200
+                                                                          Delayed upgrade from z/OS 1.6 because
+ 150                                                                         of cost concerns
+                                                                          When finally did upgrade to z/OS 1.8
+ 100
+                                                                                   Reduced each LPAR’s MIPS by 5%
+  50                                                                               Monthly software cost savings paid for the
+                                                                                    upgrade almost immediately
+    0
+                                 2.01X                1.33X
+            CICS v3.1            CICS v4.1           CICS v4.2
+                                                                         (2) BMW Autos
+            DB2 v8.1
+            z/OS v1.7
+                                  DB2 v9.1            DB2 v10             Upgraded to DB2 10
+                                 z/OS v1.10          z/OS v1.13
+                                                                          Realized 38% pathlength reduction
+           z10 EC                  z196               zEC12                  for their heavy insert workload
+                                                                                   Other DB2 10 users saw 5-10% CPU
+                                                                                    reduction for traditional workloads
+                                                                        Additionally, save costs by moving
+                                                                         to newer compilers and tuning
+
+IBM internal core banking workload (Friendly Bank). Results may vary.
+                                                  06. TCO Lessons From Customer Engagements                                18
+Sub-Capacity May Produce Free Workloads
+                                                                       No impact
+                                                                       on peak     Peak determines
+                                                                                   monthly software
+                                                                                   costs
+
+                                     New Workload
+
+
+
+
+                                  Existing Workload
+
+
+
+
+   Standard “overnight batch peak” profile – drives monthly software costs
+   Hardware and software are free for new workloads using the same middleware
+    (e.g. DB2, CICS, IMS, WAS, etc.)
+   Ensure you exploit any free workload opportunities, and conversely, avoid
+    offloading free applications!
+                           06. TCO Lessons From Customer Engagements                         21
+Replace ISV Software With IBM Software
+
+Medium-sized European financial company:
+
+      Average mixed software                             New profile after migration
+       profile (ISV and IBM)                                       to IBM
+Average Profile (BEFORE)                               Actuals (AFTER)
+Weighted MIPS                  8,800                  Weighted MIPS                  8,900
+Cost Per MIPS per Year     Profile                    Cost Per MIPS per Year     Profile
+IBM Software    1,000.00     24.72%                   IBM OTC           376.09     13.66%
+                              0.00%                   IBM MLC         1,023.77     37.20%
+ISV Software    1,540.00     38.07%                   ISV Software      136.09      4.94%
+TOTAL SW        2,540.00                              TOTAL SW        1,535.95
+
+
+   IBM software costs now slightly higher, but ISV software costs
+    dramatically lower
+   Result: $1000/MIPS per year savings
+
+
+                           06. TCO Lessons From Customer Engagements                     22
+Replacing ISV Software With IBM Is Also
+A Better Deal Than Offloading
+
+                              Mainframe Offload                    Move to IBM Tooling
+
+    Investment $, Period      $54M over 2 years                    $3M over 1 year
+
+    Predicted Annual Cost
+                              $13M from year 3                     $6M from year 2
+    Savings
+
+    5 Year TCO, Breakeven $140M, year 7                            $101M, year 2
+
+    Level of Risk             Very High                            Very Low
+
+
+    Finance perspective
+       Large, risky and expensive project with distant payback under
+
+        unlikely assumptions, versus
+       A small, low risk and cheap project with instant payback
+                            06. TCO Lessons From Customer Engagements                    23
+System z Linux Consolidation Saves Money
+
+   Large financial services company
+       Mixed Oracle and WAS environments on Intel
+       Scaling out rapidly – up to 172 images on 836 cores
+                   Refresh existing       Consolidate
+                                                                 Observation
+                         x86             on Linux on z
+Software               9.76M                  3.70M              Software costs down 62%
+Hardware               2.32M                  5.22M              Hardware costs up 125%
+Labor/Facilities       3.83M                  0.69M              Charge to department down 82%
+Migration              0.18M                  0.41M
+Cost Avoidance            -                   -0.61M
+Total                  16.1M                  9.41M
+
+
+   5 Year Savings: 6.6M
+   26:1 core consolidation from virtualized x86 to Linux on z
+
+
+                               06. TCO Lessons From Customer Engagements                         24
+Changing Database Can Have Dramatic Capacity
+Impacts
+
+ IMS DB is a very efficient hierarchical non-SQL data store
+ Attempts to replace with an RDBMS are suboptimal
+    2–3x more MIPS used by DB2 vs. IMS DB
+    Degraded response time
+
+
+
+ European customer is trying this, while still running
+  the business
+      New data still being entered daily into IMS, then batch-
+       replicated to DB2, then more ETL to islands of Oracle
+       databases for other applications
+ No new function, and unable to keep up with competition
+ Only 30% converted in 4 years, 500M€ spent so far
+
+
+
+                        06. TCO Lessons From Customer Engagements   25
+Specialty Engines Continue To Revolutionize
+Mainframe Costs
+
+    Specialty processors – zAAP, zIIP,                       DB2            WAS
+     IFL                                                      10.1           Liberty         $102 / UI per sec
+                                                            z/OS 1.13        SLES 11
+    Very attractive per processor                           5 GP + 5 zIIP    4 CP
+
+     cost (OTC)                                              zEC12
+                                                                             Intel
+           Considerably less cost than a                                    blade
+            general purpose z/OS processor
+           No charge for IBM software                      New WAS middleware now provides
+            running on zAAP/zIIP                              as much as 97% zAAP offload!
+           IBM software on an IFL costs
+            120 PVU’s (less than an Intel
+            dual core)                                          DB2            WAS
+                                                                10.1          Liberty         $46 / UI per sec
+    Customers observed offloading                            z/OS 1.13       z/OS 1.13
+     between 40%-95% of workload                             5 GP + 5 zIIP    zAAP on zIIP
+
+
+
+                                                                       zEC12
+
+
+IBM internal banking workload.
+
+                                 06. TCO Lessons From Customer Engagements                                       26
+New Mainframe Workloads With Unbeatable Price
+Points Via Solution Edition
+
+   Bundle of System z hardware, software                                 Solution Editions:
+    and maintenance
+                                                                          ACI
+      3 or 5 year Best Price
+                                                                          Application Development
+   Focus: new System z workload opportunities                            Chordiant
+      Not for existing workloads                                         Cloud Computing
+                                                                          Enterprise Linux
+   Solution Editions usually include:
+                                                                          SAP
+      System z hardware (new footprint or
+       incremental)                                                       WebSphere®
+      Prepaid hardware maintenance
+      Comprehensive middleware stack (including
+       subscription and support)
+      Storage as an option for all Solution Editions
+      Services for some Solution Editions
+
+
+
+
+                             06. TCO Lessons From Customer Engagements                        27
+(2) Look For Not-so-obvious Distributed Platform
+Costs To Avoid
+
+   Distributed servers refresh
+    every 3 to 5 years
+   Distributed server disaster
+    recovery is typically
+    at 100%
+   Non-production environments
+    require fewer resources
+    on System z
+   Customers often overlook
+    significant tools replacement
+    costs
+
+
+
+                         06. TCO Lessons From Customer Engagements   28
+Distributed Servers Need To Be Replaced
+Every 3 To 5 Years
+
+ IT equipment refreshed 2 – 7 year intervals, normally 3 or 4 years
+
+ Distributed servers re-purchased each time
+      Normally with some additional growth capacity (CPU, memory, I/O
+       and other specialty cards like cryptographic offloads)
+
+ With a growing mainframe, customers normally only have to
+  purchase the additional (new) MIPS capacity
+    Existing MIPS are often carried over to the new hardware
+    Existing memory, I/O facilities and specialty processors / cards are
+
+     also normally carried over to the new hardware
+
+ Five year studies show this effect, short time periods do not
+
+
+
+
+                         06. TCO Lessons From Customer Engagements          29
+                       Distributed Servers Need To Be Replaced
+                       Every 3 To 5 Years
+                       Lifecycle of Unix Servers                                                                         3rd Technology
+Hardware Generation
+
+
+
+
+                                                                                                                             Refresh
+                                                                                               2nd Technology
+                                                                                                  Refresh                     Refresh is normally even
+                                                                  1st Technology                                              worse than just re-
+                               Initial Distributed                    Refresh
+                                                                                                                              purchasing existing
+                                     System                        30 months                                                  capacity as this real
+                                                                                                                              customer demonstrates:
+
+                                                                24 months                                                     Non-mainframe systems
+                                                                production
+                                                                                                                              must co-exist for months at
+                                                  6 months                                                                    a time while being
+                                                 provisioning                                                                 refreshed, requiring space,
+                                                                                                                              power, licenses etc. In this
+                       Lifecycle of Mainframe Generations                                                                     case only 24 months of
+                                                                                                      30 months               productive work is realized
+                                                                                                                              for each 30 month lease
+ Hardware Generation
+
+
+
+
+                                                                       30 months
+                                                                                                2nd Technology Refresh
+                                30 months
+                                                                                                                              period and the leases
+                                                                 1st Technology Refresh                                       overlap up to 6 months
+                               Initial Mainframe System
+                                                                                                                              The mainframe by contrast
+                                                                                                                              is upgraded over a
+                                                                                              No need to retire the           weekend and is fully
+                              1 Weekend                                  Time                 server, upgrade in place.       productive at all times
+                        upgrading to new hardware                      30 months
+                             and patch levels                          production
+                                                                       06. TCO Lessons From Customer Engagements                                     30
+Disaster Recovery On System z Costs Much Less
+Than On Distributed Servers
+
+A large European insurance                                 30000
+
+company with mixed distributed
+and System z environment at :                              25000
+
+
+
+                                                           20000
+Disaster Recovery Cost as a
+
+
+
+
+                                           Cost (x1,000)
+percentage of Total Direct Costs:                          15000
+                                                                                              Total Costs
+
+    System z – 3%                                                                             DR Costs
+
+
+    Distributed – 21%                                      10000
+
+
+
+                                                            5000
+                                                                              3%        21%
+ Two mission-critical workloads
+                                                               0
+   on distributed servers had                                      System z    Distributed
+  DR cost > 40% of total costs
+
+
+                         06. TCO Lessons From Customer Engagements                                  31
+Disaster Recovery Testing Is More Expensive On
+Distributed Platforms Too
+
+   A major US hotel chain
+        ~ 200 Distributed Servers (LinTel, Wintel, AIX, and HP-UX)
+
+                                           Person-hours Elapsed days Labor Cost
+ Infrastructure Test (3 times)                    1,144                         7        $89,539
+ Full Test (4 times, inc. Infra Test)             2,880                         13      $225,416
+ Annual Total – Distributed                     14,952*                         73   $1,170,281
+ Mainframe Estimate                              2,051*                         10    $160,000
+
+* Does not include DR planning and post-test debriefing
+
+
+   Customer Recovery Time Objective (RTO) estimates:
+      Distributed ~ 48 hours to 60 hours
+      Mainframe ~ 20 minutes
+
+
+
+   Conclusion: Mainframe both simplifies and improves DR testing
+                                    06. TCO Lessons From Customer Engagements                      32
+ Non-Production Environments Require Fewer
+ Resources On The Mainframe
+
+    High Availability mechanisms for Production
+       Dedicated failover (Prod x 2.5)
+
+       N+1 clustered (Prod x 2 worst case)
+
+       Mainframe (usually Prod x 1, sometimes less!)
+
+
+
+    Development and Test Capacity
+       Mainframe – Prod +20%
+
+       Distributed – a range, often Prod +200%
+                                                                            Mainframe Usage Profile
+                                                      100
+
+                                                       80      Dev / Test
+
+                                                                                             QA
+                                                       60
+
+                                                       40                     Production
+
+                                                       20
+
+Production    QA       Dev/Test/DR                      0
+                             06. TCO Lessons From Customer Engagements         24 hours           33
+Customers Often Overlook Significant Tool
+Replacement Cost
+
+   Customers often struggle to identify all the replacement tools and
+    middleware they will need for an offload
+   Straight-line extrapolation of cost from the easily identified subset is
+    often accurate enough
+
+   Customer example: 261 total software products on z/OS
+        37 product replacements identified in vendor proposal and IBM identified an
+         additional 16 for a total of 53 products of 261 (20%)
+   208 products missing – how to estimate their likely cost, especially
+    given that not all products will end up with one-for-one replacements:
+        Applications may be re-written to not need missing products
+        New code could be written to perform the function from scratch
+        Adding operations labor to manually do the function could be an option
+
+   We extrapolated from the known products cost and a few years later
+    were proven to be very close to the mark
+
+
+                              06. TCO Lessons From Customer Engagements           34
+Customers Often Overlook Significant Tool
+Replacement Cost    Not All Mainframe Management
+                                                     Software Can Be Replaced
+   Total Distributed Software Costs
+                 $53.8M (5 yrs.)                                      Total System z Software Costs
+
+Distributed Software       Initial OTC   Maint.
+                                                                               $30.0M (5 yrs.)
+Identified                               (per yr)
+                                                                                               44% less
+DB2                            $4.50M       $0.99M
+DB2 Recovery Expert            $1.58M       $0.35M
+                                                               Only 12 of 26 mainframe system
+DB2 Optim Perf. Manager        $1.31M       $0.29M
+                                                                management products available on
+DB2 Adv. Access Control        $1.23M       $0.27M
+                                                                distributed platform
+DB2 PureScale                  $2.18M       $0.48M
+IBM Optim DB Admin.            $0.66M       $0.15M             Of those, functionality not equivalent
+MQ                             $0.82M       $0.18M                   Operations automation not as robust
+System Automation              $3.56M       $0.78M                   Tape solution missing
+Workload Scheduler             $0.78M       $0.17M                   Database tools missing
+Access Manager                 $0.51M       $0.11M
+                                                                     No RTM1 and RTM2
+Micro Focus                    $8.89M       $1.60M
+                                                                     Lack of SMF and RMF
+Micro Focus Studio Ed.         $0.84M       $0.11M
+                                                               Development costs for repair of
+Additional Products            $2.61M       $0.57M
+                                                                missing functionality not included
+                                   06. TCO Lessons From Customer Engagements                           35
+(3) Consider Additional Platform Differences That
+Affect Cost
+
+   System z responds flexibly
+    to unforeseen business events
+   Cost of adding incremental
+    workloads to System z is less
+    than linear
+   Offloading chatty applications
+    introduces latency
+   Batch challenges non-
+    mainframes
+   Cost of administrative labor
+    is lower on System z
+   System z cost per unit of work
+    is much lower than distributed
+
+                            06. TCO Lessons From Customer Engagements   36
+Mainframe Can Respond Flexibly To Unforeseen
+Business Events
+
+ Transportation company experienced a natural disaster
+    Required them to re-run a whole weeks business while
+     continuing to operate normally
+    Able to turn on double capacity immediately to achieve this
+
+
+
+
+ Customer informed IT department that they would be
+  running a Super Bowl advertisement with very short notice
+    Massive capacity spike
+    Temporarily turned on additional capacity
+
+    Stress tested their systems prior to the event despite short
+     notice
+
+
+                       06. TCO Lessons From Customer Engagements    37
+Cost Of Adding Incremental Workloads
+To System z Is Less Than Linear
+
+   Mainframes are priced to deliver a substantial economy
+    of scale as they grow
+   Doubling of capacity results in as little as a 30% cost growth for
+    software on z/OS
+   Average Cost is significantly more than incremental cost
+         Cost per Unit
+
+
+
+
+                                                                                     Average
+                                                                                     Unit Cost
+
+
+
+
+                             Total Units                               +1000 Units
+
+
+                           06. TCO Lessons From Customer Engagements                             38
+Cost Of Adding Incremental Workloads
+To System z Is Less Than Linear (Example)
+
+    Customer determined that their current deployment of WAS applications
+     would cost a similar amount each year on either the mainframe, or on a
+     distributed platform
+    Then they examined the incremental cost of adding one more large
+     WAS application to each platform
+    The mainframe demonstrated a clear advantage
+
+                     Incremental Mainframe                   Incremental Distributed
+    5 Year TCO       1.29M                                   1.56M
+                     (657K OTC, 42K Y1, 147K Y2-5)           (378K OTC, 192K Y1, 249K Y2-5)
+
+
+
+     Although moving existing WAS applications between platforms is
+      unlikely, future WAS deployments will therefore be targeted to the
+      mainframe
+
+
+                                06. TCO Lessons From Customer Engagements                     39
+Some Applications Originally Designed With
+Co-located Data Are Not Good Offload Candidates
+
+   Large insurance company rehosted portion of application as POC
+       Found TCP/IP stack consumed considerable CPU resource, and introduced
+        security compromises and network latency
+   European bank tried rehosting CICS workload to Linux while
+    maintaining VSAM and DB2 data on System z
+       Induced latency meant CICS applications no longer met SLAs
+
+         Single z/OS LPAR                                       Distributed architecture
+                                                            CICS-like               DB server
+    CICS/COBOL       DB2 for z/OS
+                                                            emulator
+                                                                         TCP / IP
+
+
+
+
+                             06. TCO Lessons From Customer Engagements                          40
+     Co-locating In the Same Address Space
+     Is More Efficient
+                                   CICS requests using different communication techniques
+                           2,800
+                           2,600
+                           2,400
+                           2,200
+                                               2x more CPU usage
+               CPU µSecs
+
+
+
+
+                           2,000            > 3x longer response time
+                           1,800
+                           1,600
+                           1,400
+                           1,200
+                           1,000
+                            800
+                            600
+                            400
+                            200
+                              0
+                                              Inter-address
+                                                  MRO                                        Network
+                                                                                             OSA
+                                                  space
+                                              Same LPAR                                   Different box
+
+Source: http://hurgsa.ibm.com/projects/t/tp_performance/public_html/OS390CICS/reports/CICS%20TS%20V4.2%20Performance.ppt
+and email with z/OS Communications Server development team
+                                                         06. TCO Lessons From Customer Engagements                         41
+Batch Challenges Non-Mainframe Systems
+
+   Rehosting vendor committed
+    to a quick partial migration
+                                                         Current Mainframe
+    to avoid mainframe growth
+                                                          CPU = 1 unit
+                                                          Elapsed time = 1 unit
+   Customer was facing large one-
+    time charges if they grew
+                                                                       Batch
+   Current mainframe configuration
+    very simple
+                                                                        DB2
+
+
+
+
+                                                                      System z
+                          06. TCO Lessons From Customer Engagements                42
+Batch Challenges Non-Mainframe Systems
+
+ Additional network latency
+  dramatically increased elapsed job
+  time (between 10x and 25x)                           Resulting Mainframe
+ Additional DRDA processing                            CPU = 2 units
+  doubled mainframe CPU usage                           Elapsed time = 10-25 units
+  even though the application was
+  now running on Intel
+
+
+                                                                        Batch
+                   Batch
+                                                                         DB2
+
+
+
+
+           Intel                                                       System z
+                           06. TCO Lessons From Customer Engagements                  43
+Large Systems With Centralized Management
+Deliver Better Labor Productivity
+                             Large US Insurance Company
+
+    HP Servers + ISV                                                     IBM System z CICS/DB2
+
+                                        $0.12 per claim
+
+
+
+  Production Servers
+ HP 9000 Superdome RP4440     $0.79 per claim
+ HP Integrity RX6600
+
+
+                                                                         Total MIPS      11,302
+                                    Mainframe
+                                                                         MIPS used for commercial
+   Dev/Test Servers                support staff                         claims processing
+ HP 9000 Superdome RP5470         has 6.6x better                        prod/dev/test     2,418
+ HP Integrity RX6600               productivity
+Claims per year    327,652                                               Claims per year 4,056,000
+
+                             06. TCO Lessons From Customer Engagements                              44
+ Mainframe Cost Per Unit Of Work Much Lower
+ Than Distributed
+    IT Server - Full Costs       Total Work Done                     Relative Cost per
+          (M$/year)             (Work-Units/year)                       Work-Unit           Case 1:
+                                                                     3                      Very large retail bank
+                                                                                            total of service delivery plus
+                                                                                            application development
+                  Mainframe                                          2
+                                             Mainframe                                      Mainly UNIX distributed
+                    34%                                                      Distributed    (>5000 servers)
+                                               49%
+                                                                                 1.9x
+                                                                     1
+       Distributed             Distributed
+                                   51%                                   Mainframe
+           66%
+                                                                     0
+                                                                            1x
+
+
+
+    IT Server - Full Costs      Total Work Done                 Relative Cost per
+          (M$/year)            (Work-Units/year)                   Work-Unit                Case 2
+                                                                 4                          Medium retail bank
+                                                                                            service delivery only
+                                                                                            Mainly mainframe
+                                                                 3
+   Distributed                Distributed                                                   2500 mips, 13 M txns/day
+                                                                             Distributed    Limited distributed servers
+       31%                        12%                            2               3.3x       Windows + some UNIX
+                                                                                            (~350 servers, 12% util’n)
+                 Mainframe                  Mainframe
+                                                                 1
+                   69%                        88%                        Mainframe
+                                                                 0
+                                                                            1x
+                                                                                           Data from 3Q06 Scorpion studies
+
+
+    The distributed IT Total Cost/Work-Unit is approx. 2-3x Mainframe Cost/Work-Unit
+The Mainframe typically does more work, Distributed has a lot of supporting infrastructure
+                                    06. TCO Lessons From Customer Engagements                                          45
+Numerous TCO Studies Prove These Learned
+Lessons
+
+
+
+
+ 97 total customer studies
+ Average cost of distributed alternative is 2.2x greater than System z
+ Only 4 out of 97 studies showed lower costs on distributed
+
+
+                        06. TCO Lessons From Customer Engagements     46
+Notice Regarding Specialty Engines (e.g., zIIPs, zAAPs
+And IFLs):
+
+Any information contained in this document regarding Specialty Engines ("SEs") and SE
+eligible workloads provides only general descriptions of the types and portions of workloads
+that are eligible for execution on Specialty Engines (e.g., zIIPs, zAAPs, and IFLs). IBM
+authorizes customers to use IBM SE only to execute the processing of Eligible Workloads of
+specific Programs expressly authorized by IBM as specified in the “Authorized Use Table for
+IBM Machines” provided at
+www.ibm.com/systems/support/machine_warranties/machine_code/aut.html (“AUT”).
+No other workload processing is authorized for execution on an SE.
+IBM offers SEs at a lower price than General Processors/Central Processors because
+customers are authorized to use SEs only to process certain types and/or amounts of
+workloads as specified by IBM in the AUT.
+
+
+
+
+                                 06. TCO Lessons From Customer Engagements                     48
+

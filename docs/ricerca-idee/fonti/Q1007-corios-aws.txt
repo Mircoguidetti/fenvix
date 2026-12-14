@@ -1,0 +1,357 @@
+URL: https://aws.amazon.com/marketplace/pp/prodview-wwxx24oycw4iw
+Scaricata: 2026-12-14 09:28 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Corios Analytics Modernization Platform - AMP | AWS Marketplace
+Agent Mode
+English
+Sign in
+or
+Create a new account
+About
+Categories
+Delivery Methods
+Solutions
+Resources
+Become a Channel Partner
+Sell in AWS Marketplace
+Amazon Web Services Home
+Help
+AWS Marketplace
+...
+Analytic Platforms
+Software as a Service (SaaS)
+Corios Analytics Modernization Platform - AMP
+AWS Marketplace
+Analytic Platforms
+Software as a Service (SaaS)
+Corios Analytics Modernization Platform - AMP
+Corios Analytics Modernization Platform - AMP
+Info
+Sold by:
+Corios
+Corios Analytics Modernization Platform (AMP) guides organizations through their migration journeys from using legacy SAS to the deployment and adoption of modern data and analytic cloud platforms. Corios AMP methodology starts with an analysis of the SAS environment, the creation of a comprehensive migration roadmap, though to a new operational environment resulting in all prior data and analytic workloads and skill sets working together holistically and efficiently with future proof modern platforms, like Amazon Web Services (AWS).
+(0)
+View purchase options
+Overview
+Features
+Pricing
+Legal
+Usage
+Support
+Similar products
+Reviews
+Overview
+Try agent mode
+Create proposal
+Ask question
+Corios Analytics Modernization Platform (AMP) guides enterprise organizations through their journey from legacy SAS to modern, future-proof platforms, like Amazon Web Services (AWS). The Analytics Modernization Platform consists of software accelerator tools and unique methodologies that facilitate the full migration of SAS workloads to open-source languages and frameworks on cloud native data and analytic platforms like AWS. - Migrate and modernize your legacy SAS analytics workloads to the Amazon cloud with Corios Analytics Modernization Platform - Converting legacy SAS to modern platforms - Analyze and inventory legacy SAS workloads - Converting SAS workloads to modern languages and platforms - Well-planned migration roadmap - Converting SAS workloads to open-source languages The migration process begins with the Corios Scanner, which inventories and analyzes the SAS environment to create a detailed roadmap of timeframes and resources for a full SAS migration project. The Corios Translator then converts SAS workloads to Python, PySpark, or SQL, with the added capability to convert SAS Enterprise Guide projects to alternative Visual Recipes tools. The Code Converter converts proprietary SAS data sets to the fully open parquet format. The Validator ensures accurate workload conversion through the user acceptance testing (UAT) process. The Corios Academy is an online, self-paced course which upskills SAS users to work with modern languages and cloud-based platforms, drawing upon the users SAS knowledge as a foundation. Many SAS users and developers have over time (often decades) created complex end to end processes, all within single programs, which into todays world, limits their organizations data governance capabilities and the ability to innovate at scale. By contracts, modern platforms encourage collaboration, share process and data, offer full data lineage and transparency and avoid operational risks previously acute with key-person risk. AMP facilitates this critical cultural shift, equipping teams with the tools and methodologies needed to thrive in AI-driven ecosystems, fostering innovation through collaboration and diverse skill sets.
+Sales:
+president@coriosgroup.com
+Highlights
+After analyzing over 1 billion lines of SAS code, we discovered that 81% of workloads are dedicated to data management. By migrating and modernizing SAS environments to platforms such as Amazon Web Services (AWS), we achieve a 25-35% reduction in data management tasks. This reallocation of resources enables a 20-25% increase in the utilization of advanced analytics and generative AI, driving greater innovation and efficiency.
+Our health care insurance client wanted to migrate its Revenue Integrity workload from on0premises SAS to Amazon glue. Corios let the data engineering and migration engagement as a partner with AWS ProServ. The workload was converted to Glue in 7 weeks, saving the client 8 FTEs of lost productivity annually, and improving regulatory filing accuracy (and claims cost recovery) by 30%.
+Our credit card baking client wanted to update their first part fraud predictive scorecard to improve its accuracy and to migrate it to the AWS cloud. Corios improved the predictive model by 12%, and also migrated it to Amazon Glue (for data pipeline) and Sagemaker (for machine learning).
+Details
+Sold by
+Corios
+Categories
+Analytic Platforms
+Migration
+Assessments
+Delivery method
+Software as a Service (SaaS)
+Deployed on AWS
+No
+Features and programs
+Financing for AWS Marketplace purchases
+AWS Marketplace now accepts line of credit payments through the PNC Vendor Finance program. This program is available to select AWS customers in the US, excluding NV, NC, ND, TN, & VT.
+View financing details
+Pricing
+Corios Analytics Modernization Platform - AMP
+Info
+View purchase options
+Pricing is based on the duration and terms of your contract with the vendor. This entitles you to a specified quantity of use for the contract duration. If you choose not to renew or replace your contract before it ends, access to these entitlements will expire.
+Additional AWS infrastructure costs may apply. Use the
+AWS Pricing Calculator
+to estimate your infrastructure costs.
+12-month contract
+(4)
+Info
+Dimension
+Description
+Cost/12 months
+Corios AMP Enterprise
+A workload is a SAS code file or a task from an Enterprise Guide project. The Enterprise license provides unlimited workloads for one year.
+$750,000.00
+Corios Academy  Enterprise
+The Enterprise license provides unlimited user seats for one year.
+$250,000.00
+Corios Academy
+License for a block of 10 students per year.
+$15,000.00
+Corios AMP
+License with $300/converted workload per year.
+$300.00
+Vendor refund policy
+All fees are non-cancellable and non-refundable except as required by law.
+How can we make this page better?
+Tell us how we can improve this page, or report an issue with this product.
+Give us feedback
+Report a problem with this product or seller
+Legal
+Vendor terms and conditions
+Upon subscribing to this product, you must acknowledge and agree to the terms and conditions outlined in the vendor's
+End User License Agreement (EULA)
+.
+Content disclaimer
+Vendors are responsible for their product descriptions and other product content. AWS does not warrant that vendors' product descriptions or other product content are accurate, complete, reliable, current, or error-free.
+Usage information
+Info
+Delivery details
+Software as a Service (SaaS)
+SaaS delivers cloud-based software applications directly to customers over the internet. You can access these applications through a subscription model. You will pay recurring monthly usage fees through your AWS bill, while AWS handles deployment and infrastructure management, ensuring scalability, reliability, and seamless integration with other AWS services.
+Resources
+Vendor resources
+Website
+Support
+Vendor support
+Support:
+support@coriosgroup.com
+Sales:
+president@coriosgroup.com
+AWS infrastructure support
+AWS Support is a one-on-one, fast-response support channel that is staffed 24x7x365 with experienced and technical support engineers. The service helps customers of all sizes and technical abilities to successfully utilize the products and features provided by Amazon Web Services.
+Get support
+Similar products
+Corios Analytics Modernization Platform (AMP)
+By
+Corios
+Corios’ Analytics Modernization Platform (AMP) guides organizations through their migration journeys from using legacy SAS to the deployment and adoption of modern data and analytic cloud platforms. Corios’ AMP and unique methodology starts with an analysis of the SAS environment, the creation of a comprehensive migration roadmap, though to a new operational environment resulting in all prior data and analytic workloads and skill sets working together holistically and efficiently with future proof modern platforms, like Amazon Web Services (AWS).
+View product
+Corios Academy
+By
+Corios
+Corios Academy helps data analytics professionals who are already familiar with SAS to broaden their skills to SQL and open source frameworks like Python and Spark on cloud computing platforms like AWS. Programmers leverage their skills and experience with SAS as a foundation for learning new languages and frameworks.
+View product
+DataOS: The Data Activation Layer for AI and BI
+By
+The Modern Data Company
+DataOS is the AI-native data activation layer that accelerates the path from data to business impact up to 80% faster than traditional approaches. It integrates seamlessly with your existing stack, turning disconnected data systems into governed, AI-ready data products that power BI insights, AI applications, and automated workflows.
+DataOS embeds governance directly into every data product through built-in lineage, context, semantics, and policy enforcement. Your data becomes auditable, compliant, and AI-ready, not as an afterthought, but by design.
+The result? Teams spend less time wrestling with data infrastructure and more time extracting value. Data scientists get clean, contextual datasets. Analysts get trustworthy insights. Compliance teams get peace of mind.
+DataOS makes AI-native data activation simple, fast, and trusted.
+View product
+Teradata Cloud (TISL)
+By
+Teradata International Sales
+* This AWS Marketplace Listing is for Ireland Customers Only * Run continuous, production-grade AI and analytics without compromise. Teradata Cloud-the cloud deployment of the Teradata Autonomous Knowledge Platform-runs always-on active compute and on-demand elastic compute in a single managed system. Execute mission-critical lakehouse and analytics workloads while continuously operating agentic AI-all on one governed platform.
+View product
+Customer reviews
+Leave a review
+Ratings and reviews
+Info
+0 ratings
+5 star
+4 star
+3 star
+2 star
+1 star
+0%
+0%
+0%
+0%
+0%
+0 reviews
+No customer reviews yet
+Be the first to
+review this product
+. We've partnered with PeerSpot to gather customer feedback. You can share your experience by writing or recording a review, or scheduling a call with a PeerSpot analyst.
+Loading content
+AWS Marketplace Blog
+AWS Partners LinkedIn
+AWS on X
+Solutions
+AI Agents & Tools
+AWS Well-Architected
+Business Applications
+CloudOps
+Data & Analytics
+Data Products
+DevOps
+Digital Sovereignty
+Generative AI
+Infrastructure Software
+Internet of Things
+Machine Learning
+Managed Services Providers
+Migration
+Security
+Advertising & Marketing
+Energy
+Financial Services
+Healthcare
+Industrial
+Life Sciences
+Media & Entertainment
+Nonprofit
+Public Health
+Public Sector
+Retail
+Sustainability
+Telecommunications
+AWS Control Tower
+AWS PrivateLink
+Pre-trained Amazon SageMaker Models
+Ad Tech
+Ad Verification
+Brand Safety
+Curation
+Data Enrichment
+Fraud Detection
+Traffic Shaping
+AI Agents & Tools
+AI Security
+Content Creation
+Customer Experience Personalization
+Customer Support
+Data Analysis
+Finance & Accounting
+IT Support
+Legal & Compliance
+Observability
+Procurement & Supply Chain
+Quality Assurance
+Research
+Sales & Marketing
+Scheduling & Coordination
+Software Development
+Business Applications
+Blockchain
+Collaboration & Productivity
+Contact Center
+Content Management
+CRM
+eCommerce
+eLearning
+Human Resources
+IT Business Management
+Project Management
+Cloud Operations
+Cloud Financial Management
+Cloud Governance
+Data Products
+Automotive Data
+Environmental Data
+Financial Services Data
+Gaming Data
+Healthcare & Life Sciences Data
+Manufacturing Data
+Media & Entertainment Data
+Public Sector Data
+Resources Data
+Retail, Location & Marketing Data
+Telecommunications Data
+DevOps
+Agile Lifecycle Management
+Application Development
+Application Servers
+Application Stacks
+Continuous Integration and Continuous Delivery
+Infrastructure as Code
+Issue & Bug Tracking
+Log Analysis
+Monitoring
+Source Control
+Testing
+Industries
+Automotive
+Education & Research
+Energy
+Financial Services
+Healthcare & Life Sciences
+Industrial
+Media & Entertainment
+Infrastructure Software
+Backup & Recovery
+Data Analytics
+High Performance Computing
+Migration
+Network Infrastructure
+Operating Systems
+Security
+Storage
+IoT
+Analytics
+Applications
+Device Connectivity
+Device Management
+Device Security
+Industrial IoT
+Smart Home & City
+Machine Learning
+Audio
+Computer Vision
+Data Labeling Services
+Generative AI
+Human Review Services
+Image
+Intelligent Automation
+ML Solutions
+Natural Language Processing
+Speech Recognition
+Structured
+Text
+Video
+Professional Services
+Assessments
+Implementation
+Managed Services
+Premium Support
+Training
+Resources
+All resources
+Developer tools & tutorials
+Blog
+Events & webinars
+Analyst reports
+Customer success stories
+Buyer guide
+Frequently asked questions
+Sell in AWS Marketplace
+Management Portal
+Sign up as a Seller
+Seller Guide
+Partner Application
+Partner Success Stories
+About
+What is AWS Marketplace?
+Why AWS Marketplace?
+Get started in AWS Marketplace
+Procurement options
+Cost management tools
+Governance & control features
+Free trials
+Sell in AWS Marketplace
+Featured Categories
+SaaS Subscriptions
+Windows Server
+Manage Your Account
+Management Console
+Billing & Cost Management
+Subscribe to Updates
+Personal Information
+Payment Method
+AWS Identity & Access Management
+Security Credentials
+Request Service Limit Increases
+Contact Us
+AWS Marketplace is hiring!
+Amazon Web Services (AWS) is a dynamic, growing business unit within Amazon.com. We are currently hiring Software Development Engineers, Product Managers, Account Managers, Solutions Architects, Support Engineers, System Engineers, Designers and more. Visit our
+Careers page
+to learn more.
+Amazon Web Services is an Equal Opportunity Employer.
+AWS Terms
+Privacy Policy
+Cookie Consent
+©2012-2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.

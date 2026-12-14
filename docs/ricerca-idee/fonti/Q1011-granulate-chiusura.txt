@@ -1,0 +1,107 @@
+URL: https://www.calcalistech.com/ctechnews/article/s1ok9qagyx
+Scaricata: 2026-12-14 09:29 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Intel shuts down Granulate less than three years after $650M acquisition | Ctech
+24/7
+Buzz
+Startups
+VC
+AI
+DefenseTech
+Opinions
+Events
+ScaleUp House
+Promising Startups 2026
+2026 VC Survey
+Boarding Pass
+CTalk
+BiblioTech
+Appointments
+Tech Gateways
+HR - The Next Leap
+Ctech Testimonials
+Projects
+Corporate
+About
+Newsletter
+Contact us
+Facebook
+Twitter
+ACCESSIBILITY
+by
+Homepage
+News
+News
+HOME
+24/7
+buzz
+STARTUPS
+VC
+AI
+DefenseTech
+OPINIONS
+ScaleUp House
+EVENTS
+Projects
+ABOUT
+teram of use
+Privacy Policy
+Corporate
+NEWSLETTER
+SEARCH
+CONTACT US
+ACCESSIBILITY
+Headlines
+Ynet Global
+More news
+Recently Read
+Unit 8200 is not a positioning strategy
+Cybersecurity spending is going up. The question is, on what?
+How we’re turning a 16-year-old company into an AI-first one
+Recommended videos
+"Israel has become a living lab for mental health technology"
+"AI has made our company 100 times more efficient. What used to take 100 hours now takes just one hour."
+Intel shuts down Granulate less than three years after $650M acquisition
+Intel is closing the Israeli startup it acquired in 2022, laying off its entire workforce of over 100 employees amid sweeping global cutbacks.
+Meir Orbach
+11:30, 29.10.24
+Intel is shutting down Granulate and laying off its entire workforce of over 100 employees. The cutbacks are part of broader layoffs taking place at Intel Israel this week.
+Intel issues ultimatum to employees to decide whether to take severance or fight layoffs
+Intel acquired Granulate for $650 million in March 2022. In recent months, Intel attempted to sell Granulate’s operations but ultimately failed to find a buyer.
+1
+View gallery
+Granulate co-founders.
+Intel confirmed the closure, stating: "As part of Intel's transformation process, we continue to actively review each part of our product portfolio to ensure alignment with our strategic goals and core business. After extensive consideration, we have made the difficult decision to discontinue the Intel Tiber App-Level Optimization product line. We are committed to ensuring a smooth transition for our customers and will continue to provide support until the first quarter of 2025."
+Related articles:
+"Why should I stay at Intel?" Employees question future as layoffs loom
+Granulate’s fate uncertain amid Intel layoffs, less than three years after $650M acquisition
+Intel cuts free coffee, braces for next layoff wave
+Founded in 2018 by Asaf Ezra (CEO) and Tal Saiag (CTO), Granulate had raised a total of $45 million before its acquisition by Intel.
+Granulate developed real-time, continuous optimization software to help cloud and data center customers maximize compute workload performance and reduce infrastructure and cloud costs.
+Check out all Intel related stories
+“At Intel, Granulate will be able to deliver autonomous optimization capabilities to even more customers globally and rapidly expand its offering with the help of Intel’s 19,000 software engineers,” CEO Asaf Ezra said at the time of the acquisition.
+Granulate’s autonomous optimization service reduces CPU utilization and application latency by learning a customer’s application and deploying a customized set of optimizations at runtime. This enables deployment on smaller compute clusters and instance types, improving application performance while lowering cloud and data center costs.
+Intel and Granulate’s relationship began in late 2019 when Granulate was part of the first graduating class of Intel Ignite,
+Intel's startup accelerator program, which is also being shut down as part of the cutbacks
+.
+The first phase of cutbacks was announced in August, when Intel revealed a $10 billion cost-cutting plan that included laying off 15,000 employees—15% of its workforce—and implementing targeted measures like canceling leasing programs and reducing employee benefits. The second phase followed last month, with the announcement that Intel’s foundry division—the business of manufacturing chips for other companies—will become an independent subsidiary with its own board of directors.
+TAGS:
+Intel
+Layoffs
+Granulate
+TAGS
+Intel
+Layoffs
+Granulate
+Contact Us
+Newsletter
+Facebook
+Twitter
+About CTech
+Terms of Use
+Privacy Policy
+Dubai Flights
+Developed by
+UI & UX by
+Basch_Interactive

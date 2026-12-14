@@ -1,0 +1,299 @@
+URL: https://cmspi.com/?p=1094
+Scaricata: 2026-12-14 09:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Card Acquiring: Seven Reasons an Invoice Audit Could Save You Millions
+Solutions
+Solutions
+In Focus:
+Cost
+Growth
+Intelligence
+Solutions
+Our solutions are tailored to your requirements
+and delivered with speed and precision leveraging
+our Dynamic Data Fabric and Payments Intelligence Engine.
+The Solutions are built to reduce the cost of payments,
+enhancing transaction success, and apply intelligence
+to optimize overall performance.
+In Focus:
+Cost
+Our specialist payments consultants use a
+combination of unique tools to deliver
+unmatched immediate, and ongoing savings.
+Growth
+Our specialist payments consultants use a
+combination of unique tools to deliver
+unmatched, immediate, and ongoing strategies
+that boost sales, reduce fraud and enhance the
+purchasing experience.
+Intelligence
+A view across the entire payments market.
+Our Dynamic Data Fabric brings together data at a
+scale no one else can match, revealing insights
+and trends that would be impossible to uncover
+from your data alone.
+Industries
+Industries
+In Focus:
+Digital & Subscription
+Fashion & Accessories
+Food, Drug, Mass and Club (FDMC)
+Gas & C-Store
+QSR & Dining
+Travel, Booking & Ticketing
+Industries
+With deep experience across all merchant industries, we understand your business environment and know where to uncover opportunities to enhance payment performance to drive better results
+In Focus:
+Digital & Subscription
+In a digital environment, maximizing supply
+chain performance, with high approval rates and
+low risk and cost, is a complex challenge –
+this is where CMSPI comes in.
+Fashion & Accessories
+With our tools, data, and industry expertise,
+fashion and accessory merchants can
+proactively monitor and address their
+payments challenges.
+Food, Drug, Mass and Club (FDMC)
+CMSPI uses a blend of data-insights,
+expertise, and proprietary tools to identify
+inefficiencies in retailers supply chain,
+driving down the cost of payments
+acceptance.
+Gas & C-Store
+Fuel and convenience stores must find
+ways to optimize their costs while
+improving the customer experience
+to stay competitive – CMSPI can help.
+QSR & Dining
+CMSPI has helped leading QSRs achieve
+financial and operational goals while
+delivering a faster, more convenient
+experience for their customers
+– see how we can help you.
+Travel, Booking & Ticketing
+CMSPI can help travel and booking
+merchants analyze and compare their
+payment providers’ performance, fees, and
+terms to identify opportunities for
+optimization.
+Events
+MPLC
+Insights
+Blogs
+Infographics
+News
+Publications
+Videos
+Blogs
+Explore our blogs where we deep dive into all things payments.
+Infographics
+For a snapshot of current topics, our Infographics provide you insight quickly.
+News
+Check here for breaking news, and other news stories affecting the payments industry.
+Publications
+From the State of the Industry to The Path of Online Payments – all of our publications are available to read and download.
+Videos
+Ranging from interviews to explainers, our videos tell the whole story.
+About Us
+About CMSPI
+Our Company
+Client Stories
+CMSPI Payments Intelligence Engine
+CMSPI Dynamic Data Fabric
+Our People & Leadership
+Careers
+Strategic Partnerships
+About CMSPI
+As the world’s leading payments advisory, we are the trusted partner to hundreds of Global 500 merchants,
+using our Dynamic Data Fabric and Payments Intelligence Engine to tackle their most complex payments challenges
+and unlock new value across every transaction.
+Our Company
+For over twenty years we’ve been obsessed
+about one thing – making the payments ecosystem
+work for merchants and their customers.
+Client Stories
+CMSPI works with you and your partners to
+harness the power of data to maximize your
+payments performance – boosting sales,
+reducing costs, and enhancing strategies.
+CMSPI Payments Intelligence Engine
+Powered by AI and advanced Machine Learning,
+to rapidly identify inefficiencies and generate actionable solutions,
+constantly evolving as the market shifts.
+CMSPI Dynamic Data Fabric
+Trillions of data points from billions of
+enterprise  merchant-transactions aggregated across
+issuers, acquirers, gateways, networks.
+Our People & Leadership
+We’re passionate about making a positive
+impact on the global payments landscape.
+Our people and culture are the foundation
+of everything we do.
+Careers
+We’re a hyper-growth business that’s
+rapidly expanding across the globe.
+Working at CMSPI means being part of a
+passionate team dedicated to our mission
+and consistently delivering for our clients
+every day.
+Strategic Partnerships
+Our team fosters collaboration and innovation
+across the entire payments landscape to create
+game-changing benefits for our clients.
+Contact us
+Deutsch
+Contact us
+Deutsch
+Solutions
+Back
+Solutions
+In Focus:
+Cost
+Growth
+Intelligence
+Industries
+Back
+Industries
+In Focus:
+Digital & Subscription
+Fashion & Accessories
+Food, Drug, Mass and Club (FDMC)
+Gas & C-Store
+QSR & Dining
+Travel, Booking & Ticketing
+Events
+MPLC
+Insights
+Back
+Blogs
+Infographics
+News
+Publications
+Videos
+About Us
+Back
+About CMSPI
+Our Company
+Client Stories
+CMSPI Payments Intelligence Engine
+CMSPI Dynamic Data Fabric
+Our People & Leadership
+Careers
+Strategic Partnerships
+Contact us
+Blog
+September 28th 2020
+Seven Reasons an Invoice Audit Could Save You Millions
+As the global payments landscape continues to change, the fees that merchants pay to processors, networks and banks become ever-more perplexing. So, how can merchants ensure that they get the best service rates and protect themselves from significant card processing fees? Invoice audits are an option but… are they worth it?
+Callum
+Godwin
+Chief Economist
+Get in touch
+Connect
+Anyone familiar with the inherent complexity of merchant fees will know the difficulty of understanding exactly what they’re being charged for.
+It’s therefore unsurprising that every
+1 in 4*
+card processing invoices we see contains substantial errors.
+We have conducted thorough invoice audits with some of the world’s largest merchants, and CMSPI analyses have unfortunately found that many merchants are consistently being overcharged
+millions
+of dollars every year.
+Many of our clients have now achieved a six or seven-figure rebate from their processors.
+But, what exactly is a card processing cost and why is it so easy to overcharge?
+In this article, we’ll explain the ins and outs of merchant fees and how invoice audit services can save you millions.
+What Are Card Processing Fees?
+When a customer buys something via
+card payment
+method, there are fees associated with that purchase.
+These transaction fees are predetermined by the merchant’s processor, but most of the time, they are immediately charged to the merchant.
+Processors do not get 100% of the processing fees. Instead, merchant service charges consist of:
+An interchange fee that goes to the issuing bank
+A scheme fee that goes to the credit card company
+An acquirer fee that goes to the acquiring bank
+Card processing fees tend to correlate with volume, meaning that high-volume processors can expect their fees to average out overtime. For low-volume processors, however, this often has a negative impact on their business.
+Card processing fees are just one (and typically the biggest) component of the overall “
+merchant account fee
+”.
+Who’s Involved in Payment Processing?
+There are many parties involved in
+payment acceptance
+, including:
+The merchant
+Banks
+Payment processors
+Credit card issuers
+It’s important to note that “card processing fees” is a blanket statement.
+Why?
+Because the process of charging a credit card is intricate!
+As you can tell, there are numerous players involved in the payments supply chain and routing – not to mention, different processors use different processing fee structures.
+Are There Different Types of Fees?
+In actuality, there are a lot of various fees attached to payments.
+Which is why it can be so difficult for merchants to have clarity on their invoices.
+Aside from card processing fees, service providers may also charge merchants for:
+Statement fees
+Minimum processing fees
+Hardware fees (card terminals, etc.)
+Cancellation fees
+PCI compliance fees
+Why MSC Invoices Could Contain Errors
+There are many reasons that errors on merchant service charge invoices could occur. Opposite are the most common:
+1. Misapplied Rates
++
+The varying rates applied to your transactions may be incorrect, as different payment types, channels, and transaction values will incur different fees. With many charges being hidden in complex management information and opaque reporting data, having true visibility into whether these various merchant services rates are being charged correctly is extremely difficult with just monthly invoices.
+2. Umbrella Charges
++
+In some instances, smaller fees may be blended together on your invoice under an “umbrella charge.” Merging these fees together ultimately allows for a premium to be added to the headline rate, so it’s essential to understand the individual components of these merchant payment processing charges.
+3. Rounding Up
++
+Although it may seem unlikely to constitute a significant cost, rounding up fractional fees can result in a substantial overcharge, particularly for merchants processing large volumes of card transactions.
+4. Phantom Fees
++
+Because your payments profile is inherently complex, your invoice breakdown will be just as complex. Different transactions will incur different fee types, leaving room for phantom fees to go unnoticed.
+5. Keying Errors
++
+There are thousands of different possible charges that you might see on your invoices, and these are changing constantly. This doesn’t mean that keying errors are just possible – it means they’re likely.
+6. Pass-Through Fees
++
+Charges that card processors pass on to merchants from card networks can often contain hidden premiums. These pass-through costs are extremely complex, and include factors such as exchange rate fluctuations, settlement timescale differences, and variations in pricing structures.
+7. Non-Standard Transactions
++
+Transactions that don’t fit into a distinct charging category can often incur excessive fees, and due to the complexity of the thousands of possible rates, these often go unnoticed by merchants.
+What is Invoice Auditing?
+During an invoice audit, merchant account statements are thoroughly examined to uncover if and where merchants are being overcharged in their processing fees.
+Merchants are then provided with a comprehensive breakdown of identified mistakes and projected savings should the excesses be negotiated or removed.
+Invoice audits are performed by an unbiased third-party, meaning that merchants can find comfort in knowing that the valuable insights they recieve are honest and transparent.
+How an Invoice Audit Can Help Merchants Reduce Cost
+Scheme fee, acceptance cost, debit card charges… the list is never-ending.
+The overall “merchant service fee” is confusing and often impossible to understand.
+As mentioned, through multiple merchant evaluations, CMSPI has found that an alarming number of businesses are being overcharged. Therefore, an invoice audit could result in millions of dollars in savings for you.
+Let CMSPI Audit Your Invoices Today
+It’s important to note that these excess costs aren’t necessarily lost forever. In a landscape where payments fees are ever-increasing, merchants can’t afford to assume their invoices are error-free. By conducting a thorough historical invoice audit, merchants could achieve significant reclaims.
+Interested in our invoice audit process? Check out our
+cost reduction
+offerings and
+get in touch
+with us today!
+* “1 in 4 invoices” is an estimate based on CMSPI’s client base.
+See what Smarter Payments Intelligence can do for you.
+Get in touch
+COMPANY
+About us
+Resources
+Contact us
+LEGAL PLACES
+Cookie Policy
+Privacy Policy
+Terms & Conditions
+STATEMENTS
+DEI
+Accessibility
+Sustainability
+SIGN UP TO JOIN OUR COMMUNITY
+Instagram
+This field is for validation purposes and should be left unchanged.
+Email address
+(Required)
+Submit
+Connect with us
+© 2026 CMSPI

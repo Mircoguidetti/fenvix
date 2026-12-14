@@ -1,0 +1,169 @@
+URL: https://airbestpractices.com/system-assessments/compressor-controls/compressed-air-system-controls-save-north-american-lighting-9
+Scaricata: 2026-12-14 09:28 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Compressed Air System Controls Save North American Lighting $91,000 in Energy Costs | Compressed Air Best Practices
+Skip to main content
+Industrial Utility Efficiency
+Toggle navigation
+Main navigation
+Home
+Welcome to AirBestPractices.com
+Industries
+Food
+Bulk
+Auto
+CNG
+Plastics
+Printing
+Paper
+Transit
+Pharmaceutical
+Metals
+Medical
+Power
+Oil & Gas
+Wastewater
+Energy Manager
+Corporate Sustainability Programs
+Sustainable Manufacturing News
+Utility Incentives
+System Assessments
+Compressor Controls
+Piping/Storage
+End Uses
+Pressure
+Air Treatment/N2
+Leaks
+Pneumatics
+Vacuum/Blowers
+Sustainability Projects
+Bill Mgmt/Demand Control
+Boilers
+Cooling Systems
+HVAC Systems
+Lighting
+Steam
+Water Conservation
+Energy Incentives
+Technology
+Air Compressors
+Air Treatment/N2
+Blowers
+Compressor Controls
+Instrumentation
+Pneumatics
+Vacuum
+Cooling Systems
+Standards
+ISO and CAGI
+NFPA 99 Medical Air
+Energy Management
+Food-Grade Air
+Webinars
+Best Practices EXPO
+Home
+System Assessments
+Compressor Controls
+Compressed Air System Controls Save North American Lighting $91,000 in Energy Costs
+'Share on Twitter'
+By
+Warwick Rampley
+, Compressed Air Alliance
+11/30/2018
+By finding a better way to control and manage its compressed air system, North American Lighting, Paris, Ill., has reduced its total compressed air energy use by 27 percent – and in the process – saves over 1,100,000 kWh/year for a total annual savings of $91,000. The project also achieved a payback of less than one year.
+North American Lighting Maintenance Service Manager Michael Westerfield (left) stands next to the Airleader Master Controller with Sean Wisner of Brabazon Pump, Compressor and Vacuum.
+Background
+Compressed air is expensive, which is something many hear in the industry. It’s also said that the cost for compressed air is around 0.02 cents per 33 cfm (1m³), but this is far from the truth. There are many factors that come into calculating the cost of compressed air on any specific site that can make this value vary greatly. In particular, how the air compressors are controlled can add significant cost to the operation of a system.
+There are a number of methods used to control air compressors, but as systems get larger and more air compressors are added, efficiently controlling the system becomes more difficult. The problem gets even worse when a combination of air compressor sizes, brands, locations and types starts to add complexity to the overall system. Sadly, this is often the reason why many companies stick to one air compressor size, brand or type, despite better options being available or increased operational costs to their system.
+In reality, having a variety of sizes and types of air compressors is a good thing for the efficiency of a compressed air system, provided you can control it. For instance, during low demands, users will want to be run their smallest compressor. In moderate demands, they might want to run a large base load air compressor and a small trim air compressor. Ideally, companies will run the air compressors that most closely match the system demands at any given moment. Unfortunately, most controllers on the market can only sequence the order in which air compressors run without selecting the best combination for the current demand. This is what North American Lighting discovered at its plant in Paris, IL.
+Energy Savings Targeted
+North American Lighting (
+www.nal.com
+) has been manufacturing automotive lighting systems for vehicle manufacturers since 1983. Today, they are the largest lighting supplier to automotive OEMs in North America. North America Lighting (NAL) designs, engineers and manufactures state-of-the-art automotive lighting systems for major automotive manufacturers in North America and around the world.
+At the Paris facility, compressed air is used throughout the plant to operate production lines, primarily for pneumatic controls, cylinders and actuators. Compressed air is generated in two compressor rooms located approximately 1,000 feet apart. The first room has two Gardner Denver 200 horsepower (hp) fixed-speed air compressors and one Sullair 200 hp fixed-speed air compressor. All three are controlled with a sequencer. The second room has two 200 hp Sullair variable speed air compressors operating on standard internal controls. Both compressor rooms supply the factory via pressure flow controllers, however, due to issues trying to get both compressor rooms balanced, these have been put on bypass.
+“At North American Lighting, the two compressor rooms were not able to communicate with each other causing them to run more air compressors than needed,” said Sally Struckman of Brabazon Pump, Compressor and Vacuum. “They were trying to control the plant off the pressure in each holding tank via two pressure flow controllers, but were running more horsepower than they needed. They wanted to save on electricity and improve their system.”
+The biggest issue NAL faced had to do with the compressor rooms being so far apart. It would take time for air compressors to react to the demands of the plant. This forced the need to set up some of the air compressors in modulation mode in order to try and improve the reaction time of the air compressors and keep the system pressure relatively stable. This lead to very inefficient operation of the compressed air system, which in turn, resulted in the consumption of significantly more energy than necessary.
+Shown are North American Lighting’s compressor rooms as originally operated without a master controller, which was needed to control the entire system of air compressors – and in the process – save energy. Click
+here
+to enlarge.
+Analysis Reveals Potential Savings
+Michael Westerfield, NAL Maintenance Service Manager, was aware these issues were causing the operation to use more energy than was necessary, but had been unable to find a suitable method of control for the system. That’s when the Brabazon team got involved.
+“When we came in North American Lighting told us about some of the issues they were having with their system,” said Struckman. “We took a walk around the plant and noticed we could help manage their compressed air system for them. We told them about the Airleader control system and said we could audit their system and show them a simulation of how their air compressors would run using this master control and how much money they could save.”
+Brabazon proposed a supply-side compressed air system survey to identify the issues, establish a baseline of energy use, confirm the flow demand for the plant, identify additional opportunities and establish potential savings.
+Data logging equipment was then installed across the site in July 2017 for a period of one week. Once analyzed, the results revealed a number of previously unknown facts about the system as can be seen in Figure 1. Of particular interest was:
+On any given day the plant demand would fluctuate by around 1,500 cfm.
+The variation in demand over the entire week is approximately 3,000 cfm (lowest to highest).
+Average flow for the period was approximately 2,200 cfm
+Figure 1. Click
+here
+to enlarge.
+Additionally, Brabazon established a solid baseline for the system operation and costs. As shown in Figure 2, which captures a one-day period, North American Lighting was spending over $330,000 per year in compressed air energy. Almost 23% of the total was in unloaded energy use ($75,500/year). In addition, system pressure was fluctuating by 20 psi.
+Figure 2. Click
+here
+to enlarge.
+As both NAL and Brabazon had suspected, the wide variation in demand was proving challenging for the existing system to adapt and provide compressed air reliably and efficiently.
+“We could see from the data, the problem the customer was having is that they were running too many air compressors at the same time and their large VSDs were running fully loaded instead of trimming,” said Struckman.
+Simulation Software Demonstrates Controller Advantages
+The team from Brabazon used Airleader’s simulation software to demonstrate how a master controller could reduce the wasted unloaded energy to less than $5,000/year, resulting in an estimated saving around $70,000/year.
+“We initially monitored with the Airleader equipment because we liked that it could run a simulated report. We monitored the system for one week and used the data from their data logger in the simulation software,” said Struckman.
+Brabazon proposed the use of an Airleader Master II Controller to control the entire system of air compressors. The Master Controller offered a number of advantages because it could:
+Match air demand and supply.
+Control multiple air compressor load/unload and a VSD unit from various air compressor OEMs.
+Use only one Master Controller to manage two locations via an Ethernet network, reducing installation and cabling costs.
+Ensure the system ran efficiently now and into the future, as well as providing the ability to make adjustments to the air compressor system settings remotely and providing historical data for further analysis when required.
+The Airleader unit, including kW meters on each air compressor, took about four weeks in total to connect to the compressed air system primarily due to the site not wanting to interrupt production and the need for a constant supply of air.
+Immediate and Long-term Results Achieved
+Once installed it, the controller monitored the system for a few weeks and established an up-to-date baseline before taking full control over the compressed air network. By Mid-March 2018, it switched to full automatic control, allowing the plant to immediately notice improvements in the reliability of the compressed air supply.
+Ongoing results are continuously updated through the software. The table below shows a summary of the weekly results after several months of operation using the new controller. On the right is the total kWh consumption for each week. The red bar depicts energy consumption during the audit in July 2017. The orange bars show the period prior to the Master Controller taking control. The blue bars show the kWh for each week. The line graph illustrates annualized kWh consumption throughout all three time periods.
+“It’s a relatively straightforward system actually,” said Jan Hoetzel, Airleader North America. Based in Grand Rapids, Mich., Airleader USA, (
+www.airleader.us
+) is a provider of compressor energy management software and tools to reduce compressed air costs.
+“Our master controllers can control anywhere up to 32 compressors in multiple locations. We install a control module into each air compressor that is connected to the master controller. Depending on the compressor locations, we can either wire them directly to the controller or utilize the existing Ethernet network to control the compressors remotely, as was the case with the North American Lighting project.”
+An Airleader control module installed on an air compressor at North American Lighting.
+According to Hoetzel, the control module uses the existing air compressor inputs, and does not need to interfere with the existing control panel. If needed, the air compressor can immediately be switched back to manual control. The module provides the air compressor with information from the master controller on when to start, load and shutdown, or in the case of a VSD, the system target pressure.
+“We use a special adaptive algorithm that matches the running air compressors with system demand. The master controller will select the best compressor combination, which in turn reduces or eliminates unloaded running time and ensures the most efficient combination of air compressors is being utilized at any given moment,” Hoetzel said. “This reduces the wasted energy of the system, the running hours of the air compressors and avoids the sequencing issues found with other controller. It’s the elimination of waste that ultimately saves the customer money.”
+Hoetzel said North American Lighting also improved system stability and reliability by better controlling its VSD’s and controlling both air compressor rooms with one master controller – and it eliminated modulation of the other air compressors.
+“And because our algorithm is adaptive, as North American Lighting makes improvements to their demand side of the system, the controller will adjust which air compressors to run to ensure they maximize any future potential savings, which of course, they will be able to see as it happens through the Web Server that is part of each master controller.”
+Since the project has been completed, North American Lighting has saved 27 percent of the total energy use of its compressed air system, which is over 1,100,000 kWh/year for a total saving of $91,000/year. In addition, it resulted in a total project a payback of less than one year.
+As seen by North American Lighting, having a complete picture of how a compressed air system operates at any given point in time through detailed monitoring, as well as having a robust control strategy in place, makes it possible to significantly reduce waste energy consumed by a system. It also improves system reliability and performance.
+Brabazon Pump, Compressor & Vacuum
+Brabazon Pump, Compressor & Vacuum is one of America’s largest distributors of compressed air, pump, and vacuum products. Since 1978, Brabazon has been a leader in providing comprehensive air solutions to our customers. We are dedicated to providing innovative, reliable, and efficient products and service solutions.
+Brabazon Service Manager Andy Frehse.
+Brabazon is headquartered in Green Bay, Wis., and has seven stocking warehouses across the Midwest including Wisconsin, Illinois, Minnesota, U.P. of Michigan, and Missouri. Its inventory and coverage allows it to respond to our customers’ service needs very quickly.
+Customers tell Brabazon its service makes the difference. Brabazon’s service centers are staffed with over forty factory-certified technicians who are experienced with working on equipment from every manufacturer in the market today. Brabazon employs a full-time service trainer to ensure a consistent level of service for customers and a progression path for technicians.
+Brabazon’s goal is to identify substantial savings for customers’ overall operating costs. It focuses not only on reducing energy costs, but also minimizing their total costs including production losses and maintenance. Brabazon’s audits have identified tens of millions in savings for customers. Its partnership with Airleader allows customers with multiple air compressors to efficiently control their air supply within a tight pressure band, resulting in substantial savings to their bottom line.
+Whether its air compressors, air treatment solutions, air control systems, pumps and piping, or vacuum and blowers, Brabazon offers an extensive line of products and services. For more information, visit
+www.brabazon.com
+.
+About the Author
+Warwick Rampley has performed a wide variety of compressed air system audits in industries from food and beverage to pharmaceutical, automotive, packaging and semiconductor industries to name a few. Recently he founded the Compressed Air Alliance, through which he has joined forces with Airleader to bring more efficient compressor control to the Asian market. For more information, contact Warwick Rampley, email:
+warwick@compressedairalliance.com
+, or LinkedIn:
+www.linkedin.com/in/warwickrampley/
+For more information about Airleader, contact Jan Hoetzel, email:
+Jan.Hoetzel@airleader.com
+, or 616-828-0716.
+To read more
+Air Compressor Controls articles
+visit
+www.airbestpractices.com/system-assessments/compressor-controls
+.
+Search
+Search
+Improve Energy Intensity with our Free Magazine
+Subscribe for FREE Today!
+Current Issue
+Archives
+Resources for Energy Engineers
+kWh Calculator
+CO
+2
+Calculator
+Footer Links
+Contact Us
+About Us
+Advertise
+Privacy Policy
+Terms & Conditions
+Copyright 2026

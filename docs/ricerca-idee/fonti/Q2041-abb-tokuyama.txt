@@ -1,0 +1,4 @@
+URL: https://new.abb.com/industrial-software/case-studies/tokuyama-cement-plant-uses-abb-industrial-software-to-reduce-energy-consumption
+Scaricata: 2026-12-14 09:31 UTC
+HTTP: 000 curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)
+---

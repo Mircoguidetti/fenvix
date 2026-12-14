@@ -1,0 +1,220 @@
+URL: https://nrf.com/blog/ieepa-tariff-refunds-are-moving-forward
+Scaricata: 2026-12-14 09:31 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+IEEPA tariff refunds are moving forward  | NRF
+NRF.
+com
+NRF
+Foundation
+NRF
+Events
+NRF
+Sponsorship
+About NRF
+Membership
+Login
+About
+Advocacy
+Events
+Research & Insights
+Resources
+News & Media
+About Us
+Who We Are
+Board of Directors
+Careers at NRF
+Sponsor & Advertise
+Membership
+Become a Member
+Committees & Councils
+Member Login
+Sponsor & Advertise
+VIEW OPPORTUNITIES
+Retail Advocacy
+Policy Priorities
+Action Center
+Retail PAC
+Policy Issues
+Organized Retail Crime
+Data-Driven Pricing
+Tariffs
+Swipe Fees
+View all policy issues...
+Pass the Combating Organized Retail Crime Act
+LEARN MORE
+Retail Events
+Featured Events
+NRF 2027: Retail's Big Show
+NRF Retail Law Summit
+State of Retail & the Consumer
+NRF PROTECT
+NRF Nexus
+Retail Advocates Summit
+Full Event Calendar
+Global Events
+NRF Global Network
+Retail's Big Show Europe
+Retail's Big Show APAC
+Sponsor and Exhibit
+Sponsor & Exhibit Opportunities
+NRF 2027: Retail's Big Show | January 10-12, 2027 | NYC
+EXPLORE MORE
+Research & Insights
+All NRF Research
+Retail Sales
+Holiday Trends
+Economic Forecasts & Trends
+Top Retailers Lists
+Member-Submitted Research
+Topics
+Loss Prevention
+Sustainability
+Cybersecurity
+Retail Law
+Small Business
+Center for Retail & Consumer Insights
+EXPLORE INSIGHTS
+Resource Centers
+Center for Retail & Consumer Insights
+Center for Digital Risk & Innovation
+Center for Retail Sustainability
+Retail Law Resource Center
+Small Retail Business Hub
+Careers & Employment
+Retail's Economic Impact
+Training & Credentials
+Retailer Expert Network
+4-5-4 Calendar
+VIEW RESOURCE
+NRF News
+NRF Blog
+Retail Gets Real Podcast
+NRF Newsletters
+Media Center
+Press Releases
+Media Contacts
+Retail Gets Real
+LISTEN TO THE LATEST EPISODE
+About
+Advocacy
+Events
+Research & Insights
+Resources
+News & Media
+About NRF
+Membership
+Login
+Search
+Home
+Supply Chain
+IEEPA tariff refunds are moving forward
+CBP’s refund system is returning IEEPA tariffs as retailers plan investments in stores, workers and customers
+Jonathan Gold
+Vice President, Supply Chain & Customs Policy
+April 30, 2026
+In February 2026, the U.S. Supreme Court
+ruled
+that the tariffs collected under the International Emergency Economic Powers Act were illegal. Refunds received minimal discussion during the oral arguments or as part of the decision, and the court did not rule on whether the tariffs would be refunded. The issue of refunds was left up to the U.S. Court of International Trade.
+The Court of International Trade quickly ordered U.S. Customs and Border Protection to refund tariffs. The refunds will go to the importer of record or their agent that paid the tariffs.
+Tariffs
+NRF supports trade policy that holds global trading partners accountable, enhances U.S. competitiveness and protects American households from inflationary pressures on everyday goods.
+Learn more
+.
+CBP said it needed 45 days to create a refund process. It developed the
+Consolidated Administration and Processing of Entries
+functionality within the Automated Commercial Environment. CAPE makes it easier to submit refund requests and process refunds in bulk rather than on an entry-by-entry basis.
+The system launched on April 20. Most CAPE declarations experienced a seamless process; others ran into significant issues that seem to have been resolved. CBP believes most of the tariff refunds are eligible during Phase 1 of the rollout. More challenging entries, including those that have been fully liquidated, will be left for later phases of development. CBP has not yet announced when the later phases will roll out.
+Companies that have filed CAPE declarations now wait for CBP to review entries for potential issues (product classification, rules of origin, transshipment, etc.) and to determine the IEEPA tariff refund. If CBP finds issues, it could remove a portion of the refund to “offset” the issue. Once the declaration is accepted, CBP said the process can take 60-90 days before a refund is issued.
+Who gets the refunds?
+IEEPA tariffs impacted hundreds of thousands of businesses, from
+local small businesses
+to national retailers and from manufacturers to farmers. Those businesses paid over $160 billion in these illegal tariffs.
+Tariffs threaten the American Dream
+Small businesses, which make up 98% of retailers and support more than 13 million American jobs, are particularly vulnerable to tariffs.
+Learn more
+.
+The tariffs had to be paid when products entered the country, typically months before they landed on a retail store shelf for sale. The tariff increases had a significant impact on businesses, especially when they happened without notice just before cargo arrived at a U.S. port.
+The Court of International Trade has ruled that refunds will go to the entities that directly paid the tariffs — the importers of record or their brokers.
+Some are now asking whether consumers should be reimbursed for tariff-related price increases. That question was not part of the ruling.
+Retailers’ response to the IEEPA tariffs varied widely by category, competition and customer sensitivity. Many retailers absorbed the increased costs, adjusted their product mix or took other steps rather than increase prices.
+Their response to tariff refunds will be similar. Retailers will have a range of options to offset tariff-related costs and reinvest where it matters most: the business, their workforce and consumers. There are also a wide range of advisory opinions on how the refunds should be handled for financial accounting and tax purposes, which is leading to more chaos and confusion.
+What happens next
+While the IEEPA tariffs were struck down, significant uncertainty remains about U.S. trade policy going forward. The administration has imposed a
+temporary global 10% tariff
+under Section 122 of the Trade Act of 1974 to address a “balance of payments” issue.
+The Office of the United States Trade Representative has launched two separate Section 301 investigations into
+structural excess capacity
+(covering 16 countries) and
+forced labor
+(covering 60 countries). Some administration officials have said the Section 301 investigations will replace the IEEPA tariffs. The IEEPA tariff refunds could be used by businesses to pay for these new tariffs.
+The administration has also instituted tariffs on a wide range of specific products under Section 232.
+Refunding the illegal IEEPA tariffs back to the businesses that paid them is pro-worker, pro-customer and pro-growth. When retailers and small businesses can invest with greater certainty, consumers benefit through more competitive pricing, improved service and a stronger retail workforce.
+Advocacy
+Supply Chain
+Tariffs
+Related Content
+Economy
+Dec 9, 2026
+Import Cargo Still Strong Amid High Consumer Demand and Announcement of Proposed New Tariffs
+Just weeks after an extended peak season appeared to finally be tapering off, import volume at the nation’s major container ports is forecast to remain strong following the announcement of proposed new tariffs and higher-than expected demand from holiday shoppers, according to the Global Port Tracker report from NRF and Hackett Associates.
+Supply Chain
+Trade Associations Urge PMA and ILWU Local 26 to Negotiate a Deal and Keep Cargo Moving
+More than 110 trade associations called on the Pacific Maritime Association and the International Longshore and Warehouse Union’s Local 26 chapter to continue negotiations and avoid a strike or other disruption to cargo movement at U.S. ports.
+Economy
+Nov 9, 2026
+Import Cargo Still Strong as Peak Season Winds Down
+Import volume at the nation’s major container ports is expected to taper off for the remainder of the year following an extended peak season that has kept docks busy since the spring, according to the latest Global Port Tracker report from NRF and Hackett Associates.
+About Us
+Who we are
+Membership
+Careers at NRF
+NRF Foundation
+Advocacy
+Policy Priorities
+Policy Issues
+Action Center
+Events
+Retail's Big Show
+NRF PROTECT
+More NRF Events
+Top Resources
+4-5-4 Calendar
+Top Retailers Lists
+Holiday and Seasonal Trends
+News and Media
+Media Center
+NRF Blog
+Retail Gets Real Podcast
+About Us
+Who we are
+Membership
+Careers at NRF
+NRF Foundation
+Advocacy
+Policy Priorities
+Policy Issues
+Action Center
+Events
+Retail's Big Show
+NRF PROTECT
+More NRF Events
+Top Resources
+4-5-4 Calendar
+Top Retailers Lists
+Holiday and Seasonal Trends
+News and Media
+Media Center
+NRF Blog
+Retail Gets Real Podcast
+Also of interest
+1101 New York Avenue NW, Suite 1200
+Washington, DC 20005
+1-202-626-8100
+1-800-673-4692
+contact@nrf.com
+Terms and conditions
+Privacy policy
+Sponsor & advertise
+Copyright ©
+2026 National Retail Federation

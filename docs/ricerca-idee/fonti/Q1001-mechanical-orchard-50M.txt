@@ -1,0 +1,182 @@
+URL: https://techcrunch.com/2024/08/07/mechanical-orchard-led-by-ex-pivotal-ceo-scores-50-million-round-led-by-alphabets-gv
+Scaricata: 2026-12-14 09:28 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Mechanical Orchard, led by ex-Pivotal CEO, scores $50M round led by Alphabet's GV | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+IR_Stone / Getty Images
+AI
+Mechanical Orchard, led by ex-Pivotal CEO, scores $50M round led by Alphabet’s GV
+Kyle Wiggers
+9:43 AM PDT · August 7, 2024
+Digital transformation — the process of transforming outdated apps and processes with cloud technologies and digital workflows — can be a risky undertaking. In 2023, Harvard Business Review
+reported
+that while 89% of large companies have a digital and AI transformation underway, they’ve only captured 31% of the expected revenue uplift and 25% of anticipated cost savings from the effort.
+Rob Mee, previously the CEO of
+Pivotal
+, says that he was inspired to tackle the challenges around digital transformation after spending years working with enterprises dealing in old infrastructure. In 2022, Mee founded
+Mechanical Orchard
+, a startup that uses “AI-enhanced” tools and cloud instances to build modernized copies of companies’ aging apps and services.
+“The stakes involved in modernizing critical legacy systems have left many IT leaders feeling the risk is simply not worth the reward,” Mee said. “But, with aging software increasingly becoming an existential threat to business, there is simply no more road to kick the can down.”
+Pivotal had a rough go. The company’s stock
+lost more than 40% of its value in one day
+after a poor earnings report, and the stock price never fully recovered; eventually
+VMware bought the company for an enterprise value of $2.7 billion
+, well down from its peak.
+But Mee assures TechCrunch that Mechanical Orchard is on a strong growth trajectory, with large enterprise customers in retail and logistics in the pipeline.
+“There’s interest and opportunity across many sectors where legacy IT is a challenge, like manufacturing, transport and financial services,” he said. “Our approach is all about risk reduction — IT leaders can see continuous proof that the migration is working, which builds confidence in the process and reassurance that there will be a positive outcome.”
+In a vote of a confidence, Mechanical Orchard this week closed a $50 million Series B round led by GV (formerly Google Ventures), Alphabet’s corporate venture arm, bringing its total raised to $74 million.
+“The raise was unsolicited,” Mee said. “Mechanical Orchard was not proactively raising, but GV presented a great partnership opportunity.”
+Plenty of vendors have built tooling — and entire business divisions — to support digital transformation. Storage giant Box, for example, once ran a consulting division called
+Box Transform
+, designed to help organizations with the minutiae involved in their digital transformation journeys.
+So what makes Mechanical Orchard different? Well, for one, it relies on generative AI to act as a “pair programmer” in rewriting and creating new software for companies. There are
+inherent risks
+in leveraging AI for programming, but Mee says that Mechanical Orchard always has developers in the loop debug and review the finished product.
+Mee wouldn’t say which generative AI platform Mechanical Orchard uses, or whether it trains its own internal coding models. That might matter to some customers with sensitive code wary of having that code run through a third-party service like
+GitHub Copilot
+or
+AWS Q Developer
+.
+To “transform” a company’s legacy system — for instance, software running on a mainframe — Mechanical Orchard works to understand the system’s behavior, identify its dependencies and break down its components to define their purposes and how they work. Then Mechanical Orchard’s team writes cloud-hosted code that replicates the old system’s functionality. Customers own this code and can deploy it wherever they see fit.
+Mee says that the new funds will be put toward R&D with a focus on expanding the company’s AI capabilities. The San Francisco-based company currently has around 90 employees across its offices in the U.K., Ireland, Italy and Germany.
+Topics
+AI
+,
+AI
+,
+Alphabet
+,
+digital transformation
+,
+Enterprise
+,
+Funding
+,
+Fundraising
+,
+Generative AI
+,
+Google
+,
+mechanical orchard
+,
+startup
+,
+Startups
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Kyle Wiggers
+AI Editor
+Kyle Wiggers was TechCrunch’s AI Editor until June 2025. His writing has appeared in VentureBeat and Digital Trends, as well as a range of gadget blogs including Android Police, Android Authority, Droid-Life, and XDA-Developers. He lives in Manhattan with his partner, a music therapist.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses
+Jagmeet Singh
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

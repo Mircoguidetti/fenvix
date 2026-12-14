@@ -1,0 +1,131 @@
+URL: https://gluten.apache.org/
+Scaricata: 2026-12-14 09:28 UTC
+HTTP: 200 text/html 
+---
+Home | Apache Gluten
+Apache Gluten
+Documentation
+Downloads
+Blog
+Community
+Powered By
+ASF ▾
+Foundation
+Events
+License
+Sponsorship
+Security
+Privacy
+Thanks
+GitHub
+☰
+🚀 Apache Top-Level Project
+Supercharge SparkSQL with Native Execution
+Apache Gluten is a middle layer that offloads JVM-based SQL engines to native engines like Velox and ClickHouse — delivering up to 3x+ performance with zero query changes.
+Get Started
+View on GitHub
+Downloads
+3.3x
+TPC-H Speedup
+3.0x
+TPC-DS Speedup
+23x
+Max Single-Query Speedup
+15+
+Production Adopters
+Why Gluten?
+Gluten bridges the gap between Spark's scalability and native engine performance — no query changes required.
+⚡
+Native Execution
+Offloads compute-intensive processing from the JVM to highly optimized native C++ engines for dramatic speedups.
+🔌
+Drop-in Plugin
+Works as a Spark plugin — no changes to your DataFrames, SQL queries, or application code. Just add a JAR.
+🔀
+Multi-Backend Support
+Switch between Velox and ClickHouse backends based on your workload. Extensible to support more native engines.
+📊
+Columnar Processing
+End-to-end columnar data pipeline with columnar shuffle, avoiding expensive row-columnar conversions.
+🛡️
+Automatic Fallback
+Gracefully falls back to vanilla Spark for unsupported operators, ensuring correctness on every query.
+📈
+Full Observability
+Native engine metrics are surfaced in the Spark UI, giving you visibility into performance and bottlenecks.
+Architecture
+Spark physical plans are converted to Substrait and executed by native backends, with results returned via the Spark Columnar API.
+Quick Start
+Grab a bundle JAR from the
+downloads page
+and enable Gluten with a single Spark configuration change.
+spark-shell \
+--master yarn --deploy-mode client \
+--conf spark.plugins=org.apache.gluten.GlutenPlugin \
+--conf spark.memory.offHeap.enabled=true \
+--conf spark.memory.offHeap.size=20g \
+--conf spark.shuffle.manager=org.apache.spark.shuffle.sort.ColumnarShuffleManager \
+--jars gluten-velox-bundle-spark3.5_2.12-centos_7_x86_64-1.6.0.jar
+Read the full documentation →
+Performance
+Benchmarked on TPC-H and TPC-DS at 3TB scale on Intel® Xeon® Platinum 8592+ with Spark 3.3.1.
+TPC-H — Overall 3.34x speedup with Gluten + Velox
+TPC-H — Up to 23.45x speedup on individual queries
+TPC-DS — Overall 3.02x speedup with Gluten + Velox
+TPC-DS — Up to 13.75x speedup on individual queries
+Trusted in Production
+Used by leading technology companies across the globe.
+Microsoft
+Google
+IBM
+Alibaba Cloud
+Bytedance
+Uber
+Tencent
+Meituan
+Baidu
+Pinterest
+Oracle
+Kyligence
+BIGO
+Netease
+Intel
+View all adopters →
+Latest News
+December 9, 2026
+Apache Gluten 1.8.0 Released
+October 9, 2026
+Community Over Code Glasgow 2026
+December 3, 2025
+Glutencon2025 Poster
+All posts →
+Ready to accelerate your Spark workloads?
+Join the community and start using Gluten today.
+Read the Docs
+Join the Community
+Thanks to Our Contributors
+Gluten is built by a vibrant open-source community.
+Apache Gluten
+A middle layer responsible for offloading JVM-based SQL engines' execution to native engines.
+Project
+Documentation
+Downloads
+Contributing
+References
+Doc Archives
+Community
+GitHub
+Mailing List
+Issues
+Community
+Powered By
+Apache
+Foundation
+License
+Security
+Privacy
+Sponsorship
+Copyright © 2026 The Apache Software Foundation, Licensed under the
+Apache License 2.0
+.
+Apache Gluten, Gluten, Apache, the Apache feather logo, and the Apache Gluten project logo are either registered trademarks or trademarks of The Apache Software Foundation.

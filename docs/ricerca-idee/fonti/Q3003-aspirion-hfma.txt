@@ -1,0 +1,112 @@
+URL: https://www.hfma.org/wp-content/uploads/2026/05/hiddenrevenue-aspirion-hfmaoregon.pdf
+Scaricata: 2026-12-14 09:27 UTC
+HTTP: 200 application/pdf 
+---
+Hidden Revenue: How AI Contract Modeling Recovers What Closed Accounts Leave
+Behind
+
+By Liana Hamilton
+President, Payment Variance Recovery
+Aspirion
+
+When a hospital account hits zero balance, most revenue cycle teams consider the work
+done. A claim was submitted, a payment arrived—or didn't—and the case closed. Rarely
+does anyone stop to ask whether the payment that came in matched what the contract
+actually required.
+
+That gap between what payers remit and what contracts genuinely owe is where hundreds
+of millions in hospital revenue disappear quietly every year.
+
+Why Underpayments Escape Detection
+
+The core problem is behavioral: underpayments don't behave like denials. A denied claim
+creates an actionable task. An underpaid claim typically creates nothing. The shortfall
+settles into a zero-balance status, and revenue cycle teams—already stretched thin—
+rarely have bandwidth to revisit it.
+
+The scale is significant. In 2023, hospitals absorbed $130 billion in underpayments from
+Medicare and Medicaid, with Medicare reimbursing just 83 cents per dollar of care
+delivered. Commercial payers add further exposure: the Healthcare Financial Management
+Association estimates contract underpayments can reach as high as 11% of net patient
+revenue. That's earned revenue—never fully collected.
+
+Contract complexity compounds the problem. A typical health system manages hundreds
+of payer agreements packed with fee schedules, carve-outs, episodic rates, and payment
+caps. No team can manually reconcile every remittance against every applicable contract
+term. So underpayments caused by misapplied fee schedules, missed billing provisions,
+and sub-minimum payments close as zero-balance accounts—and stay there.
+
+What AI Contract Modeling Does Differently
+
+AI is changing this reality in concrete, measurable ways.
+
+AI-powered contract modeling uses large language models (LLMs) to ingest managed care
+contracts and addendums, extracting payment rules across hundreds of agreements
+simultaneously. These systems identify facilities, terms, fee schedules, and reference data,
+then layer in external sources—including payer policies and CMS guidelines—to build
+accurate pricing models reflecting what a hospital is genuinely owed.
+The key distinction from legacy contract management tools is accuracy over time. AI
+platforms maintain living databases updated in real time, rather than static repositories
+requiring manual updates whenever a contract changes. For leaders managing dozens of
+active payer relationships, that's not a minor feature—it's operationally essential.
+
+The application to zero-balance accounts is where the value becomes most apparent.
+Instead of manually selecting a handful of closed claims for review, AI contract modeling
+examines accounts at scale—comparing them against extracted contract terms to identify
+entire categories of claims underpaid due to payer system errors or contract
+misinterpretation.
+
+Aspirion's nationwide client data shows that 79% of underpayment recoveries exceed
+$1,000, with the most common recovery range falling between $1,001 and $2,500. At
+volume, those numbers compound quickly—and they represent opportunities that manual
+review and variance reports would never surface.
+
+Five Principles for an Effective Recovery Program
+
+Revenue cycle leaders operationalizing AI-driven underpayment recovery should build
+around these capabilities:
+
+Complete Contract Ingestion: The AI system must process the full scope of payer
+agreements—addendums, amendments, and carve-outs—not just base contract
+language.
+
+Prioritize Volume: The most recoverable revenue is frequently spread across large
+numbers of mid-range claims, not concentrated in a handful of high-dollar outliers.
+
+Integrate Clinical Validation: Contract accuracy alone doesn't resolve every
+underpayment. The strongest appeals combine contractual entitlement analysis with
+clinical documentation review—addressing both dimensions simultaneously.
+
+Use Recovery to Drive Prevention: Understanding why underpayments occur—payer
+system errors, misread contract terms, billing gaps—generates intelligence that
+strengthens future contract negotiations and prevents recurrence.
+
+Pursue Small-Dollar Claims: Hospitals that chase only high-value accounts leave
+meaningful aggregate recoveries on the table. AI provides the speed and scale to make
+previously unworkable claims worth pursuing.
+
+Scale from Technology, Judgment from People
+
+It's worth being precise about what AI does and doesn't do in this context. Contract
+modeling finds discrepancies and surfaces opportunities across large claim volumes.
+Resolving those opportunities—particularly where clinical factors are involved—still
+requires experienced human professionals.
+
+Aspirion's ContractIQ platform combines LLMs that parse managed care contracts with
+U.S.-based attorneys and clinicians who validate every finding before action is taken.
+Aspirion's DocIQ platform applies AI to clinical documentation analysis, cutting time from
+claim placement to first appeal from 70 days to 32—with a 64% resolution rate on highly
+complex clinical denials. Technology handles the volume; people handle the judgment.
+
+That pairing is what distinguishes programs that actually recover revenue from those that
+generate opportunity lists no one has the capacity to work.
+
+Zero Balance Isn't the Final Answer
+
+Closed accounts aren't settled accounts—they're often overlooked ones. For revenue
+cycle executives operating on thin margins, that distinction carries real weight, because the
+revenue sitting in those closed accounts was already earned, already documented, and in
+most cases already contractually guaranteed.
+
+The only question is whether the right technology and expertise are in place to go collect it.
+

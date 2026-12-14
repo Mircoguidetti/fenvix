@@ -1,0 +1,42 @@
+URL: https://docs.devin.ai/use-cases/examples/sas-to-pyspark.md
+Scaricata: 2026-12-14 09:31 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.devin.ai/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.devin.ai/llms.txt
+> Use this file to discover all available pages before exploring further.
+# SAS to PySpark Migration
+> Migrate SAS analytics workflows to PySpark with Devin, using parallel sessions and skills to keep every converted job consistent and tested.
+## Overview
+Devin can help migrate legacy SAS analytics workflows to modern PySpark, enabling you to leverage cloud-scale data processing, reduce licensing costs, and integrate with modern data platforms. As an open-source technology, PySpark provides the scalability and flexibility needed for big data analytics while maintaining the enterprise readiness of SAS. However, customers can also use Devin to migrate to cloud-native vendors like BigQuery and Snowflake!
+## Case Study
+> [card] [Nubank Migration Case Study](https://devin.ai/customers/nubank)
+>
+> Learn how Nubank successfully migrated their legacy ETL systems with Devin, achieving significant improvements in development velocity and code quality.
+## Why Migrate from SAS to PySpark?
+### Business Benefits
+* **Cost reduction**: Eliminate expensive SAS licensing fees
+* **Cloud scalability**: Process larger datasets with elastic cloud resources
+* **Modern ecosystem**: Integrate with modern data tools (Databricks, AWS EMR, Azure Synapse)
+* **Open source**: Leverage community innovations and avoid vendor lock-in
+### Technical Advantages
+* **Distributed processing**: Handle massive datasets across clusters
+* **Real-time analytics**: Support both batch and streaming workloads
+* **Flexible deployment**: Run on-premises, cloud, or hybrid environments
+* **Rich ecosystem**: Access to Python's extensive data science libraries
+## Additional Resources
+* [PySpark Documentation](https://spark.apache.org/docs/latest/api/python/)
+* [Devin Skills](https://docs.devin.ai/product-guides/skills.md) - Create reusable migration workflows
+* [Devin Knowledge](https://docs.devin.ai/product-guides/knowledge) - Store SAS-specific patterns and solutions
+## Related Use Cases
+* [Migration & Modernization](https://docs.devin.ai/use-cases/migration-modernization.md)
+* [Data Analysis](https://docs.devin.ai/use-cases/data-analysis.md)
+* [Testing & Refactoring](https://docs.devin.ai/use-cases/testing-refactoring.md)
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

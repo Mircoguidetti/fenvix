@@ -1,0 +1,348 @@
+URL: https://www.hfma.org/payment-reimbursement-and-managed-care/how-health-insurers-underpay-hospitals-and-physicians-and-what-providers-can-do-about-it/
+Scaricata: 2026-12-14 09:30 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Nathan Kaufman: How health insurers underpay hospitals and physicians — and what providers can do about it  | HFMA
+Skip to main content
+Vitalic Health
+HFMA Online Community
+E-Learning
+My Account
+My Account
+My Account
+Log Out
+healthcare financial management association
+Membership
+Learn
+Events
+News & Insights
+Career Resources
+Search:
+Menu
+Search HFMA
+Membership
+Learn
+Popular
+CRCR
+CHCRS
+Maintain your Certification
+MAP Keys Revenue Cycle KPIs and Benchmarks
+HFMA Learning Dashboard ➔
+By type
+Certifications
+Live Webinars
+Micro-Credentialing
+Organizational Learning
+Education Catalog
+HFMA Learning Center ➔
+Events
+Revenue Cycle Conference
+Leadership Summit
+Annual Conference
+View All Live Events
+Live Webinars
+Local Chapter Events
+Marketing and Sponsorship Opportunities
+News & Insights
+News and resources
+Latest News
+Regulatory & Accounting Resources
+hfm Magazine
+Special Reports
+Podcasts
+Popular topics
+Revenue Cycle
+Payment
+Finance and Business Strategy
+Technology
+Leadership
+Compliance
+View All Topics
+Data & Insights
+Data & Insights Overview
+MAP Initiative – Revenue Cycle Benchmarks
+Peer Review
+Salary & Compensation Data
+Outlook Trends Surveys
+Career Resources
+Job Bank
+Career Self-Assessment
+Career Pathways
+Emerging Leaders Mentorship Program
+Certifications
+Salary & Compensation Data
+MAP Keys Revenue Cycle KPIs and Benchmarks
+Vitalic Health
+HFMA Online Community
+E-Learning
+My Account
+My Account
+Join HFMA
+Payment
+Nathan Kaufman: How health insurers underpay hospitals and physicians — and what providers can do about it
+Providers face an uphill climb in trying to be paid what they are owed.
+By
+Nathan Kaufman
+Published
+November 30, 2026 - 6:00 pm
+Updated
+December 1, 2026 - 1:57 pm
+7 min read
+Share link
+Print article
+Few things are more frustrating than being underpaid for good work, and in healthcare it happens all the time: Providers are often paid less than the contracted rate. Health insurers rarely have to breach a contract outright to do this.
+Some underpayments stem from administrative errors or disagreements over how to read the contract. Others happen when an insurer denies delays or underpays a valid claim, deliberately, and often unreasonably, without a legitimate factual, clinical, contractual or legal basis.
+To get fully reimbursed for work, providers — both hospitals and physicians — must understand how these underpayments happen and what practical steps they can take to recover what they are owed.
+Carefully crafted contract language and a fine-tuned revenue cycle management system are essential for hospitals and physicians to receive fair payment.
+A perennial problem
+This has been a long-time concern for providers. A report card on insurance companies issue by the American Medical Association as far back as 2008 found that UnitedHealthcare paid about 62% of medical services billed at the contracted rate, compared with 71% paid by Aetna and 98% paid by traditional Medicare.
+a
+And the problem has not gone away. A recent report card by
+Kodiak Solutions
+found that, for health systems, such payment shortfalls can represent as much as 6% to 10% of net revenue for most payer categories.
+b
+In 2023, prior to Kodiak Solutions’ name change from Crowe Revenue Cycle Analytics, the company studied claims data from more than 1,800 hospitals and 200,000 physicians. It found that about 8 cents of every dollar that these physicians and hospitals bill to commercial insurers is either never paid or is clawed back after payment.
+c
+That loss comes from three sources:
+Bad debt (about 2 cents)
+, the patient’s share of the bill that goes uncollected often under high-deductible plans
+Final denials (about 3 cents)
+, claims the insurer refuses to pay even after appeal
+Takebacks (about 3 cents)
+,
+payments the insurer makes and later recovers, often by deducting them from future payments for other patients
+By comparison, the same losses for traditional Medicare were a total of about 3 cents per dollar, according to Crowe.
+The key performance metric for fair payment
+The
+yield-to-contracted-rate ratio
+measures the actual dollars collected on a claim relative to the dollar amount specified in the managed care agreement. A ratio of 100% means the provider was paid exactly what the contract specifies; anything below reflects a payer-side shortfall. Yields below 90% indicate a significant revenue cycle problem that requires high-level attention.
+Quantifying the ratio is difficult unless it is being measured routinely because underpayments, or
+downcoding
+, are structurally harder to detect than denials and “insured bad debt.” That happens for the following reasons:
+Payers intentionally create high-volume downgrades and audit programs, knowing hospitals and physicians do not have the capacity to fully and individually appeal every case.
+Claims that look fully settled can be reopened months or years later through post-pay audits, corrections and recoupments.
+DRG downgrades and adjustments often do not show up clearly in standard remittance files or denial codes, so they blend into routine audit recoveries by the hospital and are easy to miss.
+Payers repeatedly request duplicative information, delay adjudication or appeal resolution in ways that increase providers’ collection costs, creating pressure for them to accept reduced payment.
+d
+Health plans are increasing patient cost-sharing above reasonable affordability limits, resulting in bad debt write-offs. Payers are deliberately raising copayments and deductibles above reasonable affordability limits to shift a growing share of payment responsibility from insurers to patients — and, in practice, to transfer collection risk to hospitals and physicians. When patients cannot afford their required cost sharing, hospitals and physician practices must pursue balances that are often uncollectible, ultimately converting expected revenue into bad debt or charity care.
+Current trends indicate health insurance companies are incentivize employers and patients to shift to high-deductible health plans, which leave patients responsible for a larger portion of care costs before insurance coverage begins
+.
+e
+Fifty-one percent of private industry workers were enrolled in high-deductible health plans in 2023.
+f
+Insured bad debt represents as much as 1.9% of commercial/managed care gross patient revenue and is growing, according to Kodiak Solutions’ National Payor Scorecard posted on its website as of Oct. 31 2025 .
+g
+In 2022, Crowe research found that patients with self-pay amounts-after insurance represented nearly 60% of patient bad debt in 2021, a five-fold increase in just three years. And patient collections over $7,500 are virtually uncollectible.
+h
+From the provider’s yield perspective, every dollar a health plan pushes onto patient cost-sharing that the patient cannot pay functions as an unrecoverable discount off the contracted rate — one that never appears in denial or downcoding statistics.
+This reality makes the true magnitude of payer-driven underpayment substantially larger than denial, delay and downcode figures alone suggest.
+Footnotes
+a.
+“AMA Issues issues first health insurer report card,”
+Fierce Healthcare
+, June 18, 2008.
+b. Szaflarski, M.,
+National Payor Scorecard
+,
+Kodiak Solutions, Oct. 31, 2025.
+c. Muoio, D.,
+“Commercial payers frequently delayed paying out providers’ claims in Q1, report finds,”
+Fierce Healthcare
+, May 19, 2023.
+d. The previously mentioned Crowe analysis, cited in the
+Fierce Healthcare
+article, found that one in three inpatient claims submitted to commercial insurers went unpaid for more than three months, and that commercial claims were delayed nearly three times longer than traditional Medicare claims.
+e. Weixel, N.,
+“Workers hit hard by rising employer health insurance costs,”
+The Hill
+, Oct. 22, 2026.
+f. U.S. Bureau of Labor Statistics,
+“51 percent of private industry workers participated in high deductible health plans in 2023,
+”
+TED: The Economics Daily
+, April 29, 2024.
+g. Szaflarski, M.,
+“National Payer Scorecard,”
+Kodiak Solutions, Oct. 31, 2025.
+h. Crowe,
+Hospital Collection Rates for Self-pay Patient Accounts
+, Crowe RCA Benchmarking Analysis, August 2022.
+How to fight back against insurer underpayments
+Here are multiple defenses physicians and hospital leaders can use to avoid getting shortchanged by an insurer.
+Contractual and process defenses
+Two approaches can be effective in this area.
+1. Negotiate explicit downcoding and denial-notice clauses into managed-care contracts.
+Clauses should include a mandatory written rationale and a reference to specific clinical criteria before any code change, and rate re-openers tied to demonstrated underpayment patterns.
+2. Include language changes that explicitly prevents payers from taking certain actions.
+These include:
+Making unilateral changes through their manuals and policies
+Recouping payments before an appeal is resolved
+Using administrative noncompliance as a basis for denying payment
+Implementing unilateral downcoding and payment-policy changes
+Initiating retroactive eligibility reversals without a workable recovery path
+Building a payment-variance detection system that compares every remittance line item against the contracted fee schedule at the time of posting, rather than relying solely on payer-flagged “denials” because underpayments often post as zero-balance
+Tracking days-to-payment by payer and automatically invoicing for state prompt-pay statutory interest and penalties once claims cross the legal deadline
+a
+Documentation and appeals
+This effort should include the following three steps.
+Strengthen clinical documentation.
+Explicitly document the complexity of medical decision-making, co-morbidities and time-based coding elements to defend evaluation and management (E/M) levels against automated downcoding
+.
+Establish a structured, tracked appeals workflow.
+Because more than 50% of denials and downcodes are overturned when challenged, an under-resourced or inconsistent appeals process can directly forfeit contracted revenue.
+b
+Address No Surprises Act issues.
+For claims under the No Surprises Act framework, use the federal independent dispute resolution
+(
+IDR) process, request the qualifying payment amount
+(QPA) breakdown for both billed and downcoded codes, and cite comparable contracted rates by specialty and geography — providers are winning most IDR disputes.
+c
+Regulatory and legal leverage
+Providers can take two steps to address these concerns.
+File timely complaints.
+File complaints with state insurance departments or commissioners when prompt-pay deadlines or downcoding-disclosure rules are violated; regulators can levy fines against insurers independent of the individual claim recovery.
+Take legal action.
+Pursue bad-faith insurance litigation when a pattern of unreasonable, unsubstantiated denials or underpayments can be documented.
+Systemic and advocacy-level responses
+Three responses can be effective at this level.
+Advocate for human versus solely AI review.
+Support legislative and regulatory action that requires human, individualized medical review before AI-assisted denials and mandates disclosure of AI errors and reversal rates.
+d
+Speak out in favor of prompt payment.
+Advocate for stronger, more uniformly enforced prompt-pay interest penalties and mandatory downcoding-rationale disclosure across all states, closing the patchwork gaps that allow insurers to delay with limited financial consequence.
+Invest in revenue cycle management analytics and underpayment-audit capabilities
+. Such capabilities, increasingly AI-assisted on the provider side as well, can systematically surface hidden underpayments across zero-balance accounts, which industry recovery firms have shown can uncover tens of millions of dollars annually for large systems.
+Footnotes
+a. Rate Authority, “
+How to file a department of insurance complaint — state-by-state walkthrough,” May 23, 2026
+b.
+Clark, C., “Huge rates of insurance denials get overturned by independent review experts,“
+MedPage
+Today
+, April 13, 2026
+c.
+Hut, N., “New data on No Surprises Act IDR cases show providers won often in 2025,” HFMA, July 27, 2026.
+d. Raza, S., et al., “
+Medicare Advantage becoming a disadvantage with use of artificial intelligence in prior auth
+Share this article
+LinkedIn
+(opens in a new tab)
+X
+(opens in a new tab)
+Facebook
+(opens in a new tab)
+Email
+Copy link
+Print
+About Nathan Kaufman
+Nathan Kaufman
+Nathan Kaufman is managing director of Kaufman Strategic Advisors and Matterhorn Strategic Advisors.
+See All Articles
+by Nathan Kaufman
+Advertisements
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-text1' );
+} );
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-text2' );
+} );
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-text3' );
+} );
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-text4' );
+} );
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-text5' );
+} );
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-text6' );
+} );
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-text7' );
+} );
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-cube1' );
+} );
+Advertisement
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-cube2' );
+} );
+Advertisement
+Recent Payment
+Congress passes 2027 healthcare extenders as broader healthcare bill awaits vote
+Worksheet S-12 reporting raises the stakes for hospital price transparency
+House and Senate government funding bills differ on key healthcare elements
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-cube3' );
+} );
+Advertisement
+Related
+Annual Conference Day 3: UnitedHealth, Optum executives discuss resilience strategies for healthcare
+June 27, 2024
+by
+Paul Barr, CRCR, MS, MBA
+New data shows providers continuing to win most No Surprises Act independent dispute resolution cases
+February 21, 2024
+by
+Nick Hut
+Employer-sponsored healthcare coverage would benefit from better access to data, Congress is told
+January 26, 2024
+by
+Nick Hut
+Must Read
+Member Benefits
+This article was presented as part of your member benefits.
+Go to Benefits
+googletag.cmd.push( function () {
+googletag.display( 'hfma-gpt-leaderboard' );
+} );
+Advertisement
+{{ loadingHeading }}
+{{ loadingSubHeading }}
+We’re having trouble logging you in.
+For assistance,
+contact
+our Member Services Team.
+OK
+Your session has expired.
+Please reload the page and try again.
+OK
+Sign up for The Buzz
+Healthcare finance content, event info and membership offers delivered to your inbox. Sign up for HFMA’s monthly e-newsletter, The Buzz.
+Email address
+Subscribe
+About
+About HFMA
+Membership
+Media Center
+Press Releases
+Board of Directors
+Bylaws & Code of Ethics
+Executive Management
+Career Opportunities
+Contact Us
+Member Resources
+Membership Benefits
+Membership FAQs
+Membership Renewal
+Member Referral Program
+Volunteer Opportunities
+Find a Chapter
+Chapter Resource Center
+Enterprise Portal
+Sign-in Help
+Healthcare Acronym Glossary
+Marketing & Sponsorship
+Marketing & Sponsorship Opportunities
+HFMA Store
+Connect
+2001 Butterfield Road, Suite 1500
+Downers Grove, IL 60515
+P. (708) 531-9600
+F. (708) 531-0665
+E.
+[email protected]
+© 2026 Healthcare Financial Management Association
+Privacy Policy
+Terms of Use

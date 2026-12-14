@@ -1,0 +1,472 @@
+URL: https://www.hcltech.com/de-de/case-study/ai-driven-ran-energy-optimization-o-ran
+Scaricata: 2026-12-14 09:31 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Sustainable RAN Energy Optimization in O-RAN | HCLTech Germany
+Direkt zum Hauptinhalt springen
+Menü
+HCL Weltweite Navigation
+Kontaktieren Sie uns
+Suche
+Suche
+Schließen
+Wir empfehlen
+HCLTech Pulse
+Beschleunigung der AI-basierten Transformation für wachsende Unternehmen mit einem Jahresumsatz zwischen 500 Mio. und 5 Mrd. US-Dollar.
+Mehr erfahren
+En
+Global - English
+Japan - 日本語 (Japanese)
+Germany - Deutsch (German)
+Canada - Français (French)
+United States - English
+Hauptnavigation
+Unsere Leistungen
+HCLTech
+KI und generative KI
+HCLTech AI Force
+AI Advisory
+AI Labs
+Responsible AI
+AI Factory
+AI Foundry
+KI-Lösungen für die Industrie
+Physikalische KI
+Anwendungen
+Beratung und Consulting
+Data
+Moderne Anwendungen
+Unternehmensanwendungen
+Business Process Operations
+HCLTech
+EdTech
+Engineering- und F&E-Dienstleistungen
+Digital Design und Fertigung
+Digital Engineering
+Produktentwicklung
+Globale Services
+IT-Infrastruktur
+Cloud
+Cybersicherheit
+Digital Workplace
+Netzwerke
+Plattformbasierte Services
+Unified Service Management (USM)
+Lieferkette
+HCLTech
+Produkte und Plattformen
+Unser XDO-Blueprint
+Data Intelligence Plattform
+Secure Intelligent Operations
+HCL BigFix
+HCL AppScan
+Souveräne Kollaboration
+Hyperpersonalisierte MarTech
+Aftermarket Cloud
+HCLTech
+Branchen
+HCLTech
+Luft- und Raumfahrt & Verteidigung
+Automobilindustrie
+Konsumgüter
+Energie und Versorgungsunternehmen
+Finanzdienstleistungen
+Bankwesen
+Kapitalmärkte
+FinTech
+Versicherungen
+Life Sciences und Gesundheitswesen
+Fertigung
+HCLTech
+Bergbau und Bodenschätze
+Öl- und Gasindustrie
+Private Equity
+Öffentlicher Sektor
+Einzelhandel
+Reisen, Transport, Logistik und Gastgewerbe
+Telekommunikation, Medien und Technologie
+Telekommunikation
+High Tech
+Medien und Unterhaltung
+Halbleiter
+Business Ecosystem
+Über uns
+HCLTech
+Über uns - Übersicht
+Auszeichnungen von Analysten
+Geschäftsbericht 2026
+Auszeichnungen
+Verhaltenskodex für Ethik und Geschäftsgebaren
+Corporate Social Responsibility
+Diversität, Gleichberechtigung und Inklusion
+Weltweit für Sie da
+HCLTech
+Investor Relations
+Führungsteam
+Trustcenter für Datenschutz
+Newsroom
+Strategische Partnerschaften
+Nachhaltigkeit
+Nachhaltigkeitsbericht 2026
+Ressourcen
+Trends und Insights
+Fallstudien
+Events und Webinare
+Karriere
+Karriere - Übersicht
+Amerika
+Brasilien
+Kanada
+Costa Rica
+Guatemala
+Mexiko
+Vereinigte Staaten
+Asien-Pazifik
+Australien
+Japan
+Malaysia
+Neuseeland
+Philippinen
+Singapur
+Sri Lanka
+Vietnam
+Europa und Afrika
+Bulgarien
+Deutschland
+Ungarn
+Marokko
+Polen
+Portugal
+Rumänien
+Spanien
+Sweden
+Vereinigtes Königreich
+Indien
+Lernen Sie uns kennen
+Entdecken Sie Karrieremöglichkeiten
+HCLSoftware
+Pulse
+Kontaktieren Sie uns
+En
+Global - English
+Japan - 日本語 (Japanese)
+Germany - Deutsch (German)
+Canada - Français (French)
+United States - English
+Suche
+Suche
+Schließen
+Home
+›
+Fallstudie
+›
+Engineering
+›
+Energy optimization and sustainable RAN operations across multi-vendor networks
+Engineering
+Energy optimization and sustainable RAN operations across multi-vendor networks
+Explore how intelligent automation delivers measurable RAN energy savings while preserving performance in open, virtualized, multi‑vendor networks
+10 min Lesen
+Published: 24 February 2026
+Last updated: 24 February 2026
+Teilen
+Teilen
+Facebook
+X
+LinkedIn
+Overview
+The Challenge
+The Objective
+The Solution
+The Impact
+Overview
+HCLTech continued as a key partner in Telecom Infra Project (TIP) for Accelerating RAN Intelligence across Network Ecosystems (ARIANE) extension project with core aim on energy management in Open RAN networks. The initiative the growing need to reduce RAN energy consumption while maintaining stable network performance in open, virtualized and multi-vendor O-RAN environments. As rising energy costs and sustainability targets become critical priorities for telecom operators, ARIANE-2 demonstrated how
+intelligent automation
+can optimize energy usage safely without compromising service quality or user experience.
+As part of the ARIANE program, our team designed, developed and validated Energy Saving rApp capable of operating across simulated, Over-the-Air (OTA) and hybrid network environments. The solution leveraged AI-based energy efficient algorithms aligned with O-RAN principles to dynamically manage network resources based on traffic demand and operational conditions.
+The rApp was validated across multiple infrastructure configurations to ensure scalability, reliability and repeatability, providing operators with confidence in deploying energy-aware automation in real-world O-RAN networks.
+The Challenge
+Telecom operators are experiencing rapidly rising energy consumption driven by dense 5G deployments, Massive MIMO configurations and increasing traffic demand. Traditional energy-saving mechanisms are typically static, manual or vendor-specific, significantly limiting their effectiveness in open, disaggregated RAN environments.
+Operators needed a solution capable of dynamically reducing energy usage while ensuring that network KPIs, QoS and user experience is not compromised. Achieving consistent results across simulated and real-world environments, while maintaining vendor neutrality and standards alignment, was a key challenge.
+The Objective
+The primary objective was to establish a safe, automated and scalable approach to RAN
+energy optimization
+across O-RAN environments. Specifically, the program aimed to:
+Reduce overall RAN energy consumption
+Maintain stable network performance, QoS KPIs and user experience
+Validate both AI-driven and rule-based optimization approaches
+Support deployment across simulated, OTA and hybrid environments
+Show case muti-vendor integration and interoperability readiness in external lab
+Enable vendor-neutral and standards-aligned energy optimization
+The Solution
+At HCLTech, we developed an Energy Saving rApp based on a flexible optimization framework with three complementary variants, designed to address diverse deployment scenarios.
+Variant 1 leveraged a Reinforcement Learning (RL)–based model to autonomously learn and apply optimal energy-saving actions in complex Massive MIMO scenarios. This variant was targeted at large-scale simulated environments.
+Variants 2 and 3 implemented deterministic, rule-based energy control logic suitable for OTA and mimic environments. These approaches offered predictable, explainable and easily deployable optimization behaviour, making them well-suited for validation, controlled rollouts and real-world deployment scenarios.
+The ES rApp dynamically adjusted network parameters such as mMIMO antenna configurations and component activation during low-traffic periods. The solution was validated through extensive testing in collaboration with ecosystem partners across simulated environments and OTA indoor deployments, ensuring consistency, reliability and practical deployability.
+The Impact
+ARIANE-2 delivered measurable energy savings while maintaining stable network performance across all test environments.
+Energy Optimization Results:
+mMIMO rApp variant:
+Reduced energy consumption by
+6.17%
+Improved energy efficiency by
+13.65%
+OTA setup (Non-RT RIC, SMO, CU/DU, Benetel RU):
+Achieved
+6.92% reduction
+in overall power usage
+Reduced average power consumption from
+510 W to 488 W
+Delivered
+2.6% average energy savings
+at the DU
+OTA mimic environment:
+Achieved
+33% energy saving
+Improved energy efficiency by
+9.84%
+Across all variants, the rApp maintained stable KPIs with
+no impact on QoS
+, confirming the safety and reliability of the optimization decisions.
+Looking Ahead
+Future work will extend ARIANE-2 beyond indoor lab environments to live field trials with communication service providers. We plan to expand testing across larger, real-world RAN deployments, refine optimization models using broader KPI datasets to further improve efficiency.
+These next steps will strengthen HCLTech’s role in intelligent, sustainable RAN automation and support operators in reducing OPEX, lowering carbon footprint and accelerating automation adoption across open and virtualized RAN ecosystems.
+Verwandte Fallstudien
+Engineering
+Case study
+Digital communication services transformation
+Discover how a leading European CSP modernized legacy platforms with a cloud-native TAS solution to accelerate service innovation, unlock new revenue streams and prepare for 5G growth
+Read more
+Engineering
+Case study
+Digitizing manufacturing inspection with intelligent vision control
+Helping a leading manufacturer centralize inspection intelligence, improve traceability and accelerate quality decision-making
+Learn more
+Engineering
+Case study
+Transforming water treatment operations with centralized, real-time monitoring
+Helping a leading manufacturer unify water treatment operations, gain real-time visibility and accelerate data-driven decision-making
+Learn more
+Engineering
+Case study
+Future-proofing road equipment through product redesign
+Modernized a legacy asphalt compactor for BSV compliance, accelerating market readiness without compromising performance or reliability.
+Read more
+Engineering
+Case study
+How a Global MedTech Leader Scaled Clinical Evaluation with Agentic AI
+HCLTech helped a global MedTech leader increase documentation capacity by 50%, accelerate evidence review and strengthen regulatory readiness while keeping experts focused on high-value decisions.
+Read now
+Engineering
+Case study
+Enabling seamless traceability across the V-model through PTC Codebeamer integration
+A leading automotive organization sought to modernize its application lifecycle management environment by introducing PTC Codebeamer as a central platform for engineering collaboration
+Learn more
+Fallstudie
+Kontaktieren Sie uns
+Abonnieren
+ERS
+Engineering
+Case study
+Energy optimization and sustainable RAN operations across multi-vendor networks
+BT Footer
+Unsere Leistungen
+Fähigkeiten Spalte 1
+KI und generative KI
+HCLTech AI Force
+AI Advisory
+AI Labs
+Responsible AI
+AI Factory
+AI Foundry
+KI-Lösungen für die Industrie
+Physikalische KI
+Anwendungen
+Beratung und Consulting
+Data
+Moderne Anwendungen
+Unternehmensanwendungen
+Business Process Operations
+EdTech
+Engineering- und F&E-Dienstleistungen
+Digital Design und Fertigung
+Digital Engineering
+Produktentwicklung
+Globale Services
+IT-Infrastruktur
+Cloud
+Cybersicherheit
+Digital Workplace
+Netzwerke
+Plattformbasierte Services
+Unified Service Management (USM)
+Lieferkette
+Columns group 1
+Produkte und Plattformen
+Unser XDO-Blueprint
+Data Intelligence Plattform
+Secure Intelligent Operations
+HCL BigFix
+HCL AppScan
+Souveräne Kollaboration
+Hyperpersonalisierte MarTech
+Aftermarket Cloud
+Branchen
+Luft- und Raumfahrt & Verteidigung
+Automobilindustrie
+Konsumgüter
+Energie und Versorgungsunternehmen
+Finanzdienstleistungen
+Bankwesen
+Kapitalmärkte
+FinTech
+Versicherungen
+Life Sciences und Gesundheitswesen
+Fertigung
+Bergbau und Bodenschätze
+Öl- und Gasindustrie
+Private Equity
+Öffentlicher Sektor
+Einzelhandel
+Telekommunikation, Medien und Technologie
+Telekommunikation
+High Tech
+Medien und Unterhaltung
+Halbleiter
+Reisen, Transport, Logistik und Gastgewerbe
+Säulengruppe 2
+Business Ecosystem
+Über uns
+Unternehmen
+Auszeichnungen von Analysten
+Geschäftsbericht 2026
+Auszeichnungen
+Verhaltenskodex für Ethik und Geschäftsgebaren
+Corporate Social Responsibility
+Diversität, Gleichberechtigung und Inklusion
+Weltweit für Sie da
+Investor Relations
+Führungsteam
+Newsroom
+Trustcenter für Datenschutz
+Strategische Partnerschaften
+Nachhaltigkeit
+Nachhaltigkeitsbericht 2026
+Ressourcen
+Trends und Insights
+Fallstudien
+Events und Webinare
+Knowledge Library
+Spalten Gruppe3
+Karriere
+Karriere - Übersicht
+Lernen Sie uns kennen
+Entdecken Sie Karrieremöglichkeiten
+Americas
+Brasilien
+Kanada
+Costa Rica
+Guatemala
+Mexiko
+Vereinigte Staaten
+Asien-Pazifik
+Australien
+Japan
+Malaysia
+Neuseeland
+Philippinen
+Singapur
+Sri Lanka
+Vietnam
+Europa und Afrika
+Bulgarien
+Deutschland
+Ungarn
+Marokko
+Polen
+Portugal
+Rumänien
+Spanien
+Schweden
+Vereinigtes Königreich
+Indien
+Weltweit für Sie da
+Weltweit für Sie da - Übersicht
+Americas
+Brasilien
+Kanada
+Costa Rica
+Guatemala
+Mexiko
+Vereinigte Staaten
+EMEA
+Österreich
+Belgien
+Bulgarien
+Tschechien
+Dänemark
+Finnland
+Frankreich
+Deutschland
+Ungarn
+Irland
+Italien
+Litauen
+Luxemburg
+Marokko
+Niederlande
+Norwegen
+Polen
+Portugal
+Rumänien
+Saudi-Arabien
+Südafrika
+Spanien
+Schweden
+Schweiz
+VAE
+Vereinigtes Königreich
+APAC
+Australien
+China
+Hongkong
+Indien
+Japan
+Malaysia
+Neuseeland
+Philippinen
+Singapur
+Südkorea
+Indonesien
+Taiwan
+Thailand
+Vietnam
+En
+Global - English
+Japan - 日本語 (Japanese)
+Germany - Deutsch (German)
+Canada - Français (French)
+United States - English
+Facebook
+Facebook
+X
+LinkedIn
+LinkedIn
+Instagram
+Instagram
+Youtube
+Youtube
+Threads
+We use cookies on our site. Please read more about
+cookies policy
+here.
+Urheberrecht ©
+2026
+HCL Technologies Limited
+Pre footer link
+Kontakt
+Haftungsausschluss
+Erklärung zum Datenschutz
+Nutzungsbedingungen
+Inhaltsverzeichnis
+Eine Beschwerde einreichen
