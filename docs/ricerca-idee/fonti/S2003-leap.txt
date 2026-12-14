@@ -1,0 +1,1356 @@
+URL: https://arxiv.org/pdf/1911.09829
+Scaricata: 2026-12-14 01:13 UTC
+HTTP: 200 application/pdf 
+---
+                                             Effectively Prefetching Remote Memory with Leap
+                                                                            Hassan Al Maruf, Mosharaf Chowdhury
+                                                                                            University of Michigan
+                                                                                        {hasanal,mosharaf}@umich.edu
+                                         ABSTRACT                                                          file access [9] and distributed virtual memory management
+                                         Memory disaggregation over RDMA can improve the perfor-           (VMM) for remote memory paging [27, 31, 44, 45, 65].
+                                         mance of memory-constrained applications by replacing disk           Because disaggregated remote memory is slower, keeping
+                                                                                                           hot pages in the faster local memory ensures better perfor-
+arXiv:1911.09829v1 [cs.DC] 22 Nov 2019
+
+
+
+
+                                         swapping with remote memory accesses. However, state-of-
+                                         the-art memory disaggregation solutions still use data path       mance. Colder pages are moved to the far/remote memory as
+                                         components designed for slow disks. As a result, applica-         needed [8, 31, 44]. Subsequent accesses to those cold pages
+                                         tions experience remote memory access latency significantly       go through a slow data path inside the kernel – for instance,
+                                         higher than that of the underlying low-latency network,           our measurements show that an average 4KB remote page
+                                         which itself is too high for many applications.                   access takes close to 40 µs in existing memory disaggregation
+                                            In this paper, we propose Leap, a prefetching solution for     systems. Such high access latency significantly affects perfor-
+                                         remote memory accesses due to memory disaggregation. At           mance because memory-intensive applications can tolerate
+                                         its core, Leap employs an online, majority-based prefetching      at most single µs latency [27, 44]. Note that the latency of
+                                         algorithm, which increases the page cache hit rate. We com-       existing systems is many times more than the 4.3 µs average
+                                         plement it with a lightweight and efficient data path in the      latency of a 4KB RDMA operation, which itself is too high
+                                         kernel that isolates each application’s data path to the disag-   for some applications.
+                                         gregated memory and mitigates latency bottlenecks arising            In this paper, we take the following position: an ideal
+                                         from legacy throughput-optimizing operations. Integration         solution should minimize remote memory accesses in its critical
+                                         of Leap in the Linux kernel improves the median and tail re-      path as much as possible. In this case, a local cache can reduce
+                                         mote page access latencies of memory-bound applications by        the total number of remote memory accesses – a cache hit
+                                         up to 104.04× and 22.62×, respectively, over the default data     results in a sub-µs latency, comparable to that of a local
+                                         path. This leads to up to 10.16× performance improvements         page access. An effective prefetcher can proactively bring in
+                                         for applications using disaggregated memory in comparison         correct pages into the cache and increase the cache hit rate.
+                                         to the state-of-the-art solutions.                                   Unfortunately, existing prefetching algorithms fall short
+                                                                                                           for several reasons. First, they are designed to reduce disk
+                                                                                                           access latency by prefetching sequential disk pages in large
+                                                                                                           batches. Second, they cannot distinguish accesses from dif-
+                                         1   INTRODUCTION                                                  ferent applications. Finally, they cannot quickly adapt to
+                                         Modern data-intensive applications [5, 28, 29, 70] experience     temporal changes in page access patterns within the same
+                                         significant performance loss when their complete working          process. As a result, being optimistic, they pollute the cache
+                                         sets do not fit into the main memory. At the same time,           area with unnecessary pages. At the same time, due to their
+                                         despite significant and disproportionate memory underuti-         rigid pattern detection technique, they often fail to prefetch
+                                         lization in large clusters [62, 78], memory cannot be accessed    the required pages into the cache before they are accessed.
+                                         beyond machine boundaries. Such unused, stranded memory              In this paper, we propose Leap, an online prefetching so-
+                                         can be leveraged by forming a cluster-wide logical mem-           lution that minimizes the total number of remote memory
+                                         ory pool via memory disaggregation, improving application-        accesses in the critical path. Unlike existing prefetching al-
+                                         level performance and overall cluster resource utilization        gorithms that rely on strict pattern detection, Leap works
+                                         [10, 44, 48].                                                     with an approximate mechanism. Specifically, it builds on
+                                            Two broad avenues have emerged in recent years to ex-          the Boyer-Moore majority vote algorithm [16] to efficiently
+                                         pose remote memory to memory-intensive applications. The          identify remote memory access patterns for each individual
+                                         first requires redesigning applications from the ground up        process. Relying on an approximate mechanism instead of
+                                         using RDMA primitives [14, 20, 35, 49, 59, 63, 77]. Despite       looking for trends in strictly consecutive accesses makes
+                                         its efficiency, rewriting applications can be cumbersome and      Leap resilient to short-term irregularities in access patterns
+                                         may not even be possible for many applications [9]. Alter-        (e.g., due to multi-threading). It also allows Leap to perform
+                                         natives rely on well-known abstractions to expose remote          well by detecting trends only from remote page accesses
+                                         memory; e.g., distributed virtual file system (VFS) for remote    instead of tracing the full virtual memory footprint of an
+                                                                                                                                  …                              User
+application, which demands continuous scanning and log-               Cache
+                                                                                               Process 1      Process 2                           Process N
+                                                                                                                                                                 Space
+                                                                            0.27 us
+ging of the hardware access bits of the whole virtual address         Hit
+                                                                                                File Read/Write                Page Fault                         Kernel
+space and results in high CPU and memory overhead. In                                    Virtual File System       VFS       Memory Management          MMU       Space
+                                                                              2.1 us           (VFS)              Cache         Unit (MMU)              Cache
+addition to identifying the majority access pattern, Leap de-
+termines how many pages to prefetch following that pattern                                                         Device Mapping Layer
+                                                                              10.04 us
+to minimize cache pollution.                                                             Generic Block Layer                      bio
+
+   While reducing cache pollution and increasing the cache                                  I/O Scheduler                                          Request
+                                                                      Cache                                                                        Queue
+                                                                                                  Request queue processing:
+hit rate, Leap also ensures that the host machine faces mini-         Miss
+                                                                                                  Insertion, Merging,                              Dispatch
+                                                                              21.88 us            Sorting, Staging and Dispatch
+mal memory pressure due to the prefetched cache. To move                                                                                           Queue
+
+pages from local to remote memory, the kernel needs to scan
+through the entire cache to find eviction candidates – the                                                         Block Device Driver
+
+more pages it has, the more time it takes to scan. As a result,         HDD: 91.48 us                                                                           Storage
+                                                                        SSD: 20 us                  Block Devices
+memory allocation time for new pages increases. Therefore,              RDMA: 4.3 us               (HDD, SSD, etc.)
+                                                                                                                                        Remote Memory
+alongside a background LRU-based asynchronous cache evic-
+tion policy, Leap eagerly frees up a cache entry just after it
+gets hit and reduces the page allocation wait time.                   Figure 1: High-level life cycle of page requests in
+   We complement our algorithm with an efficient data path            Linux data path along with the average time spent in
+design for remote memory accesses that is used in case of             each stage.
+a cache miss. It isolates per-application remote traffic and
+cuts inessentials in the end-host software stack (e.g., the             the median and 17.32× at the 99th percentile. Due its faster
+block layer) to reduce host-side latency and handle a cache             data path, Leap provides with application-level perfor-
+miss with latency close to that of the underlying RDMA                  mance improvements of 1.27–10.16× for multiple unmodi-
+operations.                                                             fied memory-intensive applications: PowerGraph, NumPy,
+   We make the following contributions in this paper:                   VoltDB, and Memcached with production workloads.
+• We analyze the root causes behind data path latency over-
+   heads for disaggregated memory systems. We then pro-               2 BACKGROUND AND MOTIVATION
+   pose Leap, a novel online prefetching algorithm and an             2.1 Remote Memory
+   eager prefetch cache eviction policy along with a leaner
+   data path, to improve remote I/O performance.                      In memory disaggregation systems, unused cluster memory
+                                                                      is logically exposed as a global memory pool that is used as
+• We implement Leap on Linux Kernel 4.4.125 as a separate
+                                                                      the slower memory for machines with extreme memory de-
+   data path for remote memory access. Applications can
+                                                                      mand. This improves the performance of memory-intensive
+   choose either Linux’s default data path for traditional
+                                                                      applications that have to frequently access slower memory in
+   usage or Leap for going beyond the machine’s boundary
+                                                                      memory-constrained settings. At the same time, the overall
+   using unmodified Linux ABIs.
+                                                                      cluster memory usage gets balanced across the machines,
+• We evaluate Leap’s prefetching algorithm against practi-            decreasing the need for memory over-provisioning per ma-
+   cal real-time prefetching algorithms (Next-K Line, Stride,         chine.
+   Linux Read-ahead) and show that the prefetcher itself im-             Access to remote memory over RDMA without significant
+   proves application-level performance by 1.75–3.36× with            application rewrites typically relies on two primary mecha-
+   an improved prefetch coverage of 3.06–37.51%. Leap’s               nisms: disaggregated VFS [9], that exposes remote memory
+   prefetching technique also reduces cache pollution and             as files and disaggregated VMM for remote memory paging
+   cache miss by 1.28–1.62× and 1.74–10.47×, respectively.            [31, 44, 65]. In both cases, data is communicated in small
+   Depending on the memory access pattern, simply replac-             chunks or pages. In case of remote memory as files, pages go
+   ing the default Linux prefetcher with Leap’s prefetcher            through the file system before they are written to/read from
+   can provide application-level performance benefit even             the remote memory. For remote memory paging and dis-
+   when they are paging to slower storage (e.g., HDD, SSD).           tributed OS, page faults cause the virtual memory manager
+• In comparison to the Linux data path, Leap improves the             to write pages to and read them from the remote memory.
+   median and tail latency of VMM disaggregation frame-
+   work (e.g., Infiniswap [31] or LegoOS [65]) by up to               2.2       Remote Memory Data Path
+   104.04× and 22.06×, respectively. For VFS disaggregation           State-of-the-art memory disaggregation frameworks depend
+   solutions (e.g., Remote Regions [9]), Leap also improves           on the existing kernel data path that is optimized for slow
+   the 4KB page access latency characteristics by 24.96× at           disks. Figure 1 depicts the major stages in the life cycle of
+                                                                  2
+                                                                                          absence of any pattern based on last two requests is over-
+       1
+                                                      1                                   pessimistic. Furthermore, all the applications share the same
+      0.8                                                                                 swap space in Linux; hence, pages from two different pro-
+                               Disk                  0.8
+      0.6
+CDF
+
+
+
+
+                                                     0.6                                  cesses can share consecutive places in the swap area. An ap-
+                               Disaggregated
+
+
+
+
+                                               CDF
+      0.4                      VMM                   0.4                                  plication can also have multiple, inter-leaved stride patterns
+                               Disaggregated
+      0.2                      VFS                   0.2                                  – for example, due to multiple concurrent threads. Overall,
+       0                                              0                                   considering only last two requests to prefetch a batch of
+        0.01     1         100      10000              0.01     1      100    10000
+                     Latency (us)                                Latency (us)             future pages falter on both respects.
+               (a) Sequential                                 (b) Stride-10                  To illustrate this, we measure the page access latency for
+                                                                                          two memory access patterns: (a) Sequential accesses mem-
+Figure 2: Data path latencies for two access patterns.                                    ory pages sequentially; and (b) Stride-10 accesses memory
+Memory disaggregation systems have some constant                                          in strides of 10 pages. In both cases, we use a simple applica-
+implementation overheads that cap their minimum la-                                       tion with its working set size set to 2GB. For disaggregated
+tency to around 1 µs.                                                                     VMM, it is provided 1GB memory to ensure that 50% of its
+                                                                                          access cause paging. For disaggregated VFS, it performs 1GB
+                                                                                          remote write and then another 1GB remote read operations.
+                                                                                             Figure 2 shows the latency distributions for 4KB page
+a page request. Due to slow disk access times – average
+                                                                                          accesses from disk and disaggregated remote memory for
+latencies for HDDs and SSDs range between 4–5 ms and
+                                                                                          both of the access patterns. For a prefetch size of 8 pages,
+80–160 µs, respectively – frequent disk accesses have severe
+                                                                                          both perform well for the Sequential pattern; this is because
+impact on application throughput and latency. Although the
+                                                                                          80% of the requests hit the cache. In contrast, we observe
+recent rise of memory disaggregation is fueled by the hope
+                                                                                          significantly higher latency in the Stride-10 case because
+that RDMA can consistently provide single µs 4KB page
+                                                                                          all the requests miss the page cache due to the lack of con-
+access latency [10, 27, 31], this is often a wishful thinking in
+                                                                                          secutiveness in successive page accesses. By analyzing the
+practice [79]. Blocking on a page access – be it from HDD,
+                                                                                          latency breakdown inside the data path for Stride-10 (as
+SSD, or remote memory – is often unacceptable.
+                                                                                          shown in Figure 1), we make two key observations. First,
+   To avoid blocking on I/O, race conditions, and synchro-
+                                                                                          although RDMA can provide significantly lower latency than
+nization issues (e.g., accessing a page while the page out
+                                                                                          disk (4.3µs vs. 91.5µs), RDMA-based solutions do not benefit
+process is still in progress), the kernel uses a page cache. To
+                                                                                          as much from that (38.3µs vs. 125.5µs). This is because of the
+access a page from slower memory, it is first looked up in the
+                                                                                          significant data path overhead (on average 34µs) to prepare
+appropriate cache location; a hit results in almost memory-
+                                                                                          and batch a request before dispatching it. Significant varia-
+speed page access latency. However, when the page is not
+                                                                                          tions in the preparation and batching stages of the data path
+found in the cache (i.e., a miss), it is accessed through a costly
+                                                                                          cause the average to stray far from the median. Second, ex-
+block device I/O operation that includes several queuing and
+                                                                                          isting sequential data layout-based prefetching mechanism
+batching stages to optimize disk throughput. As a result, a
+                                                                                          fails to serve the purpose in the presence of diverse remote
+cache miss leads to more than 100× slower latency than a
+                                                                                          page access pattern. Solutions based on fixed stride sizes also
+hit; it also introduces high latency variations.
+                                                                                          fall short because stride sizes can vary over time within the
+                                                                                          same application. Besides, there can be more complicated
+2.3         Prefetching in Linux                                                          patterns beyond stride or no repetitions at all.
+The Linux kernel tries to store files on the disk in adjacent
+sectors to increase sequential disk accesses. The same hap-
+pens for paging. Naturally, existing prefetching mechanisms                                  Shortcoming of Strict Pattern Finding for Prefetching. Fig-
+are designed assuming sequential data layout. The default                                 ure 3 presents the remote page access patterns of four
+Linux prefetcher relies on the last two page faults: if they are                          memory-intensive applications during page faults when they
+for consecutive pages, it brings in several sequential pages                              are run with 50% of their working sets in memory (more de-
+into the page cache; otherwise, it assumes that there are                                 tails in Section 5.3). Specifically, we consider all page-fault
+no patterns and reduces or stops prefetching. This has sev-                               sequences of size X ∈ {2, 4, 8} in these applications and di-
+eral drawbacks. First, whenever it observes two consecutive                               vide them into three categories: sequential when all X are
+paging requests for consecutive pages, it over-optimistically                             sequential pages, stride when all X have the same stride from
+brings in pages that may not even be useful. As a result, it                              the first page, and other when it is neither sequential nor
+wastes I/O bandwidth and causes cache pollution by occu-                                  stride.
+pying valuable cache space. Second, simply assuming the
+                                                                                      3
+                                                                  Sequential                     Stride                    Other                                                                       memory consumption. If a memory node goes beyond a
+                   1
+                 0.8                                                                                                                                                                                   critical memory pressure or a process’s memory usage hits
+                 0.6
+                                                                                                                                                                                                       its limit, it determines the eviction candidates by scanning
+ % of Patterns
+
+
+
+
+                 0.4
+                 0.2                                                                                                                                                                                   over the in-memory pages to find out the least-recently-used
+                   0
+                                                                                                                                                                                                       (LRU) ones. Then, it frees up the selected pages from the
+                                     NumPy
+                                             VoltDB
+
+
+
+
+                                                                                NumPy
+                                                                                        VoltDB
+
+
+
+
+                                                                                                                           NumPy
+                                                                                                                                   VoltDB
+
+
+
+
+                                                                                                                                                                      NumPy
+                                                                                                                                                                              VoltDB
+                       PowerGraph
+
+
+
+
+                                                      MemCached
+                                                                  PowerGraph
+
+
+
+
+                                                                                                 MemCached
+                                                                                                             PowerGraph
+
+
+
+
+                                                                                                                                            MemCached
+                                                                                                                                                        PowerGraph
+
+
+
+
+                                                                                                                                                                                       MemCached
+                                                                                                                                                                                                       main memory to provide space for new pages waiting for
+                                                                                                                                                                                                       memory allocation. A prefetched cache waits into the LRU
+                                                                                                                                                                                                       list for its turn to get selected for eviction even though it has
+                                    Window-2                                   Window-4                                   Window-8                                   Window-8
+                                                                                 Strict                                                                              Majority
+                                                                                                                                                                                                       already been used by a process (Figure 4). Unnecessary pages
+                                                                                                                                                                                                       waiting for eviction in-memory leads to extra scanning time.
+Figure 3: Fractions of sequential, stride, and other                                                                                                                                                   This extra wait-time due to lazy cache eviction policy adds
+access patterns in page fault sequences of length X                                                                                                                                                    to the overall latency, especially in a high memory pressure
+(Window-X ).                                                                                                                                                                                           scenario.
+
+
+                                            1                                                                                                                                                          3     REMOTE MEMORY PREFETCHING
+                                          0.8                     Cache Eviction                                                                                                                       In this section, we first highlight the characteristics of
+                                          0.6                     Latency
+                                    CDF
+
+
+
+
+                                                                                                                                                                                                       an ideal prefetcher. Next, we present our proposed online
+                                          0.4
+                                          0.2
+                                                                                                                                                                                                       prefetcher along with its different components and the design
+                                            0                                                                                                                                                          principles behind them. Finally, we discuss the complexity
+                                                  0                     20                 40      60                                 80                  100                                          and correctness of our algorithm.
+                                                                                            Time (s)
+
+                                                                                                                                                                                                       3.1    Properties of an Ideal Prefetcher
+Figure 4: Due to Linux’s lazy cache eviction pol-
+icy, page caches waste the cache area for significant                                                                                                                                                  A prefetcher’s effectiveness is measured along three axes:
+amount of time.                                                                                                                                                                                        • Accuracy refers to the ratio of total cache hits and the total
+                                                                                                                                                                                                         pages added to the cache via prefetching.
+                                                                                                                                                                                                       • Coverage measures the ratio of total cache hit from the
+   The default prefetcher in Linux finds strict sequential                                                                                                                                               prefetched pages and the total number of requests (e.g.,
+patterns in window size X = 2 and tunes up its aggres-                                                                                                                                                   page faults in case of remote memory paging solutions).
+siveness accordingly. Consequently, for PowerGraph and
+                                                                                                                                                                                                       • Timeliness of an accurately prefetched page is the time
+VoltDB, it optimistically prefetches many pages into the
+                                                                                                                                                                                                         gap from when it was prefetched to when it was first hit.
+cache. Given that both ratios decrease for X = 8, many
+of these prefetches only cause cache pollution. At the same                                                                                                                                               Trade-off. An aggressive prefetcher can hide the slower
+time, all non-sequential patterns with X = 2 fall under the                                                                                                                                            memory access latency by bringing pages well ahead of the
+stride category. Considering low cache hit, Linux pessimisti-                                                                                                                                          access requests. This might increase the accuracy, but as
+cally decrease/stop prefetching in those cases, which leads                                                                                                                                            prefetched pages wait longer to get consumed, this wastes
+to a stale page cache.                                                                                                                                                                                 the effective cache and I/O bandwidth. On the other hand,
+   Note that strictly expecting all X accesses to follow the                                                                                                                                           a conservative prefetcher has lower prefetch consumption
+same pattern results in not having any patterns at all (e.g.,                                                                                                                                          time and reduces cache and bandwidth contention. However,
+when X = 8), because this cannot capture the transient in-                                                                                                                                             it has lower coverage and cannot hide memory access latency
+terruptions in sequence. In that case, following the major                                                                                                                                             completely. An effective prefetcher must balance all three.
+sequential and/or stride trend within a limited page access                                                                                                                                               An effective prefetcher must be adaptive to temporal
+history window is more resilient to the short term irregu-                                                                                                                                             changes in memory access patterns as well. When there
+larity. Consecutively, when X = 8, a majority-based pattern                                                                                                                                            is a predictable access pattern, it should bring pages aggres-
+detection can detect 11.3%–29.7% more sequential accesses.                                                                                                                                             sively. In contrast, during irregular accesses, prefetch rate
+Therefore, it can successfully prefetch more accurate pages                                                                                                                                            should be throttled down to avoid cache pollution.
+in to the page cache. Besides sequential and stride access                                                                                                                                                Prefetching algorithms use prior page access information
+patterns, it is also transparent to irregular access patterns;                                                                                                                                         to predict future access patterns. As such, their effectiveness
+e.g., for MemCached, it can detect 96.4% of the irregularity.                                                                                                                                          largely depends on how well they can detect patterns and
+  Prefetch Cache Eviction. The Linux kernel has an asynchro-                                                                                                                                           predict. A real-time prefetcher has to face a tradeoff between
+nous background thread (kswapd) to monitor the machine’s                                                                                                                                               pattern identification accuracy vs. computational complexity
+                                                                                                                                                                                                   4
+                                 Low Computational   Low Memory        Unmodified      HW/SW        Temporal    Spatial    High Prefetch
+                                    Complexity        Overhead         Application   Independent     Locality   Locality    Utilization
+ Next-N-Line [52]                       ✓                 ✓                   ✓           ✓             X          ✓             X
+ Stride [13]                            ✓                 ✓                   ✓           ✓             X          ✓             X
+ GHB PC [54]                            X                 X                   ✓           X             ✓          ✓             ✓
+ Instruction Prefetch [26, 40]          X                 X                   X           X             ✓          ✓             ✓
+ Linux Read-Ahead [72]                  ✓                 ✓                   ✓           ✓             ✓          ✓             X
+ Leap Prefetcher                        ✓                 ✓                   ✓           ✓             ✓          ✓             ✓
+                      Table 1: Comparison of prefetching techniques based on different objectives.
+
+
+
+and resource overhead. High CPU usage and memory con-                   Algorithm 1 Trend Detection
+sumption will negatively impact application performance                  1: procedure FindTrend(Nsplit )
+even though they may help in increasing accuracy.                        2:    Hsize ← size(AccessHistory)
+   Common Prefetching Techniques. The most common and                    3:    w ← Hsize /Nsplit     ▷ Start with small detection
+simple form of prefetching is spatial pattern detection                     window
+[51]. Some specific access patterns (i.e., stride, stream etc.)          4:    ∆maj ← ∅
+can be detected with the help of special hardware fea-                   5:    while true do
+tures [32, 34, 66, 80]. However, they are typically applied              6:        ∆maj             ←     Boyer-Moore                 on
+to identify patterns in instruction access that are more reg-               {Hhead , . . . , Hhead−w −1 }
+ular; in contrast, data access patterns are more irregular.              7:        w ←w ∗2
+Special prefetch instructions can also be injected into an ap-           8:        if ∆maj , major trend then
+plication’s source code, based on compiler or post-execution             9:               ∆maj ← ∅
+based analysis [26, 39, 40, 60, 61]. However, compiler-injected         10:        if ∆maj , ∅ or w >Hsize then
+prefetching needs static analysis of the cache miss behavior            11:               return ∆maj
+before the application runs. Hence, they are not adaptive to            12:    return ∆maj
+dynamic cache behavior. Finally, usage of these hardware-
+or software-dependent prefetching techniques are limited
+to the availability of the special hardware/software features           stride of fixed size) and fail to ignore temporary irregulari-
+and/or application modification.                                        ties. Instead, we consider a relaxed approach that is robust
+                                                                        to short-term irregularities. Specifically, we identify the ma-
+   Summary. An ideal prefetcher should have low computa-
+                                                                        jority ∆ values in a fixed-size (Hsize ) window of remote page
+tional and memory overhead. It should have high accuracy,
+                                                                        accesses (AccessHistory) and ignore the rest. For a window
+coverage, and timeliness to reduce cache pollution; an adap-
+                                                                        of size w, a ∆ value is said to be the major only if it appears at
+tive prefetch window is imperative to fulfill this requirement.
+                                                                        least ⌊w/2⌋ + 1 times within that window. To find the major-
+It should also be flexible to both spatial and temporal locality
+                                                                        ity ∆, we use the Boyer-Moore majority vote algorithm [16]
+in memory accesses. Finally, hardware/software indepen-
+                                                                        (Algorithm 1), a linear-time and constant-memory algorithm,
+dence and application transparency make it more generic
+                                                                        over AccessHistory elements. Given a majority ∆, due to
+and robust.
+                                                                        the temporal nature of remote page access events, it can be
+   Table 1 compares different prefetching methods.
+                                                                        hypothesized that subsequent ∆ values are more likely to be
+                                                                        the same as the majority ∆.
+3.2    Majority Trend-Based Prefetching                                    Note that if two pages are accessed together, they will be
+Leap has two main components: detecting trends and deter-               aged and evicted together in the slower memory space at
+mining what to prefetch. The first component looks for any              contiguous or nearby addresses. Consequently, the temporal
+approximate trend in earlier accesses. Based on the trend               locality in virtual memory accesses will also be observed in
+availability and prefetch utilization information, the latter           the slower page accesses and an approximate stride should
+component decides how many and which pages to prefetch.                 be enough to detect that.
+   3.2.1 Trend Detection. Existing prefetch solutions rely on              Window Management. If a memory access sequence
+strict pattern identification mechanisms (e.g., sequential or           follows a regular trend, then the majority ∆ is likely to be
+                                                                   5
+                                                                           Algorithm 2 Prefetch Candidate Generation
+          0x48   0x45   0x42     0x3F
+          +72      -3    -3       -3                                        1: procedure GetPrefetchWindowSize(page Pt )
+           t0     t1     t2       t3
+                                                                            2:    PWsizet         ▷ Current prefetch window size
+                               (a) at time t 3                              3:     PWsizet −1               ▷ Last prefetch window size
+                                                                            4:     Chit       ▷ Prefetched cache hits after last prefetch
+          0x48   0x45   0x42 0x3F       0x3C 0x02        0x04 0x06          5:     if Chit = 0 then
+          +72     -3     -3   -3         -3   -58         +2   +2           6:         if Pt follows the current trend then
+           t0     t1     t2   t3         t4   t5          t6   t7
+                                                                            7:             PWsizet ← 1 ▷ Prefetch a page along trend
+                               (b) at time t 7                              8:         else
+                                                                            9:             PWsizet ← 0            ▷ Suspend prefetching
+          0x08   0x45   0x42 0x3F 0x3C 0x02              0x04   0x06
+           +2     -3     -3   -3   -3  -58                +2     +2
+                                                                           10:     else                     ▷ Earlier prefetches had hits
+           t8     t1     t2   t3   t4   t5                 t6     t7       11:         PWsizet ← Round up Chit + 1 to closest power
+                                                                               of 2
+                               (c) at time t 8
+                                                                           12:     PWsizet ← min(PWsizet , PWsizemax )
+          0x08   0x0A   0x0C 0x10       0x39      0x12   0x14 0x16
+                                                                           13:     if PWsizet <PWsizet −1 /2 then         ▷ Low cache hit
+           +2     +2    +2    +4         -41       -39    +2   +2          14:         PWsizet ← PWsizet −1 /2          ▷ Shrink window
+           t8     t9     t10  t11        t12       t13    t14  t15
+                                                                               smoothly
+                               (d) at time t 15                            15:     Chit s ← 0
+                                                                           16:     PWsizet −1 ← PWsizet
+Figure 5: Content of AccessHistory at different time.                      17:     return PWsizet
+Solid colored boxes indicate the head position at time
+ti . Dashed boxes indicate detection windows. Here,                        18: procedure DoPrefetch(page Pt )
+time rolls over at t 8 .                                                   19:    PWsizet ← GetPrefetchWindowSize(Pt )
+                                                                           20:    if PWsizet , 0 then
+                                                                           21:        ∆maj ← FindTrend(N _split)
+found in almost any part of that sequence. In that case, a                 22:        if ∆maj , ∅ then
+smaller window can be more effective as it reduces the total               23:             Read PWsizet pages with ∆maj stride from Pt
+number of operations. So instead of considering the entire                 24:         else
+AccessHistory, we start with a smaller window that start                   25:             Read PWsizet pages around Pt with latest
+from the head position (Hhead ) of AccessHistory. For a                        ∆maj
+window of size w, we find the major ∆ appearing in the                     26:   else
+Hhead , Hhead−1 , ..., Hhead−w −1 elements.                                27:       Read only page Pt
+   However, in the presence of short-term irregularities,
+small windows may not detect a majority. To address this, the
+prefetcher starts with a small detection window and doubles                  At time t 7 , the trend starts to shift from -3 to +2. At
+the window size up to AccessHistory size until it finds a                  that time, t 4 –t 7 window does not have a majority ∆, which
+majority; otherwise, it determines the absense of a majority.              doubles the window to consider t 0 –t 7 . This window does
+The smallest window size can be controlled by Nsplit .                     not have any majority ∆ either (Figure 5b). However, at t 8 ,
+                                                                           we will find a majority ∆ of +2 within t 5 –t 8 window and
+   Example. Let us consider a AccessHistory with Hsize = 8
+                                                                           adapt to the new trend (Figure 5c).
+and Nspl it = 2. Say pages with the following addresses:
+                                                                             Similarly, at t 15 , we have a majority of +2 in the t 8 –t 15 ,
+0x48, 0x45, 0x42, 0x3F, 0x3C, 0x02, 0x04, 0x06, 0x08, 0x0A,
+                                                                           which will continue to the +2 trend found at t 8 while ignoring
+0x0C, 0x10, 0x39, 0x12, 0x14, 0x16, were requested in that
+                                                                           the short-term variations at t 12 and t 13 (Figure 5d).
+order. Figure 5 shows the corresponding ∆ values stored in
+AccessHistory, with t 0 being the earliest and t 15 being the                3.2.2 Prefetch Candidate Generation. So far we have fo-
+latest request. At ti , Hhead stays at the ti -th slot.                    cused on identifying the presence of a trend. Algorithm 2
+   FindTrend in Algorithm 1 will initially try to detect a                 determines whether and how to use that trend for prefetch-
+trend using a window size of 4. Upon failure, it will look for             ing for a request for page Pt .
+a trend first within a window size of 8.                                     We determine the prefetch window size (PWsizet ) based on
+   At time t 3 , FindTrend successfully finds a trend of -3                the accuracy of prefetches between two consecutive prefetch
+within the t 0 –t 3 window (Figure 5a).                                    requests (see GetPrefetchWindowSize). Any cache hit
+                                                                       6
+of the prefetched data between two consecutive prefetch               Cache                 Process 1          Process 2       …                   Process N        User
+requests indicates the overall effectiveness of the prefetch.         Hit 0.27us                                                                                    Space
+                                                                                             File Read/Write                     Page Fault
+In case of high effectiveness (i.e., high cache hit), PWsizet                         Virtual File System          VFS       Memory Management              MMU
+                                                                                                                                                                    Kernel
+                                                                                            (VFS)                                                                   Space
+                                                                              2.1us                                Cache        Unit (MMU)                  Cache
+is expanded until it reaches a maximum size (PWsizemax ).
+On the other hand, low cache hit indicates low effective-                                        Leap
+ness; in that case, the prefetch window size gets reduced.                                                                  Prefetcher
+                                                                      Cache                                                                     Prefetch
+                                                                                               Process Specific              Trend
+However, in the presence of drastic drops, prefetching is             Miss
+                                                                                             Page Access Tracker            Detection
+                                                                                                                                               Candidate
+                                                                              4.3us                                                            Generation
+not suspended immediately. The prefetch window is shrunk
+                                                                                                                                Eager Cache Eviction
+smoothly to make the algorithm flexible to short-term ir-
+regularities. When prefetching is suspended, no extra pages
+                                                                                                                      Remote Memory                                 Storage
+are prefetched until a new trend is detected. This is to avoid
+cache pollution during irregular/unpredictable accesses.
+   Given a non-zero PWsize , the prefetcher brings in PWsize          Figure 6: Leap has a faster data path for a cache miss.
+pages following the current trend, if any (DoPrefetch). If
+no majority trend exists, instead of giving up right away,               Memory Complexity. The Boyer-Moor Majority Voting al-
+it speculatively brings PWsize pages around Pt ’s offset fol-         gorithm operates on constant memory space. FindTrend
+lowing the previous trend. This is to ensure that short-term          just invokes the Boyer-Moor Majority Voting algorithm and
+irregularities cannot completely suspend prefetching.                 does not require any additional memory to execute. So, the
+                                                                      Trend Detection algorithm needs O(1) space to operate.
+   Prefetching in the Presence of Irregularity. FindTrend can            Correctness of Trend Detection. The correctness of Find-
+detect a trend within a window of size w in the presence of           Trend depends on that of the Boyer-Moor Majority Voting
+at most ⌊w/2⌋ − 1 irregularities within it. If the window size        algorithm, which always provides the majority element, if
+is too small or the window has multiple perfectly interleaved         one exists, in linear time (see [16] for the formal proof).
+threads with different strides, FindTrend will consider it as
+random pattern. In that case, if the PWsize has a non-zero            4       SYSTEM DESIGN
+value then it performs a speculative prefetch (line 25) with          We have implemented our prefetching algorithm as a data
+the previous ∆maj . If that ∆maj is one of the interleaved            path replacement for memory disaggregation frameworks
+strides, then this speculation will cause cache hit and con-          (we refer to this design as Leap data path) alongside the tra-
+tinue. Otherwise, PWsize will eventually be zero and the              ditional data path in Linux kernel v4.4.125. Leap has three
+prefetcher will stop bringing unnecessary pages. In that case,        primary components: a page access tracker to isolate pro-
+the prefetcher cannot be worse than the existing prefetch             cesses, a majority-based prefetching algorithm, and an eager
+algorithms.                                                           cache eviction mechanism. All of them work together in the
+                                                                      kernel space to provide a faster data path. Figure 6 shows the
+                                                                      basic architecture of Leap’s remote memory access mecha-
+3.3    Analysis
+                                                                      nism. It takes only around 400 lines of code to implement
+    Time Complexity. The FindTrend function in Algorithm 1            the page access tracker, prefetcher, and the eager eviction
+initially tries to detect trend aggressively within a smaller         mechanism.
+window using the Boyer-Moor Majority Voting algorithm. If
+it fails, then it expands the window size. The Boyer-Moor Ma-         4.1         Page Access Tracker
+jority Voting algorithm (line 6) detects a majority element (if
+                                                                      Leap isolates each process’s page access data paths. The page
+any) in O(w) time, where w is the size of the window. In the
+                                                                      access tracker monitors page accesses inside the kernel to
+worst case, it will invoke the Boyer-Moor Majority Voting
+                                                                      provide the prefetcher with enough information to detect
+algorithm for O(loдHsize ) times. However, as the windows
+                                                                      the page access trend of a specific application. Leap does not
+are continuous, searching in a new window does not need
+                                                                      monitor in-memory pages (hot pages) because continuously
+to start from the beginning and the algorithm never access
+                                                                      scanning and recording the hardware access bits of a large
+the same item twice. Hence, the worst-case time complexity
+                                                                      number of pages causes significant computational overhead
+of the FindTrend function is O(Hsize ), where Hsize is the
+                                                                      and memory consumption. Instead, it monitors only the
+size of the AccessHistory queue. For smaller Hsize the com-
+                                                                      cache look-ups and records the access sequence of the pages
+putational complexity is constant. Even for Hsize = 32, the
+                                                                      after I/O requests or page faults, trading off small loss in
+prefetcher provides significant performance gain (§5) that
+                                                                      access pattern detection accuracy for low resource overhead.
+greatly outweighs the slight extra computational cost.
+                                                                      As temporal locality in the virtual memory space results in
+                                                                  7
+spatial locality in the remote address space, just monitoring          Leap instantaneously frees the page cache and removes it
+the remote page accesses is often enough.                              from the PrefetchFifoLruList. As an accurate prefetcher
+   The page access tracker is added as a separate control              is timely in using the prefetched data, in Leap, prefetched
+unit inside the kernel. Upon a page fault, during the page-in          caches do not wait long in the PrefetchFifoLruList to
+operation (do_swap_page() under mm/memory.c), we notify                get evicted by the background process. This eager eviction
+(log_access_history()) Leap’s page access tracker about                of prefetch caches reduces the scan time to select eviction
+the page-fault and the process involved. Leap maintains                candidates. As a result, the wait time to find and allocate
+process-specific fixed-size (Hsize ) FIFO AccessHistory cir-           new pages also reduces - on average, page allocation time is
+cular queues to record the page access history. Instead of             reduced by 750ns (36% less than the usual). Thus, new pages
+recording exact page addresses, however, we only store the             can be brought to the memory more quickly leading to a
+difference between two consecutive requests (∆). For exam-             reduction in the overall data path latency.
+ple, if page faults happen for addresses 0x2, 0x5, 0x4, 0x6,              However, if the prefetched pages need to be evicted
+0x1, 0x9, then AccessHistory will store the corresponding              even before they get consumed (e.g., at severe global
+∆ values: 0, +3, -1, +2, -5, +8. This reduces the storage space        memory pressure or extreme constrained prefetch cache size
+and computation overhead during trend detection (§3.2.1).              scenario), due to the lack of any access history, prefetched
+                                                                       pages will follow a FIFO eviction order among themselves
+4.2    The Prefetcher                                                  from the PrefetchFifoLruList. Reclamation of other
+                                                                       memory (file-backed or anonymous page) follows the
+To increase the probability of cache hit, Leap incorporates
+                                                                       existing LRU eviction policy in kernel. We modify the
+the majority trend-based prefetching algorithm (§3.2). Here,
+                                                                       kernel’s Memory Management Unit (mm/swap_state.c) to
+the prefetcher considers each process’s earlier remote page
+                                                                       add the prefetch eviction related functions.
+access histories available in the respective AccessHistory to
+                                                                          Except for the above mentioned re-directions or modifica-
+efficiently identify the access behavior of different processes.
+                                                                       tions, we do not modify any other existing kernel functions.
+Because threads of the same process share memory with each
+other, we choose process-level detection over thread-based.
+Thread-based pattern detection may result in requesting the            4.4    Remote I/O Interface
+same page for prefetch multiple times for different threads.           Similar to existing works [9, 31], Leap uses an agent in
+   Two consecutive page access requests are temporally cor-            each host machine to expose a remote I/O interface to the
+related in the sense that they may happen together in the              VFS/VMM over RDMA. The host machine’s agent commu-
+future. The ∆ values stored in the AccessHistory records               nicates to another remote agent with its resource demand
+the spatial locality in the temporally correlated page accesses.       and performs remote memory mapping. The whole remote
+Therefore, the prefetcher utilizes both temporal and spatial           memory space is logically divided into fixed-size memory
+localities of page accesses to predict future page demand.             slabs. A host agent can map slabs across one or more remote
+   The prefetcher is also added as a separate control                  machine(s) according to its resource demand, load balancing,
+unit inside the kernel. While paging-in, instead of going              and fault tolerance policies.
+through the default swapin_readahead(), we re-route it                    The host agent maintains a per CPU core RDMA connec-
+through the prefetcher’s do_prefetch() function. When-                 tion to the remote agent. We use the multi-queue IO queuing
+ever the prefetcher decides the set of pages which can                 mechanism where each CPU core is configured with an indi-
+be accessed in future, Leap bypasses the expensive re-                 vidual RDMA dispatch queue for staging remote read/write
+quest scheduling and batching operations of the block                  requests. Upon receiving a remote I/O request, the host gen-
+layer (swap_readpage()/swap_writepage() for paging                     erates/retrieves a slot identifier, extracts the remote memory
+and generic_file_read()/generic_file_write() for                       address for the page within that slab, and forwards the re-
+the file systems) and invokes leap_remote_io_request()                 quest to the RDMA dispatch queue to perform read/write
+to re-direct the request through Leap’s asynchronous remote            over the RDMA NIC. During the whole process, Leap com-
+I/O interface over RDMA (§4.4).                                        pletely bypasses the expensive block layer operations.
+
+4.3    Eager Cache Eviction                                            4.5    Resilience, Scalability, and Load
+Leap maintains a circular linked list of prefetched caches                    Balancing
+(PrefetchFifoLruList). Whenever a page is fetched from                 One can use the existing memory disaggregation frameworks
+the remote memory, besides the kernel’s global LRU lists,              [9, 31, 65] and still have the performance benefits of Leap
+Leap adds it at the tail of the PrefetchFifoLruList. After             while maintaining respective scalability and fault tolerance
+the prefetch cache gets hit and the page table is updated,             characteristics. We do not claim any innovation here. In
+                                                                   8
+our implementation, the host agent leverages power of two
+                                                                            1                                            1
+choices [53] to minimize memory imbalance across remote
+                                                                           0.8                                          0.8
+machines, and remote in-memory replication is the default                                           D-VMM
+                                                                           0.6                                          0.6
+
+
+
+
+                                                                     CDF
+fault tolerance mechanism in Leap.
+
+
+
+
+                                                                                                                  CDF
+                                                                                                    D-VMM+Leap
+                                                                           0.4                      D-VFS               0.4
+                                                                           0.2                      D-VFS+Leap          0.2
+5     EVALUATION
+                                                                            0                                            0
+We have evaluated Leap over a 56 Gbps InfiniBand RDMA                        0.01      1         100      10000           0.01    1         100      10000
+                                                                                           Latency (us)                               Latency (us)
+network on CloudLab [3]. Our key results are as follows:
+• Leap provides a faster data path to remote memory. La-                            (a) Sequential                               (b) Stride-10
+  tency for 4KB remote page accesses improves by up to
+  104.04× at the median and 22.06× at the tail in case of           Figure 7: Leap provides lower 4KB page access latency
+  Disaggregated VMM. In case of Disaggregated VFS, the              for both sequential and stride access patterns.
+  latency benefit is up to 24.96× at the median and 17.32×
+  at the tail (§5.1).
+                                                                       Due to Leap’s faster data path, for Sequential, it improves
+• Our prefetching algorithm outperforms its counterparts            the median by 4.07× and 99-th percentile by 5.48× for disag-
+  (Next-K, Stride, and Linux Read-Ahead) by up to 1.62× in          gregated VMM (Figure 7a). For Stride-10, as the prefetcher
+  terms of cache pollution and up to 10.47× for cache miss.         can detect strides efficiently, Leap performs almost as good as
+  It improves prefetch coverage by up to 37.51%. (§5.2)             it does during the sequential accesses. As a result, in terms of
+• Leap improves end-to-end application completion times             4KB page access latency, Leap improves disaggregated VMM
+  of unmodified PowerGraph, NumPy, VoltDB and Mem-                  by 104.04× at the median and 22.06× at the tail (Figure 7b).
+  Cached by up to 9.84× and their throughput by up to                  Leap provides similar performance benefit during memory
+  10.16× over existing memory disaggregation solutions              disaggregation through the file abstraction as well. During
+  (§5.3).                                                           sequential access, Leap improves 4KB page access latency
+                                                                    by 1.99× at the median and 3.42× at the 99th percentile.
+   Methodology. As mentioned earlier, we integrated Leap            During stride access, the median and 99th percentile latency
+inside the Linux kernel, both in its VMM and VFS data paths.        improves by 24.96× and 17.32×, respectively.
+As a result, we evaluate its impact on three primary mediums.          As the idea of using far/remote memory for storing cold
+• Local disks: Here, Linux swaps to a local HDD and SSD.            data is getting more popular these days [8, 31, 44], through-
+• Disaggregated VMM (D-VMM): To evaluate Leap’s benefit             out the rest of the evaluation, we focus only on remote paging
+   for disaggregated VMM system, we integrate Leap with             through a disaggregated VMM system.
+   the latest commit of Infiniswap on GitHub [4].
+• Disaggregated VFS (D-VFS): To evaluate Leap’s benefit for a       5.2          Performance Benefit of the Prefetcher
+   disaggregated VFS system, we add Leap to Remote Regions          In this section, we focus on the effectiveness of the prefetcher
+   [9] that we implemented as it is not open-source.                itself for real-world applications with complex access pat-
+For both the memory disaggregation systems, we use respec-          terns. We choose the PowerGraph workload because it has
+tive load balancing and fault tolerance mechanism. Unless           significant amount of all three – stride, sequential, and irreg-
+otherwise specified, we use AccessHistory buffer size Hsize         ular – remote memory access patterns.
+= 32, and maximum prefetch window size PWsizemax = 8.                  We start with dissecting the latency contribution of our
+   Each machine in our evaluation has 64 GB of DRAM and             prefetcher. Then, we evaluate its efficiency over existing
+2× Intel Xeon E5-2650v2 with 32 virtual cores supporting            prefetchers. For the latter, we run PowerGraph on disk to
+AVX instructions.                                                   separate only the prefetching algorithm’s benefit without
+                                                                    any other data path optimizations.
+5.1    Microbenchmark                                                  5.2.1 Performance Benefit Breakdown. Figure 8a shows
+We start by analyzing Leap’s latency characteristics with the       the performance benefit breakdown for each component of
+two simple access patterns described in Section 2.                  Leap data path. For PowerGraph at 50% memory limit, due
+   During sequential access, due to prefetching, 80% of the         to data path optimizations, Leap provides with single-digit
+total page requests hit the cache in the default mechanism.         µs latency for 4KB page accesses up to the 95th percentile.
+On the other hand, during stride access, all prefetched pages       Inclusion of the prefetcher ensures sub-µs 4KB page access
+brought in by the Linux prefetcher are unused and every             latency up to the 85th percentile and improves the 99-th
+page access request experience a cache miss.                        percentile latency by 11.4% over Leap’s optimized data path.
+                                                                9
+                   100                      Data path optimizations                                                                                                                                                     1
+                                                                      SSD + Read-
+                                                                         Ahead                                              257.55                                       100                             87 90
+                                            Data path optimizations +                                                                                                                                                  0.8
+
+
+
+
+                                                                                                                                                        Percentage (%)
+                                            Prefetcher                 SSD + Leap                                                                                         80                   71
+  CCDF (%)
+
+
+
+
+                                                                                                                          206.65
+                                            Data path optimizations +   Prefetcher                                                                                             55                                      0.6
+
+
+
+
+                                                                                                                                                                                                                 CDF
+                   10                                                                                                                                                     60                        52
+                                            Prefetcher + Eviction     HDD + Read-                                                                                                   46 45 44                                                Next-N-Line
+                                                                         Ahead                                                        424.47                              40                                           0.4                  Stride
+                                                                      HDD + Leap                                                                                          20                                           0.2                  Read-Ahead
+                                                                       Prefetcher                                           263.9
+                                                                                                                                                                                                                                            Leap
+                       1                                                                                                                                                   0
+                           0      10       20       30                  40                                0      200      400                600                                                                        0
+                            4KB Page Access Latency (μs)                                                      Completion Time (s)                                         Accuracy      Coverage                        0.0001   0.1      100   100000
+                                                                                                                                                                 Next-N-Line Stride Read-Ahead Leap
+                                                                                                                                                                                                                                    Time (ms)
+                           (a) Benefit Breakdown                                (b) Prefetcher with Slow Storage
+                                                                                                                                                                          (a) Correctness of Prefetch                    (b) Timeliness of Prefetch
+Figure 8: The prefetcher provides performance benefit
+for different storage systems.                                                                                                                          Figure 10: Performance analysis of Leap’s prefetcher.
+
+
+
+                   5       4.9                                                                     1000           885.9                                   Impact on the Cache. As the volume of data fetched in
+                                 3.9 3.9
+                                                                             Completion Time (s)
+Count (Millions)
+
+
+
+
+                   4                                                                               800                                                  cache increases, prefetch hit rate increases. However, thrash-
+                                           3.0                                                            683.9
+                   3                                                                               600
+                                                                                                                          462.5                         ing begins as soon as the working set exceeds cache capacity.
+                   2                                    1.6
+                                                  1.1                                              400                                                  As a result, useful demand-fetched pages are evicted. Fig-
+                   1                                                                                                               263.9
+                                                              0.3 0.2
+                                                                                                   200                                                  ure 9a shows that Leap’s prefetcher uses 28.15%–62.13%
+             0
+                   Cache Add                         Cache Miss                           0                                                             fewer page caches than the other prefetching algorithms.
+            Next-N-Line Stride                   Read-Ahead Leap                     Next-N-Line           Stride    Read-Ahead            Leap
+                                                                                                                                                          A successful prefetcher reduces the number of cache
+                            (a) Impact on cache                                         (b) Application Performance
+                                                                                                                                                        misses by bringing the most accurate pages into cache. Leap’s
+                                                                                                                                                        prefetcher has the smallest cache miss: it experiences 7.19×,
+Figure 9: The prefetcher improves performance by re-
+                                                                                                                                                        10.47×, and 1.736× fewer cache miss events w.r.t. Next-N-
+ducing both cache pollution and cache miss events.
+                                                                                                                                                        Line, Stride, and Read-Ahead, respectively (Figure 9a).
+
+                                                                                                                                                           Application Performance. Due to the improvement in
+The eager eviction policy reduces the page cache allocation                                                                                             cache pollution and reduction of cache miss, using Leap’s
+time and improves the tail latency by another 22.2%.                                                                                                    prefetcher, PowerGraph experiences the lowest comple-
+   5.2.2 Performance Benefit for Slow Storage. To observe                                                                                               tion time. PowerGraph experiences 2.59×, 3.36×, and 1.75×
+the usefulness of the prefetcher for slow disk access, we                                                                                               higher completion time than Leap when using Next-N-Line,
+incorporate it to Linux’s default data path while paging to                                                                                             Stride, and Read-Ahead, respectively (Figure 9b).
+disk. Due to the majority based prefetching algorithm, the
+                                                                                                                                                           Effectiveness. If a prefetcher brings every possible page in
+overall application run time improves by 1.25× and 1.61×
+                                                                                                                                                        the page cache, then it will be 100% accurate. However, in
+over SSD and HDD using the default prefetcher, respectively
+                                                                                                                                                        reality, one cannot have an infinite cache space due to large
+(Figure 8b).
+                                                                                                                                                        data volumes and/or multiple applications running on the
+   5.2.3 Prefetch Utilization. Here, we run PowerGraph on                                                                                               same machine. Besides, optimistically bringing pages may
+disk (with existing block layer based data path) with 50%                                                                                               create cache contention, which reduces overall performance.
+memory limit and compared the prefetching algorithm with                                                                                                   Leap’s prefetcher trades off cache pollution with compara-
+the following practical and realtime prefetching techniques:                                                                                            tively lower accuracy. Compare to other prefetchers, it shows
+• Next-N-Line Prefetcher [52] aggressively brings N pages                                                                                               0.9–10.88% lower accuracy (Figure 10a). This accuracy loss is
+   sequentially mapped to the page with the cache miss if                                                                                               linear to the number of cache add done by the prefetchers. As
+   they are not in the cache.                                                                                                                           all the other prefetchers bring in lots of pages, their chances
+                                                                                                                                                        of getting lucky hits also increase. Although Leap has the
+• Stride Prefetcher [13] brings pages following a stride pat-
+                                                                                                                                                        lowest accuracy, its high coverage (3.06–37.51%) (Figure 10a)
+   tern relative to the current page upon a cache miss. The
+                                                                                                                                                        allows it to serve with accurate prefetches with a lower cache
+   aggressiveness of this prefetcher depends on the accuracy
+                                                                                                                                                        pollution cost. At the same time, it has an improved time-
+   of the past prefetch.
+                                                                                                                                                        liness (Figure 10b) over Read-Ahead (Next-K-Line) 12.37×
+• Linux Read-Ahead prefetches an aligned block of pages                                                                                                 (13.9×) at the median and 12.47× (1.52×) at the tail. Due to
+   containing the faulted page [72]. Linux uses prefetch hit                                                                                            the higher coverage, better timeliness, and almost similar ac-
+   count and an access history of size 2 to control the aggres-                                                                                         curacy, Leap’s prefetcher thus outperforms others in terms of
+   siveness of the prefetcher.                                                                                                                          application level performance (Figure 9b). Note that despite
+                                                                                                                                                   10
+                                                                                                                                                                                                                             1057.9
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                       119
+                                                                                                                                                                                                                                                                                                                                                                                                               119
+                                                                                                                                                                                                                                                                                                                                                                                                                       119
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                   119
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              117
+                                                                                                          710.6
+
+
+
+
+                                                                                                                                                                                                            1512.6
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                Disk Never finishes
+                                                                                            Disk Never finishes
+
+
+
+
+                                                                                                                                                                                 1332.4
+                        800
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                           107
+                                                                                                                                                     1600                                                                                                                  38.6 37.0 37.0
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                    Disk Never finishes
+                                                                                                                                                                                                                                                                                                                       35.6
+
+
+
+
+                                                                                                                               Completion Time (s)
+                                                                                                                                                                                                                                                                      40                                                                                                                         120
+  Completion Time (s)
+
+
+
+
+                                                            424.5
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                               OPS (Thousands)
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      97
+                                                                                                                                                                                                 835.2
+
+
+
+
+                                                                                                                                                                                                                                      757.0
+
+                                                                                                                                                                                                                                                    TPS (Thousands)
+                        600
+
+
+
+
+                                                                                                                                                                                                         660.2
+                                                                                                                                                     1200
+
+
+
+
+                                                                                                                  298.5
+
+
+
+
+                                                                                                                                                            551.9
+                                                                                                                                                                     551.9
+                                                                                                                                                                             551.9
+                                                                                                                                                                                                                                                                      30
+
+
+                                                                    214.6
+                                                                                                                                                                                                                                                                                                                                                                                                  80
+
+
+
+
+                                                                            142.2
+                        400                                                                                                                           800
+                              116.2
+                                       118.3
+                                               117.4
+                                                                                                                                                                                                                                                                      20                                       12.9                                               15.6
+                        200                                                                                                                           400                                                                                                             10                                                                                                                          40
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                    11
+                                                                                                                                                                                                                                                                                                        1.0                                               1.5
+                          0                                                                                                                             0                                                                                                              0                                                                                                                           0
+                                       D-VMM
+
+
+
+
+                                                                    D-VMM
+
+
+
+
+                                                                                         D-VMM
+
+
+
+
+                                                                                                                                                                     D-VMM
+
+
+
+
+                                                                                                                                                                                                 D-VMM
+
+
+
+
+                                                                                                                                                                                                                             D-VMM
+                              Disk
+
+
+                                               D-VMM+Leap
+                                                            Disk
+
+
+                                                                            D-VMM+Leap
+
+
+
+
+                                                                                                                  D-VMM+Leap
+
+
+
+
+                                                                                                                                                                             D-VMM+Leap
+
+
+
+
+                                                                                                                                                                                                         D-VMM+Leap
+
+
+
+
+                                                                                                                                                                                                                                      D-VMM+Leap
+                                                                                                                                                            Disk
+
+
+
+
+                                                                                                                                                                                          Disk
+
+
+
+
+                                                                                                                                                                                                                      Disk
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                               D-VMM
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                           D-VMM
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      D-VMM
+                                                                                                                                                                                                                                                                                                                                                                                                                       D-VMM+Leap
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                   D-VMM+Leap
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              D-VMM+Leap
+                                                                                                                                                                                                                                                                                   D-VMM
+
+
+
+
+                                                                                                                                                                                                                                                                                                               D-VMM
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                          D-VMM
+                                                                                                                                                                                                                                                                                           D-VMM+Leap
+
+
+
+
+                                                                                                                                                                                                                                                                                                                       D-VMM+Leap
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                  D-VMM+Leap
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                       Disk
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                    Disk
+                                                                                                                                                                                                                                                                           Disk
+
+
+
+
+                                                                                                                                                                                                                                                                                                        Disk
+                                      100%                          50%                             25%                                                             100%                         50%                         25%                                                  100%                         50%                                        25%                                                 100%                         50%                                        25%
+
+ (a) PowerGraph Completion Time                                                                                                                      (b) NumPy Completion Time                                                                                             (c) VoltDB Throughput                                                                                                 (d) Memcached Throughput
+
+Figure 11: Leap provides lower completion times and higher throughput over Infiniswap’s default data path for
+different memory limits. Note that lower is better for completion time, while higher is better for throughput.
+
+having the best timeliness, Stride has the worst coverage and                                                                                                                                                                                                             5.3.2 NumPy. We use NumPy to perform a matrix mul-
+completion time that impedes its overall performance.                                                                                                                                                                                                                  tiplication over two large matrices that is pretty common
+                                                                                                                                                                                                                                                                       in any computational application of linear algebra (e.g., ma-
+5.3                       Leap’s Overall Impact on Applications                                                                                                                                                                                                        chine learning). We load two matrices of non-zero floating
+Finally, we evaluate the overall benefit of Leap (including all                                                                                                                                                                                                        points with 100k × 100 and 50k × 100 dimensions from pre-
+its components). We use four real-world memory-intensive                                                                                                                                                                                                               viously stored file and perform matrix dot product on them.
+application and workload combinations with different data                                                                                                                                                                                                              Here, the peak memory usage is 38.2 GB.
+access patterns (Figure 3) used in prior works:                                                                                                                                                                                                                           Leap can detect most of the remote page access patterns
+                                                                                                                                                                                                                                                                       (10.4% better than Linux’s default prefetcher). As a result,
+• Twitter dataset[43] on PowerGraph[28];
+                                                                                                                                                                                                                                                                       similar to PowerGraph, for NumPy, Leap improves the com-
+• Matrix multiplication on NumPy[57];                                                                                                                                                                                                                                  pletion time by 1.27× and 1.4× for Infiniswap at 50% and 25%
+• TPC-C benchmark[7] on VoltDB [70];                                                                                                                                                                                                                                   memory limit, respectively (Figure 11b). The 4KB page access
+• Facebook workloads[12] on Memcached [5]                                                                                                                                                                                                                              time improves by 5.28× and 2.88× at the 99-th percentile at
+   The peak memory usage of these applications varies from                                                                                                                                                                                                             50% and 25% cases, respectively.
+9 GB to 38.2 GB. Unless otherwise mentioned, we use the
+same workload and application parameters as in prior works                                                                                                                                                                                                                5.3.3 VoltDB. Latency-sensitive applications like VoltDB
+[9, 31]. To prompt remote paging, we limit an application’s                                                                                                                                                                                                            suffers a lot due to the paging overhead. During paging, due
+memory usage to fit 100%, 50%, 25% of its peak memory us-                                                                                                                                                                                                              to Linux’s slower data path, Infiniswap suffers (65.12% and
+age through cgroups [2], a Linux kernel feature to control                                                                                                                                                                                                             95.72% lower throughput than local memory behavior on 50%
+and monitor a process’s system resource usage. Here, we                                                                                                                                                                                                                and 25%, respectively). In contrast, Leap’s better prefetching
+considered the extreme memory constrain (e.g., 25%) to vali-                                                                                                                                                                                                           (11.6% better than Read-Ahead) and instant cache eviction
+date the applicability of Leap to recent resource (memory)                                                                                                                                                                                                             improves the 4KB page access time – 2.51× and 2.7× better
+disaggregation frameworks that are expected to operate on                                                                                                                                                                                                              99-th percentile at 50% and 25% cases, respectively. How-
+minimal amount of local memory [65].                                                                                                                                                                                                                                   ever, while executing short random transactions, VoltDB has
+                                                                                                                                                                                                                                                                       irregular page access pattern (69% of total remote page ac-
+   5.3.1 PowerGraph. PowerGraph suffers significantly for                                                                                                                                                                                                              cesses). At that time, Leap prefetcher’s adaptive throttling
+cache misses in Infiniswap (Figure 11a). In contrast, Leap ex-                                                                                                                                                                                                         helps the most by not congesting the RDMA. Overall, Leap
+periences more cache hit as its prefetcher can detect 19.03%                                                                                                                                                                                                           faces smaller throughput loss (3.78% and 57.97% lower than
+more remote page access patterns over Read-Ahead. The                                                                                                                                                                                                                  local memory behavior on 50% and 25% memory limits, re-
+faster the prefetch cache hit happens, the faster the eager                                                                                                                                                                                                            spectively). Leap improves Infiniswap’s throughput by 2.76×
+cache eviction mechanism frees up page caches and eventu-                                                                                                                                                                                                              and 10.16× for 50% and 25% configurations, respectively (Fig-
+ally help in faster page allocations for new prefetch. Besides,                                                                                                                                                                                                        ure 11c).
+due to more accurate prefetching, Leap reduces the wastage
+in both cache space and RDMA bandwidth. This improves                                                                                                                                                                                                                     5.3.4 MemCached. This workload has mostly random re-
+4KB remote page access time by 8.17× and 2.19× at the 99-th                                                                                                                                                                                                            mote page access pattern. Leap’s prefetcher can detect most
+percentile for 50% and 25% cases, respectively. Overall, inte-                                                                                                                                                                                                         of them and avoids prefetching in the presence of random-
+gration of Leap to Infiniswap improves the completion time                                                                                                                                                                                                             ness. This results in fewer remote requests and less cache
+by 1.56× and 2.38× at 50% and 25% cases, respectively.                                                                                                                                                                                                                 pollution. As a result, Leap provides MemCached with almost
+                                                                                                                                                                                                                                                                       the local memory level behavior at 50% memory limit while
+                                                                                                                                                                                                                                                   11
+                                                                                                                                                                 1600                      1429.6
+
+
+
+
+                                                                                                                                           Completion Time (s)
+                                                                                                                                                                 1200
+                               PowerGraph        NumPy                                     VoltDB           MemCached                                                                               836.7
+                                     726.1      734.3  739.6                                                                                                      800
+                       800    660.2                                               150    119.0      119.0     118.0     118.0                                            515.1
+ Completion Time (s)
+
+
+
+
+                                                                TPS (Thousands)
+                                                                                  120                                                                             400            214.8                        191.7
+                       600                                                                                                                                                                                             92.1      88.4     82.6
+                                                                                   90                                                                              0
+                       400
+                                                                                   60     35.6      33.7
+
+
+
+
+                                                                                                                                                                         D-VMM
+
+
+
+
+                                                                                                                                                                                            D-VMM
+
+
+
+
+                                                                                                                                                                                                               D-VMM
+
+
+
+
+                                                                                                                                                                                                                                  D-VMM
+                                                                                                                                                                                 D-VMM +
+
+
+
+
+                                                                                                                                                                                                    D-VMM +
+
+
+
+
+                                                                                                                                                                                                                       D-VMM +
+
+
+
+
+                                                                                                                                                                                                                                          D-VMM +
+                              143.2    155.3    158.5   160.2                                                  31.6     31.0
+                       200                                                         30
+
+
+
+
+                                                                                                                                                                                   Leap
+
+
+
+
+                                                                                                                                                                                                      Leap
+
+
+
+
+                                                                                                                                                                                                                         Leap
+
+
+
+
+                                                                                                                                                                                                                                            Leap
+                        0                                                           0
+                             No Limit 320        32       3.2                           No Limit 320        32       3.2
+                                  Prefetch Cache Size (MB)                                   Prefetch Cache Size (MB)
+                                                                                                                                                                        PowerGraph           NumPy              VoltDB           MemCached
+                             (a) Completion Time                                           (b) Throughput
+                                                                                                                                     Figure 13: Leap improves application-level perfor-
+Figure 12: Leap has minimal performance drop for In-                                                                                 mance when all four applications access remote mem-
+finiswap even in the presence of O(1) MB cache size.                                                                                 ory concurrently.
+
+
+                                                                                                                                     6   RELATED WORK
+the default data path of Infiniswap faces 10.1% throughput
+                                                                                                                                        Remote Memory Solutions. A good number of software
+loss (Figure 11d). At 25% memory limit, Leap deviates from
+                                                                                                                                     systems have been proposed over the years to access remote
+the local memory throughput behavior by only 1.7%. Here,
+                                                                                                                                     machine’s memory for paging [1, 19, 21, 25, 31, 44, 45, 50,
+the default data path of Infiniswap faces 18.49% throughput
+                                                                                                                                     55, 64, 65], global virtual machine abstraction [6, 24, 42],
+loss. In this phase, Leap improves Infiniswap’s throughput by
+                                                                                                                                     and distributed data stores and file systems [9, 20, 41, 47, 58].
+1.11× and 1.21× at 50% and 25% memory limits, respectively.
+                                                                                                                                     Hardware-based remote access using PCIe interconnects [48]
+Leap provides with 5.94× and 1.08× better 99-th percentile
+                                                                                                                                     or extended NUMA memory fabric [56] are also proposed
+4 KB page access time at 50% and 25% cases, respectively.
+                                                                                                                                     to disaggregate memory. Leap is complementary to these
+   5.3.5 Performance Under Constrained Cache Size. To ob-                                                                            works.
+serve Leap’s performance benefit in the presence of limited                                                                             Kernel Data Path Optimizations. With the emergence of
+prefetch cache size, we run the four application in 50% mem-                                                                         faster storage devices, several optimization techniques and
+ory limit configuration at different cache limit (Figure 12).                                                                        design principles have been proposed to fully utilize faster
+   For MemCached, as most of the accesses are of random                                                                              hardware. Considering the overhead of the block layer, differ-
+pattern, most of the performance benefit comes from Leap’s                                                                           ent service level optimizations and system re-designs have
+faster slow path. For the rest of the applications, as the                                                                           been proposed – examples include parallelism in batching
+prefetcher has better timeliness, most of the prefetched                                                                             and queuing mechanism [15, 75], avoiding interrupts and
+caches get used and evicted before the cache size hits the                                                                           context switching during I/O scheduling [11, 18, 74, 76],
+limit. For this reason, during O(1)MB cache size, all of these                                                                       better buffer cache management [33] etc. During remote
+applications face minimal performance drop (11.87 –13.05%)                                                                           memory access, optimization in data path has been pro-
+compared to the unlimited cache space scenario. Note that,                                                                           posed through request batching [36, 37, 71], eliminating page
+for NumPy, 3.2MB cache size is only 0.02% of its total remote                                                                        migration bottleneck [73], reducing remote I/O bandwidth
+memory usage.                                                                                                                        through compression [44], and network-level block devices
+                                                                                                                                     [46]. Leap’s data path optimizations are inspired by many of
+   5.3.6 Multiple Applications Running Together. We run all
+                                                                                                                                     them.
+four applications simultaneously with their 50% memory
+limit and observe the performance benefit of Leap for Infin-                                                                            Prefetching Algorithms. Many prefetching techniques
+iswap when multiple throughput- (PowerGraph, NumPy)                                                                                  exist to utilize hardware features [32, 34, 66, 80], compiler-
+and latency-sensitive applications (VoltDB, MemCached)                                                                               injected instructions [26, 39, 40, 60, 61], and memory-side
+concurrently request for remote memory access (Figure 13).                                                                           access pattern [22, 54, 67–69] for cache line prefetching.
+As Leap isolates each application’s page access path, its                                                                            They are often limited to specific access patterns, application
+prefetcher can consider individual access patterns while mak-                                                                        behavior, or require specified hardware design. More
+ing prefetch decisions. Therefore, it brings more accurate re-                                                                       importantly, they are designed for a lower level memory
+mote pages for each application and reduces contention over                                                                          stack than Leap’s prefetcher.
+the network. As a result, overall application performance                                                                               A large number of entirely kernel-based prefetching tech-
+improves by 1.1–2.4× over Infiniswap. To enable aggregate                                                                            niques have also been proposed to hide the latency over-
+performance comparison, we present end-to-end completion                                                                             head of file accesses and page faults [17, 23, 30, 38, 72].
+time of application-workload combinations defined earlier;                                                                           Among them, Linux Read-Ahead [72] is the most widely
+application-specific metrics improve as well.                                                                                        used. However, it does not consider the access history to
+                                                                                                                                12
+make prefetch decision. It was also designed for hiding disk
+seek time. Therefore, its optimistic looking around approach
+often results in lower cache utilization for remote memory
+access.
+   To the best of our knowledge, Leap is the first to consider
+a fully software-based kernel-level prefetching technique for
+DRAM with remote memory as a backing storage over fast
+RDMA-capable networks.
+
+7   CONCLUSION
+We propose a remote page prefetching algorithm, Leap, that
+relies on majority-based pattern detection instead of strict
+detection. We implement it in a leaner and faster data path
+for remote memory access over RDMA without any mod-
+ifications to the applications or hardware. By relying on a
+more permissible/approximate mechanism to detect access
+patterns instead of looking for trends in strictly consecutive
+accesses makes Leap resilient to short-term irregularities.
+   We have integrated Leap with two major memory disag-
+gregation systems (namely, Infiniswap and Remote Regions),
+and Leap improves the median and tail remote page access
+latencies by up to 104.04× and 22.62×, respectively, over the
+default data path in Linux. This leads to application-level
+performance improvements of 1.27–10.16× over the state-of-
+the-art solutions. Applying Leap to slower storage systems
+such as HDD and SSD leads to large performance benefits
+too.
+
+
+
+
+                                                                 13
+REFERENCES                                                                             [24] Michael J Feeley, William E Morgan, EP Pighin, Anna R Karlin,
+ [1] Accelio based network block device. https://github.com/accelio/                        Henry M Levy, and Chandramohan A Thekkath. 1995. Implementing
+     NBDX.                                                                                  global memory management in a workstation cluster. In SOSP.
+ [2] Cgroup. https://wiki.archlinux.org/index.php/cgroups.                             [25] Edward W. Felten and John Zahorjan. 1991. Issues in the implementation
+ [3] CloudLab. https://www.cloudlab.us.                                                     of a remote memory paging system. Technical Report. University of
+ [4] Infiniswap Github Repository. https://github.com/SymbioticLab/                         Washington.
+     infiniswap.                                                                       [26] Michael Ferdman, Cansu Kaynak, and Babak Falsafi. 2011. Proactive
+ [5] Memcached - A distributed memory object caching system. http:                          Instruction Fetch. In MICRO-44.
+     //memcached.org.                                                                  [27] Peter X Gao, Akshay Narayan, Sagar Karandikar, Joao Carreira, Sangjin
+ [6] The Versatile SMP (vSMP) Architecture. http://www.scalemp.com/                         Han, Rachit Agarwal, Sylvia Ratnasamy, and Scott Shenker. 2016. Net-
+     technology/versatile-smp-vsmp-architecture/.                                           work requirements for resource disaggregation. In OSDI.
+ [7] TPC Benchmark C (TPC-C). http://www.tpc.org/tpcc.                                 [28] Joseph E. Gonzalez, Yucheng Low, Haijie Gu, Danny Bickson, and
+ [8] Neha Agarwal and Thomas F Wenisch. 2017. Thermostat: Application-                      Carlos Guestrin. 2012. PowerGraph: Distributed Graph-Parallel Com-
+     transparent Page Management for Two-tiered Main Memory. In ASP-                        putation on Natural Graphs. In OSDI 12.
+     LOS.                                                                              [29] Joseph E Gonzalez, Reynold S Xin, Ankur Dave, Daniel Crankshaw,
+ [9] Marcos K. Aguilera, Nadav Amit, Irina Calciu, Xavier Deguillard,                       Michael J Franklin, and Ion Stoica. 2014. GraphX: Graph processing in
+     Jayneel Gandhi, Stanko Novaković, Arun Ramanathan, Pratap Subrah-                      a distributed dataflow framework. In OSDI.
+     manyam, Lalith Suresh, Kiran Tati, Rajesh Venkatasubramanian, and                 [30] James Griffioen and Randy Appleton. 1994. Reducing File System
+     Michael Wei. 2018. Remote regions: a simple abstraction for remote                     Latency Using a Predictive Approach. In USTC’94.
+     memory. In ATC 18.                                                                [31] J. Gu, Y. Lee, Y. Zhang, M. Chowdhury, and K. G. Shin. 2017. Efficient
+[10] Marcos K Aguilera, Nadav Amit, Irina Calciu, Xavier Deguillard,                        Memory Disaggregation with Infiniswap. In NSDI.
+     Jayneel Gandhi, Pratap Subrahmanyam, Lalith Suresh, Kiran Tati, Ra-               [32] Akanksha Jain and Calvin Lin. 2013. Linearizing Irregular Memory
+     jesh Venkatasubramanian, and Michael Wei. 2017. Remote memory in                       Accesses for Improved Correlated Prefetching. In MICRO-46.
+     the age of fast networks. In SoCC.                                                [33] Song Jiang, Xiaoning Ding, Feng Chen, Enhua Tan, and Xiaodong
+[11] Ameen Akel, Adrian M. Caulfield, Todor I. Mollov, Rajesh K. Gupta,                     Zhang. 2005. DULO: An Effective Buffer Cache Management Scheme
+     and Steven Swanson. 2011. Onyx: A Protoype Phase Change Memory                         to Exploit Both Temporal and Spatial Localities. In FAST.
+     Storage Array. In HotStorage’11.                                                  [34] Doug Joseph and Dirk Grunwald. 1997. Prefetching Using Markov
+[12] Berk Atikoglu, Yuehai Xu, Eitan Frachtenberg, Song Jiang, and Mike                     Predictors. In ISCA ’97.
+     Paleczny. 2012. Workload Analysis of a Large-scale Key-value Store.               [35] Anuj Kalia, Michael Kaminsky, and David G Andersen. 2014. Using
+     SIGMETRICS Perform. Eval. Rev. (2012).                                                 RDMA efficiently for key-value services. In SIGCOMM.
+[13] Jean-Loup Baer and Tien-Fu Chen. 1991. An Effective On-chip Preload-              [36] Anuj Kalia, Michael Kaminsky, and David G. Andersen. 2016. Design
+     ing Scheme to Reduce Data Access Penalty. In Proceedings of the 1991                   Guidelines for High Performance RDMA Systems. In ATC ’16.
+     ACM/IEEE Conference on Supercomputing (Supercomputing ’91).                       [37] Anuj Kalia, Michael Kaminsky, and David G Andersen. 2016. FaSST:
+[14] Claude Barthels, Simon Loesing, Gustavo Alonso, and Donald Koss-                       Fast, Scalable and Simple Distributed Transactions with Two-Sided
+     mann. 2015. Rack-Scale In-Memory Join Processing Using RDMA. In                        (RDMA) Datagram RPCs. In OSDI.
+     SIGMOD.                                                                           [38] Scott F. Kaplan, Lyle A. McGeoch, and Megan F. Cole. 2002. Adaptive
+[15] Matias Bjørling, Jens Axboe, David Nellans, and Philippe Bonnet. 2013.                 Caching for Demand Prepaging. SIGPLAN Not. (2002).
+     Linux Block IO: Introducing Multi-queue SSD Access on Multi-core                  [39] M. Khan, A. Sandberg, and E. Hagersten. 2014. A Case for Resource
+     Systems. In SYSTOR ’13.                                                                Efficient Prefetching in Multicores. In ICPP.
+[16] Robert S Boyer and J Strother Moore. 1991. MJRTY -âĂŤ A Fast                      [40] A. Kolli, A. Saidi, and T. F. Wenisch. 2013. RDIP: Return-address-stack
+     Majority Vote Algorithm. In Automated Reasoning. 105–117.                              Directed Instruction Prefetching. In MICRO.
+[17] Pei Cao, Edward W. Felten, and Kai Li. 1994. Implementation and                   [41] Chinmay Kulkarni, Aniraj Kesavan, Tian Zhang, Robert Ricci, and
+     Performance of Application-controlled File Caching. In OSDI ’94.                       Ryan Stutsman. 2017. Rocksteady: Fast Migration for Low-latency
+[18] A. M. Caulfield, A. De, J. Coburn, T. I. Mollow, R. K. Gupta, and S. Swan-             In-memory Storage. In SOSP.
+     son. 2010. Moneta: A High-Performance Storage Array Architecture                  [42] Yossi Kuperman, Joel Nider, Abel Gordon, and Dan Tsafrir. 2016. Par-
+     for Next-Generation, Non-volatile Memories. In MICRO.                                  avirtual Remote I/O. In ASPLOS.
+[19] Haogang Chen, Yingwei Luo, Xiaolin Wang, Binbin Zhang, Yifeng Sun,                [43] Haewoon Kwak, Changhyun Lee, Hosung Park, and Sue Moon. 2010.
+     and Zhenlin Wang. 2008. A transparent remote paging model for vir-                     What is Twitter, a Social Network or a News Media?. In WWW ’10.
+     tual machines. In International Workshop on Virtualization Technology.            [44] Andres Lagar-Cavilla, Junwhan Ahn, Suleiman Souhlal, Neha Agarwal,
+[20] Aleksandar Dragojević, Dushyanth Narayanan, Orion Hodson, and                          Radoslaw Burny, Shakeel Butt, Jichuan Chang, Ashwin Chaugule, Nan
+     Miguel Castro. 2014. FaRM: Fast Remote Memory. In NSDI.                                Deng, Junaid Shahid, Greg Thelen, Kamil Adam Yurtsever, Yu Zhao,
+[21] Sandhya Dwarkadas, Nikolaos Hardavellas, Leonidas Kontothanassis,                      and Parthasarathy Ranganathan. 2019. Software-Defined Far Memory
+     Rishiyur Nikhil, and Robert Stets. 1999. Cashmere-VLM: Remote                          in Warehouse-Scale Computers (ASPLOS ’19).
+     memory paging for software distributed shared memory. In IPPS/SPDP.               [45] Shuang Liang, Ranjit Noronha, and Dhabaleswar K Panda. 2005. Swap-
+[22] Viacheslav Fedorov, Jinchun Kim, Mian Qin, Paul V. Gratz, and                          ping to remote memory over Infiniband: An approach using a high
+     A. L. Narasimha Reddy. 2017. Speculative Paging for Future NVM                         performance network block device. In Cluster Computing.
+     Storage. In MEMSYS ’17.                                                           [46] S. Liang, R. Noronha, and D. K. Panda. 2005. Swapping to Remote
+[23] Viacheslav Fedorov, Jinchun Kim, Mian Qin, Paul V. Gratz, and                          Memory over InfiniBand: An Approach using a High Performance
+     A. L. Narasimha Reddy. 2017. Speculative Paging for Future NVM                         Network Block Device. In 2005 IEEE International Conference on Cluster
+     Storage. In Proceedings of the International Symposium on Memory                       Computing.
+     Systems (MEMSYS ’17).                                                             [47] Hyeontaek Lim, Dongsu Han, David G Andersen, and Michael Kamin-
+                                                                                            sky. 2014. MICA: A Holistic Approach to Fast In-Memory Key-Value
+                                                                                  14
+     Storage. In NSDI.                                                                   dynamics and bottlenecks of memory collaboration in cluster systems.
+[48] Kevin Lim, Jichuan Chang, Trevor Mudge, Parthasarathy Ranganathan,                  In CCGrid.
+     Steven K Reinhardt, and Thomas F Wenisch. 2009. Disaggregated                  [65] Yizhou Shan, Yutong Huang, Yilun Chen, and Yiying Zhang. 2018.
+     memory for expansion and sharing in blade servers. In ISCA.                         LegoOS: A Disseminated, Distributed OS for Hardware Resource Dis-
+[49] Xiaoyi Lu, Nusrat S. Islam, Md. Wasi-Ur-Rahman, Jithin Jose, Hari                   aggregation. In OSDI 18.
+     Subramoni, Hao Wang, and Dhabaleswar K. Panda. 2013. High-                     [66] Timothy Sherwood, Suleyman Sair, and Brad Calder. 2000. Predictor-
+     Performance Design of Hadoop RPC with RDMA over InfiniBand.                         directed Stream Buffers. In MICRO 33.
+     In ICPP ’13.                                                                   [67] Manjunath Shevgoor, Sahil Koladiya, Rajeev Balasubramonian, Chris
+[50] Evangelos P Markatos and George Dramitinos. 1996. Implementation                    Wilkerson, Seth H. Pugsley, and Zeshan Chishti. 2015. Efficiently
+     of a Reliable Remote Memory Pager. In USENIX ATC.                                   Prefetching Complex Address Patterns. In MICRO-48.
+[51] Marshall K. McKusick, William N. Joy, Samuel J. Leffler, and Robert S.         [68] Stephen Somogyi, Thomas F. Wenisch, Anastasia Ailamaki, and Babak
+     Fabry. 1984. A Fast File System for UNIX. ACM Trans. Comput. Syst.                  Falsafi. 2009. Spatio-temporal Memory Streaming. In ISCA ’09.
+     (1984).                                                                        [69] Santhosh Srinath, Onur Mutlu, Hyesoon Kim, and Yale N. Patt.
+[52] Sparsh Mittal. 2016. A Survey of Recent Prefetching Techniques for                  2007. Feedback Directed Prefetching: Improving the Performance
+     Processor Caches. ACM Comput. Surv. (2016).                                         and Bandwidth-Efficiency of Hardware Prefetchers. In HPCA ’07.
+[53] Michael Mitzenmacher, Andrea W. Richa, and Ramesh Sitaraman. 2001.             [70] Michael Stonebraker and Ariel Weisberg. 2013. The VoltDB Main
+     The Power of Two Random Choices: A Survey of Techniques and                         Memory DBMS. IEEE Data Engineering Bulletin (2013).
+     Results. Handbook of Randomized Computing (2001), 255–312. Issue 1.            [71] Shin-Yeh Tsai and Yiying Zhang. 2017. LITE Kernel RDMA Support
+[54] K.J. Nesbit and J.E. Smith. 2005. Data Cache Prefetching Using a Global             for Datacenter Applications. In SOSP ’17.
+     History Buffer. IEEE Micro (2005).                                             [72] Yair Wiseman, Song Jiang, Yair Wiseman, and Song Jiang. 2009. Ad-
+[55] Tia Newhall, Sean Finney, Kuzman Ganchev, and Michael Spiegel. 2003.                vanced Operating Systems and Kernel Applications: Techniques and
+     Nswap: A network swapping module for Linux clusters. In Euro-Par.                   Technologies. Information Science Reference - Imprint of: IGI Publish-
+[56] Stanko Novakovic, Alexandros Daglis, Edouard Bugnion, Babak Falsafi,                ing.
+     and Boris Grot. 2014. Scale-out NUMA. In ASPLOS.                               [73] Zi Yan, Daniel Lustig, David Nellans, and Abhishek Bhattacharjee.
+[57] Travis Oliphant. NumPy: A guide to NumPy. USA: Trelgol Publishing.                  2019. Nimble Page Management for Tiered Memory Systems (ASPLOS
+     http://www.numpy.org/ [Online; accessed <today>].                                   ’19).
+[58] Diego Ongaro, Stephen M Rumble, Ryan Stutsman, John Ousterhout,                [74] Jisoo Yang, Dave B. Minturn, and Frank Hady. 2012. When Poll is
+     and Mendel Rosenblum. 2011. Fast Crash Recovery in RAMCloud. In                     Better Than Interrupt. In FAST’12.
+     SOSP.                                                                          [75] Suli Yang, Tyler Harter, Nishant Agrawal, Salini Selvaraj Kowsalya,
+[59] John Ousterhout, Parag Agrawal, David Erickson, Christos Kozyrakis,                 Anand Krishnamurthy, Samer Al-Kiswany, Rini T. Kaushik, Andrea C.
+     Jacob Leverich, David Mazières, Subhasish Mitra, Aravind Narayanan,                 Arpaci-Dusseau, and Remzi H. Arpaci-Dusseau. 2015. Split-level I/O
+     Guru Parulkar, Mendel Rosenblum, Stephen M. Rumble, Eric Strat-                     Scheduling. In SOSP ’15.
+     mann, and Ryan Stutsman. 2010. The Case for RAMClouds: Scalable                [76] Young Jin Yu, Dong In Shin, Woong Shin, Nae Young Song, Jae Woo
+     High Performance Storage Entirely in DRAM. (2010).                                  Choi, Hyeong Seog Kim, Hyeonsang Eom, and Heon Young Yeom.
+[60] Leeor Peled, Shie Mannor, Uri Weiser, and Yoav Etsion. 2015. Semantic               2014. Optimizing the Block I/O Subsystem for Fast Storage Devices.
+     Locality and Context-based Prefetching Using Reinforcement Learning.                ACM Trans. Comput. Syst. (2014).
+     In ISCA ’15.                                                                   [77] Erfan Zamanian, Carsten Binnig, Tim Harris, and Tim Kraska. 2017.
+[61] Rodric M. Rabbah, Hariharan Sandanagobalane, Mongkol Ekpa-                          The End of a Myth: Distributed Transactions Can Scale. Proc. VLDB
+     nyapong, and Weng-Fai Wong. 2004. Compiler Orchestrated Prefetch-                   Endow. (2017).
+     ing via Speculation and Predication. In ASPLOS XI.                             [78] Qi Zhang, Mohamed Faten Zhani, Shuo Zhang, Quanyan Zhu, Raouf
+[62] Charles Reiss, Alexey Tumanov, Gregory R Ganger, Randy H Katz, and                  Boutaba, and Joseph L Hellerstein. 2012. Dynamic energy-aware
+     Michael A Kozuch. 2012. Heterogeneity and dynamicity of clouds at                   capacity provisioning for cloud computing environments. In ICAC.
+     scale: Google trace analysis. In SoCC.                                         [79] Yiwen Zhang, Juncheng Gu, Youngmoon Lee, Mosharaf Chowdhury,
+[63] Wolf Rödiger, Tobias Mühlbauer, Alfons Kemper, and Thomas Neu-                      and Kang G. Shin. 2017. Performance Isolation Anomalies in RDMA.
+     mann. 2015. High-speed Query Processing over High-speed Networks.                   In KBNets.
+     Proc. VLDB Endow. (2015).                                                      [80] Huaiyu Zhu, Yong Chen, and Xian-He Sun. 2010. Timing Local Streams:
+[64] Ahmad Samih, Ren Wang, Christian Maciocco, Tsung-Yuan Charlie                       Improving Timeliness in Data Prefetching. In ICS ’10.
+     Tai, Ronghui Duan, Jiangang Duan, and Yan Solihin. 2012. Evaluating
+
+
+
+
+                                                                               15
+

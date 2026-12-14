@@ -1,0 +1,1872 @@
+URL: https://www.usenix.org/system/files/conference/nsdi17/nsdi17-gu.pdf
+Scaricata: 2026-12-14 01:13 UTC
+HTTP: 200 application/pdf 
+---
+Efficient Memory Disaggregation with Infiniswap
+  Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf Chowdhury,
+               and Kang G. Shin, University of Michigan
+   https://www.usenix.org/conference/nsdi17/technical-sessions/presentation/gu
+
+
+
+
+        This paper is included in the Proceedings of the
+        14th USENIX Symposium on Networked Systems
+             Design and Implementation (NSDI ’17).
+                   March 27–29, 2017 • Boston, MA, USA
+                             ISBN 978-1-931971-37-9
+
+
+
+
+                                         Open access to the Proceedings of the
+                                        14th USENIX Symposium on Networked
+                                         ­Systems Design and Implementation
+                                                is sponsored by USENIX.
+                   Efficient Memory Disaggregation with I NFINISWAP
+
+        Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf Chowdhury, Kang G. Shin
+                                                University of Michigan
+
+
+Abstract                                                     is difficult because applications often overestimate their
+                                                             requirements [71] or attempt to allocate for peak usage
+Memory-intensive applications suffer large performance
+                                                             [28], resulting in severe underutilization and unbalanced
+loss when their working sets do not fully fit in memory.
+                                                             memory usage across the cluster. Our analysis of two
+Yet, they cannot leverage otherwise unused remote mem-
+                                                             large production clusters shows that more than 70% of
+ory when paging out to disks even in the presence of large
+                                                             the time there exists severe imbalance in memory utiliza-
+imbalance in memory utilizations across a cluster. Exist-
+                                                             tions across their machines (§2.3).
+ing proposals for memory disaggregation call for new ar-
+                                                                Proposals for memory disaggregation [42, 49, 53, 70]
+chitectures, new hardware designs, and/or new program-
+                                                             acknowledge this imbalance and aim to expose a global
+ming models, making them infeasible.
+                                                             memory bank to all machines to increase their effective
+   This paper describes the design and implementation of
+                                                             memory capacities. Recent studies suggest that modern
+I NFINISWAP, a remote memory paging system designed
+                                                             RDMA networks can meet the latency requirements of
+specifically for an RDMA network. I NFINISWAP oppor-
+                                                             memory disaggregation architectures for numerous in-
+tunistically harvests and transparently exposes unused
+                                                             memory workloads [42, 70]. However, existing propos-
+memory to unmodified applications by dividing the swap
+                                                             als for memory disaggregation call for new architectures
+space of each machine into many slabs and distributing
+                                                             [11, 12, 49], new hardware designs [56, 57], and new pro-
+them across many machines’ remote memory. Because
+                                                             gramming models [63, 69], rendering them infeasible.
+one-sided RDMA operations bypass remote CPUs, I N -
+                                                                In this paper, we present I NFINISWAP, a new scal-
+FINISWAP leverages the power of many choices to per-
+                                                             able, decentralized remote memory paging solution that
+form decentralized slab placements and evictions.
+                                                             enables efficient memory disaggregation. It is designed
+   We have implemented and deployed I NFINISWAP on
+                                                             specifically for RDMA networks to perform remote
+an RDMA cluster without any modifications to user ap-
+                                                             memory paging when applications cannot fit their work-
+plications or the OS and evaluated its effectiveness us-
+                                                             ing sets in local memory. It does so without requiring
+ing multiple workloads running on unmodified VoltDB,
+                                                             any coordination or modifications to the underlying in-
+Memcached, PowerGraph, GraphX, and Apache Spark.
+                                                             frastructure, operating systems, and applications (§3).
+Using I NFINISWAP, throughputs of these applications
+                                                                I NFINISWAP is not the first to exploit memory imbal-
+improve between 4× (0.94×) to 15.4× (7.8×) over disk
+                                                             ance and disk-network latency gap for remote memory
+(Mellanox nbdX), and median and tail latencies between
+                                                             paging [2, 25, 31, 37, 40, 41, 55, 58, 64]. However, un-
+5.4× (2×) and 61× (2.3×). I NFINISWAP achieves these
+                                                             like existing solutions, it does not incur high remote CPU
+with negligible remote CPU usage, whereas nbdX be-
+                                                             overheads, scalability concerns from central coordina-
+comes CPU-bound. I NFINISWAP increases the overall
+                                                             tion to find machines with free memory, and large perfor-
+memory utilization of a cluster and works well at scale.
+                                                             mance loss due to evictions from, and failures of, remote
+                                                             memory.
+1   Introduction                                                I NFINISWAP addresses these challenges via two pri-
+Memory-intensive applications [18, 20, 23, 77] are           mary components: a block device that is used as the
+widely used today for low-latency services and data-         swap space and a daemon that manages remotely ac-
+intensive analytics alike. The main reason for their popu-   cessible memory. Both are present in every machine and
+larity is simple: as long as requests are served from mem-   work together without any central coordination. The I N -
+ory and disk accesses are minimized, latency decreases       FINISWAP block device writes synchronously to remote
+and throughput increases. However, these applications        memory for low latency and asynchronously to disk for
+experience rapid performance deteriorations when their       fault-tolerance (§4). To mitigate high recovery overheads
+working sets do not fully fit in memory (§2.2).              of disks in the presence of remote evictions and failures,
+   There are two primary ways of mitigating this issue:      we divide its address space into fixed-size slabs and place
+(i) rightsizing memory allocation and (ii) increasing the    them across many machines’ remote memory. As a re-
+effective memory capacity of each machine. Rightsizing       sult, remote evictions and failures only affect the perfor-
+
+
+
+
+USENIX Association                14th USENIX Symposium on Networked Systems Design and Implementation              649
+                                                                                                                                                                                                          Memcached
+
+                                                                                                                                                        ETC             SYS
+                                                                                                                                                 100%          95.83             93.87
+                                                                                                                                                  75%          44.92             12.37
+                                                                                                                                                  50%          23.76              5.37
+
+
+                                          40     36.18                                      100000                                             120                                              100000                                         10000
+
+
+
+
+                                                                                                                                                     95.8
+                                                                                                                                                     93.9
+                                                                                                                                                                        ETC
+
+
+
+
+                                                                                                                                                                                                                         Completion Time (s)
+                                          35                                                                                                   100                      SYS
+                        TPS (Thousands)
+
+
+
+
+                                                                                                                             Ops (Thousands)
+                                                                                                   10000                                                                                         10000                                          1000
+                                          30
+
+
+
+
+                                                                             Latency (ms)
+
+
+
+
+                                                                                                                                                                                 Latency (us)
+                                          25                                                                                                    80
+                                                                                                    1000                                                                                          1000
+
+
+
+
+                                                                                                                                                              44.9
+                                          20                                                                                                    60                                                                                               100
+                                                                                                     100                                                                                           100
+
+
+
+
+                                                                                                                                                                        23.8
+                                          15                                                                                                    40                                                          ETC Median
+
+
+
+
+                                                                                                                                                                 12.4
+                                          10             6.619                                                                                                                                              ETC 99th                             10        PowerGraph
+                                                                                                      10       Median                                                                               10
+
+
+
+
+                                                                                                                                                                           5.4
+                                                                                                                                                20                                                          SYS Median                                     GraphX
+                                           5                        1.542                                      99th                                                                                         SYS 99th
+                                           0                                                           1                                         0                                                   1                                            1
+75% 50%                                       100% 75% 50%                                               100% 75% 50%                              100% 75% 50%                                        100% 75% 50%                                    100% 75% 50%
+Working Set                               In-Memory Working Set                                    In-Memory Working Set                       In-Memory Working Set                             In-Memory Working Set                          In-Memory Working Set
+                                                                (a) TPC-C on VoltDB                                                             (b) Facebook workloads [26] on Memcached                                                           (c) Analytics
+
+                      Figure 1: For modern Memcached        Memcached
+                                               in-memory applications,        a decrease in the percentage of the working set that fits in memory often results
+                                                                  ETC                     SYS
+                      in a disproportionately
+                               ETC       SYS   larger loss of
+                                                        Median
+                                                              performance.
+                                                                    99th
+                                                                                 This effect
+                                                                                Median      99th
+                                                                                                 is further amplified for tail latencies. All plots show single-machine
+                      performance
+                          100%      and the median
+                                   95.83              value of 148
+                                             93.87 100%         five runs.    Lower
+                                                                         329.00        is
+                                                                                       148better for363 the latency-related plots (lines) and the opposite holds for the
+                           75%     44.92 ones
+                      throughout-related     12.37  75% Note the
+                                                (bars).        149 logarithmic
+                                                                          7511         169 in the
+                                                                                  Y-axes          14120
+                                                                                                      latency/completion time plots.
+                                               50%        23.76             5.37                    50%      165     11560                     160       23026
+
+
+                                120                                                                100000
+                                                 95.8
+                                                 93.9
+
+
+
+
+                      mance of a fraction
+                                       ETC of its entire address space. To avoid                                                                                 still consider it useful because of its other tangible bene-
+                        100            SYS         10000
+              Ops (Thousands)
+
+
+
+
+                      coordination, we leverage power of two choices [62] to                                                                                     fits. For example, when working sets do not fit in mem-
+                                                                                    Latency (ns)
+
+
+
+
+                         80
+                      find remote machines with 1000 available free memory. All re-                                                                              ory, VoltDB’s performance degrades linearly using I N -
+                                                         44.9
+
+
+
+
+                         60
+                      mote   I/O happens via RDMA    100 operations.                                                                                             FINISWAP instead of experiencing a super-linear drop.
+                                                                   23.8
+
+
+
+
+                                                               ETC Median
+                         40
+                          The I NFINISWAP daemon10in eachETC       99th
+                                                                 machine     monitors                                                                               We discuss related work in Section 9.
+                                                            12.4
+
+
+
+
+                                                               SYS Median
+                                                                      5.4
+
+
+
+
+                         20
+                      and   preallocates slabs to avoid   memory     allocation
+                                                               SYS 99th         over-
+                          0
+                      heads   when  a new   slab is
+                                                        1
+                                                    mapped    (§5).  It also monitors
+                                                                                                                                                                 2        Motivation
+                             100% 75% 50%                 100% 75%   50%
+                      and   proactively
+                        In-Memory       evicts
+                                  Working Set slabsIn-Memory Working
+                                                      to minimize      Set
+                                                                    performance  im-                                                                             This section overviews necessary background (§2.1) and
+                      pact on local applications. Because swap activities on the                                                                                 discusses potential benefits from paging to remote mem-
+                      hosted slabs are transparent to the daemon, we leverage                                                                                    ory in memory-intensive workloads (§2.2) as well as op-
+                      power of many choices [68] to perform batch eviction                                                                                       portunities for doing so in production clusters (§2.3).
+                      without any central coordination.                                                                                                          2.1           Background
+                          We have implemented I NFINISWAP on Linux ker-
+                      nel 3.13.0 (§6) and deployed it on a 56 Gbps, 32-                                                                                          Paging. Modern operating systems (OSes) support vir-
+                      machine RDMA cluster on CloudLab [5]. We evaluated                                                                                         tual memory to provide applications with larger address
+                      it using multiple unmodified memory-intensive applica-                                                                                     spaces than physically possible, using fixed-size pages
+                      tions: VoltDB, Memcached, PowerGraph, GraphX, and                                                                                          (typically 4KB) as the unit of memory management.
+                      Apache Spark using industrial benchmarks and produc-                                                                                       Usually, there are many more virtual pages than physi-
+                      tion workloads (§7). Using I NFINISWAP, throughputs im-                                                                                    cal ones. Page faults occur whenever an application ad-
+                      prove between 4× (0.94×) and 15.4× (7.8×) over disk                                                                                        dresses a virtual address, whose corresponding page does
+                      (Mellanox nbdX [2]), and median and tail latencies by                                                                                      not reside in physical memory. Subsequently, the virtual
+                      up to 5.4× (2×) and 61× (2.3×), respectively. Memory-                                                                                      memory manager (VMM) consults with the page table to
+                      heavy workloads experience limited performance differ-                                                                                     bring that page into memory; this is known as paging in.
+                      ence during paging, while CPU-heavy workloads experi-                                                                                      To make space for the new page, the VMM may need to
+                      ence some degradation. In comparison to nbdX, I NFIN -                                                                                     page out one or more already existing pages to a block
+                      ISWAP does not use any remote CPU and provides a 2×–
+                                                                                                                                                                 device, which is known as the swap space.
+                      4× higher read/write bandwidth. I NFINISWAP can re-                                                                                           Any block device that implements an expected inter-
+                      cover from remote evictions and failures while still pro-                                                                                  face can be used as a swap space. I NFINISWAP is written
+                      viding higher application-level performance in compari-                                                                                    as a virtual block device to perform this role.
+                      son to disks. Finally, its benefits hold in the presence of                                                                                   See [14] for a detailed description of memory manage-
+                      high concurrency and at scale, with a negligible increase                                                                                  ment and its many optimizations in a modern OS.
+                      in network bandwidth usage.                                                                                                                Application Deployment Model. We consider a
+                          Despite its effectiveness, I NFINISWAP cannot trans-                                                                                   container-based application deployment model, which is
+                      parently emulate memory disaggregation for CPU-heavy                                                                                       common in production datacenters [28, 71, 76] as well
+                      workloads such as Spark and VoltDB (unlike memory-                                                                                         as in container-as-a-service (CaaS) models [4, 8, 13, 50].
+                      intensive Memcached and PowerGraph) due to the in-                                                                                         These clusters use resource allocation or scheduling al-
+                      herent overheads of paging (e.g., context switching). We                                                                                   gorithms [28, 43, 47, 73] to determine resource shares of
+                                                                                                                                                                 different applications and deploy application processes
+
+
+
+
+                      650                        14th USENIX Symposium on Networked Systems Design and Implementation                                                                                                                      USENIX Association
+                           1
+                                                                                   larly at the tail latencies. As working sets do not fit
+
+
+      Fraction of Time
+                         0.75                                                      into memory, the 99th-percentile latencies of VoltDB and
+                                                                                   Memcached worsen by up to 71.5× and 21.5×, respec-
+                          0.5                                                      tively. In contrast, their median latencies worsens by up
+                                                                  Facebook
+                         0.25                                     Google
+                                                                                   to 5.7× and 1.1×, respectively.
+                                                                                      These gigantic performance gaps suggest that a the-
+                           0                                                       oretical, 100%-efficient memory disaggregation solution
+                                0        1      2      3      4       5      6
+                                    99th-to-Median Memory Usage Across Machines
+                                                                                   can result in huge benefits, assuming that everything such
+                                                                                   solutions may require is ensured. It also shows that bridg-
+Figure 2: Imbalance in 10s-averaged memory usage in two                            ing some of these gaps by a practical, deployable solution
+large production clusters at Facebook and Google.                                  can be worthwhile.
+in containers to ensure resource isolation. Applications                           2.3   Characteristics of Memory Imbalance
+start paging when they require more memory than the
+                                                                                   To understand the presence of memory imbalance in
+memory limits of their containers.
+                                                                                   modern clusters and corresponding opportunities, we an-
+Network Model. I NFINISWAP requires a low-latency,                                 alyzed traces from two production clusters: (i) a 3000-
+RDMA network, but we do not make any assumptions                                   machine data analytics cluster (Facebook) and (ii) a
+about specific RDMA technologies (e.g., Infiniband vs.                             12500-machine cluster (Google) running a mix of di-
+RoCE) or network diameters. Although we evaluate I N -                             verse short- and long-running applications.
+FINISWAP in a small-scale environment, recent results                                 We highlight two key observations – the presence of
+suggest that deploying RDMA (thus I NFINISWAP) on                                  memory imbalance and its temporal variabilities – that
+large datacenters may indeed be feasible [48, 61, 79].                             guide I NFINISWAP’s design decisions.
+
+2.2   Potential Benefits                                                           Presence of Imbalance. We found that the memory
+                                                                                   usage across machines can be substantially unbalanced
+To illustrate the adverse effects of paging, we consider                           in the short term (e.g., tens of seconds). Causes of im-
+four application types: (i) a standard TPC-C benchmark                             balance include placement and scheduling constraints
+[22] running on the VoltDB [23] in-memory database;                                [28, 44] and resource fragmentation during packing
+(ii) two Facebook-like workloads [26] running on the                               [47, 76], among others. We measured memory utiliza-
+Memcached [18] key-value store; (iii) PowerGraph [45]                              tion imbalance by calculating the 99th-percentile to the
+running the TunkRank algorithm [1] on a Twitter dataset                            median usage ratio over 10-second intervals (Figure 2).
+[52]; and (iv) PageRank running on Apache Spark [77]                               With a perfect balance, these values would be 1. How-
+and GraphX [46] on the Twitter dataset. We found that                              ever, we found this ratio to be 2.4 in Facebook and 3.35
+Spark starts thrashing during paging and does not com-                             in Google more than half the time; meaning, most of the
+plete in many cases. We defer discussion of Spark to Sec-                          time, more than a half of the cluster aggregate memory
+tion 7.2.4 and consider the rest here.                                             remains unutilized.
+   To avoid externalities, we only focus on single-server
+performance. Peak memory usage of each of these                                    Temporal Variabilities. Although skewed, memory
+runs were around 10GB, significantly smaller than the                              utilizations remained stable over short intervals, which
+server’s total physical memory. We run each application                            is useful for predictable decision-making when select-
+inside containers of different memory capacities: x% in                            ing remote machines. To analyze the stability of memory
+the X-axes of Figure 1 refers to a run inside a container                          utilizations, we adopted the methodology described by
+that can hold at most x% of the application’s working set                          Chowdhury et al. [32, §4.3]. Specifically, we consider a
+in memory, and x < 100 forces paging. Section 7.2 has                              machine’s memory utilization Ut (m) at time t to be sta-
+more details on the experimental setups.                                           ble for the duration T if the difference between Ut (m)
+   We highlight two observations that show large poten-                            and the average value of Ut (m) over the interval [t, t+T )
+tial benefits from I NFINISWAP. First, paging has signif-                          remains within 10% of Ut (m). We observed that aver-
+icant, non-linear impact on performance (Figure 1). For                            age memory utilizations of a machine remained stable
+example, a 25% reduction in in-memory working set re-                              for smaller durations with very high probabilities. For
+sults in a 5.5× and 2.1× throughput loss for VoltDB                                the most unpredictable machine in the Facebook clus-
+and Memcached; in contrast, PowerGraph and GraphX                                  ter, the probabilities that its current memory utilization
+worsen marginally. However, another 25% reduction                                  from any instant will not change by more than 10% for
+makes VoltDB, Memcached, PowerGraph, and GraphX                                    the next 10, 20, and 40 seconds were 0.74, 0.58, and
+up to 24×, 17×, 8×, and 23× worse, respectively.                                   0.42, respectively. For Google, the corresponding num-
+   Second, paging implications are highlighed particu-                             bers were 0.97, 0.94, and 0.89, respectively. We believe
+
+
+
+
+USENIX Association                                         14th USENIX Symposium on Networked Systems Design and Implementation           651
+                                                                                     load balancing (§4.2). All pages belonging to the same
+               …                 Infiniswap
+ Container 1       Container N   Daemon
+                                                                                     slab are mapped to the same remote machine. On the
+                                                                     Infiniswap
+                                User Space                             Daemon
+                                                                                     I NFINISWAP daemon side, a slab is a physical memory
+                                              Container A
+                               Kernel Space
+                                                                       User Space
+                                                                                     chunk of SlabSize that is mapped to and used by an I N -
+    Virtual Memory Manager (VMM)                                      Kernel Space   FINISWAP block device as remote memory.
+                                                            Machine-2                   If a slab is mapped to remote memory, I NFINISWAP
+                                                                                     synchronously writes a page-out request for that slab to
+                                                   Page fault                        remote memory using RDMA WRITE, while writing it
+        3          2   3   3       2
+      Infiniswap Block Device
+                                                   Individual page                   asynchronously to the local disk. If it is not mapped,
+      Async
+                                                   Slab whose pages are mapped to    I NFINISWAP synchronously writes the page only to the
+                                 Sync          I   remote memory of Machine-I
+                                                                                     local disk. For page-in requests or reads, I NFINISWAP
+      Local Disk                 RNIC              Slab whose pages are
+                                                   located only on local disk
+                                                                                     consults the slab mapping to read from the appropriate
+               Machine-1                                                             source; it uses RDMA READ for remote memory.
+                                                                                        The I NFINISWAP daemon runs in the user space and
+Figure 3: I NFINISWAP architecture. Each machine loads a                             only participates in control plane activities. Specifically,
+block device as a kernel module (set as swap device) and runs                        it responds to slab-mapping requests from I NFINISWAP
+an I NFINISWAP daemon. The block device divides its address                          block devices, preallocates its local memory when pos-
+space into slabs and transparently maps them across many ma-                         sible to minimize time overheads in slab-mapping ini-
+chines’ remote memory; paging happens at page granularity via
+                                                                                     tialization, and proactively evicts slabs, when neces-
+RDMA.
+                                                                                     sary, to ensure minimal impact on local applications. All
+that the higher probabilities in the Google cluster are due                          control plane communications take place using RDMA
+to its long-running services, whereas the Facebook clus-                             SEND/RECV.
+ter runs data analytics with many short tasks [24].                                     We have implemented I NFINISWAP as a loadable ker-
+                                                                                     nel module for Linux 3.13.0 and deployed it in a 32-
+3     I NFINISWAP Overview
+                                                                                     machine RDMA cluster. It performs well for a large va-
+I NFINISWAP is a decentralized memory disaggregation                                 riety of memory-intensive workloads (§7.2).
+solution for RDMA clusters that opportunistically uses
+remote memory for paging. In this section, we present                                Scalability. I NFINISWAP leverages the well-known
+a high-level overview of I NFINISWAP to help the reader                              power-of-choices techniques [62, 68] during both slab
+follow how I NFINISWAP performs efficient and fault-                                 placement in block devices (§4.2) and eviction in dae-
+tolerant memory disaggregation (§4), how it enables fast                             mons (§5.2). The reliance on decentralized techniques
+and transparent memory reclamation (§5), and its imple-                              makes I NFINISWAP more scalable by avoiding the need
+mentation details (§6).                                                              for constant coordination, while still achieving low-
+                                                                                     latency mapping and eviction.
+3.1     Problem Statement
+                                                                                     Fault-tolerance. Because I NFINISWAP does not have
+The main goal of I NFINISWAP is to efficiently expose all
+                                                                                     a central coordinator, it does not have a single point of
+of a cluster’s memory to user applications without any
+                                                                                     failure. If a remote machine fails or becomes unreach-
+modifications to those applications or the OSes of indi-
+                                                                                     able, I NFINISWAP relies on the remaining remote mem-
+vidual machines. It must also be scalable, fault-tolerant,
+                                                                                     ory and the local backup disk (§4.5). If the local disk also
+and transparent so that application performance on re-
+                                                                                     fails, I NFINISWAP provides the same failure semantic as
+mote machines remains unaffected.
+                                                                                     of today.
+3.2     Architectural Overview
+                                                                                     4     Efficient Memory Disaggregation
+I NFINISWAP consists of two primary components – I N -
+FINISWAP block device and I NFINISWAP daemon – that
+                                                                                           via I NFINISWAP Block Device
+are present in every machine and work together without                               In this section, we describe how I NFINISWAP block de-
+any central coordination (Figure 3).                                                 vices manage their address spaces (§4.1), perform de-
+   The I NFINISWAP block device exposes a conventional                               centralized slab placement to ensure better performance
+block device I/O interface to the virtual memory man-                                and load balancing (§4.2), handle I/O requests (§4.3), and
+ager (VMM), which treats it as a fixed-size swap parti-                              minimize the impacts of slab evictions (§4.4) and remote
+tion. The entire address space of this device is logically                           failures (§4.5).
+partitioned into fixed-size slabs (SlabSize). A slab is the
+                                                                                     4.1   Slab Management
+unit of remote mapping and load balancing in I NFIN -
+ISWAP . Slabs from the same device can be mapped to                                  An I NFINISWAP block device logically divides its entire
+multiple remote machines’ memory for performance and                                 address space into multiple slabs of fixed size (SlabSize).
+
+
+
+
+652      14th USENIX Symposium on Networked Systems Design and Implementation                                              USENIX Association
+          Select the least-loaded of the                                                      Paging Requests
+                                                      Infiniswap
+          two machines to map slab S
+                                                        Daemon
+
+                                                      Infiniswap                                Submit IO
+   3     2   3   3   S   2                              Daemon
+ Infiniswap Block Device                              Infiniswap
+                                                        Daemon                                        Per Core
+                                                                                                      Software
+                                                                                                       Queues
+                                                      Infiniswap
+                                                        Daemon                                         …
+Figure 4: I NFINISWAP block device uses power of two choices                  Request Router                         Page
+to select machines with the most available memory. It prefers                                                        Bitmap
+machines without any of its slabs to those who have to dis-                                                          Slab
+                                                                                        3     2   3    3         2   Mapping
+tribute slabs across as many machines as possible.
+Using a fixed size throughout the cluster simplifies slab
+placement and eviction algorithms and their analyses.
+                                                                              Disk                                   RDMA
+   Each slab starts in the unmapped state. I NFINISWAP                       Dispatch       …               …        Dispatch
+monitors the page activity rates of each slab using an ex-                   Queues                                  Queues
+ponentially weighted moving average (EWMA) with one
+second period:                                                                   Async                               Sync
+
+                                                                                        Local Disk          RNIC
+  Acurrent (s) = α Ameasured (s) + (1 − α) Aold (s)
+
+where α is the smoothing factor (α = 0.2 by default)               Figure 5: I NFINISWAP block device overview. Each machine
+and A(s) refers to total page-in and page-out activities           uses one block device as its swap partition.
+for slab s (initialized to zero).
+   When Acurrent (s) crosses a threshold (HotSlab), I N -          to minimize the impacts of future evictions from (fail-
+FINISWAP initiates remote placement (§4.2) to map the              ures of) remote machines. Second, it attempts to balance
+slab to a remote machine’s memory. This late binding               memory utilization across all the machines to minimize
+helps I NFINISWAP avoid unnecessary slab mapping and               the probability of future evictions. Finally, it must be de-
+potential memory inefficiency. We set HotSlab to 20 page           centralized to provide low-latency mapping without cen-
+I/O requests/second. In our current design, pages are not          tral coordination.
+proactively moved to remote memory. Instead, they are                 One can select an I NFINISWAP daemon uniformly ran-
+written to remote memory via RDMA WRITE on subse-                  domly without central coordination. However, this is
+quent page-out operations.                                         known to cause load imbalance [62, 68].
+   To keep track of whether a page can be found in re-                Instead, we leverage power of two choices [62] to min-
+mote memory, I NFINISWAP maintains a bitmap of all                 imize memory imbalance across machines. First, I NFIN -
+pages. All bits are initialized to zero. After a page is writ-     ISWAP divides all the machines (M) into two sets: those
+ten out to remote memory, its corresponding bit is set.            who already have any slab of this block device (Mold )
+Upon failure of a remote machine where a slab is mapped            and those who do not (Mnew ). Next, it contacts two I N -
+or when a slab is evicted by the remote I NFINISWAP dae-           FINISWAP daemons and selects the one with the lowest
+mon, all the bits pertaining to that slab are reset.               memory usage. It first selects from Mnew and then, if re-
+   In addition to being evicted by the remote machine or           quired, from Mold . The two-step combination distributes
+due to remote failure, I NFINISWAP block devices may               slabs across many machines while decreasing load im-
+preemptively remove a slab from remote memory if                   balance in a decentralized manner.
+Acurrent (s) goes below a threshold (ColdSlab). Our cur-           4.3   I/O Pipelines
+rent implementation does not use this optimization.
+                                                                   The VMM submits page write and read requests to I N -
+4.2    Remote Slab Placement                                       FINISWAP block device using the block I/O interface
+When the paging activity of an unmapped slab crosses               (Figure 5). We use the multi-queue block IO queuing
+the HotSlab threshold, I NFINISWAP attempts to map that            mechanism [15] in I NFINISWAP. Each CPU core is con-
+slab to a remote machine’s memory.                                 figured with an individual software staging queue, where
+   The slab placement algorithm has multiple goals.                block (page) requests are staged. The request router con-
+First, it must distribute slabs from the same block de-            sults the slab mapping and the page bitmap to determine
+vice across as many remote machines as possible in order           how to forward them to disk and/or remote memory.
+
+
+
+
+USENIX Association                         14th USENIX Symposium on Networked Systems Design and Implementation                 653
+   Each RDMA dispatch queue has a limited number of
+entries, each of which has a registered buffer for RDMA              3 1 1 3                        Memory in Use
+communication. Although the number of RDMA dis-
+patch queues is the same as that of CPU cores, they do                                              Free Memory Monitor
+
+not follow one-to-one mapping. Each request from a core                                             Control Channel - 1         Machine-1
+is assigned to a random RDMA dispatch queue by hash-
+                                                                                                    Control Channel - 3         Machine-3
+ing its address parameter to avoid load imbalance.
+                                                                                                    Infiniswap Daemon
+Page Writes. For a page write, if the corresponding
+                                                                                          Machine-2
+slab is mapped, a write request is duplicated and put into
+both RDMA and disk dispatch queues. The content of the
+                                                                     I   Mapped slab of Machine-I              Allocated but not mapped slab
+page is copied into the buffer of RDMA dispatch entry,
+and the buffer is shared between the duplicated requests.
+Once the RDMA WRITE operation completes, the page                Figure 6: I NFINISWAP daemon periodically monitors the avail-
+write is completed and its corresponding physical mem-           able free memory to pre-allocate slabs and to perform fast evic-
+ory can be reclaimed by the kernel without waiting for           tions. Each machine runs one daemon.
+the disk write. However, the RDMA dispatch entry – and           erwise, it will wait until A(s) crosses HotSlab again.
+its buffer – will not be released until the completion of
+the disk write operation. When I NFINISWAP cannot get            4.5      Handling Remote Failures
+a free entry from all RDMA dispatch queues, it blocks            I NFINISWAP uses reliable connections for all commu-
+until one is released.                                           nication and considers unreachability of remote I NFIN -
+   For unmapped slabs, a write request is only put into          ISWAP daemons (e.g., due to machine failure, daemon
+the disk dispatch queue; in this case, I NFINISWAP blocks        process crashes, etc.) as the primary failure scenario.
+until the completion of the write operation.                     Upon detecting a failure, the workflow is similar to that
+                                                                 of eviction: the block device marks the slab(s) on that
+Page Reads. For a page read, if the corresponding slab
+                                                                 machine as unmapped and resets the corresponding por-
+is mapped and the page bitmap is set, an RDMA READ
+                                                                 tion(s) of the bitmap.
+operation is put into the RDMA dispatch queue. When
+                                                                    The key difference and a possible concern is handling
+the READ completes, I NFINISWAP responds back. Oth-
+                                                                 in-flight requests, especially read-after-write scenarios.
+erwise, I NFINISWAP reads it from the disk.
+                                                                 In such a case, the remote machine fails after a page (P )
+Multi-Page Requests. To optimize I/O requests, the               has been written to remote memory but before it is writ-
+VMM often batches multiple page requests together and            ten to disk (i.e., P is still in the disk dispatch queue). If
+sends one multi-page (batched) request. The maximum              the VMM attempts to page P in, the bitmap will point to
+batch size in the current implementation of I NFINISWAP          disk, and a disk read request will be added to the disk dis-
+is 128 KB (i.e., 32 4 KB pages). The challenge in han-           patch queue. Because all I/O requests for the same slab
+dling multi-page requests arises in cases where pages            go to the same disk dispatch queue, such read requests
+cross slab boundaries, especially when some slabs are            will be served by the on-disk data written by the previ-
+mapped and others are unmapped. In these cases, I NFIN -         ous write operation.
+ISWAP waits until operations on all the pages in that batch         In the current implementation, I NFINISWAP does not
+have completed in different sources; then, it completes          handle transient failures separately. A possible optimiza-
+the multi-page I/O request.                                      tion would be to use a timeout before marking the corre-
+                                                                 sponding slabs unmapped.
+4.4   Handling Slab Evictions
+The decision to evict a slab (§5.2) is communicated to           5       Transparent Remote Memory
+a block device via the EVICT message from the corre-                     Reclamation via I NFINISWAP Daemon
+sponding I NFINISWAP daemon. Upon receiving this mes-            In this section, we describe how I NFINISWAP daemons
+sage, the block device marks the slab as unmapped and            (Figure 6) monitor and manage memory (§5.1) and per-
+resets the corresponding portion of the bitmap. All future       form slab evictions to minimize remote and local perfor-
+requests will go to disk.                                        mance impacts (§5.2).
+   Next, it waits for all the in-flight requests in the corre-
+sponding RDMA dispatch queue(s) to complete, polling             5.1      Memory Management
+every 10 microseconds. Once everything is settled, I N -         The core functionality of each I NFINISWAP daemon is
+FINISWAP responds back with a DONE message.                      to claim memory on behalf of remote I NFINISWAP block
+   Note that if A(s) is above the HotSlab threshold, I N -       devices as well as reclaiming them on behalf of local ap-
+FINISWAP will start remapping the slab right away. Oth-          plications. To achieve this, the daemon monitors the total
+
+
+
+
+654   14th USENIX Symposium on Networked Systems Design and Implementation                                        USENIX Association
+ Infiniswap Block Device        Contact up to E+E’
+                                                                                                        1
+
+
+
+
+                                                                             P(E Least-Active Slabs)
+                                                                                                                                            Random
+                                machines to evict E slabs                                              0.8
+ Infiniswap Block Device
+                                                                                                                                            E' = 1
+                                                            Infiniswap                                 0.6                                  E' = 5
+ Infiniswap Block Device                                      Daemon                                                                        E' = 10
+                                                                                                       0.4
+                                                                                                       0.2
+ Infiniswap Block Device                                                                                0
+                                                                                                             0     0.2       0.4      0.6      0.8      1
+Figure 7: I NFINISWAP daemon employs batch eviction (i.e.,                                                       Fraction of Slabs with High Activity
+contacting E 0 more slabs to evict E slabs) for fast eviction of
+E lightly active slabs.                                                  Figure 8: Analytical eviction performance for evicting E(=
+                                                                         10) slabs for varying values of E 0 . Random refers to evicting
+memory usage of everything else running on the machine                   E slabs one-by-one uniformly randomly.
+using an EWMA with one second period:
+                                                                         knowledge. I NFINISWAP daemon can contact all block
+       Ucurrent = β Umeasured + (1 − β) Uold                             devices in the cluster to determine the least-used E slabs
+                                                                         and evict them. This is prohibitive when E is signif-
+where β is the smoothing factor (β = 0.2 by default) and                 icantly smaller than the total number of slabs in the
+U refers to total memory usage (initialized to 0).                       cluster. Having a centralized controller would not have
+   Given the total memory usage, I NFINISWAP daemon                      helped either, because this would require all I NFINISWAP
+focuses on maintaining a HeadRoom amount of free                         block devices to frequently report their slab activities.
+memory in the machine by controlling its own total mem-                     At the other extreme, one can randomly pick one slab
+ory allocation at that point. The optimal value of Head-                 at a time without any communication. However, in this
+Room should be dynamically determined based on the                       case, the likelihood of evicting a busy slab is very high.
+amount of memory and the applications running in each                    Consider a parameter pb ∈ [0, 1], and assume that a slab
+machine. Our current implementation does not include                     is busy (i.e., it is experiencing paging activities beyond
+this optimization and uses 8 GB HeadRoom by default                      a fixed threshold) with probability pb . If we now refor-
+on 64 GB machines.                                                       mulate the problem to finding E lightly active slabs in-
+   When the amount of free memory grows above Head-                      stead of the least-active ones, the probability would be
+Room, I NFINISWAP proactively allocates slabs of size                    (1 − pb )E . As the cluster becomes busier (pb increases),
+SlabSize and marks them as unmapped. Proactive alloca-                   this probability plummets (Figure 8).
+tion of slabs makes the initialization process faster when
+                                                                         Batch Eviction. Instead of randomly evicting slabs
+an I NFINISWAP block device attempts to map to that slab;
+                                                                         without any communication, we perform bounded com-
+the slab is marked mapped at that point.
+                                                                         munication to leverage generalized power of choices
+5.2   Decentralized Slab Eviction                                        [68]. Similar techniques had been used before for task
+When free memory shrinks below HeadRoom, I NFIN -                        scheduling and input selection [67, 75].
+ISWAP daemon proactively releases slabs in two stages.                      For E slabs to evict, I NFINISWAP daemon considers
+It starts by releasing unmapped slabs. Then, if necessary,               E + E 0 slabs, where E 0 ≤ E. Upon communicating with
+it evicts E mapped slabs as described below.                             the machines hosting those E+E 0 slabs, it evicts E least-
+   Because applications running on the local machine do                  active ones (i.e., the E slabs of E + E 0 with the lowest
+not care which slabs are evicted, when I NFINISWAP must                  A(.) values). The probability of finding E lightly active
+                                                                                              PE+E 0                    0        0
+evict, it focuses on minimizing the performance impact                   slabs in this case is E      (1 − pb )i pb E+E −i E+E i    .
+on the machines that are remotely paging. The key chal-                     Figure 8 plots the effectiveness of batch eviction for
+lenge arises from the fact that remote I NFINISWAP block                 different values of E 0 for E = 10. Even for moder-
+devices directly interact with their allocated slab(s) via               ate cluster load, the probability of evicting lightly active
+RDMA READ/WRITE operations without any involve-                          slabs are significantly higher using batch eviction.
+ment of I NFINISWAP daemons. While this avoids CPU                          The actual act of eviction is initiated when the daemon
+involvements, it also prevents I NFINISWAP from making                   sends EVICT messages to corresponding block devices.
+any educated guess about performance impact of evict-                    Once a block device completes necessary bookkeeping
+ing one or more slabs without first communicating with                   (§4.4), it responds with a DONE message. Only then I N -
+the corresponding block devices.                                         FINISWAP daemon releases the slab.
+   This problem can be stated formally as follows. Given
+S mapped slabs, how to release the E least-active ones                   6         Implementation
+to leave more than HeadRoom free memory?                                 I NFINISWAP is a virtual block device that can be used
+   At one extreme, the solution is simple with global                    as a swap partition, for example, /dev/infiniswap0.
+
+
+
+
+USENIX Association                   14th USENIX Symposium on Networked Systems Design and Implementation                                                   655
+We have implemented I NFINISWAP as a loadable kernel                                        Infiniswap Write
+                                                                                            Infiniswap Read                                   20
+module for Linux 3.13.0 and beyond in about 3500 lines                          7000
+
+
+
+
+                                                                                                                    % CPU Usage of 32 vCPUs
+                                                                                            nbdX Write
+                                                                                            nbdX Read
+
+
+
+
+                                                             Bandwidth (MB/s)
+                                                                                6000
+of C code. Our block device implementation is based on                                                                                        15
+                                                                                5000
+nbdX, a network block device over Accelio framework,                            4000
+                                                                                                                                              10
+developed by Mellanox[2]. We also rely on stackbd [21]                          3000
+to redirect page I/O requests to the disk to handle possi-                      2000                                                          5
+                                                                                1000                                                                 Infiniswap
+ble remote failures and evictions. I NFINISWAP daemons                                                                                               nbdX
+                                                                                  0                                                           0
+are implemented and run as user-space programs.                                        4K     8k 16K 32k 64K 128k                                  4K 8k 16K 32k 64K 128k
+                                                                                                 Block Size                                              Block Size
+Control Messages. I NFINISWAP components use mes-
+                                                                                       (a) Bandwidth                                           (b) Remote CPU Usage
+sage passing to transfer memory information and mem-
+ory service agreements. There are eight message types.       Figure 9: I NFINISWAP provides higher read and write band-
+Four of them are used for placement and the rest (e.g.,      widths without remote CPU usage, whereas Mellanox nbdX
+EVICT, DONE) are used for eviction.                          suffers from high CPU overheads and lower bandwidth.
+  A detailed list of messages, along with how they are
+used during placement and eviction, and corresponding        memory for storing data.
+sequence diagrams can be found in Appendix B.1.                Each of the 32 machines had 32 virtual cores and 64
+                                                             GB of physical memory.
+Connection Management. I NFINISWAP uses reliable
+connections for all communications. It uses one-sided        7.1                   I NFINISWAP Performance as a Block Device
+RDMA READ/WRITE operations for data plane activ-
+                                                             Before focusing on I NFINISWAP’ effectiveness as a de-
+ities; both types of messages are posted by the block
+                                                             centralized remote paging system, we focus on its raw
+device. All control plane messages are transferred using
+                                                             performance as a block device. We compare it against
+RDMA SEND/RECV operations.
+                                                             nbdX and do not include disk because of its significantly
+   I NFINISWAP daemon maintains individual connec-
+                                                             lower performance. We used fio [6] – a well-known disk
+tions for each block device connected to it instead of
+                                                             benchmarking tool – for these benchmarks.
+one for each slab. Similarly, I NFINISWAP block devices
+                                                                For both I NFINISWAP and nbdX, we performed pa-
+maintain one connection for each daemon instead of per-
+                                                             rameter sweeps by varying the number of threads in fio
+slab connections. Overall, for each active block device-
+                                                             from 1 to 32 and I/O depth from 2 to 64. Figure 9a
+daemon pair, there is one RDMA connection shared be-
+                                                             shows the highest average bandwidth observed for differ-
+tween the data plane and the control plane.
+                                                             ent block sizes across all these parameter combinations
+7     Evaluation                                             for both block devices. In terms of bandwidth, I NFIN -
+                                                             ISWAP performs between 2× and 4× better than nbdX
+We evaluated I NFINISWAP on a 32-machine, 56 Gbps In-
+                                                             and saturates the 56 Gbps network at larger block sizes.
+finiband cluster on CloudLab [5] and highlight the results
+                                                                More importantly, we observe that due to nbdX’s in-
+as follows:
+                                                             volvement in copying data to and from RAMdisk at the
+  • I NFINISWAP provides 2×–4× higher I/O bandwidth          remote side, it has excessive CPU overheads (Figure 9b)
+    than Mellanox nbdX [2]. While nbdX saturates 6 re-       and becomes CPU-bound for smaller block sizes. It of-
+    mote virtual cores, I NFINISWAP uses none (§7.1).        ten saturates the 6 virtual cores it runs on. In contrast,
+  • I NFINISWAP improves throughputs of unmodified           I NFINISWAP bypasses remote CPU in the data plane and
+    VoltDB, Memcached, PowerGraph, GraphX, and               has close to zero CPU overheads in the remote machine.
+    Apache Spark by up to 4× (0.94×) to 15.4× (7.8×)
+    over disk (nbdX) and tail latencies by up to 61×         7.2                   I NFINISWAP’s Impact on Applications
+    (2.3×) (§7.2).                                           In this section, we focus on I NFINISWAP’s performance
+  • I NFINISWAP ensures fast recovery from remote fail-      on multiple memory-intensive applications with a variety
+    ures and evictions with little impact on applications;   of workloads (Figure 10) and compare it to that of disk
+    it does not impact remote applications either (§7.3).    (Figure 1) and nbdX (Figure 11).
+  • I NFINISWAP benefits hold in a distributed setting; it
+    increases cluster memory utilization by 1.47× using      Workloads. We used four memory-intensive applica-
+    a small amount of network bandwidth (§7.4).              tion and workload combinations:
+                                                              1. TPC-C benchmark [22] on VoltDB [23];
+Experimental Setup. Unless otherwise specified, we
+use SlabSize = 1 GB, HeadRoom = 8 GB, HotSlab = 20            2. Facebook workloads [26] on Memcached [18];
+paging activities per second, and α = β = 0.2 in all the      3. Twitter graph [52] on PowerGraph [45]; and
+experiments. For comparison, nbdX also utilizes remote        4. Twitter data on GraphX [46] and Apache Spark [77].
+
+
+
+
+656    14th USENIX Symposium on Networked Systems Design and Implementation                                                                        USENIX Association
+                                                                                                  500                                                          40 36.22
+                                                                                                                                                               35
+
+
+
+
+                                                                            Completion Time (s)
+
+
+
+
+                                                                                                                                                TPS (Thousands)
+                                           40     35.89                                           400 1000                                                   160
+                                                                                                                                                               30        26.84
+                                                                                                                                                                             ETC     1000
+                                           35                                                                                                                140
+                                                                                                                                                               25            SYS                                                                                   10000
+
+
+
+
+                                                                                                                                                                     106.1
+                                                                                                                                                                     100.9
+                                                                                                  300                                                                          19.79
+                         TPS (Thousands)
+                                                           28.91
+
+
+
+
+                                                                                                                                           Ops (Thousands)
+
+
+
+
+                                                                                                                                                                                                                                           Completion Time (s)
+                                                                                                                              Didn't
+
+
+
+
+                                                                                                                                                                                            97.3
+                                           30                                                                                                                120
+                                                                                                                                                               20
+
+
+
+
+                                                                                                   Latency (ms)
+
+
+
+
+                                                                                                                                                                                91.9
+
+
+
+
+                                                                                                                                                                                                   Latency (us)
+                                                                      23.80                                                  complete
+                                                                                                  200 100                                                                             100
+
+
+
+
+                                                                                                                                                                               77.5
+
+                                                                                                                                                                                         81.4
+                                           25                                                                                 at 50%                         100
+                                                                                                                                                               15                                                                                                   1000
+                                           20                                                                                                                 80
+                                                                                                                                                               10
+                                                                                                  100                                                                                                                                                                100
+                                           15                                                                                                                 605
+                                                                                                                   10                                                                  10        ETC Median
+                                           10                                                            0                                                    400                                ETC 99th                                                             10       PowerGraph
+                                                                                Median                                                                                                           SYS Median
+                                            5                        100% 75% 50%
+                                                                                99th                                                                          20 100% 75% 50%                                                                                                  GraphX
+                                                                                                                                                                                                 SYS 99th
+                                            0                         1
+                                                                In-Memory Working Set                                                                          0
+                                                                                                                                                               In-Memory Working Set    1                                                                              1
+                                               100% 75% 50%              100% 75% 50%                                                                             100% 75% 50%             100% 75% 50%                                                                  100% 75% 50%
+                                           In-Memory Working Set    In-Memory Working Set                                                                    In-Memory Working Set    In-Memory Working Set                                                         In-Memory Working Set
+
+                                                                  (a) TPC-C on VoltDB                                                                                                              Memcached
+                                                                                                                                                                  (b) Facebook workloads [26] on Memcached                                                             (c) Analytics
+                                                                                                                                                                        ETC              SYS
+                        Figure 10: I NFINISWAP performance for the same applications100%
+                                                                                            in102.7
+                                                                                                Figure 95.77
+                                                                                                       1 for the same configurations. All plots show single-
+                        machine, server-side performance, and the median value of75%five runs.97.55Lower is
+                                                                                                          10 better for the latency-related plots (lines) and the
+                        opposite is true for the throughout-related ones (bars). Note50%      78.34
+                                                                                      the logarithmic   33.2
+                                                                                                       Y-axes  in the latency/completion time plots.
+
+                                           40     36.22                                                           1000                                       160                                                  1000                                             10000
+                                                                                                                                                                                         ETC
+
+
+
+
+                                                                                                                                                                                                                                             Completion Time (s)
+                                           35                                                                                                                140
+
+
+
+
+                                                                                                                                                                       102.7
+                                                                                                                                                                                                                                                                            Didn't
+                                                                                                                                                                                         SYS
+                         TPS (Thousands)
+
+
+
+
+                                                                                                                                           Ops (Thousands)
+
+
+
+
+                                                                                                                                                                               97.6
+                                                                                                                                                                      95.8
+                                                           26.84                                                                                                                                                                                                    1000   complete
+                                           30                                                                                                                120
+                                                                                                  Latency (ms)
+
+
+
+
+                                                                                                                                                                                                   Latency (us)
+                                                                                                                                                                                         78.3
+                                           25                                                                      100                                       100                                                   100
+                                                                      19.79
+     Didn't                                20                                                                                                                                                                                                                        100
+    complete
+                                                                                                                                                              80
+
+
+
+
+                                                                                                                                                                                            33.2
+     at 50%                                15                                                                                                                 60                                                                                                                PowerGraph
+                                                                                                                    10                                                                                              10        ETC Median
+                                                                                                                                                                                                                                                                                GraphX
+                                           10                                                                                                                 40                                                                                                      10
+
+
+
+                                                                                                                                                                                  10.0
+                                                                                                                                                                                                                              ETC 99th
+                                                                                                                               Median                                                                                         SYS Median
+                                            5                                                                                  99th                           20                                                              SYS 99th
+                                            0                                                                        1                                         0                                                     1                                                 1
+75% 50%                                        100% 75% 50%                                                             100% 75% 50%                             100% 75% 50%                                           100% 75% 50%                                       100% 75% 50%
+Working Set                                In-Memory Working Set                                                   In-Memory Working Set                     In-Memory Working Set                                 In-Memory Working Set                            In-Memory Working Set
+                                                                  (a) TPC-C on VoltDB                                                                             (b) Facebook workloads [26] on Memcached                                                             (c) Analytics
+
+                                                                 Memcached
+                        Figure 11: nbdX performance for comparison.           All plots show single-machine, server-side performance, and the median value of
+                        five runs.ETCLower isSYSbetter for the latency-related plots (lines) and the opposite is true for the throughout-related ones (bars). Note
+                            100%
+                        the logarithmic102.7
+                                           Y-axes95.77
+                                                    in the latency/completion time plots.
+                                                75%         97.55                                  10
+                              50%     78.34
+                        Methodology.          We 33.2
+                                                    focused on single-machine perfor-                                                                                            memory. Using I NFINISWAP, VoltDB experiences only a
+                        mance and considered three configurations – 100%,                                                                                                        1.5× reduction in throughput instead of 24× using disk
+                         160
+                        75%,
+                         140
+                                and 50% –ETC  for each application. We started with the                                                                                          in the 50% case. In particular, I NFINISWAP improves
+                                                   102.7
+
+
+
+
+                                            SYS
+               Ops (Thousands)
+
+
+
+
+                        100%     configuration by creating an lxc container with                                                                                                 VoltDB throughput by 15.4× and 99th-percentile latency
+                                                           97.6
+                                                  95.8
+
+
+
+
+                         120
+                                                                     78.3
+
+
+
+
+                        large
+                         100 enough memory to fit the entire workload in mem-                                                                                                    by 19.7× in comparison to paging to disk. nbdX’s per-
+                           80
+                        ory.  We measured the peak memory usage, and then ran                                                                                                    formance is similar to that of I NFINISWAP (Figure 11a).
+                                                                        33.2
+
+
+
+
+                           60
+                        75%40 and 50% configurations by creating containers with
+                                                              10.0
+
+
+
+
+                                                                                                                                                                                 Overheads of Paging. To understand why I NFIN -
+                        enough
+                           20     memory to fit those fractions of the peak usage.                                                                                               ISWAP ’s performance drops significantly when the work-
+                        For0 I NFINISWAP
+                               100% 75% 50%
+                                               and nbdX, we use a single remote ma-                                                                                              load does not fit into memory even though it is never
+                        chine   as the
+                          In-Memory    remote
+                                     Working   Set swap space.                                                                                                                   paging to disk, we analyzed and compared its CPU and
+                        7.2.1                         VoltDB                                                                                                                     memory usage with all other considered applications (see
+                                                                                                                                                                                 Appendix A). We believe that because VoltDB is more
+                        VoltDB is an in-memory, transactional database that can                                                                                                  CPU-intensive than most other memory-intensive work-
+                        import, operate on, and export large amounts of data at                                                                                                  loads we considered, the overheads of paging (e.g., con-
+                        high speed, providing ACID reliability and scalability.                                                                                                  text switches) have a larger impact on its performance.
+                        We use its community version available on Github.                                                                                                           We note that paging-aware data structure placement
+                           We use TPC-C to create transactional workloads on                                                                                                     (by modifying VoltDB) can help in mitigating this issue
+                        VoltDB. TPC-C performs 5 different types of transac-                                                                                                     [36, 74]. We consider this a possible area of future work.
+                        tions either executed on-line or queued for deferred ex-
+                        ecution to simulate an order-entry environment. We set                                                                                                   7.2.2             Memcached
+                        256 warehouses and 8 sites in VoltDB to achieve a rea-                                                                                                   Memcached is an in-memory object caching system that
+                        sonable single-container workload of 11.5 GB and run 2                                                                                                   provides a simple key-value interface.
+                        million transactions.                                                                                                                                       We use memaslap, a load generation and benchmark-
+                           We observe in Figure 10a that, unlike disk (Figure 1a),                                                                                               ing tool for Memcached, to measure performance using
+                        performance using I NFINISWAP drops linearly instead of                                                                                                  recent data published by Facebook [26]. We pick ETC
+                        super-linearly when smaller amounts of workloads fit in                                                                                                  and SYS to explore the performance of I NFINISWAP on
+
+
+
+
+                        USENIX Association                                                                                  14th USENIX Symposium on Networked Systems Design and Implementation                                                                                       657
+                                                                                                       668
+                                                                                                       633
+                                                                                                       637
+workloads with different rates of SET operations. Our                                  800
+
+
+
+
+                                                                                             550
+                                                                                             548
+                                                                                             545
+                                                                     Compl. Time (s)
+experiments start with an initial phase, where we use 10                               600                       Disk
+million SET operations to populate a Memcached server.                                 400                       Infiniswap
+                                                                                       200                       nbdX
+We then perform another set of 10 million queries in the
+                                                                                         0
+second phase to simulate the behavior of a given work-
+                                                                                             100%       75%         50%
+load. ETC has 5% SETs and 95% GETs. The key size is                                             In-Memory Working Set
+fixed at 16 bytes and 90% of the values are evenly dis-
+tributed between 16 and 512 bytes [26]. The workload         Figure 12: Comparative performance for PageRank using
+size is measured to be around 9 GB. SYS, on the other        Apache Spark. The 50% configuration fails for all alternatives
+hand, is SET-heavy, with 25% SET and 75% GET oper-           because Spark starts thrashing.
+ations. 40% of the keys have length from 16 to 20 bytes,     dataset size is 1.3 GB. We use the asynchronous engine
+and the rest range from 20 to 45 bytes. Values of size be-   of PowerGraph and tsv input format with the number of
+tween 320 and 500 bytes take up 80% of the entire data,      CPU cores set to 2, resulting in a 9 GB workload.
+8% of them are smaller, and 12% sit between 500 and             Figure 10c shows that, unlike disk (Figure 1c), per-
+10000 bytes. The workload size is measured to be 14.5        formance using I NFINISWAP remains stable. Using I N -
+GB. We set the memory limit in Memcached configura-          FINISWAP , PowerGraph experiences only 1.24× higher
+tions to ensure that for 75% and 50% configurations it       completion time instead of 8× using disk in the 50%
+will respond using the swap space.                           case. In particular, I NFINISWAP improves PowerGraph’s
+   First, we observe in Figure 10b that, unlike disk         completion by 6.5× in comparison to paging to disk.
+(Figure 1b), performance using I NFINISWAP remains              nbdX did not even complete at 50% (Figure 11c).
+steady instead of facing linear or super-linear drops when
+smaller amounts of workloads fit in memory. Using I N -      7.2.4                GraphX and Apache Spark
+FINISWAP , Memcached experiences only 1.03× (1.3×)           GraphX is a specialized graph processing system built on
+reduction in throughput instead of 4× (17.4×) using disk     top of the Apache Spark in-memory analytics engine. We
+for the 50% case for the GET-dominated ETC (SET-             used Apache Spark 2.0.0 to run PageRank on the same
+heavy SYS) workload. In particular, I NFINISWAP im-          Twitter user graph using both GraphX and vanilla Spark.
+proves Memcached throughput by 4.08× (15.1×) and             For the same workload, GraphX could run using 12 GB
+99th-percentile latency by 36.3× (61.4×) in comparison       maximum heap, but Spark needed 16 GB.
+to paging to disk.                                              Figure 10c shows that I NFINISWAP makes a 2× per-
+   Second, nbdX does not perform as well as it does          formance improvement over the case of paging to disk
+for VoltDB. Using nbdX, Memcached experiences 1.3×           for the 50% configuration for GraphX. However, for
+(3×) throughput reduction for the 50% case for the           Spark, all three of them fail to complete for the 50%
+GET-dominated ETC (SET-heavy SYS) workload. I N -            configuration (Figure 12). In both cases, the underlying
+FINISWAP improves Memcached throughput by 1.24×              engine (i.e., Spark) starts thrashing – applications oscil-
+(2.45×) and 99th-percentile latency by 1.8× (2.29×) in       late between paging out and paging in making little or
+comparison to paging to nbdX. nbdX’s performance is          no progress. In general, GraphX has smaller completion
+not very stable either (Figure 11b).                         times than Spark for our workload.
+Pitfalls of Remote CPU Usage by nbdX. When the               7.3     Performance of I NFINISWAP Components
+application itself is not CPU-intensive, the differences
+                                                             So far we have considered I NFINISWAP’s performance
+between I NFINISWAP and nbdX designs become clearer.
+                                                             without any eviction or failures. In this section, we ana-
+As paging activities increase (i.e., for the SYS work-
+                                                             lyze from both block device and daemon perspectives.
+load), nbdX becomes CPU-bound in the remote machine;
+its performance drops and becomes unpredictable.             7.3.1                I NFINISWAP Block Device
+7.2.3    PowerGraph                                          For these experiments, we present results for the 75%
+                                                             VoltDB configuration. We select VoltDB because it ex-
+PowerGraph is a framework for large-scale machine
+                                                             perienced one of the lowest performance benefits using
+learning and graph computation. It provides parallel
+                                                             I NFINISWAP. We run it in one machine and distribute its
+computation on large-scale natural graphs, which usually
+                                                             slabs across 6 machines’ remote memory. We then in-
+have highly skewed power-law degree distributions.
+                                                             troduce different failure and eviction events to measure
+   We run TunkRank [1], an algorithm to measure the
+                                                             VoltDB’s throughput loss (Figure 13).
+influence of a Twitter user based on the number of that
+user’s followers, on PowerGraph. TunkRank’s imple-           Handling Remote Failures. First, we randomly turned
+mentation on PowerGraph was obtained from [9]. We use        off one of the 6 machines in 10 different runs; the failed
+a Twitter dataset of 11 million vertices as the input. The   (turned-off) machine did not join back. The average
+
+
+
+
+658     14th USENIX Symposium on Networked Systems Design and Implementation                                 USENIX Association
+ w/o Infiniswap                                                                  77.1                                                            ETC                   SYS
+Critical Failure                                                      58.3
+                                                                                                                                              W/o          With     W/o      With
+Random Failure                                              34.5
+       Eviction                                2.3                                                Ops (Thousands)                             95.9         94.1     96.0     93.5
+                                          0          20     40       60         80         100    Median Latency (us)                       152.0      152.0       152.0   156.0
+                                       Average Throughput Loss w.r.t. Infiniswap (%)              99th Latency (us)                         319.0      318.0       327.0   343.0
+
+Figure 13: Average throughput loss of VoltDB with 75% in-                                        Table 1: Performance of an in-memory Memcached server
+memory working set w.r.t. I NFINISWAP from different failure                                     with and without I NFINISWAP using remote memory.
+and eviction events. Lower is better.
+                                                                                                   w/o Infiniswap
+                                           Local Memory            Remote Memory
+    Memory Utilization (%)
+
+
+
+
+                             100                                                                                       Infiniswap
+                              80
+                                                                                                                                     0      20        40      60     80      100
+                              60
+                              40                                                                                                    Cluster Memory Utilization (%)
+                              20                                                                                                (a) Cluster memory utilization
+                               0
+                                   0      50         100   150 200        250        300                               100
+
+
+
+
+                                                                                                    Memory Util. (%)
+                                                           Time (s)                                                     80
+                                                                                                                        60
+Figure 14: I NFINISWAP daemon proactively evicts slabs to                                                               40               Infiniswap
+ensure that a local Memcached server runs smoothly. The                                                                 20
+white/empty region toward the top represents HeadRoom.                                                                                   w/o Infiniswap
+                                                                                                                         0
+
+
+
+
+                                                                                                                              1
+                                                                                                                              3
+                                                                                                                              5
+                                                                                                                              7
+                                                                                                                              9
+                                                                                                                             11
+                                                                                                                             13
+                                                                                                                             15
+                                                                                                                             17
+                                                                                                                             19
+                                                                                                                             21
+                                                                                                                             23
+                                                                                                                             25
+                                                                                                                             27
+                                                                                                                             29
+throughput loss was about 34.5% in comparison to I N -
+FINISWAP without any failures. However, we observed                                                                                        Rank of Machines
+that the timing of failure has a large impact (e.g., during                                                              (b) Memory utilization of individual machines
+high paging activity or not). So, to create an adversarial
+                                                                                                 Figure 15: Using I NFINISWAP, memory utilization increases
+scenario, we turned off one of the 6 machines again, but
+                                                                                                 and memory imbalance decreases significantly. Error bars in
+in this case, we failed the highest-activity machine dur-                                        (a) show the maximum and the minimum across machines.
+ing its peak activity period. The average throughout loss
+increased to 58.3%.                                                                              started at time zero with I NFINISWAP hosting a large
+                                                                                                 number of remote slabs. We started a Memcached server
+Handling Evictions. In this experiment, we evicted 1
+                                                                                                 soon after and started performing the ETC workload.
+slab from one of the remote machines every second and
+                                                                                                 Figure 14 shows how I NFINISWAP daemon monitored lo-
+measured the average throughput loss to be about 2.3%,
+                                                                                                 cal memory usage and proactively evicted remote slabs
+on average, for each eviction event (of 7–29 eviction-
+                                                                                                 to make room – the white/empty region toward the top
+and-remapping events). As before, eviction of a high-
+                                                                                                 represents the HeadRoom distance I NFINISWAP strived
+activity slab had a slightly larger impact than that of one
+                                                                                                 to maintain.
+with lower activity.
+                                                                                                    After about 120 seconds, when Memcached stopped
+Time to Map a Slab. We also measured the time I N -                                              allocating memory for a while, I NFINISWAP stopped
+FINISWAP takes to map (for the first time) or remap                                              retreating as well. I NFINISWAP resumed slab evictions
+(due to eviction or failure) a slab. The median time was                                         when Memcached’s allocation started growing again.
+54.25 milliseconds, out of which 53.99 went to Infini-                                              To understand whether I NFINISWAP retreated fast
+band memory registration. Memory registration is essen-                                          enough not to have any impact on Memcached perfor-
+tial and incurs the most interfering overhead in Infini-                                         mance, we measured its throughput as well as median
+band communication [59]; it includes address transla-                                            and 99th-percentile latencies (Table 1), observing less
+tion, and pinning pages in memory to prevent swapping.                                           than 2% throughput loss and at most 4% increase in tail
+Note that preallocation of slabs by I NFINISWAP daemons                                          latency. Results for the SYS workload were similar.
+mask close to 400 milliseconds, which would otherwise
+have been added on top of the 54.25 milliseconds. De-                                            Time to Evict a Slab The median time to evict a slab
+tailed breakdown is given in Appendix B.2.                                                       was 363 microseconds. A detailed breakdown of events
+                                                                                                 is provided in Appendix B.2.
+7.3.2                        I NFINISWAP Daemon                                                     The eviction speed of I NFINISWAP daemon can keep
+Now, we focus on I NFINISWAP daemon’s reaction time                                              up with the rate of memory allocation in most cases. In
+to increase in memory demands of local applications.                                             extreme cases, the impact on application performance
+For this experiment, we set HeadRoom to be 1 GB and                                              can be reduced by adjusting HeadRoom.
+
+
+
+
+USENIX Association                                               14th USENIX Symposium on Networked Systems Design and Implementation                                          659
+                      5000                                                                                4590                                       5000
+
+
+
+
+                                                                                     3447
+Completion time (s)
+
+
+
+
+                                                                                                                               Completion time (s)
+                      4000                                                                                                                           4000
+
+
+
+
+                                            2006
+                      3000                                                                                                                           3000
+
+
+
+
+                                                                                                   1648
+
+
+
+
+                                                                                                                        1354
+                                                                                                                 1069
+
+
+
+
+                                                                                                                                                                                                                                                  1150
+                                                                              1101
+
+
+
+
+                                                                                                                                                                                                                                           1078
+                                                                                                                                                                                                                                    1008
+                      2000                                                                                                                           2000
+
+
+
+
+                                                                 850
+                                                           630
+
+
+
+
+                                                                                                                                                                                                                 593
+                                      470
+
+
+
+
+                                                                                                                                                                          463
+
+
+
+
+                                                                                                                                                                                                                              399
+                                                                                                                                                                    382
+
+
+
+
+                                                                                                                                                                                                           411
+                                                                                                                                                                                              333
+                                                                                            224
+
+
+
+
+                                                                                                                                                                                        232
+                                                                       207
+
+
+
+
+                                                                                                                                                                                                                       228
+                                                                                                                                                                                                    209
+                               128
+
+
+
+
+                                                   121
+                      1000
+
+
+
+
+                                                                                                                                                             116
+                                                                                                                                                     1000
+
+
+
+
+                                                                                                                                                                                78
+                        0                                                                                                                              0
+                               100%
+
+                                      75%
+
+                                            50%
+
+                                                    100%
+
+                                                           75%
+
+                                                                 50%
+
+                                                                       100%
+
+                                                                              75%
+
+                                                                                     50%
+
+                                                                                            100%
+
+                                                                                                   75%
+
+                                                                                                           50%
+
+                                                                                                                 100%
+
+                                                                                                                        75%
+
+
+
+
+                                                                                                                                                             100%
+
+                                                                                                                                                                    75%
+
+                                                                                                                                                                          50%
+
+                                                                                                                                                                                100%
+
+                                                                                                                                                                                        75%
+
+                                                                                                                                                                                              50%
+
+                                                                                                                                                                                                    100%
+
+                                                                                                                                                                                                           75%
+
+                                                                                                                                                                                                                 50%
+
+                                                                                                                                                                                                                       100%
+
+                                                                                                                                                                                                                              75%
+
+                                                                                                                                                                                                                                    50%
+
+                                                                                                                                                                                                                                           100%
+
+                                                                                                                                                                                                                                                  75%
+                                  VoltDB           PowerGraph          Memcached            Memcached            Spark                                          VoltDB          PowerGraph          Memcached          Memcached           Spark
+                                                                         ETC                  SYS                                                                                                     ETC                SYS
+
+                                                   (a) Without I NFINISWAP                                                                                                             (b) I NFINISWAP
+
+Figure 16: Median completion times of containers for different configurations in the cluster experiment. I NFINISWAP’s benefits
+translate well to a larger scale in the presence of high application concurrency.
+
+
+7.4                      Cluster-Wide Performance                                                                              7.4.2                        Application-Level Performance
+
+So far we have considered I NFINISWAP’s performance                                                                            Finally, Figure 16 shows the overall performance of I N -
+for individual applications and analyzed its components.                                                                       FINISWAP . We observe that I NFINISWAP’s benefits are
+In this section, we deploy I NFINISWAP on a 32-machine                                                                         not restricted only to microbenchmarks, and it works
+RDMA cluster and observe whether these benefits hold                                                                           well in the presence of cluster dynamics of many applica-
+in the presence of concurrency and at scale.                                                                                   tions. Although improvements are sometimes lower than
+                                                                                                                               those observed in controlled microbenchmarks, I NFIN -
+                                                                                                                               ISWAP still provides 3×–6× improvements for the 50%
+Methodology. For this experiment, we used the same                                                                             configurations.
+applications, workloads, and configurations from Sec-
+tion 7.2 to create about 90 containers. We created                                                                             8                       Discussion and Future Work
+an equal number of containers for each application-                                                                            Slab Size. For simplicity and efficiency, unlike some
+workload combination. About 50% of them were using                                                                             remote paging systems [38], I NFINISWAP uses moder-
+the 100% configuration, close to 30% used the 75% con-                                                                         ately large slabs (SlabSize), instead of individual pages,
+figuration, and the rest used the 50% configuration.                                                                           for remote memory management. This reduces I NFIN -
+   We placed these containers randomly across 32 ma-                                                                           ISWAP ’s meta-data management overhead. However, too
+chines to create an memory imbalance scenario similar                                                                          large a SlabSize can lower flexibility and decrease space
+to those shown in Figure 2 and started all the contain-                                                                        efficiency of remote memory. Selecting the optimal slab
+ers at the same time. We measured completion times for                                                                         size to find a good balance between management over-
+the workload running each container; for VoltDB and                                                                            head and memory efficiency is part of our future work.
+Memcached completion time translates to transactions-
+or operations-per-second.                                                                                                      Application-Aware Design. Although application
+                                                                                                                               transparency in I NFINISWAP provides many benefits, it
+                                                                                                                               limits I NFINISWAP’s performance for certain applica-
+7.4.1                         Cluster Utilization
+                                                                                                                               tions. For example, database applications have hot and
+Figure 15a shows that I NFINISWAP increased total clus-                                                                        cold tables, and adapting to their memory access patterns
+ter memory utilization by 1.47× by increasing it to 60%                                                                        can bring considerable performance benefits [74]. It may
+on average from 40.8%. Moreover, I NFINISWAP sig-                                                                              even be possible to automatically infer memory access
+nificantly decreased memory imbalance (Figure 15b):                                                                            patterns to gain significant performance benefits [36].
+the maximum-to-median utilization ratio decreased from                                                                         OS-Aware Design. Relying on swapping allows I N -
+2.36× to 1.6× and the maximum-to-minimum utiliza-                                                                              FINISWAP to provide remote memory access without OS
+tion ratio decreased from 22.5× to 2.7×.                                                                                       modifications. However, swapping introduces unavoid-
+                                                                                                                               able overheads, such as context switching. Furthermore,
+Increase in Network Utilization. We also measured                                                                              the amount of swapped data can vary significantly over
+the total amount of network traffic over RDMA in the                                                                           time and across workloads even for the same application.
+case of I NFINISWAP. This amounted to less than 1.88 TB                                                                        Currently, I NFINISWAP cannot provide predictable per-
+over 1300 seconds across 32 machines or 380 Mbps on                                                                            formance without any controllable swap mechanism in-
+average for each machine, which is less than 1% of each                                                                        side the OS. We would like to explore what can be done
+machine’s 56 Gbps interface.                                                                                                   if we are allowed to modify OS-level decisions, such
+
+
+
+
+660                          14th USENIX Symposium on Networked Systems Design and Implementation                                                                                                                USENIX Association
+as changing its memory allocator or not making context         to user applications. Traditionally, these systems have
+switches due to swapping.                                      suffered from communication overheads to maintain co-
+Application Differentiation. Currently, I NFINISWAP            herence. To avoid coherence costs, the HPC commu-
+provides remote memory to all the applications running         nity has favored the Partitioned Global Address Space
+on the machine. It cannot distinguish between pages            (PGAS) model [30, 34] instead. However, PGAS systems
+from specific applications. Also, there are no limitations     require complete rewriting of user applications with ex-
+in remote memory usage for each application. Being able        plicit awareness of remote data accesses. With the ad-
+to differentiate the source of a page will allow us to man-    vent of RDMA, there has been a renewed interest in
+age resources better and isolate applications.                 DSM research, especially via the key-value interface
+                                                               [35, 51, 60, 63, 66, 69]. However, most of these solutions
+Network Bottleneck. I NFINISWAP assumes that it                are either limited by their interface or require careful re-
+does not have to compete with other applications for the       thinking/rewriting of user applications. I NFINISWAP, on
+RDMA network; i.e., the network is not a bottleneck.           the contrary, is a transparent, efficient, and scalable solu-
+However, as the number of applications using RDMA              tion that opportunistically leverages remote memory.
+increases, contentions will increase as well. Addressing
+this problem requires mechanisms to provide isolation in       10    Conclusion
+the network among competing applications.                      This paper rethinks the well-known remote memory pag-
+9   Related Work                                               ing problem in the context of RDMA. We have pre-
+                                                               sented I NFINISWAP, a pragmatic solution for memory
+Resource Disaggregation. To decouple resource scal-
+                                                               disaggregation without requiring any modifications to
+ing and to increase datacenter efficiency, resource dis-
+                                                               applications, OSes, or hardware. Because CPUs are not
+aggregation and rack-scale computing have received sig-
+                                                               involved in I NFINISWAP’s data plane, we have pro-
+nificant attention in recent years, with memory disaggre-
+                                                               posed scalable, decentralized placement and eviction al-
+gation being the primary focus [10–12, 33, 49, 56, 57].
+                                                               gorithms leveraging the power of many choices. Our in-
+Recent feasibility studies [42, 53, 70] have shown that
+                                                               depth evaluation of I NFINISWAP on unmodified VoltDB,
+memory disaggregation may indeed be feasible even at
+                                                               Memcached, PowerGraph, GraphX, and Apache Spark
+a large scale, modulo RDMA deployment at datacenter-
+                                                               has demonstrated its advantages in substantially improv-
+scale [48, 79]. I NFINISWAP realizes this vision in prac-
+                                                               ing throughputs (up to 16.3×), median latencies (up
+tice and exposes the benefits of memory disaggregation
+                                                               to 5.5×), and tail latencies (up to 58×) over disks. It
+to any user application without modifications.
+                                                               also provides benefits over existing RDMA-based remote
+Remote Memory Paging. Paging out to remote mem-                memory paging solutions by avoiding remote CPU in-
+ory instead of local disks is a known idea [25, 31, 37, 39–    volvements. I NFINISWAP increases the overall memory
+41, 58, 64]. However, their performance and promises           utilization of a cluster, and its benefits hold at scale.
+were often limited by slow networks and high CPU over-
+heads. Moreover, they rely on central coordination for         Acknowledgments
+remote server selection, eviction, and load balancing. I N -   Special thanks go to the entire CloudLab team – es-
+FINISWAP focuses on a decentralized solution for the           pecially Robert Ricci, Leigh Stoller, and Gary Wong
+RDMA environment.                                              – for pooling together enough resources to make I N -
+   HPBD [55] and Mellanox nbdX [2] come the clos-              FINISWAP experiments possible. We would also like to
+est to I NFINISWAP. Both of them can be considered             thank the anonymous reviewers and our shepherd, Mike
+as network-attached-storage (NAS) systems that use             Dahlin, for their insightful comments and feedback that
+RAMdisk on the server side and are deployed over               helped improve the paper. This work was supported
+RDMA networks. However, there are several major dif-           in part by National Science Foundation grants CCF-
+ferences that make I NFINISWAP more efficient, resilient,      1629397, CNS-1563095, CNS-1617773, by the ONR
+and load balanced. First, they rely on remote RAMdisks,        grant N00014-15-1-2163, and by an Intel grant on low-
+and data copies to and from RAMdisks become CPU-               latency storage systems.
+bound; in contrast, I NFINISWAP does not involve remote
+CPUs, which increases efficiency. Second, they do not          References
+perform dynamic memory management, ignoring possi-              [1] A Twitter Analog to PageRank.
+bilities of evictions and subsequent issues. Finally, they          http://thenoisychannel.com/2009/01/13/
+do not consider fault tolerance nor do they attempt to              a-twitter-analog-to-pagerank.
+minimize the impact of failures.
+Software Distributed Shared Memory (DSM). DSM                   [2] Accelio based network block device.
+systems [29, 54, 65] expose a shared global address space           https://github.com/accelio/NBDX.
+
+
+
+
+USENIX Association                 14th USENIX Symposium on Networked Systems Design and Implementation                661
+ [3] Amazon EC2 Pricing.                              [20] Redis, an in-memory data structure store.
+     https://aws.amazon.com/ec2/pricing.                   http://redis.io.
+     Accessed: 2017-02-02.
+                                                      [21] Stackbd: Stacking a block device.
+ [4] Apache Hadoop NextGen MapReduce (YARN).               https://github.com/OrenKishon/stackbd.
+     http://goo.gl/etTGA.
+                                                      [22] TPC Benchmark C (TPC-C).
+ [5] CloudLab. https://www.cloudlab.us.
+                                                           http://www.tpc.org/tpcc/.
+ [6] Fio - Flexible I/O Tester.
+     https://github.com/axboe/fio.                    [23] VoltDB.
+                                                           https://github.com/VoltDB/voltdb.
+ [7] Google Compute Engine Pricing. https:
+     //cloud.google.com/compute/pricing.              [24] G. Ananthanarayanan, A. Ghodsi, S. Shenker, and
+     Accessed: 2017-02-02.                                 I. Stoica. Effective Straggler Mitigation: Attack of
+                                                           the Clones. In NSDI, 2013.
+ [8] Google Container Engine. https:
+     //cloud.google.com/container-engine/.            [25] E. A. Anderson and J. M. Neefe. An exploration
+                                                           of network RAM. Technical Report
+ [9] Graph Analytics Benchmark in CloudSuite. http:
+                                                           UCB/CSD-98-1000, EECS Department,
+     //parsa.epfl.ch/cloudsuite/graph.html.
+                                                           University of California, Berkeley, Dec 1994.
+[10] HP Moonshot System: The world’s first
+     software-defined servers. http://h10032.www1.    [26] B. Atikoglu, Y. Xu, E. Frachtenberg, S. Jiang, and
+     hp.com/ctg/Manual/c03728406.pdf.                      M. Paleczny. Workload analysis of a large-scale
+                                                           key-value store. In SIGMETRICS, 2012.
+[11] HP: The Machine. http://www.labs.hpe.com/
+     research/themachine/.                            [27] L. A. Barroso, J. Clidaras, and U. Hölzle. The
+                                                           datacenter as a computer: An introduction to the
+[12] Intel RSA. http://www.intel.com/content/              design of warehouse-scale machines. Synthesis
+     www/us/en/architecture-and-technology/                Lectures on Computer Architecture, 8(3):1–154,
+     rsa-demo-x264.html.                                   2013.
+[13] Kubernetes. http://kubernetes.io.
+                                                      [28] P. Bodik, I. Menache, M. Chowdhury, P. Mani,
+[14] Linux memory management. http:                        D. Maltz, and I. Stoica. Surviving failures in
+     //www.tldp.org/LDP/tlk/mm/memory.html.                bandwidth-constrained datacenters. In
+                                                           SIGCOMM, 2012.
+[15] Linux Multi-Queue Block IO Queueing
+     Mechanism (blk-mq).                              [29] J. B. Carter, J. K. Bennett, and W. Zwaenepoel.
+     https://www.thomas-krenn.com/en/wiki/                 Implementation and performance of Munin. In
+     Linux_Multi-Queue_Block_IO_Queueing_                  SOSP, 1991.
+     Mechanism_(blk-mq).
+                                                      [30] B. L. Chamberlain, D. Callahan, and H. P. Zima.
+[16] Mellanox ConnectX-3 User Manual.                      Parallel programmability and the Chapel language.
+     http://www.mellanox.com/related-docs/                 International Journal of High Performance
+     user_manuals/ConnectX-3_VPI_Single_                   Computing Applications, 21(3):291–312, 2007.
+     and_Dual_QSFP_Port_Adapter_Card_User_
+     Manual.pdf.                                      [31] H. Chen, Y. Luo, X. Wang, B. Zhang, Y. Sun, and
+                                                           Z. Wang. A transparent remote paging model for
+[17] Mellanox SX6036G Specifications.
+                                                           virtual machines. In International Workshop on
+     http://www.mellanox.com/related-docs/
+                                                           Virtualization Technology, 2008.
+     prod_gateway_systems/PB_SX6036G.pdf.
+[18] Memcached - A distributed memory object          [32] M. Chowdhury, S. Kandula, and I. Stoica.
+     caching system. http://memcached.org.                 Leveraging endpoint flexibility in data-intensive
+                                                           clusters. In SIGCOMM, 2013.
+[19] Microsoft Azure Cloud Services Pricing.
+     https://azure.microsoft.com/en-us/               [33] P. Costa, H. Ballani, K. Razavi, and I. Kash.
+     pricing/details/cloud-services/.                      R2C2: A network stack for rack-scale computers.
+     Accessed: 2017-02-02.                                 In SIGCOMM, 2015.
+
+
+
+
+662   14th USENIX Symposium on Networked Systems Design and Implementation                USENIX Association
+[34] D. E. Culler, A. Dusseau, S. C. Goldstein,           [46] J. E. Gonzalez, R. S. Xin, A. Dave, D. Crankshaw,
+     A. Krishnamurthy, S. Lumetta, T. Von Eicken, and          M. J. Franklin, and I. Stoica. GraphX: Graph
+     K. Yelick. Parallel programming in Split-C. In            processing in a distributed dataflow framework. In
+     Supercomputing, 1993.                                     OSDI, 2014.
+[35] A. Dragojević, D. Narayanan, O. Hodson, and         [47] R. Grandl, G. Ananthanarayanan, S. Kandula,
+     M. Castro. FaRM: Fast remote memory. In NSDI,             S. Rao, and A. Akella. Multi-resource packing for
+     2014.                                                     cluster schedulers. In SIGCOMM, 2014.
+[36] S. R. Dulloor, A. Roy, Z. Zhao, N. Sundaram,         [48] C. Guo, H. Wu, Z. Deng, G. Soni, J. Ye, J. Padhye,
+     N. Satish, R. Sankaran, J. Jackson, and K. Schwan.        and M. Lipshteyn. RDMA over commodity
+     Data tiering in heterogeneous memory systems. In          Ethernet at scale. In SIGCOMM, 2016.
+     EuroSys, 2016.
+                                                          [49] S. Han, N. Egi, A. Panda, S. Ratnasamy, G. Shi,
+[37] S. Dwarkadas, N. Hardavellas, L. Kontothanassis,          and S. Shenker. Network support for resource
+     R. Nikhil, and R. Stets. Cashmere-VLM: Remote             disaggregation in next-generation datacenters. In
+     memory paging for software distributed shared             HotNets, 2013.
+     memory. In IPPS/SPDP, 1999.
+                                                          [50] B. Hindman, A. Konwinski, M. Zaharia,
+[38] M. J. Feeley, W. E. Morgan, E. Pighin, A. R.
+                                                               A. Ghodsi, A. Joseph, R. Katz, S. Shenker, and
+     Karlin, H. M. Levy, and C. A. Thekkath.
+                                                               I. Stoica. Mesos: A Platform for Fine-Grained
+     Implementing global memory management in a
+                                                               Resource Sharing in the Data Center. In NSDI,
+     workstation cluster. In SOSP, 1995.
+                                                               2011.
+[39] M. J. Feeley, W. E. Morgan, E. Pighin, A. R.
+     Karlin, H. M. Levy, and C. A. Thekkath.              [51] A. Kalia, M. Kaminsky, and D. G. Andersen.
+     Implementing global memory management in a                Using RDMA efficiently for key-value services. In
+     workstation cluster. In ACM SIGOPS Operating              SIGCOMM, 2014.
+     Systems Review, volume 29, pages 201–212.            [52] H. Kwak, C. Lee, H. Park, and S. Moon. What is
+     ACM, 1995.                                                Twitter, a social network or a news media? In
+[40] E. W. Felten and J. Zahorjan. Issues in the               WWW, 2010.
+     implementation of a remote memory paging             [53] F. Li, S. Das, M. Syamala, and V. R. Narasayya.
+     system. Technical Report 91-03-09, University of          Accelerating relational databases by leveraging
+     Washington, Mar 1991.                                     remote memory and RDMA. In SIGMOD, 2016.
+[41] M. D. Flouris and E. P. Markatos. The network
+                                                          [54] K. Li and P. Hudak. Memory coherence in shared
+     RamDisk: Using remote memory on
+                                                               virtual memory systems. ACM TOCS,
+     heterogeneous NOWs. Journal of Cluster
+                                                               7(4):321–359, 1989.
+     Computing, 2(4):281–293, 1999.
+[42] P. X. Gao, A. Narayan, S. Karandikar, J. Carreira,   [55] S. Liang, R. Noronha, and D. K. Panda. Swapping
+     S. Han, R. Agarwal, S. Ratnasamy, and S. Shenker.         to remote memory over Infiniband: An approach
+     Network requirements for resource disaggregation.         using a high performance network block device. In
+     In OSDI, 2016.                                            Cluster Computing, 2005.
+
+[43] A. Ghodsi, M. Zaharia, B. Hindman,                   [56] K. Lim, J. Chang, T. Mudge, P. Ranganathan, S. K.
+     A. Konwinski, S. Shenker, and I. Stoica. Dominant         Reinhardt, and T. F. Wenisch. Disaggregated
+     resource fairness: Fair allocation of multiple            memory for expansion and sharing in blade
+     resource types. In NSDI, 2011.                            servers. In ISCA, 2009.
+
+[44] A. Ghodsi, M. Zaharia, S. Shenker, and I. Stoica.    [57] K. Lim, Y. Turner, J. R. Santos, A. AuYoung,
+     Choosy: Max-min fair sharing for datacenter jobs          J. Chang, P. Ranganathan, and T. F. Wenisch.
+     with constraints. In EuroSys, 2013.                       System-level implications of disaggregated
+                                                               memory. In HPCA, 2012.
+[45] J. E. Gonzalez, Y. Low, H. Gu, D. Bickson, and
+     C. Guestrin. PowerGraph: Distributed                 [58] E. P. Markatos and G. Dramitinos. Implementation
+     graph-parallel computation on natural graphs. In          of a reliable remote memory pager. In USENIX
+     OSDI, 2012.                                               ATC, 1996.
+
+
+
+
+USENIX Association              14th USENIX Symposium on Networked Systems Design and Implementation            663
+[59] F. Mietke, R. Rex, R. Baumgartl, T. Mehlan,          [72] C. Reiss, A. Tumanov, G. R. Ganger, R. H. Katz,
+     T. Hoefler, and W. Rehm. Analysis of the memory           and M. A. Kozuch. Heterogeneity and dynamicity
+     registration process in the Mellanox Infiniband           of clouds at scale: Google trace analysis. In SoCC,
+     software stack. In Euro-Par, 2006.                        2012.
+[60] C. Mitchell, Y. Geng, and J. Li. Using one-sided     [73] M. Schwarzkopf, A. Konwinski,
+     RDMA reads to build a fast, CPU-efficient                 M. Abd-El-Malek, and J. Wilkes. Omega: flexible,
+     key-value store. In USENIX ATC, 2013.                     scalable schedulers for large compute clusters. In
+                                                               EuroSys, 2013.
+[61] R. Mittal, N. Dukkipati, E. Blem, H. Wassel,
+     M. Ghobadi, A. Vahdat, Y. Wang, D. Wetherall,        [74] R. Stoica and A. Ailamaki. Enabling efficient OS
+     D. Zats, et al. TIMELY: RTT-based congestion              paging for main-memory OLTP databases. In
+     control for the datacenter. In SIGCOMM, 2015.             Ninth International Workshop on Data
+                                                               Management on New Hardware, 2013.
+[62] M. Mitzenmacher, A. W. Richa, and R. Sitaraman.
+     The power of two random choices: A survey of         [75] S. Venkataraman, A. Panda, G. Ananthanarayanan,
+     techniques and results. Handbook of Randomized            M. J. Franklin, and I. Stoica. The power of choice
+     Computing, pages 255–312, 2001.                           in data-aware cluster scheduling. In OSDI, 2014.
+[63] J. Nelson, B. Holt, B. Myers, P. Briggs, L. Ceze,    [76] A. Verma, L. Pedrosa, M. Korupolu,
+     S. Kahan, and M. Oskin. Latency-tolerant                  D. Oppenheimer, E. Tune, and J. Wilkes.
+     software distributed shared memory. In USENIX             Large-scale cluster management at google with
+     ATC, 2015.                                                Borg. In EuroSys, 2015.
+[64] T. Newhall, S. Finney, K. Ganchev, and               [77] M. Zaharia, M. Chowdhury, T. Das, A. Dave,
+     M. Spiegel. Nswap: A network swapping module              J. Ma, M. McCauley, M. Franklin, S. Shenker, and
+     for Linux clusters. In Euro-Par, 2003.                    I. Stoica. Resilient distributed datasets: A
+[65] B. Nitzberg and V. Lo. Distributed shared                 fault-tolerant abstraction for in-memory cluster
+     memory: A survey of issues and algorithms.                computing. In NSDI, 2012.
+     Computer, 24(8):52–60, 1991.                         [78] Q. Zhang, M. F. Zhani, S. Zhang, Q. Zhu,
+[66] J. Ousterhout, P. Agrawal, D. Erickson,                   R. Boutaba, and J. L. Hellerstein. Dynamic
+     C. Kozyrakis, J. Leverich, D. Mazières, S. Mitra,        energy-aware capacity provisioning for cloud
+     A. Narayanan, G. Parulkar, M. Rosenblum, S. M.            computing environments. In ICAC, 2012.
+     Rumble, E. Stratmann, and R. Stutsman. The case      [79] Y. Zhu, H. Eran, D. Firestone, C. Guo,
+     for RAMClouds: Scalable high performance                  M. Lipshteyn, Y. Liron, J. Padhye, S. Raindel,
+     storage entirely in DRAM. SIGOPS OSR, 43(4),              M. H. Yahia, and M. Zhang. Congestion control
+     2010.                                                     for large-scale RDMA deployments. In
+[67] K. Ousterhout, P. Wendell, M. Zaharia, and                SIGCOMM, 2015.
+     I. Stoica. Sparrow: Distributed, low latency
+     scheduling. In SOSP, 2013.                           A    Characteristics of the Benchmarks
+[68] G. Park. Brief announcement: A generalization of     We ran each benchmark application in separate contain-
+     multiple choice balls-into-bins. In PODC, 2011.      ers with 16 GB memory (32 GB only for Spark) and mea-
+                                                          sured their real-time CPU and memory utilizations from
+[69] R. Power and J. Li. Piccolo: Building fast,          cold start. We make the following observations from
+     distributed programs with partitioned tables. In     these experiments.
+     OSDI, 2010.                                             First, while memory utilizations of all applications in-
+[70] P. S. Rao and G. Porter. Is memory disaggregation    creased gradually before plateauing, Spark has signifi-
+     feasible?: A case study with Spark SQL. In ANCS,     cantly higher memory utilization along with very high
+     2016.                                                CPU usage (Figure 17a). This is perhaps one of the pri-
+                                                          mary reasons why Spark starts thrashing when it cannot
+[71] C. Reiss. Understanding Memory Configurations        keep its working set in memory (i.e., in 75% and 50%
+     for In-Memory Analytics. PhD thesis, EECS            configurations). While GraphX exhibits a similar trend
+     Department, University of California, Berkeley,      (Figure 17e), its completion time is much smaller for
+     Aug 2016.                                            the same workload. Even though it starts thrashing in the
+
+
+
+
+664   14th USENIX Symposium on Networked Systems Design and Implementation                     USENIX Association
+                                      CPU           Memory                                         Infiniswap             Infiniswap             Infiniswap
+                    100                                                                            Daemon 1             Block Device 1           Daemon 2
+ Utilization (%)     80
+                     60                                                                                     QUERY_MEM             QUERY_MEM
+                     40
+                     20
+                      0                                                                                                            FREE_MEM
+                                                                                                                FREE_MEM
+                          0   100     200      300       400    500                                                             Decide where to place
+                                            Time (s)
+                                        (a) Spark                                Register preallocated            MAP
+                                                                                 memory to RDMA
+                                                                                 connection                     MR_INFO
+                    100
+ Utilization (%)
+
+
+
+
+                     80                                                                                                         Update mapping
+                     60
+                     40                                                                          (a) Sequence diagram during placement
+                     20
+                      0                                                                          Infiniswap Infiniswap                              Infiniswap
+                          0          100               200            300                          Block      Block            Infiniswap             Block
+                                            Time (s)                                              Device 1 Device 2            Daemon 1              Device 3
+                                    (b) Memcached-ETC
+                                                                                                                 CHECK_ACTIVITY       CHECK_ACTIVITY
+
+                    100
+Utilization (%)
+
+
+
+
+                                                                                                                                            ACTIVITY
+                     80                                                                                             ACTIVITY
+                     60                                                                                                              Decide which slabs
+                     40                                                                                                              to evict
+                     20
+                      0                                                       Process EVICT message;                 EVICT
+                          0          100               200            300     Context switch;
+                                            Time (s)                          Handle in-flight requests              DONE
+
+                                    (c) Memcached-SYS                                                                                Release memory
+
+                                                                                                  (b) Sequence diagram during eviction
+                    100
+  Utilization (%)
+
+
+
+
+                     80
+                     60                                                      Figure 18: Decentralized placement and eviction in I NFIN -
+                     40                                                      ISWAP . (a) I NFINISWAP block devices use the power of two
+                     20
+                      0                                                      choices to select machines with the most available memory to
+                          0                   100                     200    place each slab. (b) I NFINISWAP daemons use the power of
+                                            Time (s)                         many choices to select slab(s) to evict; in this case, the daemon
+                                        (d) VoltDB                           is contacting 3 block devices to evict 2 slabs.
+
+                                                                                Second, other than Spark and GraphX, VoltDB has
+                    100                                                      at least 3× higher average CPU utilization than other
+  Utilization (%)
+
+
+
+
+                     80
+                     60                                                      benchmarks (Figure 17d). This is one posible explana-
+                     40
+                     20                                                      tion of its smaller improvements with I NFINISWAP for
+                      0                                                      the 50% and 75% cases in comparison to other less CPU-
+                          0                   100                  200
+                                            Time (s)                         heavy applications – overheads of paging (e.g., context
+                                                                             switch) was possibly a considerable fraction of VoltDB’s
+                                       (e) GraphX
+                                                                             runtimes.
+                                                                                Third, both ETC and SYS workloads gradually allo-
+                    100
+Utilization (%)
+
+
+
+
+                     80                                                      cate more memory over time, but ETC plateaus early
+                     60                                                      because it has mostly GET operations (Figure 17b),
+                     40
+                     20                                                      whereas SYS keeps increasing because of its large num-
+                      0                                                      ber of SET operations (Figure 17c).
+                          0                                            100
+                                             Time (s)                           Finally, PowerGraph is the most efficient of the work-
+                                      (f) PowerGraph                         loads we considered (Figure 17f). It completes faster and
+                                                                             has the smallest resource usage footprint, both of which
+Figure 17: CPU and memory usage characteristics of the                       contribute to its consistent performances using I NFIN -
+benchmarked applications and workloads running on contain-                   ISWAP across all configurations.
+ers with 16 GB memory (32 GB only for Spark). Note the in-
+creasingly smaller timescales in different X-axes due to smaller             B       Control Plane Details
+completion times of each workload.
+                                                                             B.1       Control Messages
+50% configuration, it can eventually complete before spi-                    I NFINISWAP components use message passing to transfer
+raling out of control.                                                       memory information and memory service agreements.
+
+
+
+
+USENIX Association                                   14th USENIX Symposium on Networked Systems Design and Implementation                                 665
+       Send QUERY_MEM messages                                                                                  Parameter                     Value
+         Receive FREE_MEM from both daemons                                             Datacenter OPEX                                   $0.04/W/month
+         pick one and send MAP                                                           Electricity Cost                                  $0.067/kWh
+                                       RDMA register at daemon
+                                       and receive MR_INFO                           InfiniBand NIC Power                                   8.41W [16]
+      0 0.26                             54.25                                      InfiniBand Switch Power                                 231W [17]
+  Time (ms)                                                                      Power Usage Effectiveness (PUE)                                1.1
+
+                  (a) Timing diagram of placement                                              Table 2: Cost Model Parameters [27].
+
+   Receive CHECK_ACTIVITY                                                                                                          Regular
+
+
+
+
+                                                                                        Remote Memory Benefit
+    Reply back with ACTIVITY                                                                                                       Discounted
+                           Receive EVICT                                                                        30%
+                              Context switch and                                                                                24.7%
+                                                      Wait for in-flight                                                                22.4%
+                              process EVICT           requests to complete
+                                                        DONE                                                    20%
+
+                                                   349 363
+                                                                                                                      9.0%
+ 02                     176 189                                                                                 10%
+      Time (us)                                                                                                          2.0%      2.6%
+
+                   (b) Timing diagram of eviction                                                               0%
+                                                                                                                      Google Amazon Microsoft
+Figure 19: Timing diagrams (not drawn to scale) from a I NFIN -
+ISWAP block device’s perspective during decentralized place-
+                                                                             Figure 20: Revenue increases with I NFINISWAP under three
+ment and eviction events.                                                    different cloud vendors’ regular and discounted pricing models.
+
+                                                                             C    Cost-Benefit Analysis
+There are eight message types; the first four of them are
+used by the placement algorithm (Figure 18a) and the                         In many production clusters, memory and CPU usages
+rest are used by the eviction algorithm (Figure 18b).                        are unevenly distributed across machines (§2.3) and re-
+                                                                             sources are often underutilized [72, 78]. Using mem-
+ 1. QUERY MEM: Block devices send it to get the num-
+                                                                             ory disaggregation via I NFINISWAP, machines with high
+    ber of available memory slabs on the daemon.
+                                                                             memory demands can use idle memory from other ma-
+ 2. FREE MEM: Daemons respond to QUERY MEM re-                               chines, thus enabling more applications to run simultane-
+    quests with the number of available memory slabs.                        ously on a cluster and providing more economic benefits.
+ 3. MAP: Block device confirms that it has decided to                        Here we perform a simple cost-benefit analysis to get a
+    use one memory slab from this daemon.                                    better understanding of such benefits.
+ 4. MR INFO: Daemon sends memory registration in-                               We limit our analysis only to RDMA-enabled clusters,
+    formation (rkey, addr, len) of an available memory                       and therefore, do not consider capital expenditure and de-
+    slab to the block device in response to MAP.                             preciation cost of acquiring RDMA hardware. The major
+ 5. CHECK ACTIVITY: Daemons use this message to                              source of operational expenditure (OPEX) comes from
+    ask for paging activities of specific memory slab(s).                    the energy consumption of Infiniband devices – the pa-
+                                                                             rameters of our cost model are listed in Table 2. The av-
+ 6. ACTIVITY: Block device’s response to the
+                                                                             erage cost of I NFINISWAP for a single machine is around
+    CHECK ACTIVITY messages.
+                                                                             $1.45 per month.
+ 7. EVICT: Daemons alert the block device which mem-                            We also assume that there are more idle CPUs than
+    ory slab(s) it has selected to evict.                                    idle memory in the cluster, and I NFINISWAP’s benefits
+ 8. DONE: After completely redirecting the requests to                       are limited by the latter. For example, on average, about
+    the to-be-evicted memory slab(s), block device re-                       40% and 30% of allocated CPUs and memory are re-
+    sponds with this message so that the daemon can                          ported to remain unused in Google clusters [72]. We use
+    safely evict and return physical memory to its local                     the price lists from Google Cloud Compute [7], Ama-
+    OS.                                                                      zon EC2 [3], and Microsoft Azure [19] to build the ben-
+                                                                             efit model. I NFINISWAP is found to increase total clus-
+B.2     Breakdown of Control Plane Timings                                   ter memory utilization by around 20% (7.4.1), varying
+                                                                             slightly across different application deployment scenar-
+Here we breakdown the timing results from Section 7.3.                       ios. We assume that there are 20% physical memory on
+Figures 19a and 19b provide details of placement and                         each machine that has been allocated to local applica-
+eviction timings from a I NFINISWAP block device’s per-                      tions but the remainder is used as remote memory via
+spective.                                                                    I NFINISWAP. The additional benefit is then the price of
+
+
+
+
+666     14th USENIX Symposium on Networked Systems Design and Implementation                                                          USENIX Association
+20% physical memory after deducting the cost of operat-        than the regular model. We call it the discounted pricing
+ing Infiniband.                                                model.
+   There are several price models from different vendors.         If I NFINISWAP can ensure unnoticeable performance
+In a model we call the regular pricing model, resource         degradation to applications, remote memory can be
+availability is strictly guaranteed. In another model from     counted under regular pricing; otherwise, discounted
+Google (preemptible instance) and Amazon (spot in-             pricing should be used. Figure 20 shows benefits of I N -
+stance), resource can be preempted or become unavail-          FINISWAP . With an ideal I NFINISWAP, cluster vendors
+able based on resource availability in a cluster. Of course,   can gain up to 24.7% additional revenue. If we apply the
+the resource price in the latter model is much lower           discounted model, then it decreases to around 2%.
+
+
+
+
+USENIX Association                 14th USENIX Symposium on Networked Systems Design and Implementation             667
+

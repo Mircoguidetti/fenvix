@@ -1,0 +1,1230 @@
+URL: https://arxiv.org/pdf/2203.00241v2
+Scaricata: 2026-12-14 01:13 UTC
+HTTP: 200 application/pdf 
+---
+                                              First-generation Memory Disaggregation for Cloud Platforms
+                                             Huaicheng Li† , Daniel S. Berger∗ , Stanko Novakovic∗ , Lisa Hsu‡ , Dan Ernst‡ , Pantea Zardoshti∗ ,
+                                                 Monish Shah‡ , Ishwar Agarwal‡ , Mark D. Hill‡ , Marcus Fontoura‡ , Ricardo Bianchini∗
+                                                        †                                          ∗                                 ‡
+                                                            Carnegie Mellon University                 Microsoft Research                Microsoft Azure
+
+
+                                                                 Abstract                                     the cores exhausted, the remaining memory is unrentable on
+                                                                                                              its own, and is thus stranded. Surprisingly, we find that up to
+                                        In Azure, up to 25% of memory is stranded, i.e., it is leftover
+arXiv:2203.00241v2 [cs.OS] 5 Mar 2022
+
+
+
+
+                                                                                                              25% of DRAM may become stranded at any given moment
+                                        after the servers’ cores have been rented to VMs. Memory
+                                                                                                              (see §2). Thus, reducing memory stranding can have an out-
+                                        disaggregation promises to reduce this stranding. However,
+                                                                                                              sized impact on hardware costs as the provider can purchase
+                                        making disaggregation practical for production cloud de-
+                                                                                                              less DRAM. A promising direction is the pooling of memory
+                                        ployment remains challenging. For example, RDMA-based
+                                                                                                              through memory disaggregation [11–13].
+                                        disaggregation involves too much overhead for common
+                                        workloads and transparent latency management is incom-                   Unfortunately, memory disaggregation incurs a poten-
+                                        patible with virtualization acceleration. The emerging Com-           tial performance penalty in that memory from the pool has
+                                        pute Express Link (CXL) standard offers a low-overhead                higher access latency. To achieve the most DRAM savings,
+                                        substrate to build memory disaggregation while overcom-               public cloud providers would prefer to hide the additional la-
+                                        ing these challenges. This paper proposes a first-generation          tency from (1) the vast majority of customers who are not ex-
+                                        CXL-based disaggregation system that meets the require-               pert developers and (2) workloads that do not manage mem-
+                                        ments of cloud providers. Our system includes a memory                ory placement and performance explicitly. The challenge is
+                                        pool controller, and prediction-based system software and             achieving this in a practical and broadly applicable manner.
+                                        distributed control plane designs. Its predictions of VM la-          Memory disaggregation for the public cloud. In more de-
+                                        tency sensitivity and memory usage allow it to split work-            tail, making memory disaggregation practical for the public
+                                        loads across local and pooled memory while mitigating the             cloud faces multiple functional challenges. First, we must
+                                        higher pool latency.                                                  preserve customer inertia, i.e., require no modifications to
+                                           Our analysis of production clusters shows that small pools         customer workloads or the guest OS. Second, the system
+                                        of 8-32 sockets are sufficient to reduce stranding signifi-           must be compatible with virtualization acceleration tech-
+                                        cantly. It also shows that ∼50% of all VMs never touch 50%            niques such as direct I/O device assignment to VMs [14, 15]
+                                        of their rented memory. In emulated experiments with 150+             and SR-IOV [16]. Third, the system must be available as
+                                        workloads, we show our pooling approach incurs a config-              commodity hardware.
+                                        urable performance loss between 1-5%. Finally, we show                   Due to these requirements, most of the prior memory dis-
+                                        that disaggregation can achieve a 9-10% reduction in over-            aggregation work does not apply: custom hardware-based
+                                        all DRAM, which represents hundreds of millions of dollars            designs [13, 17–20], systems that require changes to the VM
+                                        in cost savings for a large cloud provider.                           guest [11, 21–37], and implementations that rely on page
+                                        1   Introduction                                                      faults [15] are not deployable in the cloud today (see §4.1).
+                                                                                                                 Fortunately, the emerging Compute Express Link (CXL)
+                                        Motivation. DRAM has emerged as a key cost driver for
+                                                                                                              interconnect standard [38] greatly facilitates fast and deploy-
+                                        public cloud providers. For example, DRAM makes up 50%
+                                                                                                              able disaggregated memory. CXL enables native load/store
+                                        of the server cost for Azure [1]. Due to long-standing scaling
+                                                                                                              (ld/st) accesses to disaggregated memory for Intel, AMD,
+                                        challenges [2–6], DRAM cost is expected to grow even fur-
+                                                                                                              and ARM processors [39–41] and Samsung, Micron, and SK
+                                        ther in the future. Meanwhile, DRAM alternatives are either
+                                                                                                              Hynix memory modules [42, 43]. CXL also has a low per-
+                                        in their early stages or hitting production and deployment
+                                                                                                              formance impact: directly-connected CXL memory can be
+                                        hurdles [7, 8]. Thus, DRAM efficiency has been a top prior-
+                                                                                                              accessed with roughly the same latency as a NUMA hop.
+                                        ity for cloud providers, but remains challenging to achieve.
+                                                                                                              CXL has become the best option for memory disaggregation
+                                        For example, Google reports that only ∼40% of DRAM is
+                                                                                                              by superceding competing protocols [44, 45].
+                                        used in its production clusters [9, 10].
+                                           At Azure, we find that a major contributor to DRAM                 Open questions. While CXL defines the disaggregation
+                                        inefficiency is platform-level memory stranding. Memory               protocol, many questions remain open at every layer of the
+                                        stranding occurs when a server’s cores are fully rented to vir-       stack. At the hardware layer, how should the provider con-
+                                        tual machines (VMs), but unrented memory remains. With                struct a memory pool with CXL? How should it balance the
+
+
+                                                                                                          1
+pool size with the higher latency of larger pools? At the sys-          Our evaluation based on VM traces from 100 production
+tem software layer, how should the provider manage and ex-           clusters shows that we can achieve a 9-10% reduction in
+pose the pooled memory to guest OSes? How much addi-                 overall DRAM needs with each pool connected to 32 sock-
+tional memory latency can cloud workloads tolerate? At the           ets. These savings correspond to hundreds of millions of dol-
+distributed system layer, how should the provider schedule           lars for a large cloud provider. Using more than 150 work-
+VMs on machines with CXL memory? Could predictions of                loads in a CXL emulation testbed, we also show that most
+memory behavior and latency sensitivity help produce better          workloads are insensitive to CXL latency even when their en-
+schedules? If so, how accurate are the predictions?                  tire working set is allocated in pool memory. However, 25%
+   Though memory disaggregation is related to NUMA and               of them suffer at least a 20% performance loss. In terms of
+two-tier memory systems, the prior work on these topics              memory access behaviors, our results show that ∼50% of all
+does not answer the above questions. NUMA policies fo-               VMs never touch 50% of their rented memory. Our models
+cus on moving compute close to memory, e.g., a process or            predict this percentage accurately, as well as whether a work-
+VM is scheduled on cores in the same NUMA domain as                  load is memory latency-sensitive. When workloads are prop-
+the memory pages it accesses [46–48]. This is not appli-             erly split between local and pooled memory, slowdowns are
+cable to CXL where memory pools do not have local cores.             configurable to be lower than 1-5%. Exposing the zNUMA
+Two-tier systems focus on migrating hot pages to local mem-          node to the guest OS is very effective at producing this split.
+ory [31, 49–53]. Page migration is not supported in public           Contributions. Our main contributions are as follows:
+cloud platforms due to virtualization accelerators (§4). Thus,       • The first public characterization of memory stranding and
+providers require a new way to overcome the challenges of              frigid memory at a large public cloud provider.
+higher memory access latency.                                        • The first CXL-based full-stack disaggregation design that
+Our work: CXL-based disaggregation for public clouds.                  is practical and performant for broad deployment.
+Our work answers the above open questions. First, through            • An accurate prediction model for latency and resource
+extensive measurements (§3.1) in Azuredatacenters, we find             management at datacenter scale.
+that stranding hotspots emerge broadly across clusters. This         • An extensive performance evaluation and analysis with
+insight leads us to a small memory pool design between 8–32            over 150 workloads that validates our design.
+sockets to significantly reduce stranding. Larger pools do           • To-be-open-sourced research artifacts, including our emu-
+further reduce stranding but yield diminishing returns.                lation testbed, production traces, prediction models, etc.
+   Second, we introduce the first CXL-based full-stack mem-
+ory disaggregation design that satisfies the requirements of a       2   Background
+cloud platform. Our design consists of the following compo-
+nents at each layer of the datacenter stack.                         Memory stranding. Cloud VMs demand a vector of re-
+   Hardware layer: We propose a new multi-ported exter-              sources (cpu, memory, etc.) [9, 55–57]. Scheduling a variety
+nal memory controller directly connected to 8-32 sockets via         of VM types with highly heterogeneous resource demands
+CXL. Each socket has some fast local memory but can ac-              onto servers leads to a multi-dimensional bin-packing prob-
+cess a portion of the memory pool at slightly higher latency         lem [56, 58–60], which remains a theoretical challenge [60].
+(equivalent to 1 NUMA hop).                                          VM schedulers are also subject to many other constraints,
+   System software layer: Our design manages pool memory             such as spreading VMs across multiple failure domains. As
+in large memory slices to achieve practical resource over-           a result, it is difficult to provision servers that closely match
+heads. It exposes pool memory to a VM’s guest OS as a                the resource demands of the incoming VM mix.
+zero-core virtual NUMA (zNUMA) node (i.e., a node with                  When the DRAM-to-core ratio of VM arrivals and the
+memory but no cores, like Linux’s CPU-less NUMA [54]),               server resources does not match, tight packing becomes more
+which effectively biases memory allocations away from the            difficult and resources may end up stranded. We define a
+zNUMA node and improves performance.                                 resource as stranded when it is technically available to be
+   Distributed system software layer: Our control plane re-          rented to a customer, but is practically unavailable as some
+lies on predictions of VM memory latency sensitivity and             other resource has exhausted. The typical scenario for mem-
+the amount of memory will actually be touched. We call               ory stranding is that all cores have been rented, but there is
+the untouched memory “frigid”. VMs that are predicted to             still memory available in the server.
+be insensitive to memory latency are fully backed by pool            Reducing stranding via disaggregation. There are multi-
+DRAM, whereas memory-sensitive VMs are provisioned                   ple techniques that can reduce memory stranding. For ex-
+with a zNUMA node corresponding to their frigid memory.              ample, oversubscribing cores [61, 62] enables more memory
+We use the predictions for scheduling at VM deployment               to be rented. However, oversubscription only applies to a
+time, and asynchronously manages the allocation of pooled            subset of VMs for performance reasons. Oversubscription
+memory to servers and changes a VM placement when it de-             also requires a few unrented cores and, thus, cannot address
+tects that its prediction was incorrect.                             memory stranding. In fact, our stranding measurements at
+
+
+                                                                 2
+                                                                                                                  100                                                                        1.00
+
+
+
+
+                                                                                      Required Overall DRAM [%]
+                                                                                                                                           Pool DRAM
+ Stranded Memory [%]
+
+
+
+
+                                                                                                                                                                   Cumulative Distribution
+                       40                                                                                                          (Fixed fraction of VM memory)
+                                                                                                                                                                                             0.75
+                                                                                                                                              10%
+                       30                                                                                         95
+
+                                                                                                                                                                                             0.50
+                       20                                                                                                                     30%
+                                                                                                                  90
+                       10                                                                                                                                                                    0.25
+                                                                                                                                              50%
+                       0                                                                                          85                                                                         0.00
+                              60     70     80    90                                                                    2 8   16      32                64                                          0   25     50     75    100
+                              Scheduled CPU Cores [%]                                                                         Pool Scope [CPU sockets]                                                  Frigid Memory [%]
+
+(a) Stranding averages and outliers                     (b) Stranding over time                                           (c) Pooling savings                                                       (d) Memory usage
+Figure 1: Memory stranding. (a) Stranding increases significantly as more CPU cores are scheduled, the error bars indicate the 5th
+and 95th percentile (outliers in red); (b) stranding dynamics change over time and can affect a broad set of servers, (c) small pools of around
+32 sockets are sufficient to significantly reduce overall memory needs; and (d) VMs have a significant amount of frigid memory.
+
+Azure(§3.1) include multiple clusters that enable oversub-                                             75-day period. These clusters host mainstream VM work-
+scription and still show significant memory stranding.                                                 loads and are representative of the majority of the server
+   The approach we target is to disaggregate a portion of                                              fleet. We select clusters with similar deployment years, but
+memory into a pool that is accessible by multiple hosts [11–                                           spanning all major regions on the planet. A trace from each
+13]. This breaks the fixed nature of server hardware configu-                                          cluster contains millions of per-VM arrival/departure events,
+ration. If memory can be dynamically reassigned to different                                           with the time, duration, resource demands, and server-id.
+hosts at different times, we can shift memory resources to                                             Memory stranding. Figure 1a shows the daily average
+where they are needed, instead of relying on each individual                                           amount of stranded DRAM across clusters, bucketed by the
+server to be configured for all cases pessimistically. Thus,                                           percentage of scheduled CPU cores. In clusters where 75%
+we can provision servers close to the average DRAM-to-core                                             of CPU cores are scheduled for VMs, 6% of memory is
+ratios and tackle deviations via the memory pool.                                                      stranded. This grows to over 10% when ∼85% of CPU cores
+Disaggregation via CXL. CXL provides a practical basis                                                 are allocated to VMs. This makes sense since stranding is an
+for memory disaggregation in the form of a low-latency in-                                             artifact of highly utilized nodes, which correlates with highly
+terconnect protocol and allows CPUs to access CXL memory                                               utilized clusters. Outliers are shown by the error bars, repre-
+using regular ld and st instructions. The bandwidth of a ×8                                            senting 5th and 95th percentiles. At 95th , stranding reaches
+CXL link approximates that of a DDR5 channel.                                                          25% during high utilization periods. Individual outliers even
+   While the CXL 2.0 specification [63] standardizes a proto-                                          reach 30% stranding.
+col for memory pooling, the standard leaves open key ques-                                                Figure 1b shows stranding over time across 8 racks. A
+tions in the design and implementation of a memory pool.                                               workload change (around day 36) suddenly increased strand-
+For example, while the API defines device discovery and                                                ing significantly. Furthermore, stranding can affect many
+doorbells for host/CXL communication, it does not prescribe                                            racks concurrently (e.g., racks 2, 4–7) and it is generally hard
+how the host manages pool memory. Pool memory man-                                                     to predict which clusters/racks will have stranded memory.
+agement is complicated by hardware resource constraints1
+which forces memory allocation to happen at 1GB granu-                                                 NUMA spanning. Many VMs are small and can fit on a sin-
+larity (slices). and poses memory fragmentation challenges                                             gle socket. On two-socket systems, the hypervisor at Azure-
+similar to huge pages [64, 65]. Another example is that,                                               seeks to schedule such VMs entirely (cores and memory) on
+while CXL defines APIs for pool management, it does not                                                a single NUMA node. In rare cases, we see NUMA span-
+define the process of reassigning pool memory between hosts                                            ning where a VM has all of its cores on one socket and a
+and how to schedule VMs on pool memory.                                                                small amount of memory from another socket. We find that
+                                                                                                       spanning occurs for about 2% of VMs and fewer than 1% of
+3                           Memory Stranding and Latency Sensitivity                                   memory pages, on average.
+
+3.1                          Stranding at Azure                                                        Savings from pooling. Azurecurrently does not pool mem-
+                                                                                                       ory. However, by analyzing its VM-to-server traces, we
+In this section, we quantify the severity of memory stranding                                          can estimate the amount of DRAM that could be saved via
+and frigid memory at Azureusing production data.                                                       pooling. Figure 1c presents average reductions from pool-
+Dataset. We measure stranding in 100 cloud clusters over a                                             ing DRAM when VMs are scheduled with a fixed percent-
+   1 Each address range block that is onlined/offlined during pool man-
+                                                                                                       age of either 10%, 30%, or 50% of pool DRAM. The pool
+agement requires an invididual entry in the host-managed device memory
+                                                                                                       scope refers to the number of sockets that can access the
+(HDM) decoder. The number of entries in combination with the pool mem-                                 same DRAM pool. As the pool scope increases, the fig-
+ory sizes enforces a 1GB entry size.                                                                   ure shows that required overall DRAM decreases. However,
+
+
+                                                                                  3
+               60
+                                                     Performance slowdown under additional 64ns memory latency
+
+
+
+
+                                         B
+Slowdown (%)
+
+
+
+
+                            ry
+
+
+                                        s
+                                     ltD
+                                      di
+                          ta
+               40                            Spark            GAPBS                 TPC-H                   SPEC CPU 2017          PARSEC SPLASH2x
+                                 Re
+
+                                  Vo
+                         rie
+                    op
+                    Pr
+
+
+
+
+               20
+
+
+                0
+                    P1 → P13 YCSB A→F ML/Web, etc.   bc, bfs, cc, pr, sssp, tc   Queries 1 → 22       501.perlbench_r → 657.xz_s   facesim, vips, fft, etc.
+
+Figure 2: Workload performance slowdown under additional 64ns memory latency (§3.3). This graph shows the performance
+sensitivity of representative workloads to additional memory latency (as in CXL). X-axis shows 158 representative workloads; Y represents the
+normalized performance slowdown (i.e., compared to workload performance backed by local DRAM). Workloads: “Proprietary” denotes
+Azure’s internal production workloads, e.g., databases, web search, machine learning, and analytics. The rest are open-source workloads,
+such as YCSB (A–F) [66] with in-memory stores (Redisk/VoltDB), in-memory computing Spark workloads in HiBench [67], graph processing
+(GAPBS) [68], and high-performance computing benchmark sets such as SPEC CPU [69], PARSEC [70], and SPLASH2x [71].
+
+this effect diminishes for larger pools. For example, with a                            • The challenges are (1) predicting how much frigid mem-
+fixed 50% pool DRAM, a pool with 32 sockets saves 12% of                                  ory each VM is likely to have and (2) confining the VM’s
+DRAM while a pool with 64 sockes saves 13% of DRAM.                                       accesses to local memory. Our design addresses both.
+Note that allocating a fixed 50% of memory to pool DRAM
+leads to significant performance loss compared to socket-                               3.3       Workload Sensitivity to Memory Latency
+local DRAM (§6). Our design overcomes this challenge with                               To understand the performance impact of CXL latency for a
+multiple techniques (§4).                                                               broad variety of workloads in Azure’s datacenters, we eval-
+Summary and implications. From this analysis, we draw                                   uate 158 workloads under two scenarios where the workload
+a few important observations and implications for memory                                memory is fully backed by either (1) local DRAM or (2) em-
+disaggregation:                                                                         ulated CXL memory. The experimental setups are detailed
+• We observe 3-16% of stranded memory in production,                                    in §6.1. Figure 2 presents the workloads’ slowdowns when
+  with some clusters reaching 30%.                                                      their entire working sets are allocated in CXL memory, com-
+• Almost all VMs fit into one NUMA node.                                                pared to having them entirely in local DRAM.
+• Pooling memory across 16-32 sockets can reduce cluster                                   We find that 20% of the 158 workloads experience no
+  memory demand by 10%. This suggests that memory dis-                                  slowdown under CXL. An additional 23% of the workloads
+  aggregation can produce significant cost reductions but as-                           see less than 5% slowdowns. At the same time, some work-
+  sumes that a high percentage of DRAM can be allocated                                 loads see severe slowdowns: 25% of the workloads take
+  on memory pools. When implementing DRAM pools with                                    >20% performance hits and 12% will even suffer more than
+  cross-NUMA latencies, providers must carefully mitigate                               30% performance degradations.
+  potential performance impacts.                                                           Different workload classes are affected differently, e.g.,
+                                                                                        GAPBS (graph processing) workloads generally see higher
+3.2                 VM Memory Usage at Azure                                            slowdowns. However, the variability within each workload
+Figure 1d shows the distribution of percentage of frigid                                class is typically much higher than across workload classes.
+memory (computed as 100 minus the peak memory usage)                                    For example, within GAPBS even the same graph kernel re-
+across our cloud clusters. We calculate the peak memory us-                             acts very differently to CXL latency, based on different graph
+age of each VM as the maximum utilization over its lifetime                             datasets. Overall, every workload has at least one workload
+based on the amount of “committed” memory, spot-checked                                 with less than 5% slowdown and one workload with more
+by scanning the VMs’ page-access bits (§5). Generally, we                               than 25% slowdown (except SPLASH2x).
+find that while VM memory usage varies across clusters, all                                Azure’s proprietary workloads are less impacted than the
+clusters have a significant fraction of VMs with frigid mem-                            overall workload set. Of the 13 production workloads, 6 do
+ory. Overall, the 50th percentile is 50% frigid memory.                                 not see noticeable impact (<1%); 2 see ∼5% slowdown; and
+Summary and implications. From this analysis, we draw                                   the remaining half are impacted by 10–28%. This is in part
+key observations and implications:                                                      because these production workloads are NUMA-aware and
+• VM memory usage varies widely.                                                        often include data placement optimizations.
+• In the cluster with the least amount of frigid memory, still                          Summary and implications. While the performance of
+  over 50% of VMs have more than 20% frigid memory.                                     some workloads is insensitive to disaggregated memory la-
+  Thus, there is plenty of frigid memory that can be disag-                             tency, some are heavily impacted, experiencing up to 51%
+  gregated at no performance penalty.                                                   slowdowns. This motivates our design decision to include
+
+
+                                                                                    4
+socket-local DRAM alongside pool DRAM to mitigate CXL                                                                                                      Latency
+                                                                         CPU               CPU            CPU              CPU       ...    CXL phy/ctr       40ns
+latency impact for those latency-sensitive workloads.                 Host 1            Host 2      Host 3           Host 4
+                                                                                                                                            Retimera          20ns
+                                                                                                             CXL
+4     Memory Disaggregation System Design                                                                    links                          Propagation        7ns
+                                                                      Pool                                                                  EMC               20ns
+
+
+
+
+                                                                                                 Pool 2
+                                                                               Pool 1
+
+
+
+
+                                                                                                                      Pool 3
+                                                                     Manager            EMC               EMC                  EMC    ...
+4.1    Design Goals and Requirements                                  Config
+                                                                                                                                              a For large pools
+                                                                      bus
+
+Cloud platforms rely on hypervisor-based virtualization —
+including for their container and serverless offerings [72]          Figure 3: Our hardware design.             Each CPU connects to
+— to isolate multiple tenants. Deploying disaggregation at           several external memory controllers (EMC). Each EMC offers CXL
+scale within this platform faces multiple requirements, which        ports for several sockets and DDR ports for several DIMMs, which
+we categorize into performance goals (PG1–PG3) and func-             constitute the pool. Dashed lines around each CPU and EMC indi-
+tional requirements (FR1–FR3).                                       cate separate failure domains.
+
+PG1: VM performance. It must be comparable or better                 ever, ATS/PRI devices are not available today due to im-
+than today’s offerings. Small VMs have their entire memory           plementation challenges. Second, device vendors have pro-
+backed by socket-local DRAM 98% of the time (§3.1). We               posed their own standard for page fault handling [15], but
+seek to achieve performance within a small and configurable          this approach does not apply to multiple vendors and de-
+margin of socket-local DRAM for almost all VMs. We call              vice types. Third, virtual IOMMUs [75, 78, 79] allow fine-
+this margin the performance degradation margin (PDM).                grained pinning but require significant guest OS changes.
+PG2: Resource efficiency. Providers seek low overheads               FR3: Commodity hardware. Disaggregation must be de-
+within the platform software and hardware. For example,              ployable on commodity hardware that is available from mul-
+CPU cores lost to virtualization overhead cannot be rented           tiple vendors to avoid single-source supply chain risks.
+out to users [14, 73, 74]. Another constraint is the number of
+available memory decoder entries (§2).                               4.2       Design Overview
+PG3: Small blast radius. Providers seek to offer their VMs           Our hardware design (§4.3) comprises a new external mem-
+high availability while minimizing capacity that cannot be           ory controller connected via CXL (§2). CXL surfaces pool
+used due to component failure. We thus need to minimize the          memory as a load/store device to the CPU, facilitating adding
+impact (blast radius) of failures for additional components          pooled memory to existing applications without software
+introduced for memory disaggregation.                                modifications (FR1). Codesigning the hardware with the
+                                                                     system software enables us to achieve the functional re-
+FR1: Customer inertia. Users expect VM compatabil-
+                                                                     quirements (FR1-3) and low resource overheads (PG2). We
+ity to run their OSes/applications without any modifications.
+                                                                     achieve a small blast radius (PG3) via redundant controllers
+Requiring changes limits adoption. Thus, a disaggregation
+                                                                     and minimal interleaving (§4.4). We achieve high VM per-
+solution must be able to work with opaque and unchanged
+                                                                     formance (PG1) via an intelligent VM scheduling pipeline
+VMs, guest OSes, and applications.
+                                                                     and distributed performance monitoring and mitigation com-
+FR2: Compatibility. Providers rely on virtualization ac-             ponents (§4.5). Our scheduling and monitoring pipelines use
+celerators to improve I/O performance [14, 15, 73, 74]. For          novel prediction models (§4.6) to ensure that VM perfor-
+example, direct I/O device assignment (DDA) [14, 15] and             mance does not exceed the PDM. Finally, deploying disag-
+Single Root I/O Virtualization (SR-IOV) [73, 74] allow I/O           gregation in the cloud requires a simple and robust design.
+requests to bypass the hypervisor stack. These accelerators          Thus, we avoid architectural support for complex features,
+are enabled by default for all VM types at Azure.                    e.g., cross-pool coherent shared memory.
+   DDA and SR-IOV require the whole address range of
+a VM to be statically pinned in hypervisor-level page ta-            4.3       Hardware Layer
+bles [15, 75–79]. As a consequence, memory disaggrega-               We introduce a new shared memory module, constructed
+tion cannot rely on hypervisor page faults, which would be           as an external memory controller (EMC) ASIC with DDR
+needed to deploy existing RDMA-based systems at the plat-            memory. The EMC is a CXL memory device that supports
+form level [29–37]. For the same reason, we cannot migrate           both the configuration and CXL.mem [82] protocols for pool
+pages between local memory and a pool as used in existing            memory accesses. Each EMC hosts four 80-bit DDR5 chan-
+two-tier memory systems [31, 49–52]. In fact, VM memory              nels of pool DRAM and offers multiple CXL links to allow
+allocations can only be changed at VM start or through live          CPU sockets to access the memory.
+migration that temporarily disables acceleration [80].                  As the EMC is a multiported device, it manages arbitra-
+   There are a few options to overcome static pinning. First,        tion of requests and tracks ownership of memory regions
+the Page Request Interface extension of the PCIe Address             assigned to various hosts. Further, the EMC must support
+Translation Service (ATS/PRI) [81] allows DMA operations             the same reliability, availability and serviceability capabil-
+to be initiated without requiring memory to be pinned. How-          ities [83, 84] of server-grade memory controllers, such as
+
+
+                                                                 5
+memory error correction, management, and isolation.                                     Time PM/EMC Host 2 (H2) Host 1 (H1)
+                                                                                         t=0     H1 H1                       VM1 VM2     Pool address
+   Our memory pool comprises multiple EMCs to minimize                                                                                   space
+                                                                                         t=1     H1 H1                       VM1         System slice
+the chance of server downtime. Each CPU socket connects
+                                                                                         t=2     H1                          VM1
+to multiple EMCs, for example with a ×8 CXL link which
+                                                                                         t=3     H1 H2             VM3       VM1
+matches the bandwidth of a DDR5 channel. The number of
+EMCs and attached DDR modules can be scaled indepen-                                 Figure 4: Typical pool management task. Pool memory is
+dently to meet capacity goals for different clusters. Figure 3                       assigned to at most one host at a time. This figure shows the flow
+overviews the design and the expected latency contributed by                         when a VM (VM2) terminates on a host (H1) at time t=0 and the
+each component. The simplest pool (e.g., 4-8 sockets) would                          memory is needed on another host (H2). H1’s memory manager
+comprise a small set of EMCs, with each directly connected                           first offlines each memory slice previously used by VM2 (t=1). The
+to all sockets in a single large server chassis. For this case,                      Pool Manager (PM) then reassigns these slices to H2 (t=2). H2’s
+cable lengths are short enough to not require a retimer, which                       manager then onlines these slices and starts the new VM (t=3).
+keeps the average-case latency estimate to 67ns (Figure 3). A
+larger pool (e.g., 32 sockets) can be configured by connect-                            Assignment works by enabling/disabling host memory at
+ing each EMC device’s ports to a different subset of the CPU                         runtime from the Pool Manager, which implements the CXL
+sockets. This enables sharing across a significantly larger                          2.0 fabric manager workflow. The Pool Manager is con-
+set of hosts to provide higher stranding reduction. However,                         nected to EMCs and CPU sockets via a low-power manage-
+larger pools will require retimers to extend the signal reach                        ment bus (e.g., [91]), as shown in Figure 3. To allocate pool
+far enough for all sockets. Retimers add about 10ns of la-                           memory, the Pool Manager uses the bus to communicate to
+tency in each direction [85, 86], bringing the overall access                        the EMC as well as the driver on the host (via interrupts).
+latency to 87ns.                                                                        From the host’s point of view, pool memory is mapped
+   As we observed in §3.1, VMs at Azuredo not typically                              but in an offline state at boot time. The BIOS discovers
+span multiple sockets. We target this common case by tar-                            socket-local and pool capacity through CXL device discov-
+geting a single-socket coherence domain2 . The pool im-                              ery and maps them to the OS address space through the ACPI
+plements an ownership model based on 1GB memory slices                               SRAT tables [92]. Once mapped, the pool address range is
+(§4.4). At the hardware level, the EMC checks all memory                             marked hot-pluggable and “not enabled”. When the host re-
+accesses for access permission, i.e., whether requestor and                          ceives an interrupt, our driver reads which address range is
+owner of the cacheline’s address range match. Disallowed                             hot-plugged and whether this is an onlining or offlining op-
+accesses result in fatal memory errors.                                              eration. The driver then communicates with the OS memory
+   A single-socket coherency domain has advantages over                              manager to bring the memory online/offline.
+standard cache-coherent multiprocessor systems. First,                                  As discussed in §2, pool memory has to be onlined and
+cache coherence significantly increases cost and perfor-                             offlined in 1GB slices due to hardware resource constraints.
+mance overheads, especially for latency-sensitive work-                              If these large slices lead to memory fragmentation, we face
+loads. Second, separating the pool memory from the lo-                               inefficiencies as the contiguous 1GB address range must be
+cal socket memory opens up flexibility in system memory                              free before we can offline a 1GB slice for reassignment to
+configurations, providing the ability to compose systems in                          another host. We overcome fragmentation using two tech-
+a finer-grained manner that can better match the different                           niques. First, pool memory is allocated to VMs in 1GB-
+DRAM/core averages seen by different clusters (§3.1).                                aligned increments (§4.5). While this prevents fragmenta-
+4.4     System Software Layer                                                        tion due to VM starts and completions, our experience has
+                                                                                     shown that memory allocations from host agents and drivers
+Our system software involves 3 components to manage                                  can still fragment slice memory. Our second technique is
+pools, handle failures, and expose pool memory to VMs.                               a special-purpose memory partition for pool memory. The
+Pool management. A pool comprises multiple hosts with                                memory manager ensures that only the hypervisor can al-
+each host running a separate hypervisor and operating sys-                           locate memory from this partition. Host agents and drivers
+tem within a separate cache coherent domain (one socket).                            allocate memory in another memory partition, which effec-
+As pool memory is not cache-coherent across hosts, it is ex-                         tively contains fragmentation.
+plicitly moved between hosts. We call this task pool man-                               With these optimizations, our initial experiments with of-
+agement, as shown in Figure 4. It involves two challenges:                           flining 1 GB slices on the host show that it takes 10-100
+1) implementing the control paths for pool-level memory as-                          milliseconds per GB. In contrast, onlining memory has in-
+signment and 2) preventing pool memory fragmentation.                                significant overheads on the order of microseconds per GB.
+   2 With rising per-socket core counts, industry trends point towards single-
+                                                                                     This means that shifting memory after a 128GB VM is com-
+socket servers [87–90]. When deploying on two-socket hosts, one would
+                                                                                     pleted would require tens of seconds, which is insufficient
+connect both sockets of each host to the EMC to achieve symmetric one-               for VM-start SLOs at Azure. This observation is reflected in
+NUMA-hop latency to all DDR memory.                                                  our asynchronous offlining process (§4.5).
+
+
+                                                                                 6
+                                                                                         ML            Server Blades
+                                                                                       System                          B1     QoS
+                                                                                                       VM1    VM2            Monitor
+                                                                                Workload
+                                                                                prediction A2          Hypervisor            B2
+                                                                                                                       B3
+                                                                         VM request      VM       A5
+                                                                                      scheduler                             Live Migration
+                                                                             A1
+                                                                                           A3          Memory Pools            Manager
+
+                                                                                                          EMC
+                                                                                       Pool
+ Figure 5: zNUMA. zNUMA as seen from inside a Linux VM                                            A4
+                                                                                      Manager
+
+
+Minimizing blast radius. To minimize the blast radius of           Figure 6: Control plane workflow (§4.5).               A) The VM
+any single component and facilitate memory hot-plugging,           scheduler uses ML-based predictions that identify latency-sensitive
+hosts do not use interleaving across their attached EMCs.          VMs and their likely amount of frigid memory to decide on VM
+Consequently, each socket and each EMC is a separate fail-         placement (see Figure 7). B) The monitoring pipeline reconfigures
+ure domain, as shown by the dashed boxes in Figure 3. If an        VMs if quality-of-service (QoS) targets are not met.
+EMC fails, only the VMs using that specific component/link
+will be affected, while VMs running on local DRAM and              to the EMCs and host (A4). As described in §4.4, memory
+other EMCs can continue to run. If a CPU socket fails, the         onlining can be completed in less than a millisecond even
+associated pool memory can be freed and reallocated to other       for large VMs. VM terminations trigger memory offlining,
+sockets. If the Pool Manager fails, VMs can continue to run        which the Pool Manager performs in the background of VM
+and access memory, but we cannot reallocate pool memory.           creation. Finally, the VM scheduler informs the host’s hy-
+Exposing pool memory to VMs. A key building block of               pervisor to start the VM using a zNUMA node matching the
+our latency management mechanism is to expose pool mem-            onlined memory amount.
+ory as a zNUMA node. To implement a zNUMA node,                    QoS monitoring (B). After VMs are allocated, we contin-
+the hypervisor adds a memory block (node memblk) with-             uously inspect their performance via the QoS monitor. The
+out any associated CPU cores (no entry in the node cpuid)          monitor queries hypervisor and hardware performance coun-
+in the ACPI SLIT/SRAT tables [92]. Figure 5 shows how this         ters (B1) and uses an ML model of latency sensitivity (§4.6)
+appears from the point of view of a Linux VM. The figure           to decide whether the VM is being negatively affected by its
+also shows that the hypervisor exposes the correct latency         pool memory latency. If the impact exceeds a threshold, the
+in the NUMA distance matrix (numa slit) to facilitate the          monitor triggers a live VM migration [80] via the migration
+guest OS’s memory management.                                      manager (B2), which effects the migration (B3).
+   When we expose a zNUMA node to any modern guest
+                                                                   4.6     Prediction Models
+OS, it preferentially allocates memory from the local NUMA
+node before going to zNUMA. Recall the observation on VM           Our VM scheduling (A) and QoS monitoring (B) algorithms
+memory usage in Figure 1d. This means that, if we can              rely on two prediction models as shown in Figure 7.
+predict the amount of frigid memory for a VM (§4.6), and           Predictions for VM scheduling (A). For scheduling, we
+size the zNUMA for that VM, then we can effectively focus          first check if we can correlate a workload history with the
+the VMs memory allocations on its local and lower-latency          VM requested. This works by checking if there have been
+NUMA node. The VM’s guest OS can also use NUMA-                    previous VMs with the same metadata as the request VM,
+aware memory management [50, 93].                                  e.g., the customer’s subscription, VM types, and location.
+   As mentioned above, we avoid fragmentation by backing           This is based on the observation that VMs from the same
+each zNUMA node with contiguous 1GB-aligned address                subscription tend to exhibit similar behaviors [55].
+ranges from the pool memory partition.                                If we have prior workload history, we make a prediction on
+                                                                   whether this VM is likely to be memory latency insensitive,
+4.5   Distributed Control Plane Layer
+                                                                   i.e., its performance would be within the PDM while using
+Figure 6 shows the two tasks performed by our control plane:       only pool memory. (Model details appear below.) Latency-
+(A) predictions to allocate memory during VM scheduling            insensitive VMs are allocated entirely on pool DRAM.
+and (B) QoS monitoring and resolution.                                If the VM has no workload history or is predicted to be
+Predictions and VM scheduling (A). We use ML-based                 latency-sensitive, we predict the minimum amount of frigid
+prediction models (§4.6) to decide how much pool memory            memory over its lifetime. Interestingly, frigid memory pre-
+can be allocated to a VM during scheduling. After a VM             dictions with only generic VM metadata such as VM type,
+request arrives (A1), the scheduler queries the distributed        guest OS, and location are accurate (§6). VMs without frigid
+ML serving system (A2) for a prediction on how much local          memory are allocated entirely with local DRAM. VMs with
+memory to allocate for the VM. The scheduler then informs          a FM > 0 percentage of frigid memory are allocated with
+the Pool Manager about the target host and associated pool         FM% of pool memory and a corresponding zNUMA node;
+memory needs (A3). The Pool Manager triggers a memory              the remaining memory is allocated on local DRAM.
+onlining workflow using its configuration bus connections             If we underpredict FM, the VM will not touch the slower
+
+
+                                                               7
+                      HW counter
+                                              Yes Workload history? No                                                 the hypervisor page table (§5). Access bti scans are also used
+                                                                                       Existing VM
+                       history                                                          metadata
+ (A) VM scheduling
+
+
+
+
+                                    Latency insensitive?
+                                                                                                                       in VM working set size estimation [97, 98]; however, we use
+                              Yes                          No                                         Legend:
+                                                                                                                       a more conservative approach that resets access bits only ev-
+                                                                 Frigid memory?                      Decision
+                                                           Yes                    No
+                                                                                                      Runtime
+                                                                                                                       ery 30 minutes to minimize VM performance overheads. We
+                      Entirely pool DRAM          Pool DRAM = frigid      Entirely local DRAM
+                                                                                                     model input       further augment the access bit scanning data with an existing
+                                                                                                     Prediction
+                                                                                                     model
+                                                                                                                       approximate memory usage counter that is available for 98%
+ (B) QoS monitoring
+
+
+
+
+                                        Hypervisor telemetry
+                      HW counters
+                                                           Yes Overpredicted frigid? No
+                                                                                                                       of VMs in Azureas a hypervisor counter.
+                                                                                                      Action
+                                    Latency insensitive?                                                               Parameterization of prediction models. Our latency insen-
+                              Yes                          No           Continue monitoring
+
+                       Continue monitoring          VM live migration
+                                                                                                                       sitivity model is parameterized to stay below a target rate of
+                                                                                                                       false positives (FP), i.e., workloads it incorrectly specifies as
+Figure 7: Our prediction models (§4.6). Our two prediction                                                             latency insensitive but which are actually sensitive to mem-
+models (dark grey) rely on telemetry (green boxes) that is available
+                                                                                                                       ory latency. This parameter enforces a tradeoff as the per-
+for all VM types, including third-party opaque VMs.
+                                                                                                                       centage of workloads that are labeled as latency insensitive
+                                                                                                                       (LI) is a function of FP. For example, a small rate of FP like
+pool memory as the guest OS prioritizes allocating local                                                               0.1% also enforces a small percentage of LI say 5%.
+DRAM. If we overpredict FM, we rely on the QoS monitor                                                                    Similarly, our frigid memory model is paramterized to
+for mitigation. Importantly, we always keep a VM’s memory                                                              stay below a target rate of overpredictions (OP), i.e., work-
+mapped in hypervisor page tables at all times. This means                                                              loads that have less frigid memory than predicted and thus
+that even if our predictions happen to be incorrect, perfor-                                                           will use memory pages on the zNUMA node. This parameter
+mance does not fall off a cliff.                                                                                       also enforces a tradeoff as the percentage of frigid memory
+                                                                                                                       (FM) is a function of OP. For example, a small rate of OP like
+QoS monitoring (B). For zNUMA VMs, we monitor if it                                                                    0.1% also enforces a small percentage of FM say 3%.
+overpredicted the amount of frigid memory during schedul-
+                                                                                                                          With two models and their respective parameters, we need
+ing. For VMs entirely backed with pool DRAM and zNUMA
+                                                                                                                       to decide how to balance FP and OP between the two mod-
+VMs with less frigid memory than predicted, we use the sen-
+                                                                                                                       els, while maximizing the average amount of memory that
+sitivity model to determine whether the VM workload is suf-
+                                                                                                                       is allocated on the CXL pool. This optimization problem is
+fering excessive performance loss. If not, the QoS monitor
+                                                                                                                       instantiated with the given performance degradation margin
+initiates a live VM migration to a configuration allocated en-
+                                                                                                                       (PDM) and the percentage of VMs that can be allowed to ex-
+tirely on local DRAM.
+                                                                                                                       ceed the degradation goal (X).
+Model details and compatibility with opaque VMs. The
+two types of prediction models, latency insensitivity and                                                                              maximize(#LIPDM ) + (%FM)
+frigid memory, must work for opaque VMs. We achieve                                                                                    subject to(FPPDM ) + (OP) ≤ X                (1)
+this requirement by relying on hardware and hypervisor
+telemetry. To predict latency sensitivity and performance                                                              Note that X essentially defines how often the QoS monitor
+impact, we rely on core-PMU performance counters moti-                                                                 has to engage and initiate live migrations. Thus, we insta-
+vated by Intel’s top-down method for performance analysis                                                              tiate X based on a budget for live migrations. Besides X
+(TMA) [94, 95]. We remark that, while TMA was developed                                                                and the PDM, our design has no other parameters as it auto-
+for Intel, its relevant parts are available on AMD and ARM as                                                          matically solves the optimization problem from Eq.(1). The
+well [96]. In TMA, the CPU’s pipeline usage is broken down                                                             models have no other parameters as we rely on their respec-
+into hierarchical categories such as “memory bound”, which                                                             tive framework’s default hyperparameters (§5).
+is defined as pipeline stalls due to memory loads and stores.
+We further subdivide memory boundedness into “DRAM la-                                                                 5   Implementation
+tency bound” and other components. Based on these metrics
+and sampled measurements of performance slowdowns, we                                                                  While we do not yet have hardware for our new EMC, im-
+train a model that predicts whether the slowdown exceeds the                                                           plementing and deploying our design requires extensive test-
+PDM. Our evaluation discusses the accuracy of this approach                                                            ing within Azure’s system software and distributed control
+(§6) on a set of 150 workloads. In a production deployment,                                                            plane. At the same time, we find that existing two-socket
+we will further augment our model with labels gathered from                                                            servers from Intel can near-perfectly emulate the latency
+internal systems running in Azure’s cloud as these systems                                                             characteristics of our memory pool. We thus implement and
+can make performance metrics available to us.                                                                          test our software changes on existing servers both in the lab
+   To train our memory footprint model, we rely on hyper-                                                              as well as on production nodes.
+visor telemetry. We conservatively define memory footprint                                                             System software. This implementation comprises three
+as the peak number of pages that the VM touches during its                                                             parts. First, we emulate a single-socket system with a CXL
+lifetime. This footprint is available by scanning access bits in                                                       pool on a two-socket server by disabling all cores in one
+
+
+                                                                                                                   8
+socket, while keeping its memory accessible from the other           workloads. We additionally use VM scheduling simulations
+socket. This memory mimics the pool.                                 to quantify the DRAM savings for a deployment at scale.
+   Second, we change Azure’s hypervisor to instantiate arbi-         Prototype setup. We run experiments on production servers
+trary zNUMA topologies. We extend the API between the                at Azureand similarly-configured lab servers. The produc-
+control plane and the host to pass the desired zNUMA topol-          tion servers use two 24-core Intel Skylake 8157M with
+ogy to the hypervisor.                                               256GB of DDR4 on each socket. For socket-local DRAM,
+   Third, we implement support in Azure’s hypervisor for             we measure an access latency of 78ns and bandwidth exceed-
+the telemetry required for training our models. To associate         ing 80GB/s. The zNUMA memory latency is 64ns higher
+hardware counters with individual VMs, we extend the vir-            which is slightly faster than a CXL pool. The bandwidth
+tual core struct with a copy of the virtual core’s hardware          when using only zNUMA memory is around 30GB/s —
+counter state. This enables us to consistently associate hard-       about 3/4 of the bandwidth of a CXL ×8 link. Our BIOS
+ware counters with a VM as it gets scheduled on different            disables hyper-threading, turbo-boost, and C-states.
+physical cores. Specifically, the hypervisor copies the vir-            We use performance when entirely backed by socket-local
+tual hardware counter state to physical core registers when          DRAM as our baseline. We present performance as normal-
+the virtual core is scheduled. When the virtual core is de-          ized slowdowns, i.e., the ratio to the baseline. Performance
+scheduled, we save the hardware register state in the virtual        metrics are workload specific, e.g., job runtime, throughput
+core struct. To enable accurate footprint telemetry, we en-          and 99th tail latency, etc.
+able access bit scanning in hypervisor-level address transla-           Each experiment involves running the application with
+tion tables. Since our implementation only needs to estimate         one of 7 zNUMA sizes (as percentages of the workload’s
+the memory footprint, we scan and reset access bits every 30         memory footprint in Figure 9). With at least three repetitions
+minutes, which adds virtually no overhead.                           of each run and 158 workloads, our evaluation spans more
+Distributed control plane. We train our prediction mod-              than 3,500 experiments and 10,000 machine hours. All of
+els by aggregating daily telemetry into a central database.          these experiments were performed on lab servers; we repeat
+The latency insensitivity model uses a simple random forest          spot check for outliers on production servers.
+(RandomForest) from Scikit-learn [99] to classify whether            Simulations and model evaluation. Our simulations are
+a workload exceeds the PDM. The model uses a set of 200              based on traces of production VM requests and their place-
+hardware counters as supported by current Intel processors.          ment on servers. The traces are from randomly selected 100
+The frigid memory model uses a gradient boosted regression           clusters across 34 datacenters globally over 75 days.
+model (GBM) from LightGBM [100] and makes a quantile
+                                                                        The simulator implements different memory allocation
+regression prediction with a configurable target percentile.
+                                                                     policies and tracks each server and each pool’s memory ca-
+After exporting to ONNX [101], the prototype adds the pre-
+                                                                     pacity at second accuracy. Generally, the simulator sched-
+diction (the size of zNUMA) on the VM request path us-
+                                                                     ules VMs on the same nodes as in the trace and changes their
+ing a custom inference serving system similar to [102–104].
+                                                                     memory allocation to match the policy. For rare cases where
+Azure’s VM scheduler incorporates zNUMA requests and
+                                                                     a VM does not fit on a server, e.g., due to insufficient pool
+pool memory as an additional dimension into its bin pack-
+                                                                     memory, the simulator moves the VMs to another server.
+ing, similar to other cluster schedulers [56, 105–109].
+                                                                        The traces also include resource logs which we use to eval-
+                                                                     uate our frigid memory prediction model. We observe that
+6     Evaluation
+                                                                     80% of VMs have sufficient history to make a sensitivity pre-
+We seek to answer the following questions in the evaluation:         diction. However, the trace does not include the workload’s
+- What is the performance of zNUMA VMs on production                 perceived performance (opaque VMs). We thus evaluate our
+  and lab nodes? (§6.2 and §6.3)                                     latency sensitivity model based on our 158 workloads.
+- How accurate are our prediction models? (§6.4)
+- What are the end-to-end DRAM savings? (§6.5)                       6.2   zNUMA VMs on Production Nodes
+                                                                     We perform a small-scale experiment on Azureproduction
+6.1    Experimental Setup                                            nodes to validate our intuition on zNUMA VMs. The exper-
+We evaluate the performance of our prototype using a large           iment evaluates four internal workloads: an audio/video con-
+set of cloud workloads. Specifically, we evaluate 158 work-          ferencing application, a database service, a key-value store,
+loads spanning in-memory databases and KV-stores (Re-                and a business analytics service (interactive data visualiza-
+dis [110], VoltDB [111], and TPC-H on MySQL [112]), data             tion and business intelligence). To see the effectiveness of
+and graph processing (Spark [67] and GAPBS [68]), HPC                zNUMA, we assume a correct prediction of frigid memory,
+(SPLASH2x [71]), CPU and shared-memory benchmarks                    i.e., the local footprint fits into the VM’s local vNUMA node.
+(SPEC CPU [69] and PARSEC [70]), and a range of Azure’s              Figure 8 shows access bit scans over 48 hours from the video
+internal workloads (Proprietary). Figure 2 overviews these           workload and a table that shows the traffic to the zNUMA
+
+                                                                 9
+                                                                               shows what happens without our frigid memory prediction
+                                                   Workload Traffic to         model. Figure 9 shows a CDF of slowdowns for 0-90% local
+                                                             zNUMA             DRAM.
+                                                   Video       0.25%
+                                                                               Finding 2. With a correct prediction of frigid memory, work-
+                                                   DB          0.06%
+                                                   KV store    0.11%
+                                                                               load slowdowns are usually 0%. For a few workloads, slow-
+                                                   Analytics   0.38%           downs are ±2% due to variability of the workload across of
+                                                                               repetitions (noise).
+                                                                               Implications. This performance result is expected since very
+Figure 8: Effectiveness of zNUMA (§6.2).                 We schedule           few accesses are issued to the zNUMA node (§6.2). This val-
+latency sensitive workloads with two vNUMA nodes. The local                    idates that few accesses translates into minimal performance
+vNUMA node is large enough to cover the workload’s footprint and               impact. Our evaluation can thus assume no performance im-
+the zNUMA nodes holds the VM’s remaining memory on the CXL                     pact under correct predictions of frigid memory (§6.5).
+pool. Access bit scans, e.g., for Video (right), show that this config-        Finding 3. For overpredictions of frigid memory (and
+uration indeed minimizes traffic to the zNUMA node.                            correspondingly undersized local vNUMA nodes), perfor-
+                                                                               mance generally improves with increasing percentage of lo-
+ 1                                                                             cal DRAM. We find that good performance requires signifi-
+.8                                                   Local-DRAM%               cant amounts of local DRAM. For example with 25% local
+.6                                                   90%                       DRAM (orange line in Figure 9), we see the slowdown dis-
+                                                     80%
+.4                                                   60%                       tribution largely overlaps with the distribution for 0% local
+                                                     40%                       DRAM. Furthermore, we find that a long tail remains even
+.2                                                   25%
+                                                      0%                       for high percentages of local DRAM. As we increase the per-
+ 0                                                                             centage of local memory to 40%, and 90%, the slowdown
+     0          10          20        30              40           50
+                            Slowdown (%)
+                                                                               decreases, but the tail remains. For example, with 10% of
+                                                                               CXL memory (gray line in the figure), almost 80% of work-
+Figure 9: Slowdown CDFs under mixed local/pool mem-                            loads experience less than 5% degradation. However, the
+ory. This figure shows the CDFs of workload performance slow-                  last 5% of workloads continue to experience more than 20%
+down under various mixed local and pool memory, e.g., 25% (or-                 performance degradation and the last 1% of workloads see
+ange line) represents 25% of workload memory is backed by local                30%. We use DAMON to verify that these workloads indeed
+DRAM and the rest 75% by pool memory.                                          actively access their entire working set.
+
+node for the four workloads.                                                   Implications. Allocating a fixed percentage of pool DRAM
+                                                                               to VMs leads to significant performance slowdowns. There
+Finding 1. The access bit scan shows that accesses are
+                                                                               are only two strategies to reduce this impact: 1) identify
+spread out within the local vNUMA node but rarely hap-
+                                                                               which workloads will see slowdowns and 2) allocate frigid
+pen on the zNUMA node. The zNUMA nodes are effec-
+                                                                               memory on the pool. We employ both strategies.
+tive at containing the memory access to the local vNUMA
+node. However, a small fraction of accesses goes to the
+                                                                               6.4   Performance of Prediction Models
+zNUMA node. We suspect that this is in part due to the guest
+OS memory manager’s metadata that is explicitly allocated                      We evaluate our prediction models (§4.6) and its combined
+on each vNUMA node. We find that the video workload                            prediction model based on Eq.(1).
+sends fewer than 0.25% of memory accesses to the zNUMA
+node. Similarly, the other three workloads send 0.06-0.38%                     6.4.1 Predicting Latency Sensitivity
+of memory access to the zNUMA node.                                            We seek to predict whether a VM is latency insensitive, i.e.,
+Implications. With a negligible fraction of memory accesses                    whether running the workload on pool memory would stay
+on zNUMA, we deduce that performance impacts from the                          within the performance degradation margin (PDM). We tested
+higher latency of CXL will likely have negligible effects.                     the model for PDM between 1-10%, but report details only
+                                                                               for 5%. Other PDM values lead to qualitatively similar re-
+6.3      zNUMA VMs in the Lab                                                  sults. We compare simple thresholds on memory and DRAM
+We scale up our evaluation to 158 workloads in a lab setting.                  boundedness [94, 95] to our RandomForest (§5).
+Since we fully control these workloads, we can now also                           Figure 10a shows the correlation between DRAM bound-
+explicitly measure their performance. We rerun each work-                      edness and performance slowdowns. Figure 10b shows
+load for differently-sized zNUMA nodes between 0-100%                          the model’s false positive as a function of the percentage
+of the workload’s footprint. Note that for latency sensitive                   of workloads labeled as latency insensitive, similar to a
+workloads, we regularly size the zNUMA to match the foot-                      precision-recall curve [113]. Error bars show 99th per-
+print (100%). Thus, this is effectively a sensitivity study and                centiles from a 100-fold validation based on randomly split-
+
+
+                                                                          10
+               50                                                                                                                 25
+
+
+
+
+                                                                                                        Overpredictions [% VMs]
+
+
+
+
+                                                                                                                                                                                                    Scheduling Mispredictions:
+                                                                         Memory−Bound
+
+
+
+
+                                          Slowdown > PDM [%]
+                                                                                                                                                               Fixed Amount / VM
+
+
+
+
+                                                                                                                                                                                                      Slowdown > PDM [%]
+                                                                         DRAM−Bound
+                                                                         RandomForest                                                                          GBM Model−1GB                                                                7.5
+
+
+
+
+                                             False Positives:
+               40                                                                                                                 20
+Slowdown (%)
+
+
+
+
+                                                                20
+                                                                                                                                  15
+               30                                                                                                                                                                                                                           5.0
+                                                                                                                                  10
+               20                                               10
+
+                                                                                                                                  5                                                                                                         2.5
+               10
+                                                                0                                                                 0
+                                                                     0    10   20   30   40   50   60                                   0                        10      20    30     40      50
+                0                                                                                                                                                                                                                           0.0
+                    0   20 40 60 80 100                                  Workloads Insensitive                                                                 Average Frigid Memory                                                              0         20           40         60
+                        DRAM Bound (%)                                    to CXL Latency [%]                                                                       [% GB−Hours]                                                                   Average Pool DRAM [%]
+
+               (a) DRAM boundedness            (b) Predicting insensitivity                              (c) Predicting frigid memory                                                                                                       (d) Combined model
+
+Figure 10: Performance of our prediction models. (a) shows the correlation between DRAM bound and slowdowns; (b) compares
+heuristics to a ML-based prediction model for whether a workload exceeds 5% performance degradation; (c) compares a static to a ML-based
+prediction models for frigid memory; (d) shows the tradeoff between average allocation of pool memory and mispredictions, which have to
+be mitigated via live migrations.
+
+                                                                                                                                                               100                                                                          100
+
+
+
+
+                                                                                                                                   Required Overall DRAM [%]
+
+
+
+
+                                                                                                                                                                                                                Required Overall DRAM [%]
+ting into equal-sized training and testing datasets.                                                                                                                                                                                                    Fixed 15% percentage
+                                                                                                                                                                       Fixed 15% percentage                                                                    of VM memory
+Finding 4. While DRAM boundedness is correlated with                                                                                                                          of VM memory
+
+slowdown, we find examples where high slowdown occurs                                                                                                          95                                                                            95
+                                                                                                                                                                              Frigid−only variant                                                                 Frigid−only variant
+even for a small percentage of DRAM boundedness (points
+at the top-left corner in Figure 10a). For example, multiple                                                                                                   90                                                                            90
+                                                                                                                                                                                Our full design                                                                       Our full design
+workloads exceed 20% slowdown with just two percent of
+DRAM boundedness.
+                                                                                                                                                               85                                                                            85
+                                                                                                                                                                     2 8 16   32           64                                                     2 8 16         32            64
+Implication. This shows the general hardness of predicting                                                                                                           Pool Scope [CPU sockets]                                                         Pool Scope [CPU sockets]
+whether workloads exceed the PDM. Predictors will always
+                                                                                                                                                                (a) PDM =5%, X=2%                                                            (b) PDM =1%, X=6%
+have some statistical errors.
+Finding 5. We find that “DRAM bound” significantly out-                                                                            Figure 11: Memory savings under performance con-
+performs “Memory bound” (Figure 10b). Our RandomFor-                                                                               straints (§6.5). Simulated end-to-end evaluation of memory
+est performs slightly better than “DRAM bound”.                                                                                    savings under two different performance scenarios: (a) PDM =5%
+Implication. Our RandomForest can place 30% of work-                                                                               and scheduling mispredictions X=2%. (b) PDM =1% and schedul-
+loads on the pool with only 2% of false positives.                                                                                 ing mispredictions X=6%.
+
+6.4.2 Predicting Frigid Memory                                                                                                     overpredictions of frigid memory, how much the model over-
+We seek to predict the amount of frigid memory over a VM’s                                                                         predicted, and the probability of this overprediction lead-
+future lifetime (§4.6). We evaluate this model using meta-                                                                         ing to a workload exceeding the PDM. Figure 10d show-
+data and resource usage logs from 100 clusters over 75 days.                                                                       ing scheduling mispredictions as a function of the average
+The model is trained on VMs that started and ended during                                                                          amount of cluster DRAM that is allocated on its pools.
+the first 15 days and evaluated on the subsequent 60 trace                                                                         Finding 7. Our combined model outperforms both of the
+days. Figure 10c compares our GBM model to a simple pol-                                                                           individual models by finding their optimal combination.
+icy where a fixed fraction of memory is assumed to be frigid                                                                       Implication. We can schedule 40% of DRAM on pools with
+across all VMs. The figure shows the rate of overpredictions                                                                       only 2% of scheduling mispredictions.
+as a function of the average amount of frigid memory (higher
+is better).                                                                                                                        6.5                                End-to-end Reduction in Stranding
+Finding 6. We find that the GBM model is 3.5× more accu-                                                                           We evaluate our design’s end-to-end performance while con-
+rate than the static policy, e.g., when labeling 10% of mem-                                                                       straining its rate of scheduling mispredictions. Each schedul-
+ory as frigid, GBM overpredicts only 2.5% of VMs while the                                                                         ing misprediction will have to be mitigated by the QoS mon-
+static policy overpredicts 9%.                                                                                                     itor and a potential VM live migration.
+Implication. Our prediction model can identify 20% of                                                                                 Figure 11 shows the reduction in overall memory across
+frigid memory while only overpredicting 4% of VMs.                                                                                 all clusters as a function of pool scope for “full design”, a
+                                                                                                                                   variant with only frigid-memory predictions, and a straw-
+6.4.3 Combined Prediction Models                                                                                                   man static allocation policy. We evaluate two scenarios,
+We evaluate our combined prediction model (Eq.(1)) based                                                                           Figure 11a shows PDM =5% and scheduling mispredictions
+on the number of “scheduling mispredictions”, i.e., the frac-                                                                      X=2% and Figure 11a shows PDM =1% and scheduling mis-
+tion of VMs that will exceed the PDM. This incorporates the                                                                        predictions X=6%.
+
+
+                                                                                                        11
+                                           117]
+                                2 0 , 115, 9–37] –23]
+                              7– /OS [2          21       7]        n        APIs for remote memory access. Similarly, some applica-
+                        13, 1               ime [ pp [24–2 ur desig
+                    HW [ VMM Runt               A        O                   tions (e.g., databases) are specifically designed to leverage
+    Inertia         X       X           X       7        X                   remote memory for scalability and performance [24, 118–
+    Performance     X       7           7       7        X                   120]. While effective, this approach requires developers to
+    Deployability   7       X           X       X        X
+                                                                             explicitly use these mechanisms at the application level.
+    VirtAccel       X       7           X       X        X
+    CpuEfficiency   X       7           7       7        X                   Memory tiering: Prior works have considered the broader
+                                                                             impact of extended memory hierarchies and how to handle
+Table 1: Memory disaggregation approaches (§7). Our                          them [31, 52, 121–123]. For example, Google achieves 6µs
+design satisfies key requirements for public cloud datacenters.              latency via proactive hot/cold page detection and compres-
+   We compare our design to a static strawman policy. In the                 sion [31, 51]. Thermostat [52] uses an online page classifi-
+first scenario, the strawman statically allocates each VM with               cation method for efficient application-transparent and huge-
+15% of pool DRAM. About 10% of VMs would touch the                           page-aware two-tier memory management. Nimble [50] op-
+pool DRAM (Figure 10c). Of those touching pool DRAM,                         timizes Linux’s page tracking mechanism to tier pages for
+we’d expect that about 14 would see a slowdown exceeding                     increased migration bandwidth. HeMem [49] manages page
+a PDM =5% (Figure 9). So, this strawman would have about                     migrations between tiered DRAM/NVM with low-overhead
+2.5% of scheduling mispredictions. In the second scenario,                   and asynchronous policies (e.g., cpu events sampling). Our
+the strawman statically allocates each VM with 10% of pool                   work takes a different ML-based approach looking at mem-
+DRAM and has about 6% scheduling mispredictions.                             ory disaggregation design at the platform-level and is gener-
+Finding 8. At a pool scope of 32 sockets and in the first sce-               ally orthogonal to these prior works.
+nario, we reduce overall DRAM requirements by 10%, while                     ML for systems: ML is increasingly applied to tackle sys-
+our frigid-only variant reduces DRAM by 7%, and static re-                   tems problems, such as cloud efficiency [55, 61], mem-
+duces DRAM by less than 4%. In the second scenario, we                       ory/storage optimizations [124, 125], microservices [126],
+reduce DRAM requirements by slightly less.                                   caching/prefetching policies [127, 128]. We uniquely apply
+Implication. We can safely reduce DRAM cost and can                          ML methods for frigid memory prediction to support pooled
+make up for a more aggressive performance target (PDM) by                    memory provisioning to VMs without jeopardizing QoS.
+relying more on online mitigations using its QoS monitor.                    Coherent memory and NUMA optimizations: Traditional
+Finding 9. Throughout the simulations, our pool memory                       cache coherent NUMA architectures [129] use specialized
+offlining speeds remain are below 1GB/s for 99.99% and be-                   interconnects to implement a shared address space. There
+low 10GB/s for 99.999% of VM starts.                                         are also many system-level optimizations for NUMA, such
+                                                                             as NUMA-aware data placement [130] and proactive page
+Implication. Our design is practical as it stays within the
+                                                                             migration [93]. Distributed Shared Memory (DSM) sys-
+memory offlining limits of our prototype (10GB/s).
+                                                                             tems offer a coherent global address space across the net-
+7     Related Work                                                           work (e.g., Ethernet) [131, 132]. AutoNUMA [46] and other
+Table 1 compares our design to state-of-the-art memory dis-                  NUMA scheduling policies [47, 48] try to balance compute
+aggregation approaches at the hardware (HW), hypervisor/                     and memory across NUMA nodes, but is not applicable to
+host (VMM/OS), runtime, and application (App) levels.                        CXL memory as it has no local cores. Our design does not
+                                                                             require coherence as allocated pool memory to a VM will
+Hardware-level disaggregation: Hardware-based disag-
+                                                                             not be shared with others. zNUMA’s zero-core nature re-
+gregation designs [13, 17–20, 114, 115] are not easily
+                                                                             quires rethinking of existing optimizations which are largely
+deployable as they do not rely on commodity hardware.
+                                                                             optimized for symmetric NUMA systems.
+For instance, ThymesisFlow [13] proposes an FPGA-based
+rack-scale memory disaggregation design on top of Open-                      8   Conclusion
+CAPI [116]. It shares some similar goals with our work,                      DRAM costs are an increasing cost factor for cloud
+however, its design and performance target are fundamen-                     providers. This paper is motivated by an analysis of stranded
+tally different. ThymesisFlow advocates application changes                  and allocated-but-unused memory across 100 production
+for performance, while we focuse on platform-level ML-                       cloud clusters. We proposed the first CXL-based full-stack
+driven pool memory management that is transparent to users.                  memory disaggregation design that satisfies the requirements
+Hypervisor/OS level disaggregation: Hypervisor/OS level                      of cloud providers. Our design comprises contributions at
+approaches [11, 28–37] rely on page faults and access moni-                  the hardware, system software, and distributed system lay-
+toring to maintain the working set in local DRAM. Such OS-                   ers. Our results showed that a first-generation memory dis-
+based approaches bring significant overhead, jitter, and are                 aggregation can reduce the amount of needed DRAM by 9-
+incompatible with virtualization acceleration (e.g., DDA).                   10%. This translates into an overall reduction of 4-5% in
+Runtime and application level disaggregation: Runtime-                       cloud server cost.
+based disaggregation designs [21–23] propose customized
+
+
+                                                                        12
+References                                                                           of the 17th Workshop on Hot Topics in Operating Systems (HotOS
+                                                                                     XVII), 2019.
+ [1] CXL And Gen-Z Iron Out A Coherent Interconnect Strategy. http
+     s://www.nextplatform.com/2020/04/03/cxl-and-gen-z-                         [19] K. Katrinis, D. Syrivelis, D. Pnevmatikatos, G. Zervas, D. Theodor-
+     iron-out-a-coherent-interconnect-strategy/, 2020.                               opoulos, I. Koutsopoulos, K. Hasharoni, D. Raho, C. Pinto, F. Es-
+                                                                                     pina, S. Lopez-Buedo, Q. Chen, M. Nemirovsky, D. Roca, H. Klos,
+ [2] Onur Mutlu. Memory Scaling: A Systems Architecture Perspective.
+                                                                                     and T. Berends. Rack-scale Disaggregated Cloud Data Centers: The
+     In IEEE International Memory Workshop (IMW), 2013.
+                                                                                     dReDBox Project Vision. In Design Automation and Test in Europe
+ [3] Prashant Nair, Dae-Hyun Kim, and Moinuddin K. Qureshi.                          (DATE), 2016.
+     ArchShield: Architectural Framework for Assisting DRAM Scaling
+                                                                                [20] Kevin T. Lim, Jichuan Chang, Trevor N. Mudge, Parthasarathy Ran-
+     by Tolerating High Error Rates. In Proceedings of the 40th Annual
+                                                                                     ganathan, Steven K. Reinhardt, and Thomas F. Wenisch. Disaggre-
+     International Symposium on Computer Architecture (ISCA), 2013.
+                                                                                     gated Memory for Expansion and Sharing in Blade Servers. In Pro-
+ [4] Onur Mutlu. Main Memory Scaling: Challenges and Solution direc-                 ceedings of the 36th Annual International Symposium on Computer
+     tions. In More than Moore Technologies for Next Generation Com-                 Architecture (ISCA), 2009.
+     puter Design. Springer, 2015.
+                                                                                [21] Zhenyuan Ruan, Malte Schwarzkopf, Marcos K. Aguilera, and
+ [5] Sung-Kye Park. Technology Scaling Challenge and Future Prospects                Adam Belay. AIFM: High-Performance, Application-Integrated Far
+     of DRAM and NAND Flash Memory. In IEEE International Memory                     Memory. In Proceedings of the 14th USENIX Symposium on Oper-
+     Workshop (IMW), 2015.                                                           ating Systems Design and Implementation (OSDI), 2020.
+ [6] Shigeru Shiratake. Scaling and Performance Challenges of Future            [22] Chenxi Wang, Haoran Ma, Shi Liu, Yuanqi Li, Zhenyuan Ruan,
+     DRAM. In IEEE International Memory Workshop (IMW), 2020.                        Khanh Nguyen, Michael D. Bond, Ravi Netravali, Miryung Kim,
+ [7] The Next New Memories. https://semiengineering.com/th                           and Guoqing Harry Xu. Semeru: A Memory-Disaggregated Man-
+     e-next-new-memories/, 2019.                                                     aged Runtime. In Proceedings of the 14th USENIX Symposium on
+ [8] Micron Ends 3D XPoint Memory. https://www.forbes.com/s                          Operating Systems Design and Implementation (OSDI), 2020.
+     ites/tomcoughlin/2021/03/16/micron-ends-3d-xpoint-                         [23] Irina Calciu, M. Talha Imran, Ivan Puddu, Sanidhya Kashyap,
+     memory/, 2021.                                                                  Hasan Al Maruf, Onur Mutlu, and Aasheesh Kolli. Rethinking Soft-
+ [9] Abhishek Verma, Madhukar Korupolu, and John Wilkes. Evaluating                  ware Runtimes for Disaggregated Memory. In Proceedings of the
+     Job Packing in Warehouse-scale Computing. In International Con-                 26th ACM International Conference on Architectural Support for
+     ference on Cluster Computing (Cluster), 2014.                                   Programming Languages and Operating Systems (ASPLOS), 2021.
+[10] Muhammad Tirmazi, Adam Barker, Nan Deng, Md E. Haque, Zhi-                 [24] Aleksandar Dragojevic, Dushyanth Narayanan, Miguel Castro, and
+     jing Gene Qin, Steven Hand, Mor Harchol-Balter, and John Wilkes.                Orion Hodson. FaRM: Fast Remote Memory. In Proceedings of the
+     Borg: the Next Generation. In Proceedings of the 2020 EuroSys                   11th USENIX Symposium on Networked Systems Design and Imple-
+     Conference (EuroSys), 2020.                                                     mentation (NSDI), 2014.
+[11] Peter X. Gao, Akshay Narayan, Sagar Karandikar, Joao Carreira,             [25] Marcos K. Aguilera, Nadav Amit, Irina Calciu, Xavier Deguillard,
+     Sangjin Han, Rachit Agarwal, Sylvia Ratnasamy, and Scott Shenker.               Jayneel Gandhi, Stanko Novakovic, Arun Ramanathan, Pratap Sub-
+     Network Requirements for Resource Disaggregation. In Proceed-                   rahmanyam, Lalith Suresh, Kiran Tati, Rajesh Venkatasubramanian,
+     ings of the 12th USENIX Symposium on Operating Systems Design                   and Michael Wei. Remote Regions: a Simple Abstraction for Re-
+     and Implementation (OSDI), 2016.                                                mote Memory. In Proceedings of the 2018 USENIX Annual Techni-
+[12] Marcos K. Aguilera, Nadav Amit, Irina Calciu, Xavier Deguillard,                cal Conference (ATC), 2018.
+     Jayneel Gandhi, Pratap Subrahmanyam, Lalith Suresh, Kiran Tati,            [26] Shin-Yeh Tsai, Yizhou Shan, and Yiying Zhang. Disaggregating Per-
+     Rajesh Venkatasubramanian, and Michael Wei. Remote Memory in                    sistent Memory and Controlling Them Remotely: An Exploration of
+     the Age of Fast Networks. In Proceedings of the 8th ACM Symposium               Passive Disaggregated Key-Value Stores. In Proceedings of the 2020
+     on Cloud Computing (SoCC), 2017.                                                USENIX Annual Technical Conference (ATC), 2020.
+[13] Christian Pinto, Dimitris Syrivelis, Michele Gazzetti, Panos Koutso-       [27] Dario Korolija, Dimitrios Koutsoukos, Kimberly Keeton, Konstantin
+     vasilis, Andrea Reale, Kostas Katrinis, and Peter Hofstee. Thymes-              Taranov, Dejan Milojicic, and Gustavo Alonso. Farview: Disag-
+     isFlow: A Software-Defined, HW/SW Co-Designed Interconnect                      gregated Memory with Operator Offloading for Database Engines.
+     Stack for Rack-Scale Memory Disaggregation. In 53rd Annual                      arXiv:2106.07102, 2021.
+     IEEE/ACM International Symposium on Microarchitecture (MICRO-              [28] Kevin Lim, Yoshio Turner, Jose Renato Santos, Alvin AuYoung,
+     53), 2020.                                                                      Jichuan Chang, Parthasarathy Ranganathan, and Thomas F. Wenisch.
+[14] Intel Virtualization Technology for Directed I/O. https://softwa                System-level Implications of Disaggregated Memory. In Proceed-
+     re.intel.com/content/dam/develop/external/us/en/do                              ings of the 18th International Symposium on High Performance
+     cuments/vt-directed-io-spec.pdf, 2020.                                          Computer Architecture (HPCA-18), 2012.
+[15] Ilya Lesokhin, Haggai Eran, Shachar Raindel, Guy Shapiro, Sagi             [29] Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf Chowd-
+     Grimberg, Liran Liss, Muli Ben-Yehuda, Nadav Amit, and Dan                      hury, and Kang G. Shin. Efficient Memory Disaggregation with In-
+     Tsafrir. Page Fault Support for Network Controllers. In Proceed-                finiswap. In Proceedings of the 14th USENIX Symposium on Net-
+     ings of the 22nd ACM International Conference on Architectural                  worked Systems Design and Implementation (NSDI), 2017.
+     Support for Programming Languages and Operating Systems (AS-               [30] Yizhou Shan, Yutong Huang, Yilun Chen, and Yiying Zhang. Le-
+     PLOS), 2017.                                                                    goOS: A Disseminated, Distributed OS for Hardware Resource Dis-
+[16] Yaozu Dong, Zhao Yu, and Greg Rose. SR-IOV Networking in Xen:                   aggregation. In Proceedings of the 13th USENIX Symposium on Op-
+     Architecture, Design and Implementation. In Workshop on I/O Vir-                erating Systems Design and Implementation (OSDI), 2018.
+     tualization, 2008.                                                         [31] Andres Lagar-Cavilla, Junwhan Ahn, Suleiman Souhlal, Neha Agar-
+[17] Vlad Nitu, Boris Teabe, Alain Tchana, Canturk Isci, and Daniel                  wal, Radoslaw Burny, Shakeel Butt, Jichuan Chang, Ashwin Chau-
+     Hagimont. Welcome to Zombieland: Practical and Energy-efficient                 gule, Nan Deng, Junaid Shahid, Greg Thelen, Kamil Adam Yurt-
+     Memory Disaggregation in a Datacenter. In Proceedings of the 2018               sever, Yu Zhao, and Parthasarathy Ranganathan. Software-Defined
+     EuroSys Conference (EuroSys), 2018.                                             Far Memory in Warehouse-Scale Computers. In Proceedings of the
+[18] Irina Calciu, Ivan Puddu, Aasheesh Kolli, Andreas Nowatzyk,                     24th ACM International Conference on Architectural Support for
+     Jayneel Gandhi, Onur Mutlu, and Pratap Subrahmanyam. Project                    Programming Languages and Operating Systems (ASPLOS), 2019.
+     PBerry: FPGA Acceleration for Remote Memory. In Proceedings                [32] Kwangwon Koh, Kangho Kim, Seunghyub Jeon, and Jaehyuk Huh.
+
+
+                                                                            1
+     Disaggregated Cloud Memory with Elastic Block Management.                 [52] Neha Agarwal and Thomas F. Wenisch. Thermostat: Application-
+     IEEE Transactions on Computers (TC), 68(1), January 2019.                      transparent Page Management for Two-tiered Main Memory. In Pro-
+[33] Emmanuel Amaro, Christopher Branner-Augmon, Zhihong Luo,                       ceedings of the 22nd ACM International Conference on Architectural
+     Amy Ousterhout, Marcos K. Aguilera, Aurojit Panda, Sylvia Rat-                 Support for Programming Languages and Operating Systems (ASP-
+     nasamy, and Scott Shenker. Can Far Memory Improve Job Through-                 LOS), 2017.
+     put? In Proceedings of the 2020 EuroSys Conference (EuroSys),             [53] Luiz Ramos, Eugene Gorbatov, and Ricardo Bianchini. Page Place-
+     2020.                                                                          ment in Hybrid Memory Systems. In Proceedings of the 25th Inter-
+[34] Hasan Al Maruf and Mosharaf Chowdhury. Effectively Prefetching                 national Conference on Supercomputing (ICS), 2011.
+     Remote Memory with Leap. In Proceedings of the 2020 USENIX                [54] Christopher Lameter. Flavors of Memory supported by Linux, Their
+     Annual Technical Conference (ATC), 2020.                                       Use and Benefit. https://events19.linuxfoundation.org/w
+[35] Blake Caldwell, Sepideh Goodarzy, Sangtae Ha, Richard Han, Eric                p-content/uploads/2017/11/The-Flavors-of-Memory-Su
+     Keller, Eric Rozner, and Youngbin Im. FluidMem: Full, Flexible,                pported-by-Linux-their-Use-and-Benefit-Christoph-
+     and Fast Memory Disaggregation for the Cloud. In International                 Lameter-Jump-Trading-LLC.pdf, 2019.
+     Conference on Distributed Computing Systems (ICDCS), 2020.                [55] Eli Cortez, Anand Bonde, Alexandre Muzio, Mark Russinovich,
+[36] Wenqi Cao and Ling Liu. Hierarchical Orchestration of Disaggre-                Marcus Fontoura, and Ricardo Bianchini. Resource Central: Un-
+     gated Memory. IEEE Transactions on Computers (TC), 69(6), June                 derstanding and Predicting Workloads for Improved Resource Man-
+     2020.                                                                          agement in Large Cloud Platforms. In Proceedings of the 26th ACM
+[37] Youngmoon Lee, Hassan Al Maruf, Mosharaf Chowdhury, and                        Symposium on Operating Systems Principles (SOSP), 2017.
+     Kang G. Shin. Mitigating the Performance-Efficiency Tradeoff in           [56] Ori Hadary, Luke Marshall, Ishai Menache, Abhisek Pan, Esaias E
+     Resilient Memory Disaggregation. arXiv:1910.09727, 2019.                       Greeff, David Dion, Star Dorminey, Shailesh Joshi, Yang Chen,
+[38] Compute Express Link: The Breakthrough CPU-to-Device Intercon-                 Mark Russinovich, and Thomas Moscibroda. Protean: VM Alloca-
+     nect. https://www.computeexpresslink.org, 2020.                                tion Service at Scale. In Proceedings of the 14th USENIX Symposium
+[39] Sapphire Rapids Uncovered: 56 Cores, 64GB HBM2E, Multi-Chip                    on Operating Systems Design and Implementation (OSDI), 2020.
+     Design. https://www.tomshardware.com/news/intel-                          [57] Abhishek Verma, Luis Pedrosa, Madhukar Korupolu, David Oppen-
+     sapphire-rapids-xeon-scalable-specifications-and-                              heimer, Eric Tune, and John Wilkes. Large-scale cluster management
+     features, 2021.                                                                at Google with Borg. In Proceedings of the 2015 EuroSys Conference
+[40] CXL Consortium Member Spotlight: Arm. https://www.comput                       (EuroSys), 2015.
+     eexpresslink.org/post/cxl-consortium-member-spotli
+                                                                               [58] Rina Panigrahy, Kunal Talwar, Lincoln Uyeda, and Udi Wieder.
+     ght-arm, 2021.
+                                                                                    Heuristics for Vector Bin Packing. https://www.microsoft.
+[41] Lisa Su. AMD Unveils Workload-Tailored Innovations and Products                com/en- us/research/publication/heuristics- for-
+     at The Accelerated Data Center Premiere. https://www.amd.com/                  vector-bin-packing/, 2011.
+     en/press-releases/2021-11-08-amd-unveils-workload-
+                                                                               [59] Robert Grandl, Ganesh Ananthanarayanan, Srikanth Kandula, Sri-
+     tailored-innovations-and-products-the-accelerated,
+                                                                                    ram Rao, and Aditya Akella. Multi-Resource Packing for Cluster
+     November 2021.
+                                                                                    Schedulers. In Proceedings of the ACM Special Interest Group on
+[42] Compute Express Link Industry Members. https://www.comput
+                                                                                    Data Communication (SIGCOMM), 2014.
+     eexpresslink.org/members, 2021.
+                                                                               [60] Yossi Azar, Ilan Reuven Cohen, Seny Kamara, and Bruce Shepherd.
+[43] Samsung Unveils Industry-First Memory Module Incorporating New
+                                                                                    Tight Bounds for Online Vector Bin Packing. In Proceedings of the
+     CXL Interconnect Standard. https://news.samsung.com/glo
+                                                                                    45th ACM symposium on Theory of Computing (STOC), 2013.
+     bal/samsung-unveils-industry-first-memory-module-
+     incorporating-new-cxl-interconnect-standard, 2021.                        [61] Yawen Wang, Kapil Arya, Marios Kogias, Manohar Vanga, Aditya
+[44] CXL ABSORBS GEN-Z. https://www.nextplatform.com/2                              Bhandari, Neeraja J. Yadwadkar, Siddhartha Sen, Sameh Elnikety,
+     021/11/23/finally-a-coherent-interconnect-strate                               Christos Kozyrakis, and Ricardo Bianchini. SmartHarvest: Harvest-
+     gy-cxl-absorbs-gen-z/, 2021.                                                   ing Idle CPUs Safely and Efficiently in the Cloud. In Proceedings of
+                                                                                    the 2021 EuroSys Conference (EuroSys), 2021.
+[45] Patrick Kennedy. CXL May Have Just Won as AMD Joins CXL.
+     https://www.servethehome.com/cxl- may- have- just-                        [62] Pradeep Ambati, Íñigo Goiri, Felipe Vieira Frujeri, Alper Gun,
+     won-as-amd-joins-cxl/, 2019.                                                   Ke Wang, Brian Dolan, Brian Corell, Sekhar Pasupuleti, Thomas
+[46] Jonathan Corbet. Autonuma: the other approach to numa scheduling.              Moscibroda, Sameh Elnikety, Marcus Fontoura, and Ricardo Bian-
+     https://lwn.net/Articles/488709/, 2012.                                        chini. Providing SLOs for Resource-Harvesting VMs in Cloud Plat-
+                                                                                    forms. In Proceedings of the 14th USENIX Symposium on Operating
+[47] Dulloor Subramanya Rao and Karsten Schwan. vnuma-mgr: Man-
+                                                                                    Systems Design and Implementation (OSDI), 2020.
+     aging vm memory on numa platforms. In IEEE International Con-
+     ference on High Performance Computing, pages 1–10, 2010.                  [63] Compute Express Link 2.0 White Paper. https://b373eaf2-
+[48] Ming Liu and Tao Li. Optimizing Virtual Machine Consolidation                  67af-4a29-b28c-3aae9e644f30.filesusr.com/ugd/0c1418
+     Performance on NUMA Server Architecture for Cloud Workloads.                    14c5283e7f3e40f9b2955c7d0f60bebe.pdf, 2021.
+     In Proceedings of the 41th Annual International Symposium on Com-         [64] Youngjin Kwon, Hangchen Yu, Simon Peter, Christopher J. Ross-
+     puter Architecture (ISCA), 2014.                                               bach, and Emmett Witchel. Coordinated and Efficient Huge Page
+[49] Amanda Raybuck, Tim Stamler, Wei Zhang, Mattan Erez, and Si-                   Management with Ingens. In Proceedings of the 12th USENIX Sym-
+     mon Peter. HeMem: Scalable Tiered Memory Management for Big                    posium on Operating Systems Design and Implementation (OSDI),
+     Data Applications and Real NVM. In Proceedings of the 28th ACM                 2016.
+     Symposium on Operating Systems Principles (SOSP), 2021.                   [65] Ashish Panwar, Aravinda Prasad, and K Gopinath. Making Huge
+[50] Zi Yan, Daniel Lustig, David Nellans, and Abhishek Bhattacharjee.              Pages Actually Useful. In Proceedings of the 23rd ACM Interna-
+     Nimble Page Management for Tiered Memory Systems. In Proceed-                  tional Conference on Architectural Support for Programming Lan-
+     ings of the 24th ACM International Conference on Architectural Sup-            guages and Operating Systems (ASPLOS), 2018.
+     port for Programming Languages and Operating Systems (ASPLOS),            [66] Brian F. Cooper, Adam Silberstein, Erwin Tam, Raghu Ramakrish-
+     2019.                                                                          nan, and Russell Sears. Benchmarking Cloud Serving Systems with
+[51] Linux Memory Management Documentation - zswap. https://ww                      YCSB. In Proceedings of the 1st ACM Symposium on Cloud Com-
+     w.kernel.org/doc/html/latest/vm/zswap.html, 2020.                              puting (SoCC), 2010.
+
+
+                                                                           2
+[67] HiBench: The Bigdata Micro Benchmark Suite. https://github                      arning-center/cxl--use-cases-driving-the-need-for-
+     .com/Intel-bigdata/HiBench, 2021.                                               low-latency-performance-reti, 2021.
+[68] Scott Beamer, Krste Asanović, and David Patterson. The gap bench-         [86] Enabling PCIe 5.0 System Level Testing and Low Latency Mode for
+     mark suite. arXiv preprint arXiv:1508.03619, 2015.                              CXL. https://www.asteralabs.com/videos/aries-smart-
+[69] SPEC CPU 2017. https://www.spec.org/cpu2017, 2021.                              retimer-for-pcie-gen-5-and-cxl/, 2021.
+[70] Christian Bienia, Sanjeev Kumar, Jaswinder Pal Singh, and Kai Li.          [87] Google. New tau vms deliver leading price-performance for scale-
+     The PARSEC Benchmark Suite: Characterization and Architectural                  out workloads. https://cloud.google.com/blog/products
+     Implications. In IEEE International Conference on Parallel Archi-               /compute/google-cloud-introduces-tau-vms, June 2021.
+     tectures and Compilation Techniques (PACT), 2008.                          [88] AWS. Amazon ec2 m6g instances. https://aws.amazon.com/e
+[71] Xusheng Zhan, Yungang Bao, Christian Bienia, and Kai Li. PAR-                   c2/instance-types/m6g/, 2021.
+     SEC3.0: A Multicore Benchmark Suite with Network Stacks and                [89] Tony Harvey. Use Single-Socket Servers to Reduce Costs in the Data
+     SPLASH-2X. ACM SIGARCH Computer Architecture News (CAN),                        Center. https://www.gartner.com/en/documents/3894873
+     44(5), 2017.                                                                    /use-single-socket-servers-to-reduce-costs-in-the-
+                                                                                     data-ce, 2018.
+[72] Alexandru Agache, Marc Brooker, Andreea Florescu, Alexandra Ior-
+     dache, Anthony Liguori, Rolf Neugebauer, Phil Piwonka, and Diana-          [90] Robert W Hormuth. Why Single-socket Servers Could Rule the Fu-
+     Maria Popa. Firecracker: Lightweight Virtualization for Serverless              ture. https://www.nextplatform.com/2019/04/24/why-
+     Applications. In Proceedings of the 17th USENIX Symposium on                    single-socket-servers-could-rule-the-future/, 2019.
+     Networked Systems Design and Implementation (NSDI), 2020.                  [91] MIPI I3C Bus Sensor Specification. https://www.mipi.org/spe
+[73] Huaicheng Li, Mingzhe Hao, Stanko Novakovic, Vaibhav Gogte, Sri-                cifications/i3c-sensor-specification, 2021.
+     ram Govindan, Dan R. K. Ports, Irene Zhang, Ricardo Bianchini,             [92] UEFI. Advanced Configuration and Power Interface Specification,
+     Haryadi S. Gunawi, and Anirudh Badam. LeapIO: Efficient and                     2021.
+     Portable Virtual NVMe Storage on ARM SoCs. In Proceedings of               [93] Huang Ying. AutoNUMA: Optimize Memory Placement for Mem-
+     the 25th ACM International Conference on Architectural Support for              ory Tiering System. https://lwn.net/Articles/835402/,
+     Programming Languages and Operating Systems (ASPLOS), 2020.                     2019.
+[74] Single-Root Input/Output Virtualization. httpp://www.pcisig.c              [94] Ahmad Yasin. A Top-Down Method for Performance Analysis and
+     om/specifications/iov/single root, 2019.                                        Counters Architecture. In IEEE International Symposium on Perfor-
+[75] Kun Tian, Yu Zhang, Luwei Kang, Yan Zhao, and Yaozu Dong.                       mance Analysis of Systems and Software (ISPASS), 2014.
+     coIOMMU: A Virtual IOMMU with Cooperative DMA Buffer                       [95] Top-down Microarchitecture Analysis Method. https://softwa
+     Tracking for Efficient Memory Management in Direct I/O. In Pro-                 re.intel.com/content/www/us/en/develop/documenta
+     ceedings of the 2020 USENIX Annual Technical Conference (ATC),                  tion/vtune- cookbook/top/methodologies/top- down-
+     2020.                                                                           microarchitecture-analysis-method.html, 2021.
+[76] Ben-Ami Yassour, Muli Ben-Yehuda, and Orit Wasserman. On the               [96] Mateusz Jarus and Ariel Oleksiak. Top-Down Characterization Ap-
+     DMA Mapping Problem in Direct Device Assignment. In Proceed-                    proximation Based on Performance Counters Architecture for AMD
+     ings of the 3rd ACM International Conference on Systems and Stor-               Processors. Simulation Modelling Practice and Theory, 2016.
+     age (SYSTOR), 2010.                                                        [97] Anna Melekhova. Machine Learning in Virtualization: Estimate a
+[77] Paul Willmann, Scott Rixner, and Alan L. Cox. Protection Strategies             Virtual Machine’s Working Set Size. In 2013 IEEE Sixth Interna-
+     for Direct Access to Virtualized I/O Devices. In Proceedings of the             tional Conference on Cloud Computing (CLOUD), 2013.
+     USENIX Annual Technical Conference (ATC), 2008.                            [98] Ahmed A Harby, Sherif F Fahmy, and Ahmed F Amin. More Ac-
+                                                                                     curate Estimation of Working Set Size in Virtual Machines. IEEE
+[78] Nadav Amit, Muli Ben-Yehuda, IBM Research, Dan Tsafrir, and As-
+                                                                                     Access, 7, 2019.
+     saf Schuster. vIOMMU: Efficient IOMMU Emulation. In Proceed-
+     ings of the 2011 USENIX Annual Technical Conference (ATC), 2011.           [99] Fabian Pedregosa, Gaël Varoquaux, Alexandre Gramfort, Vincent
+                                                                                     Michel, Bertrand Thirion, Olivier Grisel, Mathieu Blondel, Peter
+[79] Muli Ben-Yehuda, Michael D. Day, Zvi Dubitzky, Michael Factor,
+                                                                                     Prettenhofer, Ron Weiss, Vincent Dubourg, et al. Scikit-learn: Ma-
+     Nadav Har’El, Abel Gordon, Anthony Liguori, Orit Wasserman, and
+                                                                                     chine Learning in Python. Journal of Machine Learning Research
+     Ben-Ami Yassour. The Turtles Project: Design and Implementation
+                                                                                     (JMLR), 12, 2011.
+     of Nested Virtualization. In Proceedings of the 9th USENIX Sym-
+     posium on Operating Systems Design and Implementation (OSDI),             [100] Guolin Ke, Qi Meng, Thomas Finley, Taifeng Wang, Wei Chen, Wei-
+     2010.                                                                           dong Ma, Qiwei Ye, and Tie-Yan Liu. Lightgbm: A Highly Efficient
+                                                                                     Gradient Boosting Decision Tree. Advances in Neural Information
+[80] Adam Ruprecht, Danny Jones, Dmitry Shiraev, Greg Harmon, Maya
+                                                                                     Processing Systems (NIPS), 2017.
+     Spivak, Michael Krebs, Miche Baker-Harvey, and Tyler Sanderson.
+                                                                               [101] ONNX. Open Neural Network Exchange: the Open Standard for
+     Vm live migration at scale. ACM SIGPLAN Notices, 53(3), March
+                                                                                     Machine Learning Interoperability. https://onnx.ai/, 2021.
+     2018.
+                                                                               [102] Christopher Olston, Noah Fiedel, Kiril Gorovoy, Jeremiah Harmsen,
+[81] PCI Express Address Translation Services. https://composter.
+                                                                                     Li Lao, Fangwei Li, Vinu Rajashekhar, Sukriti Ramesh, and Jordan
+     com.ua/documents/ats r1.1 26Jan09.pdf, 2009.
+                                                                                     Soyke. Tensorflow-serving: Flexible, High-performance ML Serv-
+[82] CXL Specification. https://www.computeexpresslink.org/d                         ing. In Proceedings of the 31st Conference on Neural Information
+     ownload-the-specification, 2020.                                                Processing Systems (NIPS), 2017.
+[83] Reliability, Availability, and Serviceability (RAS) Integration and       [103] Daniel Crankshaw, Xin Wang, Guilio Zhou, Michael J. Franklin,
+     Validation Guide for the Intel Xeon Processor E7 Family. https:                 Joseph E. Gonzalez, and Ion Stoica. Clipper: A Low-Latency Online
+     //www.intel.com/content/dam/develop/external/us/                                Prediction Serving System. In Proceedings of the 14th USENIX Sym-
+     en/documents/emca2-integration-validation-guide-                                posium on Networked Systems Design and Implementation (NSDI),
+     556978.pdf, 2015.                                                               2017.
+[84] AMD EPYC brings new RAS capability. https://www.amd.co                    [104] Eli Cortez, Anand Bonde, Alexandre Muzio, Mark Russinovich,
+     m/system/files/2017- 06/AMD- EPYC- Brings- New- RAS-                            Marcus Fontoura, and Ricardo Bianchini. Resource Central: Un-
+     Capability.pdf, 2017.                                                           derstanding and Predicting Workloads for Improved Resource Man-
+[85] CXL Use-cases Driving the Need For Low Latency Performance Re-                  agement in Large Cloud Platforms. In Proceedings of the 26th ACM
+     timers. https://www.microchip.com/en-us/about/blog/le                           Symposium on Operating Systems Principles (SOSP), 2017.
+
+
+                                                                           3
+[105] Brendan Burns, Brian Grant, David Oppenheimer, Eric Brewer, and                 tems. In Proceedings of the 2021 USENIX Annual Technical Confer-
+      John Wilkes. Borg, Omega, and Kubernetes. Communications of the                 ence (ATC), 2021.
+      ACM, 59(5), 2016.                                                         [124] Giulio Zhou and Martin Maas. Learning on Distributed Traces for
+[106] Christina Delimitrou and Christos Kozyrakis. Paragon: Qos-aware                 Data Center Storage Systems. In Proceedings of the 4th Conference
+      scheduling for heterogeneous datacenters. ACM SIGPLAN Notices,                  on Machine Learning and Systems (MLSys), 2021.
+      48(4), 2013.                                                              [125] Martin Maas, David G. Andersen, Michael Isard, Mohammad Mahdi
+[107] Christina Delimitrou, Daniel Sanchez, and Christos Kozyrakis. Tar-              Javanmard, Kathryn S. McKinley, and Colin Raffel. Learning-based
+      cil: Reconciling Scheduling Speed and Quality in Large Shared Clus-             Memory Allocation for C++ Server Workloads. In Proceedings of
+      ters. In Proceedings of the 6th ACM Symposium on Cloud Computing                the 25th ACM International Conference on Architectural Support for
+      (SoCC), 2015.                                                                   Programming Languages and Operating Systems (ASPLOS), 2020.
+[108] Malte Schwarzkopf, Andy Konwinski, Michael Abdel-Malek, and               [126] Yanqi Zhang, Weizhe Hua, Zhuangzhuang Zhou, G. Edward Suh,
+      John Wilkes. Omega: flexible, scalable schedulers for large compute             and Christina Delimitrou. Sinan: ML-Based and QoS-Aware Re-
+      clusters. In Proceedings of the 2013 EuroSys Conference (EuroSys),              source Management for Cloud Microservices. In Proceedings of
+      2013.                                                                           the 26th ACM International Conference on Architectural Support for
+                                                                                      Programming Languages and Operating Systems (ASPLOS), 2021.
+[109] Abhishek Verma, Luis Pedrosa, Madhukar Korupolu, David Oppen-
+      heimer, Eric Tune, and John Wilkes. Large-scale Cluster Manage-           [127] Zhan Shi, Akanksha Jain, Kevin Swersky, Milad Hashemi,
+      ment at Google with Borg. In Proceedings of the 2015 EuroSys Con-               Parthasarathy Ranganathan, and Calvin Lin. A Hierarchical Neu-
+      ference (EuroSys), 2015.                                                        ral Model of Data Prefetching. In Proceedings of the 26th ACM In-
+                                                                                      ternational Conference on Architectural Support for Programming
+[110] Redis. https://redis.io, 2021.
+                                                                                      Languages and Operating Systems (ASPLOS), 2021.
+[111] VoltDB. https://www.voltdb.com, 2021.                                     [128] Zhan Shi, Xiangru Huang, Akanksha Jain, and Calvin Lin. Applying
+[112] TPC-H Benchmark. http://www.tpc.org/tpch, 2021.                                 Deep Learning to the Cache Replacement Problem. In 52nd Annual
+[113] Michael Buckland and Fredric Gey. The Relationship Between Re-                  IEEE/ACM International Symposium on Microarchitecture (MICRO-
+      call and Precision. Journal of the American Society for Information             52), 2019.
+      Science, 45(1), 1994.                                                     [129] James Laudon and Daniel Lenoski. The SGI Origin: A ccNUMA
+[114] Zhiyuan Guo, Yizhou Shan, Xuhao Luo, Yutong Huang, and Yiy-                     Highly Scalable Server. In Proceedings of the 24th Annual Interna-
+      ing Zhang. Clio: A Hardware-Software Co-Designed Disaggregated                  tional Symposium on Computer Architecture (ISCA), 1997.
+      Memory System. In Proceedings of the 27th ACM International Con-          [130] Baptiste Lepers, Vivien Quéma, and Alexandra Fedorova. Thread
+      ference on Architectural Support for Programming Languages and                  and Memory Placement on NUMA Systems: Asymmetry Matters.
+      Operating Systems (ASPLOS), 2022.                                               In Proceedings of the 2015 USENIX Annual Technical Conference
+[115] Jorge Gonzalez, Alexander Gazman, Maarten Hattink, Mauricio                     (ATC), 2015.
+      G. Palma, Meisam Bahadori, Ruth Rubio-Noriega, Lois Orosa,                [131] John B. Carter, John K. Bennett, and Willy Zwaenepoel. Implemen-
+      Madeleine Glick, Onur Mutlu, Keren Bergman, and Rodolfo                         tation and Performance of Munin. In Proceedings of the 13th ACM
+      Azevedo. Optically Connected Memory for Disaggregated Data Cen-                 Symposium on Operating Systems Principles (SOSP), 1991.
+      ters. In IEEE 32nd International Symposium on Computer Architec-          [132] Kai Li and Hudak Paul. Memory Coherence in Shared Virtual Mem-
+      ture and High Performance Computing (SBAC-PAD), 2020.                           ory Systems. ACM Transactions on Computer Systems (TOCS), 7(4),
+[116] OpenCAPI Consortium. https://opencapi.org/, 2021.                               November 1989.
+[117] Seung seob Lee, Yanpeng Yu, Yupeng Tang, Anurag Khandelwal,
+      Lin Zhong, and Abhishek Bhattacharjee. MIND: In-Network Mem-
+      ory Management for Disaggregated Data Centers. In Proceedings of
+      the 28th ACM Symposium on Operating Systems Principles (SOSP),
+      2021.
+[118] Anuj Kalia, Michael Kaminsky, and David G. Andersen. Using
+      RDMA Efficiently for Key-Value Services. In Proceedings of the
+      ACM Special Interest Group on Data Communication (SIGCOMM),
+      2014.
+[119] Vasilis Gavrielatos, Antonios Katsarakis, Arpit Joshi, Nicolai Os-
+      wald, Boris Grot, and Vijay Nagarajan. Scale-Out ccNUMA: Ex-
+      ploiting Skew with Strongly Consistent Caching. In Proceedings of
+      the 2018 EuroSys Conference (EuroSys), 2018.
+[120] Erfan Zamanian, Carsten Binnig, Tim Harris, and Tim Kraska. The
+      End of a Myth: Distributed Transactions Can Scale. In Proceed-
+      ings of the 43rd International Conference on Very Large Data Bases
+      (VLDB), 2017.
+[121] Sudarsun Kannan, Ada Gavrilovska, Vishal Gupta, and Karsten
+      Schwan. HeteroOS: OS Design for Heterogeneous Memory Man-
+      agement in Datacenters. In Proceedings of the 44th Annual Interna-
+      tional Symposium on Computer Architecture (ISCA), 2017.
+[122] Ahmed Abulila, Vikram Sharma Mailthody, Zaid Qureshi, Jian
+      Huang, Nam Sung Kim, Jinjun Xiong, and Wen mei Hwu. Flat-
+      Flash: Exploiting the Byte-Accessibility of SSDs within a Unified
+      Memory-Storage Hierarchy. In Proceedings of the 24th ACM In-
+      ternational Conference on Architectural Support for Programming
+      Languages and Operating Systems (ASPLOS), 2019.
+[123] Jonghyeon Kim, Wonkyo Choe, and Jeongseob Ahn. Exploring the
+      Design Space of Page Management for Multi-Tiered Memory Sys-
+
+
+                                                                            4
+

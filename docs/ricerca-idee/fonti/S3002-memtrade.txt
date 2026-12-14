@@ -1,0 +1,1292 @@
+URL: https://arxiv.org/pdf/2108.06893
+Scaricata: 2026-12-14 01:13 UTC
+HTTP: 200 application/pdf 
+---
+                                             Memtrade: A Disaggregated-Memory Marketplace
+                                                            for Public Clouds
+                                             Hasan Al Maruf∗ , Yuhong Zhong† , Hongyi Wang† , Mosharaf Chowdhury∗ , Asaf
+                                                                      Cidon† , Carl Waldspurger‡
+                                                            University of Michigan∗ Columbia University† Carl Waldspurger Consulting‡
+arXiv:2108.06893v1 [cs.DC] 16 Aug 2021
+
+
+
+
+                                         Abstract                                                               At the same time, long-running applications deployed on
+                                                                                                             both public and private clouds are commonly highly over-
+                                         We present Memtrade, the first memory disaggregation sys-
+                                                                                                             provisioned relative to their typical memory usage. For exam-
+                                         tem for public clouds. Public clouds introduce a set of unique
+                                                                                                             ple, cluster-wide memory utilization in Google, Alibaba, and
+                                         challenges for resource disaggregation across different ten-
+                                                                                                             Facebook datacenters hovers around 40%–60% [68, 92, 94, 98].
+                                         ants, including security, isolation and pricing. Memtrade
+                                                                                                             Large-scale analytics service providers that run on public
+                                         allows producer virtual machines (VMs) to lease both their
+                                                                                                             clouds, such as Snowflake, fare even worse – on average
+                                         unallocated memory and allocated-but-idle application mem-
+                                                                                                             70%–80% of their memory remains unutilized [104]. More-
+                                         ory to remote consumer VMs for a limited period of time.
+                                                                                                             over, in many real-world deployments, workloads rarely use
+                                         Memtrade does not require any modifications to host-level
+                                                                                                             all of their allocated memory all of the time. Often, an appli-
+                                         system software or support from the cloud provider. It har-
+                                                                                                             cation allocates a large amount of memory but accesses it
+                                         vests producer memory using an application-aware control
+                                                                                                             infrequently (§2.2). For example, in Google’s datacenters, up
+                                         loop to form a distributed transient remote memory pool
+                                                                                                             to 61% of allocated memory remains idle [79]. Since DRAM
+                                         with minimal performance impact; it employs a broker to
+                                                                                                             is a significant driver of infrastructure cost and power con-
+                                         match producers with consumers while satisfying perfor-
+                                                                                                             sumption [19, 62, 63], excessive underutilization leads to
+                                         mance constraints; and it exposes the matched memory to
+                                                                                                             high capital and operating expenditures, as well as wasted
+                                         consumers as a secure KV cache. Our evaluation using real-
+                                                                                                             energy (and carbon emissions). Although recent memory-
+                                         world cluster traces shows that Memtrade provides signifi-
+                                                                                                             disaggregation systems address this problem by satisfying
+                                         cant performance benefit for consumers (improving average
+                                                                                                             an application’s excess memory demand from an underuti-
+                                         read latency up to 2.8×) while preserving confidentiality
+                                                                                                             lized server [43, 47, 68, 79, 86, 93], existing frameworks are
+                                         and integrity, with little impact on producer applications
+                                                                                                             designed for private datacenters.
+                                         (degrading performance by less than 2.1%).
+                                                                                                                In this paper, we harvest both unallocated and allocated-
+                                                                                                             but-idle application memory to enable memory disaggrega-
+                                                                                                             tion in public clouds. We propose a new memory consump-
+                                                                                                             tion model that allows over-provisioned and/or idle appli-
+                                         1   Introduction                                                    cations (producers) to offer excess idle memory to memory-
+                                         Cloud resources are increasingly being offered in an elastic        intensive applications (consumers) that are willing to pay for
+                                         and disaggregated manner. Examples include serverless com-          additional memory for a limited period of time at an attrac-
+                                         puting [8, 13] and disaggregated storage [5, 66, 75, 76, 104]       tive price, via a trusted third-party (broker). Participation is
+                                         that scale rapidly and adapt to highly dynamic workloads [2,        voluntary, and either party can leave at any time. Practical
+                                         77, 78, 80, 87].                                                    realization of this vision must address following challenges:
+                                            Memory, however, is still largely provisioned statically,       (1) Immediately Deployable. Our goal is that Memtrade is
+                                         especially in public cloud environments. In public clouds, a           immediately deployable on existing public clouds. Prior
+                                         user launching a new VM typically selects from a set of static,        frameworks depend on host kernel or hypervisor mod-
+                                         pre-configured instance types, each with a fixed number of             ifications [43, 47, 68, 79, 86, 98]. In a public cloud set-
+                                         cores and a fixed amount of DRAM [4, 27, 36]. Although some            ting this would require the operator to manage the mem-
+                                         platforms allow users to customize the amount of virtual               ory disaggregation service, since a tenant cannot modify
+                                         CPU and DRAM [17], the amount remains static throughout                host-level system software. In addition, prior work as-
+                                         the lifetime of the instance. Even in serverless frameworks,           sumes the latest networking hardware and protocols (e.g.,
+                                         which offer elasticity and auto-scaling, a function has a static       RDMA) [43, 68, 79, 86, 93, 98]; availability of these features
+                                         limit on its allocation of CPU and memory [9].                         in public clouds is limited, restricting adoption.
+(2) Efficient Harvesting. Memory harvesting needs to be light-           To prevent performance degradation in memory-sensitive
+    weight, transparent and easily deployable without im-             applications, we design a novel in-memory swap space, Silo,
+    pacting performance. Most prior work includes only a              which serves as a temporary victim cache for harvested pages.
+    VM’s unallocated memory in the remote memory pool.                In the case of a sudden loss of performance, the harvester
+    Leveraging idle application-level memory – allocated to           proactively prefetches previously-harvested pages back into
+    an application but later unused or accessed infrequently          memory. The combination of these mechanisms allows Mem-
+    – significantly enhances disaggregated memory capacity.           trade to harvest idle pages with low impact to producer work-
+    This is especially challenging in public clouds, where a          load performance and offer them to consumers. Consumers
+    third-party provider has limited visibility of tenant work-       of Memtrade can access the harvested memory through a
+    loads, and workloads may shift at any time. Existing cold         key-value (KV) cache or a swap interface, with cryptographic
+    page detection-based [40, 79] proactive page reclamation          protections for the confidentiality and integrity of data stored
+    techniques need significant CPU and memory resources,             in the untrusted producer VM.
+    along with host kernel or hypervisor modifications.                  To maximize cluster-wide utilization, Memtrade em-
+(3) Performant and Secure Consumption. To ensure producer-            ploys a broker – a central coordinator that manages the
+    side performance, Memtrade must return a producer’s               disaggregated-memory market and matches producers and
+    harvested memory seamlessly when needed. Memory of-               consumers based on their supply and demand, and helps fa-
+    fered to consumers may also disappear due to a sudden             cilitate their direct communication. The broker sets the price
+    burst in the producer’s own demand for memory, or if              per unit of remote memory and is incentivized by receiving
+    a producer disappears unexpectedly. Memtrade needs to             a cut of monetary transactions. Although we focus primarily
+    manage this unavailability to provide a high-performance          on virtualized public clouds, Memtrade can be deployed in
+    memory interface. Furthermore, in public clouds, an appli-        other settings, such as private datacenters and containerized
+    cation’s memory may reside in a remote VM that belongs            clouds. We plan to open-source Memtrade.
+    to a different organization, which may expose or corrupt             Overall, we make the following research contributions:
+    the memory at any time. Existing frameworks lack data             • We introduce Memtrade, the first end-to-end system that
+    confidentiality and integrity, and provide poor client ac-           enables memory disaggregation in public clouds (§3).
+    countability for CPU bypass operations [101], restricting            Memtrade is easily-deployable and does not require any
+    their adoption in public clouds.                                     support from the cloud provider.
+(4) Incentivization and Resource Matching. Unlike prior work,         • We design a system to identify and harvest idle memory
+    which assumes cooperative applications, in a public cloud            with minimal overhead and negligible performance impact
+    setting we need to create a market where producers and               (§4), which uses Silo – a novel in-memory victim cache
+    consumers have monetary incentives to participate. Pro-              for swapped-out pages to reduce performance loss during
+    ducers must be compensated for leasing memory, and                   harvesting an application’s idle memory.
+    the price must be attractive to consumers compared to             • We design a broker that arbitrates between consumers and
+    alternatives (e.g., existing in-memory caching services or           producers, enables their direct communication and imple-
+    spot instances). In addition, producers have varied avail-           ments a placement policy based on consumer preferences,
+    ability and bursty workload demands, while consumers                 fragmentation, and producer availability (§5).
+    may have their own preferences regarding remote mem-              • Memtrade improves consumer average latency by up to
+    ory availability, fragmentation, network overhead, and               2.8×, while impacting producer latency by less than 2.1%
+    application-level performance, all which must be consid-             (§7), and significantly increases memory utilization (up to
+    ered when matching producers to consumers.                           97.9%). We are the first to evaluate pricing strategies for
+    We design and develop Memtrade, an immediately-                      resource disaggregation in public clouds (§7.4).
+ deployable realization of memory disaggregation in public
+ clouds that addresses these challenges without any host ker-         2     Background and Motivation
+ nel or hypervisor modifications. Memtrade employs a har-             2.1    Memory Disaggregation
+ vester in each producer VM to monitor its application-level
+                                                                      Memory disaggregation exposes capacity available in remote
+ performance and adaptively control resource consumption
+                                                                      hosts as a pool of memory shared among many machines.
+ by dynamically setting the application’s Linux control group
+                                                                      It is often implemented logically by leveraging unallocated
+ (cgroup) limits. The harvester uses an adaptive control loop
+                                                                      memory in remote machines via well-known abstractions,
+ that decides when to harvest from and when to return mem-
+                                                                      such as files [43], remote memory paging [47, 65, 68, 81],
+ ory to the producer.
+                                                                      distributed OS virtual memory management [98] and the C++
+                                                                      Standard Library data structures [93]. Existing frameworks
+                                                                  2
+require specialized kernels, hypervisors or hardware that
+                                                                                                                                                                                                  1                                                                                                0.4
+might not be available in public clouds. Prior works focus on
+
+
+
+
+                                                                                                                                                                                                                                                                       Application's Idle Memory
+                                                                                                                                                                            Unallocated Memory
+                                                                                                                                                                                                 0.8                                                                                               0.3
+private-cloud use cases [43, 47, 68, 79, 93] and do not consider                                                                                                                                 0.6
+                                                                                                                                                                                                                                                                                                   0.2
+the transient nature of public-cloud remote memory, nor                                                                                                                                          0.4
+                                                                                                                                                                                                                                                                                                   0.1
+the isolation and security challenges when consumers and                                                                                                                                         0.2
+
+                                                                                                                                                                                                  0                                                                                                 0
+producers belong to different organizations.                                                                                                                                                       0.01    0.1      1      10     100   1000                                                             0   1    2   3    4    5   6     7   8
+                                                                                                                                                                                                             Available Time (Hours)                                                                               Re-usage Time (Hours)
+
+                         1                                                   1        CPU                                        1             CPU                                               (a) Google Cluster Memory                                                                         (b) Idle Application Memory
+                                                     Resource Utilization
+ Resource Utilization
+
+
+
+
+                                                                                                         Resource Utilization
+                                  CPU     Memory                                      Memory
+                        0.8                                                 0.8                                                 0.8            Memory
+                        0.6                                                 0.6
+                                                                                      Bandwidth
+                                                                                                                                0.6
+                                                                                                                                               Bandwidth         Figure 2: (a) Unallocated memory remains available for long
+                        0.4                                                 0.4                                                 0.4                              periods, but (b) idle memory pages are reused quickly.
+                        0.2                                                 0.2                                                 0.2
+                         0                                                   0                                                   0
+                                                                                  0   6 12 18 24 30 36
+                              0   5    10 15 20 25                                                                                    0   2    4 6 8 10 12                              400                                                                            100
+
+
+
+
+                                                                                                                                                                 Average Latency (us)
+
+
+
+
+                                                                                                                                                                                                                                               Completion Time (min)
+                                      Time (Days)                                      Time (Hours)                                           Time (Days)
+
+             (a) Google Cluster                               (b) Alibaba Cluster                             (c) Snowflake Cloud                                                       300                                                                                           75
+Figure 1: Cluster resources remain significantly unallocated                                                                                                                            200                                                                                           50
+in (a) Google (bandwidth not reported), (b) Alibaba, and (c)                                                                                                                            100                                                                                           25
+Snowflake.
+                                                                                                                                                                                                  0 0.25 0.50 0.75 1.00 1.25
+                                                                                                                                                                                                  0.00                                                                                             00        1     2 3 4 5                    6
+                                                                                                                                                                                                        Harvest Size (GB)                                                                                        Harvest Size (GB)
+2.2                           Resource Underutilization in Cloud Computing                                                                                                                             (a) Zipfian on Redis                                                                                  (b) XGBoost
+   Underutilized Resources. Due to over-provisioning, a                                                                                                          Figure 3: Performance drop while harvesting different
+significant portion of resources remains idle in private and                                                                                                     amounts of memory for (a) Zipfian trace on Redis, and (b)
+public clouds that run a diverse mix of workloads. To demon-                                                                                                     XGBoost training.
+strate this, we analyze production traces of Google [22], Al-                                                                                                    where many tenants are over-provisioned, the proportion of
+ibaba [1], and Snowflake [104] clusters for periods of 29 days,                                                                                                  application idle memory may be much higher [104].
+36 hours, and 14 days, respectively (Figure 1). In Google’s
+cluster, averaging over one-hour windows, memory usage                                                                                                              Uses for Transient Remote Memory. Transient re-
+never exceeds 50% of cluster capacity. In Alibaba’s cluster,                                                                                                     mote memory seems attractive for numerous uses in many
+at least 30% of the total memory capacity always remains                                                                                                         environments. KV caches are widely used in cloud applica-
+unused. Even worse, in Snowflake’s cluster, which runs on                                                                                                        tions [38, 49, 51, 57, 88, 111], and many service providers offer
+public clouds, 80% of memory is unutilized on average.                                                                                                           popular in-memory cache-as-a-service systems [6, 12, 28, 31].
+   However, the existence of idle memory is not sufficient                                                                                                       Similarly, transient memory can be used for filesystem-as-
+for providing remote memory access; in the absence of ded-                                                                                                       a-service [114] in serverless computing. Application devel-
+icated hardware such as RDMA, it also requires additional                                                                                                        opers routinely deploy remote caches in front of persistent
+CPU and network-bandwidth both at the consumer and the                                                                                                           storage systems, and in-memory caches are a key driver of
+producer. Fortunately, the production traces also show that                                                                                                      memory consumption in clouds [49, 88].
+a significant portion of these resources are underutilized.                                                                                                      2.3                                   Disaggregation Challenges in Public Clouds
+Approximately 50–85% of overall cluster CPU capacity re-
+mains unused in all of these traces; Alibaba and Snowflake                                                                                                          Harvesting Application Memory. Beyond unallocated
+traces, which include bandwidth usage, show that 50–75%                                                                                                          memory, a large amount of potentially-idle memory is al-
+of network capacity remains idle.                                                                                                                                located to user VMs. In many cases, harvesting such idle
+                                                                                                                                                                 memory has only minimal performance impacts. However,
+   Availability of Unallocated and Idle Memory. An-                                                                                                              harvesting too aggressively can easily result in severe per-
+other important consideration is whether unutilized memory                                                                                                       formance degradation, or even crash applications. Figure 3
+remains available for sufficiently long periods of time to en-                                                                                                   shows the performance degradation while harvesting mem-
+able other applications to access it productively. Figure 2a                                                                                                     ory from two applications. We can harvest a substantial
+shows that 99% of the unallocated memory in the Google                                                                                                           amount of memory from each without much performance
+cluster remains available for at least an hour. Beyond unal-                                                                                                     loss. However, performance can quickly fall off a cliff, and
+located memory, which constitutes 40% of the memory in                                                                                                           dynamic application load changes necessitate adaptive har-
+the Google traces, a significant pool of memory is allocated                                                                                                     vesting decisions in real-time.
+to applications but remains idle [47]. Figure 2b shows that                                                                                                         To reclaim an application’s idle memory, existing solu-
+an additional 8% of total memory is application memory                                                                                                           tions use kernel modifications [40, 79] to determine the age
+that is not touched for an hour or more. In public clouds,                                                                                                       of pages mapped by the application. Such an approach is
+                                                                                                                                                             3
+difficult to deploy in public clouds, where each user controls                                                                                              Consumer
+                                                                          Machine’s Physical Memory
+its own kernel distribution. Moreover, continuous page track-
+
+
+
+
+                                                                                                                                                 Slab N
+                                                                                                                                                              Application
+ing can consume significant CPU and memory and require                                       Silo (in-memory harvesting buffer)
+                                                                                                                                                                  Security
+elevated permissions from the host kernel [25].                                                                                                                   Manager
+
+
+
+
+                                                                                                                                                 …
+                                                                                                   Unallocated Memory
+   Transience of Remote Memory. Each producer and                                                                                                           KV Cache/Swap
+
+
+
+
+                                                                                                         Idle Memory
+
+
+
+
+                                                                                                                                                 Slab 2
+                                                                                                                                 Harvested
+                                                                          Allocated Memory
+consumer have their own respective supply and demand
+
+
+
+
+                                                                                                                                  Memory
+                                                                                                                                                               Interface
+characteristics. At the same time, producers may disappear                                                                                                Remote Memory
+at any time, and the amount of unallocated and idle memory                                                                                                   Request
+
+
+
+
+                                                                                                                                                 Slab 1
+that can be harvested safely from an application varies over                                         Application RSS
+
+time. Given the remote I/O cost, too much churn in memory                                                                                                     Placement
+                                                                                                                                                               Manager
+availability may deteriorate a consumer’s performance.                  Adjust Memory limit                            Application Performance
+
+   Security. VMs that do not belong to the same organi-
+                                                                                             Harvester                              Manager                   Availability
+zation in the public cloud are completely untrusted. Since                                                                                                     Predictor
+consumer data residing in remote memory may be read or
+                                                                                                      Producer                                                  Broker
+corrupted due to accidents or malicious behavior, its confi-
+dentiality and integrity must be protected. Producer applica-                                 Figure 4: Memtrade architecture overview.
+tions must also be protected from malicious remote memory
+operations, and the impact of overly-aggressive or malicious             Broker. The broker arbitrates between producers and
+consumers on producers must be limited.                               consumers, matching supply and demand for harvested re-
+                                                                      mote memory while considering consumer preferences and
+3   Memtrade: Overview                                                constraints. While Memtrade supports untrusted producers
+Memtrade is a system that realizes memory disaggregation in           and consumers from diverse tenants, its logically-centralized
+public clouds. It consists of three core components (Figure 4):       broker component should be run by a trusted third party –
+(i) producers, which expose their harvested idle memory               such as a caching-as-a-service provider [28, 31] or the public
+to the disaggregated-memory market (§4); (ii) the broker,             cloud operator. The broker facilitates the direct connection
+which pairs producers with consumers while optimizing                 between the consumer and producer using virtual private
+cluster-wide objectives, such as maximizing resource uti-             cloud interconnection mechanisms [11, 21]. The broker de-
+lization (§5); and (iii) consumers, which request remote-             cides on the per-unit remote memory price for a given lease
+memory allocations based on their demand and desired                  time in the disaggregated system, based in part on monitor-
+performance characteristics (§6). This section provides an            ing the current price of spot instances offered in the same
+overview of these components and their interactions; more             public cloud. Appropriate pricing provides incentives for
+details appear in subsequent sections.                                both producers and consumers to participate in the market;
+   Producers. A producer employs a collection of processes            the broker receives a cut of the monetary transactions it
+to harvest idle memory within a VM, making it available               brokers as commission.
+to the disaggregated-memory market. A producer voluntar-                 To improve the availability of transient remote memory,
+ily participates in the market by first registering with the          the broker relies on historical resource usage information for
+broker. Next, the producer monitors its resource usage and            producers to predict their future availability. It additionally
+application-level performance metrics, periodically notify-           considers producer reputations, based on the frequency of
+ing the broker about its resource availability. The producer          any prior broken leases, in order to reduce occurrences of
+harvests memory slowly until it detects a possible perfor-            unexpected remote memory revocations. Finally, it assigns
+mance degradation, causing it to back off and enter recovery          producers to consumers in a manner that maximizes the
+mode. During recovery, memory is returned to the producer             overall cluster-wide resource utilization.
+application proactively until its original performance is re-
+                                                                         Consumers. A consumer voluntarily participates in the
+stored. Once the producer determines that it is safe to resume
+                                                                      disaggregated-memory market by registering its connection
+harvesting, it transitions back to harvesting mode.
+                                                                      credentials with the broker. Once approved by the broker, the
+   When the broker matches a consumer’s remote memory
+                                                                      consumer can submit a remote memory request by specifying
+request to the producer, it is notified with the consumer’s
+                                                                      its required remote memory, lease time, and preferences.
+connection credentials and the amount of requested memory.
+                                                                      After matching the request with one or more producers, the
+The producer then exposes harvested memory through fixed-
+                                                                      broker sends a message to the consumer with connection
+sized slabs dedicated to that consumer. A producer may stop
+                                                                      credentials for the assigned producer(s).
+participating at any time by deregistering with the broker.
+                                                                  4
+Algorithm 1 Harvester Pseudocode
+                                                                               Application Memory                  Silo     Disk
+ 1: procedure DoHarvest
+                                                                                   RSS        Harvested       Cold
+ 2: Decrease cgroup memory limit by ChunkSize
+ 3: 𝑠𝑙𝑒𝑒𝑝 (𝐶𝑜𝑜𝑙𝑖𝑛𝑔𝑃𝑒𝑟𝑖𝑜𝑑)      ⊲ wait for performance impact
+ 4: procedure DoRecovery                                                                  (a) Silo first swaps to RAM.
+ 5: while RecoveryPeriod not elapsed do                                          Accidentally Swapped-out Hot Memory
+ 6:   Disable cgroup memory limit
+                                                                                    RSS         Harvested     Cold
+ 7: procedure RunHarvester
+ 8: for each performance monitor epoch do
+ 9:   if no page-in then                                                     (b) Keeps hot pages in RAM, evicts cold pages to disk.
+10:    Add performance data point to baseline estimator                                       Prefetched Memory
+11:    Generate baseline performance distribution                                   RSS         Harvested   Cold
+12:    Generate recent performance distribution
+13:    if performance drop detected then
+                                                                                   (c) Proactive prefetching during bursts.
+14:     DoRecovery()
+15:    else                                                              Figure 5: Memory harvesting and recovery using Silo.
+16:     DoHarvest()                                                   in relatively small chunks; the default ChunkSize is 64 MB. If
+17:    if severe performance drop detected then                       a performance drop is detected, the harvester stops harvest-
+18:     Prefetch from disk                                            ing and enters recovery mode, disabling the cgroup memory
+   The consumer then communicates directly with assigned              limit and allowing the application to fully recover.
+producers through a simple KV cache GET / PUT / DELETE                   Because directly reclaiming memory from an application
+interface to access remote memory. We also implement a                address space can result in performance cliffs if hot pages
+transparent remote-paging interface for the consumer. How-            are swapped to disk, we introduce Silo, a novel in-memory
+ever, since memory will be occasionally evicted by producers,         region that serves as a temporary buffer, or victim cache,
+and a swap interface assumes data is stored persistently, we          holding harvested pages before they are made available as
+do not focus on this interface. Conveniently, applications            remote memory. Silo allows the harvester to return recently-
+using caches assume that data is not persistent, and may be           reclaimed pages to applications efficiently. In addition, when
+evicted asynchronously. The confidentiality and integrity             it detects a significant performance drop due to unexpected
+of consumer data stored in producer memory is ensured                 load, Silo proactively prefetches swapped-out pages from
+cryptographically in a transparent manner (§6.1).                     disk, which helps mitigate performance cliffs. Algorithm 1
+                                                                      presents a high-level sketch of the harvester’s behavior.
+4     Producer                                                           The manager exposes the harvested memory via a key-
+The producer consists of two key components: the harvester,           value cache GET / PUT / DELETE interface, by simply running
+which employs a control loop to harvest application memory,           a Redis server for each consumer. A key challenge for the
+and the manager, which exposes harvested memory to con-               manager is handling the scenario where the harvester needs
+sumers as remote memory. The producer does not require                to evict memory. We leverage the existing Redis LRU cache-
+modifying host-level software, facilitating deployment in             eviction policy, which helps reduce the impact on consumers
+existing public clouds. Our current producer implementation           when the producer suddenly needs more memory.
+only supports Linux VMs. The harvester coordinates with a             4.1   Adaptive Harvesting of Remote Memory
+loadable kernel module within the VM to make harvesting
+                                                                         Monitoring Application Performance. The harvester
+decisions, without recompiling the guest kernel.
+                                                                      provides an interface for applications to periodically report
+   The harvester runs producer applications within a Linux
+                                                                      their performance, with a metric such as latency or through-
+control group (cgroup) [14] to monitor and limit the VM’s
+                                                                      put. Without loss of generality, our description uses a perfor-
+consumption of resources, including DRAM and CPU; net-
+                                                                      mance metric where higher values are better. Many applica-
+work bandwidth is managed by a custom traffic shaper
+                                                                      tions already expose performance metrics that the harvester
+(§4.2). Based on application performance, the harvester de-
+                                                                      can leverage. Otherwise, the harvester uses the swapped-in
+cides whether to harvest more memory or release already-
+                                                                      page count (promotion rate) as a proxy for performance [79].
+harvested memory. Besides unallocated memory which is
+immediately available for consumers, the harvester can in-               Estimating the Baseline. To determine whether the
+crease the free memory within the VM by reducing the resi-            memory limit should be decreased or increased, the har-
+dent set size (RSS) of the application. In harvesting mode, the       vester compares the current application performance metric
+cgroup limit is decreased incrementally to reclaim memory             to baseline values observed without memory harvesting. Of
+                                                                  5
+course, measuring performance without memory harvesting
+                                                                                              400                                                   100
+
+
+
+
+                                                                       Average Latency (us)
+
+
+
+
+                                                                                                                            Completion Time (min)
+is difficult while the producer is actively reclaiming memory.                                            Without Silo                                         Without Silo
+To estimate the baseline performance without harvesting, we                                   300         With Silo                                  75        With Silo
+use statistics for swap-in events. When there are no swap-                                    200                                                    50
+in events, the application has enough memory to run its                                       100                                                    25
+workload. Therefore, the harvester includes the performance                                    0 0.25 0.50 0.75 1.00 1.25                             00
+                                                                                               0.00                                                        1     2 3 4 5           6
+metric collected during these times as a baseline. An efficient                                      Harvest Size (GB)                                         Harvest Size (GB)
+AVL-tree data structure is used to track these points, which                                        (a) Zipfian on Redis                                   (b) XGBoost
+are discarded after an expiration time. Our current imple-             Figure 6: Performance degradation caused by harvesting dif-
+mentation adds a new data point every second, which ex-                ferent amounts of memory with and without Silo for (a) Zip-
+pires after a 6-hour WindowSize. We found this yielded good            fian trace running on Redis, and (b) XGBoost training.
+performance estimates; shorter data-collection intervals or
+longer expiration times could further improve estimates, at               When the harvester initially causes some pages to be
+the cost of higher resource consumption (§7.1).                        swapped out to Silo, it cannot determine the performance
+                                                                       impact until the CoolingPeriod ends. As a result, it harvests
+   Detecting Performance Drops. To decide if it can                    cautiously, monitoring the application’s RSS, which is avail-
+safely reduce the cgroup memory limit, the harvester checks            able in the memory stats for its cgroup. If it enters harvesting
+whether performance has degraded more than expected from               mode, triggering the PFRA to move some pages to Silo, then
+its estimated baseline performance. Similar to baseline esti-          the harvester refrains from further decreasing the cgroup
+mation, the harvester maintains another AVL tree to track              limit for at least the CoolingPeriod. Afterwards, if perfor-
+application performance values over the same period.                   mance is still stable, the harvester may resume decreasing
+   After each performance-monitoring epoch, it calculates              the limit. This ensures that the harvester will not explore
+the 99th percentile (p99) of the recent performance distribu-          the harvesting size too aggressively without considering the
+tion. The harvester assumes performance has dropped if the             performance impact caused by any disk I/O.
+recent p99 is worse than baseline p99 by P99Threshold (by                 Handling Workload Bursts. Simply disabling the
+default, 1%), and it stops reducing the cgroup size, entering a        cgroup memory limit may not prevent performance drops in
+recovery state. It then releases harvested memory adaptively           the face of sudden bursts. Memtrade addresses this issue by
+to minimize the performance drop. Different percentiles or             prefetching previously-reclaimed pages, proactively swap-
+additional criteria can be used to detect performance drops.           ping them in from disk. If the current performance is worse
+                                                                       than all the recorded baseline data points for consecutive
+   Effective Harvesting with Silo. The harvester reclaims
+                                                                       epochs, the harvester instructs Silo to prefetch ChunkSize
+memory until a performance drop is detected. However, some
+                                                                       of the most recently swapped-out pages (Figure 5c). Produc-
+workloads are extremely sensitive, and losing even a small
+                                                                       ers with a low tolerance for performance degradation and
+amount of hot memory can result in severe performance
+                                                                       compressible data could alternatively use a compressed RAM
+degradation. Also, because the harvester adjusts the applica-
+                                                                       disk [39] instead of a disk-based swap device. This would
+tion memory size via a cgroup, it relies on the Linux kernel’s
+                                                                       provide more rapid recovery, trading off total harvestable
+Page Frame Reclamation Algorithm (PFRA) to make deci-
+                                                                       memory.
+sions. Unfortunately, PFRA is not perfect and sometimes
+reclaims hot pages, even with an appropriate memory limit.             4.2                          Exposing Remote Memory to Consumers
+   To address these problems, we design Silo, a novel in-              The manager communicates with the broker to report re-
+memory area for temporarily storing swapped-out pages.                 source availability, and it exposes a KV interface to the con-
+We implement Silo as a loadable kernel module that is a                sumer. The entire harvested memory space is logically parti-
+backend for the Linux frontswap interface [20]. The guest              tioned into fixed-size slabs; a slab (by default, 64 MB) is the
+kernel swaps pages to Silo instead of disk, thus reducing              granularity at which memory is leased to consumers. Differ-
+the cost of swapping (Figure 5a). If a page in Silo is not             ent slabs from the same producer can be mapped to multiple
+accessed for a configurable CoolingPeriod (by default, 5               consumers for performance and load balancing. Upon receiv-
+minutes), it is evicted to disk. Otherwise, an access causes it        ing an assignment message from the broker, the manager can
+to be efficiently mapped back into the application’s address           instantly create a lightweight producer store in the producer
+space (Figure 5b). In effect, Silo is an in-memory victim cache,       VM, dedicated to serving remote memory for that consumer.
+preventing hot pages from being swapped to disk. Figure 6                 In Memtrade, the producer store is implemented by run-
+shows that Silo can prevent performance cliffs, allowing the           ning a Redis [30] server within a cgroup in the producer VM,
+harvester to avoid significant performance degradation.                providing a familiar KV cache interface to consumers. Since
+                                                                   6
+an empty Redis server consumes only 3 MB of memory and                   lease periods. Consumers request remote memory by send-
+negligible CPU, for simplicity, the manager runs a separate              ing allocation requests to the broker with the desired number
+producer store for each consumer. The producer can limit                 of slabs and lease time, along with other preferences such
+the maximum CPU used by producer stores via cgroup con-                  as acceptable latency and bandwidth. The broker connects
+trols. However, producer-side CPU consumption is typically               producers and consumers that may reside in separate virtual
+modest; YCSB on Redis uses 3.1% of a core on average.                    private clouds (VPCs) via existing high-bandwidth peering
+    When the lease period expires, before terminating the Re-            services [21, 37]. The broker maps consumer requests to
+dis server, the manager checks with the broker to determine              producer slabs using an assignment algorithm that satisfies
+if the consumer wants to extend its lease (at the current mar-           consumer preferences, while minimizing producer overhead
+ket price). Otherwise, the producer store is terminated and              and ensuring system-wide wellness objectives (e.g., load bal-
+its memory slabs are returned to the remote memory pool.                 ancing and utilization).
+                                                                            Our current design runs the broker on a single node and
+   Network Rate Limiter. The manager limits the amount
+                                                                         can handle a market with thousands of participating VMs
+of network bandwidth used by each consumer. We imple-
+                                                                         (§7.2). Since consumers communicate directly with assigned
+mented a standard token-bucket algorithm [74] to limit con-
+                                                                         producers until their leases expire, even if the broker is tem-
+sumer bandwidth. The manager periodically adds tokens to
+                                                                         porarily unavailable, the system can still continue to operate
+each consumer bucket, in proportion to its allotted band-
+                                                                         normally, except for the allocation of new remote memory.
+width specified in the consumer request for remote memory.
+                                                                         For higher availability, the broker state could be replicated
+Before serving a request, the producer store first queries the
+                                                                         using distributed consensus, e.g., leveraging Raft [18, 90] or
+manager to check the consumer’s available token count; if
+                                                                         ZooKeeper [72]. The Memtrade operator may also run sev-
+the I/O size exceeds the number of available tokens, it refuses
+                                                                         eral broker instances, each serving a disjoint set of consumers
+to execute the request and notifies the consumer.
+                                                                         and producers (e.g., one broker per region or datacenter).
+  Eviction. The size of a producer store is determined by
+                                                                         5.1   Availability Predictor
+the amount of memory leased by each consumer. Once a
+producer store is full, it uses the default Redis eviction policy,       Remote memory is transient by nature and can be evicted at
+a probabilistic LRU approximation [91]. In case of sudden                any time to protect the performance of producer applications.
+memory bursts, the manager must release memory back to                   Hence, allocating remote memory without considering its
+the producer rapidly. In this scenario, the harvester asks the           availability may result in frequent evictions that degrade
+manager to reclaim an aggregate amount of remote mem-                    consumer performance. Fortunately, application memory us-
+ory allocated to consumers. The manager then generates                   age often follows a predictable long-term pattern, such as
+per-consumer eviction requests proportional to their corre-              exhibiting diurnal fluctuations [60]. The broker capitalizes
+sponding producer store sizes and employs the approximate-               on historical time series data for producer memory consump-
+LRU-based eviction for each producer store.                              tion, predicting the availability of offered remote memory us-
+                                                                         ing an Auto Regressive Integrated Moving Average (ARIMA)
+   Defragmentation. The size of KV pairs may be smaller                  model [70]. Producers with completely unpredictable usage
+than the OS page size [52, 56, 88], which means that an                  patterns are not suitable for Memtrade. ARIMA model param-
+application-level eviction will not necessarily free up the un-          eters are tuned daily via a grid search over a hyperparameter
+derlying OS page if other data in the same page has not been             space to minimize the mean squared error of the prediction.
+evicted. Fortunately, Redis supports memory defragmenta-
+tion, which the producer store uses to compact memory.                   5.2   Remote Memory Allocation
+5   Broker                                                                  Constraints and Assumptions. While matching a con-
+                                                                         sumer’s remote memory request, the broker tries to achieve
+The Memtrade broker is a trusted third-party that facilitates
+                                                                         the aforementioned goals under the following assumptions:
+transactions between producers and consumers. It can be
+operated by the cloud provider, or by another company that               1. Online requests: Consumers submit remote memory re-
+runs the market as a service, similar to existing caching-                  quests in an online manner. During a placement decision,
+as-a-service providers [28, 31]. Producers and consumers                    new or pending requests may be queued.
+participate in the disaggregated market voluntarily, by reg-             2. Uncertain availability: It is unknown exactly how long
+istering their respective credentials with the broker. Each                 producer remote memory slabs will remain available.
+producer periodically sends its resource utilization metrics             3. Partial allocation: The broker may allocate fewer slabs
+to the broker, which uses the resulting historical time series              than requested, as long as it satisfies the minimum amount
+to predict future remote-memory availability over requested                 specified by the consumer.
+                                                                     7
+   Placement Algorithm. When the broker receives an al-                  price makes remote memory attractive to consumers. After-
+location request from a consumer, it checks whether at least             wards, the price is adjusted to approximate the maximal total
+one producer is expected to have at least one slab available             producer revenue by searching for a better price locally. In
+for the entire lease duration (§5.1), at a price that would              each iteration, the broker considers the current market price
+not exceed the consumer budget (§5.3). The broker calcu-                 𝑝, 𝑝 + Δ𝑝, and 𝑝 − Δ𝑝 as the candidates for the price in the
+lates the placement cost of the requested slabs based on                 next iteration, where Δ𝑝 is the step size (by default, 0.002
+the current state of all potential producers with availabil-             cent/GB·hour). Then the broker chooses the one that gener-
+ity, as a weighted sum of the following metrics: number                  ates the maximal total revenue for producers. Our pricing
+of slabs available at a given producer, predicted availabil-             model yields good performance in real-world traces (§7.4).
+ity (based on ARIMA modeling), available bandwidth and                   Of course, alternative price-adjustment mechanisms can be
+CPU, network latency between the consumer and producer,                  designed to achieve different economic objectives.
+and producer reputation (fraction of remote memory not
+                                                                         6     Consumer
+prematurely evicted during past lease periods). A consumer
+may optionally specify weights for each of these placement               A consumer uses remote memory. It first sends its remote
+desirability metrics with its request.                                   memory demand to the broker, based on the current mar-
+   The broker selects the producer with the lowest placement             ket price given by the broker and its expected performance
+cost, greedily assigning the desired number of slabs. If the             benefit. After receiving an assignment from the broker, the
+producer cannot allocate the entire request, the broker se-              consumer communicates with producers directly during the
+lects the producer with the next-lowest cost and continues               lease period. To ensure the confidentiality and integrity of
+iteratively until there are no slabs left to allocate or no avail-       its remote data, the consumer employs standard crypto-
+able producers. When fewer than the requested number are                 graphic methods during this communication. Rate-limiting
+allocated, a request for the remaining slabs is appended to a            techniques are used to protect producers from misbehaving
+queue. Pending requests are serviced in FIFO order until they            or malicious consumers.
+are satisfied, or they are discarded after a specified timeout.             The consumer can use either a KV cache or a swap inter-
+                                                                         face, which we built on top of Redis [30] and Infiniswap [68]
+5.3   Remote Memory Pricing                                              clients, respectively. By default, Memtrade uses the key-value
+                                                                         interface, because in contrast to swapping to disk, applica-
+Remote memory must be offered at a price that is attractive              tions using a KV cache naturally assume cached data can
+to both producers and consumers, providing incentives to                 disappear. We have also found the KV interface performs bet-
+participate in the disaggregated memory market. Consid-                  ter than the swap interface (§7.3), due to the added overhead
+ering the transient nature of harvested memory, any mon-                 of going through the block layer when swapping. For the
+etary incentive for leasing otherwise-wasted resources is                sake of brevity, we focus our description on the KV interface.
+beneficial to a producer, provided its own application-level
+performance is not impacted. This incentive can help the                 6.1   Confidentiality and Integrity
+producer defray the expense of running its VM. A consumer                This section explains how the consumer ensures data confi-
+must weigh the monetary cost of leasing remote memory                    dentiality and integrity during its KV operations. The sub-
+against the cost of running a static or spot instance with               scripts 𝐶 and 𝑃 are used to denote consumer-visible and
+larger memory capacity.                                                  producer-visible data, respectively.
+   The broker sets a price for leasing a unit of remote mem-
+                                                                            PUT Operations. To perform a PUT, the consumer pre-
+ory (GB/hour) and makes it visible to all consumers.Various
+                                                                         pares a KV pair (𝐾𝐶 , 𝑉𝐶 ) to be stored at a remote producer.
+economic objectives could be optimized (e.g., total trading
+                                                                         First, the value 𝑉𝐶 is encrypted using the consumer’s secret
+volume, total revenue of producers, etc.) We assume the bro-
+                                                                         key and a fresh, randomly-generated initialization vector
+ker optimizes the total revenue of producers by default, since
+                                                                         (𝐼𝑉 ). The 𝐼𝑉 is prepended to the resulting ciphertext, yield-
+this strategy maximizes the broker’s cut of the revenue.
+                                                                         ing the value 𝑉𝑃 to be stored at the producer. Next, a secure
+   From a consumer’s perspective, an alternative to Mem-
+                                                                         hash 𝐻 is generated for 𝑉𝑃 , to verify its integrity and defend
+trade is running a separate spot instance and consuming its
+                                                                         against accidental or malicious corruption by the producer.
+memory remotely [108]. Thus, to be economically viable to
+                                                                            To avoid exposing the lookup key 𝐾𝐶 , the consumer substi-
+consumers, the price of remote memory in Memtrade should
+                                                                         tutes a different key 𝐾𝑃 . Since 𝐾𝑃 need only be unique, it can
+never exceed the corresponding spot instance price. For sim-
+                                                                         be generated efficiently by simply incrementing a counter
+plicity, the broker initially sets the price for each unit of
+                                                                         for each new key stored at a producer. The producer store
+remote memory to one quarter of the current market price
+                                                                         storing the KV pair can be identified using an index 𝑃𝑖 into
+for a spot instance, normalized by its size. This initial lower
+                                                                         a small table containing producer information.
+                                                                     8
+    The consumer stores the metadata tuple 𝑀𝐶 = (𝐾𝑃 , 𝐻 ,                                   Total          Idle        Workload     Perf
+𝑃𝑖 ) locally, associating it with 𝐾𝐶 . While many implementa-                               Harvested      Harvested   Harvested    Loss
+tions are possible, this can be accomplished conveniently by              Redis           3.8 GB       23.7%      17.4% 0.0%
+adding (𝐾𝐶 , 𝑀𝐶 ) to a local KV store, where an entry serves              memcached       8.0 GB       51.4%      14.6% 1.1%
+as a proxy for obtaining the corresponding original value.                MySQL           4.2 GB       21.7%       7.0% 1.6%
+Significantly, this approach also enables range queries, as all           XGBoost        18.3 GB       15.4%      17.8% 0.3%
+original keys are local.                                                  Storm           3.8 GB        1.1%       1.4% 0.0%
+                                                                          CloudSuite      3.6 GB        2.5%      15.3% 0.0%
+   GET Operations. To perform a GET, the consumer first                Table 1: Total memory harvested (idle and unallocated), the
+performs a local lookup using 𝐾𝐶 to retrieve its associated            percentage of memory harvested that was idle, the percent-
+metadata 𝑀𝐶 , and sends a request to the producer using                age of application-allocated memory that was harvested,
+                                                                       and the performance loss of different workloads.
+substitute key 𝐾𝑃 . The consumer verifies that the value 𝑉𝑃
+returned by the producer has the correct hash 𝐻 ; if verifi-           7    Evaluation
+cation fails, the corrupted value is discarded. The value 𝑉𝑃
+                                                                       We evaluate Memtrade on a CloudLab [16] cluster using
+is then decrypted using 𝐼𝑉 with the consumer’s encryption
+                                                                       both synthetic and real-world cluster traces.1 Our evaluation
+key, yielding 𝑉𝐶 .
+                                                                       addresses the following questions:
+   DELETE Operations. To perform a consumer-side evic-                 • How effectively can memory be harvested? (§7.1)
+tion, the consumer first removes the metadata tuple 𝑀𝐶 from            • How well does the broker assign remote memory? (§7.2)
+its local store. It then sends an explicit DELETE request to the       • What are Memtrade’s end-to-end benefits? (§7.3)
+respective producer store so that the consumer and producer
+                                                                       • How does pricing affect utility and utilization? (§7.4)
+store contents remain synchronized.
+                                                                          Experimental Setup. Unless otherwise specified, we
+   Metadata Overhead. In our current prototype, each con-              configure Memtrade as follows. The producer averages
+sumer uses a single secret key to encrypt all values. Encryp-          application-level latency over each second as its perfor-
+tion uses AES-128 in CBC mode, and hashing uses SHA-256,               mance metric. We generate both the baseline performance
+both standard constructions. By default, the integrity hash            distribution and the recent performance distribution from
+is truncated to 128 bits to save space. A 64-bit counter is            data points over the previous 6 hours (WindowSize). If
+employed to generate compact producer lookup keys. The                 the recent p99 drops below the baseline p99 by more
+resulting space overhead for the metadata 𝑀𝐶 corresponding             than 1% (P99Threshold), it is considered a performance
+to a single KV pair (𝐾𝐶 , 𝑉𝐶 ) is 24 bytes; the 𝐼𝑉 consumes an         drop. Harvesting uses a 64 MB ChunkSize and a 5-minute
+additional 16 bytes at the producer.                                   CoolingPeriod. If a severe performance drop occurs for 3
+   For applications where consumer data is not sensitive,              consecutive epochs, Silo prefetches ChunkSize from disk.
+value encryption and key substitution are unnecessary. Such               Each physical server is configured with 192 GB DRAM,
+an integrity-only mode requires only the integrity hash, re-           two Intel Xeon Silver 4114 processors with 20 cores (40 hy-
+ducing the metadata overhead to 16 bytes.                              perthreads), and a 10Gb NIC. We use Intel DC S3520 SSDs
+                                                                       and 7200 RPM SAS HDDs. We run the Xen hypervisor (v4.9.2)
+6.2   Purchasing Strategy                                              with Ubuntu 18.04 (kernel v4.15) as the guest OS.
+A consumer must determine a cost-effective amount of mem-                Workloads. Consumers run YCSB [59] on Redis [30]. Pro-
+ory to lease to meet its application-level performance goals.          ducers run the following applications and workloads:
+In general, it may be difficult to estimate the monetary value         • Redis running a Zipfian workload using a Zipfian con-
+of additional memory. However, when its application is a                 stant of 0.7 with 95% reads and 5% updates.
+cache, lightweight sampling-based techniques [71, 105, 107]
+                                                                       • memcached and MySQL running MemCachier [28, 55]
+can estimate miss ratio curves (MRCs) accurately, yielding
+                                                                         for 36 hours and 40 hours, respectively. We use 70 mil-
+the expected performance benefit from a larger cache size.
+                                                                         lion SET operations to populate the memcached server,
+   The consumer estimates the value of additional cache
+                                                                         followed by 677 million queries for memcached and 135
+space using the current price-per-hit from the known cost
+                                                                         million queries for MySQL.
+of running its VM, and its observed hit rate. The expected
+increase in hits is computed from its MRC, and valued based            • XGBoost [53] training an image classification model on
+on the per-hit price. When remote memory is more valuable                images of cats and dogs [15] using CPU, with 500 steps.
+to the consumer than its cost at the current market price, it          1 Memtrade can be readily deployed on any major cloud provider. We run
+should be leased, yielding an economic consumer surplus.               our evaluation in CloudLab since it is free.
+                                                                   9
+        30                                           30                                                         300                                                                        300
+
+
+
+
+                                                                                         Average Latency (us)
+
+
+
+
+                                                                                                                                                                    Average Latency (us)
+                                                                                                                                  SSD w/o prefetch                                                          HDD w/o prefetch
+                                                                                                                                  SSD w/ prefetch                                                           HDD w/ prefetch
+                                                                                                                200                                                                        200
+Size (GB)
+
+
+
+
+                                             Size (GB)
+        20                                           20                                                                           Compressed RAM                                                            Compressed RAM
+                         Harvested Free                                                                         100                                                                        100                    peak=1654
+        10               Harvested Idle              10
+                                                                                                                                                                                                                         peak=357
+                         Resident Set Size                                                                          0                                                                           0
+                                                                                                                                         0.5         1.0                                                         0.5         1.0
+            0      10       20      30                   0   2      4     6     8                                                       Time (hours)                                                            Time (hours)
+                      Time (hours)                               Time (hours)
+                                                                                                                         (a) SSD Swap Device                                                        (b) HDD Swap Device
+   (a) MemCachier on memcached (b) Training classifier on XGBoost
+                                                                                         Figure 8: Prefetching enables faster recovery and better la-
+Figure 7: VM memory composition over time. Additional re-                                tency during workload bursts. Using memory compression
+sults are provided in the appendix as Figure 14 for the inter-                           enables even faster recovery, trading off the total amount of
+ested.                                                                                   harvestable memory.
+• Storm [33] running the Yahoo streaming workload [54]
+                                                                                                                          Mean Harvested Size (%)                                                   Mean Harvested Size (%)
+  for 1.5 hours.                                                                                                          Performance Degradation (%)                                               Performance Degradation (%)
+                                                                                                           20                        17.41                                                 20                    17.41       17.95
+• CloudSuite [24] executing a web-serving benchmark                                                        15                                                                                        14.66
+                                                                                                                                                                                           15
+  with memcached as the cache and MySQL as the data-                                                       10                                         7.76
+
+
+
+
+                                                                                            %
+                                                                                                                                                                                           10
+
+
+
+
+                                                                                                                                                                       %
+  base, with 1000 users and 200 threads.                                                                        5
+                                                                                                                         4.43
+                                                                                                                                                                                            5
+                                                                                                                                0.50          0.00           0.68                                        0.13        0.00          0.27
+                                                                                                                0                                                                           0
+   VM Rightsizing. To detemine the VM size for each work-                                                                 1 min            5 mins     15 mins                                         16MB         64MB        128MB
+
+load, we find the AWS instance type [3] with the mini-                                                                  (a) Silo CoolingPeriod                                              (b) Harvesting ChunkSize
+mal number of cores and memory that can fit the work-
+                                                                                                                        Mean Harvested Size (%)                                                     Mean Harvested Size (%)
+load without affecting its baseline performance. We use con-                                                            Performance Degradation (%)                                                 Performance Degradation (%)
+figurations of M5n.Large (2 vCPU, 8 GB RAM) for Redis,                                                          20       17.53       17.41                                                 20        17.14       17.41       17.09
+                                                                                                                15                                                                         15
+M5n.2xLarge (8 vCPU, 32 GB RAM) for memcached and                                                                                                     9.72
+                                                                                                                10
+                                                                                                  %
+
+
+
+
+                                                                                                                                                                                           10
+
+
+
+
+                                                                                                                                                                       %
+XGBoost, C6g.2xLarge (8 vCPU, 16 GB RAM) for MySQL,
+                                                                                                                    5                                                                       5
+C6g.xLarge (4 vCPU, 8 GB RAM) for Storm, C6g.Large (2                                                               0
+                                                                                                                                 0.71          0.00          0.00                                        0.14        0.00          0.64
+                                                                                                                                                                                            0
+vCPU, 4 GB RAM) for CloudSuite, and T2.xLarge (4 vCPU,                                                                      10%              1%        0.1%                                           1 hour      6 hours      12 hours
+
+16 GB RAM) for consumer YCSB.                                                                                             (c) P99Threshold                           (d) Perf-monitoring WindowSize
+                                                                                         Figure 9: Sensitivity analysis for the harvester. Single-
+7.1             Harvester                                                                machine experiments using Redis with YCSB Zipfian con-
+  Effectiveness. To observe the effectiveness of the har-                                stant 0.7.
+vester, we run the workloads with their respective producer                              that if we ran our workloads longer, the average percentage
+configurations. For Redis, memcached, and MySQL we use                                   of idle harvested memory would only increase.
+average latency to measure performance. Since XGBoost,
+Storm, and Cloudsuite do not provide any real-time per-                                     Impact of Burst-Mitigation Techniques. To observe
+formance metric, we use the promotion rate (number of                                    the effectiveness of the harvester during workload bursts,
+swapped-in pages) as a proxy for performance.                                            we run YCSB on Redis using a Zipfian distribution (with
+  We find that Memtrade can harvest significant amounts of                               constant 0.7). To create a workload burst, we abruptly shift it
+memory, even from right-sized VMs (Table 1). Here, a notable                             to a uniform distribution after one hour of the run. Figure 8
+portion of the total harvested memory is extracted from the                              shows the average latency using different burst-mitigation
+application’s idle memory (on average, 1.1–51.4% across the                              approaches. When enabled, Silo prefetches harvested pages
+entire workload) at a lower performance degradation cost of                              back into memory, which helps the application reduce its
+0–1.6%. Also, a whole-machine, all-core analysis shows that                              recovery time by 22.5% and 94.4% over SSD and HDD, re-
+the producer-side CPU and memory overheads due to the                                    spectively. A compressed RAM disk exhibits minimal perfor-
+harvester were always less than 1%.                                                      mance degradation period during the workload burst (68.7%
+  Figure 7 plots memory allocation over time for two repre-                              and 10.9% less recovery time over prefetching from SSD and
+sentative workloads, and shows that for workloads such as                                HDD, respectively), at the cost of less harvested memory.
+MemCachier with varying access patterns (Figure 7a), the                                    Sensitivity Analysis. We run YCSB over Redis with a
+harvester dynamically adjusts the amount of harvested mem-                               Zipfian constant of 0.7 to understand the effect of each param-
+ory. For most workloads, the percentage of idle harvested                                eter on harvesting and producer performance. Each parame-
+memory is higher at the end of the run. Therefore, we expect                             ter is evaluated in an isolated experiment. Figure 9 reports the
+                                                                                    10
+                                                                                                                                                                        producers. When a consumer’s demand exceeds its memory
+                                                                  100.00                                               Before Placement     After Placement
+                          100                         91.97                                                   1                                                         capacity, we generate a remote memory request to the bro-
+ % of Requests Assigned
+
+
+
+
+                                            82.28
+
+
+
+
+                                                                                Cluster Memory Utilization
+                                  76.19
+                           80                                                                                0.8                                                        ker. We set the consumer memory capacity to 512 GB, the
+                           60                                                                                0.6
+                                                                                                                                                                        minimum remote memory slab size to 1 GB, and a minimum
+                           40                                                                                0.4
+                           20                                                                                0.2
+                                                                                                                                                                        lease time of 10 minutes. In our simulation, 1400 consumers
+                            0                                                                                 0
+                                                                                                                                                                        generate a total of 10.7 TB of remote memory requests within
+                                  64 GB    128 GB    256 GB       512 GB                                           0     6    12   18 24 30       36   42     48
+                                     Producer Machine Size (GB)                                                                    Time (Hours)
+                                                                                                                                                                        48 hours. On the producer side, we simulate 100 machines.
+                                                                                                                                                                           On average, the broker needs to assign 18 GB of remote
+                                      (a) Placement                                                           (b) Cluster-wide Utilization
+Figure 10: Simulation of remote memory usage shows the
+                                                                                                                                                                        memory to the producers per minute. Our greedy placement
+broker allocates most requests and improves cluster-wide                                                                                                                algorithm can effectively place most requests. Even for a
+utilization.                                                                                                                                                            simulation where producers have only 64 GB DRAM, it can
+                                                                                                                                                                        satisfy 76% of the requests (Figure 10a). With larger pro-
+                          1400       Integrity Only Memtrade                                     1400                     Integrity Only Memtrade
+                                                                                                                                                                        ducers, the total number of allocations also increases. As
+                          1200       Full Security Memtrade                                      1200                     Full Security Memtrade
+                                                                                                                          w/o Memtrade
+                                                                                                                                                                        expected, Memtrade increases cluster-wide utilization, by
+                          1000       w/o Memtrade                                                1000
+ Latency (us)
+
+
+
+
+                                                                           Latency (us)
+
+
+
+
+                           800                                                                    800                                                                   38% (Figure 10b).
+                           600                                                                    600
+                           400                                                                    400                                                                     Availability Predictor. To estimate the availability of
+                           200                                                                    200
+                             0                                                                      0                                                                   producer memory, we consider its average memory usage
+                                   0%    10% 30% 50% 100%                                                               0%    10% 30% 50% 100%
+                                     Fraction of Remote Memory                                                            Fraction of Remote Memory
+                                                                                                                                                                        over the past five minutes to predict the next five minutes.
+                                 (a) Average Latency                                                                     (b) p99 Latency
+                                                                                                                                                                        ARIMA predictions are accurate when a producer has steady
+Figure 11: Benefit of Memtrade with various configurations.                                                                                                             usage or follows some pattern; only 9% of the predicted
+Without Memtrade, remote requests are served from SSD.                                                                                                                  usage exceeds the actual usage by 4%. On average, 4.59% of
+                                                                                                                                                                        the allocated producer slabs get revoked before their lease
+ Producer                                  Avg. Latency (ms)               Consumer                                            Avg. Latency (ms)
+ Application                                w/o         w/                 Application                                          w/o          w/                         expires.
+                                          Harvester Harvester                                                                 Memtrade Memtrade
+ Redis                                         0.08       0.08             Redis 0%                                               0.62       –                          7.3   Memtrade’s Overall Impact
+ Memcached                                     0.82       0.83             Redis 10%                                              1.10         0.71
+ MySQL                                         1.57       1.60             Redis 30%                                              1.54         0.88
+                                                                                                                                                                           Encryption and Integrity Overheads. To measure the
+ Storm                                         5.33       5.47             Redis 50%                                              2.49         0.89                     overhead of Memtrade, we run the YCSB workload over Redis
+Table 2: Memtrade benefits consumers at a small cost to pro-                                                                                                            with 50% remote memory. Integrity hashing increases remote
+ducers.                                                                                                                                                                 memory access latency by 24.3% (22.9%) at the median (p99).
+                                                                                                                                                                        Hashing and key replacement cause 0.9% memory overhead
+experimental sensitivity results, using average performance                                                                                                             for the consumer. Due to fragmentation in the producer VM,
+to quantify degradation.                                                                                                                                                the consumer needs to consume 16.7% extra memory over
+   The Silo CoolingPeriod controls the aggressiveness of                                                                                                                the total size of actual KV pairs. Note that this fragmentation
+harvesting (Figure 9a). Setting it too high leads to less har-                                                                                                          overhead would be same if the consumer had to store the
+vesting, while setting it too low causes performance drops                                                                                                              KVs in its local memory.
+that eventually also leads to less harvested memory.                                                                                                                       Encryption and key substitution increase latency by an-
+   Both the harvesting ChunkSize (Figure 9b) and the                                                                                                                    other 19.8% (14.7%) at the median (p99). Due to padding, en-
+P99Threshold (Figure 9c) affect harvesting aggressiveness                                                                                                               cryption increases the memory overhead by another 25.2%.
+in a less pronounced way. The amount of harvested memory                                                                                                                Fragmentation in the producer VM causes 6.1% memory over-
+increases with more aggressive parameters, while the perfor-                                                                                                            head. Note that for trusted producers, or for non-sensitive
+mance impact always remains below 1%. The performance-                                                                                                                  consumer data, encryption can be disabled.
+monitoring WindowSize does not significantly change either
+the harvested memory or performance (Figure 9d).                                                                                                                          Application-Level Performance. We run YCSB over
+                                                                                                                                                                        Redis with different consumer VM configurations and se-
+7.2                              Broker Effectiveness                                                                                                                   curity modes. The consumer memory size is configured such
+To evaluate the effectiveness of the broker, we simulate a dis-                                                                                                         that Redis needs at least x% (𝑥 ∈ {0, 10, 30, 50, 100}) of its
+aggregated memory consumption scenario by replaying two                                                                                                                 working set to be in remote Memtrade memory. If remote
+days worth of traces from Google’s production cluster [22].                                                                                                             memory is not available, the I/O operation is performed using
+Machines with high memory demand – often exceeding the                                                                                                                  SSD.
+machine’s capacity – are treated as consumers. Machines                                                                                                                   For the 0% configuration, the entire workload fits in the
+with medium-level memory pressure (at least 40% memory                                                                                                                  consumer VM’s memory, and is fully served by its local
+consumption throughout the trace period) are marked as                                                                                                                  Redis. Figure 11 shows that an application benefits from
+                                                                                                                                                                   11
+               1.0                                                                                                                                                                                                            2.5                                                                    0.20
+
+
+
+
+                                                                                                                                                                                                                                                                          Avg Hit Rate Improvement
+                                                                Market Price (¢/GB Hour)
+
+
+
+
+                                                                                                                                     Total Trading Volume (TB)
+
+
+
+
+                                                                                                                                                                                                     Total Revenue ($/Hour)
+                                          App 18                                                     Spot Instance Price                                         15
+               0.8                        App 108                                          0.10                                                                                                                               2.0
+                                                                                                       Max Trading Volume                                                                                                                                                                            0.15
+                                          App 230
+ Miss Ratio
+
+
+
+
+               0.6                                                                                     Max Revenue                                               10                                                           1.5
+                                          App 450                                                                                                                                                                                                                                                    0.10
+                                                                                                       1/4 Spot Instance Price
+               0.4                                                                         0.05                                                                                                                               1.0
+                                                                                                                                                                  5                                                                                                                                  0.05
+               0.2                                                                                                                                                                                                            0.5
+               0.00.00      0.25 0.50 0.75          1.00
+                                                                                           0.000       5       10      15                                         00       5       10      15                                 0.00          5       10      15                                       0.000   5       10      15
+                              Cache Size (GB)                                                              Supply (TB)                                                         Supply (TB)                                                      Supply (TB)                                                      Supply (TB)
+         (a) Representative MRCs                                                                  (b) Market Price                                                 (c) Trading Volume                                         (d) Producer Revenue                        (e) Consumer Performance
+                       Figure 12: Effects of different pricing strategies. Revenue and trading-volume maximization both perform similarly.
+
+
+                   0.08                               15                                    20                               15                                   2.5                           15                                                                                                   0.03
+
+
+
+
+                                                                                                                                                                                                    Cluster-wide Utilization
+                                                                                                                                                                                                                                    1.00
+
+
+
+                                                                                                                                 Total Revenue ($/Hour)
+                              Max Trading Volume
+                                                           Trading Volume (TB)
+
+
+
+
+                                                                                                                                                                                                                                                                                  Price (¢/GB Hour)
+                                                                                                                                                                                                      Total Supply (TB)
+                                                                                                                                   Total Supply (TB)
+   Price (¢/GB Hour)
+
+
+
+
+                                                            Total Supply (TB)
+
+
+
+
+                   0.06       Max Revenue                                                   15                                                                    2.0
+                              1/4 Spot Instance Price 10                                                                     10                                                                 10                                  0.75                                                             0.02
+                              Total Supply                                                                                                                        1.5
+                   0.04                                                                     10                                                                                                                                      0.50        Max Trading Volume
+                                                                                                                                                                  1.0                                                                           Max Revenue                                          0.01
+                                                      5                                                                      5                                                                  5
+                   0.02                                                                      5                                                                    0.5                                                               0.25        1/4 Spot Instance Price                                                Local Search
+                                                                                                                                                                                                                                                Without Leasing                                                        Optimal
+                   0.000       250     500            0                                      00        250     500           0                                    0.00         250     500      0                                   0.000        250     500                                         0.000   250     500
+                               Time (Hours)                                                            Time (Hours)                                                            Time (Hours)                                                      Time (Hours)                                                Time (Hours)
+                           (a) Market Price                                                      (b) Trading Volume                                                    (c) Producer Revenue                                     (d) Cluster Utilization                                               (e) Price Adjustment
+Figure 13: Temporal market dynamics with simulated supply time-series from idle memory sizes in Google Cluster Trace 2019.
+
+
+using remote memory as additional cache instead of missing                                                                                                                           such as maximizing the total trading volume, and maximizing
+to disk. For the fully-secure KV cache interface, Memtrade                                                                                                                           the total revenue of producers. Our baseline simply sets the
+improves average latency by 1.3–1.9×, and p99 latency by                                                                                                                             remote memory price to one quarter of the current spot-
+1.5–2.1×. In the case of non-sensitive data with only integrity                                                                                                                      instance price (Figure 12b). We simulate 10,000 consumers
+checks, Memtrade provides 1.45–2.3× and 2.1–2.7× better                                                                                                                              that use Memtrade as an inexpensive cache. To estimate
+average and p99 latencies, respectively.                                                                                                                                             the expected performance benefit for consumers, we select
+   We also implemented a transparent swap-based consumer                                                                                                                             36 applications from the MemCachier trace, generate their
+interface, built on top of Infiniswap [68]. When consum-                                                                                                                             MRCs (Figure 15 in the appendix for the interested), and
+ing remote memory via fully-secure remote paging, Mem-                                                                                                                               randomly assign one to each consumer. For each consumer
+trade’s performance drops due to hypervisor swapping over-                                                                                                                           we allocate memory such that local memory serves at least
+head – average and p99 latency drop by 0.95–2.1× and 1.1–                                                                                                                            80% of its optimal hit ratio.
+3.9×, respectively. However, given a faster swapping mech-                                                                                                                              The strategies that maximize total trading volume (Fig-
+anism [86, 93] or faster network (e.g., RDMA), Memtrade                                                                                                                              ure 12c) and total producer revenue (Figure 12d) both adjust
+swap is likely to provide a performance benefit to consumers.                                                                                                                        the market price dynamically to optimize their objectives.
+                                                                                                                                                                                     Significantly, when the remote-memory supply is sufficient,
+   Cluster Deployment. To measure the end-to-end ben-
+                                                                                                                                                                                     all three pricing strategies can improve the relative hit ratio
+efit of Memtrade, we run 110 virtualized applications on
+                                                                                                                                                                                     for consumers by more than 16% on average (Figure 12e).
+CloudLab – 64 producer and 46 consumer VMs, randomly
+                                                                                                                                                                                        We also examine temporal market dynamics using a real-
+distributed across the cluster. Producers run the six work-
+                                                                                                                                                                                     world trace to simulate a total supply of remote memory
+loads described earlier, while consumers run YCSB on Redis,
+                                                                                                                                                                                     which varies over time. We use the idle memory statistics
+configured with 10%, 30%, and 50% remote memory. The
+                                                                                                                                                                                     from the Google Cluster Trace 2019 – Cell C [23] to generate
+total consumer and producer memory footprints are 0.7 TB
+                                                                                                                                                                                     the total supply for each time slot, and assume one Google
+and 1.3 TB, respectively; our cluster has a total of 2.6 TB.
+                                                                                                                                                                                     unit represents 5 GB of memory. For the spot instance price,
+Table 2 shows that Memtrade benefits the consumers even
+                                                                                                                                                                                     we use the AWS historical price series of the spot instance
+in a cluster setting. Memtrade improves the average latency
+                                                                                                                                                                                     type r3.large in the region us-east-2b [10]. Figure 13 plots
+of consumer applications by 1.6–2.8×, while degrading the
+                                                                                                                                                                                     the results. Consistent with the earlier pricing-strategy re-
+average producer latency by 0.0–2.1%.
+                                                                                                                                                                                     sults in Figure 12, the max-trading-volume and max-revenue
+7.4                     Pricing Strategy                                                                                                                                             strategies effectively adjust the market price based on both
+To study the impact of pricing strategy on the market, we                                                                                                                            supply and demand (Figure 13a). The behavior of all the three
+simulate several pricing strategies with different objectives,
+                                                                                                                                                                                12
+pricing strategies with different economic objectives show               Memtrade harvests and grants memory across tenants. Multi-
+similar levels of consistency (Figure 13b–13d).                          tenant memory sharing [42, 57, 64] has considered only
+   We also examine a more realistic scenario where con-                  single-server settings, limiting datacenter-wide adoption.
+sumers consider the probability of being evicted when using
+                                                                            Resource Autoscaling and Instance Rightsizing.
+MRCs to calculate their demand. If the eviction probability is
+                                                                         Cloud orchestration frameworks and schedulers [7, 26, 45, 97,
+10%, the total revenue will decrease by 7.6% and 7.1% with the
+                                                                         103] can automatically increase or decrease the number of
+max-trading-volume strategy and the max-revenue strategy,
+                                                                         instances based on the task arrival rate. However, users still
+respectively. Also, the cluster-wide utilization reductions
+                                                                         need to statically determine the instance size before launch-
+corresponding to the max-trading-volume strategy and the
+                                                                         ing a task, which may lead to resource overprovisioning.
+max-revenue strategy are 0.0% and 5.8%.
+                                                                            Instance rightsizing [35, 46, 48, 94, 109] automatically de-
+   In practice, the broker may have no prior knowledge re-
+                                                                         termines the instance size based on the resource consump-
+garding the impact of market price on consumer demand. In
+                                                                         tion of a task. In existing solutions, the cloud provider is fully
+this case, we adjust the market price by searching for a better
+                                                                         responsible for the resource reclamation and performance
+price locally with a predefined step size (0.002 cent/GB·hour).
+                                                                         variability in the producer VMs. Memtrade is by design more
+Figure 13e demonstrates the effectiveness of this approach
+                                                                         conservative: producers can generate and reclaim the cache
+using a simulation with the Google trace; the market price de-
+                                                                         capacity at any time. Even with rightsizing, servers may have
+viates from the optimal one by only 3.5% on average. Cluster-
+                                                                         idle memory that can be harvested and offered to remote
+wide utilization increases from 56.8% to 97.9%, consumer
+                                                                         applications.
+hit ratios improve by a relative 18.2%, and the consumer’s
+cost of renting extra memory reduces by an average of 82.1%              9   Concluding Remarks
+compared to using spot instances.
+                                                                         We presented Memtrade, a readily deployable system for the
+8   Related Work                                                         realization of memory disaggregation in public clouds. With
+                                                                         the rising popularity of serverless and disaggregated storage,
+   Memory Disaggregation. Existing work on disaggregat-                  we believe there will be increased demand for offering disag-
+ing datacenter resources [43, 44, 47, 65, 68, 69, 73, 76, 79, 82,        gregated computing computing resources in public clouds,
+89, 93, 98] assume that memory is contained within the same              and our work attempts to apply a similar approach to mem-
+organization and shared among multiple cooperative applica-              ory. This opens several interesting research directions for
+tions. Given the large amount of idle memory and diverse                 future work, including exploring whether other resources,
+consumer applications and workloads, public clouds serve                 such as CPU and persistent memory, can be offered in a
+as a promising environment to exploit remote memory.                     similar manner via a disaggregated-resource market.
+   Public Cloud Spot Marketplaces. Amazon AWS, Mi-                       References
+crosoft Azure, and Google Cloud offer spot instances [32]
+                                                                           [1] Alibaba Cluster Trace 2018. https://github.com/alibaba/clusterdata/
+– a marketplace for unutilized public cloud VMs that have                      blob/master/cluster-trace-v2018/trace_2018.md.
+not been reserved, but have been provisioned by the cloud                  [2] Amazon Aurora Serverless. https://aws.amazon.com/rds/aurora/
+provider. AWS allows customers to bid on spot instances                        serverless/.
+while Azure and Google Cloud [29, 34] sell them at globally                [3] Amazon EC2 Instance Types.             https://aws.amazon.com/ec2/
+fixed prices. Prior research has explored the economic incen-                  instance-types/.
+                                                                           [4] Amazon EC2 Pricing.           https://aws.amazon.com/ec2/pricing/
+tives for spot instances [41, 42, 50, 64, 67, 100, 102, 108, 110,              on-demand/.
+112, 113]. However, prior work used full spot instances to                 [5] Amazon Elastic Block Store. https://aws.amazon.com/ebs/.
+produce memory; Memtrade is more generic, enabling fine-                   [6] Amazon ElastiCache. https://aws.amazon.com/elasticache/.
+grained consumption of excess memory from any instance                     [7] Apache Hadoop NextGen MapReduce (YARN). http://goo.gl/etTGA.
+type.                                                                      [8] AWS Lambda. https://aws.amazon.com/lambda/.
+                                                                           [9] AWS Lambda Limits. https://docs.aws.amazon.com/lambda/latest/
+                                                                               dg/limits.html.
+   Single-Server Memory Management. Reclaiming idle
+                                                                          [10] AWS Spot Instance Pricing History. https://docs.aws.amazon.com/
+memory from applications has been explored in many dif-                        AWSEC2/latest/UserGuide/using-spot-instances-history.html.
+ferent contexts, e.g., physical memory allocation across                  [11] AWS Transit Gateway. https://aws.amazon.com/transit-gateway.
+processes by an OS [40, 58, 61], ballooning in hypervi-                   [12] Azure Cache for Redis. https://azure.microsoft.com/en-us/services/
+sors [96, 99, 106], transcendent memory for caching disk                       cache/.
+                                                                          [13] Azure Functions.       https://azure.microsoft.com/en-us/services/
+swap [83–85], etc. Our harvesting approach is related to
+                                                                               functions/.
+application-level ballooning [95]. However, in most prior                 [14] Cgroups. https://www.kernel.org/doc/Documentation/cgroup-v1/
+work, applications belong to the same organization while                       cgroups.txt.
+                                                                    13
+[15] Classification for Biospecies 3.            https://www.kaggle.com/           [46] O. Alipourfard, H. H. Liu, J. Chen, S. Venkataraman, M. Yu, and
+     olgabelitskaya/tf-cats-vs-dogs/version/2.                                          M. Zhang. CherryPick: Adaptively unearthing the best cloud config-
+[16] CloudLab. https://www.cloudlab.us/.                                                urations for big data analytics. In NSDI, 2017.
+[17] Custom Machine Types.                      https://cloud.google.com/          [47] E. Amaro, C. Branner-Augmon, Z. Luo, A. Ousterhout, M. K. Aguilera,
+     custom-machine-types/.                                                             A. Panda, S. Ratnasamy, and S. Shenker. Can far memory improve
+[18] etcd. https://github.com/etcd-io/etcd.                                             job throughput? In EuroSys, 2020.
+[19] Facebook and Amazon are causing a memory short-                               [48] P. Ambati, I. Goiri, F. Frujeri, A. Gun, K. Wang, B. Dolan, B. Corell,
+     age.               https://www.networkworld.com/article/3247775/                   S. Pasupuleti, T. Moscibroda, S. Elnikety, M. Fontoura, and R. Bian-
+     facebook-and-amazon-are-causing-a-memory-shortage.html.                            chini. Providing SLOs for resource-harvesting VMs in cloud platforms.
+[20] Frontswap. https://www.kernel.org/doc/html/latest/vm/frontswap.                    In OSDI, 2020.
+     html.                                                                         [49] B. Atikoglu, Y. Xu, E. Frachtenberg, S. Jiang, and M. Paleczny. Work-
+[21] Global VNet Peering now generally available? https://azure.microsoft.              load analysis of a large-scale key-value store. In SIGMETRICS, 2012.
+     com/en-us/blog/global-vnet-peering-now-generally-available/.                  [50] O. A. Ben-Yehuda, M. Ben-Yehuda, A. Schuster, and D. Tsafrir. The
+[22] Google Cluster Trace 2011. https://github.com/google/cluster-data/                 Resource-as-a-Service (RaaS) cloud. In HotCloud, 2012.
+     blob/master/ClusterData2011_2.md.                                             [51] B. Berg, D. S. Berger, S. McAllister, I. Grosof, S. Gunasekar, J. Lu,
+[23] Google Cluster Trace 2019. https://github.com/google/cluster-data/                 M. Uhlar, J. Carrig, N. Beckmann, M. Harchol-Balter, and G. R. Ganger.
+     blob/master/ClusterData2019.md.                                                    The CacheLib caching engine: Design and experiences at scale. In
+[24] Graph Analytics Benchmark in CloudSuite. http://parsa.epfl.ch/                     OSDI, 2020.
+     cloudsuite/graph.html.                                                        [52] Z. Cao, S. Dong, S. Vemuri, and D. H. Du. Characterizing, modeling,
+[25] Idle Memory Tracking. https://www.kernel.org/doc/Documentation/                    and benchmarking RocksDB key-value workloads at Facebook. In
+     vm/idle_page_tracking.txt.                                                         FAST, 2020.
+[26] Kubernetes. http://kubernetes.io.                                             [53] T. Chen and C. Guestrin. XGBoost: A scalable tree boosting system.
+[27] Linux Virtual Machines Pricing. https://azure.microsoft.com/en-us/                 In SIGKDD, 2016.
+     pricing/details/virtual-machines/linux/.                                      [54] S. Chintapalli, D. Dagit, B. Evans, R. Farivar, T. Graves, M. Holder-
+[28] MemCachier. https://www.memcachier.com/.                                           baugh, Z. Liu, K. Nusbaum, K. Patil, B. J. Peng, et al. Benchmarking
+[29] Preemptible VM Instances. https://cloud.google.com/compute/docs/                   streaming computation engines: Storm, flink and spark streaming. In
+     instances/preemptible.                                                             IPDPSW, 2016.
+[30] Redis, an in-memory data structure store. http://redis.io.                    [55] A. Cidon, A. Eisenman, M. Alizadeh, and S. Katti. Dynacache: Dy-
+[31] Redis Labs. https://redislabs.com/.                                                namic cloud caching. In HotCloud, 2015.
+[32] Spot Instances.       https://docs.aws.amazon.com/AWSEC2/latest/              [56] A. Cidon, A. Eisenman, M. Alizadeh, and S. Katti. Cliffhanger: Scaling
+     UserGuide/using-spot-instances.html.                                               performance cliffs in web memory caches. In NSDI, 2016.
+[33] Storm: Distributed and fault-tolerant realtime computation. http:             [57] A. Cidon, D. Rushton, S. M. Rumble, and R. Stutsman. Memshare: a
+     //storm-project.net.                                                               dynamic multi-tenant key-value cache. In USENIX ATC, 2017.
+[34] Use low-priority VMs with Batch. https://docs.microsoft.com/en-us/            [58] E. G. Coffman, Jr. and P. J. Denning. Operating Systems Theory. Pren-
+     azure/batch/batch-low-pri-vms.                                                     tice Hall Professional Technical Reference, 1973.
+[35] Vertical Pod Autoscaler. https://github.com/kubernetes/autoscaler/            [59] B. F. Cooper, A. Silberstein, E. Tam, R. Ramakrishnan, and R. Sears.
+     tree/master/vertical-pod-autoscaler.                                               Benchmarking cloud serving systems with YCSB. In SoCC, 2010.
+[36] VM instances pricing.            https://cloud.google.com/compute/            [60] E. Cortez, A. Bonde, A. Muzio, M. Russinovich, M. Fontoura, and
+     vm-instance-pricing.                                                               R. Bianchini. Resource central: Understanding and predicting work-
+[37] What is VPC peering? https://docs.aws.amazon.com/vpc/latest/                       loads for improved resource management in large cloud platforms.
+     peering/what-is-vpc-peering.html.                                                  In Proceedings of the 26th Symposium on Operating Systems Principles,
+[38] Who’s using Redis? https://redis.io/topics/whos-using-redis.                       pages 153–167. ACM, 2017.
+[39] zram. https://www.kernel.org/doc/Documentation/blockdev/zram.                 [61] P. J. Denning. The working set model for program behavior. Commun.
+     txt.                                                                               ACM, 11(5):323–333, May 1968.
+[40] N. Agarwal and T. F. Wenisch. Thermostat: Application-transparent             [62] A. Eisenman, D. Gardner, I. AbdelRahman, J. Axboe, S. Dong, K. Hazel-
+     page management for two-tiered main memory. SIGPLAN, 2017.                         wood, C. Petersen, A. Cidon, and S. Katti. Reducing DRAM footprint
+[41] O. Agmon Ben-Yehuda, M. Ben-Yehuda, A. Schuster, and D. Tsafrir.                   with NVM in Facebook. In EuroSys, 2018.
+     Deconstructing Amazon EC2 spot instance pricing. ACM Transactions             [63] A. Eisenman, M. Naumov, D. Gardner, M. Smelyanskiy, S. Pupyrev,
+     on Economics and Computation, 2013.                                                K. Hazelwood, A. Cidon, and S. Katti. Bandana: Using non-volatile
+[42] O. Agmon Ben-Yehuda, E. Posener, M. Ben-Yehuda, A. Schuster, and                   memory for storing deep learning models. SysML, 2019.
+     A. Mu’alem. Ginseng: Market-driven memory allocation. SIGPLAN,                [64] L. Funaro, O. A. Ben-Yehuda, and A. Schuster. Ginseng: Market-driven
+     2014.                                                                              LLC allocation. In USENIX ATC, 2016.
+[43] M. K. Aguilera, N. Amit, I. Calciu, X. Deguillard, J. Gandhi, S. No-          [65] P. X. Gao, A. Narayan, S. Karandikar, J. Carreira, S. Han, R. Agarwal,
+     vaković, A. Ramanathan, P. Subrahmanyam, L. Suresh, K. Tati,                       S. Ratnasamy, and S. Shenker. Network requirements for resource
+     R. Venkatasubramanian, and M. Wei. Remote regions: a simple ab-                    disaggregation. In OSDI, 2016.
+     straction for remote memory. In USENIX ATC, 2018.                             [66] Y. Gao, Q. Li, L. Tang, Y. Xi, P. Zhang, W. Peng, B. Li, Y. Wu, S. Liu,
+[44] M. K. Aguilera, N. Amit, I. Calciu, X. Deguillard, J. Gandhi, P. Sub-              L. Yan, F. Feng, Y. Zhuang, F. Liu, P. Liu, X. Liu, Z. Wu, J. Wu, Z. Cao,
+     rahmanyam, L. Suresh, K. Tati, R. Venkatasubramanian, and M. Wei.                  C. Tian, J. Wu, J. Zhu, H. Wang, D. Cai, and J. Wu. When cloud
+     Remote memory in the age of fast networks. In SoCC, 2017.                          storage meets RDMA. In NSDI, 2021.
+[45] S. Alamro, M. Xu, T. Lan, and S. Subramaniam. CRED: Cloud right-              [67] A. Ghalayini, J. Geng, V. Sachidananda, V. Sriram, Y. Geng, B. Prab-
+     sizing to meet execution deadlines and data locality. In 2016 IEEE 9th             hakar, M. Rosenblum, and A. Sivaraman. CloudEx: A fair-access
+     International Conference on Cloud Computing (CLOUD), 2016.                         financial exchange in the cloud. In HotOS, 2021.
+                                                                              14
+[68] J. Gu, Y. Lee, Y. Zhang, M. Chowdhury, and K. G. Shin. Efficient                  [92] C. Reiss, A. Tumanov, G. R. Ganger, R. H. Katz, and M. A. Kozuch. Het-
+     memory disaggregation with Infiniswap. In NSDI, 2017.                                  erogeneity and dynamicity of clouds at scale: Google trace analysis.
+[69] S. Han, N. Egi, A. Panda, S. Ratnasamy, G. Shi, and S. Shenker. Network                In SoCC, 2012.
+     support for resource disaggregation in next-generation datacenters.               [93] Z. Ruan, M. Schwarzkopf, M. K. Aguilera, and A. Belay. AIFM: High-
+     In HotNets, 2013.                                                                      performance, application-integrated far memory. In OSDI, 2020.
+[70] S. L. Ho and M. Xie. The use of ARIMA models for reliability fore-                [94] K. Rzadca, P. Findeisen, J. Swiderski, P. Zych, P. Broniek, J. Kusmierek,
+     casting and analysis. Comput. Ind. Eng., 1998.                                         P. Nowak, B. Strack, P. Witusowski, S. Hand, and J. Wilkes. Autopilot:
+[71] X. Hu, X. Wang, L. Zhou, Y. Luo, C. Ding, and Z. Wang. Kinetic                         Workload autoscaling at Google. In EuroSys, 2020.
+     modeling of data eviction in cache. In USENIX ATC, 2016.                          [95] T.-I. Salomie, G. Alonso, T. Roscoe, and K. Elphinstone. Application
+[72] P. Hunt, M. Konar, F. P. Junqueira, and B. Reed. ZooKeeper: Wait-free                  level ballooning for efficient server consolidation. In EuroSys, 2013.
+     coordination for Internet-scale systems. In USENIX ATC, 2010.                     [96] J. H. Schopp, K. Fraser, and M. J. Silbermann. Resizing memory
+[73] K. Katrinis, D. Syrivelis, D. Pnevmatikatos, G. Zervas, D. Theodor-                    with balloons and hotplug. In Proceedings of the Linux Symposium,
+     opoulos, I. Koutsopoulos, K. Hasharoni, D. Raho, C. Pinto, F. Espina,                  volume 2, pages 313–319, 2006.
+     S. Lopez-Buedo, Q. Chen, M. Nemirovsky, D. Roca, H. Klos, and                     [97] M. Schwarzkopf, A. Konwinski, M. Abd-El-Malek, and J. Wilkes.
+     T. Berends. Rack-scale disaggregated cloud data centers: The dReD-                     Omega: Flexible, scalable schedulers for large compute clusters. In
+     Box project vision. In DATE, 2016.                                                     EuroSys, 2013.
+[74] S. Keshav and S. Kesahv. An engineering approach to computer network-             [98] Y. Shan, Y. Huang, Y. Chen, and Y. Zhang. LegoOS: A disseminated,
+     ing: ATM networks, the Internet, and the telephone network, volume                     distributed OS for hardware resource disaggregation. In OSDI, 2018.
+     116. Addison-Wesley Reading, 1997.                                                [99] P. Sharma, P. Kulkarni, and P. Shenoy. Per-VM page cache partitioning
+[75] A. Klimovic and C. Kozyrakis. ReFlex : Remote Flash = Local Flash.                     for cloud computing platforms. In COMSNETS, 2016.
+     In ASPLOS, 2017.                                                                 [100] S. Shastri, A. Rizk, and D. Irwin. Transient guarantees: Maximizing
+[76] A. Klimovic, C. Kozyrakis, and B. John. Flash Storage Disaggregation.                  the value of idle cloud capacity. In SC, 2016.
+     In EuroSys, 2016.                                                                [101] A. K. Simpson, A. Szekeres, J. Nelson, and I. Zhang. Securing RDMA
+[77] A. Klimovic, H. Litz, and C. Kozyrakis. Selecta: Heterogeneous cloud                   for high-performance datacenter storage systems. In HotCloud, 2020.
+     storage configuration for data analytics. In USENIX ATC, 2018.                   [102] Y. Song, M. Zafer, and K.-W. Lee. Optimal bidding in spot instance
+[78] A. Klimovic, Y. Wang, P. Stuedi, A. Trivedi, J. Pfefferle, and                         market. In 2012 Proceedings IEEE Infocom, pages 190–198. IEEE, 2012.
+     C. Kozyrakis. Pocket: Elastic ephemeral storage for serverless analyt-           [103] A. Verma, L. Pedrosa, M. Korupolu, D. Oppenheimer, E. Tune, and
+     ics. In OSDI, 2018.                                                                    J. Wilkes. Large-scale cluster management at google with Borg. In
+[79] A. Lagar-Cavilla, J. Ahn, S. Souhlal, N. Agarwal, R. Burny, S. Butt,                   EuroSys, 2015.
+     J. Chang, A. Chaugule, N. Deng, J. Shahid, G. Thelen, K. A. Yurt-                [104] M. Vuppalapati, J. Miron, R. Agarwal, D. Truong, A. Motivala, and
+     sever, Y. Zhao, and P. Ranganathan. Software-defined far memory in                     T. Cruanes. Building an elastic query engine on disaggregated storage.
+     warehouse-scale computers. In ASPLOS, 2019.                                            In NSDI, 2020.
+[80] C. Lee and J. Ousterhout. Granular computing. In HotOS, 2019.                    [105] C. Waldspurger, T. Saemundsson, I. Ahmad, and N. Park. Cache
+[81] S. Liang, R. Noronha, and D. K. Panda. Swapping to remote memory                       modeling and optimization using miniature simulations. In USENIX
+     over Infiniband: An approach using a high performance network                          ATC, 2017.
+     block device. In Cluster Computing, 2005.                                        [106] C. A. Waldspurger. Memory resource management in VMware ESX
+[82] K. Lim, J. Chang, T. Mudge, P. Ranganathan, S. K. Reinhardt, and T. F.                 server. In OSDI, 2002.
+     Wenisch. Disaggregated memory for expansion and sharing in blade                 [107] C. A. Waldspurger, N. Park, A. Garthwaite, and I. Ahmad. Efficient
+     servers. SIGARCH, 2009.                                                                MRC construction with SHARDS. In FAST, 2015.
+[83] D. Magenheimer. Transcendent memory on Xen. Xen Summit, 2009.                    [108] C. Wang, B. Urgaonkar, A. Gupta, G. Kesidis, and Q. Liang. Exploiting
+[84] D. Magenheimer, C. Mason, D. McCracken, and K. Hackel. Paravirtu-                      spot and burstable instances for improving the cost-efficacy of in-
+     alized paging. In WIOV, 2008.                                                          memory caches on the public cloud. In EuroSys, 2017.
+[85] D. Magenheimer, C. Mason, D. McCracken, and K. Hackel. Transcen-                 [109] Y. Wang, K. Arya, M. Kogias, M. Vanga, A. Bhandari, N. J. Yadwadkar,
+     dent memory and linux. In Proceedings of the Linux Symposium, pages                    S. Sen, S. Elnikety, C. Kozyrakis, and R. Bianchini. SmartHarvest:
+     191–200. Citeseer, 2009.                                                               Harvesting idle CPUs safely and efficiently in the cloud. In EuroSys,
+[86] H. A. Maruf and M. Chowdhury. Effectively Prefetching Remote                           2021.
+     Memory with Leap. In USENIX ATC, 2020.                                           [110] H. Xu and B. Li. Dynamic cloud pricing for revenue maximization.
+[87] I. Müller, R. F. Bruno, A. Klimovic, G. Alonso, J. Wilkes, and E. Sedlar.              IEEE Transactions on Cloud Computing, 1(2):158–171, 2013.
+     Serverless clusters: The missing piece for interactive batch applica-            [111] J. Yang, Y. Yue, and K. V. Rashmi. A large scale analysis of hundreds
+     tions? In SPMA, 2020.                                                                  of in-memory cache clusters at Twitter. In OSDI, 2020.
+[88] R. Nishtala, H. Fugal, S. Grimm, M. Kwiatkowski, H. Lee, H. C. Li,               [112] Q. Zhang, Q. Zhu, and R. Boutaba. Dynamic resource allocation
+     R. McElroy, M. Paleczny, D. Peek, P. Saab, D. Stafford, T. Tung, and                   for spot markets in cloud computing environments. In 2011 Fourth
+     V. Venkataramani. Scaling memcache at Facebook. In NSDI, 2013.                         IEEE International Conference on Utility and Cloud Computing, pages
+[89] V. Nitu, B. Teabe, A. Tchana, C. Isci, and D. Hagimont. Welcome to                     178–185. IEEE, 2011.
+     zombieland: Practical and energy-efficient memory disaggregation                 [113] L. Zheng, C. Joe-Wong, C. W. Tan, M. Chiang, and X. Wang. How to
+     in a datacenter. In EuroSys, 2018.                                                     bid the cloud. In ACM SIGCOMM Computer Communication Review,
+[90] D. Ongaro and J. Ousterhout. In search of an understandable consen-                    volume 45, pages 71–84. ACM, 2015.
+     sus algorithm. In USENIX ATC, 2014.                                              [114] Q. Zheng, K. Ren, G. Gibson, B. Settlemyer, and G. Grider. DeltaFS:
+[91] K. Psounis, B. Prabhakar, and D. Engler. A randomized cache replace-                   exascale file systems scale better without dedicated servers. In PDSW,
+     ment scheme approximating LRU. In Proceedings of the 34th Annual                       2015.
+     Conference on Information Sciences and Systems, March 2000.
+
+
+                                                                                 15
+A            APPENDIX
+
+        6                                                             30                                                          15
+Size (GB)
+
+
+
+
+        4
+
+
+
+
+                                                              Size (GB)
+
+
+
+
+                                                                                                                          Size (GB)
+                                          Harvested Free              20                                                          10
+        2                                 Harvested Idle              10                                                              5
+                                          Resident Set Size
+        0            2          4              6                          0             10          20       30                       0         10               20        30
+                           Time (hours)                                                      Time (hours)                                                  Time (hours)
+                    (a) Zipfian on Redis                                        (b) MemCachier on memcached                               (c) MemCachier on MySQL
+        20                                                                                                                        0.8
+        15                                                            4                                                           0.6
+                                                              Size (GB)
+Size (GB)
+
+
+
+
+                                                                                                                          Size (GB)
+        10                                                                                                                        0.4
+                                                                      2
+         5                                                                                                                        0.2
+         0          2        4          6           8                 0          0.2   0.4   0.6 0.8 1.0    1.2     1.4           0.0     0.2        0.4     0.6     0.8   1.0   1.2
+                           Time (hours)                                                      Time (hours)                                                  Time (hours)
+             (d) Image classification on XGBoost                              (e) Yahoo Streaming on Apache Storm                         (f) CloudSuite Web Serving
+Figure 14: Unallocated represents the part of memory not allocated to the application; harvested means the portion of appli-
+cation’s memory which has been swapped to disk; Silo denotes the part of memory used by Silo to buffer reclaimed pages; RSS
+consists of application’s anonymous pages, mapped files, and page cache that are collected from the cgroup’s stats file.
+
+
+
+
+                                                                                               16
+             1.0        App 3            1.0         App 18          1.0        App 33                1.0         App 37              1.0         App 100         1.0         App 102
+             0.8                         0.8                         0.8                              0.8                             0.8                         0.8
+             0.6                         0.6                         0.6                              0.6                             0.6                         0.6
+             0.4                         0.4                         0.4                              0.4                             0.4                         0.4
+             0.2                         0.2                         0.2                              0.2                             0.2                         0.2
+             0.00.0    0.2       0.4     0.00.00 0.25 0.50 0.75 1.00 0.00.0     0.2        0.4        0.0 0   1         2   3     4   0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20
+
+             1.0       App 108           1.0       App 113           1.0        App 125          1.0              App 136    1.0         App 138         1.0                App 174
+             0.8                         0.8                         0.8                         0.8                         0.8                         0.8
+             0.6                         0.6                         0.6                         0.6                         0.6                         0.6
+             0.4                         0.4                         0.4                         0.4                         0.4                         0.4
+             0.2                         0.2                         0.2                         0.2                         0.2                         0.2
+             0.00.00 0.25 0.50 0.75 1.00 0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20 0.00.0             0.2       0.4
+             1.0       App 188           1.0       App 219           1.0        App 230          1.0              App 263    1.0                App 270  1.0                App 282
+             0.8                         0.8                         0.8                         0.8                         0.8                         0.8
+             0.6                         0.6                         0.6                         0.6                         0.6                         0.6
+             0.4                         0.4                         0.4                         0.4                         0.4                         0.4
+             0.2                         0.2                         0.2                         0.2                         0.2                         0.2
+Miss Ratio
+
+
+
+
+             0.00.0    0.2       0.4     0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.25 0.50 0.75 1.00 0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.25 0.50 0.75 1.00 0.00.0             0.2       0.4
+             1.0       App 291           1.0       App 293           1.0        App 301               1.0         App 302         1.0           App 335           1.0       App 344
+             0.8                         0.8                         0.8                              0.8                         0.8                             0.8
+             0.6                         0.6                         0.6                              0.6                         0.6                             0.6
+             0.4                         0.4                         0.4                              0.4                         0.4                             0.4
+             0.2                         0.2                         0.2                              0.2                         0.2                             0.2
+             0.00.0    0.2       0.4     0.00.00 0.25 0.50 0.75 1.00 0.00.0     0.2        0.4        0.00.00 0.25 0.50 0.75 1.00 0.00.0        0.2       0.4     0.00.0    0.2       0.4
+             1.0       App 346           1.0       App 395           1.0        App 396          1.0              App 413    1.0                App 421  1.0                App 428
+             0.8                         0.8                         0.8                         0.8                         0.8                         0.8
+             0.6                         0.6                         0.6                         0.6                         0.6                         0.6
+             0.4                         0.4                         0.4                         0.4                         0.4                         0.4
+             0.2                         0.2                         0.2                         0.2                         0.2                         0.2
+             0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20
+
+             1.0       App 450           1.0         App 477         1.0         App 499         1.0              App 611             1.0         App 684         1.0         App 702
+             0.8                         0.8                         0.8                         0.8                                  0.8                         0.8
+             0.6                         0.6                         0.6                         0.6                                  0.6                         0.6
+             0.4                         0.4                         0.4                         0.4                                  0.4                         0.4
+             0.2                         0.2                         0.2                         0.2                                  0.2                         0.2
+             0.00.0    0.2       0.4     0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20 0.00.0           0.2       0.4       0.00.00 0.05 0.10 0.15 0.20 0.00.00 0.05 0.10 0.15 0.20
+                                                                                          Cache Size (GB)
+                                                     Figure 15: Miss Ratio Curves of 36 MemCachier Applications
+
+
+
+
+                                                                                                 17
+
