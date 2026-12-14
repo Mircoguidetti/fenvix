@@ -1,0 +1,13 @@
+cicli-core per istruzione x86: migliore 1.71  media 6.29
+lr10 | 1 FPGA, 225 core       | media    | soglia   4.58 kHz | calcolo   3.32 | HBM     2.14 | istr.  32.2 M; Manticore com'e' ne tiene  0.92 M | NO (se tutta dentro)
+lr10 | 1 FPGA, 225 core       | migliore | soglia   4.58 kHz | calcolo  12.23 | HBM    16.84 | istr.   8.7 M; Manticore com'e' ne tiene  0.92 M | passa (se tutta dentro)
+lr10 | 1 FPGA, 398 core       | media    | soglia   4.58 kHz | calcolo   5.87 | HBM     2.14 | istr.  32.2 M; Manticore com'e' ne tiene  1.63 M | NO (se tutta dentro)
+lr10 | 1 FPGA, 398 core       | migliore | soglia   4.58 kHz | calcolo  21.63 | HBM    16.84 | istr.   8.7 M; Manticore com'e' ne tiene  1.63 M | passa (se tutta dentro)
+lr10 | 8 FPGA, 398 core l'una | media    | soglia  36.67 kHz | calcolo  47.00 | HBM      inf | istr.  32.2 M; Manticore com'e' ne tiene 13.04 M | passa (se tutta dentro)
+lr10 | 8 FPGA, 398 core l'una | migliore | soglia  36.67 kHz | calcolo 173.03 | HBM      inf | istr.   8.7 M; Manticore com'e' ne tiene 13.04 M | passa (se tutta dentro)
+sr15 | 1 FPGA, 225 core       | media    | soglia   4.38 kHz | calcolo   3.71 | HBM     2.45 | istr.  28.8 M; Manticore com'e' ne tiene  0.92 M | NO (se tutta dentro)
+sr15 | 1 FPGA, 225 core       | migliore | soglia   4.38 kHz | calcolo  13.67 | HBM    23.07 | istr.   7.8 M; Manticore com'e' ne tiene  0.92 M | passa (se tutta dentro)
+sr15 | 1 FPGA, 398 core       | media    | soglia   4.38 kHz | calcolo   6.57 | HBM     2.45 | istr.  28.8 M; Manticore com'e' ne tiene  1.63 M | NO (se tutta dentro)
+sr15 | 1 FPGA, 398 core       | migliore | soglia   4.38 kHz | calcolo  24.18 | HBM    23.07 | istr.   7.8 M; Manticore com'e' ne tiene  1.63 M | passa (se tutta dentro)
+sr15 | 8 FPGA, 398 core l'una | media    | soglia  35.04 kHz | calcolo  52.54 | HBM      inf | istr.  28.8 M; Manticore com'e' ne tiene 13.04 M | passa (se tutta dentro)
+sr15 | 8 FPGA, 398 core l'una | migliore | soglia  35.04 kHz | calcolo 193.43 | HBM      inf | istr.   7.8 M; Manticore com'e' ne tiene 13.04 M | passa (se tutta dentro)

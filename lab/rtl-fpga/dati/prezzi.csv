@@ -1,0 +1,9 @@
+# istanza,dollari_ora,fonte
+# Fonte primaria: listino AWS letto il 14/12/2026 da b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/<regione>/Linux/index.json (on-demand Linux)
+f2.6xlarge_us,1.98,AWS us-east-1
+f2.6xlarge_fra,2.475,AWS eu-central-1
+c7i.4xlarge_us,0.714,AWS us-east-1
+c7i.4xlarge_fra,0.8148,AWS eu-central-1
+f2.12xlarge_us,3.96,AWS us-east-1
+f2.48xlarge_us,15.84,AWS us-east-1
+f2.48xlarge_fra,19.80,AWS eu-central-1

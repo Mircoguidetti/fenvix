@@ -1,0 +1,18 @@
+manticore bc         spaziale/miglior_verilator=  2.61x
+manticore blur       spaziale/miglior_verilator=  1.40x
+manticore cgra       spaziale/miglior_verilator=  2.51x
+manticore jpeg       spaziale/miglior_verilator=  0.05x
+manticore mc         spaziale/miglior_verilator=  3.33x
+manticore mm         spaziale/miglior_verilator=  5.96x
+manticore noc        spaziale/miglior_verilator=  2.77x
+manticore rv32r      spaziale/miglior_verilator=  1.36x
+manticore vta        spaziale/miglior_verilator=  1.74x
+manticore: media geometrica contro il miglior Verilator = 1.58x su 9 design
+manticore: media geometrica contro Verilator MT su EPYC = 2.06x (articolo: 2.07)
+
+wafersim  bitcoin    spaziale/miglior_verilator=  2.79x  fpga_diretta(Fmax)/verilator=   207x
+wafersim  conv2d     spaziale/miglior_verilator=  3.35x  fpga_diretta(Fmax)/verilator=   974x
+wafersim  fft-2048   spaziale/miglior_verilator=  3.91x  fpga_diretta(Fmax)/verilator=   531x
+wafersim  montecarlo spaziale/miglior_verilator= 18.53x  fpga_diretta(Fmax)/verilator=  3826x
+wafersim: media geometrica contro il miglior Verilator = 5.10x su 4 design
+

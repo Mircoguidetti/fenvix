@@ -1,0 +1,20 @@
+A bc rapporto_miglior 2.61
+A blur rapporto_miglior 1.40
+A cgra rapporto_miglior 2.51
+A jpeg rapporto_miglior 0.05
+A manticore media geometrica contro il migliore 1.58, contro MT EPYC 2.06, su 9
+A mc rapporto_miglior 3.33
+A mm rapporto_miglior 5.96
+A noc rapporto_miglior 2.77
+A rv32r rapporto_miglior 1.36
+A vta rapporto_miglior 1.74
+B bc rapporto_1core 2.61  costo_FPGA/CPU 3.91
+B blur rapporto_1core 1.40  costo_FPGA/CPU 7.29
+B cgra rapporto_1core 2.77  costo_FPGA/CPU 3.67
+B jpeg rapporto_1core 0.05  costo_FPGA/CPU 201.89
+B mc rapporto_1core 12.48  costo_FPGA/CPU 0.82
+B mm rapporto_1core 12.93  costo_FPGA/CPU 0.79
+B noc rapporto_1core 7.09  costo_FPGA/CPU 1.44
+B rv32r rapporto_1core 2.02  costo_FPGA/CPU 5.03
+B vta rapporto_1core 6.73  costo_FPGA/CPU 1.51
+wafersim media geometrica 5.10 su 4

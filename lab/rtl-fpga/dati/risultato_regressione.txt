@@ -1,0 +1,10 @@
+costo netto FPGA 0.909 $/h; pareggio: FPGA 10.2x piu veloce di 1 core
+bc     spaziale/1core=  2.61x  FPGA/CPU costo=  3.91
+blur   spaziale/1core=  1.40x  FPGA/CPU costo=  7.29
+cgra   spaziale/1core=  2.77x  FPGA/CPU costo=  3.67
+jpeg   spaziale/1core=  0.05x  FPGA/CPU costo=201.89
+mc     spaziale/1core= 12.48x  FPGA/CPU costo=  0.82
+mm     spaziale/1core= 12.93x  FPGA/CPU costo=  0.79
+noc    spaziale/1core=  7.09x  FPGA/CPU costo=  1.44
+rv32r  spaziale/1core=  2.02x  FPGA/CPU costo=  5.03
+vta    spaziale/1core=  6.73x  FPGA/CPU costo=  1.51
