@@ -21,3 +21,10 @@ print("D) Audit fatture trasporto, spesa 5 M$")
 for q in (0.03, 0.10):
     rec = 5e6 * q
     print(f"  sovrafatturazione {q:.0%}: {rec:>9,.0f} $ -> auditor storico 40-50%: {rec*0.40:>8,.0f}-{rec*0.50:>8,.0f} $; noi 25%: {rec*FEE:>8,.0f} $")
+# Versione 3 (revisione giro 2, M3/R15): le due letture del caso U2017:82 (47.000 $ su 340 spedizioni).
+# Fatture: 5 M$ / 1.500 $ = 3.333 (IPOTESI). La fonte non dice se le 340 sono tutte le spedizioni o solo quelle sbagliate.
+n_fatt, err = 5e6 / 1500, 47000 / 340
+lett1 = (n_fatt * 0.03 * err, n_fatt * 0.10 * err)
+lett2 = n_fatt * err
+print(f"  caso U2017:82, lettura 1 (138 $ solo sul 3-10% delle fatture): {lett1[0]:,.0f}-{lett1[1]:,.0f} $; "
+      f"lettura 2 (138 $ su ogni fattura): {lett2:,.0f} $ = {lett2/5e6:.1%} della spesa; fee 25% {lett2*FEE:,.0f} $")

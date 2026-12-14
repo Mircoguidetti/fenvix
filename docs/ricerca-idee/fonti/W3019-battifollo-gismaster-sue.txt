@@ -1,0 +1,505 @@
+URL: https://comune.battifollo.cn.it/wp-content/uploads/sites/129/2026/06/D2-2026-00009.pdf
+Scaricata: 2026-12-14 02:34 UTC
+HTTP: 200 application/pdf 
+---
+                                   Comune di Battifollo
+                                            PROVINCIA DI CUNEO
+                                              _____________
+
+
+DETERMINAZIONE                   Responsabile del Servizio:             N.9 del 04/02/2026
+UFFICIO RAGIONERIA               Sindaco
+
+OGGETTO: PNRR M1C1 – INVESTIMENTO 2.2 “TASK FORCE DIGITALIZZAZIONE,
+MONITORAGGIO     E   PERFORMANCE”      –   SUBINVESTIMENTO     2.2.3
+“DIGITALIZZAZIONE DELLE PROCEDURE (SUAP & SUE) – ADEGUAMENTO
+TECNOLOGICO DELLE PIATTAFORME SUE - FINANZIATO DALL’UNIONE
+EUROPEA – NextGenerationEU - DETERMINAZIONE A CONTRARRE E
+CONTESTUALE AFFIDAMENTO ED IMPEGNO SPESA - CUP: D51F25001550006
+CIG: BA461DDEFD
+
+
+
+
+                       Il Responsabile del SERVIZIO FINANZIARIO
+
+VISTI i seguenti provvedimenti:
+ - La deliberazione del Consiglio Comunale n. 29 del 18.12.2025 con la quale è stata approvata la
+nota di aggiornamento al Documento Unico di Programmazione (D.U.P.) 2026/2028 ;
+- La deliberazione del Consiglio Comunale n. 30 del 18.12.2025 con la quale è stato approvato il
+bilancio di previsione 2026/2028;
+
+RICHIAMATA la deliberazione di Giunta comunale n. 12 in data 25/03/2025 di nomina quale
+Responsabile del Servizio;
+
+VISTI E RICHIAMATI:
+   1) Il Regolamento (UE) 2021/241 del Parlamento Europeo e del Consiglio del 12 febbraio
+      2021 che istituisce il dispositivo per la ripresa e la resilienza;
+   2) Il decreto-legge 31 maggio 2021, n. 77 recante “Governance del Piano nazionale di rilancio
+      e resilienza e prime misure di rafforzamento delle strutture amministrative e di accelerazione
+      e snellimento delle procedure” convertito, con modificazioni, dalla legge n. 29 luglio 2021,
+      n.108;
+   3) Il decreto-legge 9 giugno 2021, n. 80 recante “Misure urgenti per il rafforzamento della
+      capacità amministrativa delle pubbliche amministrazioni funzionali all’attuazione del piano
+      nazionale di ripresa e resilienza (PNRR) e per l’efficienza della giustizia” convertito con
+      modificazioni dalla legge 6 agosto 2021, n. 113;
+   4) Il “Piano Nazionale di Ripresa e Resilienza” (PNRR) presentato alla Commissione europea
+      in data 30 giugno 2021 e approvato il 13 luglio 2021 con Decisione di esecuzione del
+      Consiglio, che ha recepito la proposta della Commissione europea;
+   5) Il decreto del Ministro dell’economia e delle finanze del 6 agosto 2021, adottato ai sensi
+      dell’articolo 7, prima comma, ultimo periodo, del decreto-legge 9 giugno 2021, n. 80,
+      recante l’individuazione delle amministrazioni titolari di interventi previsti nel PNRR e i
+      target e i milestone da raggiungere per ciascun investimento e sub-investimento;
+   6) Il decreto legge 21 settembre 2021, n. 121 e in particolare l’art. 10 recante “Procedure di
+      attuazione del Piano Nazionale di Ripresa e Resilienza e modalità̀ di accesso ai servizi
+      erogati in rete dalle pubbliche amministrazioni”;
+   7) Il decreto del Presidente del Consiglio dei ministri 9 luglio 2021, che individua la Presidenza
+      del Consiglio dei ministri - Ministro per l’innovazione tecnologica e la transizione digitale
+      quale struttura presso la quale istituire l’Unità di Missione ai sensi dell’articolo 8, comma 1,
+      del decreto- legge 31 maggio 2021, n. 77, convertito con modificazioni dalla legge 30 luglio
+      2021, n.101;
+   8) Il decreto del Presidente del Consiglio dei ministri 30 luglio 2021, che istituisce, nell’ambito
+      del Dipartimento per la trasformazione digitale della Presidenza del Consiglio dei ministri,
+      l’Unità di missione di livello dirigenziale ai sensi dell’art.8, comma, 1 del decreto- legge 31
+      maggio 2021, n. 77, convertito con modificazioni dalla legge 30 luglio 2021, n.101, e del
+      decreto del Presidente del Consiglio del 9 luglio 2021;
+   9) L’articolo 35 del D.L. 76/2020 conv. dalla L. 120/2020 ha previsto l’obbligo per le PA di
+      migrare i propri CED verso ambienti CLOUD;
+PRESO ATTO che all’interno della Missione 1 Componente 1 del PNRR finanziato dall’Unione
+Europea nel contesto dell’iniziativa NextGenerationEU è previsto l’investimento 2.2 “Task Force
+digitalizzazione, monitoraggio e performance” di cui è parte il subinvestimento 2.2.3
+“DIGITALIZZAZIONE DELLE PROCEDURE (SUAP & SUE) – ADEGUAMENTO
+TECNOLOGICO DELLE PIATTAFORME SUE il cui obiettivo è adeguare le proprie Piattaforme
+piattaforme SUE per allineare i sistemi all’ecosistema di interoperabilità già in costruzione per i
+SUAP.
+DATO ATTO che il progetto non solo mira a standardizzare i processi e le procedure, ma anche a
+rendere pienamente interoperabili i sistemi, permettendo l'utilizzo di un unico sistema per l'edilizia
+produttiva e residenziale.
+Le Specifiche tecniche disciplinano in particolare i requisiti tecnici relativi alla componente Enti
+Terzi introdotta dall’art. 10 dell’Allegato tecnico al D.P.R. 160/2010 con lo scopo di indicare quella
+componente informatica, di cui ciascuna amministrazione diversa dal SUAP e coinvolta nel
+procedimento amministrativo deve dotarsi per gestire le pratiche inoltrate dallo Sportello.
+
+PREMESSO che questo Ente ha partecipato al bando a valere sul Piano Nazionale di Ripresa e
+Resilienza:
+   - Missione 1: Innovazione, competitività e cultura
+   - Componente 1: Digitalizzazione della Pa
+   - Investimento 2.2: Task Force digitalizzazione, monitoraggio e performance
+   - Sub-investimento 2.2.3 “Digitalizzazione delle procedure (SUAP & SUE)” – SUE
+                     Oggetto del                                                        Importo
+   Avviso          finanziamento              Obiettivo                     CUP        assegnato
+    Sub            Digitalizzazione   Adeguamento alle specifiche      D51F25001550006 € 5.898,31
+investimento                           tecniche di interoperabilità
+                   delle procedure       SUE delle componenti
+   2.2.3.         (SUAP & SUE) –      informatiche per la gestione
+                         SUE          delle pratiche degli sportelli
+                                        unici per l’edilizia (SUE)
+
+PRESO ATTO che è stato ammesso a finanziamento con il decreto ID PROT. 62321813 del
+14/11/2025 relativo all’avviso sopra specificato la seguente attività:
+§ Adeguamento componente di Back office
+§ Adeguamento componente di Front office
+§ Adeguamento componente informatica Enti terzi
+
+
+DATO ATTO che il presente progetto è stato definito in coerenza con i target e milestone previsti
+dal PNRR le azioni conseguenti contribuiscono al raggiungimento di quanto previsto dal PNRR
+Missione 1 – Componente 1 – -          Investimento 2.2: Task Force digitalizzazione, monitoraggio e
+performance - Sub-investimento 2.2.3 “Digitalizzazione delle procedure (SUAP & SUE)” – SUE:
+- Target M1C1-63: completa semplificazione e creazione di un archivio di tutte le procedure
+    semplificate e dei corrispondenti regimi amministrativi con piena validità giuridica su tutto il
+    territorio nazionale, per un totale di n. 600 procedure critiche, con scadenza al 30 giugno 2026.
+
+ATTESO che il processo per la realizzazione degli obiettivi individuati da ogni singolo avviso è
+disciplinato dal D.L. 77/2021 recante “Governance del Piano nazionale di rilancio e resilienza e
+prime misure di rafforzamento delle strutture amministrative e di accelerazione e snellimento delle
+procedure”, convertito nella Legge 108/2021, che individua i molteplici obblighi posti a carico dei
+soggetti attuatori:
+   1) Assicurare il rispetto delle disposizioni recate dalla normativa nazionale e comunitaria in
+       materia;
+   2) Assicurare l’adozione di misure adeguate al rispetto di sana gestione finanziaria ai sensi del
+      Regolamento Finanziario (EU EURATOM) 2018/1046 e art. 22 Regolamento UE 2021/241
+      con particolare riferimento a:
+      a) Prevenzione conflitti di interessi, frodi e corruzione;
+      b) Recupero fondi indebitamente assegnati;
+      c) Garantire l’assenza del doppio finanziamento con riferimento ai fondi pubblici;
+      d) Rispettare il principio di non arrecare un danno significativo agli obiettivi ambientali ai
+         sensi dell'articolo 17 del Regolamento (UE) 2020/852 (DNSH);
+      e) Rispettare i principi trasversali previsti dal PNRR quali il contributo all’obbiettivo
+         climatico e digitale (tagging);
+      f) Rispettare il principio di parità di genere;
+      g) Adottare procedure interne per assicurare la conformità ai regolamenti europei;
+      h) Avviare tempestivamente i progetti per non incorrere in ritardi;
+      i) Rispettare l’obbligo di indicazione del Codice Unico Progetto (CUP) su TUTTI gli atti
+         amministrativi e contabili;
+      j) Assicurare l’osservanza delle normative nazionali e comunitarie in ambito appalti di beni
+         e servizi;
+      k) Assicurare l’individuazione dei fornitori nel termine previsto dai singoli decreti di
+         finanziamento e caricare le relative informazioni sulla piattaforma PA DIGITALE 2026
+         (che a sua volta alimenta il ReGiS) inserendo tutte le informazioni ivi richieste;
+      l) Conservare la documentazione progettuale (approvata dalla Giunta rispetto ai singoli
+         bandi e nel complesso) al fine di assicurare la tracciabilità delle operazioni previsto
+         dall’art 9, punto 4 del DL 77/2021, che dovrà essere messa a disposizione di tutte le
+         autorità ed organi di controllo, nazionali ed europei;
+      m) Completare l’intervento nel termine specifico previsto dal decreto di finanziamento;
+      n) Inoltrare la domanda di erogazione corredata dalla documentazione illustrativa dei
+         risultati raggiunti, attestando il contributo per il perseguimento dei milestone previsti
+         dalla Misura.
+DATO ATTO quindi che occorre dare attuazione a disposizioni legislative specifiche per la
+gestione finanziaria, gli affidamenti e la contabilizzazione di acquisti di beni e servizi nonché
+l’allocazione a bilancio, con determinazione di termini differenziati per il perseguimento degli
+obiettivi intermedi entro i quali individuare i fornitori, provvedere agli affidamenti e
+successivamente realizzare le attività finalizzate ai singoli obbiettivi;
+
+RAVVISATA la necessità, al fine di realizzare le attività occorrenti per raggiungere gli obiettivi
+individuati di predisporre una progettazione delle attività che contempli tutto quanto necessario al
+fine di conseguire i risultati che dovranno essere certificati al fine di richiedere ed ottenere
+l’erogazione del finanziamento concesso;
+
+PRESO ATTO in particolar modo che l’AVVISO pubblico emesso per la concessione del
+finanziamento per la realizzazione dell’obiettivo prevede all’ART. 7 - AMMISSIBILITÀ DELLE
+DOMANDE E DEI SOGGETTI ATTUATORI quanto segue:
+
+Le domande di partecipazione devono essere presentate in conformità con le disposizioni di cui
+all’art. 9 e soddisfare i seguenti requisiti di ammissibilità:
+
+a) l’intervento è coerente con la Scheda progetto approvata dal Dipartimento della funzione
+   pubblica sul Sub-investimento 2.2.3 con decreto n. ID 37393219 del 13 dicembre 2021 (come
+   modificata con decreto n.ID 42946517 del 10 novembre 2022) nonché con i target e milestone
+   previsti dal PNRR, citati al punto 1 del presente Avviso;
+b) l’intervento è coerente con quanto previsto nell’Allegato 2 al presente Avviso;
+c) l’intervento deve essere completato dal Soggetto attuatore entro 120 giorni a partire dalla
+   pubblicazione del decreto di ammissione a finanziamento;
+d) l’intervento non è finanziato da altri fondi pubblici, nazionali, regionali o europei e rispettano il
+   principio di addizionalità del sostegno dell’Unione europea previsto dall’art. 9 del Regolamento
+   (UE) 2021/241;
+e) l’intervento rispetta il principio di non arrecare un danno significativo agli obiettivi ambientali
+   ai sensi dell'articolo 17 del Regolamento (UE) 2020/852 (DNSH);
+f) la realizzazione dell’intervento è coerente con i principi e gli obblighi specifici del PNRR e, ove
+   applicabili, ai principi del Tagging clima e digitale, della parità di genere, della protezione e
+   valorizzazione dei giovani;
+g) l’attuazione dell’intervento prevede il rispetto delle norme nazionali ed europee applicabili, ivi
+   incluse quelle in materia di trasparenza, prevenzione della corruzione, tutela dei diversamente
+   abili, parità di trattamento, non discriminazione, proporzionalità e pubblicità;
+CONSIDERATO che l’affidamento e la successiva gestione consentono di rispettare tutti gli
+obblighi posti a carico dei soggetti attuatori dal precitato D.L. 77/2021 recante “Governance del
+Piano nazionale di rilancio e resilienza e prime misure di rafforzamento delle strutture
+amministrative e di accelerazione e snellimento delle procedure”, convertito nella Legge 108/2021,
+meglio sopra specificati;
+
+DATO ATTO CHE:
+- La scadenza per la contrattualizzazione dei fornitori è fissata nel termine del 10/03/2026;
+- I bandi applicano il sistema Lump Sum, pertanto l’erogazione dei fondi avviene per obiettivi e
+  non attraverso la rendicontazione della spesa;
+- Si rende necessario affidare il servizio per il bando in oggetto ad una software house in grado di
+  garantire il supporto necessario agli operatori al fine di gestire correttamente l’iter per mettere in
+  atto le misure previste dal Dipartimento della funzione pubblica, necessarie a raggiungere i
+  relativi obiettivi previsti;
+
+
+DATO ATTO CHE:
+- l’art. 50 del d.lgs. 36/2023, con riferimento all’affidamento delle prestazioni di importo inferiore
+  alle soglie di cui all’art. 14 dello stesso decreto, dispone che le stazioni appaltanti procedono, tra
+  le altre, con le seguenti modalità: a) affidamento diretto per lavori di importo inferiore a 150.000
+  euro, anche senza consultazione di più operatori economici, assicurando che siano scelti soggetti
+  in possesso di documentate esperienze pregresse idonee all’esecuzione delle prestazioni
+  contrattuali anche individuati tra gli iscritti in elenchi o albi istituiti dalla stazione appaltante; b)
+  affidamento diretto dei servizi e forniture, ivi compresi i servizi di ingegneria e architettura e
+  l’attività di progettazione, di importo inferiore a 140.000 euro, anche senza consultazione di più
+  operatori economici, assicurando che siano scelti soggetti in possesso di documentate esperienze
+  pregresse idonee all’esecuzione delle prestazioni contrattuali, anche individuati tra gli iscritti in
+  elenchi o albi istituiti dalla stazione appaltante;
+- l’Allegato I.1 al Decreto Legislativo 36/2023 definisce, all’articolo 3, comma 1, lettera d),
+  l’affidamento diretto come “l’affidamento del contratto senza una procedura di gara, nel quale,
+  anche nel caso di previo interpello di più operatori economici, la scelta è operata
+  discrezionalmente dalla stazione appaltante o dall’ente concedente, nel rispetto dei criteri
+  qualitativi e quantitativi di cui all’articolo 50, comma 1 lettere a) e b), del codice e dei requisiti
+  generali o speciali previsti dal medesimo codice”;
+- in tema di imposta di bollo in materia di contratti pubblici, si rende applicabile quanto disposto
+  all’allegato I.4 del d.lgs. 36/2023;
+
+TENUTO CONTO che gli affidamenti diretti, ancorché preceduti da una consultazione tra più
+operatori, sono contraddistinti da informalità e dalla possibilità per la stazione appaltante di
+negoziare le condizioni contrattuali con vari operatori, nel rispetto dei principi di cui al Nuovo
+Codice dei Contratti;
+
+VERIFICATO CHE l’affidamento di che trattasi è di importo inferiore ad € 5.000,00 per cui questo
+Comune può procedere autonomamente anche mediante affidamento diretto senza obbligo di
+ricorso a CONSIP-MEPA né a soggetti aggregatori centrali di committenza, strumenti telematici di
+negoziazione, ecc., ai sensi dell’art,1 comma 450 della Legge n.296/2006 ma che si ravvisa
+l’utilizzo della piattaforma MEPA;
+ATTESO che si è provveduto all’attivazione di ordine diretto “ODA” sulla piattaforma CONSIP-
+MEPA (Mercato Elettronico della Pubblica Amministrazione) PROCEDURA DI ACQUISTO
+NR. 1449360 - ORDINATIVO ESECUZIONE IMMEDIATA NR. 8944249, allegato alla
+presente determinazione, quale parte integrante e sostanziale, in favore della società TECHNICAL
+DESIGN SRL, P.IVA 00595270042 con sede in Via San Giovanni Bosco n. 7/D – CUNEO (CN),
+dal quale si evince una spesa di € 4.100,00 + I.V.A. ai sensi di legge per un totale di € 5.002,00;
+
+
+RITENUTO in relazione a quanto sopra di provvedere all’affidamento diretto alla TECHNICAL
+DESIGN SRL, P.IVA 00595270042 con sede in Via San Giovanni Bosco n. 7/D – CUNEO (CN),
+la fornitura modulo software GisMaster SUE - Sportello Unico dell’Edilizia per l’adeguamento
+tecnologico componenti: (Front-Office, Back-Office, Enti Terzi) secondo le specifiche tecniche di
+interoperabilità dei sistemi SUE nell'ambito del Sub-investimento 2.2.3 del PNRR inclusi di
+integrazione con Sistema informatico degli Sportelli Unici (SSU), aggiornamento della modulistica
+attualmente utilizzata e supporto telefonico e in teleassistenza al personale operatore per la gestione
+delle nuove funzionalità per il prezzo di € 4.100,00 oltre Iva e così complessivamente € 5.002,00;
+
+
+ACCERTATO sulla base della documentazione acquisita e conservata in atti:
+- Il possesso dei requisiti di idoneità professionale, tecnico-professionali di cui agli articoli 100 e
+   seguenti del decreto legislativo 36/2023 da parte della ditta aggiudicataria;
+- L’assenza dei motivi di esclusione di cui agli articoli 94 e seguenti del precitato D.Lgs.
+- La regolarità contributiva mediante acquisizione telematica del DURC;
+
+DATO ATTO che con riferimento all’art. 47 del D.L. n. 77/2021 conv. in legge n. 108/2021 recante
+“Pari opportunità e inclusione lavorativa nei contratti pubblici PNRR e PNC”, trovano
+applicazione ex lege:
+- Il comma 2 (per aziende con più di 50 dipendenti) recante l’obbligo, all’atto della
+    formulazione dell’offerta, di presentazione di copia del Rapporto sulla situazione del Personale,
+    con attestazione della sua conformità a quello trasmesso alle rappresentanze sindacali aziendali
+    e alla consigliera e al consigliere regionale di parità ai sensi del secondo comma del citato
+    articolo 46, ovvero, in caso di inosservanza dei termini previsti dal comma 1 del medesimo
+    articolo 46, con attestazione della sua contestuale trasmissione alle rappresentanze sindacali
+    aziendali e alla consigliera e al consigliere regionale di parità;
+- Il comma 3 (per aziende che occupano un numero pari o superiore a quindici dipendenti ed
+    inferiore a 50) recante l’obbligo, entro sei mesi dalla conclusione del contratto, di consegna
+    alla stazione appaltante di una relazione di genere sulla situazione del personale maschile e
+    femminile in ognuna delle professioni ed in relazione allo stato di assunzioni, della formazione,
+    della promozione professionale, dei livelli, dei passaggi di categoria o di qualifica, di altri
+    fenomeni di mobilità, dell'intervento della Cassa integrazione guadagni, dei licenziamenti, dei
+    prepensionamenti e pensionamenti, della retribuzione effettivamente corrisposta. La relazione
+    di cui al primo periodo è trasmessa alle rappresentanze sindacali aziendali e alla consigliera e al
+    consigliere regionale di parità;
+- Il comma 3bis che prevede per gli operatori economici di cui al comma 3 anche l’obbligo di
+    consegna, sempre nel termine di sei mesi dalla conclusione la certificazione di cui all’ articolo
+    17 della legge 12 marzo 1999, n. 68, e una relazione relativa all’assolvimento degli obblighi di
+    cui alla medesima legge e alle eventuali sanzioni e provvedimenti disposti a loro carico nel
+    triennio antecedente la data di scadenza di presentazione delle offerte. La relazione di cui al
+    presente comma è trasmessa alle rappresentanze sindacali aziendali;
+
+CONSIDERATO che in relazione al modico valore del presente affidamento, di disporre la deroga
+a quanto disposto dal comma 4 del precitato articolo 47;
+
+DATO ATTO che il presente provvedimento costituisce determina a contrarre ai sensi dell’art. 192
+del D.Lgs. 267/2000 e che pertanto:
+
+a) Il fine che si intende perseguire è l’attuazione degli obiettivi individuati dal PNRR - Missione
+   1: Innovazione, competitività e cultura - componente 1: Digitalizzazione della Pa ed in
+   particolare Investimento 2.2 “Task Force digitalizzazione, monitoraggio e performance”, Sub-
+   investimento 2.2.3 “Digitalizzazione delle procedure (SUAP & SUE)” – SUE è adeguare alle
+   “Specifiche tecniche” la propria Piattaforma SUE per allineare i sistemi all’ecosistema di
+   interoperabilità già in costruzione per i SUAP;
+b) L’oggetto del contratto è l’acquisizione della soluzione GisMaster SUE - Sportello Unico
+   dell’Edilizia per l’adeguamento tecnologico componenti: (Front-Office, Back-Office, Enti
+   Terzi) secondo le specifiche tecniche di interoperabilità dei sistemi SUE inclusi di integrazione
+   con Sistema informatico degli Sportelli Unici (SSU);
+c) Le clausole essenziali sono esplicitate nella richiesta di offerta e nell’offerta stessa conservata
+   in atti, mentre quale clausola speciale viene disposta la deroga all’applicazione dell’art. 47,
+   comma 4 che trova la propria motivazione nel modesto importo dell’affidamento;
+d) La procedura di scelta del contraente è l’affidamento diretto in considerazione dell’importo;
+e) Il contratto stipulato mediante sottoscrizione con firma digitale del documento elaborato
+   automaticamente dalla piattaforma CONSIP-MEPA e rimesso per via telematica al fornitore.
+
+RICORDATO che con riferimento al presente affidamento sono stati acquisiti:
+-   Il CUP D51F25001550006 in attuazione delle previsioni specifiche del PNRR;
+-   Il CIG richiesto attraverso la procedura MEPA/ANAC – scheda AD5: BA461DDEFD;
+CONSIDERATO il Decreto Legislativo n. 36 del 31 marzo 2023, “Codice dei contratti pubblici in
+attuazione dell'articolo 1 della legge 21 giugno 2022, n. 78, recante delega al Governo in materia di
+contratti pubblici” e, in particolare, gli art. 15, comma 5, che la funzione primaria del Responsabile
+Unico di Progetto è quella di assicurare “il completamento dell’intervento pubblico nei termini
+previsti e nel rispetto degli obiettivi connessi al suo incarico”, in attuazione del principio del
+risultato di cui all’art. 1, rispettando le tempistiche preventivate, il livello di qualità richiesto e la
+manutenzione programmata, oltre a vigilare sul rispetto delle norme di sicurezza e salute dei
+lavoratori.
+CONSIDERATO CHE:
+    •   L'art. 15 del D.Lgs. n. 36/2023 prevede la nomina di un RUP per ogni intervento pubblico
+        da realizzare mediante un contratto;
+    •   Il RUP ha il compito di coordinare le fasi di programmazione, progettazione, affidamento ed
+        esecuzione delle procedure soggette al Codice dei Contratti Pubblici;
+    •   Il RUP deve garantire il rispetto dei tempi e dei costi previsti per la realizzazione dei
+        progetti, nonché la qualità degli interventi;
+DI DARE ATTO che si conferma quale responsabile di progetto il RUP già nominato con
+determinazione n° 8 del 03/02/2026, Odasso Giovanni Secondo, responsabile del servizio
+finanziario;
+RITENUTO, in relazione all’assetto organizzativo dell’Ente, con riferimento alla natura, valore
+economico ed altre condizioni per lo svolgimento del servizio la funzione di direttore
+dell’esecuzione viene svolta dal predetto responsabile unico di progetto RUP;
+VISTO il T.U. delle Leggi sull’Ordinamento degli Enti Locali, approvato con D.lgs. 18.08.2000 n.
+267;
+ATTESO che:
+- La sottoscrizione del presente provvedimento assorbe l’emissione del parere di regolarità
+   amministrativa attestante la regolarità e la correttezza dell'azione amministrativa ai sensi
+   dell’art. 147 bis del TUEL;
+- Non sussistono situazioni di conflitto di interesse anche potenziale nei confronti del
+   responsabile del procedimento;
+- Il presente provvedimento è congruente rispetto alle misure di prevenzione della corruzione
+   contemplate nel vigente PIAO;
+- Il presente provvedimento è conforme al Codice di comportamento dei dipendenti pubblici
+   vigente in questo Ente;
+ACCERTATA in qualità di Responsabile del Servizio Finanziario, la regolarità contabile attestante
+la copertura finanziaria del presente provvedimento, ai sensi degli articoli 147-bis, comma 1, 151
+comma 4 e 153 comma 5 del D.Lgs. n. 267/2000 e del vigente Regolamento comunale sui controlli
+interni;
+ACCERTATO, ai sensi dell’art. 9, del D.L. 1^ luglio 2009, n. 78 convertito con modificazioni dalla
+Legge 3 agosto 2009, n. 102 ed ai sensi e per gli effetti dell’art. 183 comma 8 del DLgs 267/2000 e
+s.m. e i. che il programma dei pagamenti conseguenti l’assunzione degli impegni di spesa del
+presente provvedimento è compatibile con i relativi stanziamenti di cassa e con i vincoli di finanza
+pubblica;
+
+DI DARE ATTO che ai sensi dell’articolo 1, comma 629, lettera b), della legge 23 dicembre 2014,
+n. 190 (legge di stabilità 2015) in tema del così detto split payment si provvederà a trattenere la
+quota relativa all’IVA per versarla direttamente l’Erario con le modalità stabilite dal Decreto del
+Ministero dell’Economia.
+
+                                       DETERMINA
+
+
+1.   DI CONFERMARE le premesse a costituire parte integrante e sostanziale del presente
+     dispositivo;
+2.   DI AFFIDARE direttamente alla TECHNICAL DESIGN SRL, P.IVA 00595270042 con sede
+     in Via San Giovanni Bosco n. 7/D – CUNEO (CN), per il prezzo di € 5.0002,00 iva compresa
+     la fornitura modulo software GisMaster SUE - Sportello Unico dell’Edilizia per l’adeguamento
+     tecnologico componenti: (Front-Office, Back-Office, Enti Terzi) secondo le specifiche tecniche
+     di interoperabilità dei sistemi SUE nell'ambito del Sub-investimento 2.2.3 del PNRR inclusi di
+     integrazione con Sistema informatico degli Sportelli Unici (SSU), aggiornamento della
+     modulistica attualmente utilizzata e supporto telefonico e in teleassistenza al personale
+     operatore per la gestione delle nuove funzionalità per i servizi finanziati con la misura in
+     oggetto:
+     § Adeguamento componente di Back office
+     § Adeguamento componente di Front office
+     § Adeguamento componente informatica Enti terzi
+
+3.    DI DARE ATTO che il presente provvedimento costituisce determina a contrarre ai sensi
+      dell’art. 192 del D.Lgs. 267/2000 e che pertanto:
+     a) Il fine che si intende perseguire è l’attuazione degli obiettivi individuati dal PNRR -
+         Missione 1: Innovazione, competitività e cultura - componente 1: Digitalizzazione della Pa
+         ed in particolare Investimento 2.2 “Task Force digitalizzazione, monitoraggio e
+         performance”, Sub-investimento 2.2.3 “Digitalizzazione delle procedure (SUAP & SUE)” –
+         SUE è adeguare alle “Specifiche tecniche” la propria Piattaforma SUE per allineare i sistemi
+         all’ecosistema di interoperabilità già in costruzione per i SUAP;
+     b) L’oggetto del contratto è l’acquisizione della soluzione GisMaster SUE - Sportello Unico
+         dell’Edilizia per l’adeguamento tecnologico componenti: (Front-Office, Back-Office, Enti
+         Terzi) secondo le specifiche tecniche di interoperabilità dei sistemi SUE inclusi di
+         integrazione con Sistema informatico degli Sportelli Unici (SSU);
+     c) Le clausole essenziali sono esplicitate nella richiesta di offerta e nell’offerta stessa
+         conservata in atti, mentre quale clausola speciale viene disposta la deroga all’applicazione
+         dell’art. 47, comma 4 che trova la propria motivazione nel modesto importo
+         dell’affidamento;
+     d) La procedura di scelta del contraente è l’affidamento diretto in considerazione dell’importo;
+     e) Il contratto stipulato mediante sottoscrizione con firma digitale del documento elaborato
+         automaticamente dalla piattaforma CONSIP-MEPA e rimesso per via telematica al
+         fornitore.
+
+4.   DI DARE ATTO che l’affidamento viene effettuato in esito positivo dei controlli di legge e che
+     l’operatore è in possesso di tutte le qualificazioni e requisiti tecnologici e giuridici previsti dal
+     codice degli appalti e disposizioni di settore PNRR;
+
+5.   DI DARE ATTO che:
+     A) L’affidamento e la successiva gestione consentono di rispettare tutti gli obblighi posti a
+         carico dei soggetti attuatori dal precitato D.L. 77/2021 recante “Governance del Piano
+         nazionale di rilancio e resilienza e prime misure di rafforzamento delle strutture
+         amministrative e di accelerazione e snellimento delle procedure”, convertito nella Legge
+         108/2021, meglio sopra specificati;
+     B) Risultano sussistenti tutti i presupposti per l’ammissibilità della spesa individuati dal art.7
+         dell’Avviso in oggetto:
+         1) l’intervento è coerente con la Scheda progetto approvata dal Dipartimento della
+             funzione pubblica sul Sub-investimento 2.2.3 con decreto n. ID 37393219 del 13
+             dicembre 2021 (come modificata con decreto n.ID 42946517 del 10 novembre 2022)
+             nonché con i target e milestone previsti dal PNRR, citati al punto 1 del presente
+             Avviso;
+         2) l’intervento è coerente con quanto previsto nell’Allegato 2 al presente Avviso;
+         3) l’intervento verrà completato dal Soggetto attuatore entro il termine di 120 giorni a
+             partire dalla pubblicazione del decreto di ammissione a finanziamento;
+         4) l’intervento non è finanziato da altri fondi pubblici, nazionali, regionali o europei e
+             rispettano il principio di addizionalità del sostegno dell’Unione europea previsto
+             dall’art. 9 del Regolamento (UE) 2021/241;
+          5) l’intervento deve rispettare il principio di non arrecare un danno significativo agli
+             obiettivi ambientali ai sensi dell'articolo 17 del Regolamento (UE) 2020/852 (DNSH);
+          6) la realizzazione dell’intervento è coerente con i principi e gli obblighi specifici del
+             PNRR e, ove applicabili, ai principi del Tagging clima e digitale, della parità di genere,
+             della protezione e valorizzazione dei giovani;
+          7) l’attuazione dell’intervento prevede il rispetto delle norme nazionali ed europee
+             applicabili, ivi incluse quelle in materia di trasparenza, prevenzione della corruzione,
+             tutela dei diversamente abili, parità di trattamento, non discriminazione,
+             proporzionalità e pubblicità;
+
+
+INOLTRE:
+1) Il CUP relativo all’intervento è D51F25001550006;
+2) Il CIG acquisito per l’affidamento è il seguente – SCHEDA ANAC AD5 - BA461DDEFD;
+3) La spesa viene integralmente finanziata con i fondi PNRR M1C1 Subinvestimento 2.2.3
+   “Digitalizzazione delle procedure (SUAP & SUE)” – SUE che trovano alla codifica 01.11.2.202
+   CAP. 6430/16/1 - PNRR MISURA 2.2.3 - Digitalizzazione delle procedure (SUAP & SUE)” –
+   SUE – Comuni. - del bilancio 2026/2028;
+
+     C) L’adozione del presente provvedimento e le azioni conseguenti contribuiscono al
+        raggiungimento di quanto previsto dal PNRR Missione 1 – Componente 1 – Investimento
+        2.2: Task Force digitalizzazione, monitoraggio e performance - Sub-investimento 2.2.3
+        “Digitalizzazione delle procedure (SUAP & SUE)” – SUE:
+        - 60 Target M1C1-63: completa semplificazione e creazione di un archivio di tutte le
+           procedure semplificate e dei corrispondenti regimi amministrativi con piena validità
+           giuridica su tutto il territorio nazionale, per un totale di n. 600 procedure critiche, con
+           scadenza al 30 giugno 2026.
+     D) Verrà garantita l’attuazione di quanto previsto dal D.L. 77/2021 recante “Governance del
+        Piano nazionale di rilancio e resilienza e prime misure di rafforzamento delle strutture
+        amministrative e di accelerazione e snellimento delle procedure”, convertito nella Legge
+        108/2021, che disciplina il processo per la realizzazione degli obiettivi individuati da ogni
+        singolo avviso con particolare riferimento agli oneri posti a carico dei soggetti attuatori
+        anche per quanto concerne la gestione documentale;
+
+6.   DI IMPEGNARE in virtù delle motivazioni sopra riportate la spesa di euro 5.0002,00 alla
+     Missione 01, Programma 11 Titolo II Macroaggregato 202 Cap. 6430.16.1 del Bilancio 2026;
+7.   DI DARE ATTO, in qualità di Responsabile del Servizio Finanziario, ai sensi dell’art. 147-bis,
+     comma 1 e dell’art. 153 comma 5 del Dlgs 267/2000, della regolarità contabile e della
+     copertura finanziaria della presente determinazione, confermata alla registrazione dell’impegno
+     di spesa, ai sensi dell’art. 183, comma 5 del DLgs 18.08.2000, n. 267;
+8.   DI CERTIFICARE che, ai sensi dell'art. 9 del D.L. numero 78/2009 convertito nella Legge
+     numero 102/2009, e dell'art. 183, comma 8 del D.Lgs. 267/2000, il programma dei pagamenti
+     conseguenti l'assunzione degli impegni di spesa del presente provvedimento è compatibile con i
+     relativi stanziamenti di cassa e con i vincoli di finanza pubblica;
+9.   DI DARE EVIDENZA che l’intervento in oggetto è finanziato dall’Unione Europea – Next
+     Generation EU – nell’ambito del PIANO NAZIONALE DI RIPRESA E RESILIENZA -
+     MISSIONE     1   -    COMPONENTE        1     –    INVESTIMENTO         2.2:  TASK
+     FORCEMDIGITALIZZAZIONE,          MONITORAGGIO         E     PERFORMANCE        SUB-
+    INVESTIMENTO 2.2.3 “DIGITALIZZAZIONE DELLE PROCEDURE (SUAP &
+    SUE)” - SUE come da decreto ID PROT. 62321813 del 14/11/2025;
+10. DI IMPEGNARSI altresì a fornire un’adeguata diffusione e promozione del progetto, anche
+    online, sia web che social, in linea con quanto previsto dalla Strategia di Comunicazione del
+    PNRR ed a fornire i documenti e le informazioni necessarie secondo le tempistiche previste e le
+    scadenze stabilite dai Regolamenti comunitari e dall’Amministrazione responsabile per tutta la
+    durata del progetto;
+11. Di provvedere all’inserimento nella piattaforma “PA DIGITALE 2026” dei dati richiesti nelle
+    sezioni 1 “Soggetti realizzatori”, 2 “Assegnazioni attività” e 3 “Caricamento contratti” come
+    previsto nell’Avviso in oggetto entro il termine per la contrattualizzazione stabilito;
+12. DI DARE ATTO che il RESPONSABILE UNICO DI PROGETTO (RUP) è Odasso Giovanni
+    Secondo;
+13. DI DARE ATTO che in relazione alla natura, valore economico ed altre condizioni per lo
+    svolgimento del servizio la funzione di direttore dell’esecuzione viene svolta dal predetto
+    responsabile unico di progetto RUP;
+14. DI DEMANDARE al RUP:
+
+    • Anche per mezzo degli Uffici competenti, tutti gli adempimenti derivanti dalla presente
+       determinazione;
+
+    • Gli adempimenti in materia di comunicazioni e trasparenza di cui agli artt.20 e 23 del d.lgs.
+       36/2023, compresa la pubblicazione dell’avviso sui risultati delle procedure di affidamento
+       ai sensi dell’art. 50, comma 9 del Dlgs n. 36/2023
+Letto, confermato e sottoscritto.
+                                                           Il Responsabile del Servizio
+                                                               Firmato Digitalmente
+                                                           Giovanni Secondo ODASSO
+
+
+
+
+                     PARERI AI SENSI DELL’ART. 147 bis T.U.E.L. 267/2000
+
+PARERE DI REGOLARITA’ TECNICA ED AMMINISTRATIVA
+Il sottoscritto Responsabile del Servizio esprime parere favorevole in ordine alla regolarità
+tecnica, attestante la regolarità e la correttezza dell’azione amministrativa del presente atto.
+
+Battifollo, lì 04/02/2026                          Il Responsabile del SERVIZIO FINANZIARIO
+                                                              Firmato Digitalmente
+                                                           Giovanni Secondo ODASSO
+

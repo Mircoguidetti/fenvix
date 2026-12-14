@@ -1,6 +1,39 @@
-# U2 - Architetture rimaste per motivi storici (giro "OLIX da zero", 14/12/2026) - versione 2
+# U2 - Architetture rimaste per motivi storici (giro "OLIX da zero", 14/12/2026) - versione 3
+
+> **IN BREVE - cosa resta dell'idea A (drawback) dopo due revisioni (versione 3, 14/12/2026)**
+>
+> - **Forma scritta (noi prepariamo, un broker firma, prendiamo una %): scartata** per legge (prove sotto).
+> - **Resta una forma, V1a:** software dato in licenza all'importatore-esportatore che presenta il drawback **da sé**
+>   ("own account", R4002:27). Il suo personale sceglie il metodo e le regole (per esempio uno dei metodi contabili
+>   ammessi da 19 CFR 190.14, U6018:52-57); il software prende i dati già dichiarati (dichiarazioni d'importazione ed
+>   esportazione), esegue le regole, fa i conti e prepara il file che **l'importatore** invia con il suo accesso ABI.
+>   Nessuna fonte la vieta; le decisioni CBP più vicine sono contrarie solo quando **il software sceglie** i dati
+>   (H068278, H350722, H290535). Condizioni precise e prove: sezione "V1a".
+> - **Ancora aperte ma deboli:** V1b (il software suggerisce o sceglie gli abbinamenti: tre decisioni vicine contro,
+>   nessuna a favore), V2 (software ai broker a prezzo per pratica), V3 riformulata (formazione e dati grezzi, senza
+>   valutare). V4 (protest) è aperta ma fuori dalla riga "cosa vendiamo".
+> - **Valore che resta in V1a:** l'importatore paga un canone invece del 10-30% al broker [U2019; U2033:77]; conviene
+>   solo a chi ha già personale doganale (fai-da-te "raro", privilegi, cauzione, personale [U4004:252-253]; "above
+>   ~$500K/year" [U4026:77]). L'ottimizzazione degli abbinamenti **non** è un vantaggio di V1a: le regole le sceglie
+>   l'importatore, e per i metodi contabili la legge fissa il metodo per almeno un anno (U6018:52).
+> - **Mercato contato su "cosa vendiamo"** (non sui rimborsi; `calcoli/U2_mercato_software.*`): V2 = pratiche x prezzo
+>   = **0,23-0,51 M$/anno** al solo prezzo verificato (9,95 $, CargoWise); 2,3-51 M$ con prezzi ipotetici (100-1.000 $).
+>   V1a = clienti x canone (25-150 k$/anno, venditore): **0,25-1,5 M$/anno ogni 10 clienti**; il numero di importatori
+>   che fanno da sé **non è noto**. Il drawback non chiesto ha **limite basso 0** con soli dati ufficiali.
+> - **Modello di prezzo del progetto (pilot fisso, poi % del risparmio verificato):**
+>   - V1a: **pilot fisso sì**. **% del risparmio: non vietata da nessuna regola trovata** se il fornitore non fa
+>     customs business (111.36(b) riguarda gli accordi dei broker, R4004:17), ma **non verificata** davanti a CBP: un
+>     compenso legato a ogni pratica avvicina il fornitore alla pratica stessa (deduzione; CBP avverte su tariffe
+>     "tied to the entry", J3036:497). Forma più prudente: % del risparmio sul **costo del servizio** (compenso del
+>     broker evitato), misurato una volta l'anno: **non verificato**.
+>   - V2: **pilot fisso sì; % no** (vicina alle commissioni vietate, U4003:66-74; U4001:74-80). Solo prezzo fisso.
+>   - V3 riformulata: **pilot fisso sì; % no** (niente benefici dal lavoro del broker, R4008, HQ 113715).
+> - **Nessuna forma è scartata senza prova. La decisione resta a Mirko.** La prova che decide V1a è una richiesta di
+>   ruling a CBP (gratis; la può chiedere chiunque abbia un interesse diretto, U6017:44): serve il suo "sì".
 
 Ricercatore: Claude (sotto-agente). Partito da zero: non ho letto memo, registro né altre schede (versione 1).
+**Versione 3 (14/12/2026):** corretta dopo la revisione esterna `revisione-U2-giro2.md` (14 rilievi). Risposta punto
+per punto in `docs/ricerca-idee/risposta-revisione-U2-giro2.md`.
 **Versione 2 (14/12/2026):** corretta dopo la revisione esterna `revisione-U2-giro1.md` (18 rilievi). Risposta punto
 per punto in `docs/ricerca-idee/risposta-revisione-U2-giro1.md`. In questa versione ho letto anche la scheda J3 e le
 sue fonti legali (la revisione lo richiedeva).
@@ -21,13 +54,26 @@ U4022 (DHS OIG-20-07, pagine 1-4), U4023 (Census FT-900 finale 2025, tabelle dei
 U4026 (Tariffs Tool). Rilette quelle della revisione: R4001-R4005, R4007-R4011. Lette dalla scheda J3 (ramo
 `claude/agenti`): J3036 (HQ H350722), J3037 (HQ 114199), J3022 (Pax/Sacra), J3020, J3029, J3044 (dati Tesoro).
 
+**Totale ID letti per intero (versioni 1 e 2): 35** (25 + 10).
+
+**Fonti nuove della versione 3 (U6001-U6018).** Lette per intero: U6002 (HQ 114654, testo su un sito terzo,
+open-gov.usebase.io, non su CBP), U6015 (Federal Register 19/1/2018, stima CBP delle pratiche di drawback), U6016
+(idem 2014), U6017 (19 CFR 177.1), U6018 (19 CFR 190.14, eCFR). Lette nelle parti pertinenti: U6003 (190.14 su
+Cornell, stessa norma), U6008 (FTZ Board, rapporto annuale 2023: totali ed esportazioni), U6011, U6013, U6014
+(Federal Register 2020 e 2025: solo il modulo 7553). Bloccate o vuote: U6001 (eCFR, CAPTCHA), U6005 (CATAIR drawback
+CBP, 403), U6006 (UPS, 403), U6007 (archivio web, connessione rifiutata), U6009 (Kroll, 403), U6010 e U6012 (Justia,
+403). U6004 (avviso CBP sull'elenco dei venditori ABI) contiene solo il link all'elenco, che resta bloccato.
+**Totale ID letti per intero: 40** (35 + 5).
+
 **Pagine bloccate (9 + 8):** U2003, U2008, U2012, U2016, U2021, U2023, U2026, U2029, U2030 (versione 1); U4005 (FAQ CBP
 drawback, 403), U4006 e U4011 (elenco CBP dei venditori di software ABI, 403), U4018 (Barnes Richardson, nessuna
 risposta), U4020 e U4021 (GAO-20-182, 403), U4024 (HSToday, 403), U4025 (G2, DutyCalc, 403).
 
 **Calcoli:** `docs/ricerca-idee/calcoli/U2_drawback.py/.awk/.out` (rifatto: secondo modo con un'altra base dati),
 `U2_deduzioni.py/.awk/.out` (aggiunto il tetto del "sotto soglia"), `U2_edi_freight.py/.awk/.out` (aggiunto
-l'errore medio della fonte per D).
+l'errore medio della fonte per D; versione 3: le due letture della fonte), `U2_mercato_software.py/.awk/.out`
+(versione 3: mercato delle varianti a software, pratiche x prezzo e clienti x canone; limite basso del non chiesto con
+il tetto 7,49 mld $ e senza zone franche).
 
 ---
 
@@ -56,8 +102,9 @@ può prendere una percentuale legata alle pratiche (vedi Idea A) [fonte: R4004:1
 che incrocia anni di importazioni ed esportazioni di un'azienda USA, calcola il rimborso e prepara la pratica; per
 importatori che riesportano, con recupero annuo 50.000-500.000 $; pagato a percentuale del rimborso.
 
-**Stato dopo la revisione: questa forma è scartata** (prove sotto, "Il vincolo di legge"). **Restano aperte quattro
-varianti** (V1-V4, più sotto) che nessuna fonte trovata chiude. La decisione finale è di Mirko.
+**Stato dopo due revisioni: questa forma è scartata** (prove sotto, "Il vincolo di legge"). **Resta in piedi V1a**
+(software all'importatore che fa da sé, regole scelte dal suo personale); V1b, V2, V3 riformulata e V4 sono aperte
+ma deboli (tabella "Varianti"). La decisione finale è di Mirko.
 
 ### Il vincolo di legge (nuovo, rilievi R1, R2, R3)
 Non sono un avvocato; ho letto i testi ufficiali e le decisioni CBP scaricate per intero. Un parere legale non c'è.
@@ -105,17 +152,25 @@ Non sono un avvocato; ho letto i testi ufficiali e le decisioni CBP scaricate pe
 
 ### Difensore (poi) - corretto
 - La soglia storica è documentata da tre venditori diversi: Pax (broker sotto 100k$ no) [U2019], GingerControl
-  (sotto 500k$ trascurati) [U2033:63], AIM/Caspian (">90% degli aventi diritto non chiede") [U2022:43, 48].
-- Il mercato c'è anche con dati **ufficiali** (calcolo rifatto, vedi (3)): 2,3-7,3 mld $/anno non chiesti senza la
-  232, 3,2-10,2 con la 232.
-- **Esistono fornitori di software di drawback senza licenza di broker, legali e pagati a canone o a pratica:**
-  CargoWise (WiseTech, Australia) fa "the necessary calculations" del drawback e lo invia in ACE [fonte: U4008:190]; lo
-  fa pagare ai broker **9,95 $ per pratica di drawback** ("Import, Inwards Duty Deferral/FTZ, Drawback Procedures ...
-  Per Formal Procedure $9.95") [fonte: U4016:217-224, listino], e la tariffa va per difetto in fattura all'importatore come
-  "CargoWise Automation Fee" [fonte: U4009:185, 208]. MIC (Austria) vende un software di drawback USA con "automated
-  reconciliation" [fonte: U4027:111, 176]. "DutyCalc", usato dal "90%" dei
-  fornitori di drawback [fonte: J3022:111, detto dalla CEO di Pax]. Pax vende anche solo software "ABI-certified" agli
-  esperti di drawback, che "select the right provisions" [fonte: J3022:175].
+  (sotto 500k$ trascurati) [U2033:63, 150-151], AIM/Caspian (">90% degli aventi diritto non chiede") [U2022:43, 48].
+- Il drawback non chiesto: 5,5-6,9 mld $/anno senza la 232 e 7,6-9,6 con la 232 nella **parte comune** dei due metodi,
+  ma il minimo viene solo dalla stima degli specialisti; con soli dati ufficiali il limite basso è **0** (vedi (3)).
+  **Non è il nostro mercato** (sono soldi dell'importatore): il mercato delle varianti è in (3).
+- **Esistono fornitori di software di drawback in vendita, a canone o a pratica, non contestati pubblicamente
+  (licenza di broker: non verificata):** CargoWise (WiseTech, Australia) fa "the necessary calculations" del drawback
+  e lo invia in ACE [fonte: U4008:190], ma le righe della pratica le sceglie l'operatore del broker [U4008:187-188]; lo
+  fa pagare ai broker **9,95 $ per pratica** ("Import, Inwards Duty Deferral/FTZ, Drawback Procedures ... Per Formal
+  Procedure $9.95": stesso prezzo per ogni procedura formale, non un prezzo fatto per il drawback) [fonte:
+  U4016:217-224, listino], e la tariffa va per difetto in fattura all'importatore come "CargoWise Automation Fee" [fonte:
+  U4009:185, 208]. MIC (Austria) vende un software di drawback USA con "automated reconciliation" e "configurable stock
+  withdrawal logic", cioè regole configurate dal cliente [fonte: U4027:106, 111]. "DutyCalc", usato dal "90%" dei
+  fornitori di drawback [fonte: J3022:111, detto dalla CEO di Pax]; che non abbia licenza: nessuna fonte. (Pax non è
+  un esempio: si definisce "the AI-native broker" [J3020:51].)
+- **CBP ha già trattato il caso "software ABI installato presso chi dichiara da sé":** in HQ 114654 (1999) una società
+  senza licenza installa software ABI presso aziende che dichiarano in proprio; CBP vieta solo il consiglio specifico,
+  le discussioni con CBP senza il cliente e la preparazione per il cliente, e ammette istruzione generale e audit dopo
+  la dichiarazione [U6002:39-41, 56-63]. L'installazione del software in sé non è indicata come customs business
+  (lettura mia: la decisione non lo dice in modo esplicito).
 - **Il fai-da-te dell'importatore è legale e servito da software:** "Can I file duty drawback myself? Yes, through ACE
   if you are an ABI-certified filer" e, nel percorso fai-da-te, "You license drawback software ... and run the
   matching yourself" [fonte: U4004:219, 252-253, Alliance, che è un broker concorrente]. Gli importatori sono ammessi ad ABI
@@ -130,13 +185,17 @@ Non sono un avvocato; ho letto i testi ufficiali e le decisioni CBP scaricate pe
 ### Le 5 caratteristiche OLIX (forma scritta / varianti)
 1. **Grande collo di bottiglia: in parte.** Ore di specialisti e soglie [U2019, U2033:63]; ma i numeri del "non
    chiesto" grandi sono di venditori; il dato ufficiale è sul chiesto (1,25 mld $ nel 2018) [U4022:139].
-2. **Architettura alternativa: no.** Abbinamento algoritmico + lettura AI è già il prodotto di Pax, Caspian, Zollback,
-   Alliance ("global optimization") [J3022:118-125; U4004; U4012]. Stesso processo, stesso approccio.
+2. **Architettura alternativa: no.** Abbinamento algoritmico + lettura AI è già il prodotto di Pax, Caspian, Alliance
+   ("global optimization") [J3022:118-125; U4004:219]. Stesso processo, stesso approccio. (Zollback tolto: compare
+   solo in una pagina pubblicitaria, U4012.)
 3. **Vantaggio strutturale: no.** La dipendenza dal broker con licenza è obbligatoria per legge quando si lavora per
-   altri [J3036:425-430]. Nella variante V1 (l'importatore fa da sé) la dipendenza si sposta sul personale
+   altri [J3036:425-430]. Nella variante V1a (l'importatore fa da sé) la dipendenza si sposta sul personale
    dell'importatore, non sparisce.
-4. **Mercato grande: sì.** Dazi FY2025 195 mld $ [U2032:81]; drawback chiesto 0,9-1,25 mld $/anno già prima dei dazi
-   2025 [U4022]; concorrenti con soldi: Caspian 5,4 M$ seed [U2018:22], Pax 4,5 M$ [J3020:70], broker storici.
+4. **Mercato grande: sì per la forma scritta (rimborsi), NON dimostrato per le varianti a software.** Dazi FY2025 195
+   mld $ [U2032:81]; drawback chiesto 0,63-1,25 mld $/anno nel 2011-2018, media 0,9 [U4022:131-141]. Ma per le varianti
+   si conta quello che pagano a noi: V2 0,23-0,51 M$/anno al prezzo verificato; V1a 0,25-1,5 M$/anno ogni 10 clienti,
+   numero di clienti non noto [`U2_mercato_software.out`]. Concorrenti con soldi: Caspian 5,4 M$ seed [U2018:22], Pax
+   4,5 M$ [J3020:70], broker storici.
 5. **Nuova economia: in parte.** Le pratiche da 50-500k$ diventano convenienti con l'AI [deduzione], ma la fascia è già
    contesa (Caspian, Pax, Flexport) [U2018:65-72; J3 righe 116-119].
 **Non è "stile OLIX"** nella forma scritta (1 sì, 2 in parte, 2 no).
@@ -154,8 +213,10 @@ pagata a pratica" [U4016]. La regola passa solo per chi non ha già uno di quest
   delle vendite indietro per brand sotto 50 M$", numero del venditore [U2019]); Charter, Comstock & Holt, J.M.
   Rodgers, Alliance, C.H. Robinson, Flexport [U2020, U2022, U2024, U4004]. "Zollback" (licenza in casa, a percentuale)
   compare solo in una pagina pubblicitaria [U4012]; J3 non l'ha trovato altrove: non lo conto.
-- Software senza licenza, a canone o a pratica: CargoWise 9,95 $/pratica [U4016]; MIC [U4027]; Descartes [U4010];
-  DutyCalc [J3022:111]; licenze enterprise 25.000-150.000+ $/anno "depending on transaction volume" [U4026:107].
+- Software a canone o a pratica (licenza di broker non verificata; non contestati pubblicamente): CargoWise 9,95
+  $/pratica [U4016]; MIC [U4027]; Descartes [U4010]; DutyCalc [J3022:111]; licenze enterprise 25.000-150.000+ $/anno
+  "depending on transaction volume" [U4026:107]; la stessa riga: "Most importers pay nothing for software directly",
+  paga il broker.
 - GingerControl: software + "drawback filing partner", prezzo "quoted for scope" [U2033:61]; ha tolto la contingency.
 - Prezzi del servizio: contingency 15-30% [U2033:77], 10-20% [U2019]. **Nessun fornitore senza licenza trovato che
   prenda una percentuale del rimborso** (cercato: U4012, U4026, U2033, J3).
@@ -174,22 +235,50 @@ Firma: CFO o responsabile trade compliance dell'importatore [fonte: J3, H2044; n
 - **Metodo 2 (indipendente, altra base dati ufficiale):** rimborsabile sulle riesportazioni = riesportazioni 2025
   420,8 mld $ [U4023:2315] x aliquota media (base / importazioni 2025 3.414,5 mld $ [U4023:376]) x 0,99 x k, meno il
   chiesto (quota ufficiale 2018: 1,25 / 41,3 = 3,03% [U4022:139]). k = quota delle riesportazioni che ha pagato dazi
-  all'aliquota media, IPOTESI 0,5-1. Risultato: **3,2-9,6 mld $** con la 232, **2,3-6,9 mld $** senza la 232. Copre
-  solo la merce riesportata (non manifattura né sostituzione), quindi tende a stare basso; il periodo dei dazi (FY2025)
-  e delle importazioni (anno solare 2025) non coincide di 3 mesi.
-- Controllo: tutti i rimborsi doganali FY2025 sono 7,49 mld $ [J3044] (tetto del drawback pagato); usandolo come
-  "chiesto", il non chiesto (con 232, k=1) scende a 5,3 mld $.
-- **Intervallo che regge con i due metodi: 2,3-7,3 mld $/anno senza 232; 3,2-10,2 con 232.** Commissioni di mercato
-  (10-30%): 0,23-2,2 mld $/anno senza 232. **Per noi la percentuale nella forma scritta è vietata (R2).**
+  all'aliquota media, IPOTESI 0,5-1. Risultato: **3,2-9,6 mld $** con la 232, **2,3-6,9 mld $** senza la 232. Il
+  periodo dei dazi (FY2025) e delle importazioni (anno solare 2025) non coincide di 3 mesi. **Direzione dell'errore non
+  nota** (corretto nella versione 3, rilievo M2): le riesportazioni Census comprendono merce di zone franche e depositi
+  doganali, senza dazi [R9103:620-623], che spinge in alto; manifattura e sostituzione (non contate) spingono in basso.
+- **Limite basso che regge (versione 3, `U2_mercato_software.*`, sezione 5):** tolte tutte le esportazioni delle zone
+  franche (148,8 mld $ nel 2023 [U6008:151-152, 388], scalate al 2025: 190,3; è più del necessario, perché il 68% degli
+  ingressi in FTZ è merce nazionale [U6008:140]) e tutto l'oro esportato (51,7 mld $ [U4023:2312]); restano 178,9 mld $.
+  Depositi doganali: nessun dato (restano dentro k). Usando come "chiesto" il tetto ufficiale di tutti i rimborsi FY2025
+  (7,49 mld $ [J3044]): non chiesto **-4,8 / -2,0 mld $ con la 232, -5,5 / -3,6 senza** (k = 0,5 / 1). **Limite basso con
+  soli dati ufficiali: 0.** Il Metodo 2 non esclude che il non chiesto sia vicino a zero.
+- **Parte comune dei due metodi** (non l'unione, rilievo M1): **5,5-6,9 mld $/anno senza 232; 7,6-9,6 con 232**. Il
+  minimo della parte comune viene solo dal Metodo 1 (stima di specialisti, non ufficiale).
+- **Questi miliardi non sono il nostro mercato** (rilievo A3): sono rimborsi, soldi dell'importatore. Le commissioni dei
+  broker (10-30%) sono soldi del broker. Per noi la percentuale nella forma scritta è vietata (R2).
+
+**Mercato delle varianti, contato su "cosa vendiamo" (versione 3, `calcoli/U2_mercato_software.py`, rifatto in
+`.awk` con altri procedimenti; uscite `.out` e `_awk.out`).**
+Riga: V1a = licenza a importatori-esportatori USA che presentano il drawback da sé; V2 = software ai broker a prezzo
+per pratica. Si conta solo quello che pagano a noi.
+- **Pratiche di drawback all'anno, due modi indipendenti:** (1) GAO: oltre 35.000 pratiche ACE dal 24/2/2018 al
+  23/8/2019 [U2024:165; U4022:113] = **23.440/anno** (basso: in quel periodo valeva ancora il vecchio regime,
+  U4022:99); (2) CBP, stima ufficiale del 19/1/2018: modulo 7551 "Drawback Entry", **2.516 dichiaranti, 50.836
+  pratiche/anno**, 29.652 ore [U6015:151-165] (l'awk la rifà dalle ore: 50.832). Nel 2014: 6.000 dichiaranti, 120.000
+  pratiche [U6016:93-95]. Dati del 2018: oggi i volumi sono probabilmente più alti (**non verificato**).
+- **V2 = pratiche x prezzo:** al solo prezzo verificato (9,95 $, CargoWise [U4016:217-224]) **0,23-0,51 M$/anno**; con
+  prezzi IPOTETICI 100 $ = 2,3-5,1 M$; 1.000 $ = 23-51 M$.
+- **V1a = clienti x canone:** licenze 25-150 k$/anno [U4026:107, venditore] = **0,25-1,5 M$/anno ogni 10 clienti**. Quanti
+  importatori presentano il drawback da sé: **non trovato**. Tetto irrealistico: tutti i 2.516 dichiaranti (broker
+  compresi) = 63-377 M$/anno. Limite basso che regge: **non determinabile**.
+- **Controllo dall'alto, dai soldi (modo indipendente):** pratica media 24.600 $ (CBP 2018: 1,25 mld $ / 50.836) o 57.100
+  $ (GAO: 2 mld $ / 35.000); il broker prende 2.500-17.100 $ a pratica (10-30%). 9,95 $ è lo 0,06-0,4% del compenso del
+  broker. Spesa totale per il servizio drawback 2018: 125-375 M$/anno: tutto il mercato V2 calcolato ci sta sotto.
 - Cliente singolo: con recupero 150 k$/anno, un canone fisso di 10 k$ sarebbe il 6,7% del recupero (calcolo). **Quanti
   importatori-esportatori USA stanno nella fascia 50-500 k$: non verificato** (nessun dato trovato).
 
 ### (4) Difendibile contro "lo rifaccio con Claude e open source"?
 Poco. Il motore di abbinamento si copia, e Pax lo descrive come "prompt engineering" su modelli intercambiabili [J3, su
 J3022]. Non si copiano: licenza di broker, collegamento ABI, privilegi di pagamento anticipato, storico di pratiche
-accettate [J3029:26; U4004] - **cioè proprio quello che noi non abbiamo**. Nelle varianti a software (V1, V2) si
-difende solo con la qualità dell'ottimizzazione misurata (GingerControl dichiara +15-20% sull'Excel, venditore
-[U2033:143]) e con le integrazioni con gli ERP.
+accettate [J3029:26; U4004] - **cioè proprio quello che noi non abbiamo**. In V1a l'ottimizzazione **non** può essere
+il vantaggio (le regole le sceglie l'importatore; i metodi contabili sono fissati dalla legge e vanno usati per almeno
+un anno, U6018:52-57; un metodo nuovo deve essere "revenue neutral or favorable to the Government", U6018:311). V1a si
+difende solo con le integrazioni (ERP, dati ACE), con i controlli che evitano gli scarti di CBP e con un prezzo fisso
+più basso del 10-30% del broker: **difesa debole**. In V1b e V2 si difenderebbe con l'ottimizzazione misurata
+(GingerControl dichiara +15-20% sull'Excel, venditore [U2033:143]), ma V1b è la forma con più prove contro.
 
 ### Varianti aperte (non chiuse da prove; decide Mirko)
 | Variante | Pro (fonte) | Contro (fonte) | Prezzo compatibile con il progetto | Prova che decide |

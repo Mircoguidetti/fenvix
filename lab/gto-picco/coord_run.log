@@ -1,0 +1,21 @@
+KIT 2017: 29 aziende, 34944 quarti d'ora, 364 giorni
+KIT 2016: 20 aziende, 35140 quarti d'ora, 366 giorni
+preparazione 5 s
+q scelto sul 2016 (minimo del rapporto annuo medio):
+   N=8 batt 0.5: q=0.9
+   N=8 batt 1.0: q=0.85
+   N=8 spost (0.05, 2): q=0.95
+   N=8 spost (0.05, 4): q=0.95
+   N=8 spost (0.1, 2): q=0.95
+   N=8 spost (0.1, 4): q=0.8
+   N=8 spost (0.2, 2): q=0.95
+   N=8 spost (0.2, 4): q=1.0
+   N=20 batt 0.5: q=0.9
+   N=20 batt 1.0: q=0.85
+   N=20 spost (0.05, 2): q=0.8
+   N=20 spost (0.05, 4): q=0.95
+   N=20 spost (0.1, 2): q=0.85
+   N=20 spost (0.1, 4): q=0.65
+   N=20 spost (0.2, 2): q=0.6
+   N=20 spost (0.2, 4): q=0.9
+taratura 87 s

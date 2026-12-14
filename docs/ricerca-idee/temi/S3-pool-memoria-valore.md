@@ -1,8 +1,9 @@
 # S3 - Pool di memoria tra server (solo software): valore per il cliente e alternative gratuite
 
 Data: 14/12/2026. Ricercatore tema S3. Ruolo: prima avvocato del diavolo, poi difensore.
-**Versione 3**, dopo le revisioni esterne `revisione-S-giro1.md` e `revisione-S-giro2.md`. Le risposte ai rilievi,
-una per una, sono in `risposta-revisione-S-giro1.md` e `risposta-revisione-S-giro2.md`.
+**Versione 4**, dopo le revisioni esterne `revisione-S-giro1.md`, `revisione-S-giro2.md` e `revisione-S-giro3.md`.
+Le risposte ai rilievi, una per una, sono in `risposta-revisione-S-giro1.md`, `risposta-revisione-S-giro2.md` e
+`risposta-revisione-S-giro3.md`.
 
 **Pagine lette per intero (17):** S3001 (Pond v2, Azure), S3002 (Memtrade), S3003 (sfide della memoria disaggregata),
 S3004 (Proxmox VE HA/CRS, manuale 9.3), S3005 (forum Proxmox, Dynamic Load/auto-rebalance), S3006 (OpenStack,
@@ -14,6 +15,8 @@ S3019 (traccia Alibaba, cluster co-locato).
 S4001-S4010 (sito Kove e MemVerge, ora raggiungibili), S4017 (AIFM), R1005/R1006 (Swap Tiers, swap_ops).
 **Aggiunte nel giro 3 (lette):** R3007 (Micron 7450, dal revisore), S5002 (latenza dello stack TCP di Linux, SIGCOMM
 2026), S5003 (Optane P5810X), S5004 (Kioxia CM6/CD6), S5005 (prova StorageReview di NVMe Gen5, 2026), S5007 (ublk).
+**Aggiunte nel giro 4 (lette):** R8001 (FluidMem, ICDCS 2020, dal revisore), S6001 (StarWind, NVMe-oF su TCP/RDMA,
+4 KiB a coda 1; venditore); riletti S1021 r.61-63 (memoria "idle" di Google) e S1024 r.20-21 (Senpai, PSI).
 **Bloccate:** S3009 (Watcher workload-balance, HTTP 404). S3011 (Kove) bloccata nel giro 1; nel giro 2 il sito Kove si
 apre (S4001-S4010).
 **Calcoli:** `calcoli/S3_pool_vs_tiering.py` (formula sul totale, uscita `.out`) e `calcoli/S3_pool_vs_tiering.awk`
@@ -24,6 +27,10 @@ livelli. Confronto automatico dei due: 65 righe x 6 colonne, scarto massimo 3 GB
 `calcoli/S3_pareggio_D.py` (formula + bisezione) e `calcoli/S3_pareggio_D.awk` (simulazione a blocchi + scansione):
 la lettura dell'NVMe del cliente D (5-120 µs) è un parametro insieme alla rete X; il pareggio è cercato dal programma.
 Confronto automatico `S3_pareggio_D_confronto.py`: 28 pareggi (scarto massimo 0,05 µs), 660 celle (scarto massimo 4 GB).
+**Giro 4:** `S3_pareggio_D` con due colonne in più (X = 41 e 54,6 µs, TCP del kernel in VM) e la tabella 3 (caso
+"rallentamento ammesso fisso", rilievo G3-M2): confronto 28 pareggi (0,05 µs), 780 celle (4 GB), tabella 3 con
+4 K' (0,0 punti), 20 righe di (A) e 80 celle del pool (3 GB). Nuovo `calcoli/S3_fluidmem_vm.py` / `.awk` (formula
+contro simulazione + scansione): dalle medie in VM di R8001 al page fault remoto e a X; scarto massimo circa 1 µs.
 
 Legenda: [fonte: ID r.N] = letto da me nel file, riga N; "numero del venditore" = dato di chi vende o di un
 iperscalatore che parla di sé; [deduzione] = ragionamento mio; "non verificato" = non ho trovato la prova.
@@ -124,7 +131,7 @@ Risposta alla domanda "il ribilanciamento gratuito risolve lo stranding?": **in 
    NVMe. REMON è un allocatore **in user space** che usa connessioni TCP normali su una scheda comune, "without kernel
    modifications", con RTT 155 µs [S3016 r.505-508, r.513-518, r.960]: lo stack TCP è quasi certamente **quello del
    kernel** (nessun DPDK citato; deduzione mia), non un TCP in user space (nel giro 2 l'avevo scritto male, rilievo
-   R-B6). S3016 trova che REMON "outperforms disk-based spilling across all workloads" [S3016 r.890-892]: è quindi un
+   R-B6). S3016 trova che REMON "outperforms disk-based spilling across all workloads" [S3016 r.894-895]: è quindi un
    caso in cui **il TCP del kernel ha battuto il disco**, con condizioni precise: DuckDB (non VM), pagine da 256 KB,
    10 GbE contro un SSD SATA da 0,53 GB/s [S3016 r.76, r.505-510], dove conta la banda più della latenza per pagina.
    Pond scarta le soluzioni a page fault per "significant overhead, jitter" [S3001 r.910-913]. Infiniswap (RDMA,
@@ -144,20 +151,25 @@ Risposta alla domanda "il ribilanciamento gratuito risolve lo stranding?": **in 
    GiB) [S4005 r.36]. MemVerge: oggi prodotti di memoria per agenti AI (MemoryBox, MemMachine); nel menu resta Memory
    Machine X per CXL [S4003]. FluidMem è un prototipo di ricerca aperto su KVM/OpenStack [S3015].
 
-### Riga comune S2/S3 sulla latenza (uguale nelle due schede; versione 3, dopo `revisione-S-giro2.md`)
+### Riga comune S2/S3 sulla latenza (uguale nelle due schede; versione 4, dopo `revisione-S-giro3.md`)
 
 Il confronto ha **due lati**, e vanno misurati tutti e due presso il cliente.
 
-**Lato NVMe: D = lettura di 4 KiB del dispositivo del cliente** (coda 1, mediana o media):
+**Lato NVMe: D = lettura del dispositivo del cliente** (coda 1; 4 KiB salvo dove detto; mediana o media):
 - 5-6 µs: SSD a bassa latenza tipo Optane: "about 6µs" nel banco di AIFM [S4017 r.219-221]; Intel P5810X "five µs"
   [S5003 r.576]. Optane è fuori produzione ("the deceased Optane division", "could be its last" [S5003 r.571-574]).
 - 20-30 µs: "state-of-art NVMe" con driver SPDK, 25 µs [S2015 r.602-603, r.699]; 20 µs [S2003 r.86-87]; Kioxia
   CD9P-R (Gen5, 2026) circa 30 µs [S5005 r.228]. Tabella riassuntiva 10-40 µs [S2004 r.145].
-- 60-90 µs: NVMe NAND da datacenter comuni: "most competing drives ... in the 60-90 µs range" a coda 1 [S5005
-  r.228]; Micron 7450 80 µs, mediana a coda 1 [R3007 r.169, r.222]; Kioxia CM6/CD6 90 µs a coda 1 [S5004 r.49, r.70].
-- 110-120 µs: generazione PCIe 3 (Kioxia CM5/CD5) [S5004 r.49, r.70].
+- 60-90 µs: NVMe NAND da datacenter comuni: "most competing drives ... in the 60-90 µs range" a coda 1, 4K [S5005
+  r.228]; Micron 7450 80 µs, mediana, 4 KB, coda 1 [R3007 r.169, r.222]; Kioxia CM6/CD6 90 µs a coda 1, **blocco e
+  tipo di media non indicati** [S5004 r.49, r.70].
+- 110-120 µs: generazione PCIe 3 (Kioxia CM5/CD5), blocco non indicato [S5004 r.49, r.70].
 - Sopra D c'è il software dello swap del kernel: 18,2 µs (43,2 − 25) [S2015 r.642-643, r.699] oppure circa 9 µs
   ("Linux takes over 15µs" con un dispositivo da 6 µs) [S4017 r.219-222].
+  Avvertenza (giro 4, rilievo G3-B5): i 25 µs di S2015 sono letti con driver SPDK in user space, mentre le D di R3007
+  e S5005 sono misurate con FIO, di solito attraverso il driver del kernel (motore di FIO non verificato): una parte
+  del software di I/O può stare già in D ed essere contata due volte. Direzione: a favore del pool, pochi µs. La
+  variante S_n = 9 µs copre in parte questo caso.
 - Quale NVMe usano i provider medi: **non verificato**.
 
 **Lato rete: X = tempo per portare 4 KiB dalla RAM di un altro server** (in più del software):
@@ -168,14 +180,38 @@ Il confronto ha **due lati**, e vanno misurati tutti e due presso il cliente.
 - TCP **del kernel**, ping-pong di 64 B, 1 thread da solo, 400 Gbit/s, kernel 5.10: media 12,9 µs, p99,9 19 µs
   (11 e 14 µs con busy polling) [S5002 r.125-131, r.205-207, r.324-326]. Con 48 thread su un core il p99,9 sale a
   1.139 µs [S5002 r.326, r.343]. Messaggi da 64 B, non 4 KiB; non su KVM.
+- TCP del kernel, **blocco da 4 KiB** (nuovo, giro 4): NVMe-oF su TCP, initiator del kernel Linux 5.4, target SPDK,
+  100 GbE ConnectX-5, lettura casuale 4K a coda 1 da un Optane P5800X remoto: **34 µs in tutto** (disco remoto
+  compreso), contro 18 µs con NVMe-oF su RDMA nello stesso test, cioè 16 µs in più [S6001 r.277-325, r.533, r.599].
+  Host, non VM; prova pubblicata da un venditore (StarWind). Il "locale 15 µs" della stessa pagina è a 6 job × coda 4
+  [S6001 r.336-346], non a coda 1: non lo uso.
+- TCP del kernel **dentro una VM KVM** (nuovo, giro 4; unica misura in VM che ho): FluidMem con Memcached su
+  IP-su-InfiniBand a 40 Gb/s [R8001 r.321-327]. Confrontato con FluidMem su DRAM locale nello stesso banco, e tolto
+  il quarto di accessi serviti dalla DRAM locale [R8001 r.402, r.452-454]: **X ≈ 41-59 µs, 55 µs con quota locale
+  25%** [calcolo `S3_fluidmem_vm.py` e `.awk`, due modi]. Limiti: schede InfiniBand e non Ethernet, CPU del
+  2013-2016, kernel 4.10/4.20, X comprende anche il server memcached.
 - TCP del kernel, GET memcached remoto: 73 contro 22 µs, ma con "an additional full Memcached hop" [S1020
   r.500-511]: è un punto, **non un minimo** del TCP del kernel.
 - TCP su 10 GbE con Xeon del 2013: RTT 155 µs [S3016 r.505-508]; "hundreds of microseconds" [S3016 r.33-34; S1005
   r.248]; ~500 µs come ordine di grandezza [S3016 r.77]; "millisecond-scale" (Kove, venditore) [S4005 r.95].
 
-**Percorso completo misurato per una VM KVM (uno solo):** FluidMem, userfaultfd + RAMCloud (trasporti kernel-bypass
-[S3015 r.416-418]; quale trasporto in quella tabella: non indicato): page fault medio 34,9-48,3 µs nel caso migliore,
-fino a 86,2 µs [S3015 r.528-538]. userfaultfd da solo: 6 µs con 1 thread, 607 µs con 128 [S2015].
+**Percorsi completi misurati (page fault servito dalla RAM remota)** (riscritto nel giro 4, rilievo G3-A1):
+- **FluidMem con RAMCloud: 34,9-48,3 µs nel caso migliore, fino a 86,2 µs** [S3015 r.528-538]. **Non è una prova
+  "senza RDMA" e non è dentro una VM.** RAMCloud usa "network transports with kernel bypass, e.g. Infiniband and DPDK"
+  [S3015 r.416-418]; nella versione pubblicata (stessi autori, stesso sistema) "For tests involving RAMCloud ... we
+  used the native Infiniband transport" su FDR InfiniBand 56 Gb/s [R8001 r.321-327]. S3015 da sola non dice il
+  trasporto della sua tabella: che sia InfiniBand è una deduzione forte (stessi nodi da 64 GB [S3015 r.747;
+  R8001 r.319-322]). E la tabella è misurata da un programma di prova sull'host, "without the involvement of the
+  virtualization layer" [S3015 r.555-560] (nel giro 3 scrivevo "su KVM": sbagliato).
+- **Dentro una VM KVM, stesso banco** [R8001 r.353-371, r.402, r.434]: medie 24,9 µs (FluidMem RAMCloud, InfiniBand
+  nativo), 41,7 µs (swap su NVMe-oF, RDMA verso DRAM remota), **65,8 µs (FluidMem Memcached, TCP del kernel)**,
+  106,6 µs (swap su SSD locale, modello non indicato). Per page fault remoto (tolto il quarto locale): **84-88 µs
+  con TCP del kernel, contro 139-142 µs dello swap su SSD e 52-56 µs dello swap su NVMe-oF RDMA** [calcolo
+  `S3_fluidmem_vm`]. In questo banco il TCP del kernel in VM ha **battuto lo swap su SSD locale anche in latenza**
+  e ha perso contro RDMA. In Graph500 "the Memcached backend for FluidMem performs better than swap backed by NVMeoF
+  and SSD" [R8001 r.511-517] (WSS al 120% della DRAM). Limiti: un solo banco, vecchio, IP-su-InfiniBand, SSD di
+  modello ignoto, software diverso (FluidMem contro swap).
+- userfaultfd da solo: 6 µs con 1 thread, 607 µs con 128 [S2015].
 [Deduzione] Lo swap del kernel non può usare uno stack TCP DPDK: servono userfaultfd (come FluidMem) o un disco a
 blocchi in user space (ublk esiste [S5007 r.63, r.81]; swap su ublk: non verificato). Quindi "software dello swap
 + 10,9 µs" somma misure di sistemi diversi: è un **limite alto**, non una stima.
@@ -184,16 +220,23 @@ blocchi in user space (ublk esiste [S5007 r.63, r.81]; swap su ublk: non verific
 scarto massimo 0,05 µs sui pareggi e 4 GB sui GB, confronto in `S3_pareggio_D_confronto.out`):
 - Ipotesi "stesso software dello swap + X" (limite alto): il pool aggiunge GB solo se **X < D**. Questo segue
   dall'ipotesi stessa (i due modi lo ritrovano, X* = D − 0,05 µs nella simulazione, ma non lo dimostrano).
-- Percorso misurato di FluidMem al posto dell'ipotesi (confronto tra sistemi diversi: indicativo): il pool aggiunge
+- Con X = 41-55 µs (TCP del kernel in VM, sopra) vuol dire: il pool aggiunge solo se **D > 41-55 µs**.
+- Percorso FluidMem con RAMCloud al posto dell'ipotesi (InfiniBand, sistemi diversi: indicativo): il pool aggiunge
   GB solo se **D > 16,7-30,1 µs** (FluidMem 34,9-48,3 µs, software swap 18,2) o **D > 25,9-39,3 µs** (software 9);
-  con il caso peggiore di FluidMem (86,2 µs) serve D > 68-77 µs.
+  con il caso peggiore (86,2 µs) serve D > 68-77 µs. Anche questo è aritmetica, **D* = F − S_n** (rilievo G3-B4):
+  i programmi lo ritrovano, non lo dimostrano.
 
-**Cosa vuol dire:** la soglia non è "20-25 µs": è **la D dell'NVMe del cliente**, da ~5 a ~120 µs. Con NVMe comuni
-(60-120 µs) anche il TCP del kernel, se resta vicino ai 13-19 µs misurati senza contesa, e il percorso intero di
-FluidMem nel caso migliore (con D ≥ 80 µs anche nel peggiore) stanno sotto; con SSD a bassa latenza (5-30 µs)
-neanche il TCP in user space basta, solo RDMA.
-**Fonti in contraddizione; nessuna misura diretta su KVM. Servono tre numeri dal cliente: D del suo NVMe, X della sua
-rete, e il page fault completo.**
+**Cosa vuol dire:** la soglia non è "20-25 µs": è **la D dell'NVMe del cliente**, da ~5 a ~120 µs (correzione
+giro 4, rilievo G3-M1: nel giro 3 scrivevo "con SSD da 5-30 µs solo RDMA", in contraddizione con le tabelle).
+- Con **NVMe comuni (60-120 µs)** stanno sotto, come limiti alti: RDMA, TCP in user space (10,9 µs), TCP del kernel
+  senza contesa (13-19 µs per 64 B; 4 KiB su NVMe-oF/TCP 34 µs in tutto) e anche l'unica misura del TCP del kernel
+  in VM (41-55 µs).
+- Con **SSD da 20-30 µs** passano, come limiti alti, RDMA, il TCP in user space e il TCP del kernel senza contesa
+  (12,9-19 µs, ma per 64 B); le misure del TCP del kernel **a 4 KiB** stanno al limite o sopra (34 µs in tutto su
+  NVMe-oF/TCP, disco remoto compreso; 41-55 µs in VM).
+- Con **SSD tipo Optane (5-6 µs)** solo RDMA.
+**Fonti poche e vecchie; una sola misura del TCP del kernel dentro una VM (2020, IP-su-InfiniBand, 41-55 µs).
+Servono tre numeri dal cliente: D del suo NVMe, X della sua rete, e il page fault completo.**
 
 ## 4. Difensore: dove il pool vale qualcosa
 
@@ -203,14 +246,18 @@ rete, e il page fault completo.**
 2. **Con una rete per pagina più veloce del disco del cliente il pool è un livello "tiepido"** tra DRAM e NVMe.
    Gli NVMe da datacenter comuni leggono 4 KiB in 60-90 µs a coda 1 [S5005 r.228; R3007 r.169; S5004 r.49]: sotto
    ci stanno RDMA (4-5 µs), TCP fuori dal kernel (~11 µs [S4017]), il TCP del kernel senza contesa (12,9 µs per 64 B
-   [S5002]) e anche il percorso intero di FluidMem su KVM (35-86 µs [S3015]). Con lo stesso rallentamento ammesso
+   [S5002]) e anche l'unica misura del TCP del kernel dentro una VM KVM (X ≈ 41-55 µs, IP-su-InfiniBand, 2020
+   [R8001]; in quel banco ha battuto lo swap su SSD locale). (FluidMem con RAMCloud, 35-86 µs [S3015], gira su
+   InfiniBand nativo: non conta come "senza RDMA", rilievo G3-A1.) Con lo stesso rallentamento ammesso
    il pool sposta fuori dalla DRAM più pagine del solo NVMe. Il calcolo lo stima (sezione 6.2), con un modello di
    accessi che è un'ipotesi e con risultati "stesso software" che sono limiti alti.
 3. **Linee a core dedicati.** Lì la RAM bloccata è alta (Coach 18%, simulazione [S3010]; conto semplice: fino al 50%
    con 2 GB per vCPU a 1:1). Un provider medio con molte VM "dedicated vCPU" avrebbe RAM da prestare. Quanti ne
    esistano: non verificato.
 4. **VM più grandi di un server.** FluidMem dimostra che si può fare su KVM con userfaultfd e hotplug, integrato in
-   OpenStack, senza hardware nuovo; fault remoto 35-86 µs con backend RAMCloud [S3015 r.530-536]. Kove lo vende già
+   OpenStack, senza hardware nuovo; fault remoto 35-86 µs con backend RAMCloud su InfiniBand nativo, misurato
+   sull'host [S3015 r.530-536, r.555-560; R8001 r.321-327]; dentro la VM, con Memcached su TCP del kernel, circa
+   84-88 µs per page fault remoto [R8001 r.402; calcolo `S3_fluidmem_vm`]. Kove lo vende già
    (su InfiniBand) [S4005 r.36]. Domanda dei clienti VPS per questo: non verificata.
 5. **Memtrade**: prestare RAM costa poco a chi la presta (0-2,1%) e accelera chi la usa come cache (1,3-2,8×) [S3002].
    Come swap trasparente fa 0,95-2,1× la latenza media, ma su Xen, cifrato, contro SSD SATA [S3002; S2008 r.636-641]:
@@ -269,6 +316,16 @@ per l'offerta del pool (vedi 6.2).
 - Le pagine hanno frequenze di accesso diverse, secondo una legge di Zipf con esponente a (**ipotesi**: 0,8 / 1,0 / 1,2;
   nessuna fonte lo misura per VM KVM). Il candidato 1 sposta su NVMe il 30% più freddo: questo fissa il rallentamento
   ammesso.
+- **Budget di rallentamento (dichiarato nel giro 4, rilievo G3-M2).** Il rallentamento ammesso è
+  B = L_nvme × (somma delle frequenze del 30% più freddo). Due letture, tutte e due con una fonte:
+  - **caso 1 (tabelle sotto): K = 30% fisso per ogni D.** Il 30% è la quota di memoria "idle", definita dal tempo
+    senza accessi e non dal disco ("about 32% of memory can be deemed to be idle" [S1021 r.61-63]; memo: 25-35%).
+    Conseguenza, che nel giro 3 non avevo scritto: **il rallentamento ammesso cresce con L_nvme**: con D = 80 è 2,27
+    volte quello di D = 25, con D = 120 3,20 volte (`S3_pareggio_D.out`, tabella 3, riga "caso 1 / caso 2").
+  - **caso 2: rallentamento fisso in valore assoluto** (quello di D = 25), come fa un controllo che "applies just
+    enough memory pressure" guardando la PSI [S1024 r.20-21]. Allora la quota del solo NVMe K' cambia con D:
+    47,1% (D = 6), 30% (D = 25), 14,5% (D = 80), 10,6% (D = 120). Calcolo: `R8_budget_fisso.*` del revisore e la
+    tabella 3 di `S3_pareggio_D.py` / `.awk` (due modi, senza scorciatoie; stessi numeri del revisore entro 3 GB).
 - Con il pool, le pagine spostate più calde vanno nella RAM remota (fino alla RAM bloccata disponibile), il resto su
   NVMe; si sposta di più finché il rallentamento resta lo stesso.
 - Latenze (giro 3, rilievo R-A1): page fault su NVMe = software dello swap S_n + lettura del disco **D**, con
@@ -277,8 +334,11 @@ per l'offerta del pool (vedi 6.2).
   - **P1 "stesso software + X"**: L_pool = S_n + X, X da 4,3 a 500 µs. È un'**ipotesi ottimista**: somma misure di
     sistemi diversi (per esempio i 10,9 µs di AIFM, senza page fault, più il software dello swap del kernel, che
     non può usare un TCP DPDK). **I suoi risultati sono limiti alti, non stime.**
-  - **P2 "percorso intero misurato"**: L_pool = page fault di FluidMem su KVM, 34,9 / 48,3 / 86,2 µs [S3015
-    r.528-538]. Confronto tra sistemi diversi (FluidMem contro lo swap di S2015): **indicativo**.
+  - **P2 "FluidMem con RAMCloud"**: L_pool = 34,9 / 48,3 / 86,2 µs [S3015 r.528-538]. **Kernel-bypass su
+    InfiniBand nativo** e programma sull'host, non in VM [R8001 r.321-327; S3015 r.555-560] (rilievo G3-A1).
+    Confronto tra sistemi diversi: **indicativo**.
+  - **TCP del kernel in VM** (giro 4): dentro P1 con X = 41 / 54,6 µs, dalla misura in VM di R8001 (riga comune;
+    `S3_fluidmem_vm`).
 - RAM bloccata **dopo** i livelli (rilievo S3-7): Azure CPU condivisa da Coach CPU+Mem (p 0,49 → 0,23, s0 8% → 24%,
   simulazione); VPS medio uguale oppure s0 × 3 e p / 2 come in Azure (**ipotesi**).
 - Due modi indipendenti: (1) integrale continuo + bisezione; (2) blocchi discreti simulati uno per uno, server per
@@ -290,9 +350,10 @@ per l'offerta del pool (vedi 6.2).
 - P1: il pool aggiunge GB solo se **X < D**, per ogni D da 5 a 120 µs (simulazione: X* = D − 0,05). Attenzione
   (rilievo R-M2): con l'ipotesi "stesso software" questo pareggio **segue dall'ipotesi**; i programmi lo ritrovano
   senza averlo scritto, ma non lo dimostrano. Quello che i programmi aggiungono sono i GB, non il pareggio.
-- P2 (FluidMem): il pool aggiunge GB solo se **D > 16,7 / 30,1 / 68,0 µs** (FluidMem 34,9 / 48,3 / 86,2, S_n 18,2),
-  oppure D > 25,9 / 39,3 / 77,2 µs (S_n 9). Con un NVMe comune da 80-90 µs il pool aggiunge anche col caso peggiore
-  di FluidMem; con un SSD da 25 µs solo col caso migliore; con un SSD da 6 µs mai.
+- P2 (FluidMem con RAMCloud, InfiniBand): il pool aggiunge GB solo se **D > 16,7 / 30,1 / 68,0 µs** (FluidMem 34,9 /
+  48,3 / 86,2, S_n 18,2), oppure D > 25,9 / 39,3 / 77,2 µs (S_n 9). Anche questo è aritmetica: **D* = F − S_n**
+  (rilievo G3-B4); i due modi lo ritrovano, non lo dimostrano.
+- TCP del kernel in VM (X = 41-55 µs): il pool aggiunge solo se D > 41-55 µs: con NVMe comuni sì, con SSD da 5-30 µs no.
 - L'esponente a cambia i GB **fino al 12%** (es. 2.447 con a = 0,8 contro 2.180 con a = 1,2); il page fault NVMe
   a 63,2 invece di 43,2 µs li fa scendere **dal 31% al 44%** (da un terzo a quasi la metà) [`S3_latenza_tcp.out`].
 
@@ -301,7 +362,7 @@ alto**); colonne FluidMem = percorso P2 (indicativo). Con X ≥ D il percorso P1
 
 D = 25 µs (NVMe "state-of-art" di S2015; è la tabella del giro 2, con colonne in più):
 
-| Scenario | (A) livelli | RAM bloccata dopo | X = 4,3 (RDMA) | X = 10,9 (TCP user space; % di A) | X = 12,9 (TCP kernel, senza contesa) | X = 19 | X ≥ 25 | FluidMem 34,9 / 48,3 / 86,2 |
+| Scenario | (A) livelli | RAM bloccata dopo | X = 4,3 (RDMA) | X = 10,9 (TCP user space; % di A) | X = 12,9 (TCP kernel, senza contesa) | X = 19 | X ≥ 25 (anche TCP kernel in VM, 41-55) | FluidMem RAMCloud (IB) 34,9 / 48,3 / 86,2 |
 |---|---|---|---|---|---|---|---|---|
 | VPS medio, dopo = prima (ipotesi) | 19.749 | 819 | +390 | +265 (1,3%) | +227 | +113 | 0 | +156 / 0 / 0 |
 | VPS medio, s0 ×3, p /2 (ipotesi) | 19.749 | 2.458 | +1.131 | +762 (3,9%) | +652 | +320 | 0 | +445 / 0 / 0 |
@@ -311,28 +372,46 @@ D = 25 µs (NVMe "state-of-art" di S2015; è la tabella del giro 2, con colonne 
 
 D = 80 µs (Micron 7450, NVMe da datacenter comune [R3007]; con D = 90, Kioxia CD6, i numeri sono un po' più alti):
 
-| Scenario | X = 4,3 | X = 10,9 (% di A) | X = 12,9 | X = 19 | X = 51 | X ≥ 80 | FluidMem 34,9 / 48,3 / 86,2 |
+| Scenario | X = 4,3 | X = 10,9 (% di A) | X = 12,9 | X = 19 | X = 41 / 54,6 (TCP kernel in VM) | X ≥ 80 | FluidMem RAMCloud (IB) 34,9 / 48,3 / 86,2 |
 |---|---|---|---|---|---|---|---|
-| VPS medio, dopo = prima (ipotesi) | +630 | +574 (2,9%) | +557 | +506 | +240 | 0 | +526 / +414 / +99 |
-| VPS medio, s0 ×3, p /2 (ipotesi) | +1.860 | +1.689 (8,6%) | +1.637 | +1.482 | +688 | 0 | +1.540 / +1.202 / +282 |
-| Azure CPU condivisa, s0 fisso 8% | +3.066 | +2.776 (26%) | +2.689 | +2.428 | +1.116 | 0 | +2.526 / +1.962 / +455 |
-| Azure CPU condivisa, dopo = Coach CPU+Mem | +5.760 | +4.709 (44%) | +4.425 | +3.650 | +1.144 | 0 | +3.927 / +2.541 / +399 |
-| Azure core dedicati, s0 fisso 18% | +6.096 | +5.426 (85%) | +5.232 | +4.603 | +1.443 | 0 | +4.875 / +3.204 / +503 |
+| VPS medio, dopo = prima (ipotesi) | +630 | +574 (2,9%) | +557 | +506 | +323 / +210 | 0 | +526 / +414 / +99 |
+| VPS medio, s0 ×3, p /2 (ipotesi) | +1.860 | +1.689 (8,6%) | +1.637 | +1.482 | +932 / +601 | 0 | +1.540 / +1.202 / +282 |
+| Azure CPU condivisa, s0 fisso 8% | +3.066 | +2.776 (26%) | +2.689 | +2.428 | +1.516 / +974 | 0 | +2.526 / +1.962 / +455 |
+| Azure CPU condivisa, dopo = Coach CPU+Mem | +5.760 | +4.709 (44%) | +4.425 | +3.650 | +1.726 / +965 | 0 | +3.927 / +2.541 / +399 |
+| Azure core dedicati, s0 fisso 18% | +6.096 | +5.426 (85%) | +5.232 | +4.603 | +2.176 / +1.216 | 0 | +4.875 / +3.204 / +503 |
+
+(La colonna X = 51 del giro 3, memcached di S1020, è ancora in `S3_pareggio_D.out`: +240 ... +1.443.)
+
+**Caso 2, rallentamento fisso** (tabella 3 di `S3_pareggio_D.out`, a = 1, S_n = 18,2; GB in più del pool e, tra
+parentesi, % di (A)):
+
+| Scenario | D = 25: (A) | X = 10,9 | D = 80: (A) | X = 10,9 | X = 54,6 | D = 120: (A) | X = 10,9 | X = 54,6 |
+|---|---|---|---|---|---|---|---|---|
+| VPS medio, dopo = prima (ipotesi) | 19.749 | +265 (1,3%) | 7.828 | +575 (7,3%) | +210 (2,7%) | 5.435 | +645 (11,9%) | +386 (7,1%) |
+| Azure CPU condivisa, s0 fisso 8% | 10.752 | +1.237 (11,5%) | 4.262 | +2.796 (66%) | +989 (23%) | 2.959 | +3.167 (107%) | +1.846 (62%) |
+| Azure core dedicati, s0 fisso 18% | 6.363 | +1.650 (26%) | 2.522 | +3.948 (157%) | +676 (27%) | 1.751 | +4.537 (259%) | +1.266 (72%) |
+
+Con D = 6 (caso 2) (A) sale a 41.023 GB nel VPS (K' = 47,1%) e il pool aggiunge solo con RDMA (+57). Il caso 2
+cambia poco il pool (stessi GB a D = 25; simili a D = 80) e cambia molto **(A)**: il valore del candidato 1 dipende
+dalla D del provider quanto quello del pool.
 
 D = 6 µs (SSD tipo Optane, [S4017 r.219-221]): solo RDMA aggiunge (+57 / +161 / +260 / +219 / +276 GB); con
 X ≥ 10,9 µs e con FluidMem: **0** in tutti gli scenari.
 
-Valore (tetto, 17,97 €/GB/anno, a noi 25%): con D = 25, X = 10,9: a noi 1.191-7.413 €/anno; RDMA fino a 13.060.
-Con D = 80, X = 10,9 (limite alto): a noi 2.579-24.376 €/anno; con FluidMem 48,3 µs (indicativo): 1.860-14.394.
+Valore (tetto, 17,97 €/GB/anno, a noi 25%): con D = 25, X = 10,9: a noi 1.191-7.411 €/anno; RDMA fino a 13.062.
+Con D = 80, X = 10,9 (limite alto): a noi 2.579-24.376 €/anno; con FluidMem 48,3 µs (indicativo): 1.860-14.394;
+con il TCP del kernel in VM (X = 54,6, limite alto): 943-5.463 €/anno. Massimo della tabella: RDMA, D = 120, core
+dedicati, 30.633 €/anno a noi (`S3_pareggio_D.out`, ultime righe).
 Con S_n = 9 µs (software dello swap più snello) il percorso P1 dà un po' di più e FluidMem un po' di meno: con D = 25
 il caso migliore di FluidMem (34,9 µs) non aggiunge più nulla (tabella completa in `S3_pareggio_D.out`). Controllo del giro 2: con
 capacità illimitata il modello dà w = 11-20% a 4,3 µs e 7-11% a 10,9 µs (D = 25), vicino al 5-10% della parte 1.
 
 Cosa dice [deduzione]: (1) Il pool **non** ha una soglia fissa: con l'NVMe del cliente da 60-120 µs anche il TCP del
-kernel (se resta vicino ai 13-19 µs misurati senza contesa [S5002]; con NBD si aggiunge altro software) e il percorso
-intero di FluidMem aggiungono GB; con un SSD da 5-6 µs solo RDMA. (2) Tutti i numeri "stesso software + X" sono
-limiti alti; l'unico percorso intero misurato (FluidMem) dà meno, ma non zero con NVMe comuni. (3) Il numero che
-decide resta **la RAM bloccata del provider medio**, che nessuno ha misurato; subito dopo, **la D del suo NVMe**.
+kernel aggiunge GB (13-19 µs senza contesa [S5002]; 41-55 µs nell'unica misura in VM [R8001], che con X = 54,6 e D = 80 dà da un
+quinto a poco più di un terzo dei GB del TCP in user space); con SSD da 20-30 µs, come limite alto, RDMA, TCP in user space e TCP del kernel senza
+contesa; con un SSD da 5-6 µs solo RDMA. (2) Tutti i numeri "stesso software + X" sono limiti alti. (3) Il numero
+che decide resta **la RAM bloccata del provider medio**, che nessuno ha misurato; subito dopo, **la D del suo
+NVMe**, che decide anche il valore del candidato 1 se il provider fissa il rallentamento (caso 2).
 
 ---
 
@@ -346,16 +425,18 @@ decide resta **la RAM bloccata del provider medio**, che nessuno ha misurato; su
   S3019]; provider medi: nessuna prova.
 - **(3) Chi paga e quanto:** stesso prezzo per GB del candidato 1. GB in più oltre i livelli (a = 1, 100 server, a
   noi 25%, tetto): dipende dal disco del cliente. Con D = 25 µs: 0 se la rete per pagina supera 25 µs; con TCP in user
-  space 1.191-7.413 €/anno (limite alto); con RDMA fino a 13.060 (nel giro 2 avevo scritto 11.271: era la parte 1,
-  rilievo R-B1). Con D = 80 µs (NVMe comune): con TCP in user space 2.579-24.376 €/anno (limite alto); con il
-  percorso misurato di FluidMem (48,3 µs) 1.860-14.394 (indicativo). Con D = 6 µs: solo RDMA, fino a 1.240.
+  space 1.191-7.411 €/anno (limite alto); con RDMA fino a 13.062 (nel giro 2 avevo scritto 11.271: era la parte 1,
+  rilievo R-B1). Con D = 80 µs (NVMe comune): con TCP in user space 2.579-24.376 €/anno (limite alto); con RDMA
+  fino a 27.387; con FluidMem su InfiniBand (48,3 µs) 1.860-14.394 (indicativo); con il TCP del kernel in VM
+  (X = 54,6) 943-5.463. Con D = 120 e RDMA fino a 30.633. Con D = 6 µs: solo RDMA, fino a 1.242.
   RAM bloccata del provider medio non misurata.
 - **(4) Difendibile:** debole. Il codice di base esiste in ricerca aperta (FluidMem, Infiniswap, REMON); il kernel
   aggiunge Swap Tiers con livello "Network" [R1005]; il valore dipende da una rete per pagina più veloce del disco del
   cliente. Brevetti Kove: vedi S1.
 - **Modo diverso che vale di più:** usare il pool solo come **modulo** del candidato 1 per due casi: linee a core
   dedicati (molta RAM bloccata) e cluster dove la rete per pagina misura meno della lettura del loro NVMe (con NVMe
-  comuni da 60-120 µs anche TCP; con SSD veloci solo RDMA); oppure "VM più grande di un server" se si trova domanda.
+  comuni da 60-120 µs anche il TCP del kernel; con SSD da 20-30 µs RDMA e, come limite alto, TCP senza contesa; con
+  SSD tipo Optane solo RDMA); oppure "VM più grande di un server" se si trova domanda.
 
 ---
 
@@ -369,13 +450,14 @@ simulazione presentata come misura e su un caso forum letto male (risposte ai ri
 Cosa dicono i numeri (giro 3, `S3_pareggio_D`, due modi):
 1. **Latenza: non c'è una soglia fissa.** Il pool aggiunge GB solo se il page fault servito dalla rete è più veloce
    di quello servito dall'NVMe **del cliente**. Con l'ipotesi "stesso software" vuol dire X < D, e D va da ~5 µs
-   (SSD tipo Optane) a 60-120 µs (NVMe NAND comuni). Con NVMe comuni anche il TCP del kernel senza contesa e il
-   percorso intero di FluidMem passano; con SSD a bassa latenza solo RDMA. Nel giro 2 scrivevo "sopra 25 µs nulla,
-   TCP del kernel perde": era vero solo per D = 25 (rilievo R-A1).
+   (SSD tipo Optane) a 60-120 µs (NVMe NAND comuni). Con NVMe comuni passano anche il TCP del kernel senza contesa e
+   l'unica misura del TCP del kernel in VM (41-55 µs); con SSD da 20-30 µs, come limite alto, RDMA, TCP in user space
+   e TCP del kernel senza contesa; con SSD tipo Optane solo RDMA (giro 4, rilievo G3-M1). Nel giro 2 scrivevo "sopra
+   25 µs nulla, TCP del kernel perde": era vero solo per D = 25 (rilievo R-A1).
 2. **RAM bloccata.** Con D = 25 e TCP in user space: +1,3% dei GB dei livelli (VPS, ipotesi) fino a +26% (core
-   dedicati). Con D = 80: +2,9% fino a +85% (limite alto); con FluidMem a 48,3 µs +2,1% fino a +50% (indicativo).
-   A noi da 0 (SSD a bassa latenza e TCP) a circa 24.000 €/anno per 100 server (tetto), secondo disco, rete e
-   scenario.
+   dedicati). Con D = 80: +2,9% fino a +85% (limite alto); con FluidMem a 48,3 µs +2,1% fino a +50% (indicativo);
+   con il TCP del kernel in VM (X = 54,6) +1,1% fino a +19%. A noi da 0 (SSD tipo Optane e TCP) a circa 30.600
+   €/anno per 100 server (tetto; RDMA, D = 120, core dedicati), secondo disco, rete e scenario (rilievo G3-B2).
 
 Le tre misure che decidono (la terza aggiunta nel giro 3, rilievo R-A1):
 - **(M1)** latenza per pagina da 4 KiB su 2 macchine KVM: page fault servito da RAM remota via TCP del kernel (NBD),
@@ -383,14 +465,22 @@ Le tre misure che decidono (la terza aggiunta nel giro 3, rilievo R-A1):
   "sì" di Mirko);
 - **(M2)** RAM bloccata reale in un provider medio (serve un cliente o dati di un provider);
 - **(M3)** lettura di 4 KiB (coda 1 e sotto carico) **dell'NVMe che il provider usa davvero**, e il page fault
-  completo dello swap su quel disco: decide dove sta l'asticella (5 o 90 µs cambia tutto).
+  completo dello swap su quel disco: decide dove sta l'asticella (5 o 90 µs cambia tutto). **M3 decide anche quanto
+  vale il candidato 1** (giro 4, rilievo G3-M2): se il provider fissa il rallentamento (caso 2), (A) nel VPS è
+  41.023 GB con D = 6, 19.749 con D = 25, 7.828 con D = 80, 5.435 con D = 120, cioè a noi da circa 184.000 a
+  24.400 €/anno per 100 server (tetto) [`S3_pareggio_D.out`, tabella 3; `R8_budget_fisso.out`]. Se invece conta la
+  quota "idle" (caso 1), (A) resta 19.749 GB ma con un NVMe lento il rallentamento è 2-3 volte più grande. **Non è un
+  motivo per chiudere il candidato 1 né il pool: è una misura da fare**, la stessa per tutti e due, e si fa con lo
+  stesso test (un `fio` a coda 1 e un page fault di swap sul disco del provider).
 
 Non è un motivo per chiudere l'idea, e non lo è neanche il contrario. Il candidato 1 resta il prodotto principale per
-il cliente che conta (VPS a CPU condivisa): lì (A) è da 12 a 75 volte quello che aggiunge il pool con TCP (D da 25 a
-80 µs, X = 10,9). Negli scenari della tabella con D = 25 e X = 4,3 o 10,9 µs (A) è da 2 a 75 volte più grande (R-B3:
+il cliente che conta (VPS a CPU condivisa): lì (A) è da 12 a 75 volte quello che aggiunge il pool con TCP in user
+space (D da 25 a 80 µs, X = 10,9; caso 1); nel caso 2 da 14 a 75 volte (D da 25 a 80) e circa 8 volte con D = 120
+(5.435 / 645). Negli scenari della tabella con D = 25 e X = 4,3 o 10,9 µs (A) è da 2 a 75 volte più grande (R-B3:
 con X = 20 µs il VPS arriva a 210 volte, con X ≥ D il rapporto non ha limite). **Con NVMe da 80 µs e core dedicati,
-invece, il pool arriva vicino ad (A)** (5.426 contro 6.363 GB con TCP in user space, limite alto; 3.204 con FluidMem):
-lì il pool non è un dettaglio.
+invece, il pool arriva vicino ad (A) nel caso 1** (5.426 contro 6.363 GB con TCP in user space, limite alto) **e lo
+supera nel caso 2** (3.948 contro 2.522 GB, 157%); con il TCP del kernel in VM (X = 54,6) 1.216 GB (caso 1) e 676
+(caso 2, 27% di (A)). Lì il pool non è un dettaglio.
 
 ---
 
@@ -402,10 +492,14 @@ lì il pool non è un dettaglio.
 - Quanto recuperano Proxmox CRS/load balancer, OpenStack Watcher e VMware DRS: nessun numero pubblicato; S3009
   (Watcher workload-balance) 404; DRS non letto.
 - La distribuzione degli accessi alle pagine delle VM KVM (esponente a): nessuna misura; il calcolo la fa variare.
-- Latenza per pagina di un pool TCP su KVM con NVMe moderno: nessuna misura diretta (riga comune).
+- Latenza per pagina di un pool TCP su KVM con NVMe moderno: una sola misura, vecchia (2020) e su IP-su-InfiniBand
+  [R8001], con un SSD di modello ignoto; nessuna su Ethernet 10-25 GbE (riga comune).
 - Quale NVMe (e quale D) usano i provider medi: non verificato. I 60-90 µs sono di schede tecniche e di una prova di
   laboratorio a coda 1 [R3007, S5004, S5005]; sotto carico la latenza sale.
-- Latenza del TCP del kernel per 4 KiB su 10-25 GbE dentro KVM: non trovata; solo 64 B a 400 Gbit/s [S5002].
+- Latenza del TCP del kernel per 4 KiB su 10-25 GbE Ethernet dentro KVM: non trovata; ho 64 B a 400 Gbit/s
+  [S5002], 4 KiB su NVMe-oF a 100 GbE sull'host [S6001] e 41-55 µs in VM su IP-su-InfiniBand [R8001].
+- Il trasporto della tabella di S3015 (2017): non scritto nel testo; InfiniBand è una deduzione da R8001.
+- Il motore di FIO usato per le D di R3007 e S5005 (doppio conto del software di I/O, rilievo G3-B5): non verificato.
 - Se lo swap del kernel funziona su un disco ublk (per usare un TCP in user space senza userfaultfd): non verificato.
 - Quanti provider medi abbiano RDMA o reti da 25/100 GbE: non verificato.
 - Numeri KSM/page sharing: solo ESX del 2002 [S3013]; per KSM moderno nessun numero.

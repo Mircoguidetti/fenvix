@@ -1,7 +1,8 @@
 # S2 - Pool di memoria tra server (solo software): è fattibile e costa meno dell'NVMe locale?
 
-Versione 3 (14/12/2026), dopo le revisioni esterne `revisione-S-giro1.md` e `revisione-S-giro2.md`. Le risposte ai
-rilievi, una per una, sono in `risposta-revisione-S-giro1.md` e `risposta-revisione-S-giro2.md`.
+Versione 4 (14/12/2026), dopo le revisioni esterne `revisione-S-giro1.md`, `revisione-S-giro2.md` e
+`revisione-S-giro3.md`. Le risposte ai rilievi, una per una, sono in `risposta-revisione-S-giro1.md`,
+`risposta-revisione-S-giro2.md` e `risposta-revisione-S-giro3.md`.
 
 Pagine lette per intero (19): S2001-infiniswap, S2002-hydra, S2003-leap, S2004-disagg-survey, S2005-fluidmem,
 S2006-carbink, S2007-canvas, S2008-memtrade, S2009-sysdisagg-survey, S2010-lwn-uffdio-move, S2012-pve-rocev2,
@@ -12,6 +13,9 @@ Hetzner dei componenti in più, 1/12/2026), R1005 (Swap Tiers, patch v5), R1006 
 **Aggiunte nel giro 3 (lette):** R3007 (Micron 7450, dal revisore), S5002 (latenza dello stack TCP di Linux, SIGCOMM
 2026), S5003 (Optane P5810X), S5004 (Kioxia CM6/CD6), S5005 (prova StorageReview di NVMe Gen5, 2026), S5007 (ublk).
 Calcolo nuovo: `calcoli/S3_pareggio_D.py` e `.awk` (pareggio con la D dell'NVMe del cliente come parametro).
+**Aggiunte nel giro 4 (lette):** R8001 (FluidMem, versione ICDCS 2020, dal revisore: trasporto e misure dentro la VM),
+S6001 (StarWind, NVMe-oF su TCP e RDMA, 4 KiB a coda 1; prova di un venditore). Calcolo nuovo:
+`calcoli/S3_fluidmem_vm.py` e `.awk` (dalle medie in VM di R8001 al page fault remoto e a X, due modi).
 Bloccate (2): S2011-aesgcm-lore (lore.kernel.org mostra solo il controllo anti-bot "Anubis"), S2018-fastswap
 (dl.acm.org, HTTP 403).
 Calcoli: `calcoli/S2_costo_gb_mese.py` (metodo 1, prezzi di acquisto); `calcoli/S2_costo_gb_mese_hetzner.awk`
@@ -34,29 +38,38 @@ in questo giro non li ho riletti.
 - **Più veloce dell'NVMe? Solo se la rete per una pagina da 4 KiB sta sotto la lettura dell'NVMe del cliente (D),
   che va da ~5 µs (SSD tipo Optane, fuori produzione) a 60-120 µs (NVMe NAND da datacenter comuni)** [riga comune].
   Con RDMA (4-5 µs) sì in tutti i casi. Con TCP in user space (10,9 µs [S4017], senza page fault, non su VM): sì con
-  NVMe comuni, no con SSD sotto ~11 µs. Con TCP del kernel: senza contesa 12,9-19 µs per 64 B [S5002], quindi
-  forse sì con NVMe comuni; sotto carico fino a centinaia di µs. L'unico percorso intero misurato su KVM (FluidMem,
-  35-86 µs [S3015]) batte un NVMe da 80 µs e pareggia o perde con uno da 25 µs. Fonti in contraddizione, nessuna
-  misura diretta su KVM: **dipende da tre misure** (D, X, page fault completo).
+  NVMe comuni, no con SSD sotto ~11 µs. Con TCP del kernel: senza contesa 12,9-19 µs per 64 B [S5002] e 34 µs in
+  tutto per 4 KiB su NVMe-oF/TCP [S6001], quindi sì con NVMe comuni e, come limite alto, con SSD da 20-30 µs; sotto
+  carico fino a centinaia di µs. **Una sola misura del TCP del kernel dentro una VM KVM** (FluidMem con Memcached su
+  IP-su-InfiniBand, 2020): X ≈ 41-55 µs, e nello stesso banco ha battuto lo swap su SSD locale (84-88 contro
+  139-142 µs per page fault remoto) e perso contro RDMA [R8001; calcolo `S3_fluidmem_vm`]. FluidMem con RAMCloud
+  (35-86 µs) gira invece su InfiniBand nativo e fuori dalla VM: non è una prova "senza RDMA" (giro 4, rilievo G3-A1).
+  Fonti poche e vecchie: **dipende da tre misure** (D, X, page fault completo).
   L'unica misura di swap trasparente su TCP (Memtrade) è su Xen, cifrata, contro un SSD SATA: 0,95-2,1 volte la
   latenza media [S2008].
 - **Verdetto: fattibile con condizioni**, come livello "veloce" sopra l'NVMe e non come sostituto più economico.
-  La convenienza sul costo è trascurabile in tutti e due i sensi; la velocità su TCP **dipende da una misura**.
+  La convenienza sul costo è trascurabile in tutti e due i sensi; la velocità su TCP **dipende da tre misure**
+  (D, X, page fault completo; nel giro 3 qui era rimasto "una misura", rilievo G3-B1).
 
-### Riga comune S2/S3 sulla latenza (uguale nelle due schede; versione 3, dopo `revisione-S-giro2.md`)
+### Riga comune S2/S3 sulla latenza (uguale nelle due schede; versione 4, dopo `revisione-S-giro3.md`)
 
 Il confronto ha **due lati**, e vanno misurati tutti e due presso il cliente.
 
-**Lato NVMe: D = lettura di 4 KiB del dispositivo del cliente** (coda 1, mediana o media):
+**Lato NVMe: D = lettura del dispositivo del cliente** (coda 1; 4 KiB salvo dove detto; mediana o media):
 - 5-6 µs: SSD a bassa latenza tipo Optane: "about 6µs" nel banco di AIFM [S4017 r.219-221]; Intel P5810X "five µs"
   [S5003 r.576]. Optane è fuori produzione ("the deceased Optane division", "could be its last" [S5003 r.571-574]).
 - 20-30 µs: "state-of-art NVMe" con driver SPDK, 25 µs [S2015 r.602-603, r.699]; 20 µs [S2003 r.86-87]; Kioxia
   CD9P-R (Gen5, 2026) circa 30 µs [S5005 r.228]. Tabella riassuntiva 10-40 µs [S2004 r.145].
-- 60-90 µs: NVMe NAND da datacenter comuni: "most competing drives ... in the 60-90 µs range" a coda 1 [S5005
-  r.228]; Micron 7450 80 µs, mediana a coda 1 [R3007 r.169, r.222]; Kioxia CM6/CD6 90 µs a coda 1 [S5004 r.49, r.70].
-- 110-120 µs: generazione PCIe 3 (Kioxia CM5/CD5) [S5004 r.49, r.70].
+- 60-90 µs: NVMe NAND da datacenter comuni: "most competing drives ... in the 60-90 µs range" a coda 1, 4K [S5005
+  r.228]; Micron 7450 80 µs, mediana, 4 KB, coda 1 [R3007 r.169, r.222]; Kioxia CM6/CD6 90 µs a coda 1, **blocco e
+  tipo di media non indicati** [S5004 r.49, r.70].
+- 110-120 µs: generazione PCIe 3 (Kioxia CM5/CD5), blocco non indicato [S5004 r.49, r.70].
 - Sopra D c'è il software dello swap del kernel: 18,2 µs (43,2 − 25) [S2015 r.642-643, r.699] oppure circa 9 µs
   ("Linux takes over 15µs" con un dispositivo da 6 µs) [S4017 r.219-222].
+  Avvertenza (giro 4, rilievo G3-B5): i 25 µs di S2015 sono letti con driver SPDK in user space, mentre le D di R3007
+  e S5005 sono misurate con FIO, di solito attraverso il driver del kernel (motore di FIO non verificato): una parte
+  del software di I/O può stare già in D ed essere contata due volte. Direzione: a favore del pool, pochi µs. La
+  variante S_n = 9 µs copre in parte questo caso.
 - Quale NVMe usano i provider medi: **non verificato**.
 
 **Lato rete: X = tempo per portare 4 KiB dalla RAM di un altro server** (in più del software):
@@ -67,14 +80,38 @@ Il confronto ha **due lati**, e vanno misurati tutti e due presso il cliente.
 - TCP **del kernel**, ping-pong di 64 B, 1 thread da solo, 400 Gbit/s, kernel 5.10: media 12,9 µs, p99,9 19 µs
   (11 e 14 µs con busy polling) [S5002 r.125-131, r.205-207, r.324-326]. Con 48 thread su un core il p99,9 sale a
   1.139 µs [S5002 r.326, r.343]. Messaggi da 64 B, non 4 KiB; non su KVM.
+- TCP del kernel, **blocco da 4 KiB** (nuovo, giro 4): NVMe-oF su TCP, initiator del kernel Linux 5.4, target SPDK,
+  100 GbE ConnectX-5, lettura casuale 4K a coda 1 da un Optane P5800X remoto: **34 µs in tutto** (disco remoto
+  compreso), contro 18 µs con NVMe-oF su RDMA nello stesso test, cioè 16 µs in più [S6001 r.277-325, r.533, r.599].
+  Host, non VM; prova pubblicata da un venditore (StarWind). Il "locale 15 µs" della stessa pagina è a 6 job × coda 4
+  [S6001 r.336-346], non a coda 1: non lo uso.
+- TCP del kernel **dentro una VM KVM** (nuovo, giro 4; unica misura in VM che ho): FluidMem con Memcached su
+  IP-su-InfiniBand a 40 Gb/s [R8001 r.321-327]. Confrontato con FluidMem su DRAM locale nello stesso banco, e tolto
+  il quarto di accessi serviti dalla DRAM locale [R8001 r.402, r.452-454]: **X ≈ 41-59 µs, 55 µs con quota locale
+  25%** [calcolo `S3_fluidmem_vm.py` e `.awk`, due modi]. Limiti: schede InfiniBand e non Ethernet, CPU del
+  2013-2016, kernel 4.10/4.20, X comprende anche il server memcached.
 - TCP del kernel, GET memcached remoto: 73 contro 22 µs, ma con "an additional full Memcached hop" [S1020
   r.500-511]: è un punto, **non un minimo** del TCP del kernel.
 - TCP su 10 GbE con Xeon del 2013: RTT 155 µs [S3016 r.505-508]; "hundreds of microseconds" [S3016 r.33-34; S1005
   r.248]; ~500 µs come ordine di grandezza [S3016 r.77]; "millisecond-scale" (Kove, venditore) [S4005 r.95].
 
-**Percorso completo misurato per una VM KVM (uno solo):** FluidMem, userfaultfd + RAMCloud (trasporti kernel-bypass
-[S3015 r.416-418]; quale trasporto in quella tabella: non indicato): page fault medio 34,9-48,3 µs nel caso migliore,
-fino a 86,2 µs [S3015 r.528-538]. userfaultfd da solo: 6 µs con 1 thread, 607 µs con 128 [S2015].
+**Percorsi completi misurati (page fault servito dalla RAM remota)** (riscritto nel giro 4, rilievo G3-A1):
+- **FluidMem con RAMCloud: 34,9-48,3 µs nel caso migliore, fino a 86,2 µs** [S3015 r.528-538]. **Non è una prova
+  "senza RDMA" e non è dentro una VM.** RAMCloud usa "network transports with kernel bypass, e.g. Infiniband and DPDK"
+  [S3015 r.416-418]; nella versione pubblicata (stessi autori, stesso sistema) "For tests involving RAMCloud ... we
+  used the native Infiniband transport" su FDR InfiniBand 56 Gb/s [R8001 r.321-327]. S3015 da sola non dice il
+  trasporto della sua tabella: che sia InfiniBand è una deduzione forte (stessi nodi da 64 GB [S3015 r.747;
+  R8001 r.319-322]). E la tabella è misurata da un programma di prova sull'host, "without the involvement of the
+  virtualization layer" [S3015 r.555-560] (nel giro 3 scrivevo "su KVM": sbagliato).
+- **Dentro una VM KVM, stesso banco** [R8001 r.353-371, r.402, r.434]: medie 24,9 µs (FluidMem RAMCloud, InfiniBand
+  nativo), 41,7 µs (swap su NVMe-oF, RDMA verso DRAM remota), **65,8 µs (FluidMem Memcached, TCP del kernel)**,
+  106,6 µs (swap su SSD locale, modello non indicato). Per page fault remoto (tolto il quarto locale): **84-88 µs
+  con TCP del kernel, contro 139-142 µs dello swap su SSD e 52-56 µs dello swap su NVMe-oF RDMA** [calcolo
+  `S3_fluidmem_vm`]. In questo banco il TCP del kernel in VM ha **battuto lo swap su SSD locale anche in latenza**
+  e ha perso contro RDMA. In Graph500 "the Memcached backend for FluidMem performs better than swap backed by NVMeoF
+  and SSD" [R8001 r.511-517] (WSS al 120% della DRAM). Limiti: un solo banco, vecchio, IP-su-InfiniBand, SSD di
+  modello ignoto, software diverso (FluidMem contro swap).
+- userfaultfd da solo: 6 µs con 1 thread, 607 µs con 128 [S2015].
 [Deduzione] Lo swap del kernel non può usare uno stack TCP DPDK: servono userfaultfd (come FluidMem) o un disco a
 blocchi in user space (ublk esiste [S5007 r.63, r.81]; swap su ublk: non verificato). Quindi "software dello swap
 + 10,9 µs" somma misure di sistemi diversi: è un **limite alto**, non una stima.
@@ -83,16 +120,23 @@ blocchi in user space (ublk esiste [S5007 r.63, r.81]; swap su ublk: non verific
 scarto massimo 0,05 µs sui pareggi e 4 GB sui GB, confronto in `S3_pareggio_D_confronto.out`):
 - Ipotesi "stesso software dello swap + X" (limite alto): il pool aggiunge GB solo se **X < D**. Questo segue
   dall'ipotesi stessa (i due modi lo ritrovano, X* = D − 0,05 µs nella simulazione, ma non lo dimostrano).
-- Percorso misurato di FluidMem al posto dell'ipotesi (confronto tra sistemi diversi: indicativo): il pool aggiunge
+- Con X = 41-55 µs (TCP del kernel in VM, sopra) vuol dire: il pool aggiunge solo se **D > 41-55 µs**.
+- Percorso FluidMem con RAMCloud al posto dell'ipotesi (InfiniBand, sistemi diversi: indicativo): il pool aggiunge
   GB solo se **D > 16,7-30,1 µs** (FluidMem 34,9-48,3 µs, software swap 18,2) o **D > 25,9-39,3 µs** (software 9);
-  con il caso peggiore di FluidMem (86,2 µs) serve D > 68-77 µs.
+  con il caso peggiore (86,2 µs) serve D > 68-77 µs. Anche questo è aritmetica, **D* = F − S_n** (rilievo G3-B4):
+  i programmi lo ritrovano, non lo dimostrano.
 
-**Cosa vuol dire:** la soglia non è "20-25 µs": è **la D dell'NVMe del cliente**, da ~5 a ~120 µs. Con NVMe comuni
-(60-120 µs) anche il TCP del kernel, se resta vicino ai 13-19 µs misurati senza contesa, e il percorso intero di
-FluidMem nel caso migliore (con D ≥ 80 µs anche nel peggiore) stanno sotto; con SSD a bassa latenza (5-30 µs)
-neanche il TCP in user space basta, solo RDMA.
-**Fonti in contraddizione; nessuna misura diretta su KVM. Servono tre numeri dal cliente: D del suo NVMe, X della sua
-rete, e il page fault completo.**
+**Cosa vuol dire:** la soglia non è "20-25 µs": è **la D dell'NVMe del cliente**, da ~5 a ~120 µs (correzione
+giro 4, rilievo G3-M1: nel giro 3 scrivevo "con SSD da 5-30 µs solo RDMA", in contraddizione con le tabelle).
+- Con **NVMe comuni (60-120 µs)** stanno sotto, come limiti alti: RDMA, TCP in user space (10,9 µs), TCP del kernel
+  senza contesa (13-19 µs per 64 B; 4 KiB su NVMe-oF/TCP 34 µs in tutto) e anche l'unica misura del TCP del kernel
+  in VM (41-55 µs).
+- Con **SSD da 20-30 µs** passano, come limiti alti, RDMA, il TCP in user space e il TCP del kernel senza contesa
+  (12,9-19 µs, ma per 64 B); le misure del TCP del kernel **a 4 KiB** stanno al limite o sopra (34 µs in tutto su
+  NVMe-oF/TCP, disco remoto compreso; 41-55 µs in VM).
+- Con **SSD tipo Optane (5-6 µs)** solo RDMA.
+**Fonti poche e vecchie; una sola misura del TCP del kernel dentro una VM (2020, IP-su-InfiniBand, 41-55 µs).
+Servono tre numeri dal cliente: D del suo NVMe, X della sua rete, e il page fault completo.**
 
 ## 2. Tabella delle latenze (pagina da 4 KiB)
 
@@ -100,17 +144,18 @@ rete, e il page fault completo.**
 |---|---|---|---|
 | DRAM locale | 80-140 ns | - | [S2004] |
 | CXL (per confronto, è hardware) | 170-400 ns | - | [S2004] |
-| SSD NVMe, solo lettura del dispositivo (D, coda 1) | **da ~5 a ~120 µs secondo il disco**: 5-6 (tipo Optane, fuori produzione); 20-30 ("state-of-art", Gen5 a bassa latenza); 60-90 (NAND da datacenter comuni); 110-120 (PCIe 3) | dipende dal disco del cliente: da misurare | [S4017 r.219-221], [S5003 r.576], [S2015 r.699], [S2003], [S5005 r.228], [R3007 r.169, r.222], [S5004 r.49, r.70]; vedi riga comune |
+| SSD NVMe, solo lettura del dispositivo (D, coda 1) | **da ~5 a ~120 µs secondo il disco**: 5-6 (tipo Optane, fuori produzione); 20-30 ("state-of-art", Gen5 a bassa latenza); 60-90 (NAND da datacenter comuni); 110-120 (PCIe 3) | dipende dal disco del cliente: da misurare; per Kioxia [S5004] blocco e tipo di media non indicati | [S4017 r.219-221], [S5003 r.576], [S2015 r.699], [S2003], [S5005 r.228], [R3007 r.169, r.222], [S5004 r.49, r.70]; vedi riga comune |
 | NVMe tramite swap Linux (page fault completo) | 43,2-63,2 µs (da 1 a 128 thread) | 42% del tempo è nello stack del kernel | [S2015] |
 | SSD (tipo non indicato), page fault "major" con swap | circa 57-60 µs | - | [S2014 r.583-585] |
 | NVMe con driver in user-space (SPDK) | simile a Infiniswap, -30% rispetto allo swap Linux | serve un kernel modificato | [S2015] |
 | RAM remota, sola lettura RDMA | 4-5 µs (rete per memoria 2-4 µs) | - | [S2002] 4 µs, [S2003] 4,3 µs, [S2015] 5 µs, [S2004] |
 | RAM remota RDMA passando dal blocco del kernel (Infiniswap) | circa 25 µs senza carico, oltre 40 µs con carico | l'80% è software | [S2015], [S2003] 38,3 µs |
 | RAM remota RDMA, percorso rifatto (Leap / Hydra / Lightswap) | una cifra di µs; Lightswap 10-13,5 µs | Hydra: mediane e p99 circa 4-12 µs; Leap: coda 22 volte migliore | [S2002], [S2003], [S2015] |
-| RAM remota per VM KVM via userfaultfd (FluidMem, RAMCloud con trasporti kernel-bypass [S3015 r.416-418]) | 34,9-75,5 µs (sequenziale), 48,3-86,2 µs (casuale); è **l'unico percorso intero misurato su KVM** | userfaultfd da solo: 6 µs con 1 thread, 39 µs con 64, 607 µs con 128 | [S2005], [S2015] |
-| RAM remota su TCP | da ~11 µs (user space, DPDK, senza page fault) e 13-19 µs (TCP del kernel, 64 B, senza contesa) a ~500 µs e oltre sotto carico: **fonti in contraddizione**, vedi riga comune sopra | Memtrade (swap cifrato su TCP 10 Gb, Xen, SSD SATA): 0,95-2,1 volte la latenza media, 1,1-3,9 in p99 | [S4017], [S5002], [S1020], [S3016], [S2008] |
+| RAM remota via userfaultfd (FluidMem con RAMCloud, **InfiniBand nativo** [R8001 r.321-327], programma sull'host **senza VM** [S3015 r.555-560]) | 34,9-75,5 µs (sequenziale), 48,3-86,2 µs (casuale) | userfaultfd da solo: 6 µs con 1 thread, 39 µs con 64, 607 µs con 128 | [S2005], [S2015], [R8001] |
+| Dentro una VM KVM, stesso banco (FluidMem e swap, 2020) | media in VM: 24,9 (RAMCloud, IB nativo), 41,7 (swap NVMe-oF RDMA), **65,8 (Memcached, TCP del kernel su IPoIB)**, 106,6 (swap su SSD locale); per page fault remoto 84-88 µs con TCP del kernel contro 139-142 µs dello swap su SSD | circa un quarto degli accessi è locale; SSD di modello ignoto | [R8001 r.402, r.434, r.452-454], [calcolo `S3_fluidmem_vm`] |
+| RAM remota su TCP | da ~11 µs (user space, DPDK, senza page fault) e 13-19 µs (TCP del kernel, 64 B, senza contesa), 41-55 µs (TCP del kernel in VM, IPoIB, 2020) a ~500 µs e oltre sotto carico: **fonti in contraddizione**, vedi riga comune sopra | Memtrade (swap cifrato su TCP 10 Gb, Xen, SSD SATA): 0,95-2,1 volte la latenza media, 1,1-3,9 in p99 | [S4017], [S5002], [S1020], [S3016], [S2008] |
 | Solo il tempo "sul filo" per 4 KiB | 32,8 µs a 1 Gbit, 3,28 µs a 10 Gbit, 1,31 µs a 25 Gbit | senza protocollo | [calcolo S2] |
-| NVMe-oF (TCP o RDMA) | latenza in µs **non trovata** | a 4 KiB RDMA dà molte più IOPS di TCP; DFS su TCP 0,4-0,6 M IOPS | [S2017] |
+| NVMe-oF (TCP o RDMA), 4 KiB, coda 1, Optane remoto, 100 GbE | TCP (initiator del kernel) 34 µs; RDMA 18 µs (giro 4) | prova di un venditore (StarWind); host, non VM; a 4 KiB RDMA dà molte più IOPS di TCP [S2017] | [S6001 r.533, r.599], [S2017] |
 | Più VM sullo stesso swap remoto | 99% delle richieste entro 40 µs | 36,9% dei prefetch oltre 512 µs (fino a 52 ms); fino a 6 volte più lento | [S2007] |
 
 Banda per confronto:
@@ -127,8 +172,10 @@ Cosa dice la tabella [deduzione]:
 - Gran parte del guadagno viene dal **percorso software**, non dal mezzo. Con lo stesso percorso rifatto, l'NVMe
   locale arriva vicino a Infiniswap [S2015].
 - La rete aiuta solo se il tempo per pagina sta sotto la lettura dell'NVMe **del cliente** (D, 5-120 µs). Con NVMe
-  comuni (60-120 µs) l'asticella è alta e potrebbe passarla anche il TCP del kernel senza contesa (13-19 µs per 64 B
-  [S5002]); con SSD a bassa latenza la passa solo RDMA. Vedi riga comune e `calcoli/S3_pareggio_D.out`.
+  comuni (60-120 µs) l'asticella è alta e la passa anche il TCP del kernel (13-19 µs per 64 B senza contesa
+  [S5002]; 41-55 µs nell'unica misura in VM [R8001]); con SSD da 20-30 µs, come limite alto, RDMA, TCP in user
+  space e TCP del kernel senza contesa; con SSD tipo Optane (5-6 µs) solo RDMA. Vedi riga comune e
+  `calcoli/S3_pareggio_D.out`.
 
 ## 3. Rischi tecnici (prima da avvocato del diavolo)
 
@@ -292,12 +339,15 @@ Altri controlli del metodo 1:
 - **Velocità con RDMA.** Con RDMA e un percorso rifatto la RAM remota è 3-5 volte più veloce dello swap su NVMe
   (10-13,5 contro 43-63 µs) [S2015]. Hydra mantiene mediane e p99 di poche µs anche durante i guasti, con solo il
   25% di RAM in più [S2002]. Per VM sensibili alla latenza questo è un livello che l'NVMe non dà.
-- **Velocità senza RDMA (nuovo).** Un TCP fuori dal kernel (DPDK) legge 4 KiB remoti in 10,9 µs al p90 su schede
+- **Velocità senza RDMA.** Un TCP fuori dal kernel (DPDK) legge 4 KiB remoti in 10,9 µs al p90 su schede
   25 GbE normali, quasi come RDMA (6,9 µs) [S4017 r.877-887]; il TCP del kernel senza contesa fa 12,9 µs di media per
-  64 B [S5002 r.324-326]. Gli NVMe da datacenter comuni leggono 4 KiB in 60-90 µs [S5005 r.228; R3007; S5004].
-  E l'unico percorso intero misurato su KVM (FluidMem, 35-86 µs [S3015]) sta sotto lo swap su un NVMe da 80 µs
-  (circa 89-98 µs). Niente di questo è misurato sulla stessa macchina, ma dice che "senza RDMA" non vuol dire per
-  forza "più lento dell'NVMe".
+  64 B [S5002 r.324-326] e 34 µs in tutto per 4 KiB su NVMe-oF [S6001 r.599]. Gli NVMe da datacenter comuni leggono
+  4 KiB in 60-90 µs [S5005 r.228; R3007; S5004]. E l'unica misura del TCP del kernel **dentro una VM KVM** (FluidMem
+  con Memcached su IP-su-InfiniBand, 2020) ha battuto lo swap su SSD locale nello stesso banco, sia in latenza (84-88
+  contro 139-142 µs per page fault remoto) sia in Graph500 [R8001 r.402, r.434, r.511-517; calcolo
+  `S3_fluidmem_vm`]. (Giro 4, rilievo G3-A1: qui prima usavo FluidMem con RAMCloud, che gira su InfiniBand nativo:
+  tolto da questo paragrafo.) Sono poche misure, vecchie e non sulla stessa macchina, ma dicono che "senza RDMA" non
+  vuol dire per forza "più lento del disco locale".
 - **RAM ferma con rete già presente.** Dove la RAM è ferma perché la CPU è finita (in Azure la CPU è il collo di
   bottiglia per il 69% del **tempo**, in una simulazione su tracce [S3010 r.281, r.207-212; M1042]) e la rete c'è già,
   la RAM remota costa 0 €/GB-mese [calcolo S2].
@@ -319,9 +369,11 @@ Perché:
   0,035-0,08 €/GB-mese: trascurabile rispetto alla DRAM. Il pool non si vende come risparmio sul disco [calcolo S2,
   due modi].
 - **La velocità senza RDMA: dipende da tre misure** (giro 3: prima scrivevo "una"). Le prove sono poche e in
-  contraddizione (rete da ~11 a ~500 µs; NVMe del cliente da ~5 a ~120 µs; riga comune sopra); nessuna misura diretta
-  su KVM. Con NVMe comuni (60-120 µs) anche il TCP del kernel senza contesa e FluidMem stanno sotto; con SSD a
-  bassa latenza neanche il TCP in user space. I risultati "stesso software + X" sono **limiti alti**.
+  contraddizione (rete da ~11 a ~500 µs; NVMe del cliente da ~5 a ~120 µs; riga comune sopra); una sola misura del
+  TCP del kernel dentro una VM, vecchia e su IP-su-InfiniBand (X ≈ 41-55 µs [R8001]). Con NVMe comuni (60-120 µs)
+  stanno sotto anche il TCP del kernel senza contesa e quella misura in VM; con SSD da 20-30 µs, come limite alto,
+  RDMA, TCP in user space e TCP del kernel senza contesa; con SSD tipo Optane (5-6 µs) solo RDMA. I risultati
+  "stesso software + X" sono **limiti alti**.
 
 Condizioni, tutte da verificare cliente per cliente:
 1. Una rete **per pagina più veloce della lettura dell'NVMe del cliente** (D, da ~5 a ~120 µs secondo il disco):
@@ -347,7 +399,8 @@ dell'NVMe".
 - Fastswap (EuroSys 2020): pagina bloccata (403). I suoi numeri li conosco solo citati da altri e dalla tabella di
   AIFM [S4017].
 - Costo in CPU di AES-GCM per core: pagina bloccata (S2011), non verificato.
-- Latenza in µs di NVMe-oF su TCP per 4 KiB: non trovata, ho solo le IOPS [S2017].
+- Latenza di NVMe-oF su TCP per 4 KiB: trovata nel giro 4 (34 µs a coda 1, [S6001]), ma è una prova di un
+  venditore, su host e con un Optane remoto; su 10-25 GbE e dentro una VM: non trovata.
 - Prezzo 2026 di schede RDMA e switch: uso i prezzi Hydra del 2022 (metodo 1) e l'affitto Hetzner 25 GbE senza
   garanzia di RoCE (metodo 2).
 - Prezzo NVMe e DRAM del metodo 1: presi dal memo (J1035, K2062), non riletti in questo giro.
@@ -360,5 +413,6 @@ dell'NVMe".
 - Nessuna misura fatta da me: tutti i numeri di latenza sono da articoli, su hardware e kernel diversi.
 - Quali NVMe (e con quale D) usano i provider medi: non verificato. I valori 60-90 µs sono di schede tecniche e di
   una prova di laboratorio [R3007, S5004, S5005], a coda 1; sotto carico la latenza sale [S5005 r.228].
-- Latenza del TCP del kernel per 4 KiB su 10-25 GbE e dentro KVM: non trovata; ho solo 64 B a 400 Gbit/s [S5002].
+- Latenza del TCP del kernel per 4 KiB su 10-25 GbE **Ethernet** dentro KVM: non trovata. Ho 64 B a 400 Gbit/s
+  [S5002], 4 KiB su NVMe-oF a 100 GbE sull'host [S6001] e una sola misura in VM su IP-su-InfiniBand del 2020 [R8001].
 - Se lo swap del kernel funziona su un disco ublk (per usare un TCP in user space): non verificato.

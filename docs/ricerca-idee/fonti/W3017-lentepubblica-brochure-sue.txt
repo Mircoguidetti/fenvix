@@ -1,0 +1,462 @@
+URL: https://lentepubblica.it/wp-content/uploads/2026/07/Brochure-SUE.pdf
+Scaricata: 2026-12-14 02:34 UTC
+HTTP: 200 application/pdf 
+---
+                          SUE
+                         Sportello Unico
+                         per l’Edilizia
+
+
+
+
+Una piattaforma.
+Tre esperienze.
+
+Un unico procedimento digitale,
+dall’inizio alla fine.
+                                                                         Sportello Unico per l’Edilizia
+
+
+
+
++
+SUE è la piattaforma software che digitaliz-
+za l’intero ciclo di vita delle pratiche edilizie
+comunali: dalla presentazione dell’istanza,
+all’istruttoria tecnica, ai pareri degli enti terzi,
+ai pagamenti, alla vigilanza sul territorio e
+all’archiviazione.
+Non è un semplice portale di modulistica: è
+una suite integrata di back-office, front-office
+e vigilanza mobile che accompagna l’ufficio
+tecnico comunale in ogni fase del procedi-
+mento, riducendo tempi, errori e contenzioso.
+
+
+
+
+       Back-office                           Portale cittadino e      PWA Polizia
+       comunale                              professionista           Municipale
+       Gestione pratiche,                    Presentazione istanze    Vigilanza mobile
+       istruttoria, atti,                    con wizard multi-step,   con GPS, foto,
+       contabilità, cartografia,             monitoraggio stato       funzionamento
+       pareri, vigilanza,                    pratica, deleghe,        offline, verbali firmati
+       statistiche e                         appuntamenti e           e collegamento alle
+       amministrazione.                      sportello trasparente.   pratiche SUE vicine.
+
+
+
+
+   2
+                                                                                                Sportello Unico per l’Edilizia
+
+
+
+
+Perché
+VALORE PER L’UFFICIO TECNICO
+
+
+
+
+SUE
+                                                               A chi si rivolge
+                                                               • Comuni e Unioni di Comuni, con dati iso-
+                                                                 lati per ciascun ente.
+
+                                                               • Uffici Tecnici, Edilizia Privata, Urbanistica,
+                                                                 istruttori, RUP e dirigenti.
+
+                                                               • Cittadini, professionisti e tecnici abilitati
+                                                                 con accesso delegato.
+
+                                                               • Polizia Municipale per accertamenti e vi-
+                                                                 gilanza sul territorio.
+
+                                                               • Enti terzi: ASL, Soprintendenza, Vigili del
+                                                                 Fuoco, Genio Civile, ARPA e altri.
+
+    Problema dell'ufficio tecnico                     Soluzione SUE
+
+                                                      Calcolo automatico delle scadenze ex DPR 380/2001, alert a semaforo e
+    Termini procedimentali difficili da rispettare
+                                                      gestione del silenzio-assenso.
+                                                      Fascicolo digitale unico, gestione documentale con hash SHA-256 e
+    Pratiche cartacee e fascicoli dispersi
+                                                      verifica firma digitale.
+
+    Comunicazioni frammentate con cittadini ed enti   PEC integrata, notifiche in-app ed email, cruscotto pareri enti terzi.
+
+
+    Pagamenti e oneri gestiti manualmente             Calcolo automatico del contributo di costruzione e integrazione PagoPA.
+
+
+    Interoperabilità con SUAP e sistemi nazionali     Cooperazione applicativa SUAP, PDND e ANNCSU.
+
+
+    Vigilanza edilizia scollegata dall'ufficio        PWA mobile per la Polizia Municipale con GPS, foto e verbali firmati.
+
+
+    Nessuna visione d'insieme sulle performance       Dashboard KPI e Business Intelligence con 8 aree analitiche.
+
+
+
+
+3
+                                                                       Sportello Unico per l’Edilizia
+
+
+
+
+Funzionalità
+complete
+Gestione pratiche edilizie   Macchina a stati con oltre 20 stati procedimentali, protocollazione
+                             atomica, timeline, assegnazione RUP/istruttore e checklist.
+
+Tipologie supportate         CIL, CILA, SCIA, SCIA Alternativa, Permesso di Costruire,
+                             Sanatoria/Accertamento di conformità e Agibilità.
+
+Modulistica nazionale        Moduli SCIA, PdC, SCIA Alternativa e CILA con sezioni strutturate,
+                             generazione e import XML.
+
+Documentale intelligente     Upload con hash SHA-256, versionamento, verifica firme .p7m/
+                             PDF, OCR, parsing PDF e viewer tecnico.
+
+Istruttoria e atti           Template DOCX per verbali e provvedimenti, clausolario, note
+                             interne e workflow di firma.
+
+Scadenze e termini           Calcolo automatico, indicatori a semaforo, alert a 7/3/0 giorni,
+                             sospensioni e silenzio-assenso.
+
+
+
+
+4
+                                                                                 Sportello Unico per l’Edilizia
+
+
+
+
+Dalla contabilità
+alla vigilanza
+SUE semplifica la gestione quotidiana dell’uf-           al fascicolo digitale della pratica: segnalazioni,
+ficio tecnico, collegando in un unico flusso di-         sopralluoghi, ordinanze, verifiche di conformità,
+gitale pratiche edilizie, oneri, pareri, controlli sul   fine lavori, agibilità, sanatorie e condoni posso-
+territorio, anagrafiche e scadenze.                      no essere seguiti con maggiore continuità tra
+Il Comune può configurare le tabelle degli oneri,        ufficio e territorio.
+calcolare contributi di costruzione, monetiz-            Anche le anagrafiche comunali diventano parte
+zazioni, riduzioni e rateizzazioni, integrando il        del processo: soggetti, professionisti, immobili,
+processo con PagoPA per una gestione più                 deleghe, stradario, civici e regole urbanistiche
+ordinata e tracciabile dei pagamenti.                    sono organizzati in modo strutturato, rendendo
+Le richieste di parere agli enti terzi, le conferen-     ogni pratica più completa e facilmente consul-
+ze di servizi, le sedute e i verbali sono gestiti        tabile.
+all’interno della piattaforma, con un cruscotto          Grazie ad agenda, notifiche, promemoria e alert
+dedicato alle risposte in attesa e allo stato di         automatici, SUE aiuta l’ufficio a rispettare le
+avanzamento del procedimento.                            scadenze, monitorare le attività aperte e ridurre
+La vigilanza edilizia viene collegata direttamente       il rischio di ritardi o dimenticanze.
+
+
+   5
+                                                                  Sportello Unico per l’Edilizia
+
+
+
+
+IL TERRITORIO AL CENTRO
+
+
+
+
+Cartografia
+DEL PROCEDIMENTO
+
+
+
+
+e GIS
+SUE integra pratiche
+geolocalizzate, layer
+territoriali e strumenti
+GIS per collegare
+ogni procedimento al
+contesto urbanistico,
+catastale e vincolistico.
+
+
+                            • Pratiche geolocalizzate su mappa interattiva con base
+                              PostGIS.
+
+                            • Layer: ortofoto, Catasto Agenzia delle Entrate, CTR regio-
+                              nale, PRG e vincoli paesaggistici.
+
+                            • Strumenti di misura di distanze e aree, stampa PDF ed
+                              export GeoJSON.
+
+                            • Fascicolo territoriale per singolo immobile e layer WMS
+                              configurabili dall’amministratore.
+
+                            • Tecnologie cartografiche: MapLibre GL JS e GeoServer
+                              2.24
+
+
+6
+                                                                     Sportello Unico per l’Edilizia
+
+
+
+
+             S T R AT I , S T R A DA R I O
+             E DAT I C O M U N A L I
+
+
+
+
+La configurazione degli                      Fascicolo territoriale e regole
+strati cartografici consente                 urbanistiche.
+al Comune di mantenere
+allineati basi, catasto, vincoli e           Dossier per immobile con pratiche, vincoli,
+dataset territoriali. Lo stradario           accertamenti e documentazione collegata.
+supporta l’aggiornamento                     Parametri edilizi per zona e verifiche
+coordinato di strade, civici e               automatiche con motore di regole urbanistiche.
+codifiche di interoperabilità.               Supporto a gestioni multi-comune con
+                                             configurazione dedicata per ente.
+
+
+
+
+7
+                                                                            Sportello Unico per l’Edilizia
+
+
+
+
+Integrazioni con enti terzi
+e servizi nazionali
+SUE dialoga con i principali servizi digitali della Pubblica Amministrazione,
+permettendo al Comune di gestire pratiche, pagamenti, comunicazioni e dati
+territoriali in un unico ambiente operativo.
+La piattaforma integra PagoPA per posizioni debitorie, ricevute e rendicon-
+tazione; PEC per comunicazioni ufficiali in entrata e in uscita; SUAP per la
+cooperazione applicativa con enti e sportelli collegati; PDND per l’accesso
+sicuro agli e-service nazionali; ANNCSU per strade e accessi civici; Catasto
+per la consultazione cartografica di particelle, fabbricati e mappe.
+Sono inoltre disponibili strumenti per la verifica della firma digitale e API do-
+cumentate in formato OpenAPI 3.1, così da favorire l’integrazione con sistemi
+terzi e garantire continuità operativa tra uffici, enti e piattaforme esterne.
+
+
+
+
+8
+                                                                  Sportello Unico per l’Edilizia
+
+
+
+SUAP, ANNCSU E SERVIZI ESTERNI
+
+Configurazione
+interoperabilità
+L’amministratore configura dati ente, PEC, codici IPA/AOO, endpoint SUAP, sicurezza AgID,
+token PDND e parametri e-service. Le integrazioni sono pensate per essere attivate in
+modo progressivo, con impostazioni dedicate per singolo Comune.
+
+
+
+
+Enti terzi gestiti proceduralmente            Comunicazioni
+
+
+• ASL                                         • Via PEC
+
+• Vigili del Fuoco,                           • Email
+
+• Soprintendenza                              • Flussi SUAP
+
+• Genio Civile                                Con tracciamento procedimentale e
+                                              cruscotto risposte.
+• ARPA
+
+• Autorità di Bacino
+
+• Regione
+
+• Provincia
+
+• Demanio
+
+• Ente Parco e altri.
+
+
+
+
+9
+                                                                             Sportello Unico per l’Edilizia
+
+
+
+
+Business Intelligence,
+agenda e automazioni
+SUE mette a disposizione dashboard opera-            possono essere esportati in CSV, PDF e Ge-
+tive, indicatori e automazioni per aiutare diri-     oJSON, con report automatici per Dirigente e
+genti e operatori a monitorare l’andamento           Amministratore.
+delle pratiche, le scadenze, i carichi di lavoro e   Le automazioni supportano l’attività quotidia-
+le principali criticità dell’ufficio.                na dell’ufficio, facilitando assegnazioni, con-
+La piattaforma consente di visualizzare KPI,         trolli, solleciti e generazione degli atti, così da
+trend, classifiche e dati analitici su tempi medi,   ridurre attività ripetitive e migliorare il governo
+entrate, tipologie di procedimento, professio-       dei procedimenti.
+nisti, aree territoriali e documentazione. I dati
+
+
+
+
+10
+                                                    Sportello Unico per l’Edilizia
+
+
+
+
+Sicurezza,
+ruoli e
+conformità
+SUE garantisce una gestione sicura e control-
+lata degli accessi, permettendo a ogni utente
+di operare solo sulle funzioni di propria com-
+petenza. Cittadini, professionisti, istruttori,
+RUP, dirigenti, Polizia Municipale, Commis-
+sione Paesaggio e amministratori lavorano in
+ambienti differenziati, con ruoli e autorizzazio-
+ni dedicati.
+Ogni attività viene tracciata, così da offrire al
+Comune maggiore controllo sulle operazioni
+svolte, sulle modifiche effettuate e sulla ge-
+stione del procedimento. La piattaforma sup-
+porta inoltre deleghe operative, sostituzioni
+temporanee, accesso agli atti, esportazione
+dei dati e gestione documentale in coerenza
+con gli obblighi amministrativi.
+SUE è progettato nel rispetto del quadro nor-
+mativo di riferimento per l’edilizia e la digita-
+lizzazione della Pubblica Amministrazione,
+tra cui DPR 380/2001, D.Lgs. 222/2016, DPR
+160/2010, L. 241/1990, D.Lgs. 33/2013, CAD
+e GDPR.
+
+
+
+11
+                                                                    Sportello Unico per l’Edilizia
+
+
+
+
+Architettura
+moderna e
+cloud-ready
+SUE è una piattaforma mo-         installazioni containerizzate,
+derna, scalabile e pronta per     monitoraggio applicativo e
+l’erogazione in cloud, proget-    controlli automatici sullo sta-
+tata per garantire continuità     to dei servizi.
+operativa, sicurezza e facilità   Le API documentate per-
+di manutenzione.                  mettono l’integrazione con
+L’architettura consente al Co-    piattaforme terze, mentre i
+mune di gestire pratiche, do-     controlli di funzionamento e
+cumenti, mappe, notifiche e       gli strumenti di monitoraggio
+integrazioni con servizi ester-   aiutano a mantenere il ser-
+ni in modo stabile e centra-      vizio efficiente, aggiornato e
+lizzato. Il sistema è predispo-   affidabile nel tempo.
+sto per ambienti multi-ente,
+
+
+  12
+                                                                      Sportello Unico per l’Edilizia
+
+
+
+ PRONTA PER GESTIONI ASSOCIATE
+
+ Multi-Comune e
+ modello di servizio
+ SUE nasce multi-tenant: una singola installazione può servire più comuni con completo isola-
+ mento dei dati, numerazione di protocollo indipendente e configurazioni dedicate per ente.
+
+ • Isolamento dati per comune_id su pratiche, utenti e configurazioni.
+
+ • Branding personalizzato per Comune: logo, colori, contatti e orari sportello.
+
+ • Configurazione PEC, SUAP e layer GIS dedicata per ente.
+
+ • Ideale per Unioni di Comuni, gestioni associate e modelli SaaS regionali.
+
+
+
+
+I numeri della piattaforma
+  1.3.34              50+                8+               20+
+
+   Versione          Domini             Ruoli             Stati
+Edilizia Digitale   API REST          granulari      procedimentali
+
+
+
+
+       3                8             EUPL              100%
+
+  Esperienze          aree             Licenza            Ciclo
+    d’uso              BI              europea           digitale
+
+
+
+
+ 13
+                                                                      Sportello Unico per l’Edilizia
+
+
+
+Adozione e formazione
+
+Centro assistenza e
+accompagnamento
+           SUE accompagna il Comune anche               nella gestione delle pratiche, nel ca-
+           nella fase di adozione della piattafor-      ricamento degli allegati, nella verifica
+           ma, mettendo a disposizione stru-            dei documenti, nella consultazione
+           menti di supporto pensati per rendere        delle mappe territoriali, nel controllo
+           più semplice l’utilizzo quotidiano del       delle scadenze e nell’utilizzo delle
+           sistema da parte di operatori, tecnici,      dashboard statistiche. Sono inoltre
+           amministratori e utenti abilitati.           previsti percorsi dedicati alle attività
+           Il Centro Assistenza raccoglie in un         sul territorio, come accertamenti, so-
+           unico ambiente FAQ, riferimenti nor-         pralluoghi e verifiche operative.
+           mativi, glossario, tutorial guidati e tour   Grazie a un sistema di assistenza in-
+           interattivi dell’interfaccia. In questo      tegrato, SUE favorisce una maggiore
+           modo gli utenti possono trovare rapi-        autonomia degli utenti, riduce i tempi
+           damente indicazioni operative, chiari-       di apprendimento e supporta l’Ente in
+           menti sulle funzionalità e percorsi di       una gestione più ordinata, consape-
+           supporto per svolgere correttamente          vole e continuativa dei procedimenti
+           le attività più frequenti.                   edilizi digitali.
+           I contenuti formativi guidano l’utente
+
+
+
+
+14
+SUE semplifica l’intero ciclo edilizio comunale, dalla presentazione della pratica alla
+gestione dell’istruttoria, dei pagamenti, dei pareri e della vigilanza.
+Un’unica piattaforma per lavorare con più ordine, ridurre attività manuali, controllare le
+scadenze e garantire maggiore tracciabilità.
+Integra servizi come PagoPA, PEC, SUAP, PDND, ANNCSU e Catasto, con cartografia
+GIS, gestione multi-comune e strumenti digitali pensati per l’ufficio tecnico.
+
+
+
+
+Contattaci per una demo
+o per attivare subito la tua
+PIATTAFORMA
+PERSONALIZZATA
+
+
++39 06 95995160       commerciale@golemnet.it
+                      segreteria@pec.golemnet.it
+
+                      www.golemnetsb.it
+

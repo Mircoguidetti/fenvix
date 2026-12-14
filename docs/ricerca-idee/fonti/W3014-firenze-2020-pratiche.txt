@@ -1,0 +1,4 @@
+URL: https://www.055firenze.it/art/203494/Firenze-boom-edilizia-nel-2020-aumentano-le-richieste-di-costruzione-al-Comune-83-milioni
+Scaricata: 2026-12-14 02:33 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

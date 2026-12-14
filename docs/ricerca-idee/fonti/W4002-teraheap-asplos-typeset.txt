@@ -1,0 +1,1480 @@
+URL: https://typeset.io/pdf/teraheap-reducing-memory-pressure-in-managed-big-data-30asf5y1.pdf
+Scaricata: 2026-12-14 02:31 UTC
+HTTP: 200 application/pdf 
+---
+      TeraHeap: Reducing Memory Pressure in Managed Big Data
+                           Frameworks
+     Iacovos G. Kolokasis∗†                            Giannos Evdorou∗†                                   Shoaib Akram‡                    Christos Kozanitis∗
+         FORTH-ICS, Greece                                FORTH-ICS, Greece                                ANU, Australia                     FORTH-ICS, Greece
+        kolokasis@ics.forth.gr                           evdorou@ics.forth.gr                         shoaib.akram@anu.edu.au                kozanitis@ics.forth.gr
+
+    Anastasios Papagiannis                               Foivos S. Zakkak                             Polyvios Pratikakis∗†                    Angelos Bilas∗†
+        Isovelent, Inc., USA                               Red Hat, Inc., UK                               FORTH-ICS, Greece                  FORTH-ICS, Greece
+     anastasios@isovalent.com                            fzakkak@redhat.com                               polyvios@ics.forth.gr                bilas@ics.forth.gr
+
+ABSTRACT                                                                                              systems → Flash memory; Phase change memory; Data ana-
+Big data analytics frameworks, such as Spark and Giraph, need to                                      lytics; • Computer systems organization → Cloud computing.
+process and cache massive amounts of data that do not always fit
+on the managed heap. Therefore, frameworks temporarily move                                           KEYWORDS
+long-lived objects outside the managed heap (off-heap) on a fast                                      Java Virtual Machine (JVM), large analytics datasets, serialization,
+storage device. However, this practice results in (1) high serializa-                                 large managed heaps, memory management, garbage collection,
+tion/deserialization (S/D) cost and (2) high memory pressure when                                     memory hierarchy, fast storage devices
+off-heap objects are moved back to the heap for processing.
+                                                                                                      ACM Reference Format:
+    In this paper, we propose TeraHeap, a system that eliminates S/D                                  Iacovos G. Kolokasis, Giannos Evdorou, Shoaib Akram, Christos Kozanitis,
+overhead and expensive GC scans for a large portion of the objects                                    Anastasios Papagiannis, Foivos S. Zakkak, Polyvios Pratikakis, and Angelos
+in big data frameworks. TeraHeap relies on three concepts. (1) It                                     Bilas. 2023. TeraHeap: Reducing Memory Pressure in Managed Big Data
+eliminates S/D cost by extending the managed runtime (JVM) to                                         Frameworks. In Proceedings of the 28th ACM International Conference on
+use a second high-capacity heap (H2) over a fast storage device. (2)                                  Architectural Support for Programming Languages and Operating Systems,
+It offers a simple hint-based interface, allowing big data analytics                                  Volume 3 (ASPLOS ’23), March 25–29, 2023, Vancouver, BC, Canada. ACM,
+frameworks to leverage knowledge about objects to populate H2. (3)                                    New York, NY, USA, 16 pages. https://doi.org/10.1145/3582016.3582045
+It reduces GC cost by fencing the garbage collector from scanning
+H2 objects while maintaining the illusion of a single managed heap.                                   1     INTRODUCTION
+    We implement TeraHeap in OpenJDK and evaluate it with 15                                          Managed big data frameworks, such as Spark [56] and Giraph [44],
+widely used applications in two real-world big data frameworks,                                       are designed to analyze huge volumes of data. Typically, such pro-
+Spark and Giraph. Our evaluation shows that for the same DRAM                                         cessing requires iterative computations over data until a conver-
+size, TeraHeap improves performance by up to 73% and 28% com-                                         gence condition is satisfied. Each iteration produces new transfor-
+pared to native Spark and Giraph, respectively. Also, it provides                                     mations over data, generating a massive volume of objects spanning
+better performance by consuming up to 4.6× and 1.2× less DRAM                                         long computations.
+capacity than native Spark and Giraph, respectively. Finally, it out-                                     Hosting a large volume of objects on the managed heap increases
+performs Panthera, a state-of-the-art garbage collector for hybrid                                    memory pressure, resulting in frequent garbage collection (GC)
+memories, by up to 69%.                                                                               cycles with low yield. Each GC cycle reclaims little space because
+                                                                                                      (1) the cumulative volume of allocated objects is several times larger
+CCS CONCEPTS                                                                                          than the size of available heap [51] and (2) objects in big data
+• Software and its engineering → Memory management;                                                   frameworks exhibit long lifetimes [10, 48, 52]. Although production
+Garbage collection; Runtime environments; • Information                                               garbage collectors efficiently manage short-lived objects, they do
+                                                                                                      not perform well under high memory pressure introduced by long-
+∗ Foundation for Research and Technology - Hellas (FORTH), Institute of Computer                      lived objects [32].
+Science (ICS), Greece                                                                                     The common practice for coping with rapidly growing datasets
+† Department of Computer Science, University of Crete, Greece
+‡ Australian National University, Australia                                                           and high GC cost is to move objects outside the managed heap
+                                                                                                      (off-heap) over a fast storage device (e.g., NVMe SSD). However,
+                                                                                                      frameworks cannot compute directly over off-heap objects, and
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed                 thus, they (re)allocate these objects on the managed heap to process
+for profit or commercial advantage and that copies bear this notice and the full citation             them. Although some systems support off-heap computation over
+on the first page. Copyrights for components of this work owned by others than the                    byte arrays with primitive types [14], they do not offer support
+author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or
+republish, to post on servers or to redistribute to lists, requires prior specific permission         for computation over arbitrary objects, resulting in applications
+and/or a fee. Request permissions from permissions@acm.org.                                           specific solutions, such as Spark SQL [12].
+ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada                                                      Moving managed objects off-heap has two main limitations. First,
+© 2023 Copyright held by the owner/author(s). Publication rights licensed to ACM.
+ACM ISBN 978-1-4503-9918-0/23/03.                                                                     it introduces high serialization/deserialization (S/D) overhead for
+https://doi.org/10.1145/3582016.3582045                                                               applications that use complex data structures [34, 43, 50]. Recent
+
+
+
+
+                                                                                                694
+ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada    I. G. Kolokasis, G. Evdorou, S. Akram, C. Kozanitis, A. Papagiannis, F. S. Zakkak, P. Pratikakis, and A. Bilas
+
+
+efforts [25, 27] reduce S/D but demand custom hardware extensions              is different in each framework: Spark uses TeraHeap to store im-
+and do not mitigate GC overhead. Second, moving a large volume of              mutable intermediate results, whereas Giraph uses TeraHeap to
+off-heap objects to the managed heap for processing increases the              store mutable objects, such as edges and messages.
+GC cost. Although TMO [49] transparently swaps cold application                   We implement TeraHeap and its mechanisms in OpenJDK, ex-
+memory to NVMe SSDs and provides direct access to device resident              tending the Parallel Scavenge garbage collector. We also extend
+objects (no S/D), it cannot avoid slow GC scans over the device.               the interpreter and the C1 and C2 Just-in-Time (JIT) compilers to
+Our evaluation shows that GC and S/D constitute up to 87% of the               support object updates in H2 during application execution. Our
+execution time in big data applications.                                       evaluation shows that TeraHeap improves performance by up to
+   In this work, we propose TeraHeap, a system that eliminates S/D             73% and 28% compared to native Spark and Giraph, respectively.
+and GC overheads for a large portion of the data in managed big data           TeraHeap provides similar or better performance by consuming up
+analytics frameworks. TeraHeap extends the Java virtual machine                to 4.6× and 1.2× less DRAM capacity than native Spark and Giraph,
+(JVM) to use a second, high-capacity heap (H2) over a fast storage             respectively. Also, it outperforms Panthera [48], a garbage collector
+device that coexists alongside the regular heap (H1). It eliminates            specialized for hybrid memories, by up to 69%.
+S/D by providing direct access to objects in H2 and reduces GC                    Overall, our work makes the following contributions:
+by avoiding costly GC scans over objects in H2. Frameworks use                      • We introduce a dual heap approach to reduce S/D and mem-
+TeraHeap through its hint-based interface without modifications to                     ory pressure in big data frameworks, by adding a second,
+the applications that run on top of them. TeraHeap addresses three                     high-capacity, managed heap over a fast storage device.
+main challenges, as follows.                                                        • We propose a hint-based interface based on key-object oppor-
+                                                                                       tunism that enables frameworks to mark candidate objects
+   Identifying candidate objects for H2. Big data frameworks
+                                                                                       in a coarse-grain manner and select when to move them to
+move specific objects outside the managed heap on off-heap storage.
+                                                                                       the second heap.
+For instance, Spark moves off-heap intermediate results; Giraph
+                                                                                    • We show the applicability of TeraHeap as: (1) a large, on-
+moves the vertices and edges of the graph and the messages sent
+                                                                                       heap, compute cache in Spark to store intermediate results
+between vertices. Frameworks organize such data (partitions) as
+                                                                                       and (2) a high-capacity heap in Giraph to store messages and
+groups of objects with a single-entry root reference [30]. TeraHeap
+                                                                                       edges.
+provides a hint-based interface that uses key-object opportunism [22]
+and enables frameworks to mark objects and indicate when to move
+them to H2. During GC, TeraHeap starts from root key-objects and
+                                                                               2     BACKGROUND
+dynamically identifies the objects to move to H2.                              This section provides background related to JVM garbage collection
+                                                                               and serialization/deserialization.
+   Eliminating GC cost for H2. TeraHeap presents a unified heap
+with the aggregate capacity of H1 and H2, where scans over H2                     Garbage Collection: Modern collectors exploit the generational
+during GC are eliminated, to avoid expensive device I/O. To achieve            hypothesis that many objects die young. For this reason, they divide
+this, TeraHeap organizes H2 into regions with similar-lifetime ob-             the managed heap into a young generation for new objects and
+jects and deals differently with liveness analysis and space recla-            an old generation for objects that survive multiple young (minor)
+mation. For liveness analysis, TeraHeap identifies live H2 regions             collections [47]. They further divide the young generation into an
+by tracking forward (H1 to H2) and cross-region (into H2) refer-               eden space and two survivor spaces, called from-space and to-space.
+ences during GC. To identify live objects in H1, TeraHeap explicitly           Application (mutator) threads allocate new objects into the eden
+tracks backward references (H2 to H1) and fences GC scans in H2.               space. When the eden space becomes full, garbage collectors per-
+TeraHeap tracks backward references using a card table optimized               form a minor GC. During minor GC, the garbage collector identifies
+for storage-backed heaps, minimizing I/O traffic to the underlying             live objects in the eden space and from-space. Then, it moves live
+device during GC. For space reclamation, the collector reclaims H1             objects to the to-space and the mature objects to the old genera-
+objects as usual. For H2 regions, unlike existing region-based allo-           tion. When the managed heap becomes full, the JVM performs a
+cators [16, 35] TeraHeap resolves the space-performance trade-off              full (major) GC, which scans and compacts objects in both old and
+for reclaiming space differently. Existing allocators reclaim region           young generations.
+space eagerly by moving live objects to another region, which would               Although JVMs are typically used with only DRAM-resident
+generate excessive I/O for storage-backed regions. Instead, Tera-              managed heaps, today, they can allocate either the entire heap or
+Heap uses the high capacity of NVMe SSDs to reclaim entire regions             the old generation over a storage device using memory-mapped
+lazily, avoiding slow object compaction on the storage device.                 I/O (e.g., Linux mmap). However, existing garbage collectors are de-
+                                                                               signed for DRAM-backed heaps and incur significant overhead for
+  Applying TeraHeap. Managed big data analytics frameworks                     storage-backed heaps [54]. DRAM is byte addressable and provides
+exhibit significant diversity concerning the objects they move off-            low latency and high throughput regardless of operation types
+heap. We investigate how Spark and Giraph, two widely used frame-              (read/write) and access patterns (random/sequential). On the other
+works, resolve the trade-off between GC cost due to large heaps                hand, fast-storage devices (e.g., NVMe SSDs) can only be accessed
+and the overhead of off-heap accesses. Spark users explicitly store            in page granularity. Page granularity accesses cause a significant
+immutable cached data on the device, while Giraph transparently                increase in I/O traffic by transferring the entire page even if only a
+(without user hints) offloads mutable objects to the device. We                small portion of that page is required, resulting in a performance
+modify the two frameworks to use TeraHeap. The use of TeraHeap                 penalty [1, 41].
+
+
+
+
+                                                                        695
+TeraHeap: Reducing Memory Pressure in Managed Big Data Frameworks                                       ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada
+
+
+   Object Serialization: Java serialization enables the conversion                 JVM
+of a memory-resident object into a form that is convenient for                       Regular heap (H1)                    Second heap (H2)
+storing it off-heap (memory, storage, or network) and can even be                  Young gen.    Old gen.       Region 0          ...         Region N
+shared across JVMs. Serialization transforms Java objects in the
+managed heap into a byte stream, and deserialization reconstructs                                                 H2 card table
+the Java objects from byte streams into heap representations (with                    Anonymous mmap()                        File-backed mmap()
+references). During S/D, the serializer traverses the object graph to                      DRAM                           NVM / NVMe SSD
+identify all objects that need to be serialized, starting from the root
+object selected for off-heap placement.
+                                                                                                Figure 1: TeraHeap design overview.
+   Java serialization is a complex process that introduces significant
+limitations and overheads during execution. When serializing an
+object, the serializer omits fields marked with the transient modifier.
+Transient fields are initialized to a default value during deserial-              root reference (key objects). However, their off-heap objects have
+ization based on the serializer implementation. Thus, serialization               diverse access and update patterns. For example, Spark only moves
+limits the objects that can be moved off-heap, as it requires self-               immutable objects off-heap, and Giraph moves objects that are
+contained entities without references to and from the managed                     eventually immutable.
+heap, i.e., only serializable objects [19, 21, 37]. In addition, extract-            TeraHeap exposes a novel hint-based interface that uses key-
+ing and recreating the object state requires mechanisms that bypass               object opportunism [22] to identify specific objects to move to H2,
+constructors and ignore class and field accessibility. Performance-               typically objects that would be moved off-heap. Frameworks use
+wise, traversing the object graph requires effort proportional to the             that interface to (1) tag with a label the root key object appropriate
+volume of objects in the transitive closure of the root object. Most              for placement to H2 and (2) advise TeraHeap when to move objects
+relevant to our work, S/D generates many temporary objects while                  to H2. Decoupling the selection of the candidate root key objects
+transforming objects into byte streams and vice-versa. Temporary                  from their transfer to H2 enables TeraHeap to cope with expen-
+objects put more pressure on the heap and lead to more frequent                   sive read-modify-writes over the storage device. These hints are
+GC cycles. Recent work identifies S/D as a significant performance                translated into two native function calls at runtime. The hint-based
+bottleneck in big data analytics frameworks [33, 34, 43, 46].                     interface works at the framework level and is entirely transparent
+                                                                                  to applications written on top of such frameworks (§3.2).
+
+3 TERAHEAP DESIGN                                                                     How to reclaim dead objects in H2 without GC scans? Scan-
+                                                                                  ning the storage-backed H2 for liveness analysis and compacting
+3.1 Overview
+                                                                                  objects for space reclamation incurs a high GC overhead due to
+The key idea of TeraHeap, as shown in Figure 1, is to extend the                  excessive device I/O traffic and page faults. Liveness analysis is a
+JVM to use a second, high-capacity managed heap (H2) over a fast                  graph traversal operation over a huge graph of live objects con-
+storage device that coexists with the regular managed heap (H1).                  nected by references. Object graph traversal often suffers from
+Unlike DRAM-backed H1, H2 is memory-mapped over a storage                         random accesses with poor page locality, so the garbage collector
+device, allowing direct access to deserialized objects without S/D.               potentially triggers a page fault as it follows each reference. Also,
+Memory-mapped I/O eliminates the need to use a custom reference                   object compaction in H2 incurs high I/O traffic due to excessive
+lookup mechanism in the JVM to identify objects on the device,                    read-modify-writes operations.
+as the OS virtual memory mechanism performs this translation.                         TeraHeap reduces the high GC overhead by organizing H2 in
+TeraHeap manages the two heaps differently and hides their het-                   virtual memory as a region-based heap. Each region hosts object
+erogeneity, providing to big data applications the abstraction of a               groups with similar lifetimes to reclaim dead objects in bulk. Most
+single managed heap.                                                              objects that are reachable by root key-objects exhibit a similar
+   Although TeraHeap is agnostic to the specific device that backs                lifetime [16]. TeraHeap leverages the high capacity of NVMe SSDs
+H2, the intention is to map H2 over fast storage devices, either block-           to resolve the space-performance trade-off differently than existing
+addressable NVMe SSDs or byte-addressable NVM. Such devices are                   work [16, 35]. Previous work targets DRAM-backed heaps and
+amenable to memory mapped I/O due to their high throughput and                    focuses on freeing address space eagerly by scanning regions and
+low latency for small request sizes (4 KB) regardless of the access               moving live objects with cross-region references to other regions.
+pattern [41]. NVMe SSDs are particularly attractive as datasets                   However, TeraHeap reclaims H2 space lazily with low overhead by
+grow because they provide high density (capacity) and lower cost                  freeing whole regions and their objects in bulk. To ensure memory
+per bit compared to DRAM and NVM [49].                                            safety while reclaiming dead H2 regions, TeraHeap must take into
+   We design TeraHeap based on our observations about objects                     account forward (H1 to H2) and cross-region references (§3.3).
+and their management in big data analytics frameworks, as follows.
+                                                                                     How to prevent reclamation of backward references (H2 to
+   Which objects to move to H2 and when? We observe that                          H1)? Fencing GC scans in H2 further requires tracking backward
+different managed big data frameworks maintain off-heap stores                    references from H2 to H1, as the garbage collector must not reclaim
+to move (specific) long-lived objects that are reused across com-                 H1 objects referenced by live H2 objects. The key difficulty is that
+putation stages outside the managed heap. They organize groups                    H2 objects can reference objects in both generations of H1 and need
+of objects in data structures, such as arrays with a single-entry                 to be tracked differently. Young objects in H1 change location during
+
+
+
+
+                                                                            696
+ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada     I. G. Kolokasis, G. Evdorou, S. Akram, C. Kozanitis, A. Papagiannis, F. S. Zakkak, P. Pratikakis, and A. Bilas
+
+
+minor GC, while old objects move only during major GC. Scanning                                               Dependency list                                    Dependency list
+
+
+
+
+                                                                                 Metadata (DRAM)
+                                                                                                        region           region                                   region
+H2 to identify backward references may incur significant overhead,                                        ptr
+                                                                                                               next
+                                                                                                                            ptr                                     Ptr
+depending on the size of H2 and its backing device. Instead, we                                                                       Region array
+use an extended card table for H2 to track backward references,                                    head start   top                                     head start   top
+optimized for storage-backed heaps (§3.4).                                                                             live buffer        ...                              live buffer
+                                                                                                    ptr ptr     ptr                                      ptr ptr     ptr
+   Next we discuss how TeraHeap solves the three main challenges                                                                     Second heap (H2)
+related to: (1) identifying and moving candidate objects to H2, (2)                                 Region 0          Region 1             ...            Region N-2       Region N-1
+reclaiming dead objects in H2 without GC scans and I/O traffic, and
+(3) tracking backward references (H2 to H1) with low GC cost and
+                                                                                                         Figure 2: H2 allocator metadata in DRAM.
+I/O overhead.
+
+
+3.2     Identifying and Moving Objects to H2                                    class objects [38] and the class loader, and (2) objects that inherit
+                                                                                the java.lang.ref.Reference class [39].
+TeraHeap provides a hint-based interface, enabling frameworks to
+                                                                                   TeraHeap moves marked objects from H1 to H2 during major GC.
+tag root key-objects with a label for H2 movement, via a new field
+                                                                                To reduce this cost, TeraHeap uses explicit asynchronous I/O. We
+(eight bytes for alignment purposes) in the Java object header. Alter-
+                                                                                avoid multiple system calls for small-sized objects ( <1 MB), using
+natively, we can avoid this field by using additional JVM metadata
+                                                                                a promotion 2 MB buffer per region in H2 that writes objects to the
+for storing the address of each object that needs to be moved to H2.
+                                                                                device in batches.
+However, this would increase GC time because it requires updating
+object accesses in every GC cycle until they are moved to H2. The
+TeraHeap interface consists of the following function calls.
+                                                                                3.3                   Reclaiming Dead Regions
+   h2_tag_root(obj, label): The framework uses h2_tag_root()                    Figure 2 shows the region-based organization of H2 in virtual mem-
+to tag a root key-object with a label.                                          ory and each region metadata in DRAM. Unlike Broom [16], we do
+   h2_move(label): The framework uses h2_move() to advise Ter-                  not impose any restrictions on regions, allowing objects in any re-
+aHeap to move all objects with the specified label to H2. During the            gion to refer to each other. TeraHeap ensures that while reclaiming
+next major GC, the garbage collector identifies the root key-objects            a region, none of the objects in the region are referenced from live
+tagged with the same label as the specified label. Then it detects              H1 or H2 objects in other regions. To find such regions, TeraHeap
+and marks for moving to H2 objects in the transitive closure of the             tracks cross-region and forward references without scanning H2
+root key-object by tagging these objects with the same label as the             objects, which would generate excessive I/O.
+root-key object.                                                                    Cross-region references in H2. To allow internal H2 references
+   Typically, frameworks can use h2_move() once their object group              across regions, TeraHeap tracks the direction of cross-region ref-
+becomes immutable. However, immutability is not a strict require-               erences. As shown in Figure 2, TeraHeap keeps a dependency list
+ment for movement to H2 and partly depends on storage device                    in per-region metadata in DRAM. Each node of the dependency
+characteristics [24]. For instance, in Spark, all objects can be moved          list points to a (different) region referenced by objects of the cur-
+when marking the root key-object, whereas, in Giraph, objects are               rent region. When we move objects to H2 we check if they have
+best moved at the end of each computation stage, possibly much                  references in existing H2 regions. Then, the H2 allocator adds a
+later than when marking the root key-object.                                    new node (if it does not exist) to the dependency list of the region
+   Delaying the move to H2 runs the danger of creating out-of-                  where objects will be moved. The size of dependency lists is small,
+memory errors because H1 may fill before h2_move() is called. To                on average 10 nodes per region in our evaluation.
+avoid this, TeraHeap monitors the space that live objects occupy                    We also explore a simpler, Union-Find approach, using the notion
+at the end of each major GC. If the live objects occupy more space              of region groups that avoids tracking the direction of cross-region
+in H1 than a high threshold (e.g., 85% of H1), TeraHeap will move               references. We track cross-region references by logically merging
+marked objects to H2 during the next major GC without waiting                   the source and destination regions in a single region group. Region
+for h2_move().                                                                  groups grow over time to include all regions with cross-region
+   At this point, if TeraHeap moves all marked objects to H2, it may            references. If there is any reference from H1 to any object in the
+incur excessive device traffic, e.g., in case some of these objects may         group’s regions, then we consider the group alive. This approach
+be updated frequently prior to the application using h2_move().                 does not consider the direction of region references, missing oppor-
+To mitigate this effect, TeraHeap uses a low threshold mechanism as             tunities to reclaim dead regions with no incoming references. For
+well, which limits how many marked objects will move to H2 when                 instance, if there is a reference from region X to Y and a reference
+TeraHeap detects high H1 pressure prior to seeing an h2_move()                  from region Y to Z, all three regions belong to the same region
+hint. In our evaluation, we also examine the alternative of not using           group and can be reclaimed when the whole group dies. We find
+h2_move() and relying only on the high-low threshold mechanism.                 that the direction of references matters for more efficient space
+   Placing objects with the same label in the same H2 region allows             reclamation. In the previous example, if only region Z is referenced
+TeraHeap to reclaim them en masse. However, the transitive closure              by H1, then regions X and Y can still be reclaimed.
+might include specialized objects that can have a longer lifetime
+and delay the region from being freed. For this reason, TeraHeap                   Forward references (H1 to H2). TeraHeap avoids scanning H2
+excludes from the transitive closure: (1) JVM metadata, such as                 objects by fencing the garbage collector from crossing into H2 from
+
+
+
+
+                                                                          697
+TeraHeap: Reducing Memory Pressure in Managed Big Data Frameworks                                             ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada
+
+
+H1. This requires identifying all references from H1 to H2 and                                 clean     dirty       youngGen        oldGen
+marking the referenced H2 objects as alive. TeraHeap uses a live                                                                                         H2 card table
+bit in the per-region metadata (Figure 2) that signifies the objects
+in the region are reachable from H1. The garbage collector clears                  card seg. card seg. card seg.        ....       card seg. card seg. card seg. H2
+live bits at the beginning of the major GC. Upon encountering a                     stripe 0       stripe 1             ....               stripe 0    stripe 1
+reference from an object in H1 to an object in H2, the collector sets
+                                                                                           slice 0                  slice 1..N-1               slice N
+the corresponding region bit. If the dependency list of the current
+region is not empty, then we traverse the dependency lists of each
+                                                                                       Figure 3: Organization of H2 in stripes and slices.
+dependent region recursively, setting their live bits, as well.
+
+  Freeing dead regions. At the end of major GC, any H2 region
+not marked as live is not reachable from any H1 object nor any
+H2 regions. To free these dead regions, we set their allocation                   In the native JVM, objects may span card segments and stripe
+pointer to zero and delete their dependency list (Figure 2). Upon              boundaries. Given that a separate GC thread processes each stripe,
+JVM shutdown, we free all H2 metadata in DRAM.                                 two threads may need to access each boundary (first and last) card
+                                                                               in a stripe. For this reason, the garbage collector avoids cleaning
+                                                                               the boundary cards in H1. If H1 boundary cards become dirty, they
+3.4    Tracking Backward References (H2 to H1)                                 remain dirty throughout execution. This phenomenon results in
+To track backward references, we use an extended card table for                the garbage collector scanning in every GC the corresponding card
+H2, optimized for use with storage devices. The H2 card table is               segments for objects with backward references.
+a byte array (in DRAM) with one byte per fixed-size H2 segment                    This extra scanning is a significant drawback for H2 because
+(similar to vanilla JVM). Although using a remembered set provides             (1) we use large card segments to reduce H2 card table size and
+more precise information about backward references, it increases               (2) the card segments are mapped to a storage device, resulting
+memory consumption for regions with many references, especially                in high I/O traffic when scanning objects. TeraHeap resolves the
+as H2 size grows with storage device capacity. It also requires a              issue of the dirty boundary cards by aligning objects to stripes
+more elaborate and expensive post-write barrier [13].                          and guaranteeing that no two threads will need to access the same
+                                                                               card. TeraHeap uses stripe size equal to the H2 region size because
+   Setting H2 card states. We expect H2 to be much larger than                 TeraHeap guarantees that objects do not span H2 regions.
+H1. Thus, we increase the size of H2 card segments to reduce the
+number of cards and the card scanning overhead during collections.
+However, larger card segments require scanning more objects, in                4      TERAHEAP FOR PARALLEL SCAVENGE GC
+case they are dirty, introducing device I/O. To reduce the number              We implement TeraHeap in OpenJDK8 (jdk8u345), which is a long-
+of objects scanned during minor GC, we avoid scanning H2 ob-                   term support version, by extending the Parallel Scavenge (PS)
+jects that only reference objects in the old generation of H1, as the          garbage collector and exporting TeraHeap’s interface through the
+garbage collector does not move or reclaim objects in the old gener-           Unsafe class to frameworks. PS is a generational garbage collector
+ation. Thus, we design an H2 card table where each card entry is in            which divides its heap into young and old generations. Next, we
+one of four states: (1) clean, when there are no backward references,          discuss our extensions in (1) the post-write barriers in interpreter
+(2) dirty, indicating object update by mutator threads, (3) youngGen,          and just-in-time (JIT) compilers, (2) minor GC, and (3) major GC.
+indicating references only to the young generation, or (4) oldGen,
+indicating references only to the old generation.                                 Post-write barriers. PS uses a post-write barrier and a card
+   When an application thread updates an H2 object, TeraHeap                   table to track updates in old generation objects that generate ref-
+marks the corresponding H2 card as dirty in the post-write barrier.            erences to young objects. Such updates may originate from inter-
+During GC, we change the card value from dirty to oldGen if objects            preted or JIT compiled methods with the C1 and C2 JVM compilers.
+in the dirty card segment only reference objects in the old genera-            When a mutator thread updates an object in the old generation,
+tion. Otherwise, we change the card value to youngGen. We set the              this operation is followed by the post-write barrier that updates
+card value as clean only if there are no backward references in the            the corresponding entry in the H1 card table.
+card segment. In minor GC, we only scan the objects in the card                   To examine if the mutator thread updates an object that belongs
+segments whose cards are marked as dirty or youngGen. In major                 to H1 or H2, we use an additional reference range check in the post-
+GC we also scan oldGen objects. We adjust all backward references              write barrier. This reference range check selects the appropriate (H1
+in both minor and major GC to refer to the new H1 object locations.            or H2) card table, which we then mark with the existing post-write
+                                                                               barrier code. We extend post-write barriers by augmenting the
+   Scanning H2 card table. GC is multithreaded, and therefore,                 template-based interpreter and the JIT compilers to generate assem-
+the H2 card table must support concurrent accesses from multiple               bly code for the necessary checks, guarded by the flag we introduce
+threads without synchronization. Similar to H1, we divide H2 in                EnableTeraHeap. We evaluate the overhead of our modifications
+slices and stripes to avoid contention between GC threads. As                  to post-write barriers using the DaCapo benchmark suite [6]. The
+shown in Figure 3, each slice contains a number of fixed-size stripes          overhead is small and within 3% over total execution time on av-
+equal to the number of GC threads. Each GC thread operates on the              erage across all benchmarks. The additional overhead is zero for
+stripes with the same id in all H2 slices, avoiding thread contention.         applications that do not set EnableTeraHeap.
+
+
+
+
+                                                                         698
+ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada     I. G. Kolokasis, G. Evdorou, S. Akram, C. Kozanitis, A. Papagiannis, F. S. Zakkak, P. Pratikakis, and A. Bilas
+
+
+   Minor GC. In minor GC, we perform two key tasks during                           Spark application                   1 RDD.persist()
+liveness analysis: (1) fence PS from scanning objects in H2 and                     Spark runtime
+(2) prevent reclamation of H1 objects referred from H2 objects                      Spark block              HashMap                          RDD
+                                                                                    manager                                                    Part0 Part1 Part2 Part3
+(backward references). For the first task, we introduce a reference
+                                                                                                               Part 3
+range check in the liveness analysis to fence PS from scanning                                                 Part 2        Place RDD partitions to HashMap
+references that cross from H1 to H2. For the second task, we scan                                              Part 1
+                                                                                       2 h2_tag_root()
+the H2 card table to identify and update backward references and                         h2_move()             Part 0
+the H2 card state.
+                                                                                   JVM
+                                                                                             Regular heap (H1)                               Second heap (H2)
+   Major GC. The major GC in PS consists of four main phases,                             Young gen.                               Region 0 Region 1 Region 2 Region 3
+                                                                                                             Old gen.
+which we extend to support TeraHeap. In the first phase (marking),
+PS recursively scans both generations starting from roots (e.g.,
+thread stacks) and marks live objects. PS assigns a new memory                                      3 Transparently select additional objects to move to H2
+location to each live object in the second phase of major GC (pre-
+compaction). In the third phase (pointer-adjustment), PS adjusts
+                                                                                                    Figure 4: Use of TeraHeap in Spark.
+the references of each object to point to the new location of the
+objects as determined in pre-compaction phase. In the final phase
+(compaction), PS moves objects to their new locations.                          It maintains an out-of-core scheduler that monitors memory pres-
+   We extend the marking phase to perform five extra tasks. At the              sure in the managed heap and decides which vertices, edges, and
+beginning of the marking phase, we reset all live bits of the H2                messages to move off-heap. The out-of-core scheduler selects based
+regions metadata. We mark all objects in H1 that are referenced by              on a least recently used policy which objects to move off-heap.
+H2 as live. We add a reference range check (similar to minor GC)                   Spark maintains deserialized objects in memory. This incurs sig-
+that detects forward references (H1 to H2) to fence the PS from                 nificant S/D overhead during the off-heap movement. Giraph tries
+scanning objects in H2 and sets the live bit of the corresponding               to reduce memory consumption on the managed heap and serializes
+region. We identify the root objects tagged with a label through                vertices, edges, and messages into byte arrays, at allocation time.
+TeraHeap interface and calculate their transitive closure. At the end,          Therefore, Giraph does not require S/D when moving these byte
+we free all dead regions in H2.                                                 arrays off-heap on the storage device. Next, we discuss how we
+   To determine which objects found in the marking phase should                 extend Spark and Giraph to use TeraHeap.
+be moved to H2, we extend the pre-compaction phase. We assign
+these objects an address from H2 using their label.                                Spark. Spark requires only slight modifications to use TeraHeap.
+   We prolong the pointer adjustment phase to perform three addi-               We note that Spark abstracts intermediate results as immutable col-
+tional operations: (1) we adjust all backward references to the new             lections using three sets of APIs [20]: resilient distributed datasets
+object locations in H1, (2) we identify the newly cross-region refer-           (RDDs) [55], DataFrames, and Datasets. We mark all cached parti-
+ences, and (3) we track the newly created backward references. For              tions of RDDs, DataFrames, or Datasets, as root objects for moving
+this purpose, when we adjust the references of H1 objects that are              to H2. Figure 4 shows the flow of Spark caching operations using
+candidates for H2 transfer, we check if they reference an existing              TeraHeap: 1 The application code invokes persist() without any
+H2 region or point to an H1 object. If a candidate object references            modifications. 2 The Spark block manager places the selected data
+an existing H2 region, we update the dependency list of the H2                  in the compute cache, a hashmap that contains all cached partitions.
+region in which the candidate object is transferred. Also, in case              The block manager caches each partition independently, maintain-
+the candidate object has a reference to an H1 object, we mark the               ing per-partition entries in the hashmap. When the block manager
+appropriate entry in the H2 card table as dirty.                                stores a new partition in the hashmap, we mark the partition de-
+   Finally, in the compaction phase, PS moves objects to H2.                    scriptor as a root key-object with the h2_tag_root(), providing
+                                                                                as label the RDD, dataset, or dataframe id. At the same time, we
+5    APPLICATIONS OF TERAHEAP                                                   advise JVM to move marked partitions to H2, using h2_move(). 3
+                                                                                TeraHeap transparently marks additional objects and moves them
+In this section, we describe how we use TeraHeap in two popular
+                                                                                to H2 during the major GC.
+frameworks, Spark [56] and Giraph [44], which differ significantly
+in how they use off-heap memory. Spark uses off-heap memory                        Giraph. Giraph computes in supersteps, with a synchronization
+to cache intermediate results, avoiding expensive recomputation.                barrier between supersteps. It loads and partitions the graph during
+Cached objects are immutable at allocation time. Unlike Spark, Gi-              the input superstep. A graph partition organizes its vertices in a
+raph offloads mutable objects, i.e., vertices, edges, and messages, to          hashmap, with each vertex belonging to a single partition. Each
+off-heap memory to ensure adequate DRAM is available for each                   vertex maintains a map containing its outgoing edges. In each
+superstep. Giraph updates vertex values throughout the computa-                 superstep, each vertex consumes all of its incoming messages from
+tion, whereas edges and messages become immutable after graph                   the previous superstep and updates its value. Then, it sends its
+loading (edges) or at the end of a superstep (messages).                        updated value to its outgoing edges in a new message (per vertex).
+   Spark users explicitly annotate objects that need to be moved                Messages produced in the current superstep are only consumed in
+off-heap with the persist() call. Giraph transparently selects and              the next superstep. Messages become immutable at the end of each
+moves objects to the storage device without application interaction.            superstep after the coordination phase guarantees they have been
+
+
+
+
+                                                                         699
+TeraHeap: Reducing Memory Pressure in Managed Big Data Frameworks                                                                             ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada
+
+
+    Giraph application                                                                                                                  Table 2: Summary of baselines.
+    Giraph runtime
+              input superstep                          superstep #1                         superstep #2
+     Partition store                                                                                                                                             NVM                NVM
+                                                                                                                          Baseline    DRAM    NVMe SSD
+
+
+
+
+                                      sync. barrier
+
+
+
+
+                                                                        sync. barrier
+            v1     outEdges map                                                                                                                            (App Direct mode)    (Memory mode)
+     p1                                                   current                       incoming     current
+            v2     outEdges map                                                                                          Spark-SD     Heap     Off-heap             -                  -
+                                                         msg store                      msg store   msg store
+            v3      outEdges map                                                                                         Spark-SD     Heap         -            Off-heap               -
+     p2
+            v4     outEdges map                       3 h2_tag_root()
+                                                                                                                         Spark-MO      -           -                -                 Heap
+                                                                                                                         Giraph-OOC   Heap     Off-Heap             -                  -
+          1 h2_tag_root()     2 h2_move()                       4 h2_move()
+
+    JVM
+                 Regular heap (H1)                                   Second heap (H2)
+            Young gen.         Old gen.                    Region 0 Region 1 Region 2 Region 3                             Server infrastructure. We evaluate TeraHeap both with block-
+                                                                                                                        addressable NVMe SSDs and byte-addressable NVM as the backing
+                                                                                                                        device for H2. Table 1 shows the properties of each server. Our
+                      Transparently select additional objects to move to H2                                             NVM server operates in two modes: (1) App Direct mode uses 192 GB
+                                                                                                                        DRAM as main memory and 2 TB NVM as persistent storage device.
+                   Figure 5: Use of TeraHeap in Giraph.                                                                 (2) Mixed mode partitions NVM to use 1 TB in memory mode and
+                                                                                                                        2 TB in App Direct mode. DRAM (192 GB) acts as a cache for 1 TB
+                                                                                                                        NVM (memory mode) controlled by the CPU’s memory controller.
+                 Table 1: NVMe and NVM server properties.
+                                                                                                                        In App Direct mode, the system mounts NVM on an ext4-DAX file
+                                                                                                                        system to establish direct mappings to the device.
+    ID                CPU                       DRAM                    Device                         Kernel
+ NVMe         Intel Xeon E5-2630                              2 TB Samsung PM983                                            Baseline and TeraHeap configurations. We use Spark v3.3.0
+                                                  256 GB                                                   4.14
+ Server       32 Cores @ 2.4 GHz                              PCI Express NVMe SSD                                      with the Kryo serializer [45], a state-of-the art highly optimized
+ NVM          Intel Xeon Platinum                             3 TB Intel Optane DC
+ Server       24 cores @ 2.4 GHz
+                                                  192 GB
+                                                              Persistent Memory
+                                                                                                           3.10         S/D library for Java that Spark recommends. We run Spark with
+                                                                                                                        OpenJDK8, OpenJDK11, and OpenJDK17. We run Giraph v1.2 with
+                                                                                                                        Hadoop v2.4 and OpenJDK8, as it does not support more recent
+                                                                                                                        versions of OpenJDK. We use two garbage collectors in different
+received and saved completely. In each superstep, Giraph has two
+                                                                                                                        configurations: PS in OpenJDK8 and OpenJDK11, and Garbage First
+message stores: the incoming message store with messages from the
+                                                                                                                        (G1) in OpenJDK17. We use an executor with eight mutator threads
+previous superstep (immutable) and the current message store with
+                                                                                                                        for both Spark and Giraph. For PS, we use 16 GC threads for minor
+messages of the current superstep (mutable).
+                                                                                                                        GC and the default single-threaded old generation GC. G1 uses
+   To use TeraHeap, Giraph requires small modifications, as well. We
+                                                                                                                        two parameters: (1) the number of parallel GC threads, which we
+extend Giraph by marking edges and incoming messages as root ob-
+                                                                                                                        set to eight (max value) and (2) the ratio of concurrent to mutator
+jects. We do not mark vertices because they have frequent updates,
+                                                                                                                        threads, which we set to two as the recommended configuration is
+and they will increase device (write) traffic. Note that edges and
+                                                                                                                        one-fourth of the parallel GC threads [5].
+messages constitute a large portion of the heap [44]. Figure 5 shows
+                                                                                                                            Table 2 summarizes the Spark and Giraph configurations we
+the flow of Giraph execution using TeraHeap: 1 When Giraph loads
+                                                                                                                        use as baselines. The two Spark-SD configurations place executor
+a new vertex at the input superstep, it marks the vertex’s map that
+                                                                                                                        memory (heap) in DRAM and cache RDDs in the on-heap cache, up
+contains the outgoing edges with h2_tag_root(), providing the
+                                                                                                                        to 50% of the total heap size. Any remaining RDDs are serialized in
+superstep id as label. 2 At the end of the input superstep, Giraph
+                                                                                                                        the off-heap cache, over either NVMe SSD (first line of Table 2) or
+advises TeraHeap to move marked edges to H2, using h2_move() in
+                                                                                                                        NVM in App Direct mode (second line of Table 2). Spark-MO places
+the next major GC. 3 In each superstep, Giraph marks the gener-
+                                                                                                                        executor memory (heap) over NVM in memory mode, caching all
+ated messages of the current message store with h2_tag_root(),
+                                                                                                                        RDDs on-heap. Giraph-OOC places the heap in DRAM and offloads
+providing as label the superstep id. 4 At the beginning of each
+                                                                                                                        vertices, edges, and messages off-heap to the NVMe SSD.
+(next) superstep, Giraph advises TeraHeap to move to H2 all marked
+                                                                                                                            We configure TeraHeap to allocate H1 on DRAM and H2 over a
+messages from the previous superstep in the next major GC, using
+                                                                                                                        file in NVMe SSD or NVM via memory-mapped I/O (mmio). The
+h2_move().
+                                                                                                                        file in both NVMe and NVM servers is mapped to the JVM virtual
+                                                                                                                        address space where the application can access the data with regular
+6     EXPERIMENTAL METHODOLOGY
+                                                                                                                        load/store instructions [41]. Our experiments show that machine
+We answer the following questions in our evaluation:                                                                    learning (ML) workloads in Spark access the individual elements of
+    (1) How does TeraHeap perform compared to native JVM and                                                            cached RDD partitions sequentially. For this reason, we configure
+        state-of-the-art Panthera with NVMe SSDs and NVM?                                                               TeraHeap for Spark ML workloads to use huge pages (2 MB) in H2 to
+    (2) What are the space requirements of H2 in the storage device                                                     reduce the frequency of page faults. Instead of the native mmap, we
+        and for its metadata in DRAM?                                                                                   use HugeMap [31] a custom, open source, mmio path that enables
+    (3) What is the overhead of tracking references and moving                                                          huge pages for file-backed mappings.
+        objects to H2 during GC?                                                                                            In Spark-SD, to capture the effect of large datasets and limited
+    (4) How does TeraHeap scale with an increasing number of                                                            DRAM capacity [11], we use a small heap size that caches a limited
+        mutator threads and dataset size?                                                                               number of RDDs on-heap and the rest off-heap (Spark-SD column
+
+
+
+
+                                                                                                                  700
+ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada                                  I. G. Kolokasis, G. Evdorou, S. Akram, C. Kozanitis, A. Papagiannis, F. S. Zakkak, P. Pratikakis, and A. Bilas
+
+
+Table 3: Configuration for each workload on NVMe and NVM                                                        Execution time breakdowns and S/D overhead. We repeat
+servers for Spark-SD, Spark-MO, and TeraHeap.                                                                each experiment five times and report the average end-to-end exe-
+                                                                                                             cution time. We break execution time into four components: other
+                                              NVMe          Data-    Spark-         Spark-   Tera            time, S/D + I/O time, minor GC time, and major GC time. Other
+                                              Server         set       SD            MO      Heap
+                                                                                                             time includes mutator threads time. In TeraHeap, the other time
+                                  GB          DRAM          Size      Heap           Heap     H1
+                                                                                                             potentially includes I/O wait due to page faults when accessing the
+          PageRank (PR)                         80           32           64         1024      64
+                                                                                                             H2 backing device. In Spark-SD (see Table 2), S/D time includes
+ GraphX
+
+
+
+
+          Connected Components (CC)             84           32           68         1024      68
+          Shortest Path (SSSP)                  58           32           42         650       42            S/D time both for shuffle and caching. In TeraHeap and Spark-MO
+          SVDPlusPlus (SVD)                     40           2            24         500       24            (see Table 2), all S/D time is due to shuffling. The JVM reports the
+          Triangle Counts (TR)                  80           2            64          64       64            time spent in minor and major GC.
+          Linear Regression (LR)                70           256          54         1084      54               To estimate S/D overhead, which occurs in mutator threads,
+          Logistic Regression (LgR)             70           256          54         1084      54            we use a sampling profiler [40] to collect execution samples from
+ MLlib
+
+
+
+
+          Support Vector Machine (SVM)          48           256          32         620       32            the mutator threads. The samples include the stack trace, similar
+          Naive Bayes Classifier (BC)           98            21          82          82       82
+                                                                                                             to the flame graph [18] approach. Then we group the samples
+ SQL
+
+
+
+
+          RDD-RL                                63           16           47          96       47            for all the paths that originate from the top-level writeObject()
+                                                                                                             and readObject() methods of the KryoSerializationStream and
+                                                                                                             KryoDeserializationStream classes. These samples include both S/D
+Table 4: Giraph-OOC and TeraHeap configurations for each                                                     for the compute cache and the shuffle network path of Spark. We
+workload on our NVMe server.                                                                                 then use the ratio of S/D samples to the total application thread
+                                                                                                             samples as an estimate of the time spent in S/D, and we plot this
+                                   NVMe              Data-                                                   separately in our execution time breakdowns. We run the profiler
+                                                                   Giraph-OOC          TeraHeap
+                                   Server             set                                                    with a 10 ms sampling interval, verifying that this does not create
+                             GB    DRAM              Size          Heap        DR2     H1     DR2            significant overhead (less than 2% of total execution time).
+ PageRank (PR)                           85            31           70         15       50     35
+ Community Detection
+                                         85            31           70         15       60     25            7 EVALUATION
+ Label Propagation (CDLP)
+ Weakly Connected
+                                         85            31           70         15       60     25
+                                                                                                             7.1 Performance Under Fixed DRAM Size
+ Components (WCC)                                                                                            First, we investigate the performance benefits of TeraHeap under
+ Breadth-first Search (BFS)              65            31           48         17       35     30
+                                                                                                             a fixed DRAM size. Figure 6 shows the performance of TeraHeap
+ Shortest Path (SSSP)                    90            31           75         15       50     40
+                                                                                                             compared to Spark-SD and Giraph-OOC for the NVMe SSD setup.
+                                                                                                             We normalize execution time to the first bar in each figure. Missing
+                                                                                                             bars indicate out-of-memory (OOM) errors.
+in Table 3). In Spark-MO we find and use the minimum heap size                                                  Using the same DRAM size, TeraHeap reduces execution time
+that fits all the cached data on-heap (Spark-MO column in Table 3).                                          in Spark between 18% (SSSP) and 73% (BC) compared to Spark-SD.
+In Giraph-OOC, we experimentally find the minimum heap size for                                              In Giraph, TeraHeap reduces execution time between 21% (CDLP)
+each workload (Giraph-OOC Heap column in Table 4). TeraHeap                                                  and 28% (PR). In both cases, the performance improvement results
+uses the same amount of DRAM as Spark-SD and Giraph-OOC but                                                  from reducing the GC overhead, by up to 96% and 54% in Spark and
+divides it between H1 (DR1) and system (DR2). The DRAM devoted                                               Giraph, respectively. This overhead occurs mainly because cached
+to system use (DR2) includes the Spark and Giraph drivers and the                                            objects in Spark and messages and edges in Giraph occupy almost
+kernel page cache for I/O.                                                                                   half of the heap, triggering GC more frequently. TeraHeap transfers
+   For the division of DRAM, we explore H1 sizes between 50% and                                             objects to H2, stressing H1 less.
+90% of DRAM capacity, and we report results with a configuration                                                In addition, TeraHeap reduces S/D cost in Spark-SD, between 2%
+hand-tuned for each workload. We omit exploration results due to                                             (BC) and 93% (LR), as it provides direct access to deserialized objects
+space constraints. Table 3 and Table 4 show the H1 size of TeraHeap                                          in H2. Note that S/D cost in TR and BC for TeraHeap is similar to
+in each workload, in Spark and Giraph, respectively. DR2 is always                                           Spark-SD because the cached data fits in the on-heap cache. In
+16 GB for Spark, whereas Table 4 shows the DR2 size for Giraph-                                              Giraph, the impact of TeraHeap on S/D overhead (part of other) is
+OOC and TeraHeap in each Giraph workload. We limit the available                                             minimal because Giraph serializes objects in the managed heap as
+DRAM capacity in our experiments with the NVMe server using                                                  well, and not only as part of moving objects off-heap. Also, in LR,
+cgroups. Table 3 and Table 4 show the total DRAM capacity in the                                             LgR, and SVM other time with TeraHeap increases by up to 43%
+NVMe server for each workload.                                                                               compared to Spark-SD. These workloads perform streaming access
+                                                                                                             on cached RDDs elements in each iteration of the ML training
+   Workloads and datasets. We use ten memory-intensive work-                                                 phase, which is the largest part of the execution (100 iterations).
+loads from the Spark-Bench suite [28] and five workloads from the                                            Thus, they do not exhibit locality in the I/O page cache, fetching
+LDBC Graphalytics suite [23] for Giraph. We synthesize datasets                                              data from the storage device during the computation. The average
+for Spark workloads with the SparkBench data generators. For Gi-                                             read throughput in these workloads is 2.9 GB/s, which is the peak
+raph workloads, we use the datagen-9_0-fb dataset [23]. Table 3                                              device read throughput. Using more NVMe SSDs can reduce other
+and Table 4 show the dataset size for each workload.                                                         time for LR, LgR, and SVM.
+
+
+
+
+                                                                                                      701
+TeraHeap: Reducing Memory Pressure in Managed Big Data Frameworks                                                                                                                                                                                              ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada
+
+
+                                                                                                                                       Other               S/D + I/O                                            Minor GC                                         Major GC
+     Normalized Execution Time
+
+
+
+
+                                                                        Normalized Execution Time
+
+
+
+
+                                                                                                                                                           Normalized Execution Time
+
+
+
+
+                                                                                                                                                                                                                       Normalized Execution Time
+
+
+
+
+                                                                                                                                                                                                                                                                                  Normalized Execution Time
+                                 1.0                                                                1.0                                                                                1.0                                                         1.0                                                        1.0
+
+                                 0.8                                                                0.8                                                                                0.8                                                         0.8                                                        0.8
+
+                                 0.6                                                                0.6                                                                                0.6                                                         0.6                                                        0.6
+
+                                 0.4                                                                0.4                                                                                0.4                                                         0.4                                                        0.4
+
+                                 0.2                                                                0.2                                                                                0.2                                                         0.2                                                        0.2
+                                       OOM                                                                       OOM                                                                         OOM OOM                                                     OOM OOM                                                    OOM    OMM
+                                 0.0                                                                0.0                                                                                0.0                                                         0.0                                                        0.0
+                                       32    48 80 144 32 80                                                      33               50 84 152 33 84                                            27     37 58 100 37 58                                     22    28 40 64 28 40                                       59      70   80   59   80
+                                            Spark-SD     TH                                                                       Spark-SD     TH                                                   Spark-SD     TH                                           Spark-SD     TH                                            Spark-SD        TH
+                                               DRAM (GB)                                                                             DRAM (GB)                                                         DRAM (GB)                                                 DRAM (GB)                                                     % of D
+                                             Spark-PR                                                                             Spark-CC                                                         Spark-SSSP                                                 Spark-SVD                                                  Spark-TR
+     Normalized Execution Time
+
+
+
+
+                                                                        Normalized Execution Time
+
+
+
+
+                                                                                                                                                           Normalized Execution Time
+
+
+
+
+                                                                                                                                                                                                                       Normalized Execution Time
+
+
+
+
+                                                                                                                                                                                                                                                                                  Normalized Execution Time
+                                 1.0                                                                1.0                                                                                1.0                                                         1.0                                                        1.0
+
+                                 0.8                                                                0.8                                                                                0.8                                                         0.8                                                        0.8
+
+                                 0.6                                                                0.6                                                                                0.6                                                         0.6                                                        0.6
+
+                                 0.4                                                                0.4                                                                                0.4                                                         0.4                                                        0.4
+
+                                 0.2                                                                0.2                                                                                0.2                                                         0.2                                                        0.2
+                                       OOM OOM                                                                   OOM OOM                                                                     OOM OOM OOM                                                 OOM OOM          OOM                                       OOM    OOM       OOM
+                                 0.0                                                                0.0                                                                                0.0                                                         0.0                                                        0.0
+                                       29    43 70 124 43 70                                                      29               43 70 124 43 70                                            28     32 36 48 36 48                                      53    57 98 180 57 98                                      24      37   63   37   63
+                                            Spark-SD     TH                                                                       Spark-SD     TH                                                   Spark-SD     TH                                           Spark-SD     TH                                            Spark-SD        TH
+                                               DRAM (GB)                                                                             DRAM (GB)                                                         DRAM (GB)                                                 DRAM (GB)                                                     % of D
+                                             Spark-LR                                                                             Spark-LgR                                                        Spark-SVM                                                  Spark-BC                                                   Spark-RL
+     Normalized Execution Time
+
+
+
+
+                                                                        Normalized Execution Time
+
+
+
+
+                                                                                                                                                           Normalized Execution Time
+
+
+
+
+                                                                                                                                                                                                                       Normalized Execution Time
+
+
+
+
+                                                                                                                                                                                                                                                                                  Normalized Execution Time
+                                 1.0                                                                1.0                                                                                1.0                                                         1.0                                                        1.0
+
+                                 0.8                                                                0.8                                                                                0.8                                                         0.8                                                        0.8
+
+                                 0.6                                                                0.6                                                                                0.6                                                         0.6                                                        0.6
+
+                                 0.4                                                                0.4                                                                                0.4                                                         0.4                                                        0.4
+
+                                 0.2                                                                0.2                                                                                0.2                                                         0.2                                                        0.2
+                                           OOM                                                                              OOM                                                                 OOM                                                        OOM                                                       OOM
+                                 0.0                                                                0.0                                                                                0.0                                                         0.0                                                        0.0
+                                         74    85    74    85                                                         74    85    74    85                                                      74    85    74    85                                       57    65    57    65                                       78    90    78    90
+                                       Giraph-OOC       TH                                                          Giraph-OOC       TH                                                       Giraph-OOC       TH                                        Giraph-OOC       TH                                        Giraph-OOC       TH
+                                             DRAM (GΒ)                                                                    DRAM (GΒ)                                                                 DRAM (GΒ)                                                  DRAM (GΒ)                                                  DRAM (GΒ)
+
+                                            Giraph-PR                                                                  Giraph-CDLP                                                             Giraph-WCC                                                  Giraph-BFS                                                Giraph-SSSP
+
+
+                                           Figure 6: Overall performance of TeraHeap (TH) compared to Spark-SD and Giraph-OOC on the NVMe server.
+                                                                                                          Major GC Ocupancy (%)
+Major GC Ocupancy (%)
+
+
+
+
+                                 100                                                                                        100                                                                             GC cycles. Each cycle in TeraHeap takes, on average, 16 s. More
+                                                                                                                     Old Gen
+           Old Gen
+
+
+
+
+                                                                                                                                                                                                            than 70% is due to I/O during the compaction phase of major GC.
+                                   0                                                                                               0
+                                                                                                                                                                                                            Finally, moving objects directly from the young generation to H2
+                                                                                                                                                                                                            reduces total minor GC time by 38% compared to Spark-SD. This
+                                                                                                           Time (s)
+ Time (s)
+
+
+
+
+                                  10                                                                                              20
+
+                                                                                                                                                                                                            reduction is because TeraHeap scans fewer cards that track old-to-
+                                   0                                                                                               0                                                                        young references than Spark-SD. We omit similar results for other
+                                                                                                                    Time (s)
+                                                                                                                   Minor GC
+                   Time (s)
+                  Minor GC
+
+
+
+
+                                                                                                                                   4
+                                   2
+                                                                                                                                                                                                            workloads due to space constraints.
+                                                                                                                                   2
+
+                                   0                                                                                               0                                                                           Reducing DRAM capacity demands. We examine the poten-
+                                       0     1000   2000 3000    4000              5000                                                0       1000      2000                                3000
+                                                      Time (s)                                                                                     Time (s)                                                 tial benefit of TeraHeap in reducing DRAM capacity demands in
+                                             (a) Spark-SD                                                                                  (b) TeraHeap                                                     Figure 6. Using between 1.3× and 4.6× less DRAM, TeraHeap out-
+                                                                                                                                                                                                            performs by up to 65% (SVD) compared to Spark-SD. In Giraph,
+Figure 7: GC time and old generation occupancy in PR for (a)                                                                                                                                                TeraHeap with 1.2× less DRAM improves performance between
+Spark-SD and (b) TeraHeap. The heap size is 64 GB.                                                                                                                                                          7% (CDLP) and 18% (PR). For example, using TeraHeap in Giraph-
+                                                                                                                                                                                                            PR, the heap usage in the first phase of the application (0-330 s) is
+                                                                                                                                                                                                            between 70% and 100%. Then, at the end of the fifth major GC, Ter-
+   To examine pressure on the managed heap, Figure 7 shows GC
+                                                                                                                                                                                                            aHeap reduces heap usage to 13% because it moves 17 GB of objects
+behavior for PR with Spark-SD and TeraHeap with a 64 GB heap.
+                                                                                                                                                                                                            to H2. By reducing memory pressure in H1, TeraHeap with less
+We examine the execution time for each minor and major GC cy-
+                                                                                                                                                                                                            DRAM can provide similar or higher performance than Spark-SD
+cle and monitor the percentage of the old generation consumed
+                                                                                                                                                                                                            and Giraph-OOC.
+by cached objects. We note that Spark-SD suffers from frequent
+major GC cycles. There are 171 major GC cycles, each requiring,                                                                                                                                                Comparison with newer garbage collectors. We next present
+on average, 3.7 s. Each cycle in Spark-SD reclaims 10% of the old                                                                                                                                           the performance of TeraHeap compared to an optimized version
+generation objects (0-3000 s in Figure 7), as the remaining objects                                                                                                                                         of PS on OpenJDK11 and G1 on OpenJDK17. G1 is a generational,
+are live cached objects. However, TeraHeap performs only 13 major                                                                                                                                           region-based garbage collector which uses concurrent and parallel
+
+
+
+
+                                                                                                                                                                                                      702
+ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada                              I. G. Kolokasis, G. Evdorou, S. Akram, C. Kozanitis, A. Papagiannis, F. S. Zakkak, P. Pratikakis, and A. Bilas
+
+
+                                  Other         S/D + I/O        Minor GC            Major GC                                               Other          Minor GC                              Major GC
+                            1.0
+Normalized Execution Time
+
+
+
+
+                                                                                                                              6000
+                                                                                                                                                                                                5000
+
+
+
+
+                                                                                                         Execution Time (s)
+
+
+
+
+                                                                                                                                                                           Execution Time (s)
+                            0.8                                                                                               5000
+                                                                                                                                                                                                4000
+                                                                                                                              4000
+                            0.6
+                                                                                                                                                                                                3000
+                                                                                                                              3000
+                            0.4                                                                                                                                                                 2000
+                                                                                                                              2000
+                            0.2                                                                                               1000                                                              1000
+
+
+
+
+                                  G1 OOM
+
+
+                                  G1 OOM
+
+
+                                  G1 OOM
+                            0.0                                                                                                  0                                             0
+                                                                                                                                     NH H NH H NH H NH H NH H                      NL L NL L
+                                  PS
+                                  G1
+                                  TH
+                                  PS
+                                  G1
+                                  TH
+                                  PS
+                                  G1
+                                  TH
+                                  PS
+                                  G1
+                                  TH
+                                  PS
+                                  G1
+                                  TH
+                                  PS
+                                  G1
+                                  TH
+                                  PS
+                                  G1
+                                  TH
+                                  PS
+                                  TH
+                                  PS
+                                  TH
+                                  PS
+                                  TH
+                                                                                                                                      PR     CDLP WCC          BFS SSSP               PR     SSSP
+                                    PR    CC   SSSP   SVD   TR   LR   LgR   SVM    BC      RL                                         (a) Effect of transfer hint       (b) Effect of low threshold
+
+Figure 8: Performance of TeraHeap (TH) compared to Paral-                                                Figure 9: TeraHeap performance for Giraph (a) with (H) and
+lel Scavenge (PS) on OpenJDK11 and Garbage First (G1) on                                                 without (NH) transfer hint, and (b) with (L) and without (NL)
+OpenJDK17 garbage collectors on the NVMe server.                                                         low transfer threshold.
+
+                                                                                                                                      Table 5: Metadata size per TB of H2 space.
+phases to reduce pause time and to maintain high GC throughput.
+When G1 determines that a GC is necessary, it collects the regions                                                  Region Size (MB)                 1     2     4     8      16                  32   64   128   256
+with the least live data first (garbage first). Figure 8 shows the                                                  MetaData Size (MB)              417   209   104   52      26                  13   7     3     2
+performance of Spark with PS, G1, and TeraHeap, for the same
+amount of DRAM.
+   G1 outperforms PS between 7% (LR) and 72% (TC) because it                                             using the hint. In WCC, using h2_move(), we move objects to H2
+reduces GC time by up to 95%. However, G1 cannot eliminate the                                           on average every 215 s, reducing GC cost by 39% compared to not
+high S/D (up to 44%) caused by the limited DRAM size and the                                             using the transfer hint, which transfers objects on average every
+amount of cached data. Unlike G1, TeraHeap eliminates S/D over-                                          485 s. Moving objects with frequent updates to H2 increases other
+head, providing direct access to the storage resident objects. Thus,                                     time by up to 59% (WCC) due to the large cost of read-modify-write
+TeraHeap improves performance between 21% (CC) and 48% (LgR)                                             operations on an I/O device. This increases device traffic by up to
+compared to G1.                                                                                          98% (writes) due to page-based accesses to the device. Thus, using
+   Note that G1 cannot run SVM, BC, and RL due to fragmentation                                          the transfer hint is necessary to delay moving objects with frequent
+problems caused by humongous objects. Humongous objects in G1                                            updates to H2 until they become immutable.
+are these that are bigger than half of the G1 region size. Such objects                                     Next, we study how effective is the TeraHeap low threshold mech-
+are allocated separately in contiguous regions (humongous regions).                                      anism. Figure 9(b) shows TeraHeap performance using h2_move()
+A humongous region can accommodate only one humongous object.                                            with and without a low threshold. We use a low threshold of 50%
+The space between the end of the humongous object and the end                                            (and we leave the high threshold to 85%). TeraHeap will move ob-
+of the humongous region, which in the worst case can be close to                                         jects until it reduces H1 usage to 50%. We use PR and SSSP with
+half the region size, is unused. Therefore, when many long-lived                                         a large dataset (91 GB) in Giraph. These two workloads trigger
+humongous objects exist, G1 exhibits significant fragmentation,                                          the high threshold mechanism. We use 170 GB DRAM and 200 GB
+resulting in OOM errors. PS resolves fragmentation, performing                                           DRAM in PR and SSSP, respectively. The percentage of DR1 over
+object compaction when the heap becomes full.                                                            total DRAM is similar to the corresponding workload in Figure 9(a).
+   We note that TeraHeap can also be used with G1 to eliminate                                              Using a low transfer threshold improves TeraHeap performance
+S/D cost and reduce the amount of data subject to GC, by moving                                          by up to 44% (SSSP), compared to using only the transfer hint with
+long-lived, humongous objects to H2.                                                                     the high threshold. For example, in SSSP, during graph loading, we
+                                                                                                         detect high memory pressure in the fourth major GC. After the
+7.2                                Effects of Transfer Hint and Low Threshold                            fourth major GC, most objects in H1 are related to marked edges.
+This section examines the performance effect of using the transfer                                       Then, in the fifth major GC, we move 44 GB of marked objects to
+hint h2_move(). Figure 9(a) shows the performance of TeraHeap                                            H2, reducing H1 usage to 50%. Therefore, the low transfer threshold
+with and without using h2_move(). Frameworks use h2_move()                                               reduces read-modify-write operations on the device by up to 95%,
+to advise TeraHeap when to move objects with a specified label to                                        decreasing the other time by up to 65%. Although there may be
+H2. Note that in case of high memory pressure, TeraHeap moves to                                         benefits in setting the low and high thresholds dynamically, we
+H2 all marked objects without waiting for h2_move() hints. Given                                         leave this for future work.
+that TeraHeap can use only the high threshold mechanism to decide
+when to move objects to H2, we explore eliminating h2_move().                                            7.3                     Storage Capacity Consumption
+This results in objects staying longer in H1. With a high threshold of                                   This section investigates the storage requirements of H2. TeraHeap
+85%, we see (Figure 9(a)) that using h2_move() improves TeraHeap                                         organizes object groups with a similar lifetime in fixed-size regions
+performance between 29% (SSSP) and 55% (WCC) compared to not                                             in H2 and reclaims them in bulk. This approach may result in waste
+
+
+
+
+                                                                                                  703
+TeraHeap: Reducing Memory Pressure in Managed Big Data Frameworks                                                                                                                                  ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada
+
+
+                                            PR         CDLP           WCC                                          BFS         SSSP
+Live Objects per Region (%)
+
+
+
+
+                                                                      Live Objects per Region (%)
+                                  100                                                                   100                                                                       1KB      4KB     8KB     16KB
+                                                                                                                                                                                                                                      2500
+
+
+
+
+                                                                                                                                                  Normalized H2 Minor GC Time
+                                                                                                                                                                                                                                                                 Marking
+                                   80                                                                    80                                                                     5.0
+                                                                                                                                                                                                                                                                 Precompact
+
+
+
+
+                                                                                                                                                                                                                  Major GC Time (s)
+                                                                                                                                                                                                                                      2000
+                                                                                                                                                                                1.0                                                                              Adjust
+                                   60                                                                    60
+                                                                                                                                                                                                                                      1500                       Compact
+                                                                                                                                                                                0.8
+                                   40                                                                    40
+                                                                                                                                                                                0.6                                                   1000
+                                   20                                                                    20                                                                     0.4
+                                                                                                                                                                                                                                       500
+                                    0                                                                     0                                                                     0.2
+                                        0   20    40    60   80 100                                           0   20    40    60   80 100                                                                                                0
+                                            Allocated Regions (%)                                                 Allocated Regions (%)                                         0.0                                                          OC TH OC TH OC TH OC TH OC TH
+                                                                                                                                                                                      PR   CDLP WCC BFS SSSP                                  PR   CDLP    WCC    BFS   SSSP
+                                        (a) Region size = 16 MB                                           (b) Region size = 256 MB
+                                                                                                                                                                                             (a)                                                     (b)
+Live Space Usage per Region (%)
+
+
+
+
+                                                                      Live Space Usage per Region (%)
+
+
+
+
+                                  100                                                                   100
+                                                                                                                                                  Figure 11: (a) Minor GC time in H2 for different card segment
+                                   80                                                                    80                                       sizes using a 256 MB stripe size in Giraph. (b) Major GC time
+                                   60                                                                    60                                       using Giraph-OOC (OC) and TeraHeap (TH).
+                                   40                                                                    40
+
+                                   20                                                                    20                                       are live. However, in 45% of the regions, the live objects occupy
+                                                                                                                                                  less than 10% of the allocated region space (Figure 10(d)). In these
+                                    0                                                                     0
+                                        0   20    40    60   80 100                                           0   20    40    60   80 100         cases, using 16 MB regions is more appropriate because they reduce
+                                            Allocated Regions (%)                                                 Allocated Regions (%)           by 10% (BFS) the space waste compared to 256 MB regions. We
+                                        (c) Region size = 16 MB                                           (d) Region size = 256 MB                believe that future work can investigate object placement policies
+                                                                                                                                                  for H2 that takes into account object size to further improve space
+Figure 10: CDF of the percentage of live objects (top row) and                                                                                    efficiency on storage devices.
+space occupied by live objects (bottom row) during execution.
+                                                                                                                                                  7.4                                 GC Overhead
+of space for two reasons. First, when the number of objects in                                                                                    The garbage collector in TeraHeap performs additional work during
+a group is small, unused space in the corresponding region can                                                                                    minor GC that involves scanning H2 cards and updating backward
+be large. Second, one live object can keep the entire region alive,                                                                               references. We evaluate this overhead for different card segment
+preventing TeraHeap from reclaiming it. Generally, a smaller region                                                                               sizes in Giraph. Figure 11(a) shows minor GC time in H2 for 1 KB,
+size reduces both of these factors at the cost of increasing metadata                                                                             4 KB, 8 KB, and 16 KB card segments, normalized to 512 B card
+in DRAM.                                                                                                                                          segments. We see that increasing the size of card segments from
+   We first show how the region size affects the metadata size for                                                                                512 B to 16 KB reduces minor GC time on average by 64%. Larger
+H2. Table 5 shows the metadata size in DRAM per TB of H2, for                                                                                     card segments result in a smaller card table, and less time is required
+region sizes between 1 MB and 256 MB. As we increase the region                                                                                   to scan the respective cards. However, increasing card segment size
+size from 1 MB to 256 MB, the total metadata in DRAM decreases                                                                                    increases the cost of scanning each card segment if the respective
+from 417 MB to 2 MB.                                                                                                                              card is marked as dirty. For example, increasing the card segment
+   Figures 10(a) and 10(b) show the CDF of the percentage of live                                                                                 size in PR from 512 B to 16 KB leads to an increase in minor GC
+objects per region for all allocated regions with 16 MB and 256 MB                                                                                time for scanning and update H2 objects with backward references
+size, respectively. Figures 10(c) and 10(d) show the CDF of the                                                                                   (H2 to H1) by 5×. In Spark, updates to H2 objects are infrequent
+percentage of space occupied by live objects for 16 MB and 256 MB                                                                                 compared to Giraph, as RDDs are immutable.
+regions. The number of allocated regions is equal to the sum of                                                                                      Next, we examine the overheads introduced by TeraHeap during
+reclaimed regions during execution and the active regions before                                                                                  major GC for H1 by moving objects to H2, which involves device
+JVM shutdown. Although not shown in these figures, we observe                                                                                     I/O when using SSDs as the backing device. Figure 11(b) shows the
+in our measurements that unused space is between 1% and 3% for                                                                                    four phases of major GC time using Giraph-OOC and TeraHeap.
+all workloads in both region sizes. Essentially, TeraHeap is able                                                                                 Overall, TeraHeap improves all phases of major GC by up to 75%
+to use the space in each region it allocates with its append-only                                                                                 (BFS) compared to Giraph-OOC because we avoid scanning H2
+placement.                                                                                                                                        objects. For example, in PR, the collector avoids following in each
+   In Figures 10 (a) and 10(b) all regions with 0% live objects are                                                                               GC, on average, 109 million forward references from H1 to H2
+reclaimed during execution. We see that in PR, CDLP, and WCC,                                                                                     objects. We note that the compaction phase takes between 37% and
+TeraHeap reclaims most allocated regions and around 90% in CDLP                                                                                   44% of the major GC time in TeraHeap due to the device I/O.
+and PR for both region sizes. In BFS and SSSP, TeraHeap reclaims
+28% and 6% of the total allocated regions, respectively. In BFS and                                                                               7.5                                 TeraHeap Performance with NVM
+SSSP, although most of the objects in a region are live, most of the                                                                              Figure 12 shows the performance of Spark-SD, Spark-MO, and Ter-
+space is occupied by large dead arrays. For example, in SSSP with                                                                                 aHeap on our NVM-based setup. We present only Spark workloads
+256 MB regions, in 90% of the regions at least 20% of the objects                                                                                 due to space constraints. Our goal is to examine the benefits of
+
+
+
+
+                                                                                                                                            704
+ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada                                                          I. G. Kolokasis, G. Evdorou, S. Akram, C. Kozanitis, A. Papagiannis, F. S. Zakkak, P. Pratikakis, and A. Bilas
+
+
+                                                                  Other                                         S/D + I/O                                         Minor GC                                            Major GC
+Normalized Execution Time
+
+
+
+
+                                                                           Normalized Execution Time
+                            1.0                                                                        1.0
+
+
+
+
+                                                                                                                                                                                          Normalized Execution Time
+                                                                                                                                                                                                                      1.0
+                            0.8                                                                        0.8
+                                                                                                                                                                                                                      0.8
+                            0.6                                                                        0.6
+                                                                                                                                                                                                                      0.6
+                            0.4                                                                        0.4
+                                                                                                                                                                                                                      0.4
+                            0.2                                                                        0.2
+                                                                                                                                                                                                                      0.2
+                            0.0                                                                        0.0
+                                                                                                                                                                                                                      0.0
+                                  SD
+                                  TH
+                                  SD
+                                  TH
+                                  SD
+                                  TH
+                                  SD
+                                  TH
+                                  SD
+                                  TH
+                                  SD
+                                  TH
+                                  SD
+                                  TH
+                                  SD
+                                  TH
+                                  SD
+                                  TH
+                                  SD
+                                  TH
+
+
+
+
+                                                                                                             MO
+                                                                                                             TH
+                                                                                                             MO
+                                                                                                             TH
+                                                                                                             MO
+                                                                                                             TH
+                                                                                                             MO
+                                                                                                             TH
+                                                                                                             MO
+                                                                                                             TH
+                                                                                                             MO
+                                                                                                             TH
+                                                                                                             MO
+                                                                                                             TH
+                                                                                                             MO
+                                                                                                             TH
+                                                                                                             MO
+                                                                                                             TH
+                                                                                                             MO
+                                                                                                             TH
+                                                                                                                                                                                                                            P TH P TH P TH P TH P TH P TH P TH P TH P TH
+                                  PR CC SSSP SVD TR   LR LgR SVM BC   RL                                     PR CC SSSP SVD TR         LR LgR SVM BC                                 RL                                     PR CC SSSP SVD LR LgR KM SVM BC
+                                      (a) Spark-SD vs TeraHeap                                                    (b) Spark-MO vs TeraHeap                                                                                        (c) Panthera vs TeraHeap
+
+
+                             Figure 12: TeraHeap (TH) performance compared to (a) Spark-SD, (b) Spark-MO, and (c) Panthera (P) over NVM server.
+
+
+TeraHeap when using NVM to increase the heap size, which can                                                                                                                                                                                                              Native     TeraHeap
+
+
+
+
+                                                                                                                                                                                                                                   Normalized Execution Time
+                                                                                                                                                                                 4        8                                 16                                 1.0
+
+
+
+
+                                                                                                                                      Normalized Execution Time
+eliminate S/D at increased GC cost for native. Figure 12(a) shows                                                                                                 1.50
+that TeraHeap improves performance by up to 79% and on average                                                                                                                                                                                                 0.8
+                                                                                                                                                                  1.25
+by 56%, compared to Spark-SD. Unlike the off-heap cache in Spark-                                                                                                 1.00                                                                                         0.6
+SD, TeraHeap allows Spark to directly access cached objects in H2                                                                                                 0.75
+via load/store operations to NVM, without the need to perform                                                                                                                                                                                                  0.4
+                                                                                                                                                                  0.50
+S/D. TeraHeap significantly reduces S/D and GC time compared to                                                                                                                                                                                                0.2
+                                                                                                                                                                  0.25
+Spark-SD by up to 97% and 93%, respectively.
+                                                                                                                                                                  0.00                                                                                         0.0
+   Figure 12(b) shows that TeraHeap improves performance by up                                                                                                           SD TH SD TH OOC TH                                                                          32   73   64 256     25    91
+to 86% and on average by 48%, compared to Spark-MO. The main                                                                                                             Spark-CC Spark-LR Giraph-CDLP                                                               Spark-CC Spark-LR Giraph-CDLP
+
+improvement of TeraHeap results from the reduction of minor GC                                                                                                    (a) Number of mutator threads                                                                       (b) Dataset size (GB)
+and major GC time by up to 88% (on average by 52%) and 96% (on
+average by 46%) compared to Spark-MO, respectively. In Spark-MO,                                                                     Figure 13: Performance scaling with (a) number of mutator
+running the garbage collector on top of NVM (using DRAM as a                                                                         threads and (b) dataset size in the NVMe server.
+cache) incurs high overhead due to the latency of NVM [53] and
+the agnostic placement of objects. For instance, minor GC time
+in Spark-MO increases on average by 36% compared to Spark-SD                                                                             Figure 12(c) shows that TeraHeap improves performance between
+(Figure 12b) because objects of the young generation are placed                                                                      7% and 69% compared to Panthera across all workloads. Panthera
+in NVM, resulting in higher access latency for the garbage collec-                                                                   bypasses the allocation of some objects in the young generation,
+tor. Unlike TeraHeap that controls object placement in NVM (H2),                                                                     allocating them directly to the old generation. However, each major
+Spark-MO relies on the memory controller to move objects between                                                                     GC still scans all objects in the old generation, which increases
+DRAM and NVM. We measure that Spark-MO incurs on average                                                                             overhead as the heap address space grows. Instead, TeraHeap re-
+5.3× and 11.8× more read and write operations to NVM compared                                                                        duces the address space that needs to be scanned by the garbage
+to TeraHeap, resulting in higher overhead. Therefore, the ability to                                                                 collector. Note that Panthera incurs more accesses to NVM because
+maintain separate heaps allows TeraHeap to both limit GC cost and                                                                    it allocates mature long-lived objects that are highly read and up-
+reduce the adverse impact of the increased NVM access latency on                                                                     dated by the mutator threads. Specifically, it increases other by up
+GC time.                                                                                                                             to 53% because it performs more NVM read (up to 54×) and NVM
+   We also compare TeraHeap with Panthera [48]1 , a system de-                                                                       write (up to 51×) operations than TeraHeap.
+signed to use NVM as a heap in Spark. Panthera extends the man-
+aged heap over DRAM and NVM, placing the young generation                                                                            7.6                                 Performance Scaling
+in DRAM and splitting the old generation into DRAM and NVM                                                                           A benefit of TeraHeap is that it allows increasing the number of
+components. We configure Panthera similar to Wang et. al [48] with                                                                   mutator threads in Spark and Giraph executors. In both Spark
+64 GB heap, 25% on DRAM (16 GB), and 75% on NVM. We set the                                                                          and Giraph, each mutator thread processes a separate partition.
+size of the young generation to 16 (10 GB) of the total heap size and                                                                Thus, as the number of threads in the executor increases, the object
+place it entirely on DRAM. We set the size of the old generation to                                                                  allocation rate increases, leading to higher GC cost. Figure 13(a)
+the rest of the heap size (54 GB) and place 6 GB on DRAM and the                                                                     shows the performance of CC, LR, and CDLP (other workloads show
+rest (48 GB) on NVM. We configure TeraHeap to use an H1 of 16 GB                                                                     similar behavior) using Spark-SD, Giraph-OOC, and TeraHeap (TH)
+and map H2 to NVM. Thus, both systems use the same DRAM and                                                                          with 4, 8, and 16 threads, normalized to 8 threads per configuration.
+NVM capacity.                                                                                                                        We note that Giraph-OOC with four threads results in an OOM error.
+                                                                                                                                     TeraHeap allows applications to scale performance further to 23%
+1 As Panthera is not publicly available, we are thankful to the authors for providing us                                             with 2× more threads. However, Spark-SD does not scale beyond
+their code.                                                                                                                          8 threads in LR because GC cost increases (by 44%), eliminating
+
+
+
+
+                                                                                                                              705
+TeraHeap: Reducing Memory Pressure in Managed Big Data Frameworks                                   ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada
+
+
+any benefits from using more threads. We note that increasing                 prior effort [26] discusses a preliminary prototype of TeraHeap,
+the number of threads in Spark-SD reduces S/D cost by up to 55%               while this paper presents the full design and evaluation with pro-
+(CC) because Spark parallelizes the S/D process. Although Giraph-             duction frameworks.
+OOC (native) improves performance by 10% using 16 executor
+threads, it still performs 1.4× more major GCs than eight executor
+threads. Finally, TeraHeap significantly alleviates memory pressure              Mitigating S/D overhead. Several libraries [15, 17, 45] improve
+by moving a large portion of H1 objects to H2, leaving more room              the efficiency of S/D, but they cannot reduce high GC cost in big
+for mutator threads to work without the need for frequent GC.                 data frameworks. Skyway [34] reduces the S/D cost by directly
+    We also investigate the performance benefits of TeraHeap for a            transferring objects through the network in distributed managed
+larger dataset in Figure 13(b). We observe similar (CDLP) or higher           heaps, but it does not cope with DRAM limitations and GC over-
+improvements (CC, LR) compared to the smaller datasets. TeraHeap              heads. SSDStreamer [4] is a userspace SSD-based caching system
+is robust to different dataset sizes and improves performance by up           that uses DRAM as a stream buffer for SSD devices. Although SS-
+to 70% compared to Spark-SD and Giraph-OOC, while our expecta-                DStreamer reduces S/D cost by providing a lightweight serializer,
+tion is that benefit will increase further as dataset size increase.          it cannot reduce GC cost and the memory pressure in the man-
+                                                                              aged heap. Recent work [25, 42] reduces S/D overheads in analytics
+8    RELATED WORK                                                             frameworks using custom hardware and modifications to the pro-
+                                                                              gramming model. Other work [43, 46, 50] focuses on reducing S/D
+TeraHeap combines techniques from several areas, including mem-
+                                                                              cost by reducing the number of object copies across buffers. This
+ory management and storage. Thus, we group the related work in
+                                                                              body of work does not mitigate directly GC overhead. TeraHeap is
+the following categories: (1) region-based memory management, (2)
+                                                                              the first work that eliminates both GC and S/D for a large portion
+scaling managed heaps beyond DRAM capacity, and (3) mitigating
+                                                                              of objects in big data analytics frameworks.
+S/D overhead.
+
+   Region-based memory management. Managed big data frame-
+works have started to use region-based memory management for                  9   CONCLUSIONS
+large heaps. Facade [36] provides a compilation framework that                Managed big data analytics frameworks demand increasing the
+transforms programmer-specified classes for off-heap allocation.              heap size as datasets grow. In managed language environments,
+However, it increases the programmer’s effort because they need               such as JVM, high-capacity heaps incur excessive GC overhead.
+to specify when to free objects from native memory. Broom [16]                Thus, frameworks avoid using large heaps and resort to expensive
+uses region annotations but requires refactoring of applications’             off-heap S/D when managing large datasets. This work proposes
+source code. Yak [35] requires programmers to annotate epochs                 and evaluates TeraHeap, which extends the JVM to use a transpar-
+in applications. Yak allocates all objects in an epoch on a second            ent, high-capacity heap over a fast storage device alongside the
+region-based heap to reduce GC time. The epoch abstraction is                 regular heap, reducing memory pressure. TeraHeap reduces GC
+appropriate for the map-reduce programming pattern. However, it               overhead and eliminates S/D cost by fencing the collector from
+cannot handle objects computed lazily or accessed from arbitrary              scanning the second heap and providing direct access to objects on
+program locations. Deca [29] proposes lifetime-based memory man-              the second heap. We find that TeraHeap improves the Spark and
+agement for Spark. However, their work only applies to Spark and              Giraph performance by up to 73% and 28%, respectively. Overall,
+cannot be used for other frameworks. Unlike prior work, TeraHeap              our proposed approach of managing large memory in the JVM as
+requires adding hints only in the framework layer. Then, TeraHeap             customized, separate heaps is a promising direction for incorporat-
+dynamically selects all appropriate objects in the transitive closure         ing huge address spaces in managed environments and reducing
+of root objects. NG2C [9] uses runtime profiling to identify long-            memory pressure without incurring high GC overhead.
+lived objects. They incur online profiling overhead. Other work uses
+offline allocation site profiling to manage objects [7, 8]. Lifetime
+profiling can complement TeraHeap and further improve efficiency.
+                                                                              ACKNOWLEDGMENTS
+    Scaling managed heaps beyond DRAM capacity. Recent ef-                    We thank the anonymous reviewers for their insightful comments
+forts target NVM for storing managed heaps beyond DRAM. Akram                 and their help in preparing the final version of the paper. We thank-
+et al. [2, 3] focus on improving NVM write endurance. Yang et                 fully acknowledge the support of the European Commission under
+al. [54] report high GC overhead with NVM-backed volatile heaps               the Horizon 2020 Framework Programme for Research and Innova-
+and optimize the G1 GC for Intel Optane persistent memory. Pan-               tion through the projects EVOLVE (grant agreement No 825061).
+thera [48] extends the managed heap over hybrid DRAM and non-                 This research is also partly supported by project EUPEX, which has
+volatile memory (NVM) to scale on-heap caching in Spark. Panthera             received funding from the European High-Performance Computing
+increases GC overhead as scanning and compacting objects on the               Joint Undertaking (JU) under grant agreement No 101033975. The JU
+managed NVM heap costs more than collecting the DRAM heap.                    receives support from the European Union’s Horizon 2020 research
+Also, TMO [49] monitors application DRAM usage and transpar-                  and innovation programme and France, Germany, Italy, Greece,
+ently offloads cold data to NVMe SSD. Unlike these works, TeraHeap            United Kingdom, Czech Republic, Croatia. Iacovos G. Kolokasis is
+control which objects to move to the second heap and eliminates               also supported by the Meta Research PhD Fellowship and the State
+slow GC traversals over objects on NVM or NVMe SSD. Finally,                  Scholarship Foundation of Cyprus.
+
+
+
+
+                                                                        706
+ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada       I. G. Kolokasis, G. Evdorou, S. Akram, C. Kozanitis, A. Papagiannis, F. S. Zakkak, P. Pratikakis, and A. Bilas
+
+
+A ARTIFACT APPENDIX                                                               v.3.10 and v.4.14. Also, you need to install additional packages using
+                                                                                  the following script:
+A.1 Abstract
+The main goal of this appendix is to allow readers to reproduce
+the paper’s results. We provide information about the source code,                      ## Install packages
+hardware, and software dependencies and the build process. We                           $ cd scripts
+also discuss how to install TeraHeap and run the main experiments                       $ ./install_package.sh
+of the paper.
+
+A.2      Artifact Check-list (Meta-information)                                   A.3.4 Data Sets. The required datasets for Spark workloads (ex-
+      • Program: Spark v.3.3.0, SparkBench, Giraph v.1.2, LDBC Grapha-            cept BC) are automatically generated using the SparkBench suite
+        lytics Benchmark Suite for Giraph
+                                                                                  dataset generator. The dataset will be generated when executing the
+      • Compilation: gcc v.8.3.1, g++ v.8.3.1, maven v.3.5.4, GNU Make
+                                                                                  specific scripts to run Spark workloads. The datasets for Spark-BC
+        v.4.2.1
+      • Data set: KDD12 (21 GB), datagen-9_0-fb (30 GB), datagen-sf3k-fb          and Giraph workloads are downloaded automatically before each
+        (91 GB), datagen-8_9-fb (25 GB)                                           workload execution.
+      • Run-time environment: OpenJDK8 (v.1.8.0_345),
+        OpenJDK11 (v.11.0.17+6), OpenJDK17 (v.17.0.4.1+0), Centos 7,
+        Linux Kernel v.4.14, Linux Kernel v.3.10
+                                                                                  A.4       Installation
+      • Hardware: Two 1 TB Samsung PM983 PCI Express NVMe SSD, 3 TB               For the installation, either download the complete artifact from Zen-
+        Intel Optane DC Persistent Memory, 4 TB HDD (for datasets)                odo (https://doi.org/10.5281/zenodo.7590151) or clone the GitHub
+      • Execution: single user, cgroups                                           repository: https://github.com/CARV-ICS-FORTH/asplos2023_ae.
+      • Metrics: Execution time                                                   The GitHub contains all the required scripts to run the artifact.
+      • Output: CSV files and graphs                                              The source code of TeraHeap, frameworks, benchmarks will be
+      • Experiments: Bash and Python scripts                                      downloaded by running the following script:
+      • How much disk space required (approximately)?: 1.5 TB for
+        the datasets and 1 TB for H2 allocation
+      • How much time is needed to prepare workflow (approxi-                           $ cd scripts/build_jvm
+        mately)?: 1 hour                                                                $ ./build_jvm.sh
+      • How much time is needed to complete experiments (approxi-                       $ cd ../build_apps
+        mately)?: 12 days                                                               $ ./build_spark.sh
+      • Publicly available?: Yes                                                        $ ./build_giraph.sh
+      • Code licenses (if publicly available)?: The GNU General Public
+        License (GPL)
+      • Data licenses (if publicly available)?: The Apache Licence v.2.0
+      • Archived (provide DOI)?:
+        Yes. https://doi.org/10.5281/zenodo.7590151                               A.5       Experiment Workflow
+                                                                                  Once you build TeraHeap, Spark, SparkBench suite, Giraph, Graph-
+A.3      Description                                                              alytics Benchmark suite, and the native JVM, you can execute the
+A.3.1 How to Access. All scripts are available in the GitHub repos-               workloads as described below. We provide individual scripts for
+itory https://github.com/CARV-ICS-FORTH/asplos2023_ae.                            each figure in the paper.
+All sources, including JVM, frameworks, and benchmarks, are in-
+cluded as public git submodules. Also, the artifact is available at               A.5.1 Experiments With NVMe SSD. For the workloads that use
+https://doi.org/10.5281/zenodo.7590151.                                           NVMe SSD run the appropriate ./gen_figXX.sh under each
+                                                                                  ./experiments/figureXX directory. Generate first Figure 5 and
+A.3.2 Hardware Dependencies. We recommend a dual-socket server
+                                                                                  then the rest of the figures because some of the produced results
+that is equipped with two Intel(R) Xeon(R) CPU E5-2630 v3 CPUs
+                                                                                  (e.g., results with TeraHeap) are reused in the other figures.
+running at 2.4 GHz, each with eight physical cores and 16 hyper-
+threads for a total of 32 hyper-threads. The server should have
+at least 128 GB DRAM. We recommend using two 1 TB Samsung                               # To generate Figure 5
+PM983 PCI Express NVMe SSDs and an HDD (larger than 1.5 TB)                             $ cd scripts/experiments/figure5
+to allocate the datasets. For the evaluation with NVM, we consider                      $ gen_fig5.sh
+using a dual-socket server with two Intel Xeon Platinum 8260M                           # To generate Figure 7
+CPUs at 2.4 GHz, with 24 cores and (96 hyper-threads), and 192 GB                       $ cd scripts/experiments/figure7
+of DDR4 DRAM. We use Intel Optane DC Persistent Memory with                             $ gen_fig7.sh
+a total capacity of 3 TB, of which 1 TB is in Memory mode and 2 TB
+are in AppDirect mode.
+A.3.3 Software Dependencies. The compilation environment and                      A.5.2 Experiments With NVM. For the workloads that use NVM
+the provided scripts assume Centos 7, which uses Linux Kernel                     run the following scripts on the server with PMEM:
+
+
+
+
+                                                                           707
+TeraHeap: Reducing Memory Pressure in Managed Big Data Frameworks                                                         ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada
+
+
+                                                                                                   Applications. In Proceedings of the 2017 ACM SIGPLAN International Symposium
+     $ cd scripts/experiments/figure11a                                                            on Memory Management (ISMM ’17). Association for Computing Machinery, New
+     $ gen_fig11a.sh                                                                               York, NY, USA, 2–13. https://doi.org/10.1145/3092255.3092272
+                                                                                              [10] Rodrigo Bruno, Duarte Patricio, José Simão, Luis Veiga, and Paulo Ferreira. 2019.
+                                                                                                   Runtime Object Lifetime Profiler for Latency Sensitive Big Data Applications. In
+     $ cd scripts/experiments/figure11b                                                            Proceedings of the Fourteenth EuroSys Conference 2019 (EuroSys ’19). Association
+     $ gen_fig11b.sh                                                                               for Computing Machinery, New York, NY, USA, Article 28, 16 pages. https:
+                                                                                                   //doi.org/10.1145/3302424.3303988
+                                                                                              [11] Zhiguang Chen, Yutong Lu, Nong Xiao, and Fang Liu. 2014. A Hybrid Memory
+     $ cd scripts/experiments/figure11c                                                            Built by SSD and DRAM to Support In-Memory Big Data Analytics. Knowl. Inf.
+     $ gen_fig11c.sh                                                                               Syst. 41, 2 (Nov. 2014), 335–354. https://doi.org/10.1007/s10115-013-0727-6
+                                                                                              [12] Databricks. 2015. Project Tungsten: Bringing Apache Spark closer to bare
+                                                                                                   metal. Retrieved January 2023 from https://www.databricks.com/blog/2015/04/
+                                                                                                   28/project-tungsten-bringing-spark-closer-to-bare-metal.html
+                                                                                              [13] David Detlefs, Ross Knippel, William D. Clinger, and Matthias Jacob. 2002. Con-
+A.6      Evaluation and Expected Results                                                           current Remembered Set Refinement in Generational Garbage Collection. In 2nd
+When you have completed all or some of the experiments, you                                        Java Virtual Machine Research and Technology Symposium (Java VM ’02). USENIX
+                                                                                                   Association, USA, 13–26.
+can compare the produced results with the results in the paper.                               [14] Apache Software Foundation. 2016. Apache Arrow: A cross-language devel-
+The reference results used in the paper are located in the folder                                  opment platform for in-memory data. Retrieved January 2023 from https:
+                                                                                                   //arrow.apache.org/
+results/reference/.                                                                           [15] Apache Software Foundation. 2018. Apache Thrift. Retrieved January 2023 from
+  Copy the directory results/ to your local system and execute:                                    https://thrift.apache.org/
+                                                                                              [16] Ionel Gog, Jana Giceva, Malte Schwarzkopf, Kapil Vaswani, Dimitrios Vytiniotis,
+                                                                                                   Ganesan Ramalingan, Derek Murray, Steven Hand, and Michael Isard. 2015.
+     $ cd scripts                                                                                  Broom: Sweeping out Garbage Collection from Big Data Systems. In Proceedings
+     $ ./generate_plots.sh                                                                         of the 15th USENIX Conference on Hot Topics in Operating Systems (HOTOS ’15).
+                                                                                                   USENIX Association, USA, Article 2, 2 pages.
+                                                                                              [17] Google. 2001. Protocol Buffers. Retrieved January 2023 from https://developers.
+   Open teraheap-artifacts-report.html in your web browser                                         google.com/protocol-buffers/docs/javatutorial
+to check the generated plots side-by-side with the results in the                             [18] Brendan Gregg. 2017. Visualizing Performance with Flame Graphs. USENIX
+                                                                                                   Association, Santa Clara, CA.
+paper.                                                                                        [19] Konrad Grochowski, Michał Breiter, and Robert Nowak. 2019. Serialization in
+                                                                                                   Object-Oriented Programming Languages. In Introduction to Data Science and
+REFERENCES                                                                                         Machine Learning. IntechOpen, Rijeka, Chapter 12. https://doi.org/10.5772/
+                                                                                                   intechopen.86917
+ [1] Ahmed Abulila, Vikram Sharma Mailthody, Zaid Qureshi, Jian Huang, Nam Sung               [20] Scott Haines. 2022. Bridging Spark SQL with JDBC. In Modern Data Engineering
+     Kim, Jinjun Xiong, and Wen-mei Hwu. 2019. FlatFlash: Exploiting the Byte-                     with Apache Spark. Springer, 117–151.
+     Accessibility of SSDs within a Unified Memory-Storage Hierarchy. In Proceed-             [21] Elliotte Rusty Harold. 2006. Java I/O: Tips and Techniques for Putting I/O to Work.
+     ings of the Twenty-Fourth International Conference on Architectural Support for               O’Reilly Media, Inc.
+     Programming Languages and Operating Systems (ASPLOS ’19). Association for                [22] Barry Hayes. 1991. Using Key Object Opportunism to Collect Old Objects. In
+     Computing Machinery, New York, NY, USA, 971–985. https://doi.org/10.1145/                     Conference Proceedings on Object-Oriented Programming Systems, Languages, and
+     3297858.3304061                                                                               Applications (OOPSLA ’91). Association for Computing Machinery, New York,
+ [2] Shoaib Akram, Jennifer Sartor, Kathryn McKinley, and Lieven Eeckhout. 2019.                   NY, USA, 33–46. https://doi.org/10.1145/117954.117957
+     Crystal Gazer: Profile-Driven Write-Rationing Garbage Collection for Hybrid              [23] Alexandru Iosup, Tim Hegeman, Wing Lung Ngai, Stijn Heldens, Arnau Prat-
+     Memories. Proc. ACM Meas. Anal. Comput. Syst. 3, 1, Article 9 (March 2019),                   Pérez, Thomas Manhardto, Hassan Chafio, Mihai Capotă, Narayanan Sundaram,
+     27 pages. https://doi.org/10.1145/3322205.3311080                                             Michael Anderson, Ilie Gabriel Tănase, Yinglong Xia, Lifeng Nai, and Peter
+ [3] Shoaib Akram, Jennifer B. Sartor, Kathryn S. McKinley, and Lieven Eeckhout.                   Boncz. 2016. LDBC Graphalytics: A Benchmark for Large-Scale Graph Analysis
+     2018. Write-Rationing Garbage Collection for Hybrid Memories. In Proceedings                  on Parallel and Distributed Platforms. Proc. VLDB Endow. 9, 13 (Sept. 2016),
+     of the 39th ACM SIGPLAN Conference on Programming Language Design and                         1317–1328. https://doi.org/10.14778/3007263.3007270
+     Implementation (PLDI ’18). Association for Computing Machinery, New York, NY,            [24] Joseph Izraelevitz, Jian Yang, Lu Zhang, Juno Kim, Xiao Liu, Amir Saman
+     USA, 62–77. https://doi.org/10.1145/3192366.3192392                                           Memaripour, Yun Joon Soh, Zixuan Wang, Yi Xu, Subramanya R. Dulloor, Jishen
+ [4] Jonghyun Bae, Hakbeom Jang, Jeonghun Gong, Wenjing Jin, Shine Kim, Jaeyoung                   Zhao, and Steven Swanson. 2019. Basic Performance Measurements of the
+     Jang, Tae Jun Ham, Jinkyu Jeong, and Jae W. Lee. 2019. SSDStreamer: Specializing              Intel Optane DC Persistent Memory Module. CoRR abs/1903.05714 (2019).
+     I/O Stack for Large-Scale Machine Learning. IEEE Micro 39, 5 (July 2019), 73–81.              arXiv:1903.05714 http://arxiv.org/abs/1903.05714
+     https://doi.org/10.1109/MM.2019.2930497                                                  [25] Jaeyoung Jang, Sung Jun Jung, Sunmin Jeong, Jun Heo, Hoon Shin, Tae Jun
+ [5] Monica Beckwith. 2013.              Garbage First Garbage Collector Tun-                      Ham, and Jae W. Lee. 2020. A Specialized Architecture for Object Serialization
+     ing.        Retrieved January 2023 from https://www.oracle.com/technical-                     with Applications to Big Data Analytics. In Proceedings of the ACM/IEEE 47th
+     resources/articles/java/g1gc.html#:~:text=During%20mixed%20collections%                       Annual International Symposium on Computer Architecture (ISCA ’20). IEEE Press,
+     2C%20the%20G1,overall%20acceptable%20heap%20waste%20percentage                                322–334. https://doi.org/10.1109/ISCA45697.2020.00036
+ [6] Stephen M. Blackburn, Robin Garner, Chris Hoffmann, Asjad M. Khang, Kathryn S.           [26] Iacovos G. Kolokasis, Anastasios Papagiannis, Polyvios Pratikakis, Angelos Bilas,
+     McKinley, Rotem Bentzur, Amer Diwan, Daniel Feinberg, Daniel Frampton,                        and Foivos Zakkak. 2020. Say Goodbye to Off-Heap Caches! On-Heap Caches
+     Samuel Z. Guyer, Martin Hirzel, Antony Hosking, Maria Jump, Han Lee, J. Eliot B.              Using Memory-Mapped I/O. In Proceedings of the 12th USENIX Conference on Hot
+     Moss, Aashish Phansalkar, Darko Stefanović, Thomas VanDrunen, Daniel von                      Topics in Storage and File Systems (HotStorage ’20). USENIX Association, USA,
+     Dincklage, and Ben Wiedermann. 2006. The DaCapo Benchmarks: Java Bench-                       Article 4, 4 pages.
+     marking Development and Analysis. In Proceedings of the 21st Annual ACM                  [27] Dongyang Li, Fei Wu, Yang Weng, Qing Yang, and Changsheng Xie. 2018. HODS:
+     SIGPLAN Conference on Object-Oriented Programming Systems, Languages, and                     Hardware Object Deserialization Inside SSD Storage. In 2018 IEEE 26th Annual
+     Applications (OOPSLA ’06). Association for Computing Machinery, New York,                     International Symposium on Field-Programmable Custom Computing Machines
+     NY, USA, 169–190. https://doi.org/10.1145/1167473.1167488                                     (FCCM ’18). IEEE, USA, 157–164. https://doi.org/10.1109/FCCM.2018.00033
+ [7] Stephen M. Blackburn, Matthew Hertz, Kathryn S. Mckinley, J. Eliot B. Moss, and          [28] Min Li, Jian Tan, Yandong Wang, Li Zhang, and Valentina Salapura. 2017. Spark-
+     Ting Yang. 2007. Profile-Based Pretenuring. ACM Trans. Program. Lang. Syst. 29,               Bench: A Spark Benchmarking Suite Characterizing Large-Scale in-Memory
+     1 (Jan. 2007), 2–es. https://doi.org/10.1145/1180475.1180477                                  Data Analytics. Cluster Computing 20, 3 (Sept. 2017), 2575–2589. https:
+ [8] Stephen M. Blackburn, Sharad Singhai, Matthew Hertz, Kathryn S. McKinely,                     //doi.org/10.1007/s10586-016-0723-1
+     and J. Eliot B. Moss. 2001. Pretenuring for Java. In Proceedings of the 16th ACM         [29] Lu Lu, Xuanhua Shi, Yongluan Zhou, Xiong Zhang, Hai Jin, Cheng Pei, Ligang He,
+     SIGPLAN Conference on Object-Oriented Programming, Systems, Languages, and                    and Yuanzhen Geng. 2016. Lifetime-Based Memory Management for Distributed
+     Applications (OOPSLA ’01). Association for Computing Machinery, New York,                     Data Processing Systems. Proc. VLDB Endow. 9, 12 (Aug. 2016), 936–947. https:
+     NY, USA, 342–352. https://doi.org/10.1145/504282.504307                                       //doi.org/10.14778/2994509.2994513
+ [9] Rodrigo Bruno, Luís Picciochi Oliveira, and Paulo Ferreira. 2017. NG2C: Pre-
+     tenuring Garbage Collection with Dynamic Generations for HotSpot Big Data
+
+
+
+
+                                                                                        708
+ASPLOS ’23, March 25–29, 2023, Vancouver, BC, Canada                  I. G. Kolokasis, G. Evdorou, S. Akram, C. Kozanitis, A. Papagiannis, F. S. Zakkak, P. Pratikakis, and A. Bilas
+
+
+[30] Mohammad Sultan Mahmud, Joshua Zhexue Huang, Salman Salloum, Tamer Z                      [44] Sherif Sakr, Faisal Moeen Orakzai, Ibrahim Abdelaziz, and Zuhair Khayyat. 2017.
+     Emara, and Kuanishbay Sadatdiynov. 2020. A survey of data partitioning and                     Large-Scale Graph Processing Using Apache Giraph (1st ed.). Springer Publishing
+     sampling methods to support big data analysis. Big Data Mining and Analytics 3,                Company, Incorporated.
+     2 (Feb. 2020), 85–101. https://doi.org/10.26599/BDMA.2019.9020015                         [45] Esoteric Software. 2013. Kryo. Retrieved January 2023 from https://github.com/
+[31] Ioannis Malliotakis, Anastasios Papagiannis, Manolis Marazakis, and Angelos                    EsotericSoftware/kryo
+     Bilas. 2021. HugeMap: Optimizing Memory-Mapped I/O with Huge Pages for Fast               [46] Konstantin Taranov, Rodrigo Bruno, Gustavo Alonso, and Torsten Hoefler. 2021.
+     Storage. In Euro-Par 2020: Parallel Processing Workshops (Euro-Par ’20). Springer              Naos: Serialization-free RDMA networking in Java. In Proceedings of the 2021
+     International Publishing, Cham, 344–355. https://doi.org/10.1007/978-3-030-                    USENIX Conference on Usenix Annual Technical Conference (USENIX ATC ’21).
+     71593-9_27                                                                                     USENIX Association, USA, 1–14.
+[32] Nick Mitchell, Edith Schonberg, and Gary Sevitsky. 2010. Four Trends Leading              [47] David Ungar. 1984. Generation Scavenging: A Non-Disruptive High Perfor-
+     to Java Runtime Bloat. IEEE Softw. 27, 1 (Jan. 2010), 56–63. https://doi.org/10.               mance Storage Reclamation Algorithm. In Proceedings of the First ACM SIG-
+     1109/MS.2010.7                                                                                 SOFT/SIGPLAN Software Engineering Symposium on Practical Software Develop-
+[33] Christian Navasca, Cheng Cai, Khanh Nguyen, Brian Demsky, Shan Lu, Miryung                     ment Environments (SDE 1). Association for Computing Machinery, New York,
+     Kim, and Guoqing Harry Xu. 2019. Gerenuk: Thin Computation over Big Native                     NY, USA, 157–167. https://doi.org/10.1145/800020.808261
+     Data Using Speculative Program Transformation. In Proceedings of the 27th ACM             [48] Chenxi Wang, Huimin Cui, Ting Cao, John Zigman, Haris Volos, Onur Mutlu,
+     Symposium on Operating Systems Principles (SOSP ’19). Association for Comput-                  Fang Lv, Xiaobing Feng, and Guoqing Harry Xu. 2019. Panthera: Holistic Memory
+     ing Machinery, New York, NY, USA, 538–553. https://doi.org/10.1145/3341301.                    Management for Big Data Processing over Hybrid Memories. In Proceedings
+     3359643                                                                                        of the 40th ACM SIGPLAN Conference on Programming Language Design and
+[34] Khanh Nguyen, Lu Fang, Christian Navasca, Guoqing Xu, Brian Demsky, and                        Implementation (PLDI ’19). Association for Computing Machinery, New York, NY,
+     Shan Lu. 2018. Skyway: Connecting Managed Heaps in Distributed Big Data                        USA, 347–362. https://doi.org/10.1145/3314221.3314650
+     Systems. In Proceedings of the Twenty-Third International Conference on Ar-               [49] Johannes Weiner, Niket Agarwal, Dan Schatzberg, Leon Yang, Hao Wang, Blaise
+     chitectural Support for Programming Languages and Operating Systems (ASP-                      Sanouillet, Bikash Sharma, Tejun Heo, Mayank Jain, Chunqiang Tang, and
+     LOS ’18). Association for Computing Machinery, New York, NY, USA, 56–69.                       Dimitrios Skarlatos. 2022. TMO: Transparent Memory Offloading in Data-
+     https://doi.org/10.1145/3173162.3173200                                                        centers. In Proceedings of the 27th ACM International Conference on Architec-
+[35] Khanh Nguyen, Lu Fang, Guoqing Xu, Brian Demsky, Shan Lu, Sanazsadat                           tural Support for Programming Languages and Operating Systems (ASPLOS ’22).
+     Alamian, and Onur Mutlu. 2016. Yak: A High-Performance Big-Data-Friendly                       Association for Computing Machinery, New York, NY, USA, 609–621. https:
+     Garbage Collector. In Proceedings of the 12th USENIX Conference on Operating                   //doi.org/10.1145/3503222.3507731
+     Systems Design and Implementation (OSDI ’16). USENIX Association, USA, 349–               [50] Adam Wolnikowski, Stephen Ibanez, Jonathan Stone, Changhoon Kim, Rajit
+     365.                                                                                           Manohar, and Robert Soulé. 2021. Zerializer: Towards Zero-Copy Serialization.
+[36] Khanh Nguyen, Kai Wang, Yingyi Bu, Lu Fang, Jianfei Hu, and Guoqing Xu.                        In Proceedings of the Workshop on Hot Topics in Operating Systems (HotOS ’21).
+     2015. FACADE: A Compiler and Runtime for (Almost) Object-Bounded Big                           Association for Computing Machinery, New York, NY, USA, 206–212. https:
+     Data Applications. In Proceedings of the Twentieth International Conference on                 //doi.org/10.1145/3458336.3465283
+     Architectural Support for Programming Languages and Operating Systems (ASPLOS             [51] Erci Xu, Mohit Saxena, and Lawrence Chiu. 2016. Neutrino: Revisiting Memory
+     ’15). Association for Computing Machinery, New York, NY, USA, 675–690. https:                  Caching for Iterative Data Analytics. In Proceedings of the 8th USENIX Conference
+     //doi.org/10.1145/2694344.2694345                                                              on Hot Topics in Storage and File Systems (HotStorage ’16). USENIX Association,
+[37] Patrick Niemeyer and Daniel Leuck. 2013. Learning Java. O’Reilly Media, Inc.                   USA, 16–20.
+[38] Oracle. 2014. Class (Java Platform SE 8). Retrieved January 2023 from https:              [52] Lijie Xu, Tian Guo, Wensheng Dou, Wei Wang, and Jun Wei. 2019. An Experi-
+     //docs.oracle.com/javase/8/docs/api/java/lang/Class.html                                       mental Evaluation of Garbage Collectors on Big Data Applications. Proc. VLDB
+[39] Oracle. 2021. Reference Class (Java SE 17 & JDK 17). Retrieved January 2023                    Endow. 12, 5 (Jan. 2019), 570–583. https://doi.org/10.14778/3303753.3303762
+     from https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ref/          [53] Jian Yang, Juno Kim, Morteza Hoseinzadeh, Joseph Izraelevitz, and Steven Swan-
+     Reference.html                                                                                 son. 2020. An Empirical Guide to the Behavior and Use of Scalable Persistent
+[40] Andrei Pangin. 2018. Async-profiler.         Retrieved January 2023 from https:                Memory. In Proceedings of the 18th USENIX Conference on File and Storage Tech-
+     //github.com/jvm-profiling-tools/async-profiler                                                nologies (FAST ’20). USENIX Association, USA, 169–182.
+[41] Anastasios Papagiannis, Giorgos Xanthakis, Giorgos Saloustros, Manolis Maraza-            [54] Yanfei Yang, Mingyu Wu, Haibo Chen, and Binyu Zang. 2021. Bridging the
+     kis, and Angelos Bilas. 2020. Optimizing Memory-Mapped I/O for Fast Storage                    Performance Gap for Copy-Based Garbage Collectors atop Non-Volatile Memory.
+     Devices. In Proceedings of the 2020 USENIX Conference on Usenix Annual Technical               In Proceedings of the Sixteenth European Conference on Computer Systems (EuroSys
+     Conference (USENIX ATC ’20). USENIX Association, USA, Article 56, 15 pages.                    ’21). Association for Computing Machinery, New York, NY, USA, 343–358. https:
+[42] Arash Pourhabibi, Siddharth Gupta, Hussein Kassir, Mark Sutherland, Zilu Tian,                 //doi.org/10.1145/3447786.3456246
+     Mario Paulo Drumond, Babak Falsafi, and Christoph Koch. 2020. Optimus Prime:              [55] Matei Zaharia, Mosharaf Chowdhury, Tathagata Das, Ankur Dave, Justin Ma,
+     Accelerating Data Transformation in Servers. In Proceedings of the Twenty-Fifth                Murphy McCauley, Michael J. Franklin, Scott Shenker, and Ion Stoica. 2012. Re-
+     International Conference on Architectural Support for Programming Languages and                silient Distributed Datasets: A Fault-Tolerant Abstraction for in-Memory Cluster
+     Operating Systems (ASPLOS ’20). Association for Computing Machinery, New                       Computing. In Proceedings of the 9th USENIX Conference on Networked Systems
+     York, NY, USA, 1203–1216. https://doi.org/10.1145/3373376.3378501                              Design and Implementation (NSDI ’12). USENIX Association, USA, 2 pages.
+[43] Deepti Raghavan, Philip Levis, Matei Zaharia, and Irene Zhang. 2021. Breakfast            [56] Matei Zaharia, Mosharaf Chowdhury, Michael J. Franklin, Scott Shenker, and
+     of Champions: Towards Zero-Copy Serialization with NIC Scatter-Gather. In                      Ion Stoica. 2010. Spark: Cluster Computing with Working Sets. In Proceedings
+     Proceedings of the Workshop on Hot Topics in Operating Systems (HotOS ’21).                    of the 2nd USENIX Conference on Hot Topics in Cloud Computing (HotCloud ’10).
+     Association for Computing Machinery, New York, NY, USA, 199–205. https:                        USENIX Association, USA, Article 10, 10 pages.
+     //doi.org/10.1145/3458336.3465287
+                                                                                               Received 2022-10-20; accepted 2023-01-19
+
+
+
+
+                                                                                         709
+

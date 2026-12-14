@@ -15,3 +15,4 @@ D: 3333 fatture, 3% con errore da 200$ ->    20000 $
 D: 3333 fatture, 10% con errore da 200$ ->    66667 $
 D: 3333 fatture, 3% con errore da 138$ (U2017:82) ->    13824 $; fee 25%   3456 $
 D: 3333 fatture, 10% con errore da 138$ (U2017:82) ->    46078 $; fee 25%  11520 $
+D lettura 2 (138$ su ogni fattura): 3333 x 138$ =   460784 $ = 9.2% della spesa; fee 25% 115196 $

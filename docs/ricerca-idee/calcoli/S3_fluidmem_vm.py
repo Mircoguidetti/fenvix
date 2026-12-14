@@ -8,7 +8,7 @@ Cosa si conta: SOLO latenze (us) per pagina da 4 KiB. Nessun numero di mercato.
 
 Dati [R8001]:
   medie di accesso alle pagine dentro la VM, pmbench, 4 GB letti/scritti a caso, 1 GB in DRAM locale
-  [R8001 r.359-370, r.381-392]; figura 4 [R8001 r.402, r.434]:
+  [R8001 r.353-371]; figura 4 [R8001 r.402, r.434]:
     FluidMem DRAM 24,84 | FluidMem RAMCloud 24,87 | FluidMem Memcached 65,79
     Swap DRAM 26,34     | Swap NVMeoF 41,73        | Swap SSD 106,56
   trasporto [R8001 r.321-327]: RAMCloud e NVMeoF su InfiniBand NATIVO (kernel-bypass / RDMA);

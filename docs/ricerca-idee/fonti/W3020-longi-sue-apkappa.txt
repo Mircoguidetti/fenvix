@@ -1,0 +1,443 @@
+URL: https://www.comune.longi.me.it/media/hy3fzn52/determina-n-115.pdf
+Scaricata: 2026-12-14 02:34 UTC
+HTTP: 200 application/pdf 
+---
+                COMUNE DI LONGI
+                                Città Metropolitana di Messina
+
+                                              Area Tecnica
+
+                                      DETERMINAZIONE
+                                  N. 69 DEL 05/03/2026/Area Tecnica
+                         N. 115 DEL 05/03/2026 REG. GEN.
+
+    Servizio Manutenzioni e Tutela
+       Ambientale - Autoparco
+
+
+
+
+OGGETTO: Determina a contrarre, ai sensi dell'art. 50, comma l, lett. b)
+del D.lgs n.36/2023, per l'affidamento diretto, tramite acquisto sul Mepa, a
+favore della ditta APKAPPA S.R.L. dei servizi di cui alla Missione l -
+Componente l del PNRR Investimento 2.2 Sub
+
+
+
+
+                                  IL RESPONSABILE DEL PROCEDIMENTO
+
+
+
+
+Premesso che lo stesso:
+  è stato legittimato a predisporre la proposta del presente atto in ragione delle direttive ricevute dal
+   Responsabile dell’Area Tecnica;
+  nell’adozione del presente atto:
+    a. non incorre in alcuna delle cause di incompatibilità previste dalla normativa vigente con particolare riferimento
+       al codice di comportamento ed alla normativa anticorruzione;
+    b. non si trova in conflitto di interesse in relazione all’oggetto, con riferimento alla normativa vigente, in
+       particolar modo con quella relativa alla prevenzione della corruzione;
+
+
+
+
+                                                                                                                       1
+OGGETTO: Determina a contrarre, ai sensi dell'art. 50, comma l, lett. b) del D.lgs n.36/2023, per
+l'affidamento diretto, tramite acquisto sul Mepa, a favore della ditta APKAPPA S.R.L. dei servizi di cui alla
+Missione l - Componente l del PNRR Investimento 2.2 Sub Investimento 2.2.3 "Digitalizzazione delle
+procedure (SUAP e SUE)" per l' adeguamento tecnologico della piattaforma alle specifiche tecniche di
+interoperabilità dei sistemi SUE – Comuni, finanziato dall'Unione Europea – Next generation Eu -
+CIG: BAB183657D - CUP: I31F25000580006
+
+
+Premesso:
+    che è stato pubblicato Avviso rivolto ai Comuni, in forma singola, dotati o che intendono dotarsi di
+      una propria piattaforma tecnologica per l'adeguamento delle piattaforme tecnologiche cosiddette
+      autonome e/o di mercato afferenti ai servizi dello Sportello Unico per l'Edilizia (SUE) da adeguare in
+      accordo con quanto previsto nel documento "SUE - Allegato Tecnico Specifiche tecniche di
+      interoperabilità dei sistemi SUE nell'ambito del Sub-investimento 2.2.3 del PNRR" di cui all'art. 6
+      dell'avviso;
+    che il Sub Investimento 2.2.3 "Digitalizzazione delle procedure (SUAP e SUE)" Comuni concorre,
+      insieme ad altri Sub-investimenti di competenza del Ministro per la pubblica amministrazione, al
+      raggiungimento delle seguenti milestone di rilevanza europea:
+    M1C1-63: completa semplificazione e creazione di un archivio di tutte le procedure semplificate e
+      dei corrispondenti regimi amministrativi con piena validità giuridica su tutto il territorio nazionale,
+      per un totale di n. 600 procedure critiche, con scadenza al 30 giugno 2026;
+    che gli interventi riportati fanno riferimento a quanto previsto dall'Allegato Tecnico “Specifiche
+      tecniche di interoperabilità dei sistemi SUE nell'ambito del Sub-investimento 2.2.3 del PNRR";
+    le "Specifiche tecniche di interoperabilità dei sistemi SUE nell'ambito del Sub-investimento 2.2.3 del
+      PNRR" individuano e specificano gli interventi oggetto di finanziamento relativi al Sub-
+      investimento 2.2.3 del PNRR il cui obiettivo principale è supportare le Pubbliche Amministrazioni
+      (P.P.A.A.) nella realizzazione di un ecosistema digitale integrato per gli Sportelli Unici per l'Edilizia
+      (SUE), assicurando una comunicazione efficace e automatizzata tra i sistemi ICT delle
+      amministrazioni coinvolte, in coerenza con quanto già approvato per l'ecosistema SUAP;
+
+Atteso che gli interventi di adeguamento oggetto del presente avviso sono finanziati dall'Unione europea nel
+contesto dell'iniziativa Next Generation EU, a valere sulla contabilità speciale n. 6290 intestata alla PCM-
+Ministro per la PA e denominata PNTT-PCM DIP FUNZIONE PUBBLICA;
+
+Considerato che, ai sensi dell'art. 9 del predetto Avviso è stata presentata domanda di partecipazione
+all'Avviso (All. 3) ;
+
+Rilevato che tale candidatura è finalizzata alla digitalizzazione delle procedure SUAP e SUE;
+
+Considerato Che:
+- l'importo del finanziamento concedibile è stato individuato in un importo forfettario distribuito in un
+intervallo di popolazione residente <= 5.000 ab.;
+- l'importo del finanziamento chiesto e assegnato, in base a quanto sopra esposto, ammonta in totale ad
+€ 5.898,31;
+- il finanziamento, nella misura dell'importo forfettario, sarà erogato in unica soluzione a seguito del
+perfezionamento delle attività, come disposto all'art. 12 dell'avviso pubblico;
+- entro 5 giorni dalla data di notifica di ammissibilità della domanda è stato assunto sull'apposita piattaforma
+il Codice Unico di Progetto (CUP) attribuito al progetto I31F25000580006 e nel contempo comunicato, a
+valere quale accettazione del finanziamento;
+- con Decreto n. n. 62321813 - PNRR del 14/11/2025 della Presidenza del Consiglio dei Ministri è stato
+concesso il finanziamento della somma di € 5.898,31 a favore di questo Ente;
+- il termine per la contrattualizzazione dei fornitori è il 10 marzo 2026 e il completamento delle attività deve
+avvenire entro 120 giorni dalla data di pubblicazione del decreto di ammissione al finanziamento;
+Considerato Che.
+      - l'Amministrazione Comunale deve procedere all'attuazione del progetto, garantendo l'avvio
+         tempestivo delle attività progettuali per non incorrere in ritardi attuativi e concludere il progetto nella
+         forma, nei modi e nei tempi previsti dall'allegato 2 dell'Avviso;
+      - con deliberazione di G.C. n. 34 del 02/03/2026, si è preso atto del decreto di finanziamento n.
+         62321813 del 14/11/2025 per l'acquisizione dei servizi di cui al progetto CUP: I31F25000580006
+        relativo alla Missione l - componente l del PNRR Investimento 2.2 Sub Investimento 2.2.3
+        "Digitalizzazione delle procedure (SUAP e SUE)" per l'adeguamento tecnologico delle piattaforme
+        SUE - Comuni" e nel contempo è stata assegnata la somma al Responsabile dell'Area tecnica ed
+        impartite le direttive sulle modalità di affidamento";
+    -   il temine per la contrattualizzazione dei fornitori è stato fissato al 10 marzo 2026 e il completamento
+        delle attività deve avvenire, per i progetti del PNRR relativi alla digitalizzazione, entro il
+        31/03/2026;
+
+Dato Che l'Amministrazione Comunale deve procedere all'attuazione del progetto, garantendo l'avvio
+tempestivo delle attività progettuali per non incorrere in ritardi attuativi e concludere il progetto nella forma,
+nei modi e nei tempi previsti dall'allegato 2 dell'Avviso;
+
+Dato, altresì, che, il soggetto attuatore è tenuto al rispetto degli obblighi di cui all'art. 11 del predetto Avviso;
+
+Considerato Che:
+    l'importo del finanziamento concedibile è stato individuato in un importo forfettario distribuito in un
+       intervallo di popolazione residente <== 5.000 ab.;
+    il contributo è assegnato al Comune all'esito positivo del controllo di asseverazione;
+    con deliberazione di Consiglio Comunale n. 03 del 27/02/2026, esecutiva ai sensi di legge, è stato
+       approvato il Documento Unico di Programmazione triennio 2026/2028;
+    con deliberazione di Consiglio Comunale n. 04 del 27/02/2026, esecutiva ai sensi di legge, è stato
+       approvato il bilancio di previsione triennio 2026/2028;
+
+Accertato che le risorse di cui all'art. 1 del Decreto sono poste a carico della Missione l "Digitalizzazione,
+innovazione, competitività, cultura e turismo'". Componente l "'Digitalizzazione, innovazione e sicurezza
+nella FA'" del PNRR, Sub-investimento M1C1 -2.2.3 "Digitalizzazione delle procedure (SUAP e SUE)"
+finanziate dall''Unione europea nell'ambito dell'iniziativa Next Generation EU a valere sulla contabilità
+speciale n. 6290 intestata alla PCM-Ministro per la PA e denominata PNRR-PCM DIP FUNZIONE
+PUBBLICA;
+
+Considerato Che:
+       - trattandosi di appalto d'importo inferiore ad euro 140.000,00 e, fermi restando gli obblighi di
+          utilizzo di strumenti di acquisto e di negoziazione previsti dalle vigenti disposizioni in materia di
+          contenimento della spesa, questa Amministrazione può, ai sensi dell'art. 62, comma l, del D.Lgs.
+          n. 36/2023, procedere direttamente e autonomamente all'acquisizione del servizio in oggetto;
+       - l'art. 50, comma l, lett. b) del D.Lgs n.36/2023 stabilisce che per gli affidamenti di contratti di
+          servizi e forniture, ivi compresi i servizi di ingegneria e architettura e l'attività di progettazione,
+          di importo inferiore a 140.000 euro, si debba procedere ad affidamento diretto, anche senza
+          consultazione di più operatori economici;
+       - l'art. 192 comma l, del D.Lgs. 267/00 il quale dispone che "la stipulazione dei contratti deve
+          essere preceduta da apposita determinazione del responsabile del procedimento di spesa
+          indicante: il fine del contratto, l'oggetto del contratto, la sua forma e le clausole ritenute
+          essenziali, le modalità di scelta del contraente e le ragioni che ne sono alla base";
+       - l'art. 17, comma 2, del D.Lgs n. 36/2023 prevede che in caso di affidamento diretto, la decisione
+          a contrarre individua l'oggetto, l'importo e il contraente, unitamente alle ragioni della sua scelta,
+          ai requisiti di carattere generale e, se necessari, a quelli inerenti alla capacità economico-
+          finanziaria e tecnico-professionale;
+       - che per il servizio in oggetto questa amministrazione si avvale della piattaforma di
+          approvvigionamento digitale conforme al disposto dell'art. 25 del D.lgs. n.36/2023 MEPA;
+
+Dato Atto:
+   - che la fornitura di beni o prestazioni di servizio in oggetto devono essere progettate nel pieno
+       rispetto del principio europeo di non arrecare un danno significativo all'ambiente "Do no significant
+       Harm - DNSH" con riferimento al sistema di tassonomia delle attività ecosostenibili indicato
+       all'articolo 17 del Regolamento (UÈ) 2020/852;
+
+Considerato che le attività per il raggiungimento degli obiettivi dell'avviso, ossia gli interventi tecnologici di
+adeguamento, possono essere svolte dai Comuni tramite il supporto di un Partner/Intermediario Tecnologico;
+Atteso che l'intervento si prefigge l'adeguamento alle specifiche tecniche di interoperabilità SUE delle
+componenti informatiche per la gestione delle pratiche degli sportelli unici per l'edilizia (SUE);
+
+Preso Atto che la maggior parte degli attuali gestionali del sistema informativo comunale sono fomiti dalla
+software house APKAPPA SRL;
+
+Che l'azienda APKAPPA SRL offre delle soluzioni rispondenti alle caratteristiche previste nell'Avviso;
+
+Appurata l'esperienza che l'operatore ha maturato in molti anni nell'erogare servizi ai propri clienti tramite
+propri professionisti specializzati nell'implementazione e gestione di sistemi complessi ed infrastrutture ICT
+che garantiscono tutti i più elevati livelli organizzativi, di sicurezza e di affidabilità, di performance e
+interoperabilità;
+
+Considerato che il rapporto lavorativo, tra il Comune di Longi e l'azienda APKAPPA s.r.l., fin qui maturato
+è stato caratterizzato da un alto grado di soddisfazione;
+
+Dato Atto che la ditta APKAPPA SRL CF e P.IVA. 08543640158, con sede legale in via M.K. Gandhi,
+24/A- 42123 Reggio Emilia, è presente sul sito internet www.acquistinretepa.it e che la stessa ha tra i propri
+prodotti delle soluzioni che permettono di attuare quanto previsto dal progetto approvato e dichiarato
+finanziabile dalla Missione l "Digitalizzazione, innovazione, competitività, cultura e turismo". Componente l
+"Digitalizzazione, innovazione e sicurezza nella PA" del PNRR, Sub-investimento M1C1-2.2.3
+"Digitalizzazione delle procedure (SUAP e SUE)" finanziato dall'Unione europea nell'ambito dell'iniziativa
+Next Generation EU a valere sulla contabilità speciale n. 6290 intestata alla PCM-Ministro per la PA e
+denominata PNRR-PCM DIP FUNZIONE PUBBLICA
+
+Dato Atto che il servizio oggetto del presente Avviso è presente sul MEPA – Mercato Elettronico della
+Pubblica Amministrazione tra i servizi da acquistare a catalogo e possiede le caratteristiche richieste;
+
+Che il prezzo offerto dalla ditta APKAPPA S.R.L. per la soluzione proposta ammonta ad € 3.577,66, oltre
+IVA al 22%;
+
+Richiamato l'art. 26, comma 3, della Legge n. 488/1999 e s.m.i, che prevede l'utilizzo da parte delle stazioni
+appaltanti delle Convenzioni CONSIP, ovvero dei parametri prezzo-qualità ivi contenuti come limiti massimi
+per l'acquisto di beni e servizi;
+
+Visto che non sussistono convenzioni stipulate da CONSIP o da soggetti aggregatori regionali ai sensi
+dell'articolo 26 della legge 23 dicembre 1999, n. 488, relative al servizio di che trattasi e che l'oggetto del
+presente affidamento non ricade tra le categorie merceologiche per le quali gli enti locali sono obbligati ad
+utilizzare le convenzioni CONSIP, o degli altri soggetti aggregatori (art. l, comma 7, del D.L. 95/2012, art. 9,
+comma 3, del D.L. 66/2014, come individuate dai D.P.C.M. del 2016 e del 2018);
+
+Precisato Che:
+   - Fine da perseguire col presente contratto: adeguamento alle specifiche tecniche di interoperabilità
+        SUE delle componenti informatiche per la gestione delle pratiche degli sportelli unici per l'edilizia
+        (SUE);
+   - Oggetto del contratto: Affidamento diretto dei servizi di cui alla Missione l Componente l del PNRR
+        Investimento 2.2 Sub Investimento 2.2.3 "Digitalizzazione delle procedure (SUAP e SUE)" per
+        l'adeguamento tecnologico della piattaforma alle specifiche tecniche di interoperabilità dei sistemi
+        SUE - Comuni";
+   - Importo del contratto: euro 3.577,66, oltre IVA del 22%;
+   - modalità di scelta del contraente: affidamento diretto ai sensi dell'art. 50, lett. b) del d.lgs. 36/2023;
+   - il ricorso allo strumento dell'O.D.A del Mepa previsto per la fornitura in oggetto prevede l'obbligo di
+        concludere la procedura con la stipulazione del relativo contratto a mezzo sottoscrizione in forma
+        digitale dei documenti generati automaticamente dal sistema stesso;
+
+Preso Atto della disponibilità sul MEPA dei prodotti per il conseguimento degli obiettivi previsti dalla
+candidatura, esposti sul negozio elettronico da parte della ditta APKAPPA s.r.l. per complessivi € 3.577,66,
+IVA esclusa;
+Ritenuto pertanto necessario procedere tramite ordine diretto sul mercato elettronico della Pubblica
+Amministrazione, inviato alla ditta APKAPPA s.r.l. per l'attivazione di quanto sopra descritto per il Comune
+di Longi, per un importo complessivo di € 4.364,75 (Iva inclusa);
+
+Dato Atto che ai sensi dell'art. 52 del D.Lgs 36/2023, l'operatore economico APKAPPA s.r.l. è in possesso
+dei requisiti di partecipazione e qualificazione richiesti;
+
+Verificato che il DURC - Documento Unico di Regolarità contributiva, risulta regolare come da
+certificazione agli atti in possesso dell'Ufficio (prot. INAIL_52472621 con scadenza validità 21/05/2026);
+
+Dato Atto che al presente affidamento è stato assegnato il codice CIG: BAB183657D;
+
+Dato Atto che al presente affidamento è stato assegnato il codice CUP: I31F25000580006;
+
+Ritenuto, ai sensi dell'art. 183, comma 3, del D.lgs. 18 agosto 2000 n. 267 - T.U. delle leggi
+sull'Ordinamento degli enti locali, di dover provvedere alla formale assunzione di impegno di spesa;
+
+Ritenuto che il RUP del presente procedimento è il geom. Renato Carcione in quanto Responsabile
+dell'Area Tecnica;
+
+Visti:
+    -    il decreto legislativo 18 agosto 2000, n. 267;
+    -    il vigente Regolamento per lavori servizi e forniture in economia;
+    -    lo Statuto comunale dell'Ente;
+    -    l'art. 225, comma 8, del D.Lgs. n. 36/2023 che riguardo alle procedure di affidamento e ai contratti
+         riguardanti investimenti pubblici, anche suddivisi in lotti, finanziati in tutto o in parte con le risorse
+         previste dal PNRR e dal PNC, nonché dai programmi cofinanziati dai fondi strutturali dell'Unione
+         europea, ivi comprese le infrastrutture di supporto ad essi connesse, anche se non finanziate con
+         dette risorse, si applicano, anche dopo il 1° luglio 2023, le disposizioni di cui al decreto-legge n. 77
+         del 2021, convertito, con modificazioni, dalla legge n. 108 del 2021, al decreto- legge 24 febbraio
+         2023, n. 13, nonché le specifiche disposizioni legislative finalizzate a semplificare e agevolare la
+         realizzazione degli obiettivi stabiliti dal PNRR, dal PNC nonché dal Piano nazionale integrato per
+         l'energia e il clima 2030 di cui al regolamento (UÈ) 2018/1999 del Parlamento europeo e del
+         Consiglio, dell'11 dicembre 2018;
+
+Visto l' O.A.EE.LL vigente nella Regione Sicilia
+                                                 DETERMINA
+Per le motivazioni descritte in premessa che si ritengono qui integralmente riportate a trascritte:
+    1. Di procedere all'affidamento diretto, ai sensi dell'art. 50, comma l, lett. b) del D.Lgs. n. 36/2023 alla
+         ditta APKAPPA SRL- CF e P.IVA. 08543640158, con sede legale in via M.K. Gandhi, 24/A- 42123
+         Reggio Emilia, per l'acquisizione dei servizi di cui alla Missione l “Digitalizzazione, innovazione,
+         competitività, cultura e turismo", Componente l "Digitalizzazione, innovazione e sicurezza nella PA"
+         del PNRR, Sub-investimento M1 C1-2.2.3 "Digitalizzazione delle procedure (SUAP e SUE)" per l'
+         adeguamento tecnologico della piattaforma alle specifiche tecniche di interoperabilità dei sistemi
+         SUE - Comuni finanziato dall'Unione europea nell'ambito dell'iniziativa Next Generation EU, come
+         meglio specificato in narrativa;
+
+    2. Di Stipulare il contratto generato automaticamente dalla piattaforma contenente i dati dell'ODA (nr.
+       procedura 1490392 del 04/03/2026) che si intende validamente concluso e perfezionato nel momento
+       in cui il "soggetto aggiudicatore accetta, con firma digitale l'offerta ivi contenuta;
+
+    3. Di Precisare che le risorse di cui all'art. l del Decreto sono poste a carico della Missione l
+       "Digitalizzazione, innovazione, competitività, cultura e turismo". Componente l "Digitalizzazione,
+       innovazione e sicurezza nella PA" del PNRR, Sub-investimento M1C1 -2.2.3 "Digitalizzazione delle
+       procedure (SUAP e SUE)" finanziato dall'Unione europea nell'ambito dell'iniziativa Next Generation
+       EU a valere sulla contabilità speciale n. 6290 intestata alla PCM-Ministro per la PA e denominata
+       PNRR-PCM DIP FUNZIONE PUBBLICA;
+
+    4. Di impegnare la somma di 3.577,66 oltre IVA al 22%, per un totale di € 4.364,75, sul cap.
+       201805023 imp. n. 164 che graverà sul decreto di finanziamento n. 62321813 - PNRR del
+    14/11/2025 della Presidenza del Consiglio dei Ministri con la quale è stata concessa la somma di
+    € 5.898,31 a favore di questo Ente;
+
+5. Di Dare Atto che il RUP del presente procedimento coincide con il Responsabile dell’Area Tecnica
+   geom. Renato Carcione ;
+
+6. Di Dare Atto che il presente provvedimento assume la valenza della decisione di contrarre di cui
+   all'art. 17, comma l, del D.Lgs. 36/2023, ai sensi del comma 2 del medesimo articolo;
+
+7. Di Accertare, ai sensi e per gli effetti di cui all'art. 9 del decreto-legge n. 77/2009 (conv. In legge n.
+   102/2009), che il programma dei pagamenti è compatibile con gli stanziamenti di bilancio e con i
+   vincoli di finanza pubblica;
+
+8. Di Dare Atto che:
+- l'entrata connessa ai fondi PNRR per il digitale è esigibile in una unica soluzione nel momento in cui
+   verrà rilasciata la certificazione da parte del RUP del raggiungimento degli obiettivi previsti dal
+   progetto;
+- l'esigibilità dell'obbligazione avverrà al termine della chiusura del progetto PNRR di cui in oggetto;
+
+9. Di Precisare che si procederà alla liquidazione previo riscontro di congruità per qualità e per
+   quantità di lavoro, servizio e fornitura effettuato con quanto pattuito e di corrispondenza degli
+   importi fatturati con quelli stabiliti;
+
+10. Di Dare atto che al seguente affidamento è stato attribuito il codice CIG: BAB183657D;
+
+11. Di Dare atto che al seguente affidamento è stato attribuito il codice CUP: I31F25000580006;
+
+12. Di Disporre la pubblicazione del presente provvedimento:
+- per 15 giorni consecutivi all’albo pretorio online;
+-   sul sito del Comune alla sezione “Amministrazione Trasparente” sezione bandi di gara e contratti.
+- per estratto e permanentemente nell’apposita sezione del sito istituzionale dell’Ente “Estratto
+    Atti/Pubblicità-va inserita nel fascicolo delle determine tenuto presso l’Area Amministrativa;
+
+
+                                       Il Responsabile del servizio
+                                         (geom. Giuseppe Pidalà)
+                             IL RESPONSABILE DELL'AREA TECNICA
+      Il sottoscritto geom. Renato Carcione, nell'esercizio delle proprie funzioni in qualità di Responsabile
+       dell’Area tecnica,
+      Vista la Determina Sindacale n. 08/2026 del 27 febbraio 2026 con la quale è stato nominato
+       funzionario Responsabile dell'Area Tecnica per l'espletamento delle funzioni;
+      Vista la superiore proposta di determinazione, in cui responsabile del procedimento/servizio ai sensi
+       dell’art. 6 della L.R.10/91 e s.m.i. ha proceduto all’istruttoria del procedimento in oggetto indicato;
+      Riconosciuta la necessità di adottare il suddetto provvedimento;
+      Visto il D. lgs n. 36/2023;
+      Visto I'O. A. EE. LL. vigente nella Regione Siciliana;
+      Vista la L.R. 30/2000;
+                                                  DETERMINA
+      Di APPROVARE la superiore proposta di determinazione che si intende integralmente trascritta
+       nel presente dispositivo;
+      DI DISPORRE, a cura della segreteria, ai sensi dell'articolo 20 del D.Lgs. n. 36/2023, la
+       pubblicazione del presente provvedimento sul sito istituzionale - sezione “Amministrazione
+       trasparente” - Bandi di gara e contratti/Affidamento lavori, servizi e forniture;
+      DI DARE MANDATO alla responsabile dei servizi di segreteria di pubblicare il presente
+       provvedimento:
+       -per 15 giorni consecutivi all’albo pretorio online;
+       -per estratto e permanentemente nell’apposita sezione del sito istituzionale dell’Ente “Estratto
+       Atti/Pubblicità notizia, entro 7 giorni dalla pubblicazione all’albo pretorio dell’atto integrale, pena
+       nullità dell’atto stesso (L.R. n. 22/2008 – art. 18); o permanentemente nell’apposita sezione del sito
+       istituzionale dell’Ente “Atti amministrativi”;
+      DI DARE ATTO che il presente provvedimento diventa esecutivo dalla data di apposizione del
+       visto da parte del Responsabile dell’area economico-finanziaria ai sensi dell’art. 151 del D.Lgs.
+       18/8/2000 n. 267.
+
+                                        Il Responsabile dell’Area Tecnica
+                                             (geom. Renato Carcione)
+
+
+
+
+Documento firmato digitalmente ai sensi dell'art. 24 del D.Lgs. n. 82/2005 e depositato presso la sede del
+Comune di LONGI. Ai sensi dell'art. 3 del D.Lgs. 39/93 si indica che il documento è stato firmato da:
+
+renato carcione in data 05/03/2026
+                                                                                                                                 Pagina 1 di 1
+                                                 COMUNE DI LONGI
+                                                      Provincia di Messina
+
+
+                                          Determinazione Area Tecnica nr.69 del 05/03/2026
+
+
+                                      ATTESTAZIONE DI COPERTURA FINANZIARIA
+
+    ESERCIZIO: 2026           Prenotazione di impegno 2026 164/0                              Data:   02/03/2026 Importo:                5.898,31
+   Oggetto:          PNRR “ Missione 1 - Componente 1 – Investimento 2.2. Sub-investimento 2.2.3 “Digitalizzazione delle procedure (SUAP &
+                     SUE)” per l’adeguamento tecnologico delle piattaforme SUE.
+
+    Capitolo:         2026   201805027                PNRR “ Missione 1 - Componente 1 – Investimento 2.2. Sub-investimento 2.2.3
+                                                      “Digitalizzazione delle procedure (SUAP & SUE)” per l’adeguamento tecnologico delle
+   Codice bilancio: 14.04.2.0205                                                                                 SIOPE: 2.05.99.99.999
+   Piano dei conti f.: 2.05.99.99.999 Altre spese in conto capitale n.a.c.
+
+
+
+
+    Beneficiario:     0000828 - DEBITORI DIVERSI
+
+
+
+
+..............
+
+ LONGI li, 05/03/2026
+
+
+
+
+                                                                                                   Il Responsabile del Servizio Finanziario
+         Visti
+         COMUNE DI LONGI
+
+
+
+  Estremi della Proposta
+Proposta Nr.      2026       / 155
+Settore Proponente: Area Tecnica
+Ufficio Proponente: Manutenzioni e Tutela Ambientale - Autoparco
+Oggetto: Determina a contrarre, ai sensi dell'art. 50, comma l, lett. b) del D.lgs n.36/2023, per l'affidamento
+         diretto, tramite acquisto sul Mepa, a favore della ditta APKAPPA S.R.L. dei servizi di cui alla
+         Missione l - Componente l del PNRR Investimento 2.2 Sub
+
+Nr. adozione settore: 69         Nr. adozione generale:
+Data adozione:        05/03/2026
+
+
+  Visto Contabile
+
+
+
+In ordine alla regolarità contabile della presente proposta, ai sensi dell'art. 151, comma 4, TUEL - D.Lgs. n. 267 del
+18.08.2000, si esprime parere FAVOREVOLE.
+
+
+Sintesi parere: Visto Favorevole
+
+
+
+
+Data 05/03/2026                                                    Responsabile del Servizio Finanziario
+                                                                              Rag. Lidia Zingales
+
+
+
+
+   Documento firmato digitalmente ai sensi dell'art. 24 del D.Lgs. n. 82/2005 e depositato presso la sede del
+   Comune di LONGI. Ai sensi dell'art. 3 del D.Lgs. 39/93 si indica che il documento è stato firmato da:
+
+   lidia zingales in data 05/03/2026
+                           Area AA.GG. - Servizi alla Persona
+
+A seguito di attestazione dell’addetto alla Pubblicazione,
+
+                                        si certifica
+
+che, copia della     presente determinazione, sarà pubblicata all’Albo on-line del sito
+istituzionale dell’Ente per 15 giorni consecutivi dal 05/03/2026 al 20/03/2026
+
+LONGI, 05/03/2026
+
+L’ADDETTO ALLA PUBBLICAZIONE                      IL RESPONSABILE DELL’AREA
+                                                AA.GG. – SERVIZI ALLA PERSONA
+

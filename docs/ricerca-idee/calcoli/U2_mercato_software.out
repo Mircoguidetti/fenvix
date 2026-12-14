@@ -1,0 +1,34 @@
+== 1. Pratiche di drawback all'anno, due modi indipendenti ==
+  Modo 1 (GAO, conteggio ACE 2018-19): 35000 / 545 giorni x 365 = 23,440 pratiche/anno
+  Modo 2 (CBP, stima ufficiale 2018): 2516 dichiaranti x 20,205 = 50,836 pratiche/anno (nel 2014: 120,000 da 6,000 dichiaranti)
+  Il Modo 1 conta solo le pratiche TFTEA in ACE nel periodo di passaggio (il vecchio regime era ancora
+  ammesso fino al 23/2/2019, U4022:99): e' basso. Uso il Modo 1 come limite basso, il Modo 2 come alto.
+
+== 2. V2: software ai broker a prezzo fisso per pratica (pratiche x prezzo) ==
+  LIMITE BASSO CHE REGGE: 23,440 pratiche x 9.95 $ (unico prezzo verificato) = 0.23 M$/anno
+  Con il Modo 2: 50,836 x 9.95 $ = 0.51 M$/anno
+  IPOTESI prezzo 100 $:  2.34 -  5.08 M$/anno
+  IPOTESI prezzo 1,000 $: 23.44 - 50.84 M$/anno
+
+== 3. V1a: licenza all'importatore che fa da se' (clienti x canone) ==
+  Numero di importatori che presentano il drawback da se': NON trovato. Tetto: tutti i dichiaranti CBP 2018.
+  Tetto (tutti i 2,516 dichiaranti, compresi i broker): 63-377 M$/anno (irrealistico: e' solo un tetto)
+  Esempio 10 clienti: 0.25-1.50 M$/anno
+  Esempio 50 clienti: 1.25-7.50 M$/anno
+  Limite basso che regge: non determinabile (nessun dato sui dichiaranti in proprio).
+
+== 4. Controllo dall'alto (modo indipendente: dai soldi, non dalle pratiche) ==
+  Pratica media (GAO): 2.00 mld$ / 35,000 = 57,143 $; compenso del broker 10-30% = 5,714-17,143 $ a pratica; 9,95 $ = 0.06%-0.17% del compenso
+  Pratica media (CBP 2018): 1.25 mld$ / 50,836 = 24,599 $; compenso del broker 10-30% = 2,460-7,380 $ a pratica; 9,95 $ = 0.13%-0.40% del compenso
+  Spesa dei clienti per il servizio drawback: 2018 125-375 M$/anno; tetto FY2025 (tutti i rimborsi 7,49 mld$) 749-2248 M$/anno
+  Il mercato V2 calcolato sopra (0.23-50.8 M$) sta sotto la spesa 2018: OK
+
+== 5. Drawback NON chiesto (solo come fonte di pratiche NUOVE per V1a; NON e' il nostro mercato) ==
+  Zone franche: esportazioni 2023 148.8 mld$ su riesportazioni 2023 329.1 (45.2%); scalate al 2025: 190.3 mld$ (tutte tolte: piu' di quanto serve,
+  perche' il 68% degli ingressi in FTZ e' merce nazionale [U6008:140] -> va bene per un limite BASSO).
+  Riesportazioni con dazi possibili: 420.8 - 190.3 (FTZ) - 51.7 (oro, tutto) = 178.9 mld$
+  Depositi doganali: nessun dato -> k (quota che ha pagato dazi) 0,5-1, IPOTESI.
+  con 232: aliquota 3.08%; M1 (specialisti) 7.63-10.17; M2 basso (FTZ e oro tolti, tetto 7,49 come chiesto) k=0,5 -4.77, k=1 -2.05 -> limite basso 0.00; M2 alto 9.63; k di pareggio 1.38
+     parte comune M1 e M2: 7.63-9.63 mld$ (il minimo viene SOLO da M1, stima di specialisti); limite basso con soli dati ufficiali: 0.00
+  senza 232: aliquota 2.21%; M1 (specialisti) 5.48-7.31; M2 basso (FTZ e oro tolti, tetto 7,49 come chiesto) k=0,5 -5.53, k=1 -3.58 -> limite basso 0.00; M2 alto 6.93; k di pareggio 1.91
+     parte comune M1 e M2: 5.48-6.93 mld$ (il minimo viene SOLO da M1, stima di specialisti); limite basso con soli dati ufficiali: 0.00
