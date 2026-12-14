@@ -1,0 +1,204 @@
+URL: https://www.arr.club/research/how-blacksmith-grew-to-50m-arr
+Scaricata: 2026-12-14 17:03 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How Blacksmith Grew to $50M ARR: The CI Cloud Riding the Agent-Coding Boom | ARR Club
+ARR Club
+Database
+ARR Calendar
+Discover
+Pricing
+Submit
+Sign In
+Research
+→
+Blacksmith
+Blacksmith
+October 23, 2026
+·
+13
+min read
+How Blacksmith Grew to $50M ARR: The CI Cloud Riding the Agent-Coding Boom
+ARR.Club reconstructs Blacksmith's $1M→$50M revenue curve from seven tracked milestones — including the doubling cadence that compressed as the base grew — and unpacks the bare-metal arbitrage, the 18x CI-volume explosion riding AI coding agents, and the math behind Sequoia's $1B Series C.
+1. Snapshot
+Metric
+Figure
+Status
+Annualized revenue
+~$50M (Aug 2026); 17x growth since Jan 2026 (Oct 2026)
+Company-disclosed (hiring post; Series C blog)
+CI job volume
+5M → 90M+ jobs/week, Jan–Oct 2026 (18x)
+Company-disclosed (Series C blog)
+Customers
+10,000+ companies (Oct 2026); was ~700 at Series A (Sep 2025)
+Company-disclosed
+Valuation
+$1B (Series C, Oct 2026); $550M (Series B, Mar 2026); ~$60M (Series A, Sep 2025)
+Company-disclosed
+Total raised
+$125M (Seed $3.5M + A $10M + B $45M + C $66M)
+Company-disclosed; rounds reported by TechCrunch/Fortune
+Compute footprint
+Just under 10 MW across US + EU data centers; 5x planned in 2027
+Company-disclosed (Series C blog)
+Employees
+~40 (Oct 2026); was 10 at $10M run-rate (Aug 2026); targeting ~75 by year-end
+Company-disclosed (TechCrunch, Fortune)
+Founders
+Aditya "JP" Jayaprakash (CEO, ex-Faire), Aayush Shah (ex-Cockroach Labs), Aditya Maru (ex-Cockroach Labs)
+Reported (PR Newswire); all University of Waterloo, YC W24
+Pricing claim
+2x faster, ~60% cheaper than GitHub-hosted runners, on average
+Company claim
+Headquarters
+San Francisco, with NY office
+Reported
+2. The growth story: the doubling cadence keeps compressing
+We tracked seven Blacksmith milestones in our signal database, from $1M ARR in March 2025 to the Series C in October 2026. It is the cleanest hypergrowth curve we have on record for a dev-infra company this young — and it keeps accelerating as the base grows, which almost never happens.
+Date
+Revenue
+Implied pace
+Mar 2025
+$1M
+—
+Jul 2025
+$3M
+3x in 4 months
+Nov 2025
+$7M
+2.3x in 4 months
+Feb 2026
+~$10M
+1.4x in ~3.5 months
+Aug 2026
+$50M
+5x in ~6 months
+Oct 2026
+17x since Jan 2026 (company claim)
+Implies ~$140M+ annualized (our estimate)
+Sources: our signal database (7 Blacksmith milestones, Mar 2025–Oct 2026); the $50M figure from a company hiring post (Aug 2026); the 17x figure from the company's Series C blog (Oct 2026). The October estimate interpolates the January 2026 base at ~$8–9M from our tracked curve and multiplies by the company's stated 17x.
+Three things in this table that most coverage misses:
+First, the growth is accelerating, not decelerating.
+$1M→$10M took roughly 11 months. $10M→$50M took about 6 months. And the company's own 17x-since-January claim implies the most recent leg — roughly $50M to ~$140M+ — took about 9 months at a far larger base. Infrastructure companies almost universally see growth rates decay as revenue scales; Blacksmith's doubling cadence compressed instead. The reason is structural, and it is the whole story: revenue is a direct function of CI minutes consumed, and CI minutes are a direct function of AI agents writing code.
+Second, volume and revenue moved in lockstep — which validates the business model.
+Weekly CI jobs went from 5M to 90M+ over the same January–October window: 18x. ARR grew 17x. When usage and revenue grow at near-identical multiples, two things are true: the per-minute pricing is holding (no discounting to buy growth), and the growth is real consumption, not contract timing. That is the signature of genuine product-market fit in usage-based infrastructure.
+Third, the 17x claim is self-consistent with our tracked curve — a useful cross-check.
+Interpolating between our November 2025 ($7M) and February 2026 ($10M) milestones puts January 2026 at roughly $8–9M. Multiply by 17 and you land at ~$140–150M annualized for October 2026. That also reconciles the August $50M figure: $50M → ~$145M in two and a half months is steep (~2.9x), but the company separately reports CI volume growing 5–10% per week since early 2026 — at 8% weekly, ten weeks alone compounds to 2.2x. The numbers hang together.
+3. Business model: a bare-metal arbitrage with per-minute billing
+Blacksmith sells one thing: a drop-in replacement for GitHub Actions runners. You change the
+runs-on
+label in your workflow file — literally a one-line diff — and your CI jobs execute on Blacksmith's own hardware instead of GitHub's hosted runners. The company claims the result is 2x faster at ~60% lower cost, on average.
+The arbitrage is physical, not financial.
+Blacksmith owns its servers — "tens of thousands of machines" in US and EU data centers, running jobs in Firecracker microVMs on high-single-core-performance CPUs (the gaming-CPU playbook), with custom orchestration that eliminates per-run setup and accelerated dependency and Docker-layer caches. It manages just under 10 MW of compute today and plans to 5x that footprint in 2027. The bet: CI is the spikiest workload in software — "a single customer's demand regularly jumps from zero to tens of thousands of CPUs and back again" (Series C blog) — and whoever can absorb those spikes as routine, on owned metal, keeps the margin that cloud-rental competitors pay to AWS.
+Pricing.
+Blacksmith bills per minute with no seat fees, and notably its own pricing page currently shows customer testimonials rather than a price grid — list rates are reported by third parties: Linux x64 at $0.004/min (2 vCPU) and $0.008/min (4 vCPU) versus GitHub's $0.006 and $0.012; Linux arm64 at $0.0025/min; macOS (M4) at $0.08/min; Windows at $0.008/min; 3,000 free minutes per month counted in 2-vCPU Linux minutes. The unit economics are straightforward: revenue scales with CI minutes, costs are capex plus power, and utilization is the entire game. At 5–10% weekly volume growth, utilization takes care of itself — which is why the 2027 capacity buildout, funded by the $66M Series C, is the clearest signal of where the company thinks demand goes next.
+Codesmith is the move up the stack.
+The second product, Codesmith, is an AI coding agent that diagnoses failed CI checks and generates fixes for human review. This matters strategically: raw compute is a race to the bottom on price per minute (more on that below), but automatically fixing the failure that CI surfaced is workflow software — stickier, higher-margin, and a hedge against the possibility that model vendors absorb validation into the coding agent itself. The company has said future growth includes extending its CI technology into agent sandboxes and new coding-agent tools.
+4. The growth playbook: a one-line migration riding a wave it didn't create
+Blacksmith's GTM is developer-led to its core, and the entire pitch fits in a diff.
+The migration is the marketing.
+Drop-in GitHub Actions compatibility plus 3,000 free minutes means a team can benchmark Blacksmith on its real workload in an afternoon, with no procurement. The testimonials the company leads with all rhyme: Ashby's founding engineer — "change a few lines of code, and boom, our CI was taking half the time"; Clerk's engineer — "switching was incredibly easy"; Upbound's director of engineering frames it as engineer-time arbitrage ("the amount we pay an engineer per minute is far higher than any CI minute"). Benchmark marketing does the rest: independent comparisons rank GitHub-hosted runners slowest or second-slowest among nine providers, and Blacksmith publishes aggressively against that baseline.
+The enterprise motion arrived in 2026.
+For most of its life Blacksmith was pure PLG; the professionalization is visible in the hiring of Jon Boyer, ex-Head of Sales at Zapier, to lead GTM, and in the customer mix: largest accounts now spend over $1M per year, and the named logos — Mercury, Supabase, Clerk, Ashby, Expensify, plus Granola, Handshake, LangChain, Veed, Chroma, Mintlify, Upbound — skew toward high-velocity engineering orgs where CI minutes are a real budget line. Customer count went 700 → 5,000 → 10,000+ in about thirteen months.
+The tailwind is Anthropic-shaped.
+The company is admirably explicit that it is surfing someone else's wave. Anthropic disclosed its own CI volume grew 25x in six months as Claude took over most of its code output; CEO Jayaprakash told Fortune that when Anthropic launched Claude Fable 5 in July 2026, CI volume on Blacksmith rose 40% almost immediately, and that "since Claude Code took off in March, almost every conversation we've had with a large engineering team has started the same way." Capacity planning, he says, is "one of the hardest parts of the business" because demand jumps with each model release. That is both the bull case and the concentration risk: Blacksmith has tied its growth curve to the frontier labs' release cadence.
+Capital efficiency was the early proof.
+The company hit a $10M annualized run rate with just 10 employees — $1M of revenue per employee, a figure the CEO gave TechCrunch at the Series B. Headcount has since gone 10 → ~30 → ~40, targeting ~75 by year-end 2026. The hiring is concentrated in engineering across SF and NY, plus the compute buildout itself — this is a company converting capital into metal and people at a pace its revenue justifies.
+5. Competitive landscape: a crowded track with one cautionary tale
+GitHub-hosted runners are the default — and the target.
+Every Blacksmith customer is a GitHub Actions user who decided the default wasn't good enough. GitHub's structural response risk is real: it could bundle faster runners natively, and it is already raising the floor — a $0.002/min platform fee on all Actions usage takes effect March 1, 2026, which Blacksmith itself flagged in a pricing blog post. That fee hits Blacksmith customers too and narrows the "60% cheaper" headline.
+The direct rivals all race on speed-per-dollar.
+Depot ($0.004/min from $20/mo plans, plus its own CI engine), Namespace (from $100/mo, developer-experience focus), WarpBuild ($0.008/min with a bring-your-own-cloud option at $0.002/min), Cirrus Runners ($150/mo flat for unlimited minutes — the high-volume play), RunsOn (self-hosted in your own AWS account for €300/year — cheapest if you operate it), and Ubicloud ($0.0008/min, open-source — the price floor). If CI compute commoditizes, the bare-metal arbitrage compresses and the fight moves to caches, orchestration, and workflow — which is exactly where Codesmith is aimed.
+BuildJet is the cautionary tale.
+BuildJet pioneered the "gaming CPUs for CI" pitch — and announced it is shutting down in February 2026. The lesson Blacksmith seems to have internalized: the pitch is replicable, the hardware is buyable, and the moat is operational — absorbing zero-to-tens-of-thousands-of-CPU spikes as routine, the cache layer, the per-run setup elimination. Blacksmith's three-year head start building that operational layer, funded just in time by the agent-coding boom, is the difference between the two outcomes.
+Watch the adjacent lane.
+Shipyard (shipyard.build) — a separate company, not a Blacksmith product — runs Claude Code on the web as cloud agent runners. It sits exactly where Codesmith is heading: from running CI to running the agents themselves. Today's complement can become tomorrow's competitor.
+6. Risks
+GitHub platform dependency.
+Blacksmith exists as a substitute for GitHub's own runners. GitHub (Microsoft) controls the platform, the pricing floor, and — via the March 2026 platform fee — a direct tax on every minute Blacksmith bills. A first-party "fast runner" bundle would remove the reason to switch for most of the 10,000+ customer base.
+Capex and capacity risk.
+Owning "tens of thousands" of servers means exposure to industry-wide compute and memory shortages, and demand that spikes unpredictably with each model release. The CEO calls capacity planning one of the hardest parts of the business. The 5x compute buildout planned for 2027 has to be funded, timed, and filled — a mistimed bet in either direction is expensive.
+The models could absorb validation.
+Cursor launched agentic code review in March 2026; Codex and Claude Code increasingly execute tests as they work. If validation collapses into the coding agent, the standalone CI layer shrinks. Codesmith is the hedge — but it puts Blacksmith in direct competition with the best-funded AI labs on their home turf.
+Price war.
+Ubicloud at $0.0008/min and WarpBuild's BYOC at $0.002/min set a visible floor. Blacksmith's premium rests on speed and zero-ops; if "fast enough" gets cheap enough, the 60%-cheaper-vs-GitHub story matters less than the absolute floor.
+Valuation ahead of disclosure.
+$1B on "tens of millions" of ARR, after a ~17x valuation re-pricing in thirteen months ($60M → $550M → $1B), prices in continued hypergrowth. The funding multiple tells the story: roughly 12x forward ARR at the Series A, ~48x at the Series B (our estimates), compressing as revenue catches up. If CI volume growth slows — an AI-coding cooldown, or a slower model-release cadence — the multiple has a long way to fall.
+What we can't see.
+Net dollar retention, gross margin on the owned fleet, customer concentration (largest accounts are $1M+/year, but the share is undisclosed), and CAC payback have never been disclosed. The per-minute model makes NDR the single most important hidden metric: it tells you whether the 17x is new logos or existing accounts consuming more.
+7. Outlook: the 2027 buildout is the tell
+Blacksmith's next twelve months are unusually legible for a private company: it told us what it's doing. The $66M Series C funds two things — hiring (40 → ~75 by year-end) and a 5x compute expansion in 2027. Both are capacity bets. If CI volume keeps compounding at anything like 5–10% weekly, the metal gets filled and the multiple compresses into something reasonable. If the agent-coding wave plateaus, the company owns a lot of depreciating servers.
+What we're watching:
+The 2027 capacity buildout pace — the clearest revealed-preference signal of real demand.
+Codesmith attach rate: does the fix-agent convert the CI base, or is it a separate motion?
+Net dollar retention — the hidden metric that separates logo growth from consumption growth.
+The March 2026 GitHub platform fee's effect on win rates and the "60% cheaper" claim.
+Whether revenue per employee holds as headcount nearly doubles to ~75.
+Customer concentration — who the $1M+/year accounts are, and what share they represent.
+The one-line thesis:
+Blacksmith spent three years building the most boring moat in software — owning the metal — and the agent-coding boom turned it into the spikiest, fastest-growing workload in the industry. The $1B question is whether CI remains an independent layer that taxes every agent-written line, or gets absorbed into the models themselves. Codesmith is the company's answer; the 2027 buildout is its bet.
+Sources & methodology
+We built the revenue trajectory table from our signal database (7 published Blacksmith milestones, March 2025–October 2026); growth-rate, doubling-cadence, and valuation-multiple figures are our computations, labeled as such. Company-disclosed figures are presented as the company's; estimates are marked as estimates throughout; undisclosed figures are flagged, not filled.
+Sources
+Blacksmith blog — "Building the CI cloud: our Series C"
+(Oct 21, 2026) — $1B valuation, Sequoia-led, $125M total raised, 5M→90M jobs/week, ARR 17x since January, <10 MW compute, 5x in 2027, 10,000+ companies.
+PR Newswire — Series C announcement
+(Oct 2026) — founder backgrounds (Faire, Cockroach Labs, Waterloo, YC W24), LangChain ~40% runner cost reduction.
+TechCrunch — Series C exclusive
+(Oct 21, 2026) — $66M round, Premji Invest new, Peak XV/GV/YC returning.
+TechCrunch — Series B
+(Aug 12, 2026) — $45M led by Peak XV at $550M, $10M run-rate on 10 employees, 700→5,000 customers, Codesmith.
+Fortune (Beatrice Nolan), Oct 2026 — Series C exclusive details (40→75 headcount plan, Claude Fable 5 +40% volume, $1M+/year largest accounts); via
+startupfortune.com
+and
+nile1.com
+mirrors.
+Tech Funding News
+(Oct 2026) — funding timeline: Seed $3.5M (May 2025), Series A $10M at ~$60M (Sep 2025, GV, closed in 14 days), Series B closed Mar 2026.
+Tech Times
+(Oct 22, 2026) — seed/A/B timeline corroboration.
+The Brief
+(Aug 2026) — Series B details, Codesmith description.
+Avrea — GitHub Actions pricing comparison
+— per-minute rate table (Blacksmith vs GitHub vs Depot).
+Nx docs — Nx vs Blacksmith
+— per-minute billing, 3,000 free minutes/mo.
+dev.to — CI cost comparison
+— third-party reported per-minute rates.
+RunsOn — GitHub Actions runner alternatives
+— independent benchmarks; BuildJet shutdown (announced Feb 2026).
+Blacksmith pricing page
+— customer testimonials (Upbound, Ashby, Veed, Chroma, Mintlify, Clerk); no public price grid as of Oct 23, 2026 (verified by us).
+Blacksmith blog — Actions pricing
+— GitHub's $0.002/min platform fee effective March 1, 2026.
+BetterStack — Cirrus Runners alternatives
+— Namespace, Cirrus, Ubicloud pricing.
+WarpBuild — vs Depot
+— WarpBuild pricing and BYOC option.
+Shipyard
+— Claude Code-on-the-web agent runners (separate company; adjacent to Codesmith).
+ABOUT THIS RESEARCH
+This report was produced by ARR.Club Research from our signal database, public disclosures, and founder interviews. Figures are labeled by source; estimates are marked as such. View
+Blacksmith
+'s full milestone timeline on its
+company page
+.
+More research
+How Cognition Went From $1M to a $1.4B Run Rate in 27 Months — and Raised $3B at $78B
+December 4, 2026
+How Daytona Went From $1M to $100M in Four Quarters
+November 23, 2026
+How CodeRabbit Went From $10M to $100M ARR in Just Over a Year
+November 20, 2026
+← All research
+Signals
+Database
+Investors
+Sponsor
+Submit a milestone
+Pricing
+Privacy Policy
+Terms
+Feedback
+© 2026 ARR Club. All rights reserved.

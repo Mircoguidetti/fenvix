@@ -1,0 +1,163 @@
+URL: https://dealroom.co/news/talk-NVzgt2AEvDg-blacksmith-co-founder-on-the-ci-cloud-that-grew-20x-to-a-1b-valuation/
+Scaricata: 2026-12-14 17:03 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Blacksmith co-founder on the CI cloud that grew 20x to a $1B valuation | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Blacksmith co-founder on the CI cloud that grew 20x to a $1B…
+Y Combinator’s Built to a Billion
+Nov 13, 2026, 00:00 UTC
+Blacksmith co-founder on the CI cloud that grew 20x to a $1B valuation
+Aditya Jayaprakash
+Founder, Blacksmith
+Key points
+Key takeaways from the first episode of
+Y Combinator
+’s Built to a Billion series with
+Blacksmith
+co-founder
+Aditya Jayaprakash
+, on a company that grew 20x in the year to November 2026 and raised a $66M Series C at a $1B valuation led by
+Sequoia
+(October 2026):
+Outsiders who shipped.:
+None of the founders had written a CI pipeline before; Jayaprakash studied at Waterloo and worked on search infrastructure at
+Faire
+before the three Toronto undergrad friends applied to
+Y Combinator
+a second time. Being “naive enough in the right way” let them build a cloud specialised for CI workloads instead of forcing them onto hyperscaler infrastructure.
+Gaming CPUs and caching.:
+CI workloads behave like desktop games — they want one very fast thread, not many — so
+Blacksmith
+started with gaming CPUs and rented servers from a German host known for hosting Minecraft and Call of Duty servers, later buying megawatts of data-centre capacity. Moving cache artefacts next to compute nodes is the “special sauce” behind faster builds.
+Traction.:
+The first 200 customers came from personal outbound to CTOs and platform engineers, using friend-company logos to build credibility; without a sales team
+Blacksmith
+landed five- and six-figure contracts on one-click migration. Language model platform
+LangChain
+cut its CI compute wait from 15-20 minutes on
+Google
+Cloud to 10-15 seconds on
+Blacksmith
+.
+Scale and autonomy.:
+The team grew from five people and a few hundred servers to 30 people (12 engineers) at many orders of magnitude more scale, kept small by bespoke fleet software and strict product focus. Next up is autonomous QA that gathers screenshots and video snippets as evidence a change works — confidence to merge as AI writes ever more code.
+Knowledge graph
+Companies, investors and people this story names, and Dealroom research on the same subject.
+In this story
+Aditya Jayaprakash
+Founder, Blacksmith
+→
+Blacksmith
+Company
+→
+Y Combinator
+Power Law #1
+→
+Sequoia
+Power Law #2
+→
+Faire
+Company
+→
+LangChain
+Company
+→
+Alphabet | Google
+Company
+Deep dive →
+Go deeper
+Who's challenging GitHub? Market Map 2026
+Dealroom research, Nov 2026. Who is going after GitHub's code-hosting crown: AI-native forges (Cursor Origin,…
+Vibe coding startups
+Vibe coding describes a new way of building software where AI agents generate, modify, and debug code from na…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+1h ago
+Monzo raises $500M at $9.4B valuation to push deeper into Europe
+7m ago
+Iran-born founder's Zafran seeks $130M at $1B cyber valuation
+54m ago
+DeepSeek trains new Flash model on Nvidia and Huawei chips
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

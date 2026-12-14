@@ -1,0 +1,275 @@
+URL: https://webhosting.today/hetzner-has-now-raised-prices-three-times-in-2026/
+Scaricata: 2026-12-14 17:03 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Hetzner’s Limited Tier Splits the Market - webhosting.today
+Skip to content
+News
+Web Hosting M&A
+Jobs
+Buzz
+Podcast
+More
+▾
+Experts
+Events 2026
+About us
+Sponsor us
+Market Insights
+→
+Search
+News
+Web Hosting M&A
+Experts
+Jobs
+Buzz
+Podcast
+Events 2026
+About us
+Sponsor us
+Market Insights →
+© webhosting.today
+All Rights Reserved.
+News
+›
+Industry reports
+Industry reports
+Hetzner Has Now Raised Prices Three Times in 2026. This One Is Different.
+by
+Natalia Nowak
+May 29, 2026
+9 min read
+The Short Version
+Three price events in five months. The first hit existing customers; the third does not.
+Effective
+June 15
+(17 days from now): portfolio standardisation, new orders only, new
+“-1-Ltd” Limited tier
+.
+April 1 cloud prices rose
+30-37%
+in Germany/Finland; dedicated 3-21%; storage 30%; US/Singapore +38%.
+Limited tier signals hardware-tier segmentation as a structural choice, not a temporary promotion.
+On
+May 27, 2026
+, Hetzner did something it had not done in either of its other 2026 price announcements: it protected existing customers. The third price-related notice of the year is surgical where the February round was broad.
+Seventeen days from now, on June 15
+, the dedicated server portfolio is being standardised into
+-1/-2/-3 designations
+, prices are adjusted for new orders only, and a new
+“-1-Ltd” Limited tier
+introduces hardware-tier segmentation as a deliberate market structure. The question that matters for the rest of European hosting:
+is Hetzner building a two-tier infrastructure market that the rest of the European host pack is about to copy?
+Three Price Moves in Five Months
+Hetzner’s 2026 pricing timeline reads as escalation:
+February 23 announcement, effective April 1.
+The April 1 round was broad: all products, both new orders and existing customers. Cloud server prices in Germany and Finland up
+30% to 37%
+per tier. Dedicated server prices up
+3% to 21%
+. Storage products up
+30%
+. US and Singapore locations saw cloud increases of
+up to 38%
+. Object storage at the US location rose
+53%
+. The stated reason: “drastic price increases in various areas in the IT sector.”
+April 29 announcement.
+A second adjustment focused on dedicated server setup fees, citing that “prices for key hardware components such as RAM and NVMe SSDs have continued to rise.” Setup costs are incurred at provisioning and cannot be deferred over the contract term.
+May 27 announcement, effective June 15.
+Portfolio standardization plus price adjustment for new orders only, plus introduction of the Limited tier. This is the one that breaks the pattern.
+What April 1 Actually Cost
+Hetzner published a complete price comparison table in its documentation. Representative cloud server changes for Germany and Finland (monthly, excluding VAT):
+Product
+Old (EUR)
+New (EUR)
+Change
+CX23 (2 vCPU / 4 GB shared)
+€2.99
+€3.99
++33%
+CX43 (8 vCPU / 16 GB shared)
+€8.99
+€11.99
++33%
+CCX13 (2 vCPU / 8 GB dedicated)
+€11.99
+€15.99
++33%
+CCX63 (32 vCPU / 128 GB dedicated)
+€287.99
+€374.49
++30%
+CAX11 (2 vCPU / 4 GB Arm64)
+€3.29
+€4.49
++37%
+CAX41 (16 vCPU / 32 GB Arm64)
+€23.99
+€31.49
++31%
+Representative dedicated server changes, Germany (monthly, excluding VAT):
+Product
+Old (EUR)
+New (EUR)
+Change
+AX41-NVMe
+€41.10
+€42.30
++3%
+EX44
+€42.30
+€47.30
++12%
+AX42
+€47.30
+€57.30
++21%
+AX102
+€107.30
+€122.30
++14%
+AX162-R
+€207.30
+€242.30
++17%
+SX295
+€397.30
+€462.30
++16%
+GEX44 (GPU)
+€182.30
+€212.30
++16%
+Server Auction listings received a flat 3% increase. Customers on monthly contracts had no option to lock current pricing before the change hit their bills on April 1.
+Verisign Starts a Four-Year .com Price Cycle. The First 7% Hits in November.
+What Makes the June 15 Change Surgical
+The third announcement breaks from the first two on three dimensions:
+New orders only.
+Hetzner is explicit: “Currently rented servers are not affected by the price adjustment.” Existing contracts retain their current terms. The February announcement touched every existing customer’s bill the moment April 1 arrived. This one does not.
+Portfolio standardisation.
+Every dedicated server line (AX, EX, RX, SX, and GPU-Line) is moving to
+-1, -2, and -3 designations
+. Individual RAM and storage configurations are gone. Customers pick a tier, not a custom build. This simplifies SKUs, simplifies pricing, and lets Hetzner align hardware procurement against three clear demand pools instead of a long tail of custom configurations.
+The Limited tier.
+Products marked with
+“-1-Ltd”
+use hardware Hetzner sources at lower cost. The vendor describes the tier as offering “particularly attractive conditions” when component procurement becomes more economical. This is the part that changes the European market structure, not just Hetzner’s pricing.
+What is exempt from the June 15 changes: web hosting, managed servers, Server Auction offerings, storage products, Load Balancers, IPs, Volumes, Snapshots, and Object Storage. The action is concentrated on dedicated and cloud server tiers, which is where Hetzner’s brand competes most directly with OVHcloud, Scaleway, IONOS, and the rest of the European pack.
+One operational detail worth flagging: monthly rates are up but one-time setup fees are reduced, offsetting some of the new-customer acquisition friction. The net effect for a customer committing to a dedicated server under the new structure is a lower upfront cost and a higher recurring cost, which shifts the break-even horizon and rewards longer tenancy over short-term provisioning.
+The Hardware Market Behind the Numbers
+Hetzner cites “ongoing challenges in the hardware procurement market” as the reason for each of the three 2026 events. The underlying driver is DRAM pricing. Server DRAM contract prices rose
+43 to 48% in Q4 2025 alone
+per TrendForce, with quarterly increases projected at
+over 60% in Q1 2026
+and
+58 to 63% in Q2 2026
+. The mechanism is structural rather than cyclical: North American cloud providers accelerating AI inference deployments require High-Bandwidth Memory for GPU systems, and memory manufacturers including
+Samsung, SK Hynix, and Micron
+have reallocated production capacity toward HBM because it commands a price premium of
+more than four times
+conventional DDR5 server DRAM. Similar quarterly pressure has hit NAND Flash prices, which affect NVMe SSD costs.
+This is not a short-term supply disruption. Memory manufacturers operate on multi-year procurement cycles, and production capacity reallocated toward HBM does not return quickly to conventional DRAM. Hetzner’s product restructuring, specifically the formalization of a Limited tier using lower-cost hardware, is a response to a procurement environment the company is not expecting to normalize on a useful timeframe.
+The Cheap VPS Era Is Over. AI Hardware Demand Repriced the Market.
+The Two-Tier Hypothesis
+The Limited tier is the part of the announcement that matters beyond Hetzner. It is not a discount promotion or a temporary clearance line. It is a formal acknowledgment that Hetzner is willing to maintain
+two distinct hardware-quality strata at two distinct price points as a structural choice
+, not a temporary promotion.
+For most European hosts, the implicit model has been: one hardware standard, one pricing structure, with discounts cycled through promotions or sales. Hetzner specifically has built its European reputation on that exact promise: premium hardware at competitive prices, one quality standard for all customers. The Limited tier breaks that model not just industry-wide, but for Hetzner’s own brand. It tells the market:
+Standard tiers (-1/-2/-3):
+top-grade hardware, premium price, the positioning Hetzner wants to be known for.
+Limited tier (-1-Ltd):
+lower-cost hardware components, lower price, captures the price-sensitive buyer without diluting the standard brand.
+This is closer to airline pricing (economy / premium / business) than the flat hardware-as-commodity model European VPS and dedicated providers built around through the 2010s. If Hetzner makes this work, which the company has a long history of doing on efficiency plays, the rest of the European host pack will face pressure to do the same.
+For resellers and agencies building client infrastructure on Hetzner, the immediate implication is a more complex product conversation. “We host on Hetzner” becomes “we host on Hetzner standard” or “we host on Hetzner Limited”, and the difference needs an explanation. For providers that have marketed Hetzner price stability as a competitive advantage, the three-event sequence in 2026 is a positioning problem regardless of how Hetzner’s prices compare to alternatives.
+OVH, Scaleway, and IONOS Are Doing the Same Math
+Hetzner’s three announcements arrive in the same window as price moves across every other European mid-tier and budget host.
+OVHcloud’s April 1 update
+raised VPS-1 prices
+55%
+, Local Zone VPS-1 prices
+41%
+, and averaged
+9 to 11%
+across Public Cloud and Bare Metal solutions deployed since 2026. Pre-2025 solutions saw moderate
+2 to 6%
+increases depending on equipment age. The VPS-1 plan moved from
+$4.90 to $7.60
+. Additional IPv4 moved from $2.00 to $2.40 per IP per month. Crucially,
+OVHcloud explicitly excluded its legacy Eco range, including Kimsufi and So You Start, from the April 1 increases
+, concentrating the pricing pressure on current-generation products. The structure differs from Hetzner’s approach but the logic is similar: segment the catalog, protect the installed base, reprice at the margin where new demand enters.
+Scaleway announced updates effective June 1, 2026
+, with general-purpose instances absorbing smaller increases than memory-heavy configurations.
+IONOS implemented its 2026 price adjustment
+as part of what it described as a new price structure to match continued quality improvements against rising costs.
+Contabo
+, which competes at the lower end of the European dedicated server market, has not announced comparable increases as of this writing and continues to advertise bare metal from $129 per month with zero setup fees. Whether that pricing remains sustainable under the same hardware cost environment Hetzner and OVHcloud are navigating is a question the market will answer within 2026.
+Even after the April 1 increases, Hetzner remains substantially cheaper than US-headquartered competitors. Independent benchmarks from mid-2026 place post-increase Hetzner cloud pricing at roughly
+half the equivalent configurations on DigitalOcean, Linode, and Vultr
+. The relative value proposition has not collapsed. The absolute cost trajectory has changed.
+The stated drivers across all of these providers are identical to Hetzner’s: roughly 30% RAM cost increase year-over-year, AI-driven memory supply pressure, IPv4 cost growth. But
+none of them has announced an explicit two-tier hardware segmentation comparable to Hetzner’s Limited tier
+. The question is timing. If RAM and NVMe pricing stays inflated through Q4 2026, the economic case for hardware-tier segmentation gets stronger across the entire European host stack.
+Hosting M&A Consultation
+Get one-on-one advice on maximizing your hosting company’s valuation and navigating the sale process.
+Book a consultation
+Four Takeaways for Buyers and Hosts
+For European hosting customers:
+Existing contracts at older prices are worth more than they were six months ago.
+With the May 27 announcement, Hetzner has reversed course on how it treats existing contracts. The February round hit existing customers alongside new orders; the June 15 round explicitly protects them. The lifetime value of a pre-2026 Hetzner contract is going up, and the cost of churning out of one is rising fast.
+For new orders, the Limited tier likely becomes the default budget choice.
+Standard -1/-2/-3 tiers reposition as premium. Buyers who used to default to the cheapest standard configuration will need to explicitly choose between Limited and standard.
+For other European hosts:
+The Limited tier playbook is now on the table.
+If Hetzner can sustain margin while serving budget buyers on cheaper hardware, the case for similar tiering at OVH, Scaleway, IONOS, and the next tier down becomes harder to refuse internally.
+The “all customers, all hardware” pricing model is fading.
+Over the next twelve months, more European hosts may follow with hardware-tier segmentation of their own. The companies that move first set the language; the ones that follow late explain why they moved at all.
+Sources
+Standardization and Price Adjustment of Our Server Products Effective 15 June 2026 - Hetzner (official)
+Statement on Price Adjustment as of April 1st 2026 - Hetzner (official)
+Statement on the Latest Adjustment to Setup Fees - Hetzner (official)
+Hetzner Price Adjustment Comparison Tables - Hetzner Docs (official)
+Hetzner to Raise Prices by Up to 37 Percent from April 1 - Tom's Hardware
+German Cloud Firm Hetzner Hikes Prices by Up to 50 Percent - Data Center Dynamics
+Hetzner to Significantly Raise Cloud and Server Prices in 2026 - HostingJournalist
+Server DRAM Contract Price Outlook Q2 2026 - TrendForce
+Pricing Evolution of Public Cloud, Bare Metal, and VPS at OVHcloud - OVHcloud Blog (official)
+OVHcloud and Hetzner Price Increases 2026 Explained - CDNsun
+Hetzner Cloud Review 2026 - Better Stack
+Written by
+Natalia Nowak
+Exploring the web hosting industry through writing - panels, providers, and everything that runs behind the scenes.
+Share this article
+In this article
+The Short Version
+Three Price Moves in Five Months
+What April 1 Actually Cost
+What Makes the June 15 Change Surgical
+The Hardware Market Behind the Numbers
+The Two-Tier Hypothesis
+OVH, Scaleway, and IONOS Are Doing the Same Math
+Four Takeaways for Buyers and Hosts
+Stay ahead of the hosting industry
+1,000+ hosting pros read it weekly. News, M&A, market moves and security alerts. No BS, minimal ads.
+Subscribe
+More on Industry reports
+See all →
+Industry reports
+Automattic’s Pressable and WP Cloud Drop PHP 8.2 Weeks Before Support Ends
+by Natalia Nowak · 14 Dec 2026 · 3 min read
+PHP 8.2 loses official security support on December 31, and hosts are handling it differently, from automatic upgrades to monthly fees for keeping old PHP.
+Industry reports
+Which Web Hosting Jobs Are More in Demand Than 6 Months Ago
+by Natalia Nowak · 14 Dec 2026 · 10 min read
+Web hosts are advertising about as many jobs as before, but fewer for data specialists and more for security and server staff.
+Industry reports
+Hosts Get First Shot at Selling .web to Their .com Customers
+by Natalia Nowak · 11 Dec 2026 · 3 min read
+For 12 weeks, only a .com's owner will be able to register the matching .web, and only through the registrar that holds the .com.
+Home
+Podcast
+About us
+Terms of service
+Privacy Policy
+© 2024-2026 webhosting.today
+All Rights Reserved.
