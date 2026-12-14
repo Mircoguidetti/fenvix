@@ -1,0 +1,299 @@
+URL: https://www.automotive-fleet.com/10228294/fleet-electrification-how-to-avoid-a-utility-upgrade
+Scaricata: 2026-12-14 01:58 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Fleet Electrification: How to Avoid a Utility Upgrade | Automotive Fleet
+Cover Feature
+Articles
+Videos
+Search
+Subscribe
+▾
+Automotive Fleet Magazine
+Subscribe
+|
+Digital Edition
+Request an invitation
+Cover Feature
+Articles
+Videos
+Disaster Response
+Disaster Response
+Fleet Forward
+Fleet Forward
+Fuel
+Fuel
+Global Fleet
+Global Fleet
+Green Fleet
+Green Fleet
+Leasing
+Leasing
+Maintenance
+Maintenance
+Mobility
+Mobility
+Operations
+Operations
+Remarketing
+Remarketing
+Safety
+Safety
+State of the Fleet Industry
+State of the Fleet Industry
+Telematics
+Telematics
+Upfitting
+Upfitting
+Vehicle Research
+Vehicle Research
+Articles
+News
+Magazine
+Blogs
+Statistics
+Products
+Photo
+Videos
+Whitepapers
+Webinars
+Podcasts
+Job
+Buyer's Guide
+Subscription
+Meet the Editors
+Events
+Contact Us
+Cookie Settings
+Newsletter Signup
+Marketing Solutions
+Our Reach
+Contribute Content
+Press Release
+MENU
+SEARCH
+Subscribe
+▴
+Home
+>
+Fleet Forward
+Fleet Electrification: How to Avoid a Utility Upgrade
+If your initial electrical load calculations indicate a lack of capacity, you may be able to support charging infrastructure with the appropriate load management.
+by
+Bernardo Raymundo
+September 30, 2024
+If the total capacity of chargers can be allowed to exceed the panel's rated capacity with ALM, and uncontrolled loads on-site can be monitored by the CMS, then chargers can be installed and managed under a required electrical limit.
+Photo: Automotive Fleet
+3
+min to read
+Share
+As
+fleet electrification
+gains momentum, the timely and cost-effective installation of charging infrastructure continues to be one of the biggest challenges. Fleet managers often ask, “How can we install charging infrastructure more quickly and affordably?”
+Ad Loading...
+One increasingly popular solution is to avoid
+utility upgrade
+delays and expenses by optimizing the use of the site’s existing electrical infrastructure with the help of a charge management system (CMS).
+Ad Loading...
+Why Leverage Existing Infrastructure?
+Many fleet operators face tight deadlines to deploy infrastructure quickly to take advantage of expiring grants, or to comply with regulatory deadlines such as the
+Advanced Clean Fleet rule
+in California. Others may want to start the electrification journey with a pilot program at a minimal cost to test and learn about the technology.
+For these and many other cases, utilizing existing electrical infrastructure can be the difference between an “impossible site” and a “feasible site.”
+For fleets aiming to deploy a limited number of vehicles, the time and expense associated with requesting new utility services and constructing those upgrades can be overwhelming and unnecessary. When facing tight deployment schedules, waiting for a dedicated service for EV charging might not be a viable option.
+Many sites already have existing 200- to 800-amp panels that can
+support charging infrastructure
+when paired with the appropriate load management technology.
+Optimizing Your Existing Panel
+Two key features of an advanced CMS can help fleets
+maximize the charger capacity
+that can be installed on an existing panel:
+Ad Loading...
+Automated Load Management (ALM)
+:
+This technology allows the total capacity of chargers to exceed the panel's rated capacity by enabling the CMS to strategically share available power for charging across multiple charge ports.
+Site-Integrated Load Management:
+The CMS monitors building energy loads (or other loads at a site) and adjusts charging based on real-time available capacity as building loads fluctuate (e.g., when HVAC systems cycle on and off).
+If the total capacity of chargers can be allowed to exceed the panel's rated capacity with ALM, and uncontrolled loads on-site can be monitored by the CMS, then chargers can be installed and managed under a required electrical limit, even for sites where building loads occupy the majority of panel capacity at some hours of the day.
+This will often allow a
+fleet depot electrification
+project manager to install chargers — in compliance with electrical codes — at a site where it might not otherwise be possible.
+A Practical Example of Load Management
+Consider the following scenario:
+A fleet secures a state grant to fund four electric vehicles.
+The fleet's garage has an existing 100% rated, 400-amp main panel.
+Electrical load calculations indicate that the panel has no available capacity.
+However, the actual overnight load is significantly below capacity, approximately 100 amps.
+To ensure each vehicle can complete its route, four 19.2 kW 80-amp AC chargers are recommended.
+Modeling shows that to meet charging needs for the four routes, the CMS can ensure that the total draw will never exceed 250 amps and that all vehicles will have plenty of time to get a full charge for the day.
+By using ALM and site-integrated load management, the fleet is able to safely install four chargers with combined total capacity of 320 amps on the existing panel, and meet its funding deadline.
+Ad Loading...
+Without the combined automated and site-integrated load management capabilities of the CMS, this situation would necessitate a service upgrade or a new service to support additional charging.
+However, by utilizing both ALM and site-integrated load management, this fleet can present a feasible, safe, and effective plan to their utility and local permitting authority. This approach allows them to install all four chargers immediately, comply with the National Electric Code, proceed with the
+planned pilot program
+, and retain their
+grant funding
+.
+By using ALM and site-integrated load management, a fleet is able to safely install chargers on the existing panel.
+Source: Mobility House
+Overcoming Infrastructure Challenges
+Leveraging existing electrical infrastructure for fleet electrification not only saves time and money but also opens new opportunities for fleet operators to deploy electric vehicles at difficult sites without unnecessary delays.
+With the right CMS, fleets can overcome infrastructure challenges and move forward confidently with their electrification plans.
+Want More?
+No Truck Powertrain Type to Dominate by 2050
+About the Author:
+Bernardo Raymundo is the commercial fleets lead at
+The Mobility House
+.
+This article was authored and edited according to Automotive Fleet's editorial standards and style. Opinions expressed may not reflect that of Automotive Fleet.
+Topics:
+charging infrastructure
+Electric Utility
+Electric Charging
+Fleet Forward
+Subscribe to Our Newsletter
+More Fleet Forward
+Fleet Forward
+•
+by
+Faith Howell
+•
+December 1, 2026
+Are Fleets Using Their EVs Enough?
+Industry experts at the 2026 Fleet Forward Conference discussed what real-world data reveals about EV battery degradation, vehicle use, residual values, and the effectiveness of electrification strategies.
+Read More →
+Fleet Forward
+•
+by
+Faith Howell
+•
+November 24, 2026
+What Fleet Managers Really Want from Automakers
+As automakers expand beyond vehicle sales into connected services, data, and support, industry representatives at the 2026 Fleet Forward Conference discussed what fleet managers need from their OEM partners.
+Read More →
+Fleet Forward
+•
+by
+Faith Howell
+•
+October 27, 2026
+What Fleet Managers Learned from IIHS Crash Testing
+Fleet Forward Conference attendees witnessed a live crash test at IIHS’s site, explored vehicle safety technology, and learned how IIHS research can inform fleet purchasing decisions.
+Read More →
+Ad Loading...
+Fleet Forward
+•
+by
+Staff
+•
+October 27, 2026
+What Happened at Fleet Forward Conference 2026?
+Here's what happened at this year's Fleet Forward conference, all in photo form.
+Read More →
+Fleet Forward
+•
+by
+Jeanny Abraham
+•
+October 22, 2026
+Chad Edmondson Named 2026 Fleet Safety Award Winner
+The VSC Fire & Security fleet director oversees more than 1,100 assets nationwide. His approach to improving driver safety emphasizes collaboration, employee engagement, and building trust with the people behind the wheel.
+Read More →
+Fleet Forward
+•
+by
+Jeanny Abraham
+•
+October 22, 2026
+Joseph Lukacs Wins 2026 Global Fleet Manager of the Year
+The Sherwin-Williams fleet leader adds another industry honor to his career after being named the 2025 Edward J. Bobit Professional Fleet Manager of the Year.
+Read More →
+Ad Loading...
+Fleet Forward
+•
+by
+Faith Howell
+•
+October 7, 2026
+Fleet Meets: Brett Bridges
+Meet Brett Bridges, project leader and industry innovator.
+Read More →
+Fleet Forward
+•
+by
+Faith Howell
+•
+October 5, 2026
+Erin Gilchrist Receives Mike Antich Spirit of Fleet Award
+Last week at AFLA in Vegas, Erin Gilchrist received the inaugural, brand-new Spirit of Fleet Award.
+Read More →
+Fleet Forward
+•
+by
+Faith Howell
+•
+September 30, 2026
+Dominika Leja Named the 2026 Fleet Manager of the Year
+The AstraZeneca associate director of fleet was recognized for her leadership in fleet electrification, cost savings, and operational transformation.
+Read More →
+Ad Loading...
+Fleet Forward
+•
+by
+Faith Howell
+•
+September 30, 2026
+Jamie McKay Named the 2026 Fleet Visionary Award Winner
+The Aptive Pest Control fleet manager was recognized for her approach to operations, data, lifecycle management, and driver needs.
+Read More →
+View All
+→
+Connect with us
+Topic
+Disaster Response
+Fleet Forward
+Fuel
+Global Fleet
+Green Fleet
+Leasing
+Maintenance
+Mobility
+Operations
+Remarketing
+Safety
+State of the Fleet Industry
+Telematics
+Upfitting
+Vehicle Research
+Essentials
+Articles
+News
+Magazine
+Blogs
+Statistics
+Products
+Photo
+Videos
+Whitepapers
+Webinars
+Podcasts
+Job
+Buyer's Guide
+Services
+Subscription
+Meet the Editors
+Events
+Contact Us
+Cookie Settings
+Newsletter Signup
+Marketing Solutions
+Our Reach
+Contribute Content
+Press Release
+©
+2026
+Bobit Business Media. All rights reserved.
+Privacy Policy
+Terms of Use
+Terms of Sale
+Do Not Sell or Share My Personal Information

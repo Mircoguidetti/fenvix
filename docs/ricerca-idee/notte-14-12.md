@@ -23,3 +23,17 @@ Ogni decisione presa da me senza Mirko è segnata **[deciso da Claude, da rivede
   prompt), per leggere siti di aziende.
 - [deciso da Claude, da rivedere] La prova 1 ridotta su GitHub Actions non parte: Mirko ha detto "non serve, aspettiamo
   la ricerca".
+
+## Avanzamento
+
+- U2 (architetture storiche): candidato forte "rimborso dazi USA (drawback) sotto la soglia dei broker". Un giro
+  precedente (J3) lo aveva fatto cadere per 19 CFR 111.1 e CBP HQ H350722: il revisore U2 deve confrontare U2 con J3
+  sulle fonti primarie. [deciso da Claude, da rivedere]
+- U3 (pedaggi): nessun candidato forte; deboli passkey al posto degli SMS OTP e licenze per core verso PostgreSQL.
+- U1 (scarsità): candidato forte "software per i gruppi olandesi con tetto di potenza condiviso (GTO, dal 1/1/2027)".
+  Il giro M5 lo aveva giudicato debole: il revisore U1-U3 deve confrontarli. Segnale per il candidato 1: secondo U1 anche
+  gli NVMe sono saliti di 7 volte (da verificare sulla fonte).
+- Prova gratuita avviata [deciso da Claude, da rivedere]: con un dataset aperto di consumi di edifici non residenziali,
+  quanto vale il picco di un gruppo di 5-30 aziende rispetto alla somma dei picchi (`lab/gto-picco/`).
+- Nuovo giro avviato [deciso da Claude, da rivedere]: V1 soglie che crollano con gli agenti, V2 colli di bottiglia
+  fisici fuori dai datacenter, V3 obblighi UE 2026-2028 (escluso il CRA).

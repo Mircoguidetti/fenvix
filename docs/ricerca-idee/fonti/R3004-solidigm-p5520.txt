@@ -1,0 +1,296 @@
+URL: https://solidigm.com/products/data-center/d7/p5520.html
+Scaricata: 2026-12-14 01:58 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+D7-P5520 PCIe 4.0 NVMe SSD for Data Centers | Solidigm
+Solutions
+AI Solutions
+Insights
+Products
+EN
+Chinese
+English
+Korean
+Japanese
+Welcome
+My Profile
+mySolidigm
+Settings
+Sign Out
+Sign In
+Sign In
+Clear
+Popular Keywords
+Data Center SSD
+High Capacity SSD
+AI Storage
+Recent Searches
+Clear All
+Welcome
+My Profile
+mySolidigm
+Settings
+Sign Out
+Sign In
+Solutions
+Solutions
+Solutions Home
+AI Solutions
+Edge Solutions
+Featured Customer Story
+Revolutionizing Edge AI & Seismic Data Processing with I...
+Products
+Products
+Products Home
+CSAL
+Distributors
+Featured Products
+D7-PS1010
+D7-P5810
+D7-P5520
+D5-P5336
+D3-S4520
+Featured Products
+D5-P5336
+Insights
+Insights
+Insights Home
+Storage Technology
+Economics of AI
+Edge AI
+Featured Article
+The Evolution of AI and Thermal Considerations in the Da...
+Support
+Support
+Support Home
+Warranty
+FAQs
+Support Resources
+Warranty Checker
+Create a Case
+Company
+Company
+Our Story
+Who We Are
+Our Team
+Careers
+Partners
+Partner Program
+Suppliers
+Press
+Newsroom
+Search
+Contact Us
+Language
+Chinese
+English
+Korean
+Japanese
+Sign In
+Solidigm Assistant
+i
+This chatbot is a virtual assistant for Solidigm product and resource questions. It can't access accounts, orders, or personal data. Avoid sharing confidential information in this chat.
+AI-powered product support
+Hi, how can I help you today?
+Which SSD is right for my AI workload?
+Where can I find drivers and firmware?
+Where can I get warranty information?
+By chatting you agree to our
+Privacy Policy
+·
+Terms of Use
+Overview
+Specs
+Download and Support
+Data Center
+D7-P5520
+D7-P5520
+High-performance PCIe 4.0 SSDs up to 15.36TB, built for standard endurance and read-intensive workloads.
+Spec and Downloads
+Product Brief
+Material Data Sheet
+Declaration of Conformity
+Where to Buy
+Overview
+Accelerate Mixed and Mainstream Random Workloads
+For highly mixed and mainstream workload environments requiring low latency for improved user experience, the D7-P5520 delivers consistent, exceptional performance where it counts.
+For solutions such as AI/ML, database, and cloud applications, it provides substantial random and sequential read/writes, high random read IOPS, and sequential write throughput.
+Key Features
+01
+Performance-optimized for enterprise, data center, and cloud use
+For solutions like AI/ML, database, and cloud applications, it provides substantial random and sequential read/writes, high random read IOPS, and sequential write throughput.
+02
+Low latency, consistent performance
+For highly mixed and mainstream workload environments requiring low latency for improved user experience, the D7-P5520 delivers consistent, exceptional performance where it counts.
+03
+The Industry’s Broadest PCIe 4.0 Portfolio
+Form factor and capacity expansion enable modernization across 1U and 2U compute and storage servers. The Solidigm
+™
+D7-P5520 comes in U.2, E1.L, and E1.S (9.5 mm & 15 mm) form factors.
+04
+Enable enterprise-grade workloads while reducing TCO.
+Accelerate cloud workloads, eCommerce, and general-purpose servers and databases with a compact storage footprint and lower power consumption.
+05
+Advanced Features Driving Performance, Security, and Efficiency
+Features include PCIe VDM support, variable sector sizes, scatter gather with dataset management, advanced telemetry logs, dynamic namespaces, and device self-test, plus AES-256,  and TCG Opal 2.0. FIPS 140-3 L2 security is only available for U.2 15mm form factor (1.92TB–15.36TB).
+06
+Deploy With Confidence
+Solidigm D7 Series delivers quality, reliability, and consistency, with PLI testing for real-world conditions, up to 90% IOPS consistency, and under 0.3% variability throughout the drive’s life.
+Built With Intention, Optimized for Performance
+Unlock the value of your data with optimized features and improvements for superior performance in real-world cloud and enterprise workloads.
+Read the Article
+D7-P5520 by the Numbers
+UP TO
+4200
+MB/s
+128KB Sequential Write
+UP TO
+220
+K
+4KB Random Write ( IOPS )
+UP TO
+1.1
+M
+4KB Random Read ( IOPS )
+Performance tuned for real-world applications
+Efficiently accelerate compute and storage workloads in cloud and enterprise across server configurations. Designed for consistently durable performance so you deploy with the utmost confidence.
+Read Product Brief
+Specifications
+D7-P5520
+Form Factor:
+Capacity:
+Interface:
+Subscribe to PCN
+Compare
+Download Specifications
+Drivers and Downloads
+Random Rating (Read / Write)
+-
+Latency Sequential Rating (Read / Write)
+-
+Latency Random Rating (Read / Write)
+-
+Power Consumption (Active / Idle)
+-
+Endurance Rating (Lifetime Writes)
+-
+Mean Time Between Failures (MTBF)
+-
+Order Codes
+Compliance Information
+ECCN
+US HTS
+CCATS
+Latest: PCN | MDDS | DoC
+Select MMID:
+Subscribe to PCN
+Download Specifications
+Drivers and Downloads
+Tools
+Dial in expected cost and endurance
+TCO Estimator
+Our TCO estimator can help you pinpoint potential cost-savings and sustainability benefits of deploying Solidigm SSDs and help determine the number of new SSDs to match the capacity, performance, or TCO of your current configuration.
+SSD Endurance Estimator
+Estimate and compare the expected life of Solidigm SSDs when running specific workloads. The Solidigm SSD Endurance Estimator generates calculations based on Solidigm workload assumptions and selected user configuration.
+SSD Support
+FAQs
+From products to technology, find answers to some of our most frequently asked questions.
+Product Change Notifications
+Subscribe to Product Change Notifications
+Check Your Warranty
+Get accurate and up-to-date information on warranties for Solidigm products.
+Troubleshooting and Support
+Get support on performance, compatibility, certification, and more.
+Solidigm SSD Portfolio
+Featured Products
+Explore All SSDs
+D7-PS1010
+Class-leading PCIe 5.0 with standard endurance for mixed and mainstream workloads.
+Interface:
+PCIe 5.0 x4, NVMe
+Form Factor:
+E3.S 7.5mm / U.2 15mm / E1.S 9.5mm / E1.S 15mm
+Capacity:
+15.36TB - 1.92TB
+View Details
+Compare
+D5-P5430
+Highly efficient, data center SSDs for mainstream and read-intensive workloads.
+Interface:
+PCIe 4.0 x4, NVMe
+Form Factor:
+U.2 15mm / E3.S 7.5mm / E1.S 9.5mm
+Capacity:
+30.72TB - 3.84TB
+View Details
+Compare
+D7-P5810
+Ultra-fast SLC for extreme write-intensity and high-endurance for sequential and random workloads .
+Interface:
+PCIe 4.0 x4, NVMe
+Form Factor:
+U.2 15mm
+Capacity:
+3.2 TB - 800GB
+View Details
+Compare
+D5-P5336
+Accelerate and scale massive datasets found in modern read-intensive workloads.
+Interface:
+PCIe 4.0 x4, NVMe
+Form Factor:
+U.2 15mm / E3.S 7.5mm / E1.L 9.5mm
+Capacity:
+122.88TB - 7.68TB
+View Details
+Compare
+Explore All SSDs
+Maximum of 5 Products
+View Details
+You have reached the maximum limit. To add another product,
+please remove one from your current selection.
+Ready to compare these products?
+Remove All
+Compare
+10951 White Rock Rd, Rancho Cordova, CA 95670 US
++1 (855) 765 4301
+© Solidigm 2026. All rights reserved
+COMPANY
+COMPANY
+Our Story
+Our Team
+Who We Are
+Careers
+Our Story
+Our Team
+Who We Are
+Careers
+USEFUL LINKS
+USEFUL LINKS
+Help Center
+Warranty Checker
+Discontinued Products
+Preference Center
+Help Center
+Warranty Checker
+Discontinued Products
+Preference Center
+Email Subscription
+Code of Conduct
+Email Subscription
+Code of Conduct
+10951 White Rock Rd, Rancho Cordova, CA 95670 US
++1 (855) 765 4301
+© Solidigm 2026. All rights reserved
+Privacy Notice
+Terms and Conditions
+SOLIDIGM and the Solidigm “S” logo are trademarks of Solidigm Inc., registered in the United States, People’s Republic of China, Taiwan, Hong Kong, Singapore, the European Union, the United Kingdom, Mexico, and other countries.
+Privacy Notice
+Terms and Conditions
+SOLIDIGM and the Solidigm “S” logo are trademarks of Solidigm Inc., registered in the United States, People’s Republic of China, Taiwan, Hong Kong, Singapore, the European Union, the United Kingdom, Mexico, and other countries.
+All information provided is subject to change at any time, without notice. Solidigm™ may make changes to manufacturing life cycle, specifications, and product descriptions at any time, without notice. The information herein is provided "as-is" and Solidigm does not make any representations or warranties whatsoever regarding accuracy of the information, nor on the product features, availability, functionality, or compatibility of the products listed. Please contact system vendor for more information on specific products or systems. Solidigm classifications are for informational purposes only and consist of Export Control Classification Numbers (ECCN) and Harmonized Tariff Schedule (HTS) numbers. Any use made of Solidigm classifications are without recourse to Solidigm and shall not be construed as a representation or warranty regarding the proper ECCN or HTS. Your company as an importer and/or exporter is responsible for determining the correct classification of your transaction.
+Refer to the spec sheet for formal definitions of product properties and features.
+Solidigm™ technologies may require enabled hardware, software, or service activation. // No product or component can be absolutely secure. // Your costs and results may vary. // Performance varies by use, configuration, and other factors. // Other names and brands may be claimed as property of others. // See our complete legal Notices and Disclaimers. // Solidigm is committed to respecting human rights and avoiding complicity in human rights abuses. Solidigm products and software are intended only to be used in applications that do not cause or contribute to a violation of an internationally recognized human right.
+Stay Ahead in AI storage
+Subscribe for product updates, technical resources, and insights on accelerating AI workloads with Solidigm Storage
+Subscribe
