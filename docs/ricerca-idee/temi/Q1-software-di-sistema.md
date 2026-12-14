@@ -7,9 +7,9 @@ diversamente); uscite in `calcoli/Q1_calcoli.out` e `calcoli/Q1_calcoli_awk.out`
 
 ## Pagine
 
-**Lette per intero (28):** Q1001, Q1003, Q1005, Q1006, Q1007, Q1008, Q1009, Q1010, Q1011, Q1012, Q1013, Q1014,
+**Lette per intero (29):** Q1001, Q1003, Q1005, Q1006, Q1007, Q1008, Q1009, Q1010, Q1011, Q1012, Q1013, Q1014,
 Q1015, Q1016 (sentenza intera, 1.750 righe), Q1017, Q1018, Q1019, Q1022, Q1023, Q1024, Q1025, Q1026, Q1027, Q1028,
-Q1029, Q1031, Q1037, Q1038.
+Q1029, Q1031, Q1037, Q1038, Q1039.
 Nota onesta: per le pagine dei grandi siti (AWS, Google, Databricks, SAS) le parti di menu ripetute in testa e in coda
 le ho scorse riunendo le righe; il testo dell'articolo l'ho letto tutto. In Q1025 (prezzi Google) e Q1007 (Corios)
 l'ultimo pezzo del menu a piè di pagina l'ho visto solo in parte: non contiene testo dell'articolo.
@@ -156,7 +156,7 @@ mondi; pilot a prezzo fisso, poi percentuale delle licenze SAS disdette.
 
 ### (2) I clienti se lo fanno in casa?
 Sì, con lentezza. INSEE (Francia, 1.500 statistici in R): decisione nel 2022 di usare solo linguaggi open source dal
-2026 "motivated by the increase in licensing costs", riscrittura del codice restante "thanks to ChatGPT", server SAS
+2026 "motivated by the increase in licensing costs", riscrittura del codice restante "thanks to ChatGPT for helping us understand SAS", server SAS
 spenti il 24/12/2025 [fonte: Q1018; slide presentate a un seminario Istat]. Statistics Denmark: un gruppo di 14 persone
 è passato a R dal 1/1/2026, ma il codice SAS esistente che funziona **continua a girare** [fonte: Q1019]. Quindi le
 licenze restano finché l'ultimo programma non è riscritto (stesso punto di Altair [Q1005]).

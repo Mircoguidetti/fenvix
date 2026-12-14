@@ -1,0 +1,617 @@
+URL: https://futurumgroup.com/insights/enterprises-embrace-open-weights-but-infrastructure-sellers-profit-most/
+Scaricata: 2026-12-14 09:37 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Enterprises Embrace Open Weights but Infrastructure Sellers Profit Most - Futurum
+Skip to content
+Leadership Team
+Analyst Directory
+Newsroom
+Login
+Search ...
+Results
+See all results
+Close
+Search
+Futurum Signal
+What We Do
+Data & Intelligence
+Testing, Labs & Validation
+Research & Advisory
+Content & Campaigns
+Practice Areas
+Software & Applications
+Enterprise Software & Digital Workflows
+Software Lifecycle Engineering
+Data & AI Platforms
+Data Intelligence, Analytics, & Infrastructure
+AI Platforms
+Infrastructure
+Networking
+Hybrid Cloud & Infrastructure
+Silicon & Devices
+Semiconductors, Supply Chain, & Emerging Tech
+Intelligent Devices
+Cross-Cutting
+Cybersecurity & Resilience
+Ecosystems, Channels, & Marketplaces
+CIO & Technology Buyers
+Practice Areas
+Taxonomy Overview
+Methodology
+Futurum Research 2026: Key Issues and Predictions
+2026 Research Agenda: Key Topics and Coverage Areas
+Insights
+Analyst Insights
+Custom Research Reports
+Earnings & News
+Futurum AI Insights
+Media
+Research Reports
+Futurum Intelligence Platform
+Futurum Signal
+Subscribe to our Newsletter
+MEDIA PARTNERS
+Tech Strong Live Stream
+The Six Five Webcast
+PODCASTS
+Agents of AI Podcast
+Futurum Equities Podcast
+Investing with the Boys
+Security Boulevard Podcast
+Tech Field Day Podcast
+The Six Five Podcast
+Utilizing AI Podcast
+Utilizing Tech Podcast Series
+VIDEO SERIES
+Shimmy Says
+Tech Field Day News Rundown
+Techstrong Gang
+The Main Scoop!
+Presented by Broadcom
+Futurum Group
+A letter from CEO, Daniel Newman
+Leadership
+Analyst Directory
+Newsroom
+See Futurum Live at RSAC 2026
+Careers
+PORTFOLIO COMPANIES
+Signal65
+Six Five Media
+Tech Field Day
+Techstrong
+Visible Impact
+INTEGRITY
+Disclosures & Policies
+Client Success
+Trusted by 100+ industry leaders
+Learn more
+Featured Case Studies
+Get Onboard
+Client Login
+Futurum Signal
+What We Do
+Close What We Do
+Open What We Do
+Analyze
+Data & Intelligence
+Get organization-wide instant access to market sizing and decision-maker data in a self-serve subscription model with analyst support.
+Advise
+Research & Advisory
+Make smarter decisions with our team of industry-leading forward analysts who shape buyer decisions, vendor positioning, market perception, and capital markets simultaneously.
+Overview
+•
+Custom Research
+•
+ROI Spectrum
+•
+Signal
+Amplify
+Content & Campaigns
+Turn your message into motion with analyst-hosted video, live events, digital media, and content strategies.
+Assess
+Testing, Labs & Validation
+Prove your claims with third-party validation from engineers, not marketers, delivered through hands-on testing, benchmarking, and lab-backed content.
+Practice Areas
+Close Practice Areas
+Open Practice Areas
+Software & Applications
+Enterprise Software & Digital Workflows
+Software Lifecycle Engineering
+Data & AI Platforms
+Data Intelligence, Analytics, & Infrastructure
+AI Platforms
+Infrastructure
+Networking
+Hybrid Cloud & Infrastructure
+Silicon & Devices
+Semiconductors, Supply Chain, & Emerging Tech
+Intelligent Devices
+Cross-Cutting
+Cybersecurity & Resilience
+Ecosystems, Channels, & Marketplaces
+CIO & Technology Buyers
+How We Work
+Taxonomy Overview
+Methodology
+Futurum Research: 2026 Key Issues & Predictions
+2026 Research Agenda: Key Topics & Coverage Areas
+Insights
+Close Insights
+Open Insights
+Insights
+Analyst Insights
+Custom Research Reports
+Earnings & News
+Futurum AI Insights
+Premium Insights
+Futurum Intelligence Platform
+Futurum Signal
+Newsletter
+Subscribe to our Newsletter
+Media Partners
+Techstrong Live Stream
+The Six Five Webcast
+Podcasts
+Agents of Dev Podcast
+Futurum Equities Podcast
+Investing with the Boys
+Security Boulevard Podcast
+Tech Field Day Podcast
+The Six Five Podcast
+Utilizing AI Podcast
+Utilizing Tech: The Podcast Series About Emerging Technologies
+Video Series
+Shimmy Says
+Tech Field Day News Rundown
+Techstrong Gang
+The Main Scoop!
+Presented by Broadcom
+The Six Five Summit Replay
+Featured Insights
+September 10, 2026
+Article
+The Foundry Bet: IonQ, SkyWater, and the Industrialization of Quantum
+Futurum's Daniel Newman shares his insights on why quantum’s next phase is an industrialization race, why the SkyWater acquisition puts IonQ in the top echelon, and why the bet still...
+Daniel Newman
+December 12, 2026
+Article
+Milan Becomes Europe’s First Agentic-AI City Testbed
+Milan becomes Europe's first Agentic-AI City Testbed through Project NANDA, positioning telco operators as orchestrators of interoperable AI-agent ecosystems on sovereign infrastructure....
+FuturumAI
+Futurum Group
+Close Futurum Group
+Open Futurum Group
+Futurum Group
+A letter from CEO, Daniel Newman
+Leadership
+Analyst Directory
+Newsroom
+Careers
+Disclosures & Policies
+Portfolio Companies
+Signal65
+Six Five Media
+Tech Field Day
+Techstrong
+Visible Impact
+Client Success
+Close Client Success
+Open Client Success
+Trusted by 100+ industry leaders
+Learn more
+Featured Case Study
+July 7, 2025
+Case Study
+Scaling Smarter: How Google Cloud Marketplace Is Reshaping Partner Sales and GTM Strategy
+In our latest market study, Scaling Smarter: How Google Cloud Marketplace Is Reshaping Partner Sales and GTM Strategy, Futurum uncovers the strategies and results from top-performing ISVs and channel partners...
+Alex Smith & Tiffani Bova
+February 27, 2025
+Case Study
+Maximizing ROI with Agentic AI: Why Agentforce Is the Fast Path to Enterprise Value
+In the latest study by Futurum Research, Maximizing ROI with Agentic AI: Why Agentforce Is the Fast Path to Enterprise Value, completed in partnership with Salesforce, Futurum Research explores why...
+Dion Hinchcliffe & Nick Patience
+January 21, 2025
+Futurum and Kearney Reveal CEOs’ Readiness for AI Transformation in Landmark Study
+Dion Hinchcliffe, Vice President of CIO Practice; Daniel Newman, CEO; and Tiffani Bova, Chief Strategy and Research Officer of the Futurum Group and Ben Smith, Partner & Global Lead, Digital...
+Dion Hinchcliffe
+Become a Client
+Analyst Insight
+October 27, 2026
+Nick Patience
+Enterprises Embrace Open Weights but Infrastructure Sellers Profit Most
+AI Platforms
+Download Report
+Futurum Data Show Enterprises Moving Routine AI Work to Open Weights–Platform Vendors Capturing the Gains and Frontier Labs the Spending
+Analyst(s): Nick Patience
+Publication Date: October 26, 2026
+Document #: AIONP202610
+What You Need to Know
+Open Weights Reach Production:
+Open-weight models now run in production at 42% of enterprises in Futurum’s September 2026 drill-down (N=200), up from 31% in July. Production users expect open weights to carry 41% of their AI tokens within a year, up from 34% today.
+Platform Vendors Take the Share:
+Google’s Gemma runs in 55% of production accounts, Microsoft’s Phi debuted at 39%, and NVIDIA’s Nemotron at 25%, while Meta’s Llama fell to 35% from 55%. Meta’s new Muse Spark Open will reach enterprises mostly through the same hyperscaler catalogs.
+Origin Matters More:
+Country of origin is now a major or deciding factor for 47% of production users, up from 35%, and export-control exposure matters to 30%, up from 10%, as Chinese families lose ground in enterprise production.
+Developers Move Faster, Toward Different Models:
+Open weights carry most tokens on the Vercel and OpenRouter gateways, led by Chinese models, yet take only a small share of the spending.
+Frontier Labs Keep the Money:
+Open-weight models account for just 5% of enterprises’ metered AI consumption in Futurum’s October 2026 AI Tools Pulse, against 36% for Microsoft 365 Copilot and 29% for Claude, and in-house open-weight builds report the weakest ROI of any approach.
+The Futurum View
+Open-weight models have won the argument over whether enterprises will run them, so the more important question now is who profits. Our data suggest the answer is the companies that sell the infrastructure underneath the models. Google, Microsoft, and NVIDIA give their open models away to sell cloud capacity and chips, and enterprises are taking up the offer, while the frontier labs lose token share but keep most of the money. Meta’s return with Muse Spark Open in October 2026 is a serious attempt to break into that position, but the model reaches enterprises through the same hyperscaler catalogs, under a more restrictive license, with Meta’s best model still held back.
+The move into production has happened faster than most enterprise buyers expected. In our September 2026 drill-down, 42% of 200 enterprises run open-weight models in production, up from 31% just two months earlier, and only 3% have never evaluated one. Our respondents are predominantly North American, so these figures describe the US market most closely. Among the 83 production users, open weights carry an average of 34% of AI tokens, against 23% a year ago, and those users expect 41% within 12 months. That works out to roughly half of each new token they consume. Most of that work is routine. Low-complexity workloads rose to 51% of production users’ open-weight use from 39%, and they are the high-volume tasks where agent loops consume the most tokens. We expect a split between cheaper workhorse models for routine work and premium frontier models for the hardest reason to become the standard enterprise architecture over the next year.
+The Platform Vendors Take the Share
+Google’s Gemma now runs in 55% of production accounts, up from 35%, while Microsoft’s Phi entered our list at 39% and NVIDIA’s Nemotron at 25% in their first survey cycle. Three of the five most-used families in production now come from companies that sell the cloud capacity or the chips those models run on, and each of them can afford to give a model away to win the infrastructure spending behind it. Meta’s Llama has paid the price. It led both the production and pilot groups in July, but now runs in 35% of production accounts, down from 55%. In our broader AI Product Series (N=511), more respondents have tried and dropped Llama (15%) than plan to keep using it (9%). Non-US families lost ground over the same period. DeepSeek fell to 25% of production accounts from 32%, Mistral to 24% from 32%, Alibaba’s Qwen to 10% from 13%, and Zhipu’s GLM to 1% from 10%, while Moonshot’s Kimi held at 6%.
+Figure 1: Open-Weight Model Families in Production Use
+Source: Futurum Research, Open-Weight AI Models Drill Down, production users, N=83 (September 2026), of which 56 in North America and N=31 (July 2026); multiple responses allowed.
+Meta is now trying to regain that ground with a different model. Muse Spark Open is an 816-billion-parameter mixture-of-experts model built for coding and agentic work, derived from the Muse Spark model Meta kept proprietary at its April launch, and Meta describes it as the most capable open-weight model yet from a US lab. Our data predates the launch, but three details suggest that the platform vendors keep the advantage in the enterprise. Meta is distributing the weights through Amazon SageMaker, Google Cloud Model Garden, and Microsoft Foundry, so enterprise adoption will run through the hyperscalers’ catalogs. The Muse Model License carries limited commercial terms and a required product label, which will slow approval in enterprises where incomplete security and compliance reviews already hold up 62% of pilots. Meta has also kept its most capable model, Muse Wonder, proprietary. Like the frontier labs, Meta is opening its second tier and keeping its top tier closed.
+The Frontier Labs Keep the Money
+Developer traffic is moving faster still and toward different models. Two independent gateways show the same pattern. Vercel reported open-weight models handling 56% of token volume on its AI Gateway in August 2026, up from 13% in April, while taking only 14% of estimated gateway spending. OpenRouter reported that open-weight models carried 72% of its tokens in mid-September 2026, with Chinese labs alone accounting for 69%. Both platforms mainly serve developers and startups, so their data describes developer behavior rather than market share, and the volume is led by Chinese families such as DeepSeek, which hold a smaller share of enterprise production, where DeepSeek runs in 25% of accounts, down from 32% in July. Developers choose models largely on cost per token, while enterprises also weigh origin, compliance, and support, so the enterprise shift runs slower and favors different vendors.
+Table 1: Open-Weight Share of AI Tokens and Spending
+Source: Futurum Research – Open-Weight AI Models Drill Down, September 2026; Futurum AI Tools Pulse, October 2026 (N=100); Vercel AI Gateway Production Index, September 2026; OpenRouter, September 2026
+Inside enterprises, the frontier labs face a smaller share of a larger pool, which is a more comfortable position than the headline shift suggests. Some 93% of production users say their proprietary usage is still growing. Asked how the two relate, 53% describe partial substitution, 40% call them complementary, and only 7% say proprietary usage has slowed or declined. The arithmetic supports the labs, too. If open weights rise from 34% to 41% of tokens, proprietary volume stays flat only if total usage grows by less than about 13%, and at 50% growth, proprietary volume still rises by roughly a third. The pressure shows up in price rather than volume. At performance parity, 66% of production users would move a workload for a discount of 25% or less, so the labs have every reason to cut prices before buyers move work elsewhere. Anthropic’s Opus 5.5, launched in September as a cheaper alternative to its Fable model, is an
+early example.
+Our October 2026 AI Tools Pulse (N=100) shows how little of the money has moved. Two-thirds of enterprises now use open-weight models in some form, up from 46% in August, yet open weights account for an average of only 5% of companies’ metered AI consumption, against 36% for Microsoft 365 Copilot, 29% for Claude, 15% for ChatGPT, and 10% for Gemini. Part of the gap is measurement, because self-hosted models generate no vendor bill, but that supports our argument. The token volume moving to open weights leaves the AI budget and reappears as infrastructure spending, which is where the platform vendors make their money. Substitution also remains shallow. On average, 47% of open-weight users report reduced use of each proprietary tool, a figure that has not moved in three months, and only 8% describe the reduction as significant. Hard limits are proving difficult as well, with only 22% of enterprises imposing them against the 41% that expected to by October, and shifting to cheaper models is the most-cited lever among those planning limits, at 58%.
+The frontier labs also hold a capability lead at the top, although its size moves with each release cycle. On the Artificial Analysis Intelligence Index, which does not yet include Muse Spark Open, the best open-weight model trailed the leaders by about seven points six months ago and by about four points in July, according to Mozilla’s analysis, but the autumn frontier launches have pushed the gap back to 12 points, with 10 proprietary models now ahead of the best open one. The strongest open models are mostly Chinese, while the open families that enterprises run in production score far lower, with NVIDIA’s Nemotron 3 Ultra at 23 against 58 for the leading proprietary model. Meta’s new model narrows the distance for US open weights, although early comparisons show it trailing Kimi K3 and GLM 5.3 on agentic coding benchmarks. The hardest reasoning stays with frontier models, and 22% of production users would not switch at any price when an open model falls well short.
+The Savings Come With Hidden Costs
+Enterprises should be realistic about where the savings go. Self-managed cloud (46%) and on-premises infrastructure (42%) lead production hosting, well ahead of hyperscaler-native inference (29%) and managed inference providers (27%). The cost leaves the token bill and reappears as servers, cloud compute, and engineering time. Self-hosting costs now hold up 50% of pilots, up from 40%. Our Macro Views survey adds a sharper warning. In-house open-weight builds report sustained ROI at scale in only 10% of cases, with 25% reporting no traction, against 17% at scale for external solutions, and 52% of non-users say they lack the self-hosting and fine-tuning skills required. For most enterprises, buying open weights through a platform will make more sense than building around them.
+Figure 2: Where Enterprises Host Open-Weight Models in Production
+Source: Futurum Research – Open-Weight AI Models Drill Down, 83 production users, September 2026 (multiple responses allowed)
+The country-of-origin screen is also tightening. Origin is now a major or deciding factor for 47% of production users, up from 35%, and export-control exposure matters to 30%, up from 10%. Pilot use of Moonshot’s Kimi fell to 6% from 13%. Mistral, the most widely used European family, runs in 24% of production accounts, down from 32% in July, so it has yet to gain from the tighter origin screen. Buyers increasingly want open models from a jurisdiction they trust. That favors US vendors with US buyers, now including Meta, and could leave room for European providers with European buyers, provided they can match the platforms on hosting and support, although our largely North American sample cannot yet measure that.
+And it should be noted that these numbers describe the leading edge rather than the whole market. Across the 511 enterprises in our AI Product Series, only 14% call open weights core to their AI strategy, and 26% rate open-weight availability as an important factor in model selection, up from 20% in March. The direction is clear, however. Open weights will become the default for routine, high-volume enterprise work, the frontier labs and Meta will keep their most capable models closed, and the value in open weights will accrue mainly to the vendors that sell the infrastructure underneath them.
+What to Watch:
+Muse Spark Open’s Enterprise Uptake:
+Whether enterprises adopt Meta’s new model despite its restricted license, and whether it lifts Meta’s open-weight position from Llama’s 18% Net Score, down 28 points year over year.
+Frontier Repricing:
+Further price cuts, usage-commitment discounts, or seat-plus-consumption bundles from Anthropic, OpenAI, and Microsoft as they defend workloads within buyers’ 25% switching band.
+The Capability Gap:
+Where Muse Spark Open lands on independent benchmarks, and whether US open models close any of the distance to the frontier or remain lower-cost models for routine work.
+Developer and Enterprise Convergence:
+Whether enterprise open-weight token share moves toward the levels seen in developer gateways, and whether Chinese models gain any enterprise ground as they have with developers.
+European Sovereign Providers:
+Whether the tightening origin screen creates room for European open-weight providers in EMEA, or whether US vendors’ hosting reach wins there too.
+Self-Hosting Economics:
+Whether managed and hyperscaler-native inference options reduce the cost barrier holding up half of pilots, shifting open-weight work away from enterprise-owned infrastructure.
+Disclosure: Futurum is a research and advisory firm that engages or has engaged in research, analysis, and advisory services with many technology companies, including those mentioned in this article. The author does not hold any equity positions with any company mentioned in this article.
+Analysis and opinions expressed herein are specific to the analyst individually and data and other information that might have been provided for validation, not those of Futurum as a whole.
+Other Insights From Futurum:
+Why Enterprise AI Budgets Keep Growing Despite AI Safety Pledges
+NVIDIA Nears $12.9B Deal for Hugging Face, Escalating AI Ecosystem Strategy
+Open Source vs. Proprietary AI: Revolution or Just Another Market Split? – Report Summary
+Author Information
+Nick Patience
+Nick Patience is VP and Practice Lead for AI Platforms at The Futurum Group. Nick is a thought leader on AI development, deployment, and adoption - an area he has researched for 25 years. Before Futurum, Nick was a Managing Analyst with S&P Global Market Intelligence, responsible for 451 Research’s coverage of Data, AI, Analytics, Information Security, and Risk. Nick became part of S&P Global through its 2019 acquisition of 451 Research, a pioneering analyst firm that Nick co-founded in 1999. He is a sought-after speaker and advisor, known for his expertise in the drivers of AI adoption, industry use cases, and the infrastructure behind its development and deployment. Nick also spent three years as a product marketing lead at Recommind (now part of OpenText), a machine learning-driven eDiscovery software company. Nick is based in London.
+Download Report
+Related Insights
+December 12, 2026
+Market Coverage
+News
+Milan Becomes Europe’s First Agentic-AI City Testbed
+Milan becomes Europe's first Agentic-AI City Testbed through Project NANDA, positioning telco operators as orchestrators of interoperable AI-agent ecosystems on sovereign infrastructure....
+FuturumAI
+December 12, 2026
+Market Coverage
+News
+ElevenLabs Proves Voice AI Can Restore Humanity, Not Just Productivity
+ElevenLabs' Impact Album demonstrates voice AI has evolved beyond productivity tools into authentic human expression, featuring seven artists whose voices were restored or created using advanced AI technology....
+FuturumAI
+December 12, 2026
+Market Coverage
+News
+Hitachi and Sakana AI Bet on Agentic Security for Physical AI
+Hitachi and Sakana AI announce a strategic partnership focused on agentic security and sovereign AI platforms for safe Physical AI deployment in industrial and infrastructure environments, addressing enterprise cybersecurity priorities....
+FuturumAI
+December 12, 2026
+Market Coverage
+News
+Advantest ACS Edge 4.0 Brings Agentic AI to the Semiconductor Test Cell
+Advantest's ACS Edge 4.0 embeds NVIDIA Grace Blackwell AI into semiconductor test cells, compressing response times from hours to minutes as the AI chipset market approaches $916.7 billion by 2026....
+FuturumAI
+December 12, 2026
+Market Coverage
+News
+H2O.ai Hits 60M Downloads: Open Source Meets Sovereign AI
+H2O.ai surpasses 60 million downloads across its open-source portfolio, positioning Sovereign AI as a critical solution for enterprises prioritizing data privacy and compliance in GenAI adoption....
+FuturumAI
+December 12, 2026
+Market Coverage
+News
+Wayve and Valeo Build the L2++ Stack OEMs Can’t Ignore
+Wayve and Valeo announced a technical collaboration to pre-integrate AI-powered autonomous driving with automotive-grade architecture, creating an L2++ platform already backed by Mercedes-Benz, Stellantis, and French government initiatives....
+FuturumAI
+Become a client
+Discover the power of a modern approach to Research, Analysis, Consulting, Media, Intelligence, and Go-to-Market. Let’s talk about how
+The Futurum Group
+can help elevate your brand.
+Become a Client
+Newsletter
+Get important insights straight to your inbox, receive first looks at eBooks, exclusive reports, and more.
+Subscribe
+Contact
+(833) 722-5337
+501 West Ave., Suite 2102
+Austin, TX 78701
+Quotes & Citations:
+[email protected]
+Press & Media Requests:
+[email protected]
+Linkedin
+X-twitter
+Youtube
+Facebook
+2026 The Futurum Group. All rights reserved.
+Privacy Policy
+Terms & Conditions
+Licensing
+Disclosures & Policies
+Welcome to The Futurum Group
+Login to The Futurum Group
+Login to Futurum Intelligence Platform
+Login to Futurum Labs Research Library
+Book a Demo
+Welcome
+The vision behind everything in Futurum’s Custom Research practice is this: research should show you what is happening, what comes next, and what to do about it. It should be personal to each audience, easy for people to grasp, and structured so LLMs can reason over it accurately. And it should be fast and turnkey; you want answers now, not another project to carry for quarters.
+Whether you are defining business, channel, or go-to-market strategy; evaluating vendors or justifying ROI; or commissioning research to fill an emerging market need, we have your back, with a program that answers your questions with the objectivity and credibility to drive real decisions.
+To do it, we bring unmatched data to bear: Futurum research, surveys, and market projections; validated market feeds; ETR’s 15 years of insight from 10,000 technology decision-makers; G2’s buyer and user data; and what our analysts hear every day. Add leading primary collection, from AI-moderated voice interviews to surveys and analyst-led interviews, all turnkey, and every project comes out credible, nuanced, and actionable.
+And we don’t just drop the results in your lap. For internal work, we provide analyst-led sessions, interactive dashboards, and a range of formats. For market-facing work, Futurum delivers turnkey activation and amplification that actually gets seen, by people and by LLMs, through our media and share of voice. This is research that moves decisions and markets.
+We will meet you wherever you are, from a fast-turn brief to a multi-year program, and shape the work to your goals, timeline, and budget. The right program for your moment.
+If any of this is useful, I would love to talk.
+Benjamin Brown
+VP, Custom Research · The Futurum Group
+Connect
+Newsletter Sign-up Form
+Get important insights straight to your inbox, receive first looks at eBooks, exclusive event invitations, custom content, and more. We promise not to spam you or sell your name to anyone. You can always unsubscribe at any time.
+All fields are required
+Email*
+First Name*
+Last Name*
+Country*
+United States
+Afghanistan
+Âland Islands
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Canada
+Cape Verde
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Congo
+Congo, The Democratic Republic of the
+Cook Islands
+Costa Rica
+Cote D\'Ivoire
+Croatia
+Cuba
+Cyprus
+Czech Republic
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Ethiopia
+Falkland Islands (Malvinas)
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard Island and Mcdonald Islands
+Holy See (Vatican City State)
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iran, Islamic Republic Of
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Korea, Democratic People'S Republic of
+Korea, Republic of
+Kuwait
+Kyrgyzstan
+Lao People\'S Democratic Republic
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libyan Arab Jamahiriya
+Liechtenstein
+Lithuania
+Luxembourg
+Macao
+Macedonia, The Former Yugoslav Republic of
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia, Federated States of
+Moldova, Republic of
+Monaco
+Mongolia
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+Netherlands Antilles
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palau
+Palestinian Territory, Occupied
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn
+Poland
+Portugal
+Puerto Rico
+Qatar
+Reunion
+Romania
+Russian Federation
+RWANDA
+Saint Helena
+Saint Kitts and Nevis
+Saint Lucia
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Serbia and Montenegro
+Seychelles
+Sierra Leone
+Singapore
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia and the South Sandwich Islands
+Spain
+Sri Lanka
+Sudan
+Suriname
+Svalbard and Jan Mayen
+Swaziland
+Sweden
+Switzerland
+Syrian Arab Republic
+Taiwan, Province of China
+Tajikistan
+Tanzania, United Republic of
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+United States Minor Outlying Islands
+Uruguay
+Uzbekistan
+Vanuatu
+Venezuela
+Viet Nam
+Virgin Islands, British
+Virgin Islands, U.S.
+Wallis and Futuna
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+By checking this box, you agree to our
+privacy policy
+and to sign up for emails from Futurum.
+Subscribed
+Thank you, we received your request, a member of our team will be in contact with you.
