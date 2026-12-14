@@ -4,3 +4,8 @@ GOOGLE 2011, metodo awk (request = prima valida)
 GOOGLE 2011 server, metodo awk
   per server, memoria libera: n = 12481  media  52.7%  mediana  51.3%  p10  30.4%  p90  77.2%
   parco server: non usata  53.8% della capacita'
+ALIBABA 2018 contenitori, metodo awk (mem_size = prima riga)
+  per contenitore, non usata: n = 67436  media  19.7%  mediana   8.1%  p10   0.9%  p90  57.9%
+  parco (pesato mem_size): non usata  22.9%
+ALIBABA 2018 server, metodo awk
+  per server, memoria libera: n = 4023  media  11.9%  mediana   9.3%  p10   8.2%  p90  12.5%

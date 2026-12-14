@@ -1,0 +1,14 @@
+Quote di parco 'non usata' lette dalle uscite di Y2_ram_ferma:
+  Y2_ram_ferma.out        49.3%  (parco (pesato con request x tempo): non usata  49.3%  (senza)
+  Y2_ram_ferma.out        22.9%  (parco (pesato con mem_size): non usata  22.9%)
+  Y2_ram_ferma_awk.out    44.0%  (parco (pesato request x tempo): non usata  44.0%)
+  Y2_ram_ferma_awk.out    22.9%  (parco (pesato mem_size): non usata  22.9%)
+Limite L (il piu' basso): 22.9%
+Quote spostate (caso centrale), tagliate al limite L:
+  Google, coverage 15% x fredda 32%    K =  4.8% ->  4.8%    2,323 GB  a noi  10,438 euro/anno
+  Google, coverage 20% x fredda 32%    K =  6.4% ->  6.4%    3,151 GB  a noi  14,155 euro/anno
+  Meta, applicazioni, minimo           K =  7.0% ->  7.0%    3,468 GB  a noi  15,582 euro/anno
+  Meta, applicazioni, massimo          K = 19.0% -> 19.0%   10,809 GB  a noi  48,559 euro/anno
+  Meta, totale con tax, minimo         K = 20.0% -> 20.0%   11,520 GB  a noi  51,754 euro/anno
+  Meta, totale con tax, massimo        K = 32.0% -> 22.9%   13,687 GB  a noi  61,487 euro/anno  <- tagliata al limite
+INTERVALLO FINALE: K = 4.8% - 22.9%  ->  2,323 - 13,687 GB in piu'  ->  a noi 10,438 - 61,487 euro/anno per 100 server (tetto di listino)

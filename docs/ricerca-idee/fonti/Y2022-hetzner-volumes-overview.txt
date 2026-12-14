@@ -1,0 +1,68 @@
+URL: https://docs.hetzner.com/cloud/volumes/overview
+Scaricata: 2026-12-14 07:32 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Overview - Hetzner Docs
+Docs
+English
+Choose platform
+Ask AI
+AI
+Docs
+Cloud
+Overview
+Last change on 2023-08-01 •
+Created on 2021-12-23
+• ID: CL-ADF96
+Volumes
+Volumes are used to expand storage capacity. Our Volumes are based on the networked block storage model and every block of data is stored on three different physical servers at our Hetzner data centers. Once a Volume has been created, it is possible to scale it up at any time.
+When creating a Volume, you can choose between the options
+automatic
+and
+manually
+:
+If you attach your Volume to a server with the option
+automatic
+, it means that your Volume will automatically be formatted and mounted by Hetzner. Next time you connect to your server, you can directly access the Volume in
+/mnt/HC_Volume_${VOLUME_ID}
+.
+If you attach your Volume to a server with the option
+manually
+, it means that your Volume will
+not
+be formatted and mounted by Hetzner. To access the Volume, you will first have to manually add a file system and mount it on your server.
+See the
+getting started guide
+to learn how to create a Volume.
+Pricing
+Volumes have a monthly price cap and are billed hourly. They can have a storage capacity of 10 GB to 10 TB and you can select the desired size in 1 GB increments.
+For more information about the prices, see
+hetzner.com/cloud/block-storage
+.
+Resources and attributes
+The following resources and attributes are associated with this feature:
+Cloud Servers
+Name
+Labels
+Please note that we do not provide Backups or Snapshots for Volumes. Backups and Snapshots for servers do not include any Volumes which are attached to your server.
+Limits
+Up to 1 server at a time
+Up to 16 Volumes per server
+In total up to 10 TB
+sustained
+burst
+IOPS (r/w)
+up to 5000
+up to 7500
+Throughput
+up to 200 MB/s
+up to 300 MB/s
+Please check the
+Limits
+page in the Hetzner Console to view the additional current limits for this product and adjust them if necessary.
+Table of Contents
+Legal notice
+Data privacy
+System policies
+Terms and conditions
+© 2026. Hetzner Online GmbH. All Rights Reserved.

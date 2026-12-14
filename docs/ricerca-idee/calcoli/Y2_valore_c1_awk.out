@@ -1,0 +1,8 @@
+Limite L (quota di parco non usata piu' bassa): 22.9%
+  K =  4.8% ->  4.8%:   2160 GB in piu', a noi   9704 euro/anno
+  K =  6.4% ->  6.4%:   2880 GB in piu', a noi  12938 euro/anno
+  K =  7.0% ->  7.0%:   3240 GB in piu', a noi  14556 euro/anno
+  K = 19.0% -> 19.0%:  10800 GB in piu', a noi  48519 euro/anno
+  K = 20.0% -> 20.0%:  11520 GB in piu', a noi  51754 euro/anno
+  K = 32.0% -> 22.9%:  13680 GB in piu', a noi  61457 euro/anno
+INTERVALLO FINALE (passi da 4 GB): 2160 - 13680 GB, a noi 9704 - 61457 euro/anno per 100 server

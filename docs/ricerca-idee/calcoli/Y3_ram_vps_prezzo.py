@@ -55,3 +55,7 @@ for s in (0.10, 0.20, 0.30):
 print("\n== C) Pareggio: MEXT (caso B, 5 anni) = 3,99*5 = %.2f $ per GB risparmiato ==" % (MEXT * VITA))
 for nome, p in prezzi.items():
     print(f"   {nome:32s} noi = 25% x {p:5.2f} = {QUOTA*p:5.2f} $/GB  -> MEXT/noi = {MEXT*VITA/(QUOTA*p):4.2f}x")
+
+print("\n== D) Dopo quanti anni MEXT (caso B) costa quanto il nostro 25% una tantum? anni = 0,25*p/3,99 ==")
+for nome, p in prezzi.items():
+    print(f"   {nome:32s} {QUOTA*p/MEXT:4.2f} anni")
