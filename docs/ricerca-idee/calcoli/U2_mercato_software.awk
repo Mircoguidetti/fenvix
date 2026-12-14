@@ -1,7 +1,11 @@
-# U2 - varianti a software, versione 3. Rifà U2_mercato_software.py con altri procedimenti:
+# U2 - varianti a software, versione 4 (giro 3: M2, M3). Rifà U2_mercato_software.py con altri procedimenti:
 # - pratiche CBP ricavate dalle ORE dichiarate (29.652 ore / 35 minuti a pratica) [U6015:151-165], non dal prodotto
 #   dichiaranti x pratiche; pratiche GAO per MESI (18 mesi, 24/2/2018-23/8/2019) invece che per giorni [U2024:165];
 # - riesportazioni nette con la QUOTA FTZ 2023 (148,8 / 329,063) applicata al 2025 [U6008:388; U4023:2315], in M$.
+# - (versione 4) V1a: clienti dal numero dei PICCOLI (200 = 69% dei 290, RM003:3327-3329) invece che dal 5% dei
+#   richiedenti elettronici; prezzo da DUE fonti diverse: costo CBP per adeguare un sistema proprio (90.000 $ una
+#   volta / 10 anni, RM003:3332-3334) e listino di un venditore (25-150 k$, U4026:107). Niente tetto con i broker.
+# - (versione 4) GAO in dollari per mesi: 2 mld $ in 18 mesi, contro il chiesto 2018 (U4022:139).
 # Cosa si conta: soldi pagati a noi (pratiche x prezzo; clienti x canone). Il non chiesto solo come limite basso.
 BEGIN {
   ore = 29652; minuti = 35
@@ -11,7 +15,10 @@ BEGIN {
   split("9.95 100 1000", p, " ")
   for (i = 1; i <= 3; i++)
     printf "V2 prezzo %7.2f $: %6.2f - %6.2f M$/anno\n", p[i], gao * p[i] / 1e6, cbp * p[i] / 1e6
-  printf "V1a: 10 clienti %.2f-%.2f M$/anno; tetto 2516 dichiaranti %.0f-%.0f M$/anno\n", 10*25000/1e6, 10*150000/1e6, 2516*25000/1e6, 2516*150000/1e6
+  printf "GAO dollari per mesi: %.3f mld$/anno = %.0f%% del chiesto 2018; stima CBP/GAO = %.2f\n", 2.0/18*12, 2.0/18*12/1.250507327*100, cbp/gao
+  cli = 200 / 0.69
+  printf "V1a clienti (200 piccoli / 0,69) %.0f; prezzo CBP %.0f $/anno -> %.2f M$/anno; prezzo venditore -> %.2f-%.2f M$/anno\n", cli, 90000/10, cli*9000/1e6, cli*25000/1e6, cli*150000/1e6
+  printf "V1a esempio 10 clienti (non stima): %.2f-%.2f M$/anno; cliente 150 k$: costo CBP %.1f%%\n", 10*25000/1e6, 10*150000/1e6, 9000/150000*100
   quota_ftz = 148800 / 329063
   netto = 420840 * (1 - quota_ftz) - 51688
   tetto = 7491.73482879

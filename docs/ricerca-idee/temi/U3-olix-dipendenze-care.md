@@ -115,16 +115,18 @@ SMS OTP a passkey, per aziende B2C con ≥1 milione di OTP al mese; pilot fisso,
 USA; i tentativi SMS si pagano anche se l'utente non finisce [fonte: U3015 r.409-410, r.439, r.468-469]. L'85,8% è la
 **tariffa della piattaforma Verify** (uguale per email, voce, push, TOTP [U3015 r.447-457]), non il costo
 dell'operatore. Tre costi per OTP [`U3_sms_passkey_v2.out`]:
-- A) Twilio Verify SMS: 0,0583 $ → 1 M OTP/mese = 699.600 $/anno;
-- B) solo SMS + sovrapprezzo operatore: 0,0083 $ [U5023 r.441] + media semplice dei sovrapprezzi long code USA
-  0,0044 $ [U5023 r.589-608] = 0,0127 $ → 152.880 $/anno;
+- A) Twilio Verify SMS: 0,0583 $ → 1 M OTP/mese = 699.600 $/anno; con i sovrapprezzi operatore, che Twilio dice di
+  mettere a budget **a parte** [U3015 r.489], 0,0627 $ (A/B = 4,9) [`U3_corbado_giro2.out`];
+- B) **stima** solo SMS + sovrapprezzo operatore: 0,0083 $ (prezzo Twilio, usato anche per chi passa ad altri
+  fornitori: il loro prezzo SMS USA non verificato) [U5023 r.441] + media semplice, non pesata per operatore, dei
+  sovrapprezzi long code USA 0,0044 $ [U5023 r.589-608] = 0,0127 $ → 152.880 $/anno;
 - C) solo SMS: 0,0083 $ → 99.600 $/anno.
 **Quale paga il cliente se cambia:** chi lascia Verify per un fornitore senza tariffa di verifica paga B (Plivo:
 "$0 Verification fee", protezione frodi inclusa [U5021 r.52-55]; il prezzo SMS USA di Plivo non era nella pagina
 scaricata: non verificato). Lo può fare **senza passkey**: quindi il valore che dipende da noi va calcolato su B, non
 su A. Chi sposta i login su passkey dentro Twilio Verify ("Pilot program" [U3015 r.479]) potrebbe pagare ancora la
-base 0,05 $ (prezzo pilota non pubblico: non verificato). Se il canone 0,0083 di Verify includa già i sovrapprezzi:
-non verificato. L'aumento T-Mobile 2026 resta **non verificato** (U3014 bloccata).
+base 0,05 $ (prezzo pilota non pubblico: non verificato). I sovrapprezzi **non** sono inclusi nello 0,0083 di Verify
+(chiuso, rilievo G2-U3-2: U3015 r.489); il valore che dipende da noi (base B) non cambia. L'aumento T-Mobile 2026 resta **non verificato** (U3014 bloccata).
 
 **L'architettura diversa.** La passkey è una firma fatta dal telefono dell'utente: niente messaggio, niente
 operatore, quindi il pedaggio per messaggio sparisce per quei login. Prove che funziona e fa risparmiare:
@@ -147,8 +149,9 @@ operatore, quindi il pedaggio per messaggio sparisce per quei login. Prove che f
   non si azzera.
 
 **Difensore.**
-- Il valore non è la passkey ma **quanti la usano**. Corbado stesso scrive: fai-da-te 5-10% di adozione e di
-  risparmio SMS, con loro 50-80% di adozione e 60-90% di risparmio [fonte: U3018, **numeri del venditore**]. Yahoo
+- Il valore non è la passkey ma **quanti la usano**. Corbado stesso scrive: fai-da-te 5-10% di adozione, 5-10% di
+  login con passkey e 5-10% di risparmio SMS; con loro 50-80% di adozione, 60-90% di login con passkey e 60-90% di
+  risparmio [fonte: U3018 r.76-87, **numeri del venditore**]. Yahoo
   mostra che piccoli cambi di testo spostano molto: su Windows il clic su "Registra" passa da 25,6% a 41,0%
   [fonte: U3017]; NHS: l'autofill (Conditional UI) fa crescere l'uso di 1,7x [fonte: U3016]. Questo è lavoro di
   prodotto/esperimenti, adatto a un fondatore con Claude.
@@ -156,13 +159,21 @@ operatore, quindi il pedaggio per messaggio sparisce per quei login. Prove che f
   pulito del giro per farsi pagare a percentuale.
 - Con 1 M OTP/mese, valore che dipende da noi (costo B, quota 20%) [`U3_sms_passkey_v2.out`, rifatto in awk
   `U3_sms_passkey_v2_awk.out`]:
-  - stessa finestra di 3 anni, numeri del venditore (risparmio SMS fai-da-te 5-10% contro 60-90% con Corbado
-    [U3018 r.84-87]; le righe vicine su adozione e login dicono "3 yrs", r.77 e r.81): 50-85 punti in più →
-    **15.288-25.990 $/anno** per noi;
+  - **caso centrale (corretto, rilievo G2-U3-1):** quota dei login con passkey = adozione × tasso di login, stessa
+    definizione e stessa finestra di 3 anni [U3018 r.77-83]: Corbado 30-72%, fai-da-te 0,25-1% → **29-72 punti** in
+    più → **8.867-21.938 $/anno** per noi [`U3_corbado_giro2.py`, `.out`; secondo modo `U3_corbado_giro2.awk`, per
+    singolo login spostato]. Il risparmio SMS supera questa quota solo se chi ha la passkey fa login più spesso della
+    media (non verificato);
+  - la riga "risparmio SMS possibile" del venditore (60-90% contro 5-10%, finestra non scritta [U3018 r.84-87]) dà
+    50-85 punti → 15.288-25.990 $/anno: caso **ottimista**, oltre la quota di login della stessa pagina;
+  - **primo anno:** i numeri sopra sono a 3 anni. VicRoads con Corbado: 30% dei login dopo 7 settimane [U3019 r.54];
+    meno il fai-da-te a 3 anni (max 1%) = 29 punti → 8.867 $/anno: il minimo del caso centrale è raggiungibile già
+    nel primo anno in un caso reale (con il venditore);
   - il vecchio confronto (30% VicRoads a **7 settimane** [U3019 r.54] contro 10% fai-da-te a **3 anni**) mescolava
     finestre diverse (rilievo U3-3): 20 punti → 6.115 $/anno; lo tengo solo come caso basso;
-  - con il costo A (cliente che resta su Verify) i numeri sono 4,6 volte più alti (27.984 $ a 20 punti), ma non
-    dipendono da noi. Con 10 M OTP/mese, base B: 61.152-259.896 $/anno.
+  - con il costo A (cliente che resta su Verify) i numeri sono 4,9 volte più alti (con i sovrapprezzi), ma non
+    dipendono da noi. Con 10 M OTP/mese, base B: **88.670-219.383 $/anno** (caso centrale; 61.152 col vecchio caso
+    basso a finestre diverse; 259.896 con la riga ottimista del venditore).
 
 **5 caratteristiche:** 1 collo di bottiglia: in parte (costo per messaggio dell'operatore, non scarsità; aumenti
 2026 non verificati); 2 architettura diversa: sì (firma sul dispositivo invece di messaggio via operatore)
@@ -187,8 +198,9 @@ un pilot, non gratis. (c) Prima di tutto, gratis: leggere se Cognito/Auth0/Okta 
 post-login (se sì, la regola severa pesa di più).
 
 **Esito: candidato debole, più basso** (non più "il migliore del giro"). Risparmio misurabile e architettura vera,
-ma il pedaggio vero (SMS + operatore) è 4,6 volte più piccolo di quello che usavo, la tecnica è facile da copiare,
-gli incumbenti entrano, e i soldi diventano interessanti solo sopra ~10 M OTP/mese (61-260 k$/anno, base B).
+ma il pedaggio vero (SMS + operatore) è 4,9 volte più piccolo di quello che usavo, la tecnica è facile da copiare,
+gli incumbenti entrano, e i soldi diventano interessanti solo sopra ~10 M OTP/mese (89-219 k$/anno, base B, caso
+centrale; 8,9-21,9 k$ a 1 M OTP/mese).
 
 ---
 
@@ -249,7 +261,11 @@ grandi, e problema di fiducia per un fondatore solo.
 confermato da Broadcom) [fonte: U3023; `U3_licenze_core.out`].
 
 **Avvocato del diavolo / regola severa:** l'alternativa è Proxmox/KVM/OpenShift: è esattamente il caso che la regola
-severa esclude. Il valore sta nei servizi di migrazione, non in un software nuovo. Solo 1 fonte letta su questo tema.
+severa esclude. Il valore sta nei servizi di migrazione, non in un software nuovo. Seconda fonte (giro 2): The
+Register conferma il minimo di 72 core per riga d'ordine dal 10 aprile, citando la mail di Arrow [RI009 r.104-109];
+StarWind (che vende alternative: parte interessata) scrive che VMware è tornata a 16 core più tardi nel 2025
+[RI010 r.290-291], senza fonte Broadcom (non verificato). In entrambi i casi lo scarto regge: o vale la regola
+severa, o il pedaggio non c'è più.
 
 **Difensore:** pedaggio enorme e documentato per i piccoli [U3023]. Ma non è OLIX.
 
@@ -277,7 +293,8 @@ team piccolo con un'architettura giusta su un pedaggio cloud è stato comprato i
 
 - Aumenti 2026 delle tariffe operatori SMS (T-Mobile): pagina Twilio bloccata (U3014).
 - Prezzo delle passkey dentro Twilio Verify (pilota) e prezzo SMS USA di Plivo/Vonage (U5022 bloccata).
-- Se il canone 0,0083 $ di Verify include i sovrapprezzi degli operatori.
+- (Chiuso) Il canone 0,0083 $ di Verify **non** include i sovrapprezzi: vanno a budget a parte [U3015 r.489].
+- Se chi crea una passkey fa login più spesso della media (deciderebbe se il risparmio SMS supera adozione × login).
 - Se Cognito/Auth0/Okta offrono passkey con prompt post-login "di serie" (decide quanto pesa la regola severa su C).
 - Quante aziende mandano ≥1 M OTP/mese (dimensione reale del mercato C).
 - Soldi raccolti da Corbado.

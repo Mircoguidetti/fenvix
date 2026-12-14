@@ -1,0 +1,302 @@
+URL: https://docs.lmcache.ai/kv_cache/async_loading.html
+Scaricata: 2026-12-14 02:50 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Async Loading | LMCache
+Skip to content
+LMCache
+Toggle navigation menu
+⌘
+K
+LMCache
+Getting Started
+Overview
+Installation
+vLLM and LMCache compatibility
+Quickstart
+Configuration Reference
+Benchmarking
+KV Cache Size Calculator
+KV Cache Operations
+CLI Reference
+lmcache server
+lmcache coordinator
+lmcache describe
+lmcache ping
+lmcache query
+lmcache bench
+lmcache kvcache
+lmcache quota
+lmcache trace
+lmcache tool
+HTTP API
+Frontend Dashboard
+KV Cache SDK
+Recipes
+Uniform Attention Models
+MiniMax M2 series
+Mistral / Devstral
+Qwen3 MoE
+Llama
+Phi-3 / Phi-4
+Mixtral
+Hybrid Attention Models
+Gemma 3
+Gemma 4
+gpt-oss
+Qwen3.5 / Qwen3.6 / Qwen3.8 series
+Qwen3.8-Flash-Next
+Kimi-Linear
+Kimi K3
+DeepSeek-V4-Flash
+DeepSeek-V4.1-Flash
+GLM 5.1/5.2
+GLM-5.3
+MiniMax M3
+Multimodal Models
+Qwen2.5-VL (multimodal)
+Secondary KV Storage
+Supported Backends
+NIXL
+Native NIXL
+File & Block
+FileSystem
+FS (native)
+Raw Block (Rust)
+Remote & Distributed
+Bigtable
+SageMaker HyperPod
+S3
+HF Bucket
+Mooncake Store
+RESP (Redis/Valkey)
+Valkey
+Aerospike
+Hf3fs
+WQS
+DAX
+Mock
+Fault Inject
+Plugin (Custom / External)
+KV Cache Compression
+CacheGen
+Distributed KV Cache
+Disaggregated Prefill
+P2P KV Cache Sharing
+Multi-Server Coordination
+KV Cache Management
+Use LMCache in Production
+Deployment Guide
+Kubernetes Deployment
+Kubernetes Operator
+Runtime Plugins
+Dynamo Integration
+Observability
+Metrics
+Logging
+Tracing
+Community
+Frequently asked questions
+Community meetings
+Blogs
+KV Cache Optimizations
+CacheBlend
+Segmented Prefill
+Lazy KV Cache Offload
+Developer Guide
+Contributing Guide
+Adding Native Backends
+Adding a New Device Backend
+Server Module Plugins
+musa-aiter with LMCache on MUSA
+Extending the CLI
+Extending the HTTP API
+Non-KV Caching
+Encodings
+Hidden states
+Legacy (In-Process Mode)
+More Examples
+Using Different Storage Backends
+Async Loading
+Using Different Caching Policies
+P2P KV Cache Sharing
+Encoder caching
+Using NIXL
+Using shared storage
+Compression
+Layerwise KV Transfer
+LMCache Controller
+Blending
+KV Caching for Multimodal Models with vLLM
+Adding new storage backends
+vLLM Dynamic Connector
+Configuring LMCache
+Internal API Server
+Controller WebUI
+Observability
+Docker deployment
+Performance Tuning
+KV Cache Events
+Architecture Overview
+Integration
+Usage Data Module
+Basic Check Tool
+Storage Plugins
+Remote Storage Plugins
+LMCache
+/
+Legacy (In-Process Mode)
+/
+Async Loading
+Async Loading
+#
+Warning
+This page documents the behavior of LMCache’s in-process mode (deprecated). Please consider using
+LMCache MP mode
+for better feature support and performance.
+Table of Contents
+Overview
+Principle and Theory
+Architecture (Worker Side)
+Benefits
+Comparison with vLLM Load Failure Recovery feature
+Limitations
+Future Work
+Overview
+#
+This document explains the principle, benefits, differences from vLLM PR
+19330
+, and limitations of the LMCache
+async_loading
+feature.
+It focuses on LMCache v1 integration with vLLM and the internal storage pipeline.
+Key change of components in this feature include:
+LMCache async lookup client/server (ZMQ-based)
+Storage manager orchestrating backends and concurrency
+Cache engine async API entrypoints
+vLLM adapter integration points
+Principle and Theory
+#
+At a high level,
+async_loading
+decouples scheduler-side lookup from worker-side prefetch/retrieval, allowing overlap between I/O and computation while preserving prefix-based correctness.
+The scheduler sends lookup requests with token chunk hashes and offsets.
+Worker-side servers perform tiered
+batched_async_contains
+over available backends and eagerly launch non-blocking batched get operations for hit prefixes.
+Completion is tracked via an
+EventManager
+to safely deliver loaded memory objects back to the requesting path.
+A weighted semaphore with an
+AsyncSerializer
+prevents allocator deadlocks by shaping concurrency according to chunk budget.
+The following Mermaid sequence diagram illustrates the end-to-end flow:
+sequenceDiagram
+autonumber
+participant S as Scheduler (vLLM)
+participant LC as LMCacheAsyncLookupClient
+participant WS as LMCacheAsyncLookupServer (Worker)
+participant SM as StorageManager
+participant BE as Backends (LocalCPU/LocalDisk/FSConnector)
+participant EM as EventManager
+S->>LC: lookup(token_ids, lookup_id, request_configs)
+note right of LC: Hashes + offsets via TokenDatabase
+LC->>WS: ZMQ PUSH multipart [lookup_id, hashes, offsets, configs]
+WS->>SM: async_lookup_and_prefetch(lookup_id, keys, cum_chunk_lengths)
+SM->>BE: batched_async_contains(lookup_id, keys, pin=True)
+alt prefix hit across tiers
+BE-->>SM: num_hit_chunks (per tier)
+SM->>BE: batched_get_non_blocking(lookup_id, hit_prefix)
+BE-->>SM: Future[List[MemoryObj]]
+SM->>EM: add_event(EventType.LOADING, lookup_id, gather_all)
+SM-->>WS: send_response_to_scheduler(lookup_id, retrieved_length)
+WS-->>LC: ZMQ PUSH [lookup_id, num_hit_tokens]
+else cache miss
+SM-->>WS: send_response_to_scheduler(lookup_id, 0)
+WS-->>LC: ZMQ PUSH [lookup_id, 0]
+end
+Architecture (Worker Side)
+#
+flowchart LR
+subgraph Worker
+direction TB
+A["LMCacheAsyncLookupServer<br/>ZMQ PULL/PUSH"]
+B["StorageManager<br/>Async loop (thread)"]
+C["AsyncSerializer<br/>WeightedSemaphore"]
+D["EventManager<br/>EventType.LOADING"]
+end
+subgraph Backends
+E["LocalCPUBackend<br/>contains/get"]
+F["LocalDiskBackend<br/>async contains/get"]
+G["FSConnector<br/>remote FS"]
+end
+A --> B
+B --> C
+B --> D
+B -.contains/get.-> E
+B -.contains/get.-> F
+B -.contains/get.-> G
+style E fill:#dff,stroke:#333,stroke-width:1px
+style F fill:#ffd,stroke:#333,stroke-width:1px
+style G fill:#dfd,stroke:#333,stroke-width:1px
+Benefits
+#
+Performance overlap
+I/O–Compute Overlap
+: Decoupling lookup/prefetch from loading enables fetching KV chunks while vLLM continues scheduling/computation.
+Robustness and error handling
+Event-driven Synchronization
+:
+EventManager
+ensures safe hand-off of futures and avoids race conditions between threads and the async loop.
+Backpressure & Deadlock Avoidance
+:
+AsyncSerializer
+with a weighted semaphore caps concurrent chunk retrievals based on allocator budget, preventing starvation or allocator lockups.
+Graceful Miss Path
+: Immediate response with
+None
+hit tokens when nothing is retrievable; worker returns quickly without stalling the scheduler.
+Comparison with vLLM Load Failure Recovery feature
+#
+The
+VLLM_PR_19330
+introduces a fault recovery mechanism for vLLM’s KV connector infrastructure that enables graceful handling of KV cache load failures by automatically detecting failed block loads and rescheduling only affected requests for recomputation from a valid prefix.
+By contrast, LMCache’s
+async_loading
+is an externalized caching layer with its own client/server, storage backends, and concurrency control.
+Limitations
+#
+Only works with vllm merged
+VLLM_PR_23620
+Backend support constraint: This feature currently requires backends that implement
+batched_async_contains
+; limited to a few backends, e.g.:
+LocalCpuBackend
+LocalDiskBackend
+S3Connector
+FSConnector
+RedisConnector/RedisClusterConnector
+Future Work
+#
+Introduce a default
+batched_async_contains
+implementation, so all backends can support
+async_loading
+.
+Add metrics and observability to track the number of asynchronous lookup requests and the number of occupied
+MemoryObj
+instances.
+Improve the lookup framework by passing vLLM prefix cache hit tokens so that async lookup can skip loading parts already hit in vLLM.
+3FS
+Using Different Caching Policies
+On this page
+Overview
+Principle and Theory
+Architecture (Worker Side)
+Benefits
+Comparison with vLLM Load Failure Recovery feature
+Limitations
+Future Work
+© 2024, The LMCache Team Built with
+Sphinx 8.2.3

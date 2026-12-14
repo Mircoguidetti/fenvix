@@ -3,11 +3,11 @@
 COSA VENDIAMO E A CHI: software che prepara scan (profilo collettivo + pacchetti di misure) e la parte tecnica degli
 studi per energy hub / GTO, venduto a collettivi di aziende, hub-regisseur e consulenti nei Paesi Bassi.
 COSA SI CONTA (metodo 1: dal FONDO del giro di sussidio EHUB, 9,6 M EUR, RE001 r.306):
- 0) massimo per domanda "scan + studio" (art. 4.16.3, RE001 r.99-112): la scan si somma allo studio -> 50.500
+ 0) massimo per domanda "scan + studio" (art. 4.16.3, RE001 r.99-112, r.1366-1372: la somma vale solo per il minimo) -> 50.500
  1) mercato delle SCAN: i costi di una scan sono "hoofdzakelijk" strumenti di calcolo, "doorgaans" di fornitori
-    esterni (RE001 r.746-751); importi fissi 5.000/8.500 pari a "typische verkenningsactiviteiten" (RE001 r.772-775)
+    esterni (RE001 r.746-751); importi fissi 5.000/8.500 pari a "typische verkenningsactiviteiten" (RE001 r.780-783)
  2) parte tecnica degli STUDI: quota Brabant 16,7% come MINIMO (il budget Brabant e' per 5/6 "proceskosten",
-    voce esclusa dall'EHUB: RE001 r.122-124, r.761-766, r.791-795); scenario 25% = 1 aspetto su 4 (RE001 r.611-613)
+    voce esclusa dall'EHUB: RE001 r.122-124, r.761-766, r.791-795); scenario 25% = 1 aspetto su 4 (RE001 r.615-616)
  3) totale "software" per giro = scan + parte tecnica degli studi
  4) valore del coordinamento sul kWmax (ACM: R5001 r.2052-2055), tariffa Liander (V2028 r.125)
 IPOTESI marcate IPOTESI. Secondo modo indipendente (dal NUMERO di hub, non dal fondo): V2_giro2.awk

@@ -10,8 +10,10 @@ Fonte valori 2026: BDO EPRnews giugno 2026 [V4005 r.46-109] (consulente, non CON
 IPOTESI marcate IPOTESI.
 """
 CAC = {  # EUR/t [V4005]: vetro r.47, legno r.49, acciaio r.51, alluminio r.53, carta fascia 1 r.61,
-         # plastica B1.2 r.97 (228; 304 dal 1/10/2026), plastica B2.2 r.103 (724; 856 dal 1/10/2026)
-    "vetro": 40, "legno": 9, "acciaio": 5, "alluminio": 12, "carta": 45, "plast_B12": 228, "plast_B22": 724}
+         # plastica B1.2 r.97 e B2.2 r.103: CORRETTO giro 2 (G2-V3-1): valori IN VIGORE dal 1/10/2026 (colonna
+         # "Dal 1/10/2026" della tabella plastica, V4005 r.81-82): 304 e 856 (prima: 228 e 724)
+    "vetro": 40, "legno": 9, "acciaio": 5, "alluminio": 12, "carta": 45, "plast_B12": 304, "plast_B22": 856}
+CAC_FINO_30_9 = dict(CAC, plast_B12=228, plast_B22=724)   # solo per confronto
 MIX = {  # IPOTESI: composizione in peso degli imballaggi di tre tipi di esportatore
     "vino in bottiglia": {"vetro": 0.85, "carta": 0.13, "plast_B22": 0.02},
     "alimentare secco (cartone + film)": {"carta": 0.70, "plast_B22": 0.30},
@@ -20,6 +22,8 @@ MIX = {  # IPOTESI: composizione in peso degli imballaggi di tre tipi di esporta
 QUOTA_FEE = 0.30
 for nome, mix in MIX.items():
     cac_medio = sum(CAC[m] * q for m, q in mix.items())
+    vecchio = sum(CAC_FINO_30_9[m] * q for m, q in mix.items())
+    print(f"D {nome}: CAC medio {vecchio:.0f} EUR/t (fino al 30/9/2026) -> {cac_medio:.1f} EUR/t (dal 1/10/2026, {cac_medio/vecchio-1:+.0%})")
     for t in (200, 500):                      # IPOTESI tonnellate/anno
         for exp in (0.3, 0.6):                # IPOTESI quota export
             rec = t * cac_medio * exp

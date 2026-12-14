@@ -32,7 +32,8 @@ for nome, somma, taglio in casi:
 
 # ---------- 2) valore che dipende dal software (una tantum per hub) ----------
 # Costo di uno studio dedotto dai limiti del sussidio [V2039 r.89-90; V2040 r.32-33]: nuovo hub 70% (25-42 k),
-# ampliamento 40% (25-32 k). La scan, se chiesta insieme, sta dentro il tetto dello studio [V2040 r.33].
+# ampliamento 40% (25-32 k). CORRETTO giro 2: la scan chiesta insieme si somma solo per il MINIMO, non per il
+# massimo (RE001 r.109-112, r.1366-1372): massimo per hub nuovo 42.000 + 8.500 = 50.500 (vedi V2_giro2.py).
 nuovo = (25000 / 0.7, 42000 / 0.7)
 ampl = (25000 / 0.4, 32000 / 0.4)
 print(f"2) costo studio: nuovo hub {nuovo[0]:,.0f}-{nuovo[1]:,.0f} EUR; ampliamento {ampl[0]:,.0f}-{ampl[1]:,.0f} EUR")
@@ -51,4 +52,4 @@ for nome, (quota, smin, smax) in scen.items():
           f" parte tecnica {spesa*quota_brabant/1e6:.1f} M (Brabant) / {spesa*0.1/1e6:.1f}-{spesa*0.3/1e6:.1f} M (IPOTESI 10-30%)")
 scan_n = (fondo / 8500, fondo / 5000)   # solo scan: contributo massimo 5.000-8.500 [V2039 r.77-78]
 print(f"3) solo scan: {scan_n[0]:.0f}-{scan_n[1]:.0f} scan finanziabili, piu' delle 480 iniziative [V2042 r.76]: il fondo non si esaurisce con le sole scan")
-print("3) il revisore usava 50.500 EUR/hub (scan + studio sommati): con scan+studio insieme il tetto resta 42.000 [V2040 r.33]")
+print("3) CORRETTO giro 2: con scan + studio il massimo e' 42.000 + 8.500 = 50.500 EUR/hub (RE001 r.1366-1372): hub nuovi 190-384, non 229-384")

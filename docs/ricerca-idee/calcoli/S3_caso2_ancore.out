@@ -1,0 +1,37 @@
+PARTE 1 (G4-M3): caso 2, rapporto (A) / pool con X = 10,9 us, dalla tabella 3 di S3_pareggio_D.out
+  D=  6  VPS medio, dopo = prima (ipotesi)    (A)= 41023  pool=    0  (A)/pool =    inf
+  D=  6  VPS medio, s0 x3, p /2 (ipotesi)     (A)= 41023  pool=    0  (A)/pool =    inf
+  D= 25  VPS medio, dopo = prima (ipotesi)    (A)= 19749  pool=  265  (A)/pool =   74.5
+  D= 25  VPS medio, s0 x3, p /2 (ipotesi)     (A)= 19749  pool=  762  (A)/pool =   25.9
+  D= 80  VPS medio, dopo = prima (ipotesi)    (A)=  7828  pool=  575  (A)/pool =   13.6
+  D= 80  VPS medio, s0 x3, p /2 (ipotesi)     (A)=  7828  pool= 1696  (A)/pool =    4.6
+  D=120  VPS medio, dopo = prima (ipotesi)    (A)=  5435  pool=  645  (A)/pool =    8.4
+  D=120  VPS medio, s0 x3, p /2 (ipotesi)     (A)=  5435  pool= 1915  (A)/pool =    2.8
+  caso 2, VPS, D 25-80: da 4.6 a 74.5 volte
+  caso 2, VPS, D = 120: da 2.8 a 8.4 volte
+
+PARTE 2 (G4-M4): (A) VPS medio in GB [a noi euro/anno], al variare del disco del provider D
+lettura                                                        D=6                  D=25                  D=60                  D=80                 D=120
+caso 1 (K = 30% per ogni D)                      19,749 [  88,720]     19,749 [  88,720]     19,749 [  88,720]     19,749 [  88,720]     19,749 [  88,720]
+caso 2, ancora D0 = 25                           41,023 [ 184,295]     19,749 [  88,720]     10,036 [  45,086]      7,828 [  35,169]      5,435 [  24,417]
+caso 2, ancora D0 = 80                          149,841 [ 673,162]     57,584 [ 258,696]     26,036 [ 116,966]     19,749 [  88,720]     13,292 [  59,713]
+caso 2, ancora D0 = 25, tetto K' 35%             24,812 [ 111,469]     19,749 [  88,720]     10,036 [  45,086]      7,828 [  35,169]      5,435 [  24,417]
+caso 2, ancora D0 = 80, tetto K' 35%             24,812 [ 111,469]     24,812 [ 111,469]     24,812 [ 111,469]     19,749 [  88,720]     13,292 [  59,713]
+K' (quota spostata su NVMe) nelle stesse righe:
+caso 1 (K = 30% per ogni D)                                  30.0%                 30.0%                 30.0%                 30.0%                 30.0%
+caso 2, ancora D0 = 25                                       47.1%                 30.0%                 17.9%                 14.5%                 10.6%
+caso 2, ancora D0 = 80                                       76.5%                 55.5%                 36.1%                 30.0%                 22.4%
+caso 2, ancora D0 = 25, tetto K' 35%                         35.0%                 30.0%                 17.9%                 14.5%                 10.6%
+caso 2, ancora D0 = 80, tetto K' 35%                         35.0%                 35.0%                 35.0%                 30.0%                 22.4%
+
+PARTE 3: D massima (us) per cui il modello caso 2 da' K' >= 10% (TMO: 10-19% con SSD da p99 470 us - 9,3 ms)
+  ancora D0 = 25: K' >= 10% solo se D <= 128 us; K'(D = 470) = 3.1%; K'(D = 9300) = 0.17%
+  ancora D0 = 80: K' >= 10% solo se D <= 314 us; K'(D = 470) = 6.9%; K'(D = 9300) = 0.38%
+
+PARTE 4: (A) VPS medio con K misurato da Meta (TMO) a rallentamento fisso, GB [a noi euro/anno]
+  K =    4% (Web su SSD              ):   1,920 GB [  8,626]
+  K =    7% (zswap, minimo           ):   3,468 GB [ 15,582]
+  K =   10% (SSD, minimo             ):   5,120 GB [ 23,002]
+  K =   12% (zswap, massimo          ):   6,284 GB [ 28,229]
+  K =   19% (SSD, massimo            ):  10,809 GB [ 48,559]
+  K =   30% (riferimento S3, K = 30% ):  19,749 GB [ 88,720]

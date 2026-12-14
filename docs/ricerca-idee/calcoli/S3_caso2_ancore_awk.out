@@ -1,0 +1,34 @@
+  D=  6  VPS medio, dopo = prima (ipotesi)    (A)= 41020  pool=    0  (A)/pool =    inf
+  D=  6  VPS medio, s0 x3, p /2 (ipotesi)     (A)= 41020  pool=    0  (A)/pool =    inf
+  D= 25  VPS medio, dopo = prima (ipotesi)    (A)= 19749  pool=  263  (A)/pool =   75.1
+  D= 25  VPS medio, s0 x3, p /2 (ipotesi)     (A)= 19749  pool=  761  (A)/pool =   26.0
+  D= 80  VPS medio, dopo = prima (ipotesi)    (A)=  7827  pool=  574  (A)/pool =   13.6
+  D= 80  VPS medio, s0 x3, p /2 (ipotesi)     (A)=  7827  pool= 1696  (A)/pool =    4.6
+  D=120  VPS medio, dopo = prima (ipotesi)    (A)=  5435  pool=  643  (A)/pool =    8.5
+  D=120  VPS medio, s0 x3, p /2 (ipotesi)     (A)=  5435  pool= 1913  (A)/pool =    2.8
+  caso 2, VPS, D 25-80: da 4.6 a 75.1 volte
+  caso 2, VPS, D = 120: da 2.8 a 8.5 volte
+
+PARTE 2 (metodo 2, blocchi): (A) VPS medio in GB [a noi euro/anno]
+caso 1 (K = 30% per ogni D)                   D=  6:   19749 [  88720]  D= 25:   19749 [  88720]  D= 60:   19749 [  88720]  D= 80:   19749 [  88720]  D=120:   19749 [  88720]
+caso 2, ancora D0 = 25                        D=  6:   41020 [ 184280]  D= 25:   19749 [  88720]  D= 60:   10033 [  45073]  D= 80:    7827 [  35164]  D=120:    5435 [  24416]
+caso 2, ancora D0 = 80                        D=  6:  149838 [ 673149]  D= 25:   57575 [ 258657]  D= 60:   26033 [ 116952]  D= 80:   19744 [  88699]  D=120:   13290 [  59705]
+caso 2, ancora D0 = 25, tetto K' 35%          D=  6:   24812 [ 111469]  D= 25:   19749 [  88720]  D= 60:   10033 [  45073]  D= 80:    7827 [  35164]  D=120:    5435 [  24416]
+caso 2, ancora D0 = 80, tetto K' 35%          D=  6:   24812 [ 111469]  D= 25:   24812 [ 111469]  D= 60:   24812 [ 111469]  D= 80:   19744 [  88699]  D=120:   13290 [  59705]
+K' nelle stesse righe:
+caso 2, ancora D0 = 25                        D=  6:  47.1%  D= 25:  30.0%  D= 60:  17.9%  D= 80:  14.5%  D=120:  10.5%
+caso 2, ancora D0 = 80                        D=  6:  76.5%  D= 25:  55.5%  D= 60:  36.1%  D= 80:  30.0%  D=120:  22.4%
+caso 2, ancora D0 = 25, tetto K' 35%          D=  6:  35.0%  D= 25:  30.0%  D= 60:  17.9%  D= 80:  14.5%  D=120:  10.5%
+caso 2, ancora D0 = 80, tetto K' 35%          D=  6:  35.0%  D= 25:  35.0%  D= 60:  35.0%  D= 80:  30.0%  D=120:  22.4%
+
+PARTE 3 (scansione a passi di 1 us): D massima con K' >= 10%
+  ancora D0 = 25: K' >= 10% solo se D <= 128 us; K'(D = 470) = 3.1%; K'(D = 9300) = 0.17%
+  ancora D0 = 80: K' >= 10% solo se D <= 314 us; K'(D = 470) = 6.9%; K'(D = 9300) = 0.38%
+
+PARTE 4 (metodo 2): (A) VPS medio con K misurato da Meta, contato in blocchi interi su M = 20.000
+  K =    4%:    1920 GB [   8626]
+  K =    7%:    3468 GB [  15582]
+  K =   10%:    5120 GB [  23002]
+  K =   12%:    6284 GB [  28229]
+  K =   19%:   10809 GB [  48559]
+  K =   30%:   19749 GB [  88720]

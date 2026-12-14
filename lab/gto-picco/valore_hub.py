@@ -10,6 +10,7 @@ Due modi di dare un prezzo al kW risparmiato:
  - bolletta: 2,29x12 x (kW annui risparmiati) + 3,57 x (somma dei kW risparmiati mese per mese).
 Hub: taglie vere KIT (mediana della somma dei picchi) e hub ipotetici con aziende da 200 kW (hub medio
 delle fonti nella scheda U1) e 400 kW (ipotesi della scheda U1). Quota nostra 25%.
+Per la batteria anche il suo costo annuo (312-500 EUR/kWh, 12,5% l'anno: dati della scheda U1, non riletti).
 Per ogni gruppo si calcola la frazione risparmiata (per kW di somma dei picchi), poi la mediana.
 Uso: python3 -I valore_hub.py  (scrive coord_valore_hub.csv)
 """
@@ -40,6 +41,14 @@ for (N, leva, versione), s in g.groupby(["N", "leva", "versione"], sort=False):
         r["eur_bolletta"] = eb * P
         r["quota25_min"] = QUOTA * min(fa * P * 70.32, eb * P)
         r["quota25_max"] = QUOTA * fa * P * 122.76
+        if leva.startswith("batteria"):
+            # costo della batteria (NON e' software): kWh = e x picco naturale del gruppo;
+            # 312-500 EUR/kWh [U5006, dalla scheda U1, non riletto], 12,5% l'anno (come metodo B di U1)
+            e = float(leva.split()[1])
+            kwh = e * np.median(s.picco_nat / s.somma_picchi) * P
+            r["batteria_kWh"] = kwh
+            r["batteria_costo_anno_min"] = kwh * 312.5 * 0.125
+            r["batteria_costo_anno_max"] = kwh * 500 * 0.125
         righe.append(r)
 out = pd.DataFrame(righe)
 out.to_csv(os.path.join(QUI, "coord_valore_hub.csv"), index=False, float_format="%.1f")

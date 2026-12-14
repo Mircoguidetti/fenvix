@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""U2 - Idea A, varianti a software (V1a, V2). Versione 3, dopo la revisione esterna giro 2 (rilievi A3, M1, M2).
+"""U2 - Idea A, varianti a software (V1a, V2). Versione 4, dopo la revisione esterna giro 3 (rilievi M2, M3).
+Versione 3: dopo il giro 2 (rilievi A3, M1, M2).
 
 COSA VENDIAMO E A CHI (riga obbligatoria prima dei numeri):
 - V1a: licenza di software (pilot a prezzo fisso, poi canone) a importatori-esportatori USA che presentano il
@@ -28,6 +29,15 @@ DATI (file:riga):
 - Zone franche (FTZ) 2023: esportazioni 148,8 mld $ [U6008:151-152, 388; colonne 2019-2023 a U6008:368].
 - Depositi doganali (bonded warehouses): NESSUN dato trovato -> restano dentro k.
 - Basi dazi senza IEEPA: 105 (con 232) e 75,5 mld $ (senza 232) [U2032:81, 97, 120].
+- (Versione 4) CBP, regola finale "Modernized Drawback", 2/8/2018, analisi per le piccole imprese [RM003]:
+  9.919 richiedenti unici previsti nel 2018, di cui 4.129 su carta [RM003:3359-3360]; il 5% dei richiedenti
+  elettronici "anticipated to modify their ACE drawback systems" = 290 (IPOTESI CBP, non conteggio)
+  [RM003:3327-3329, 3352-3362]; costo per loro: 90.000 $ una volta = 9.000 $/anno sui 10 anni [RM003:3332-3334];
+  gli altri 5.500 "acquire add-on drawback software" a 1.500 $ una volta [RM003:3339-3341].
+  Lettura mia (non verificata): i 290 sono i richiedenti con un proprio sistema di invio in ACE, cioe' il gruppo
+  piu' vicino ai clienti di V1a.
+- Riga V1a (versione 4): si contano SOLO i richiedenti che presentano da se' con un proprio sistema. NON si
+  contano: i 2.516 dichiaranti PRA (comprendono i broker), i 9.919 richiedenti (in gran parte usano un broker).
 """
 
 GAO_PRATICHE, GAO_GIORNI = 35_000, 545          # 24/2/2018 -> 23/8/2019
@@ -54,8 +64,11 @@ def pratiche():
     print(f"  Modo 1 (GAO, conteggio ACE 2018-19): {GAO_PRATICHE} / {GAO_GIORNI} giorni x 365 = {a:,.0f} pratiche/anno")
     print(f"  Modo 2 (CBP, stima ufficiale 2018): {CBP18_DICH} dichiaranti x 20,205 = {CBP18_PRAT:,} pratiche/anno "
           f"(nel 2014: {CBP14_PRAT:,} da {CBP14_DICH:,} dichiaranti)")
-    print("  Il Modo 1 conta solo le pratiche TFTEA in ACE nel periodo di passaggio (il vecchio regime era ancora")
-    print("  ammesso fino al 23/2/2019, U4022:99): e' basso. Uso il Modo 1 come limite basso, il Modo 2 come alto.")
+    usd = GAO_DOLLARI / GAO_GIORNI * 365
+    print(f"  Il Modo 1 e' un CONTEGGIO: vale {usd/1e9:.2f} mld$/anno = {usd/CHIESTO18:.0%} del chiesto 2018; quindi copre")
+    print("  circa tutto il drawback (tolto 'basso perche' valeva il vecchio regime': non provato, rilievo M2).")
+    print(f"  Il Modo 2 e' una STIMA del carico di lavoro: {CBP18_PRAT/a:.2f} volte il Modo 1, differenza NON spiegata.")
+    print("  Uso il Modo 1 come valore basso e il Modo 2 come alto; l'indipendenza e' tra fonti (GAO contro CBP).")
     return a, float(CBP18_PRAT)
 
 
@@ -69,14 +82,29 @@ def mercato_v2(lo, hi):
     return lo * PREZZO_VERIF, hi * PREZZI_IPOT[-1]
 
 
+RICH18, CARTA18, QUOTA_SIST = 9_919, 4_129, 0.05     # RM003:3359-3362
+COSTO_SIST, ANNI = 90_000, 10                         # RM003:3333-3334
+
+
 def mercato_v1a():
     print("\n== 3. V1a: licenza all'importatore che fa da se' (clienti x canone) ==")
-    print("  Numero di importatori che presentano il drawback da se': NON trovato. Tetto: tutti i dichiaranti CBP 2018.")
-    print(f"  Tetto (tutti i {CBP18_DICH:,} dichiaranti, compresi i broker): {CBP18_DICH*LIC[0]/1e6:.0f}-"
-          f"{CBP18_DICH*LIC[1]/1e6:.0f} M$/anno (irrealistico: e' solo un tetto)")
-    for n in (10, 50):
-        print(f"  Esempio {n} clienti: {n*LIC[0]/1e6:.2f}-{n*LIC[1]/1e6:.2f} M$/anno")
-    print("  Limite basso che regge: non determinabile (nessun dato sui dichiaranti in proprio).")
+    print("  Riga: licenza di software di drawback a importatori-esportatori USA che presentano da se' con un")
+    print("  proprio sistema. Buttati: 2.516 dichiaranti PRA (con i broker) e 9.919 richiedenti (molti con broker, quota non nota).")
+    elet = RICH18 - CARTA18
+    n = round(elet * QUOTA_SIST)
+    print(f"  Clienti possibili, IPOTESI CBP 2018: ({RICH18:,} - {CARTA18:,}) x {QUOTA_SIST:.0%} = {n} richiedenti con un")
+    print("  sistema ACE proprio (non e' un conteggio; nessuna seconda fonte trovata sul numero).")
+    print(f"  Prezzo del venditore 25-150 k$/anno ('+', 'Mid-market platforms run lower', U4026:107): "
+          f"{n*LIC[0]/1e6:.2f}-{n*LIC[1]/1e6:.2f} M$/anno se TUTTI comprassero")
+    c = COSTO_SIST / ANNI
+    print(f"  Prezzo da altra fonte (CBP: costo per adeguare un sistema proprio {COSTO_SIST:,} $ una volta = "
+          f"{c:,.0f} $/anno): {n*c/1e6:.2f} M$/anno se TUTTI comprassero")
+    print(f"  Le due letture differiscono di {LIC[0]/c:.1f}-{LIC[1]/c:.1f} volte: il mercato V1a e' tra pochi M$ e "
+          "qualche decina di M$/anno al massimo; quota che comprerebbe da noi: NON nota.")
+    print(f"  Esempio (non stima): 10 clienti x 25-150 k$ = {10*LIC[0]/1e6:.2f}-{10*LIC[1]/1e6:.2f} M$/anno")
+    print(f"  Cliente singolo con recupero 150 k$/anno: costo CBP {c:,.0f} $/anno = {c/150_000:.1%} del recupero; "
+          f"canone 25 k$ = {25_000/150_000:.1%}")
+    return n
 
 
 def controllo_soldi(lo_v2, hi_v2):

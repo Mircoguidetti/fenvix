@@ -1,0 +1,486 @@
+URL: https://www.govinfo.gov/content/pkg/FR-2003-08-11/pdf/03-20327.pdf
+Scaricata: 2026-12-14 02:49 UTC
+HTTP: 200 application/pdf 
+---
+                        Federal Register / Vol. 68, No. 154 / Monday, August 11, 2003 / Rules and Regulations                                             47455
+
+         (c) Procedure when notice given.—(1)                 notice of intent to disclose to the FOIA              issuance of broker’s licenses and
+      Opportunity for business submitter to                   requester at the same time.                           permits, provides for disciplinary action
+      object to disclosure. A business                          (e) Notice of FOIA lawsuit. Whenever                against brokers in the form of
+      submitter receiving written notice from                 a FOIA requester brings suit seeking to               suspension or revocation of such
+      CBP of receipt of a FOIA request or                     compel the disclosure of commercial                   licenses and permits or assessment of
+      appeal encompassing its commercial                      information covered by paragraph (b)(1)               monetary penalties, and provides for the
+      information may object to any                           of this section, CBP will promptly notify             assessment of monetary penalties
+      disclosure of the commercial                            the business submitter in writing.                    against other persons for conducting
+      information by providing CBP with a                       Dated: June 20, 2003.                               customs business without the required
+      detailed statement of reasons within 10                                                                       broker’s license. Section 641 also
+                                                              Robert C. Bonner,
+      days of the date of the notice (exclusive                                                                     provides for the issuance of rules and
+      of Saturdays, Sundays, and legal public                 Commissioner, Customs and Border
+                                                                                                                    regulations relating to the customs
+                                                              Protection.
+      holidays). The statement should specify                                                                       business of brokers as may be necessary
+      all the grounds for withholding any of                  [FR Doc. 03–20328 Filed 8–8–03; 8:45 am]
+                                                                                                                    to protect importers and the revenue of
+      the commercial information under any                    BILLING CODE 4820–02–P
+                                                                                                                    the United States and to carry out the
+      exemption of the FOIA and, in the case                                                                        provisions of section 641.
+      of Exemption 4, should demonstrate                                                                               The regulations issued under the
+      why the information is considered to be                 DEPARTMENT OF HOMELAND                                authority of section 641 are set forth in
+      a trade secret or commercial or financial               SECURITY                                              part 111 of the Customs Regulations (19
+      information that is privileged or                       Bureau of Customs and Border                          CFR part 111). Part 111 includes
+      confidential. The disclosure objection                  Protection                                            detailed rules regarding the licensing of,
+      information provided by a person                                                                              and granting of permits to, persons
+      pursuant to this paragraph may be                       19 CFR Part 111                                       desiring to transact customs business as
+      subject to disclosure under the FOIA.                                                                         customs brokers, including the
+         (2) Notice to FOIA requester. When                   [CBP Dec. 03–15]                                      qualifications required of applicants and
+      notice is given to a business submitter                                                                       the procedures for applying for licenses
+      under paragraph (b)(1) of this section,                 RIN 1515–AD14
+                                                                                                                    and permits. Part 111 also prescribes
+      notice will also be given to the FOIA                                                                         recordkeeping and other duties and
+                                                              Performance of Customs Business by
+      requester that the business submitter                                                                         responsibilities of brokers, sets forth in
+                                                              Parent and Subsidiary Corporations
+      has been given an opportunity to object                                                                       detail the grounds and procedures for
+      to any disclosure of the requested                      AGENCY: Customs and Border Protection,                the revocation or suspension of broker
+      commercial information. The requester                   Department of Homeland Security.                      licenses and permits and for the
+      will be further advised that a delay in                 ACTION: Final rule.                                   assessment of monetary penalties, and
+      responding to the request may be                                                                              sets forth fee payment requirements
+      considered a denial of access to records                SUMMARY: This document adopts as a                    applicable to brokers under section 641
+      and that the requester may proceed with                 final rule, with some changes, proposed               and 19 U.S.C. 58c(a)(7).
+      an administrative appeal or seek judicial               amendments to Customs Regulations to                     Section 111.1 of the Customs
+      review, if appropriate. The notice will                 provide that corporate compliance                     Regulations (19 CFR 111.1) sets forth
+      also invite the FOIA requester to agree                 activity engaged in by related business               definitions that apply for purposes of
+      to a voluntary extension(s) of time so                  entities for the purpose of exercising                part 111 and includes the following
+      that CBP may review the business                        ‘‘reasonable care’’ is not customs                    definition of ‘‘customs business:’’
+      submitter’s disclosure objection                        business and therefore is not subject to                 ‘‘Customs business’’ means those activities
+      statement.                                              the customs broker licensing                          involving transactions with Customs
+         (d) Notice of intent to disclose. CBP                requirements. The amendments make                     concerning the entry and admissibility of
+      will consider carefully a business                      clear that this corporate compliance                  merchandise, its classification and valuation,
+      submitter’s objections and specific                     activity concept does not extend to                   the payment of duties, taxes, or other charges
+      grounds for nondisclosure prior to                      document preparation and filing, which                assessed or collected by Customs on
+      determining whether to disclose                         is customs business subject to licensing              merchandise by reason of its importation,
+      commercial information. Whenever CBP                                                                          and the refund, rebate, or drawback of those
+                                                              requirements. The amendments will                     duties, taxes, or other charges. ‘‘Customs
+      decides to disclose the requested                       improve the operational efficiency of                 business’’ also includes the preparation, and
+      commercial information over the                         the affected business entities and,                   activities relating to the preparation, of
+      objection of the business submitter, CBP                thereby, enhance their ability to ensure              documents in any format and the electronic
+      will provide written notice to the                      compliance with applicable customs                    transmission of documents and parts of
+      business submitter of CBP’s intent to                   laws and regulations.                                 documents intended to be filed with Customs
+      disclose, which will include:                                                                                 in furtherance of any other customs business
+                                                              EFFECTIVE DATE: Final rule effective                  activity, whether or not signed or filed by the
+         (1) A statement of the reasons for
+                                                              September 10, 2003.                                   preparer. However, ‘‘customs business’’ does
+      which the business submitter’s
+      disclosure objections were not                          FOR FURTHER INFORMATION CONTACT: Gina                 not include the mere electronic transmission
+                                                              Grier, Office of Regulations and Rulings              of data received for transmission to Customs.
+      sustained;
+         (2) A description of the commercial                  (202–572–8730).                                          Section 111.2 of the Customs
+      information to be disclosed; and,                       SUPPLEMENTARY INFORMATION:                            Regulations (19 CFR 111.2) sets forth the
+         (3) A specified disclosure date which                                                                      basic rules regarding when a person
+      will not be less than 10 days (exclusive                Background                                            (that is, an individual, partnership,
+      of Saturdays, Sundays, and legal public                    Section 641 of the Tariff Act of 1930,             association, or corporation) must obtain
+      holidays) after the notice of intent to                 as amended (19 U.S.C. 1641), provides                 a customs broker license and permit.
+      disclose the requested information has                  that a person must hold a valid customs               Paragraph (a)(2) of § 111.2 specifies
+      been issued to the business submitter.                  broker’s license and permit in order to               several exceptions to the license
+      Except as otherwise prohibited by law,                  transact customs business on behalf of                requirement including, in subparagraph
+      CBP will also provide a copy of the                     others, sets forth standards for the                  (i), an exception for an importer or
+
+
+VerDate jul<14>2003   17:25 Aug 08, 2003   Jkt 200001   PO 00000   Frm 00011   Fmt 4700   Sfmt 4700   E:\FR\FM\11AUR1.SGM   11AUR1
+      47456             Federal Register / Vol. 68, No. 154 / Monday, August 11, 2003 / Rules and Regulations
+
+      exporter (and his authorized regular                    individual customs transaction or                        Response: CBP agrees in principle
+      employees or officers acting only for                   groups of transactions. They believed                 with the general nature of these
+      him) transacting customs business                       that this was an impediment to their                  comments which reflect the purpose
+      solely on his own account and in no                     ensuring that reasonable care is                      behind the regulatory proposal.
+      sense on behalf of another. Section                     exercised by all corporate affiliates for                Comment: The goal of this proposal,
+      111.4 of the Customs Regulations (19                    purposes of 19 U.S.C. 1484.                           which is to enable related companies to
+      CFR 111.4) provides that any person                       In response to the concerns expressed               engage in corporate compliance activity
+      who intentionally transacts customs                     by the trade, Customs on October 15,                  on behalf of one another, could best be
+      business, other than as provided in                     2002, published in the Federal Register               achieved through the modification or
+      § 111.2(a)(2), without holding a valid                  (67 FR 63576) a notice setting forth                  revocation of the rulings which created
+      broker’s license, will be liable for a                  proposed amendments to the Customs                    the controversy in the first place.
+      monetary penalty for each such                          Regulations that would expand the                        Response: CBP considered but
+      transaction as well as for each violation               permissible use of in-house experts by                rejected that option because a
+      of any other provision of section 641.                  corporations and their affiliates to                  modification or revocation of those
+         The scope of ‘‘customs business’’ and                include activity that is intended to meet             rulings might give rise to a false
+      the broker licensing requirement took                   the corporation’s ‘‘reasonable care’’                 premise, that is, that the rulings were
+      on added importance as a result of the                  obligations under 19 U.S.C. 1484 and                  not legally correct when they were
+      amendments made in 1993 by the                          that would not fall within the definition             originally issued. To the extent that the
+      Customs Modernization Act (the Mod                      of ‘‘customs business’’ in 19 U.S.C.                  rulings in question are inconsistent with
+      Act) provisions of the North American                   1641. The proposed amendments                         the Part 111 texts as amended by this
+      Free Trade Agreement Implementation                     involved the addition of a new § 111.1                final rule document, those rulings will
+      Act (Pub. L. 103–182, 107 Stat. 2057).                                                                        be considered to be modified or revoked
+                                                              definition for the term ‘‘corporate
+      Those Mod Act amendments included a                                                                           without further action on the part of
+                                                              compliance activity’’ to describe the
+      revision of section 484 of the Tariff Act                                                                     CBP—see § 177.12(d)(1)(vi) of the
+                                                              permissible activities (and with a
+      of 1930 (19 U.S.C. 1484) to, among other                                                                      Customs Regulations (19 CFR
+                                                              specific exclusion for document
+      things, add a requirement that an                                                                             177.12(d)(1)(vi)) which was adopted in
+                                                              preparation and filing); the addition of
+      importer of record exercise ‘‘reasonable                                                                      T.D. 02–49, published in the Federal
+                                                              language at the end of the existing
+      care’’ in connection with the entry                                                                           Register (67 FR 53483) on August 16,
+                                                              § 111.1 definition of ‘‘customs business’’
+      requirements under that section. In                                                                           2002.
+                                                              stating that it does not include a                       Comment: The proposed new
+      order to foster compliance with the
+                                                              corporate compliance activity; and the                definition of ‘‘corporate compliance
+      customs laws and regulations under this
+                                                              addition of a new paragraph (a)(2)(vii) to            activity’’ in § 111.1 is imprecise and will
+      added statutory responsibility, many
+                                                              § 111.2 to clarify that a company                     only create confusion. By seeming to
+      importer groups consisting of a parent
+                                                              performing a corporate compliance                     allow all activities that do not involve
+      corporation and one or more subsidiary
+                                                              activity is not required to be licensed as            the preparation or filing of documents,
+      corporations chose to centralize their in-
+                                                              a broker.                                             the proposed amendment raises
+      house customs experts into one
+      corporate entity and to make the                          The October 15, 2002, notice invited                concerns that other inter-corporate
+      services of those experts available to the              the submission of public comments on                  activities set forth in the definition of
+      group as a whole.                                       the proposed regulatory changes, and                  ‘‘customs business’’ will be allowed.
+         However, when requested to issue an                  the public comment period closed on                      Response: CBP does not agree that the
+      administrative ruling on the issue, the                 December 16, 2002. A total of 28                      definition is imprecise and will create
+      U.S. Customs Service (Customs, the                      commenters responded to the                           confusion. The commenter has correctly
+      predecessor agency to the current                       solicitation of comments in the notice.               understood the effect of the proposed
+      Bureau of Customs and Border                            The comments submitted are                            regulatory amendment, that is, that
+      Protection, referred to hereafter in this               summarized and responded to below.                    related companies will be permitted to
+      document as CBP) consistently took the                  Discussion of Comments                                conduct any activities mentioned in the
+      position that many of the activities                                                                          definition of ‘‘customs business,’’ other
+      performed under this type of                               Comment: The proposed amendments                   than the actual preparation and filing of
+      arrangement would involve the                           will benefit the importing community                  documents, so long as those activities
+      transaction of ‘‘customs business,’’                    for several different reasons. For                    fall within the definition of ‘‘corporate
+      which would require a broker license                    example, divisions and sister                         compliance activity.’’
+      under § 111.2(a)(1). This conclusion was                subsidiaries will be better able to meet                 Comment: It is improper for CBP to
+      based on the reasoning that (1) the                     the standards of reasonable care.                     include corporate compliance activities
+      parent corporation and each subsidiary                  Similarly, subsidiaries will be able to               in 19 CFR 111.2(a)(2) as an exception to
+      corporation is a separate legal ‘‘person,’’             better leverage and benchmark best                    the requirement that a license is
+      and (2) therefore, the parent or                        practices from within the parent                      required, since it has already been made
+      subsidiary corporation in which the                     company and subsidiaries, thereby                     clear that these activities do not fall
+      customs expertise resides would be                      improving the compliance activities of                within the definition of ‘‘customs
+      transacting customs business not solely                 the entire corporation. Under the                     business.’’
+      on its own account as provided under                    proposed rule, centralized corporate or                  Response: On further consideration of
+      § 111.2(a)(2)(i) but rather on behalf of                affiliate groups can be more flexible in              this matter, CBP agrees with the point
+      another ‘‘person.’’                                     their ability to hire qualified people to             made by this commenter, because the
+         Members of the trade community on                    provide common expertise for                          definition of ‘‘customs business’’ in 19
+      a number of occasions had indicated to                  subsidiary companies that small                       CFR 111.1 is being amended specifically
+      Customs that the result reached in the                  divisions may not be able to afford or                to exclude corporate compliance
+      administrative rulings described above                  justify by themselves. The commenter                  activity from customs business, making
+      was unsatisfactory because it did not                   provided a number of other examples of                an exception to the license requirement
+      afford importers sufficient opportunity                 the beneficial aspects of this proposed               redundant. Accordingly, the regulatory
+      to address multiple related aspects of an               rule.                                                 changes adopted in this final rule
+
+
+VerDate jul<14>2003   17:25 Aug 08, 2003   Jkt 200001   PO 00000   Frm 00012   Fmt 4700   Sfmt 4700   E:\FR\FM\11AUR1.SGM   11AUR1
+                        Federal Register / Vol. 68, No. 154 / Monday, August 11, 2003 / Rules and Regulations                                          47457
+
+      document do not include the addition of                 which provides that a broker who did                  perform for each other. Listing some but
+      proposed new paragraph (a)(2)(vii) to                   not file the entry, but who is appointed              not others would potentially create
+      § 111.2.                                                by the importer of record to make                     confusion or uncertainty as regards
+         Comment: CBP needs to narrow the                     written or oral representations to CBP                activities not listed. Some of the
+      definition of ‘‘customs business’’ and                  after entry summary acceptance, must                  responses to comments in this final rule
+      broaden the definition of ‘‘corporate                   have a national permit if the broker does             document may provide guidance on
+      compliance activity.’’ Specifically, the                not have a district permit where the                  which activities are or are not
+      latter definition should not exclude                    representations will be made.                         permissible. For example, it has already
+      document preparation and filing.                           Comment: While the proposed                        been explained above that advisory
+         Response: Document preparation is                    amendment will be beneficial both to                  activities will be allowed, while written
+      specifically mentioned as one of the                    the industry and to CBP, it does not                  communications with Customs in most
+      activities falling within the statutory                 make clear whether related parties can                circumstances would not be permitted.
+      and regulatory meaning of ‘‘customs                     assist each other in responding to                    Importers with questions on a particular
+      business.’’ The filing with CBP of those                Customs Form 28 Requests for                          activity may request that the matter be
+      prepared documents is the logical next                  Information or Customs Form 29                        resolved through the binding ruling
+      step and involves direct representations                Notices of Action, or in preparing or                 process.
+      to the Government agency responsible                    filing Post Entry Amendments,                            Comment: It is common for
+      for administering the matters to which                  Supplementary Information Letters,                    corporations to establish subsidiaries
+      those documents pertain. These                          documents relating to compliance                      that have their own boards of directors
+      considerations formed the basis for                     audits or assessments, or certificates of             and officers, but no employees. An
+      excluding document preparation and                      origin.                                               example would be a sales or
+      filing from the definition of ‘‘corporate                  Response: The prohibition against                  procurement subsidiary. In such cases,
+      compliance activity.’’ In defining                      preparing and filing documents under                  the parent may be preparing the
+      ‘‘corporate compliance activity,’’ CBP                  the broker statute and regulations                    subsidiary’s documentation. The
+      endeavored to strike a balance between                  applies not just to the entry and entry               proposed regulations, with their
+      an importer’s obligation to exercise                    summary, but to all other documents for               restrictions on document preparation,
+      reasonable care and the licensing                       which preparation and filing constitutes              are problematic in this regard.
+      requirements of 19 U.S.C. 1641. This                    ‘‘customs business’’ or for which no
+                                                                                                                       Response: The preparation of
+      balance is achieved by allowing related                 explicit allowance is made by statute or
+                                                                                                                    documents under the corporate
+      companies to provide advice while at                    regulation for preparation or filing by an
+                                                                                                                    organizational scenario described by
+      the same time precluding them from                      ‘‘authorized agent.’’ Examples of
+                                                                                                                    this commenter would constitute the
+      preparing and filing documentation.                     documents for which there is an explicit
+         Comment: The prohibition against                     allowance for action by an authorized                 performance of customs business in
+      document preparation and filing should                  agent are protests, ruling requests, and              violation of the broker statute. Adoption
+      be lifted if steps are taken to ensure that             certain drawback documents. Since the                 of the proposed regulatory amendments
+      the importer of record remains liable.                  proposed definition of ‘‘corporate                    would not alter that fact. The purpose
+         Response: By focusing on the liability               compliance activity’’ contained no                    of this rulemaking initiative is to
+      of the importer of record, this comment                 limitation or exception regarding the                 facilitate the exercise of reasonable care,
+      appears to misconstrue CBP’s primary                    scope of document preparation and                     not to facilitate circumvention of the
+      focus in this matter, which was the                     filing, the prohibition would apply to                statutory obligation to seek the
+      customs broker statute and regulations.                 those specific examples mentioned by                  assistance of a licensed broker when a
+      The exception regarding document                        this commenter to the extent that they                company, for its own business reasons,
+      preparation and filing by a related                     involve a customs business activity.                  chooses not to have employees who can
+      company was included in the definition                  However, a determination on whether a                 prepare and file documents with CBP.
+      of ‘‘corporate compliance activity’’ only               specific action constitutes a customs                    Comment: CBP needs to further define
+      in recognition of the explicit terms of 19              business activity can only be made on                 what constitutes ‘‘preparation’’ within
+      U.S.C. 1641 and not in order to suggest                 a case-by-case basis, for example                     the context of a corporate compliance
+      that an importer of record’s liability                  through the binding ruling process.                   activity. Does the gathering and
+      would cease if the documents were                          Comment: Certain activities should be              organization of information fall within
+      prepared and filed by a related                         specifically authorized in the regulatory             the definition? Does it include the
+      company. The legal obligations of                       text (for example, classifying and                    preparation of background
+      importers of record, whether contractual                valuing goods, providing advice on                    documentation whose contents will be
+      under their bonds or otherwise imposed                  origin marking requirements, providing                reflected on the entry?
+      by other statutes or regulations, will                  training to related companies, preparing                 Response: The proposed definition of
+      remain undisturbed by this amendment                    responses to marking and penalty                      ‘‘corporate compliance activity,’’ which
+      to the customs broker regulations.                      notices and prior disclosures, and                    precludes the ‘‘actual preparation or
+         Comment: The regulations pertaining                  representing companies before CBP in                  filing of the documents or their
+      to ‘‘corporate compliance activity’’                    an audit). Alternatively, the definition              electronic equivalents,’’ in effect
+      should restrict document preparation                    of ‘‘corporate compliance activity’’                  addresses the issue raised in this
+      and filing to those entry documents that                should be amended to include offering                 comment. The word ‘‘actual’’ is
+      are required to be filed under 19 U.S.C.                specific advice on the classification,                intended to emphasize that the
+      1484.                                                   valuation, or admissibility of                        documents in question are those that
+         Response: CBP disagrees, because the                 merchandise.                                          will be filed with CBP. Therefore, any
+      document preparation and filing aspect                     Response: CBP does not believe that                work performed in anticipation of
+      of ‘‘customs business’’ extends to                      it would be advisable to include specific             document preparation, including the
+      preparation and filing activities                       authorized activities within the                      gathering and organizing of information
+      performed after the filing of the entry                 regulations, because it would be                      and its recordation on background
+      and entry summary. This rule is                         impractical to list every conceivable                 paperwork, will be allowed under this
+      reflected in 19 CFR 111.2(b)(2)(i)(D),                  activity that related companies may                   provision.
+
+
+VerDate jul<14>2003   17:25 Aug 08, 2003   Jkt 200001   PO 00000   Frm 00013   Fmt 4700   Sfmt 4700   E:\FR\FM\11AUR1.SGM   11AUR1
+      47458             Federal Register / Vol. 68, No. 154 / Monday, August 11, 2003 / Rules and Regulations
+
+         Comment: It is unclear whether                       mere providing of advice to a related                 change in the corporation’s SOPs as
+      employees of a corporate compliance                     company may present no problem, if a                  regards compliance activities.
+      office will be able to discuss with CBP                 corporation wishes to transact customs                   Although the Mod Act amended 19
+      issues concerning a related company’s                   business (for example, prepare and file               U.S.C. 1484 by imposing a reasonable
+      import transactions.                                    documents) for others, it must obtain a               care responsibility on importers of
+         Response: Discussions with CBP                       corporate license of its own. This                    record, it did not eliminate or modify
+      regarding import transactions may                       requirement does not disappear simply                 the requirement in 19 U.S.C. 1641 that
+      amount to the transaction of customs                    because the corporation has a person on               a person have a broker’s license to
+      business given that the statutory                       its payroll who is individually licensed,             conduct customs business on behalf of
+      definition of ‘‘customs business’’                      because the employee’s licensed status                others. The Mod Act also made no
+      includes ‘‘those activities involving                   does not confer a similar status on the               changes to the identity of the persons
+      transactions with the Customs Service                   employer. Furthermore, the actions of                 who, pursuant to 19 U.S.C. 1484, have
+      * * *’’ However, CBP recognizes that                    the employee performed during the                     the right to make entry. Those persons
+      preventing communication between                        regular course of his employment will                 are the owner or purchaser of the
+      corporate compliance offices and CBP                    be attributed to his employer, not to him             imported merchandise, or a licensed
+      would frustrate the primary purpose of                  individually. An analogy may be drawn                 broker who has been appointed by the
+      such an office, that is, to provide                     to the situation in which an insurance                owner, purchaser or consignee.
+      accurate advice to the related company.                 company hires an attorney to work in its              Consequently, CBP in defining
+      In another example of making an                         policy underwriting department: the                   ‘‘corporate compliance activity’’ had to
+      accommodation between broker                            employment of the attorney does not                   take into account the requirements of
+      licensing and reasonable care                           entitle the insurance company to                      the broker and entry statutes. By
+      requirements, CBP has determined that                   practice law.                                         proposing the addition of an explicit
+      representatives of corporate compliance                    Comment: Most corporations with                    provision allowing related companies to
+      offices may communicate directly with                   centralized customs compliance                        have centralized compliance
+      CBP on behalf of related companies                      functions have put into place standard                departments whose role would be
+      regarding the activities performed by the               operating procedures (‘‘SOPs’’) for                   advisory in nature, CBP attempted to
+      corporate compliance office to ensure                   responding to CBP inquiries, submitting               strike a balance between an importer’s
+      that reasonable care was used in                        documents to CBP, and working with                    reasonable care obligations and the
+      connection with preparation and filing                  their various customs brokers. If CBP                 proscription regarding the performance
+      of Customs documents. However, they                     takes a strict approach to what                       of customs business on behalf of others
+      should be prepared to demonstrate their                 constitutes the actual preparation and                without a broker’s license. It is the
+      authority to represent the interests of                 filing of documents, corporations will                position of CBP that the proposed
+      the related companies by presentation of                be forced to redesign their SOPs to limit             amendments are not restrictive in their
+      a power of attorney or other letter of                  their compliance activities. Such                     effect and that they will foster
+      authorization.                                          changes would probably include a                      compliance with importers’ reasonable
+         Comment: It is unclear whether there                 restructuring of the corporation’s                    care obligations.
+      would be a violation of the proposed                    relationship with its customs brokers to                 Comment: The development of the
+      rule if a corporate compliance office                   ensure that in-house customs                          Automated Commercial Environment
+      were to supply specific tariff                          compliance personnel only provide                     (ACE), and the possibility that future
+      information in writing to a related                     information to customs brokers and,                   entries will be filed over the Internet,
+      company. This needs to be clarified, as                 perhaps, review any documents to be                   provides the perfect opportunity for
+      do questions arising over whether                       filed with CBP. Restricting the in-house              CBP to look at changing practices. ACE
+      related companies can file ruling                       compliance activities in this manner                  will allow all parties to a customs
+      requests or protests on behalf of each                  does not advance the policy goal of                   transaction the ability to input
+      other.                                                  fostering reasonable care under the Mod               information about the transaction. It is
+         Response: No violation would occur if                Act.                                                  out of step for CBP to restrict these
+      the compliance office were simply                          Response: A reference to document                  activities to independent customs
+      supplying the specific tariff information               ‘‘preparation’’ was added to the                      brokers.
+      to the related company. The related                     definition of ‘‘customs business’’ in the                Response: The proposed regulations
+      company importer could then use the                     broker statute by section 648 of the Mod              would enhance, not restrict, the ability
+      information to fill out the                             Act, and this statutory change has been               of related companies (including those
+      documentation to be filed with CBP, or                  in effect since December 8, 1993. The                 that have in-house brokers) to engage in
+      turn it over to a broker for that purpose.              proposed regulatory changes at issue                  certain activities that previously under
+      On the issue of ruling requests and                     here did not attempt to impose a change               the broker regulations were restricted to
+      protests, 19 CFR 177.1(c) and 19 CFR                    in the meaning of document                            importers or their appointed brokers.
+      174.12(a)(6), respectively, permit an                   preparation. Moreover, as already                     The liberalization in the proposed
+      ‘‘authorized agent’’ to file those                      pointed out in this comment discussion,               regulatory changes had to stop at
+      documents.                                              the reference to ‘‘actual’’ preparation in            document preparation and filing in
+         Comment: Please explain why                          the proposed regulatory text was                      order to ensure the most appropriate
+      companies that employ in-house                          intended to clarify that permissible                  balance between reasonable care
+      customs brokers cannot provide advice,                  corporate compliance activities include               obligations and the terms of the broker
+      or prepare and file documents, on behalf                activities leading up to, but not in fact             statute.
+      of related companies. Such                              directly involving, document                             Comment: CBP has recognized that
+      centralization would help to achieve                    preparation. Therefore, to the extent that            the effectiveness of its new security
+      high compliance rates.                                  a corporation has been in compliance                  measures (for example, C-TPAT,
+         Response: The broker statute makes                   with the statutory standard since the                 Account Management, Importer Self-
+      provision for various types of broker’s                 adoption of the Mod Act amendment in                  Assessment) are enhanced by corporate
+      licenses: individual, corporate,                        1993, the proposed regulatory                         centralization of customs functions, yet
+      association, or partnership. While the                  amendments would not require any                      the proposed rule limits the ability of
+
+
+VerDate jul<14>2003   17:25 Aug 08, 2003   Jkt 200001   PO 00000   Frm 00014   Fmt 4700   Sfmt 4700   E:\FR\FM\11AUR1.SGM   11AUR1
+                        Federal Register / Vol. 68, No. 154 / Monday, August 11, 2003 / Rules and Regulations                                         47459
+
+      companies to effectively centralize                     limited exceptions when interpreting                  under common control with, any
+      import operations.                                      the definition.                                       person.’’ According to a notice entitled
+         Response: As stated throughout this                     Response: CBP also considered this                 ‘‘Transfer Pricing; Related Party
+      comment discussion, both CBP and                        option when formulating the regulatory                Transactions’’ published in the Federal
+      importers must operate within the                       proposals. However, for essentially the               Register (58 FR 5445) on January 21,
+      confines of existing law. In this case due              same reasons stated in the preceding                  1993, determinations of ‘‘control’’ must
+      regard must be given to the entry and                   comment response for not changing the                 be made on a case by case basis within
+      broker provisions of 19 U.S.C. 1484 and                 definition of a ‘‘person,’’ CBP decided               the context of the administrative review
+      1641. CBP believes that the proposed                    not to adopt this approach.                           procedures available to the importing
+      regulatory changes will enhance, rather                    Comment: The proposed rule does not                public under parts 174 and 177 of the
+      than limit, the ability of related                      clarify the distinction between the                   Customs Regulations. The adoption of a
+      companies to centralize their import                    assigning of a Harmonized Tariff                      definition that requires the issuance of
+      operations. To the extent that the                      Schedule number to inbound items for                  a protest review decision or a ruling to
+      proposed amendments may not go as far                   entry submission to CBP and the review                determine if a party qualifies would be
+      as the commenter would like, that is a                  of internal classification databases. The             difficult to administer, and, as such,
+      function of the limits imposed by the                   former is a part of the entry process, and            would not be appropriate in the present
+      statutory provisions in question.                       is thus customs business, while the                   regulatory context.
+         Comment: As an alternative to the                    latter is merely a corporate compliance                  Comment: As an alternative to the 50
+      suggested changes, the definition of                    activity.                                             percent ownership requirement, the rule
+      ‘‘person’’ in 19 CFR 111.1 could be                        Response: While CBP agrees that the                should allow ownership of some equity
+      changed so that the parenthetical phrase                tariff classification of items to be                  or voting shares coupled with proof of
+      ‘‘(including subsidiaries and sister                    entered may constitute a customs                      the retention of substantive management
+      companies)’’ is added after the word                    business activity depending on the                    rights, such as the right to designate
+      ‘‘corporation.’’ With a definition such as              context in which it is done, this                     officers or directors. Such a standard
+      this, corporations could conduct the                    regulatory initiative also recognizes that            would take into account modern forms
+      same activities for subsidiaries as they                some accommodation must be made to                    of corporate organization while also
+      do for themselves.                                      enable companies to meet their                        assuring that only those entities exerting
+         Response: CBP examined but rejected                  reasonable care obligations. To this end,             control were engaged in permissible
+      this approach when drafting the                         the proposed regulations would allow a                compliance activity.
+      proposed regulations. Altering the                      compliance department to provide tariff                  Response: Receiving accurate
+      definition of ‘‘person’’ in such a manner               classification advice to a sister or parent           information from importers is crucial to
+      that subsidiaries are considered to be                  entity for all purposes, including advice             CBP’s mission. The agency fosters
+      the same person as their parent would                   regarding the assigning of tariff numbers             accuracy through the issuance of
+      have consequences that go beyond the                    for placement on an entry. However,                   informed compliance publications and
+      corporate compliance issue at hand.                     that compliance department may not                    binding rulings and by offering outreach
+      This is because the new definition will                 prepare the actual entry document.                    programs to the importing community.
+      apply to everything that takes place                       Comment: The proposed definitions                  It also makes use of the procedures that
+      under part 111 of the Customs                           of eligible related parties are clear and             enable it to seek redress against persons
+      Regulations, not just to corporate                      do not create any particular problems.                who file inaccurate or incomplete entry
+      compliance activities. Since a person                      Response: CBP agrees that the                      documentation. Among its options in
+      must obtain a license to conduct                        definitions are clear. However, as                    this regard, CBP can assess liquidated
+      customs business as a broker, questions                 indicated later in this comment                       damages against an importer of record
+      would inevitably arise whenever a                       discussion, some adjustments to the                   for a breach of the basic importation
+      parent or subsidiary corporation applied                proposed text are made in this final rule             bond, or discipline licensed brokers
+      for a license. For example, would a                     document in response to concerns                      pursuant to 19 U.S.C. 1641. Corporate
+      license granted to a parent also cover its              raised in other comments.                             compliance offices under this new
+      subsidiaries, since by definition they                     Comment: CBP should replace the                    regulatory scheme will not be subject to
+      would be one and the same person? Or                    proposed related party definition with                similar actions by CBP, because they
+      would a subsidiary even have the right                  the related party standard employed for               will not be importers of record or, in
+      to apply for a license in its own name,                 customs valuation purposes. One                       most cases, licensed brokers. Absent
+      given that its identity had been                        commenter specifically suggested that                 some assurance of accountability, CBP
+      subsumed into that of the parent?                       CBP should resort to the more limited                 would be reluctant to allow an
+      Furthermore, the legal separation                       related party definition as expressed in              unlicensed third party to participate in
+      between parent and subsidiary                           19 U.S.C. 1401a(g)(1)(G).                             the entry process, because the accuracy
+      corporations is recognized elsewhere in                    Response: CBP believes that the                    of the information generated by that
+      the Customs Regulations, and thus the                   related party definition used generally               third party may be questionable. CBP, in
+      elimination of that separation from the                 for valuation purposes is too broad for               imposing a substantial ownership
+      broker regulations would not only create                application in the context under review               standard (that is, more than 50 percent
+      a legal inconsistency but would also                    here. For example, the valuation                      of the voting shares), seeks to establish
+      have the potential to create confusion in               definition includes relationships                     what might be best described as
+      other regulatory contexts.                              between family members. Its wholesale                 cascading accountability by ensuring
+         Comment: A better approach would                     adoption would thus be inappropriate.                 that entities offering compliance
+      be to change the definition of ‘‘for one’s                 The narrower suggestion, that CBP                  services are accountable to importers
+      own account’’ to clearly encompass the                  use the more limited related party                    who are, in turn, accountable to CBP.
+      transaction of customs business on                      definition as set forth in 19 U.S.C.                  Accordingly, the proposed standard is
+      behalf of subsidiary companies. In this                 1401a(g)(1)(G), is also unacceptable.                 retained in the final rule. With regard to
+      manner, the definition of ‘‘customs                     That provision confers a relationship on              the point concerning modern forms of
+      business’’ could remain unchanged, and                  ‘‘[t]wo or more persons directly or                   corporate organization, see the response
+      it would be unnecessary to carve out                    indirectly controlling, controlled by, or             to the next comment, which also
+
+
+VerDate jul<14>2003   17:25 Aug 08, 2003   Jkt 200001   PO 00000   Frm 00015   Fmt 4700   Sfmt 4700   E:\FR\FM\11AUR1.SGM   11AUR1
+      47460             Federal Register / Vol. 68, No. 154 / Monday, August 11, 2003 / Rules and Regulations
+
+      discusses the replacement of the                        proposed regulatory amendments                        appropriate alphabetical order to read as
+      reference to ‘‘voting shares.’’                         should be adopted as a final rule with                follows:
+         Comment: The proposed definition of                  the changes discussed above.
+      related parties only refers to voting                                                                         § 111.1   Definitions.
+      shares of corporations and does not                     Executive Order 12866                                 *     *      *     *     *
+      address other voting interests such as                    This document does not meet the                        Corporate compliance activity.
+      joint ventures, partnerships, limited                   criteria for a ‘‘significant regulatory               ‘‘Corporate compliance activity’’ means
+      partnerships, limited liability                         action’’ as specified in E.O. 12866.                  activity performed by a business entity
+      companies, or any other legal structure                                                                       to ensure that documents for a related
+      now or hereafter existing. Such                         Regulatory Flexibility Act                            business entity or entities are prepared
+      situations should be considered, and all                   Pursuant to the provisions of the                  and filed with Customs using
+      possible business entities should be                    Regulatory Flexibility Act (5 U.S.C. 601              ‘‘reasonable care’’, but such activity
+      addressed, by the regulations.                          et seq.), it is certified that the                    does not extend to the actual
+         Response: Even though CBP believes                   amendments will not have a significant                preparation or filing of the documents
+      that the 50 percent ownership standard                  economic impact on a substantial                      or their electronic equivalents. For
+      should be retained as stated above, CBP                 number of small entities. CBP believes                purposes of this definition, a ‘‘business
+      also recognizes that in today’s business                that the amendments will have only a                  entity’’ is an entity that is registered or
+      environment relationships may be                        minimal impact on overall customs                     otherwise on record with an appropriate
+      forged between companies that fall                      broker operations because they do not                 governmental authority for business
+      outside of the traditional corporate                    authorize the preparation of documents                licensing, taxation, or other legal
+      parent/subsidiary structure.                            and the filing of documents with CBP,                 purposes, and the term ‘‘related
+      Accordingly, in the regulatory text                     which constitute the bulk of customs                  business entity or entities’’ encompasses
+      adopted in this final rule document,                    business services provided by brokers.                a business entity that has more than a
+      references to parent, subsidiary, and                   CBP also believes that the amendments                 50 percent ownership interest in
+      sister corporations are replaced with the               will provide positive economic and                    another business entity, a business
+      more generic terms ‘‘business entity’’                  related benefits to other members of the              entity in which another business entity
+      and ‘‘related business entity or entities,’’            import community. Accordingly, the                    has more than a 50 percent ownership
+      with ‘‘business entity’’ defined as ‘‘an                amendments are not subject to the                     interest, and two or more business
+      entity that is registered or otherwise on               regulatory analysis or other                          entities in which the same business
+      record with an appropriate                              requirements of 5 U.S.C. 603 and 604.                 entity has more than a 50 percent
+      governmental authority for business                                                                           ownership interest.
+      licensing, taxation, or other legal                     Drafting Information
+                                                                                                                    *     *      *     *     *
+      purposes.’’ In addition, because voting                   The principal author of this document
+      shares are not the exclusive basis for                  was Francis W. Foote, Office of                       Robert C. Bonner,
+      determining the ownership level in a                    Regulations and Rulings, Bureau of                    Commissioner, Customs and Border
+      business, the references to ‘‘more than                 Customs and Border Protection.                        Protection.
+      50 percent of the voting shares’’ have                  However, personnel from other offices                 [FR Doc. 03–20327 Filed 8–8–03; 8:45 am]
+      been replaced in the final regulatory text              participated in its development.                      BILLING CODE 4820–02–P
+      with more general references to ‘‘more
+      than a 50 percent ownership interest.’’                 List of Subjects in 19 CFR Part 111
+         Comment: CBP should adopt a                            Administrative practice and
+      regulation to allow those entities                                                                            DEPARTMENT OF STATE
+                                                              procedure, Brokers, Customs duties and
+      transacting customs business on behalf                  inspection, Imports, Licensing,                       22 CFR Part 41
+      of related affiliates to certify to CBP,                Penalties, Reporting and recordkeeping
+      upon request, that the entity exercises                 requirements.                                         [Public Notice 4439]
+      ‘‘responsible supervision and control’’
+      over the affiliate’s customs activity.                  Amendments to the Regulations                         Visas: Documentation of
+         Response: CBP is uncertain as to the                                                                       Nonimmigrants Under the Immigration
+                                                              ■ For the reasons stated in the preamble,
+      purpose behind this suggestion. The                                                                           and Nationality Act
+                                                              part 111 of the Customs Regulations (19
+      exercise of responsible supervision and
+                                                              CFR part 111) is amended as set forth                 AGENCY: Department of State
+      control is a concept that applies to
+                                                              below.
+      licensed customs brokers, upon whom                                                                           ACTION: Final rule.
+      that duty falls whenever they engage in                 PART 111—CUSTOMS BROKERS
+      customs brokerage activities. A broker                                                             SUMMARY: The Department is amending
+      can be sanctioned by CBP for failing to                 ■ 1. The general authority citation for    its regulations to add two new
+      exercise responsible supervision and                    Part 111 continues to read as follows:     nonimmigrant symbols to the
+      control. Since compliance departments                                                              nonimmigrant classification table. The
+                                                                Authority: 19 U.S.C. 66, 1202 (General
+      will not be required to have broker                     Note 23, Harmonized Tariff Schedule of the amendments are necessary to
+      licenses in cases covered by this new                   United States), 1624, 1641.                implement recently enacted legislation.
+      regulatory provision, the suggestion of                                                            On November 2, 2002, the President
+      this commenter does not appear to be                    *     *     *      *     *                 signed into law the ‘‘Border Commuter
+      relevant to the present exercise. For this              ■ 2. In § 111.1:                           Student Act of 2002’’. This legislation
+      reason, CBP declines to adopt the                       ■ a. The definition of ‘‘customs           creates two new nonimmigrant visa
+      suggested certification procedure.                      business’’ is amended by adding at the     classifications (F3 and M3) for citizens
+                                                              end of the last sentence before the period and residents of Mexico or Canada who
+      Conclusion                                              the words ‘‘and does not include a         seek to commute into the United States
+        Based on the comments received and                    corporate compliance activity’’; and       for the purpose of attending an
+      the analysis of those comments as set                   ■ b. A new definition of ‘‘corporate       approved F or M school. This rule adds
+      forth above, CBP believes that the                      compliance activity’’ is added in          these new classifications to the
+
+
+VerDate jul<14>2003   17:25 Aug 08, 2003   Jkt 200001   PO 00000   Frm 00016   Fmt 4700   Sfmt 4700   E:\FR\FM\11AUR1.SGM   11AUR1
+

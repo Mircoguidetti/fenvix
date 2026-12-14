@@ -1,0 +1,108 @@
+N=8 gruppo=0 awk: naturale 326.8600 3568.4850 | spost 0.10:2 294.1740 3211.6365 | spost 0.20:4 261.4880 2854.7880 | batt 0.5 268.1410 | batt 1 244.8371 | online s:0.10:2:0.8000 317.6400 3350.8370 | online s:0.20:4:0.9000 294.1740 3281.7805 | online b:0.5:0.9000 294.1740 3281.7805 | online b:1:0.8500 277.8310 3106.6692
+   naturale annuo               python   326.8600  awk   326.8600  diff rel 0.0e+00
+   naturale mesi                python  3568.4850  awk  3568.4850  diff rel 0.0e+00
+   spost 10% 2h futuro annuo    python   294.1740  awk   294.1740  diff rel 0.0e+00
+   spost 10% 2h futuro mesi     python  3211.6365  awk  3211.6365  diff rel 0.0e+00
+   spost 20% 4h futuro annuo    python   261.4880  awk   261.4880  diff rel 0.0e+00
+   spost 20% 4h futuro mesi     python  2854.7880  awk  2854.7880  diff rel 0.0e+00
+   batt 0,5 futuro annuo        python   268.1410  awk   268.1410  diff rel 0.0e+00
+   batt 1 futuro annuo          python   244.8371  awk   244.8371  diff rel 0.0e+00
+   spost 10% 2h passato annuo   python   317.6400  awk   317.6400  diff rel 0.0e+00
+   spost 10% 2h passato mesi    python  3350.8370  awk  3350.8370  diff rel 0.0e+00
+   spost 20% 4h passato annuo   python   294.1740  awk   294.1740  diff rel 0.0e+00
+   spost 20% 4h passato mesi    python  3281.7805  awk  3281.7805  diff rel 0.0e+00
+   batt 0,5 passato annuo       python   294.1740  awk   294.1740  diff rel 0.0e+00
+   batt 0,5 passato mesi        python  3281.7805  awk  3281.7805  diff rel 0.0e+00
+   batt 1 passato annuo         python   277.8310  awk   277.8310  diff rel 0.0e+00
+   batt 1 passato mesi          python  3106.6692  awk  3106.6692  diff rel 0.0e+00
+   MASSIMA DIFFERENZA RELATIVA 0.0e+00
+N=8 gruppo=1 awk: naturale 225.7590 2580.9340 | spost 0.10:2 203.1831 2322.8406 | spost 0.20:4 180.6072 2064.7472 | batt 0.5 187.0586 | batt 1 172.7394 | online s:0.10:2:0.8000 221.6796 2414.5601 | online s:0.20:4:0.9000 203.1831 2363.5611 | online b:0.5:0.9000 206.5980 2370.8793 | online b:1:0.8500 191.8951 2232.2521
+   naturale annuo               python   225.7590  awk   225.7590  diff rel 0.0e+00
+   naturale mesi                python  2580.9340  awk  2580.9340  diff rel 0.0e+00
+   spost 10% 2h futuro annuo    python   203.1831  awk   203.1831  diff rel 0.0e+00
+   spost 10% 2h futuro mesi     python  2322.8406  awk  2322.8406  diff rel 0.0e+00
+   spost 20% 4h futuro annuo    python   180.6072  awk   180.6072  diff rel 0.0e+00
+   spost 20% 4h futuro mesi     python  2064.7472  awk  2064.7472  diff rel 0.0e+00
+   batt 0,5 futuro annuo        python   187.0586  awk   187.0586  diff rel 0.0e+00
+   batt 1 futuro annuo          python   172.7394  awk   172.7394  diff rel 0.0e+00
+   spost 10% 2h passato annuo   python   221.6796  awk   221.6796  diff rel 0.0e+00
+   spost 10% 2h passato mesi    python  2414.5601  awk  2414.5601  diff rel 0.0e+00
+   spost 20% 4h passato annuo   python   203.1831  awk   203.1831  diff rel 0.0e+00
+   spost 20% 4h passato mesi    python  2363.5611  awk  2363.5611  diff rel 0.0e+00
+   batt 0,5 passato annuo       python   206.5980  awk   206.5980  diff rel 0.0e+00
+   batt 0,5 passato mesi        python  2370.8793  awk  2370.8793  diff rel 0.0e+00
+   batt 1 passato annuo         python   191.8951  awk   191.8951  diff rel 0.0e+00
+   batt 1 passato mesi          python  2232.2521  awk  2232.2521  diff rel 0.0e+00
+   MASSIMA DIFFERENZA RELATIVA 0.0e+00
+N=8 gruppo=2 awk: naturale 330.0410 3750.1840 | spost 0.10:2 297.0369 3375.1656 | spost 0.20:4 264.0328 3000.1472 | batt 0.5 257.6146 | batt 1 237.7754 | online s:0.10:2:0.8000 298.9935 3411.6407 | online s:0.20:4:0.9000 300.7405 3431.5447 | online b:0.5:0.9000 299.7270 3430.5312 | online b:1:0.8500 301.1540 3274.5340
+   naturale annuo               python   330.0410  awk   330.0410  diff rel 0.0e+00
+   naturale mesi                python  3750.1840  awk  3750.1840  diff rel 0.0e+00
+   spost 10% 2h futuro annuo    python   297.0369  awk   297.0369  diff rel 0.0e+00
+   spost 10% 2h futuro mesi     python  3375.1656  awk  3375.1656  diff rel 0.0e+00
+   spost 20% 4h futuro annuo    python   264.0328  awk   264.0328  diff rel 0.0e+00
+   spost 20% 4h futuro mesi     python  3000.1472  awk  3000.1472  diff rel 0.0e+00
+   batt 0,5 futuro annuo        python   257.6146  awk   257.6146  diff rel 0.0e+00
+   batt 1 futuro annuo          python   237.7754  awk   237.7754  diff rel 0.0e+00
+   spost 10% 2h passato annuo   python   298.9935  awk   298.9935  diff rel 0.0e+00
+   spost 10% 2h passato mesi    python  3411.6407  awk  3411.6407  diff rel 0.0e+00
+   spost 20% 4h passato annuo   python   300.7405  awk   300.7405  diff rel 0.0e+00
+   spost 20% 4h passato mesi    python  3431.5447  awk  3431.5447  diff rel 0.0e+00
+   batt 0,5 passato annuo       python   299.7270  awk   299.7270  diff rel 0.0e+00
+   batt 0,5 passato mesi        python  3430.5312  awk  3430.5312  diff rel 0.0e+00
+   batt 1 passato annuo         python   301.1540  awk   301.1540  diff rel 0.0e+00
+   batt 1 passato mesi          python  3274.5340  awk  3274.5340  diff rel 0.0e+00
+   MASSIMA DIFFERENZA RELATIVA 0.0e+00
+N=8 gruppo=3 awk: naturale 287.1160 3312.5940 | spost 0.10:2 258.4044 2981.3346 | spost 0.20:4 229.6928 2650.0752 | batt 0.5 247.2675 | batt 1 229.9691 | online s:0.10:2:0.8000 280.3983 3176.7183 | online s:0.20:4:0.9000 267.5744 3013.9779 | online b:0.5:0.9000 284.1400 3034.0889 | online b:1:0.8500 269.8430 2869.2671
+   naturale annuo               python   287.1160  awk   287.1160  diff rel 0.0e+00
+   naturale mesi                python  3312.5940  awk  3312.5940  diff rel 0.0e+00
+   spost 10% 2h futuro annuo    python   258.4044  awk   258.4044  diff rel 0.0e+00
+   spost 10% 2h futuro mesi     python  2981.3346  awk  2981.3346  diff rel 0.0e+00
+   spost 20% 4h futuro annuo    python   229.6928  awk   229.6928  diff rel 0.0e+00
+   spost 20% 4h futuro mesi     python  2650.0752  awk  2650.0752  diff rel 0.0e+00
+   batt 0,5 futuro annuo        python   247.2675  awk   247.2675  diff rel 0.0e+00
+   batt 1 futuro annuo          python   229.9691  awk   229.9691  diff rel 0.0e+00
+   spost 10% 2h passato annuo   python   280.3983  awk   280.3983  diff rel 0.0e+00
+   spost 10% 2h passato mesi    python  3176.7183  awk  3176.7183  diff rel 0.0e+00
+   spost 20% 4h passato annuo   python   267.5744  awk   267.5744  diff rel 0.0e+00
+   spost 20% 4h passato mesi    python  3013.9779  awk  3013.9779  diff rel 0.0e+00
+   batt 0,5 passato annuo       python   284.1400  awk   284.1400  diff rel 0.0e+00
+   batt 0,5 passato mesi        python  3034.0889  awk  3034.0889  diff rel 0.0e+00
+   batt 1 passato annuo         python   269.8430  awk   269.8430  diff rel 0.0e+00
+   batt 1 passato mesi          python  2869.2671  awk  2869.2671  diff rel 0.0e+00
+   MASSIMA DIFFERENZA RELATIVA 0.0e+00
+N=20 gruppo=0 awk: naturale 478.7740 5509.4285 | spost 0.10:2 430.8966 4958.4857 | spost 0.20:4 383.0192 4407.5428 | batt 0.5 409.0029 | batt 1 379.9053 | online s:0.10:2:0.8500 454.7239 5225.4648 | online s:0.20:4:0.9000 430.8966 5025.1797 | online b:0.5:0.9000 448.2005 5047.5020 | online b:1:0.8500 428.9410 4772.7258
+   naturale annuo               python   478.7740  awk   478.7740  diff rel 0.0e+00
+   naturale mesi                python  5509.4285  awk  5509.4285  diff rel 0.0e+00
+   spost 10% 2h futuro annuo    python   430.8966  awk   430.8966  diff rel 0.0e+00
+   spost 10% 2h futuro mesi     python  4958.4857  awk  4958.4857  diff rel 0.0e+00
+   spost 20% 4h futuro annuo    python   383.0192  awk   383.0192  diff rel 0.0e+00
+   spost 20% 4h futuro mesi     python  4407.5428  awk  4407.5428  diff rel 0.0e+00
+   batt 0,5 futuro annuo        python   409.0029  awk   409.0029  diff rel 0.0e+00
+   batt 1 futuro annuo          python   379.9053  awk   379.9053  diff rel 0.0e+00
+   spost 10% 2h passato annuo   python   454.7239  awk   454.7239  diff rel 0.0e+00
+   spost 10% 2h passato mesi    python  5225.4648  awk  5225.4648  diff rel 0.0e+00
+   spost 20% 4h passato annuo   python   430.8966  awk   430.8966  diff rel 0.0e+00
+   spost 20% 4h passato mesi    python  5025.1797  awk  5025.1797  diff rel 0.0e+00
+   batt 0,5 passato annuo       python   448.2005  awk   448.2005  diff rel 0.0e+00
+   batt 0,5 passato mesi        python  5047.5020  awk  5047.5020  diff rel 0.0e+00
+   batt 1 passato annuo         python   428.9410  awk   428.9410  diff rel 0.0e+00
+   batt 1 passato mesi          python  4772.7257  awk  4772.7258  diff rel 2.1e-08
+   MASSIMA DIFFERENZA RELATIVA 2.1e-08
+N=20 gruppo=1 awk: naturale 661.5105 7654.0800 | spost 0.10:2 595.3595 6888.6720 | spost 0.20:4 529.2084 6123.2640 | batt 0.5 561.6443 | batt 1 519.5877 | online s:0.10:2:0.8500 621.7356 7233.4638 | online s:0.20:4:0.9000 595.3595 7004.4606 | online b:0.5:0.9000 612.7380 7029.3690 | online b:1:0.8500 562.2839 6615.3239
+   naturale annuo               python   661.5105  awk   661.5105  diff rel 0.0e+00
+   naturale mesi                python  7654.0800  awk  7654.0800  diff rel 0.0e+00
+   spost 10% 2h futuro annuo    python   595.3595  awk   595.3595  diff rel 0.0e+00
+   spost 10% 2h futuro mesi     python  6888.6720  awk  6888.6720  diff rel 0.0e+00
+   spost 20% 4h futuro annuo    python   529.2084  awk   529.2084  diff rel 0.0e+00
+   spost 20% 4h futuro mesi     python  6123.2640  awk  6123.2640  diff rel 0.0e+00
+   batt 0,5 futuro annuo        python   561.6443  awk   561.6443  diff rel 0.0e+00
+   batt 1 futuro annuo          python   519.5877  awk   519.5877  diff rel 0.0e+00
+   spost 10% 2h passato annuo   python   621.7356  awk   621.7356  diff rel 0.0e+00
+   spost 10% 2h passato mesi    python  7233.4638  awk  7233.4638  diff rel 0.0e+00
+   spost 20% 4h passato annuo   python   595.3595  awk   595.3595  diff rel 0.0e+00
+   spost 20% 4h passato mesi    python  7004.4606  awk  7004.4606  diff rel 0.0e+00
+   batt 0,5 passato annuo       python   612.7380  awk   612.7380  diff rel 0.0e+00
+   batt 0,5 passato mesi        python  7029.3690  awk  7029.3690  diff rel 0.0e+00
+   batt 1 passato annuo         python   562.2839  awk   562.2839  diff rel 0.0e+00
+   batt 1 passato mesi          python  6615.3239  awk  6615.3239  diff rel 0.0e+00
+   MASSIMA DIFFERENZA RELATIVA 0.0e+00

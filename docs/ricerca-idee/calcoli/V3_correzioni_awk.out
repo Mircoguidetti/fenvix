@@ -1,5 +1,7 @@
+D1 vino: 40.5 EUR/t (composizione dal basso: 90% vetro, 10% cartone, 0% film; il .py ha 2% film -> 57)
 D1 vino 1,5 M bottiglie: vetro 675 t + cartone 75 t -> CAC 30375 EUR/anno; export 60% 18225; fee 30% sul 25-100% non chiesto: 1367-5468
-D2 pasta 20 M confezioni: film 120 t + cartone 400 t -> CAC 104880 EUR/anno; export 40% 41952; fee 30% sul 25-100% non chiesto: 3146-12586
+D2 pasta: 232.2 EUR/t (23% film, 77% cartone; il .py 'secco' ha 30% film -> 288)
+D2 pasta 20 M confezioni: film 120 t + cartone 400 t -> CAC 120720 EUR/anno; export 40% 48288; fee 30% sul 25-100% non chiesto: 3622-14486
 A 10 DDS/anno x 79.8 EUR/DDS (prezzo di mercato) = 798 EUR/anno: tetto di quanto un cliente paga oggi
 A 20 DDS/anno x 79.8 EUR/DDS (prezzo di mercato) = 1596 EUR/anno: tetto di quanto un cliente paga oggi
 A 40 DDS/anno x 79.8 EUR/DDS (prezzo di mercato) = 3192 EUR/anno: tetto di quanto un cliente paga oggi

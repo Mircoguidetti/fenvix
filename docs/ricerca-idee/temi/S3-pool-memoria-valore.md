@@ -1,9 +1,8 @@
 # S3 - Pool di memoria tra server (solo software): valore per il cliente e alternative gratuite
 
 Data: 14/12/2026. Ricercatore tema S3. Ruolo: prima avvocato del diavolo, poi difensore.
-**Versione 4**, dopo le revisioni esterne `revisione-S-giro1.md`, `revisione-S-giro2.md` e `revisione-S-giro3.md`.
-Le risposte ai rilievi, una per una, sono in `risposta-revisione-S-giro1.md`, `risposta-revisione-S-giro2.md` e
-`risposta-revisione-S-giro3.md`.
+**Versione 5**, dopo le revisioni esterne `revisione-S-giro1.md` ... `revisione-S-giro4.md`.
+Le risposte ai rilievi, una per una, sono in `risposta-revisione-S-giro1.md` ... `risposta-revisione-S-giro4.md`.
 
 **Pagine lette per intero (17):** S3001 (Pond v2, Azure), S3002 (Memtrade), S3003 (sfide della memoria disaggregata),
 S3004 (Proxmox VE HA/CRS, manuale 9.3), S3005 (forum Proxmox, Dynamic Load/auto-rebalance), S3006 (OpenStack,
@@ -17,6 +16,8 @@ S4001-S4010 (sito Kove e MemVerge, ora raggiungibili), S4017 (AIFM), R1005/R1006
 2026), S5003 (Optane P5810X), S5004 (Kioxia CM6/CD6), S5005 (prova StorageReview di NVMe Gen5, 2026), S5007 (ublk).
 **Aggiunte nel giro 4 (lette):** R8001 (FluidMem, ICDCS 2020, dal revisore), S6001 (StarWind, NVMe-oF su TCP/RDMA,
 4 KiB a coda 1; venditore); riletti S1021 r.61-63 (memoria "idle" di Google) e S1024 r.20-21 (Senpai, PSI).
+**Aggiunte nel giro 5 (lette):** RL001 (Meta TMO, ASPLOS 2022: rallentamento fisso con PSI, risparmio con SSD e
+con memoria compressa), RL002 (Google far memory, ASPLOS 2019: promotion rate, 32% di memoria fredda).
 **Bloccate:** S3009 (Watcher workload-balance, HTTP 404). S3011 (Kove) bloccata nel giro 1; nel giro 2 il sito Kove si
 apre (S4001-S4010).
 **Calcoli:** `calcoli/S3_pool_vs_tiering.py` (formula sul totale, uscita `.out`) e `calcoli/S3_pool_vs_tiering.awk`
@@ -27,10 +28,15 @@ livelli. Confronto automatico dei due: 65 righe x 6 colonne, scarto massimo 3 GB
 `calcoli/S3_pareggio_D.py` (formula + bisezione) e `calcoli/S3_pareggio_D.awk` (simulazione a blocchi + scansione):
 la lettura dell'NVMe del cliente D (5-120 µs) è un parametro insieme alla rete X; il pareggio è cercato dal programma.
 Confronto automatico `S3_pareggio_D_confronto.py`: 28 pareggi (scarto massimo 0,05 µs), 660 celle (scarto massimo 4 GB).
+**Giro 5:** `S3_fluidmem_vm.awk` con un generatore esatto (rilievo G4-B1): scarto con il metodo 1 sceso da 1,5 a 0,2 µs.
+Nuovo `calcoli/S3_caso2_ancore.py` / `.awk` (rilievi G4-M3, G4-M4): rapporti del caso 2 per tutti gli scenari VPS,
+(A) con due ancore del rallentamento e con le quote misurate da Meta; uscite `.out` e `_awk.out`, uguali entro 9 GB.
+Tolta da `S3_pareggio_D.awk` la riga "se il pool peggiora allora 0" (rilievo G4-B4): uscita identica (`cmp`).
 **Giro 4:** `S3_pareggio_D` con due colonne in più (X = 41 e 54,6 µs, TCP del kernel in VM) e la tabella 3 (caso
 "rallentamento ammesso fisso", rilievo G3-M2): confronto 28 pareggi (0,05 µs), 780 celle (4 GB), tabella 3 con
 4 K' (0,0 punti), 20 righe di (A) e 80 celle del pool (3 GB). Nuovo `calcoli/S3_fluidmem_vm.py` / `.awk` (formula
-contro simulazione + scansione): dalle medie in VM di R8001 al page fault remoto e a X; scarto massimo 1,5 µs.
+contro simulazione + scansione): dalle medie in VM di R8001 al page fault remoto e a X; scarto massimo 1,5 µs (nel
+giro 5 si è visto che era un errore del generatore casuale, non rumore: corretto, ora 0,2 µs).
 
 Legenda: [fonte: ID r.N] = letto da me nel file, riga N; "numero del venditore" = dato di chi vende o di un
 iperscalatore che parla di sé; [deduzione] = ragionamento mio; "non verificato" = non ho trovato la prova.
@@ -151,7 +157,7 @@ Risposta alla domanda "il ribilanciamento gratuito risolve lo stranding?": **in 
    GiB) [S4005 r.36]. MemVerge: oggi prodotti di memoria per agenti AI (MemoryBox, MemMachine); nel menu resta Memory
    Machine X per CXL [S4003]. FluidMem è un prototipo di ricerca aperto su KVM/OpenStack [S3015].
 
-### Riga comune S2/S3 sulla latenza (uguale nelle due schede; versione 4, dopo `revisione-S-giro3.md`)
+### Riga comune S2/S3 sulla latenza (uguale nelle due schede; versione 5, dopo `revisione-S-giro4.md`)
 
 Il confronto ha **due lati**, e vanno misurati tutti e due presso il cliente.
 
@@ -172,7 +178,8 @@ Il confronto ha **due lati**, e vanno misurati tutti e due presso il cliente.
   variante S_n = 9 µs copre in parte questo caso.
 - Quale NVMe usano i provider medi: **non verificato**.
 
-**Lato rete: X = tempo per portare 4 KiB dalla RAM di un altro server** (in più del software):
+**Lato rete: X = tempo per portare 4 KiB dalla RAM di un altro server** (in più del software; per la misura in VM
+qui sotto X è invece il ritardo che resta visibile, vedi lì):
 - RDMA: 4-5 µs [S2002, S2003 4,3 µs, S2015 5 µs].
 - TCP **in user space** (DPDK, 25 GbE): 10,9 µs al p90 per 4 KiB, contro 6,9 µs di RDMA nello stesso test [S4017
   r.579, r.610, r.877-887]. Attenzione: è un oggetto letto da una libreria, **senza page fault**. È la fonte
@@ -185,11 +192,19 @@ Il confronto ha **due lati**, e vanno misurati tutti e due presso il cliente.
   compreso), contro 18 µs con NVMe-oF su RDMA nello stesso test, cioè 16 µs in più [S6001 r.277-325, r.533, r.599].
   Host, non VM; prova pubblicata da un venditore (StarWind). Il "locale 15 µs" della stessa pagina è a 6 job × coda 4
   [S6001 r.336-346], non a coda 1: non lo uso.
-- TCP del kernel **dentro una VM KVM** (nuovo, giro 4; unica misura in VM che ho): FluidMem con Memcached su
-  IP-su-InfiniBand a 40 Gb/s [R8001 r.321-327]. Confrontato con FluidMem su DRAM locale nello stesso banco, e tolto
-  il quarto di accessi serviti dalla DRAM locale [R8001 r.402, r.452-454]: **X ≈ 41-59 µs, 55 µs con quota locale
-  25%** [calcolo `S3_fluidmem_vm.py` e `.awk`, due modi]. Limiti: schede InfiniBand e non Ethernet, CPU del
-  2013-2016, kernel 4.10/4.20, X comprende anche il server memcached.
+- TCP del kernel **dentro una VM KVM** (giro 4, corretto nel giro 5, rilievo G4-M1; unica misura in VM che ho):
+  FluidMem con Memcached su IP-su-InfiniBand a 40 Gb/s [R8001 r.321-327]. Confrontato con FluidMem su DRAM locale
+  nello stesso banco, e tolta la quota di accessi serviti dalla DRAM locale, che la fonte dà "slightly over 25%"
+  [R8001 r.402, r.452-454]: **X ≈ 55-59 µs** (quota locale 25-30%) [calcolo `S3_fluidmem_vm.py` e `.awk`, due modi,
+  scarto 0,2 µs]. Nel giro 4 scrivevo "41-55": il 41 vale solo con quota locale 0, che la fonte esclude.
+  **Questo X non è il tempo di rete:** è il ritardo che resta visibile nel percorso FluidMem, che sovrappone
+  letture e scritture asincrone ("asynchronous optimizations effectively hide network latency" [R8001 r.445-448]).
+  Prova: la stessa sottrazione dà 0,0 µs per RAMCloud su InfiniBand, mentre la lettura sincrona da RAMCloud,
+  misurata a parte, è 15,6 µs di media [R8001 Tabella I, r.438-449]. Con lo swap del kernel, senza quelle
+  sovrapposizioni, il ritardo può essere più alto (non verificato). Limiti: schede InfiniBand e non Ethernet, CPU
+  del 2013-2016, kernel 4.10/4.20, X comprende anche il server memcached.
+- Misura **diretta** del solo TCP del kernel per 4 KiB (senza disco e senza FluidMem): **non trovata** (giro 5, due
+  ricerche). La più vicina resta la differenza NVMe-oF/TCP meno NVMe-oF/RDMA nello stesso test, +16 µs [S6001].
 - TCP del kernel, GET memcached remoto: 73 contro 22 µs, ma con "an additional full Memcached hop" [S1020
   r.500-511]: è un punto, **non un minimo** del TCP del kernel.
 - TCP su 10 GbE con Xeon del 2013: RTT 155 µs [S3016 r.505-508]; "hundreds of microseconds" [S3016 r.33-34; S1005
@@ -208,9 +223,16 @@ Il confronto ha **due lati**, e vanno misurati tutti e due presso il cliente.
   106,6 µs (swap su SSD locale, modello non indicato). Per page fault remoto (tolto il quarto locale): **84-88 µs
   con TCP del kernel, contro 139-142 µs dello swap su SSD e 52-56 µs dello swap su NVMe-oF RDMA** [calcolo
   `S3_fluidmem_vm`]. In questo banco il TCP del kernel in VM ha **battuto lo swap su SSD locale anche in latenza**
-  e ha perso contro RDMA. In Graph500 "the Memcached backend for FluidMem performs better than swap backed by NVMeoF
-  and SSD" [R8001 r.511-517] (WSS al 120% della DRAM). Limiti: un solo banco, vecchio, IP-su-InfiniBand, SSD di
-  modello ignoto, software diverso (FluidMem contro swap).
+  e ha perso contro RDMA. Avvertenza (giro 5, rilievo G4-B5): con lo swap il GB di DRAM della VM contiene anche
+  il sistema operativo (circa 300 MB [R8001 r.496-499]), con FluidMem no [R8001 r.511-514]; con quota locale 17,5%
+  per lo swap, lo swap su SSD fa 127-129 µs per fault remoto invece di 139-142, e il TCP in VM (84-94 µs con quota
+  25-30%) resta sotto [calcolo `S3_fluidmem_vm`]. In Graph500 (WSS al 120% della DRAM) FluidMem con Memcached batte
+  lo swap su NVMe-oF e su SSD [R8001 r.515-517], **ma la fonte lo attribuisce alle pagine del kernel tolte dalla
+  DRAM, non alla rete** ("primarily because FluidMem allows more unused kernel pages to be removed from DRAM";
+  "due to full memory disaggregation" [R8001 r.511-519]); infatti batte anche lo swap su NVMe-oF RDMA, più veloce
+  per fault (giro 5, rilievo G4-M2). È un argomento per il **modo** (gestione fine delle pagine, tipo FluidMem),
+  non per il trasporto. Limiti: un solo banco, vecchio, IP-su-InfiniBand, SSD di modello ignoto, software diverso
+  (FluidMem contro swap).
 - userfaultfd da solo: 6 µs con 1 thread, 607 µs con 128 [S2015].
 [Deduzione] Lo swap del kernel non può usare uno stack TCP DPDK: servono userfaultfd (come FluidMem) o un disco a
 blocchi in user space (ublk esiste [S5007 r.63, r.81]; swap su ublk: non verificato). Quindi "software dello swap
@@ -220,7 +242,8 @@ blocchi in user space (ublk esiste [S5007 r.63, r.81]; swap su ublk: non verific
 scarto massimo 0,05 µs sui pareggi e 4 GB sui GB, confronto in `S3_pareggio_D_confronto.out`):
 - Ipotesi "stesso software dello swap + X" (limite alto): il pool aggiunge GB solo se **X < D**. Questo segue
   dall'ipotesi stessa (i due modi lo ritrovano, X* = D − 0,05 µs nella simulazione, ma non lo dimostrano).
-- Con X = 41-55 µs (TCP del kernel in VM, sopra) vuol dire: il pool aggiunge solo se **D > 41-55 µs**.
+- Con X = 55-59 µs (TCP del kernel in VM, ritardo visibile, sopra) vuol dire: il pool aggiunge solo se
+  **D > 55-59 µs** (con D = 60 è al limite).
 - Percorso FluidMem con RAMCloud al posto dell'ipotesi (InfiniBand, sistemi diversi: indicativo): il pool aggiunge
   GB solo se **D > 16,7-30,1 µs** (FluidMem 34,9-48,3 µs, software swap 18,2) o **D > 25,9-39,3 µs** (software 9);
   con il caso peggiore (86,2 µs) serve D > 68-77 µs. Anche questo è aritmetica, **D* = F − S_n** (rilievo G3-B4):
@@ -230,12 +253,12 @@ scarto massimo 0,05 µs sui pareggi e 4 GB sui GB, confronto in `S3_pareggio_D_c
 giro 4, rilievo G3-M1: nel giro 3 scrivevo "con SSD da 5-30 µs solo RDMA", in contraddizione con le tabelle).
 - Con **NVMe comuni (60-120 µs)** stanno sotto, come limiti alti: RDMA, TCP in user space (10,9 µs), TCP del kernel
   senza contesa (13-19 µs per 64 B; 4 KiB su NVMe-oF/TCP 34 µs in tutto) e anche l'unica misura del TCP del kernel
-  in VM (41-55 µs).
+  in VM (55-59 µs; con D = 60 al limite).
 - Con **SSD da 20-30 µs** passano, come limiti alti, RDMA, il TCP in user space e il TCP del kernel senza contesa
   (12,9-19 µs, ma per 64 B); le misure del TCP del kernel **a 4 KiB** stanno al limite o sopra (34 µs in tutto su
-  NVMe-oF/TCP, disco remoto compreso; 41-55 µs in VM).
+  NVMe-oF/TCP, disco remoto compreso; 55-59 µs in VM).
 - Con **SSD tipo Optane (5-6 µs)** solo RDMA.
-**Fonti poche e vecchie; una sola misura del TCP del kernel dentro una VM (2020, IP-su-InfiniBand, 41-55 µs).
+**Fonti poche e vecchie; una sola misura del TCP del kernel dentro una VM (2020, IP-su-InfiniBand, 55-59 µs).
 Servono tre numeri dal cliente: D del suo NVMe, X della sua rete, e il page fault completo.**
 
 ## 4. Difensore: dove il pool vale qualcosa

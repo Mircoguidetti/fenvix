@@ -19,7 +19,7 @@ Metodo (diverso dal metodo A, che e' una formula con rapporti letti nelle fonti)
   * phi = 5%, 10%, 15%: IPOTESI, non verificata. Corretto giro 2 (G2-1): U5020 r.42-43 (5,2% / 7,1%) misura
     altro (picchi di rete, alta tensione, tariffe orarie), non e' una conferma di phi. Indizi su un gruppo vero:
     Lage Weide (5 aziende, 8 allacci GV, GTO Stedin): rispettato il contratto per un anno e "10-15% extra" da
-    togliere tra le 16 e le 20 [RI005 r.300, r.310, detto dal coordinatore, non una misura]; il frigo sposta
+    togliere tra le 16 e le 20 [RI005 r.290-292, r.310, detto dal coordinatore, non una misura]; il frigo sposta
     0,5-1 MW [R5007 r.38]. Fluvius/Sweco: load balancing della sola ricarica -26 kW su 828 kW di picco
     [RI001 r.2302-2306, simulazione]. Nota: B sceglie la soglia del mese conoscendo il mese intero: e' un
     MASSIMO; un EMS senza previsione ottiene in media il 62-67% del taglio [REV_U1_giro2_previsione.out].

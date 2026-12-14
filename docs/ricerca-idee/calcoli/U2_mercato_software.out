@@ -1,8 +1,10 @@
 == 1. Pratiche di drawback all'anno, due modi indipendenti ==
   Modo 1 (GAO, conteggio ACE 2018-19): 35000 / 545 giorni x 365 = 23,440 pratiche/anno
   Modo 2 (CBP, stima ufficiale 2018): 2516 dichiaranti x 20,205 = 50,836 pratiche/anno (nel 2014: 120,000 da 6,000 dichiaranti)
-  Il Modo 1 conta solo le pratiche TFTEA in ACE nel periodo di passaggio (il vecchio regime era ancora
-  ammesso fino al 23/2/2019, U4022:99): e' basso. Uso il Modo 1 come limite basso, il Modo 2 come alto.
+  Il Modo 1 e' un CONTEGGIO: vale 1.34 mld$/anno = 107% del chiesto 2018; quindi copre
+  circa tutto il drawback (tolto 'basso perche' valeva il vecchio regime': non provato, rilievo M2).
+  Il Modo 2 e' una STIMA del carico di lavoro: 2.17 volte il Modo 1, differenza NON spiegata.
+  Uso il Modo 1 come valore basso e il Modo 2 come alto; l'indipendenza e' tra fonti (GAO contro CBP).
 
 == 2. V2: software ai broker a prezzo fisso per pratica (pratiche x prezzo) ==
   LIMITE BASSO CHE REGGE: 23,440 pratiche x 9.95 $ (unico prezzo verificato) = 0.23 M$/anno
@@ -11,11 +13,15 @@
   IPOTESI prezzo 1,000 $: 23.44 - 50.84 M$/anno
 
 == 3. V1a: licenza all'importatore che fa da se' (clienti x canone) ==
-  Numero di importatori che presentano il drawback da se': NON trovato. Tetto: tutti i dichiaranti CBP 2018.
-  Tetto (tutti i 2,516 dichiaranti, compresi i broker): 63-377 M$/anno (irrealistico: e' solo un tetto)
-  Esempio 10 clienti: 0.25-1.50 M$/anno
-  Esempio 50 clienti: 1.25-7.50 M$/anno
-  Limite basso che regge: non determinabile (nessun dato sui dichiaranti in proprio).
+  Riga: licenza di software di drawback a importatori-esportatori USA che presentano da se' con un
+  proprio sistema. Buttati: 2.516 dichiaranti PRA (con i broker) e 9.919 richiedenti (molti con broker, quota non nota).
+  Clienti possibili, IPOTESI CBP 2018: (9,919 - 4,129) x 5% = 290 richiedenti con un
+  sistema ACE proprio (non e' un conteggio; nessuna seconda fonte trovata sul numero).
+  Prezzo del venditore 25-150 k$/anno ('+', 'Mid-market platforms run lower', U4026:107): 7.25-43.50 M$/anno se TUTTI comprassero
+  Prezzo da altra fonte (CBP: costo per adeguare un sistema proprio 90,000 $ una volta = 9,000 $/anno): 2.61 M$/anno se TUTTI comprassero
+  Le due letture differiscono di 2.8-16.7 volte: il mercato V1a e' tra pochi M$ e qualche decina di M$/anno al massimo; quota che comprerebbe da noi: NON nota.
+  Esempio (non stima): 10 clienti x 25-150 k$ = 0.25-1.50 M$/anno
+  Cliente singolo con recupero 150 k$/anno: costo CBP 9,000 $/anno = 6.0% del recupero; canone 25 k$ = 16.7%
 
 == 4. Controllo dall'alto (modo indipendente: dai soldi, non dalle pratiche) ==
   Pratica media (GAO): 2.00 mld$ / 35,000 = 57,143 $; compenso del broker 10-30% = 5,714-17,143 $ a pratica; 9,95 $ = 0.06%-0.17% del compenso

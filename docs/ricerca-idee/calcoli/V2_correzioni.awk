@@ -5,6 +5,9 @@
 #  (2) mercato: simulazione domanda per domanda in ordine di arrivo (come fa RVO, V2039 r.36) con un mix di tipi
 #      (IPOTESI) finche' il fondo finisce; parte tecnica = numero di studi x 10.000 EUR (importo assoluto Brabant,
 #      V4004 r.346-347), non una percentuale.
+# NOTA giro 2 (G2-V2-4, accettato): (1) NON e' indipendente per il valore per azienda: i kW per azienda del .py
+# vengono da Bergeijk stessa, quindi 550 EUR/allaccio esce uguale per costruzione; e 2,8 MW e' un esempio
+# ("Stel dat", R5011 r.311). Secondo modo con fonte diversa (coda V2008): V2_giro2.awk, righe 2bis.
 # Dati in comune col .py: tariffa Liander, limiti del sussidio, fondo 9,6 M. Quindi: metodo diverso, dati in parte uguali.
 BEGIN {
   for (m = 1; m <= 12; m++) { pc += 2.29; pt += 2.29 + 3.57 }
