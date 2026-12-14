@@ -49,3 +49,9 @@ Ogni decisione presa da me senza Mirko è segnata **[deciso da Claude, da rivede
 - Dato NVMe: OVHcloud (post del fondatore) RAM ×6, SSD ×3,2: il rapporto RAM/disco sale, a favore della memoria a livelli.
 - S3 dopo il giro 2: "dipende da tre misure" (latenza per pagina su KVM, RAM bloccata, latenza NVMe del provider).
 - Avviati [deciso da Claude, da rivedere]: W1 (shock della RAM, chi è limitato), W2 (esperti scarsi + agenti).
+- W1 (shock della RAM, senza memo): il ricercatore è arrivato da solo all'idea Java (JVM a due heap, tipo TeraHeap:
+  oggetti freddi su NVMe non visitati dal GC) come candidato forte. Mirko aveva detto "Java non serve": NON avvio la prova
+  TeraHeap; riporto il dato e decide Mirko. TeraHeap era già nei memo Java (idee-stile-olix.md r.325).
+  [deciso da Claude, da rivedere]
+- W2 (esperti scarsi): candidato forte "agente che prepara pratiche edilizie complete in Italia" (firma il progettista;
+  silenzio-assenso art. 20 c.8 DPR 380). In revisione.
