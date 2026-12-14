@@ -1,0 +1,45 @@
+caso (N;leva;versione)                                                            fa awk    fa python   eur/kW awk    eur/kW py
+20;batteria 0.5 kWh/kW;conosce il futuro                                         0.11016      0.11021        7.735        7.734
+20;batteria 0.5 kWh/kW;solo il passato (q dal 2016)                              0.04016      0.04015        3.517        3.516
+20;batteria 1.0 kWh/kW;conosce il futuro                                         0.15539      0.15541       10.811       10.811
+20;batteria 1.0 kWh/kW;solo il passato (q dal 2016)                              0.07995      0.07991        6.115        6.115
+20;spostamento 10% entro 2h (solo ritardo);conosce il futuro                     0.06903      0.06906        4.713        4.713
+20;spostamento 10% entro 2h;conosce il futuro                                    0.07100      0.07095        4.877        4.877
+20;spostamento 10% entro 2h;solo il passato (q dal 2016)                         0.03309      0.03308        2.523        2.523
+20;spostamento 10% entro 4h (solo ritardo);conosce il futuro                     0.07100      0.07095        4.877        4.877
+20;spostamento 10% entro 4h;conosce il futuro                                    0.07100      0.07095        4.877        4.877
+20;spostamento 10% entro 4h;solo il passato (q dal 2016)                         0.04616      0.04621        3.399        3.399
+20;spostamento 20% entro 2h (solo ritardo);conosce il futuro                     0.09506      0.09506        6.673        6.673
+20;spostamento 20% entro 2h;conosce il futuro                                    0.12953      0.12953        8.938        8.938
+20;spostamento 20% entro 2h;solo il passato (q dal 2016)                         0.03881      0.03876        3.107        3.107
+20;spostamento 20% entro 4h (solo ritardo);conosce il futuro                     0.12998      0.13003        8.947        8.946
+20;spostamento 20% entro 4h;conosce il futuro                                    0.14200      0.14203        9.754        9.754
+20;spostamento 20% entro 4h;solo il passato (q dal 2016)                         0.06818      0.06817        4.345        4.345
+20;spostamento 5% entro 2h (solo ritardo);conosce il futuro                      0.03550      0.03548        2.438        2.438
+20;spostamento 5% entro 2h;conosce il futuro                                     0.03550      0.03548        2.438        2.438
+20;spostamento 5% entro 2h;solo il passato (q dal 2016)                          0.02798      0.02803        1.948        1.948
+20;spostamento 5% entro 4h (solo ritardo);conosce il futuro                      0.03550      0.03548        2.438        2.438
+20;spostamento 5% entro 4h;conosce il futuro                                     0.03550      0.03548        2.438        2.438
+20;spostamento 5% entro 4h;solo il passato (q dal 2016)                          0.03544      0.03548        2.135        2.135
+8;batteria 0.5 kWh/kW;conosce il futuro                                          0.12998      0.12994        8.970        8.969
+8;batteria 0.5 kWh/kW;solo il passato (q dal 2016)                               0.07318      0.07325        4.493        4.493
+8;batteria 1.0 kWh/kW;conosce il futuro                                          0.17985      0.17994       12.440       12.438
+8;batteria 1.0 kWh/kW;solo il passato (q dal 2016)                               0.10981      0.10987        6.976        6.975
+8;spostamento 10% entro 2h (solo ritardo);conosce il futuro                      0.07437      0.07420        4.976        4.976
+8;spostamento 10% entro 2h;conosce il futuro                                     0.07594      0.07580        5.126        5.125
+8;spostamento 10% entro 2h;solo il passato (q dal 2016)                          0.03972      0.03981        2.939        2.939
+8;spostamento 10% entro 4h (solo ritardo);conosce il futuro                      0.07594      0.07580        5.126        5.125
+8;spostamento 10% entro 4h;conosce il futuro                                     0.07596      0.07580        5.126        5.125
+8;spostamento 10% entro 4h;solo il passato (q dal 2016)                          0.06986      0.06975        4.222        4.221
+8;spostamento 20% entro 2h (solo ritardo);conosce il futuro                      0.11356      0.11369        7.720        7.718
+8;spostamento 20% entro 2h;conosce il futuro                                     0.14460      0.14459        9.651        9.650
+8;spostamento 20% entro 2h;solo il passato (q dal 2016)                          0.06594      0.06592        4.153        4.153
+8;spostamento 20% entro 4h (solo ritardo);conosce il futuro                      0.14488      0.14490        9.674        9.673
+8;spostamento 20% entro 4h;conosce il futuro                                     0.15192      0.15191       10.252       10.251
+8;spostamento 20% entro 4h;solo il passato (q dal 2016)                          0.07509      0.07516        4.651        4.650
+8;spostamento 5% entro 2h (solo ritardo);conosce il futuro                       0.03798      0.03790        2.563        2.563
+8;spostamento 5% entro 2h;conosce il futuro                                      0.03798      0.03790        2.563        2.563
+8;spostamento 5% entro 2h;solo il passato (q dal 2016)                           0.03640      0.03631        2.086        2.086
+8;spostamento 5% entro 4h (solo ritardo);conosce il futuro                       0.03798      0.03790        2.563        2.563
+8;spostamento 5% entro 4h;conosce il futuro                                      0.03798      0.03790        2.563        2.563
+8;spostamento 5% entro 4h;solo il passato (q dal 2016)                           0.03778      0.03790        2.234        2.234

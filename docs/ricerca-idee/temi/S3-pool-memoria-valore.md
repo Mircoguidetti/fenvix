@@ -269,7 +269,7 @@ Servono tre numeri dal cliente: D del suo NVMe, X della sua rete, e il page faul
 2. **Con una rete per pagina più veloce del disco del cliente il pool è un livello "tiepido"** tra DRAM e NVMe.
    Gli NVMe da datacenter comuni leggono 4 KiB in 60-90 µs a coda 1 [S5005 r.228; R3007 r.169; S5004 r.49]: sotto
    ci stanno RDMA (4-5 µs), TCP fuori dal kernel (~11 µs [S4017]), il TCP del kernel senza contesa (12,9 µs per 64 B
-   [S5002]) e anche l'unica misura del TCP del kernel dentro una VM KVM (X ≈ 41-55 µs, IP-su-InfiniBand, 2020
+   [S5002]) e anche l'unica misura del TCP del kernel dentro una VM KVM (X ≈ 55-59 µs, ritardo visibile, IP-su-InfiniBand, 2020
    [R8001]; in quel banco ha battuto lo swap su SSD locale). (FluidMem con RAMCloud, 35-86 µs [S3015], gira su
    InfiniBand nativo: non conta come "senza RDMA", rilievo G3-A1.) Con lo stesso rallentamento ammesso
    il pool sposta fuori dalla DRAM più pagine del solo NVMe. Il calcolo lo stima (sezione 6.2), con un modello di
@@ -360,7 +360,8 @@ per l'offerta del pool (vedi 6.2).
   - **P2 "FluidMem con RAMCloud"**: L_pool = 34,9 / 48,3 / 86,2 µs [S3015 r.528-538]. **Kernel-bypass su
     InfiniBand nativo** e programma sull'host, non in VM [R8001 r.321-327; S3015 r.555-560] (rilievo G3-A1).
     Confronto tra sistemi diversi: **indicativo**.
-  - **TCP del kernel in VM** (giro 4): dentro P1 con X = 41 / 54,6 µs, dalla misura in VM di R8001 (riga comune;
+  - **TCP del kernel in VM** (giro 4): dentro P1 con X = 54,6 µs (limite basso di 55-59), dalla misura in VM di
+    R8001; la colonna X = 41 resta in `S3_pareggio_D.out` ma la fonte la esclude (quota locale 0, rilievo G4-M1) (riga comune;
     `S3_fluidmem_vm`).
 - RAM bloccata **dopo** i livelli (rilievo S3-7): Azure CPU condivisa da Coach CPU+Mem (p 0,49 → 0,23, s0 8% → 24%,
   simulazione); VPS medio uguale oppure s0 × 3 e p / 2 come in Azure (**ipotesi**).
@@ -376,7 +377,8 @@ per l'offerta del pool (vedi 6.2).
 - P2 (FluidMem con RAMCloud, InfiniBand): il pool aggiunge GB solo se **D > 16,7 / 30,1 / 68,0 µs** (FluidMem 34,9 /
   48,3 / 86,2, S_n 18,2), oppure D > 25,9 / 39,3 / 77,2 µs (S_n 9). Anche questo è aritmetica: **D* = F − S_n**
   (rilievo G3-B4); i due modi lo ritrovano, non lo dimostrano.
-- TCP del kernel in VM (X = 41-55 µs): il pool aggiunge solo se D > 41-55 µs: con NVMe comuni sì, con SSD da 5-30 µs no.
+- TCP del kernel in VM (X = 55-59 µs, ritardo visibile): il pool aggiunge solo se D > 55-59 µs: con NVMe comuni da
+  80-120 µs sì, a D = 60 al limite, con SSD da 5-30 µs no.
 - L'esponente a cambia i GB **fino al 12%** (es. 2.447 con a = 0,8 contro 2.180 con a = 1,2); il page fault NVMe
   a 63,2 invece di 43,2 µs li fa scendere **dal 31% al 44%** (da un terzo a quasi la metà) [`S3_latenza_tcp.out`].
 
@@ -385,7 +387,7 @@ alto**); colonne FluidMem = percorso P2 (indicativo). Con X ≥ D il percorso P1
 
 D = 25 µs (NVMe "state-of-art" di S2015; è la tabella del giro 2, con colonne in più):
 
-| Scenario | (A) livelli | RAM bloccata dopo | X = 4,3 (RDMA) | X = 10,9 (TCP user space; % di A) | X = 12,9 (TCP kernel, senza contesa) | X = 19 | X ≥ 25 (anche TCP kernel in VM, 41-55) | FluidMem RAMCloud (IB) 34,9 / 48,3 / 86,2 |
+| Scenario | (A) livelli | RAM bloccata dopo | X = 4,3 (RDMA) | X = 10,9 (TCP user space; % di A) | X = 12,9 (TCP kernel, senza contesa) | X = 19 | X ≥ 25 (anche TCP kernel in VM, 55-59) | FluidMem RAMCloud (IB) 34,9 / 48,3 / 86,2 |
 |---|---|---|---|---|---|---|---|---|
 | VPS medio, dopo = prima (ipotesi) | 19.749 | 819 | +390 | +265 (1,3%) | +227 | +113 | 0 | +156 / 0 / 0 |
 | VPS medio, s0 ×3, p /2 (ipotesi) | 19.749 | 2.458 | +1.131 | +762 (3,9%) | +652 | +320 | 0 | +445 / 0 / 0 |
@@ -395,7 +397,7 @@ D = 25 µs (NVMe "state-of-art" di S2015; è la tabella del giro 2, con colonne 
 
 D = 80 µs (Micron 7450, NVMe da datacenter comune [R3007]; con D = 90, Kioxia CD6, i numeri sono un po' più alti):
 
-| Scenario | X = 4,3 | X = 10,9 (% di A) | X = 12,9 | X = 19 | X = 41 / 54,6 (TCP kernel in VM) | X ≥ 80 | FluidMem RAMCloud (IB) 34,9 / 48,3 / 86,2 |
+| Scenario | X = 4,3 | X = 10,9 (% di A) | X = 12,9 | X = 19 | X = 41 (escluso dalla fonte) / 54,6 (TCP kernel in VM) | X ≥ 80 | FluidMem RAMCloud (IB) 34,9 / 48,3 / 86,2 |
 |---|---|---|---|---|---|---|---|
 | VPS medio, dopo = prima (ipotesi) | +630 | +574 (2,9%) | +557 | +506 | +323 / +210 | 0 | +526 / +414 / +99 |
 | VPS medio, s0 ×3, p /2 (ipotesi) | +1.860 | +1.689 (8,6%) | +1.637 | +1.482 | +932 / +601 | 0 | +1.540 / +1.202 / +282 |
@@ -405,18 +407,53 @@ D = 80 µs (Micron 7450, NVMe da datacenter comune [R3007]; con D = 90, Kioxia C
 
 (La colonna X = 51 del giro 3, memcached di S1020, è ancora in `S3_pareggio_D.out`: +240 ... +1.443.)
 
-**Caso 2, rallentamento fisso** (tabella 3 di `S3_pareggio_D.out`, a = 1, S_n = 18,2; GB in più del pool e, tra
-parentesi, % di (A)):
+**Caso 2, rallentamento fisso** (tabella 3 di `S3_pareggio_D.out`, ancora D0 = 25 µs, a = 1, S_n = 18,2; GB in più
+del pool e, tra parentesi, % di (A)):
 
 | Scenario | D = 25: (A) | X = 10,9 | D = 80: (A) | X = 10,9 | X = 54,6 | D = 120: (A) | X = 10,9 | X = 54,6 |
 |---|---|---|---|---|---|---|---|---|
 | VPS medio, dopo = prima (ipotesi) | 19.749 | +265 (1,3%) | 7.828 | +575 (7,3%) | +210 (2,7%) | 5.435 | +645 (11,9%) | +386 (7,1%) |
+| VPS medio, s0 ×3, p /2 (ipotesi) | 19.749 | +762 (3,9%) | 7.828 | +1.696 (21,7%) | +607 (7,8%) | 5.435 | +1.915 (35,2%) | +1.127 (20,7%) |
 | Azure CPU condivisa, s0 fisso 8% | 10.752 | +1.237 (11,5%) | 4.262 | +2.796 (66%) | +989 (23%) | 2.959 | +3.167 (107%) | +1.846 (62%) |
 | Azure core dedicati, s0 fisso 18% | 6.363 | +1.650 (26%) | 2.522 | +3.948 (157%) | +676 (27%) | 1.751 | +4.537 (259%) | +1.266 (72%) |
 
-Con D = 6 (caso 2) (A) sale a 41.023 GB nel VPS (K' = 47,1%) e il pool aggiunge solo con RDMA (+57). Il caso 2
-cambia poco il pool (stessi GB a D = 25; simili a D = 80) e cambia molto **(A)**: il valore del candidato 1 dipende
-dalla D del provider quanto quello del pool.
+(Riga "VPS s0 ×3" aggiunta nel giro 5, rilievo G4-M3: c'era nell'uscita ma non qui.)
+Con D = 6 (caso 2) (A) sale a 41.023 GB nel VPS (K' = 47,1%) e il pool aggiunge solo con RDMA (+57). Ma K' = 47%
+è sopra la memoria fredda misurata (32% [S1021 r.61-63; RL002 r.232]; memo 25-35%): con un tetto K' ≤ 35% (A)
+resta 24.812 GB (`S3_caso2_ancore.out`, parte 2). Il caso 2 cambia poco il pool **nel VPS e in Azure CPU condivisa
+con s0 fisso** (stessi GB a D = 25; simili a D = 80), ma **fino a −44% nei core dedicati e in Coach** (D = 80:
+core dedicati 5.426 → 3.948 con X = 10,9 e 1.216 → 676 con X = 54,6; Coach 4.709 → 3.131 e 965 → 536; rilievo
+G4-B3). Cambia molto **(A)**, e quanto dipende da un'ancora (sotto).
+
+**Ancora del caso 2 (giro 5, rilievo G4-M4).** Il caso 2 fissa il rallentamento a quello di un disco "ancora" D0
+con K = 30%. Nel giro 4 ho messo D0 = 25 µs **senza fonte**. L'ancora decide (A) quanto la D del provider
+(`S3_caso2_ancore.out`, parte 2, due modi, scarto ≤ 9 GB; stessa tabella di `RF_ancora_budget.out` del revisore):
+
+| (A) VPS medio, GB [a noi €/anno] | D = 6 | D = 25 | D = 60 | D = 80 | D = 120 |
+|---|---|---|---|---|---|
+| caso 1 (K = 30% per ogni D) | 19.749 [88.720] | 19.749 [88.720] | 19.749 [88.720] | 19.749 [88.720] | 19.749 [88.720] |
+| caso 2, ancora D0 = 25 (S3 v4) | 41.023 [184.295] | 19.749 [88.720] | 10.036 [45.086] | 7.828 [35.169] | 5.435 [24.417] |
+| caso 2, ancora D0 = 80 (NVMe comune) | 149.841 [673.162] | 57.584 [258.696] | 26.036 [116.966] | 19.749 [88.720] | 13.292 [59.713] |
+| caso 2, D0 = 25, tetto K' ≤ 35% | 24.812 [111.469] | 19.749 [88.720] | 10.036 [45.086] | 7.828 [35.169] | 5.435 [24.417] |
+| caso 2, D0 = 80, tetto K' ≤ 35% | 24.812 [111.469] | 24.812 [111.469] | 24.812 [111.469] | 19.749 [88.720] | 13.292 [59.713] |
+
+Cosa dicono le fonti sull'ancora (cercate nel giro 5):
+- **Meta, TMO** [RL001]: il rallentamento è **fisso** (PSI some 0,1%, uguale per tutte le applicazioni [RL001
+  r.501-503]): è il caso 2. "A slower backend ... leads to lower memory savings" [RL001 r.724-726]; SSD veloce
+  contro lento: 10-15% della memoria residente di differenza [RL001 r.736-738]. Quote **misurate** a rallentamento
+  fisso: memoria compressa (p90 4 KB circa 40 µs [RL001 r.306-307]) 7-12%, SSD 10-19% [RL001 r.656-662], Web su
+  SSD circa 4% [RL001 r.733-735]. Con quelle quote (A) nel VPS sarebbe 1.920 GB (4%), 5.120-10.809 GB (10-19%)
+  (`S3_caso2_ancore.out`, parte 4). La latenza degli SSD di Meta a coda 1 non è data (solo p99 da 470 µs a 9,3 ms
+  tra generazioni [RL001 r.298-304]): **non posso metterli sull'asse D** (non verificato). Container, non VM.
+- **Google, far memory** [RL002]: il 32% di memoria fredda è definito dal tempo (T = 120 s) [RL002 r.232], non dal
+  disco: è il caso 1. Ma il limite di accessi P "depends on the performance difference between near memory and far
+  memory" [RL002 r.380-381], fissato a 0,2%/min per zswap (6,4 µs a metà distribuzione [RL002 r.744-745]): anche
+  Google tara il budget sul suo dispositivo, quindi con un disco più lento metterebbe meno pagine fuori.
+- **Contro il modello:** con l'ancora a 25 µs il modello dà K' ≥ 10% solo se D ≤ 128 µs (con ancora 80: D ≤ 314),
+  mentre Meta risparmia 10-19% con SSD che hanno p99 da 470 µs in su (`S3_caso2_ancore.out`, parte 3). Il modello
+  Zipf non ha pagine "mai toccate" e a dischi lenti probabilmente **sottostima** (A) (deduzione; p99 e mediana
+  non sono la stessa cosa).
+- Nessuna fonte dà il rallentamento che accetta un **provider VPS**: è la quarta cosa da misurare (M3, sezione 8).
 
 D = 6 µs (SSD tipo Optane, [S4017 r.219-221]): solo RDMA aggiunge (+57 / +161 / +260 / +219 / +276 GB); con
 X ≥ 10,9 µs e con FluidMem: **0** in tutti gli scenari.
@@ -430,11 +467,12 @@ il caso migliore di FluidMem (34,9 µs) non aggiunge più nulla (tabella complet
 capacità illimitata il modello dà w = 11-20% a 4,3 µs e 7-11% a 10,9 µs (D = 25), vicino al 5-10% della parte 1.
 
 Cosa dice [deduzione]: (1) Il pool **non** ha una soglia fissa: con l'NVMe del cliente da 60-120 µs anche il TCP del
-kernel aggiunge GB (13-19 µs senza contesa [S5002]; 41-55 µs nell'unica misura in VM [R8001], che con X = 54,6 e D = 80 dà da un
+kernel aggiunge GB (13-19 µs senza contesa [S5002]; 55-59 µs nell'unica misura in VM [R8001], che con X = 54,6 e D = 80 dà da un
 quinto a poco più di un terzo dei GB del TCP in user space); con SSD da 20-30 µs, come limite alto, RDMA, TCP in user space e TCP del kernel senza
 contesa; con un SSD da 5-6 µs solo RDMA. (2) Tutti i numeri "stesso software + X" sono limiti alti. (3) Il numero
 che decide resta **la RAM bloccata del provider medio**, che nessuno ha misurato; subito dopo, **la D del suo
-NVMe**, che decide anche il valore del candidato 1 se il provider fissa il rallentamento (caso 2).
+NVMe**, che decide anche il valore del candidato 1 se il provider fissa il rallentamento (caso 2), insieme a
+**quale rallentamento accetta** (l'ancora: giro 5, rilievo G4-M4).
 
 ---
 
@@ -474,7 +512,7 @@ Cosa dicono i numeri (giro 3, `S3_pareggio_D`, due modi):
 1. **Latenza: non c'è una soglia fissa.** Il pool aggiunge GB solo se il page fault servito dalla rete è più veloce
    di quello servito dall'NVMe **del cliente**. Con l'ipotesi "stesso software" vuol dire X < D, e D va da ~5 µs
    (SSD tipo Optane) a 60-120 µs (NVMe NAND comuni). Con NVMe comuni passano anche il TCP del kernel senza contesa e
-   l'unica misura del TCP del kernel in VM (41-55 µs); con SSD da 20-30 µs, come limite alto, RDMA, TCP in user space
+   l'unica misura del TCP del kernel in VM (55-59 µs); con SSD da 20-30 µs, come limite alto, RDMA, TCP in user space
    e TCP del kernel senza contesa; con SSD tipo Optane solo RDMA (giro 4, rilievo G3-M1). Nel giro 2 scrivevo "sopra
    25 µs nulla, TCP del kernel perde": era vero solo per D = 25 (rilievo R-A1).
 2. **RAM bloccata.** Con D = 25 e TCP in user space: +1,3% dei GB dei livelli (VPS, ipotesi) fino a +26% (core
@@ -488,18 +526,30 @@ Le tre misure che decidono (la terza aggiunta nel giro 3, rilievo R-A1):
   "sì" di Mirko);
 - **(M2)** RAM bloccata reale in un provider medio (serve un cliente o dati di un provider);
 - **(M3)** lettura di 4 KiB (coda 1 e sotto carico) **dell'NVMe che il provider usa davvero**, e il page fault
-  completo dello swap su quel disco: decide dove sta l'asticella (5 o 90 µs cambia tutto). **M3 decide anche quanto
-  vale il candidato 1** (giro 4, rilievo G3-M2): se il provider fissa il rallentamento (caso 2), (A) nel VPS è
-  41.023 GB con D = 6, 19.749 con D = 25, 7.828 con D = 80, 5.435 con D = 120, cioè a noi da circa 184.000 a
-  24.400 €/anno per 100 server (tetto) [`S3_pareggio_D.out`, tabella 3; `R8_budget_fisso.out`]. Se invece conta la
-  quota "idle" (caso 1), (A) resta 19.749 GB ma con un NVMe lento il rallentamento è 2-3 volte più grande. **Non è un
-  motivo per chiudere il candidato 1 né il pool: è una misura da fare**, la stessa per tutti e due, e si fa con lo
-  stesso test (un `fio` a coda 1 e un page fault di swap sul disco del provider).
+  completo dello swap su quel disco: decide dove sta l'asticella (5 o 90 µs cambia tutto). **Dentro M3, quarta
+  incognita (giro 5, rilievo G4-M4): quale rallentamento accetta davvero il provider** (in tempo di CPU perso,
+  tipo PSI, o in pagine richiamate al minuto, tipo Google), e su quale disco è stata misurata la quota fredda
+  25-35% che uso. **M3 decide anche quanto vale il candidato 1**, ma solo insieme a questa incognita
+  (`S3_caso2_ancore.out`, parte 2; tabella in sezione 6.2). Nel VPS, a noi, per 100 server (tetto):
+  - caso 1 (conta la quota fredda, come Google): 19.749 GB, **88.720 €/anno**, per ogni D;
+  - caso 2 con ancora 25 µs (scelta mia del giro 4, senza fonte diretta): D = 80 → 7.828 GB, **35.169 €/anno**;
+    D = 120 → 5.435 GB, 24.417 €/anno;
+  - caso 2 con ancora 80 µs (il provider ha tarato il rallentamento sul suo NVMe comune): D = 80 → 19.749 GB,
+    **88.720 €/anno**; D = 120 → 13.292 GB, 59.713 €/anno;
+  - con le quote misurate da Meta a rallentamento fisso su SSD (10-19%, container, indicativo): 5.120-10.809 GB,
+    23.002-48.559 €/anno (Web: 4%, 1.920 GB, 8.626 €/anno) [RL001; `S3_caso2_ancore.out`, parte 4].
+  Il "184.000 €/anno con D = 6" del giro 4 non regge: chiede K' = 47%, sopra la memoria fredda misurata (32%
+  [S1021 r.61-63]); con un tetto del 35% è 24.812 GB, 111.469 €/anno, e serve un SSD tipo Optane, fuori produzione.
+  **Non è un motivo per chiudere il candidato 1 né il pool: è una misura da fare**, la stessa per tutti e due: un
+  `fio` a coda 1 e un page fault di swap sul disco del provider, più la quota che quel provider sposta con un
+  rallentamento che accetta (per esempio con Senpai/PSI [S1024; RL001]).
 
 Non è un motivo per chiudere l'idea, e non lo è neanche il contrario. Il candidato 1 resta il prodotto principale per
 il cliente che conta (VPS a CPU condivisa): lì (A) è da 12 a 75 volte quello che aggiunge il pool con TCP in user
-space (D da 25 a 80 µs, X = 10,9; caso 1); nel caso 2 da 14 a 75 volte (D da 25 a 80) e circa 8 volte con D = 120
-(5.435 / 645). Negli scenari della tabella con D = 25 e X = 4,3 o 10,9 µs (A) è da 2 a 75 volte più grande (R-B3:
+space (D da 25 a 80 µs, X = 10,9; caso 1); nel caso 2 (ancora 25 µs), con gli stessi due scenari VPS, **da 4,6 a
+75 volte** (D da 25 a 80) e **da 2,8 a 8,4 volte** con D = 120 (`S3_caso2_ancore.out`, parte 1; nel giro 4
+scrivevo "da 14 a 75" e "circa 8" perché guardavo uno scenario solo, rilievo G4-M3). Con l'ancora a 80 µs (A)
+a D = 80 resta 19.749 GB e il rapporto torna come nel caso 1. Negli scenari della tabella con D = 25 e X = 4,3 o 10,9 µs (A) è da 2 a 75 volte più grande (R-B3:
 con X = 20 µs il VPS arriva a 210 volte, con X ≥ D il rapporto non ha limite). **Con NVMe da 80 µs e core dedicati,
 invece, il pool arriva vicino ad (A) nel caso 1** (5.426 contro 6.363 GB con TCP in user space, limite alto) **e lo
 supera nel caso 2** (3.948 contro 2.522 GB, 157%); con il TCP del kernel in VM (X = 54,6) 1.216 GB (caso 1) e 676
@@ -520,7 +570,8 @@ supera nel caso 2** (3.948 contro 2.522 GB, 157%); con il TCP del kernel in VM (
 - Quale NVMe (e quale D) usano i provider medi: non verificato. I 60-90 µs sono di schede tecniche e di una prova di
   laboratorio a coda 1 [R3007, S5004, S5005]; sotto carico la latenza sale.
 - Latenza del TCP del kernel per 4 KiB su 10-25 GbE Ethernet dentro KVM: non trovata; ho 64 B a 400 Gbit/s
-  [S5002], 4 KiB su NVMe-oF a 100 GbE sull'host [S6001] e 41-55 µs in VM su IP-su-InfiniBand [R8001].
+  [S5002], 4 KiB su NVMe-oF a 100 GbE sull'host [S6001] e 55-59 µs in VM su IP-su-InfiniBand [R8001] (ritardo
+  visibile nel percorso FluidMem, non tempo di rete). Una misura diretta del solo TCP del kernel a 4 KiB: non trovata.
 - Il trasporto della tabella di S3015 (2017): non scritto nel testo; InfiniBand è una deduzione da R8001.
 - Il motore di FIO usato per le D di R3007 e S5005 (doppio conto del software di I/O, rilievo G3-B5): non verificato.
 - Se lo swap del kernel funziona su un disco ublk (per usare un TCP in user space senza userfaultfd): non verificato.
@@ -529,3 +580,7 @@ supera nel caso 2** (3.948 contro 2.522 GB, 157%); con il TCP del kernel in VM (
 - Domanda dei clienti per "VM più grandi di un server" e per prestare la riserva HA: non verificata.
 - Il prezzo CX23 e le quote fredde 25-35% vengono dal memo (K2005, J1034, A029): non li ho riletti in questo tema.
 - I numeri di Kove (SWIFT, "125x", "60x") sono del venditore.
+- (Giro 5) Quale rallentamento accetta un provider VPS (SLA o pratica): nessuna fonte trovata; ho solo Meta (PSI 0,1%,
+  container) [RL001] e Google (0,2%/min di pagine richiamate, zswap) [RL002]. La latenza a coda 1 degli SSD di Meta:
+  non data. Su quale disco è stata misurata la quota fredda 25-35% del memo (J1034, A029 non riletti).
+- (Giro 5) Una misura diretta del solo TCP del kernel per 4 KiB, senza disco e senza FluidMem: non trovata.

@@ -8,6 +8,12 @@ Ricerca del 14/12/2026, giro "OLIX da zero" (senza memo). Metodo: `istruzioni-ri
 provenienza del 50% di VAT IT. Nuovi calcoli: `calcoli/V1_correzioni.py` (`.out`), secondo modo
 `calcoli/V1_correzioni.awk` (`_awk.out`). Nuove fonti: V4001 (VAT IT, pagina CAA), V4002 (fiscoetasse 2010, delegati).
 
+**Aggiornata di nuovo il 14/12/2026 dopo la revisione giro 2** (`revisione-V-giro2.md`; risposta in
+`risposta-revisione-V-giro2.md`). Cambiano: le percentuali VAT IT sono di pagine per clienti **extra-UE** (aggiunta una
+terza pagina, Booking.com for Business, RK004); valore delle domande **3,1-4,7 mld** (la fonte ha più livelli
+incoerenti); coda **2-11%**; C e D hanno un solo metodo. Calcoli nuovi: `calcoli/V1_giro2.py` (`.out`), secondo modo
+`calcoli/V1_giro2.awk` (`_awk.out`).
+
 ## Fonti
 
 **Lette per intero (24):** V1001, V1002, V1003, V1004, V1005, V1007, V1008, V1009, V1010, V1012, V1013, V1014,
@@ -29,7 +35,10 @@ Calcoli: `docs/ricerca-idee/calcoli/V1_soglie.py` (uscita `V1_soglie.out`), rifa
   - nei contratti: l'agenzia VAT IT chiede **minimo 200 sterline a invio** e si riserva di **non lavorare sotto una
     soglia decisa da lei** [fonte: V1022, condizioni generali]; la commissione "standard" dichiarata da VAT IT è
     **50%** in una pagina per un'associazione di Singapore [fonte: V1014 r.162] e **35%** ("normal rate") in una
-    pagina per un'associazione di aviazione [fonte: V4001 r.160]: numeri del venditore, cambiano da pagina a pagina.
+    pagina per operatori aerei USA "Part 91" [fonte: V4001 r.155-160]: numeri del venditore, per clienti **extra-UE**
+    (rimborsi a non UE, non domande 2008/9/CE di PMI UE). Una terza pagina, per i clienti di Booking.com for Business
+    (globale), fa l'esempio "if our standard fee is 30%" [fonte: RK004 r.166]. Tariffa VAT IT per una PMI UE: **non
+    verificata**. Il minimo di 200 sterline invece è nelle condizioni generali [fonte: V1022 r.56].
     Lo studio UE dà per le agenzie il **5-25%** (campioni piccoli, Grecia e Polonia) [fonte: V1006 r.5122-5126];
   - nelle norme: la direttiva UE mette un minimo di **50 euro** (domanda annuale) e **400 euro** (trimestrale)
     [fonte: V1002]; in Italia il risarcimento del corriere per merce persa è al massimo **1 euro al kg** nei trasporti
@@ -92,10 +101,15 @@ incassato.
        trattato [fonte: V1006 r.6494-6496] → valore trattato ≈ 4,2 / 0,936 = **4,49 miliardi** [calcolo
        V1_correzioni A2];
      - secondo modo, per esito: 629.000 approvate × ~7.000 € + 40.000 respinte × ~7.700 € = **4,71 miliardi**
-       [fonte: V1006 r.6416-6417, r.6535-6536, r.6542-6543; calcolo V1_correzioni.awk A bis];
+       [fonte: V1006 r.6416-6417, r.6535-6536, r.6542-6543; calcolo V1_correzioni.awk A bis]. **Attenzione (giro 2):**
+       i conteggi sono EU-26, le medie EU-25 (senza Austria e Germania, V1006 r.6530-6532): basi diverse;
      - il mio vecchio calcolo (670.157 domande × 4.900 € di media) dava 3,28 miliardi: la media 4.900 € è di sole 20
        amministrazioni [fonte: V1006 r.4078-4083] e sta sotto la media implicita del trattato (6.707 €); il metodo
-       sta il 22% **sotto il solo approvato**. Lo ritiro.
+       sta il 22% **sotto il solo approvato**. **Corretto (giro 2):** non lo ritiro del tutto. La stessa fonte dà un
+       altro livello: le 3 agenzie fanno 71,7 M€ = 2,3% del valore EU-28 → **3,12 mld** [fonte: V1006 r.4888-4889,
+       r.7447; calcolo V1_giro2 E]. Per un'altra strada (numero EU-28 = 30.000 / 4,4% × media 5.900-7.000 €) vengono
+       4,0-4,8 mld [V1_giro2.awk]. La fonte è **incoerente** fra le tabelle: il valore 2016 sta fra **3,1 e 4,7 mld**,
+       a seconda della tabella.
      - **Contraddizione della fonte:** nella sintesi scrive "695,000 claims amounting to EUR 109.4 million" [fonte:
        V1006 r.758-759]: sono 157 € a domanda, 31 volte meno della media del resto del rapporto. La sintesi è
        incoerente; uso i numeri del capitolo 5 (approvato e trattato).
@@ -106,20 +120,25 @@ incassato.
      30.000 € fanno più di metà del valore [fonte: V1006 r.4331-4336, r.3945-3946].
    - Le agenzie esistono e prendono dal 5-10% al 20-25% [fonte: V1006 r.5122-5126, campioni di 6 e 21 imprese].
      VAT IT dichiara 50% "standard" (40% scontato) in una pagina per Singapore [fonte: V1014 r.162] e 35% "normal
-     rate" in un'altra [fonte: V4001 r.160]; il minimo di 200 sterline è nelle condizioni generali [fonte: V1022 r.56].
+     rate" in una per operatori aerei USA [fonte: V4001 r.155-160]: clienti extra-UE; esempio 30% per Booking.com for
+     Business [RK004 r.166]. Il minimo di 200 sterline è nelle condizioni generali [fonte: V1022 r.56].
 5. **Nuova economia: in parte (calcolo corretto).**
-   - Con un'agenzia che ha un **minimo fisso** (VAT IT: 200 sterline, cambio ipotizzato 1,15 = 230 €), al 35% o al
-     50%:
+   - Con un'agenzia che ha un **minimo fisso** (VAT IT: 200 sterline, condizioni generali, cambio ipotizzato 1,15 =
+     230 €), al 30%, 35% o 50% (le percentuali sono di pagine extra-UE; il minimo no). Sotto 460-767 € di IVA pesa il
+     minimo, non la percentuale [calcolo V1_giro2 F]; quindi su queste domande il risultato **non dipende** dalla
+     percentuale non verificata:
      - su una domanda da 100 euro il cliente non incassa nulla;
      - su una da 250 euro incassa 20 euro [calcolo A3, A6; V1_correzioni D].
    - Con un agente al 20% e un costo ipotizzato di 10 euro a domanda (non verificato), **più** il costo delle
      risposte alle richieste di informazioni (10-40 € l'una, ipotesi), il pareggio va da **54-68 €** (se le richieste
      sono il 9% delle domande, dato del fisco) a **85-190 €** (se sono il 70%, dato delle imprese) [calcolo
-     V1_correzioni C, rifatto euro per euro in `.awk`: 55-68 e 85-190]. Il mio vecchio "50 €" non contava le risposte.
+     V1_correzioni C; il `.awk` "euro per euro" è la stessa formula, un controllo numerico, **non** un secondo modo:
+     per il pareggio c'è un solo metodo]. Il mio vecchio "50 €" non contava le risposte.
      A favore: il fisco interroga soprattutto le domande grandi (media 23.400 €) [fonte: V1006 r.820-821].
    - **Contro un'agenzia senza minimo** il vantaggio sparisce: un'agenzia al 5-10% lascia al cliente **più** di noi
      al 20% a ogni importo; contro un'agenzia al 25% siamo meglio di poco (su 250 €: 200 contro 188)
-     [calcolo V1_correzioni D e `.awk` D]. Lo spazio "nuovo" è quindi solo dove c'è un minimo fisso o dove l'agenzia
+     [calcolo V1_correzioni D; il `.awk` D è la stessa formula: un solo metodo]. Lo spazio "nuovo" è quindi solo dove
+     c'è un minimo fisso (dato generale, V1022 r.56) o dove l'agenzia
      rifiuta le domande piccole (VAT IT: "minimum threshold" a sua discrezione, V1022 r.94-98).
    - Manca il costo per acquisire un cliente: non calcolato.
 
@@ -233,12 +252,14 @@ incassato.
 ### Esito: candidato debole (resta il più vicino all'obiettivo dentro il tema V1)
 
 - Cosa regge, con fonte: il mercato delle domande esiste ed è misurato (circa 4,2 miliardi di euro approvati nel
-  2016, EU-26 senza Germania, V1006 r.6494-6496); una soglia fissa esiste in almeno un contratto (200 sterline di
+  2016, EU-26 senza Germania, V1006 r.6494-6496; 3,1-4,7 mld a seconda della tabella, fonte incoerente); una soglia fissa esiste in almeno un contratto (200 sterline di
   minimo VAT IT, V1022 r.56); la legge non chiede un professionista per la domanda; il pagamento a percentuale è
   normale.
 - Cosa è stato corretto dopo la revisione: il "costo fisso che blocca" ha solo una prova debole (8% di 26 risposte);
-  la coda sotto 1.000 € vale il 2-7% e oggi è già presentata, in buona parte proprio tramite agenzie; contro
-  un'agenzia al 5-10% senza minimo non diamo un vantaggio al cliente.
+  la coda sotto 1.000 € vale il **2-11%** (11% è l'unico rapporto misurato, Slovenia, ed è alto perché la Slovenia è il
+  caso meno concentrato; il 2-7% viene da ipotesi sul valore medio) e oggi è già presentata, in buona parte proprio
+  tramite agenzie; contro un'agenzia al 5-10% senza minimo non diamo un vantaggio al cliente; le percentuali VAT IT
+  vengono da pagine per clienti extra-UE (il minimo di 200 sterline no).
 - Per arrivare a "forte" servono tre numeri, tutti misurabili:
   - quanta IVA estera **non chiesta** ha una PMI tipo (prova sopra: è il dato che decide);
   - quante PMI oggi usano un'agenzia con minimo fisso o vengono rifiutate sotto soglia;
@@ -420,6 +441,9 @@ i reclami per pacchi persi o danneggiati. Clienti: e-commerce europei. Pagamento
     Superato da V1_correzioni (trattato 4,49 mld; per esito 4,71 mld);
   - B1: 1,95 miliardi contro 1,96, per arrotondamento dei valori per passeggero;
   - V1_correzioni C: pareggio 54,5 € (Python) contro 55 € (awk, ricerca a euro interi).
+  - **Giro 2:** C e D (pareggio, confronto con le agenzie) sono definizioni (costo / 0,2; importo meno commissione):
+    **un solo metodo**; l'awk è un controllo numerico, non un secondo modo indipendente. Le tariffe VAT IT del
+    calcolo D vengono da pagine per clienti extra-UE (V4001, V1014; esempio 30% in RK004): per PMI UE non verificate.
 - Il costo delle risposte alle richieste di informazioni (10-40 €) e il valore medio delle domande sotto 1.000 €
   (300-500 €): ipotesi mie, non verificate.
 - Se Taxually offre un servizio di rimborso IVA UE e a che prezzo; cosa fa "eezi" di VAT IT.

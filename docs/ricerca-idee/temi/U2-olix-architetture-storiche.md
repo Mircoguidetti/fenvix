@@ -1,25 +1,36 @@
-# U2 - Architetture rimaste per motivi storici (giro "OLIX da zero", 14/12/2026) - versione 3
+# U2 - Architetture rimaste per motivi storici (giro "OLIX da zero", 14/12/2026) - versione 4
 
-> **IN BREVE - cosa resta dell'idea A (drawback) dopo due revisioni (versione 3, 14/12/2026)**
+> **IN BREVE - cosa resta dell'idea A (drawback) dopo tre revisioni (versione 4, 14/12/2026)**
 >
 > - **Forma scritta (noi prepariamo, un broker firma, prendiamo una %): scartata** per legge (prove sotto).
 > - **Resta una forma, V1a:** software dato in licenza all'importatore-esportatore che presenta il drawback **da sé**
->   ("own account", R4002:27). Il suo personale sceglie il metodo e le regole (per esempio uno dei metodi contabili
->   ammessi da 19 CFR 190.14, U6018:52-57); il software prende i dati già dichiarati (dichiarazioni d'importazione ed
->   esportazione), esegue le regole, fa i conti e prepara il file che **l'importatore** invia con il suo accesso ABI.
->   Nessuna fonte la vieta; le decisioni CBP più vicine sono contrarie solo quando **il software sceglie** i dati
->   (H068278, H350722, H290535). Condizioni precise e prove: sezione "V1a".
+>   ("own account", R4002:27). Ogni scelta della pratica (metodo contabile di 190.14 quando vale, U6018:52-57; nelle
+>   pratiche a sostituzione, quali importazioni designare, U4014:14) la fa e la registra il suo personale; il
+>   software prende i dati già dichiarati, applica le formule fissate dalla legge (190.22, 190.32: "99 percent of the
+>   lesser of", RM004, RM005) e i controlli di formato di CBP, e prepara il file che **l'importatore** invia con il suo
+>   accesso ABI.
+>   **Aperta, la decide un ruling.** Nessuna fonte la vieta in modo esplicito. CBP riassume così la sua linea: "an
+>   unlicensed entity cannot decide what data should appear on an entry" (J3036:268-269). Contro: HQ 114199 (drawback:
+>   chi prepara o aiuta a preparare fa customs business anche se il cliente firma e presenta, J3037:69) e HQ 115248
+>   (anche il controllo degli importi prima dell'invio, fatto da un'altra società, RH008); H350722 vale "irrespective
+>   of" broker (J3036:271-276). Nessuna di queste tratta uno **strumento usato dal personale dell'importatore** (sono
+>   servizi fatti da un'altra persona, o strumenti che decidono i dati). Il punto aperto è uno: **se la logica di
+>   calcolo e di controllo scritta da noi sia "decidere i dati"** (condizione 7 e domanda del ruling: sezione "V1a").
 > - **Ancora aperte ma deboli:** V1b (il software suggerisce o sceglie gli abbinamenti: tre decisioni vicine contro,
 >   nessuna a favore), V2 (software ai broker a prezzo per pratica), V3 riformulata (formazione e dati grezzi, senza
 >   valutare). V4 (protest) è aperta ma fuori dalla riga "cosa vendiamo".
 > - **Valore che resta in V1a:** l'importatore paga un canone invece del 10-30% al broker [U2019; U2033:77]; conviene
->   solo a chi ha già personale doganale (fai-da-te "raro", privilegi, cauzione, personale [U4004:252-253]; "above
->   ~$500K/year" [U4026:77]). L'ottimizzazione degli abbinamenti **non** è un vantaggio di V1a: le regole le sceglie
->   l'importatore, e per i metodi contabili la legge fissa il metodo per almeno un anno (U6018:52).
+>   solo a chi ha già personale doganale (fai-da-te "rare" [U2033:215]; privilegi, cauzione, personale [U4004:253];
+>   "above ~$500K/year" [U4026:77]). Ottimizzazione: nelle pratiche con metodo contabile (190.14) il metodo è fissato
+>   per almeno un anno (U6018:52); nelle pratiche **a sostituzione** 190.14 non vale (U6018:12-20) e una regola di
+>   designazione scelta dall'importatore (per esempio "prima le importazioni con più dazio") ottimizza. Se scriverla
+>   nel nostro codice sia "decision matrix" nostra (J3036:425-430): **non deciso**, va nel ruling.
 > - **Mercato contato su "cosa vendiamo"** (non sui rimborsi; `calcoli/U2_mercato_software.*`): V2 = pratiche x prezzo
 >   = **0,23-0,51 M$/anno** al solo prezzo verificato (9,95 $, CargoWise); 2,3-51 M$ con prezzi ipotetici (100-1.000 $).
->   V1a = clienti x canone (25-150 k$/anno, venditore): **0,25-1,5 M$/anno ogni 10 clienti**; il numero di importatori
->   che fanno da sé **non è noto**. Il drawback non chiesto ha **limite basso 0** con soli dati ufficiali.
+>   V1a: **non stimabile con un numero solo**. L'unico dato sui possibili clienti è un'**ipotesi CBP** del 2018: 290
+>   richiedenti con un sistema ACE proprio (RM003:3327-3329, 3352-3362). Se tutti comprassero: 2,6 M$/anno (al costo
+>   stimato da CBP, 9.000 $/anno) o 7,3-43,5 M$/anno (al listino di un venditore, 25-150 k$). Il criterio 4 resta
+>   **non dimostrato**. Il drawback non chiesto ha **limite basso 0** con soli dati ufficiali.
 > - **Modello di prezzo del progetto (pilot fisso, poi % del risparmio verificato):**
 >   - V1a: **pilot fisso sì**. **% del risparmio: non vietata da nessuna regola trovata** se il fornitore non fa
 >     customs business (111.36(b) riguarda gli accordi dei broker, R4004:17), ma **non verificata** davanti a CBP: un
@@ -64,6 +75,15 @@ Cornell, stessa norma), U6008 (FTZ Board, rapporto annuale 2023: totali ed espor
 CBP, 403), U6006 (UPS, 403), U6007 (archivio web, connessione rifiutata), U6009 (Kroll, 403), U6010 e U6012 (Justia,
 403). U6004 (avviso CBP sull'elenco dei venditori ABI) contiene solo il link all'elenco, che resta bloccato.
 **Totale ID letti per intero: 40** (35 + 5).
+**Fonti della versione 4 (revisione giro 3; prefisso RH del revisore, RM mie).** Lette per intero: RH006 (HQ 114654
+dal database ufficiale CBP: testo uguale a U6002, "revokedBy" vuoto), RH008 (HQ 115248), RM004 (19 CFR 190.32),
+RM005 (19 CFR 190.22, parte (a)), RM007 (KPMG, indagine drawback 2019, 42-78 aziende), RM010 (avviso CBP sull'elenco
+dei venditori ABI). Lette nelle parti pertinenti: RM003 (Federal Register 2/8/2018, regola finale "Modernized
+Drawback": analisi per le piccole imprese, righe 2820-3420), RM012 (Federal Register 2003, "corporate compliance
+activity": solo le righe con "software"/"own account"), J3036 di nuovo (righe 150-530). Bloccate: RM001, RM008, RM009
+(elenco CBP dei venditori ABI 2020 e 2024, 403), RM002 e RM006 (GAO-20-182, 403), RM011 (ricerca nel database CROSS,
+403). Scaricate, guardate solo con ricerca di parole e non usate: RM013 (blog GingerControl su H350722), RM014
+(H258892).
 
 **Pagine bloccate (9 + 8):** U2003, U2008, U2012, U2016, U2021, U2023, U2026, U2029, U2030 (versione 1); U4005 (FAQ CBP
 drawback, 403), U4006 e U4011 (elenco CBP dei venditori di software ABI, 403), U4018 (Barnes Richardson, nessuna
@@ -166,11 +186,19 @@ Non sono un avvocato; ho letto i testi ufficiali e le decisioni CBP scaricate pe
   withdrawal logic", cioè regole configurate dal cliente [fonte: U4027:106, 111]. "DutyCalc", usato dal "90%" dei
   fornitori di drawback [fonte: J3022:111, detto dalla CEO di Pax]; che non abbia licenza: nessuna fonte. (Pax non è
   un esempio: si definisce "the AI-native broker" [J3020:51].)
-- **CBP ha già trattato il caso "software ABI installato presso chi dichiara da sé":** in HQ 114654 (1999) una società
-  senza licenza installa software ABI presso aziende che dichiarano in proprio; CBP vieta solo il consiglio specifico,
-  le discussioni con CBP senza il cliente e la preparazione per il cliente, e ammette istruzione generale e audit dopo
-  la dichiarazione [U6002:39-41, 56-63]. L'installazione del software in sé non è indicata come customs business
-  (lettura mia: la decisione non lo dice in modo esplicito).
+- **CBP ha già trattato il caso "software ABI installato presso chi dichiara da sé", ma in modo generico:** in HQ 114654
+  (1999; testo ufficiale CBP in RH006, non revocata) una società senza licenza vuole installare software ABI presso
+  aziende canadesi che dichiarano in proprio (dichiarazioni d'importazione, **non drawback**). CBP chiama "rather vague"
+  le attività descritte [U6002:56] e non esamina che cosa fa il software; vieta il consiglio specifico, le discussioni
+  con CBP senza il cliente e la preparazione per il cliente; ammette istruzione generale e audit dopo la dichiarazione
+  [U6002:39-41, 56-63]. CBP stessa, nel 2009, la riassume così: "a service bureau may provide ABI software to clients"
+  [U4017:82]. Ma nella stessa decisione del 2009 la usa come base per condannare il fornitore di software che
+  "prepares the entry from the data supplied by the importer" [U4017:84-88]. Quindi 114654 copre "dare un software
+  con cui il cliente inserisce e trasmette i suoi dati"; **non dice nulla** su un software che calcola la pratica.
+- **19 CFR 143.1(a)(3)** riconosce gli "ABI service bureaus", che danno "communications facilities and data processing
+  services for brokers and importers, but which does not engage in the conduct of customs business" [U4013:27]: la
+  legge prevede che un terzo elabori dati per l'importatore senza fare customs business. Limite: la norma non dice
+  dove finisce il "data processing".
 - **Il fai-da-te dell'importatore è legale e servito da software:** "Can I file duty drawback myself? Yes, through ACE
   if you are an ABI-certified filer" e, nel percorso fai-da-te, "You license drawback software ... and run the
   matching yourself" [fonte: U4004:219, 252-253, Alliance, che è un broker concorrente]. Gli importatori sono ammessi ad ABI
@@ -254,30 +282,46 @@ Firma: CFO o responsabile trade compliance dell'importatore [fonte: J3, H2044; n
 `.awk` con altri procedimenti; uscite `.out` e `_awk.out`).**
 Riga: V1a = licenza a importatori-esportatori USA che presentano il drawback da sé; V2 = software ai broker a prezzo
 per pratica. Si conta solo quello che pagano a noi.
-- **Pratiche di drawback all'anno, due modi indipendenti:** (1) GAO: oltre 35.000 pratiche ACE dal 24/2/2018 al
-  23/8/2019 [U2024:165; U4022:113] = **23.440/anno** (basso: in quel periodo valeva ancora il vecchio regime,
-  U4022:99); (2) CBP, stima ufficiale del 19/1/2018: modulo 7551 "Drawback Entry", **2.516 dichiaranti, 50.836
-  pratiche/anno**, 29.652 ore [U6015:151-165] (l'awk la rifà dalle ore: 50.832). Nel 2014: 6.000 dichiaranti, 120.000
-  pratiche [U6016:93-95]. Dati del 2018: oggi i volumi sono probabilmente più alti (**non verificato**).
+- **Pratiche di drawback all'anno, due fonti indipendenti (GAO contro CBP):** (1) GAO, **conteggio**: oltre 35.000
+  pratiche ACE dal 24/2/2018 al 23/8/2019 [U2024:164-165] = **23.440/anno**; valgono 1,34 mld $/anno, il 107% del
+  chiesto 2018 [U4022:139], quindi coprono circa tutto il drawback (versione 4: tolto "basso perché valeva il vecchio
+  regime", non provato); (2) CBP, **stima** del carico di lavoro del 19/1/2018: modulo 7551, **2.516 dichiaranti, 50.836
+  pratiche/anno**, 29.652 ore [U6015:151-165]. La stima CBP è **2,17 volte** il conteggio GAO: differenza **non
+  spiegata** (il rifacimento awk "dalle ore" usa la stessa fonte: è un controllo aritmetico, non un modo indipendente).
+  Nel 2014: 6.000 dichiaranti, 120.000 pratiche [U6016:93-95], numeri tondi. Oggi i volumi: **non verificato**.
 - **V2 = pratiche x prezzo:** al solo prezzo verificato (9,95 $, CargoWise [U4016:217-224]) **0,23-0,51 M$/anno**; con
   prezzi IPOTETICI 100 $ = 2,3-5,1 M$; 1.000 $ = 23-51 M$.
-- **V1a = clienti x canone:** licenze 25-150 k$/anno [U4026:107, venditore] = **0,25-1,5 M$/anno ogni 10 clienti**. Quanti
-  importatori presentano il drawback da sé: **non trovato**. Tetto irrealistico: tutti i 2.516 dichiaranti (broker
-  compresi) = 63-377 M$/anno. Limite basso che regge: **non determinabile**.
+- **V1a = clienti x canone (versione 4).** Riga: licenza di software di drawback a importatori-esportatori USA che
+  presentano da sé con un proprio sistema. Buttati perché fuori riga: i 2.516 dichiaranti (comprendono i broker; il
+  "tetto 63-377 M$" della versione 3 è tolto) e i 9.919 richiedenti (molti usano un broker).
+  - Clienti possibili: l'unico numero trovato è un'**ipotesi CBP** del 2018, non un conteggio: dei 9.919 richiedenti
+    previsti, 4.129 su carta; del resto, il 5% "anticipated to modify their ACE drawback systems" = **290**
+    [RM003:3327-3329, 3352-3362]. Che siano i richiedenti con un sistema proprio è una lettura mia (non verificata).
+    Seconda fonte sul numero: **non trovata**.
+  - Prezzo, due fonti diverse: listino di un venditore 25-150 k$/anno, con "+" e "Mid-market platforms run lower"
+    [U4026:107]; costo stimato da CBP per adeguare un sistema proprio 90.000 $ una volta = 9.000 $/anno [RM003:3332-3334].
+  - Se **tutti** i 290 comprassero: **2,6 M$/anno** (costo CBP) o **7,3-43,5 M$/anno** (listino). Le due letture
+    differiscono di 2,8-16,7 volte; quota che comprerebbe da noi: **non nota**. Quindi: mercato V1a **non stimabile**
+    con un numero solo; al massimo poche decine di M$/anno. 10 clienti x 25-150 k$ = 0,25-1,5 M$/anno è **solo un
+    esempio, non una stima** (`U2_mercato_software.out` sez. 3; `_awk.out`).
+  - CBP stima anche che i broker prendano 307 $ a pratica ai piccoli richiedenti su carta [RM003:3349]: per loro il
+    risparmio del fai-da-te è piccolo (indizio, non verificato su prezzi reali).
 - **Controllo dall'alto, dai soldi (modo indipendente):** pratica media 24.600 $ (CBP 2018: 1,25 mld $ / 50.836) o 57.100
   $ (GAO: 2 mld $ / 35.000); il broker prende 2.500-17.100 $ a pratica (10-30%). 9,95 $ è lo 0,06-0,4% del compenso del
   broker. Spesa totale per il servizio drawback 2018: 125-375 M$/anno: tutto il mercato V2 calcolato ci sta sotto.
-- Cliente singolo: con recupero 150 k$/anno, un canone fisso di 10 k$ sarebbe il 6,7% del recupero (calcolo). **Quanti
-  importatori-esportatori USA stanno nella fascia 50-500 k$: non verificato** (nessun dato trovato).
+- Cliente singolo (versione 4: tolto il canone di 10 k$ senza fonte): con recupero 150 k$/anno, il costo CBP di 9.000
+  $/anno è il 6,0% del recupero, un canone di 25 k$ il 16,7% (calcolo). **Quanti importatori-esportatori USA stanno
+  nella fascia 50-500 k$: non verificato** (nessun dato trovato).
 
 ### (4) Difendibile contro "lo rifaccio con Claude e open source"?
 Poco. Il motore di abbinamento si copia, e Pax lo descrive come "prompt engineering" su modelli intercambiabili [J3, su
 J3022]. Non si copiano: licenza di broker, collegamento ABI, privilegi di pagamento anticipato, storico di pratiche
-accettate [J3029:26; U4004] - **cioè proprio quello che noi non abbiamo**. In V1a l'ottimizzazione **non** può essere
-il vantaggio (le regole le sceglie l'importatore; i metodi contabili sono fissati dalla legge e vanno usati per almeno
-un anno, U6018:52-57; un metodo nuovo deve essere "revenue neutral or favorable to the Government", U6018:311). V1a si
-difende solo con le integrazioni (ERP, dati ACE), con i controlli che evitano gli scarti di CBP e con un prezzo fisso
-più basso del 10-30% del broker: **difesa debole**. In V1b e V2 si difenderebbe con l'ottimizzazione misurata
+accettate [J3029:26; U4004] - **cioè proprio quello che noi non abbiamo**. In V1a l'ottimizzazione non è un vantaggio
+nelle pratiche con metodo contabile (metodo fissato per almeno un anno, U6018:52-57; un metodo nuovo deve essere
+"revenue neutral or favorable to the Government", U6018:311). Nelle pratiche **a sostituzione** (190.14 non vale,
+U6018:12-20) una regola di designazione scelta dall'importatore ottimizza; ma la regola è sua, quindi non è un vantaggio
+nostro che si difende (versione 4, rilievo A2). V1a si difende solo con le integrazioni (ERP, dati ACE), con i
+controlli di formato di CBP e con un prezzo fisso più basso del 10-30% del broker: **difesa debole**. In V1b e V2 si difenderebbe con l'ottimizzazione misurata
 (GingerControl dichiara +15-20% sull'Excel, venditore [U2033:143]), ma V1b è la forma con più prove contro.
 
 ### Varianti (versione 3; nessuna chiusa senza prova; decide Mirko)
@@ -288,31 +332,68 @@ più basso del 10-30% del broker: **difesa debole**. In V1b e V2 si difenderebbe
 - La legge esenta chi lavora "solely on his own account" e i suoi "authorized regular employees or officers" [R4002:27];
   la licenza serve solo per il customs business "other than solely on behalf of that person" [U4017:70].
 - Per la legge gli abbinamenti li sceglie il richiedente: "designated merchandise ... selected by the drawback
-  claimant" [U4014:14]. Per la merce fungibile la legge dà già i metodi (FIFO, LIFO, low-to-high e altri): il richiedente
-  ne sceglie uno, lo dichiara nella pratica e lo usa per almeno un anno [U6018:52-57]. **Le regole quindi le fissa la
-  legge e le sceglie l'importatore**: il software esegue un metodo scelto da lui.
-- HQ 114654: software ABI installato da una società senza licenza presso aziende che dichiarano in proprio; vietati
-  solo il consiglio specifico, i contatti con CBP senza il cliente e la preparazione per il cliente; ammessi istruzione
-  generale e audit dopo la dichiarazione [U6002:39-41, 56-63].
+  claimant" [U4014:14].
+- **Che cosa fissa la legge (versione 4, rilievo A2):**
+  - pratiche **senza sostituzione** con merce fungibile: la legge dà i metodi (FIFO, LIFO, low-to-high e altri); il
+    richiedente ne sceglie uno, lo dichiara e lo usa per almeno un anno [U6018:52-57];
+  - pratiche **a sostituzione** (1313(b), (j)(2), (k), (p)): 190.14 "is not applicable" [U6018:12-20]. La legge fissa
+    però chi può essere abbinato (stessa voce HTS a 8 cifre, entro 5 anni, merce non usata e posseduta) e **il
+    calcolo** ("per unit averaging"; "99 percent of the lesser of" dazio pagato e dazio dell'articolo esportato)
+    [RM004, 190.32(a)-(b); RM005, 190.22(a)(1)]. **Libera resta solo la designazione** tra le importazioni ammesse
+    [U4014:14]: la deve fare il personale dell'importatore, riga per riga o con una regola scritta da lui. Una regola
+    che fissi l'ordine di designazione nella sostituzione: **non trovata** (non ho letto tutta la parte 190).
+  - Quota delle pratiche per tipo: **nessun dato ufficiale trovato** (GAO-20-182 ha le tabelle per tipo, ma è
+    bloccata, RM002/RM006). Unico indizio: indagine KPMG 2018 su 42 aziende che chiedono drawback, risposta multipla:
+    "Unused Direct ID" 43%, "Unused substitution" 40%, "Manufacturing Direct ID" 19%, "Manufacturing substitution" 29%
+    [RM007, sezione 4]. Sono quote di **aziende**, non di pratiche: le due famiglie sono usate entrambe, da circa 4
+    aziende su 10 ciascuna.
+- HQ 114654 (testo ufficiale RH006): CBP stessa la riassume come "a service bureau may provide ABI software to
+  clients" [U4017:82]. Limiti: dichiarazioni d'importazione, non drawback; fatti "rather vague" [U6002:56]; non esamina
+  che cosa fa il software (vedi "Difensore" sopra).
+- 19 CFR 143.1(a)(3): gli "ABI service bureaus" danno "data processing services for brokers and importers" senza fare
+  customs business [U4013:27]. Limite: non dice dove finisce il "data processing".
 - HQ 114199: insegnare a importatori ed esportatori "how to prepare and file drawback claims" e "helping them to
   establish drawback programs" non è customs business [J3037:70, 75].
 - In H350722 il punto decisivo è chi **specifica** la matrice di decisione: "an individual broker or other licensed
   person must have a role in specifying what information ... is automatically generated by the tool's decision matrix"
-  [J3036:425-430]. Nel lavoro "own account" la persona che può decidere senza licenza è l'importatore stesso
-  [R4002:27]: se è lui a specificare il metodo, la decisione è sua (**deduzione mia, non decisa da CBP**).
-- Tutti i casi contrari riguardano lavoro **per altri**: in H068278 il broker USA dichiara per l'esportatore canadese
-  [U4017:58-62]; in H290535 il fornitore classifica per i clienti [J3036:350-366]; in H350722 la piattaforma serve
-  importatori e broker [J3036:271-285].
+  [J3036:425-430]. La regola nasce dal fatto che il broker è condizione per il customs business "on behalf of others"
+  [J3036:422-423]. Nel lavoro "own account" la persona che può decidere senza licenza è l'importatore stesso
+  [R4002:27]: se è lui a specificare ogni scelta, la decisione è sua (**deduzione mia, non decisa da CBP**: J3036:426
+  parla di "broker or other licensed person", non di importatore).
+- CBP riassume la sua linea così: "whether data is extracted manually or automatically ... an unlicensed entity cannot
+  decide what data should appear on an entry" [J3036:267-269]; condanna lo strumento "that identifies what data will
+  appear on an entry" [J3036:514-515]. Il criterio è **chi decide i dati**, ed è quello su cui sono costruite le
+  condizioni sotto.
+- (Tolto nella versione 4: "tutti i casi contrari riguardano lavoro per altri". Non regge: lo strumento OCR di H350722
+  è customs business "irrespective of" broker e "the filing of an entry is not a prerequisite" [J3036:271-276].)
 - Il mercato lo fa già: "You license drawback software ... and run the matching yourself" [U4004:219]; MIC vende logiche
   "configurable" [U4027:106].
 
-**Prove contro (più forti di come le scrivevo nella versione 2):**
+**Prove contro (più forti di come le scrivevo nella versione 3):**
+- **HQ 114199 (drawback):** il consulente che prepara "or help[s] clients to prepare" fa customs business; "The fact
+  that the client will sign and file them is immaterial" [J3037:69]; la preparazione è "the province of importers or
+  licensed brokers" [J3037:67]. Quindi la condizione 1 (presenta l'importatore) **da sola non basta**. Che cosa non
+  dice: 114199 tratta un consulente (una persona che lavora sulle pratiche del cliente), non uno strumento usato dal
+  personale dell'importatore; a quel caso risponde la condizione 4.
+- **HQ 115248 (2001):** una società sorella senza licenza che controlla codici e "duty amounts" prima dell'invio fa
+  customs business; quel controllo "may only be performed by the importer or by a licensed broker"; anche "the
+  gathering of the information which will be placed on those documents" è customs business [RH008, sezioni
+  "Verification of duty amounts" e HOLDING]. Che cosa non dice: è un servizio fatto dal personale di un'altra persona
+  giuridica; non tratta un software usato dal personale dell'importatore. La frase "only ... by the importer" vale a
+  favore del controllo fatto dall'importatore stesso; se lo strumento che lo esegue renda "esecutore" chi l'ha scritto
+  è proprio la domanda aperta.
+- H068278: il motivo è "the bureau as the provider of the software prepares the entry from the data supplied by the
+  importer" [U4017:88]; non dipende da chi presenta. Sfumatura: lì il software girava sul server del fornitore, era
+  "programmed to extract the relevant information ... and to create the entry" [U4017:62], e "will direct the U.S.
+  customs broker" [U4017:60]; la pratica era per un altro (l'esportatore canadese).
 - H350722: lo strumento OCR dato agli importatori è customs business "irrespective of whether the data is ultimately
-  sent to a third-party broker", perché è lo strumento a identificare i dati [J3036:271-285].
+  sent to a third-party broker", perché è lo strumento a identificare i dati [J3036:271-285]; "if this tool was
+  developed by the Unlicensed Company" la società fa customs business [J3036:282-285].
 - H290535: il fornitore classificava per clienti con un proprio "customs compliance team" che verificava, con un
   disclaimer: era comunque customs business [J3036:350-366]. **Il controllo del personale dopo non basta.**
-- H068278, scenario 2: anche con i dati inseriti a mano dagli utenti, il fornitore fa customs business perché software
-  e database "direct ... the preparation" [U4017:60, 89].
+- H068278, scenario 2: anche con i dati inseriti a mano, il fornitore fa customs business perché software e database
+  "direct ... the preparation" [U4017:60, 89]. Sfumatura: chi inserisce a mano sono broker o spedizioniere canadesi,
+  e "The bureau or the Canadian broker/forwarder will prepare the paperwork" [U4017:64]: è un po' meno vicino a V1a.
 - L'eccezione "own account" copre l'importatore e i suoi dipendenti, **non il fornitore esterno** [R4002:27].
 - Nessuna decisione CBP trovata sul caso preciso (software di drawback venduto a chi presenta da sé).
 

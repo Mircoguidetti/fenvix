@@ -165,7 +165,7 @@ Tutti i numeri qui sotto sono dei venditori.
 
 ### (3) Chi paga e quanto
 
-Calcolo in `calcoli/V2_capacita_evitata.py`, rifatto in `V2_capacita_evitata.awk`. Le due uscite coincidono. **Corretto:** quel secondo modo **non è indipendente** (stesse formule e stessi dati, scritti con cicli). Il secondo modo vero è in `V2_correzioni.awk` (caso osservato di Bergeijk; simulazione del fondo domanda per domanda). Le righe C ed E della tabella qui sotto sono superate dalla correzione che segue.
+Calcolo in `calcoli/V2_capacita_evitata.py`, rifatto in `V2_capacita_evitata.awk`. Le due uscite coincidono. **Corretto:** quel secondo modo **non è indipendente** (stesse formule e stessi dati, scritti con cicli). Il secondo modo è in `V2_correzioni.awk` (Bergeijk; simulazione del fondo domanda per domanda). **Corretto (giro 2):** la parte Bergeijk è circolare per il caso medio (kW per azienda presi da Bergeijk stessa) e 2,8 MW è un esempio ("Stel dat", R5011 r.311); il secondo modo indipendente ora è `V2_giro2.awk` (kW per azienda dalla coda nazionale V2008; mercato dal numero di hub). Le righe C ed E della tabella qui sotto sono superate dalla correzione che segue.
 
 Cosa vendiamo e a chi (riga richiesta prima dei numeri): software di dimensionamento e dossier per allacci di gruppo e flessibili, ad aziende e parchi d'impresa in coda per la rete.
 
@@ -175,7 +175,7 @@ Cosa vendiamo e a chi (riga richiesta prima dei numeri): software di dimensionam
 | B | Sito da 1 MW che passa al diritto completamente variabile (-50%) [V2029] | 35.160 €/anno [deduzione: il -50% l'ho applicato solo alle voci in kW] |
 | C | Hub **ipotetico** di 10 aziende × 500 kW, con limite al 60-80% [V2010] | 1.000-2.000 kW liberati, che valgono 70.320-140.640 €/anno (**superato**: hub non osservato, valore del GTO e non nostro) |
 | D | Germania, 1 MW con BKZ 2026 di 108-154 €/kW e -70% [V2013] | da 75.600 a 107.800 € risparmiati una volta sola |
-| E | Studi per hub: 480 iniziative [V2042] × (scan + studio) [V2039] | 19,5-32,9 M€ una tantum (**superato**: il fondo limita a 13,7-24 M€ di spesa per giro, parte tecnica 2,3-4,0 M€) |
+| E | Studi per hub: 480 iniziative [V2042] × (scan + studio) [V2039] | 19,5-32,9 M€ una tantum (**superato**: il fondo limita la spesa per giro; software per giro almeno 3,0-4,8 M€ col fondo pieno, 0,9-3,3 M€ dal numero di hub, vedi (c)) |
 
 **Chi paga:**
 - lo studio lo pagano il collettivo di aziende e lo Stato (70% per un hub nuovo, 40% per un ampliamento) o la provincia;
@@ -192,7 +192,7 @@ Prezzo di 1 kW ceduto (Liander 2026, MS 136-2000 kW) [V2028 r.125; uso Liander c
 | Hub | Dati | kW ceduti | €/anno per l'hub | €/anno per azienda |
 |---|---|---|---|---|
 | **Medio** (7,9 aziende × 200 kW = 1.583 kW) | 3.800/480 [V2042 r.76-77]; 2,8 MW/14 allacci [R5011 r.300, r.311: "**Stel dat** de groep nu gezamenlijk 2,8 MW contracteert", esempio dell'intervistato, non un dato misurato] | 158-633 (taglio 10-40%) | **4.351-44.536** | 550-5.626 |
-| Medio, kW da fonte diversa (secondo modo vero, giro 2) | 9.131 MW / 14.044 richieste in coda = 650 kW per azienda [V2008 r.56-63] | 515-2.059 (taglio 10-40%) | — | 1.787-7.147 (solo kWcontract) |
+| Medio, kW da fonte diversa (secondo modo vero, giro 2) | 9.131 MW / 14.044 richieste in coda = 650 kW per azienda [V2008 r.56-63] | 515-2.059 (taglio 10-40%) | 14.144-56.578 (solo kWcontract) | 1.787-7.147 (solo kWcontract) |
 | **Favorevole** (14 × 200 kW = 2.800 kW, taglio 40%) | dimensione di Bergeijk/Pannenweg [R5011; V2010 r.138]; taglio di Hapert [R5011 r.302] | 1.120 | **30.778-78.758** | 2.198-5.626 |
 | Bergeijk (2.800 kW, esempio "Stel dat"), **non** un secondo modo indipendente | 10% accettabile, 30-34% chiesto da Enexis [R5011 r.303, r.311] | 280-952 | 7.694-66.945 | 550-4.782 (uguale al medio per costruzione: kW per azienda presi da Bergeijk) |
 | Vecchio esempio della scheda (10 × 500 kW) | **non osservato** | 2.000 | 54.960-140.640 | 5.496-14.064 |

@@ -22,5 +22,5 @@ BEGIN {
   az = 3800 / 480
   printf "2bis kW per richiesta in coda (V2008): %.0f kW; hub medio %.1f aziende = %.0f kW\n", kw_az, az, az * kw_az
   split("0.10 0.40", t, " ")
-  for (k = 1; k <= 2; k++) printf "2bis taglio %d%%, solo kWcontract: %.0f EUR/anno per azienda (Bergeijk nel .py: %.0f)\n", t[k]*100, kw_az*t[k]*pc, 200*t[k]*pc
+  for (k = 1; k <= 2; k++) printf "2bis taglio %d%%, solo kWcontract: %.0f kW ceduti, %.0f EUR/anno per l'hub, %.0f per azienda (Bergeijk nel .py: %.0f)\n", t[k]*100, az*kw_az*t[k], az*kw_az*t[k]*pc, kw_az*t[k]*pc, 200*t[k]*pc
 }
