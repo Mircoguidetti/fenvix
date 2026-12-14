@@ -1,14 +1,18 @@
-# Secondo modo: stessi GB (nodo per nodo, sommando in GiB), ma prezzi da una fonte diversa e indipendente:
-# listino AWS, prezzo della RAM ricavato dalle istanze r/m (W1_valore_gb_v2.out, metodo C): on-demand 2,74-2,87 $/GiB-mese,
+# Secondo modo, indipendente dal primo sia nella quantita' sia nei prezzi.
+# Quantita': byte freddi liberabili PER OGGETTO del catalogo, misurati da noi sulla NameNode (lab/exp2b-namenode-20,
+# ramo memo-e-laboratorio, caso Yahoo 8M file): 1.121.310.856 byte freddi (README r.114) su 8.000.000 file +
+# 12.000.000 blocchi (README r.107) + ~84.000 cartelle (IPOTESI: il doppio delle 42.021 del caso 4M, r.16).
+# Non usa ne' l'heap di LinkedIn (380 GB) ne' la quota 21,3%.
+# Oggetti: LinkedIn conta cartelle, file e blocchi come "oggetti" (J15 r.28). Nodi: come nel modo 1 (struttura del
+# cluster, IPOTESI sugli observer): primario 1,6e9 oggetti x 3 nodi; satellite "della stessa dimensione" del
+# NameNode primario (J15 r.66) = 1,1e9 oggetti x 3 nodi.
+# Prezzi: listino AWS (W1_valore_gb_v2.out r.32-36, metodo C, lordi del costo NVMe): on-demand 2,74-2,87 $/GiB-mese,
 # riservata 3 anni 1,23-1,32 $/GiB-mese.
 BEGIN {
-  n = 0
-  # nodi del primario: 3 volumi; il volume piu' grande ha 1,1e9 oggetti, gli altri si dividono 0,5e9 (proporzione)
-  split("1.1e9 0.25e9 0.25e9", vol, " ")
-  for (v = 1; v <= 3; v++) for (k = 1; k <= 3; k++) { heap += vol[v] * 380 / 1.1e9; n++ }
-  for (k = 1; k <= 3; k++) { heap += 380; n++ }          # satellite
-  gib = heap * 0.213 * 1e9 / 1073741824
-  printf "Nodi: %d; GiB liberabili: %.0f\n", n, gib
+  per_ogg = 1121310856 / (8000000 + 12000000 + 84000)
+  ogg = 1.6e9 * 3 + 1.1e9 * 3
+  gib = ogg * per_ogg / 1073741824
+  printf "Byte liberabili per oggetto: %.1f; oggetti contati: %.2e; GiB liberabili: %.0f\n", per_ogg, ogg, gib
   printf "AWS on-demand, all'anno: %.0f - %.0f $\n", gib*2.74*12, gib*2.87*12
   printf "AWS riservata 3 anni, all'anno: %.0f - %.0f $\n", gib*1.23*12, gib*1.32*12
   printf "Nostra quota 30%%, intervallo totale: %.0f - %.0f $/anno\n", 0.3*gib*1.23*12, 0.3*gib*2.87*12
