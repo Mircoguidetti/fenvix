@@ -1,0 +1,450 @@
+URL: https://sacra.com/c/zapier/
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Zapier revenue, valuation & funding | Sacra
+Features
+Customers
+Docs
+Pricing
+Unlock
+Full Access
+Sign In
+Your Feed
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+About
+Features
+Customers
+Docs
+Pricing
+Community
+New Chat
+Your Feed
+Briefings
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+Community
+Home
+>
+Companies
+>
+Zapier
+Zapier
+Follow
+Save
+Automation tool for connecting and triggering actions across thousands of SaaS apps
+#productivity
+#automation
+Revenue
+$310.00M
+2023
+Valuation
+$5.00B
+2024
+Funding
+$1.40M
+2024
+Growth Rate (y/y)
+34.8%
+2023
+View PDF
+Embed PDF
+View Model
+Details
+Headquarters
+San Francisco, United States
+CEO
+Wade Foster
+Website
+zapier.com
+Milestones
+FOUNDING YEAR
+2011
+Listed In
+#productivity
+#automation
+Zapier
+Overview
+Metrics
+Reports
+News
+Filings
+Highlight
+Unhighlight
+Revenue
+Sacra estimates
+Zapier
+hit $310M in annually recurring revenue at the end of 2023, up about 35% year-over-year from $230M in 2022.
+Zapier
+demonstrated impressive capital efficiency, reaching $100M ARR in just under 10 years while only raising $1.4M in venture capital.
+This puts Zapier in an elite category with a 100x ratio of ARR to funding, comparable to bootstrapped successes like Atlassian (128x) and Cloudinary (80x).
+The company has been profitable since 2014, maintaining a healthy balance sheet alongside its rapid growth.
+Zapier's low customer acquisition costs, driven by its SEO-optimized landing pages and organic growth engine, contribute to its strong financial performance.
+Zapier
+'s revenue is primarily generated through subscription fees for its integration platform, with pricing tiers based on usage and features. The company's ability to continually add new app integrations (now over 3,000) has been a key driver of its sustained growth and expanding user base.
+Valuation & Funding
+Zapier
+was valued at $5 billion as of 2021, with Sequoia Capital leading its funding efforts.
+Based on 2021 ARR of $165 million and a $5 billion valuation,
+Zapier
+operated at a 30.3x revenue multiple.
+The company has raised a total of $1.4 million across three funding rounds, with backing from prominent investors including Sequoia Capital and Y Combinator.
+Product
+Zapier
+was founded in 2011 by Wade Foster, Bryan Helmig, and Mike Knoop in Columbia, Missouri. The idea stemmed from their experience building integrations for clients. They created
+Zapier
+to automate connections between web applications without coding, with the initial prototype built at a Startup Weekend event.
+Zapier
+allows you to create automated workflows where events in one app trigger actions in another app, or multiple other apps via chained steps.
+Zapier
+was accepted into Y Combinator in 2012 and raised a $1.3 million seed round. That same year, they launched a developer platform, enabling third-party apps to build
+Zapier
+integrations. By 2014, the company reached profitability and remained bootstrapped after the seed round.
+Zapier
+found initial traction with small business owners and solopreneurs seeking to automate repetitive tasks between SaaS tools.
+The company's SEO-driven growth engine allowed for near-zero customer acquisition costs.
+This strategy, combined with their developer platform, fueled rapid integration growth.
+Today,
+Zapier
+is an integration platform and marketplace that lets non-technical end-users connect and transfer data between the different SaaS applications they use.
+When a product joins the Zapier marketplace, it becomes interoperable with hundreds of other applications.
+Zapier
+now powers 3.4M+ businesses, supports nearly 8,000 app integrations, has enabled users to create 25M+ Zaps, and processes 3.1B+ tasks per month across 800+ employees in 40 countries.
+Their core product is a web-based automation tool connecting those nearly 8,000 apps, allowing users to create automated workflows called "Zaps." Key features include:
+Multi-step Zaps: Users can create complex workflows with multiple steps and conditional logic.
+Zapier
+for Teams: Collaboration features for businesses to share and manage Zaps.
+Zapier Tables & Interfaces: Native data store and custom interface builder, now bundled into core plans.
+Zapier
+Agents: Agents are AI teammates that operate across
+Zapier
+'s 8,000+ connected apps.
+The product uses a "one agent, one job" model with Agent Pods for grouping related agents
+, and an Activity dashboard for monitoring. After launching in January 2025 and reaching general availability in May 2025,
+Zapier
+extended Agents with agent-to-agent orchestration (added August 2025), letting agents call other agents, alongside live knowledge sources from Box, Dropbox, and Google Drive.
+Zapier
+MCP:
+Zapier's Model Context Protocol integration allows AI models like Anthropic's Claude to take real actions across nearly 8,000 Zapier-connected apps
+and access 30,000+ searches and actions directly via the
+Anthropic
+Messages API.
+The core design paradigm of the product is the trigger-and-action:
+User chooses an action in one of their apps they would like to serve as a "trigger"
+Whenever that trigger event takes place, it sets into motion a "zap"
+The zap performs one or more "actions" which can create, read, update or delete information in that same app or another app
+A basic Zap might trigger upon the receipt of an email in a particular inbox, ingest the subject line and text, and pipe the results into a Slack channel. But with multi-step automations, conditional logic, looping, and native transformations,
+Zaps have the potential to be highly complex.
+Companies can build a 'stack' out of tools that wouldn't otherwise talk to each other using nothing more than
+Zapier
+.
+With native
+Zapier
+actions,
+Zapier
+users can also manipulate the data that they pull out of their connected apps in various ways without having to sign up for another tool: they can parse text, set up a delay, pull in the weather or the status of an app, translate text, and more.
+For end-users,
+Zapier covers a long tail of integrations between SaaS applications that aren't handled natively
+—a list that was long when
+Zapier
+first launched and has only grown with the expansion of the SaaS world itself. Sales teams use it to populate lists of leads, marketing teams use it to funnel social mentions or create scheduled posts, operations teams use it to maintain internal tools.
+Business Model
+Zapier
+is a subscription SaaS company that provides an automation platform connecting nearly 8,000 different apps, enabling users to create custom workflows without coding. The company's core revenue stream comes from tiered subscription plans based on the number of tasks automated per month and the complexity of integrations required.
+Zapier
+'s pricing model is designed to capture value across various customer segments. They offer a free tier with limited functionality to attract users and showcase the platform's capabilities.
+Zapier has restructured its packaging to bundle Tables, Interfaces, Forms, and Zapier MCP into all plans.
+Professional starts at $19.99/month billed annually; Team starts at $69/month billed annually.
+Zapier
+also offers an Enterprise tier, introduced in 2024, and is actively scaling upmarket with a sales team that has grown exponentially since launching that motion.
+Taking $1.4M in venture capital and turning it into a $140M ARR business is a remarkable feat of capital efficiency. Core to
+Zapier
+'s ability to do this without spending millions of dollars in other people's money—
+while competing with VC-funded IFTTT—was building one of the most impressive SEO machines in SaaS ever.
+Zapier
+gets about 50% of its overall traffic from search, a channel which they have tripled the size of overall over the last four years.
+Between 2016 and 2021,
+Zapier
+'s traffic grew by more than 7x to 6M+ unique visitors per month, and the number of unique terms for which
+Zapier
+ranks between #1 and #3 has grown from 2,000 to more than 30,000. The secret to
+Zapier
+'s success here is simple: new landing pages are published automatically as new apps join the platform, meaning they can be pushed out at huge scale with virtually no human effort required, and their content is almost entirely user-generated.
+Programmatically generating these landing pages turned SEO from a marketing tactic to Zapier's main growth engine.
+All of this organic growth put
+Zapier
+closer and closer to the forefront of the customer experience. Bottom-up demand for the product began growing, with
+customers of other SaaS tools going to Zapier, realizing the integrations with other tools they could be using, and then asking the companies who built the products they use to get on Zapier.
+Zapier
+using its top position in search to advertise
+Zapier
+-integrated products—and its own native actions.
+At the same time,
+Zapier was becoming more and more an opinionated aggregator of applications rather than simply a form of connective tissue between them.
+Zapier advertises the competition on the landing pages that they build for their integration partners.
+Realizing that users would occasionally run into issues with one of the products they were using or thinking of using in an integration,
+Zapier
+started offering recommendations for alternative tools to use on their various product landing pages.
+Rather than simply a piece of glue between products,
+Zapier was becoming an ecosystem unto itself—a marketplace for applications driving discoverability and setting standards
+versus merely a utility you might use to connect them.
+This growth strategy would help propel
+Zapier
+to $100M+ in ARR in nine years.
+It would also come to test the relationships between Zapier and its partners.
+Zapier
+had an incentive to be as helpful as possible to its partners early on when they had to attract more of them to the platform to make the product useful, but over time, partners began writing integrations themselves.
+Zapier became a destination and an onramp to these various tools.
+Partners began to realize that Zapier now had the power to treat them as commodities: interchangeable parts that could be swapped out with any other similar product.
+(See our expert interviews for more on this)
+Working with
+Zapier
+still made (and makes) sense for many SaaS platforms, and that's especially true when thinking about the 'long-tail' of integrations that will never make sense to write in-house. But
+Zapier's rapid growth and proximity to customers would eventually come to present a potential conflict for some partners
+—and help motivate them to start looking for ways to reduce the need for
+Zapier
+on the part of their customers.
+Competition
+Zapier
+is a horizontal product—designed for no specific automation use case.
+Zapier
+competes in the automation and integration platform market, facing competition from both established players and emerging startups across several categories:
+No-code integration platforms
+Zapier
+'s primary competition comes from other no-code integration platforms that allow users to connect different apps and automate workflows without coding. Key players include:
+Make: Offers a more visual, flowchart-style interface for creating complex workflows.
+While Zapier had about 125,000 paying customers in 2020, Integromat had only about 5,000, highlighting Zapier's dominant market position.
+Automate.io: Provides similar functionality to
+Zapier
+but with a focus on marketing and sales automations.
+IFTTT
+(If This Then That): Originally focused on consumer automations but has expanded into business offerings.
+IFTTT
+'s simpler interface makes it more accessible for basic automations, while
+Zapier
+caters to more complex business workflows.
+Zapier
+differentiates itself in this category through its extensive library of nearly 8,000 app integrations, significantly more than most competitors.
+This breadth of integrations, combined with Zapier's strong SEO presence and content marketing strategy, has helped it maintain a leading position in the market.
+Native integrations
+There's a future where companies natively integrate with their 10~ most popular partners and relegate the rest (which represent 5-10% of usage) to Zapier.
+A growing threat to Zapier comes from companies offering native integration APIs that allow SaaS products to build their own integrations
+:
+Tray.io
+: Provides both a visual workflow builder and an API for developers to create custom integrations.
+Paragon
+: Offers a platform for SaaS companies to build native integrations quickly.
+If more Zapier partners start building their own native integrations with the help of APIs like Tray.io or Paragon, it will cut into the number of tasks being completed in Zapier
+, which will cut into the revenue that they generate.
+Companies like
+Tray.io
+and
+Paragon
+make it as easy as possible for SaaS companies to spin up a range of integrations that look and feel completely native. That's important because companies want to keep barriers to activation as low as possible.
+Forcing their users off-platform to set up an integration with another tool risks churn
+and it keeps them from learning what kinds of features their users might need in the core product.
+Verticalized integration APIs
+Zapier
+also faces competition from platforms that focus on automations for specific industries or use cases:
+Alloy: Specializes in e-commerce automations
+Parabola: Focuses on data workflow automations
+Rutter
+: Specializes in e-commerce automations
+Finch
+: Specializes in payroll/HRIS automation
+These vertical-specific tools are valuable because they index on functionalities underdeveloped inside Zapier
+, like looping an action over a large dataset, which an ecommerce store owner might use to mass-alter a group of products or run their delivery process.
+AI agent orchestration platforms
+The emergence of AI agents introduces a new competitive front. Platforms like
+OpenAI
+(via GPT Actions),
+Anthropic
+(Claude integrations), and purpose-built agent orchestration tools compete with
+Zapier
+Agents for the role of AI action layer.
+Zapier
+has responded by becoming an official
+Anthropic
+integration partner and launching
+Zapier MCP
+, which lets Claude and other AI models execute actions across
+Zapier
+'s nearly 8,000 connected apps—
+positioning Zapier as infrastructure for AI agents rather than a target for displacement by them.
+The risk is that AI model providers or agent-native startups internalize this orchestration layer themselves over time.
+TAM Expansion
+Zapier
+has tailwinds from the growing no-code movement and increasing demand for workplace automation, and has the opportunity to grow and expand into adjacent markets like AI-powered workflow automation and enterprise-level integration platforms.
+No-Code Movement and Workplace Automation
+Zapier
+'s core business of connecting disparate SaaS applications through no-code integrations is well-positioned to capitalize on the growing trend of citizen developers and the democratization of software development. As more businesses adopt a wide array of SaaS tools, the need for seamless integration between these tools becomes increasingly critical.
+Zapier
+'s library of nearly 8,000 app integrations and its user-friendly interface make it an attractive solution for small to medium-sized businesses looking to automate their workflows without dedicated IT resources.
+Enterprise and Upmarket Expansion
+Zapier
+introduced an Enterprise offering in 2024 and is actively scaling upmarket, with its sales-led growth motion expanding the addressable market beyond the SMB and self-serve base that drove its first decade of growth. The sales team has grown exponentially since launching that motion, and
+Zapier has positioned PLG and SLG as complementary rather than competing motions.
+Enterprise deals unlock larger contract values, multi-seat deployments, and security/compliance requirements that small-business plans cannot address.
+AI Agent Orchestration
+Zapier's Agents product and its MCP infrastructure position Zapier as a candidate for the action layer of the emerging AI agent ecosystem.
+With 30,000+ searches and actions available to AI models via
+Zapier
+MCP, and agent-to-agent orchestration enabling multi-step autonomous workflows,
+Zapier
+is targeting a market that goes beyond human-initiated automation to include AI-initiated tasks running continuously across enterprise app stacks. The platform's connected app ecosystem continues to expand—recent additions include
+Pinecone
+and
+ElevenLabs
+integrations—broadening the surface area available to AI agents.
+Data Integration and Analytics Platform
+As
+Zapier
+continues to facilitate data flow between applications, there's an opportunity to evolve into a comprehensive data integration and analytics platform. By expanding its capabilities to include data warehousing, business intelligence, and advanced analytics features,
+Zapier
+could position itself as a central hub for not just automating workflows, but also for deriving actionable insights from the data flowing through its platform.
+This expansion would allow
+Zapier
+to tap into the rapidly growing business intelligence and analytics market, estimated to reach $43.03 billion by 2028. By leveraging its existing integrations and user base,
+Zapier
+could provide a unique value proposition that combines ease of use with powerful data analysis capabilities, potentially disrupting established players in the space and significantly increasing its revenue per user.
+Risks
+Disintermediation by native integrations
+: As SaaS companies increasingly build native integrations—aided by platforms like
+Tray.io
+and
+Paragon
+—
+Zapier risks being relegated to handling only long-tail, niche connections, reducing its value proposition for core workflows.
+The enterprise push amplifies this risk, as larger customers have more resources and incentive to build integrations in-house or via dedicated middleware vendors like MuleSoft.
+AI model providers capturing the orchestration layer
+:
+Zapier
+'s MCP and Agents products are designed to make
+Zapier
+the action layer for AI, but
+the same AI model providers (Anthropic, OpenAI) and agent-native startups could internalize this orchestration function themselves, removing the need for a middleware platform.
+Zapier
+'s breadth of 8,000+ integrations is a durable moat only if AI providers lack the partner ecosystem or regulatory willingness to replicate it.
+SEO-driven acquisition under structural pressure
+:
+Zapier
+'s growth has been heavily reliant on programmatically generated SEO landing pages, but
+AI-powered search (including products from Google and Perplexity) is shifting how users discover integration tools, potentially bypassing Zapier's landing pages entirely.
+Diversifying into SLG mitigates this over time, but the transition creates a cost structure risk as the company layers sales headcount onto a historically near-zero CAC model.
+DISCLAIMERS
+This report is for information purposes only and is not to be used or considered as an offer or the solicitation of an offer to sell or to buy or subscribe for securities or other financial instruments.  Nothing in this report constitutes investment, legal, accounting or tax advice or a representation that any investment or strategy is suitable or appropriate to your individual circumstances or otherwise constitutes a personal trade recommendation to you.
+This research report has been prepared solely by Sacra and should not be considered a product of any person or entity that makes such report available, if any.
+Information and opinions presented in the sections of the report were obtained or derived from sources Sacra believes are reliable, but Sacra makes no representation as to their accuracy or completeness.  Past performance should not be taken as an indication or guarantee of future performance, and no representation or warranty, express or implied, is made regarding future performance.  Information, opinions and estimates contained in this report reflect a determination at its original date of publication by Sacra and are subject to change without notice.
+Sacra accepts no liability for loss arising from the use of the material presented in this report, except that this exclusion of liability does not apply to the extent that liability arises under specific statutes or regulations applicable to Sacra.  Sacra may have issued, and may in the future issue, other reports that are inconsistent with, and reach different conclusions from, the information presented in this report.  Those reports reflect different assumptions, views and analytical methods of the analysts who prepared them and Sacra is under no obligation to ensure that such other reports are brought to the attention of any recipient of this report.
+All rights reserved.  All material presented in this report, unless specifically indicated otherwise is under copyright to Sacra.  Sacra reserves any and all intellectual property rights in the report.   All trademarks, service marks and logos used in this report are trademarks or service marks or registered trademarks or service marks of Sacra.  Any modification, copying, displaying, distributing, transmitting, publishing, licensing, creating derivative works from, or selling any report is strictly prohibited.  None of the material, nor its content, nor any copy of it, may be altered in any way, transmitted to, copied or distributed to any other party, without the prior express written permission of Sacra.  Any unauthorized duplication, redistribution or disclosure of this report will result in prosecution.
+Create a free account, or log in.
+Gain access to limited free reports, models, datasets, interviews and memos.
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Free article limit reached.
+Upgrade your account to get unlimited access to all reports, interviews, and community features.
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Upgrade your account to get unlimited access to all reports, interviews, and community features
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Sign up or log in to your Standard account to get unlimited access to all reports, interviews, and community features
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Drop files to attach
+Add files
+Skills
+›
+View PDF
+Embed PDF
+View Model
+Details
+Headquarters
+San Francisco, United States
+CEO
+Wade Foster
+Website
+zapier.com
+Milestones
+FOUNDING YEAR
+2011
+Listed In
+#productivity
+#automation
+Outline
+Revenue
+Valuation & Funding
+Product
+Business Model
+Competition
+TAM Expansion
+Risks
+Embed Document PDF
+Embed code is missing!
+Embed options
+Height
+Width
+By embedding Sacra content on your site, you are agreeing to
+Sacra Terms of Service
+Copy
+The private markets research you need to be a better investor.
+Privacy Policy
+|
+Terms of Service
+Sacra 2025 © All Rights Reserved
+Home
+Features
+Customers
+Pricing
+About
+Sign Up
+Login
+Support
+Companies
+Categories
+Reports
+Q&A
+Search
+Docs
+Integrations
+Join the Sacra community and get private markets research and data straight to your inbox.
+Join

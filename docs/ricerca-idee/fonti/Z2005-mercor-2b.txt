@@ -1,0 +1,159 @@
+URL: https://dealroom.co/news/137121-mercor-doubles-to-2b-gross-revenue-run-rate-as-ai-labs-buy-expert-data/
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Mercor doubles to $2B gross revenue run rate as AI labs buy expert data | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Mercor doubles to $2B gross revenue run rate as AI labs buy …
+Milestone
+Jul 6, 2026, 17:07 UTC
+Mercor doubles to $2B gross revenue run rate as AI labs buy expert data
+What's the deal?
+AI data startup
+Mercor
+hit over $2 billion in gross annualized revenue in June 2026, double its pace at the start of the year, according to a person with direct knowledge of the company's financials. The three-year-old company pays contractors with domain expertise in fields such as physics and finance to answer questions and create specialized data used to train AI models.
+Why now?
+The growth comes from rising demand among AI app developers and Fortune 500 customers looking to build their own models or fine-tune existing ones, the person said.
+What's the endgame?
+Mercor operates a two-sided marketplace, billing AI labs and enterprise clients for access to global talent while paying contractors across dozens of countries. Chief executive officer
+Brendan Foody
+said in September 2025 that Mercor was the fastest growing company of all time after scaling from a $1 million to a $500 million run rate in 17 months.
+The numbers:
+Mercor pays out 60% to 70% of its topline revenue to contractors, meaning net revenue falls between roughly $600 million and $800 million. The company is profitable on a free cash flow basis, the person said, and generated about $6 million of profit in the first half of 2025. It now pays over $2 million a day to more than 30,000 weekly active contractors.
+What could go wrong?
+The gross figure is a matter of debate. Analysts note that Mercor's headline number reflects total customer spend before contractor payouts, not net revenue retained — a critique likely to intensify as the company touts multibillion-dollar milestones. The larger risk: AI labs could decide to build these expert networks in-house.
+The money behind it:
+In October 2025, Mercor raised $350 million at a $10 billion valuation, led by
+Felicis
+, with
+Benchmark
+,
+General Catalyst
+, and
+Robinhood Ventures
+participating. That came eight months after a $100 million Series B at a $2 billion valuation.
+The signal:
+Investors have been rewarding AI "picks-and-shovels" plays that sell talent, data, and infrastructure into hyperscalers and frontier labs. What sets Mercor apart is its free-cash-flow profitability, rare among generative-AI peers still running at heavy losses — though its thin margins mean the flywheel costs money to spin as revenue grows. Rival
+Handshake
+reached $1 billion in gross annualized revenue in early 2026.
+Read more:
+The Information
+,
+Mercor
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+In this story
+Mercor
+$1.2B raised
+·
+Signal 97
+→
+Felicis
+Power Law #22
+→
+Benchmark
+Power Law #47
+→
+General Catalyst
+Power Law #13
+→
+Handshake
+Company
+→
+Go deeper
+Expert Data Map
+A market map of companies selling expert human data for AI, compiled by AI Circle (November 2026), grouped by…
+Who Sells Data: AI training data & RL environment vendors
+An unranked, sourced register of 159 companies selling AI training data, human data, RL environments, evaluat…
+Labeling Platforms & Data Workforces
+A market map of who sells data labeling and human data for AI, sorted by how you buy, compiled by AI Circle (…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+8h ago
+Google halts work with Mercor, a top customer of the $20B data labeler
+2m ago
+Anthropic's $124M Series A lead turns critic over AI safety
+9h ago
+Chart of the day: Revolut is 21% of Index Ventures’ $22.9B in estimated holdings
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

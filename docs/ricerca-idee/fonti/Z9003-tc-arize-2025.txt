@@ -1,0 +1,171 @@
+URL: https://techcrunch.com/2025/02/20/arize-ai-hopes-it-has-first-mover-advantage-in-ai-observability/
+Scaricata: 2026-12-14 14:20 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Arize AI hopes it has first-mover advantage in AI observability | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+Arize AI
+AI
+Arize AI hopes it has first-mover advantage in AI observability
+Rebecca Szkutak
+8:00 AM PST · February 20, 2025
+There are numerous observability platforms that monitor and evaluate cloud software, like Dynatrace and ServiceNow, which flag potential code errors or failures so engineers can find and fix them. Arize AI says it is bringing that same approach to AI models and applications.
+Arize
+is an AI observability platform that helps companies evaluate their AI products as they are building them and then monitor those products for errors and issues once they are up and running. Arize’s platform works with a variety of AI applications, from machine learning and computer vision to generative AI.
+Jason Lopatecki, Arize co-founder and CEO (pictured above, left), told TechCrunch that Arize uses a “council of judges” approach to monitor and evaluate AI. This approach includes evaluating AI with different AI models — which Lopatecki joked is, yes, very meta — in addition to having
+humans in the loop.
+The idea behind Arize came from Lopatecki’s previous company, TubeMogul, a brand advertising company, which was
+acquired by Adobe for over $500 million in 2016.
+Everything at TubeMogul ran on AI, Lopatecki said, and when it would break it would be a “big deal” since the technology was so complicated. Aparna Dhinakaran, a co-founder and CPO at Arize (pictured above, right), who met Lopatecki through TubeMogul, had run into similar issues developing language models without having the proper tools to test and evaluate as she built.
+“We both saw the problem space and really had that idea that AI is going to be high stakes in more and more organizations everywhere,” Lopatecki said. “It’s so complicated, it’s really hard to tell what it’s doing, when it’s broken and how to fix it.”
+The pair launched Arize in 2020 with an initial focus on the AI trend of the day: predictive machine learning. Lopatecki said that when Arize got started, it was really just an idea. Today, five years later, the market gets the problem and Arize’s platform works with everything from AI agents to generative AI.
+“So the last two years have been, I would say, explosive, explosive in growth,” Lopatecki said. “Simply because [AI] is more accessible. Everyone’s a prompt engineer. Every engineer is a prompt engineer. Everyone is integrating [AI] products into their product lines.”
+Arize now works with enterprises including Uber, Klaviyo, and Tripadvisor, among others. The company also has an open source offering, Arize Phoenix, which has more than two million monthly downloads.
+The Berkeley, California-based company recently raised a $70 million Series C round led by Adams Street Partners with participation from M12, SineWave Ventures, and OMERS Ventures, among other investors, in addition to strategic backers including Datadog and PagerDuty. This brings the company’s total funding to more than $130 million to date.
+The company plans to put its latest round of funding toward improving its main product and doubling down on growing AI segments, including voice and AI agents. Dhinakaran joked that while their open source product may be their biggest competitor, the company plans to put more money into developing that product, too.
+“Our open source Phoenix has just been growing, it’s been growing massively, and so I think we love that. We love open source,” Dhinakaran said.
+The AI observability and evaluation space is becoming increasingly crowded. Dhinakaran said that they think that Arize offers both pre- and post-launch evaluations, and can be used across a variety of different AI applications, which helps the company stand out; although, there are companies with very similar offerings, like
+Galileo
+, which has raised $68 million in venture funding, and
+Patronus AI
+, which has raised $20 million in funding.
+“It’s so hard to build the [infrastructure] to do this, right?” Lopatecki said. “It’s kind of why I think the Microsofts and Datadogs are investing in us, or making a bet on us. I think people also now see how big this market can be. You’re going to have a lot of little guys. You’re gonna have big people jumping in it, and I expect it to be a fast, growing, large market.”
+This piece has been updated to better reflect when Arize was founded.
+Topics
+Adams Street Partners
+,
+AI
+,
+Arize
+,
+artificial intelligence
+,
+Fundraising
+,
+M12
+,
+observability
+,
+Startups
+,
+Startups
+,
+Uber
+,
+venture capital
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Rebecca Szkutak
+Senior Reporter, Venture
+Becca was a senior writer at TechCrunch that covered venture capital trends and startups. She previously covered the same beat for Forbes and the Venture Capital Journal.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses
+Jagmeet Singh
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

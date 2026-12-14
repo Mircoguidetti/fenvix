@@ -1,0 +1,318 @@
+URL: https://valueaddvc.com/blog/langchain-valuation-2026-1-25b-ivp-led-series-b
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+LangChain Valuation 2026: $3B After a CapitalG-Led Round
+VC
+Value Add VC
+Pulse
+🏢
+Companies
+💼
+Investors
+📝
+Research
+🛠️
+Data & Tools
+🧰
+Tools
+🤝
+Partner
+Home
+/
+Blog
+/
+LangChain Valuation 2026: $3B After a CapitalG-Led Round
+AI & Technology
+October 15, 2026
+·
+8 min
+read
+·
+LangChain Valuation 2026: $3B After a CapitalG-Led Round
+LangSmith, LangChain's paid platform, ran at an estimated $12-16 million in annual recurring revenue when IVP led the round that made the open-source AI agent framework a unicorn.
+By
+Trace Cohen
+Founder & Editor-in-chief, Value Add VC
+— Angel investor, VC, family office, operator and founder · Co-founder of BrandYourself and Launch.it · 75 investments
+@Trace_Cohen
+75
+Investments
+2x
+Co-founder
+Share
+X
+LinkedIn
+Email
+Copy link
+Quote card
+Quick Answer
+LangChain is valued at $3 billion after raising $300 million in a round led by existing investor CapitalG, which the company announced on November 13, 2026. That is up from $1.25 billion in October 2025, when IVP led a $125 million Series B. LangSmith, its paid product, had an estimated $12-16 million in annual recurring revenue at the time of the Series B, per TechCrunch.
+LangChain is valued at $3 billion after raising $300 million in a round led by existing investor CapitalG,
+the company announced
+on November 13, 2026, a day after
+SiliconANGLE
+reported it citing the Wall Street Journal. Before that, its valuation reached $1.25 billion in October 2025, when IVP led a $125 million Series B that made the open-source AI agent-framework company a unicorn — even as LangSmith, its paid product, ran at an estimated $12-16 million in annual recurring revenue.
+LangChain
+closed the $125 million Series B on October 20, 2025, according to
+Fortune
+and
+SiliconANGLE
+. IVP's Tom Loverro led the round, which also drew returning backers Sequoia and Benchmark alongside new growth-stage and strategic investors — a lineup that reads more like late-stage infrastructure bets than seed-stage conviction in a single product.
+$3B
+Nov 2026 round
+Valuation
+$300M
+Led by CapitalG
+Latest round
+$12-16M
+2025, per TechCrunch
+LangSmith ARR (est.)
+$560M
+since 2023 (our arithmetic)
+Total raised
+LangChain's November 13, 2026 announcement; Fortune and SiliconANGLE on the October 20, 2025 Series B.
+LangChain Valuation: From $200M to $3B in 33 Months
+LangChain started in late 2022 as an open-source side project by Harrison Chase, then an engineer at Robust Intelligence, built weeks after ChatGPT's launch to make it easier to connect large language models to external tools and data. Chase and cofounder Ankush Gola turned it into a company, raising a $10 million seed from Benchmark in April 2023, then a $25 million Series A led by Sequoia in February 2024 at a reported $200 million valuation, according to Fortune.
+The jump from that $200 million mark to $1.25 billion is a 525% increase in 20 months — driven less by a step-change in disclosed revenue than by investor appetite for AI agent infrastructure. LangChain closed a $100 million round led by IVP in July 2025 at a $1.1 billion valuation; the October $125 million round then priced at $1.25 billion. The November 2026 round, led by CapitalG, raised $300 million at $3 billion, 2.4 times the Series B mark (our arithmetic).
+LangChain's Disclosed Valuation by Round
+LangChain's valuation rose 15x from its February 2024 Series A to its November 2026 round (our arithmetic)
+Fortune, SiliconANGLE and TechCrunch on the Series A (Feb 2024) and Series B (Oct 2025); LangChain's announcement for the November 2026 round.
+Data
+LangChain's Disclosed Valuation by Round
+Item
+Value
+Series A (Feb 2024)
+$200M
+Series B (Oct 2025)
+$1.25B
+Nov 2026 round
+$3B
+How Does LangChain Make Money?
+LangChain's open-source tools — the core LangChain framework, LangGraph for long-running agents, and the July 2025 release Deep Agents — are free, and exist mainly to drive adoption. The company monetizes through
+LangSmith
+, a paid platform for testing, deploying, and monitoring AI agents, with an agent-focused code editor, built-in evaluation tooling, one-click deployment, and cost/latency monitoring, according to Fortune's reporting on the product.
+LangSmith is free for individual developers; paid plans start at $39 per month for small teams, with custom enterprise pricing, per TechCrunch's July 2025 report on the company's unicorn talks. That report put LangSmith's annual recurring revenue at $12-16 million — a figure a company spokesperson later called "low for where we are today," per Fortune, without giving an updated number.
+LangChain at a Glance
+Metric
+Figure
+Date
+Source
+Seed round
+$10M (Benchmark)
+Apr 2023
+Fortune
+Series A
+$25M at $200M valuation (Sequoia)
+Feb 2024
+Fortune
+Series B
+$125M at $1.25B valuation (IVP)
+Oct 2025
+Fortune, SiliconANGLE
+LangSmith ARR (est.)
+$12-16M
+~Jun 2025
+TechCrunch, via Fortune
+LangSmith entry price
+$39/month (small teams)
+2025
+TechCrunch
+GitHub stars (core framework)
+~111,000
+Jul 2025
+TechCrunch
+GitHub forks
+~18,000
+Jul 2025
+TechCrunch
+How we counted: figures as reported by Fortune, SiliconANGLE, and TechCrunch; dates are each figure's as-of date, not the post date.
+What the headline misses
+At the Series B, a $1.25 billion valuation on an estimated $12-16 million in ARR implies a roughly 78-104x revenue multiple — this is Value Add VC's arithmetic on TechCrunch's reported range, not a figure LangChain has confirmed, and the company says the real number has since grown. Even allowing for growth, that multiple prices in a lot of future expansion in a market where OpenAI, Anthropic, and Google now ship native agent-orchestration features that once set LangChain apart, and where open-source rivals like LlamaIndex and Haystack compete for the same developers at no licensing cost. The round's investor list also skews toward growth-stage and strategic money — CapitalG (Alphabet's growth fund), ServiceNow Ventures, Workday Ventures, Cisco Investments, Datadog, and Databricks — which can reflect platform and distribution interest as much as conviction in LangSmith's standalone economics.
+Bottom line:
+LangChain's valuation is $3 billion after the $300 million round led by CapitalG that it announced on November 13, 2026. That is up from $1.25 billion at its October 2025 Series B, which IVP led with Sequoia and Benchmark returning. The company monetizes through LangSmith, which ran at an estimated $12-16 million in ARR at the time of the Series B and hasn't disclosed an updated figure since.
+For more on the open-source tools competing for the same AI-agent developers, see Value Add VC's coverage of the
+framework wars between LangChain and LlamaIndex
+and how
+LangChain compares to CrewAI, AutoGen, and OpenAI's own agent tooling
+.
+Latest from the Pulse
+VC
+LangChain Hits $3B Valuation In $300M Round | CapitalG Leads
+·
+Nov 12, 2026
+VC
+Clay Nears $7B Valuation in New Wellington-Led Round
+·
+Aug 31, 2026
+VC
+Town Nears $1B Valuation in Index-Led Round
+·
+Aug 27, 2026
+All stories →
+Get VC data most people never see
+— free to subscribe
+Trace's notes on venture, AI and startups, a few times a week. Join 5,000+ subscribers. No spam.
+Leave this field empty
+Email address
+Subscribe →
+No spam, unsubscribe anytime. Sent via Substack ·
+Privacy
+·
+or subscribe on Substack ↗
+Add to favorites on Google
+Share
+X
+LinkedIn
+Email
+Copy link
+Quote card
+Frequently Asked Questions
+What is LangChain's valuation in 2026?
+LangChain's last disclosed valuation is $3 billion, set when it raised $300 million in a round led by existing investor CapitalG, with new investors GIC and DFJ Growth and existing investors IVP and Sapphire Ventures, per the company's November 13, 2026 announcement. The previous mark was $1.25 billion, from its October 20, 2025 Series B led by IVP.
+How much funding has LangChain raised in total?
+LangChain has raised money across five disclosed rounds: a $10 million seed led by Benchmark in April 2023, a $25 million Series A led by Sequoia in February 2024 at a $200 million valuation, a $100 million round led by IVP in July 2025 at a $1.1 billion valuation, the $125 million round led by IVP in October 2025 at a $1.25 billion valuation, and the $300 million round led by CapitalG, announced November 13, 2026, at a $3 billion valuation. That is about $560 million in all (our arithmetic).
+How does LangChain make money?
+LangChain's revenue comes from LangSmith, a paid platform for testing, deploying, and monitoring AI agents built with its open-source frameworks. LangSmith is free for individual developers, with paid plans starting at $39 per month for small teams and custom pricing for large organizations, according to TechCrunch. LangChain's open-source tools (LangChain, LangGraph, Deep Agents) are free and drive adoption that funnels into LangSmith.
+Who invested in LangChain's Series B?
+IVP led the $125 million round, with returning investors Sequoia and Benchmark, and new backers CapitalG, Sapphire Ventures, ServiceNow Ventures, Workday Ventures, Cisco Investments, Datadog, Databricks, and Frontline, according to Fortune's October 20, 2025 report.
+Is LangChain profitable?
+No. Fortune reported in October 2025 that LangChain is not yet profitable, though a company spokesperson said it spends its funding more efficiently than other high-growth, venture-backed startups. The company has not disclosed net income or burn figures.
+Companies & investors in this article
+LangChain
+·
+Developer tools
+IVP (Institutional Venture Partners)
+·
+Software
+Sequoia Capital
+·
+AI
+Sapphire Ventures
+·
+Enterprise
+ServiceNow Ventures
+Workday Ventures
+·
+Enterprise Software
+Cisco Investments
+Datadog
+·
+Developer tools
+Databricks
+·
+AI infra
+DFJ Growth
+·
+AI
+Anthropic
+·
+AI infra
+Keep Reading
+⚔️
+LangChain, LlamaIndex, and the AI Application Framework Wars
+🤖
+AI Agent Frameworks in 2026: LangChain, CrewAI, AutoGen, and OpenAI Agents Compared
+💰
+Together AI: $800M at $8.3B, Aramco Leads
+New in
+AI & Technology
+🤖
+Nscale Pauses Anthropic Data Center Tied to $44.6B Deal: What the Filings Show
+🤖
+Jensen Huang House Intel Hearing Dec 10, 2026: What to Know
+🤖
+AI Stocks Sell-Off, Dec 4, 2026: Nvidia, Cerebras, CoreWeave
+🤖
+Nvidia's 10-Q Delay, Explained: What a Late Filing Means
+🤖
+Is RSA Broken? The NSA Encryption Warning, Explained
+🤖
+Cerebras and Nvidia Team Up: What the Deal Covers
+Explore
+90+
+free VC tools and dashboards, plus recommended startup software.
+Explore Dashboards
+Helpful Apps & Platforms
+Value Add VC
+publishes analysis from cited sources by
+Trace Cohen
+, founder & editor-in-chief. Corrections and tips:
+t@nyvp.com
+·
+Editorial standards
+VC
+Value Add VC
+Helpful Apps
+Partner with us
+Editorial standards
+Twitter
+Contact
+Get VC data most people never see
+Venture, AI & startup notes a few times a week. Join 5,000+ subscribers.
+Leave this field empty
+Email address
+Subscribe
+Subscribe Free
+Or subscribe on Substack ↗
+Explore
+Value Add Pulse (daily news)
+Research
+Companies
+Unicorn Cards
+Buy the AI Boom
+Watchlist
+Recommended tools
+All tools & dashboards
+Search the site
+The Value Add VC book
+VC glossary
+VC & venture jobs
+The MFM Ledger
+Data & trackers
+AI Jailbreak Tracker
+Rankings
+Investors
+Funding tracker
+Companies covered
+Investors covered
+IPO tracker
+Unicorns
+AI valuations
+VC funds under $200M
+Founders & LPs
+Funding rounds
+Startup salaries
+Fund modeling
+Benchmarking
+Dilution calculator
+SAFE conversion
+South Florida VC directory
+About
+About Value Add VC
+Trace Cohen
+Editorial standards
+Partner with us
+Grants & programs
+Newsletter
+Contact
+Privacy
+Pulse by topic
+Startup & VC Funding
+Artificial Intelligence
+IPOs & Public Markets
+Big Tech
+AI & Tech Regulation
+People & Moves
+All topics
+Add to favorites on Google
+©
+2026
+Value Add Holdings LLC · Value Add VC is operated by Value Add Holdings LLC · Built by
+Trace Cohen
+, Founder, Value Add Holdings LLC. Not investment advice.
+ElevenLabs Grants
+X
+LinkedIn
+GitHub
+RSS

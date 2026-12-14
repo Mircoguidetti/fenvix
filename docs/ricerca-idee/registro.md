@@ -155,7 +155,7 @@ Schede in `temi/R1-*.md` ... `temi/R3-*.md`. Revisione: nel giro del memo aggior
 
 Istruzioni: `istruzioni-giro15.md`, `istruzioni-giro16.md`. Schede `temi/UE1-*`, `UE2-*`, `UE3-*` (38 coppie, filtro vecchio)
 e `temi/UE4-*` ... `UE7-*` (filtro nuovo di Mirco, 14:16). Memo con verdetto e rivalutazione di tutte le coppie:
-`docs/memos/prodotti-usa-angolo-italia-14-12.md` (plan-ceo-review + 4 giri di revisore esterno, ultimo pulito).
+`docs/memos/prodotti-usa-angolo-italia-14-12.md` (plan-ceo-review + 6 giri di revisore esterno, ultimo pulito).
 | # | Candidato | Verdetto | Perché (in breve) |
 |---|---|---|---|
 | UE4 | Vanta → NIS2 italiano con prove automatiche sulle misure ACN | passa debole (1° in classifica) | mercato e manutenzione forti (5-6 cambi ACN in 18 mesi); rischio Formalize |
@@ -163,3 +163,13 @@ e `temi/UE4-*` ... `UE7-*` (filtro nuovo di Mirco, 14:16). Memo con verdetto e r
 | UE6 | Abridge/Redox → referti delle strutture private nel FSE 2.0 | passa debole (3°) | 33 versioni del Gateway; 43 connettori di 38 fornitori già dentro; in gran parte una tantum |
 | UE5 | EvenUp → danni alla persona | passa debole (4°) | 7,0 mld €/anno pagati; angolo probabile non provato; manutenzione debole |
 
+
+## Giro Z (14/12/2026): prodotti da copiare negli strumenti per agenti AI
+
+- Primo passaggio (vecchio filtro "si copia in settimane → scarta"): schede `temi/Z1-*` ... `Z4-*`, memo
+  `docs/memos/strumenti-agenti-copia-14-12.md` (superato).
+- Secondo passaggio (nuovo filtro di Mirko: ricavi, anni per il prodotto vero, manutenzione come difesa, angolo con chi
+  c'è dentro): schede `temi/Z6-*` ... `Z9-*`, memo `docs/memos/strumenti-agenti-nuovo-filtro-14-12.md`. Coppie: (1)
+  osservabilità degli agenti (Arize, Langfuse) gestita nei server propri di clienti regolati europei; (2) review del
+  codice con AI in reti chiuse con Azure DevOps Server sotto i 500 sviluppatori; (3) gateway dei modelli con la prova
+  di uscita DORA. Revisore esterno: 5 giri, l'ultimo non pulito (Elestio gestisce già Langfuse anche on-premise).

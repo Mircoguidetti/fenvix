@@ -1,0 +1,309 @@
+URL: https://impactalpha.com/?p=124771
+Scaricata: 2026-12-14 14:24 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Barcelona's Galtea raises $3.2 million to ensure AI agents are trustworthy  - ImpactAlpha
+Subscribe
+Log in
+{{ initials }}
+{{ $store.state.user.first }} {{ $store.state.user.last }}
+{{ $store.state.user.email }}
+Org credits
+{{ creditQuota ? creditQuota.quota_used + ' of ' + creditQuota.quota_limit : '-' }}
+Admin
+My account
+Log out
+Newsletters
+The Brief
+ImpactAlpha LP / GP
+ImpactAlpha Open
+ImpactAlpha Latin America
+ImpactAlpha Africa
+Impact Investing Careers
+LP / GP
+Climate
+Insurance Impact
+COP Watch
+Climate Tech
+Deploy!
+Green Infrastructure
+Climate + Gender
+Sustainable Fashion
+Policy Corner
+Plugged In
+Climate Finance Tracker
+Inclusion
+Shaping the Algorithm
+Power in Place
+Re:Construction
+Healthy Youth
+Ownership Economy
+Muni Impact
+Return on Inclusion
+Gender Smart
+Good Jobs
+Community Finance
+Policy Corner
+Plugged In
+Valuing Aging
+Investing in Health
+Global
+Geographies
+Emerging Markets
+United States
+Impact How-To
+Catalytic Capital
+Impact-First Investing
+Advisors’ Corner
+Impact Management
+Personal Finance
+Walking the Talk
+Dealflow
+Podcasts
+This Week in Impact
+Agents of Impact Podcast
+Impact(ed)
+Criterion Institute Podcast
+20 Minute Success Stories
+Women Changing Finance
+Women Who Fund America
+Impact Investing Musings
+Careers
+Community
+Op-Eds
+The Call
+Agents of Impact
+Press Releases
+Events
+EDGE
+Newsletters
+The Brief
+ImpactAlpha LP / GP
+ImpactAlpha Open
+ImpactAlpha Latin America
+ImpactAlpha Africa
+Impact Investing Careers
+LP / GP
+Climate
+Insurance Impact
+COP Watch
+Climate Tech
+Deploy!
+Green Infrastructure
+Climate + Gender
+Sustainable Fashion
+Policy Corner
+Plugged In
+Climate Finance Tracker
+Inclusion
+Shaping the Algorithm
+Power in Place
+Re:Construction
+Healthy Youth
+Ownership Economy
+Muni Impact
+Return on Inclusion
+Gender Smart
+Good Jobs
+Community Finance
+Policy Corner
+Plugged In
+Valuing Aging
+Investing in Health
+Global
+Geographies
+Emerging Markets
+United States
+Impact How-To
+Catalytic Capital
+Impact-First Investing
+Advisors’ Corner
+Impact Management
+Personal Finance
+Walking the Talk
+Dealflow
+Podcasts
+This Week in Impact
+Agents of Impact Podcast
+Impact(ed)
+Criterion Institute Podcast
+20 Minute Success Stories
+Women Changing Finance
+Women Who Fund America
+Impact Investing Musings
+Careers
+Community
+Op-Eds
+The Call
+Agents of Impact
+Press Releases
+Events
+EDGE
+Log out
+Dealflow
+Barcelona’s Galtea raises $3.2 million to ensure AI agents are trustworthy
+Amy Cortese and Erik Stein
+·
+March 30, 2026
+Share
+LinkedIn
+X
+Email
+Copy link
+Gift
+Gift this article
+Share this story with anyone — no subscription required.
+AI coding tools are helping companies large and small churn out agents to handle everything from internal workflows to customer service. Building an AI agent is the easy part; making sure it operates as intended in the real world is the challenge.
+Galtea, a Barcelona-based startup,
+has raised
+a €2.7 million ($3.2 million) seed round to help companies test their AI solutions before deploying them. AI testing costs an estimated $13 billion annually in Europe and the US, yet companies still encounter unexpected glitches after releasing their AI solutions into “the wild.”
+“As enterprises race to deploy generative AI, the gap between what models can do and what companies can trust them to do is widening fast,” wrote
+42CAP,
+a German tech fund that led the round. Galtea, 42CAp said, has “built the missing quality assurance layer.”
+Mozilla Ventures
+, a $35 million venture capital fund set up by the open source nonprofit to invest in startups developing safe and inclusive AI, also participated, alongside existing investors
+JME Ventures
+,
+Masia
+and
+ABAC Nest Ventures
+.
+(Human) agents of impact are shaping the algorithm for ‘good AI’
+“Without strong evaluation data, enterprises are guessing whether their AI is behaving correctly,”
+wrote
+Mozilla Ventures in a blog post announcing the investment. “As AI systems become more autonomous and agentic, that guesswork becomes riskier.”
+Responsible AI
+Galtea is part of a growing market for “assurance tech” solutions that create guardrails to ensure AI systems are safe, compliant, and trustworthy. The company, spun out of the
+Barcelona Supercomputing Center
+in 2024, has identified testing as an overlooked challenge.
+High testing costs push many AI teams to rely on generic benchmarks that fail to reflect real-world conditions. Galtea simulates user interactions, including adversarial inputs, before deployment when problems are often discovered. It also generates hundreds of scenarios automatically and flags where an agent breaks down.
+In one case, a customer support agent at a large financial institution failed more than 2,000 evaluations tied to seven critical vulnerabilities — a failure rate 12 times higher than what internal testing had revealed. Customers have reported a 71% average reduction in validation costs, according to Galtea.
+The company counts Spanish telecom giant
+Telefónica
+and
+ABANCA,
+a regional retail bank, and
+Punto
+, an AI-based platform for dementia care, as customers. “Thorough testing and simulations for accuracy, performance, behaviour, and security are the only way developers can know how their platform will perform in a real-world setting,” said
+Palomar
+.
+Know of a fund launch or fundraise?
+Help us track the impact investing ecosystem.
+Share your news
+Stay up to date with what matters to you...
+Choose beats that you're interested in, and we'll show you more of them as you explore...
+{{beat.name}}
+Most read in
+Dealflow
+July 20, 2026
+Citi Impact Fund commits $25 million to tackle the housing affordability gap
+December 2, 2026
+LoftyInc Capital closes early-growth fund for African founders
+December 1, 2026
+With acquisition by Eiffel Investment, sustainable energy investor GDEV Management looks to scale
+November 30, 2026
+Uruguay-based startup raises $270,000 to bring AI safety tools to US airports
+November 29, 2026
+Lok Capital raises $130 million for climate and sustainability in fifth fund
+Related Stories
+Dealflow
+· ImpactAlpha
+The Week’s Dealflow: December 11, 2026
+Dealflow
+· Roodgally Senatus
+Agrails snags $3.2 million to scale embedded climate insurance for small borrowers in Africa
+Dealflow
+· David Bank
+Blue Forest raises $17 million to restore western landscapes.
+LP / GP
+· Roodgally Senatus
+Altérra lands $100 million from First Abu Dhabi Bank for climate co-investments
+Write for us
+Connect with us
+Write for us
+Contact us
+About us
+Press Releases
+FAQs
+Editorial Guidelines
+Partner with us
+ImpactAlpha for Teams
+Tips and Submissions
+Climate
+Insurance Impact
+Climate Tech
+Deploy!
+Green Infrastructure
+Climate + Gender
+Policy Corner
+Plugged In
+Climate Finance Tracker
+Inclusion
+Power in Place
+Healthy Youth
+Ownership Economy
+Muni Impact
+Return on Inclusion
+Good Jobs
+Plugged In
+Investing in Health
+Policy Corner
+Global
+Geographies
+Emerging Markets
+United States
+Impact How-To
+Catalytic Capital
+Impact Management
+Personal Finance
+Edge
+About Edge
+Community
+Op-Eds
+The Call
+Agents of Impact
+Events
+Join us on Slack
+More
+Newsletters
+Podcasts
+Careers
+For general support and other questions, email us at:
+[email protected]
+© 2026 ImpactAlpha. All rights reserved.
+Terms of Service
+|
+Privacy Policy
+|
+Pricing & Payment Policy
+|
+Do Not Sell or Share My Personal Information
+Manage Consent
+ImpactAlpha and our partners use cookies to operate our site and services, understand how you use them, and measure marketing performance. Accept all, deny non-essential, or manage by category. You can change your choice anytime from the footer.
+Functional
+Functional
+Always active
+The technical storage or access is strictly necessary for the legitimate purpose of enabling the use of a specific service explicitly requested by the subscriber or user, or for the sole purpose of carrying out the transmission of a communication over an electronic communications network.
+Preferences
+Preferences
+The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user.
+Statistics
+Statistics
+The technical storage or access that is used exclusively for statistical purposes.
+The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you.
+Marketing
+Marketing
+The technical storage or access is required to create user profiles to send advertising, or to track the user on a website or across several websites for similar marketing purposes.
+Manage options
+Manage services
+Manage {vendor_count} vendors
+Read more about these purposes
+Accept all
+Deny all
+View preferences
+Save preferences
+View preferences
+{title}
+{title}
+{title}
+Manage consent

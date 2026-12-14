@@ -1,0 +1,190 @@
+URL: https://www.apideck.com/resources/europe-accounting-integration-map-2026.md
+Scaricata: 2026-12-14 13:55 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+title: "Europe's Accounting Integration Map 2026"
+description: "Live country-by-country accounting integration coverage across 30 European countries and 40+ connectors, plus Apideck's view on why European accounting stays fragmented. Independent analysis with sources named."
+url: "https://www.apideck.com/resources/europe-accounting-integration-map-2026"
+section: "Resources"
+---
+# Europe's Accounting Integration Map 2026
+Live country-by-country accounting integration coverage across 30 European countries and 40+ connectors, plus Apideck's view on why European accounting stays fragmented. Independent analysis with sources named.
+Industry intelligence
+## Europe's accounting tech is fragmented. Here is the integration map.
+30 European countries, 40+ live accounting connectors, and a longer radar of platforms we are tracking next. This is what European accounting connectivity looks like from our side of the API, country by country.
+[See live coverage by country](https://www.apideck.com/integrations/accounting-coverage/europe)
+Last updated December 13, 2026
+01
+## Europe is not one accounting market.
+Europe is not a single accounting market. It is dozens of local ecosystems, each with its own software champions, professional standards, and regulatory pace. Independent research by [Flagship Advisory Partners](https://flagshipadvisorypartners.com/insights/european-accounting-platforms-have-huge-opportunity-in-payouts/) mapped 100+ accounting platforms across 10 European markets, and [Eurostat](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Cloud_computing_-_statistics_on_the_use_by_enterprises) shows ERP adoption ranging from 66% of enterprises in Denmark to 22% in Croatia — there is no single pan-European norm.
+What that looks like from our side: Apideck currently runs live accounting connectors in **30 European countries**, with **40 live connectors** and 0 additional platforms on the public roadmap. The Netherlands alone has 18 live connectors and 20 platforms on the radar, including Exact Globe, Exact Globe Next, AccountView, Multivers, Visma.Net, and the upcoming SnelStart integration.
+A single “European accounting integration” is really a series of separate country-level integration projects. Country-by-country coverage is the only honest unit of measurement.
+02
+## Integration is now a buying criterion.
+Integration has moved from a nice-to-have to a deciding factor in how businesses pick software. In [Gartner Digital Markets' 2024 global software-buying survey](https://www.gartner.com/en/digital-markets/insights/understanding-software-buyers-priorities) (n=2,499), buyers named a vendor's ability to provide integration support (44%) as their top concern when evaluating providers. And [Capterra](https://www.capterra.com/resources/accounting-trends-technology-strategy/) found 44% of accounting-software buyers struggle to find software that fits their existing tech stack — seven points above the all-category average.
+What we see on the Apideck side matches that demand signal. “Do you support platform X in country Y” is the qualifying question on day one of a fintech procurement cycle, not a roadmap conversation in month six. Buyers no longer pick one accounting integration. They pick a region.
+That is why a unified API matters more than a long list of connectors: normalized data, shared auth, and shared webhooks mean one schema across DATEV, Exact, Fortnox, and TeamSystem collapses the procurement question from twenty conversations to one.
+03
+## Manual data entry is the visible cost of fragmentation.
+Fragmentation has a measurable cost. [Ardent Partners' 2024 ePayables study](https://www.bottomline.com/resources/blog/ardent-2024-epayables-study-automation-ai-earning-ap-a-seat-at-the-strategy-table) found the average business spends $9.40 to process a single invoice and 9.2 days to turn it around, while highly automated teams spend $2.78 and 3.1 days — and only about a third of B2B invoices process straight through without manual intervention. APQC's benchmarks show the same spread, from $1.77 per invoice for top performers to $10.89 for the rest.
+The point for builders: Apideck's accounting unified API normalizes data across all live European connectors behind a single schema. The time buyers lose on data entry translates, on the vendor side, into shorter onboarding, fewer support tickets, and less per-customer integration work for product teams. Coverage without normalization only shifts the work. The integration layer has to do both.
+04
+## AI readiness depends on the integration layer.
+AI agents in finance are only as good as the data they can reach. In [KPMG's 2026 Global AI in Finance report](https://kpmg.com/xx/en/our-insights/ai-and-technology/kpmg-global-ai-in-finance-report.html), more finance leaders named data quality, integration and interoperability as their single biggest opportunity to get more value from AI than any other factor — and the same issue ranked among their top vulnerabilities. Without reliable integrations, agent outputs stay incomplete and automation breaks down.
+Apideck ships a Model Context Protocol (MCP) server for every unified API, including Accounting. AI agents call the structured-data layer directly rather than parsing raw connector APIs. The unified schema is what makes agent workflows run across DATEV, Exact, Xero, and TeamSystem without per-connector glue code. AI agents that need accounting data in Europe are not asking “can we connect to QuickBooks.” They are asking “can we connect to DATEV in Germany, Fortnox in Sweden, Exact in the Netherlands, and TeamSystem in Italy under one schema.”
+The accounting integration map is one slice of a bigger picture. Our [State of Embedded Finance 2026](https://www.apideck.com/embedded-finance-report) maps the full fintech infrastructure stack across 72 companies, 189 vendors, and 12 categories, including how the accounting layer connects to payments, lending, BaaS, and KYC.
+05
+## Local champions own the long tail.
+Each European market has its own dominant local platform: DATEV in Germany, Fortnox in Sweden, Exact in the Netherlands, TeamSystem in Italy, and Sage variants across France and Iberia, with distribution often running through accountants rather than the platforms themselves. This is a well-documented feature of the European landscape and one our own coverage data reflects directly.
+| Market | Local champion | Apideck status |
+| - | - | - |
+| Germany | DATEV | Live |
+| Sweden | Fortnox | Live |
+| Netherlands | Exact Online | Live |
+| Netherlands | SnelStart | Live |
+| Italy | TeamSystem | On roadmap |
+| Finland | Procountor | Live |
+| Belgium | Odoo | Live |
+| Belgium | AFAS | Live |
+| France | Sage | Live |
+| UK | Xero | Live |
+A pan-European integration strategy without DATEV, Fortnox, Exact, and TeamSystem is not pan-European. Long-tail coverage is where build-versus-buy math breaks decisively in favour of buy.
+See full country-by-country status on the [European accounting coverage page](https://www.apideck.com/integrations/accounting-coverage/europe).
+06
+## Every accounting vendor is now also a compliance vendor.
+The e-invoicing wave is pulling every accounting platform in Europe into the compliance perimeter. VAT in the Digital Age (ViDA) entered into force in April 2025, and cross-border B2B e-invoicing becomes mandatory across the EU on 1 July 2030 (EU Council, April 2025). The country-level mandates run well ahead of that:
+* Belgium has required structured e-invoicing for VAT-registered companies since 1 January 2026.
+* France has required every business to receive e-invoices since 1 September 2026, with large and mid-size companies issuing them; small and micro-enterprises issue from 1 September 2027.
+* Poland made KSeF mandatory for large taxpayers on 1 February 2026 and most other VAT-registered businesses on 1 April 2026; penalties and the smallest businesses follow on 1 January 2027.
+* Germany is phasing issuance in through 2028.
+* Spain applies B2B e-invoicing from 6 October 2027 for companies above 8 million euro in turnover and from 6 October 2028 for everyone else (Orden HAC/1028/2026).
+* Ireland follows its Budget 2026 roadmap, with full rollout by November 2029.
+That is six concurrent timelines, each with its own format and delivery route (Peppol BIS, KSeF, a French plateforme agréée, XRechnung or ZUGFeRD), and customer onboarding still has to land in days, not months. On our side, the work is country-specific connector coverage with one schema for the invoice and tax data in the ledger. The Apideck Accounting unified API reads and writes those invoices and tax rates across connectors, so a product team builds that part once. The e-invoice file itself and its delivery go through a Peppol access point, a plateforme agréée or KSeF.
+07
+## Capital is concentrating on the accountant-led players.
+The capital flowing into European accounting tech is concentrating, not splintering, and it is backing the players that sell through accountants. Pennylane raised $204M Series E in January 2026 at a reported $4.25B valuation, led by TCV with CapitalG, Blackstone, Sequoia, and DST (Pennylane, January 2026). It tripled corporate customers in 2025, claims 800,000 SMEs and 6,000 partner accounting firms, hit roughly €115M ARR, launched in Germany in November 2025, and plans a third country in H2 2026. The European accounting software market reached about $5.35 billion in 2024 and is growing around 8 percent a year ([Grand View Research](https://www.grandviewresearch.com/horizon/outlook/accounting-software-market/europe)).
+Cegid is the consolidator: 28 acquisitions to date, including Shine in November 2025, sevDesk earlier in 2025, and PHC and EBP before that, positioning publicly as “Europe's financial copilot for SMBs and accountants.” The old guard (Sage, Visma, Exact, DATEV, Wolters Kluwer) is mostly responding with AI bolt-ons and channel defence.
+The pattern is consistent: sell through the accounting firm, not around it. That is why Xero and QuickBooks struggle to take continental share despite global scale, and why the capital flowing into Pennylane and Cegid is buying the same channel from two directions. For the full vendor map beyond Europe, see the [global accounting radar](https://www.apideck.com/resources/global-accounting-radar).
+08
+## AI agents are splitting into embedded copilots and autonomous services.
+[Deloitte's Finance Trends 2026](https://www.deloitte.com/us/en/about/press-room/finance-trends-2026-survey-release.html) found 63 percent of finance teams have fully deployed and actively use AI, though only 14 percent run fully integrated AI agents. A separate [Wolters Kluwer survey](https://www.internationalaccountingbulletin.com/news/wolters-kluwer-agentic-ai-adoption-in-finance/) found 6 percent of finance leaders use agentic AI today, with 44 percent expecting to within a year.
+On one side, embedded copilots: Pennylane, Sage Pulse, Cegid's 2026 smart actions across accounting, payroll, and compliance. AI lives inside the existing UI and the accountant stays in the seat. On the other, autonomous agents: Digits, Pilot's “autonomous AI accountant” announced February 2026, Vic.ai on accounts payable. Agents act, the human reviews. The EU AI Act's full enforcement window opens 2 August 2026, which will shape how aggressive autonomous agents can get in production, especially anywhere they touch VAT submissions or statutory filings.
+Both stacks assume clean structured data flowing in. The agent split changes who clicks the button and what regulators allow it to do. It does not change the underlying integration problem, and Apideck's unified accounting schema is the same answer either way.
+Coverage map
+## Every European market, side by side
+Live connectors and roadmap status for every European country. Markets we have not opened yet are shown as upcoming.
+[See full coverage](https://www.apideck.com/integrations/accounting-coverage/europe)
+[Netherlands](https://www.apideck.com/integrations/country/netherlands)
+[18Live](https://www.apideck.com/integrations/country/netherlands)
+[20Radar](https://www.apideck.com/integrations/country/netherlands)
+[United Kingdom](https://www.apideck.com/integrations/country/united-kingdom)
+[12Live](https://www.apideck.com/integrations/country/united-kingdom)
+[18Radar](https://www.apideck.com/integrations/country/united-kingdom)
+[Germany](https://www.apideck.com/integrations/country/germany)
+[11Live](https://www.apideck.com/integrations/country/germany)
+[13Radar](https://www.apideck.com/integrations/country/germany)
+[Norway](https://www.apideck.com/integrations/country/norway)
+[11Live](https://www.apideck.com/integrations/country/norway)
+[4Radar](https://www.apideck.com/integrations/country/norway)
+[Belgium](https://www.apideck.com/integrations/country/belgium)
+[10Live](https://www.apideck.com/integrations/country/belgium)
+[11Radar](https://www.apideck.com/integrations/country/belgium)
+[Luxembourg](https://www.apideck.com/integrations/country/luxembourg)
+[9Live](https://www.apideck.com/integrations/country/luxembourg)
+[6Radar](https://www.apideck.com/integrations/country/luxembourg)
+[Sweden](https://www.apideck.com/integrations/country/sweden)
+[9Live](https://www.apideck.com/integrations/country/sweden)
+[8Radar](https://www.apideck.com/integrations/country/sweden)
+[Austria](https://www.apideck.com/integrations/country/austria)
+[8Live](https://www.apideck.com/integrations/country/austria)
+[10Radar](https://www.apideck.com/integrations/country/austria)
+[Cyprus](https://www.apideck.com/integrations/country/cyprus)
+[8Live](https://www.apideck.com/integrations/country/cyprus)
+[4Radar](https://www.apideck.com/integrations/country/cyprus)
+[Denmark](https://www.apideck.com/integrations/country/denmark)
+[8Live](https://www.apideck.com/integrations/country/denmark)
+[5Radar](https://www.apideck.com/integrations/country/denmark)
+[France](https://www.apideck.com/integrations/country/france)
+[8Live](https://www.apideck.com/integrations/country/france)
+[19Radar](https://www.apideck.com/integrations/country/france)
+[Malta](https://www.apideck.com/integrations/country/malta)
+[8Live](https://www.apideck.com/integrations/country/malta)
+[5Radar](https://www.apideck.com/integrations/country/malta)
+[Spain](https://www.apideck.com/integrations/country/spain)
+[8Live](https://www.apideck.com/integrations/country/spain)
+[9Radar](https://www.apideck.com/integrations/country/spain)
+[Bulgaria](https://www.apideck.com/integrations/country/bulgaria)
+[7Live](https://www.apideck.com/integrations/country/bulgaria)
+[4Radar](https://www.apideck.com/integrations/country/bulgaria)
+[Croatia](https://www.apideck.com/integrations/country/croatia)
+[7Live](https://www.apideck.com/integrations/country/croatia)
+[6Radar](https://www.apideck.com/integrations/country/croatia)
+[Czech Republic](https://www.apideck.com/integrations/country/czech-republic)
+[7Live](https://www.apideck.com/integrations/country/czech-republic)
+[13Radar](https://www.apideck.com/integrations/country/czech-republic)
+[Estonia](https://www.apideck.com/integrations/country/estonia)
+[7Live](https://www.apideck.com/integrations/country/estonia)
+[7Radar](https://www.apideck.com/integrations/country/estonia)
+[Finland](https://www.apideck.com/integrations/country/finland)
+[7Live](https://www.apideck.com/integrations/country/finland)
+[3Radar](https://www.apideck.com/integrations/country/finland)
+[Greece](https://www.apideck.com/integrations/country/greece)
+[7Live](https://www.apideck.com/integrations/country/greece)
+[6Radar](https://www.apideck.com/integrations/country/greece)
+[Hungary](https://www.apideck.com/integrations/country/hungary)
+[7Live](https://www.apideck.com/integrations/country/hungary)
+[7Radar](https://www.apideck.com/integrations/country/hungary)
+[Ireland](https://www.apideck.com/integrations/country/ireland)
+[7Live](https://www.apideck.com/integrations/country/ireland)
+[8Radar](https://www.apideck.com/integrations/country/ireland)
+[Italy](https://www.apideck.com/integrations/country/italy)
+[7Live](https://www.apideck.com/integrations/country/italy)
+[6Radar](https://www.apideck.com/integrations/country/italy)
+[Latvia](https://www.apideck.com/integrations/country/latvia)
+[7Live](https://www.apideck.com/integrations/country/latvia)
+[4Radar](https://www.apideck.com/integrations/country/latvia)
+[Lithuania](https://www.apideck.com/integrations/country/lithuania)
+[7Live](https://www.apideck.com/integrations/country/lithuania)
+[7Radar](https://www.apideck.com/integrations/country/lithuania)
+[Poland](https://www.apideck.com/integrations/country/poland)
+[7Live](https://www.apideck.com/integrations/country/poland)
+[6Radar](https://www.apideck.com/integrations/country/poland)
+[Portugal](https://www.apideck.com/integrations/country/portugal)
+[7Live](https://www.apideck.com/integrations/country/portugal)
+[9Radar](https://www.apideck.com/integrations/country/portugal)
+[Romania](https://www.apideck.com/integrations/country/romania)
+[7Live](https://www.apideck.com/integrations/country/romania)
+[7Radar](https://www.apideck.com/integrations/country/romania)
+[Slovakia](https://www.apideck.com/integrations/country/slovakia)
+[7Live](https://www.apideck.com/integrations/country/slovakia)
+[8Radar](https://www.apideck.com/integrations/country/slovakia)
+[Slovenia](https://www.apideck.com/integrations/country/slovenia)
+[7Live](https://www.apideck.com/integrations/country/slovenia)
+[5Radar](https://www.apideck.com/integrations/country/slovenia)
+[Switzerland](https://www.apideck.com/integrations/country/switzerland)
+[7Live](https://www.apideck.com/integrations/country/switzerland)
+[5Radar](https://www.apideck.com/integrations/country/switzerland)
+## What we are shipping next
+The European accounting roadmap, pulled directly from the live connector list:
+Each entry closes a documented gap against a local champion. Roadmap status is updated continuously at [/integrations/accounting-coverage](https://www.apideck.com/integrations/accounting-coverage).
+## Frequently asked questions
+* How many European countries does Apideck cover for accounting?
+Apideck runs live accounting connectors in 30 European countries, with 40 live connectors and 0 more platforms on the public roadmap. Coverage is tracked country by country because Europe is a series of local markets rather than one, and status updates continuously at /integrations/accounting-coverage.
+* Which local accounting champions does Apideck support in Europe?
+DATEV, Fortnox, Exact Online, SnelStart, Procountor, Odoo, AFAS, Sage, Xero are among the local champions live on Apideck today, alongside the broader connector list. Each market in Europe has its own dominant platform — DATEV in Germany, Fortnox in Sweden, Exact in the Netherlands, TeamSystem in Italy, Sage variants across France and Iberia — and a pan-European strategy has to cover that long tail rather than the global names alone.
+* How is EU e-invoicing regulation changing accounting integration?
+VAT in the Digital Age (ViDA) entered into force in April 2025, and cross-border B2B e-invoicing becomes mandatory across the EU on 1 July 2030 (EU Council). Country mandates run ahead of that: Belgium since 1 January 2026, Poland from 1 February and 1 April 2026 with penalties and the smallest businesses from 1 January 2027, France since 1 September 2026, Germany phased through 2028, Spain from 6 October 2027 for large companies and 6 October 2028 for everyone else, and Ireland with full rollout by November 2029. Each country has its own delivery route and format: Peppol BIS in Belgium, KSeF in Poland, a plateforme agréée in France, XRechnung or ZUGFeRD in Germany. A unified API gives one schema for the invoice and tax data in the ledger. Generating the e-invoice file and delivering it over the network goes through a Peppol access point, a plateforme agréée or KSeF.
+* Why use a unified API instead of building accounting integrations one by one?
+A unified API gives you normalized data, shared auth, and shared webhooks across every connector behind a single schema. One integration against DATEV, Exact, Fortnox, and TeamSystem collapses a multi-country procurement question into one, and reduces per-customer onboarding, support, and maintenance work compared with building and operating each connector separately.
+* Does Apideck support AI agents that need European accounting data?
+Yes. Apideck ships a Model Context Protocol (MCP) server for every unified API, including Accounting, so AI agents call a structured-data layer directly rather than parsing raw connector APIs. The unified schema lets agent workflows run across DATEV, Exact, Xero, and TeamSystem without per-connector glue code.
+* How big is the European accounting software market in 2026?
+The European accounting software market reached about $5.35 billion in 2024 and is growing around 8 percent a year (Grand View Research). Capital is concentrating on accountant-led players: Pennylane raised $204M Series E in January 2026 at a reported $4.25B valuation, and Cegid has made 28 acquisitions to date. On the AI side, Deloitte Finance Trends 2026 found 63 percent of finance teams have fully deployed and actively use AI.
+## Methodology and data notes
+* **Apideck figures** are pulled from live connector data and the public roadmap, current as of the page's last-updated date. Connector status (live, beta, upcoming, on the radar) follows the definitions used on [/integrations/accounting-coverage](https://www.apideck.com/integrations/accounting-coverage).
+* **Third-party figures** are attributed inline and linked to their original source. Market, adoption, and buyer-behaviour data is drawn from independent research including Grand View Research, Flagship Advisory Partners, Eurostat, Gartner Digital Markets, Capterra, Ardent Partners, APQC, KPMG, Deloitte, and Wolters Kluwer. Regulatory dates are from the EU Council and national tax authorities; funding figures are from company announcements. We summarize and link rather than reproduce any single report's dataset.
+* This page is intentionally ungated and is updated as connector status changes.
+## See where your customers actually are
+Pick a country. See live coverage, roadmap status, and what is on the radar. Talk to us if your roadmap depends on a platform that is not live yet.
+[Explore European coverage](https://www.apideck.com/integrations/accounting-coverage/europe)

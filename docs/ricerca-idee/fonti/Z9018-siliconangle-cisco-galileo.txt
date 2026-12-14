@@ -1,0 +1,266 @@
+URL: https://siliconangle.com/2026/04/09/cisco-buys-galileo-strengthen-splunks-agentic-monitoring-capabilities/
+Scaricata: 2026-12-14 14:21 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Cisco buys Galileo to strengthen Splunk's agentic monitoring capabilities - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 21:19 EDT / APRIL 09 2026
+AI
+Cisco buys Galileo to strengthen Splunk’s agentic monitoring capabilities
+by
+Mike Wheatley
+Cisco Systems Inc.
+said today it’s acquiring the artificial intelligence-native observability startup
+Galileo Technologies Inc.
+in order to make “agentic workforces” more trustworthy and reliable.
+Galileo is a developer of tools for
+observing and evaluating AI models
+, enabling companies to monitor multiagent systems in real time and apply guardrails to ensure the accuracy of their work. The platform has been widely adopted by enterprises over the past couple of years for the way it instills trust in AI agents, and those capabilities will soon be added to Cisco’s Splunk observability platform.
+In a
+blog post
+, Kamal Hathi, senior vice president and general manager of Splunk, said Galileo was built to solve the problem of trust in AI. “From day one, its platform has given AI teams the tools to evaluate AI quality, detect AI failures before they reach users, and continuously improve AI behavior in production – turning observability from a nice-to-have into a core pillar of AI development,” he said.
+According to Hathi, the plan is to use Galileo’s capabilities to enhance Splunk’s observability portfolio. It will result in better AI agent monitoring, with real-time visibility into their actions and more security within the agent development lifecycle.
+He explained that Galileo gives developer teams a single platform through which they can instrument every stage of agent development with enterprise-grade rigor. “It is a complete solution that enables deeper insights from the earliest stages of prompt optimization and model selection, through evaluations, all the way to production monitoring, observability and enforcing guardrails,” Hathi added.
+The price of the acquisition was not disclosed, but Cisco expects to wrap up the deal by the end of the fourth quarter.
+Cisco has collaborated with Galileo in the past. About a year ago, the two companies joined a consortium called AGNTCY, which was set up to create specifications and reference implementations of an open-source architecture for building trustworthy AI agents. AGNTCY will tap Galileo’s security and observation tools and LangChain for its orchestration capabilities.
+The networking giant has been trying to position itself as a kind of
+security layer for AI agents
+. Last month at RSCA 2026, it
+unveiled
+a new Duo Agentic Identity offering that can help enterprises to discover, identify and monitor AI agents being used in their systems. It also announced plans to expand its AI Defense platform to AI agents.
+Hathi said AI agent security is an entirely different ballgame than what enterprises are used to. He explained that agentic applications can behave in strange ways, leading to some very unexpected, inaccurate, low-quality and sometimes even harmful outputs.
+“These issues can ultimately lead to decreased customer trust, poor end-user experiences and increased costs,” he said. “As a result, teams need visibility across the AI stack beyond signals like latency and errors. Observability must evaluate issues like hallucinations and bias, security metrics to detect and mitigate business risks, and track cost and usage metrics to ensure clear ROI.”
+The dangers of AI agents were elaborated on by Cisco President and Chief Product Officer Jeetu Patel during an
+exclusive broadcast
+on theCUBE, SiliconANGLE Media’s livestreaming studio, at RSAC last month. Patel likened them to teenagers: “They’re superbly and supremely intelligent, but they have no fear of consequences,” he said. “They do stupid stuff all the time. The difference between delegation and trusted delegation is equivalent to the difference between bankruptcy and market leadership. It is literally that stark.”
+Holger Mueller of Constellation Research told SiliconANGLE that AI doesn’t just change the way work gets done in enterprises, but also the rules of observability. Organizations need an efficient way of seeing what those AI agents are doing while they’re working unsupervised. “The existing observability tools used by enterprises need an upgrade, and that’s what Cisco is doing for Splunk by acquiring Galileo,” he said. “Customers will have the usual questions about what it’s planning to deliver, what the new roadmap is, and what happens to pricing, and these will need to be answered soon.”
+Cisco said Galileo’s platform and services will continue to operate independently until the transaction is wound up, but it’s not clear what will happen to existing customers after the deal is finalized.
+Image: Galileo
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+Huskeys launches Alignment CAPTCHA to stop AI agents from breaking website policies
+AI agents now run more than half of shell commands on enterprise endpoints, Bloom finds
+AI hacking agents stop to play video games planted in their path
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+LATEST STORIES
+Huskeys launches Alignment CAPTCHA to stop AI agents from breaking website policies
+SECURITY
+- BY
+DUNCAN RILEY
+.
+21 MINUTES AGO
+AI agents now run more than half of shell commands on enterprise endpoints, Bloom finds
+SECURITY
+- BY
+DUNCAN RILEY
+.
+21 MINUTES AGO
+AI hacking agents stop to play video games planted in their path
+SECURITY
+- BY
+DUNCAN RILEY
+.
+16 HOURS AGO
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+2 DAYS AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+Instagram
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

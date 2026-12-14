@@ -1,0 +1,235 @@
+URL: https://bleepingcomputer.com/news/security/popular-litellm-pypi-package-compromised-in-teampcp-supply-chain-attack
+Scaricata: 2026-12-14 14:21 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Popular LiteLLM PyPI package backdoored to steal credentials, auth tokens
+News
+Featured
+Latest
+Logitech Harmony cloud outage leaves TV remotes unusable for days
+Microsoft confirms Windows Hello issues after December updates
+Ryanair data breach at payment provider impacts 500,000 passengers
+New TurnTag ICS malware changed settings in attacks on water utilities
+Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails
+Microsoft: Windows Server 2016 reaches end of support next month
+Microsoft says December security updates may fail on some PCs
+Deloitte discloses data breach affecting employee payroll info
+Tutorials
+Latest
+Popular
+How to access the Dark Web using the Tor Browser
+How to enable Kernel-mode Hardware-enforced Stack Protection in Windows 11
+How to use the Windows Registry Editor
+How to backup and restore the Windows Registry
+How to start Windows in Safe Mode
+How to remove a Trojan, Virus, Worm, or other Malware
+How to show hidden files in Windows 7
+How to see hidden files in Windows
+Webinars
+Downloads
+Latest
+Most Downloaded
+Qualys BrowserCheck
+STOPDecrypter
+AuroraDecrypter
+FilesLockerDecrypter
+AdwCleaner
+ComboFix
+RKill
+Junkware Removal Tool
+Deals
+Categories
+eLearning
+IT Certification Courses
+Gear + Gadgets
+Security
+VPNs
+Popular
+Best VPNs
+How to change IP address
+Access the dark web safely
+Best VPN for YouTube
+Forums
+More
+Virus Removal Guides
+Startup Database
+Uninstall Database
+Glossary
+Send us a Tip!
+Welcome Guide
+Home
+News
+Security
+Popular LiteLLM PyPI package backdoored to steal credentials, auth tokens
+Popular LiteLLM PyPI package backdoored to steal credentials, auth tokens
+By
+Lawrence Abrams
+March 24, 2026
+06:29 PM
+0
+The TeamPCP hacking group continues its supply-chain rampage, now compromising the massively popular "LiteLLM" Python package on PyPI and claiming to have stolen data from hundreds of thousands of devices during the attack.
+LiteLLM is an open-source Python library that serves as a gateway to multiple large language model (LLM) providers via a single API. The package is very popular, with over 3.4 million downloads a day and over 95 million in the past month.
+According to research by
+Endor Labs
+, threat actors compromised the project and published malicious versions of
+LiteLLM 1.82.7
+and
+1.82.8
+to PyPI today that deploy an infostealer that harvests a wide range of sensitive data.
+The attack has been claimed by TeamPCP, a hacking group that was behind the recent high-profile
+breach of Aqua Security's Trivy vulnerability scanner
+. That breach is believed to have led to cascading compromises that
+impacted Aqua Security Docker images
+,
+Checkmarx KICS project
+, and now LiteLLM.
+The group has also been found targeting Kubernetes clusters with a
+malicious script that wipes all machines
+when it detects systems configured for Iran. Otherwise, it installs a new CanisterWorm backdoor on devices in other regions.
+Sources have told BleepingComputer the number of data exfils is approximately 500,000, with many being duplicates.
+VX-Underground
+reports a similar number of 'infected devices."
+However, BleepingComputer has not been able to confirm those numbers independently.
+LiteLLM supply chain attack
+Endor Labs reports that threat actors pushed out two malicious versions of LiteLLM today, each containing a hidden payload that executes when the package is imported.
+The malicious code was injected into 'litellm/proxy/proxy_server.py' [
+VirusTotal
+] as a base64 encoded payload, which is decoded and executed whenever the module is imported.
+Version 1.82.8 introduces a more aggressive feature that installs a '.pth' file named 'litellm_init.pth' [
+VirusTotal
+] to the Python environment. Because Python automatically processes all '.pth' files when the interpreter starts, the malicious code would be executed whenever Python is run, even if LiteLLM is not specifically used.
+Once executed, the payload ultimately deploys a variant of the hacker's "TeamPCP Cloud Stealer" and a persistence script. Analysis by BleepingComputer shows the payload contains virtually the same credential-stealing logic used in the Trivy supply chain attack.
+"Once triggered, the payload runs a three-stage attack: it harvests credentials (SSH keys, cloud tokens, Kubernetes secrets, crypto wallets, and .env files), attempts lateral movement across Kubernetes clusters by deploying privileged pods to every node, and installs a persistent systemd backdoor that polls for additional binaries," explains Endor Labs.
+"Exfiltrated data is encrypted and sent to an attacker-controlled domain."
+Infostealer code to steal credentials from infected devices
+Source: BleepingComputer
+The stealer harvests a wide range of credentials and authentication secrets, including:
+System reconnaissance by running the hostname, pwd, whoami, uname -a, ip addr, and printenv commands.
+SSH keys and configuration files
+Cloud credentials for AWS, GCP, and Azure
+Kubernetes service account tokens and cluster secrets
+Environment files such as `.env` variants
+Database credentials and configuration files
+TLS private keys and CI/CD secrets
+Cryptocurrency wallet data
+The cloud stealer payload also includes an additional base64 encoded script that is installed as a systemd user service disguised as a "System Telemetry Service," which periodically contacts a remote server at
+checkmarx[.]zone
+to download and execute additional payloads.
+Installing persistent backdoor
+Source: BleepingComputer
+Stolen data is bundled into an encrypted archive named
+tpcp.tar.gz
+and sent to attacker-controlled infrastructure at models.litellm[.]cloud, where the threat actors can access it.
+Exfiltrating stolen data stored in tpcp.tar.gz
+Source: BleepingComputer
+Rotate exposed credentials!
+Both malicious LiteLLM versions have been removed from PyPI, with version 1.82.6 now the latest clean release.
+Organizations that use LiteLLM are strongly advised to immediately:
+Check for installations of versions 1.82.7 or 1.82.8
+Immediately
+rotate all secrets, tokens, and credentials
+used on or found within code on impacted devices.
+Search for persistence artifacts such as '~/.config/sysmon/sysmon.py' and related systemd services
+Inspect systems for suspicious files like '/tmp/pglog' and '/tmp/.pg_state'
+Review Kubernetes clusters for unauthorized pods in the 'kube-system' namespace
+Monitor outbound traffic to known attacker domains
+If compromise is suspected, all credentials on affected systems should be treated as exposed and rotated immediately.
+BleepingComputer has repeatedly covered breaches that stemmed from companies not rotating credentials, secrets, and authentication tokens found in previous breaches.
+Both researchers and threat actors have told BleepingComputer that while rotating secrets is difficult, it is one of the best ways to prevent cascading supply chain attacks.
+3,000 AI builds later, ask us anything
+On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way.
+Bring your questions and get candid insights!
+Register and ask your question
+Related Articles:
+SYS010 malware abuses browser management to spy on Gmail, Outlook
+LiteLLM release pipeline hacked to distribute info-stealer malware
+GitHub says hackers breached 4,300 internal repos in May incident
+ExtendThemes supply chain attack creates rogue WordPress admins
+CISA warns of Microsoft Azure vulnerability exploited in attacks
+Authentication Tokens
+Credentials
+Infostealer
+LiteLLM
+Supply Chain Attack
+TeamPCP
+Lawrence Abrams
+Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies.
+Previous Article
+Next Article
+Post a Comment
+Community Rules
+You need to login in order to post a comment
+Not a member yet?
+Register Now
+You may also like:
+Popular Stories
+AI-powered cyberattacks can be disrupted by Tetris, Breakout
+Czech government shuts down IT systems to contain cyberattack
+Microsoft confirms Windows Hello issues after December updates
+S
+ponsor Posts
+See how AI is transforming mobile app attacks and what security teams can do about it. Watch our Threat Report webinar.
+Join the 2026 Onion Intelligence Awards. Come for the levity. Leave the tomatoes at home.
+The SharePoint zero-day caught MSPs without a patch. Here's what should already be running.
+Overdue a password health-check? Audit your Active Directory for free
+Secure your organization’s mobile service with Cape, America’s secure-by-design mobile carrier.
+How do attackers evade alerts? Learn how to hunt hidden threats with Wazuh, the open source XDR and SIEM
+Follow us:
+Main Sections
+News
+Webinars
+VPN Buyer Guides
+SysAdmin Software Guides
+Downloads
+Virus Removal Guides
+Tutorials
+Startup Database
+Uninstall Database
+Glossary
+Community
+Forums
+Forum Rules
+Chat
+Useful Resources
+Welcome Guide
+Sitemap
+Company
+About BleepingComputer
+Contact Us
+Send us a Tip!
+Advertising
+Write for BleepingComputer
+Social & Feeds
+Changelog
+Terms of Use
+-
+Privacy Policy
+-
+Ethics Statement
+-
+Affiliate Disclosure
+Copyright @ 2003 - 2026
+Bleeping Computer
+®
+LLC
+-   All Rights Reserved
+Login
+Username
+Password
+Remember Me
+Sign in anonymously
+Sign in with Twitter
+Not a member yet?
+Register Now
+Reporter
+Help us understand the problem. What is going on with this comment?
+Spam
+Abusive or Harmful
+Inappropriate content
+Strong language
+Other
+Read our
+posting guidelinese
+to learn what content is prohibited.
+Submitting...
+SUBMIT

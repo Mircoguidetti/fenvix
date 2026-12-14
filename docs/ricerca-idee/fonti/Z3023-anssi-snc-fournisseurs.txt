@@ -1,0 +1,92 @@
+URL: https://cyber.gouv.fr/sites/default/files/document/SecNumCloud_fournisseurs_service_cloud.pdf
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 404 text/html; charset=utf-8 
+---
+Erreur 404 — Page non trouvée — ANSSI
+Contenu
+Menu
+Pied de page
+république
+française
+Rechercher
+Menu
+ANSSI
+Agence nationale de la sécurité des systèmes d'information
+Incident
+Ouvre une nouvelle fenêtre
+FR
+– Français
+FR - Français
+EN - Anglais
+Fermer
+Rechercher
+Rechercher
+Fermer
+Nous connaître
+L'Agence
+Écosystème
+Publications
+Sécurisation
+10 règles d’or en matière de sécurité numérique
+Analyse des risques
+Anciens parcours de cybersécurité
+Gestion de crise
+Homologation de sécurité
+Offre de services
+Formations, entraînement et découverte des métiers
+Guides, services numériques et outils
+NCC-FR
+Politique industrielle
+Solutions certifiées et qualifées
+Enjeux technologiques
+Cloud
+Cryptographie post-quantique (PQC)
+Identité et confiance numérique
+Intelligence artificielle (IA)
+Open-source
+Réglementation
+Cybersécurité des produits
+Cybersécurité des systèmes d'information
+Réglementation sur l’identité et la confiance numérique
+Nous rejoindre
+Ouvre une nouvelle fenêtre
+Contact
+Vulnérabilité dans Microsoft .NET -
+(Ouvre une nouvelle fenêtre)
+En savoir plus
+Masquer le message
+Page non trouvée
+Erreur 404
+La page que vous cherchez est introuvable. Veuillez nous excuser pour la gêne occasionnée.
+Si vous avez tapé l’adresse web dans le navigateur, vérifiez qu’elle est correcte. La page n’est peut-être plus disponible.
+Dans ce cas, pour continuer votre visite, vous pouvez consulter notre page d’accueil.
+Retourner à l’accueil
+Suivez-nous
+sur les réseaux sociaux
+BlueSky
+Github
+X
+LinkedIn
+république
+française
+info.gouv.fr
+service-public.gouv.fr
+legifrance.gouv.fr
+data.gouv.fr
+Contact & accès
+Presse
+Mentions légales
+Accessibilité : partiellement conforme
+Plan du site
+Paramètres d’affichage
+Sauf mention explicite de propriété intellectuelle détenue par des tiers, les contenus de ce site sont proposés sous
+licence etalab-2.0
+Ce site est fait avec
+Sites Conformes
+Fermer
+Paramètres d’affichage
+Choisissez un thème pour personnaliser l’apparence du site.
+Thème clair
+Thème sombre
+Système
+Utilise les paramètres système.

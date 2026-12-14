@@ -1,0 +1,158 @@
+URL: https://dealroom.co/news/179991-vanta-hits-400m-arr-adding-100m-in-seven-months/
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Vanta hits $400M ARR, adding $100M in seven months | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Vanta hits $400M ARR, adding $100M in seven months
+Milestone
+Dec 8, 2026, 14:33 UTC
+Vanta hits $400M ARR, adding $100M in seven months
+What's the deal?
+Compliance-automation startup
+Vanta
+has reached $400 million in annual recurring revenue (ARR), co-founder and chief executive
+Christina Cacioppo
+said on X
+on 8 December. Vanta passed $300 million in April 2026, so it added its latest $100 million in about seven months. "It took us six years to add the first $100M. We added the fourth hundred million in under a tenth of that time," Cacioppo wrote, adding that Vanta is "still on the front half of the chessboard."
+What does Vanta do?
+Founded in 2016 and based in San Francisco, Vanta automates security and compliance work, helping companies prepare for audits such as SOC 2 and manage trust and risk. It serves more than 20,000 customers.
+Why now?
+Cacioppo credits AI adoption for the acceleration. Over the same seven months, weekly active users of the Vanta agent grew nearly 10x, while "Vanta headless" grew roughly 100x; one in three customers now uses it every week, and Cacioppo expects that share to rise.
+From screenshots to agents:
+Vanta's original seed-deck promise was fewer screenshots and more security-aligned compliance controls. Eight years in, Cacioppo says, 36% of the documents customers provided were still screenshots, because some systems have no API. The agent now takes thousands of those screenshots for customers, and handles work compliance tools were never asked to do, such as finding which company laptops run quantum-vulnerable SSH keys or what a new supply-chain incident means for a specific company.
+How does this compare?
+The pace marks a sharp pickup. Vanta took 15 months to move from $100 million to $200 million, then reported 63% year-over-year growth at $300 million.
+What's the competition?
+Rival
+Drata
+reported passing $100 million ARR in February 2025 and later cited 60% revenue growth, while expanding into enterprise risk and AI governance. Vanta has similarly broadened beyond audit automation into AI-related risk and trust products, as corporate concern about oversight of AI tools rises.
+What could go wrong?
+ARR is company-reported and doesn't by itself establish profitability or durable customer economics. Vanta was last priced at $4.15 billion in its July 2025 Series D, led by
+Wellington Management
+.
+The signal:
+Vanta's jump is a clean datapoint on how AI is compressing growth timelines for software companies, even at scale. In a crowded compliance category, the milestone shows that demand for automated oversight, including of AI itself, is scaling fast.
+Sources:
+Christina Cacioppo on X, 8 December 2026
+Dealroom: Vanta crosses $300M ARR (April 2026)
+Cover photo: Christina Cacioppo at TechCrunch Disrupt 2024, by TechCrunch (Katelyn Tucker/Slingshot), CC BY 2.0
+Knowledge graph
+Companies, investors and people this story names, and Dealroom research on the same subject.
+In this story
+Christina Cacioppo
+Person
+→
+Vanta
+$503M raised
+·
+Signal 96
+→
+Drata
+$328M raised
+·
+Signal 93
+→
+Wellington Management
+Power Law #80
+→
+Cybersecurity
+→
+Funding, companies and investors in this sector.
+Go deeper
+The Dropbox Mafia
+202 VC-backed startups founded by Dropbox alumni. $136B combined value, 17 unicorns. The chart shows 26 of them.
+Private SaaS unicorns: funding multiples
+A selected screen of private SaaS unicorns: last disclosed funding valuation, recent revenue records and impl…
+What private SaaS companies are worth at 2.5 times revenue
+Recent software takeovers show buyers paying for revenue. What private SaaS companies and unicorns are worth…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+29m ago
+Anthropic's $124M Series A lead turns critic over AI safety
+3h ago
+Hillhouse pulls in $2.5B first close, far below $7B cap
+9h ago
+Chart of the day: Revolut is 21% of Index Ventures’ $22.9B in estimated holdings
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

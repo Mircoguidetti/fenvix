@@ -1,0 +1,256 @@
+URL: https://www.theregister.com/2026/02/09/europe_sovereign_cloud_spend/
+Scaricata: 2026-12-14 14:25 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Europe set to treble sovereign cloud investment
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+PaaS + IaaS
+Europe's sovereign cloud spend set to triple as geopolitics bite
+Gartner predicts strong uptake driven by concerns over reliance on foreign providers
+Lindsay Clark
+Lindsay
+Clark
+Published
+mon 9 Feb 2026 // 14:12 UTC
+Make us preferred on Google
+UPDATED
+European spending on sovereign cloud infrastructure services is forecast to more than triple from 2025 to 2027 as geopolitical tension drives investment in homegrown services, according to Gartner.
+Worldwide sovereign cloud spending is forecast to hit $80 billion in 2026, up 35.6 percent from 2025. The Middle East and Africa (89 percent growth), Mature Asia/Pacific (87 percent growth), and Europe (83 percent growth) are projected to lead, while the US (29 percent growth) and China (26 percent growth) are growing at a more modest rate.
+Euro firms must ditch Uncle Sam's clouds and go EU-native
+Read more
+Europe – defined as geographic Western Europe including the UK – faces the most dramatic change, growing from a much higher base than other regions: $6.9 billion in 2025 compared to $851 million for Mature Asia/Pacific.
+REG AD
+European concerns over reliance on the US hyperscalers stem from the US CLOUD Act of 2018, which allows American authorities to compel US-based tech companies to provide requested data, regardless of where that data is stored globally. Trade and geopolitical tensions between Europe and the US since President Trump return to power intensified these worries, with customers fearing the unpredictable US president could order hyperscalers to halt services to specific customers.
+REG AD
+Karim Khan, the International Criminal Court (ICC) chief prosecutor,
+was among those sanctioned
+by the US over efforts to prosecute Israeli officials, including Israeli Prime Minister Benjamin Netanyahu, following an investigation of war crimes and crimes against humanity.
+Khan later had access to Microsoft services temporarily cut
+. A spokesperson for Microsoft said it had not cut services to the ICC as a whole - yet onlookers worried the two issues were linked. The court later decided to adopt OpenDesk, an open source office and collaboration suite delivered by the German Centre for Digital Sovereignty (ZenDiS).
+Speaking to
+The Register
+, Rene Buest, Gartner senior director analyst, agreed geopolitics was a factor in European sovereign cloud decisions since January last year.
+"There is a lot of uncertainty being created, and this uncertainty is not good for an organization, because they don't know how to plan. This geopolitical situation and turmoil have an indirect impact on the digital infrastructure strategies, because decision makers – not just CIOs, but the entire C-level – are asking whether we can still rely on digital infrastructure from US-based service providers. Nobody really knows, and they have to manage that uncertainty and get back more certainty."
+A broader issue of strategic or economic sovereignty was influencing investment decisions to make local and regional cloud providers more competitive.
+"The only way of doing so is to spend on those providers," Buest said.
+Schwarz Gruppe, owner of supermarket giant Lidl, has invested €11 billion in STACKIT, its regional cloud provider, while French provider OVHcloud has made similar investments. However, the level of investment and total capacity are still dwarfed by those of US providers.
+Late last year,
+Catherine Jestin, executive vice president of digital at Airbus, told
+The Register
+that partnerships between US and European companies – Google with Thales in France, Google with T-Systems in Germany, and Microsoft with Orange and Capgemini in France – are an opportunity to build skills in Europe to promote further investment and capacity.
+REG AD
+"That's a little bit like what Airbus did after the Second World War. We learned about aeronautics by working under license of US products. And then, thanks to that, we were able to develop our own skills and industry around it."
+She said Airbus was aware of the risk of business interruption that comes with being reliant on US providers – a risk that was very low on likelihood, but very high in terms of business impact. Such thinking was now driving market engagement.
+"The questions that I have is there any existing European infrastructure that would be that capable to deliver that service.
+That's why we are launching this request for proposal
+to say, 'OK, this is what we want to put in a sovereign cloud tomorrow, tell me, if you can, what part of it you can manage,'" she said.
+MORE CONTEXT
+Europe shrugs off tariffs, plots to end tech reliance on US
+France to replace US videoconferencing wares with unfortunately named sovereign alternative
+Open source's new mission: Rebuild a continent's tech stack
+Europe gets serious about cutting digital umbilical cord with Uncle Sam's big tech
+Canadian data order risks blowing a hole in EU sovereignty
+Buest said European businesses are considering local and regional sovereign cloud providers for new cloud workloads, rather than moving off existing relationships with US providers, for the time being.
+"It's not really about the migration. It's more about the new workloads that are being developed right now and the workloads that still sit on premises that will be migrated," he said.
+While European users are hoping to migrate services from US hyperscalers, the level of integration with those providers' proprietary services is creating a barrier to complexity, he said.
+The US provider market has seen a slew of announcements with providers offering so-called "sovereign" services to European users. Microsoft has
+promised
+data processing in Europe in what it calls the EU Data Boundary, including in-country processing for Microsoft 365 Copilot interactions in 15 countries.
+Amazon Web Services made its European Sovereign Cloud generally available
+in January, expanding so-called Local Zones, which the vendor says are "entirely located within the EU, and physically and logically separate from other AWS Regions."
+REG AD
+Microsoft admits it 'cannot guarantee' data sovereignty
+Read more
+Google and Oracle have also taken steps to strengthen cloud sovereignty in Europe. However, European users are not convinced these services will mitigate the risks currently concerning them, Buest claimed.
+"US cloud providers have technically isolated organizations or environments in Europe. Oracle and AWS, they also have created a kind of governance structure around it, with its own organization in Germany, with own managing directors and advisory boards.
+"But the AWS European Sovereign Cloud GmbH is a 100 percent subsidiary of Amazon Inc. There are still dependencies. Both Oracle and Amazon are still operating in these clouds. They don't give up control, and there are dependencies on the US parent companies."
+The Register
+asked AWS, Google, Microsoft and Oracle to comment. ®
+Updated at 17.07 UTC on 9 February, 2025, to add: to add: a spokesperson at AWS sent us a statement contesting Gartner's viewpoint. It claimed:
+"These dedicated European subsidiaries maintain direct management and control over the AWS European Sovereign Cloud infrastructure and operations, and are led by EU citizens who are obligated to abide by European laws and to act in the best interest of the AWS European Sovereign Cloud."
+digital sovereignty
+europe
+off_prem
+cloud computing
+paas and iaas
+Make us preferred on Google
+REG AD
+UK nuclear fusion agency pulls plug on Microsoft services after cyberattack
+Britain's national fusion lab says incident is contained, but full extent of breach remains unclear
+Remember Gumtree? Time to change that password
+Ransomware group n0n claims responsibility for attack, as well as hits on 40 other major organizations
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Travelodge checks in with customers after booking system breach
+Hotel chain disables online cancellations and amendments days after Premier Inn 'fessed up to security snafu
+Rustifarians or cRustacean? Rust grows ever more important in Linux
+Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version
+Custom AI chips could teach Broadcom's customers to cut it out
+AI does Apple better than Apple does AI
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Microsoft has broken its own cloud again – this time Azure storage, and a dozen downstream services
+Claude likes to silently change your contracts
+AI
+UK nuclear fusion agency pulls plug on Microsoft services after cyberattack
+Britain's national fusion lab says incident is contained, but full extent of breach remains unclear
+44 minutes ago
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+2 days ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+5 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+6 days ago
+Infosec
+UK nuclear fusion agency pulls plug on Microsoft services after cyberattack
+Britain's national fusion lab says incident is contained, but full extent of breach remains unclear
+1 hour ago
+Remember Gumtree? Time to change that password
+Ransomware group n0n claims responsibility for attack, as well as hits on 40 other major organizations
+2 hours ago
+Travelodge checks in with customers after booking system breach
+Hotel chain disables online cancellations and amendments days after Premier Inn 'fessed up to security snafu
+4 hours ago
+Who me?
+Consultant replaced flying toasters screensaver with flying password humiliation
+Microsoft's shabby security and a manager’s outsized ego added up to an irresistible opportunity
+7 hours ago
+Asia in brief
+Australian supermarket Woolworths using ‘manual procedures’ to get food into stores after cyberattacks
+PLUS: MH 370 search resumes; Chinese and Korean AI chips challenge; and more
+13 hours ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+5 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+5 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+5 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+6 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+10 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

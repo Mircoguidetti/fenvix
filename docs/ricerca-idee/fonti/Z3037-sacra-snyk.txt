@@ -1,0 +1,324 @@
+URL: https://sacra.com/research/snyk-at-326m-arr-growing-7-yoy/
+Scaricata: 2026-12-14 13:59 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Snyk at $326M ARR growing 7% YoY | Sacra
+Features
+Customers
+Docs
+Pricing
+Unlock
+Full Access
+Sign In
+Your Feed
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+About
+Features
+Customers
+Docs
+Pricing
+Community
+New Chat
+Your Feed
+Briefings
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+Community
+Snyk
+#cybersecurity
+#devtools
+#b2b
+Snyk at $326M ARR growing 7% YoY
+Save
+Jan-Erik Asplund
+Published Mar 08th, 2026
+View PDF
+Embed PDF
+Highlight
+Unhighlight
+TL;DR: The developer security category
+Snyk
+pioneered has grown crowded with competition from platform bundles like GitHub &
+Wiz
+and AI-native startups like
+Endor Labs
+. Now, its CEO has stepped down as
+Snyk
+looks to reinvent itself for the AI era.
+Sacra estimates Snyk hit $326M in ARR in February 2026, up 7% YoY
+. For more, check out our
+full report
+and
+dataset
+on
+Snyk
+.
+We first covered
+Snyk at $250M ARR at the end of 2023
+, then followed up
+at $300M ARR in 2024
+as its AI-powered code scanner
+Snyk
+Code crossed $100M ARR riding the tailwinds of enterprise AI coding adoption via GitHub Copilot and
+Cursor
+,
+offsetting a decline in Snyk's legacy open-source scanning business.
+Key points from our March 2026 update via Sacra AI:
+Sacra estimates
+Snyk
+hit
+$326M in annual recurring revenue (ARR) in February 2026, up 7% YoY
+, decelerating from 27% growth the year prior, with
+Snyk
+Code now roughly 40% of total ARR (up from a third in October 2024), valued at $3.7B per BlackRock's most recent mark-down from a $7.4B peak for a ~11x revenue multiple.
+Bundle competition has hit Synk from both directions, with
+cybersecurity platforms
+Wiz
+(
+Wiz
+Code), Palo Alto Networks (Prisma Cloud), and CrowdStrike (Falcon ASPM) adding
+AppSec into cloud security suites that CISOs are already buying
+, and
+GitHub Advanced Security embedding scanning natively into the repository where developers already work
+, resulting in an increasingly crowded & commodified category.
+Built on the shift of app security from security teams to developers,
+Snyk
+is now adapting as developers themselves push security down to AI & agentic coding, acquiring Invariant Labs (June 2025), replacing longtime CEO Peter McKay (February 2026) with AI-native leadership, and launching
+Snyk Evo
+in beta as a suite of agents for MCP security scanning, LLM injection monitoring, and natural language-based security policies to compete with more AI-native
+Semgrep
+(founded 2017, $93M raised, Lightspeed) &
+Endor Labs
+(founded 2021, $95M raised, Lightspeed).
+For more, check out this other research from our platform:
+Snyk
+(
+dataset
+)
+Wiz
+(
+dataset
+)
+Valimail
+(
+dataset
+)
+Israel's YC of cybersecurity
+Rubrik: the Netflix of data backups
+Zachary Friedman, associate director of product management at Immuta, on security in the modern data stack
+Sam Li and Austin Ogilvie, co-CEOs of Laika, on the compliance-as-a-service business model
+Christina Cacioppo, CEO of Vanta, on the value of SOC 2 compliance for startups
+Shrav Mehta, CEO of Secureframe, on building a TurboTax for security compliance
+How Vanta, Secureframe and Laika are arming the rebels of B2B SaaS
+Rubrik
+(
+dataset
+)
+BigID
+(
+dataset
+)
+Lacework
+(
+dataset
+)
+Noname Security
+(
+dataset
+)
+Cribl
+(
+dataset
+)
+Netskope
+(
+dataset)
+Read more from
+Snyk
+Save
+Snyk
+Snyk at $300M ARR
+#cybersecurity
+#devtools
+#b2b
+Free Report
+Continue Reading
+Save
+Snyk
+Snyk at $250M ARR
+#cybersecurity
+#b2b
+Free Report
+Continue Reading
+Save
+Snyk
+Snyk revenue, growth, and valuation
+#cybersecurity
+#b2b
+Unlocked Report
+Continue Reading
+Read more from
+#cybersecurity
+Save
+Endor Labs
+Endor Labs revenue, growth, and valuation
+#cybersecurity
+Unlocked Report
+Continue Reading
+Save
+Obsidian Security
+Obsidian Security revenue, growth, and valuation
+#cybersecurity
+#data-security
+Unlocked Report
+Continue Reading
+Save
+Nord Security
+$1.3B/year YouTube VPN
+#networking
+#cybersecurity
+Free Report
+Continue Reading
+Read more from
+#devtools
+Save
+Blacksmith
+Blacksmith revenue, growth, and valuation
+#devtools
+Unlocked Report
+Continue Reading
+Save
+Octopus Deploy
+Octopus Deploy revenue, growth, and valuation
+#devtools
+Unlocked Report
+Continue Reading
+Save
+Harness
+Harness revenue, growth, and valuation
+#devtools
+Unlocked Report
+Continue Reading
+Read more from
+#b2b
+Save
+Glean
+Glean revenue, growth, and valuation
+#ai
+#b2b
+Unlocked Report
+Continue Reading
+Save
+Kapital
+Kapital revenue, growth, and valuation
+#b2b
+#expense-management
+#neobank
+Unlocked Report
+Continue Reading
+Save
+Gamma
+Gamma revenue, growth, and valuation
+#b2b
+#productivity
+#ai
+#documents
+Unlocked Report
+Continue Reading
+Create a free account, or log in.
+Gain access to limited free reports, models, datasets, interviews and memos.
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Free article limit reached.
+Upgrade your account to get unlimited access to all reports, interviews, and community features.
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Upgrade your account to get unlimited access to all reports, interviews, and community features
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Sign up or log in to your Standard account to get unlimited access to all reports, interviews, and community features
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Drop files to attach
+Add files
+Skills
+›
+View PDF
+Embed PDF
+Featuring
+Snyk
+Boston, United States
+Tool for developers to detect and fix code, container, and cloud vulnerabilities
+Listed In
+#cybersecurity
+#devtools
+#b2b
+Embed Document PDF
+Embed code is missing!
+Embed options
+Height
+Width
+By embedding Sacra content on your site, you are agreeing to
+Sacra Terms of Service
+Copy
+The private markets research you need to be a better investor.
+Privacy Policy
+|
+Terms of Service
+Sacra 2025 © All Rights Reserved
+Home
+Features
+Customers
+Pricing
+About
+Sign Up
+Login
+Support
+Companies
+Categories
+Reports
+Q&A
+Search
+Docs
+Integrations
+Join the Sacra community and get private markets research and data straight to your inbox.
+Join

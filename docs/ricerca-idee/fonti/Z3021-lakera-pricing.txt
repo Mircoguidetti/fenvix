@@ -1,0 +1,6 @@
+URL: https://www.lakera.ai/pricing
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Lakera Guard Platform
+Lakera Platform

@@ -1,0 +1,110 @@
+URL: https://plaid.com/2025-shareholder-letter/
+Scaricata: 2026-12-14 13:56 UTC
+HTTP: 200 text/html 
+---
+Plaid's 2025 letter to shareholders | Plaid
+Skip to main content
+Products
+Solutions
+Developers
+Resources
+Pricing
+Log in
+Contact sales
+Shareholder Letter
+Plaid’s 2025 annual letter
+Plaid’s 2025 annual shareholder letter highlights a pivotal year—record adoption, AI-powered fraud prevention, and the expansion of bank payments and alternative credit data solutions.
+In our second annual letter, we reflect on the state of digital finance and how Plaid is powering more of the financial ecosystem across the US, Canada, the UK, and Europe.
+More than 1 in 2 people with a US bank account have used Plaid. We share how our expanded product suite across fraud prevention, alternative credit data, and bank payments is helping build a network-powered era of intelligent finance.
+Download letter
+Explore our 2024 letter for past insights.
+Download letter
+Products
+Auth
+Identity
+Balance
+Signal
+Transfer
+Identity Verification
+Monitor
+Transactions
+Investments
+Liabilities
+Enrich
+Assets
+Income
+Underwriting
+Plaid Link
+Layer
+Investments Move
+Protect
+Cash Advance Index
+LendScore
+Guarantee
+Database Auth
+About us
+Company
+Careers
+Contact
+Partners
+Press
+Safety
+Legal
+Use cases
+AI companies
+Auto
+Banks & credit unions
+Billing & recurring payments
+Business financial management
+Consumer lending
+Earned wage access
+Fraud & risk prevention
+Gaming
+Government & public sector
+Healthcare
+Inbound bank payments
+Insurance
+KYC & AML compliance
+Mortgage
+Onboarding & identity verification
+Open finance
+Outbound bank payments
+Personal financial management
+Platforms & marketplaces
+Property management
+For consumers
+Troubleshoot account connection
+Trust and safety
+How it works
+Plaid Portal
+Delete my data
+End User Privacy Policy
+Biometric Policy
+FAQs
+Plaid Check Consumer Help Center
+Resources
+Pricing
+Global coverage
+Plaid Blog
+Industry resources
+Annual conference
+Customer stories
+Intelligent finance
+Developers
+Quickstart
+API documentation
+Libraries
+GitHub
+Product demos
+For financial institutions
+Open Finance Solution
+Core Exchange
+Permissions Manager
+App Directory
+©
+2026
+Plaid Inc.
+Choose...
+United States
+United Kingdom
+European Union

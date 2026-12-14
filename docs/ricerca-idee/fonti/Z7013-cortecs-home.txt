@@ -1,0 +1,335 @@
+URL: https://cortecs.ai/
+Scaricata: 2026-12-14 14:21 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+cortecs - Europe's AI Gateway
+Models
+Pricing
+Docs
+Login
+Europe's LLM Router
+Use Frontier Models.
+Stay in Control.
+ISO Certified
+EU Sovereign
+AI Act
+GDPR
+Kimi K3.1 Pro
+Gemini 4 Carbon
+DeepSeek V4.1 Flash 1017
+by
+Deepseek
+Instruct
+Tools
+Reasoning
+Vision
+Sovereign Cloud
+0.182
+€/M input
+0.547
+€/M
+output
+1M
+context
+GPT
+Claude
+DeepSeek
+Explore 150+ models
+Trusted by +1,000 clients
+Governance Layer
+One GDPR-compliant API to manage and track AI workloads across providers.
+Mistral
+Kimi
+GPT
+Claude
+Gemini
+Qwen
+DeepSeek
+Spain
+Germany
+France
+Finland
+Poland
+Seamless
+Integration
+If it supports OpenAI or Anthropic endpoints, point it to Cortecs and keep working.
+Agents
+Autonomous agents and automations for multi-step workflows.
+Coding
+Editors and coding agents powered by private model endpoints.
+Chat
+Open-source chat interfaces that keep conversations under your control.
+Tooling
+SDKs and frameworks for building, orchestrating, and observing AI.
+Integration Examples
+Your stack, one endpoint
+Claude Code
+n8n
+OpenCode
+GitHub Copilot
+L
+LibreChat
+OpenAI SDK
+LlamaIndex
+Claude Code
+n8n
+OpenCode
+GitHub Copilot
+L
+LibreChat
+OpenAI SDK
+LlamaIndex
+HA
+Hermes Agent
+OpenClaw
+Kilo Code
+Pi
+Open WebUI
+Vercel AI SDK
+Langfuse
+HA
+Hermes Agent
+OpenClaw
+Kilo Code
+Pi
+Open WebUI
+Vercel AI SDK
+Langfuse
+Make.com
+Pydantic AI
+Cline
+Z
+Zed
+L
+LobeChat
+LangChain
+Make.com
+Pydantic AI
+Cline
+Z
+Zed
+L
+LobeChat
+LangChain
+Read the Docs
+Provider
+Flexibility
+One gateway for leading European providers, with policy-based routing.
+🇪🇺
+Sovereign Cloud
+Use exclusively providers established within the EU, strengthening data sovereignty and reducing exposure to non-EU regulatory control.
+17
+providers active
+AKI
+Arkane
+Berget
+Entrim
+Inceptron
+Infercom
+Ionos
+Mistral
+Nebius
+OVH
+Scaleway
+Substrate
+TensorX
+Amazon
+Google
+Microsoft
+Sference
+AI spend
+under control
+See where every euro goes and stay audit-ready with traceable requests.
+Usage
+Total costs
+€12,480
+Total requests
+2.4M
+Total tokens
+6.2B
+Budgets
+Engineering
+Team
+€8,640
+/
+€15,000
+Leonardo
+User
+€1,280
+/
+€2,000
+Production
+API key
+€420
+/
+€750
+Low balance alert
+Logs
+Time
+Status
+Model
+Provider
+Tokens
+Cost
+The right model
+for every task
+Route requests with auto-router and switch models using presets, without changing your code.
+auto-router
+Code
+DeepSeek
+@auto-router-code
+Writing
+Mistral
+@auto-router-writing
+General
+Gemini
+@auto-router-general
+Multimodal
+by Design
+One API for text, vision, embeddings, audio, and speech workflows.
+Image Processing
+Send visual inputs alongside prompts to understand screenshots, diagrams, product photos, and documents without rebuilding your integration for each provider.
+Embeddings
+Generate vectors for documents, catalog items, support tickets, or knowledge bases and route requests to the embedding providers that match your policy requirements.
+Audio Transcription
+Transcribe audio files through the same gateway and keep provider choice, data handling, and compliance controls consistent with the rest of your stack.
+Text to Speech
+Convert text into speech for accessibility, voice interfaces, product demos, and internal tools while keeping routing and governance in one place.
+Read the Docs
+Python
+Node.js
+Curl
+from
+openai
+import
+OpenAI
+client = OpenAI(
+base_url=
+"https://api.cortecs.ai/v1/"
+,
+api_key=
+"<API_KEY>"
+,
+)
+completion = client.chat.completions.create(
+model=
+"<MODEL_NAME>"
+,
+messages=[
+{
+"role"
+:
+"user"
+,
+"content"
+: [
+{
+"type"
+:
+"text"
+,
+"text"
+:
+"What is in this image?"
+},
+{
+"type"
+:
+"image_url"
+,
+"image_url"
+: {
+"url"
+:
+"https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Gfp-wisconsin-madison-the-nature-boardwalk.jpg/2560px-Gfp-wisconsin-madison-the-nature-boardwalk.jpg"
+}
+}
+]
+}
+],
+)
+print
+(completion.choices[
+0
+].message.content)
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Frequently Asked Questions
+How does LLM routing work?
+Cortecs uses a filter-and-rank approach. Providers that don’t meet your specific requirements are filtered out first. The remaining options are then ranked based on price and performance.
+For more details, see the
+docs
+.
+How does it compare to
+OpenRouter
+or others?
+Cortecs is GDPR-native.
+While other routers also claim compliance, this is typically restricted to their routing only, leaving you liable for managing compliance with upstream providers. By acting as your primary Data Processor, Cortecs manages the legal overhead for you. All models are GDPR-ready out of the box.
+How does pricing work?
+We keep our pricing incredibly simple.
+You pay the published provider reference rates in our model catalog, plus a Cortecs Routing Fee. Charges are deducted from your prepaid balance as you use the service. See our
+pricing page
+for details.
+How can I get help?
+Use the contact section above to reach support or enterprise sales directly. You can also join our community on
+Discord
+or email
+support@cortecs.ai
+.
+For high-volume workloads, dedicated enterprise support is available at no additional cost once you reach a certain spend threshold. Contact
+enterprise@cortecs.ai
+.
+Is my data stored or used for training?
+Cortecs never stores your prompts or uses them for model training. All payload data is processed strictly in temporary memory and deleted immediately after the request is finished. We ensure our standard providers are also prohibited from training on your data. You have full control to exclude any specific providers that do not meet your requirements directly in your dashboard.
+For detailed information, please see our
+Privacy Policy
+,
+Terms & Conditions
+and
+DPA
+.
+Do you have rate limits?
+No. We offer unrestricted access to platform-wide limits.
+To keep the platform running smoothly for our 1,000+ European clients, we may only manage traffic during maintenance or to block service-impairing behavior like a DDoS.
+Contact Us
+Community
+Join hundreds of active cortecs community members on Discord.
+Join Discord community
+Support
+Need help? Reach out to customer support for assistance.
+support@cortecs.ai
+Enterprise
+Ready to take control? Let's talk about sovereign solutions.
+enterprise@cortecs.ai
+Partner
+Ready to enable your customers? Let's talk about working together.
+partner@cortecs.ai
+Europe's AI
+Gateway
+Status
+Navigation
+Home
+Models
+Pricing
+About Us
+Imprint
+Address
+Althanstraße Nr. 4
+Floor 6, 1090 Vienna
+Austria
+Legal
+Terms and Conditions
+Product Terms
+Acceptable Use Policy
+Privacy Policy
+Data Processing Agreement
+Copyright © 2023-
+2026
+Cortecs GmbH. All Rights Reserved

@@ -1,0 +1,585 @@
+URL: https://exa.ai/connect
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Connect — Exa
+Exa Site Index
+Fetch the Exa site index at:
+https://exa.ai/llms.txt
+Use this file to discover Exa products, pricing, evaluations, comparisons, use cases, agent interfaces, and technical documentation before exploring further.
+Exa raises $500M Series D
+Exa raises $500M Series D to go beyond the web
+Read more
+Products
+Solutions
+Resources
+Docs
+Pricing
+[
+Products
+]
+Search API
+Accurate real-time web search
+Contents API
+Token efficient page extracts
+Agent API
+Async deep research
+Monitors API
+Track changes on the web
+Decisions
+Answers with probabilities from the web
+Websets
+Build lists of companies and people
+Snapshot
+Search the web as it was on any date
+Library
+Structured data for your agents
+[
+Integrations
+]
+Exa Connect
+Access third-party data providers
+MCP
+Web search for your AI tools
+[
+Use cases
+]
+GTM
+Account and contact intelligence
+Coding
+Code and documentation context
+Personal Agents
+Live web knowledge for AI assistants
+Inference Providers
+Search for open and custom models
+[
+Industries
+]
+Enterprise
+Search infrastructure at scale
+Finance
+Filings, news, and market maps
+Consulting
+Due diligence, market maps, and experts
+Legal
+Case law, statutes, and regulations
+Recruiting
+Find talent by expertise, not titles
+Consumer
+Fresh answers to everyday questions
+Insurance
+Underwriting, claims, and monitoring
+[
+Resources
+]
+Careers
+Build the future of search
+Customers
+How top teams are using Exa
+Webinars
+Learn from Exa and our community
+Partners
+Partner with Exa
+For Startups
+Credits to build on Exa
+Demos
+See Exa in action
+About
+Our story and team
+[
+More
+]
+Blog
+Research
+Brand
+Contact us
+[Featured]
+Introducing Exa 3.1
+Read Article
+Sign in
+Contact sales
+Sign up
+API Dashboard
+Products
+Solutions
+Resources
+Docs
+Pricing
+Search API
+Accurate real-time web search
+Contents API
+Token efficient page extracts
+Agent API
+Async deep research
+Monitors API
+Track changes on the web
+Decisions
+Answers with probabilities from the web
+Websets
+Build lists of companies and people
+Snapshot
+Search the web as it was on any date
+Library
+Structured data for your agents
+[
+Integrations
+]
+Exa Connect
+Access third-party data providers
+MCP
+Web search for your AI tools
+[
+Use cases
+]
+GTM
+Account and contact intelligence
+Coding
+Code and documentation context
+Personal Agents
+Live web knowledge for AI assistants
+Inference Providers
+Search for open and custom models
+[
+Industries
+]
+Enterprise
+Search infrastructure at scale
+Finance
+Filings, news, and market maps
+Consulting
+Due diligence, market maps, and experts
+Legal
+Case law, statutes, and regulations
+Recruiting
+Find talent by expertise, not titles
+Consumer
+Fresh answers to everyday questions
+Insurance
+Underwriting, claims, and monitoring
+Careers
+Build the future of search
+Customers
+How top teams are using Exa
+Webinars
+Learn from Exa and our community
+Partners
+Partner with Exa
+For Startups
+Credits to build on Exa
+Demos
+See Exa in action
+About
+Our story and team
+[
+More
+]
+Blog
+Research
+Brand
+Contact us
+Contact sales
+Sign up
+API Dashboard
+Sign in
+[
+Exa Connect
+]
+Connect your agents to the world's public and private data
+Get Started
+Access leading data providers
+ZoomInfo
+Intellizence
+Crunchbase
+Faraday AI
+OpenAlex
+Traject Data
+DefinitiveHealthcare
+Particle
+Harmonic
+Jinko
+Similarweb
+Baselayer
+DataBento
+Alpha Vantage
+ZoomInfo
+Intellizence
+Crunchbase
+Faraday AI
+OpenAlex
+Traject Data
+DefinitiveHealthcare
+Particle
+Harmonic
+Jinko
+Similarweb
+Baselayer
+DataBento
+Alpha Vantage
+Connect your agent to all of the data on the web in one request
+Your Agent
+Exa
+Visits Over Time
+All Traffic · May 2026
+Monthly Visits
+1.5M
+Similarweb
+Company
+IPO valuation
+Sector
+Date
+1
+Cerebras Systems
+$56.4B
+AI chipmaking
+May 13, 2026
+2
+Fervo Energy
+$7.7B
+Geothermal energy
+May 12, 2026
+3
+HawkEye 360
+$2.8B
+Defense intelligence
+May 6, 2026
+4
+Generate Biomedicines
+$2.0B
+AI drug discovery
+Feb 26, 2026
+5
+Klarna
+$15.1B
+Buy-now-pay-later
+Sep 9, 2025
+6
+Chime
+$11.6B
+Consumer fintech
+Jun 11, 2025
+Crunchbase
+{
+"companies": [
+{
+"name": "CoreWeave",
+"ipo_year": 2025,
+"initial_price": "$40.00",
+"largest_shareholders": ["Magnetar", "Coatue"]
+},
+{
+"name": "Circle",
+"ipo_year": 2025,
+"initial_price": "$31.00",
+"largest_shareholders": ["Accel", "General Catalyst"]
+}
+]
+}
+ZoomInfo
+Your Agent
+Exa
+Visits Over Time
+All Traffic · May 2026
+Bounce Rate
+39.08%
+Pages per Visit
+6.7
+Monthly Visits
+1.5M
+Similarweb
+Company
+IPO valuation
+Sector
+Date
+1
+Cerebras Systems
+$56.4B
+AI chipmaking
+May 13, 2026
+2
+Fervo Energy
+$7.7B
+Geothermal energy
+May 12, 2026
+3
+HawkEye 360
+$2.8B
+Defense intelligence
+May 6, 2026
+4
+Generate Biomedicines
+$2.0B
+AI drug discovery
+Feb 26, 2026
+5
+Klarna
+$15.1B
+Buy-now-pay-later
+Sep 9, 2025
+6
+Chime
+$11.6B
+Consumer fintech
+Jun 11, 2025
+7
+Circle
+$8.1B
+Crypto fintech
+Jun 4, 2025
+8
+eToro
+$5.4B
+Retail trading platform
+May 13, 2025
+Crunchbase
+{
+"companies": [
+{
+"name": "CoreWeave",
+"ipo_year": 2025,
+"initial_price": "$40.00",
+"largest_shareholders": ["Magnetar", "Coatue"]
+},
+{
+"name": "Circle",
+"ipo_year": 2025,
+"initial_price": "$31.00",
+"largest_shareholders": ["Accel", "General Catalyst"]
+},
+{
+"name": "Chime",
+"ipo_year": 2025,
+"initial_price": "$27.00",
+"largest_shareholders": ["DST Global", "Crosslink Capital"]
+}
+]
+}
+ZoomInfo
+Over a dozen major providers added in the past week
+Self-serve
+Enable instantly from the dashboard
+On request
+Contact us to turn on for your account
+Self-serve
+Similarweb
+Web analytics
+Traffic estimates, global rankings, and competitor discovery for any domain.
+On request
+Crunchbase
+Private markets
+Startup, funding, investor, acquisition, and leadership data for company research.
+On request
+ZoomInfo
+Sales intelligence
+Company and contact data for prospecting, enrichment, and account research.
+On request
+Harmonic
+Startup intelligence
+Company, founder, funding, and hiring signals for startup discovery and GTM.
+Self-serve
+Baselayer
+Compliance & KYB
+Verify US businesses: officers, registrations, and risk signals.
+Self-serve
+Fiber.ai
+GTM & recruiting
+B2B database of companies and people for lead discovery and contact research.
+Self-serve
+Affiliate.com
+Commerce
+Product catalog search with pricing, brands, and merchant links.
+Self-serve
+Financial Datasets
+Financial data
+Real-time stock market data
+Self-serve
+Jinko
+Travel
+Flight and Hotel search with real-time pricing.
+Self-serve
+Particle
+Media intelligence
+Search podcast transcripts with speaker attribution and timestamps.
+On request
+DefinitiveHealthcare
+Healthcare intelligence
+Provider, facility, and organization data for commercial healthcare workflows.
+On request
+Faraday AI
+Consumer intelligence
+Identity and prediction data for audience building, personalization, and growth.
+On request
+Intellizence
+Market monitoring
+Company news, events, and business signals for account and competitor tracking.
+On request
+Kernel
+Knowledge infrastructure
+Structured entity data and context for enrichment, retrieval, and agent workflows.
+Thousands of startups and large enterprises use custom data from Exa
+“
+Exa is necessary for agents on HubSpot to supplement internal data with high quality, real-time people and company search. Other alternatives were slower, more expensive, and did not have comprehensive enrichment coverage.
+”
+Praty Sharma
+AI Lead, HubSpot
+“
+We're entering a new era where software actually does the work. For that to be real, the agents need live intelligence behind them. Exa is where that comes from.
+”
+Daniel Lereya
+Chief Product and Technology Officer, monday.com
+“
+Exa consistently shows higher quality than other AI search providers we tested. What Exa does in 1 search took our old provider multiple searches, taking 5 times as long.
+”
+David Loker
+VP of AI, CodeRabbit
+“
+Standard signals like funding, job changes, and hiring are commoditized. Exa is how we find leads surfacing the triggers that actually predict a good prospect.
+”
+Prabhav Jain
+CEO at 11x
+“
+Exa is the best way we've found for grounding AI in the real world in a model-agnostic way.
+”
+Alex Atallah
+CEO, OpenRouter
+“
+StackAI and Exa are the dream team. Exa is amazing at web search! We're proud to use Exa on our platform and show our customers how web search can power AI agent workflows.
+”
+Bernard Aceituno
+Co-founder and President, StackAI
+“
+When we saw companies show up in Exa that we hadn't found anywhere else, we knew it was our best option. It delivers, for a few dollars, what we'd been spending hundreds of thousands to assemble.
+”
+David Boskovic
+CEO, Obvious
+“
+Exa powers all parts of Devin. We found that traditional search engine solutions were not enough. We chose Exa because it actually lets Devin search in a way that is natural for agents.
+”
+Walden Yan
+Co-founder, Cognition
+“
+Exa's strong coverage and flexible API have been a key differentiator for us. Scientists trust our product further when the relevant papers they expect to see are available to them in the right workflows.
+”
+Naveed Janmohamed
+Founder & CEO, Anara
+Join as a provider, set your own prices, and let any agent on the web discover you
+Become a provider
+Frequently asked questions
+How do I use Exa Connect?
+You can access our self-serve providers immediately from the dashboard or API. Start with the
+Connect documentation
+for the quickstart, reference, and examples.
+How can I be a data partner to Exa Connect?
+If you have data to offer, you can join as a provider, set your own prices, and let any agent on the web discover you.
+Apply to become a provider
+and our team will get you connected.
+How much does Exa Connect cost?
+Several providers charge $0.005 to $0.015 per call on top of standard Agent pricing. See the
+Connect pricing table
+for free providers and rates that vary by credit or operation.
+What providers will be available in the future?
+We add new providers regularly. See the
+additional providers page
+in the documentation for the latest availability, or
+contact our team
+if you need a source that is not listed.
+Is Exa Connect available to use for everyone?
+Yes. You can access our self-serve providers immediately from the
+dashboard
+or API. Start with the
+documentation
+for setup details, or
+contact our team
+if you need access to additional sources.
+Ask another question about Exa
+Start using Exa Connect today to access new sources of information
+Get started
+Imagine a world with perfect search
+Imagine a world with perfect search
+Imagine a world with perfect search
+Press Enter to search
+Imagine a world with perfect search
+Imagine a world with perfect search
+Imagine a world with perfect search
+Press Enter to search
+[
+Products
+]
+Pricing
+API
+Websets
+Exa
+Connect
+[
+Developers
+]
+API Dashboard
+Docs
+MCP Server
+Demos
+API Status
+FAQ
+Integrations
+[
+Company
+]
+About
+Careers
+Blog
+Changelog
+Contact
+[
+Resources
+]
+Research
+Exapedia
+Evals
+Customers
+Compare
+Webinars
+Trust Center
+Security
+[
+Products
+]
+Pricing
+API
+Websets
+Exa
+Connect
+[
+Developers
+]
+API Dashboard
+Docs
+MCP Server
+Demos
+API Status
+FAQ
+Integrations
+[
+Company
+]
+About
+Careers
+Blog
+Changelog
+Contact
+[
+Resources
+]
+Research
+Exapedia
+Evals
+Customers
+Compare
+Webinars
+Trust Center
+Security
+[Subscribe for updates]
+Subscribe
+©
+2026
+Exa Labs.
+Privacy
+Terms
+Cookie settings

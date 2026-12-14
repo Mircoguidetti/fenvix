@@ -1,0 +1,206 @@
+URL: https://dealroom.co/news/talk-8DAyeNK6VOg-ai-data-brokers-are-buying-slack-email-and-crm-from-live-us-companies/
+Scaricata: 2026-12-14 13:58 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+AI data brokers are buying Slack, email and CRM from live US companies | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+AI data brokers are buying Slack, email and CRM from live US…
+Build With AI podcast (YouTube)
+Nov 6, 2026, 00:00 UTC
+AI data brokers are buying Slack, email and CRM from live US companies
+Key points
+What's the story? Frontier labs have largely exhausted the public internet as training fuel. A new layer of intermediaries, often called AI data brokers or data labs, now finds operating businesses with the right archives, de-identifies the material, packages it, and sells it onward for agent and enterprise-model training. Business
+Insider
+reported on 13 October 2026 that brokers have moved beyond dead startups to paying live companies six-figure sums for
+Slack
+DMs, emails, CRM history and project files, often with 48-hour "exploding" offers.
+What buyers want: The prize is full-context "long-horizon" workflow data, not a single dump of tickets. William Almeida of
+micro1
+told Business
+Insider
+that if a company will not sell
+Slack
+, CRM or email, the rest of the corpus is less valuable. Brokers describe the ideal package as the chain from a client email through internal
+Slack
+debate, rejected options, the chosen fix and the reply, spanning CRM, tickets and drives.
+Who is buying the archives: Polyshares, co-founded by Ryan Lock, says on its site that it buys operational records as principal (
+Slack
+, email, Drive, CRM, tickets, call recordings, ERP), pays typical licences of $100K to $2M and above, and supplies AI labs without naming them. Mode.Inc, led by
+Dan Novaes
+, runs a company-data program with published indicative payouts of $100K to $5M.
+micro1
+has said it pays $100K to $2M per midsize company and announced a $1 billion twelve-month spend commitment on this kind of data, with financing cited from Citi and Hercules Capital.
+Wind
+-down specialists such as SimpleClosure, plus training-data firms including
+Mercor
+,
+Surge AI
+and
+Turing
+, sit in adjacent parts of the same supply chain.
+Who sits at the end of the pipe: Business
+Insider
+and follow-on coverage name
+OpenAI
+,
+Anthropic
+,
+Meta
+and
+Alphabet | Google
+among the model developers this market feeds. Specific lab-to-dataset contracts are rarely disclosed. The clearest public auction remains Spirit Airlines' bankruptcy estate, where
+Google
+bid about $10M,
+Mercor
+about $7.5M and
+micro1
+about $12.5M for de-identified email, Teams and file archives (see Dealroom's Spirit note).
+Geography and fit: Public programmes skew heavily to US English-language operators. Polyshares and Mode emphasise multi-year history on the same software stack and remote white-collar work where decisions leave a digital trail. Below roughly 30 to 50 employees, fixed diligence and legal costs often kill the deal.
+The gaming turn: On Corey Ganim's Build With AI podcast, Lock said buyer demand rotates by industry and that video game companies had recently overtaken heavy construction as the hot category for operational archives. Separately, a parallel stack has emerged that licenses gameplay itself for world models and robotics: firms such as Origin Lab, ZENOS, Worldmodeldata and Artifact sell rights-cleared, engine-level state and action trajectories rather than
+Slack
+or email.
+The friction: Employees are often unpaid and uninformed. Emory law professor Ifeoma Ajunwa called the practice an ethical grey area around whether workplace consent extends to sale for model training. Gartner, cited by Business
+Insider
+, estimates annual AI data spend rising from under $1B in 2025 toward about $6.5B by 2027. Lock's claim that Polyshares tracked about $1M of revenue in its first month, and an average deal near $300K, comes from his podcast appearances and is self-reported, not independently audited.
+Sources: Business
+Insider
+(13 Oct 2026), Business
+Insider
+on
+micro1
+'s $1B bet (26 Oct 2026), Polyshares, Mode company-data programme, Corey Ganim on X, Build With AI podcast (YouTube).
+Image credit: still from Corey Ganim/ Build With AI podcast episode featuring Ryan Lock (X/ @coreyganim)
+Knowledge graph
+Companies, investors and people this story names, and Dealroom research on the same subject.
+In this story
+Dan Novaes
+CEO, Mode.Inc
+→
+Meta
+Company
+→
+OpenAI
+Company
+Deep dive →
+Turing
+Company
+→
+Surge AI
+Company
+Deep dive →
+Anthropic
+Company
+Deep dive →
+Mercor
+Company
+→
+Alphabet | Google
+Company
+Deep dive →
+Slack
+Company
+→
+Insider
+Company
+→
+micro1
+Company
+→
+Wind
+Company
+→
+Go deeper
+Data Licensing & Private Data
+A market map of who to talk to when licensing or selling data for AI, compiled by AI Circle (November 2026):…
+Who Sells Data: AI training data & RL environment vendors
+An unranked, sourced register of 159 companies selling AI training data, human data, RL environments, evaluat…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+34m ago
+Anthropic's $124M Series A lead turns critic over AI safety
+3h ago
+Hillhouse pulls in $2.5B first close, far below $7B cap
+9h ago
+Chart of the day: Revolut is 21% of Index Ventures’ $22.9B in estimated holdings
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

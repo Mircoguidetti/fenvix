@@ -1,0 +1,181 @@
+URL: https://fortune.com/2025/12/19/cursor-ai-coding-startup-graphite-competition-heats-up/
+Scaricata: 2026-12-14 13:57 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Exclusive: Cursor acquires code review startup Graphite as AI coding competition heats up | Fortune
+Search
+Subscribe
+Home
+Latest
+Fortune 500
+Finance
+Tech
+Leadership
+Lifestyle
+Rankings
+Multimedia
+For Subscribers
+Trending
+now
+1
+Dutch Bros got 780,000 applications for only 19,000 jobs. Its CEO says Gen Z and Alpha staffers don’t want to be ‘micromanaged by 1,000 little rules’
+2
+The destruction of a Serbian explosives plant leaves U.S. and European military supply chains more vulnerable as Russia's hybrid warfare gets bolder
+3
+China spent as much as $5 trillion in recent years to give its companies a competitive edge amid a global industrial policy 'arms race,' study says
+1
+Dutch Bros got 780,000 applications for only 19,000 jobs. Its CEO says Gen Z and Alpha staffers don’t want to be ‘micromanaged by 1,000 little rules’
+2
+The destruction of a Serbian explosives plant leaves U.S. and European military supply chains more vulnerable as Russia's hybrid warfare gets bolder
+3
+China spent as much as $5 trillion in recent years to give its companies a competitive edge amid a global industrial policy 'arms race,' study says
+AI
+Coding
+Exclusive: Cursor acquires code review startup Graphite as AI coding competition heats up
+By
+Beatrice Nolan
+Beatrice Nolan
+Senior AI Reporter
+By
+Beatrice Nolan
+Beatrice Nolan
+Senior AI Reporter
+December 19, 2025, 10:30 AM ET
+A portrait of the Graphite team—part of the booming AI coding market amid enterprise adoption.
+Courtesy of Graphite
+Add Fortune on Google for similar content.
+Add us on Google
+Add us on Google
+Cursor is buying code review startup Graphite in a deal that brings together two popular tools in AI-powered software development.
+Recommended Video
+The companies declined to disclose financial terms of the transaction, but said it involves a mixture of cash and equity. They said Graphite will continue operating as an independent product, but with deeper integration into Cursor’s code editing platform. The deal is expected to close in the coming weeks.
+Cursor CEO, Michael Truell, told
+Fortune
+the acquisition addresses what he sees as an emerging bottleneck in software development.
+“The way engineering teams review code is increasingly becoming a bottleneck to them moving even faster as AI has been deployed more broadly within engineering teams,” he said. “Over the past 2.5 years, Cursor has made it much faster to write production code. However, for most engineering teams, reviewing code looks the same as it did three years ago. It’s becoming a larger portion of people’s time as the time to write code shrinks. Graphite has done lots of work to improve the speed and accuracy of code review.”
+AI code editors like Cursor help programmers while they’re writing code—making suggestions, explaining the function of a particular piece of code, and helping teams move around large projects faster. Graphite, used by companies like Shopify, Snowflake, and Figma, helps teams review changes and decide when code is ready to ship, after it’s written.
+“We focused on the writing side of things. Graphite has focused on the review side of things. We think the two together can make something even better,” Truell said.
+Graphite CEO Merrill Lutsky said that the two companies “have an almost identical vision for what the future of software development looks like.”
+“Cursor has defined the new way to write code, and we’re defining how you review and merge it. Putting those together lets you build an end-to-end platform,” he told
+Fortune
+.
+In the immediate term, both products will remain separate, with Graphite maintaining its independent brand. Throughout 2026, Truell said, the companies plan to make it easier for developers’ code to connect with the review process, including smarter, more context-aware code review that adapts to how teams actually write code.
+Lutsky said concerns about AI-generated code quality have been a major focus for Graphite. “We’ve invested deeply in ensuring that code written with the help of AI is safe and high-quality,” he said. “Together with Cursor, we’re going to double down on that and help teams build secure, efficient, high-quality products.”
+An end-to-end AI coding platform
+The acquisition comes just one month after Cursor, which is valued at $29.3 billion, announced it had reached
+$1 billion in annualized revenue.
+The company has seen a rapid rise since it was founded by a team of four MIT graduates in 2022. The company’s AI coding tool, which first launched in 2023, has seen major deployments at companies like
+Salesforce
+, which according to Truell, experienced a 30% uplift in engineering productivity from using Cursor.
+Graphite is not Cursor’s first acquisition. The company bought AI coding assistant
+Supermaven in November 2024
+and scooped up talent from
+enterprise startup Koala in July.
+Graphite, which Lutsky cofounded nearly five years ago with Tomas Reimers and Greg Foster, raised $52 million in a Series B round in March 2025. The company told
+TechCrunch revenue grew 20X
+in 2024 without disclosing absolute figures, and expanded to serving tens of thousands of engineers at more than 500 companies, including customers such as Shopify, Snowflake, Figma, and Perplexity.
+Lutsky said the deal offers Graphite the opportunity to build a more unified development platform. “We’ve long dreamed of connecting the surfaces where we create, collaborate on, and validate code changes,” he said, adding that the deal dramatically accelerates that timeline.
+The AI coding market is booming
+The AI coding market has exploded over the past two years as enterprises rush to adopt AI tools in hopes of productivity gains. The U.S. market for AI coding tools was valued at $1.51 billion in 2024 and is expected to reach nearly $9 billion by 2032.
+Big Tech companies including
+Microsoft
+and Google are automating large parts of their coding. According to Microsoft CEO Satya Nadella, as much as 30% of the code within the company’s repositories is now written by artificial intelligence, while at least
+25% of new Google code
+is generated by AI, according to CEO Sundar Pichai.
+Companies are betting that AI coding tools can supercharge software engineers’ productivity, but early studies have been mixed. A July study by nonprofit research
+organization METR
+found that experienced developers using AI tools were actually 19% slower when using an AI coding assistant, even though they believed they were faster.
+Consulting firm Bain & Co.
+also reported in September that real-world savings from AI coding have been “unremarkable.”
+Nevertheless, the deal positions Cursor more aggressively in an increasingly competitive market, with OpenAI, Anthropic, and GitHub Copilot among those vying for dominance in the space. Most of these tools, however, are built on top of the same underlying “foundation” AI models rather than developing their own. Cursor, for example, uses Anthropic’s Claude and allows users to choose models from other providers to power code generation.
+While Graphite is also backed by Anthropic, Lutsky downplayed concerns about competing directly with large model providers. “The larger base-model companies are trying to compete across many different verticals,” he said. “Cursor is solely focused on how engineers build with AI, and that focus really sets them apart.”
+Truell also brushed off the threat from major AI labs. “Our approach here is to use a combination of the best technology that partners have to offer and then technology that we develop ourselves,” he said. The company has focused on cherry-picking the best available models, supplementing them with proprietary ones, and wrapping everything in what it argues is a superior user interface.
+As for next year, Truell said the company currently has no additional deals planned, with Cursor focused on building out product features rather than eyeing an IPO.
+“Our goals for the company are very ambitious over the course of the next decade,” he said. “We think that this is the decade in which coding will be automated, and the way in which professional teams build and deliver software will change across the entire software development life cycle.”
+Fortune Daily
+breaks the traditional barrier between audience and newsroom. The show transforms
+Fortune
+’s trusted reporting into actionable, conversational, and entertaining insights for an emerging class of business leaders.
+Watch here.
+About the Author
+By
+Beatrice Nolan
+Senior AI Reporter
+Beatrice Nolan is a senior AI reporter based in
+Fortune’
+s London office. She covers artificial intelligence and emerging technologies and their impact on work, industry, and culture. You can reach her securely via Signal at beatricenolan.08.
+See full bio
+Add Fortune on Google for similar content.
+Add us on Google
+Latest in AI
+Most Popular
+Rankings
+100 Best Companies
+Fortune 500
+Global 500
+Fortune 500 Europe
+Most Powerful Women
+World's Most Admired Companies
+See All Rankings
+Lists Calendar
+Sections
+Finance
+Fortune Crypto
+Features
+Leadership
+Health
+Commentary
+Success
+Retail
+Mpw
+Tech
+Lifestyle
+CEO Initiative
+Asia
+Politics
+Conferences
+Europe
+Newsletters
+Personal Finance
+Environment
+Magazine
+Education
+Customer Support
+Frequently Asked Questions
+Customer Service Portal
+Privacy Policy
+Terms Of Use
+Single Issues For Purchase
+International Print
+Commercial Services
+Advertising
+Fortune Brand Studio
+Fortune Analytics
+Fortune Conferences
+Business Development
+Group Subscriptions
+About Us
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Rankings
+Sections
+Customer Support
+Commercial Services
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Recommended For You
+© 2026 Fortune Media IP Limited. All Rights Reserved. Use of this site constitutes acceptance of our
+Terms of Use
+and
+Privacy Policy
+|
+CA Notice at Collection and Privacy Notice
+|
+Do Not Sell/Share My Personal Information
+FORTUNE is a trademark of Fortune Media IP Limited, registered in the U.S. and other countries. FORTUNE may receive compensation for some links to products and services on this website. Offers may be subject to change without notice.

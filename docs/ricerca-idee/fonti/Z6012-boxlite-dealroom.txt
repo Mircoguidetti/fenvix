@@ -1,0 +1,168 @@
+URL: https://dealroom.co/news/163745-boxlite-raises-multi-million-dollar-round-to-build-runtime-for-ai-agents/
+Scaricata: 2026-12-14 14:20 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+BoxLite raises multi-million-dollar round to build runtime for AI agents | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+BoxLite raises multi-million-dollar round to build runtime f…
+Fundraise
+Oct 19, 2026, 05:27 UTC
+BoxLite raises multi-million-dollar round to build runtime for AI agents
+What's the deal?
+BoxLite
+, the company operating as Polygala, Inc., has raised a multi-million-dollar round from
+Lollapalooza Capital
+and
+Impa Ventures
+, it announced in October 2026. The company did not disclose the amount or valuation.
+What's the endgame?
+BoxLite builds a runtime that gives AI agents isolated environments — a micro-VM with its own kernel — in which to run software, save files, and return to a task. Founder Dorian Zheng, who previously worked on open-source databases
+TiKV
+and
+StarRocks
+, started the project to give agents "somewhere dependable to run software."
+It offers the software as open source, running from a laptop to a cloud stack on a user's own AWS or GCP account, plus a managed service called BoxLite Cloud.
+Why now?
+Zheng wrote the first lines of BoxLite in May 2025 and open-sourced it in December 2025, as tools such as
+Anthropic
+'s Claude Code and
+OpenAI
+'s agent-building kit made autonomous software agents tangible.
+In under a year as open source, BoxLite has earned about 2,500 GitHub stars, been downloaded more than 500,000 times, and drawn code from 40 contributors. It has been integrated into agent projects from
+Databricks
+,
+Alibaba
+, and ByteDance.
+Who's backing it?
+Lollapalooza Capital is a fund founded by Meituan co-founder Huiwen Wang. Impa Ventures is a Singapore fund that invests in frontier technologies powering AI at scale.
+Where's the money going?
+BoxLite plans to grow its team around two priorities: continued investment in the open-source runtime and cloud stack, and expansion of BoxLite Cloud so that "what works on your laptop works the same way in the cloud."
+The signal:
+The round fits a broader shift toward rebuilding software and infrastructure for AI agents alongside human users — a thesis Microsoft has echoed by positioning agent governance as a platform need. For now, the funding signals investor interest more than a proven market breakthrough, with little public evidence yet of how BoxLite differentiates from emerging agent platforms.
+Read more:
+blog.boxlite.ai
+Image credit: Generated with Gemini
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+Key deal info
+Type
+Funding round
+BoxLite
+Company
+Others in this story
+OpenAI
+$202B raised
+·
+Signal 96
+Deep dive →
+Databricks
+$25B raised
+·
+Signal 78
+→
+Alibaba
+Company
+→
+AI
+→
+Funding, companies and investors in this sector.
+Go deeper
+AI Tech Stack: Agents & Orchestration Landscape 2026
+A live map of the companies building the agent stack, the frameworks, execution runtimes, tool and MCP layers…
+The Rebel Alliance & The Emerging Agent Stack
+This market map illustrates the fragmented ecosystem of open-source and alternative AI infrastructure compani…
+AI Agents Market Map 2026
+A curated, non-ranked functional map of the AI agent market as of September 19, 2026, split into three enabli…
+Deal multiples
+→
+EV/revenue on comparable rounds, by sector, region and year.
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+56m ago
+Anthropic's $124M Series A lead turns critic over AI safety
+3h ago
+Hillhouse pulls in $2.5B first close, far below $7B cap
+9h ago
+Chart of the day: Revolut is 21% of Index Ventures’ $22.9B in estimated holdings
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

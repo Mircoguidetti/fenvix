@@ -1,0 +1,114 @@
+URL: https://india.entrepreneur.com/news-and-trends/portkey-raises-usd-15-mn-in-series-a-led-by-elevation/502850
+Scaricata: 2026-12-14 14:24 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Portkey Raises USD 15 Mn in Series A Led by Elevation Capital with Lightspeed Participation
+Skip to main content
+Starting a Business
+Growth Strategies
+Leadership
+Business News
+Sign in
+My Account
+Submit Article
+Sign Out
+Edition
+United States
+Spanish
+Georgia
+India
+Asia Pacific
+Middle East
+United Kingdom
+Europe
+Sign in
+My Account
+Submit Article
+Sign Out
+/
+Business News
+Portkey Raises USD 15 Mn in Series A Led by Elevation Capital with Lightspeed Participation
+The fresh capital will be used to expand Portkey’s AI control plane and scale its go-to-market operations.
+By
+Entrepreneur Staff
+|
+Feb 20, 2026
+Share
+[L-R] Rohit Agarwal and Ayush Garg, Founders of Portkey
+You're reading Entrepreneur India, an international franchise of Entrepreneur Media.
+Artificial intelligence infrastructure startup Portkey has raised USD 15 million in a Series A funding round led by Elevation Capital, with participation from existing investor Lightspeed.
+The company had previously secured USD 3 million in seed funding from Lightspeed in August 2023.
+The fresh capital will be used to expand Portkey’s AI control plane and scale its go-to-market operations. The company plans to strengthen support for agent-based systems by adding controls for permissions, identity, and budget management, while improving performance for low-latency applications.
+Founded by Rohit Agarwal and Ayush Garg, Portkey develops a unified control plane for production AI systems. Its platform combines an AI gateway with governance, observability, reliability, and cost-management tools. Positioned within the path of AI traffic, the system helps enterprises manage model usage, enforce policies, and monitor spending in real time.
+Portkey says its platform processes more than 500 billion large language model tokens across 125 million daily requests. It manages over USD 500,000 in AI spending each day for more than 24,000 organisations worldwide. Customers include Postman and Snorkel AI.
+The company has also made its core enterprise gateway available free of charge to help teams implement governance and observability controls early in AI deployments.
+Elevation Capital recently launched a USD 400 million fund to support long-term growth companies, while continuing early-stage investments from its USD 670 million Fund VIII.
+Entrepreneur Staff
+•
+Editor
+Entrepreneur Staff
+For more than 30 years, Entrepreneur has set the course for success for millions of...
+Read more
+Latest
+See All
+What your personal loan will cost: why borrowers lean on EMI and interest rate calculators
+1 day ago
+Weekly Funding Roundup: Navi Leads India’s Top Startup Deals With USD 100 Mn
+1 day ago
+Nissan to Invest USD 1.4 Bn in US Manufacturing
+2 days ago
+Related Content
+Business News
+Shilpa Pharma Lifesciences, Fujifilm and Itochu Sign MoU to Explore Semiconductor Materials Supply
+By
+Entrepreneur Staff
+Business News
+Table Space Gets SEBI Nod for INR 800 Cr Fresh Issue
+By
+Entrepreneur Staff
+Business News
+Frido Raises INR 250 Cr in Round Led by Ranjan Pai’s Claypond Capital
+By
+Entrepreneur Staff
+Business News
+What your personal loan will cost: why borrowers lean on EMI and interest rate calculators
+By
+Kunal Devrasen
+Business News
+Weekly Funding Roundup: Navi Leads India’s Top Startup Deals With USD 100 Mn
+By
+Entrepreneur Staff
+Business News
+Nissan to Invest USD 1.4 Bn in US Manufacturing
+By
+Entrepreneur Staff
+Terms of Use
+Privacy Policy
+Cookies Policy
+Accessibility Statement
+Site Map
+Contact Support
+Advertise
+Cookie Management
+Facebook
+X
+LinkedIn
+YouTube
+Instagram
+RSS
+Copyright ©
+2026	Entrepreneur Media, LLC All rights reserved. Entrepreneur® and its
+related marks are registered trademarks of Entrepreneur Media, LLC.
+We are a proud American independent media company that has never taken a dime of USAID taxpayer money 🇺🇸
+United States
+Spanish
+Georgia
+India
+Asia Pacific
+Middle East
+United Kingdom
+Europe
+Starting a Business
+Growth Strategies
+Leadership
+Business News

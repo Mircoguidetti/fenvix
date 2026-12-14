@@ -1,0 +1,89 @@
+URL: https://docs.github.com/en/enterprise-server@latest/copilot/copilot-on-ghes/about-copilot-on-ghes
+Scaricata: 2026-12-14 14:26 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+About GitHub Copilot on GitHub Enterprise Server - GitHub Enterprise Server 3.22 Docs
+Skip to main content
+Skip to content
+GitHub
+Docs
+Search or ask Copilot
+/
+Menu
+Collapse sidebar
+Expand sidebar
+Home
+GitHub Copilot
+Copilot on GHES
+About Copilot on GHES
+GitHub Copilot
+Copilot on GHES
+About Copilot on GHES
+Set up Copilot CLI
+Sign in on Copilot app
+In this article
+About GitHub Copilot on GitHub Enterprise Server
+Most Copilot features require a presence on GitHub Enterprise Cloud, but some features are available on GitHub Enterprise Server.
+Copy markdown
+Copy markdown
+Use with any LLM
+View as Markdown
+(opens in new tab)
+Open page in another tab
+Ask Copilot
+(opens in new tab)
+Open directly in Copilot Chat
+In this article
+Assigning licenses on a cloud platform
+Using Copilot in an air-gapped environment
+If your enterprise is primarily hosted on GitHub Enterprise Server, you must take extra steps for your developers to use GitHub Copilot.
+GitHub Copilot is available on GitHub's cloud-hosted platforms: GitHub.com and GHE.com.
+Copilot licenses can
+only
+be assigned to users through one of these platforms. A Copilot license is required for all Copilot functionality, with the exception of local "bring your own key" (BYOK) setups.
+Administrative features such as policies and managed settings are configured on these platforms.
+Copilot features, such as Copilot Chat, are integrated into these platforms, and
+not
+into GitHub Enterprise Server.
+However, if your enterprise is primarily hosted on GitHub Enterprise Server, your developers can still benefit from GitHub Copilot. The following sections explain your options.
+Important
+GitHub Copilot documentation on this version of GitHub Docs is limited to content that applies specifically to GitHub Enterprise Server. View documentation for usage and administration on the
+GitHub Enterprise Cloud version
+of the site.
+Assigning licenses on a cloud platform
+Your GitHub Enterprise license also entitles you to an enterprise account on GitHub.com or GHE.com.
+You can use your cloud-hosted enterprise account to assign Copilot licenses to users and configure policies for Copilot. Users will then be able to authenticate to their cloud account to use Copilot in local clients such as Copilot CLI.
+Copilot will have access to locally checked-out code and files. To access remote data, users can also sign in to GitHub Enterprise Server in the Copilot app or configure their local
+GitHub MCP server
+. See
+Signing in to GitHub Enterprise Server in the GitHub Copilot app
+.
+If you enable license sync with GitHub Connect, each individual will only consume one GitHub Enterprise license, even with an account on both cloud and server. See
+About GitHub Connect
+.
+Using Copilot in an air-gapped environment
+Alternatively, you can configure Copilot CLI to work with GitHub Enterprise Server in disconnected or air-gapped environments, without connecting to GitHub's cloud platforms or requiring a Copilot license.
+An administrator configures a model provider for the instance, and users connect Copilot CLI with their GitHub Enterprise Server credentials.
+For more information, see
+Set up GitHub Copilot CLI for GitHub Enterprise Server
+.
+Note
+This feature is generally available starting with GitHub Enterprise Server 3.22.3. In earlier 3.22 patch releases, it is in technical preview.
+Back to top
+Help and support
+Was this Doc helpful?
+Yes
+No
+Help us make GitHub Docs great!
+All Docs are open source. See something that's wrong or unclear? Submit a pull request.
+Make a contribution
+Still need help?
+Ask the GitHub community
+Contact support
+Expert services
+Blog
+GitHub Inc. © 2026
+Terms
+Privacy
+Status
+Pricing

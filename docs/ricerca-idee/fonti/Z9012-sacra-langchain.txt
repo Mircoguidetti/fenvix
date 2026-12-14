@@ -1,0 +1,286 @@
+URL: https://sacra.com/c/langchain
+Scaricata: 2026-12-14 14:21 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+LangChain valuation, funding & news | Sacra
+Features
+Customers
+Docs
+Pricing
+Unlock
+Full Access
+Sign In
+Your Feed
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+About
+Features
+Customers
+Docs
+Pricing
+Community
+New Chat
+Your Feed
+Briefings
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+Community
+Home
+>
+Companies
+>
+LangChain
+LangChain
+Follow
+Save
+Developer platform for building, deploying, monitoring, and evaluating AI agents
+#ai-frameworks
+#ai
+Valuation
+$3.00B
+2026
+Funding
+$260.00M
+2025
+View PDF
+Embed PDF
+Details
+Headquarters
+San Francisco, United States
+CEO
+Harrison Chase
+Website
+langchain.com
+Milestones
+FOUNDING YEAR
+2023
+Listed In
+#ai-frameworks
+#ai
+LangChain
+Overview
+Metrics
+Reports
+News
+Highlight
+Unhighlight
+Valuation & Funding
+LangChain
+raised a $300 million Series C at a $3 billion valuation in November 2026. CapitalG led the round, joined by existing investors IVP and Sapphire Ventures and new investors GIC and DFJ Growth. The company plans to use the funding to expand LangSmith and hire across engineering, research, sales, marketing, and customer deployment.
+The round follows a $125 million Series B led by IVP in October 2025 at a $1.25 billion valuation. Earlier rounds included a $25 million Series A led by Sequoia Capital in February 2024 and a $10 million seed led by Benchmark in April 2023.
+As of November 2026,
+LangChain
+had 435 full-time employees and planned to reach 850 by the end of 2027. That expansion is a hiring target, not the company’s current headcount.
+Product
+LangChain
+helps developers build AI applications and agents, while its LangSmith enterprise platform helps teams monitor, evaluate, and deploy them. Companies can connect models, data, and tools through its open-source frameworks, then inspect and test the behavior of agents running inside their own products.
+The foundation is the open-source
+LangChain
+Framework, which includes over 100 integrations with model providers such as
+OpenAI
+and Anthropic, vector databases, and external APIs. Developers can connect these components using
+LangChain
+Expression Language, a declarative syntax that compiles to asynchronous code with streaming and error-handling capabilities.
+LangServe converts any
+LangChain
+application into a FastAPI server with a single line of code, generating REST endpoints and documentation. This streamlines the transition from AI prototypes to deployable applications.
+LangSmith captures traces showing an agent’s model calls, costs, and latency so developers can investigate what happened during a task. Teams use its prompt playground, evaluation datasets, and human annotation workflows to test changes and review failures before expanding deployments.
+Monitoring, evaluation, and deployment make LangSmith the main enterprise product in LangChain’s effort to make agent behavior easier to control.
+LangGraph Platform supports stateful AI agents capable of multi-step tasks, maintaining conversation context and executing complex workflows. It offers both cloud-hosted and self-deployed options for enterprises with strict data requirements.
+Workday uses
+LangChain
+’s tools to build and implement agents embedded in its software. Its chief AI officer Joel Hellermark said
+using outside agent infrastructure lets Workday focus engineering resources on customizing the harness
+, the code that runs an AI system, with its own data rather than building all of the supporting infrastructure itself.
+Business Model
+LangChain
+operates a freemium B2B model,
+offering its core framework for free to build a large developer community that serves as a funnel for paid products.
+The monetization strategy relies on LangSmith, which employs usage-based pricing for API calls and seat-based pricing for team collaboration features. This approach enables
+LangChain
+to attract individual developers through pay-as-you-go plans and scale to team-wide deployments as projects grow.
+Enterprise customers can select between cloud-hosted SaaS or self-hosted deployments. The self-hosted option, priced at a premium, targets companies in regulated industries such as finance and healthcare and addresses data sovereignty requirements in international markets.
+LangChain
+’s delivery costs include cloud infrastructure, research and engineering, and staff who work directly with customers. In November 2026, it reported 47 deployed engineers and 13 deployed architects helping customers implement AI.
+This implementation capacity can support larger enterprise deployments, but adds personnel costs beyond operating a self-service software product.
+The enterprise pitch is that customers can own their application’s data and agent behavior while buying shared monitoring and deployment infrastructure.
+CapitalG’s investment thesis emphasizes LangChain’s independence from any single model or cloud vendor
+; commercial expansion depends on enterprises finding that flexibility and operational support worth paying for alongside the free frameworks.
+Competition
+LangChain
+competes with agent tools from
+OpenAI
+and Anthropic, cloud platforms from Microsoft, Amazon, and Google, and independent development frameworks.
+Its enterprise proposition is a platform spanning model providers, so customers can customize their agents without committing the entire application to one model vendor’s infrastructure.
+Vertically integrated model providers
+OpenAI
+, Microsoft, AWS, and Google are integrating agent frameworks directly into their model APIs and cloud platforms.
+OpenAI's Agents SDK integrates with GPT models, potentially reducing reliance on third-party orchestration layers.
+Microsoft's Semantic Kernel targets Azure-centric enterprises with compliance and policy controls.
+These providers offer simpler setup and tighter integration but increase vendor lock-in
+, which may attract developers already aligned with specific cloud ecosystems.
+Open-source orchestration frameworks
+LlamaIndex
+focuses on retrieval-augmented generation with over 160 data connectors and simplified APIs for knowledge-base applications. Haystack 2.0 provides node-based RAG pipelines with strong on-premises deployment capabilities. AutoGen and CrewAI address multi-agent workflows with distinct architectural approaches.
+LangChain
+, with 84,000 GitHub stars, maintains the largest community, but
+competing frameworks are narrowing feature gaps and may attract developers seeking more specialized or opinionated solutions.
+AI development platforms
+Cursor
+and Windsurf offer AI-powered coding environments that could reduce the need for manual LLM application development.
+No-code platforms like
+Lovable
+enable non-technical users to create AI applications without relying on frameworks such as
+LangChain
+.
+These tools introduce higher-level abstractions that could commoditize the orchestration layer LangChain currently occupies.
+TAM Expansion
+LangChain is expanding from tools chosen by individual developers into infrastructure purchased by enterprise AI platform teams.
+LangSmith addresses the monitoring, evaluation, and deployment requirements that can prevent promising agent prototypes from reaching production.
+Enterprise AI operations
+Large enterprises need to evaluate agent behavior and investigate failures before rolling systems out across customers or employees.
+LangSmith gives LangChain a route into the budgets of central AI platform and operations teams, beyond developers adopting its free frameworks.
+Workday’s use of
+LangChain
+infrastructure illustrates the opportunity to support agents embedded in established business software.
+Deployed engineers and architects help translate that platform into customers’ production environments. A successful deployment could expand across multiple internal applications, while central platform teams retain responsibility for proprietary data, model choices, and the code controlling their agents.
+No-code agent development
+LangGraph Studio and the Open Agent Platform provide drag-and-drop interfaces for building AI agents,
+broadening LangChain's addressable market from Python developers to product managers and business users.
+This approach targets the $28 billion robotic process automation market as companies transition from rule-based bots to LLM-powered agents.
+Geographic and regulatory expansion
+Self-hosted and hybrid deployment options enable access to highly regulated industries and international markets with data sovereignty requirements. Enterprise customers in finance, healthcare, and government represent untapped revenue opportunities, with companies such as JPMorgan and BlackRock adopting
+LangChain
+'s solutions.
+LangChain
+'s global open-source community serves as a distribution channel for commercial expansion.
+Risks
+Model provider competition
+:
+OpenAI
+,
+Anthropic
+, and major cloud platforms are adding agent development, deployment, and governance tools to their own ecosystems. Enterprises may choose those bundled services over an independent platform, even if that reduces portability.
+LangChain must show that control over model choice and application behavior justifies buying and integrating a separate enterprise platform.
+Commoditization pressure
+: The ability to chain LLM calls and manage prompts is becoming increasingly replicable as the technology evolves.
+Emerging frameworks and no-code platforms are lowering the barriers to building AI applications, which could diminish demand for LangChain's orchestration layer
+and exert downward pressure on pricing.
+Open source sustainability
+:
+LangChain's business model relies on converting open-source users into paid commercial customers
+, but many developers may continue using the free framework exclusively. If conversion rates to paid tiers remain insufficient, the company could face challenges in justifying its current valuation while covering the costs of maintaining a large open-source project.
+DISCLAIMERS
+This report is for information purposes only and is not to be used or considered as an offer or the solicitation of an offer to sell or to buy or subscribe for securities or other financial instruments.  Nothing in this report constitutes investment, legal, accounting or tax advice or a representation that any investment or strategy is suitable or appropriate to your individual circumstances or otherwise constitutes a personal trade recommendation to you.
+This research report has been prepared solely by Sacra and should not be considered a product of any person or entity that makes such report available, if any.
+Information and opinions presented in the sections of the report were obtained or derived from sources Sacra believes are reliable, but Sacra makes no representation as to their accuracy or completeness.  Past performance should not be taken as an indication or guarantee of future performance, and no representation or warranty, express or implied, is made regarding future performance.  Information, opinions and estimates contained in this report reflect a determination at its original date of publication by Sacra and are subject to change without notice.
+Sacra accepts no liability for loss arising from the use of the material presented in this report, except that this exclusion of liability does not apply to the extent that liability arises under specific statutes or regulations applicable to Sacra.  Sacra may have issued, and may in the future issue, other reports that are inconsistent with, and reach different conclusions from, the information presented in this report.  Those reports reflect different assumptions, views and analytical methods of the analysts who prepared them and Sacra is under no obligation to ensure that such other reports are brought to the attention of any recipient of this report.
+All rights reserved.  All material presented in this report, unless specifically indicated otherwise is under copyright to Sacra.  Sacra reserves any and all intellectual property rights in the report.   All trademarks, service marks and logos used in this report are trademarks or service marks or registered trademarks or service marks of Sacra.  Any modification, copying, displaying, distributing, transmitting, publishing, licensing, creating derivative works from, or selling any report is strictly prohibited.  None of the material, nor its content, nor any copy of it, may be altered in any way, transmitted to, copied or distributed to any other party, without the prior express written permission of Sacra.  Any unauthorized duplication, redistribution or disclosure of this report will result in prosecution.
+Create a free account, or log in.
+Gain access to limited free reports, models, datasets, interviews and memos.
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Free article limit reached.
+Upgrade your account to get unlimited access to all reports, interviews, and community features.
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Upgrade your account to get unlimited access to all reports, interviews, and community features
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Sign up or log in to your Standard account to get unlimited access to all reports, interviews, and community features
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Drop files to attach
+Add files
+Skills
+›
+View PDF
+Embed PDF
+Details
+Headquarters
+San Francisco, United States
+CEO
+Harrison Chase
+Website
+langchain.com
+Milestones
+FOUNDING YEAR
+2023
+Listed In
+#ai-frameworks
+#ai
+Outline
+Valuation & Funding
+Product
+Business Model
+Competition
+TAM Expansion
+Risks
+Embed Document PDF
+Embed code is missing!
+Embed options
+Height
+Width
+By embedding Sacra content on your site, you are agreeing to
+Sacra Terms of Service
+Copy
+The private markets research you need to be a better investor.
+Privacy Policy
+|
+Terms of Service
+Sacra 2025 © All Rights Reserved
+Home
+Features
+Customers
+Pricing
+About
+Sign Up
+Login
+Support
+Companies
+Categories
+Reports
+Q&A
+Search
+Docs
+Integrations
+Join the Sacra community and get private markets research and data straight to your inbox.
+Join

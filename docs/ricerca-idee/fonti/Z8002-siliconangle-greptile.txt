@@ -1,0 +1,266 @@
+URL: https://siliconangle.com/2025/09/23/greptile-bags-25m-funding-take-coderabbit-graphite-ai-code-validation/
+Scaricata: 2026-12-14 14:21 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Greptile bags $25M in funding to take on CodeRabbit and Graphite in AI code validation - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 21:29 EDT / SEPTEMBER 23 2025
+AI
+Greptile bags $25M in funding to take on CodeRabbit and Graphite in AI code validation
+by
+Mike Wheatley
+Greptile
+, a startup that’s building artificial intelligence-based code reviewers to validate human- and AI-generated software, has raised $25 million in an early-stage round of funding as it looks to keep pace with its rivals.
+Today’s Series A round was led by Benchmark Capital and saw participation from existing investors Y Combinator, Initialized Capital and the angel investor Cory Levy.
+Greptile, which is officially named Tabnam Inc., is looking to solve an increasingly tight bottleneck in the software development lifecycle that has emerged due to the growing popularity of AI coding tools such as Cursor, Devin and Anthropic PBC’s Claude Code. Because so many developers are using these coding agents to accelerate their productivity, the volume of code being produced has mushroomed, and that’s causing problems further down the road.
+The issue is that traditional systems for validating code prior to its deployment simply cannot keep up with the energetic pace at which AI coding agents operate. What’s needed, according to Greptile, is yet more AI to enable this AI-powered acceleration. It has created an independent code validation layer that works across code repositories and developer platforms to automate the process of checking code for errors and bugs.
+Greptile’s AI code review agent acts like a veteran software developer that never sleeps, constantly analyzing whatever GitHub repositories it’s asked to monitor, checking every new update to ensure that the code works as it should and enforcing company standards. If it finds any bugs or vulnerabilities, it will alert human developers to the problem and also suggest fixes, which can be implemented with a single click.
+In a
+blog post
+announcing today’s round, Greptile co-founder and Chief Executive Daksh Gupta said adoption of the company’s code review agent has accelerated tremendously. In the last month, it has reviewed more than 500 lines of code for companies such as Substack, Brex Inc., PostHog Inc., Bilt Payments LLC and Y Combinator’s internal software team. During that time, it surfaced more than 180,000 bugs, which were prevented from reaching production.
+Greptile v3
+The funding announcement was timed to coincide with a major update to Greptile’s code review agent. Today it launched Greptile v3, which represents one of the most significant overhauls of its agentic architecture thus far, Gupta said.
+“[It is] as complete rewrite of our core agent architecture, capable of catching three-times more critical bugs than Greptile v2,” he said. “Greptile v3 outperforms every other code reviewer we tested at catching bugs. Some of our customers including Brex have had early access to v3 for a few weeks and were surprised by how much better it is.”
+The new version introduces a number of novel features that Gupta said are designed to enhance the quality of the code it reviews and increase the productivity of software teams. For instance, it has gained the ability to analyze the comments of engineers and developers in platforms such as GitHub and GitLab – the reason being, this information is generally kept private by companies, as it provides rich insights into their internal coding standards and best practices. Such comments may provide useful information about how a company handles database transactions and so on, Gupta said.
+Also new is the Greptile MCP Server, based on the open-source Model Context Protocol that’s fast becoming the standard way for AI agents to communicate with one another. The Greptile MCP Server allows coding agents such as Devin and Cursor, as well as integrated development platforms to access Greptile’s feedback and organizational rules, so they can improve the code they generate before it’s reviewed.
+Additionally, Greptile now integrates with tools such as Notion and Jira to get better context for its code reviews, and gets the ability to detect documentation files such as .corsorrules and CLAUDE.md, which enable it to personalize its code analysis. And for each code fix suggesting it makes, it will create a copyable prompt that developers can use with third-party coding agents to quickly implement them.
+No doubt Greptile will be mighty pleased to fill up its war chest with new funds, because even with all of its newly announced capabilities, it faces some tough competition in the nascent AI code review industry. Earlier this month, one of its chief rivals,
+CodeRabbit Inc.
+, closed on a
+$60 million Series B round
+of funding and announced a slew of its own updates. It said it has become the most downloaded application in the GitHub marketplace, allowing it to grow its revenue 10-fold in the last year.
+Another key competitor is
+Graphite
+, which
+secured $52 million
+in funding in March. Graphite benefits from a close partnership with Anthropic and has acquired some big name clients such as Shopify Inc., Snowflake Inc. and Perplexity AI Inc.
+Greptile therefore has a lot of work to do if wants to become the top dog of AI code review agents, and will get busy using the money from today’s round to accelerate the development of its platform and make it even better.
+Images: Greptile
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+SECURITY
+- BY
+DUNCAN RILEY
+.
+15 HOURS AGO
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+2 DAYS AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+3 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+Phone
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

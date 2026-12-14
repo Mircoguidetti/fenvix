@@ -1,0 +1,424 @@
+URL: https://agendadigitale.eu/mercati-digitali/lavanzata-dellia-generativa-nel-settore-bancario-e-assicurativo-italiano-a-che-punto-siamo
+Scaricata: 2026-12-14 14:22 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+L'avanzata dell'IA generativa nel settore bancario e assicurativo italiano: a che punto siamo - Agenda Digitale
+Vai al contenuto principale
+Vai al footer
+Aggiungi tra i preferiti su Google
+I nostri servizi
+Menu
+L’avanzata dell’IA generativa nel settore bancario e assicurativo italiano: a che punto siamo
+Ultimi articoli
+Sovranità digitale
+People & Change
+Cittadinanza digitale
+Cittadinanza digitale
+Anagrafe unica
+Data management
+Identità digitale
+Pagamenti digitali
+Intelligenza Artificiale
+Sicurezza Informatica
+Sicurezza Informatica
+Cyber Security
+Privacy
+Sanità digitale
+Quantum Computing
+Documenti digitali
+Documenti digitali
+Giustizia digitale
+Esperto Risponde
+Industria 4.0/Innovazione in azienda
+Libri
+Procurement dell'innovazione
+Guide alla scelta tech
+Infrastrutture digitali
+Fatturazione elettronica
+Scuola digitale
+Cultura e società digitali
+Cultura e società digitali
+Competenze digitali
+Mercati digitali
+Mercati digitali
+E Commerce
+Turismo digitale
+Startup
+Sostenibilità e smart city
+Seguici
+linkedin
+X
+facebook
+Newsletter
+Rss Feed
+Chi siamo
+Comitato Scientifico
+AREA PREMIUM
+Whitepaper
+Eventi
+Webinar
+CANALI
+Ultimi articoli
+Sovranità digitale
+People & Change
+Cittadinanza digitale
+Anagrafe unica
+Data management
+Identità digitale
+Pagamenti digitali
+Intelligenza Artificiale
+Sicurezza Informatica
+Cyber Security
+Privacy
+Sanità digitale
+Quantum Computing
+Documenti digitali
+Giustizia digitale
+Esperto Risponde
+Industria 4.0/Innovazione in azienda
+Libri
+Procurement dell'innovazione
+Guide alla scelta tech
+Infrastrutture digitali
+Fatturazione elettronica
+Scuola digitale
+Cultura e società digitali
+Competenze digitali
+Mercati digitali
+E Commerce
+Turismo digitale
+Startup
+Sostenibilità e smart city
+Ultimi articoli
+Sovranità digitale
+People & Change
+Cittadinanza digitale
+Intelligenza Artificiale
+Sicurezza Informatica
+Sanità digitale
+Quantum Computing
+Documenti digitali
+Industria 4.0/Innovazione in azienda
+Libri
+Procurement dell'innovazione
+Guide alla scelta tech
+Infrastrutture digitali
+Fatturazione elettronica
+Scuola digitale
+Cultura e società digitali
+Mercati digitali
+Startup
+Sostenibilità e smart city
+innovazione
+L’avanzata dell’IA generativa nel settore bancario e assicurativo italiano: a che punto siamo
+Commenta l'articolo
+Indirizzo copiato
+Il laboratorio della sperimentazione sull’Intelligenza Artificiale generativa è in piena attività e promette rivoluzioni nella gestione di banche e assicurazioni italiane. Le funzioni commerciali e di customer care guidano con la maggior parte dei Proof of Concept, anticipando applicazioni industriali. La qualità dei dati, la gestione dei carichi di lavoro e la sicurezza emergono come aspetti chiave per l’industrializzazione
+Pubblicato il 21 mag 2024
+Paolo   La Torre
+Managing Partner, Capco Italia
+Riassumi questo articolo
+Approfondisci con altre fonti
+Aggiungi tra i preferiti su Google
+Il laboratorio della sperimentazione va a pieni giri e presto sapremo quali applicazioni d’Intelligenza Artificiale generativa cambieranno nel prossimo futuro (in uno-due anni)
+la gestione ordinaria di banche e assicurazioni italiane
+. Con le relative ricadute sui servizi ai clienti e i bilanci.
+L’immagine del
+laboratorio
+rappresenta bene la situazione che oggi, da consulenti della digital transformation, vediamo in tutte le organizzazioni, più o meno analoga a quella degli altri principali Paesi europei, con la sola eccezione, forse, della Gran Bretagna che sembra un po’ più avanti. Stiamo, in pratica, rivivendo quanto accadde una quindicina di anni fa, quando con le sperimentazioni sulla raccolta e lavorazione di grandi quantità di dati abilitata dalla tecnologia digitale
+si apri l’epoca dei big data
+.
+L’AI entra in banca: i nodi di governance e competenze
+Indice degli argomenti
+Il ruolo dell’IA generativa nelle funzioni commerciali e di customer care
+I punti chiave per l’industrializzazione dell’IA generativa
+L’importanza della qualità dei dati nell’IA generativa
+L’impatto sui carichi di lavoro
+La questione della sicurezza
+Che cosa emerge dai primi test di produttività
+Il ruolo dell’IA generativa nelle funzioni commerciali e di customer care
+L’attesa di uno spettacolare incremento di efficacia/efficienza sta moltiplicando le richieste di sperimentazione che arrivano da tutte le funzioni, come sanno bene i responsabili IA delle organizzazioni. A prevalere, per ora, sono
+le richieste delle funzioni commerciali e di customer care
+. È in queste due aree che si registra la più elevata quantità di Proof of Concept (PoC): la prima realizzazione, cioè, dei progetti per dimostrarne la fattibilità o confermare la validità dei principi che li ispirano. Ed è in queste due aree che, prevedibilmente, si arriverà prima all’applicazione
+industriale
+dell’IA generativa.
+Il primato delle funzioni commerciali e di
+customer care
+è facilmente spiegabile. L’IA generativa si applica bene alle rendicontazioni: consente misurazioni puntuali e senza possibilità di errore. Si può quindi valutare, per esempio, l’andamento di una determinata attività di sviluppo business tagliando i tempi fin qui normalmente richiesti da ricerche ed elaborazioni manuali. Un responsabile commerciale, a qualunque livello dell’organizzazione, può interrogare un
+chatbot
+per aggiornarsi sulle vendite, fare confronti, visualizzare graficamente l’evoluzione, disporre di file pdf per circolare le informazioni, per esempio alla rete.
+Una completezza informativa analoga si può ottenere nei servizi di
+customer care
+. Chiunque, da utente, abbia sperimentato i chatbot sa che oggi questi servizi hanno limiti nella capacità di fornire d’informazioni che l’IA generativa permette di superare.
+Le applicazioni dell’IA generativa nelle funzioni commerciali e di
+customer care
+sono quindi relativamente semplici e garantiscono un miglioramento di efficacia/efficienza.
+Restano da fare
+le valutazioni economiche per introdurle nella gestione ordinaria
+: un conto è sostenere il costo di un
+Proof of Concept
+(sopportabile da qualunque banca o compagnia assicurativa) tutt’altra cosa è
+industrializzare
+integralmente un processo gestendolo attraverso l’IA generativa. Quindi, restando nel caso della reportistica di business, mettere a disposizione le applicazioni a tutti i livelli di un’organizzazione commerciale vuol dire compiere investimenti rilevanti perché vuol dire raccogliere migliaia di dati.
+Più complessa è l’applicazione in altri ambiti rilevanti per banche e assicurazioni, come per esempio la contrattualistica, dove l’efficacia dell’IA di gestire le sottigliezze della normativa è tutta da verificare.
+Va evidenziato, infine, un punto di natura tecnica, rilevante in prospettiva: i sistemi oggi in fase di sperimentazione sono anche in grado di sviluppare automaticamente il codice software: lo generano, ne testano l’efficacia, se necessario lo correggono. Questo significa che quel codice viene continuamente sottoposto a test di performance e sarà sempre più efficace.
+I punti chiave per l’industrializzazione dell’IA generativa
+Qualità dei dati, capacità dell’organizzazione di sostenere i carichi di lavoro aggiuntivi, sicurezza: sono le tre questioni, di natura diversa, che insieme definiscono il quadro degli aspetti chiave. Vediamole rapidamente, sapendo che richiedono specifici approfondimenti.
+L’importanza della qualità dei dati nell’IA generativa
+L’IA generativa
+apprende
+se i dati dai quali si parte per costruire l’applicazione sono, come si dice comunemente,
+puliti
+. Sviluppare sistemi in grado di
+pulire
+i dati è quindi fondamentale: se l’obiettivo è
+industrializzare
+i processi gestiti attraverso l’IA generativa, il flusso dei dati che li interessa deve essere ottimizzato. Nelle banche e nelle compagnie assicurative (ma anche in altre categorie d’imprese) per uno stesso processo sono in genere molteplici le fonti di dati alle quali attingere: identificare i dati corretti (e utilizzarli per costruire l’applicazione) evitando le sovrapposizioni è, quindi, una sfida.
+L’impatto sui carichi di lavoro
+Industrializzare
+un’applicazione vuol dire, anche, lavoro aggiuntivo per l’organizzazione. Nel caso delle applicazioni in area commerciale, la raccolta dei dati necessaria per consentire a tutti i livelli di accedere alla reportistica è operazione complessa e onerosa. Bisogna stabilire, quindi, in quali processi e funzioni l’IA generativa può generare i maggiori benefici e definire le priorità nell’applicazione.
+La questione della sicurezza
+I rischi collegati all’IA generativa sono numerosi e di diversa natura. Alcuni, come quelli di cybersecurity e tutela della privacy, sono tipicamente legati alle applicazioni che banche e assicurazioni stanno sperimentando. In prospettiva, ipotizzando un incremento delle applicazioni che implicano l’uso di dati di fonti esterne all’organizzazioni, entrano in gioco i rischi di affidabilità, autenticità, tutela del diritto di proprietà. Un quadro complesso che sarà progressivamente disciplinato.
+Per ora, di certo, ci sono i principi stabiliti dall’AI Act
+, il Regolamento sull’IA che dopo la pubblicazione nella Gazzetta Ufficiale (prevista maggio) entrerà direttamente nella legislazione di ciascun Stato membro.
+Morale:
+serve una governance capace di funzionare in presenza di diversi scenari di utilizzo, adatta alle diverse applicazioni.
+C’è poi un ultimo punto da considerare per definire il quadro delle complessità attuative. Le banche italiane stanno compiendo le sperimentazioni applicative ma devono fare ancora molto, e in diverse aree essenziali, per completare la
+digital transformation
+dei processi: onboarding del cliente; pagamenti; prestiti; raccomandazioni operative ai clienti e cross selling; regtech. Molte banche, inoltre, non si sono ancora liberate dall’eredità digitale del passato e hanno sistemi obsoleti, che spesso si sono sovrapposti in seguito alla lunga stagione di fusioni e acquisizioni.
+Che cosa emerge dai primi test di produttività
+Nella fase di sperimentazione in corso in Italia può essere utile dare un’occhiata alle evidenze che arrivano dai Paesi con un’industria dei servizi finanziari tecnologicamente avanzata (Stati Uniti, Canada, Gran Bretagna) dove
+alcune banche sono andate avanti nei test.
+Sono già disponibili le prime simulazioni sull’incremento di produttività potenziale determinato, per esempio, dall’introduzione di sistemi che creano un assistente virtuale per diverse funzioni dell’organizzazione (sviluppo commerciale, relazione con i clienti, risorse umane, compliance, ecc.). Si tratta, per ora, di modelli previsionali semplificati che andranno perfezionati considerando più precisamente diversi fattori, tra i quali l’accuratezza e l’efficienza dei dati che guidano l’IA, i tempi e i costi di applicazione e manutenzione, la necessità di personale che supervisioni o corregga il lavoro dell’IA.
+La stima dell’incremento di produttività merita attenzione
+. Si arriva quasi al 40% nella funzione di vendita e assistenza (che include attività come profilazione dei clienti e associazione dei prodotti e servizi coerenti; descrizione dei prodotti/servizi; indicazioni delle condizioni; spiegazione del
+rationale
+e dei benefici per il cliente).
+Nello sviluppo dei sistemi informativi
+(creazione dei test unitari automatizzati per una copertura del codice superiore all’80%, documentazione e analisi del codice), il risparmio di tempo stimato è il 35%. Nei call center (ricerca delle informazioni per rispondere alle domande dei clienti, formulazione delle risposte) è poco sopra il 40% e arriva al 45% nel supporto alla gestione della funzione risorse umane (raccolta ed elaborazione delle informazioni per definire le politiche di gestione, risposte alle domande della funzione specifiche per la banca).
+Incrementi di produttività indubbiamente attraenti, che giustificano l’impegno a investire ma che, inutile dirlo, andranno maneggiate con molta cura a livello sistemico.
+@RIPRODUZIONE RISERVATA
+Valuta la qualità di questo articolo
+La tua opinione è importante per noi!
+INVIA
+Iscriviti alla newsletter per ricevere articoli di tuo interesse
+email
+Prendi visione dell’
+Informativa Privacy
+e, se vuoi, seleziona la casella di consenso.
+Acconsento al tracciamento delle azioni da me effettuate all'interno di tutte le comunicazioni da me ricevute tramite tracking pixel
+Acconsento all’invio di comunicazioni promozionali e commerciali per conto di
+terzi
+.
+ISCRIVITI ALLA NEWSLETTER
+L
+Paolo   La Torre
+Managing Partner, Capco Italia
+Seguimi su
+Partecipa alla community
+Label
+{}
+[+]
+Nome
+Email*
+Sito web
+Δ
+Label
+{}
+[+]
+Nome
+Email*
+Sito web
+Δ
+0
+Commenti
+Più recenti
+Più votati
+Inline Feedback
+Vedi tutti i commenti
+Argomenti
+B
+big data
+D
+digital transformation
+Tutto su Cyber Security
+Canali
+Mercati digitali
+People&Change
+Tutti
+CARRIERE
+AI E LAVORO
+COMPETENZE
+Produttività e AI
+AI IN AZIENDA
+SCENARI
+FORMAZIONE
+CULTURA AZIENDALE
+AI in azienda
+Carriera
+AI leadership
+Filtra per topic
+CARRIERE
+AI E LAVORO
+COMPETENZE
+Produttività e AI
+AI IN AZIENDA
+SCENARI
+FORMAZIONE
+CULTURA AZIENDALE
+AI in azienda
+Carriera
+AI leadership
+competenze
+Primo lavoro e carriera: le dinamiche invisibili che guidano il successo
+scenari
+AI e lavoro, chi beneficerà davvero del tempo risparmiato?
+scenario
+Industria 5.0, chi difende le competenze quando decide l’AI
+l'analisi
+AI e lavoro in Italia: perché la formazione non può aspettare
+lo studio
+Produttività e AI: il vantaggio cresce ai vertici, meno tra i dipendenti
+policy
+Shadow AI in azienda: come governare rischi, dati e sicurezza
+collaborazione uomo-ai
+AI e lavoro: i rischi di adottarla senza riprogettare i processi
+la sentenza
+Diritto a un call center umano: banco di prova per il futuro con l’AI
+scenari
+Shadow AI, vietarla non basta: il problema sono i processi aziendali
+scenari
+Longevità e lavoro: come riprogettare la propria carriera
+lavoro e SOCIETÀ
+People Pleaser sul lavoro: perché è difficile dire di no
+imprese e formazione
+Master MIA a Cremona, il modello ibrido per portare l’AI in azienda
+competenze e lavoro
+Skills contro job title: le competenze trasformano i team nell’era dell’AI
+uso non approvato dell’AI
+Shadow AI in azienda: rischi, controlli e strumenti di governance
+risorse umane
+L’AI accelera la conoscenza, non l’esperienza: il nuovo compito delle HR
+la guida
+Gestione del cambiamento nell’AI: strategie per un’adozione efficace
+leader aumentato
+Team ibridi, le regole per coordinare persone e agenti IA
+scenari
+Dimissioni e carriera: quando e come decidere di lasciare un lavoro
+AI e organizzazioni
+AI leadership, come cambiare la governance delle organizzazioni
+Oltre l'AI Fatigue
+AI in azienda, l’adozione si blocca senza una nuova leadership
+competenze
+Primo lavoro e carriera: le dinamiche invisibili che guidano il successo
+scenari
+AI e lavoro, chi beneficerà davvero del tempo risparmiato?
+scenario
+Industria 5.0, chi difende le competenze quando decide l’AI
+l'analisi
+AI e lavoro in Italia: perché la formazione non può aspettare
+lo studio
+Produttività e AI: il vantaggio cresce ai vertici, meno tra i dipendenti
+policy
+Shadow AI in azienda: come governare rischi, dati e sicurezza
+collaborazione uomo-ai
+AI e lavoro: i rischi di adottarla senza riprogettare i processi
+la sentenza
+Diritto a un call center umano: banco di prova per il futuro con l’AI
+scenari
+Shadow AI, vietarla non basta: il problema sono i processi aziendali
+scenari
+Longevità e lavoro: come riprogettare la propria carriera
+lavoro e SOCIETÀ
+People Pleaser sul lavoro: perché è difficile dire di no
+imprese e formazione
+Master MIA a Cremona, il modello ibrido per portare l’AI in azienda
+competenze e lavoro
+Skills contro job title: le competenze trasformano i team nell’era dell’AI
+uso non approvato dell’AI
+Shadow AI in azienda: rischi, controlli e strumenti di governance
+risorse umane
+L’AI accelera la conoscenza, non l’esperienza: il nuovo compito delle HR
+la guida
+Gestione del cambiamento nell’AI: strategie per un’adozione efficace
+leader aumentato
+Team ibridi, le regole per coordinare persone e agenti IA
+scenari
+Dimissioni e carriera: quando e come decidere di lasciare un lavoro
+AI e organizzazioni
+AI leadership, come cambiare la governance delle organizzazioni
+Oltre l'AI Fatigue
+AI in azienda, l’adozione si blocca senza una nuova leadership
+InnovAttori
+Mobilità aziendale nelle PMI: la vera sfida è semplificare
+02 Dic 2026
+Carlsberg mappa il genoma del luppolo: cosa cambia per la birra
+19 Ott 2026
+Dalla fabbrica connessa all’AI, il percorso di innovazione delle PMI umbre
+16 Ott 2026
+Come l’ERP spinge la trasformazione organizzativa in azienda
+16 Ott 2026
+Costruzioni, comprare tecnologia è facile: farla funzionare molto meno
+01 Ott 2026
+Vedi tutti gli approfondimenti >
+Seguici
+About
+Autori
+Tags
+Rss Feed
+Privacy e Cookie Policy
+Terms&Conditions Contenuti Specialistici
+Cookie Center
+Nextwork360
+è il più grande network in Italia di testate e portali B2B dedicati ai temi della Trasformazione Digitale e dell’Innovazione Imprenditoriale. Ha la missione di diffondere la cultura digitale e imprenditoriale nelle imprese e pubbliche amministrazioni italiane.
+Testata registrata al Tribunale di Milano, numero registrazione 1927. Testata scientifica ISSN 2421-4167
+Indirizzo
+Via Luigi Russolo 9
+Milano - Italia
+CAP 20138
+Contatti
+Contatta il nostro team per maggiori informazioni
+Nextwork360 - Codice fiscale e Partita IVA 13868590962 - © 2026 Nextwork360. ALL RIGHTS RESERVED. ISP AWS
+Mappa del sito
+close
+Codice Rss
+Clicca sul pulsante per copiare il link RSS negli appunti.
+RSS link
+Copia link
+close
+Codice Rss
+Clicca sul pulsante per copiare il link RSS negli appunti.
+RSS link
+Copia link
+I tuoi contenuti, la tua privacy!
+Su questo sito utilizziamo cookie tecnici necessari alla navigazione e funzionali all’erogazione del servizio.
+Utilizziamo i cookie anche per fornirti un’esperienza di navigazione sempre migliore, per facilitare le interazioni con le nostre funzionalità social e per consentirti di ricevere comunicazioni di marketing aderenti alle tue abitudini di navigazione e ai tuoi interessi.
+Puoi esprimere il tuo consenso cliccando su ACCETTA TUTTI I COOKIE. Chiudendo questa informativa, continui senza accettare.
+Potrai sempre gestire le tue preferenze accedendo al nostro COOKIE CENTER e ottenere maggiori informazioni sui cookie utilizzati, visitando la nostra
+COOKIE POLICY
+.
+ACCETTA
+PIÙ OPZIONI
+Cookie Center
+ACCETTA TUTTO
+RIFIUTA TUTTO
+Tramite il nostro Cookie Center, l'utente ha la possibilità di selezionare/deselezionare le singole categorie di cookie che sono utilizzate sui siti web.
+Per ottenere maggiori informazioni sui cookie utilizzati, è comunque possibile visitare la nostra
+COOKIE POLICY
+.
+ACCETTA TUTTO
+RIFIUTA TUTTO
+COOKIE TECNICI
+Strettamente necessari
+I cookie tecnici sono necessari al funzionamento del sito web perché abilitano funzioni per facilitare la navigazione dell’utente, che per esempio potrà accedere al proprio profilo senza dover eseguire ogni volta il login oppure potrà selezionare la lingua con cui desidera navigare il sito senza doverla impostare ogni volta.
+COOKIE ANALITICI
+I cookie analitici, che possono essere di prima o di terza parte, sono installati per collezionare informazioni sull’uso del sito web. In particolare, sono utili per analizzare statisticamente gli accessi o le visite al sito stesso e per consentire al titolare di migliorarne la struttura, le logiche di navigazione e i contenuti.
+COOKIE DI PROFILAZIONE E SOCIAL PLUGIN
+I cookie di profilazione e i social plugin, che possono essere di prima o di terza parte, servono a tracciare la navigazione dell’utente, analizzare il suo comportamento ai fini marketing e creare profili in merito ai suoi gusti, abitudini, scelte, etc. In questo modo è possibile ad esempio trasmettere messaggi pubblicitari mirati in relazione agli interessi dell’utente ed in linea con le preferenze da questi manifestate nella navigazione online.
+SALVA ED ESCI
+wpDiscuz
+0
+0
+Lascia un commento, la tua opinione conta.
+x
+Insert

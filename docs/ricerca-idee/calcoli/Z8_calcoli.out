@@ -1,0 +1,26 @@
+§1 CodeRabbit: tempo dalla fondazione a 100 M$ di ARR
+  mesi: 42-46  (anni 3.5-3.8)
+  set 2025 15 M$ -> fine 2025 25 M$: x1.67
+  fine 2025 25 M$ -> ott 2026 100 M$: x4.00
+  ARR medio per cliente: 5,000 $
+§2 CodeRabbit self-hosted: spesa minima l'anno (500 posti minimo [Z4021 r.25; Z8059 r.36])
+  500 posti x 24 $/mese x 12 = 144,000 $
+  500 posti x 30 $/mese x 12 = 180,000 $
+§3 Costo di farlo in casa: Cloudflare, 30 giorni [Z8027 r.1590-1607]
+  token: 131246 review x 1.19 $ = 156,183 $ in 30 giorni
+  su un anno (x365/30): 1,900,223 $
+  per merge request: 3.25 $ (2.73 review per MR)
+  stesse review a listino Greptile base 1 $ [H3002 r.138]: 131,246 $ in 30 giorni
+  stesse review a listino Qodo media 1,55 $ [H3041 r.221]: 203,431 $ in 30 giorni
+  Uber [Z8026 r.115]: 10.000 commit/sett x 10 min
+  = 1,667 ore/sett (Uber scrive ~1.500); 1.500 x 52 / 2.000 ore = 39 anni-persona
+§4 GitLab: ricavi da clienti self-managed (FY26) [Z8024 r.147, r.230, r.256]
+  955 M$ x (1 - 0,32 SaaS) = 649.4 M$
+  955 M$ x 0,70 ('nearly 70%') = 668.5 M$
+§5 Quanto ci hanno messo i leader
+  Qodo: primo agente di review 2023 [Z8022 r.93] -> tutto in rete chiusa ott 2026 [Z8019 r.100]: 34-45 mesi
+  Qodo Gerrit: webhook set 2025 [Z8050] -> integrazione nativa ago 2026 [Z8019 r.108]: 11 mesi
+  Greptile: v3 riscritta set 2025 [Z8001 r.76] -> v5 ago 2026 [Z8001 r.146]: 11 mesi
+  Graphite: fondata ~2021 ('nearly five years' a dic 2025) [Z4030 r.74] -> comprata dic 2025 [Z4029 r.69]: ~59 mesi
+§6 Bitbucket Data Center: tempo che resta [Z8016 r.451]
+  dic 2026 -> 28 mar 2029: 27 mesi

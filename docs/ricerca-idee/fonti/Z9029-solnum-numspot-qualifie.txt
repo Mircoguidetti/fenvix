@@ -1,0 +1,175 @@
+URL: https://www.solutions-numeriques.com/secnumcloud-avec-ovhcloud-numspot-rejoint-le-cercle-restreint-des-clouds-qualifies/
+Scaricata: 2026-12-14 14:23 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+SecNumCloud : avec OVHcloud, Numspot rejoint le cercle restreint des clouds qualifiés
+Mon compte
+S'inscrire
+Se connecter
+Je m'abonne
+Cybersécurité
+Annuaire Cybersécurité
+Lexique Cybersécurité
+Guide Cybersécurité
+Channel
+Emploi
+Offres d'emploi
+Fiche métier
+Réglementation
+Business
+Livres blancs
+WebConférences
+Cloud
+Communication
+Demat/GED
+Equipement
+Infrastructure & SI
+Innovation & IA
+Logiciel & Service
+Mon compte
+S'inscrire
+Se connecter
+Je m'abonne
+Cybersécurité
+Annuaire Cybersécurité
+Lexique Cybersécurité
+Guide Cybersécurité
+Channel
+Emploi
+Offres d'emploi
+Fiche métier
+Réglementation
+Business
+Livres blancs
+WebConférences
+Cloud
+Communication
+Demat/GED
+Equipement
+Infrastructure & SI
+Innovation & IA
+Logiciel & Service
+×
+Click here - to use the wp menu builder
+Se connecter
+Bienvenue!
+Connectez-vous à votre compte
+votre nom d'utilisateur
+votre mot de passe
+Mot de passe oublié ?
+Récupération de mot de passe
+Récupérer votre mot de passe
+votre email
+Recherche
+Accueil
+Certification
+SecNumCloud : avec OVHcloud, Numspot rejoint le cercle restreint des clouds qualifiés
+[ Certification ]
+Cloud
+SecNumCloud : avec OVHcloud, Numspot rejoint le cercle restreint des clouds qualifiés
+2 septembre 2026
+Ce visuel a été créé grâce à l'IA.
+Le 1er septembre 2026, deux acteurs du cloud souverain ont obtenu le même jour la qualification SecNumCloud, délivrée par l’ANSSI. Numspot décroche le sésame pour son offre IaaS, tandis qu’OVHcloud l’obtient pour sa nouvelle plateforme, SNC Cloud Platform.
+Lire aussi...
+➜
+Alternative open source : TOSIT et le Cigref s'attaquent à la gestion de projets
+➜
+IA industrielle : à l'Élysée, huit champions européens se mettent en ordre de marche
+➜
+Retour sur l'incident chez SAP : l'éditeur verrouille GitHub mais ne dit rien de l'ampleur de l'intrusion
+L'article de la semaine
+➜
+Comment SoSafe rend la formation à la cybersécurité accessible à tous
+Chez Numspot, la souveraineté se mesure grâce aux critères
+Pour Numspot, la qualification SecNumCloud vient couronner l’offre IaaS de sa plateforme de services cloud, aux côtés de certifications déjà acquises comme l’ISO 27001 ou l’HDS pour l’hébergement de données de santé. L’entreprise poursuit la même démarche sur son offre PaaS, avec une attention portée aux services managés dédiés à la donnée et à l’intelligence artificielle.
+Eric Haddad, le président de Numspot, parle d’une logique de progression plutôt qu’un aboutissement.
+Le fait que notre IaaS soit désormais qualifié SecNumCloud par l’ANSSI est un marqueur concret de notre niveau d’exigence et nous place parmi les rares acteurs disposant de cette qualification sur leur offre IaaS
+Eric Haddad, le président de Numspot
+Il ajoute qu’il veut apporter le même niveau d’exigence à l’ensemble de la chaîne de services, PaaS et IA compris.
+Cette approche par étapes fait écho à ce qu’il nous détaillait déjà lors d’un échange en mai dernier sur la notion de souveraineté cloud. Une notion jugée galvaudée par le président du groupe, notamment par le marketing de certains hyperscalers américains. Pour lui, seuls les critères factuels et vérifiables permettent de trancher : qualification cybersécurité, statut légal du capital, absence de filiales extra-européennes, ou encore niveau de dépendance à des briques logicielles non open source. “Si on a un critère qui s’appelle SecNumCloud, ça veut dire que c’est SecNumCloud”, résumait-il en plaidant pour des référentiels qui ne prêtent pas à interprétation.
+OVHcloud : comme une troisième corde à son arc
+De son côté, OVHcloud annonce sa troisième offre qualifiée SecNumCloud avec SNC Cloud Platform (après Bare Metal Pod et VMware on OVHcloud). Ce cloud public de confiance, facturé à l’usage et bâti sur des API ouvertes et des standards open source, vient compléter la gamme du groupe roubaisien pour couvrir un spectre d’usages allant de “l’environnement le plus isolé au plus flexible”, lit-on dans le communiqué de l’entreprise.
+Octave Klaba, fondateur et CEO d’OVHcloud y voit un enjeu plus large que le seul marché français.
+À l’heure où l’IA accroît les besoins en infrastructures de confiance, l’Europe doit pouvoir s’appuyer sur des technologies qu’elle maîtrise. C’est précisément ce que nous construisons chez OVHcloud, avec un cloud public qualifié et accessible à l’usage. Après la France, nous allons proposer cette plateforme à l’ensemble de nos régions européennes.
+Octave Klaba, fondateur et CEO d’OVHcloud.
+Charlotte Rabatel
+À LIRE ÉGALEMENT :
+AWS défie Microsoft 365 et Google Workspace avec sa bureautique pilotée par des agents IA
+2 septembre 2026
+AVIS D'EXPERT - Données non classifiées : la bombe à retardement des entreprises françaises
+2 septembre 2026
+React2Keys : les pirates dérobent 50 000 identifiants et utilisent les ressources de leurs victimes
+2 septembre 2026
+SUIVRE TOUTE L'ACTUALITÉ
+Newsletter
+Recevez notre newsletter et ne passez à côté d'aucune information de l'IT !
+Votre adresse e-mail
+J’accepte le suivi des ouvertures (facultatif).
+Je m’abonne
+Confirmation par e-mail. Désinscription et retrait du suivi à tout moment.
+Confidentialité
+.
+Choisissez au moins une newsletter.
+Votre profil
+Ces informations sont facultatives. Elles nous aident à mieux connaître nos lecteurs.
+Prénom
+Nom
+Organisation
+Fonction
+Un lien de confirmation sera envoyé à
+.
+Suivi des ouvertures :
+.
+Recevoir le lien de confirmation
+Retour
+Magazine Solutions Numériques
+> Découvrez la version numérique
+Abonnez-vous
+> Pour un an
+> Pour 2 ans
+Annuaire Cybersécurité
+> consulter l'annuaire
+Lexique Cybersécurité
+> consulter le lexique
+Guide Cybersécurité
+Découvrez la version numérique
+Achetez le guide
+Agenda
+En voir plus
+Livre blanc
+Les 10 principales erreurs de configuration exposant votre Active Directory aux mouvements latéraux
+Active Directory (AD) constitue le socle de la gestion des identités en entreprise. Lorsqu’il est compromis, il permet aux attaquants d’opérer des mouvements latéraux, d’élever leurs privilèges et de prendre le contrôle de vos systèmes…
+Lire le livre blanc
+LE DIGITAL TRANSFORME L'ENTREPRISE
+Solutions-numeriques.com,
+le portail du décideur en entreprise
+Abonnez-vous à
+notre Newsletter
+Service
+Actualités
+Dossiers
+Magazine
+Livres Blancs
+Web Conférences
+Télétravail
+Équipement matériel
+Annuaire sécurité
+Partenaires
+Informations
+Identification
+Inscription
+RSS
+Plan du site
+Mentions légales
+Charte de confidentialité
+CGV
+Contactez-nous par mail
+Abonnez-vous à
+notre Newsletter
+Toute reproduction ou représentation intégrale ou partielle, par quelque procédé que ce soit, publiées sur ce site, faite sans l'autorisation de l'éditeur
+du webmaster du site www.solutions-numeriques.com est illicite et constitue une contrefaçon.
+© 2026 Solutions Numériques
+Conformément au Règlement européen sur l'intelligence artificielle (IA Act), nous vous informons que les images présentes sur ce site peuvent avoir été générées par intelligence artificielle.
+Article précédent
+AVIS D'EXPERT - Exploiter la matière noire du business : l’avenir de l’IA documentaire
+Les difficultés de la gestion documentaire évoluent avec les entreprises. Les documents ont été essentiels à la préservation et à l’échange des connaissances pendant plus de 5 000 ans. Pour le Dr. Marlene Wolfgruber, responsable marketing produit pour l’IA chez ABBYY, les entreprises doivent désormais…

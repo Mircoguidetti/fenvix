@@ -1,0 +1,101 @@
+URL: https://www.arr.club/signal/langchain-more-than-doubled-its-valuation-to-3b-raising-300m-series-c
+Scaricata: 2026-12-14 14:21 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+LangChain More Than Doubled Its Valuation to $3B, Raising $300M Series C — Nov 2026 | ARR Club
+ARR Club
+Database
+ARR Calendar
+Discover
+Pricing
+Submit
+Sign In
+Home
+/
+Signals
+/
+Langchain
+Funding Round
+LangChain More Than Doubled Its Valuation to $3B, Raising $300M Series C
+✍️
+ARR Club Editorial
+|
+Nov 14, 2026
+|
+1
+min read
+|
+📎 Source
+Growth Rate
+TBD
+Industry
+AI Infrastructure
+LangChain raised a $300M Series C at a $3B valuation, the company announced on November 13, 2026. CapitalG led the round, with participation from GIC, DFJ Growth, IVP, and Sapphire Ventures.
+The new valuation is more than double the $1.25B mark LangChain reached when it raised $125M about a year ago, a round led by IVP.
+LangChain began in 2022 as an open-source project for tasks early LLMs struggled with, like web search, API calls, and database interaction. As frontier labs built those capabilities into their own harnesses, the company shifted to managing AI agents.
+Its agent creation and management software, LangSmith, now counts 7,000 customers, including
+Harvey
+,
+Rippling
+, and Clay, plus enterprises like Nvidia, Toyota, and Salesforce.
+LangChain pitches LangSmith as model-agnostic, letting businesses own their own intelligence rather than locking into one model, cloud, or ecosystem. It also promises the platform can contain agent behavior and stays easy to use.
+The agent management space is crowded, with many startups pitching similar advantages. LangChain’s head start as the original open-source framework and its enterprise customer list give it a defensible position as the category consolidates.
+Langchain
+AI Infrastructure · Founded 2022
+Open-source developer framework designed to simplify building context-aware applications with LLMs.
+Langchain
+ARR history →
+📈
+Revenue Trend
+Langchain
+ARR
+← Previous
+Langchain
+milestone
+Raised $125M at $1.25B valuation
+Related Signals
+Expand your intelligence with similar market movements
+Raised $125M at $1.25B valuation
+Oct 21, 2025
+·
+Langchain Reaches $16M ARR
+Jul 8, 2025
+·
+$16M
+LiteLLM ARR Grew 6x to $25M+ in 12 Months, Raising $24.7M Series A
+Dec 9, 2026
+·
+$25M+
+Inco AI Processes 4 Trillion Tokens a Day, Raising $45M Seed
+Dec 9, 2026
+·
+Baseten Grew ARR 3x Since Its Series F, Raising $3B Series G at $30B Valuation
+Dec 3, 2026
+·
+Related Research
+Deep dives on how companies hit their ARR milestones
+How Cognition Went From $1M to a $1.4B Run Rate in 27 Months — and Raised $3B at $78B
+Cognition
+·
+Research
+How Daytona Went From $1M to $100M in Four Quarters
+Daytona
+·
+Research
+How CodeRabbit Went From $10M to $100M ARR in Just Over a Year
+CodeRabbit
+·
+Research
+Don't miss the next signal
+Verified ARR milestones, straight to your inbox every Monday.
+Subscribe
+Signals
+Database
+Investors
+Sponsor
+Submit a milestone
+Pricing
+Privacy Policy
+Terms
+Feedback
+© 2026 ARR Club. All rights reserved.
