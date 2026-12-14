@@ -4,21 +4,28 @@ Modi:
   N                 niente
   A        f        niente qui (il limite fisso lo mette banco.py prima di partire)
   Apadre   f        niente qui (idem, sul padre)
-  Binatt   T        ogni 100 ms legge cpuacct.usage di ogni sandbox; dopo T s sotto l'1% di un core svuota la sandbox
-                    (una volta per periodo di inattivita')
-  Bpress   I,P,C    senpai: tick() di facebookincubator/senpai (senpai.py) su memory.limit_in_bytes di ogni sandbox,
-                    intervallo I, max_probe P, costo stimato di un fault C microsecondi; pressione stimata =
-                    (pgmajfault + workingset_refault_file) * C; min_size 1 MiB
-  C        d        segnale: d s dopo "attesa" (se nel frattempo non e' arrivato "tool") svuota la sandbox
-  Cpre     d        come C, piu' rilettura delle pagine anonime in swap al "preavviso" (interrotta da una nuova attesa)
+  Binatt   T        ogni 100 ms legge cpuacct.usage di ogni sandbox. Sandbox "ferma" = negli ultimi T secondi ha usato
+                    meno dell'1% di un core (media sulla finestra, cosi' i piccoli picchi del runtime fermo non la
+                    azzerano). Quando diventa ferma la svuota, una volta per periodo di inattivita'. Il periodo finisce
+                    quando in 100 ms usa almeno il 5% di un core; lo svuotamento in corso si interrompe.
+  Bpress   I,P,C    senpai: tick() di facebookincubator/senpai (senpai.py) su memory.limit_in_bytes, un thread per
+                    sandbox, intervallo I, max_probe P, costo stimato di un fault C microsecondi; pressione stimata =
+                    (pgmajfault + workingset_refault_file) * C; min_size 1 MiB. Il limite interno cambia solo se la
+                    scrittura riesce (in v1 il kernel puo' rispondere EBUSY).
+  C        d        segnale: d s dopo "attesa", se nel frattempo non e' arrivato "tool", svuota la sandbox; lo
+                    svuotamento si interrompe se arriva "tool" (o "preavviso" in Cpre)
+  Cpre     d        come C, piu' rilettura delle pagine anonime in swap al "preavviso". La rilettura continua durante
+                    il tool e si ferma solo a una nuova "attesa".
 
 Svuotare = pageout (MADV_PAGEOUT) + memory.force_empty, con le funzioni di lab/exp9-densita-vera/script/fenvixd.py
-(importate, non cambiate): e' l'azione della variante S della prova 6.
+(importate, non cambiate): e' l'azione della variante S della prova 6. force_empty si salta se lo svuotamento e' stato
+interrotto.
 
 Uso: regolatori.py MODO PARAMETRO SANDBOX.json SOCKET USCITA.json
-SANDBOX.json: {"nome": {"mem": "/sys/fs/cgroup/memory/docker/<id>", "cpu": "/sys/fs/cgroup/cpuacct/docker/<id>"}}
-Si ferma con SIGTERM e scrive il riassunto (svuotamenti, riletture, CPU propria).
+SANDBOX.json: {"instance_id": {"mem": "/sys/fs/cgroup/memory/docker/<id>", "cpu": "/sys/fs/cgroup/cpuacct/docker/<id>"}}
+Si ferma con SIGTERM e scrive il riassunto (svuotamenti, interruzioni, riletture, errori dei thread, CPU propria).
 """
+import collections
 import json
 import os
 import resource
@@ -32,6 +39,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import fenvixd  # noqa: E402  (pageout, rilettura: lette e non cambiate)
 
 FERMO = threading.Event()
+ERRORI = {}
 
 
 def leggi(p):
@@ -52,54 +60,100 @@ def stat(cg):
     return v
 
 
+def protetto(nome, f, *a):
+    """Esegue f in un thread; un'eccezione si registra (prima nascosta, revisione del codice)."""
+    def corpo():
+        try:
+            f(*a)
+        except Exception as e:
+            ERRORI[nome] = repr(e)[:300]
+    t = threading.Thread(target=corpo, daemon=True, name=nome)
+    t.start()
+    return t
+
+
 class Sandbox:
     def __init__(self, nome, mem, cpu):
         self.nome, self.mem, self.cpu = nome, mem, cpu
         self.lock = threading.Lock()
-        self.gen = 0          # cresce a ogni evento "attesa" o "tool": un timer vecchio non fa niente
+        self.gen = 0          # cambia a ogni evento che rende vecchio uno svuotamento in attesa o in corso
+        self.gen_att = 0      # cambia solo a ogni "attesa": ferma la rilettura
         self.in_attesa = False
         self.svuotamenti = 0
+        self.interrotti = 0
         self.svuotamenti_s = 0.0
+        self.riletture = 0
         self.riletture_pagine = 0
-        self.vivo = True
 
     def pids(self):
         try:
             return [int(x) for x in leggi(self.mem + '/cgroup.procs').split()]
         except OSError:
-            self.vivo = False
             return []
 
-    def svuota(self):
+    def svuota(self, continua):
         t = time.time()
         p = self.pids()
-        if not p:
+        if not p or not continua():
             return
-        fenvixd.pageout(p)
-        try:
-            scrivi(self.mem + '/memory.force_empty', '0')
-        except OSError:
-            pass
+        fenvixd.pageout(p, continua)
+        ok = continua()
+        if ok:
+            try:
+                scrivi(self.mem + '/memory.force_empty', '0')
+            except OSError:
+                pass
         with self.lock:
             self.svuotamenti += 1
+            self.interrotti += 0 if ok else 1
             self.svuotamenti_s += time.time() - t
 
 
+class StatoC:
+    """Macchina a stati del segnale, senza thread e senza I/O (provata in test_banco.py).
+    evento() restituisce le azioni da fare: ('svuota', gen) dopo d secondi, ('rileggi', gen_att)."""
+
+    def __init__(self, pre):
+        self.pre = pre
+
+    def evento(self, s, ev):
+        with s.lock:
+            if ev == 'attesa':
+                s.gen += 1
+                s.gen_att += 1
+                s.in_attesa = True
+                return [('svuota', s.gen)]
+            if ev == 'preavviso' and self.pre:
+                s.gen += 1          # annulla lo svuotamento in attesa o in corso
+                s.in_attesa = False
+                return [('rileggi', s.gen_att)]
+            if ev in ('tool', 'fine'):
+                s.gen += 1
+                s.in_attesa = False
+            return []
+
+    @staticmethod
+    def puo_svuotare(s, g):
+        with s.lock:
+            return s.gen == g and s.in_attesa
+
+
 def modo_C(sbs, d, sock, pre):
+    stato = StatoC(pre)
+
     def dopo(s, g):
         if d > 0:
             time.sleep(d)
-        with s.lock:
-            if s.gen != g or not s.in_attesa:
-                return
-        s.svuota()
+        if stato.puo_svuotare(s, g):
+            s.svuota(lambda: stato.puo_svuotare(s, g))
 
-    def rileggi(s, g):
+    def rileggi(s, ga):
         def continua():
             with s.lock:
-                return s.gen == g
+                return s.gen_att == ga
         n = fenvixd.rilettura(s.pids(), continua)
         with s.lock:
+            s.riletture += 1
             s.riletture_pagine += n
 
     while not FERMO.is_set():
@@ -108,53 +162,39 @@ def modo_C(sbs, d, sock, pre):
         except socket.timeout:
             continue
         if len(msg) != 2 or msg[1] not in sbs:
+            ERRORI['messaggi_sconosciuti'] = ERRORI.get('messaggi_sconosciuti', 0) + 1
             continue
-        ev, s = msg[0], sbs[msg[1]]
-        with s.lock:
-            if ev == 'attesa':
-                s.gen += 1
-                s.in_attesa = True
-                g = s.gen
-            elif ev in ('tool', 'fine'):
-                s.gen += 1
-                s.in_attesa = False
-                continue
-            elif ev == 'preavviso':
-                g = s.gen
+        s = sbs[msg[1]]
+        for azione, g in stato.evento(s, msg[0]):
+            if azione == 'svuota':
+                protetto(f'svuota-{s.nome}', dopo, s, g)
             else:
-                continue
-        if ev == 'attesa':
-            threading.Thread(target=dopo, args=(s, g), daemon=True).start()
-        elif ev == 'preavviso' and pre:
-            threading.Thread(target=rileggi, args=(s, g), daemon=True).start()
+                protetto(f'rileggi-{s.nome}', rileggi, s, g)
 
 
 def modo_Binatt(sbs, T):
-    ultimo = {n: None for n in sbs}
-    fermo_da = {n: None for n in sbs}
-    svuotata = {n: False for n in sbs}
     passo = 0.1
+    storia = {n: collections.deque() for n in sbs}
+    svuotata = {n: False for n in sbs}
+    attivita = {n: 0 for n in sbs}   # cambia a ogni passo con attivita': interrompe lo svuotamento
     while not FERMO.is_set():
         t = time.time()
         for n, s in sbs.items():
-            if not s.vivo:
-                continue
             try:
                 u = int(leggi(s.cpu + '/cpuacct.usage'))
             except OSError:
-                s.vivo = False
                 continue
-            if ultimo[n] is not None:
-                if u - ultimo[n] < 0.01 * passo * 1e9:  # sotto l'1% di un core nell'ultimo passo
-                    if fermo_da[n] is None:
-                        fermo_da[n] = t
-                    if not svuotata[n] and t - fermo_da[n] >= T:
-                        svuotata[n] = True
-                        threading.Thread(target=s.svuota, daemon=True).start()
-                else:
-                    fermo_da[n] = None
-                    svuotata[n] = False
-            ultimo[n] = u
+            h = storia[n]
+            if h and u - h[-1][1] >= 0.05 * passo * 1e9:
+                attivita[n] += 1
+                svuotata[n] = False
+            h.append((t, u))
+            while len(h) > 1 and t - h[1][0] >= T:
+                h.popleft()
+            if not svuotata[n] and t - h[0][0] >= T * 0.999 and u - h[0][1] < 0.01 * (t - h[0][0]) * 1e9:
+                svuotata[n] = True
+                a0 = attivita[n]
+                protetto(f'svuota-{n}', s.svuota, lambda n=n, a0=a0: attivita[n] == a0)
         FERMO.wait(max(0.0, passo - (time.time() - t)))
 
 
@@ -165,49 +205,46 @@ def modo_Bpress(sbs, intervallo, max_probe, costo_us):
     MAX_BACKOFF = 1.0
     COEFF_PROBE, COEFF_BACKOFF = 10, 20
     MIN_SIZE, MAX_SIZE = 1 << 20, 100 << 30
-    st = {}
-    for n, s in sbs.items():
+
+    def senpai(s):
         v = stat(s.mem)
-        st[n] = {'ultimo': (v['total_pgmajfault'] + v['total_workingset_refault_file']) * costo_us,
-                 'integrale': 0.0, 'grazia': intervallo,
-                 'limite': min(MAX_SIZE, max(MIN_SIZE, v['total_rss'] + v['total_cache']))}
-        scrivi(s.mem + '/memory.limit_in_bytes', str(st[n]['limite']))
+        x = {'ultimo': (v['total_pgmajfault'] + v['total_workingset_refault_file']) * costo_us,
+             'integrale': 0.0, 'grazia': intervallo,
+             'limite': min(MAX_SIZE, max(MIN_SIZE, v['total_rss'] + v['total_cache']))}
+        scrivi(s.mem + '/memory.limit_in_bytes', str(x['limite']))
 
-    def scala(n, s, fattore):
-        x = st[n]
-        x['limite'] = int(min(MAX_SIZE, max(MIN_SIZE, x['limite'] + x['limite'] * fattore)))
-        try:
-            scrivi(s.mem + '/memory.limit_in_bytes', str(x['limite']))
-        except OSError:
-            pass  # EBUSY: in v1 il kernel rifiuta un limite sotto l'uso se non riesce a liberare; si riprova al giro dopo
-        x['integrale'] = 0.0
+        def scala(fattore):
+            nuovo = int(min(MAX_SIZE, max(MIN_SIZE, x['limite'] + x['limite'] * fattore)))
+            try:
+                scrivi(s.mem + '/memory.limit_in_bytes', str(nuovo))
+                x['limite'] = nuovo
+            except OSError:
+                pass  # EBUSY: il limite resta quello vero; si riprova al giro dopo
+            x['integrale'] = 0.0
 
-    while not FERMO.wait(1.0):
-        for n, s in sbs.items():
-            if not s.vivo:
-                continue
+        while not FERMO.wait(1.0):
             try:
                 v = stat(s.mem)
             except OSError:
-                s.vivo = False
-                continue
-            x = st[n]
+                return
             tot = (v['total_pgmajfault'] + v['total_workingset_refault_file']) * costo_us
             x['integrale'] += tot - x['ultimo']
             x['ultimo'] = tot
             if x['integrale'] > PRESSIONE:
                 err = x['integrale'] / PRESSIONE
-                adj = min((err / COEFF_BACKOFF) ** 2 * MAX_BACKOFF, MAX_BACKOFF)
-                scala(n, s, adj)
+                scala(min((err / COEFF_BACKOFF) ** 2 * MAX_BACKOFF, MAX_BACKOFF))
                 x['grazia'] = intervallo - 1
                 continue
             if x['grazia']:
                 x['grazia'] -= 1
                 continue
             err = PRESSIONE / max(x['integrale'], 1)
-            adj = min((err / COEFF_PROBE) ** 2 * max_probe, max_probe)
-            scala(n, s, -adj)
+            scala(-min((err / COEFF_PROBE) ** 2 * max_probe, max_probe))
             x['grazia'] = intervallo - 1
+
+    for n, s in sbs.items():
+        protetto(f'senpai-{n}', senpai, s)
+    FERMO.wait()
 
 
 def main():
@@ -221,30 +258,36 @@ def main():
     sock.settimeout(0.2)
     t0 = time.time()
     if modo in ('C', 'Cpre'):
-        th = threading.Thread(target=modo_C, args=(sbs, float(param), sock, modo == 'Cpre'), daemon=True)
-    elif modo == 'Binatt':
-        th = threading.Thread(target=modo_Binatt, args=(sbs, float(param)), daemon=True)
-    elif modo == 'Bpress':
-        i, p, c = param.split(',')
-        th = threading.Thread(target=modo_Bpress, args=(sbs, int(i), float(p), float(c)), daemon=True)
+        th = protetto('principale', modo_C, sbs, float(param), sock, modo == 'Cpre')
     else:
-        th = None  # N, A, Apadre: il socket riceve e scarta
-    if th:
-        th.start()
-    while not FERMO.is_set():
-        if th is None:
-            try:
-                sock.recv(256)
-            except socket.timeout:
-                pass
+        # i modi senza segnale leggono e scartano i datagrammi, altrimenti la coda si riempie (revisione)
+        def scarta():
+            while not FERMO.is_set():
+                try:
+                    sock.recv(256)
+                except socket.timeout:
+                    pass
+        protetto('scarta', scarta)
+        if modo == 'Binatt':
+            th = protetto('principale', modo_Binatt, sbs, float(param))
+        elif modo == 'Bpress':
+            i, p, c = param.split(',')
+            th = protetto('principale', modo_Bpress, sbs, int(i), float(p), float(c))
         else:
-            FERMO.wait(0.5)
+            th = None
+    while not FERMO.is_set():
+        FERMO.wait(0.5)
+    principale_vivo = th.is_alive() if th else None
     r = resource.getrusage(resource.RUSAGE_SELF)
     json.dump({'modo': modo, 'parametro': param, 'durata_s': time.time() - t0,
                'cpu_s': r.ru_utime + r.ru_stime, 'rss_max_kib': r.ru_maxrss,
-               'sandbox': {n: {'svuotamenti': s.svuotamenti, 'svuotamenti_s': s.svuotamenti_s,
+               'principale_vivo_alla_fine': principale_vivo, 'errori': ERRORI,
+               'sandbox': {n: {'svuotamenti': s.svuotamenti, 'interrotti': s.interrotti,
+                               'svuotamenti_s': s.svuotamenti_s, 'riletture': s.riletture,
                                'riletture_pagine': s.riletture_pagine} for n, s in sbs.items()}},
               open(uscita, 'w'), indent=1)
+    sock.close()
+    os.unlink(sock_path)
 
 
 if __name__ == '__main__':

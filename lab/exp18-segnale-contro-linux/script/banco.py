@@ -1,14 +1,15 @@
 """Banco della prova 18: una prova = una condizione con un valore della manopola, su tutte le sandbox insieme.
 
-  1. cancella i container fx* rimasti; svuota la cache della macchina (drop_caches, solo con --drop);
+  1. cancella i container fx* rimasti; svuota la cache della macchina (drop_caches, salvo --no-drop);
   2. avvia una sandbox per traiettoria (immagine SWE-rebench-V2, rete docker --internal, runtime OpenHands 0.62 da
      /opt/ohrt in sola lettura) e il server delle azioni; aspetta che risponda e poi 30 s da fermo;
   3. mette i limiti fissi (A: per sandbox, Apadre: sul padre `docker`), avvia il regolatore e il campionatore;
-  4. avvia un rigiocatore per sandbox; quando uno finisce, svuota la sandbox (force_empty, uguale per tutte le
-     condizioni, cosi' la sua cache non passa al padre) e la cancella;
+  4. avvia un solo rigiocatore (un thread per sandbox) che importa OpenHands e scrive PRONTO; poi parte la misura
+     (t0_rigioco) e il file VIA. Quando una traiettoria finisce (file passi_<id>.json), ferma la sandbox, la svuota
+     (force_empty, uguale per tutte le condizioni, cosi' la sua cache non passa al padre) e la cancella;
   5. ferma tutto, rimette il limite del padre a illimitato, scrive meta.json, campioni.csv e i file dei passi.
 
-Uso: python3 banco.py CONDIZIONE PARAMETRO SCALA CARTELLA [--drop] [--picchi FILE] [--solo i,j,...]
+Uso: python3 banco.py CONDIZIONE PARAMETRO SCALA CARTELLA [--no-drop] [--picchi FILE] [--solo i,j,...]
 CONDIZIONE: N, A, Apadre, Binatt, Bpress, C, Cpre (vedi regolatori.py).
 Per A il file --picchi da' il picco di RAM (byte) di ogni instance_id in N; per Apadre la RAM media di ognuna.
 """
@@ -145,7 +146,7 @@ def main():
     ap.add_argument('parametro')
     ap.add_argument('scala', type=float)
     ap.add_argument('cartella')
-    ap.add_argument('--drop', action='store_true')
+    ap.add_argument('--no-drop', dest='drop', action='store_false', help='non svuotare la cache (predefinito: si svuota)')
     ap.add_argument('--picchi')
     ap.add_argument('--solo')
     a = ap.parse_args()
@@ -163,6 +164,7 @@ def main():
                                                     os.path.join(QUI, 'regolatori.py'), FENVIXD),
             'swappiness': leggi('/proc/sys/vm/swappiness').strip(), 'inizio': time.time()}
     sbs = []
+    sock = os.path.join('/tmp', f'fx18-{os.getpid()}.sock')
     try:
         for i in indici:
             sbs.append(avvia_sandbox(i, trs[i]))
@@ -181,34 +183,62 @@ def main():
         sbp = os.path.join(a.cartella, 'sandbox.json')
         json.dump({s['instance_id']: {'mem': s['mem'], 'cpu': s['cpu']} for s in sbs}, open(sbp, 'w'))
         sock = os.path.join('/tmp', f'fx18-{os.getpid()}.sock')
+        if os.path.exists(sock):
+            os.unlink(sock)
         reg = subprocess.Popen([PY_RT, os.path.join(QUI, 'regolatori.py'), a.condizione, a.parametro, sbp, sock,
-                                os.path.join(a.cartella, 'regolatore.json')])
-        time.sleep(1.5)
+                                os.path.join(a.cartella, 'regolatore.json')],
+                               stdout=open(os.path.join(a.cartella, 'regolatore.log'), 'w'), stderr=subprocess.STDOUT)
+        # un solo rigiocatore: importa OpenHands, scrive PRONTO e aspetta VIA (gli import restano fuori dalla misura)
+        lavoro = os.path.join(a.cartella, 'lavoro.json')
+        json.dump([{'indice': i, 'instance_id': s['instance_id'], 'url': f'http://{s["ip"]}:8000', 'mem': s['mem']}
+                   for i, s in zip(indici, sbs)], open(lavoro, 'w'), indent=1)
+        pronto, via = os.path.join(a.cartella, 'PRONTO'), os.path.join(a.cartella, 'VIA')
+        for f in (pronto, via):
+            if os.path.exists(f):
+                os.unlink(f)
+        rig = subprocess.Popen([PY_RT, os.path.join(QUI, 'rigioca.py'), lavoro, sock, str(a.scala), a.cartella,
+                                pronto, via],
+                               stdout=open(os.path.join(a.cartella, 'rigioca.log'), 'w'), stderr=subprocess.STDOUT)
+        t = time.time()
+        while not os.path.exists(pronto):
+            if rig.poll() is not None or time.time() - t > 300:
+                raise RuntimeError('rigiocatore non pronto: vedi rigioca.log')
+            time.sleep(0.1)
+        while not os.path.exists(sock):  # il regolatore e' pronto quando il socket esiste
+            if reg.poll() is not None or time.time() - t > 300:
+                raise RuntimeError(f'regolatore morto all avvio (codice {reg.poll()}): vedi regolatore.log')
+            time.sleep(0.1)
         camp = Campionatore(sbs, os.path.join(a.cartella, 'campioni.csv'))
         v0 = vmstat()
+        meta['padre_usage_t0'] = int(leggi(MEM + '/memory.usage_in_bytes'))
+        meta['memavailable_t0_kib'] = next(int(r.split()[1]) for r in leggi('/proc/meminfo').splitlines()
+                                           if r.startswith('MemAvailable:'))
         meta['t0_rigioco'] = time.time()
         camp.start()
-        proc = {}
-        for i, s in zip(indici, sbs):
-            proc[s['instance_id']] = (subprocess.Popen(
-                [PY_RT, os.path.join(QUI, 'rigioca.py'), TRAIETTORIE, str(i), f'http://{s["ip"]}:8000', s['mem'],
-                 sock, str(a.scala), os.path.join(a.cartella, f'passi_{s["instance_id"]}.json')],
-                stdout=open(os.path.join(a.cartella, f'rigioca_{s["instance_id"]}.log'), 'w'),
-                stderr=subprocess.STDOUT), s)
-        meta['fine_sandbox'], meta['oom_kill'], meta['codice_rigioco'] = {}, {}, {}
-        attivi = dict(proc)
+        open(via, 'w').close()
+        meta['fine_sandbox'], meta['oom_kill'], meta['esito_sandbox'] = {}, {}, {}
+        attivi = {s['instance_id']: s for s in sbs}
         while attivi:
-            for iid, (p, s) in list(attivi.items()):
-                rc = p.poll()
-                if rc is None and time.time() - meta['t0_rigioco'] < TETTO_PROVA_S:
+            rig_finito = rig.poll() is not None
+            if reg.poll() is not None and 'regolatore_morto' not in meta:
+                meta['regolatore_morto'] = {'t': time.time(), 'codice': reg.returncode}
+            for iid, s in list(attivi.items()):
+                if os.path.exists(os.path.join(a.cartella, f'passi_{iid}.json')):
+                    esito = 'finita'
+                elif os.path.exists(os.path.join(a.cartella, f'errore_{iid}.json')):
+                    esito = 'thread_morto'
+                elif rig_finito:
+                    esito = f'rigiocatore_uscito_{rig.returncode}'
+                elif time.time() - meta['t0_rigioco'] > TETTO_PROVA_S:
+                    esito = 'tetto'
+                else:
                     continue
-                if rc is None:
-                    p.kill()
-                    rc = 'ucciso_tetto'
-                meta['codice_rigioco'][iid] = rc
+                meta['esito_sandbox'][iid] = esito
                 meta['fine_sandbox'][iid] = time.time()
                 oc = dict(r.split() for r in leggi(s['mem'] + '/memory.oom_control').splitlines())
                 meta['oom_kill'][iid] = int(oc.get('oom_kill', 0))
+                # prima si fermano i processi, poi si svuota (force_empty su processi vivi dipende dalla condizione)
+                subprocess.run(['docker', 'kill', s['nome']], capture_output=True)
                 try:
                     scrivi(s['mem'] + '/memory.force_empty', '0')
                 except OSError:
@@ -221,9 +251,19 @@ def main():
         meta['vmstat'] = {k: v1[k] - v0[k] for k in v0}
         camp.fermo.set()
         camp.join()
-        reg.terminate()
-        reg.wait(timeout=30)
+        if rig.poll() is None:
+            rig.kill()
+        meta['codice_rigiocatore'] = rig.wait(timeout=30)
+        if reg.poll() is None:
+            reg.terminate()
+        meta['codice_regolatore'] = reg.wait(timeout=60)
     finally:
+        for nome in ('rig', 'reg'):
+            p = locals().get(nome)
+            if p is not None and p.poll() is None:
+                p.kill()
+        if os.path.exists(sock):
+            os.unlink(sock)
         pulisci()
         meta['fine'] = time.time()
         json.dump(meta, open(os.path.join(a.cartella, 'meta.json'), 'w'), indent=1)
