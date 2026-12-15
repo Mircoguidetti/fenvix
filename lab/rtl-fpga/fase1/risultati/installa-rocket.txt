@@ -11,7 +11,7 @@ già presente sulla macchina (scaricarle da zero richiede in più il tempo di re
 
 Confronto con gli strumenti usati in fase 1 (/home/claude/strumenti), MISURATO con cmp/diff:
 - rom-prova/rom.img e rom-prova64/rom.img: identiche byte per byte.
-- gen-tiny-prova2 e gen-default-prova2 FnxRocketTop.fir: 86 e 94 righe diverse, TUTTE nei soli
+- gen-tiny-prova2 e gen-default-prova2 FnxRocketTop.fir: 40 e 44 righe diverse per file (86 e 94 righe di uscita di diff, intestazioni comprese), TUTTE nei soli
   localizzatori di sorgente @[...]; tolti i localizzatori (sed 's/ *@\[[^]]*\]//g') i file sono identici
   (0 righe diverse). Motivo: i FIRRTL originali sono stati generati alle 16:05 con FnxRocket.scala prima
   del commit c5d9e69 (16:47, righe spostate) e da un altro percorso.

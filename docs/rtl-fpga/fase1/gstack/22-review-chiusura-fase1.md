@@ -161,3 +161,11 @@ revisore nuovo, giro 27):
 - BASSO: conteggi vecchi in `contratti/FNX-IR.md` e `STIMA-fasi-0-1.md`: aggiornati (77, 27, 16).
 - BASSO: la riga "0 cicli/s" nel risultato a 64 core: nota aggiunta (il codice di allora arrotondava a 0 cifre; dagli
   stessi numeri 300 / 754,2 s = 0,40 cicli/s; il codice di oggi stampa 2 cifre).
+
+### Giro 27 (istanza nuova): PULITO, 0 CRITICI, 0 ALTI, 1 MEDIO, 1 BASSO
+- MEDIO (provato con 30 casi `+:`/`-:` su `input [7:0] a`): il testo del limite era vero in generale ma gli esempi
+  no: con indice di 4 bit `-:` in parte fuori sotto si ferma, e `+:` in parte fuori passa con un valore diverso dallo
+  standard. Correzione: contratto §5 e `confronto.py` riscritti con la tabella misurata dal revisore.
+- BASSO: `risultati/installa-rocket.txt` contava le righe di uscita di diff (86, 94) invece delle righe diverse
+  (40, 44). Corretto.
+Le correzioni vanno a un revisore nuovo (giro 28).
