@@ -1,0 +1,3 @@
+3 macchine: +0.76 g
+2 macchine: +4.58 g
+1 macchine: +16.04 g

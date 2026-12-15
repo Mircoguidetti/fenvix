@@ -1,0 +1,3 @@
+B,3_macchine,fase3_4.58g,fase4_3.06g,extra_0.76g
+B2,2_macchine,fase3_6.88g,fase4_4.58g,extra_4.58g
+C,1_macchine,fase3_13.75g,fase4_9.17g,extra_16.04g

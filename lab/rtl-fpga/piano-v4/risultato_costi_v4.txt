@@ -1,0 +1,14 @@
+fase,stimato_eur,tetto_eur
+3a,78.46,129.46
+3,441.67,713.80
+4,876.22,1435.79
+5,178.03,293.74
+6,178.03,293.74
+totale_stimato_eur,1752.40
+supporto_business_1_mese_eur,32.59
+riserva_catene_eur,936.12
+tetti_fasi_eur,2866.53
+tetto_totale_eur,3818.16
+da_pagare_con_crediti_100_usd,1660.27
+da_pagare_con_crediti_200_usd,1568.15
+da_pagare_con_crediti_1200_usd,646.92
