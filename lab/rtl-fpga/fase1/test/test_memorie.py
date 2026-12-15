@@ -17,7 +17,7 @@ Casi sulla strada Verilog (circt-verilog -> pulizia -> circt-opt -> converti.py;
            memoria di profondità 1, registri di 1 bit con valore iniziale (preset true/false);
   V_ARR    array di fili costruito e letto con indice variabile, anche con mux sull'array (N2);
   V_LOCALI variabili locali di funzioni e blocchi always scritte tutte prima di essere lette (forma permessa Q2e),
-           funzione automatic con valore iniziale.
+           funzione automatic con valore iniziale, funzione Verilog-2001 con begin ... end (Q2e-bis).
 Ogni caso: interprete (modi "generato" e "tabella") contro i due Verilator (P1), ingressi casuali, N cicli.
 Uso: python3 -I test/test_memorie.py [--cicli N]
 """
@@ -251,9 +251,16 @@ endmodule
     o <= f1(u);
     p <= f2(u) + o;
   end
+  function [7:0] f3(input [7:0] x);
+    reg [7:0] t;
+    begin
+      t = x - 8'd7;
+      f3 = t + x;
+    end
+  endfunction
   always @(posedge clk) begin
     automatic logic [7:0] w = a + p;
-    q <= w;
+    q <= w ^ f3(a);
   end
 endmodule
 """,

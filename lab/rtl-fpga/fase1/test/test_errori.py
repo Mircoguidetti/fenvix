@@ -1,5 +1,5 @@
 """Test S9 (errori attesi): ogni forma fuori dal supporto v0 deve fermare la conversione con un messaggio chiaro,
-mai dare un FNX-IR sbagliato in silenzio (J2, G4, H1, L1, Q1, Q2, Q2e).
+mai dare un FNX-IR sbagliato in silenzio (J2, G4, H1, L1, Q1, Q2, Q2e, Q4).
 
 Ogni caso: sorgente, strada, pezzo di testo atteso nel messaggio d'errore. Il test passa se la conversione si ferma
 con ErroreConversione e il messaggio contiene il pezzo atteso.
@@ -65,6 +65,17 @@ CASI = [
      "module T(input clk, input [7:0] a, output reg [7:0] o);\n  function [7:0] f(input [7:0] x);\n"
      "    reg [7:0] t; t[3:0] = x[3:0]; f = t;\n  endfunction\n"
      "  always @(posedge clk) o <= f(a);\nendmodule\n", "può portare un valore"),
+    ("statica_locale_letta_con_nome_gerarchico", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] o);\n  always @(posedge clk) begin : blk\n"
+     "    reg [7:0] u;\n    o <= blk.u;\n    u = a;\n  end\nendmodule\n", "può portare un valore"),
+    ("ciclo_for_in_always_clock", "verilog",
+     "module T(input clk, input [7:0] a, output reg [3:0] o);\n  reg [3:0] c; integer i;\n"
+     "  always @(posedge clk) begin\n    c = 0;\n    for (i = 0; i < 8; i = i + 1) c = c + a[i];\n"
+     "    o <= c;\n  end\nendmodule\n", "ciclo (for/while) in un processo"),
+    ("ciclo_for_in_funzione_chiamata_da_always", "verilog",
+     "module T(input clk, input [7:0] a, output reg [3:0] o);\n  function automatic [3:0] pop(input [7:0] x);\n"
+     "    logic [3:0] c = 0;\n    for (int i = 0; i < 8; i++) c = c + x[i];\n    return c;\n  endfunction\n"
+     "  always @(posedge clk) o <= pop(a);\nendmodule\n", "ciclo (for/while) in un processo"),
     ("due_clock", "verilog",
      "module T(input c1, input c2, input a, output reg q1, output reg q2);\n"
      "  always @(posedge c1) q1 <= a;\n  always @(posedge c2) q2 <= a;\nendmodule\n", "due domini di clock"),
@@ -159,6 +170,15 @@ def main():
                                                "    logic [7:0] t = x; t = t + 2; return t;\n  endfunction\n"
                                                "  always @(posedge clk) begin : blk logic [7:0] u; u = a ^ 8'h5;"
                                                " o <= f1(u); p <= f2(u); end\nendmodule\n",
+              "ciclo_in_initial_spento": "module T(input clk, input [7:0] a, output reg [7:0] q);\n"
+                                         "  reg [7:0] m [0:3]; integer i;\n  initial begin\n    if (0) begin\n"
+                                         "      for (i = 0; i < 4; i = i + 1) m[i] = 0;\n    end\n  end\n"
+                                         "  always @(posedge clk) q <= q + a;\nendmodule\n",
+              "funzione_verilog_2001_con_begin": "module T(input clk, input [7:0] a, output reg [7:0] q);\n"
+                                                 "  function [7:0] f(input [7:0] x);\n    reg [7:0] t;\n"
+                                                 "    begin\n      t = x + 8'd1;\n      f = t ^ 8'h3c;\n"
+                                                 "    end\n  endfunction\n"
+                                                 "  always @(posedge clk) q <= f(a);\nendmodule\n",
               "include_con_parentesi_angolari": "`include <vuoto.vh>\nmodule T(input clk, input [7:0] a, "
                                                 "output reg [7:0] q);\n  always @(posedge clk) q <= q + a;\n"
                                                 "endmodule\n"}

@@ -31,14 +31,14 @@ PASSI_CIRCT_OPT = ["--canonicalize", "--llhd-hoist-signals", "--llhd-deseq", "--
 DIALETTI_SCARTABILI = ("sv.", "verif.", "sim.", "emit.", "om.")
 
 
-def _esegui(cmd, ingresso=None):
+def _esegui(cmd, ingresso=None, con_stderr=False):
     env = dict(os.environ)
     lib = os.path.join(os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti"), "inst", "lib")
     env["LD_LIBRARY_PATH"] = lib + (":" + env["LD_LIBRARY_PATH"] if env.get("LD_LIBRARY_PATH") else "")
     r = subprocess.run(cmd, input=ingresso, capture_output=True, text=True, env=env)
     if r.returncode != 0:
         raise ErroreConversione(f"{os.path.basename(cmd[0])} è fallito ({r.returncode}):\n{r.stderr[-3000:]}")
-    return r.stdout
+    return (r.stdout, r.stderr) if con_stderr else r.stdout
 
 
 def _strumento(nome):
@@ -125,6 +125,8 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
         dove = f"{(cont or {}).get('name', '?')}.{var.get('origName', var.get('name'))} ({var.get('loc', '?')})"
         if var.get("hasUserInit"):
             trovati.append(f"{dove}: valore iniziale su una variabile statica locale")
+        elif _riferimenti(albero, var.get("addr")) != _riferimenti(blocco, var.get("addr")):
+            trovati.append(f"{dove}: variabile statica locale nominata fuori dal suo blocco (nome gerarchico)")
         elif not _scritta_tutta_per_prima(blocco, var.get("addr")):
             trovati.append(f"{dove}: variabile statica locale che può portare un valore tra due attivazioni "
                            f"(dichiararla automatic o assegnarla tutta all'inizio del blocco)")
@@ -132,9 +134,9 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
 
 
 def _riferimenti(n, indirizzo):
-    """Quante volte il nodo (albero JSON di Verilator) nomina la variabile."""
+    """Quante volte il nodo (albero JSON di Verilator) nomina la variabile, anche con un nome gerarchico (VARXREF)."""
     if isinstance(n, dict):
-        return (n.get("type") == "VARREF" and n.get("varp") == indirizzo) + \
+        return (n.get("type") in ("VARREF", "VARXREF") and n.get("varp") == indirizzo) + \
             sum(_riferimenti(v, indirizzo) for v in n.values() if isinstance(v, (dict, list)))
     if isinstance(n, list):
         return sum(_riferimenti(x, indirizzo) for x in n)
@@ -150,22 +152,69 @@ def _scritta_tutta_per_prima(blocco, indirizzo):
             continue
         if not _riferimenti(ist, indirizzo):
             continue
+        if ist.get("type") == "BEGIN":  # Q2e-bis: begin ... end (corpo delle funzioni Verilog-2001)
+            return _scritta_tutta_per_prima(ist, indirizzo)
         sinistra = ist.get("lhsp", [])
         return (ist.get("type") == "ASSIGN" and len(sinistra) == 1 and sinistra[0].get("type") == "VARREF"
                 and sinistra[0].get("varp") == indirizzo and not _riferimenti(ist.get("rhsp", []), indirizzo))
     return True
 
 
+def processi_con_ciclo(testo):
+    """Q4: `llhd-deseq` di CIRCT 1.165 sbaglia i processi con un ciclo interno (MISURATO, revisore giro 6). Il testo è
+    quello stampato da circt-verilog con --mlir-print-ir-before=llhd-deseq: per ogni llhd.process si costruisce il
+    grafo dei blocchi (salti cf.br, cf.cond_br, cf.switch; i salti di llhd.wait non contano) e si cerca un ciclo.
+    Ritorna la posizione nel sorgente di ogni processo con un ciclo."""
+    trovati, righe, i = [], testo.split("\n"), 0
+    while i < len(righe):
+        if not re.search(r'(^|=)\s*llhd\.process\b', righe[i]):
+            i += 1
+            continue
+        profondita, j, blocco, succ = righe[i].count("{") - righe[i].count("}"), i + 1, "^inizio", {"^inizio": set()}
+        while j < len(righe) and profondita > 0:
+            r = righe[j]
+            profondita += r.count("{") - r.count("}")
+            j += 1
+            m = re.match(r'\s*(\^\w+)', r)
+            if m:
+                blocco = m.group(1)
+                succ.setdefault(blocco, set())
+            elif re.search(r'\b(cf\.br|cf\.cond_br|cf\.switch)\b', r):
+                succ[blocco] |= set(re.findall(r'\^\w+', r))
+            elif re.search(r'\b(scf\.for|scf\.while)\b', r):
+                succ[blocco].add(blocco)
+        stato = {}
+
+        def ciclo_da(b):
+            stato[b] = 1
+            for s in succ.get(b, ()):
+                if stato.get(s) == 1 or (s not in stato and ciclo_da(s)):
+                    return True
+            stato[b] = 2
+            return False
+
+        if any(b not in stato and ciclo_da(b) for b in list(succ)):
+            m = re.search(r'loc\((.*)\)\s*$', righe[j - 1])
+            trovati.append(m.group(1) if m else f"processo alla riga {i + 1} della stampa")
+        i = j
+    return trovati
+
+
 def mlir_da_verilog(file_v, top, definizioni=()):
     trovati = valori_iniziali_non_supportati(file_v, top, definizioni)
     if trovati:
         raise ErroreConversione(
-            f"valore iniziale che circt-verilog perderebbe: {'; '.join(trovati)}. Spostarlo su un registro semplice "
-            f"nel corpo del modulo, o in un blocco initial (Q2)")
+            f"stato iniziale o stato locale che circt-verilog perderebbe: {'; '.join(trovati)}. Spostarlo su un "
+            f"registro semplice nel corpo del modulo, o in un blocco initial (Q2, Q2e)")
     cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
-    hw = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo", f"--top={top}",
-                  *[f"-I{c}" for c in cartelle], *[f"--isystem={c}" for c in cartelle],
-                  *[f"-D{d}" for d in definizioni], *file_v])
+    hw, prima_di_deseq = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo",
+                                  "--mlir-print-ir-before=llhd-deseq", f"--top={top}",
+                                  *[f"-I{c}" for c in cartelle], *[f"--isystem={c}" for c in cartelle],
+                                  *[f"-D{d}" for d in definizioni], *file_v], con_stderr=True)
+    cicli = processi_con_ciclo(prima_di_deseq)
+    if cicli:
+        raise ErroreConversione(f"ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, {'; '.join(cicli)} "
+                                f"(Q4)")
     pulito, tolte = togli_coroutine_vuote(hw)
     generico = _esegui([_strumento("circt-opt"), *PASSI_CIRCT_OPT, "--mlir-print-op-generic",
                         "--mlir-print-debuginfo"], pulito)

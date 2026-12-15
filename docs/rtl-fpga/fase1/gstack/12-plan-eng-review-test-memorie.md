@@ -227,3 +227,50 @@ viene **letta prima di essere scritta** in un'attivazione (porta un valore da un
   ancora (ha solo un task vuoto, MISURATO con grep).
 - Prestazioni: nessuna chiamata in più (stesso albero di Q2d).
 - Deciso da Claude, da rivedere.
+
+## Aggiunta (giro 6 del revisore): decisioni Q4 (cicli nei processi) e Q2e-bis
+
+Skill: plan-eng-review (architettura, qualità, test, prestazioni), scritta **prima** del codice; i fatti sotto sono
+prove fatte per raccoglierli, non codice del convertitore.
+
+Fatti (revisore giro 6, poi riprovati da me, MISURATO):
+- Un ciclo `for` dentro un blocco `always @(posedge clk)` o dentro una funzione chiamata da lì dà un FNX-IR
+  sbagliato **senza errore**: `c = 0; for (i = 0; i < 8; i = i + 1) c = c + a[i]; o <= c;` diventa `o = 0`
+  (interprete 0x0, Verilator 0x3). Non dipende dalle variabili locali: succede anche con variabili del modulo.
+- Dove nasce (letto con `--mlir-print-ir-after-all` di circt-verilog): prima di `llhd-deseq` il processo ha il ciclo
+  giusto (`^bb4`/`^bb5` con la somma); dopo `llhd-deseq` il registro `o` prende la costante 0 invece del valore
+  calcolato dal ciclo. È un errore del passo `llhd-deseq` di CIRCT 1.165 sui processi con un ciclo interno.
+- Un ciclo in un blocco combinatorio (`always @*`, `always_comb`, funzione in `assign`) si ferma già con un errore
+  (resta `llhd.combinational`, J2). PicoRV32 non ha cicli nei processi che arrivano a `llhd-deseq` (i suoi `for` sono
+  in un `initial` spento e in moduli non usati): 0 trovati.
+- Falso errore Q2e: in Verilog-2001 il corpo di una funzione con più istruzioni sta in `begin ... end`; Q2e guardava
+  solo il primo livello e fermava `function f; reg [7:0] t; begin t = x + 1; f = t; end endfunction`, che con il
+  controllo spento dà 200 cicli uguali a Verilator.
+
+- **Q4 (scelta):** circt-verilog viene chiamato con `--mlir-print-ir-before=llhd-deseq` (opzione standard di MLIR,
+  strumento non modificato): stampa il testo esatto che entra in `llhd-deseq`. Il convertitore cerca in ogni
+  `llhd.process` un ciclo fra i blocchi che non passa da `llhd.wait`; se c'è, la conversione si ferma con la
+  posizione nel sorgente: "ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male (Q4)". Si guarda il punto
+  esatto dove nasce l'errore, non il sorgente, così un ciclo che CIRCT ha già tolto (costante, ramo spento) non dà un
+  falso errore.
+- **Q2e-bis:** `_scritta_tutta_per_prima` entra in un `begin ... end` senza nome (BEGIN) quando è la prima istruzione
+  che nomina la variabile, e applica la stessa regola alle sue istruzioni.
+- Alternative scartate per Q4: (a) un nostro giro di passi `circt-opt` con lo srotolamento prima di `llhd-deseq`:
+  provato, `llhd-unroll-loops` non lavora sui `llhd.process` (nessun cambiamento, MISURATO); (b) fermare ogni `for`
+  dal sorgente (albero di Verilator): falsi errori sui cicli che CIRCT toglie; (c) correggere CIRCT: vietato
+  (strumenti esterni non modificati).
+- Piano B se i cicli servono a un design vero: provare la versione di CIRCT più nuova (solo cambio di versione dello
+  strumento, con tutti i test rifatti); poi un nostro passo che srotola i cicli a numero fisso nel testo prima di
+  `llhd-deseq` (formato nostro in mezzo, strumenti non toccati). La strada FIRRTL (Rocket) non ha cicli: firtool
+  produce solo logica già srotolata.
+- Test: `test_errori.py` aggiunge un ciclo in `always @(posedge)`, uno in una funzione chiamata da lì e uno in un
+  `initial` spento con `if (0)` (deve passare); `test_memorie.py` aggiunge alla V_LOCALI una funzione Verilog-2001 con
+  `begin ... end`. PicoRV32 rifatto per intero.
+- Prestazioni: nessuna chiamata in più (la stampa esce dalla stessa esecuzione di circt-verilog; MISURATO dopo).
+- Aggiunto durante il codice (rifacendo i casi del revisore): una locale statica letta con il nome gerarchico
+  (`o <= blk.u; u = a;`) passava Q2e (Verilator la scrive come VARXREF, non VARREF) e dava un risultato diverso
+  (interprete 0x0, Verilator 0x52, MISURATO; c'era già al commit 81b9a3a). Ora contano anche i VARXREF, e una locale
+  statica nominata fuori dal suo blocco ferma la conversione.
+- Conto dei giri del revisore: la catena aperta dopo l'ultimo PULITO (giro 3) è al giro 3 (giri 4, 5, 6 non puliti);
+  il prossimo è il 4 di 5.
+- Deciso da Claude, da rivedere.

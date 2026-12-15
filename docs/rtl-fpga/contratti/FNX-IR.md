@@ -112,7 +112,8 @@ memorie senza nome; reti con elementi senza assegnamento, assegnati due volte o 
 valore iniziale nella dichiarazione di una porta, di una variabile di interface, di un array o di una struct
 (circt-verilog 1.165 lo perde, Q2d); variabile statica locale di un blocco procedurale o di una funzione/task con
 valore iniziale, o che non è scritta tutta come prima istruzione del suo blocco (circt-verilog non la tiene come
-stato, Q2e); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
+stato, Q2e) o nominata con un nome gerarchico fuori dal suo blocco; ciclo `for`/`while` in un processo che arriva
+al passo `llhd-deseq` di CIRCT (Q4); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
 
 Limiti noti dichiarati:
 - Sulla strada firtool non esiste `preset` (firtool 1.165 non conosce `PresetAnnotation`, MISURATO): i registri senza
@@ -126,6 +127,13 @@ Limiti noti dichiarati:
   dalla prima istruzione del blocco che le nomina, senza leggerle (forma comune delle funzioni Verilog-2001: il
   valore vecchio non serve mai). Altrimenti la conversione si ferma; una forma sicura ma diversa (per esempio
   scritta in tutti i rami di un `if`) dà un falso errore: rimedio `automatic` o un assegnamento all'inizio.
+  Il corpo `begin ... end` delle funzioni Verilog-2001 è guardato dentro (Q2e-bis).
+- Cicli nei processi (Q4): il passo `llhd-deseq` di CIRCT 1.165 sostituisce con una costante il valore calcolato da
+  un ciclo `for`/`while` dentro un blocco `always` con clock (o una funzione chiamata da lì) (MISURATO, revisore giro
+  6). Il convertitore legge il testo che entra in quel passo (`--mlir-print-ir-before=llhd-deseq`) e si ferma se un
+  processo ha un ciclo. I cicli nei blocchi combinatori si fermavano già (J2). I cicli che CIRCT toglie prima (rami
+  spenti, `initial` costanti) passano. Sulla strada FIRRTL non ci sono cicli. Piano B in
+  `fase1/gstack/12-plan-eng-review-test-memorie.md` (Q4).
 - Valori X del Verilog (`'bx`, `full_case`, letture fuori misura): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il
   confronto con Verilator è stretto sui bit che i due Verilator (x-assign 0 e 1) danno uguali (P1). Un bit X che
   Verilator risolve sempre allo stesso valore (per esempio una lettura fuori misura) resta stretto: può dare un falso
