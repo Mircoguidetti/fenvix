@@ -88,6 +88,10 @@ CASI = [
      "module T(input clk, input [7:0] a, output reg [7:0] o);\n  reg [7:0] c;\n"
      "  always @(posedge clk) begin\n    c = a;\n    repeat (3) c = c + 8'd5;\n    o <= c;\n  end\nendmodule\n",
      "ciclo (for/while) in un processo"),
+    ("begin_keywords_su_una_parte_del_file", "verilog",
+     "module A(input clk, output [3:0] q);\n  assign q = 4'd1;\nendmodule\n`begin_keywords \"1364-2005\"\n"
+     "module T(input clk, output [3:0] q);\n  reg [3:0] logic;\n  always @(posedge clk) logic <= logic + 1;\n"
+     "  assign q = logic;\nendmodule\n`end_keywords\n", "solo su una parte"),
     ("ciclo_for_in_always_clock", "verilog",
      "module T(input clk, input [7:0] a, output reg [3:0] o);\n  reg [3:0] c; integer i;\n"
      "  always @(posedge clk) begin\n    c = 0;\n    for (i = 0; i < 8; i = i + 1) c = c + a[i];\n"
@@ -213,6 +217,9 @@ def main():
                                              "output [3:0] q);\n  reg [3:0] logic;\n  reg [3:0] r = 4'd3;\n"
                                              "  always @(posedge clk) begin logic <= r; r <= r + 1; end\n"
                                              "  assign q = logic;\nendmodule\n`end_keywords\n",
+              "begin_keywords_solo_in_un_commento": "// esempio: `begin_keywords \"1364-1995\"\n"
+                                                    "module T(input clk, input [7:0] a, output logic [7:0] q);\n"
+                                                    "  always_ff @(posedge clk) q <= q + a;\nendmodule\n",
               "include_con_parentesi_angolari": "`include <vuoto.vh>\nmodule T(input clk, input [7:0] a, "
                                                 "output reg [7:0] q);\n  always @(posedge clk) q <= q + a;\n"
                                                 "endmodule\n"}

@@ -49,18 +49,22 @@ Cosa ha verificato / cosa NON ha verificato:
 - **RIPORTATO (messaggio di Mirco nel thread, non nel repo):** il via alle 10:16 UTC.
 - **NON verificato:** la durata del resto della fase 1 (Rocket, divisore). Resta la stima sopra.
 
-| Lavoro | Stima | Tempo vero (MISURATO) | Rapporto |
+| Lavoro | Stima | Tempo vero | Rapporto |
 | --- | --- | --- | --- |
-| Strumenti, PicoRV32 di riferimento, convertitore, interprete | 5 g (1 + 1 + 2 + 1) | circa 1,2 h fino al commit del codice (10:16-11:26), poi circa 1,8 h di revisioni e correzioni (11:37-13:17) | molto prima della stima |
+| Strumenti, PicoRV32 di riferimento, convertitore, interprete | 5 g (1 + 1 + 2 + 1) | circa 1,2 h fino al commit del codice (10:16, RIPORTATO, - 11:26), poi 1,67 h di revisioni e correzioni (11:37-13:17, dentro anche la revisione della fase 0 e questa nota) | molto prima della stima |
 
 **Come è stata applicata la regola (detto com'è):**
 - La regola parla di una fase finita, e qui sono finiti 4 lavori su 9 della fase 1. La applico lo stesso a questi 4,
   perché lo scarto è grande: 5 giorni stimati contro 3 ore circa.
 - La revisione completa delle 11:37 (rapporto 13, `review --all-specialists`, 29 rilievi, 5 critici) era la revisione
-  ordinaria di gstack, non partita per questa regola. La regola l'ho scritta qui solo alle 12:55, a cose fatte.
+  ordinaria di gstack, non partita per questa regola. La regola era scritta in questo file dalle 09:33; la sezione
+  che la applica l'ho scritta solo alle 12:55, a cose fatte.
 - Le correzioni Q2c-Q4 erano passate solo da `plan-eng-review` e dai revisori esterni. Per chiudere la regola le ho
   fatte passare dalla stessa `review` completa con tutti gli specialisti (rapporto 15, 13:00). Ha trovato 3 difetti
   critici veri, corretti con Q2f, e il revisore esterno ha dato PULITO.
+- Restava un buco (trovato dal revisore della nota): le correzioni fra il rapporto 13 e Q2c (`ff5aca0..967cd71`,
+  574 righe: lettore stretto del testo, banco con prove rosse, nomi delle memorie) erano passate solo dai revisori
+  esterni. Anche loro passano dalla `review` completa: rapporto 16.
 
 **Esito:** nessuna parte da buttare, perché ogni difetto trovato è stato corretto nel codice esistente. I test girano
 sul codice finale (MISURATO, `lab/rtl-fpga/fase1/risultati/`):

@@ -68,6 +68,32 @@ def _argomenti_circt_verilog(file_v, definizioni):
             *[f"-D{d}" for d in definizioni], *file_v]
 
 
+def _lingua_begin_keywords(file_v):
+    """Q2f-bis: `circt-verilog -E` toglie `begin_keywords`; a Verilator va la stessa versione con --default-language.
+    Si può solo se ogni file del design comincia con `begin_keywords` della stessa versione (commenti tolti) e non ne
+    ha altri: altrimenti la versione cambia a metà testo e la conversione si ferma con un messaggio chiaro."""
+    versioni, con, senza = set(), [], []
+    for x in file_v:
+        with open(x, errors="replace") as f:
+            t = f.read()
+        t = re.sub(r'/\*.*?\*/', ' ', t, flags=re.S)
+        t = re.sub(r'//[^\n]*', ' ', t)
+        trovate = re.findall(r'`begin_keywords\s+"([^"]*)"', t)
+        if not trovate:
+            senza.append(x)
+            continue
+        if len(trovate) != 1 or not re.match(r'\s*`begin_keywords\b', t):
+            raise ErroreConversione(f"`begin_keywords solo su una parte di {x}: non supportato (Q2f-bis)")
+        versioni.add(trovate[0])
+        con.append(x)
+    if not con:
+        return []
+    if senza or len(versioni) > 1:
+        raise ErroreConversione(f"`begin_keywords con versioni diverse nello stesso design ({sorted(versioni)}, file "
+                                f"senza: {len(senza)}): non supportato (Q2f-bis)")
+    return ["--default-language", versioni.pop()]
+
+
 def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     """Q2d: valori iniziali dati nella dichiarazione che circt-verilog 1.165 perde (MISURATO): porte
     (`output reg q = v`), variabili di un'interface, array unpacked, tipi non interi. Si leggono dall'albero di
@@ -86,13 +112,7 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
         with open(unico, "w") as f:
             f.write(testo)
         # `begin_keywords: circt-verilog -E toglie la direttiva; la stessa versione va data a Verilator (Q2f-bis)
-        versioni = set()
-        for x in file_v:
-            with open(x, errors="replace") as f:
-                versioni |= set(re.findall(r'`begin_keywords\s+"([^"]+)"', f.read()))
-        if len(versioni) > 1:
-            raise ErroreConversione(f"`begin_keywords con versioni diverse ({sorted(versioni)}): non supportato (Q2f)")
-        lingua = ["--default-language", versioni.pop()] if versioni else []
+        lingua = _lingua_begin_keywords(file_v)
         _esegui([os.path.join(base, "inst", "bin", "verilator"), "--json-only", "-Wno-fatal", "-Wno-lint",
                  "-Wno-style", *lingua, "--top-module", top, "-Mdir", tmp, unico])
         nomi = [x for x in os.listdir(tmp) if x.endswith(".tree.json")]
