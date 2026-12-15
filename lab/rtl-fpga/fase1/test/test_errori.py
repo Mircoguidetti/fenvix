@@ -99,7 +99,13 @@ CASI = [
      "module T(input clk, input [1:0] a, input [3:0] d, output [3:0] o, output [3:0] p);\n"
      "  for (genvar i = 0; i < 2; i++) begin : g\n    reg [3:0] m [0:3];\n"
      "    always @(posedge clk) m[a] <= d + i;\n  end\n  assign o = g[0].m[a];\n  assign p = g[1].m[a];\n"
-     "endmodule\n", "blocco generate"),
+     "endmodule\n", "punto nel nome"),
+    ("memoria_in_un_istanza_dentro_un_generate", "verilog",
+     "module S(input clk, input [1:0] a, input [3:0] d, output [3:0] o);\n  reg [3:0] m [0:3];\n"
+     "  always @(posedge clk) m[a] <= d;\n  assign o = m[a];\nendmodule\n"
+     "module T(input clk, input [1:0] a, input [3:0] d, output [3:0] o);\n"
+     "  for (genvar i = 0; i < 1; i++) begin : g\n    S u(.clk(clk), .a(a), .d(d), .o(o));\n  end\nendmodule\n",
+     "punto nel nome"),
     ("ciclo_for_in_always_clock", "verilog",
      "module T(input clk, input [7:0] a, output reg [3:0] o);\n  reg [3:0] c; integer i;\n"
      "  always @(posedge clk) begin\n    c = 0;\n    for (i = 0; i < 8; i = i + 1) c = c + a[i];\n"

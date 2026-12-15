@@ -490,9 +490,10 @@ class Convertitore:
     @staticmethod
     def _nome_verilog(nome, loc):
         """Nome della memoria in Verilator: percorso dell'istanza (dal nome FNX) + identificatore nel sorgente."""
-        if "." in nome.rsplit("/", 1)[-1]:
-            raise ErroreConversione(f"memoria {nome} dentro un blocco generate o con nome: non supportata in v0 "
-                                    f"(il nome del blocco non arriva al confronto con Verilator, rapporto 16)")
+        if "." in nome:
+            raise ErroreConversione(f"memoria {nome}: punto nel nome (blocco generate o con nome, anche in un'istanza "
+                                    f"più sopra, o identificatore con escape): non supportata in v0, il nome non "
+                                    f"arriverebbe uguale al confronto con Verilator (rapporto 16)")
         ident = _nome_da_loc(loc)
         if ident is None:
             raise ErroreConversione(f"memoria {nome}: nome nel sorgente non trovato alla posizione {loc} (dichiarata "

@@ -71,7 +71,7 @@ sul codice finale (MISURATO, `lab/rtl-fpga/fase1/risultati/`):
 - PicoRV32: 621.533 cicli uguali a Verilator, uscita `'ok\n'` (confronto sul codice delle correzioni del rapporto 16; dopo
   le ultime correzioni basse, riprovata la sola conversione);
 - prove sulle memorie: 26 righe uguali (13 casi); prove sulle operazioni: 14 righe uguali;
-- errori attesi: 48 casi su 48; lettore del testo: 24 su 24;
+- errori attesi: 49 casi su 49; lettore del testo: 24 su 24;
 - banco: 8 guasti visti su 8.
 
 **Perché la stima era sbagliata (STIMATO):** le stime erano in giorni di una persona. Gli strumenti si scaricano già
