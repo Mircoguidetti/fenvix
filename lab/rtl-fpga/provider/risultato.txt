@@ -1,9 +1,9 @@
 istruzioni lr10: 257.6 MB
-FPGA | memoria interna MB | FPGA minime per lr10 | LUT migliaia | HBM GB/s | banda rispetto VU47P
-XCVU47P (AWS F2) | 42.6 | 7 | - | 460 | 1.00
-XCU280 (U280) | 42.6 | 7 | 1304 | 460 | 1.00
-XCU55C (U55C) | 43.0 | 6 | 1304 | 460 | 1.00
-XCV80 (V80) | 84.1 | 4 | 2600 | 820 | 1.78
+FPGA | memoria utile per istruzioni da 64 bit, MB decimali | FPGA minime per lr10 | LUT migliaia | HBM GB/s | banda rispetto VU47P
+XCVU47P (AWS F2) | 39.7 | 7 | - | 460 | 1.00
+XCU280 (U280) | 39.7 | 7 | 1304 | 460 | 1.00
+XCU55C (U55C) | 38.2 | 7 | 1304 | 460 | 1.00
+XCV80 (V80) | 78.4 | 4 | 2600 | 820 | 1.78
 
 istanza | FPGA | $/h | $/FPGA-ora
 f2.6xlarge | 1 | 1.9800 | 1.9800
