@@ -39,6 +39,8 @@ CASI = [
     ("uscita_ripetuta", cambia("out o %1\n", "out o %1\nout o %0\n"), "ripetuto"),
     ("nome_di_stato_ripetuto", cambia("mem %2 m 4 2 m", "mem %2 r 4 2 m"), "ripetuto"),
     ("interi_sbagliati", cambia("%3 = const 1 #1", "%3 = const 1 #1 #2"), "interi"),
+    ("cifra_non_ascii", cambia("reg %1 r 4 0", "reg %1 r \u0664 0"), "numero"),
+    ("id_con_cifra_non_ascii", cambia("next %1 %0", "next %1 %\u0660"), "%ID"),
     ("riga_sconosciuta", cambia("out o %1\n", "out o %1\nboh\n"), "non riconosciuta"),
 ]
 

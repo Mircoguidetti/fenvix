@@ -95,6 +95,11 @@ CASI = [
     ("memoria_dichiarata_da_una_macro", "verilog",
      "`define MEM(n) reg [7:0] n [0:3]\nmodule T(input clk, input [1:0] a, input [7:0] d, output [7:0] o);\n"
      "  `MEM(zz);\n  always @(posedge clk) zz[a] <= d;\n  assign o = zz[a];\nendmodule\n", "nome nel sorgente"),
+    ("memoria_in_un_blocco_generate", "verilog",
+     "module T(input clk, input [1:0] a, input [3:0] d, output [3:0] o, output [3:0] p);\n"
+     "  for (genvar i = 0; i < 2; i++) begin : g\n    reg [3:0] m [0:3];\n"
+     "    always @(posedge clk) m[a] <= d + i;\n  end\n  assign o = g[0].m[a];\n  assign p = g[1].m[a];\n"
+     "endmodule\n", "blocco generate"),
     ("ciclo_for_in_always_clock", "verilog",
      "module T(input clk, input [7:0] a, output reg [3:0] o);\n  reg [3:0] c; integer i;\n"
      "  always @(posedge clk) begin\n    c = 0;\n    for (i = 0; i < 8; i = i + 1) c = c + a[i];\n"

@@ -64,14 +64,14 @@ Cosa ha verificato / cosa NON ha verificato:
   critici veri, corretti con Q2f, e il revisore esterno ha dato PULITO.
 - Restava un buco (trovato dal revisore della nota): le correzioni fra il rapporto 13 e Q2c (`ff5aca0..967cd71`,
   574 righe: lettore stretto del testo, banco con prove rosse, nomi delle memorie) erano passate solo dai revisori
-  esterni. Anche loro passano dalla `review` completa: rapporto 16.
+  esterni. Sono passate dalla `review` completa (rapporto 16): 3 difetti critici trovati e corretti.
 
 **Esito:** nessuna parte da buttare, perché ogni difetto trovato è stato corretto nel codice esistente. I test girano
 sul codice finale (MISURATO, `lab/rtl-fpga/fase1/risultati/`):
-- PicoRV32: 621.533 cicli uguali a Verilator, uscita `'ok\n'` (confronto sul codice Q2f; dopo l'ultima correzione,
-  Q2f-bis, riprovata la sola conversione);
-- prove sulle memorie: 24 righe uguali; prove sulle operazioni: 14 righe uguali;
-- errori attesi: 44 casi su 44;
+- PicoRV32: 621.533 cicli uguali a Verilator, uscita `'ok\n'` (confronto sul codice delle correzioni del rapporto 16; dopo
+  le ultime correzioni basse, riprovata la sola conversione);
+- prove sulle memorie: 26 righe uguali (13 casi); prove sulle operazioni: 14 righe uguali;
+- errori attesi: 48 casi su 48; lettore del testo: 24 su 24;
 - banco: 8 guasti visti su 8.
 
 **Perché la stima era sbagliata (STIMATO):** le stime erano in giorni di una persona. Gli strumenti si scaricano già

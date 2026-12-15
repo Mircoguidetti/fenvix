@@ -19,5 +19,7 @@ ok       dichiarazione_dopo_operazione: riga 9: 'in %5 b 1': riga fuori ordine (
 ok       uscita_ripetuta: riga 12: 'out o %0': uscita: nome o ripetuto
 ok       nome_di_stato_ripetuto: riga 6: 'mem %2 r 4 2 m': memoria: nome r ripetuto
 ok       interi_sbagliati: riga 7: '%3 = const 1 #1 #2': const: 2 interi invece di 1
+ok       cifra_non_ascii: riga 5: 'reg %1 r ٤ 0': atteso un numero, trovato '٤'
+ok       id_con_cifra_non_ascii: riga 9: 'next %1 %٠': atteso %ID, trovato %٠
 ok       riga_sconosciuta: riga 12: 'boh': riga non riconosciuta
-22 su 22 casi con l'esito atteso
+24 su 24 casi con l'esito atteso

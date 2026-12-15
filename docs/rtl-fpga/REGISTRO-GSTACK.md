@@ -36,7 +36,8 @@ Q2d 12:30, MISURATO da git); dalle righe 18 in poi l'orario è quello di `gstack
 | 23 | 13:04 | plan-eng-review | Q2f: un solo testo (`circt-verilog -E`) per il controllo; visita senza ricorsione; Q4 anche su circt-opt | Q2f (rapporto **prima** del codice) | revisore giro 9: **PULITO** (1 MEDIO: `begin_keywords`, corretto con Q2f-bis) | 10 min + revisore 4,8 min |
 | 24 | 13:17 | review (correzioni) | Q2f-bis (`--default-language`), ricerca dei cicli senza ricorsione; nota sulla stima corretta | nessuna decisione nuova | revisore giro 10: **PULITO** (2 MEDIO, 1 BASSO su `begin_keywords`; corretti in Q2f-bis: solo file interi); revisore giro 11 sulla correzione: **PULITO** (2 MEDIO, 2 BASSO: frase sugli include, stringhe con `/*`, conteggi della stima, rapporto 16 citato prima di esistere) | 8 min + revisori 1,0 e 2,4 min |
 | 25 | 13:20 | review (full, --all-specialists) | tratto `ff5aca0..967cd71` rimasto senza `review` (rapporto `gstack/16-...`) | 10 specialisti + audit: 3 CRITICAL (nomi con lettere accentate scambiati in silenzio, lettore non stretto, O(R²) sui nomi), 9 INFO | tutti corretti tranne 1 INFO, con il motivo | specialisti 12 min |
-| 26 | 13:35 | review (correzioni) | correzioni del rapporto 16 e dei rilievi del giro 11 | nessuna decisione nuova | revisore giro 12 e cross-cutting in corso | 15 min |
+| 26 | 13:35 | review (correzioni) | correzioni del rapporto 16 e dei rilievi del giro 11 | nessuna decisione nuova | revisore giro 12: **PULITO** (2 BASSO: cifre non ASCII nel lettore, regole nuove non nel contratto); cross-cutting: 1 INFO (memorie in blocchi generate con errore fuorviante) | 15 min + revisore 4,8 min |
+| 27 | 13:50 | review (correzioni) | 2 BASSO del giro 12 e 1 INFO del cross-cutting: cifre solo ASCII, regole del lettore nel contratto, memorie in blocchi generate fermate con un messaggio chiaro | nessuna decisione nuova | revisore giro 13 in corso | 10 min |
 
 Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 

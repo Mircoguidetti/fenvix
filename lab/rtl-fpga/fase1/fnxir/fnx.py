@@ -12,6 +12,7 @@ Testo (una riga per elemento; prima le dichiarazioni, poi le operazioni in ordin
   memw %MEM %ABILITAZIONE %INDIRIZZO %DATO
   out NOME %VALORE
 """
+import re
 import os
 import sys
 
@@ -186,7 +187,7 @@ def leggi_testo(testo):
     visti = set()
 
     def idv(t):
-        if not t.startswith("%") or not t[1:].isdigit():
+        if not re.fullmatch(r'%[0-9]+', t):
             raise ErroreFnx(f"atteso %ID, trovato {t}")
         return int(t[1:])
 
@@ -203,7 +204,7 @@ def leggi_testo(testo):
         return i
 
     def intero(t):
-        if not t.isdigit():
+        if not re.fullmatch(r'[0-9]+', t):  # solo cifre ASCII (isdigit accetta anche le altre)
             raise ErroreFnx(f"atteso un numero, trovato {t!r}")
         return int(t)
 

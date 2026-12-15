@@ -8,8 +8,8 @@
   `fnx.py` scrive e rilegge il testo e controlla le larghezze; `interprete.py` è il simulatore di riferimento).
 - Cosa è provato (MISURATO, 15/12/2026, CIRCT firtool-1.165.0, Verilator 5.054): ogni operazione a 1, 7, 32, 33, 64,
   65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 13 casi); forme
-  non supportate fermate con errore e Verilog valido accettato (`test/test_errori.py`, 47 casi: 36 errori attesi, 9
-  validi, 1 avviso, 1 con due cartelle); lettore stretto del testo (`test/test_lettore.py`, 22 casi); il banco vede ogni guasto messo apposta
+  non supportate fermate con errore e Verilog valido accettato (`test/test_errori.py`, 48 casi: 37 errori attesi, 9
+  validi, 1 avviso, 1 con due cartelle); lettore stretto del testo (`test/test_lettore.py`, 24 casi); il banco vede ogni guasto messo apposta
 (`test/test_banco.py`, 8 guasti); andata e ritorno del testo in tutti i test; PicoRV32 intero fino alla fine di un programma
   (`risultati/picorv32-fine-firmware.txt`, 621.533 cicli uguali).
 
@@ -54,7 +54,9 @@ out NOME %VALORE
   aggiunti dal convertitore (I1), oppure registri a cui CIRCT non dà un nome (registro scritto a pezzi da più blocchi,
   memoria di profondità 1; il convertitore lo scrive tra gli avvisi). Non si confronta con Verilator; le uscite che ne
   dipendono sì.
-- Nomi: senza spazi, non vuoti, unici tra registri e memorie e unici tra gli ingressi. Sulla strada Verilog il nome di
+- Nomi: senza spazi, non vuoti, unici tra registri e memorie, unici tra gli ingressi e unici tra le uscite; nessun
+  ingresso ha il nome del clock. Numeri e `%ID` solo con cifre ASCII. Righe nell'ordine sopra, `modulo` una volta,
+  `clock` al più una volta. Sulla strada Verilog il nome di
   una memoria è il percorso dell'istanza più il nome nel sorgente (circt-verilog le chiama tutte `mem`).
 - `NOME` di registri e memorie: percorso gerarchico con `/` (per esempio `core/alu/q`).
 - Ogni registro ha esattamente un `next`. `memw`: abilitazione 1 bit, dato largo come la memoria.
@@ -117,6 +119,8 @@ valore iniziale nella dichiarazione di una porta, di una variabile di interface,
 valore iniziale, o che non è scritta tutta come prima istruzione del suo blocco (circt-verilog non la tiene come
 stato, Q2e) o nominata con un nome gerarchico fuori dal suo blocco; ciclo `for`/`while` in un processo che arriva
 al passo `llhd-deseq` di CIRCT (Q4); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
+Memorie dentro un blocco `generate` o un blocco con nome (Verilog): il nome del blocco non arriva al confronto, la
+conversione si ferma (rapporto 16); i registri lì dentro si fermano al banco (nome che manca in Verilator, H5).
 
 Limiti noti dichiarati:
 - Sulla strada firtool non esiste `preset` (firtool 1.165 non conosce `PresetAnnotation`, MISURATO): i registri senza
