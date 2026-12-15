@@ -144,7 +144,8 @@ ogni `moore.sext` del testo appena importato, prima di `cse`, deve stare nella s
 `EXTENDS` di Verilator, e nessun `moore.zext` dove Verilator fa solo `EXTENDS`; connessione di porta di un
 sottomodulo in cui la parte che dà il valore ha il segno e la larghezza è diversa (circt-verilog estende un'uscita
 con segno con zeri, MISURATO) (Q2g); funzione statica il cui valore di ritorno non è scritto tutto su ogni strada
-(per lo standard tiene il valore della chiamata prima, circt-verilog rende 0, MISURATO; Q2e-ter); scrittura in un pezzo
+(per lo standard tiene il valore della chiamata prima, circt-verilog rende 0, MISURATO; Q2e-ter); funzione con
+argomenti `output`, `inout` o `ref` (circt-verilog non ricopia un argomento non scritto, MISURATO; Q2e-quater); scrittura in un pezzo
 di un vettore con indice variabile che può uscire dal vettore (standard: nessuna scrittura; circt-verilog: ultimo bit;
 Verilator: indice troncato; MISURATO; H6-bis); variabile scritta con `=` in un blocco con fronte e nominata in un altro
 blocco con fronte (ordine dei blocchi non definito, IEEE 1800 §4.7; Q5); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).

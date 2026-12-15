@@ -33,6 +33,6 @@ grep -E "operazioni|MISURA_ALBERO|ERRORE" $D/converti.log | head -3
 echo "== N=$N confronto con Verilator, $CICLI cicli"
 $M python3 -I $QUI/../prova_rocket.py --fir $D/el/FnxRocketTop.fir --anno $D/el/FnxRocketTop.anno.json \
   --cicli $CICLI --lavoro $D/prova > $D/prova.log 2>&1; R=$?
-grep -E "PASSO|cicli confrontati|registri confrontati|tempi|MISURA_ALBERO|Differenza|Errore|ERRORE" $D/prova.log | tail -8
+grep -E "PASSO|cicli confrontati|registri confrontati|bit-ciclo|mai confrontati|tempi|MISURA_ALBERO|Differenza|Errore|ERRORE" $D/prova.log | cut -c1-200 | tail -10
 [ $R = 0 ] || { echo "== N=$N CONFRONTO FERMATO (uscita $R)"; exit $R; }
 echo "== N=$N tutto sotto il tetto"

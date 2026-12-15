@@ -156,6 +156,7 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     estensioni = {}
     per_indirizzo, variabili, locali, totali = {}, [], [], {}
     trovati_estensioni_senza_posizione, pin, funzioni_statiche, scritture_parziali, sempre = [], [], [], [], []
+    argomenti_uscita = []
     # visita senza ricorsione (Q2f): (nodo, contenitore, genitore)
     pila = [(albero, None, None)]
     while pila:
@@ -188,6 +189,11 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
                 sinistra = (sinistra.get("fromp") or [None])[0]
         if t == "FUNC" and str(n.get("lifetime", "")).startswith("VSTATIC"):
             funzioni_statiche.append(n)
+        if t == "FUNC":
+            for v in n.get("stmtsp", []):
+                if isinstance(v, dict) and v.get("type") == "VAR" and v.get("varType") == "PORT" \
+                        and v.get("direction") in ("OUTPUT", "INOUT", "REF"):
+                    argomenti_uscita.append((n, v))
         if t in ("MODULE", "IFACE", "FUNC", "TASK"):
             contenitore = n
         if t == "VAR" and (genitore or {}).get("type") not in ("MODULE", "IFACE", "GENBLOCK", "PACKAGE", None):
@@ -233,6 +239,13 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
             trovati.append(f"funzione statica {f.get('name', '?')} ({f.get('loc', '?')}): il valore di ritorno non è "
                            f"scritto tutto su ogni strada prima di essere letto o di uscire; per lo standard tiene il "
                            f"valore della chiamata prima, circt-verilog no (Q2e-ter)")
+    for f, v in argomenti_uscita:
+        # Q2e-quater (revisore esterno giro 25, MISURATO): circt-verilog 1.165 non ricopia un argomento di uscita non
+        # scritto (standard: lo ricopia sempre; Verilator: un terzo valore); la copia è anche una scrittura con '='
+        # che il controllo Q5 non vede. Gli argomenti di uscita delle funzioni non sono supportati.
+        trovati.append(f"funzione {f.get('name', '?')} ({f.get('loc', '?')}): argomento {v.get('direction', '').lower()} "
+                       f"{v.get('origName', v.get('name', '?'))}: argomenti di uscita delle funzioni non supportati; "
+                       f"usare il valore di ritorno (Q2e-quater)")
     if trovati:
         return trovati, []
     if errore_moore:

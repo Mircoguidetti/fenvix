@@ -492,6 +492,11 @@ controllo (a). Giri S8k: 16, 17, 18, 19 NON PULITI (corretti), 20 PULITO.
 **Esito S8k (MISURATO):** il Rocket più grande che sta nella memoria della sessione è quello a **64 core grandi**
 (1.517.711 operazioni, 78.173 registri, 945 memorie): elaborazione, conversione e confronto con le due Verilator
 (300 cicli uguali, copertura dei nomi al 100%) tutti sotto il tetto di 10,7 GB, con picco della macchina 10,23 GB.
+Nota (revisore esterno giro 25, rifatto sul codice di chiusura, `risultati/rocket-64core-300cicli.txt`): i 300 cicli
+sono reset e avvio, senza programma; il confronto stretto copre 143.831.557 bit-ciclo su 5.804.529.300 (2,5%), il
+resto dipende da X; 46.455 nomi non sono mai confrontati in modo stretto, tutti registri senza reset (45.906) o
+memorie (549), controllati sul .fir e dichiarati in `rocket/mai-stretti-64core.txt`. Il programma vero gira sul
+Rocket grande a 1 core (26.000 cicli); a 64 core tutti i core partirebbero insieme dalla stessa ROM con la stessa pila.
 96 core non stanno (la JVM finisce l'heap da 8 GB); 128 core si fermano prima, per la ROM di rocket-chip. Fra 64 e 96
 non si è provato 80: il confronto a 64 core usa già 10,23 GB, e con la crescita misurata da 32 a 64 core (5,88 →
 10,23 GB) 80 core servirebbero circa 12,4 GB (STIMATO, lineare), sopra il tetto. Quindi 64 è il risultato, con il

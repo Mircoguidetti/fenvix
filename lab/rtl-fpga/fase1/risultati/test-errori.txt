@@ -26,6 +26,7 @@ ok       segno_parametro_di_istanza: costrutto che circt-verilog 1.165 traduce i
 ok       funzione_statica_ritorno_non_sempre_scritto: stato iniziale o stato locale che circt-verilog perderebbe: funzione statica f (e,2:18,2:19): il valore di ritorno non è scritto tutto su ogni strada 
 ok       scrittura_di_un_bit_fuori_misura: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (scrittura con indice variabile fuori misura, H6-bis (e,3:41,3
 ok       bloccante_letto_da_un_altro_blocco_con_fronte: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (variabile t scritta con '=' in un blocco con fronte (e,3:3,3:
+ok       funzione_con_argomento_di_uscita: stato iniziale o stato locale che circt-verilog perderebbe: funzione f (e,2:18,2:19): argomento output o: argomenti di uscita delle funzioni non suppo
 ok       statica_locale_letta_da_un_altro_blocco: stato iniziale o stato locale che circt-verilog perderebbe: T.u (e,3:15,3:16): variabile statica locale nominata fuori dal suo blocco (nome gerarchico
 ok       ciclo_while_in_always_clock: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_while_in_always_clock.v":3:3 (Q4)
 ok       ciclo_repeat_in_always_clock: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_repeat_in_always_clock.v":3:3 (Q4)
@@ -74,5 +75,5 @@ ok       firrtl_mlir_reset_non_porta: registro r: reset asincrono non preso dire
 ok       firrtl_mlir_scrittori_senza_port_order: memoria mm: più porte che scrivono senza port_order (wuw 0): ordine non definito (S8i-bis)
 ok       mlir_scrittori_fuori_da_firrtl: memoria mm: più porte che scrivono fuori dalla strada firrtl: il controllo dei clock nel modulo non si può fare (S8i-bis)
 ok       simbolo_interno_usato_fuori_da_hierpath: simboli interni o percorsi ancora usati dopo la pulizia: ['sym'] (S8l)
-76 su 76 casi con l'esito atteso
+77 su 77 casi con l'esito atteso
 uscita 0

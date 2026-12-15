@@ -117,6 +117,12 @@ CASI = [
     ("bloccante_letto_da_un_altro_blocco_con_fronte", "verilog",
      "module T(input clk, input [7:0] b, output reg [7:0] q);\n  reg [7:0] t;\n"
      "  always @(posedge clk) t = b;\n  always @(posedge clk) q <= t;\nendmodule\n", "(Q5)"),
+    # revisore esterno giro 25: argomento di uscita di una funzione (Q2e-quater)
+    ("funzione_con_argomento_di_uscita", "verilog",
+     "module T(input clk, input [7:0] a, input c, output reg [7:0] q);\n"
+     "  function [7:0] f(input [7:0] v, input en, output [7:0] o);\n    if (en) o = v;\n    f = v;\n  endfunction\n"
+     "  reg [7:0] tmp, dummy;\n  always @(posedge clk) begin tmp = 8'hAA; dummy = f(a, c, tmp); q <= tmp; end\n"
+     "endmodule\n", "(Q2e-quater)"),
     ("statica_locale_letta_da_un_altro_blocco", "verilog",
      "module T(input clk, input [7:0] a, output reg [7:0] o);\n  always @(posedge clk) begin : blk\n"
      "    reg [7:0] u;\n    u = a;\n  end\n  always @(posedge clk) o <= blk.u;\nendmodule\n",

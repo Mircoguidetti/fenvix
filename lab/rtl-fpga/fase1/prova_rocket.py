@@ -137,7 +137,7 @@ def main():
         f"mai confrontati in modo stretto (sempre X in Verilator): {len(r['mai_stretti'])} (elenco intero in "
         f"mai_stretti.txt): {sorted(r['mai_stretti'])[:40]}",
         f"tempi (MISURATO, questa macchina): conversione {t_conv:.1f} s, Verilator {t_vl:.1f} s, "
-        f"confronto {t_sim:.1f} s ({r['cicli'] / t_sim:.0f} cicli/s per i tre simulatori insieme)",
+        f"confronto {t_sim:.1f} s ({r['cicli'] / t_sim:.2f} cicli/s per i tre simulatori insieme)",
     ]
     if esito_prog:
         righe.append(esito_prog)

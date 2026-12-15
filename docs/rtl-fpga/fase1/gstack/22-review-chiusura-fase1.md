@@ -4,8 +4,9 @@
 - Verificato: tutto il codice della fase 1 (`git diff 82d769c^ HEAD -- lab/rtl-fpga/ docs/rtl-fpga/contratti/`), con
   11 specialisti; ogni rilievo è stato rifatto con un comando prima di correggerlo; dopo le correzioni sono stati
   rifatti tutti i test e le due prove Rocket con programma (file in `lab/rtl-fpga/fase1/risultati/`).
-- NON verificato: le prove a più core (`misura-core-*.txt`, `divisore-rocket-32core.txt`, `divisore-rocket-64core.txt`)
-  sono di prima di queste correzioni e non sono state rifatte (costano ore). Le correzioni aggiungono solo controlli
+- NON verificato: le misure a più core (`misura-core-*.txt`, `divisore-rocket-32core.txt`, `divisore-rocket-64core.txt`)
+  sono di prima di queste correzioni e non sono state rifatte (costano ore); il confronto a 64 core con Verilator invece
+  è stato rifatto (giro 25, `rocket-64core-300cicli.txt`). Le correzioni aggiungono solo controlli
   che fermano (non cambiano FNX-IR sulla strada FIRRTL), quindi quei numeri restano validi; un rilievo che li
   tocca andrebbe rifatto.
 
@@ -60,11 +61,11 @@ un risultato sbagliato in silenzio, il peggior tipo di errore per il progetto.
 
 ## Prove dopo le correzioni (MISURATO, 15/12)
 Tutti sul codice corretto, file in `lab/rtl-fpga/fase1/risultati/`:
-- `test-errori.txt` 76/76 (dopo il giro 24); `test-lettore.txt` 24/24; `test-operazioni.txt` 5 larghezze × 2 modi, 2.000 cicli uguali;
+- `test-errori.txt` 77/77 (dopo il giro 25); `test-lettore.txt` 24/24; `test-operazioni.txt` 5 larghezze × 2 modi, 2.000 cicli uguali;
   `test-banco.txt` 16 guasti visti su 16; `test-misura.txt` 5/5; `test-memorie.txt` 50 righe "cicli uguali"
-  (25 casi × 2 modi, fra cui `F_LARGO`, `F_DUE_ISTANZE`, `V_SEGNO`, `V_SEGNO_PORTA`, `V_INDICI_E_FUNZIONI`; rifatto dopo il giro 24) e 4 fermate H5 attese; `test-divisore.txt`
-  27 casi × k 2, 4, 8 uguali all'interprete (dopo il giro 24).
-- `picorv32-fine-firmware.txt` (rifatto dopo il giro 24): firmware intero (`ok`), 621.533 cicli uguali a Verilator, uscita 0. Il valore
+  (25 casi × 2 modi, fra cui `F_LARGO`, `F_DUE_ISTANZE`, `V_SEGNO`, `V_SEGNO_PORTA`, `V_INDICI_E_FUNZIONI`; rifatto dopo il giro 25) e 4 fermate H5 attese; `test-divisore.txt`
+  27 casi × k 2, 4, 8 uguali all'interprete (dopo il giro 25).
+- `picorv32-fine-firmware.txt` (rifatto dopo il giro 25): firmware intero (`ok`), 621.533 cicli uguali a Verilator, uscita 0. Il valore
   predefinito di `--cicli` era 200.000 (il firmware non finiva): ora 1.000.000, la prova si ferma da sola alla fine.
 - `rocket-piccolo-programma.txt`: 24.000 cicli uguali, hash finale `19924d6d90606a1a` (lo stesso di prima delle
   correzioni), programma giusto (0xc0ffee01, 0x2d13de8), 156 nomi mai stretti tutti dichiarati, uscita 0.
@@ -130,3 +131,18 @@ sbagliati accettati). Rilievi nuovi, tutti provati con un caso contro Verilator:
   stesso rifiuta. Nessun valore sbagliato accettato. 3 casi nuovi in `test_errori.py`; le forme accettate
   (indice ristretto, pezzo con indice moltiplicato, funzioni con `return` o con tutti i rami) in `V_INDICI_E_FUNZIONI`
   (`test_memorie.py`, 3.000 cicli uguali nei due modi).
+
+### Giro 25 (istanza nuova): NON PULITO, 2 ALTI, 1 MEDIO
+- ALTO (provato): argomento `output` di una funzione non scritto su ogni strada: circt-verilog non lo ricopia,
+  Verilator e lo standard sì (tre valori diversi). MEDIO (provato): la stessa ricopia è una scrittura con `=` che Q5
+  non vedeva. Correzione Q2e-quater: una funzione con argomenti `output`, `inout` o `ref` ferma la conversione (i
+  task si fermavano già, J2). Caso nuovo in `test_errori.py` (77/77); i 5 progetti del revisore si fermano tutti.
+- ALTO (provato): il Rocket più grande (64 core) era confrontato con il banco di prima delle correzioni e senza il
+  controllo dei nomi mai stretti; i documenti dicevano "copertura al 100%" senza dire che il confronto stretto copre
+  il 2,5% dei bit-ciclo. Correzione: confronto rifatto sul codice attuale (300 cicli uguali, stesso hash finale
+  `0f6bfcc778ac3b2d`, picco della macchina 10,19 GB, MISURATO); i 46.455 nomi mai stretti controllati sul .fir
+  (45.906 registri senza reset, 549 memorie) e dichiarati in `rocket/mai-stretti-64core.txt`; seconda prova con
+  l'elenco (uscita 0 se nessun nome nuovo); `misura_core.sh` ora stampa anche i nomi mai stretti e i bit-ciclo;
+  doc 17 corretto. Difesa (dato in mano): il piano approvato S8k chiede per il Rocket più grande la misura e 300 cicli
+  uguali (doc 17, giro 20 PULITO); il programma vero gira sul Rocket grande a 1 core. A 64 core il programma di prova
+  non è adatto così com'è: tutti i core partirebbero dalla stessa ROM con la stessa pila (`rocket/prova/start.S`).
