@@ -94,6 +94,17 @@ CASI = [
      "module S(input [3:0] x, output signed [3:0] y); assign y = x; endmodule\n"
      "module T(input clk, input [3:0] a, output reg [7:0] o);\n  wire [7:0] w;\n  S u(.x(a), .y(w));\n"
      "  always @(posedge clk) o <= w;\nendmodule\n", "porta y"),
+    # Q2g, regola generale (revisore esterno giro 23): costanti con segno in un contesto senza segno
+    ("segno_localparam_in_somma", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] q);\n  localparam signed [3:0] P = -3;\n"
+     "  always @(posedge clk) q <= a + P;\nendmodule\n", "esteso con zeri da Verilator"),
+    ("segno_letterale_in_somma", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] q);\n  always @(posedge clk) q <= a + 4'shD;\n"
+     "endmodule\n", "esteso con zeri da Verilator"),
+    ("segno_parametro_di_istanza", "verilog",
+     "module S #(parameter signed [3:0] P = 0)(input [7:0] x, output [7:0] y); assign y = x + P; endmodule\n"
+     "module T(input clk, input [7:0] a, output reg [7:0] q);\n  wire [7:0] y;\n  S #(.P(-3)) u(.x(a), .y(y));\n"
+     "  always @(posedge clk) q <= y;\nendmodule\n", "esteso con zeri da Verilator"),
     ("statica_locale_letta_da_un_altro_blocco", "verilog",
      "module T(input clk, input [7:0] a, output reg [7:0] o);\n  always @(posedge clk) begin : blk\n"
      "    reg [7:0] u;\n    u = a;\n  end\n  always @(posedge clk) o <= blk.u;\nendmodule\n",

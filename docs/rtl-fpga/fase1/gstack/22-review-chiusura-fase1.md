@@ -60,11 +60,11 @@ un risultato sbagliato in silenzio, il peggior tipo di errore per il progetto.
 
 ## Prove dopo le correzioni (MISURATO, 15/12)
 Tutti sul codice corretto, file in `lab/rtl-fpga/fase1/risultati/`:
-- `test-errori.txt` 70/70 (dopo il giro 22); `test-lettore.txt` 24/24; `test-operazioni.txt` 5 larghezze × 2 modi, 2.000 cicli uguali;
+- `test-errori.txt` 73/73 (dopo il giro 23); `test-lettore.txt` 24/24; `test-operazioni.txt` 5 larghezze × 2 modi, 2.000 cicli uguali;
   `test-banco.txt` 16 guasti visti su 16; `test-misura.txt` 5/5; `test-memorie.txt` 48 righe "cicli uguali"
-  (24 casi × 2 modi, fra cui `F_LARGO`, `F_DUE_ISTANZE`, `V_SEGNO`, `V_SEGNO_PORTA`; rifatto dopo il giro 22) e 4 fermate H5 attese; `test-divisore.txt`
+  (24 casi × 2 modi, fra cui `F_LARGO`, `F_DUE_ISTANZE`, `V_SEGNO`, `V_SEGNO_PORTA`; rifatto dopo il giro 23) e 4 fermate H5 attese; `test-divisore.txt`
   25 casi × k 2, 4, 8 uguali all'interprete.
-- `picorv32-fine-firmware.txt` (rifatto dopo il giro 22): firmware intero (`ok`), 621.533 cicli uguali a Verilator, uscita 0. Il valore
+- `picorv32-fine-firmware.txt` (rifatto dopo il giro 23): firmware intero (`ok`), 621.533 cicli uguali a Verilator, uscita 0. Il valore
   predefinito di `--cicli` era 200.000 (il firmware non finiva): ora 1.000.000, la prova si ferma da sola alla fine.
 - `rocket-piccolo-programma.txt`: 24.000 cicli uguali, hash finale `19924d6d90606a1a` (lo stesso di prima delle
   correzioni), programma giusto (0xc0ffee01, 0x2d13de8), 156 nomi mai stretti tutti dichiarati, uscita 0.
@@ -90,3 +90,18 @@ Tutti sul codice corretto, file in `lab/rtl-fpga/fase1/risultati/`:
 - Visti dal revisore, non rilievi: le prove a 64 core sono di prima delle correzioni (già scritto sopra come NON
   verificato); il confronto stretto del Rocket grande copre il 2,2% dei bit-ciclo, il resto dipende da X (regola P1:
   nei due Verilator quei bit sono diversi, quindi non definiti).
+
+### Giro 23 (istanza nuova): NON PULITO, 1 CRITICO
+- CRITICO (provato): una costante con segno (letterale `4'shD`, `localparam signed`, parametro con segno anche dato
+  all'istanza) in un'espressione senza segno passava: circt-verilog la piega già estesa con il segno
+  (`moore.constant -3 : l8`, nessun `moore.sext` da controllare), Verilator e lo standard con zeri (prova:
+  interprete 0x4f, Verilator 0x5f).
+- Giudizio del capo: due giri di seguito hanno trovato un caso nuovo della stessa famiglia, quindi la correzione a
+  pezzi non bastava. Correzione alla radice (deciso da Claude, da rivedere): regola generale sull'albero di
+  Verilator **subito dopo V3Width** (`--dump-tree-json --dumpi-V3Width 3`, strumento non modificato), dove le
+  costanti non sono ancora piegate: ogni `EXTEND` (estensione con zeri) con un figlio con segno ferma la
+  conversione (`estensioni_con_zeri_di_valori_con_segno`). È la definizione stessa del caso sbagliato: un valore con
+  segno in un contesto senza segno. I controlli di prima (posizioni `moore.sext`/`EXTENDS`, porte) restano.
+- Prove (MISURATO): i 19 progetti del revisore: i 9 sbagliati si fermano tutti, i 10 giusti passano e restano uguali
+  a Verilator per 300 cicli; picorv32: nessun `EXTEND` con figlio con segno (nessuna fermata nuova); 3 casi nuovi in
+  `test_errori.py` (73/73).

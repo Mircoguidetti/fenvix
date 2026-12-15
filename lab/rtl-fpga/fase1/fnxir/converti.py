@@ -117,13 +117,21 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
             f.write(testo)
         # `begin_keywords: circt-verilog -E toglie la direttiva; la stessa versione va data a Verilator (Q2f-bis)
         lingua = _lingua_begin_keywords(file_v)
-        _esegui([os.path.join(base, "inst", "bin", "verilator"), "--json-only", "-Wno-fatal", "-Wno-lint",
-                 "-Wno-style", *lingua, "--top-module", top, "-Mdir", tmp, unico])
-        nomi = [x for x in os.listdir(tmp) if x.endswith(".tree.json")]
-        if len(nomi) != 1:
-            raise ErroreConversione(f"Verilator --json-only: atteso un file .tree.json, trovati {nomi}")
+        # Q2g: anche l'albero subito dopo V3Width (--dumpi-V3Width), dove le costanti con segno non sono ancora
+        # piegate (nell'albero finale una costante estesa non si vede più: revisore esterno giro 23, MISURATO)
+        _esegui([os.path.join(base, "inst", "bin", "verilator"), "--json-only", "--dump-tree-json",
+                 "--dumpi-V3Width", "3", "-Wno-fatal", "-Wno-lint", "-Wno-style", *lingua, "--top-module", top,
+                 "-Mdir", tmp, unico])
+        tutti = [x for x in os.listdir(tmp) if x.endswith(".tree.json")]
+        nomi = [x for x in tutti if not re.search(r"_\d{3}_[\w-]+\.tree\.json$", x)]
+        dopo_width = [x for x in tutti if re.search(r"_\d{3}_width\.tree\.json$", x)]
+        if len(nomi) != 1 or len(dopo_width) != 1:
+            raise ErroreConversione(f"Verilator --json-only: attesi un albero finale e uno dopo V3Width, trovati "
+                                    f"{sorted(tutti)}")
         with open(os.path.join(tmp, nomi[0])) as f:
             albero = json.load(f)
+        with open(os.path.join(tmp, dopo_width[0])) as f:
+            zeri_su_segno = estensioni_con_zeri_di_valori_con_segno(json.load(f))
         with open(os.path.join(tmp, nomi[0]).replace(".tree.json", ".tree.meta.json")) as f:
             lettere = [k for k, v in json.load(f).get("files", {}).items()
                        if os.path.realpath(str(v.get("realpath", ""))) == os.path.realpath(unico)]
@@ -218,7 +226,36 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     sbagliate = estensioni_diverse_da_verilator(moore, estensioni, 1 if lingua else 0)
     sbagliate += [f"estensione di Verilator senza posizione nel testo: {x}" for x in trovati_estensioni_senza_posizione]
     sbagliate += porte_con_segno_di_larghezza_diversa(pin, per_indirizzo)
-    return trovati, sbagliate
+    return trovati, zeri_su_segno + sbagliate
+
+
+def estensioni_con_zeri_di_valori_con_segno(albero):
+    """Q2g, regola generale (revisore esterno giro 23): nell'albero di Verilator subito dopo V3Width, un EXTEND
+    (estensione con zeri) il cui figlio ha il segno è un valore con segno in un contesto senza segno (IEEE 1800
+    §11.8.1). circt-verilog 1.165 estende i valori con segno con il segno anche lì (MISURATO: variabili, `$signed`,
+    letterali `4'shD`, parametri e localparam con segno), quindi ogni caso ferma la conversione. Prudente: se
+    circt-verilog in qualche caso lo facesse giusto, la conversione si ferma lo stesso."""
+    per_indirizzo = {}
+    pila = [albero]
+    while pila:
+        n = pila.pop()
+        if isinstance(n, list):
+            pila.extend(n)
+        elif isinstance(n, dict):
+            if "addr" in n:
+                per_indirizzo[n["addr"]] = n
+            pila.extend(v for v in n.values() if isinstance(v, (dict, list)))
+    trovate = {}
+    for n in per_indirizzo.values():
+        if n.get("type") != "EXTEND":
+            continue
+        figlio = (n.get("lhsp") or [None])[0]
+        if isinstance(figlio, dict) and _tipo(per_indirizzo, figlio).get("signed"):
+            m = re.match(r"[a-z]+,(\d+):(\d+),", str(n.get("loc", "")))
+            chiave = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+            trovate[chiave] = (f"riga {chiave[0]} colonna {chiave[1]}: valore con segno ({figlio.get('type')} "
+                               f"{figlio.get('name', '')}) esteso con zeri da Verilator, con il segno da circt-verilog")
+    return [trovate[k] for k in sorted(trovate)]
 
 
 _LARGHEZZA_PAROLA = {"integer": 32, "int": 32, "shortint": 16, "longint": 64, "byte": 8, "bit": 1, "logic": 1,

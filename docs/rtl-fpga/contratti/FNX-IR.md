@@ -138,7 +138,9 @@ valore iniziale, o che non è scritta tutta come prima istruzione del suo blocco
 stato, Q2e) o nominata con un nome gerarchico fuori dal suo blocco; ciclo `for`/`while` in un processo che arriva
 al passo `llhd-deseq` di CIRCT (Q4); operando con segno esteso in un'espressione senza segno, per esempio
 `$signed(a4) + b8` (circt-verilog 1.165 lo estende con il segno, lo standard IEEE 1800 §11.8.1 e Verilator con zeri,
-MISURATO): ogni `moore.sext` del testo appena importato, prima di `cse`, deve stare nella stessa riga e colonna di un
+MISURATO): ogni `EXTEND` (estensione con zeri) con un figlio con segno nell'albero di Verilator subito dopo
+V3Width (variabili, `$signed`, letterali e parametri con segno: nell'albero finale le costanti sono già piegate);
+ogni `moore.sext` del testo appena importato, prima di `cse`, deve stare nella stessa riga e colonna di un
 `EXTENDS` di Verilator, e nessun `moore.zext` dove Verilator fa solo `EXTENDS`; connessione di porta di un
 sottomodulo in cui la parte che dà il valore ha il segno e la larghezza è diversa (circt-verilog estende un'uscita
 con segno con zeri, MISURATO) (Q2g); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).

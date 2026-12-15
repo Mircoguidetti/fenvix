@@ -16,10 +16,13 @@ ok       statica_locale_scritta_a_pezzi_in_funzione: stato iniziale o stato loca
 ok       statica_locale_letta_con_nome_gerarchico: stato iniziale o stato locale che circt-verilog perderebbe: T.u (e,3:15,3:16): variabile statica locale che può portare un valore tra due attivazioni 
 ok       valore_iniziale_nel_ramo_macro_verilator_minuscola: stato iniziale o stato locale che circt-verilog perderebbe: T.q (e,2:19,2:20): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
 ok       valore_iniziale_nel_ramo_senza_systemverilog: stato iniziale o stato locale che circt-verilog perderebbe: T.t (e,2:13,2:14): valore iniziale su un tipo UNPACKARRAYDTYPE. Spostarlo su un registro s
-ok       segno_somma_con_senza_segno: estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo standard (riga 2 colonna 30: circt-verilog estende c
-ok       segno_mux_con_senza_segno: estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo standard (riga 3 colonna 34: circt-verilog estende c
-ok       segno_confronto_dopo_estensione_giusta: estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo standard (riga 3 colonna 47: circt-verilog estende c
+ok       segno_somma_con_senza_segno: estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo standard (riga 2 colonna 30: valore con segno (VARRE
+ok       segno_mux_con_senza_segno: estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo standard (riga 3 colonna 34: valore con segno (VARRE
+ok       segno_confronto_dopo_estensione_giusta: estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo standard (riga 3 colonna 47: valore con segno (VARRE
 ok       segno_uscita_di_sottomodulo_piu_larga: estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo standard (porta y (e,4:15,4:16): con segno, 4 bit co
+ok       segno_localparam_in_somma: estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo standard (riga 3 colonna 34: valore con segno (VARRE
+ok       segno_letterale_in_somma: estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo standard (riga 2 colonna 34: valore con segno (CONST
+ok       segno_parametro_di_istanza: estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo standard (riga 1 colonna 89: valore con segno (VARRE
 ok       statica_locale_letta_da_un_altro_blocco: stato iniziale o stato locale che circt-verilog perderebbe: T.u (e,3:15,3:16): variabile statica locale nominata fuori dal suo blocco (nome gerarchico
 ok       ciclo_while_in_always_clock: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_while_in_always_clock.v":3:3 (Q4)
 ok       ciclo_repeat_in_always_clock: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_repeat_in_always_clock.v":3:3 (Q4)
@@ -68,5 +71,5 @@ ok       firrtl_mlir_reset_non_porta: registro r: reset asincrono non preso dire
 ok       firrtl_mlir_scrittori_senza_port_order: memoria mm: più porte che scrivono senza port_order (wuw 0): ordine non definito (S8i-bis)
 ok       mlir_scrittori_fuori_da_firrtl: memoria mm: più porte che scrivono fuori dalla strada firrtl: il controllo dei clock nel modulo non si può fare (S8i-bis)
 ok       simbolo_interno_usato_fuori_da_hierpath: simboli interni o percorsi ancora usati dopo la pulizia: ['sym'] (S8l)
-70 su 70 casi con l'esito atteso
+73 su 73 casi con l'esito atteso
 uscita 0
