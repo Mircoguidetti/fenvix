@@ -9,6 +9,7 @@ Casi sulla strada firtool (FIRRTL -> firtool -> circt-opt -> converti.py; Verila
   F_LETTURA_MORTA(0) porta di lettura (latenza 1 e 0) che dopo l'appiattimento non serve a niente (S8f);
   F_PAROLE nomi che firtool cambia (istanza reg, registri time e small, con small_1 già libero) (S8g);
   F_DOPPIO_VAR, F_DOPPIA_ISTANZA nomi ambigui nel Verilog di firtool: il confronto deve fermarsi (H5, S8g);
+  F_LARGO registro da 20.000 bit (limite delle cifre di Python);
   F_DUE_ISTANZE modulo istanziato due volte con hw.hierpath e simboli interni (S8l);
   F_TRE_SCRITTORI memoria con più porte che scrivono (S8i-bis; con una read_write_port la conversione si
   ferma, vedi test_errori);
@@ -377,6 +378,20 @@ FIRRTL = {
     connect m.w.clk, clock
     connect m.w.data, d
     connect m.w.mask, UInt<1>(1)
+""", None),
+    # valori più larghi di 14.280 bit (4.300 cifre decimali, limite di Python 3.11+): registro da 20.000 bit con somma,
+    # concatenazione e costante larga (trovato con Rocket a 64 core, S8k)
+    "F_LARGO": (TESTA + """circuit F_LARGO :
+  public module F_LARGO :
+    input clock : Clock
+    input reset : UInt<1>
+    input a : UInt<8>
+    output o : UInt<8>
+    output p : UInt<1>
+    regreset r : UInt<20000>, clock, reset, UInt<20000>(0)
+    connect r, tail(add(cat(bits(r, 19991, 0), a), UInt<20000>(""" + str((1 << 19999) + 12345) + """)), 1)
+    connect o, bits(r, 19999, 19992)
+    connect p, xorr(r)
 """, None),
     # S8l: modulo istanziato due volte con un dontTouch su un filo di una sola istanza (firtool scrive hw.hierpath e
     # simboli interni; senza la pulizia S8l l'appiattimento lascia 2 moduli)

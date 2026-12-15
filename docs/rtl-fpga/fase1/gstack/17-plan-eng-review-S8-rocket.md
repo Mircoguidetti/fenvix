@@ -466,3 +466,34 @@ Rocket a 1 core senza e con la pulizia (FNX-IR identico, 1.264.568 byte), ha rif
 test_memorie con la pulizia attiva (0 simboli tolti nei test), ha controllato che ogni forma di riferimento a un
 simbolo in MLIR (`#hw.innerNameRef`, `sv.verbatim`, `sv.bind`, `sv.xmr.ref`) contiene `@nome` e quindi è vista dal
 controllo (a). Giri S8k: 16, 17, 18, 19 NON PULITI (corretti), 20 PULITO.
+
+## Risultati S8k (MISURATI il 15/12, `lab/rtl-fpga/fase1/risultati/misura-core.txt`) e correzione S8m
+
+| core | operazioni | registri | memorie | elaborazione: picco albero / heap vivo | conversione | confronto 300 cicli: picco albero (macchina) | cicli uguali |
+|---|---|---|---|---|---|---|---|
+| 2 | 58.155 | 3.125 | 103 | 0,73 GB / 197 MB, 10 s | 0,26 GB, 7 s | 2,31 GB (2,87), 103 s | 300 |
+| 4 | 105.725 | 5.529 | 135 | 1,20 GB / 338 MB, 8 s | 0,34 GB, 10 s | 2,54 GB (2,78), 127 s | 300 |
+| 8 | 198.449 | 10.401 | 205 | 1,83 GB / 613 MB, 11 s | 0,54 GB, 16 s | 2,72 GB (2,97), 201 s | 300 |
+| 16 | 387.231 | 20.093 | 321 | 2,79 GB / 1.261 MB, 19 s | 0,99 GB, 33 s | 3,57 GB (4,12), 368 s | 300 |
+| 32 | 764.068 | 39.453 | 529 | 5,64 GB / 3.171 MB, 27 s | 1,82 GB, 65 s | 5,67 GB (5,88), 686 s | 300 |
+| 64 (prima di S8m) | 1.517.711 | 78.173 | 945 | heap vivo 6.273 MB | 3,53 GB, 145 s | fermato: `ValueError` nell'interprete generato, picco 9,49 GB (9,70) | - |
+| 64 (con S8m) | 1.517.711 | 78.173 | 945 | heap vivo come sopra | 3,55 GB, 144 s | **9,69 GB (10,23)**, 1.630 s; 77.209 registri e 945 memorie confrontati | **300** |
+| 128 | - | - | - | fermata da rocket-chip: `require` in `TLROM` (`BootROM.scala:49`, la ROM da 64 KB non contiene il DTB di 128 core), picco 6,90 GB | - | - | - |
+| 96 | - | - | - | `OutOfMemoryError` della JVM con `-Xmx8g` (picco 9,22 GB): "non sta con heap fino a 8 GB" | - | - | - |
+
+- N = 64 non si è fermato per la memoria: Python 3.11+ rifiuta la conversione fra interi e testo decimale oltre
+  4.300 cifre (circa 14.280 bit) e l'interprete generato scrive in decimale le maschere dei valori larghi.
+- **S8m (correzione, deciso da Claude, da rivedere nella revisione di chiusura della fase 1):** `ops.py`, importato
+  da tutti i moduli di `fnxir` e da `banco/confronto.py`, toglie quel limite (`sys.set_int_max_str_digits(0)`):
+  FNX-IR non ha limite di larghezza (contratto §1). Test nuovo `F_LARGO` (registro da 20.000 bit con somma,
+  concatenazione, costante larga e `xorr`): 300 cicli uguali alle due Verilator nei due modi; senza la correzione si
+  ferma con lo stesso `ValueError` (MISURATO). N = 64 si rifà con la correzione.
+
+**Esito S8k (MISURATO):** il Rocket più grande che sta nella memoria della sessione è quello a **64 core grandi**
+(1.517.711 operazioni, 78.173 registri, 945 memorie): elaborazione, conversione e confronto con le due Verilator
+(300 cicli uguali, copertura dei nomi al 100%) tutti sotto il tetto di 10,7 GB, con picco della macchina 10,23 GB.
+96 core non stanno (la JVM finisce l'heap da 8 GB); 128 core si fermano prima, per la ROM di rocket-chip. Fra 64 e 96
+non si è provato 80: il confronto a 64 core usa già 10,23 GB, e con la crescita misurata da 32 a 64 core (5,88 →
+10,23 GB) 80 core servirebbero circa 12,4 GB (STIMATO, lineare), sopra il tetto. Quindi 64 è il risultato, con il
+limite vero fra 64 e 80 core (STIMATO). Chi consuma la memoria a 64 core: il confronto (Verilator × 2 e interprete
+generato insieme), non la conversione (3,55 GB).

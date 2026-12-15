@@ -1,0 +1,5 @@
+== N=96 elaborazione -Xmx8g
+MISURA_ALBERO: uscita 1, 78 s, picco della memoria di tutti i processi insieme 9.22 GB, picco della macchina 9.76 GB (campioni ogni 0,2 s)
+== N=96 OutOfMemoryError della JVM
+== N=96 ELABORAZIONE FERMATA (uscita 1)
+FINE 1

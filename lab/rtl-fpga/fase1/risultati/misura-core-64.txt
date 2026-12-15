@@ -1,0 +1,16 @@
+== N=64 elaborazione -Xmx8g
+MISURA_ALBERO: uscita 0, 54 s, picco della memoria di tutti i processi insieme 8.41 GB, picco della macchina 8.95 GB (campioni ogni 0,2 s)
+heap vivo massimo dopo una GC: 6273 MB
+== N=64 conversione
+FnxRocketTop: 1517711 operazioni, 78173 registri, 945 memorie, 1 ingressi, 1 uscite
+MISURA_ALBERO: uscita 0, 144 s, picco della memoria di tutti i processi insieme 3.55 GB, picco della macchina 4.09 GB (campioni ogni 0,2 s)
+== N=64 confronto con Verilator, 300 cicli
+PASSO: firtool e conversione
+PASSO: compilazione Verilator (conversione 298.4 s)
+PASSO: confronto (Verilator 754.9 s)
+cicli confrontati: 300 (stato e uscite uguali a ogni ciclo sui bit stretti, P1), hash finale 0f6bfcc778ac3b2d
+registri confrontati: 77209, memorie: 945
+tempi (MISURATO, questa macchina): conversione 298.4 s, Verilator 754.9 s, confronto 549.6 s (1 cicli/s per i tre simulatori insieme)
+MISURA_ALBERO: uscita 0, 1630 s, picco della memoria di tutti i processi insieme 9.69 GB, picco della macchina 10.23 GB (campioni ogni 0,2 s)
+== N=64 tutto sotto il tetto
+FINE 0

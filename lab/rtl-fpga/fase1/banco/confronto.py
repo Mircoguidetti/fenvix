@@ -19,6 +19,7 @@ import sys
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
 sys.path.insert(0, os.path.join(QUI, "..", "fnxir"))
+import ops  # noqa: E402,F401  (toglie il limite delle cifre per i valori larghi nell'hash, vedi ops.py)
 
 
 class Differenza(Exception):

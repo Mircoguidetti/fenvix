@@ -1,0 +1,87 @@
+== N=2 elaborazione -Xmx8g
+MISURA_ALBERO: uscita 0, 10 s, picco della memoria di tutti i processi insieme 0.73 GB, picco della macchina 1.41 GB (campioni ogni 0,2 s)
+heap vivo massimo dopo una GC: 197 MB
+== N=2 conversione
+FnxRocketTop: 58155 operazioni, 3125 registri, 103 memorie, 1 ingressi, 1 uscite
+MISURA_ALBERO: uscita 0, 7 s, picco della memoria di tutti i processi insieme 0.26 GB, picco della macchina 1.05 GB (campioni ogni 0,2 s)
+== N=2 confronto con Verilator, 300 cicli
+PASSO: firtool e conversione
+PASSO: compilazione Verilator (conversione 15.7 s)
+PASSO: confronto (Verilator 64.7 s)
+cicli confrontati: 300 (stato e uscite uguali a ogni ciclo sui bit stretti, P1), hash finale 90690c681a4854da
+registri confrontati: 3091, memorie: 103
+tempi (MISURATO, questa macchina): conversione 15.7 s, Verilator 64.7 s, confronto 22.0 s (14 cicli/s per i tre simulatori insieme)
+MISURA_ALBERO: uscita 0, 103 s, picco della memoria di tutti i processi insieme 2.31 GB, picco della macchina 2.87 GB (campioni ogni 0,2 s)
+== N=2 tutto sotto il tetto
+== N=4 elaborazione -Xmx8g
+MISURA_ALBERO: uscita 0, 8 s, picco della memoria di tutti i processi insieme 1.20 GB, picco della macchina 1.69 GB (campioni ogni 0,2 s)
+heap vivo massimo dopo una GC: 338 MB
+== N=4 conversione
+FnxRocketTop: 105725 operazioni, 5529 registri, 135 memorie, 1 ingressi, 1 uscite
+MISURA_ALBERO: uscita 0, 10 s, picco della memoria di tutti i processi insieme 0.34 GB, picco della macchina 0.87 GB (campioni ogni 0,2 s)
+== N=4 confronto con Verilator, 300 cicli
+PASSO: firtool e conversione
+PASSO: compilazione Verilator (conversione 20.6 s)
+PASSO: confronto (Verilator 68.7 s)
+cicli confrontati: 300 (stato e uscite uguali a ogni ciclo sui bit stretti, P1), hash finale 1907c2b30a232c51
+registri confrontati: 5465, memorie: 135
+tempi (MISURATO, questa macchina): conversione 20.6 s, Verilator 68.7 s, confronto 35.6 s (8 cicli/s per i tre simulatori insieme)
+MISURA_ALBERO: uscita 0, 127 s, picco della memoria di tutti i processi insieme 2.54 GB, picco della macchina 2.78 GB (campioni ogni 0,2 s)
+== N=4 tutto sotto il tetto
+== N=8 elaborazione -Xmx8g
+MISURA_ALBERO: uscita 0, 11 s, picco della memoria di tutti i processi insieme 1.83 GB, picco della macchina 2.31 GB (campioni ogni 0,2 s)
+heap vivo massimo dopo una GC: 613 MB
+== N=8 conversione
+FnxRocketTop: 198449 operazioni, 10401 registri, 205 memorie, 1 ingressi, 1 uscite
+MISURA_ALBERO: uscita 0, 16 s, picco della memoria di tutti i processi insieme 0.54 GB, picco della macchina 1.01 GB (campioni ogni 0,2 s)
+== N=8 confronto con Verilator, 300 cicli
+PASSO: firtool e conversione
+PASSO: compilazione Verilator (conversione 38.2 s)
+PASSO: confronto (Verilator 96.9 s)
+cicli confrontati: 300 (stato e uscite uguali a ogni ciclo sui bit stretti, P1), hash finale c62bdd066a7db885
+registri confrontati: 10277, memorie: 205
+tempi (MISURATO, questa macchina): conversione 38.2 s, Verilator 96.9 s, confronto 62.5 s (5 cicli/s per i tre simulatori insieme)
+MISURA_ALBERO: uscita 0, 201 s, picco della memoria di tutti i processi insieme 2.72 GB, picco della macchina 2.97 GB (campioni ogni 0,2 s)
+== N=8 tutto sotto il tetto
+== N=16 elaborazione -Xmx8g
+MISURA_ALBERO: uscita 0, 19 s, picco della memoria di tutti i processi insieme 2.79 GB, picco della macchina 3.29 GB (campioni ogni 0,2 s)
+heap vivo massimo dopo una GC: 1261 MB
+== N=16 conversione
+FnxRocketTop: 387231 operazioni, 20093 registri, 321 memorie, 1 ingressi, 1 uscite
+MISURA_ALBERO: uscita 0, 33 s, picco della memoria di tutti i processi insieme 0.99 GB, picco della macchina 1.47 GB (campioni ogni 0,2 s)
+== N=16 confronto con Verilator, 300 cicli
+PASSO: firtool e conversione
+PASSO: compilazione Verilator (conversione 69.0 s)
+PASSO: confronto (Verilator 173.6 s)
+cicli confrontati: 300 (stato e uscite uguali a ogni ciclo sui bit stretti, P1), hash finale 89229e4340664475
+registri confrontati: 19849, memorie: 321
+tempi (MISURATO, questa macchina): conversione 69.0 s, Verilator 173.6 s, confronto 119.0 s (3 cicli/s per i tre simulatori insieme)
+MISURA_ALBERO: uscita 0, 368 s, picco della memoria di tutti i processi insieme 3.57 GB, picco della macchina 4.12 GB (campioni ogni 0,2 s)
+== N=16 tutto sotto il tetto
+== N=32 elaborazione -Xmx8g
+MISURA_ALBERO: uscita 0, 27 s, picco della memoria di tutti i processi insieme 5.64 GB, picco della macchina 6.16 GB (campioni ogni 0,2 s)
+heap vivo massimo dopo una GC: 3171 MB
+== N=32 conversione
+FnxRocketTop: 764068 operazioni, 39453 registri, 529 memorie, 1 ingressi, 1 uscite
+MISURA_ALBERO: uscita 0, 65 s, picco della memoria di tutti i processi insieme 1.82 GB, picco della macchina 2.34 GB (campioni ogni 0,2 s)
+== N=32 confronto con Verilator, 300 cicli
+PASSO: firtool e conversione
+PASSO: compilazione Verilator (conversione 127.6 s)
+PASSO: confronto (Verilator 297.3 s)
+cicli confrontati: 300 (stato e uscite uguali a ogni ciclo sui bit stretti, P1), hash finale d88013b90f484058
+registri confrontati: 38969, memorie: 529
+tempi (MISURATO, questa macchina): conversione 127.6 s, Verilator 297.3 s, confronto 247.8 s (1 cicli/s per i tre simulatori insieme)
+MISURA_ALBERO: uscita 0, 686 s, picco della memoria di tutti i processi insieme 5.67 GB, picco della macchina 5.88 GB (campioni ogni 0,2 s)
+== N=32 tutto sotto il tetto
+== N=64 elaborazione -Xmx8g
+MISURA_ALBERO: uscita 0, 53 s, picco della memoria di tutti i processi insieme 8.28 GB, picco della macchina 8.82 GB (campioni ogni 0,2 s)
+heap vivo massimo dopo una GC: 6273 MB
+== N=64 conversione
+FnxRocketTop: 1517711 operazioni, 78173 registri, 945 memorie, 1 ingressi, 1 uscite
+MISURA_ALBERO: uscita 0, 145 s, picco della memoria di tutti i processi insieme 3.53 GB, picco della macchina 4.05 GB (campioni ogni 0,2 s)
+== N=64 confronto con Verilator, 300 cicli
+PASSO: firtool e conversione
+PASSO: compilazione Verilator (conversione 268.7 s)
+MISURA_ALBERO: uscita 1, 999 s, picco della memoria di tutti i processi insieme 9.49 GB, picco della macchina 9.70 GB (campioni ogni 0,2 s)
+== N=64 CONFRONTO FERMATO (uscita 1)
+FINE

@@ -78,3 +78,37 @@ sul codice finale (MISURATO, `lab/rtl-fpga/fase1/risultati/`):
 compilati e il codice nuovo Claude lo scrive in minuti o ore. Il tempo vero va nelle revisioni: qui sono state la
 parte più lunga, e hanno trovato buchi veri. Per il resto della fase 1 la stima resta in giorni, perché la parte lenta
 sono gli strumenti esterni (Chipyard, Scala, compilazione di Rocket), non il codice. A fine fase si confronta di nuovo.
+
+## Stima contro tempo vero, fase 1 intera (aggiunta del 15/12/2026, sera)
+
+Cosa ha verificato / cosa NON ha verificato:
+- **Verificato (MISURATO, `git log --date=iso -- lab/rtl-fpga/fase1`, registro gstack righe 1-44):** il codice della
+  fase 1 va dal commit `30322da` (convertitore e interprete) al commit `242eec2` (review S8k/S8l), tutto il 15/12;
+  il registro gstack ha 44 righe, tutte con revisore esterno: 42 per la fase 1 e 2 `plan-ceo-review` (righe 15 e 21)
+  per la fase 0 e per questa stima.
+- **RIPORTATO (thread):** il via di Mirco alle 10:16 UTC del 15/12.
+- **NON verificato:** l'orologio dei commit e quello della macchina differiscono (commit `242eec2` alle 16:56, `date`
+  della macchina 18:25 poco dopo): le durate qui sotto sono contate con `date` della macchina, arrotondate all'ora.
+
+| Lavoro (piano v4, fase 1) | Stima | Tempo vero (circa) | Rapporto |
+| --- | --- | --- | --- |
+| Strumenti, PicoRV32 di riferimento, convertitore, interprete, traguardo M1 | 5,5 g | 3 h | molto prima |
+| Rocket (rocket-chip da solo, voce D della catena) | 2 g | 2 h, compresi S8b-S8g | molto prima |
+| Divisore v0 e prova del chip diviso | 1 g | 1 h | molto prima |
+| Rocket piccolo diviso | 1 g | 0,5 h | molto prima |
+| Rocket grande in 15 GB e numeri per la fase 2 | 1 g | 3 h (S8h-S8m, 64 core) | molto prima |
+| gstack e revisore | 2 g | dentro le righe sopra (più della metà del tempo) | - |
+| **Totale** | **12,5 g** | **circa 8 h** | **molto prima** |
+
+**Regola (piano, "Stime da senior"):** la fase è finita molto prima della stima, quindi il codice si considera da
+junior: si rivede da capo, e se manca qualcosa si butta e si rifà. Come la applico:
+1. Una `review` gstack completa con tutti gli specialisti su **tutto** il codice della fase 1 (non solo l'ultimo
+   tratto): `git diff 82d769c^ HEAD -- lab/rtl-fpga/` (rapporto 22).
+2. Un revisore esterno nuovo che riceve solo l'obiettivo della fase 1 (piano v4, "Alla fine esiste") e i file, con
+   la domanda: cosa manca o è sbagliato rispetto all'obiettivo, con prova.
+3. Ogni parte che uno dei due trova mancante o sbagliata alla radice si butta e si rifà; un difetto locale si
+   corregge e ripassa dal giro.
+
+**Perché la stima era sbagliata (STIMATO, come per la prima metà):** le stime erano giorni di una persona; gli
+strumenti esterni (CIRCT, rocket-chip, mill, Verilator) si sono installati in minuti e il codice Claude lo scrive in
+minuti. Per la fase 2 la stima va rifatta in ore di Claude più tempo di revisione, con la stessa regola.

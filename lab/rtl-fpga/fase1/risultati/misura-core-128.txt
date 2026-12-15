@@ -1,0 +1,4 @@
+== N=128 elaborazione -Xmx8g
+MISURA_ALBERO: uscita 1, 71 s, picco della memoria di tutti i processi insieme 6.90 GB, picco della macchina 7.42 GB (campioni ogni 0,2 s)
+== N=128 ELABORAZIONE FERMATA (uscita 1)
+FINE 1

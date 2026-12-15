@@ -4,6 +4,14 @@ Ogni operazione: nome -> (numero di argomenti valore, numero di argomenti interi
 La funzione riceve (larghezza del risultato, larghezze degli argomenti, valori, interi) e ritorna un intero >= 0
 già mascherato sulla larghezza del risultato. I valori sono interi senza segno.
 """
+import sys
+
+# FNX-IR non ha limite di larghezza (contratto §1): i valori larghi si scrivono e si leggono come numeri decimali nel
+# testo FNX-IR, nel MLIR e nel codice generato dall'interprete. Python 3.11+ rifiuta per sicurezza la conversione
+# fra testo decimale e interi oltre 4.300 cifre (circa 14.280 bit); qui il limite si toglie per tutti i moduli che
+# importano questa tabella (trovato con Rocket a 64 core, S8k: ValueError nell'interprete generato).
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(0)
 
 
 def maschera(w):
