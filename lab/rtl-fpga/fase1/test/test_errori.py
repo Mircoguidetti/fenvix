@@ -72,6 +72,11 @@ CASI = [
      "module T(input clk, input [7:0] a, output reg [3:0] o);\n  reg [3:0] c; integer i;\n"
      "  always @(posedge clk) begin\n    c = 0;\n    for (i = 0; i < 8; i = i + 1) c = c + a[i];\n"
      "    o <= c;\n  end\nendmodule\n", "ciclo (for/while) in un processo"),
+    ("ciclo_con_parentesi_in_un_nome", "verilog",  # una } nel nome dentro il processo (revisore giro 7)
+     "module T(input clk, input [7:0] a, output reg [3:0] o);\n  always @(posedge clk) begin\n"
+     "    automatic logic [3:0] \\c} [0:1];\n    \\c} [0] = 0;\n"
+     "    for (int i = 0; i < 8; i++) \\c} [0] = \\c} [0] + a[i];\n    o <= \\c} [a[0]];\n  end\nendmodule\n",
+     "ciclo (for/while) in un processo"),
     ("ciclo_for_in_funzione_chiamata_da_always", "verilog",
      "module T(input clk, input [7:0] a, output reg [3:0] o);\n  function automatic [3:0] pop(input [7:0] x);\n"
      "    logic [3:0] c = 0;\n    for (int i = 0; i < 8; i++) c = c + x[i];\n    return c;\n  endfunction\n"

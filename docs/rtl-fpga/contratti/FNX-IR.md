@@ -131,8 +131,8 @@ Limiti noti dichiarati:
 - Cicli nei processi (Q4): il passo `llhd-deseq` di CIRCT 1.165 sostituisce con una costante il valore calcolato da
   un ciclo `for`/`while` dentro un blocco `always` con clock (o una funzione chiamata da lì) (MISURATO, revisore giro
   6). Il convertitore legge il testo che entra in quel passo (`--mlir-print-ir-before=llhd-deseq`) e si ferma se un
-  processo ha un ciclo. I cicli nei blocchi combinatori si fermavano già (J2). I cicli che CIRCT toglie prima (rami
-  spenti, `initial` costanti) passano. Sulla strada FIRRTL non ci sono cicli. Piano B in
+  processo ha un ciclo. I cicli nei blocchi combinatori si fermavano già (J2). I cicli che CIRCT toglie prima (per
+  esempio in un ramo spento, `if (0)`) passano; un `initial` che riempie una memoria con un ciclo si ferma. Sulla strada FIRRTL non ci sono cicli. Piano B in
   `fase1/gstack/12-plan-eng-review-test-memorie.md` (Q4).
 - Valori X del Verilog (`'bx`, `full_case`, letture fuori misura): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il
   confronto con Verilator è stretto sui bit che i due Verilator (x-assign 0 e 1) danno uguali (P1). Un bit X che

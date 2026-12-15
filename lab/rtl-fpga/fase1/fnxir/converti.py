@@ -165,7 +165,10 @@ def processi_con_ciclo(testo):
     quello stampato da circt-verilog con --mlir-print-ir-before=llhd-deseq: per ogni llhd.process si costruisce il
     grafo dei blocchi (salti cf.br, cf.cond_br, cf.switch; i salti di llhd.wait non contano) e si cerca un ciclo.
     Ritorna la posizione nel sorgente di ogni processo con un ciclo."""
-    trovati, righe, i = [], testo.split("\n"), 0
+    trovati, i = [], 0
+    # le stringhe (nomi, posizioni nel sorgente) possono contenere { } e ^: si tolgono prima di contare
+    righe = [re.sub(r'"(?:[^"\\]|\\.)*"', '""', r) for r in testo.split("\n")]
+    originali = testo.split("\n")
     while i < len(righe):
         if not re.search(r'(^|=)\s*llhd\.process\b', righe[i]):
             i += 1
@@ -194,7 +197,7 @@ def processi_con_ciclo(testo):
             return False
 
         if any(b not in stato and ciclo_da(b) for b in list(succ)):
-            m = re.search(r'loc\((.*)\)\s*$', righe[j - 1])
+            m = re.search(r'loc\((.*)\)\s*$', originali[j - 1])
             trovati.append(m.group(1) if m else f"processo alla riga {i + 1} della stampa")
         i = j
     return trovati
