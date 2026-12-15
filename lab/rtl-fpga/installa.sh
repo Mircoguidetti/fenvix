@@ -1,7 +1,7 @@
 #!/bin/bash
-# Strumenti della fase 1 a versione fissa, fuori dal repo (S1 di docs/rtl-fpga/fase1/PROGETTO-fase1.md).
+# Strumenti della fase 1 a versione fissa, fuori dal repo (S1 di docs/rtl-fpga/fase1/PROGETTO-fase1.md; nome e posto fissati da PIANO-v4.md sez. 5: ogni thread lo lancia come primo passo).
 # Nessuno strumento esterno è modificato. Tutto finisce in $DEST (predefinito /home/claude/strumenti).
-# Uso: bash strumenti.sh   poi:   source $DEST/ambiente.sh
+# Uso: bash lab/rtl-fpga/installa.sh   poi:   source $DEST/ambiente.sh
 set -euo pipefail
 DEST=${DEST:-/home/claude/strumenti}
 mkdir -p "$DEST/dl" "$DEST/inst/lib" "$DEST/inst/bin" "$DEST/finti"
