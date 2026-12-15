@@ -78,3 +78,35 @@ toglie il debug (solo dentro le configurazioni `groundtest`). Il `TestHarness` d
 - Alternative scartate: modificare `Configs.scala` di rocket-chip (vietato: strumento esterno); usare il
   `TestHarness` (ha `SimDTM` e `AsyncResetReg`); Chipyard (stessi moduli, più pesante).
 - Deciso da Claude, da rivedere.
+
+## Aggiunta dopo il revisore (giro 2: NON PULITO, 1 ALTO): decisione S8c, reset asincrono
+
+Fatto del revisore (provato sui sorgenti): in Rocket restano sempre registri con reset asincrono, qualunque
+configurazione: le interruzioni da CLINT e PLIC verso il core passano per `IntSyncCrossingSource`, che usa
+`AsyncResetReg` (`interrupts/Crossing.scala:45`, `util/AsyncResetReg.scala:43`), anche con attraversamento sincrono;
+le interruzioni esterne (2 in BaseConfig) passano per `AsynchronousCrossing`. Il piano B del rischio 2 quindi va
+deciso adesso.
+
+Fatto mio (letto in `banco/confronto.py`): a ogni ciclo il banco mette gli ingressi, valuta e confronta le uscite,
+poi fa il fronte del clock e confronta lo stato. Fatto noto di Verilog: un registro con reset asincrono prende il
+valore di reset appena il reset sale, senza aspettare il fronte, e lo tiene finché il reset resta alto.
+
+- **S8c (scelta):** il convertitore accetta `seq.firreg ... reset async %r, %v` solo se il segnale di reset dipende
+  **solo da ingressi del modulo** attraverso logica combinatoria (niente registri né memorie nel suo cono): così il
+  reset cambia solo quando il banco cambia gli ingressi, prima della valutazione. Lo traduce senza operazioni nuove
+  in FNX-IR:
+  - stato: `reg q` con `next q = mux(r, v, d)` (al fronte, con il reset alto, prende `v`: come Verilog);
+  - ogni lettura di `q` dentro il circuito diventa `mux(r, v, q)`: con il reset alto il valore si vede subito, come
+    il reset asincrono di Verilog, già nella valutazione prima del fronte.
+  Con il reset solo da ingressi, il valore visibile e lo stato dopo il fronte sono uguali a Verilator in ogni ciclo
+  (il caso in cui il reset sale fra due fronti è proprio la valutazione dopo `imposta`). Se il reset viene da un
+  registro (reset generato dentro il chip), la conversione si ferma: lì il reset cambia al fronte e Verilog aggiorna
+  il registro nello stesso istante, cosa che questo schema non copia.
+- Reset attivo basso: CIRCT lo dà già come `comb.xor ... true` sul segnale, quindi la stessa regola vale.
+- `FnxRocketTop`: il reset dei registri asincroni è il reset del modulo principale (ingresso), quindi rientra.
+- Test (prima di Rocket): Verilog con `always @(posedge clk or posedge rst)` e con reset attivo basso, reset dato dal
+  banco anche a metà della prova; un caso con reset che viene da un registro deve fermare la conversione; contratto
+  FNX-IR aggiornato (tolto "reset asincrono" dalla lista del §5, aggiunta la condizione).
+- Alternative scartate: operazione nuova `areg` in FNX-IR (cambia il contratto per tutte le fasi, senza bisogno);
+  togliere le interruzioni da Rocket (non si può, revisore).
+- Deciso da Claude, da rivedere.

@@ -40,7 +40,8 @@ Q2d 12:30, MISURATO da git); dalle righe 18 in poi l'orario è quello di `gstack
 | 27 | 13:50 | review (correzioni) | 2 BASSO del giro 12 e 1 INFO del cross-cutting: cifre solo ASCII, regole del lettore nel contratto, memorie in blocchi generate fermate con un messaggio chiaro | nessuna decisione nuova | revisore giro 13: **PULITO** (2 BASSO: memoria in un'istanza dentro un generate fermata solo al banco; messaggio impreciso per i nomi con escape) | 10 min + revisore 6,3 min |
 | 28 | 13:58 | review (correzioni) | 2 BASSO del giro 13: ogni punto nel nome della memoria ferma la conversione, messaggio preciso, contratto | nessuna decisione nuova | revisore giro 14: **PULITO** (0 rilievi) | 6 min + revisore 6,6 min |
 | 29 | 14:03 | plan-eng-review | S8: come generare Rocket (`gstack/17-...`) | rocket-chip da solo (mill 0.11.1, Chisel 6.7.0), TinyConfig piccolo, DefaultConfig grande; piani B per FIRRTL, reset asincrono, più clock, moduli esterni | revisore giro 1: NON PULITO (2 ALTO: moduli esterni dentro il chip, più clock senza il banco; 1 BASSO) | 8 min + revisore 1,1 min |
-| 30 | 14:15 | plan-eng-review | S8b: configurazione e modulo principale nostri (`rocket/FnxRocket.scala`) compilati contro rocket-chip | S8b | revisore giro 2 in corso | 10 min |
+| 30 | 14:15 | plan-eng-review | S8b: configurazione e modulo principale nostri (`rocket/FnxRocket.scala`) compilati contro rocket-chip | S8b | revisore giro 2: NON PULITO (1 ALTO: `AsyncResetReg` resta sempre nelle interruzioni) | 10 min + revisore 1,9 min |
+| 31 | 14:10 | plan-eng-review | S8c: reset asincrono tradotto con `mux` sulla lettura e sul `next`, solo se il reset dipende solo da ingressi | S8c (rapporto **prima** del codice) | revisore giro 3 in corso | 8 min |
 
 Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 
