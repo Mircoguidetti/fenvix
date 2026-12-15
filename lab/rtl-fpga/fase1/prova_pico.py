@@ -59,7 +59,8 @@ def main():
         f"PicoRV32 (commit ef203c2), firmware {len(firmware)} byte, modo interprete {a.modo}",
         f"FNX-IR: {len(fnx.nodi)} operazioni, {len(fnx.regs)} registri, {len(fnx.mems)} memorie (MISURATO)",
         f"pulizia S2: {info}; scartate: {rapporto['scartate']}; avvisi: {rapporto['avvisi']}",
-        f"cicli confrontati: {r['cicli']} (stato e uscite uguali a ogni ciclo), hash finale {r['hash_finale']}",
+        f"cicli confrontati: {r['cicli']} (stato e uscite uguali a ogni ciclo sui bit stretti, P1), hash finale "
+        f"{r['hash_finale']}",
         f"registri confrontati: {r['registri_confrontati']}, memorie: {r['memorie_confrontate']} (copertura 100%)",
         f"solo in Verilator (non contano, H5): {len(r['solo_verilator'])}",
         f"bit-ciclo confrontati in modo stretto: {r['bit_ciclo_stretti']}, dipendenti da X (liberi, P1): "
@@ -68,11 +69,20 @@ def main():
         f"tempi (MISURATO, questa macchina): conversione {t_conv:.1f} s, Verilator {t_vl:.1f} s, "
         f"confronto {t_sim:.1f} s ({r['cicli'] / t_sim:.0f} cicli/s per i tre simulatori insieme)",
     ]
+    # nomi mai confrontati in modo stretto (sempre X in Verilator): devono essere quelli dichiarati qui, con il motivo
+    # (rapporto 16). pcpi_insn <= WITH_PCPI ? ... : 'bx (WITH_PCPI=0); trace_data <= 'bx (ENABLE_TRACE=0).
+    permessi = {"uscita pcpi_insn", "uscita trace_data"}
+    righe.append(f"mai confrontati in modo stretto (sempre X in Verilator): {sorted(r['mai_stretti'])}; dichiarati: "
+                 f"{sorted(permessi)}")
+    if set(r["mai_stretti"]) - permessi:
+        righe.append(f"ERRORE: nomi mai confrontati non dichiarati: {sorted(set(r['mai_stretti']) - permessi)}")
     if banco.fine is None:
         righe.append("ATTENZIONE: il firmware non è arrivato alla fine nei cicli dati")
     testo_r = "\n".join(righe) + "\n"
     open(os.path.join(a.lavoro, "risultato.txt"), "w").write(testo_r)
     print(testo_r)
+    if set(r["mai_stretti"]) - permessi or banco.fine is None:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

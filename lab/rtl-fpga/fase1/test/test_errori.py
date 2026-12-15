@@ -92,6 +92,9 @@ CASI = [
      "module A(input clk, output [3:0] q);\n  assign q = 4'd1;\nendmodule\n`begin_keywords \"1364-2005\"\n"
      "module T(input clk, output [3:0] q);\n  reg [3:0] logic;\n  always @(posedge clk) logic <= logic + 1;\n"
      "  assign q = logic;\nendmodule\n`end_keywords\n", "solo su una parte"),
+    ("memoria_dichiarata_da_una_macro", "verilog",
+     "`define MEM(n) reg [7:0] n [0:3]\nmodule T(input clk, input [1:0] a, input [7:0] d, output [7:0] o);\n"
+     "  `MEM(zz);\n  always @(posedge clk) zz[a] <= d;\n  assign o = zz[a];\nendmodule\n", "nome nel sorgente"),
     ("ciclo_for_in_always_clock", "verilog",
      "module T(input clk, input [7:0] a, output reg [3:0] o);\n  reg [3:0] c; integer i;\n"
      "  always @(posedge clk) begin\n    c = 0;\n    for (i = 0; i < 8; i = i + 1) c = c + a[i];\n"

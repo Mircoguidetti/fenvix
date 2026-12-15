@@ -1,0 +1,23 @@
+ok       testo_buono: accettato
+ok       senza_intestazione: la prima riga deve essere 'fnxir 0'
+ok       intestazione_ripetuta: riga 3: 'fnxir 0': intestazione 'fnxir' ripetuta
+ok       modulo_ripetuto: riga 3: 'modulo Y': riga 'modulo' ripetuta
+ok       modulo_mancante: manca la riga 'modulo'
+ok       clock_ripetuto: riga 4: 'clock altro': riga 'clock' ripetuta
+ok       clock_dopo_le_dichiarazioni: riga 4: 'clock clk': riga fuori ordine (contratto §2: modulo, clock, dichiarazioni, operazioni, next, memw, out)
+ok       senza_clock_con_stato: registri o memorie senza riga 'clock'
+ok       ingresso_col_nome_del_clock: riga 4: 'in %0 clk 4': ingresso: clk è il nome del clock
+ok       id_ripetuto: riga 5: 'reg %0 r 4 0': %0 definito due volte
+ok       id_non_definito: riga 9: 'next %1 %9': %9 usato ma non definito prima
+ok       valore_iniziale_fuori_misura: riga 5: 'reg %1 r 4 16': valore iniziale 16 fuori da 4 bit
+ok       larghezza_zero: riga 4: 'in %0 a 0': larghezza 0 < 1
+ok       registro_senza_next: registro r senza 'next'
+ok       campo_in_piu: riga 5: 'reg %1 r 4 0 extra': campo 'extra' sconosciuto (atteso 'interno')
+ok       numero_non_cifra: riga 5: 'reg %1 r 4 -1': atteso un numero, trovato '-1'
+ok       operazione_dopo_next: riga 12: '%5 = const 1 #0': riga fuori ordine (contratto §2: modulo, clock, dichiarazioni, operazioni, next, memw, out)
+ok       dichiarazione_dopo_operazione: riga 9: 'in %5 b 1': riga fuori ordine (contratto §2: modulo, clock, dichiarazioni, operazioni, next, memw, out)
+ok       uscita_ripetuta: riga 12: 'out o %0': uscita: nome o ripetuto
+ok       nome_di_stato_ripetuto: riga 6: 'mem %2 r 4 2 m': memoria: nome r ripetuto
+ok       interi_sbagliati: riga 7: '%3 = const 1 #1 #2': const: 2 interi invece di 1
+ok       riga_sconosciuta: riga 12: 'boh': riga non riconosciuta
+22 su 22 casi con l'esito atteso

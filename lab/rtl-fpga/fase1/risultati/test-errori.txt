@@ -19,6 +19,8 @@ ok       valore_iniziale_nel_ramo_senza_systemverilog: stato iniziale o stato lo
 ok       statica_locale_letta_da_un_altro_blocco: stato iniziale o stato locale che circt-verilog perderebbe: T.u (e,3:15,3:16): variabile statica locale nominata fuori dal suo blocco (nome gerarchico
 ok       ciclo_while_in_always_clock: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_while_in_always_clock.v":3:3 (Q4)
 ok       ciclo_repeat_in_always_clock: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_repeat_in_always_clock.v":3:3 (Q4)
+ok       begin_keywords_su_una_parte_del_file: `begin_keywords solo su una parte di /tmp/test_errori/begin_keywords_su_una_parte_del_file.v: non supportato (Q2f-bis)
+ok       memoria_dichiarata_da_una_macro: memoria zz: nome nel sorgente non trovato alla posizione "../../../../../../tmp/test_errori/memoria_dichiarata_da_una_macro.v":3:0 (dichiarata da una 
 ok       ciclo_for_in_always_clock: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_for_in_always_clock.v":3:3 (Q4)
 ok       ciclo_con_parentesi_in_un_nome: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_con_parentesi_in_un_nome.v":2:3 (Q4)
 ok       ciclo_for_in_funzione_chiamata_da_always: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_for_in_funzione_chiamata_da_always.v":7:3 (Q4)
@@ -39,7 +41,8 @@ ok       ciclo_in_initial_spento: accettato
 ok       funzione_verilog_2001_con_begin: accettato
 ok       catena_lunga_di_else_if: accettato
 ok       begin_keywords_verilog_2005: accettato
+ok       begin_keywords_solo_in_un_commento: accettato
 ok       include_con_parentesi_angolari: accettato
 ok       include_con_lo_stesso_nome_in_due_cartelle: stato iniziale o stato locale che circt-verilog perderebbe: T.t (e,7:11,7:12): valore iniziale su un tipo UNPACKARRAYDTYPE. Spostarlo su un registro s
 ok       indice_largo: avviso H6 presente
-44 su 44 casi con l'esito atteso
+47 su 47 casi con l'esito atteso

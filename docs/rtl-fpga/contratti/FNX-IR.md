@@ -2,12 +2,14 @@
 
 - Padrone: thread della fase 1 (piano v4, sezione 2). Ogni cambio alza la versione (`fnxir N` nella prima riga del
   testo) e il padrone avvisa i thread che lo usano (fase 2: generatore di istruzioni e programma degli scambi).
+  La v0 è stata congelata il 15/12/2026 con il lettore stretto (rapporto gstack 16): prima non c'erano file `.fnx`
+  salvati né thread che la usavano, quindi le regole aggiunte fino a quel giorno restano nella v0.
 - Codice di riferimento: `lab/rtl-fpga/fase1/fnxir/` (`ops.py` è l'unico posto delle semantiche delle operazioni;
   `fnx.py` scrive e rilegge il testo e controlla le larghezze; `interprete.py` è il simulatore di riferimento).
 - Cosa è provato (MISURATO, 15/12/2026, CIRCT firtool-1.165.0, Verilator 5.054): ogni operazione a 1, 7, 32, 33, 64,
-  65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 12 casi); forme
-  non supportate fermate con errore e Verilog valido accettato (`test/test_errori.py`, 46 casi: 35 errori attesi, 9
-  validi, 1 avviso, 1 con due cartelle); il banco vede ogni guasto messo apposta
+  65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 13 casi); forme
+  non supportate fermate con errore e Verilog valido accettato (`test/test_errori.py`, 47 casi: 36 errori attesi, 9
+  validi, 1 avviso, 1 con due cartelle); lettore stretto del testo (`test/test_lettore.py`, 22 casi); il banco vede ogni guasto messo apposta
 (`test/test_banco.py`, 8 guasti); andata e ritorno del testo in tutti i test; PicoRV32 intero fino alla fine di un programma
   (`risultati/picorv32-fine-firmware.txt`, 621.533 cicli uguali).
 
@@ -124,7 +126,9 @@ Limiti noti dichiarati:
   sul testo già passato dal preprocessore di circt-verilog, `circt-verilog -E`, Q2f) e ferma la conversione per ogni
   altro valore iniziale dichiarato (la versione di `` `begin_keywords `` dei file, che `-E` toglie, va a Verilator con
   `--default-language`; si può solo se ogni file comincia con la stessa direttiva: una direttiva su una parte di un
-  file, in un file incluso o solo su alcuni file ferma la conversione, falso errore dichiarato, Q2f-bis) (porte, interface, array, struct).
+  file o solo su alcuni file ferma la conversione, falso errore dichiarato, Q2f-bis; una direttiva dentro un file
+  incluso non è letta: se cambia le parole chiave, Verilator o circt-verilog si fermano con un errore di sintassi,
+  nessun risultato sbagliato trovato dai revisori) (porte, interface, array, struct).
   Il design deve quindi passare anche da Verilator.
 - Variabili statiche locali (Q2e): circt-verilog 1.165 non le tiene come stato tra due attivazioni di un blocco
   `always` o di una funzione (MISURATO, revisore giro 5). Sono permesse solo senza valore iniziale e scritte tutte

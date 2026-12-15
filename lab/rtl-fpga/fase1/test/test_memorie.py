@@ -16,6 +16,7 @@ Casi sulla strada Verilog (circt-verilog -> pulizia -> circt-opt -> converti.py;
   V_PEZZI  registro scritto a pezzi da due blocchi (CIRCT lo divide senza nome: non confrontato, avviso),
            memoria di profondità 1, registri di 1 bit con valore iniziale (preset true/false);
   V_ARR    array di fili costruito e letto con indice variabile, anche con mux sull'array (N2);
+  V_ACCENTI lettere accentate prima della dichiarazione di una memoria (colonne di CIRCT in byte, rapporto 16);
   V_LOCALI variabili locali di funzioni e blocchi always scritte tutte prima di essere lette (forma permessa Q2e),
            funzione automatic con valore iniziale, funzione Verilog-2001 con begin ... end (Q2e-bis).
 Ogni caso: interprete (modi "generato" e "tabella") contro i due Verilator (P1), ingressi casuali, N cicli.
@@ -264,6 +265,14 @@ endmodule
   end
 endmodule
 """,
+    "V_ACCENTI": """module V_ACCENTI(input clk, input [1:0] wa, ra, input [7:0] d, input we, output [7:0] o, output [7:0] p);
+  /* èèèèèèèèèèèè */ reg [7:0] m [0:3]; // mm
+  /* è */ reg [7:0] mm [0:3];
+  always @(posedge clk) if (we) begin m[wa] <= d; mm[wa] <= ~d; end
+  assign o = m[ra];
+  assign p = mm[ra];
+endmodule
+""",
 }
 
 
@@ -304,7 +313,9 @@ def firtool_sv(f_fir, anno, f_sv):
 MAI_STRETTI_PERMESSI = {"F_RESET": {"q", "uscita p"}}
 # Avvisi attesi per caso (tutti gli altri casi: nessun avviso).
 # V_DIR: m_off ha l'indice ra + 3 a 5 bit su 16 elementi (sempre dentro, ma CIRCT lo restringe: avviso H6 prudente).
-AVVISI_ATTESI = {"V_PEZZI": 3, "V_DIR": 2}
+# avvisi attesi per caso: un pezzo di testo per ogni avviso, nello stesso numero (rapporto 16: non solo il conto)
+AVVISI_ATTESI = {"V_PEZZI": ["registro senza nome"] * 3,
+                 "V_DIR": ["m_off: lettura con un indice", "m_off: scrittura con un indice"]}
 
 
 def prova(nome, strada, file_v, testo_mlir, cartella, cicli, esito):
@@ -326,7 +337,9 @@ def prova(nome, strada, file_v, testo_mlir, cartella, cicli, esito):
         modello = fnx if modo == "generato" else riletto
         r = confronta(interprete.Interprete(modello, modo), vl0, vl1, fnx, nome, BancoGenerico(ingr, 7), cicli,
                       strada="firrtl" if strada == "firrtl" else "verilog")
-        if len(rapporto["avvisi"]) != AVVISI_ATTESI.get(nome, 0):
+        attesi = AVVISI_ATTESI.get(nome, [])
+        if len(rapporto["avvisi"]) != len(attesi) or any(sum(a in x for x in rapporto["avvisi"]) !=
+                                                         attesi.count(a) for a in attesi):
             raise RuntimeError(f"{nome}: avvisi {rapporto['avvisi']}")
         if r["bit_ciclo_stretti"] == 0 or set(r["mai_stretti"]) != MAI_STRETTI_PERMESSI.get(nome, set()):
             raise RuntimeError(f"{nome}: nomi mai confrontati in modo stretto {r['mai_stretti']} (attesi "

@@ -22,3 +22,5 @@ V_ARR     generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%
 V_ARR     tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: add const eq mux sub xor
 V_LOCALI  generato: 3000 cicli uguali, 3 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 71996, X 4, avvisi [], operazioni: add const xor
 V_LOCALI  tabella : 3000 cicli uguali, 3 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 71996, X 4, avvisi [], operazioni: add const xor
+V_ACCENTI generato: 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 191648, X 352, avvisi [], operazioni: const memr sub xor
+V_ACCENTI tabella : 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 191648, X 352, avvisi [], operazioni: const memr sub xor

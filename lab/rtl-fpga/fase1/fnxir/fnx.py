@@ -33,6 +33,7 @@ class Fnx:
         self.mems = {}          # id -> dict(nome, larghezza, profondita, vnome, scritture)
         self.nodi = {}          # id -> (op, larghezza, argomenti, interi)   (ordine di inserimento = topologico)
         self.uscite = []        # (nome, id)
+        self._nomi_ingressi, self._nomi_stato, self._nomi_uscite = set(), set(), set()
         self.larghezze = {}     # id -> larghezza di ogni valore
 
     def _nuovo(self):
@@ -48,10 +49,14 @@ class Fnx:
             raise ErroreFnx(f"{tipo}: nome {nome!r} non valido")
         if w < 1:
             raise ErroreFnx(f"{tipo} {nome}: larghezza {w} < 1")
-        nomi = {n for _i, n, _w in self.ingressi} if tipo == "ingresso" else \
-            {d["nome"] for d in list(self.regs.values()) + list(self.mems.values())}
+        # insiemi tenuti aggiornati: controllo O(1) a ogni nome (prima si ricostruivano, O(R^2), rapporto 16)
+        nomi = self._nomi_ingressi if tipo == "ingresso" else self._nomi_uscite if tipo == "uscita" else \
+            self._nomi_stato
         if nome in nomi:
             raise ErroreFnx(f"{tipo}: nome {nome} ripetuto")
+        if tipo == "ingresso" and nome == self.clock:
+            raise ErroreFnx(f"ingresso: {nome} è il nome del clock")
+        nomi.add(nome)
 
     def ingresso(self, nome, w):
         self._nome_nuovo(nome, w, "ingresso")
@@ -146,6 +151,7 @@ class Fnx:
         self.mems[mem]["scritture"].append((en, indirizzo, dato))
 
     def uscita(self, nome, valore):
+        self._nome_nuovo(nome, 1, "uscita")
         self.uscite.append((nome, valore))
 
     # ---------- testo ----------
@@ -215,14 +221,24 @@ def leggi_testo(testo):
     righe = [(n, r) for n, r in righe if r]
     if not righe or righe[0][1].split() != ["fnxir", "0"]:
         raise ErroreFnx("la prima riga deve essere 'fnxir 0'")
+    # ordine delle sezioni (contratto §2): modulo, clock, dichiarazioni, operazioni, next, memw, out
+    rango = {"modulo": 1, "clock": 2, "in": 3, "reg": 3, "mem": 3, "next": 5, "memw": 6, "out": 7}
+    ultimo, visto_modulo = 0, False
     for n, riga in righe[1:]:
         p = riga.split()
         try:
+            r_riga = rango.get(p[0], 4 if p[0].startswith("%") else 0)
+            if r_riga and r_riga < ultimo:
+                raise ErroreFnx(f"riga fuori ordine (contratto §2: modulo, clock, dichiarazioni, operazioni, next, "
+                                f"memw, out)")
+            if r_riga in (1, 2) and r_riga == ultimo:
+                raise ErroreFnx(f"riga '{p[0]}' ripetuta")
+            ultimo = max(ultimo, r_riga)
             if p[0] == "fnxir":
                 raise ErroreFnx("intestazione 'fnxir' ripetuta")
             elif p[0] == "modulo":
                 campi(p, 2)
-                f.nome = p[1]
+                f.nome, visto_modulo = p[1], True
             elif p[0] == "clock":
                 campi(p, 2)
                 f.clock = p[1]
@@ -278,6 +294,8 @@ def leggi_testo(testo):
                 raise ErroreFnx("riga non riconosciuta")
         except (ErroreFnx, IndexError, ValueError, KeyError) as e:
             raise ErroreFnx(f"riga {n}: {riga!r}: {e}")
+    if not visto_modulo:
+        raise ErroreFnx("manca la riga 'modulo'")
     for d in f.regs.values():
         if d["next"] is None:
             raise ErroreFnx(f"registro {d['nome']} senza 'next'")

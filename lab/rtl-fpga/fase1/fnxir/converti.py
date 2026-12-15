@@ -76,8 +76,9 @@ def _lingua_begin_keywords(file_v):
     for x in file_v:
         with open(x, errors="replace") as f:
             t = f.read()
-        t = re.sub(r'/\*.*?\*/', ' ', t, flags=re.S)
-        t = re.sub(r'//[^\n]*', ' ', t)
+        # commenti tolti, stringhe tenute (una "/*" in una stringa non apre un commento)
+        t = re.sub(r'"(?:\\.|[^"\\\n])*"|/\*.*?\*/|//[^\n]*', lambda m: m.group(0) if m.group(0)[0] == '"' else ' ',
+                   t, flags=re.S)
         trovate = re.findall(r'`begin_keywords\s+"([^"]*)"', t)
         if not trovate:
             senza.append(x)
@@ -325,13 +326,14 @@ def _nome_da_loc(loc):
     m = re.match(r'"([^"]+)":(\d+):(\d+)', loc or "")
     if not m or not os.path.exists(m.group(1)):
         return None
-    with open(m.group(1), errors="replace") as f:
-        righe = f.read().split("\n")
+    # la colonna di CIRCT conta i byte, non i caratteri: si legge il file in byte (rapporto 16, lettere accentate)
+    with open(m.group(1), "rb") as f:
+        righe = f.read().split(b"\n")
     r, c = int(m.group(2)), int(m.group(3))
-    if r - 1 >= len(righe):
+    if r < 1 or c < 1 or r - 1 >= len(righe):
         return None
-    t = re.match(r'[A-Za-z_][\w$]*', righe[r - 1][c - 1:])
-    return t.group(0) if t else None
+    t = re.match(rb'[A-Za-z_][A-Za-z0-9_$]*', righe[r - 1][c - 1:])
+    return t.group(0).decode("ascii") if t else None
 
 
 def _porte(module_type):
@@ -490,7 +492,9 @@ class Convertitore:
         """Nome della memoria in Verilator: percorso dell'istanza (dal nome FNX) + identificatore nel sorgente."""
         ident = _nome_da_loc(loc)
         if ident is None:
-            return None
+            raise ErroreConversione(f"memoria {nome}: nome nel sorgente non trovato alla posizione {loc} (dichiarata "
+                                    f"da una macro o generata?): non supportato, il confronto con Verilator non "
+                                    f"saprebbe quale memoria guardare (rapporto 16)")
         return (nome.rsplit("/", 1)[0] + "/" + ident) if "/" in nome else ident
 
     # ---------- valori scalari ----------
