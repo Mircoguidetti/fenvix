@@ -15,7 +15,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ops import OPS, maschera  # noqa: E402
-import ops as _ops  # noqa: E402
 
 
 class ErroreInterprete(Exception):

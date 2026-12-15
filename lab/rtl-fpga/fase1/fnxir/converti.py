@@ -61,7 +61,62 @@ def togli_coroutine_vuote(testo):
     return "\n".join(righe), tolte
 
 
+def _togli_commenti_e_stringhe(t):
+    out, i, n = [], 0, len(t)
+    while i < n:
+        if t.startswith("//", i):
+            j = t.find("\n", i)
+            i = n if j < 0 else j
+        elif t.startswith("/*", i):
+            j = t.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            out.append(" ")
+        elif t[i] == '"':
+            j = i + 1
+            while j < n and t[j] != '"':
+                j += 2 if t[j] == "\\" else 1
+            i = j + 1
+            out.append('""')
+        else:
+            out.append(t[i])
+            i += 1
+    return "".join(out)
+
+
+def porte_con_valore_iniziale(testo):
+    """Q2b: dichiarazioni di porta (input/output/inout, stile ANSI o no) con '=' fuori dalle parentesi.
+    circt-verilog 1.165 perde quel valore iniziale (misurato), Verilator lo usa: si ferma con errore.
+    Restituisce la lista dei tratti trovati (vuota se nessuno)."""
+    t = _togli_commenti_e_stringhe(testo)
+    trovati = []
+    for m in re.finditer(r'(?<![\w$`])(input|output|inout)(?![\w$])', t):
+        liv, k = 0, m.end()
+        while k < len(t):
+            c = t[k]
+            if c in "([{":
+                liv += 1
+            elif c in ")]}":
+                liv -= 1
+                if liv < 0:
+                    break
+            elif c == ";" and liv == 0:
+                break
+            elif c == "=" and liv == 0 and t[k - 1] not in "=!<>" and t[k + 1:k + 2] != "=":
+                riga = t.count("\n", 0, m.start()) + 1
+                trovati.append(f"riga {riga}: {' '.join(t[m.start():k + 1].split())[:80]}")
+                break
+            k += 1
+    return trovati
+
+
 def mlir_da_verilog(file_v, top, definizioni=()):
+    for fv in file_v:
+        with open(fv, errors="replace") as f:
+            trovati = porte_con_valore_iniziale(f.read())
+        if trovati:
+            raise ErroreConversione(
+                f"{fv}: porta con valore iniziale ({'; '.join(trovati)}). circt-verilog perde questo valore: "
+                f"dichiarare il registro nel corpo del modulo con il suo valore (Q2)")
     hw = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo", f"--top={top}",
                   *[f"-D{d}" for d in definizioni], *file_v])
     pulito, tolte = togli_coroutine_vuote(hw)
@@ -70,8 +125,9 @@ def mlir_da_verilog(file_v, top, definizioni=()):
     return generico, {"chiamate_vuote_tolte": tolte}
 
 
-def mlir_da_firrtl(file_fir):
-    hw = _esegui([_strumento("firtool"), file_fir, "--ir-hw", "--lowering-options=disallowPackedArrays",
+def mlir_da_firrtl(file_fir, file_annotazioni=None):
+    anno = ["--annotation-file", file_annotazioni] if file_annotazioni else []
+    hw = _esegui([_strumento("firtool"), file_fir, *anno, "--ir-hw", "--lowering-options=disallowPackedArrays",
                   "--mlir-print-debuginfo"])
     generico = _esegui([_strumento("circt-opt"), "--hw-flatten-modules", "--mlir-print-op-generic",
                         "--mlir-print-debuginfo"], hw)
@@ -123,6 +179,11 @@ class Convertitore:
         for op in corpo:
             for r in op.risultati:
                 self.defs[r] = op
+        self.usi = {}           # SSA -> operazioni che lo usano (per le reti llhd.net, Q1)
+        for op in corpo:
+            for a in op.operandi:
+                self.usi.setdefault(a, []).append(op)
+        self.reti = {}          # SSA di llhd.net -> (numero elementi o None se scalare, {indice: SSA assegnato})
         self.valori = {}        # SSA scalare -> id FNX
         self.in_corso = set()   # per trovare gli anelli combinatori
         self.array_memo = {}
@@ -293,7 +354,12 @@ class Convertitore:
             return acc
         if n == "hw.wire":
             return self.val(op.operandi[0])
+        if n == "llhd.prb_net":
+            return self._leggi_rete_scalare(op)
         if n == "hw.array_get":
+            diretto = self._elemento_costante_di_rete(op)
+            if diretto is not None:
+                return self.val(diretto)
             return self._leggi_array(self._array(op.operandi[0]), self.val(op.operandi[1]), self._w(op))
         if n == "seq.firmem.read_port":
             return self._porta_lettura(op)
@@ -319,11 +385,108 @@ class Convertitore:
             r = ("create", list(reversed(elementi)))  # l'ultimo operando è l'elemento 0
         elif op.nome == "hw.wire":
             r = self._array(op.operandi[0])
+        elif op.nome == "llhd.prb_net" and op.operandi[0] in self.defs \
+                and self.defs[op.operandi[0]].nome == "llhd.net":
+            n_el, assegnati = self._rete(op.operandi[0])
+            if n_el is None:
+                raise ErroreConversione(f"llhd.prb_net di una rete scalare usato come array (riga {op.riga})")
+            r = ("create", [self.val(assegnati[k]) for k in range(n_el)])
         else:
             raise ErroreConversione(f"forma di array non riconosciuta: {op.nome} alla riga {op.riga} (S3)")
         self.usate.add(id(op))
         self.array_memo[ssa] = r
         return r
+
+    # ---------- reti llhd.net rimaste dopo circt-opt (Q1) ----------
+    def _costante(self, ssa):
+        op = self.defs.get(ssa)
+        if op is None or op.nome != "hw.constant":
+            return None
+        testo = L.prop(op.proprieta, "value")
+        v = 1 if testo == "true" else 0 if testo == "false" else int(testo.split(":")[0].strip())
+        return v & ((1 << self._w(op)) - 1)  # le costanti MLIR possono essere scritte negative
+
+    def _rete(self, ssa):
+        """Q1: rete 'wire' i cui elementi hanno esattamente un assegnamento continuo ciascuno, con indice costante.
+        Restituisce (numero di elementi o None se scalare, {indice hw: SSA del valore assegnato}).
+        Ogni altra forma ferma la conversione (J2)."""
+        if ssa in self.reti:
+            return self.reti[ssa]
+        op = self.defs[ssa]
+        dove = f"rete {L.prop(op.proprieta, 'name') or ssa} (riga MLIR {op.riga})"
+        if op.operandi or L.prop(op.proprieta, "kind") not in ("9 : i32",):
+            raise ErroreConversione(f"{dove}: forma di llhd.net non prevista ({op.proprieta}) (Q1)")
+        tipo = op.tipi_out[0].strip()
+        m = re.fullmatch(r'!llhd\.net<(.+)>', tipo)
+        interno = m.group(1).strip() if m else ""
+        ta = L.tipo_array(interno)
+        if ta is None and L.larghezza(interno) is None:
+            raise ErroreConversione(f"{dove}: tipo {tipo} non supportato (Q1)")
+        n_el = ta[0] if ta else None
+        assegnati = {}
+
+        def assegna(k, a_op):
+            if len(a_op.operandi) != 2:
+                raise ErroreConversione(f"{dove}: llhd.assign_net con {len(a_op.operandi)} operandi (Q1)")
+            if k in assegnati:
+                raise ErroreConversione(f"{dove}: elemento {k} assegnato due volte (Q1)")
+            assegnati[k] = a_op.operandi[1]
+            self.usate.add(id(a_op))
+
+        for u in self.usi.get(ssa, []):
+            if u.nome == "llhd.prb_net":
+                continue  # letture: tradotte quando servono
+            if u.nome == "llhd.assign_net" and u.operandi[0] == ssa and n_el is None:
+                assegna(0, u)
+            elif u.nome == "llhd.net.array_get" and n_el is not None and u.operandi[0] == ssa:
+                k = self._costante(u.operandi[1])
+                if k is None or not 0 <= k < n_el:
+                    raise ErroreConversione(f"{dove}: elemento con indice non costante o fuori misura (Q1)")
+                for uu in self.usi.get(u.risultati[0], []):
+                    if uu.nome == "llhd.assign_net" and uu.operandi[0] == u.risultati[0]:
+                        assegna(k, uu)
+                    elif uu.nome != "llhd.prb_net":
+                        raise ErroreConversione(f"{dove}: uso {uu.nome} di un elemento non previsto (Q1)")
+                self.usate.add(id(u))
+            else:
+                raise ErroreConversione(f"{dove}: uso {u.nome} non previsto (Q1)")
+        attesi = range(n_el) if n_el is not None else range(1)
+        mancanti = [k for k in attesi if k not in assegnati]
+        if mancanti:
+            raise ErroreConversione(f"{dove}: elementi senza assegnamento {mancanti} (Q1)")
+        self.usate.add(id(op))
+        self.reti[ssa] = (n_el, assegnati)
+        return self.reti[ssa]
+
+    def _leggi_rete_scalare(self, op):
+        """llhd.prb_net che dà un valore intero: rete scalare, o un elemento di una rete array (Q1)."""
+        sorg = self.defs.get(op.operandi[0])
+        if sorg is not None and sorg.nome == "llhd.net":
+            n_el, assegnati = self._rete(op.operandi[0])
+            if n_el is not None:
+                raise ErroreConversione(f"llhd.prb_net di una rete array letto come scalare (riga {op.riga})")
+            return self.val(assegnati[0])
+        if sorg is not None and sorg.nome == "llhd.net.array_get":
+            _n, assegnati = self._rete(sorg.operandi[0])
+            return self.val(assegnati[self._costante(sorg.operandi[1])])
+        raise ErroreConversione(f"llhd.prb_net su una forma non prevista alla riga {op.riga} (Q1)")
+
+    def _elemento_costante_di_rete(self, op):
+        """Q1b: hw.array_get(prb_net(rete), costante) va diretto al valore assegnato all'elemento."""
+        p = self.defs.get(op.operandi[0])
+        if p is None or p.nome != "llhd.prb_net":
+            return None
+        r = self.defs.get(p.operandi[0])
+        if r is None or r.nome != "llhd.net":
+            return None
+        k = self._costante(op.operandi[1])
+        if k is None:
+            return None
+        n_el, assegnati = self._rete(p.operandi[0])
+        if n_el is None or not 0 <= k < n_el:
+            raise ErroreConversione(f"hw.array_get con indice {k} fuori dalla rete (riga {op.riga}) (Q1)")
+        self.usate.add(id(p))
+        return assegnati[k]
 
     def _leggi_array(self, a, idx, w):
         f = self.fnx
@@ -500,6 +663,9 @@ class Convertitore:
                 self._porta_scrittura(op)
             elif op.nome == "seq.firmem.read_write_port":
                 self.val(op.risultati[0])
+        for op in self.corpo:
+            if op.nome == "llhd.net":
+                self._rete(op.risultati[0])  # Q1: anche le reti non lette devono avere la forma prevista
         uscita = [o for o in self.corpo if o.nome == "hw.output"]
         if len(uscita) != 1:
             raise ErroreConversione("hw.output mancante")
@@ -521,6 +687,10 @@ class Convertitore:
             if id(op) in self.usate:
                 continue
             n = op.nome
+            if n == "llhd.prb_net":
+                # lettura di una rete Q1 (già controllata in converti) che non arriva a stato o uscite
+                scart[n] = scart.get(n, 0) + 1
+                continue
             if n.startswith("llhd."):
                 raise ErroreConversione(f"resta {n} alla riga {op.riga}: processo non convertito da CIRCT (S2)")
             if n.startswith(DIALETTI_SCARTABILI) or n in ("seq.from_clock", "seq.to_clock"):
@@ -581,12 +751,13 @@ def main(argv):
     p.add_argument("-D", action="append", default=[])
     p.add_argument("-o", required=True)
     p.add_argument("--salva-mlir")
+    p.add_argument("--annotazioni")
     a = p.parse_args(argv)
     info = {}
     if a.strada == "verilog":
         testo, info = mlir_da_verilog([os.path.abspath(x) for x in a.file], a.top, a.D)
     elif a.strada == "firrtl":
-        testo, info = mlir_da_firrtl(a.file[0])
+        testo, info = mlir_da_firrtl(a.file[0], a.annotazioni)
     else:
         testo = open(a.file[0]).read()
     if a.salva_mlir:

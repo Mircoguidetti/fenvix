@@ -1,0 +1,96 @@
+"""Test S9 (errori attesi): ogni forma fuori dal supporto v0 deve fermare la conversione con un messaggio chiaro,
+mai dare un FNX-IR sbagliato in silenzio (J2, G4, H1, L1, Q1, Q2).
+
+Ogni caso: sorgente, strada, pezzo di testo atteso nel messaggio d'errore. Il test passa se la conversione si ferma
+con ErroreConversione e il messaggio contiene il pezzo atteso.
+Uso: python3 -I test/test_errori.py
+"""
+import os
+import sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(QUI, "..", "fnxir"))
+import converti  # noqa: E402
+
+CASI = [
+    ("porta_ansi_con_valore", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] r = 8'h5a);\n"
+     "  always @(posedge clk) r <= r + a;\nendmodule\n", "porta con valore iniziale"),
+    ("porta_non_ansi_con_valore", "verilog",
+     "module T(clk, a, r);\n  input clk; input [7:0] a;\n  output reg [7:0] r = 8'h5a;\n"
+     "  always @(posedge clk) r <= r + a;\nendmodule\n", "porta con valore iniziale"),
+    ("due_clock", "verilog",
+     "module T(input c1, input c2, input a, output reg q1, output reg q2);\n"
+     "  always @(posedge c1) q1 <= a;\n  always @(posedge c2) q2 <= a;\nendmodule\n", "due domini di clock"),
+    ("reset_asincrono", "verilog",
+     "module T(input clk, input rst, input a, output reg q);\n"
+     "  always @(posedge clk or posedge rst) if (rst) q <= 0; else q <= a;\nendmodule\n", "reset asincrono"),
+    ("anello_combinatorio", "verilog",
+     "module T(input a, input b, output o);\n  wire x, y;\n  assign x = y ^ a;\n  assign y = x & b;\n"
+     "  assign o = y;\nendmodule\n", "anello combinatorio"),
+    ("uguaglianza_con_x", "verilog",
+     "module T(input [3:0] a, input [3:0] b, output o);\n  assign o = a ==? b;\nendmodule\n",
+     "predicato di comb.icmp"),
+    ("latch", "verilog",
+     "module T(input en, input d, output reg q);\n  always @* if (en) q = d;\nendmodule\n", ""),
+    ("rete_elemento_senza_valore", "verilog",
+     "module T(input [7:0] a, input [1:0] i, output [7:0] o);\n  wire [7:0] x [0:3];\n"
+     "  assign x[0] = a; assign x[1] = a; assign x[2] = ~a;\n  assign o = x[i];\nendmodule\n",
+     "senza assegnamento"),
+    ("firrtl_latenza_scrittura_2", "firrtl",
+     "FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n"
+     "    input a : UInt<3>\n    input d : UInt<8>\n    output o : UInt<8>\n    mem m :\n"
+     "      data-type => UInt<8>\n      depth => 8\n      read-latency => 1\n      write-latency => 2\n"
+     "      reader => r\n      writer => w\n      read-under-write => undefined\n"
+     "    connect m.r.clk, clock\n    connect m.r.en, UInt<1>(1)\n    connect m.r.addr, a\n"
+     "    connect o, m.r.data\n    connect m.w.clk, clock\n    connect m.w.en, UInt<1>(1)\n"
+     "    connect m.w.addr, a\n    connect m.w.data, d\n    connect m.w.mask, UInt<1>(1)\n", "latenza di scrittura"),
+    ("firrtl_due_scrittori", "firrtl",
+     "FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n"
+     "    input a : UInt<3>\n    input b : UInt<3>\n    input d : UInt<8>\n    output o : UInt<8>\n    mem m :\n"
+     "      data-type => UInt<8>\n      depth => 8\n      read-latency => 1\n      write-latency => 1\n"
+     "      reader => r\n      writer => w1\n      writer => w2\n      read-under-write => undefined\n"
+     "    connect m.r.clk, clock\n    connect m.r.en, UInt<1>(1)\n    connect m.r.addr, a\n"
+     "    connect o, m.r.data\n"
+     "    connect m.w1.clk, clock\n    connect m.w1.en, UInt<1>(1)\n    connect m.w1.addr, a\n"
+     "    connect m.w1.data, d\n    connect m.w1.mask, UInt<1>(1)\n"
+     "    connect m.w2.clk, clock\n    connect m.w2.en, UInt<1>(1)\n    connect m.w2.addr, b\n"
+     "    connect m.w2.data, d\n    connect m.w2.mask, UInt<1>(1)\n", "più porte che scrivono"),
+    ("firrtl_reset_asincrono", "firrtl",
+     "FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n"
+     "    input reset : AsyncReset\n    input a : UInt<8>\n    output o : UInt<8>\n"
+     "    regreset r : UInt<8>, clock, reset, UInt<8>(3)\n    connect r, a\n    connect o, r\n", "reset asincrono"),
+]
+
+
+def main():
+    lavoro = "/tmp/test_errori"
+    os.makedirs(lavoro, exist_ok=True)
+    esito, falliti = [], 0
+    for nome, strada, testo, atteso in CASI:
+        f = os.path.join(lavoro, nome + (".v" if strada == "verilog" else ".fir"))
+        open(f, "w").write(testo)
+        try:
+            if strada == "verilog":
+                mlir, _ = converti.mlir_da_verilog([f], "T")
+            else:
+                mlir, _ = converti.mlir_da_firrtl(f)
+            converti.converti_testo(mlir, strada)
+            esito.append(f"FALLITO  {nome}: la conversione è riuscita, doveva fermarsi")
+            falliti += 1
+        except converti.ErroreConversione as e:
+            primo = str(e).strip().split("\n")[0]
+            if atteso and atteso not in str(e):
+                esito.append(f"FALLITO  {nome}: errore diverso da quello atteso ({atteso!r}): {primo}")
+                falliti += 1
+            else:
+                esito.append(f"ok       {nome}: {primo[:150]}")
+        print(esito[-1], flush=True)
+    esito.append(f"{len(CASI) - falliti} su {len(CASI)} casi fermati con l'errore atteso")
+    print(esito[-1])
+    open(os.path.join(lavoro, "risultato.txt"), "w").write("\n".join(esito) + "\n")
+    return 1 if falliti else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,12 @@
+ok       porta_ansi_con_valore: /tmp/test_errori/porta_ansi_con_valore.v: porta con valore iniziale (riga 1: input clk, input [7:0] a, output reg [7:0] r =; riga 1: input [7:0] a, ou
+ok       porta_non_ansi_con_valore: /tmp/test_errori/porta_non_ansi_con_valore.v: porta con valore iniziale (riga 3: output reg [7:0] r =). circt-verilog perde questo valore: dichiarare 
+ok       due_clock: registro alla riga 10: due domini di clock (c1 e c2): non supportato in v0
+ok       reset_asincrono: registro "q" con reset asincrono: non supportato in v0 (G4)
+ok       anello_combinatorio: anello combinatorio che passa da %1 (riga MLIR 8)
+ok       uguaglianza_con_x: predicato di comb.icmp 12 non supportato (riga 7)
+ok       latch: operazione sconosciuta llhd.prb alla riga MLIR 8 ("../../../../../../tmp/test_errori/latch.v":2:3) (J2)
+ok       rete_elemento_senza_valore: rete "x" (riga MLIR 11): elementi senza assegnamento [0] (Q1)
+ok       firrtl_latenza_scrittura_2: memoria m: latenza di scrittura 2 non supportata (H1)
+ok       firrtl_due_scrittori: memoria m con più porte che scrivono: non supportata in v0 (L1)
+ok       firrtl_reset_asincrono: registro "r" con reset asincrono: non supportato in v0 (G4)
+11 su 11 casi fermati con l'errore atteso

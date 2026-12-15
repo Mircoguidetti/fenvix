@@ -1,0 +1,105 @@
+# Contratto FNX-IR, versione 0
+
+- Padrone: thread della fase 1 (piano v4, sezione 2). Ogni cambio alza la versione (`fnxir N` nella prima riga del
+  testo) e il padrone avvisa i thread che lo usano (fase 2: generatore di istruzioni e programma degli scambi).
+- Codice di riferimento: `lab/rtl-fpga/fase1/fnxir/` (`ops.py` è l'unico posto delle semantiche delle operazioni;
+  `fnx.py` scrive e rilegge il testo e controlla le larghezze; `interprete.py` è il simulatore di riferimento).
+- Cosa è provato (MISURATO, 15/12/2026, CIRCT firtool-1.165.0, Verilator 5.054): ogni operazione a 1, 7, 32, 33, 64,
+  65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 9 casi); forme
+  non supportate fermate con errore (`test/test_errori.py`, 11 casi); PicoRV32 intero fino alla fine di un programma
+  (`risultati/picorv32-fine-firmware.txt`, 621.533 cicli uguali).
+
+## 1. Modello
+
+Un FNX-IR descrive un circuito sincrono con **un solo clock**. A ogni ciclo k:
+
+1. gli ingressi I_k sono dati dal banco;
+2. tutte le operazioni si calcolano dai valori di inizio ciclo: ingressi, registri R_k, memorie M_k;
+3. le uscite O_k sono i valori di `out`;
+4. al fronte del clock: ogni registro prende il suo `next`; poi le scritture `memw` si applicano **nell'ordine del
+   testo** (a parità di indirizzo vince l'ultima). Una scrittura con indirizzo ≥ profondità si ignora.
+
+Non esistono X e Z: ogni valore è un intero senza segno di larghezza fissa (1 bit o più, nessun limite superiore).
+I registri partono dal valore `INIZIALE`; le memorie partono a 0.
+
+## 2. Testo
+
+Una riga per elemento, in quest'ordine: intestazione, dichiarazioni, operazioni in ordine topologico (ogni argomento
+è definito prima), poi `next`, `memw`, `out`.
+
+```
+fnxir 0
+modulo NOME
+clock NOME
+in %ID NOME LARGHEZZA
+reg %ID NOME LARGHEZZA INIZIALE [interno]
+mem %ID NOME LARGHEZZA PROFONDITA NOME_VERILOG
+%ID = OP LARGHEZZA [%ARG ...] [#INTERO ...]
+next %REG %VALORE
+memw %MEM %ABILITAZIONE %INDIRIZZO %DATO
+out NOME %VALORE
+```
+
+- `%ID`: numero intero, unico in tutto il file.
+- `interno`: registro aggiunto dal convertitore (ritardi delle porte di lettura delle memorie, I1): non ha un nome
+  nel Verilog e non si confronta con Verilator.
+- `NOME` di registri e memorie: percorso gerarchico con `/` (per esempio `core/alu/q`).
+- Ogni registro ha esattamente un `next`. `memw`: abilitazione 1 bit, dato largo come la memoria.
+
+## 3. Operazioni
+
+w = larghezza del risultato. Gli argomenti sono interi senza segno; "con segno" vuol dire complemento a due sulla
+larghezza dell'argomento.
+
+| op | argomenti | regola delle larghezze | risultato |
+|---|---|---|---|
+| `const` | `#v` | w ≥ 1 | v mod 2^w |
+| `and` `or` `xor` | a, b | tutti w | bit per bit |
+| `add` `sub` `mul` | a, b | tutti w | mod 2^w |
+| `divu` `modu` | a, b | tutti w | b = 0 → 0; altrimenti quoziente/resto senza segno |
+| `divs` `mods` | a, b | tutti w | b = 0 → 0; quoziente troncato verso zero, resto con il segno del dividendo; **a 32 e 64 bit, minimo negativo / -1 → 0** (come Verilator 5.054, `VL_DIVS_III/QQQ`, `VL_MODDIVS_*`); alle altre larghezze minimo negativo / -1 = minimo negativo (troncato) |
+| `shl` `shru` | x, n | x e risultato w, n qualsiasi | n ≥ w → 0 |
+| `shrs` | x, n | x e risultato w | spostamento con segno; n ≥ w → tutti i bit uguali al segno |
+| `eq` `ne` `ult` `ule` `ugt` `uge` | a, b | a e b uguali, w = 1 | confronto senza segno |
+| `slt` `sle` `sgt` `sge` | a, b | a e b uguali, w = 1 | confronto con segno |
+| `mux` | c, a, b | c 1 bit, a e b w | c ? a : b |
+| `extract` | x, `#lo` | lo + w ≤ larghezza(x) | bit da lo a lo + w - 1 |
+| `concat` | a1 … an (n ≥ 1) | w = somma | a1 sono i bit alti |
+| `repl` | x | w multiplo di larghezza(x) | x ripetuto |
+| `memr` | %MEM, indirizzo | w = larghezza della memoria | parola all'indirizzo, stato di inizio ciclo; indirizzo ≥ profondità → 0 |
+
+Note:
+- La divisione per zero in Verilog dà X; FNX-IR dà 0 come Verilator (decisione K4). Il caso minimo negativo / -1 a
+  32/64 bit segue Verilator (decisione R2, `docs/rtl-fpga/fase1/gstack/12-plan-eng-review-test-memorie.md`).
+- `comb.parity` di CIRCT non è un'operazione FNX-IR: il convertitore la scrive come catena di `extract` e `xor` (R1).
+- `memr` con indirizzo fuori misura: il convertitore lo segnala con un avviso (J3); il valore 0 non è garantito uguale
+  a Verilator (che dà X): fuori dal supporto v0.
+
+## 4. Da dove viene (convertitore)
+
+Due strade, strumenti esterni usati così come sono:
+
+- Verilog/SystemVerilog: `circt-verilog --ir-hw` → pulizia S2 (solo chiamate a coroutine vuote) → `circt-opt`
+  (elenco fisso di passi in `converti.py`) → `converti.py`.
+- FIRRTL (Chisel): `firtool --ir-hw --lowering-options=disallowPackedArrays` → `circt-opt --hw-flatten-modules` →
+  `converti.py`.
+
+Mappa principale: `seq.firreg` → `reg` (con reset sincrono → `mux` sul `next`; `preset` → INIZIALE);
+`seq.firmem` e array-registri → `mem` (letture `memr`, scritture `memw`, maschere per corsia ricomposte in una sola
+scrittura M1; latenza di lettura L ≥ 1 → L registri `interno`); `comb.*` → tabella sopra; reti `llhd.net` con un
+assegnamento continuo per elemento → valori diretti (Q1).
+
+## 5. Fuori dal supporto v0 (la conversione si ferma con un errore, mai un risultato sbagliato in silenzio)
+
+Più di un clock, clock generati o usati come dati; reset asincrono; porte `inout`; latch e processi che CIRCT non
+trasforma in registri; anelli combinatori; `==?`/`!=?` (predicati 12, 13); memorie con più porte che scrivono o
+latenza di scrittura diversa da 1; reti con elementi senza assegnamento, assegnati due volte o con indice variabile;
+valore iniziale su una dichiarazione di porta (`output reg r = v`, ANSI o no: circt-verilog 1.165 lo perde, Q2;
+anche il valore predefinito di un ingresso SystemVerilog dà errore); qualsiasi operazione non riconosciuta (J2).
+
+Limiti noti dichiarati:
+- Sulla strada firtool non esiste `preset` (firtool 1.165 non conosce `PresetAnnotation`, MISURATO): i registri senza
+  reset partono da 0 in FNX-IR e da X in Verilog (confronto libero su quei bit, decisione P1).
+- Il controllo Q2 è sul testo: una porta con valore scritta dentro una macro `` `define `` non si vede.
+- Valori X del Verilog (`'bx`, `full_case`): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il confronto con Verilator
+  è stretto solo sui bit che non dipendono da X (P1).

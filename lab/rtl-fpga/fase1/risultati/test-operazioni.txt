@@ -1,0 +1,14 @@
+larghezza   1, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza   1, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza   7, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza   7, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  32, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  32, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  33, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  33, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  64, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  64, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  65, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  65, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza 128, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza 128, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
