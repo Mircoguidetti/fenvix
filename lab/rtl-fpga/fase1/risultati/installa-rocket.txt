@@ -1,0 +1,19 @@
+Prova di installa-rocket.sh da zero (15/12/2026, revisione giro 26), DEST=/tmp/inst-rocket
+(inst/ collegato a quello di installa.sh, per flex e clang).
+
+Esito (MISURATO): "strumenti per Rocket pronti in /tmp/inst-rocket"; dtc --version = DTC 1.7.2.
+
+Tempo (MISURATO, 4 core): la prova si è fermata 3 volte su errori dello script (pipefail con grep -q,
+dtc senza flex, cartella di uscita di rocket-chip non creata), corretti e ripresi; ogni ripresa
+riusa i passi già fatti. Tempi delle 4 esecuzioni: 3m06.9s, 1m21.5s, 0m10.6s, 0m12.1s = 4m51s in tutto.
+Non è un tempo da zero pulito: le dipendenze Maven di mill/rocket-chip venivano dalla cache coursier
+già presente sulla macchina (scaricarle da zero richiede in più il tempo di rete, non misurato).
+
+Confronto con gli strumenti usati in fase 1 (/home/claude/strumenti), MISURATO con cmp/diff:
+- rom-prova/rom.img e rom-prova64/rom.img: identiche byte per byte.
+- gen-tiny-prova2 e gen-default-prova2 FnxRocketTop.fir: 86 e 94 righe diverse, TUTTE nei soli
+  localizzatori di sorgente @[...]; tolti i localizzatori (sed 's/ *@\[[^]]*\]//g') i file sono identici
+  (0 righe diverse). Motivo: i FIRRTL originali sono stati generati alle 16:05 con FnxRocket.scala prima
+  del commit c5d9e69 (16:47, righe spostate) e da un altro percorso.
+- out.jar di rocket-chip: diverso byte per byte (un jar contiene date di creazione); il FIRRTL che
+  produce è uguale, come sopra.

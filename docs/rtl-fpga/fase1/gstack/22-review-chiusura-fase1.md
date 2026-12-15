@@ -146,3 +146,18 @@ sbagliati accettati). Rilievi nuovi, tutti provati con un caso contro Verilator:
   doc 17 corretto. Difesa (dato in mano): il piano approvato S8k chiede per il Rocket più grande la misura e 300 cicli
   uguali (doc 17, giro 20 PULITO); il programma vero gira sul Rocket grande a 1 core. A 64 core il programma di prova
   non è adatto così com'è: tutti i core partirebbero dalla stessa ROM con la stessa pila (`rocket/prova/start.S`).
+
+### Giro 26 (istanza nuova): PULITO, 0 CRITICI, 0 ALTI, 2 MEDI, 3 BASSI
+Via libera del revisore (zero critici e alti provati). Medi e bassi provati, tutti corretti (la correzione va a un
+revisore nuovo, giro 27):
+- MEDIO: lettura con `-:` in parte fuori misura: il banco non si ferma, il nostro valore è uguale a Verilator ma non
+  allo standard (che dà X sui bit fuori). Correzione: il limite dichiarato in `contratti/FNX-IR.md` (punto X) e in
+  `banco/confronto.py` ora lo dice com'è (prima diceva che il banco si ferma sempre).
+- MEDIO: nessuno script per rifare da zero gli strumenti di Rocket. Correzione: `lab/rtl-fpga/installa-rocket.sh`
+  (versioni e sha256 fissati), provato da zero in `/tmp/inst-rocket`: FIRRTL uguali agli originali tolti i
+  localizzatori di sorgente, ROM identiche (MISURATO, `risultati/installa-rocket.txt`).
+- BASSO: doc 17 diceva male il reset delle prove del divisore: ora "un solo reset nei primi 10 cicli, --cicli 80
+  --reset 10".
+- BASSO: conteggi vecchi in `contratti/FNX-IR.md` e `STIMA-fasi-0-1.md`: aggiornati (77, 27, 16).
+- BASSO: la riga "0 cicli/s" nel risultato a 64 core: nota aggiunta (il codice di allora arrotondava a 0 cifre; dagli
+  stessi numeri 300 / 754,2 s = 0,40 cicli/s; il codice di oggi stampa 2 cifre).

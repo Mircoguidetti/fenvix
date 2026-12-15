@@ -504,7 +504,8 @@ limite vero fra 64 e 80 core (STIMATO). Chi consuma la memoria a 64 core: il con
 generato insieme), non la conversione (3,55 GB).
 
 **Divisore sul Rocket più grande (MISURATO, `risultati/divisore-rocket-64core.txt` e `-32core.txt`, 80 cicli con
-reset nei primi 10 e dal ciclo 40):**
+un solo reset nei primi 10 cicli, `prova_divisore.py rocket --cicli 80 --reset 10`; il testo di prima diceva "e dal
+ciclo 40", sbagliato: revisore esterno giro 26):**
 - 64 core, k = 2: uguale all'interprete; km1 461, squilibrio 0,013, 10 giri, 24.891 bit scambiati per ciclo, KaHyPar
   94 s. k = 4: uguale; km1 790, squilibrio 0,023, 13 giri, 30.805 bit per ciclo, KaHyPar 113 s. k = 8: **fermato dal
   tetto** (picco della macchina 10,83 GB: KaHyPar più interprete e copie per pezzo), non un errore del divisore.

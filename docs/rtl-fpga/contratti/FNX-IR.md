@@ -7,10 +7,11 @@
 - Codice di riferimento: `lab/rtl-fpga/fase1/fnxir/` (`ops.py` è l'unico posto delle semantiche delle operazioni;
   `fnx.py` scrive e rilegge il testo e controlla le larghezze; `interprete.py` è il simulatore di riferimento).
 - Cosa è provato (MISURATO, 15/12/2026, CIRCT firtool-1.165.0, Verilator 5.054): ogni operazione a 1, 7, 32, 33, 64,
-  65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 13 casi); forme
-  non supportate fermate con errore e Verilog valido accettato (`test/test_errori.py`, 49 casi: 38 errori attesi, 9
-  validi, 1 avviso, 1 con due cartelle); lettore stretto del testo (`test/test_lettore.py`, 24 casi); il banco vede ogni guasto messo apposta
-(`test/test_banco.py`, 8 guasti); andata e ritorno del testo in tutti i test; PicoRV32 intero fino alla fine di un programma
+  65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie, porte e forme accettate dai controlli
+  (`test/test_memorie.py`, 27 casi, 25 uguali nei due modi e 2 fermati da H5 come atteso); forme non supportate fermate
+  con errore e Verilog valido accettato (`test/test_errori.py`, 77 casi); lettore stretto del testo
+  (`test/test_lettore.py`, 24 casi); il banco vede ogni guasto messo apposta (`test/test_banco.py`, 16 guasti); i numeri
+  si leggono nei file di `lab/rtl-fpga/fase1/risultati/`; andata e ritorno del testo in tutti i test; PicoRV32 intero fino alla fine di un programma
   (`risultati/picorv32-fine-firmware.txt`, 621.533 cicli uguali).
 
 ## 1. Modello
@@ -179,5 +180,9 @@ Limiti noti dichiarati:
   `fase1/gstack/12-plan-eng-review-test-memorie.md` (Q4).
 - Valori X del Verilog (`'bx`, `full_case`, letture fuori misura): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il
   confronto con Verilator è stretto sui bit che i due Verilator (x-assign 0 e 1) danno uguali (P1). Un bit X che
-  Verilator risolve sempre allo stesso valore (per esempio una lettura fuori misura) resta stretto: può dare un falso
-  allarme, mai nascondere una differenza vera.
+  Verilator risolve sempre allo stesso valore (per esempio una lettura fuori misura) resta stretto: se CIRCT sceglie un
+  altro valore il confronto si ferma (falso allarme); se CIRCT sceglie lo stesso valore di Verilator il confronto passa.
+  In quel caso il valore è uguale a Verilator (l'obiettivo della fase 1) ma può essere diverso da quello che chiede lo
+  standard: una lettura `a[n -: 4]` in parte fuori dal vettore dà per IEEE 1800 §11.5.1 i bit dentro e X per gli
+  altri, mentre CIRCT e Verilator tagliano l'indice allo stesso modo (revisore esterno giro 26, MISURATO). Limite
+  dichiarato: FNX-IR segue CIRCT, il riferimento del progetto è Verilator.

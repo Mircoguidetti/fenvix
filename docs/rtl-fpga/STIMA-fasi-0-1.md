@@ -73,6 +73,8 @@ sul codice finale (MISURATO, `lab/rtl-fpga/fase1/risultati/`):
 - prove sulle memorie: 26 righe uguali (13 casi); prove sulle operazioni: 14 righe uguali;
 - errori attesi: 49 casi su 49; lettore del testo: 24 su 24;
 - banco: 8 guasti visti su 8.
+(Numeri di quel momento. Dopo la revisione di chiusura, `fase1/gstack/22-review-chiusura-fase1.md`: errori attesi 77,
+memorie 27 casi, banco 16 guasti; i file di `lab/rtl-fpga/fase1/risultati/` hanno i numeri di oggi.)
 
 **Perché la stima era sbagliata (STIMATO):** le stime erano in giorni di una persona. Gli strumenti si scaricano già
 compilati e il codice nuovo Claude lo scrive in minuti o ore. Il tempo vero va nelle revisioni: qui sono state la

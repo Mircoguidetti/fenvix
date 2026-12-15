@@ -9,3 +9,4 @@ mai confrontati in modo stretto (sempre X in Verilator): 46455 (elenco intero in
 tempi (MISURATO, questa macchina): conversione 251.2 s, Verilator 609.9 s, confronto 754.2 s (0 cicli/s per i tre simulatori insieme)
 nomi mai confrontati in modo stretto: 46455, dichiarati in rocket/mai-stretti-64core.txt: 46455, non dichiarati: 0 []
 MISURA_ALBERO: uscita 0, 1639 s, picco della memoria di tutti i processi insieme 9.75 GB, picco della macchina 10.23 GB (campioni ogni 0,2 s)
+nota (revisore esterno giro 26): la riga dei tempi è stata scritta dal codice di prima, che arrotondava a 0 cifre; il valore vero è 300 / 754,2 s = 0,40 cicli/s (MISURATO, dagli stessi numeri). Il codice di oggi stampa 2 cifre.

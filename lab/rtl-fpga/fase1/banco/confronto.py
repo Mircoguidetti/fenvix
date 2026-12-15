@@ -5,7 +5,9 @@ registri e le memorie (per nome, H5) e l'hash dello stato. Alla prima differenza
 Valori X (decisione P1): due Verilator con --x-assign 0 e 1; il confronto è stretto sui bit uguali nei due.
 Limite dichiarato (revisione 22, MISURATO): una selezione variabile fuori intervallo (`a[n +: 4]` con n troppo grande)
 in Verilator 5.054 dà lo stesso valore nei due modelli, non un X; CIRCT dà 0 (lo standard dice X). Il confronto la
-vede come Differenza: una fermata in più, mai un risultato sbagliato accettato.
+vede come Differenza: una fermata in più. Se invece CIRCT e Verilator tagliano l'indice allo stesso modo (per esempio
+`a[n -: 4]` in parte fuori), il confronto passa con un valore uguale a Verilator ma diverso dallo standard (X per i
+bit fuori): limite dichiarato nel contratto §5 (revisore esterno giro 26).
 Altro limite dichiarato: Verilator definisce la macro VERILATOR, circt-verilog no; un design con `ifdef VERILATOR`
 si ferma con una Differenza (stessa direzione prudente).
 Limite dichiarato (revisore esterno giro 24): un registro dentro un blocco `generate` con nome ha in FNX-IR un nome
