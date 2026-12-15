@@ -1,0 +1,14 @@
+== SEQ: totale 145.0 giorni (20.7 settimane), lavori insieme al massimo: 1
+   fine di ogni fase (giorno): 1=12.0, 2=40.0, 3a=47.0, 3=82.0, 4=110.0, 5=131.0, 6=145.0
+   cammino critico: F1_STRUM -> F1_PICO -> F1_CONV -> F1_INTERP -> F1_DIV -> F1_CHIP -> F1_ROCKP -> F1_ROCKG -> F2_ISA -> F2_GEN -> F2_SCAMBI -> F2_MODELLO -> F2_CONFR -> F2_NUMERI -> F2_MARGINE -> A3_PREP -> A3_SINT -> A3_MISURA -> A3_REV -> F3_RTL -> F3_SINT -> F3_FPGA -> F3_REV -> F4_RT_CODICE -> F4_RT_HW -> F4_SOC -> F4_SINT -> F4_MISURA -> F4_REV -> F5_PRIM -> F5_TEST -> F5_DPI -> F5_FPGA -> F6_CLI -> F6_DEMO
+== ZERO: totale 90.8 giorni (13.0 settimane), lavori insieme al massimo: 4
+   fine di ogni fase (giorno): 1=8.4, 2=29.8, 3a=36.8, 3=61.3, 4=76.8, 5=83.8, 6=90.8
+   cammino critico: F1_STRUM -> F1_CONV -> F1_INTERP -> F2_ISA -> F2_GEN -> F2_SCAMBI -> F2_CONFR -> F2_NUMERI -> F2_MARGINE -> A3_PREP -> A3_SINT -> A3_MISURA -> A3_REV -> F3_SINT -> F3_FPGA -> F3_REV -> F4_SINT -> F4_MISURA -> F4_REV -> F5_FPGA -> F6_DEMO
+== TUTTO: totale 83.8 giorni (12.0 settimane), lavori insieme al massimo: 5
+   fine di ogni fase (giorno): 1=8.4, 2=29.8, 3a=7.0, 3=54.3, 4=69.8, 5=76.8, 6=83.8
+   cammino critico: F1_STRUM -> F1_CONV -> F1_INTERP -> F2_ISA -> F2_GEN -> F2_SCAMBI -> F2_CONFR -> F2_NUMERI -> F2_MARGINE -> F3_SINT -> F3_FPGA -> F3_REV -> F4_SINT -> F4_MISURA -> F4_REV -> F5_FPGA -> F6_DEMO
+Guadagno ZERO  = 54.2 giorni
+Guadagno TUTTO = 61.2 giorni
+Con un numero limitato di sessioni insieme (K):
+  ZERO: K=1: 145.0 g, K=2: 90.8 g, K=3: 90.8 g, K=4: 90.8 g, K=5: 90.8 g
+  TUTTO: K=1: 145.0 g, K=2: 85.0 g, K=3: 83.8 g, K=4: 83.8 g, K=5: 83.8 g

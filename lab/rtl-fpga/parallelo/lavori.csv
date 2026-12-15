@@ -1,0 +1,36 @@
+id,fase,giorni,dipende_da,spesa,nota
+F1_STRUM,1,1.2,,0,strumenti a versione fissa (1 g + 20% revisione)
+F1_PICO,1,1.2,F1_STRUM,0,PicoRV32 di riferimento con Verilator
+F1_CONV,1,2.4,F1_STRUM,0,convertitore CIRCT -> FNX-IR
+F1_INTERP,1,1.2,F1_CONV;F1_PICO,0,interprete FNX-IR confrontato con Verilator
+F1_DIV,1,1.2,F1_INTERP,0,divisore v0 verificato con l'interprete
+F1_CHIP,1,2.4,F1_STRUM,0,Chipyard genera Rocket (non usa il convertitore)
+F1_ROCKP,1,1.2,F1_DIV;F1_CHIP,0,Rocket piccolo diviso
+F1_ROCKG,1,1.2,F1_ROCKP,0,Rocket grande e numeri per la fase 2
+F2_ISA,2,2,F1_INTERP,0,istruzioni del core: servono solo le operazioni di FNX-IR
+F2_GEN,2,7,F2_ISA;F1_DIV,0,generatore di istruzioni
+F2_SCAMBI,2,7,F2_GEN,0,programma degli scambi: dipende da quando ogni valore e' calcolato
+F2_MODELLO,2,3,F2_ISA,0,modello C++: esegue le istruzioni (base interprete fase 1)
+F2_CONFR,2,3,F2_SCAMBI;F2_MODELLO;F1_ROCKG,0,confronto con Verilator sui 3 chip
+F2_NUMERI,2,3,F2_CONFR,0,primo numero + gstack + revisore
+F2_MARGINE,2,3,F2_NUMERI,0,margine della fase 2
+A3_PREP,3a,2,,1,account protezioni circuito di misura (dopo il si' di Mirco e la quota)
+A3_SINT,3a,1,A3_PREP,1,2 sintesi brevi e AFI
+A3_MISURA,3a,2,A3_SINT,1,misura dello scambio sulle 8 FPGA
+A3_REV,3a,2,A3_MISURA,0,rapporto e revisione
+F3_RTL,3,10.5,F2_ISA,0,core in RTL provato con Verilator a 0 euro
+F3_SINT,3,14,F3_RTL;F2_MARGINE;A3_REV,1,30 sintesi: aspetta il numero della fase 2 e lo scambio misurato
+F3_FPGA,3,7,F3_SINT,1,prove su 1 FPGA
+F3_REV,3,3.5,F3_FPGA,0,revisione
+F4_RT_CODICE,4,7,A3_REV;F2_NUMERI,0,runtime 8 FPGA scritto e provato contro il modello software
+F4_RT_HW,4,3.5,F4_RT_CODICE;F3_REV,1,runtime provato sulle FPGA vere
+F4_SOC,4,2,F2_MARGINE,1,SoC grande compilato su r7i.8xlarge
+F4_SINT,4,7,F3_REV,1,20 sintesi per 8 FPGA
+F4_MISURA,4,7,F4_SINT;F4_RT_HW;F4_SOC,1,numero vero
+F4_REV,4,1.5,F4_MISURA,0,revisione
+F5_PRIM,5,7,F2_MARGINE,0,primitive di testbench nel modello software
+F5_TEST,5,4,F5_PRIM;F4_SOC,0,riscv-tests e benchmark nel modello software
+F5_DPI,5,3,F5_TEST,0,DPI nel modello software
+F5_FPGA,5,7,F5_DPI;F4_REV,1,prova finale in FPGA (display/finish/DPI sul hardware) e revisione
+F6_CLI,6,7,F2_MARGINE,0,riga di comando e azione CI (contro il modello software)
+F6_DEMO,6,7,F5_FPGA;F6_CLI,1,pagina e prova di un estraneo in FPGA
