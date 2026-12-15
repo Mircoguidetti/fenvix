@@ -74,7 +74,16 @@ def main():
     p.add_argument("--lavoro", default="/tmp/prova_rocket")
     p.add_argument("--controllo", action="store_true",
                    help="S8h: la ROM ha il programma di prova; alla fine controlla il valore scritto in MMIO")
+    p.add_argument("--mai-stretti-permessi",
+                   help="file con i nomi che possono restare sempre X in Verilator (uno per riga, # commento); un "
+                        "nome mai confrontato in modo stretto che non c'è ferma la prova (come prova_pico)")
     a = p.parse_args()
+    if a.controllo and not a.mai_stretti_permessi:
+        p.error("--controllo vuole anche --mai-stretti-permessi (prova di fine fase: tutti i controlli)")
+    permessi = None
+    if a.mai_stretti_permessi:
+        with open(a.mai_stretti_permessi) as f:
+            permessi = {x.split("#", 1)[0].strip() for x in f} - {""}
     os.makedirs(a.lavoro, exist_ok=True)
 
     t0 = time.time()
@@ -125,16 +134,28 @@ def main():
         f"solo in Verilator (non contano, H5): {len(r['solo_verilator'])}",
         f"bit-ciclo confrontati in modo stretto: {r['bit_ciclo_stretti']}, dipendenti da X (liberi, P1): "
         f"{r['bit_ciclo_x']}",
-        f"mai confrontati in modo stretto (sempre X in Verilator): {len(r['mai_stretti'])}: "
-        f"{sorted(r['mai_stretti'])[:40]}",
+        f"mai confrontati in modo stretto (sempre X in Verilator): {len(r['mai_stretti'])} (elenco intero in "
+        f"mai_stretti.txt): {sorted(r['mai_stretti'])[:40]}",
         f"tempi (MISURATO, questa macchina): conversione {t_conv:.1f} s, Verilator {t_vl:.1f} s, "
         f"confronto {t_sim:.1f} s ({r['cicli'] / t_sim:.0f} cicli/s per i tre simulatori insieme)",
     ]
     if esito_prog:
         righe.append(esito_prog)
+    with open(os.path.join(a.lavoro, "mai_stretti.txt"), "w") as f:
+        f.write("".join(n + "\n" for n in sorted(r["mai_stretti"])))
+    non_dichiarati = sorted(set(r["mai_stretti"]) - permessi) if permessi is not None else []
+    if permessi is None:
+        righe.append("nomi mai confrontati in modo stretto: nessun elenco dato, non controllati")
+    else:
+        righe.append(f"nomi mai confrontati in modo stretto: {len(r['mai_stretti'])}, dichiarati in "
+                     f"{a.mai_stretti_permessi}: {len(permessi)}, non dichiarati: {len(non_dichiarati)} "
+                     f"{non_dichiarati[:40]}")
     testo_r = "\n".join(righe) + "\n"
     open(os.path.join(a.lavoro, "risultato.txt"), "w").write(testo_r)
     print(testo_r)
+    if non_dichiarati:
+        print(f"ERRORE: nomi mai confrontati in modo stretto non dichiarati: {len(non_dichiarati)}")
+        sys.exit(1)
     if a.controllo and not (fine == 0xC0FFEE01 and valore == atteso):
         sys.exit(1)
 

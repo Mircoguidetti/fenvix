@@ -3,6 +3,12 @@
 A ogni ciclo k: il banco dà gli ingressi I_k; si confrontano le uscite O_k; dopo il fronte si confrontano tutti i
 registri e le memorie (per nome, H5) e l'hash dello stato. Alla prima differenza si ferma e la stampa.
 Valori X (decisione P1): due Verilator con --x-assign 0 e 1; il confronto è stretto sui bit uguali nei due.
+Limite dichiarato (revisione 22, MISURATO): una selezione variabile fuori intervallo (`a[n +: 4]` con n troppo grande)
+in Verilator 5.054 dà lo stesso valore nei due modelli, non un X; CIRCT dà 0 (lo standard dice X). Il confronto la
+vede come Differenza: una fermata in più, mai un risultato sbagliato accettato.
+Altro limite dichiarato: Verilator definisce la macro VERILATOR, circt-verilog no; un design con `ifdef VERILATOR`
+si ferma con una Differenza (stessa direzione prudente).
+Porte (H5): banco/verilator.py controlla che le porte del modello di Verilator siano esattamente quelle di FNX-IR.
 
 Mappa dei nomi (S6, H5, I2, K3):
 - registro FNX-IR "a/b/r" -> Verilator "TOP.<top>.a.b.r"; i registri `interno` non si confrontano;
@@ -27,7 +33,7 @@ class Differenza(Exception):
 
 
 class Mappa:
-    def __init__(self, fnx, top, regs_v, mems_v, strada, nomi=None):
+    def __init__(self, fnx, top, regs_v, mems_v, strada, nomi=None, cifre=None):
         self.regs = {}   # nome FNX -> nome Verilator
         self.mems = {}   # nome FNX -> (nome Verilator, funzione indice Verilog -> indice FNX)
         mancanti = []
@@ -59,6 +65,24 @@ class Mappa:
                 self.mems[d["nome"]] = (nv, lambda i, dx=dx: dx - i)
             else:
                 self.mems[d["nome"]] = (nv, lambda i, dx=dx: i - dx)
+        # stessa forma in FNX-IR e in Verilator: profondità delle memorie (intervallo VPI e parole date) e
+        # larghezza (cifre esadecimali di VPI = ceil(larghezza / 4)); una forma diversa conta come mancante (H5)
+        for d in fnx.mems.values():
+            if d["nome"] not in self.mems:
+                continue
+            sx, dx, parole = mems_v[self.mems[d["nome"]][0]]
+            if abs(sx - dx) + 1 != d["profondita"] or len(parole) != d["profondita"]:
+                mancanti.append(f"{d['nome']} (memoria: profondità FNX-IR {d['profondita']}, Verilator intervallo "
+                                f"[{sx}:{dx}] con {len(parole)} parole)")
+            elif cifre is not None and cifre.get(self.mems[d["nome"]][0]) != {-(-d["larghezza"] // 4)}:
+                mancanti.append(f"{d['nome']} (memoria: larghezza FNX-IR {d['larghezza']}, cifre in Verilator "
+                                f"{sorted(cifre.get(self.mems[d['nome']][0], ()))})")
+        if cifre is not None:
+            for d in fnx.regs.values():
+                nv = self.regs.get(d["nome"])
+                if nv is not None and cifre.get(nv) != {-(-d["larghezza"] // 4)}:
+                    mancanti.append(f"{d['nome']} (registro: larghezza FNX-IR {d['larghezza']}, cifre in Verilator "
+                                    f"{sorted(cifre.get(nv, ()))})")
         usati = [v[0] for v in self.mems.values()]
         for nv in {x for x in usati if usati.count(x) > 1}:
             mancanti.append(f"due memorie FNX-IR sulla stessa memoria Verilator {nv}")
@@ -70,11 +94,14 @@ class Mappa:
         s = {n: regs_v[nv] for n, nv in self.regs.items()}
         for n, (nv, f) in self.mems.items():
             parole = mems_v[nv][2]
-            lista = [0] * fnx_mems_prof[n]
+            lista = [None] * fnx_mems_prof[n]
             for iv, val in parole.items():
                 j = f(iv)
-                if 0 <= j < len(lista):
-                    lista[j] = val
+                if not 0 <= j < len(lista) or lista[j] is not None:
+                    raise Differenza(f"memoria {n}: indice Verilator {iv} fuori da FNX-IR o ripetuto (H5)")
+                lista[j] = val
+            if None in lista:
+                raise Differenza(f"memoria {n}: parole mancanti in Verilator (H5)")
             s[n] = lista
         return s
 
@@ -99,7 +126,7 @@ def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", regist
     """Interprete contro due Verilator (x-assign 0 e 1, decisione P1). Solleva Differenza alla prima differenza su un
     bit che nei due Verilator non dipende da X. Ritorna un dizionario di risultati."""
     regs_v, mems_v = vl0.stato_grezzo()
-    mappa = Mappa(fnx, top, regs_v, mems_v, strada, nomi)
+    mappa = Mappa(fnx, top, regs_v, mems_v, strada, nomi, getattr(vl0, "cifre", None))
     if mappa.mancanti:
         raise Differenza(f"copertura dei nomi sotto il 100% (H5): mancano in Verilator {mappa.mancanti}")
     prof = {d["nome"]: d["profondita"] for d in fnx.mems.values()}
@@ -140,6 +167,9 @@ def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", regist
                 ms = [_maschera(a, b, w) for a, b in zip(s0[n], s1[n])]
                 maschere[n] = ms
                 for j, (x, y, mm) in enumerate(zip(vi, s0[n], ms)):
+                    if (y | s1[n][j]) >> w:
+                        raise Differenza(f"ciclo {k}: memoria {n}[{j}] in Verilator ha bit oltre la larghezza "
+                                         f"FNX-IR {w} (H5)")
                     if (x ^ y) & mm:
                         raise Differenza(f"ciclo {k}: memoria {n}[{j}] diversa su bit stretti: interprete {x:#x}, "
                                          f"verilator {y:#x} (x-assign 1: {s1[n][j]:#x})")
@@ -148,6 +178,8 @@ def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", regist
                     bit_x += w - nb
                     stretti_nome[n] += nb
             else:
+                if (s0[n] | s1[n]) >> w:
+                    raise Differenza(f"ciclo {k}: registro {n} in Verilator ha bit oltre la larghezza FNX-IR {w} (H5)")
                 mm = _maschera(s0[n], s1[n], w)
                 maschere[n] = mm
                 if (vi ^ s0[n]) & mm:

@@ -45,7 +45,8 @@ out NOME %VALORE
 ```
 
 - La prima riga non vuota è `fnxir 0`. `//` inizia un commento fino a fine riga.
-- `clock NOME` c'è quando ci sono registri o memorie; un circuito solo combinatorio può non averla.
+- `clock NOME` c'è quando ci sono registri o memorie; un circuito solo combinatorio può non averla (il banco di
+  confronto della fase 1 vuole un clock: senza, si ferma con un messaggio).
 - `%ID`: numero intero, unico in tutto il file (un `%ID` ripetuto è un errore).
 - Larghezze e profondità ≥ 1; `INIZIALE` tra 0 e 2^LARGHEZZA - 1; ogni `%ID` usato è definito in una riga prima.
 - Il lettore (`fnx.leggi_testo`) è stretto: righe, campi o valori fuori da queste regole sono un errore, mai
@@ -98,8 +99,11 @@ Note:
 
 Due strade, strumenti esterni usati così come sono:
 
-- Verilog/SystemVerilog: `circt-verilog --ir-hw` → pulizia S2 (solo chiamate a coroutine vuote) → `circt-opt`
-  (elenco fisso di passi in `converti.py`) → `converti.py`.
+- Verilog/SystemVerilog: controlli sull'albero di Verilator `--json-only` (Q2d, Q2e) e sulle estensioni (Q2g) →
+  `circt-verilog --ir-hw` → pulizia S2 (solo chiamate a coroutine vuote) → `circt-opt` (elenco fisso di passi in
+  `converti.py`) → `converti.py`.
+- Non c'è una terza strada da riga di comando: un MLIR già pronto salterebbe questi controlli (la funzione
+  `converti_testo(testo, "mlir")` resta solo per i test).
 - FIRRTL (Chisel): `firtool --ir-hw --lowering-options=disallowPackedArrays` → pulizia S8l (via le righe
   `hw.hierpath` e i simboli interni ` sym @nome`, che servono a firtool solo per i nomi nel Verilog; se un nome tolto
   è ancora usato la conversione si ferma) → `circt-opt --hw-flatten-modules` → `converti.py`. Con l'opzione esplicita `--ignora-annotazioni-sconosciute` firtool riceve anche
@@ -132,7 +136,10 @@ valore iniziale nella dichiarazione di una porta, di una variabile di interface,
 (circt-verilog 1.165 lo perde, Q2d); variabile statica locale di un blocco procedurale o di una funzione/task con
 valore iniziale, o che non è scritta tutta come prima istruzione del suo blocco (circt-verilog non la tiene come
 stato, Q2e) o nominata con un nome gerarchico fuori dal suo blocco; ciclo `for`/`while` in un processo che arriva
-al passo `llhd-deseq` di CIRCT (Q4); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
+al passo `llhd-deseq` di CIRCT (Q4); operando con segno esteso in un'espressione senza segno, per esempio
+`$signed(a4) + b8` (circt-verilog 1.165 lo estende con il segno, lo standard IEEE 1800 §11.8.1 e Verilator con zeri,
+MISURATO): ogni `moore.sext` del testo appena importato, prima di `cse`, deve stare nella stessa riga e colonna di un
+`EXTENDS` di Verilator, e nessun `moore.zext` dove Verilator fa solo `EXTENDS` (Q2g); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
 Memorie con un punto nel nome (Verilog: dentro un blocco `generate` o con nome, anche in un'istanza più sopra, o
 identificatore con escape): il nome non arriverebbe uguale al confronto, la conversione si ferma (rapporto 16); i
 registri dentro blocchi `generate` si fermano al banco (nome che manca in Verilator, H5).

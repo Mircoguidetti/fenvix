@@ -6,7 +6,7 @@ Non interpreta il significato: lo fa converti.py. Sintassi generica di MLIR:
 """
 import bisect
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass

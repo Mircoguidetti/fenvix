@@ -554,6 +554,16 @@ FIRRTL = {
 }
 
 VERILOG = {
+    # Q2g: estensioni con il segno che circt-verilog fa come Verilator (contesto con segno, assegnamento, >>>)
+    "V_SEGNO": """module V_SEGNO(input clk, input [3:0] a, input [3:0] b, input [2:0] n, input c,
+  output reg o1, output reg [3:0] o2, output reg [7:0] o3, output reg [7:0] o4, output reg [7:0] o5, output reg o6);
+  wire signed [3:0] sa = a;
+  wire signed [7:0] sb = {b, a};
+  always @(posedge clk) begin
+    o1 <= sa < b; o2 <= sa >>> n; o3 <= sa >>> n; o4 <= sa; o5 <= c ? sa : sb; o6 <= $signed(a) > $signed(b);
+  end
+endmodule
+""",
     "V_ASYNC": """module V_ASYNC(input clk, input reset, input [7:0] a, output reg [7:0] r, output reg [7:0] s);
   always @(posedge clk or posedge reset)
     if (reset) r <= 8'd5;
@@ -799,6 +809,8 @@ def main():
     p.add_argument("--lavoro", default="/tmp/test_memorie")
     p.add_argument("--solo", default="")
     a = p.parse_args()
+    if a.solo and a.solo not in FIRRTL and a.solo not in VERILOG:
+        p.error(f"caso {a.solo} sconosciuto")
     os.makedirs(a.lavoro, exist_ok=True)
     esito = []
     for nome, (testo, anno) in FIRRTL.items():

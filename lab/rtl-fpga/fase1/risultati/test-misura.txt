@@ -1,0 +1,7 @@
+ok       tetto_ferma: uscita 99 MISURA_ALBERO: uscita 99 (fermato dal tetto), 0 s, picco della memoria di tutti i processi insieme 0.00 GB, picco della 
+ok       uscita_passata: uscita 3 MISURA_ALBERO: uscita 3, 0 s, picco della memoria di tutti i processi insieme 0.00 GB, picco della macchina 1.17 GB (cam
+ok       somma_figli: uscita 0 MISURA_ALBERO: uscita 0, 2 s, picco della memoria di tutti i processi insieme 0.64 GB, picco della macchina 1.54 GB (cam
+ok       uso_senza_valore: uscita 1 
+ok       sigterm_chiude_il_gruppo: uscita 0 
+5 su 5 casi con l'esito atteso
+uscita 0

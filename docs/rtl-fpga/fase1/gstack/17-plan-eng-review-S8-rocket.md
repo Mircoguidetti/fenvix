@@ -497,3 +497,13 @@ non si è provato 80: il confronto a 64 core usa già 10,23 GB, e con la crescit
 10,23 GB) 80 core servirebbero circa 12,4 GB (STIMATO, lineare), sopra il tetto. Quindi 64 è il risultato, con il
 limite vero fra 64 e 80 core (STIMATO). Chi consuma la memoria a 64 core: il confronto (Verilator × 2 e interprete
 generato insieme), non la conversione (3,55 GB).
+
+**Divisore sul Rocket più grande (MISURATO, `risultati/divisore-rocket-64core.txt` e `-32core.txt`, 80 cicli con
+reset nei primi 10 e dal ciclo 40):**
+- 64 core, k = 2: uguale all'interprete; km1 461, squilibrio 0,013, 10 giri, 24.891 bit scambiati per ciclo, KaHyPar
+  94 s. k = 4: uguale; km1 790, squilibrio 0,023, 13 giri, 30.805 bit per ciclo, KaHyPar 113 s. k = 8: **fermato dal
+  tetto** (picco della macchina 10,83 GB: KaHyPar più interprete e copie per pezzo), non un errore del divisore.
+- 32 core, k = 2: km1 287, 10 giri, 12.733 bit per ciclo; k = 8: uguale, km1 584, squilibrio 0,016, 7 giri, 12.674
+  bit per ciclo, KaHyPar 40 s; picco della macchina 6,28 GB.
+- Per la fase 2 (STIMATO, da questi numeri): con il divisore v0 lo scambio per ciclo resta sotto i 31.000 bit
+  (circa 3,9 KB) fino a 64 core e 4 pezzi; il numero di giri (10-13) conta più dei bit per il tempo dello scambio.

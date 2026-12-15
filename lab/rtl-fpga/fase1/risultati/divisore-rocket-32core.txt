@@ -1,0 +1,6 @@
+k=2: 80 cicli uguali all'interprete (stato completo); km1 287; squilibrio 0.026 (pesi [391700, 412350]); giri per ciclo [10] (statici 10); valori scambiati per ciclo [287]; bit scambiati per ciclo [12733]; bit di memoria per pezzo [4454824, 5072484]; KaHyPar 31.17 s; prova 45 s
+k=4: 80 cicli uguali all'interprete (stato completo); km1 454; squilibrio 0.029 (pesi [206821, 200483, 195404, 201342]); giri per ciclo [9] (statici 9); valori scambiati per ciclo [454]; bit scambiati per ciclo [8901]; bit di memoria per pezzo [2502810, 2235496, 2563370, 2225632]; KaHyPar 37.60 s; prova 48 s
+k=8: 80 cicli uguali all'interprete (stato completo); km1 584; squilibrio 0.016 (pesi [99009, 99470, 102114, 100678, 101296, 100101, 100554, 100828]); giri per ciclo [7] (statici 7); valori scambiati per ciclo [584]; bit scambiati per ciclo [12674]; bit di memoria per pezzo [1161156, 1113816, 1681036, 1119172, 1113032, 1113032, 1113032, 1113032]; KaHyPar 39.67 s; prova 51 s
+memoria massima del processo: 5.63 GB (MISURATO)
+MISURA_ALBERO: uscita 0, 361 s, picco della memoria di tutti i processi insieme 5.76 GB, picco della macchina 6.28 GB (campioni ogni 0,2 s)
+FINE 0

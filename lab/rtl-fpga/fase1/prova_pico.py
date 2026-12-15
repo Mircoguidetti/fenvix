@@ -24,13 +24,13 @@ PICO = os.path.join(STRUMENTI, "src-picorv32", "picorv32.v")
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--cicli", type=int, default=200000)
+    p.add_argument("--cicli", type=int, default=1000000)  # si ferma prima, quando il firmware finisce (circa 621.000)
     p.add_argument("--modo", default="generato")
     p.add_argument("--lavoro", default="/tmp/prova_pico")
     a = p.parse_args()
     os.makedirs(a.lavoro, exist_ok=True)
-    fw = subprocess.run(["bash", os.path.join(QUI, "banco", "firmware", "compila.sh"), os.path.join(a.lavoro, "fw")],
-                        capture_output=True, text=True, check=True)
+    subprocess.run(["bash", os.path.join(QUI, "banco", "firmware", "compila.sh"), os.path.join(a.lavoro, "fw")],
+                   capture_output=True, text=True, check=True)
     firmware = open(os.path.join(a.lavoro, "fw", "firmware.bin"), "rb").read()
 
     t0 = time.time()

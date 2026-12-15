@@ -121,6 +121,31 @@ def main():
         if reg:
             rin = fnx_mod.leggi_testo(testo.replace(f" {reg} ", f" {reg}_rinominato ", 1))
             esiti.append(deve_fallire("registro rinominato (copertura H5)", rin, rin, *args))
+        # forma diversa da Verilator nel modello che usa il banco (revisione 22): profondità di una memoria
+        # dimezzata, registro più largo di 4 bit, registro più stretto di 1 bit
+        corto = fnx_mod.leggi_testo(testo)
+        d_mem = next(iter(corto.mems.values()))
+        d_mem["profondita"] //= 2
+        esiti.append(deve_fallire(f"memoria {mem} con profondità dimezzata nel modello", fnx, corto, *args))
+        if reg:
+            for delta, cosa in ((4, "più largo di 4 bit"), (-1, "più stretto di 1 bit")):
+                forma = fnx_mod.leggi_testo(testo)
+                d_reg = next(d for d in forma.regs.values() if d["nome"] == reg)
+                if d_reg["larghezza"] + delta < 1:
+                    continue
+                d_reg["larghezza"] += delta
+                esiti.append(deve_fallire(f"registro {reg} {cosa} nel modello", fnx, forma, *args))
+        # porte (H5): un'uscita più stretta in FNX-IR, o mancante, deve fermare la compilazione del banco
+        f_v = os.path.join("/tmp/test_banco", nome, nome + (".sv" if strada == "firrtl" else ".v"))
+        for etichetta, u2 in ((f"uscita {u} più stretta di 1 bit", [(u, usc[0][1] - 1)] + usc[1:]),
+                              (f"uscita {u} mancante", usc[1:])):
+            try:
+                V.compila([f_v], nome, os.path.join("/tmp/test_banco", nome, "porte"), ingr, u2, fnx.clock)
+                esiti.append(f"FALLITO  {nome} {etichetta}: la compilazione è riuscita")
+            except V.ErroreVerilator as e:
+                ok = "porte diverse" in str(e)
+                esiti.append(f"{'ok      ' if ok else 'FALLITO '} {nome} {etichetta}: {str(e)[:110]}")
+            print(esiti[-1], flush=True)
     falliti = sum(e.startswith("FALLITO") for e in esiti)
     esiti.append(f"{len(esiti) - falliti} guasti visti su {len(esiti)}")
     print(esiti[-1])

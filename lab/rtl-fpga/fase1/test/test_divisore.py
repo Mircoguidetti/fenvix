@@ -6,7 +6,6 @@ a ogni ciclo; giri misurati uguali ai giri statici. Casi rossi: un valore tolto 
 Uso (KaHyPar è nel venv): /home/claude/strumenti/venv/bin/python -I test/test_divisore.py [--cicli N]
 """
 import os
-import random
 import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))

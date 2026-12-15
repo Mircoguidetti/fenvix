@@ -6,6 +6,7 @@ registri confrontati: 142, memorie: 1 (copertura 100%)
 solo in Verilator (non contano, H5): 126
 bit-ciclo confrontati in modo stretto: 1219438271, dipendenti da X (liberi, P1): 82051831
 uscita del firmware: 'ok\n', valore di fine: 3331305460, accessi alla memoria: 153693
-tempi (MISURATO, questa macchina): conversione 0.6 s, Verilator 1.7 s, confronto 380.0 s (1635 cicli/s per i tre simulatori insieme)
+tempi (MISURATO, questa macchina): conversione 2.6 s, Verilator 1.7 s, confronto 447.6 s (1389 cicli/s per i tre simulatori insieme)
 mai confrontati in modo stretto (sempre X in Verilator): ['uscita pcpi_insn', 'uscita trace_data']; dichiarati: ['uscita pcpi_insn', 'uscita trace_data']
 
+uscita 0

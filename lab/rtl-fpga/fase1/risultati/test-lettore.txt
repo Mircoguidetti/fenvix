@@ -23,3 +23,4 @@ ok       cifra_non_ascii: riga 5: 'reg %1 r ٤ 0': atteso un numero, trovato '٤
 ok       id_con_cifra_non_ascii: riga 9: 'next %1 %٠': atteso %ID, trovato %٠
 ok       riga_sconosciuta: riga 12: 'boh': riga non riconosciuta
 24 su 24 casi con l'esito atteso
+uscita 0

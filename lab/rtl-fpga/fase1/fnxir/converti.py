@@ -7,7 +7,8 @@ sbagliato in silenzio.
 Uso da riga di comando:
   python3 -I converti.py verilog --top NOME file.v [file.v ...] -o uscita.fnx
   python3 -I converti.py firrtl file.fir [--annotazioni file.anno.json [--ignora-annotazioni-sconosciute]] -o uscita.fnx
-  python3 -I converti.py mlir file.mlir -o uscita.fnx      (MLIR generico già pronto, per i test)
+La strada "mlir" (MLIR generico già pronto) esiste solo dentro i test (converti_testo): da riga di comando salterebbe i
+controlli fatti prima di circt-opt (Q2d, Q2e, Q2g, Q4, S2), quindi non si offre.
 """
 import os
 import re
@@ -103,7 +104,9 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     Q2e: le variabili statiche locali di blocchi procedurali e funzioni/task circt-verilog non le tiene come stato
     (MISURATO, revisore giro 5): valore iniziale vietato, e permesse solo se scritte tutte prima di essere lette.
     Q2f: Verilator legge il testo **dopo il preprocessore di circt-verilog** (`circt-verilog -E`, stessi -I e -D
-    della conversione): macro, `ifdef` e include sono risolti come li risolve circt-verilog."""
+    della conversione): macro, `ifdef` e include sono risolti come li risolve circt-verilog.
+    Q2g: restituisce anche le estensioni che circt-verilog fa in modo diverso da Verilator (vedi
+    estensioni_diverse_da_verilator)."""
     import json
     import tempfile
     base = os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti")
@@ -121,7 +124,30 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
             raise ErroreConversione(f"Verilator --json-only: atteso un file .tree.json, trovati {nomi}")
         with open(os.path.join(tmp, nomi[0])) as f:
             albero = json.load(f)
+        with open(os.path.join(tmp, nomi[0]).replace(".tree.json", ".tree.meta.json")) as f:
+            lettere = [k for k, v in json.load(f).get("files", {}).items()
+                       if os.path.realpath(str(v.get("realpath", ""))) == os.path.realpath(unico)]
+        # Q2g: la stessa versione della lingua a circt-verilog, con la direttiva in una riga in più (tolta dopo)
+        con_direttiva = os.path.join(tmp, "per_moore.sv")
+        with open(con_direttiva, "w") as f:
+            f.write((f'`begin_keywords "{lingua[1]}"\n' if lingua else "") + testo)
+        # il testo subito dopo l'import, prima di cse e canonicalize: un'estensione fusa con un'altra uguale
+        # (cse) nasconderebbe la sua posizione (MISURATO)
+        # se circt-verilog fallisce, l'errore si dà dopo i controlli Q2d/Q2e, che spiegano meglio la causa
+        moore, errore_moore = "", None
+        try:
+            _, prima = _esegui([_strumento("circt-verilog"), "--ir-moore", "--mlir-print-debuginfo",
+                                "--mlir-print-ir-before-all", "--mlir-print-ir-module-scope",
+                                "--mlir-disable-threading", f"--top={top}", con_direttiva], con_stderr=True)
+            pezzi = prima.split("// -----// IR Dump Before ")
+            if len(pezzi) < 2:
+                raise ErroreConversione("circt-verilog --mlir-print-ir-before-all: nessun testo prima dei passi (Q2g)")
+            moore = pezzi[1]
+        except ErroreConversione as e:
+            errore_moore = e
+    estensioni = {}
     per_indirizzo, variabili, locali, totali = {}, [], [], {}
+    trovati_estensioni_senza_posizione = []
     # visita senza ricorsione (Q2f): (nodo, contenitore, genitore)
     pila = [(albero, None, None)]
     while pila:
@@ -136,6 +162,13 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
             per_indirizzo[n["addr"]] = n
         if t in ("VARREF", "VARXREF"):
             totali[n.get("varp")] = totali.get(n.get("varp"), 0) + 1
+        if t in ("EXTEND", "EXTENDS"):
+            # Q2g: dove Verilator estende (con zeri o con il segno), per posizione nel testo
+            m = re.match(r"([a-z]+),(\d+):(\d+),", str(n.get("loc", "")))
+            if not m or m.group(1) not in lettere:
+                trovati_estensioni_senza_posizione.append(str(n.get("loc", "?")))
+            else:
+                estensioni.setdefault((int(m.group(2)), int(m.group(3))), set()).add(t)
         if t in ("MODULE", "IFACE", "FUNC", "TASK"):
             contenitore = n
         if t == "VAR" and (genitore or {}).get("type") not in ("MODULE", "IFACE", "GENBLOCK", "PACKAGE", None):
@@ -176,7 +209,13 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
         elif not _scritta_tutta_per_prima(blocco, indirizzo, per_istruzione):
             trovati.append(f"{dove}: variabile statica locale che può portare un valore tra due attivazioni "
                            f"(dichiararla automatic o assegnarla tutta all'inizio del blocco)")
-    return trovati
+    if trovati:
+        return trovati, []
+    if errore_moore:
+        raise errore_moore
+    sbagliate = estensioni_diverse_da_verilator(moore, estensioni, 1 if lingua else 0)
+    sbagliate += [f"estensione di Verilator senza posizione nel testo: {x}" for x in trovati_estensioni_senza_posizione]
+    return trovati, sbagliate
 
 
 def _riferimenti(n):
@@ -286,8 +325,45 @@ def processi_con_ciclo(testo):
     return trovati
 
 
+_ALIAS_LOC = re.compile(r'^(#loc\d*) = loc\((.*)\)\s*$', re.M)
+_ESTENSIONE_MOORE = re.compile(r'= moore\.(sext|zext) [^\n]*?loc\((#loc\d*|"[^\n]*?)\)\s*$', re.M)
+_POSIZIONE = re.compile(r'^"[^"]*":(\d+):(\d+)(?: to [^"]*)?$')
+
+
+def estensioni_diverse_da_verilator(moore, estensioni, righe_in_piu):
+    """Q2g: circt-verilog 1.165 estende con il segno un operando con segno anche quando l'espressione è senza segno
+    (IEEE 1800 11.8.1: lì va esteso con zeri; MISURATO: `$signed(a4) + b8`, `sa4 & b8`, `c ? sa4 : b8` danno un
+    valore diverso da Verilator). Controllo per posizione nel testo: ogni moore.sext deve stare dove Verilator fa
+    EXTENDS (e non EXTEND); ogni moore.zext non deve stare dove Verilator fa solo EXTENDS. Un'estensione di CIRCT
+    senza posizione leggibile, o in una posizione dove Verilator non estende, si conta come diversa: la conversione
+    si ferma (mai un risultato sbagliato in silenzio)."""
+    alias = {m.group(1): m.group(2) for m in _ALIAS_LOC.finditer(moore)}
+    diverse = {}
+    for m in _ESTENSIONE_MOORE.finditer(moore):
+        op, loc = m.group(1), m.group(2)
+        loc = alias.get(loc, loc)
+        p = _POSIZIONE.match(loc)
+        if not p:
+            if op == "sext":
+                diverse[(0, 0, loc)] = f"moore.sext senza posizione leggibile ({loc[:80]})"
+            continue
+        riga, colonna = int(p.group(1)) - righe_in_piu, int(p.group(2))
+        tipi = estensioni.get((riga, colonna), set())
+        if op == "sext" and tipi != {"EXTENDS"}:
+            diverse[(riga, colonna, "")] = (f"riga {riga} colonna {colonna}: circt-verilog estende con il segno, "
+                                            f"Verilator {'con zeri' if 'EXTEND' in tipi else 'non estende lì'}")
+        elif op == "zext" and tipi == {"EXTENDS"}:
+            diverse[(riga, colonna, "")] = f"riga {riga} colonna {colonna}: circt-verilog estende con zeri, Verilator con il segno"
+    return [diverse[k] for k in sorted(diverse)]
+
+
 def mlir_da_verilog(file_v, top, definizioni=()):
-    trovati = valori_iniziali_non_supportati(file_v, top, definizioni)
+    trovati, estensioni = valori_iniziali_non_supportati(file_v, top, definizioni)
+    if estensioni:
+        raise ErroreConversione(
+            f"operando con segno in un'espressione senza segno: circt-verilog 1.165 lo estende in modo diverso da "
+            f"Verilator e dallo standard ({'; '.join(estensioni[:10])}; righe del testo dopo il preprocessore). "
+            f"Scrivere l'estensione a mano, per esempio {{{{4{{a[3]}}}}, a}} o {{4'b0, a}} (Q2g)")
     if trovati:
         raise ErroreConversione(
             f"stato iniziale o stato locale che circt-verilog perderebbe: {'; '.join(trovati)}. Spostarlo su un "
@@ -483,7 +559,7 @@ class Convertitore:
             raise ErroreConversione("numero di ingressi diverso dagli argomenti del modulo")
         self.clock_ingressi = {}
         self.ssa_ingressi = set()
-        for (_v, nome, tipo), (ssa, tipo_a) in zip(ingressi, args):
+        for (_v, nome, tipo), (ssa, _tipo_a) in zip(ingressi, args):
             if tipo == "!seq.clock":
                 self.clock_ingressi[ssa] = nome
                 continue
@@ -1086,16 +1162,11 @@ class Convertitore:
                 continue
             if n.startswith("llhd."):
                 raise ErroreConversione(f"resta {n} alla riga {op.riga}: processo non convertito da CIRCT (S2)")
-            if n.startswith(DIALETTI_SCARTABILI) or n in ("seq.from_clock", "seq.to_clock"):
-                scart[n] = scart.get(n, 0) + 1
-                continue
-            if n == "seq.firmem.read_port":
-                # S8f: porta di lettura che non serve a nessuno stato né uscita (non ha effetti: si scarta e si conta)
-                scart[n] = scart.get(n, 0) + 1
-                continue
-            if n.startswith(("comb.", "hw.constant", "hw.aggregate_constant", "hw.array_", "hw.wire", "arith.select",
-                             "hw.bitcast")):
-                # logica senza effetto su stato e uscite (serve solo ad assert/printf scartate)
+            # senza effetto su stato e uscite, si scartano e si contano: dialetti scartabili e clock; logica che
+            # serve solo ad assert/printf scartate; S8f: porta di lettura che non serve a nessuno stato né uscita
+            if n.startswith(DIALETTI_SCARTABILI + ("comb.", "hw.constant", "hw.aggregate_constant", "hw.array_",
+                                                  "hw.wire", "arith.select", "hw.bitcast")) \
+                    or n in ("seq.from_clock", "seq.to_clock", "seq.firmem.read_port"):
                 scart[n] = scart.get(n, 0) + 1
                 continue
             if n == "hw.instance":
@@ -1174,7 +1245,7 @@ def converti_testo(testo_mlir, strada="mlir"):
 def main(argv):
     import argparse
     p = argparse.ArgumentParser()
-    p.add_argument("strada", choices=["verilog", "firrtl", "mlir"])
+    p.add_argument("strada", choices=["verilog", "firrtl"])
     p.add_argument("file", nargs="+")
     p.add_argument("--top")
     p.add_argument("-D", action="append", default=[])
@@ -1194,10 +1265,8 @@ def main(argv):
     try:
         if a.strada == "verilog":
             testo, info = mlir_da_verilog([os.path.abspath(x) for x in a.file], a.top, a.D)
-        elif a.strada == "firrtl":
-            testo, info = mlir_da_firrtl(a.file[0], a.annotazioni, a.ignora_annotazioni_sconosciute)
         else:
-            testo = open(a.file[0]).read()
+            testo, info = mlir_da_firrtl(a.file[0], a.annotazioni, a.ignora_annotazioni_sconosciute)
         if a.salva_mlir:
             open(a.salva_mlir, "w").write(testo)
         fnx, rapporto = converti_testo(testo, a.strada)

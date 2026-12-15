@@ -83,6 +83,8 @@ def main():
         open(f_v, "w").write(verilog(w))
         testo, _ = converti.mlir_da_verilog([f_v], f"t{w}")
         fnx, rapporto = converti.converti_testo(testo, "verilog")
+        if rapporto["avvisi"]:
+            raise SystemExit(f"t{w}: avvisi del convertitore non attesi: {rapporto['avvisi']}")
         ops_usate = sorted({n[0] for n in fnx.nodi.values()})
         ingr = [(n, ww) for _i, n, ww in fnx.ingressi]
         usc = [(n, fnx.larghezza(v)) for n, v in fnx.uscite]

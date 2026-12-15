@@ -3,7 +3,16 @@ ok       V_DIR registro q_asc guasto: ciclo 5: registro q_asc diverso su bit str
 ok       V_DIR memoria m_asc guasta: ciclo 32: memoria m_asc[3] diversa su bit stretti: interprete 0x10, verilator 0x11 (x-assign 1: 0x11)
 ok       V_DIR scrittura in memoria all'indirizzo + 1: ciclo 1: memoria m_asc[15] diversa su bit stretti: interprete 0x0, verilator 0xd2 (x-assign 1: 0xd2)
 ok       V_DIR registro rinominato (copertura H5): copertura dei nomi sotto il 100% (H5): mancano in Verilator ['q_asc_rinominato']
+ok       V_DIR memoria m_asc con profondità dimezzata nel modello: copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m_asc (memoria: profondità FNX-IR 8, Verilator i
+ok       V_DIR registro q_asc più largo di 4 bit nel modello: copertura dei nomi sotto il 100% (H5): mancano in Verilator ['q_asc (registro: larghezza FNX-IR 12, cifre in V
+ok       V_DIR registro q_asc più stretto di 1 bit nel modello: ciclo 0: registro q_asc in Verilator ha bit oltre la larghezza FNX-IR 7 (H5)
+ok       V_DIR uscita o_asc più stretta di 1 bit: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'o_asc', 8)], solo in FNX-IR [('OUT', 'o
+ok       V_DIR uscita o_asc mancante: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'o_asc', 8)], solo in FNX-IR []
 ok       F_RW2 uscita rdata_0 guasta: ciclo 41: uscita rdata_0 diversa su bit stretti: interprete 0x1b, verilator 0x1a (x-assign 1: 0x1a)
 ok       F_RW2 memoria m guasta: ciclo 98: memoria m[3] diversa su bit stretti: interprete 0x53c2, verilator 0x53c3 (x-assign 1: 0x53c3)
 ok       F_RW2 scrittura in memoria all'indirizzo + 1: ciclo 6: memoria m[1] diversa su bit stretti: interprete 0x0, verilator 0x941a (x-assign 1: 0x941a)
-8 guasti visti su 8
+ok       F_RW2 memoria m con profondità dimezzata nel modello: copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m (memoria: profondità FNX-IR 4, Verilator inter
+ok       F_RW2 uscita rdata_0 più stretta di 1 bit: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'rdata_0', 8)], solo in FNX-IR [('OUT', 
+ok       F_RW2 uscita rdata_0 mancante: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'rdata_0', 8)], solo in FNX-IR []
+16 guasti visti su 16
+uscita 0

@@ -76,6 +76,18 @@ CASI = [
      "module T(input clk, input a, output [7:0] o);\n`ifndef SYSTEMVERILOG\n  reg [7:0] t [0:1] = '{8'h5A, 8'h11};\n"
      "`else\n  reg [7:0] t [0:1];\n`endif\n  always @(posedge clk) if (a) t[0] <= t[0] + 1;\n"
      "  assign o = t[0];\nendmodule\n", "valore iniziale su un tipo"),
+    # Q2g: operando con segno esteso in un'espressione senza segno (circt-verilog lo estende con il segno)
+    ("segno_somma_con_senza_segno", "verilog",
+     "module T(input clk, input [3:0] a, input [7:0] b, output reg [7:0] q);\n"
+     "  always @(posedge clk) q <= $signed(a) + b;\nendmodule\n", "riga 2 colonna 30: circt-verilog estende con il segno"),
+    ("segno_mux_con_senza_segno", "verilog",
+     "module T(input clk, input c, input [3:0] a, input [7:0] b, output reg [7:0] q);\n"
+     "  wire signed [3:0] sa = a;\n  always @(posedge clk) q <= c ? sa : b;\nendmodule\n", "(Q2g)"),
+    # Q2g: la stessa estensione giusta (o7) e sbagliata (o6): cse le fonderebbe, il controllo legge il testo prima
+    ("segno_confronto_dopo_estensione_giusta", "verilog",
+     "module T(input clk, input [3:0] a, input [7:0] b, output reg o6, output reg [7:0] o7);\n"
+     "  wire signed [3:0] sa = a;\n  always @(posedge clk) begin o7 <= sa; o6 <= sa < b; end\nendmodule\n",
+     "Verilator con zeri"),
     ("statica_locale_letta_da_un_altro_blocco", "verilog",
      "module T(input clk, input [7:0] a, output reg [7:0] o);\n  always @(posedge clk) begin : blk\n"
      "    reg [7:0] u;\n    u = a;\n  end\n  always @(posedge clk) o <= blk.u;\nendmodule\n",
@@ -129,7 +141,8 @@ CASI = [
      "module T(input [3:0] a, input [3:0] b, output o);\n  assign o = a ==? b;\nendmodule\n",
      "predicato di comb.icmp"),
     ("latch", "verilog",
-     "module T(input en, input d, output reg q);\n  always @* if (en) q = d;\nendmodule\n", ""),
+     "module T(input en, input d, output reg q);\n  always @* if (en) q = d;\nendmodule\n",
+     "operazione sconosciuta llhd.prb"),
     ("rete_elemento_senza_valore", "verilog",
      "module T(input [7:0] a, input [1:0] i, output [7:0] o);\n  wire [7:0] x [0:3];\n"
      "  assign x[0] = a; assign x[1] = a; assign x[2] = ~a;\n  assign o = x[i];\nendmodule\n",
